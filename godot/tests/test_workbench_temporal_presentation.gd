@@ -23,6 +23,8 @@ var output: String = ""
 var saved_environment: Dictionary = {}
 
 func _initialize() -> void:
+	# This fixture exercises the historical material-occlusion presentation policy.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	for arg: String in OS.get_cmdline_user_args():
 		if arg=="--temporal-expect-legacy": expect_legacy=true
 		if arg.begins_with("--temporal-evidence="):

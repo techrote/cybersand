@@ -25,6 +25,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 import common
+import workshop_visibility
 import campaign_request as request
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -246,6 +247,9 @@ def replay_summary(directory, source, platform, focus, native):
         if name not in {".godot/global_script_class_cache.cfg", ".godot/extension_list.cfg"}:
             require(digest(project / name) == expected, "Original staged execution byte changed: " + name)
     expected_count = {"frozen": 19, "water": 4, "members": 4, "held-placement": 2, "mainline": 10, "native-owner": 2}[focus]
+    with_workshop = focus == "mainline" and (project / "tests/test_workbench_running_workshop.gd").is_file()
+    if with_workshop:
+        expected_count += 1
     require(len(proof["outcomes"]) == expected_count and all(row.get("valid") is True and row.get("returncode") == 0
             and row.get("timed_out") is False for row in proof["outcomes"]), "Original process population failed or is incomplete")
     if focus == "mainline":
@@ -253,8 +257,10 @@ def replay_summary(directory, source, platform, focus, native):
                           "test_ambient_perception", "test_ambient_publication_owner",
                           "verify_pubpres_owner_gameplay_rotation", "test_workbench_retained_water_hold",
                           "test_workbench_retained_water_hold_native", "test_workbench_continuous_actor_pick"]
+        if with_workshop:
+            expected_tests.append("test_workbench_running_workshop")
         require([row.get("test") for row in proof["outcomes"]] == expected_tests
-                and [row.get("graphical") for row in proof["outcomes"]] == [False] * 8 + [True, True],
+                and [row.get("graphical") for row in proof["outcomes"]] == [False] * 8 + [True] * (len(expected_tests) - 8),
                 "Original focused process identities or graphical populations differ")
     if selected_owner:
         require(len(selected.get("processes", [])) == expected_count
@@ -320,7 +326,11 @@ def replay_summary(directory, source, platform, focus, native):
             for name, sha in raw["input_hashes"].items():
                 require(name.startswith("res://") and ".." not in PurePosixPath(name.removeprefix("res://")).parts
                         and digest(project / name.removeprefix("res://")) == sha, "Mounted graphical source byte differs")
-            if row["test"] == "test_workbench_retained_water_hold_native":
+            if row["test"] == "test_workbench_running_workshop":
+                require(terminal_json(text, "WORKBENCH_WORKSHOP_VISIBILITY_RESULT ") == raw, "Workshop terminal/receipt differ")
+                workshop_visibility.validate(raw, source=source, engine=ENGINE_SHA256[platform],
+                                            platform="Windows" if platform == "windows" else "X11", project=project)
+            elif row["test"] == "test_workbench_retained_water_hold_native":
                 require(raw.get("checks", 0) >= 45 and raw.get("schema") == "pubpres-retained-water-native-v1"
                         and [p.get("label") for p in raw.get("probes", [])] == ["held", "expired"], "Retained actual draw controls differ")
                 require(set(raw["framebuffer_files_sha256"]) == {"held.png", "expired.png", "hidden-control.png", "restored.png"}, "Incomplete rendered controls")

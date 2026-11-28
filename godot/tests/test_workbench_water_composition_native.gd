@@ -141,6 +141,8 @@ func record_atomic_draw(frame: Dictionary) -> void:
 	record_restored_draw(frame,"atomic_submission")
 
 func _initialize() -> void:
+	# This fixture exercises the historical material-occlusion presentation policy.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	Engine.max_fps = 60
 	Engine.physics_ticks_per_second = 60
 	output = OS.get_environment("CYBERSAND_WATER_COMPOSITION_OUTPUT")

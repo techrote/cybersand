@@ -25,6 +25,8 @@ var source_tick: int = -1
 var native_edits: Array[Dictionary] = []
 
 func _initialize() -> void:
+	# This fixture exercises the historical material-occlusion presentation policy.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--render-cadence-evidence="):
 			output = arg.trim_prefix("--render-cadence-evidence=")

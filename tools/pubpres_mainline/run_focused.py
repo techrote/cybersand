@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import common
+import workshop_visibility
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/pubpres_final_recovery"))
@@ -29,6 +30,7 @@ CASES = (
     ("test_workbench_retained_water_hold", "PUBPRES_RETAINED_WATER_HOLD_RESULT ", False),
     ("test_workbench_retained_water_hold_native", "PUBPRES_RETAINED_WATER_NATIVE_RESULT ", True),
     ("test_workbench_continuous_actor_pick", "PUBPRES_CONTINUOUS_ACTOR_PICK_RESULT ", True),
+    ("test_workbench_running_workshop", "WORKBENCH_WORKSHOP_VISIBILITY_RESULT ", True),
 )
 
 
@@ -54,7 +56,12 @@ def main():
               "native": native, "loaded_runtime": loaded, "engine_sha256": common.digest(engine),
               "selectors": common.SELECTORS, "outcomes": [], "complete": False,
               "physical_acceptance": "HOLD", "staged_input_files_sha256": authored,
-              "scope": "Original transport/native and Ambient semantics, immutable owner/material ordering, mutation/concurrency controls, actual bounded recorder and graphical retained endpoint; no physical monitor claim."}
+              "scope": "Original transport/native and Ambient semantics, immutable owner/material ordering, mutation/concurrency controls, actual bounded recorder, historical retained endpoint and current foreground actor visibility; no physical monitor claim."}
+    report["actor_presentation_coverage"] = {
+        "ordinary_completed_physics": ["test_workbench_running_workshop"],
+        "historical_material_history": ["test_workbench_retained_water_hold", "test_workbench_retained_water_hold_native",
+                                        "test_workbench_continuous_actor_pick"],
+    }
     def save(): common.write_json(output / "SUMMARY.json", report)
     save()
     clean = {key: value for key, value in os.environ.items() if not key.startswith(("CYBERSAND_", "WB_COMBINED_"))}
@@ -65,6 +72,7 @@ def main():
         env = common.selected_environment(dict(clean, APPDATA=str(profile), LOCALAPPDATA=str(profile),
             XDG_DATA_HOME=str(profile), XDG_CONFIG_HOME=str(profile), XDG_CACHE_HOME=str(profile),
             CYBERSAND_SOURCE_REVISION=source["source_commit"], CYBERSAND_RETAINED_WATER_NATIVE_OUTPUT=str(folder / "receipt.json"),
+            CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT=str(folder / "receipt.json"),
             CYBERSAND_WATER_COMPOSITION_OUTPUT=str(folder / "receipt.json")))
         command = [str(engine), "--path", str(project), "--audio-driver", "Dummy", "--render-thread", "safe"]
         if graphical:
@@ -116,7 +124,13 @@ def main():
                                and final_owner.get("owner_refusal") == ""
                                and final_owner.get("material_refusal") == "",
                                "Ambient owner/material ordering and refusal controls must complete without fabricated simulation")
-            if test == "test_workbench_continuous_actor_pick":
+            if test == "test_workbench_running_workshop":
+                receipt = json.loads((folder / "receipt.json").read_bytes())
+                common.require(row["result"] == receipt, "Workshop terminal/receipt differ")
+                workshop_visibility.validate(receipt, source=source["source_commit"], engine=common.digest(engine),
+                                            platform="Windows" if platform == "windows" else "X11", project=project)
+                row.update(receipt=receipt, receipt_sha256=common.digest(folder / "receipt.json"))
+            elif test == "test_workbench_continuous_actor_pick":
                 receipt = json.loads((folder / "receipt.json").read_bytes())
                 common.require(receipt.get("schema") == "pubpres-continuous-actor-pick-v1"
                                and receipt.get("source_revision") == source["source_commit"]

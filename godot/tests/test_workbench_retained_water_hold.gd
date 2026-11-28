@@ -18,6 +18,8 @@ var original_proof: Dictionary
 var pose := Transform2D(0,Vector2(16,16))
 
 func _initialize() -> void:
+	# This fixture exercises the historical material-occlusion presentation policy.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	OS.set_environment("CYBERSAND_DIAG_PRESENTATION","coherent")
 	OS.set_environment("CYBERSAND_DIAG_WATER_COMPOSITION","1")
 	_run.call_deferred()
