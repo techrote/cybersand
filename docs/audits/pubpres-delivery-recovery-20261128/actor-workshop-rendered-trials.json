@@ -1,0 +1,550 @@
+{
+  "schema": "pubpres-workshop-local-presentation-trials-v1",
+  "date_utc": "2026-11-28",
+  "base_application": "a621611baeb6ff442954e402300c6e576b8a010c",
+  "display_observer": "RenderingServer.frame_post_draw on a separate non-input Windows desktop; records unique application draw_usec with Engine.get_frames_drawn, accepted part slots, poses, and sources. Physical scanout and framebuffer pixels were not sampled.",
+  "trial_scope": "Each opens a new isolated profile and installs the actual six-actor Mixed Actor Workshop. Each trial uses its own simulation trajectory. The extended trial compares the same numeric step interval as the owner recording.",
+  "recording": "on",
+  "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+  "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+  "probes": {
+    "baseline-window": {
+      "main_gd_sha256": "91dd50d2d208bd9f57f454d97e2d2c6f0848a8356f87d69816e0efb6c2666e3f",
+      "source_binding": "post-run check of retained project copy",
+      "source_selector_at_launch": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "project_input_count": 2481,
+      "project_delta_paths": [],
+      "source_receipt_sha256": "19c600af396ec201eddb2c8b430328934a4b5d5ee4157967daa81ceac1c17e14",
+      "observer_script_sha256": "6c10c9f8dcc777b6ba1bcf84a8e0060f26bcef5658aef60c98fcbd970d251dff",
+      "jsonl_sha256": "4e87593feffc78b9a5b3eec08636fd41fff939e0b95bf3cc11813ad8ac038617",
+      "jsonl_bytes": 1470612,
+      "completed_log_sha256": "d878fae6f1875fe5f4732f72bffc4498ab7eb454c6ddc09e743dbe740bcb3460",
+      "completed_rows": 969,
+      "desktop_assignment_receipt_sha256": "60baab75bdb5000aff5ddb9c71484e6faf60adb7c46ed4e74941b2cf19d40d78",
+      "all_phase_draw_ordinal_bounds": [
+        27,
+        995
+      ],
+      "all_phase_draw_adjacent_deltas": {
+        "1": 968
+      },
+      "phases": {
+        "paused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            27,
+            105
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            0,
+            0
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1296418,
+          "all_24_parts": 79,
+          "missing_part_frames": 0,
+          "minimum_present_parts": 24,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 0,
+          "missing_slot_source_and_reason": {},
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 0,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        },
+        "running": {
+          "rows": 811,
+          "drawn_ordinal_bounds": [
+            106,
+            916
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 810
+          },
+          "completed_step_bounds": [
+            0,
+            814
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 40,
+            "1": 726,
+            "2": 44
+          },
+          "wall_usec": 13995231,
+          "all_24_parts": 14,
+          "missing_part_frames": 8095,
+          "minimum_present_parts": 2,
+          "minimum_participating_actor_slots": 1,
+          "longest_consecutive_incomplete_rows": 456,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 7841,
+            "hidden / hold_expired:shared_budget": 133,
+            "hidden / hold_expired:recovery_age_expired": 85,
+            "hidden / held_observation_age_expired": 30,
+            "hidden / time_budget": 2,
+            "hidden / recovery_age_expired": 2,
+            "hidden / material_in_swept_mask": 2
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 2503,
+          "whole_actor_present_to_absent_edges": 244,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {
+            "0": 26,
+            "1": 49,
+            "2": 46,
+            "3": 46,
+            "4": 36,
+            "5": 41
+          }
+        },
+        "repaused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            917,
+            995
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            815,
+            815
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1292290,
+          "all_24_parts": 78,
+          "missing_part_frames": 5,
+          "minimum_present_parts": 19,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 1,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 4,
+            "hidden / hold_expired:shared_budget": 1
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 5,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        }
+      }
+    },
+    "candidate1-window": {
+      "main_gd_sha256": "9443cd5d66878c9edd58b33c101f8ce24021fee51f78d370e3a82f97b8736ec2",
+      "source_binding": "post-run check of retained project copy",
+      "source_selector_at_launch": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "project_input_count": 2481,
+      "project_delta_paths": [
+        "scripts/main.gd"
+      ],
+      "source_receipt_sha256": "42de9e40689d336adadb4324a51ab73d564cea43a30afbdc6c895c1f9a08d352",
+      "observer_script_sha256": "6c10c9f8dcc777b6ba1bcf84a8e0060f26bcef5658aef60c98fcbd970d251dff",
+      "jsonl_sha256": "2784c83adf19ad4de1695e301de33061abb02c6e42ab1c10f96e57b93a3f5680",
+      "jsonl_bytes": 1575744,
+      "completed_log_sha256": "523ee85be20fb38e184a95c4cd0ec9b503d5ac69ced8ff5fc680129370383571",
+      "completed_rows": 951,
+      "desktop_assignment_receipt_sha256": "cbdee959b73a110866881023b1866f276d02cc593abc867f8c8a2696c480b42d",
+      "all_phase_draw_ordinal_bounds": [
+        50,
+        1000
+      ],
+      "all_phase_draw_adjacent_deltas": {
+        "1": 950
+      },
+      "phases": {
+        "paused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            50,
+            128
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            0,
+            0
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1289589,
+          "all_24_parts": 79,
+          "missing_part_frames": 0,
+          "minimum_present_parts": 24,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 0,
+          "missing_slot_source_and_reason": {},
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 0,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        },
+        "running": {
+          "rows": 793,
+          "drawn_ordinal_bounds": [
+            129,
+            921
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 792
+          },
+          "completed_step_bounds": [
+            0,
+            830
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 8,
+            "1": 738,
+            "2": 46
+          },
+          "wall_usec": 13998444,
+          "all_24_parts": 752,
+          "missing_part_frames": 202,
+          "minimum_present_parts": 9,
+          "minimum_participating_actor_slots": 4,
+          "longest_consecutive_incomplete_rows": 3,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 164,
+            "hidden / hold_expired:shared_budget": 20,
+            "hidden / hold_expired:recovery_age_expired": 8,
+            "hidden / held_observation_age_expired": 7,
+            "hidden / recovery_age_expired": 3
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 298,
+          "whole_actor_present_to_absent_edges": 14,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {
+            "0": 2,
+            "1": 1,
+            "2": 4,
+            "3": 4,
+            "5": 3
+          }
+        },
+        "repaused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            922,
+            1000
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            831,
+            831
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1292341,
+          "all_24_parts": 78,
+          "missing_part_frames": 3,
+          "minimum_present_parts": 21,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 1,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 3
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 3,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        }
+      }
+    },
+    "candidate2-window": {
+      "main_gd_sha256": "122f5fefc404cf73c20628527983d024294498c53b05998fac961227dc601c96",
+      "source_binding": "pre-launch project inventory",
+      "source_selector_at_launch": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-712dce70e8e6",
+      "project_input_count": 2481,
+      "project_delta_paths": [
+        "scripts/main.gd"
+      ],
+      "source_receipt_sha256": "5bedea0970c4d142bcdb1b38fb87742f52802e1ccee5dbbb696156bbe175e0d6",
+      "observer_script_sha256": "6c10c9f8dcc777b6ba1bcf84a8e0060f26bcef5658aef60c98fcbd970d251dff",
+      "jsonl_sha256": "59afadde11263b3d4d37702080175026c9ebf15c2e1eb2a5f01e200fca830e93",
+      "jsonl_bytes": 1656878,
+      "completed_log_sha256": "be8d3c51417163be950b3b67a02c831d4e1f4d04330724b8bbcad05b5058fa16",
+      "completed_rows": 995,
+      "desktop_assignment_receipt_sha256": "a62e4cc44569c5b07aef57520660563af4df7900edcc0f2b649caa1dc0234a7c",
+      "all_phase_draw_ordinal_bounds": [
+        42,
+        1036
+      ],
+      "all_phase_draw_adjacent_deltas": {
+        "1": 994
+      },
+      "phases": {
+        "paused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            42,
+            120
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            0,
+            0
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1295037,
+          "all_24_parts": 79,
+          "missing_part_frames": 0,
+          "minimum_present_parts": 24,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 0,
+          "missing_slot_source_and_reason": {},
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 0,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        },
+        "running": {
+          "rows": 837,
+          "drawn_ordinal_bounds": [
+            121,
+            957
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 836
+          },
+          "completed_step_bounds": [
+            0,
+            837
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 9,
+            "1": 817,
+            "2": 10
+          },
+          "wall_usec": 13997601,
+          "all_24_parts": 834,
+          "missing_part_frames": 6,
+          "minimum_present_parts": 20,
+          "minimum_participating_actor_slots": 5,
+          "longest_consecutive_incomplete_rows": 2,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 4,
+            "hidden / material_in_swept_mask": 2
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 10,
+          "whole_actor_present_to_absent_edges": 1,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {
+            "3": 1
+          }
+        },
+        "repaused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            958,
+            1036
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            838,
+            838
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1290008,
+          "all_24_parts": 78,
+          "missing_part_frames": 2,
+          "minimum_present_parts": 22,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 1,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 2
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 2,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        }
+      }
+    },
+    "candidate3-settled": {
+      "main_gd_sha256": "d77be5bd872d8d7e80ec2fe19a6141ebdc45e80afc12dd3764a3cb1f9e030ca9",
+      "source_binding": "pre-launch project inventory",
+      "source_selector_at_launch": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-aae29433bdf0",
+      "project_input_count": 2481,
+      "project_delta_paths": [
+        "scripts/main.gd"
+      ],
+      "source_receipt_sha256": "be36749a3bc478581b7544efdf288a6a63d5fc2bfe34b62672d3d23dbbced643",
+      "observer_script_sha256": "9f1c5d2f864a78c12adec025201505fbfe44094d0e3babc5ff1ea22488e46057",
+      "jsonl_sha256": "a41506953c8f149c6cc5ece6c2ddcbd3e6cc944453b6707cf770277247051efb",
+      "jsonl_bytes": 21454035,
+      "completed_log_sha256": "597c4c6080100cb575b5e0dc78dffceee49de0ad7c4973a7c86befaa4e5b155d",
+      "completed_rows": 12166,
+      "desktop_assignment_receipt_sha256": "085bbed82debbdf7c75bce5fc8dae2740ac0a75ef5960699a7af3e4fe78849b0",
+      "all_phase_draw_ordinal_bounds": [
+        43,
+        12208
+      ],
+      "all_phase_draw_adjacent_deltas": {
+        "1": 12165
+      },
+      "phases": {
+        "paused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            43,
+            121
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            0,
+            0
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1286572,
+          "all_24_parts": 79,
+          "missing_part_frames": 0,
+          "minimum_present_parts": 24,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 0,
+          "missing_slot_source_and_reason": {},
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 0,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        },
+        "running": {
+          "rows": 12008,
+          "drawn_ordinal_bounds": [
+            122,
+            12129
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 12007
+          },
+          "completed_step_bounds": [
+            0,
+            12129
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 289,
+            "1": 11307,
+            "2": 411
+          },
+          "wall_usec": 204125716,
+          "all_24_parts": 11790,
+          "missing_part_frames": 728,
+          "minimum_present_parts": 5,
+          "minimum_participating_actor_slots": 2,
+          "longest_consecutive_incomplete_rows": 3,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 639,
+            "hidden / hold_expired:shared_budget": 53,
+            "hidden / held_observation_age_expired": 23,
+            "hidden / hold_expired:recovery_age_expired": 6,
+            "hidden / material_in_swept_mask": 6,
+            "hidden / hold_expired:time_budget": 1
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 1412,
+          "whole_actor_present_to_absent_edges": 77,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {
+            "0": 21,
+            "1": 5,
+            "2": 11,
+            "3": 16,
+            "4": 2,
+            "5": 22
+          }
+        },
+        "repaused": {
+          "rows": 79,
+          "drawn_ordinal_bounds": [
+            12130,
+            12208
+          ],
+          "drawn_adjacent_deltas": {
+            "1": 78
+          },
+          "completed_step_bounds": [
+            12130,
+            12130
+          ],
+          "completed_step_observation_adjacent_deltas": {
+            "0": 78
+          },
+          "wall_usec": 1289583,
+          "all_24_parts": 78,
+          "missing_part_frames": 3,
+          "minimum_present_parts": 21,
+          "minimum_participating_actor_slots": 6,
+          "longest_consecutive_incomplete_rows": 1,
+          "missing_slot_source_and_reason": {
+            "hidden / shared_budget": 3
+          },
+          "overlay_slot_set_differs_from_selected_pose_set": 0,
+          "visibility_transitions_across_adjacent_rows": 3,
+          "whole_actor_present_to_absent_edges": 0,
+          "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+        }
+      },
+      "owner_step_interval": {
+        "rows": 2648,
+        "drawn_ordinal_bounds": [
+          9260,
+          11907
+        ],
+        "drawn_adjacent_deltas": {
+          "1": 2647
+        },
+        "completed_step_bounds": [
+          9257,
+          11907
+        ],
+        "completed_step_observation_adjacent_deltas": {
+          "0": 41,
+          "1": 2562,
+          "2": 44
+        },
+        "wall_usec": 44419116,
+        "all_24_parts": 2626,
+        "missing_part_frames": 64,
+        "minimum_present_parts": 16,
+        "minimum_participating_actor_slots": 3,
+        "longest_consecutive_incomplete_rows": 2,
+        "missing_slot_source_and_reason": {
+          "hidden / shared_budget": 59,
+          "hidden / held_observation_age_expired": 3,
+          "hidden / hold_expired:time_budget": 1,
+          "hidden / material_in_swept_mask": 1
+        },
+        "overlay_slot_set_differs_from_selected_pose_set": 0,
+        "visibility_transitions_across_adjacent_rows": 126,
+        "whole_actor_present_to_absent_edges": 10,
+        "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {
+          "0": 4,
+          "1": 1,
+          "2": 2,
+          "5": 3
+        }
+      }
+    }
+  }
+}
