@@ -387,7 +387,7 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             # Existing qualification callers carry their own exact driver in
             # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
-        if case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
+        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES:
             command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
@@ -764,6 +764,11 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     command = case_command(godot, case)
     if case.name == "test_persistent_areas_ordinary_launcher":
         command.extend(("--", "--workbench"))
+    elif case.name == "test_workbench_presentation_submission":
+        # This suite ships the official engine. The custom atomic-engine campaign
+        # invokes the same fixture with its separate engine admission assertions.
+        evidence = (output_dir / (case.name + "-artifacts")).resolve()
+        command.extend(("--", "--stock-held-limb-placement", "--submission-evidence=" + str(evidence / "receipt.json")))
     elif case.name in PERSISTENT_PROFILE_CASES:
         # Each child starts with a new isolated profile. The dedicated GEN-006
         # campaign also runs the paired fresh-process reopens and crash matrix.
@@ -800,7 +805,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         (output_dir / (case.name + "-artifacts")).resolve()
     )
     if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
-            or case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES):
+            or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
         # registered owner settings and keep each process's own evidence.
         selectors = runpy.run_path(str(ROOT / "tools/pubpres_mainline/common.py"))["SELECTORS"]
@@ -809,10 +814,18 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
         process_env.update(selectors)
         process_env.update({key: userdata for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+        if case.name in architecture_context.FULL_IMAGE_HISTORY_SLOTS:
+            process_env["CYBERSAND_DIAG_FULL_IMAGE_SLOTS"] = str(architecture_context.FULL_IMAGE_HISTORY_SLOTS[case.name])
         if case.name == "test_workbench_running_workshop":
             process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
         elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
             process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
+    if case.name == "test_workbench_sample_idle":
+        # Exercise the experimental worker wait through its real opt-in switch.
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        process_env.update(CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE="1",
+                           CYBERSAND_SAMPLE_IDLE_OUTPUT=str(evidence / "receipt.json"))
     if case.name in {"test_strata_owner_preference", "test_strata_optics_configuration"}:
         # The exact preset-count and independent quality assertions require a
         # fresh user profile. The dedicated integration campaign separately
