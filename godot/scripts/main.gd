@@ -4288,7 +4288,7 @@ func _same_paused_water_coverage(old: Dictionary, current: Dictionary) -> bool:
 # immutable clipped endpoint per member. Its fresh native dependency is
 # independently required by the caller on EVERY selection, including pause.
 func _assess_workbench_contact(slot: int, start: Transform2D, target: Transform2D,
-		rectangles: Array, context: Dictionary, remaining: int) -> Dictionary:
+		rectangles: Array, context: Dictionary, remaining: int, cache_new: bool = true) -> Dictionary:
 	var cached: Dictionary = _workbench_contact_coverage_cache.get(slot,{})
 	var identity: Dictionary = {}
 	if start==target and not cached.is_empty():
@@ -4313,13 +4313,18 @@ func _assess_workbench_contact(slot: int, start: Transform2D, target: Transform2
 			return kept
 	var result:=WorkbenchPresentationCoherence.contact_sweep(start,target,rectangles,image,
 		_presentation_previous_image,context.previous_blend_active,remaining,context.deadline_usec)
-	if result.get("safe",false) and result.has("clip"):
-		if identity.is_empty(): identity=_workbench_water_coverage_identity(slot,target,target,rectangles,context)
-		if not identity.is_empty():
-			var value: Dictionary={"identity":identity,"result":result.duplicate(true)}
-			WorkbenchWaterComposition.freeze(value)
-			_workbench_contact_coverage_cache[slot]=value
+	if cache_new and result.get("safe",false) and result.has("clip"):
+		_cache_workbench_contact_endpoint(slot,target,rectangles,context,identity,result)
 	return result
+
+
+func _cache_workbench_contact_endpoint(slot: int, target: Transform2D, rectangles: Array,
+		context: Dictionary, identity: Dictionary, result: Dictionary) -> void:
+	if identity.is_empty(): identity = _workbench_water_coverage_identity(slot,target,target,rectangles,context)
+	if not identity.is_empty():
+		var value := {"identity":identity,"result":result.duplicate(true)}
+		WorkbenchWaterComposition.freeze(value)
+		_workbench_contact_coverage_cache[slot] = value
 
 
 func _assess_workbench_water_sweep(slot: int, start: Transform2D, target: Transform2D,
@@ -4505,11 +4510,11 @@ func _initial_workbench_water_coverage(frame: Dictionary, context: Dictionary, s
 # authorize a pose. Selection still requires its original owner, observation,
 # completion, recovery and Water dependency checks.
 func _workbench_measured_contact(slot: int, anchor: Transform2D, desired: Transform2D,
-		bridge: WorkbenchBridge, context: Dictionary, summary: Dictionary) -> Dictionary:
+		bridge: WorkbenchBridge, context: Dictionary, summary: Dictionary, cache_new: bool = true) -> Dictionary:
 	var before := Time.get_ticks_usec()
 	var cells := int(summary.cells_examined)
 	var contact := _assess_workbench_contact(slot,anchor,desired,bridge._rects[slot],context,
-		PRESENTATION_FRAME_SCAN_BUDGET-cells)
+		PRESENTATION_FRAME_SCAN_BUDGET-cells,cache_new)
 	summary.cells_examined += int(contact.scanned)
 	context.contact_budget[slot] = {"cells_before":cells,"remaining_usec":int(context.deadline_usec)-before,
 		"upload_cache_usec":context.upload_cache_usec,"selection_usec":before-int(context.draw_usec),
@@ -4521,7 +4526,9 @@ func _prepare_workbench_running_contacts(order: Array[int], bridge: WorkbenchBri
 		frame: Dictionary, context: Dictionary, summary: Dictionary) -> Dictionary:
 	var prepared: Dictionary = {}
 	if paused or not _workbench_water_composition_enabled() or bridge != rapier_bridge \
-			or bridge._actor_body_counts.size() < 2 or not _physical_terrain_ready \
+			or bridge._actor_body_counts.size() < 2 or not _physical_terrain_ready or not bridge.is_initialized() \
+			or _actor_reset_receipt != 0 or _pending_physical_candidate != null or not pending_microscenario_apply.is_empty() \
+			or _workbench_sample_identity != [bridge._session,bridge._epoch] or simulation_worker.has_failed() \
 			or physical_actor_session.tick <= 0 or physical_actor_session.tick != _workbench_completed_step \
 			or _workbench_completed_step_usec <= 0 or not _workbench_frame_error.is_empty() \
 			or context.material_contents.is_empty() or context.current_texture_id == 0 \
@@ -4546,7 +4553,7 @@ func _prepare_workbench_running_contacts(order: Array[int], bridge: WorkbenchBri
 				previous.get("material_contents",[]),context.material_contents):
 			continue
 		prepared[slot] = {"anchor":anchor,"desired":desired,
-			"coverage":_workbench_measured_contact(slot,anchor,desired,bridge,context,summary)}
+			"coverage":_workbench_measured_contact(slot,anchor,desired,bridge,context,summary,false)}
 	return prepared
 
 
@@ -4700,7 +4707,8 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 				and prepared.desired == target and target_step == physical_actor_session.tick \
 				and target_observation.get("step",-1) == target_step and target_observation.get("pose") == target \
 				and target_observation.get("instance_id",-1) == member.instance_id \
-				and target_observation.get("generation",-1) == member.generation
+				and target_observation.get("generation",-1) == member.generation \
+				and target_observation.get("completed_usec",0) == _workbench_completed_step_usec
 			if not initial and int(previous.step) > physical_actor_session.tick:
 				decision = {"safe":false,"reason":"rapier_step_regressed"}
 			elif recovering and target_observation.is_empty():
@@ -4750,6 +4758,10 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 							var contact: Dictionary
 							if current_sweep:
 								contact = prepared.coverage
+								# Persist the endpoint only after this same member and
+								# its native completion have admitted the contact.
+								if contact.get("safe",false) and contact.has("clip") and not contact.get("coverage_reused",false):
+									_cache_workbench_contact_endpoint(slot,desired,bridge._rects[slot],resolved,{},contact)
 							else:
 								contact = _workbench_measured_contact(slot,anchor,desired,bridge,resolved,summary)
 							if contact.has("contact_cell"): resolved.contact_cells[slot]=contact.contact_cell
