@@ -201,8 +201,8 @@ loaded modules and runs the actual collector/verifier. Spaces, parentheses,
 Unicode and nested extraction paths are included.
 
 The registered Windows comparison orders M/P/C/C/P/M without changing the
-original fixture/input semantics; general cohorts remain on the observer hold
-described below. Five-minute sessions and 90-second Fire-on patrols
+original fixture and input semantics. The separately sealed comparison uses
+the observer and input checks described below. Five-minute sessions and 90-second Fire-on patrols
 retain actual physical completion, material/actor ages, input, CPU, memory and
 draw-gap evidence. The original approximately 100 ms p95/250 ms maximum physical
 gap objectives remain unwaived. Hosted ANGLE and local llvmpipe results never
@@ -351,8 +351,18 @@ provide negative-control credit only. The corrected archive's separate complete
 extraction campaign now passed as recorded above. The
 [infrastructure failure ledger](../audits/pubpres-delivery-recovery-20261128/infrastructure-failures.json)
 retains the initial workflow/fixture/lint failures; no skipped check is counted
-as passing. General performance admission is emitted as source-controlled
-`hold-observer-contract`, with no request-schema or owner promotion change.
+as passing.
+
+The three-source performance comparison uses its own source-bound measurement
+request. Each registered case runs accepted main, the previously owner-evaluated
+application and the exact candidate in M/P/C/C/P/M order. A transaction records
+the real Rapier completion clock separately from a later observer callback.
+The review retains exact step-addressed input, early physics-only packets,
+held-work ownership, repeated native ticks and all fifteen equal-step pair
+comparisons. A timing comparison requires all six original arms. The original
+[failed performance campaign inspection](https://github.com/techrote/cybersand/actions/runs/46148434896)
+and the [reader controls](../audits/pubpres-delivery-recovery-20261128/measurement-reader-scope-review.json)
+record the failure boundary and the independently checked correction.
 
 ## Owner route and subsequent ObjectShard integration
 

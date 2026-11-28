@@ -62,7 +62,7 @@ class RequestTests(unittest.TestCase):
             self.assertTrue(raw.endswith(b"\n"))
             self.assertEqual(json.loads(raw)["payload_sha256"], "f" * 64)
 
-    def test_validated_cli_exports_source_bound_general_performance_hold(self):
+    def test_delivery_request_exports_only_registered_campaign_identities(self):
         with tempfile.TemporaryDirectory(prefix="pubpres-request-output-") as directory:
             output = Path(directory) / "github-output.txt"
             with mock.patch.object(request, "validate", return_value=self.good), \
@@ -70,9 +70,10 @@ class RequestTests(unittest.TestCase):
                     mock.patch("sys.argv", ["request.py"]), \
                     contextlib.redirect_stdout(io.StringIO()):
                 request.main()
-            self.assertIn(
-                "general_performance_status=hold-observer-contract\n",
-                output.read_text(encoding="utf-8"))
+            values = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
+            keys = ("phase", "runtime_run", "runtime_attempt", "runtime_source", "qualification_run",
+                    "qualification_attempt", "qualification_source", "publication_commit")
+            self.assertEqual(values, {key: str(self.good[key] or "") for key in keys})
 
 
 if __name__ == "__main__":
