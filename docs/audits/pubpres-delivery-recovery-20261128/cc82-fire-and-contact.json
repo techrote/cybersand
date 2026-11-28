@@ -1,0 +1,265 @@
+{
+  "schema": "pubpres-owner-fire-physical-observations-v1",
+  "application": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+  "artifact": 15284551299,
+  "run": 46194007106,
+  "platform": "Windows hosted ANGLE; original 90-second Fire-on patrol and separate prescribed contact course",
+  "cases": {
+    "wave512": {
+      "hashes": {
+        "flight.json": "149d4a65f75f166ff0c58d8b438abe40c7d59e4d81111d76ee7441081920d30e",
+        "segment-0.jsonl": "f5515bb27fa45b471cb98a92b37773c7521d47b11197aefc449914a4cbf597b4",
+        "fire-contact.json": "7bd1cf93d6bf938d8e0fb8511d00ad1afc4273ef509d72c55a499eccb7c8f647"
+      },
+      "patrol": {
+        "elapsed_usec": 90021965,
+        "steps": 3098,
+        "steps_per_second": 34.414,
+        "sim_seconds_per_second": 0.5736,
+        "native_tick_delta_across_step_samples": 1582,
+        "draws_with_visible_pilot": 1114,
+        "physical_intervals_ending_in_patrol": {
+          "n": 3098,
+          "p50_ms": 10.795,
+          "p95_ms": 73.893,
+          "p99_ms": 86.522,
+          "max_ms": 153.175,
+          "100": {
+            "above": 21,
+            "longest_consecutive": 1
+          },
+          "250": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "500": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "1000": {
+            "above": 0,
+            "longest_consecutive": 0
+          }
+        },
+        "draw_intervals_entirely_in_patrol": {
+          "n": 1113,
+          "p50_ms": 80.102,
+          "p95_ms": 96.26,
+          "p99_ms": 120.56,
+          "max_ms": 173.795,
+          "100": {
+            "above": 46,
+            "longest_consecutive": 1
+          },
+          "250": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "500": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "1000": {
+            "above": 0,
+            "longest_consecutive": 0
+          }
+        }
+      },
+      "contact": {
+        "draws": 72,
+        "missing": {
+          "dry": 0,
+          "wall": 0,
+          "water": 0
+        },
+        "timing": {
+          "catchups": 0,
+          "max_draw_jump_cells": 6.36135482788086,
+          "max_excess_jump_cells": 1.59648960828781,
+          "max_lag_cells": 2.54251480102539,
+          "max_step_lag": 2,
+          "repeat_while_moving": 0,
+          "stale_moving_draws": 0,
+          "worst_frozen_travel_cells": 0.0,
+          "worst_frozen_usec": 0
+        },
+        "repeated_accepted_step": []
+      }
+    },
+    "mixed2048": {
+      "hashes": {
+        "flight.json": "0068ddc74588f5b3d0b967546ad5163d54c069b02dc53dde9d81dca03cf8c83d",
+        "segment-0.jsonl": "7a7e3ef81a6240ef5ea6347f609b6be79d5cf7c526b3c254cd41337b036c63a8",
+        "fire-contact.json": "057e4f30065cd9ac70d5947984141108bd6011a338e3a673fd2cce4ba18b751a"
+      },
+      "patrol": {
+        "elapsed_usec": 90090563,
+        "steps": 1723,
+        "steps_per_second": 19.125,
+        "sim_seconds_per_second": 0.3188,
+        "native_tick_delta_across_step_samples": 1503,
+        "draws_with_visible_pilot": 897,
+        "physical_intervals_ending_in_patrol": {
+          "n": 1723,
+          "p50_ms": 57.422,
+          "p95_ms": 93.558,
+          "p99_ms": 105.538,
+          "max_ms": 199.206,
+          "100": {
+            "above": 30,
+            "longest_consecutive": 2
+          },
+          "250": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "500": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "1000": {
+            "above": 0,
+            "longest_consecutive": 0
+          }
+        },
+        "draw_intervals_entirely_in_patrol": {
+          "n": 896,
+          "p50_ms": 96.536,
+          "p95_ms": 121.541,
+          "p99_ms": 143.265,
+          "max_ms": 238.064,
+          "100": {
+            "above": 328,
+            "longest_consecutive": 7
+          },
+          "250": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "500": {
+            "above": 0,
+            "longest_consecutive": 0
+          },
+          "1000": {
+            "above": 0,
+            "longest_consecutive": 0
+          }
+        }
+      },
+      "contact": {
+        "draws": 118,
+        "missing": {
+          "dry": 0,
+          "wall": 0,
+          "water": 0
+        },
+        "timing": {
+          "catchups": 0,
+          "max_draw_jump_cells": 4.40320110321045,
+          "max_excess_jump_cells": 1.9664032459259,
+          "max_lag_cells": 2.36379337310791,
+          "max_step_lag": 3,
+          "repeat_while_moving": 13,
+          "stale_moving_draws": 0,
+          "worst_frozen_travel_cells": 1.96667683124542,
+          "worst_frozen_usec": 109898
+        },
+        "repeated_accepted_step": [
+          {
+            "physical_step": 8,
+            "shown_step": 6,
+            "previous_shown_step": 6,
+            "elapsed_usec": 80497,
+            "body_travel_cells": 0.316023
+          },
+          {
+            "physical_step": 11,
+            "shown_step": 10,
+            "previous_shown_step": 10,
+            "elapsed_usec": 62958,
+            "body_travel_cells": 0.202453
+          },
+          {
+            "physical_step": 56,
+            "shown_step": 54,
+            "previous_shown_step": 54,
+            "elapsed_usec": 109898,
+            "body_travel_cells": 1.966677
+          },
+          {
+            "physical_step": 59,
+            "shown_step": 58,
+            "previous_shown_step": 58,
+            "elapsed_usec": 88990,
+            "body_travel_cells": 1.075267
+          },
+          {
+            "physical_step": 83,
+            "shown_step": 82,
+            "previous_shown_step": 82,
+            "elapsed_usec": 60016,
+            "body_travel_cells": 0.191402
+          },
+          {
+            "physical_step": 96,
+            "shown_step": 95,
+            "previous_shown_step": 95,
+            "elapsed_usec": 95824,
+            "body_travel_cells": 0.544868
+          },
+          {
+            "physical_step": 139,
+            "shown_step": 138,
+            "previous_shown_step": 138,
+            "elapsed_usec": 72199,
+            "body_travel_cells": 0.849097
+          },
+          {
+            "physical_step": 142,
+            "shown_step": 141,
+            "previous_shown_step": 141,
+            "elapsed_usec": 78323,
+            "body_travel_cells": 0.789259
+          },
+          {
+            "physical_step": 151,
+            "shown_step": 150,
+            "previous_shown_step": 150,
+            "elapsed_usec": 66159,
+            "body_travel_cells": 0.664473
+          },
+          {
+            "physical_step": 159,
+            "shown_step": 158,
+            "previous_shown_step": 158,
+            "elapsed_usec": 40903,
+            "body_travel_cells": 0.643855
+          },
+          {
+            "physical_step": 188,
+            "shown_step": 187,
+            "previous_shown_step": 187,
+            "elapsed_usec": 47111,
+            "body_travel_cells": 0.879523
+          },
+          {
+            "physical_step": 203,
+            "shown_step": 201,
+            "previous_shown_step": 201,
+            "elapsed_usec": 77822,
+            "body_travel_cells": 0.599908
+          },
+          {
+            "physical_step": 215,
+            "shown_step": 213,
+            "previous_shown_step": 213,
+            "elapsed_usec": 19645,
+            "body_travel_cells": 0.607868
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Each completed Rapier interval ends inside the original timed patrol. Renderer gaps use strictly internal delivered draw callbacks. Contact repeats compare the displayed completed pose with the live body sampled after the draw. The trace does not establish ordering within each inter-callback interval or display scanout. These single-source observations do not establish comparative non-regression."
+}

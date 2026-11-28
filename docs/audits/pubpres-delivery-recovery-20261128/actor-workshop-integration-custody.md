@@ -36,6 +36,17 @@ The hosted Windows P/C/C/P spawn comparison completed 12 processes. An independe
 
 Mixed2048 still takes seconds to present its first coherent draw in these spawn cases. Of 24 candidate recording-on observations, eleven exceeded the 100 ms p95 physical-gap objective and all 24 exceeded the 250 ms maximum objective. The longest completed gap was 3,032.591 ms. These figures apply to the measured spawn intervals. The general six-arm comparison has a separate input-admission and measurement contract. [Registered measurements](cc82-spawn-comparison.json)
 
+## Fire-on flight and contact
+
+The original 90-second Windows patrol showed the Needle in every sampled draw in both cases. Every physical completion in the timed window joined to one continuous Rapier session and its preceding step. The interval clock reproduced every recorded gap. [Original flight and contact artifact](https://github.com/techrote/cybersand/actions/runs/46194007106/artifacts/15284551299) · [Independent raw trace reduction](cc82-fire-and-contact.json)
+
+| Hosted patrol | Visible draws | Steps/s | Simulated s/wall s | Physical p95 / maximum | Intervals over 100 ms |
+|---|---:|---:|---:|---:|---:|
+| Wave512 | 1,114 / 1,114 | 34.414 | 0.574 | 73.893 / 153.175 ms | 21 |
+| Mixed2048 | 897 / 897 | 19.125 | 0.319 | 93.558 / 199.206 ms | 30 |
+
+In the separate Mixed2048 wall, Water and Fire contact course the pilot remained visible in all 118 draws. Thirteen observations repeated the preceding displayed physical step while the live body had advanced. The longest observed interval was 109.898 ms and the largest live displacement during a repeat was 1.967 cells. No draw crossed the registered moving-stall threshold. This residual affects motion smoothness. All thirteen rows, including the live and displayed step identities, remain in the reduction. Wave512 had zero such repeats. The five-minute Mixed2048 workload stopped progressing at physical step 360 and failed its pilot-flight action. The short patrol cannot establish sustained playability or a comparative improvement. [Original sustained failure](https://github.com/techrote/cybersand/actions/runs/46194007106/artifacts/15283894026)
+
 ## Pre-merge review and companion handover
 
 Two reviewers independently traced the Wave rectangular selection and vertical task construction. The proposed partial-top/full-bottom width mismatch is unreachable with that scheduler. A verified native build passed 16 cases and 3,400 ticks, including an open aperture under braced Stone. Forcing the counterexample to exist triggered the certificate verifier. A separate controlled late-epoch refusal reproduced a diagnostic snapshot-serial gap. Its separate follow-up passed the 11-case control and existing 64- and 24-check regressions. Detailed publication tracing requires an active trace, and the dated 61 audit logs retain the predecessor campaigns. [Review response](https://github.com/techrote/cybersand/pull/767#issuecomment-7246495454) · [Native control and deliberately broken implementation](https://github.com/techrote/cybersand/blob/1bff2fc7fedf24eb9baa7484998a348e2aaffe6e/docs/audits/pubpres-delivery-recovery-20261128/wave-strip-review/README.md) · [Telemetry follow-up](https://github.com/techrote/cybersand/commit/b98948246051fda644de6167fb1fd45255dad6c9)
