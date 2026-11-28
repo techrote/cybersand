@@ -41,6 +41,8 @@ var max_live_mask_xor: int = 0
 
 
 func _initialize() -> void:
+	# This historical A/B apparatus compares guarded and mask-bound actor presentation.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	_run.call_deferred()
 
 

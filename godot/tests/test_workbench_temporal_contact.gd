@@ -29,6 +29,8 @@ var output: String = ""
 var native_pixels := PackedByteArray()
 
 func _initialize() -> void:
+	# This contact oracle checks both material histories and their swept-motion vetoes.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	output = OS.get_environment("CYBERSAND_TEMPORAL_CONTACT_OUTPUT")
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--temporal-contact-evidence="):

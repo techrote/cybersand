@@ -49,6 +49,8 @@ var lineage_native_edits: Array[Dictionary] = []
 var budget_fairness: Dictionary = {}
 
 func _initialize() -> void:
+	# This adversary exhausts the material-bound actor presentation budget and native history.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	previous_max_fps = Engine.max_fps
 	output = OS.get_environment("CYBERSAND_TEMPORAL_DENSE_OUTPUT")
 	for argument: String in OS.get_cmdline_user_args():

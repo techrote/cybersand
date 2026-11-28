@@ -19,6 +19,8 @@ var workshop_extent: Array = []
 var finished: bool = false
 
 func _initialize() -> void:
+	# The negative multipart controls inject missing or foreign native mask members.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	Engine.max_fps = 60
 	set_meta("cybersand_feature","shared_workbench")
 	OS.set_environment("CYBERSAND_DIAG_PRESENTATION","coherent")

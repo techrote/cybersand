@@ -13,6 +13,8 @@ var failures: Array[String] = []
 var receipts: Array[Dictionary] = []
 
 func _initialize() -> void:
+	# This PR593 control vetoes live poses against both painted material histories.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	# This fixture owns the original policy; the temporal fixture covers its successor.
 	OS.set_environment("CYBERSAND_DIAG_PRESENTATION","legacy")
 	_run.call_deferred()

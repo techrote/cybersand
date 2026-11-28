@@ -14,6 +14,8 @@ var saved_environment: Dictionary = {}
 
 
 func _initialize() -> void:
+	# The fixed-input arm compares the original and coherent material-bound actor policies.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--material-timing-evidence="):
 			output = argument.trim_prefix("--material-timing-evidence=")

@@ -22,6 +22,8 @@ var original_timing: String = ""
 
 
 func _initialize() -> void:
+	# This original PR593 control compares live clearance with the native mask baseline.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	# Preserve the historical guard's oracle as an explicit baseline control.
 	OS.set_environment("CYBERSAND_DIAG_PRESENTATION","legacy")
 	_run.call_deferred()

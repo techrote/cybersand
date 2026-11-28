@@ -26,6 +26,8 @@ var mount_samples: Array[Dictionary] = []
 
 
 func _initialize() -> void:
+	# This atomic-submission oracle checks the historical material receipt and its picking gate.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	set_meta("cybersand_feature","shared_workbench")
 	print("ACTUAL_SUBMISSION_STARTED ",JSON.stringify({
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),

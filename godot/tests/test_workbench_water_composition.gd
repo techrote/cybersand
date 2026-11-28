@@ -20,6 +20,8 @@ func check(value: bool, message: String) -> void:
 		push_error("WATER_COMPOSITION: "+message)
 
 func _initialize() -> void:
+	# These fixtures inspect the historical Water and material-coverage proofs.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	_run.call_deferred()
 
 func picture(material: int) -> Image:

@@ -11,6 +11,8 @@ var faults: Array[String] = []
 var host: Control
 
 func _initialize() -> void:
+	# The original trace explicitly compares the guarded and mask-bound actor sources.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	_run.call_deferred()
 
 func check(ok: bool, label: String) -> bool:

@@ -32,6 +32,8 @@ var cases: Array[Dictionary] = []
 var output: String = ""
 
 func _initialize() -> void:
+	# The original/retained clock comparison explicitly exercises both material-bound actors.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--independent-clock-evidence="):
 			output = argument.trim_prefix("--independent-clock-evidence=")

@@ -43,6 +43,8 @@ var failures: Array[String] = []
 var captures: Array[Dictionary] = []
 
 func _initialize() -> void:
+	# This diagnostic observes the original retained-endpoint sweeps and their refusal reasons.
+	OS.set_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY", "material_history")
 	output = OS.get_environment("CYBERSAND_ENDPOINT_DIAGNOSTIC_OUTPUT")
 	ProjectSettings.set_setting("cybersand/native_worker_threads",4)
 	Engine.max_fps = 60
