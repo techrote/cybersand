@@ -69,6 +69,24 @@ func run() -> void:
 	expect(runtime.publication_manifest.script_status == declared_scripts.script_status
 		and runtime.publication_manifest.resource_script_observations == declared_scripts.resource_script_observations,
 		"actual manifest determines bounded script observations without inventing an absent input map")
+	if manifest.get("kind") == "source-matched-pubpres-mainline-draft-runtime":
+		expect(manifest.get("schema_version") == 1 and not manifest.has("build_inputs")
+			and manifest.get("source_inputs") is Dictionary and not manifest.source_inputs.is_empty()
+			and manifest.get("native_input_binding",{}).get("schema") == "pubpres-native-identical-input-reuse-v1"
+			and runtime.publication_manifest.script_status == "not_declared_native_only"
+			and runtime.publication_manifest.resource_script_observations.is_empty(),
+			"actual retained PUBPRES native-only publication has explicit qualified absence, never helper-to-helper agreement alone")
+	else:
+		var resource_paths: Array[String] = []
+		for key: Variant in manifest.get("build_inputs",{}):
+			if key is String and key.begins_with("godot/") and key.ends_with(".gd"): resource_paths.append(key)
+		expect(not resource_paths.is_empty() and runtime.publication_manifest.script_status == "observed"
+			and runtime.publication_manifest.resource_script_observations.size() == resource_paths.size(),
+			"older script-promising publication retains real nonempty declared resource observations")
+		for item: Dictionary in runtime.publication_manifest.resource_script_observations:
+			expect(item.status == "observed" and item.declared_sha256 == manifest.build_inputs.get(item.path)
+				and item.raw_file_sha256 == FileAccess.get_sha256("res://"+item.path.trim_prefix("godot/")),
+				"actual declared resource records its independent current-file hash without executed-script authority")
 	var script_path: String = "godot/tests/test_liquid_host_evidence.gd"
 	var script_hash: String = FileAccess.get_file_as_string("res://tests/test_liquid_host_evidence.gd").replace("\r\n","\n").sha256_text()
 	var listed: Dictionary = Evidence.resource_script_observations({"build_inputs":{script_path:script_hash}})
