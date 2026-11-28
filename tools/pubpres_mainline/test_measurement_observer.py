@@ -351,6 +351,17 @@ class MeasurementObserverTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "admission or lease is invalid"):
             adapt(data)
 
+    def test_native_ready_inside_outer_callback_before_physical_preparation(self):
+        data=fixture()
+        step=data[2][-1]
+        start=step["measurement_execution"]["start_usec"]
+        step["physics_handoff_usec"]=start+5
+        step["measurement_input"]["preparation_usec"]=start+8
+        self.assertEqual(adapt(data)["genuine_physical_steps"],3)
+        step["physics_handoff_usec"]=start+9
+        with self.assertRaisesRegex(EvidenceError,"before physical pre-step transaction"):
+            adapt(data)
+
     def test_stale_or_unobserved_held_service_refuses(self):
         data = fixture()
         held = data[2][1]
@@ -460,6 +471,40 @@ class MeasurementObserverTests(unittest.TestCase):
         early[1].append({**attempt, "start_usec": 200, "time_usec": 240})
         with self.assertRaisesRegex(EvidenceError, "before its retained origin callback ended"):
             adapt(early)
+
+
+class HeldBindingTests(unittest.TestCase):
+    def fixture(self):
+        origin={"owner":"1","bridge":"2","worker":"3","epoch":4,"session":5,"generations":[0],
+                "installed_revision":9,"tick":20,"manual_steps":10,"sample":11,"bridge_sample":11,
+                "accepted_commands":30,"sequences":[30],"deadlines":[26]}
+        executed=dict(origin,accepted_commands=31,sequences=[31])
+        callbacks={index:{"callback_id":index,"start_usec":index*100,"time_usec":index*100+50,
+                          "process_frame":index,"physics_frame":index,"after_step":20} for index in (1,2)}
+        commands=[{"accepted":True,"sequence_after":n,"accepted_after":n,"absolute_tick":20,"deadline_tick":26,"time_usec":t}
+                  for n,t in ((30,90),(31,190))]
+        def binding(index,identity):
+            return {"kind":"callback_hold","time_usec":index*100+40,
+                    "origin":{k:callbacks[index][k] for k in ("callback_id","start_usec","process_frame","physics_frame")},
+                    "ticket":{"identity":identity,"commands":[{"move":[1,0]}],"world_generation":7,"required_revision":9}}
+        service={"origin_ticket_identity":origin,"executed_ticket_identity":executed,"origin_callback_id":1,
+                 "origin_ticket_commands":[{"move":[1,0]}],"executed_ticket_commands":[{"move":[1,0]}],
+                 "origin_held_usec":130,"start_usec":300,"world_generation":7,"required_revision":9,
+                 "ticket_bindings":[binding(1,origin),binding(2,executed)]}
+        return service,callbacks,{},commands
+    def test_real_command_renewal_requires_exact_witness_chain(self):
+        from measurement_observer import _validate_ticket_bindings
+        args=self.fixture()
+        self.assertEqual(_validate_ticket_bindings(*args),args[0]["executed_ticket_identity"])
+        for mutation in ("omit","world","command","generation","admission"):
+            service,callbacks,held,commands=copy.deepcopy(args)
+            if mutation=="omit":service["ticket_bindings"].pop()
+            if mutation=="world":service["ticket_bindings"][1]["ticket"]["world_generation"]=8
+            if mutation=="command":service["ticket_bindings"][1]["ticket"]["commands"]=[]
+            if mutation=="generation":service["ticket_bindings"][1]["ticket"]["identity"]["generations"]=[99]
+            if mutation=="admission":commands.pop()
+            with self.subTest(mutation=mutation),self.assertRaises(EvidenceError):
+                _validate_ticket_bindings(service,callbacks,held,commands)
 
 
 if __name__ == "__main__":

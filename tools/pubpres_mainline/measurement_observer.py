@@ -139,9 +139,81 @@ def _callback_identity(row: Mapping[str, Any]) -> tuple[int, int, int, int]:
             int(row["process_frame"]), int(row["physics_frame"]))
 
 
+def _validate_ticket_bindings(service, callbacks, held_services, commands):
+    origin, executed = service.get("origin_ticket_identity"), service.get("executed_ticket_identity")
+    bindings = service.get("ticket_bindings")
+    if bindings is None:
+        _need(isinstance(origin, dict) and origin and origin == executed,
+              "held-service ticket identity was refreshed, reused or not retained")
+        return executed
+    _need(isinstance(bindings, list) and 1 <= len(bindings) <= 32,
+          "held ticket binding history missing or exceeds capacity")
+    original_commands = service.get("origin_ticket_commands")
+    _need(isinstance(original_commands,list) and original_commands
+          and original_commands == service.get("executed_ticket_commands"),
+          "held ticket changed actual commands")
+    previous = None
+    previous_time = service["origin_held_usec"]
+    stable = ("owner","bridge","worker","epoch","session","generations","installed_revision")
+    for index,binding in enumerate(bindings):
+        ticket = binding.get("ticket", {})
+        identity = ticket.get("identity", {})
+        stamp = binding.get("time_usec")
+        _need(isinstance(identity,dict) and identity and ticket.get("commands") == original_commands
+              and ticket.get("world_generation") == service.get("world_generation")
+              and ticket.get("required_revision") == service.get("required_revision")
+              and _int(stamp,previous_time) and stamp <= service["start_usec"],
+              "held ticket binding changed commands, World, terrain or chronology")
+        _need(all(identity.get(key)==origin.get(key) for key in stable),
+              "held ticket binding changed physical owner or control generation")
+        kind = binding.get("kind")
+        if kind == "callback_hold":
+            callback = callbacks.get(binding.get("origin",{}).get("callback_id"))
+            _need(callback is not None and binding["origin"] == {key:callback[key] for key in
+                  ("callback_id","start_usec","process_frame","physics_frame")}
+                  and callback["start_usec"] <= stamp <= callback["time_usec"]
+                  and identity.get("tick") == callback["after_step"],
+                  "held renewal lacks its actual scheduled callback")
+            if index == 0:
+                _need(identity == origin and callback["callback_id"] == service["origin_callback_id"],
+                      "held binding history omitted original enqueue identity")
+            else:
+                unchanged = set(origin)-{"accepted_commands","sequences","deadlines"}
+                _need(all(identity.get(key)==previous.get(key) for key in unchanged)
+                      and _int(identity.get("accepted_commands"),previous["accepted_commands"]+1)
+                      and len(identity.get("sequences",[]))==len(previous["sequences"])
+                      and all(b>=a for a,b in zip(previous["sequences"],identity["sequences"])),
+                      "held callback renewal changed more than command admission identity")
+            admitted = [command for command in commands if command.get("sequence_after") in identity.get("sequences",[])
+                        and command.get("accepted_after")==identity.get("accepted_commands")
+                        and command.get("absolute_tick")==identity.get("tick")
+                        and command.get("deadline_tick") in identity.get("deadlines",[])
+                        and command.get("time_usec",stamp+1)<=stamp]
+            _need(len(admitted)==1 and admitted[0].get("accepted") is True,
+                  "held callback renewal lacks exact ordinary command admission")
+        elif kind == "service_successor":
+            prior_service = held_services.get(binding.get("execution_id"))
+            _need(index>0 and prior_service is not None and prior_service["execution_id"]<service["execution_id"]
+                  and prior_service.get("end_usec")==stamp
+                  and prior_service.get("executed_ticket_identity")==previous,
+                  "held successor lacks preceding genuine service completion")
+            unchanged = set(origin)-{"tick","manual_steps","sample","bridge_sample"}
+            _need(all(identity.get(key)==previous.get(key) for key in unchanged)
+                  and identity.get("tick")==previous["tick"]+1==prior_service.get("after_step")
+                  and identity.get("manual_steps")==previous["manual_steps"]+1
+                  and _int(identity.get("sample"),previous["sample"]+1)
+                  and identity.get("sample")==identity.get("bridge_sample"),
+                  "held successor changed more than one genuine physical step")
+        else:
+            raise EvidenceError("unknown held ticket binding kind")
+        previous, previous_time = identity, stamp
+    _need(previous == executed, "held binding history does not end at exact executed ticket")
+    return executed
+
+
 def _validate_execution(row: Mapping[str, Any], callbacks: Mapping[int, Mapping[str, Any]],
                         continuations: Sequence[Mapping[str, Any]],
-                        held_services: Mapping[int, Mapping[str, Any]], step: int) -> str:
+                        held_services: Mapping[int, Mapping[str, Any]], step: int, commands=()) -> str:
     origin_id = row.get("origin_callback_id")
     _need(_int(origin_id, 1) and origin_id in callbacks,
           "physical completion has no retained real origin callback")
@@ -207,7 +279,7 @@ def _validate_execution(row: Mapping[str, Any], callbacks: Mapping[int, Mapping[
           "held-service origin is stale or foreign")
     # A scheduled callback services older tickets before it can hold its own
     # credit. Its exit and actual enqueue clock identify this held step.
-    _need(origin["after_step"] == step - 1 and origin["before_step"] <= origin["after_step"]
+    _need(origin["after_step"] <= step - 1 and origin["before_step"] <= origin["after_step"]
           and _int(service.get("origin_held_usec"), origin["start_usec"])
           and service["origin_held_usec"] <= origin["time_usec"]
           and service.get("before_step") == step - 1 and service.get("after_step") == step,
@@ -218,10 +290,11 @@ def _validate_execution(row: Mapping[str, Any], callbacks: Mapping[int, Mapping[
           "held-service execution clock differs from its actual service event")
     origin_ticket = service.get("origin_ticket_identity")
     executed_ticket = service.get("executed_ticket_identity")
-    _need(isinstance(origin_ticket, dict) and origin_ticket
-          and origin_ticket == executed_ticket,
-          "held-service ticket identity was refreshed, reused or not retained")
-    _need(all(origin_ticket.get(key) == expected for key, expected in {
+    _need(isinstance(origin_ticket,dict) and origin_ticket and origin_ticket.get("tick")==origin["after_step"],
+          "held original ticket does not identify enqueue callback physical tick")
+    _need(start-service["origin_held_usec"] <= 100000, "held callback credit expired before actual service")
+    _validate_ticket_bindings(service, callbacks, held_services, commands)
+    _need(all(executed_ticket.get(key) == expected for key, expected in {
               "session":row["session"], "epoch":row["epoch"], "tick":step - 1,
               "manual_steps":row["manual_steps"] - 1, "sample":row["completed_body_sample"],
               "bridge_sample":row["completed_body_sample"], "installed_revision":row["installed_hard_revision"],
@@ -318,6 +391,7 @@ def _validate_inputs(receipt: Mapping[str, Any], steps: Sequence[Mapping[str, An
               <= transitions[index]["time_usec"],
               "input transition timestamp precedes its actual command admission")
 
+    command_times = [command["time_usec"] for command in ordered_commands]
     matched = 0
     for step in steps:
         relative_before_step = step["step"] - capture_tick - 1
@@ -330,13 +404,11 @@ def _validate_inputs(receipt: Mapping[str, Any], steps: Sequence[Mapping[str, An
               and _int(before.get("preparation_usec"), capture_start)
               and step["measurement_execution"]["start_usec"] <= before["preparation_usec"] <= completion_times[step["step"]],
               "missing or foreign input identity before real physical execution")
-        admitted = [command for command in ordered_commands
-                    if command.get("absolute_tick", 2**63) <= absolute_before_step
-                    and command.get("deadline_tick", -1) > absolute_before_step
-                    and command.get("time_usec", 2**63) <= before["preparation_usec"]
-                    ]
-        _need(admitted, "physical completion has no live admitted command lease")
-        command = admitted[-1]
+        command_end = bisect_right(command_times, before["preparation_usec"])
+        command = next((ordered_commands[index] for index in range(command_end-1,-1,-1)
+                        if ordered_commands[index]["absolute_tick"] <= absolute_before_step
+                        and ordered_commands[index]["deadline_tick"] > absolute_before_step), None)
+        _need(command is not None, "physical completion has no live admitted command lease")
         _need(command.get("input_index") == expected_index,
               "physical completion consumed a prior or future input segment")
         _need(all(before.get(key) == command.get(command_key) for key, command_key in
@@ -447,6 +519,7 @@ def adapt_trace(receipt: Mapping[str, Any], events: Sequence[Mapping[str, Any]],
               "native completion observation lies after the registered capture")
         completions[key] = event
 
+    command_events = [event for event in events if event.get("event") == "command_attempt"]
     previous: Mapping[str, Any] | None = None
     completion_times: dict[int, int] = {}
     material_counts = {"present": 0, "absent": 0, "legacy-render-owner": 0}
@@ -540,7 +613,7 @@ def adapt_trace(receipt: Mapping[str, Any], events: Sequence[Mapping[str, Any]],
         if row.get("pending_hard_chunks") != 0:
             raise EvidenceError("physical completion ran with pending hard-surface chunks")
 
-        execution_kind = _validate_execution(row, callbacks, continuations, held_services, step)
+        execution_kind = _validate_execution(row, callbacks, continuations, held_services, step, command_events)
         execution_counts[execution_kind] += 1
         execution = row["measurement_execution"]
         clock = "source_completed_step_usec" if modern else "post_complete_hook_entry_upper_bound"
@@ -552,8 +625,8 @@ def adapt_trace(receipt: Mapping[str, Any], events: Sequence[Mapping[str, Any]],
             native_completed = row.get("native_completed_usec")
             handoff = row.get("physics_handoff_usec")
             _need(_int(native_completed, 1) and _int(handoff, native_completed)
-                  and native_completed <= handoff <= execution["start_usec"],
-                  "native completion/handoff timestamps do not prove readiness before physical execution")
+                  and native_completed <= handoff <= row.get("measurement_input",{}).get("preparation_usec",-1),
+                  "native completion/handoff timestamps do not prove readiness before physical pre-step transaction")
         elif semantic_advanced:
             _need(completion is not None and completion.get("time_usec", 2**63) <= execution["start_usec"],
                   "legacy native completion was not observed before physical execution")

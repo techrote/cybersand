@@ -90,7 +90,7 @@ def cohort(arms, sources, engine, registered):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("main-source", "owner-source", "main-runtime", "owner-runtime", "runtime", "engine", "frozen-correctness", "water-correctness", "output"):
+    for name in ("main-source", "owner-source", "main-runtime", "owner-runtime", "runtime", "engine", "frozen-correctness", "water-correctness", "acquisition", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source", type=Path, default=ROOT)
     parser.add_argument("--candidate-commit", required=True)
@@ -121,6 +121,8 @@ def main():
     platform = "windows" if os.name == "nt" else "linux"
     backend = "opengl3_angle" if os.name == "nt" else "opengl3"
     need(digest(engine) == ENGINE_SHA256[platform], "Exact official Godot4.7 is required")
+    from measurement_inputs import validate_acquisition
+    acquisition = validate_acquisition(args.acquisition, roots, runtimes, engine, args.candidate_commit)
     prerequisite_replay = subprocess.run([sys.executable, "-I", str(HERE / "replay_source_gates.py"),
         str(roots["C"]), str(args.frozen_correctness), str(args.water_correctness), str(runtimes["C"]),
         str(engine), args.candidate_commit], check=True, stdout=subprocess.PIPE, text=True)
@@ -140,7 +142,7 @@ def main():
     write_json(output / "campaign.json", campaign)
     report = {"schema": "pubpres-mainline-three-source-result-v1", "registration": registered,
               "registration_sha256": digest(REGISTRATION), "sources": sources, "driver": driver,
-              "mainline_driver_sha256": extra_driver, "prerequisites": prerequisites,
+              "mainline_driver_sha256": extra_driver, "acquisition": acquisition, "prerequisites": prerequisites,
               "reducer": verify_renderer_reducer(ROOT), "cases": [], "failures": [], "complete": False,
               "physical_acceptance": "HOLD", "scope": registered["scope"]}
     def save(): write_json(output / "SUMMARY.json", report)
