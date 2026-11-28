@@ -1,0 +1,105 @@
+{
+  "schema": "pubpres-mixed-local-diagnostic-controls-v1",
+  "date": "2026-11-28",
+  "application": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "original_failure": {
+    "run": 46194007106,
+    "attempt": 1,
+    "job": 141141074475,
+    "artifact": 15283894026,
+    "physical_step_at_halt": 360,
+    "native_tick_after_halt": 189,
+    "failure": "pilot flight refused near60s; pause cause absent from original observer"
+  },
+  "local_private_controls": [
+    {
+      "local_directory": "pubpres-mixed-pause-diagnostic-x40xxt9_",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "source_label": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "workers": 6,
+      "adapter": "ANGLE (NVIDIA, NVIDIA TITAN RTX (0x00001E02) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8180)",
+      "production_files": {
+        "scripts/main.gd": {
+          "sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/simulation_worker.gd": {
+          "sha256": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/physical_actor_session.gd": {
+          "sha256": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/shared_workbench.gd": {
+          "sha256": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+          "equals_CC82_git_blob": true
+        }
+      },
+      "startup_sha256": "a2052ab471d2fdd9c4f2477003a7b75d7d19ecac12e4d37ee562fa76493e0b49",
+      "diagnostic_sha256": "7c071d7e1e4115f953b8a707eaaa36cb48e838757061c1f4e8fe25823578b86c",
+      "actual_native_refusal_rows": 0,
+      "frame_error_rows": 0,
+      "snapshot_failure_rows": 0,
+      "last_state": {
+        "time_usec": 145024317,
+        "step": 3556,
+        "native_tick": 3185,
+        "paused": false,
+        "native_refusal": ""
+      },
+      "disposition": "STOPPED_EXTERNALLY_AFTER_WORKER_SCOPE_MISMATCH; no gameplay pass"
+    },
+    {
+      "local_directory": "pubpres-mixed-pause-four-workers-w31_jmzf",
+      "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "source_label": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "workers": 4,
+      "adapter": "ANGLE (NVIDIA, NVIDIA TITAN RTX (0x00001E02) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.8180)",
+      "production_files": {
+        "scripts/main.gd": {
+          "sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/simulation_worker.gd": {
+          "sha256": "f147a132f331670bfb39dc51a784fd94f18e4b676ec2e216786ea99118c0c5b5",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/physical_actor_session.gd": {
+          "sha256": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+          "equals_CC82_git_blob": true
+        },
+        "scripts/shared_workbench.gd": {
+          "sha256": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+          "equals_CC82_git_blob": true
+        }
+      },
+      "startup_sha256": "3f35058bd3b6d4e7644c452f1d1339cf641c5afb34c2175ebaa103f2a02edb89",
+      "diagnostic_sha256": "769f7383d6ea858c841737d61cf429d7b64b3f25cdd520845d9c4586d6844661",
+      "actual_native_refusal_rows": 0,
+      "frame_error_rows": 0,
+      "snapshot_failure_rows": 0,
+      "last_state": {
+        "time_usec": 310881017,
+        "step": 10746,
+        "native_tick": 10372,
+        "paused": true,
+        "native_refusal": ""
+      },
+      "disposition": "ORIGINAL_OBSERVER_FRAME_CAPACITY_FAILURE; original hosted halt not reproduced",
+      "duration_seconds": 236.660149,
+      "original_failures": [
+        "frame observation capacity exceeded"
+      ],
+      "pulses": 23,
+      "session_sha256": "2575bf6bb8b8c0841ba36e67bf0a2c8ba80c41af45dc91b6441b3a6cebf938ce",
+      "pilot_flight_accepted": [
+        true,
+        true
+      ]
+    }
+  ],
+  "scope": "Private non-input Windows desktop; unchanged production code and original300s actions with additive copied/main-owned observation. Local graphics differ from Windows2022 hosted adapter; neither local attempt is a replacement gameplay pass. No candidate repair selected."
+}

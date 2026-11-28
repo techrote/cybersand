@@ -1,0 +1,40 @@
+{
+  "schema": "pubpres-mixed-pause-hosted-control-v1",
+  "date": "2026-11-28",
+  "run": 46199000445,
+  "attempt": 1,
+  "request_commit": "f32f84549c3da4454c6772f995739380cecb3883",
+  "artifact": {
+    "id": 15285655365,
+    "sha256": "f21356d3eaaa9dab20923f83c74f6c4df46ddfda06a6a5ee226346c57d2e0611",
+    "bytes": 20609768
+  },
+  "application": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+  "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "original_workload_sha256": "9ed83934efd5e62782dbcbf026c1b7331df852c23677f3604d01bc3e091f5e22",
+  "observer_sha256": "f12181fae4c718eaa4484850404bbfd45c03eb327bb602ba17db9bda679f6b55",
+  "observed_production_resource_hashes_equal_CC82": {
+    "scripts/main.gd": true,
+    "scripts/simulation_worker.gd": true,
+    "scripts/physical_actor_session.gd": true,
+    "scripts/shared_workbench.gd": true
+  },
+  "original_workload_duration_seconds": 300.040101,
+  "action_count": 79,
+  "all_actions_accepted": true,
+  "workload_failures": [],
+  "last_physical_step": 4480,
+  "last_native_tick": 4248,
+  "diagnostic_rows": 314,
+  "refusal_or_frame_or_native_failure_rows": 0,
+  "startup_sha256": "5f0f1d85fe860dbf2df1a7175ab1dafd3bca44aab3d1baad89acccce401e4eff",
+  "session_sha256": "3b913a7224f68b338ca9901cf6f6836236dcd642877127833e2db970d9bab9a8",
+  "diagnostic_trace_sha256": "56d819515b726c21ff8994ea828580939ae9c4968641d523f1e7a90dda71a4e0",
+  "original_failure_preserved": {
+    "run": 46194007106,
+    "job": 141141074475,
+    "artifact": 15283894026
+  },
+  "disposition": "Original halt NOT REPRODUCED; original failed Mixed2048 run remains failed and its cause remains unresolved. This is supplementary source-bound diagnostic control, not inherited gameplay acceptance or a production repair."
+}

@@ -23,4 +23,14 @@ class RequestTests(unittest.TestCase):
                     if key=='good':self.assertEqual(diagnostic.preflight(),record)
                     else:
                         with self.subTest(key=key),self.assertRaises(ValueError):diagnostic.preflight()
+    def test_source_seal_refuses_uncommitted_line_endings(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'observer.gd'
+            with patch.object(diagnostic,'ROOT',root),patch.object(diagnostic.subprocess,'check_output',return_value=b'extends SceneTree\n'):
+                source.write_bytes(b'extends SceneTree\r\n')
+                with self.assertRaisesRegex(ValueError,'committed LF bytes'):
+                    diagnostic.committed_digest('a'*40,'observer.gd')
+                source.write_bytes(b'extends SceneTree\n')
+                self.assertEqual(diagnostic.committed_digest('a'*40,'observer.gd'),hashlib.sha256(b'extends SceneTree\n').hexdigest())
 if __name__=='__main__':unittest.main()
