@@ -4499,6 +4499,56 @@ func _initial_workbench_water_coverage(frame: Dictionary, context: Dictionary, s
 	return results
 
 
+# A busy multipart scene can spend the entire shared clearance deadline
+# constructing the first few native proofs. Gather the exact swept material
+# results together while the two images are stable. These local values do not
+# authorize a pose. Selection still requires its original owner, observation,
+# completion, recovery and Water dependency checks.
+func _workbench_measured_contact(slot: int, anchor: Transform2D, desired: Transform2D,
+		bridge: WorkbenchBridge, context: Dictionary, summary: Dictionary) -> Dictionary:
+	var before := Time.get_ticks_usec()
+	var cells := int(summary.cells_examined)
+	var contact := _assess_workbench_contact(slot,anchor,desired,bridge._rects[slot],context,
+		PRESENTATION_FRAME_SCAN_BUDGET-cells)
+	summary.cells_examined += int(contact.scanned)
+	context.contact_budget[slot] = {"cells_before":cells,"remaining_usec":int(context.deadline_usec)-before,
+		"upload_cache_usec":context.upload_cache_usec,"selection_usec":before-int(context.draw_usec),
+		"contact_cells":int(contact.scanned),"contact_reason":contact.reason}
+	return contact
+
+
+func _prepare_workbench_running_contacts(order: Array[int], bridge: WorkbenchBridge,
+		frame: Dictionary, context: Dictionary, summary: Dictionary) -> Dictionary:
+	var prepared: Dictionary = {}
+	if paused or not _workbench_water_composition_enabled() or bridge != rapier_bridge \
+			or bridge._actor_body_counts.size() < 2 or not _physical_terrain_ready \
+			or _workbench_water_completion_context.get("step",-1) != physical_actor_session.tick \
+			or context.material_contents.is_empty() or context.current_texture_id == 0 \
+			or (context.previous_blend_active and (_presentation_previous_unknown or context.previous_texture_id == 0)):
+		return prepared
+	for slot: int in order:
+		if Time.get_ticks_usec() >= int(context.deadline_usec) or int(summary.cells_examined) >= PRESENTATION_FRAME_SCAN_BUDGET:
+			break
+		var member: Dictionary = bridge._members[slot]
+		var entry: Dictionary = frame.instances.get(member.instance_id,{})
+		if entry.get("generation",-1) != member.generation or not entry.get("pose") is Transform2D:
+			continue
+		var previous: Dictionary = _workbench_presentation_state.get(slot,{})
+		var anchor: Transform2D = entry.pose
+		if not previous.is_empty():
+			if previous.instance_id != member.instance_id or previous.generation != member.generation \
+					or (previous.withheld_frames == 0 and previous.step < previous.desired_step):
+				continue
+			anchor = previous.pose
+		var desired: Transform2D = bridge.body_transform(slot)
+		if anchor == desired and not previous.get("water_composed",false) and _workbench_material_certificate_covers(
+				previous.get("material_contents",[]),context.material_contents):
+			continue
+		prepared[slot] = {"anchor":anchor,"desired":desired,
+			"coverage":_workbench_measured_contact(slot,anchor,desired,bridge,context,summary)}
+	return prepared
+
+
 func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 	var started_usec: int = Time.get_ticks_usec()
 	# Charge immutable byte capture once to the presentation frame consuming
@@ -4578,6 +4628,7 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 			admission_order=visible_order
 		var initial_water: Dictionary = _initial_workbench_water_coverage(frame,resolved,summary,bridge,admission_order) \
 			if paused and _workbench_presentation_state.is_empty() else {}
+		var running_contacts := _prepare_workbench_running_contacts(admission_order,bridge,frame,resolved,summary)
 		var no_coverage: Dictionary = {}
 		for slot: int in admission_order:
 			var member: Dictionary = bridge._members[slot]
@@ -4684,15 +4735,12 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 							# Independent native authority applies the actual physical endpoint.
 							# The texture-backed clip cannot legalize a jump across a wall:
 							# test the prior presented pose even after a withheld draw.
-							var before:=Time.get_ticks_usec()
-							resolved.contact_budget[slot]={"cells_before":int(summary.cells_examined),
-								"remaining_usec":int(resolved.deadline_usec)-before,"upload_cache_usec":cache_usec,
-								"selection_usec":before-started_usec}
-							var contact := _assess_workbench_contact(slot,anchor,desired,bridge._rects[slot],
-								resolved,PRESENTATION_FRAME_SCAN_BUDGET-int(summary.cells_examined))
-							summary.cells_examined+=int(contact.scanned)
-							resolved.contact_budget[slot]["contact_cells"]=int(contact.scanned)
-							resolved.contact_budget[slot]["contact_reason"]=contact.reason
+							var prepared: Dictionary = running_contacts.get(slot,{})
+							var contact: Dictionary
+							if prepared.get("anchor") == anchor and prepared.get("desired") == desired:
+								contact = prepared.coverage
+							else:
+								contact = _workbench_measured_contact(slot,anchor,desired,bridge,resolved,summary)
 							if contact.has("contact_cell"): resolved.contact_cells[slot]=contact.contact_cell
 							if contact.safe:
 								water_check=contact
