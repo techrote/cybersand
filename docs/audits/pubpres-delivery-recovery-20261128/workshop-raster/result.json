@@ -1,0 +1,66 @@
+{
+  "shipped-a621": {
+    "samples": 270,
+    "first_draw": 263,
+    "last_draw": 532,
+    "first_step": 140,
+    "last_step": 675,
+    "both_colours_present_and_pilot_submitted": 199,
+    "neither_signature_and_pilot_withheld": 71,
+    "classification_disagreements": 0,
+    "mint_range": [
+      0,
+      22
+    ],
+    "green_range": [
+      0,
+      24
+    ],
+    "tile_sha256": "dd46d6531c0c89335352fab84055c89ae4a58f9e7f64817c574a398d0f3820b7",
+    "raw_log_sha256": "603195700125ff1594a1f3285fc945abc6f13798f7ea57597b8a5a32164bea7b",
+    "comparative_project_identity": "a621611baeb6ff442954e402300c6e576b8a010c",
+    "production_script_delta": {},
+    "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "original_project_file_count": 2481
+  },
+  "physical-owner": {
+    "samples": 359,
+    "first_draw": 267,
+    "last_draw": 625,
+    "first_step": 140,
+    "last_step": 657,
+    "both_colours_present_and_pilot_submitted": 359,
+    "neither_signature_and_pilot_withheld": 0,
+    "classification_disagreements": 0,
+    "mint_range": [
+      20,
+      22
+    ],
+    "green_range": [
+      16,
+      24
+    ],
+    "tile_sha256": "6f270a2a1946380f46eb2423d738f78b310cbf2bc8b062fb5feddece7627e68c",
+    "raw_log_sha256": "c20b28661718753acd5cf026ae0a3e760575e7ed92fbc6516976360303bf2f2f",
+    "comparative_project_identity": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-7f67ffe495b3",
+    "production_script_delta": {
+      "scripts/main.gd": {
+        "qualified": "91dd50d2d208bd9f57f454d97e2d2c6f0848a8356f87d69816e0efb6c2666e3f",
+        "exercised": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1"
+      },
+      "scripts/physical_actor_session.gd": {
+        "qualified": "39ab90bd4995fa90571c6aa7ce04eb32c62704edb19af618795b51b183ac81e2",
+        "exercised": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0"
+      },
+      "scripts/shared_workbench.gd": {
+        "qualified": "cd161c8401ffe7f873ccf10a92dbb63e838a6ba0fcad301d71c807bbe3aff900",
+        "exercised": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18"
+      }
+    },
+    "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "original_project_file_count": 2481
+  },
+  "csv_sha256": "1c288ea0bc6efb2478f0c5286e6e9d00c27a15a8f7aa950b6ca223e587b4cd29",
+  "executed_probe_crlf_sha256": "350cf541d36d00ede20d26797309d304a50c8381188b4c3bb3f42b34eeb6b37f",
+  "repository_probe_lf_sha256": "95773804836a57bf0ecc4e1afa077a3aed9a0d9f9ae416989db2c81241636a18"
+}
