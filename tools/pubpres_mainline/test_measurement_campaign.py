@@ -7,7 +7,19 @@ import unittest
 from unittest.mock import patch
 import run_performance as runner
 from measurement_custody import registered_sources, EvidenceError
-from measurement_registered_renderer import window
+from measurement_registered_renderer import severe_gap_runs, window
+
+
+class SevereGapTests(unittest.TestCase):
+    def test_adjacent_gaps_break_at_exact_threshold(self):
+        result = severe_gap_runs([110, 300, 100, 1100, 101, 250, 250.1])
+        self.assertEqual(result["100"], {"count": 6, "chains": 2, "longest_chain": 4})
+        self.assertEqual(result["250"], {"count": 3, "chains": 3, "longest_chain": 1})
+        self.assertEqual(result["1000"], {"count": 1, "chains": 1, "longest_chain": 1})
+
+    def test_empty_window_has_no_completed_gap_or_chain(self):
+        for row in severe_gap_runs([]).values():
+            self.assertEqual(row, {"count": 0, "chains": 0, "longest_chain": 0})
 
 class CohortTests(unittest.TestCase):
     def fixture(self):
