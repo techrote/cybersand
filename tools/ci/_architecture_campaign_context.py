@@ -73,7 +73,12 @@ DEPENDENCIES = {
     "test_batch_lab_workbench": ("test_batch_lab_provider",),
 }
 
-GRAPHICAL_CASES = frozenset({
+WORKBENCH_WATER_GRAPHICAL_CASES = frozenset({
+    "test_workbench_water_composition_native", "test_workbench_retained_water_hold_native",
+    "test_workbench_continuous_actor_pick",
+})
+
+GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",

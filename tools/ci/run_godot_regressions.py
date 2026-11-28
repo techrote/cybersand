@@ -385,9 +385,10 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             command += ["--display-driver", "x11"]
         elif platform == "win32" and case.name in architecture_context.GRAPHICAL_CASES:
             # Existing qualification callers carry their own exact driver in
-            # Case.flags. Only these registered Architecture/Batch cases
-            # need the shared builder to supply ANGLE.
+            # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
+        if case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
+            command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
     return [*command, "--path", str(ROOT / "godot"), *case.flags]
@@ -798,16 +799,20 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
-    if case.name == "test_workbench_running_workshop":
-        # The generic script runner bypasses the evaluator launcher. Bind this
-        # child to the same canonical selectors and retain its independent receipt.
+    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
+            or case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES):
+        # These standalone scripts bypass the evaluator launcher. Admit the
+        # registered owner settings and keep each process's own evidence.
         selectors = runpy.run_path(str(ROOT / "tools/pubpres_mainline/common.py"))["SELECTORS"]
         evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
         evidence.mkdir(parents=True, exist_ok=True)
         userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
         process_env.update(selectors)
         process_env.update({key: userdata for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
-        process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
+        if case.name == "test_workbench_running_workshop":
+            process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
+        elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
+            process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
     if case.name in {"test_strata_owner_preference", "test_strata_optics_configuration"}:
         # The exact preset-count and independent quality assertions require a
         # fresh user profile. The dedicated integration campaign separately
