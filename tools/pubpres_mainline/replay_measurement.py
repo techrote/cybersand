@@ -49,6 +49,18 @@ def refusal_controls(data, events, role):
         case("held_bindings_removed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"].clear())
         case("held_binding_world_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"][0]["ticket"].__setitem__("world_generation",999999))
         case("held_binding_commands_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"][0]["ticket"].__setitem__("commands",[]))
+    renewed=next((r for r in events if r.get("event")=="held_service_execution" and len(r.get("ticket_bindings",[]))>1),None)
+    if renewed:
+        def renewal(rows):
+            return next(r for r in rows if r.get("event")=="held_service_execution" and len(r.get("ticket_bindings",[]))>1)
+        case("held_renewal_witness_omitted", lambda d,e: renewal(e)["ticket_bindings"].pop(0))
+        case("held_renewal_control_generation_changed", lambda d,e: renewal(e)["ticket_bindings"][-1]["ticket"]["identity"].__setitem__("generations",[999]))
+        case("held_renewal_lease_changed", lambda d,e: renewal(e)["ticket_bindings"][-1]["ticket"]["identity"].__setitem__("deadlines",[-1]))
+    successor=next((r for r in events if r.get("event")=="held_service_execution" and any(b.get("kind")=="service_successor" for b in r.get("ticket_bindings",[]))),None)
+    if successor:
+        def successor_binding(rows):
+            return next(b for r in rows if r.get("event")=="held_service_execution" for b in r.get("ticket_bindings",[]) if b.get("kind")=="service_successor")
+        case("held_successor_execution_changed", lambda d,e: successor_binding(e).__setitem__("execution_id",999999))
     return cases
 
 

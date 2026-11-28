@@ -144,7 +144,11 @@
         "held_origin_changed": "held-service origin is stale or foreign",
         "held_bindings_removed": "held ticket binding history missing or exceeds capacity",
         "held_binding_world_changed": "held ticket binding changed commands, World, terrain or chronology",
-        "held_binding_commands_changed": "held ticket binding changed commands, World, terrain or chronology"
+        "held_binding_commands_changed": "held ticket binding changed commands, World, terrain or chronology",
+        "held_renewal_witness_omitted": "held binding history omitted original enqueue identity",
+        "held_renewal_control_generation_changed": "held ticket binding changed physical owner or control generation",
+        "held_renewal_lease_changed": "held callback renewal lacks exact ordinary command admission",
+        "held_successor_execution_changed": "held successor lacks preceding genuine service completion"
       }
     }
   ],
@@ -190,9 +194,10 @@
     "Original C q8r8_xs3 remains refused because original observer lacked ticket renewal history."
   ],
   "reader_files_sha256": {
-    "tools/pubpres_mainline/measurement_observer.py": "462ff21f68aeb0dd0e989c136eb7da765011cc275a7677bfd0fe0dc4232d49b2",
+    "tools/pubpres_mainline/measurement_observer.py": "26fbab720419cce0d7616cc37b64e3aaefa9c6dcbc30c0a5c5c8aca40791fc16",
     "tools/pubpres_mainline/measurement_registered_renderer.py": "017c533670b78fa07b42e9b9ed2b5b15e98b6e408a7a50997dd8d17f5d262fa3",
     "tools/pubpres_mainline/measurement_custody.py": "05b0222ac51b705f915863b1de2e130664e6d1420cfa7cb045efb54db0f138d0",
-    "tools/pubpres_mainline/replay_measurement.py": "39651cbeb4757b5a5cfddc366f956be5edc531036f69cdd56c9c38610bdc7a49"
-  }
+    "tools/pubpres_mainline/replay_measurement.py": "da0ddf2c5d025879d2ba3458b28e0cd5e522698dcbc148c6132820956d43e9e2"
+  },
+  "verified_reader_checkpoint": "543659d83 plus exact +1 renewal and extra four raw mutation controls recorded by reader_files_sha256"
 }
