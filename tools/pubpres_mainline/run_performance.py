@@ -21,17 +21,18 @@ from run_comparison import campaign_settings, prepare, validate_task_completion
 from run_focus import ENGINE_SHA256, selectors, observed_gap_counts, write_json
 from results import canonical, need
 from renderer_contract import verify_renderer_reducer
-from results_registered_renderer import reduce_receipt
+from measurement_custody import admit_capture, registered_sources
+from measurement_registered_renderer import reduce_receipt
 from run_source_abba import compare_registered_direction
 from observer_support import execute_with_resources, validate_observers, SELECTOR
 from requested_capture import validate_requested_renderer
 from run_renderer_comparison import strict_logs, validate_draw_identity
 from run_bounded_comparison import validate_selectors
 from run_current_main_comparison import validate_control
-from qualification_gate import verify_summary
 
 REGISTRATION = HERE / "performance-registration.json"
 OBSERVER = "tests/pubpres_mainline_gameplay.gd"
+MEASUREMENT_OBSERVER = "tests/measurement_gameplay.gd"
 RECOVERY_OBSERVER = "tests/pubpres_recovery_gameplay.gd"
 TREATMENT = {"engine": "stock", "render_thread": "safe", "lookahead": 0}
 FLAGS = {"CYBERSAND_WORKBENCH_FLIGHT_PACING": "flight_pacing",
@@ -92,6 +93,7 @@ def main():
     for name in ("main-source", "owner-source", "main-runtime", "owner-runtime", "runtime", "engine", "frozen-correctness", "water-correctness", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source", type=Path, default=ROOT)
+    parser.add_argument("--candidate-commit", required=True)
     parser.add_argument("--case", action="append", required=True)
     parser.add_argument("--display-wrapper", type=Path)
     parser.add_argument("--rapier-runtime", type=Path)
@@ -107,30 +109,33 @@ def main():
     driver = driver_identity()
     extra_driver = additional_driver_identity()
     sources = {}
+    expected_sources = registered_sources(ROOT, args.candidate_commit)
     for role, root in roots.items():
         source = source_identity(root)
         source["native_runtime"] = validate_runtime(root, source, runtimes[role], False)
         sources[role] = source
-    need(sources["M"]["source_commit"] == registered["accepted_main"]
-         and sources["P"]["source_commit"] == registered["owner_reference"]
-         and sources["C"]["source_commit"] == driver["source_commit"]
-         and sources["C"]["source_tree"] == driver["source_tree"], "Source registration differs")
+    need(all(sources[role]["source_commit"] == commit for role, commit in expected_sources.items()), "Application source registration differs")
     need(sources["M"]["native_runtime"]["toolchain"] == sources["P"]["native_runtime"]["toolchain"] == sources["C"]["native_runtime"]["toolchain"],
          "Native compiler/dependency cohort differs")
     engine = args.engine.resolve()
     platform = "windows" if os.name == "nt" else "linux"
     backend = "opengl3_angle" if os.name == "nt" else "opengl3"
     need(digest(engine) == ENGINE_SHA256[platform], "Exact official Godot4.7 is required")
-    prerequisites = [verify_summary(args.frozen_correctness, sources["C"], driver, engine, "frozen"),
-                     verify_summary(args.water_correctness, sources["C"], driver, engine, "water")]
+    prerequisite_replay = subprocess.run([sys.executable, "-I", str(HERE / "replay_source_gates.py"),
+        str(roots["C"]), str(args.frozen_correctness), str(args.water_correctness), str(runtimes["C"]),
+        str(engine), args.candidate_commit], check=True, stdout=subprocess.PIPE, text=True)
+    prerequisites = json.loads(prerequisite_replay.stdout.strip().splitlines()[-1])
     base = json.loads((ROOT / "tools/pubpres_final/registration.json").read_bytes())
     need(all(base[key] == registered[key] for key in ("minimum_capture_usec", "minimum_real_steps", "maximum_capture_usec", "reported_gap_thresholds_ms")),
          "Frozen capture windows or gap thresholds changed")
     campaign = campaign_settings(base, args.case, False)
     campaign["source_commits"]["main"] = registered["accepted_main"]
     overlays = {RECOVERY_OBSERVER: ROOT / "tools/pubpres_final_recovery/pubpres_recovery_gameplay.gd", OBSERVER: HERE / "gameplay.gd"}
+    overlays["tests/pubpres003_causal_gameplay.gd"] = ROOT / "tools/pubpres003/pubpres_causal_gameplay.gd"
+    overlays.update({"tests/" + name: HERE / name for name in ("measurement_host.gd", "measurement_modern_host.gd", "measurement_gameplay.gd")})
     campaign["overlay_sha256"].update({name: digest(path) for name, path in overlays.items()})
-    campaign["observer_entrypoint"] = OBSERVER
+    campaign["observer_entrypoint"] = MEASUREMENT_OBSERVER
+    campaign["measurement_sources"] = expected_sources
     output.mkdir(parents=True)
     write_json(output / "campaign.json", campaign)
     report = {"schema": "pubpres-mainline-three-source-result-v1", "registration": registered,
@@ -161,6 +166,7 @@ def main():
                             CYBERSAND_DIAG_WATER_COMPOSITION="0" if role == "M" else "1", CYBERSAND_ENGINE_RENDER_LOOKAHEAD="",
                             CYBERSAND_ENGINE_RENDER_LOOKAHEAD_TRACE="", CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER="0")
             settings[SELECTOR] = "0"
+            settings["CYBERSAND_MEASUREMENT_SOURCE_ROLE"] = role
             settings.update({key: "0" if role == "M" else "1" for key in FLAGS})
             if role == "M":
                 settings.update(CYBERSAND_DIAG_PHYSICS_PUBLICATION="combined", CYBERSAND_DIAG_PRESENTATION="legacy",
@@ -168,7 +174,7 @@ def main():
                 for key in ("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION", "CYBERSAND_PLAYABILITY_WAVE_COLUMN_TILES", "CYBERSAND_PLAYABILITY_WAVE_COLUMN_PROBE"):
                     settings.pop(key)
             arguments = ["--path", str(project), "--rendering-method", "gl_compatibility", "--rendering-driver", backend,
-                         "--render-thread", "safe", "--audio-driver", "Dummy", "--log-file", str(folder / "godot.log"), "--script", "res://" + OBSERVER,
+                         "--render-thread", "safe", "--audio-driver", "Dummy", "--log-file", str(folder / "godot.log"), "--script", "res://" + MEASUREMENT_OBSERVER,
                          "--", "--receipt=" + str(receipt), "--fixture=" + case["fixture"], "--camera=" + case["camera"], "--workers=" + str(case["workers"]),
                          "--water-law=" + case["water_law"], "--water-variant=" + case.get("water_variant", "reference"),
                          "--water-profile=" + case.get("water_profile", campaign["measurement"]["water_profile"]),
@@ -178,7 +184,8 @@ def main():
             try:
                 process = execute_with_resources(engine, arguments, folder, source["source_commit"], settings, 420, args.display_wrapper)
                 strict_logs(folder)
-                data = json.loads(receipt.read_bytes())
+                data, observed_events, custody = admit_capture(receipt, role=role, registered=expected_sources,
+                    source_root=roots[role], native_binary=source["native_runtime"]["binary_sha256"])
                 if role == "M": validate_control(data, case, campaign, source, nonce, engine, backend)
                 else:
                     validate_requested_renderer(data, case, campaign, source["source_commit"], nonce, digest(engine), "safe", expected_driver=backend)
@@ -189,13 +196,13 @@ def main():
                     need(all(state["requested"].get(key) == ("0" if role == "M" else "1") for key in FLAGS), "Owner-selected policy request differs")
                     if role != "M":
                         need(all(state["mainline_selected_policy"].get(field) is True for field in FLAGS.values()), "Selected policy did not execute")
-                analysis = reduce_receipt(receipt, campaign, project=project, engine=engine, arm_letter="M" if role == "M" else "C", expected_render_thread="safe")
+                analysis = reduce_receipt(receipt, campaign, project=project, engine=engine, source_role=role, expected_render_thread="safe")
                 observers = validate_observers(receipt, process, project, False)
                 events = [json.loads(line) for line in receipt.with_name("receipt-events.jsonl").read_text().splitlines()]
                 validate_draw_identity(events, "safe")
-                analysis["physical_gap_counts_above_ms"] = observed_gap_counts(receipt.with_name("receipt-events.jsonl"), analysis["windows"], registered["reported_gap_thresholds_ms"])
+                analysis["physical_gap_counts_above_ms"] = {key:{limit: value["count"] for limit,value in window["physical_severe_gaps_ms"].items()} for key,window in analysis["windows"].items()}
                 need(process["observed_application_pid"] == data["process_id"], "Observed process differs")
-                row = {"arm": role, "index": index, "statistics": analysis, "observers": observers, "process": process, "receipt_sha256": digest(receipt)}
+                row = {"arm": role, "index": index, "statistics": analysis, "observers": observers, "process": process, "source_custody":custody, "receipt_sha256": digest(receipt)}
                 arms.append(row)
                 write_json(folder / "analysis.json", row)
                 shutil.rmtree(project)
