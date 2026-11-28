@@ -53,25 +53,72 @@ static func runtime_observation(bridge: Variant) -> Dictionary:
 	manifest_values.artifact_matches_current_path_file = (result.path_file.get("status","") == "path_file_observed"
 		and str(manifest.get("sha256","")).length() == 64
 		and manifest.sha256 == result.path_file.get("current_file_sha256"))
+	manifest_values.merge(resource_script_observations(manifest))
+	return result
+
+static func _hex_identity(value: Variant, length: int) -> bool:
+	return value is String and value.length() == length and value.is_valid_hex_number(false)
+
+static func _native_only_input_binding(manifest: Dictionary) -> bool:
+	# Recognise the retained native-only publication schema by its internal
+	# source/input binding. This is manifest consistency, never loaded-code proof.
+	if manifest.get("kind") != "source-matched-pubpres-mainline-draft-runtime" or manifest.get("schema_version") != 1:
+		return false
+	for key: String in ["source_commit","source_tree","build_commit"]:
+		if not _hex_identity(manifest.get(key),40): return false
+	if manifest.build_commit != manifest.source_commit or not _hex_identity(manifest.get("sha256"),64): return false
+	var inputs: Variant = manifest.get("source_inputs")
+	var binding: Variant = manifest.get("native_input_binding")
+	if not inputs is Dictionary or inputs.is_empty() or inputs.size() > MAX_SCRIPT_INPUTS or not binding is Dictionary:
+		return false
+	if binding.get("schema") != "pubpres-native-identical-input-reuse-v1" or binding.get("binary_sha256") != manifest.sha256 \
+			or binding.get("dependency_builder_commit") != manifest.build_commit \
+			or binding.get("production_runtime_promotion") != false or not _hex_identity(binding.get("original_manifest_sha256"),64):
+		return false
+	var original: Variant = binding.get("original_build")
+	var application: Variant = binding.get("application")
+	var complete: Variant = binding.get("build_inputs_sha256")
+	if not original is Dictionary or original.get("source_commit") != manifest.source_commit or original.get("source_tree") != manifest.source_tree \
+			or not application is Dictionary or not _hex_identity(application.get("source_commit"),40) \
+			or not _hex_identity(application.get("source_tree"),40) or not complete is Dictionary \
+			or complete.is_empty() or complete.size() > MAX_SCRIPT_INPUTS:
+		return false
+	for map: Dictionary in [inputs,complete]:
+		for key: Variant in map:
+			if not key is String or key.is_empty() or key.length() > 256 or key.ends_with(".gd") \
+					or key.begins_with("/") or key.contains(":") or key.simplify_path() != key or not _hex_identity(map[key],64):
+				return false
+	for key: String in inputs:
+		if complete.get(key) != inputs[key]: return false
+	return true
+
+static func resource_script_observations(manifest: Dictionary) -> Dictionary:
 	# Read only the manifest's bounded in-project resource-script subset. These
 	# are current file observations, not proof of mapped/compiled script bytes.
-	var build_inputs: Variant = manifest.get("build_inputs",{})
+	var build_inputs: Variant = manifest.get("build_inputs")
+	var result: Dictionary = {}
 	var scripts: Array[Dictionary] = []
-	manifest_values["resource_script_observations"] = scripts
-	manifest_values["resource_script_scope"] = "Manifest-listed current .gd files; executed-script binding remains unverified"
-	if not build_inputs is Dictionary:
-		manifest_values["script_status"] = "invalid_input_map"
+	result["resource_script_observations"] = scripts
+	result["resource_script_scope"] = "Manifest-listed current .gd files; executed-script binding remains unverified"
+	if not manifest.has("build_inputs"):
+		result["script_status"] = "not_declared_native_only" if _native_only_input_binding(manifest) else "missing_or_invalid_input_map"
 		return result
+	if not build_inputs is Dictionary:
+		result["script_status"] = "invalid_input_map"
+		return result
+	for key: Variant in build_inputs:
+		if not key is String or not _hex_identity(build_inputs[key],64):
+			result["script_status"] = "invalid_input_map"
+			return result
 	var keys: Array = build_inputs.keys();keys.sort()
-	for value: Variant in keys:
-		if not value is String: continue
+	for value: String in keys:
 		var source: String = value
 		if not source.begins_with("godot/") or not source.ends_with(".gd"): continue
 		if source.length() > 256 or source.simplify_path() != source or source.contains(":"):
-			manifest_values["script_status"] = "invalid_resource_path"
+			result["script_status"] = "invalid_resource_path"
 			return result
 		if scripts.size() == MAX_SCRIPT_INPUTS:
-			manifest_values["script_status"] = "capacity_refused"
+			result["script_status"] = "capacity_refused"
 			return result
 		var resource: String = "res://"+source.trim_prefix("godot/")
 		var observed: Dictionary = {"path":source,"declared_sha256":str(build_inputs[value]),"status":"unavailable"}
@@ -84,7 +131,7 @@ static func runtime_observation(bridge: Variant) -> Dictionary:
 				observed["matches_declared_git_text"] = observed.git_text_sha256 == observed.declared_sha256
 			else: observed.status = "unreadable_or_capacity_refused"
 		scripts.append(observed)
-	manifest_values["script_status"] = "observed"
+	result["script_status"] = "observed" if not scripts.is_empty() else "no_resource_scripts_listed"
 	return result
 
 static func _claims(value: Variant, depth: int, budget: Array[int]) -> Dictionary:
