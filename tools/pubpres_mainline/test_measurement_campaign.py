@@ -21,6 +21,13 @@ class SevereGapTests(unittest.TestCase):
         for row in severe_gap_runs([]).values():
             self.assertEqual(row, {"count": 0, "chains": 0, "longest_chain": 0})
 
+
+class ObserverRoleTests(unittest.TestCase):
+    def test_stage_and_read_only_the_registered_host_for_each_role(self):
+        common = {"tests/measurement_host.gd": "shared", runner.MEASUREMENT_OBSERVER: "entry"}
+        modern = dict(common, **{runner.MODERN_HOST: "modern"})
+        self.assertEqual(runner.observer_files_by_role(modern), {"M": common, "P": modern, "C": modern})
+
 class CohortTests(unittest.TestCase):
     def fixture(self):
         order=['M','P','C','C','P','M']

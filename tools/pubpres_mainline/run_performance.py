@@ -33,6 +33,7 @@ from run_current_main_comparison import validate_control
 REGISTRATION = HERE / "performance-registration.json"
 OBSERVER = "tests/pubpres_mainline_gameplay.gd"
 MEASUREMENT_OBSERVER = "tests/measurement_gameplay.gd"
+MODERN_HOST = "tests/measurement_modern_host.gd"
 RECOVERY_OBSERVER = "tests/pubpres_recovery_gameplay.gd"
 TREATMENT = {"engine": "stock", "render_thread": "safe", "lookahead": 0}
 FLAGS = {"CYBERSAND_WORKBENCH_FLIGHT_PACING": "flight_pacing",
@@ -49,6 +50,13 @@ def additional_driver_identity():
         result[name] = hashlib.sha256(raw).hexdigest()
     need(result, "Mainline driver was not committed")
     return result
+
+
+def observer_files_by_role(registered_files):
+    return {
+        role: {path: digest for path, digest in registered_files.items() if role != "M" or path != MODERN_HOST}
+        for role in ("M", "P", "C")
+    }
 
 
 def cohort(arms, sources, engine, registered):
@@ -144,6 +152,7 @@ def main():
     overlays["tests/pubpres003_causal_gameplay.gd"] = ROOT / "tools/pubpres003/pubpres_causal_gameplay.gd"
     overlays.update({"tests/" + name: HERE / name for name in ("measurement_host.gd", "measurement_modern_host.gd", "measurement_gameplay.gd")})
     campaign["overlay_sha256"].update({name: digest(path) for name, path in overlays.items()})
+    campaign["observer_files_by_role"] = observer_files_by_role(campaign["overlay_sha256"])
     campaign["observer_entrypoint"] = MEASUREMENT_OBSERVER
     campaign["measurement_sources"] = expected_sources
     output.mkdir(parents=True)
@@ -156,8 +165,10 @@ def main():
     def save(): write_json(output / "SUMMARY.json", report)
     save()
     templates = {}
+    role_campaigns = {}
     for role in ("M", "P", "C"):
-        templates[role] = prepare(roots[role], sources[role], output / ("template-" + role), campaign, engine, args.rapier_runtime, overlay_sources=overlays)
+        role_campaigns[role] = dict(campaign, overlay_sha256=campaign["observer_files_by_role"][role])
+        templates[role] = prepare(roots[role], sources[role], output / ("template-" + role), role_campaigns[role], engine, args.rapier_runtime, overlay_sources=overlays)
         strict_logs(output / ("template-" + role) / "import")
     for case in campaign["cases"]:
         arms = []
@@ -206,7 +217,7 @@ def main():
                     need(all(state["requested"].get(key) == ("0" if role == "M" else "1") for key in FLAGS), "Owner-selected policy request differs")
                     if role != "M":
                         need(all(state["mainline_selected_policy"].get(field) is True for field in FLAGS.values()), "Selected policy did not execute")
-                analysis = reduce_receipt(receipt, campaign, project=project, engine=engine, source_role=role, expected_render_thread="safe")
+                analysis = reduce_receipt(receipt, role_campaigns[role], project=project, engine=engine, source_role=role, expected_render_thread="safe")
                 observers = validate_observers(receipt, process, project, False)
                 events = [json.loads(line) for line in receipt.with_name("receipt-events.jsonl").read_text().splitlines()]
                 validate_draw_identity(events, "safe")
