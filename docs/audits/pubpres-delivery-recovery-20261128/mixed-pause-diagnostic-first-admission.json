@@ -1,0 +1,11 @@
+{
+  "schema": "pubpres-mixed-pause-diagnostic-admission-failure-v1",
+  "date": "2026-11-28",
+  "run": 46198827813,
+  "request_commit": "587ee89383c460c462ccbeedbdc58f920fc04225",
+  "application_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "failure": "Sealed new observer digest used local CRLF while committed/hosted bytes were LF. Admission rejected before any simulation.",
+  "correction": "Hash committed blob and require actual working source bytes to equal committed LF before sealing.",
+  "original_workload_ran": false,
+  "original_mixed_failure_run": 46194007106
+}

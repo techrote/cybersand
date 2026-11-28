@@ -6,9 +6,10 @@ import run_mixed_pause_diagnostic as diagnostic
 
 class RequestTests(unittest.TestCase):
     def test_fixed_application_workload_and_three_run_limit(self):
-        record=diagnostic.request_record('a'*40,1)
+        driver=diagnostic.git('rev-parse','HEAD')
+        record=diagnostic.request_record(driver,1)
         def git(*args):
-            if args[:2]==('rev-parse','HEAD^'):return 'a'*40
+            if args[:2]==('rev-parse','HEAD^'):return driver
             if args[:2]==('diff','--name-only'):return diagnostic.REQUEST
             if args[0]=='status':return ''
             raise AssertionError(args)

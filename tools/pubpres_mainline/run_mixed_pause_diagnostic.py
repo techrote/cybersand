@@ -1,6 +1,6 @@
 """Source-bound diagnostic of the preserved CC82 Mixed2048 halt; no acceptance gate."""
 from __future__ import annotations
-import argparse,json,os,shutil,subprocess,sys
+import argparse,hashlib,json,os,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
@@ -24,13 +24,18 @@ def need(ok,message):
 
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args],text=True).strip()
 
+def committed_digest(driver,relative):
+    raw=subprocess.check_output(['git','-C',str(ROOT),'show',driver+':'+relative])
+    need((ROOT/relative).read_bytes()==raw,'Diagnostic source differs from committed LF bytes: '+relative)
+    return hashlib.sha256(raw).hexdigest()
+
 def request_record(driver,replicate):
     return {'schema':'pubpres-mixed-pause-diagnostic-request-v1','driver_commit':driver,'application_commit':SOURCE,
               'native_run':46132881112,'native_attempt':1,'native_artifact_id':15258800849,
               'native_artifact_sha256':'526238d54b20b6b288b314ae22543429bd11984a9c242d64b93a4ed7cca02ded',
               'native_sha256':NATIVE,'engine_sha256':ENGINE_SHA256['windows'],
-              'original_workload_sha256':digest(ROOT/'tools/pubpres_final_recovery/sustained_owner.gd'),
-              'diagnostic_sha256':digest(HERE/'mixed_pause_diagnostic.gd'),'workers':4,'duration_usec':300000000,'replicate':replicate}
+              'original_workload_sha256':committed_digest(driver,'tools/pubpres_final_recovery/sustained_owner.gd'),
+              'diagnostic_sha256':committed_digest(driver,'tools/pubpres_mainline/mixed_pause_diagnostic.gd'),'workers':4,'duration_usec':300000000,'replicate':replicate}
 
 def preflight():
     request=json.loads((ROOT/REQUEST).read_bytes())
