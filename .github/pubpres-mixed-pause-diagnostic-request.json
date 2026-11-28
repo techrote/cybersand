@@ -1,6 +1,6 @@
 {
   "schema": "pubpres-mixed-pause-diagnostic-request-v1",
-  "driver_commit": "8c42f4bd749b247aac6a0b44e3d0413a76333449",
+  "driver_commit": "87550b4d146281592d964be69c130ee873b68a43",
   "application_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
   "native_run": 46132881112,
   "native_attempt": 1,
@@ -9,8 +9,8 @@
   "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
   "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
   "original_workload_sha256": "9ed83934efd5e62782dbcbf026c1b7331df852c23677f3604d01bc3e091f5e22",
-  "diagnostic_sha256": "ec33e94a01620d3fd2a78a415db0ea7bbcf19533e26d95799f6848c2ca1837c3",
+  "diagnostic_sha256": "f12181fae4c718eaa4484850404bbfd45c03eb327bb602ba17db9bda679f6b55",
   "workers": 4,
   "duration_usec": 300000000,
-  "replicate": 1
+  "replicate": 2
 }
