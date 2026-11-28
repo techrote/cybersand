@@ -285,7 +285,7 @@ func run() -> void:
 			if failures.is_empty(): await owner_controls()
 			if failures.is_empty(): await failed_owner_control()
 		else: failures.append("Ordinary Play failed")
-	var report := {"passed":failures.is_empty(), "schema":"pubpres-workshop-physical-visibility-v1", "controls":controls, "failures":failures, "phases":counts,
+	var report := {"passed":failures.is_empty(), "schema":"pubpres-workshop-physical-visibility-v1", "controls":controls, "checks":controls.size(), "failures":failures, "phases":counts,
 		"actor_loss_examples":examples, "actor_losses_requiring_occlusion_review":unresolved_actor_losses,
 		"scope":"Submitted geometry population. A missing part or material refusal alone does not prove pixel occlusion.", "main_sha256":FileAccess.get_sha256("res://scripts/main.gd"),
 		"selected_owner_readback":{"flight_pacing":host._flight_pacing, "coupling_clock":host.simulation_worker._independent_coupling, "empty_effects":host._check_ambient_sources},

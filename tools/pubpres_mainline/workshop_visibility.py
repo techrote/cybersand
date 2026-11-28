@@ -40,4 +40,8 @@ def validate(receipt, *, source, engine, platform, project):
                 "fresh_world_adopted", "fresh_world_has_distinct_owner", "retired_frame_rejects_pick",
                 "capacity_control_has_healthy_owner", "capacity_control_starts_visible", "capacity_control_play_admitted",
                 "real_native_capacity_failure", "failed_owner_rejects_previous_frame_and_pick", "failed_owner_refuses_submission"}
-    require(receipt.get("controls") == dict.fromkeys(controls,True), "negative and lifecycle controls")
+    executed = receipt.get("controls", {})
+    require(type(receipt.get("checks")) is int and receipt["checks"] == len(controls)
+            and isinstance(executed, dict) and set(executed) == controls
+            and all(value is True for value in executed.values()),
+            "complete named negative and lifecycle controls")
