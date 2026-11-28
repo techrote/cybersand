@@ -14,9 +14,10 @@ related-documents: [pubpres-playability-final-001.md, ramcache-strata-integratio
 reconciliation with accepted main `50e3bcb839211eac2abe1e065750cbcba4d36f8c`.
 The merge retains both parent histories and the accepted RAMCACHE, Strata Theatre,
 Actor Compose, Ambient adapters, Art, generation, Water, SWARM and persistence
-callers. **Draft/HOLD: no mainline merge or Ready authorization.** A source-owned
-qualification campaign and complete Windows package are required before this
-new application can be presented for physical owner acceptance.
+callers. On 28 November the owner authorized promotion and merge after fixing
+actor strobing. The exact corrected application must pass the Workshop regression
+and applicable promotion gates. The packaging campaign records technical
+qualification independently of this owner decision.
 
 The owner positively evaluated application
 `9f2127256a555d177536cbb5fad2be7dcb322c8e` on 28 November 2026: earlier flyer
@@ -24,6 +25,22 @@ flicker and hitch chains were no longer noticeable in ordinary play. A brief
 spawn slowdown remains a genuine observation. Newly appearing material is a
 hypothesis about its cause, not an established mechanism. That physical result
 belongs to the original application and cannot qualify this reconciliation.
+
+## Running Actor Workshop
+
+The A621 Windows evaluator omitted parts of real, moving actors when its shared
+material-clearance deadline expired. The resolver rotated the first body it tested
+each frame. All six Workshop actors consequently disappeared and reappeared during
+ordinary play. The owner observed the flashing on a TITAN RTX. All 24 parts were
+present together in just five of 2,624 consecutive running presentations.
+[Target machine observation](https://github.com/techrote/cybersand/blob/ea71c252dc6382b249eb844255806cd995b02b28/docs/audits/pubpres-delivery-recovery-20261128/actor-workshop-owner-incident.md)
+
+The owner approved drawing physical actors in front of material to keep a real,
+completed body visible when a material check runs out of time. Native collisions,
+World ownership and material publication retain their independent authorities.
+Follow and picking use the geometry actually accepted for that presentation.
+An old or foreign World cannot supply a substitute body. Authored starts and
+the first completed step have distinct identities.
 
 ## Selected architecture and production authority
 
@@ -45,7 +62,7 @@ combined-mailbox or actual-task completion experiments.
 | Physical packet | The worker publishes exact owner, geometry and native identities. Early packets explicitly lack material identity; combined packets carry their actual material envelope. Main validates the packet before physical admission. |
 | Physical completion | The Main-owned Rapier bridge records genuine completed steps. A new native tick or render callback is not a physical completion. |
 | Material publication | Immutable Full2 payloads update current/previous material histories. Acknowledgment follows actual accepted publication and respects World generation. |
-| Actor presentation | Coherent member selection uses the admitted physical sample, material history and Water clearance. Retention preserves the original endpoint and original proof age. |
+| Actor presentation | Ordinary play draws actors from the installed physical owner. Its current completed pose supplies the rendered transform. The retained clearance diagnostic measures the older material-dependent path. |
 | Camera and manipulation | Follow, free camera, picking and grabbing use the accepted presentation identity; unpublished physical poses cannot silently replace it. |
 | Drawing | Renderer submission and frame-post-draw callbacks are observed separately from CPU submission costs. Neither measures GPU execution or physical monitor scanout. |
 
@@ -126,8 +143,9 @@ against the actual current/previous material images. It must retain the exact
 bridge, session, epoch, member, RID, geometry, World and original physical/native
 proof. Clearance shares the existing 24,000-cell/2 ms budget. The original
 100 ms hold deadline is never renewed, and no new physical step is admitted.
-A changed owner, geometry, forbidden material or expired proof still withholds
-presentation. Legitimate material occlusion remains intact.
+These withholding and occlusion results describe the A621 material-dependent
+path retained for comparison. The owner subsequently selected the physical
+actor overlay for ordinary play.
 
 The focused mounted witness uses a real manual Step and suppresses one current
 native proof at the new material draw. It checks actual held/hidden/restored
@@ -186,7 +204,7 @@ skipped, even when this scoped source-owned campaign passes.
 
 ## Delivery recovery qualification status
 
-**Current, 28 November 2026:** delivery recovery retains Draft/HOLD. The
+**A621 delivery record, 28 November 2026.** The
 complete [independent Windows extraction campaign](https://github.com/techrote/cybersand/actions/runs/46182063990)
 passed for application `a621611baeb6ff442954e402300c6e576b8a010c`, tree
 `b138e9361826ec6f7e0f73196c08021ed2540f9b`. It exercised the actual uploaded
@@ -195,7 +213,7 @@ all twelve RAMCACHE and ten Strata entries, Materials Lab authoring and real
 Build + run comparison, Lab reopen, loaded native/Rapier/VC modules, Collect
 Results.cmd, Verify Evaluator.cmd, and final payload/source integrity.
 
-[Download the complete qualified evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408):
+[Archived A621 evaluator with the running Workshop flashing defect](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408):
 inner ZIP `CyberSand-PUBPRES-Mainline-Windows-a621611baeb6.zip`, **1,480,354,691
 bytes**, SHA-256 `407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13`.
 The manifest and all dependencies are in that single evaluator. The [original
@@ -222,8 +240,8 @@ All 26 core gates passed at A621. Native objects retain original build source
 `b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34` through exact 123-input equivalence,
 including an independent check that the driver delta intersects neither
 platform's native/build inputs. Hosted Windows software rendering does not
-establish physical Windows 11/TITAN RTX owner acceptance. No Ready or merge is
-authorized.
+establish physical Windows 11/TITAN RTX owner acceptance. The subsequent
+Workshop observation and owner decision are recorded above.
 
 The principal comparison driver now binds its runtime reader implementation to the
 measurement source while passing the measured application's explicit root to

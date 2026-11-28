@@ -201,9 +201,19 @@ publication cadence. Neither is a strict simulation-accuracy switch.
 compression/coalescing and tuned production snapshot defaults. Lower native
 copy volume does not establish any of those features.
 
+### Workbench physical actor overlay
+
+Main owns the Rapier bodies and the visible actor frame. The ordinary Workbench
+draws its physical actors above the cell image. Late material publication or a
+spent material scan allowance cannot remove a current body. Picking and Follow
+consume the accepted actor frame. The cell image continues to show the two-slot
+material publication, and collisions still belong to physics. The earlier
+material-dependent actor presentation remains available for comparison.
+[Workbench authority and physical evidence](../operations/pubpres-mainline-convergence.md#running-actor-workshop)
+
 ### PUBPRES explicit Water composition clearance
 
-**Current candidate, default OFF:** the closure keeps actual completed
+**Material-dependent comparison path.** The closure keeps actual completed
 native/physical pose authority separate from uploaded current/previous material
 identity. With that authority, Main asks the Water-compatible swept-footprint
 guard directly, avoiding an empty-only scan and refinement that necessarily

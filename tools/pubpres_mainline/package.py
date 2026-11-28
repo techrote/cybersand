@@ -358,7 +358,7 @@ def build(args):
 
 
 def owner_guide(identity):
-    return f'''# CyberSand PUBPRES Workbench — Draft/HOLD
+    return f'''# CyberSand PUBPRES Workbench
 
 Application: `{identity['source_commit']}`  
 Tree: `{identity['source_tree']}`
@@ -384,10 +384,12 @@ local ZIP. Close the game first for the final writer flush. This command never
 uploads anything. Authored starts and private Art conversations are not included.
 **Verify Evaluator.cmd** checks the complete shipped payload.
 
-Stock Safe, Full two-slot material publication, Water composition and all-worker
-native completion remain selected. Hosted software rendering does not establish
-physical TITAN RTX performance. This newly reconciled application still needs
-owner evaluation and explicit authorization before mainline promotion.
+Actors draw above the material image, including Water. Follow and picking use
+the visible actor frame. Native collisions still operate in the simulation.
+Open **Mixed Actor Workshop** to exercise six actors and their 24 body parts.
+
+The launcher selects Stock Safe, Full two-slot material publication and all-worker
+native completion. This archive identifies the exact source it contains.
 '''
 
 

@@ -41,6 +41,11 @@ def reduce_session(folder, case, source, project, engine, selected, process):
     original.need(all(ready.get(name + "_requested") == "1"
                       and ready.get(name + "_enabled") is True for name in READY_FLAGS),
                   "Actual startup did not enable all three selected owner policies")
+    recovery = ready.get("recovery", {})
+    original.need(recovery.get("actor_authority") == "physical_owner"
+                  and recovery.get("actor_visibility_uses_material_clearance") is False
+                  and recovery.get("water_requested") == "1" and recovery.get("water_enabled") is False,
+                  "Sustained Workbench did not draw its physical actors above material")
     material = ready.get("material_publication", {})
     original.need(ready.get("platform") == ready.get("display_server") == "Windows"
                   and material.get("backend") == "full" and material.get("full_image_slots") == 2,
@@ -120,7 +125,7 @@ def main():
             process = original.execute_with_resources(engine, command, folder, source["source_commit"], settings, 660)
             original.strict_logs(folder)
             row = reduce_session(folder, case, source, project, engine,
-                                 {**selected, "water": choice["water_composition"]}, process)
+                                 {**selected, "water": 0}, process)
             result["rows"].append(row)
         except Exception as exc:
             result["failures"].append({"case": case, "reason": str(exc)})

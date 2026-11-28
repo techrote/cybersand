@@ -251,14 +251,16 @@ reconciles accepted main `50e3bcb839211eac2abe1e065750cbcba4d36f8c` with the own
 #767 architecture. It preserves Stock Safe/Full2/Water/all-worker completion,
 adds bounded unchanged-profile reuse and spawn diagnostics, and repairs retained
 Water endpoint visibility without extending its 100 ms proof lifetime. Hosted,
-extracted-package and physical-owner gates are separate; no merge is authorized.
+extracted-package and physical-owner outcomes have separate records.
 The [complete extracted Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
 at application `a621611baeb6ff442954e402300c6e576b8a010c` passed
 [independent execution](https://github.com/techrote/cybersand/actions/runs/46182063990),
 including bundled Materials Lab compilation, save/reopen, diagnostics and full
 payload/source verification. Native inputs remain equivalent to the original
-published build. Physical owner evaluation and broad matched performance
-qualification remain open; PR #767 stays Draft/HOLD.
+published build. On the target machine A621 flashed during running Actor Workshop.
+The owner approved a physical actor overlay that can appear in front of material
+and authorized merge once the flicker is fixed. The general matched performance
+comparison remains open.
 The [predecessor](../operations/pubpres-playability-final-001.md) and its rejected
 experiments remain reproducible.
 

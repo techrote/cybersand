@@ -110,7 +110,10 @@ def launcher_observation(location, package, manifest, *, persistent=False):
                 and ready.get('render_thread_inline') is True and ready.get('process_id') == engines[1]['pid']
                 and ready.get('physical_acceptance') == 'HOLD', 'Ordinary startup source/runtime/renderer readback differs')
         recovery = ready.get('recovery', {})
-        require(recovery.get('water_enabled') is True and recovery.get('water_requested') == '1'
+        require(recovery.get('actor_authority') == 'physical_owner'
+                and recovery.get('actor_visibility_uses_material_clearance') is False,
+                'Shipped launcher did not select the foreground physical actor overlay')
+        require(recovery.get('water_enabled') is False and recovery.get('water_requested') == '1'
                 and recovery.get('actual_submission_enabled') is False and recovery.get('actual_submission_requested') == '0'
                 and recovery.get('render_lookahead_requested') == '0'
                 and recovery.get('task_completion_requested') == '0'

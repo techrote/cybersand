@@ -208,6 +208,9 @@ def main():
                   "graphical":not args.headless}
     (output / "IDENTITY.json").write_text(json.dumps(identities,indent=2)+"\n",encoding="utf-8")
     modes = tuple(args.recording_order.split("-")) if args.recording == "both" else (args.recording,)
+    # Earlier source roles predate the physical foreground overlay. Bind the
+    # expected startup policy to the actual source staged for this process.
+    physical_overlay = "func workbench_actor_authority()" in (project / "scripts/main.gd").read_text(encoding="utf-8")
     results = []
     summary = {"schema":"pubpres-spawn-qualification-v2","identity":identities,"results":results,
                "pass":False,"physical_hardware_acceptance":False}
@@ -247,7 +250,10 @@ def main():
                       and ready["material_publication"]["backend"] == "full" and ready["material_publication"]["full_image_slots"] == 2
                       and ready["recovery"]["task_completion"]["mode"] == "all_workers"
                       and ready["flight_pacing_enabled"] and ready["coupling_clock_enabled"] and ready["empty_effects_enabled"]
-                      and ready["render_thread_inline"] and ready["recovery"]["water_enabled"]
+                      and ready["render_thread_inline"]
+                      and ready["recovery"]["water_requested"] == "1"
+                      and ready["recovery"]["water_enabled"] is (not physical_overlay)
+                      and ready["recovery"].get("actor_authority") == ("physical_owner" if physical_overlay else None)
                       and process.get("process_cpu",{}).get("summary",{}).get("complete",False)
                       and len(report["cases"]) == 6
                       and all(case.get("final_rapier_steps",-1)-case.get("admission_rapier_steps",-1)

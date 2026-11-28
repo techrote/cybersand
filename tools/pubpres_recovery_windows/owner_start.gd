@@ -160,6 +160,7 @@ func _poll() -> void:
 
 
 func _recovery_readback() -> Dictionary:
+	var actor_authority: Variant = app.call("workbench_actor_authority") if app.has_method("workbench_actor_authority") else null
 	var water_available: bool = app.has_method("_workbench_water_composition_enabled")
 	var submission_available: bool = app.has_method("workbench_presentation_submission_status")
 	var idle_available: bool = app.simulation_worker.has_method("workbench_sample_idle_status")
@@ -168,6 +169,9 @@ func _recovery_readback() -> Dictionary:
 	return {"schema":"pubpres-recovery-owner-readback-v1",
 		"water_api_available":water_available,"actual_submission_api_available":submission_available,
 		"sample_idle_api_available":idle_available,
+		"actor_authority":actor_authority,
+		"actor_visibility_uses_material_clearance":actor_authority=="material_history" if actor_authority!=null else null,
+		"water_enabled_scope":"Effective material-dependent actor composition. The physical owner overlay draws above the material plane.",
 		"water_requested":OS.get_environment("CYBERSAND_DIAG_WATER_COMPOSITION"),
 		"water_enabled":bool(app.call("_workbench_water_composition_enabled")) if water_available else false,
 		"actual_submission_requested":OS.get_environment("CYBERSAND_DIAG_ACTUAL_SUBMISSION"),

@@ -10,7 +10,7 @@
         "operations/pubpres-mainline-convergence.md"
       ],
       "facts": [
-        "The launchers select official Godot4.7 Stock Safe, Full two-slot, Early coherent Water composition and all-worker native completion.",
+        "The evaluator uses stock Godot 4.7 Safe rendering, Full two-slot material publication, Early physical delivery and all-worker native completion. Ordinary actors draw above material using physical owner poses.",
         "Accepted main50e3bcb and owner-evaluated9f2127 retain distinct source roles; earlier rejected experimental defaults remain unselected."
       ],
       "sources": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "PUBPRESMAIN-03",
-      "query": "Can a missing native response retain a submerged Barrel without extending stale physical ownership?",
+      "query": "How does the A621 material-history comparison hold a submerged Barrel when the next native response is late?",
       "canonical": [
         "operations/pubpres-mainline-convergence.md"
       ],
@@ -88,7 +88,22 @@
         "The exact original compiler population contains ld; Unicode paths reproduce collect2 linker discovery failure with inherited GNU search overrides empty.",
         "Copied GNU tools use verified per-process UTF-8 manifests; pinned LLVM LLD 23.1.0 and its bundled DLL/license closure avoid the remaining GNU BFD Unicode file-opening failure without an owner locale, installation or system PATH change.",
         "Application a621611baeb6ff442954e402300c6e576b8a010c passed complete independent Windows extraction in run 46182063990, including actual Materials Lab compilation and fresh-process reopen; focused offline authoring is a separate passed gate.",
-        "The frozen application and qualification driver have separate identities. Physical owner acceptance and promotion remain HOLD; skipped Draft gates and incomplete general performance cohorts are not passing results."
+        "The A621 package passed delivery gates and later showed actor strobing on the target machine. The owner authorized merge after the flicker fix. Incomplete general performance cohorts remain open."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-07",
+      "query": "Why do running Actor Workshop parts blink in the A621 evaluator, and what controls actor visibility now?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "A per-frame material scan deadline and rotating body order repeatedly withheld valid actors during ordinary play.",
+        "The approved ordinary overlay uses the installed physical actor owner for drawing, Follow and picking. Actors can be visible in front of material."
       ],
       "sources": [
         "operations/pubpres-mainline-convergence.md"

@@ -2,7 +2,7 @@
 
 `run_spawn.py` mounts the existing ordinary Workbench owner fixture and invokes
 the production Place, Reset and Restore handlers. It uses the selected Full
-two-slot, Stock Safe, coherent Water composition and all-worker configuration.
+two-slot, Stock Safe and all-worker configuration. The ordinary Workbench draws physical actors above material. The material-dependent actor path remains available for historical comparisons.
 The registered material fixture remains unchanged. Each process has its own
 profile and output directory; recording-on and recording-off are separate arms.
 

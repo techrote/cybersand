@@ -10,6 +10,13 @@ related-documents: [../operations/testing-validation-and-replay.md, level-saves-
 
 # Validation evidence ledger
 
+## Mixed Actor Workshop on the target machine — 2026-11-28
+
+The A621 owner run exhibited severe flashing. During 2,624 running frames the
+resolver dropped 31,808 member appearances for shared presentation budget
+exhaustion. The owner authorized correcting actor visibility and merging after
+the fix passes. [Physical observation and source-bound statistics](https://github.com/techrote/cybersand/blob/ea71c252dc6382b249eb844255806cd995b02b28/docs/audits/pubpres-delivery-recovery-20261128/actor-workshop-owner-incident.md)
+
 ## PUBPRES portable delivery recovery — 2026-11-28
 
 Application `a621611baeb6ff442954e402300c6e576b8a010c`, tree
@@ -30,8 +37,7 @@ production libraries were rebuilt. Earlier failed extraction and performance
 campaigns retain their failed outcomes. Hosted software rendering and synthetic
 observer controls do not establish physical NVIDIA acceptance or matched M/P/C
 non-regression. The [canonical delivery status](../operations/pubpres-mainline-convergence.md#delivery-recovery-qualification-status)
-owns the current download, source identities and outstanding gates. **Draft/HOLD;
-no Ready or merge authorization.**
+records the original A621 download, source identities and qualification gates.
 
 ## PUBPRES material deadline implementation screen — 2026-11-24
 
