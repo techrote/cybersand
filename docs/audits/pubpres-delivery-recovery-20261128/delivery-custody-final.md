@@ -5,7 +5,7 @@ document-kind: evidence
 scope: Exact Windows evaluator, independently executed qualification, native reuse and outstanding owner and promotion decisions
 canonical-for: []
 last-reviewed: 2026-11-28
-related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, measurement-observer-disposition.json, process-lifetime-replay-control.json, extracted-independent-audit.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
+related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, measurement-observer-disposition.json, process-lifetime-replay-control.json, extracted-independent-audit.json, principal-closure-checks.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
 ---
 
 # PUBPRES delivery recovery — custody and acceptance
@@ -21,8 +21,10 @@ No physical owner acceptance, Ready promotion or merge authorization follows fro
 | Evaluator application tree | `b138e9361826ec6f7e0f73196c08021ed2540f9b` |
 | Accepted main reconciled | `50e3bcb839211eac2abe1e065750cbcba4d36f8c` |
 | Previously physically evaluated application | `9f2127256a555d177536cbb5fad2be7dcb322c8e` |
-| Extraction driver / principal infrastructure head | `4f1e2978e7ecc9666f8114cd93772f4f65faf328` |
-| Extraction driver tree | `cf1c101e80900f6c37dca28a26ff8130dd0b8f21` |
+| Successful extraction driver | `4f1e2978e7ecc9666f8114cd93772f4f65faf328` |
+| Successful extraction driver tree | `cf1c101e80900f6c37dca28a26ff8130dd0b8f21` |
+| Principal closure head | `aad5933568c8e25ae82bdd96e4709a62f21b1181` |
+| Principal closure tree | `dfeb9b9487b1a38a612efb206c410ce4e438e8c8` |
 
 The application was frozen and qualified on the principal PR. Its later 11-file
 infrastructure delta contains the durable workflow handoff repair, independent
@@ -38,6 +40,18 @@ and raw bytes against committed Git blobs. The corrected observer's own source,
 commit/tree and unchanged reader hashes are recorded separately. It does not
 edit the uploaded ZIP, extracted source or original raw process observations.
 This is not a relabelled application or a new native compilation.
+
+The final principal closure adds five canonical documentation files and explicit
+receipt-scope text: portable compiler/source identity is separate from network
+isolation. It admits those exact documentation paths for future driver replay.
+The independent [closure check](principal-closure-checks.json) verifies the seven
+post-qualification paths, unchanged 29 execution assertions and byte-identical
+application/native/authoring/packaging/launcher paths. It requires no refreshed
+archive. [Hosted Documentation at that exact closure head](https://github.com/techrote/cybersand/actions/runs/46187152941)
+passed; its Draft-suppressed provenance substep remains skipped, not passing.
+The automatically triggered unchanged compiler repeat 46187141003 was cancelled
+rather than counted as a new qualification. All qualified application and native
+identities above remain unchanged.
 
 ## Complete Windows evaluator
 

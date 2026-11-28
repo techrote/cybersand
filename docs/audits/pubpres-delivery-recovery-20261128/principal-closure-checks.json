@@ -1,0 +1,105 @@
+{
+  "schema": "pubpres-principal-closure-checks-v1",
+  "date_utc": "2026-11-28",
+  "principal_commit": "aad5933568c8e25ae82bdd96e4709a62f21b1181",
+  "principal_tree": "dfeb9b9487b1a38a612efb206c410ce4e438e8c8",
+  "application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+  "application_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+  "successful_extraction_driver": "4f1e2978e7ecc9666f8114cd93772f4f65faf328",
+  "successful_extraction_run": 46182063990,
+  "post_qualification_changed_paths": [
+    "docs/operations/materials-lab-authoring.md",
+    "docs/operations/pubpres-mainline-convergence.md",
+    "docs/reference/retrieval-questions-pubpres-mainline.json",
+    "docs/reference/status-and-roadmap.md",
+    "docs/reference/validation-evidence.md",
+    "tools/pubpres_mainline/extracted.py",
+    "tools/pubpres_mainline/reextract.py"
+  ],
+  "post_qualification_scope": "Five documentation files, explicit portable-authoring versus network-isolation receipt annotations, and admission of those exact documentation paths. No application/native/authoring/packaging/launcher inputs or execution assertions/watchdogs changed.",
+  "extracted_require_call_ASTs_identical": true,
+  "runtime_application_changed": false,
+  "native_input_change": false,
+  "refresh_evaluator_required": false,
+  "local_checks": {
+    "pubpres_tests": {
+      "passed": 76,
+      "source": "same working bytes subsequently committed at principal head"
+    },
+    "documentation": "passed in pinned companion layout",
+    "repository": "passed in pinned companion layout",
+    "historical_M11": "passed; historical integrity only",
+    "provider_policy": "passed",
+    "git_diff_check": "passed",
+    "focused_retrieval": {
+      "top_five": 6,
+      "total": 6,
+      "top_one": 5,
+      "mrr": 0.9167,
+      "answer_correctness_not_asserted": true
+    }
+  },
+  "hosted_documentation": {
+    "run": 46187152941,
+    "status": "success",
+    "draft_suppressed_provenance_substep": "skipped, not passing"
+  },
+  "skipped_draft_workflows": {
+    "Native C++ validation": 46187152823,
+    "GDExtension build and current Godot regression": 46187153050,
+    "Palette shader actual backend qualification": 46187152819,
+    "Issue 49 Water apparatus v2": 46187152932,
+    "Wave Flow native qualification": 46187152890
+  },
+  "cancelled_unchanged_focused_repeats": [
+    46182063897,
+    46187141003
+  ],
+  "cancelled_repeats_reason": "Qualification observer or result-label edits triggered the portable compiler workflow but changed no compiler/authoring/build inputs. Original successful focused evidence retained; cancellations are not passes.",
+  "physical_owner_evaluated": false,
+  "ready_authorized": false,
+  "merge_authorized": false,
+  "actually_merged": false,
+  "draft_hold": true,
+  "application_production_path_diff": {
+    "checked_paths": [
+      "godot",
+      "native",
+      "tools/material_catalogue",
+      "tools/ci/portable_compiler_utf8.py",
+      "tools/ci/portable_lld.py",
+      "tools/ci/ramcache_strata_lab_package.py",
+      "tools/package_materials_lab_candidate.py",
+      "tools/pubpres_mainline/package.py",
+      "tools/pubpres_mainline/launcher.py",
+      "tools/pubpres_mainline/qualification.py"
+    ],
+    "changed": [],
+    "all_changed_paths": [
+      ".github/pubpres-extracted-run.json",
+      ".github/workflows/pubpres-extracted-recovery.yml",
+      ".github/workflows/pubpres-mainline.yml",
+      "docs/audits/pubpres-delivery-recovery-20261128/extraction-handoff-recovery.json",
+      "docs/operations/materials-lab-authoring.md",
+      "docs/operations/pubpres-mainline-convergence.md",
+      "docs/reference/retrieval-questions-pubpres-mainline.json",
+      "docs/reference/status-and-roadmap.md",
+      "docs/reference/validation-evidence.md",
+      "tools/pubpres_mainline/extracted.py",
+      "tools/pubpres_mainline/extracted_linker_audit.py",
+      "tools/pubpres_mainline/reextract.py",
+      "tools/pubpres_mainline/run_extracted.py",
+      "tools/pubpres_mainline/test_extracted_linker_audit.py",
+      "tools/pubpres_mainline/test_extracted_process_identity.py",
+      "tools/pubpres_mainline/test_reextract.py"
+    ],
+    "basis": "All 16 changes are named qualification requests/workflows/drivers/tests, an adverse-evidence record and five canonical documentation files."
+  },
+  "independent_closure_review": {
+    "status": "clear",
+    "changed_paths": 7,
+    "unchanged_require_calls": 29,
+    "no_evaluator_refresh_required": true,
+    "resource_sampler_warning_count": 7
+  }
+}
