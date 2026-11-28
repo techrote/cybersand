@@ -127,6 +127,10 @@ def main():
     need(digest(engine) == ENGINE_SHA256[platform], "Exact official Godot4.7 is required")
     from measurement_inputs import validate_acquisition
     acquisition = validate_acquisition(args.acquisition, roots, runtimes, engine, args.candidate_commit)
+    need(Path(acquisition["candidate_controls"]["frozen"]["summary_path"]).resolve()==args.frozen_correctness.resolve()
+         and Path(acquisition["candidate_controls"]["water"]["summary_path"]).resolve()==args.water_correctness.resolve(),
+         "Requested correctness files differ from sealed exact-candidate controls")
+    need(set(args.case)<=set(acquisition["cases"]), "Requested cases exceed sealed measurement population")
     prerequisite_replay = subprocess.run([sys.executable, "-I", str(HERE / "replay_source_gates.py"),
         str(roots["C"]), str(args.frozen_correctness), str(args.water_correctness), str(runtimes["C"]),
         str(engine), args.candidate_commit], check=True, stdout=subprocess.PIPE, text=True)
