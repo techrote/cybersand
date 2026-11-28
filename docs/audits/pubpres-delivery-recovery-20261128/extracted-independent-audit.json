@@ -1,0 +1,179 @@
+{
+  "schema": "pubpres-independent-extracted-result-audit-v1",
+  "observed_utc": "2026-11-28T20:28:55Z",
+  "independent_run": {
+    "run_id": 46182063990,
+    "run_url": "https://github.com/techrote/cybersand/actions/runs/46182063990",
+    "job_id": 141093616853,
+    "workflow_conclusion": "success",
+    "elapsed": "43m9s",
+    "runner": "GitHub-hosted windows-2022; not the physical owner target machine",
+    "steps": {
+      "source_archive_gate_admission": "passed",
+      "uploaded_owner_archive_integrity": "passed",
+      "complete_extracted_execution": "passed",
+      "extracted_Lab_LLD_receipt_audit": "passed",
+      "complete_evidence_upload": "passed"
+    }
+  },
+  "source_custody": {
+    "application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+    "application_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+    "source_package_run_id": 46175797719,
+    "source_package_run_overall_conclusion": "failure",
+    "required_admitted_gate_count": 27,
+    "required_admitted_gates_all_passed": true,
+    "owner_archive_artifact_id": 15276792408,
+    "owner_archive_artifact_url": "https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408",
+    "owner_archive_outer_bytes": 1480355965,
+    "owner_archive_outer_sha256": "bad355ef6316441b15139ca9ab264d6de04f5cd45acb79aba13ab470e50e509b",
+    "inner_zip_bytes": 1480354691,
+    "inner_zip_sha256": "407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13",
+    "manifest_sha256": "e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a",
+    "extraction_driver_commit": "4f1e2978e7ecc9666f8114cd93772f4f65faf328",
+    "extraction_driver_tree": "cf1c101e80900f6c37dca28a26ff8130dd0b8f21",
+    "driver_role": "Corrected external extraction driver loaded its updated extracted.py and checked the seven original application reader paths and bytes against A621.",
+    "extracted_driver_sha256": "af0b5ada011d95394b2c71dedf52201811e15436ab5f8732b9a2036975525879",
+    "unchanged_application_reader_sha256": {
+      "tools/pubpres_mainline/common.py": "0028c4ce80c1e7f75dde7e2d8224ca30d62f851ae1debf5f24628f9917e39ace",
+      "tools/pubpres_mainline/package.py": "26a80f6102c830e1d6f93e5e358e3c3012b504efe224829ede4d33537b78d84b",
+      "tools/pubpres_mainline/qualification.py": "a5634b51006a77527c7f92784d2cd68dbd42b4b6d34f60f6698c4e8c8d12d623",
+      "tools/ci/ramcache_strata_lab_package.py": "9be6ede7f93c3a54d89b003a6590a17ef2dc6548ec043cc59b4a33f6b9fdfad8",
+      "tools/ci/ramcache_strata_qualification.py": "b5796e49b8dffc25ec0544634ceded4814629ed65e0ef7d5498e6883d1353b06",
+      "tools/package_ramcache_strata.py": "a0497e2712cc7013361d14a7ba30c2d080446d462660de0499d01084f91bb561",
+      "tools/ci/strata3_cold_launcher.py": "7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897"
+    }
+  },
+  "extracted_execution": {
+    "schema": "pubpres-mainline-extracted-evaluator-v1",
+    "status": "passed",
+    "source_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+    "source_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+    "installation_path_class": "nested path with spaces, parentheses and Ω",
+    "cold_shipped_launcher_was_first_engine_invocation": true,
+    "payload_after_execution": "all original payload and committed source bytes verified",
+    "physical_owner_evaluated": false,
+    "merge_authorized": false,
+    "raw_artifact": {
+      "id": 15279641622,
+      "name": "pubpres-independent-extracted-46182063990-1",
+      "bytes": 53093303,
+      "sha256": "6145acf5d757ebdcd0172a7da76b5a0d1da8616759e2e226f7c81bd6235018f7",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46182063990/artifacts/15279641622"
+    },
+    "raw_receipts": {
+      "extracted-verification.json": {"bytes": 16192, "sha256": "1e93e366ba6b614b78049e4b0b67f18a706ebe1dfc065392aabbef08f2c45974"},
+      "extracted-driver-custody.json": {"bytes": 1616, "sha256": "30ab711883f4f10f9f842a018dff4b4d7dfc81a6a0825323011a3e0350d6a9aa"},
+      "extracted-linker-audit.json": {"bytes": 3955, "sha256": "05f890493b7bde490e7eac70b0747c0ad92e88b039f0f6bd8b7d81186bc3961e"},
+      "persistent-shortcut-verification.json": {"bytes": 11786, "sha256": "8f6d4afb5fe317c32260122314e7b97ab418dad0211399ed804520096f9d686a"},
+      "lab/original/integration.json": {"bytes": 1103857, "sha256": "5a7144aad0e12df8ac062418808e9c879949105e1b47a95797e29045a0081a16"},
+      "runtime-modules.json": {"bytes": 21149, "sha256": "bf07ed56723b15cdcbc4429090a012c35876b4100eff713717daab2ce26e984b"}
+    }
+  },
+  "functional_coverage": {
+    "ramcache": {
+      "status": "passed",
+      "case_count": 12,
+      "cases": ["cache-off-reopen", "cache-off-write", "exit-fault", "import", "ramcache-reopen", "ramcache-write", "test_persistent_area_cache", "test_persistent_area_clock", "test_persistent_area_metadata_bounds", "test_persistent_area_native_bridge", "test_persistent_area_residency_native", "test_persistent_area_writeback"],
+      "all_original_semantic_readers_replayed": true,
+      "record_sha256": "2b0e1f18d61e91438d4e8c17fcdd9167cbd9b55446d1ba0f4ebe3372a6dd116c"
+    },
+    "strata": {
+      "status": "passed",
+      "case_count": 10,
+      "cases": ["boundaries-reopen", "boundaries-write", "import", "optical-motion", "optical-smoke", "preference-install", "preference-reopen", "test_strata2_actor_route", "test_strata2_mounted_failures", "test_strata2_workflow"],
+      "all_original_semantic_readers_replayed": true,
+      "record_sha256": "a01ba609d7611d801cc8cf617a31440fcd01581a19538ee284039443ab9fdd26"
+    },
+    "materials_lab": {
+      "status": "passed",
+      "integration_complete": true,
+      "integration_elapsed_seconds": 233.422,
+      "cases": ["import", "material-lab-author", "material-lab-reopen"],
+      "authoring": {"status": "passed", "exit_code": 0, "seconds": 184.219, "watchdog_seconds": 1800, "checks": 102, "complete": true, "failures": 0, "process_log_sha256": "c7ae4a5cfe87222044c88493bddb329c320ac274ab911c4fa9c010452ab3e657"},
+      "fresh_process_reopen": {"status": "passed", "exit_code": 0, "seconds": 26.062, "watchdog_seconds": 1800, "checks": 37, "complete": true, "failures": 0, "process_log_sha256": "dc08283a712893e1ebbc6c6fd40a9b9c6367e348071d947659aef579ac28e698"},
+      "world_receipt": {
+        "schema_id": "cybersand.material-lab.world-receipt",
+        "scenario": {"first": 2, "second": 3, "seed": 2, "ticks": 120, "workers": 1},
+        "reference_result_ok": true,
+        "candidate_result_ok": true,
+        "reference_native_executable_sha256": "73a4f35d5ce57956049b0ab30a73a2f72963cc86e30e71fa94aaf1bf9db89c3d",
+        "candidate_native_executable_sha256": "236118d9baef1b5ae36b74121867eb319af5fe346eaee2819105e945694ace2e",
+        "both_raw_argv_used_exact_packaged_gxx_and_one_fuse_ld_lld": true,
+        "source_snapshot_git_head": "a621611baeb6ff442954e402300c6e576b8a010c",
+        "source_snapshot_file_count": 116,
+        "source_snapshot_digest": "6e0fa460a96307abd9b451504e8ccf0c82a0c4191ffdc670ee2b17a9de44363d",
+        "source_snapshot_sidecar_sha256": "93c2c76d44502ad2133c13bdfb7461fb27b6801af7b6fe2b9d578094e510790b",
+        "ld_lld_child_process_observed": false,
+        "author_resource_sampler_warning_count": 7
+      }
+    }
+  },
+  "persistent_profile_reopen": {
+    "status": "passed",
+    "same_profile_session": "4a4fe2865f945c530492d282f82e27d3",
+    "revision_first": 4,
+    "revision_reopen": 7,
+    "first_and_reopen_native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+    "first_gui_instances": [
+      {"pid": 6792, "start_filetime_100ns": 134403684401790157, "exit_filetime_100ns": 134403684439741993},
+      {"pid": 1160, "start_filetime_100ns": 134403684439938156, "exit_filetime_100ns": 134403684601832366}
+    ],
+    "reopen_gui_instances": [
+      {"pid": 2888, "start_filetime_100ns": 134403684803840812, "exit_filetime_100ns": 134403684842754118},
+      {"pid": 5284, "start_filetime_100ns": 134403684842955154, "exit_filetime_100ns": 134403684976002354}
+    ],
+    "all_first_instances_exited_before_earliest_reopen_start": true,
+    "normal_window_close_both_processes": true,
+    "validator": "Current recovery driver validates exact PID plus creation identity and non-overlapping lifetimes; numeric PID overlap alone is not used as a failure."
+  },
+  "toolchain_and_runtime": {
+    "godot": {"version": "4.7-stable (official)", "binary_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"},
+    "compiler": {"path": "dependencies/cxx/bin/g++.exe", "version": "MinGW GCC 14.2.0", "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c"},
+    "linker": {
+      "version": "LLD 23.1.0",
+      "status": "verified",
+      "archive_sha256": "ae601f4e0f72bbdf441ad2df8bb16f037e2e9251559ea6b37b4057aef39c06c3",
+      "lld_files_checked": 14,
+      "license_files_checked": 6,
+      "compiler_executables_checked": 15,
+      "compiler_utf8_marker_sha256": "cfe3237835548faf0066d659ed05391f6314cb2bf4bd2156406446ffb1344708",
+      "portable_linker_marker_sha256": "bb5ce55c13cf5220a0d05dd7d4178a64f61889d4d1d0c74a277ef6cc276fbb6b",
+      "audit_status": "passed",
+      "process_level_lld_child_observed": false
+    },
+    "native_runtime": {
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "custody": "Existing exact-input-equivalence reuse; this extraction did not build a new native binary at A621."
+    }
+  },
+  "loaded_modules": {
+    "status": "passed",
+    "module_count": 3,
+    "enumeration_error_count": 0,
+    "sha256": {
+      "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    },
+    "record_sha256": "bf07ed56723b15cdcbc4429090a012c35876b4100eff713717daab2ce26e984b"
+  },
+  "delivery_and_limitations": {
+    "collect_results_cmd": {"exit_code": 0, "files": 15, "omitted": 0, "zip_bytes": 1434559, "zip_sha256": "e26d89e30bc4e310581ce451480a9c838b93f1d5d6a18839f47718b08171a3c1"},
+    "verify_evaluator_cmd": {"exit_code": 0, "verified_source_commit": "a621611baeb6ff442954e402300c6e576b8a010c", "verified_source_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b"},
+    "final_payload_integrity": "passed; original payload and committed source bytes verified",
+    "network_isolation_receipt_in_this_extraction": false,
+    "network_claim_scope": "This extraction's offline_authoring.status is tied to compiler and exact source-snapshot validation, but its raw receipt contains no firewall service/profile/rule state. Separate focused firewall evidence is run 46174511004, artifact 15275506430, source c04f4b8; it is not a substitute for this A621 extracted run.",
+    "physical_owner_evaluated": false,
+    "Ryzen_5600X_TITAN_RTX_qualification": false,
+    "merge_authorized": false,
+    "actually_merged": false,
+    "required_disposition": "Draft/HOLD pending physical owner acceptance and explicit promotion authorization"
+  },
+  "preserved_adverse_history": {
+    "prior_failed_extraction_run_id": 46180803063,
+    "prior_raw_artifact_id": 15277227648,
+    "failure": "Numeric PID overlap from legitimate PID reuse triggered a false freshness refusal. The new run records creation-time identities and ordered non-overlapping process lifetimes; the old evidence remains preserved."
+  }
+}

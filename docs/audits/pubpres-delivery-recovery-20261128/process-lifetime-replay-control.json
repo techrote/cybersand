@@ -1,0 +1,268 @@
+{
+  "schema": "pubpres-process-lifetime-replay-control-v1",
+  "observed_at_utc": "2026-11-28T20:20:51.476194Z",
+  "scope": "Focused replay of the process-lifetime validator against unchanged records from the failed extracted run. No application, archive, raw observation, or original failure record was edited. This is not a complete extracted-package gate or physical owner acceptance.",
+  "source_custody": {
+    "application": {
+      "commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+      "source_from": "original extracted-verification.json"
+    },
+    "failed_qualification_driver": {
+      "commit": "e3ff74b046fbadb5da29a6b5195beb4dc1a175ad",
+      "tree": "c87ccfd233f03d99cfb4163b186baabcc53f0286",
+      "source_from": "GitHub Actions run metadata"
+    },
+    "replay_qualification_driver": {
+      "commit": "4f1e2978e7ecc9666f8114cd93772f4f65faf328",
+      "tree": "cf1c101e80900f6c37dca28a26ff8130dd0b8f21",
+      "validator_path": "tools/pubpres_mainline/extracted.py",
+      "validator_file_sha256": "af0b5ada011d95394b2c71dedf52201811e15436ab5f8732b9a2036975525879",
+      "validator_git_blob": "113305f1bbe7e85a584b69706befccf21de73695",
+      "process_identity_unit_test_path": "tools/pubpres_mainline/test_extracted_process_identity.py",
+      "process_identity_unit_test_sha256": "5e2a57fa3358ab9a6f7a7fd31a1ac9f8706fea8ac47d2465fd3053ef5c7ae4b6"
+    },
+    "application_and_driver_are_separate_identities": true
+  },
+  "original_failed_run_artifact": {
+    "run_id": 46180803063,
+    "run_attempt": 1,
+    "driver_commit": "e3ff74b046fbadb5da29a6b5195beb4dc1a175ad",
+    "head_branch": "codex/pubpres-playability-final-001-20261124",
+    "run_conclusion": "failure",
+    "artifact": {
+      "id": 15277227648,
+      "name": "pubpres-independent-extracted-46180803063-1",
+      "bytes": 223857,
+      "sha256": "567c1fbbaf7a8dc07d4cab9d7ecd7f1a2c26680f5beb3c46d5b54e635ebe1a89",
+      "digest_source": "GitHub Actions artifact API metadata; original artifact is retained unchanged in GitHub"
+    },
+    "application_package": {
+      "commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+      "manifest_sha256": "e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a",
+      "inner_archive_bytes": 1480354691,
+      "inner_archive_sha256": "407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13"
+    },
+    "original_failure_record": {
+      "status": "failed",
+      "error": "ValueError: Fresh persistent process did not reopen the same saved profile",
+      "extracted_verification_sha256": "60fee78c71146684bfbde97c519faf83b01220140fb85feb7f172a5e6aed8113",
+      "readiness_sessions_same": true
+    },
+    "raw_record_files": {
+      "evaluator-download-admission.json": {
+        "bytes": 3661,
+        "sha256": "8248202a0767b94e4197560c7c87e1750dc814dff2c9fbdb927845b50511a48a"
+      },
+      "extracted-verification.json": {
+        "bytes": 10279,
+        "sha256": "60fee78c71146684bfbde97c519faf83b01220140fb85feb7f172a5e6aed8113"
+      }
+    }
+  },
+  "profile_and_process_replay": {
+    "profile_session_id": "69e8d6f3e6a75e65db627a168e323b76",
+    "profile_validation": "Read-only tools/package_ramcache_strata.py::read_persistent_profile, against each unchanged original-profile directory and the source-matched native digest recorded by the original cold-launch owner readback.",
+    "process_lifetime_validation": "Read-only tools/pubpres_mainline/extracted.py::validate_fresh_persistent_processes, called with actual Win32 held-handle GUI lifetime rows selected by exact shipped GUI executable path.",
+    "phases": [
+      {
+        "phase": "persistent-shortcut-first",
+        "process_receipt": {
+          "pid": 6204,
+          "exit_code": 0,
+          "lifetimes_sha256": "a9db3afa3fd2bb8f6526ef39237e817df7cdd347e615a63a2750b6fe8b65c64c",
+          "resources_sha256": "00872c16bd7213e2e0fc5f99e9441578b2e7b2560618ccca6846fc3b05e3690c",
+          "log_sha256": "ec68a43e3f14a984a501f1c9ee0b9ce13fbe9b712d0fe1a1c6ebc85360871e58",
+          "persistent_close_owner": {
+            "pid": 2444,
+            "start_id": 134403675902352069,
+            "readiness_revision": 3
+          }
+        },
+        "profile_readback": {
+          "session_id": "69e8d6f3e6a75e65db627a168e323b76",
+          "revision": 4,
+          "active_area": "a",
+          "manifest_sha256": "677c1c9555d3bcea01848249ff5f2509fa3bb9636b37e2ccc91b0c407663f411",
+          "files_sha256": {
+            "area-a-6f6a7ba2041eaec67e561f8e8016f179.cypa": "6b05ad3c728953573871cc31bc6b2168405c9ed96de71042fa22ae7d89bd2039",
+            "area-a-8f0799d46c34ea400b9dd9f22b4375b3.cypa": "fbe480ea67ab648aa9b5ba5935c3e16ce774e7aa8b44a8c93fa791f0346df717",
+            "area-b-f7aa2600ea2f442bfbc9c69874fb3685.cypa": "d96e9e8ef23bba42079ac882137d19725048c63710a98df23997ef4e7dd4ece8",
+            "area-c-3597d79dea8a87e75f21862e998e41d3.cypa": "d00654d815f4898045be47052ae4994cdae4a52ba170d45dd7adf35eae5fee83",
+            "current.cypm": "677c1c9555d3bcea01848249ff5f2509fa3bb9636b37e2ccc91b0c407663f411",
+            "previous.cypm": "b6a9dd68f1cbd0fef4d7ce02395332ee66f22afd14817732ea7b5730bdf66f40",
+            "profile.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "readback_native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+        },
+        "gui_engine_process_instances": [
+          {
+            "pid": 1784,
+            "start_id": 134403675869935149,
+            "exit_filetime_100ns": 134403675902158573,
+            "creation_filetime_100ns": 134403675869935149,
+            "parent_pid": 4512,
+            "image_path": "D:\\a\\_temp\\Owner (PUBPRES) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+            "exited": true,
+            "exit_code": 0
+          },
+          {
+            "pid": 2444,
+            "start_id": 134403675902352069,
+            "exit_filetime_100ns": 134403676023617671,
+            "creation_filetime_100ns": 134403675902352069,
+            "parent_pid": 5844,
+            "image_path": "D:\\a\\_temp\\Owner (PUBPRES) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+            "exited": true,
+            "exit_code": 0
+          }
+        ],
+        "raw_files": {
+          "process.json": {
+            "bytes": 3805,
+            "sha256": "f033269a139617710c3ed5da4b153baacba0999a944110d8aa95d344ec57c33c"
+          },
+          "lifetimes.json": {
+            "bytes": 9536,
+            "sha256": "a9db3afa3fd2bb8f6526ef39237e817df7cdd347e615a63a2750b6fe8b65c64c"
+          },
+          "resources.json": {
+            "bytes": 85276,
+            "sha256": "00872c16bd7213e2e0fc5f99e9441578b2e7b2560618ccca6846fc3b05e3690c"
+          },
+          "process.log": {
+            "bytes": 2247,
+            "sha256": "ec68a43e3f14a984a501f1c9ee0b9ce13fbe9b712d0fe1a1c6ebc85360871e58"
+          }
+        },
+        "resource_process_inventory_errors": [
+          "process_observation_unavailable:4560:OSError"
+        ]
+      },
+      {
+        "phase": "persistent-shortcut-reopen",
+        "process_receipt": {
+          "pid": 5376,
+          "exit_code": 0,
+          "lifetimes_sha256": "d0b5d2d9049c38449342be00991855ca86fe53490ac086121f60ae0bb74b14de",
+          "resources_sha256": "a99fc2a70d33642a5523e46aa56280f869df3dc8e03cbc1dcd0d0825779bf538",
+          "log_sha256": "c83921b4731cb0e46a3bf6415cb8c532515d607fe326e5ed439d7e2a09931d2f",
+          "persistent_close_owner": {
+            "pid": 1784,
+            "start_id": 134403676215028965,
+            "readiness_revision": 6
+          }
+        },
+        "profile_readback": {
+          "session_id": "69e8d6f3e6a75e65db627a168e323b76",
+          "revision": 7,
+          "active_area": "a",
+          "manifest_sha256": "47a67c3d856908e80611f959d7949a15a450b60dbf5e2845ec136cbdd2059804",
+          "files_sha256": {
+            "area-a-141e166bb3d7a41e743ed2d679f718fe.cypa": "a71bcccb8a74123ea20acc6abe3b31fec6e4b7f4178155f69c2fd95315a04458",
+            "area-a-b5bc2029da9c6438c3e43eca49749219.cypa": "2963be2b3a81b808356b9b3c8b9aa91cb48c981ff7e4e79f25927b202a79f393",
+            "area-b-f7aa2600ea2f442bfbc9c69874fb3685.cypa": "d96e9e8ef23bba42079ac882137d19725048c63710a98df23997ef4e7dd4ece8",
+            "area-c-3597d79dea8a87e75f21862e998e41d3.cypa": "d00654d815f4898045be47052ae4994cdae4a52ba170d45dd7adf35eae5fee83",
+            "current.cypm": "47a67c3d856908e80611f959d7949a15a450b60dbf5e2845ec136cbdd2059804",
+            "previous.cypm": "2335a7e5687452cc271be8b53bd83f80f96765d0d8ad576309ca8521a485e0d9",
+            "profile.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "readback_native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+        },
+        "gui_engine_process_instances": [
+          {
+            "pid": 5872,
+            "start_id": 134403676182709286,
+            "exit_filetime_100ns": 134403676214834286,
+            "creation_filetime_100ns": 134403676182709286,
+            "parent_pid": 4560,
+            "image_path": "D:\\a\\_temp\\Owner (PUBPRES) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+            "exited": true,
+            "exit_code": 0
+          },
+          {
+            "pid": 1784,
+            "start_id": 134403676215028965,
+            "exit_filetime_100ns": 134403676319626393,
+            "creation_filetime_100ns": 134403676215028965,
+            "parent_pid": 3208,
+            "image_path": "D:\\a\\_temp\\Owner (PUBPRES) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+            "exited": true,
+            "exit_code": 0
+          }
+        ],
+        "raw_files": {
+          "process.json": {
+            "bytes": 4110,
+            "sha256": "ab48f30969995531205b4f6a9e1b9053445c5ebe79ea40ea1b1020ebb7a69d53"
+          },
+          "lifetimes.json": {
+            "bytes": 11774,
+            "sha256": "d0b5d2d9049c38449342be00991855ca86fe53490ac086121f60ae0bb74b14de"
+          },
+          "resources.json": {
+            "bytes": 82320,
+            "sha256": "a99fc2a70d33642a5523e46aa56280f869df3dc8e03cbc1dcd0d0825779bf538"
+          },
+          "process.log": {
+            "bytes": 2247,
+            "sha256": "c83921b4731cb0e46a3bf6415cb8c532515d607fe326e5ed439d7e2a09931d2f"
+          }
+        },
+        "resource_process_inventory_errors": [
+          "process_observation_unavailable:8096:OSError"
+        ]
+      }
+    ],
+    "legacy_bare_pid_control": {
+      "predicate": "set(first_engine_pids).isdisjoint(set(reopen_engine_pids))",
+      "first_engine_pids": [
+        1784,
+        2444
+      ],
+      "reopen_engine_pids": [
+        1784,
+        5872
+      ],
+      "intersection": [
+        1784
+      ],
+      "disjoint": false,
+      "disposition": "The original bare-PID rule refuses this actual record because PID 1784 was reused after the first instance exited."
+    },
+    "exact_instance_control": {
+      "first_instances": [
+        [
+          1784,
+          134403675869935149
+        ],
+        [
+          2444,
+          134403675902352069
+        ]
+      ],
+      "reopen_instances": [
+        [
+          1784,
+          134403676215028965
+        ],
+        [
+          5872,
+          134403676182709286
+        ]
+      ],
+      "exact_instance_populations_disjoint": true,
+      "all_first_instances_exited_before_reopen": true,
+      "latest_first_exit_filetime_100ns": 134403676023617671,
+      "earliest_reopen_start_filetime_100ns": 134403676182709286,
+      "current_validator_result": "passed"
+    }
+  },
+  "disposition": {
+    "focused_validator_control": "passed on the unchanged actual failure records",
+    "complete_extracted_package_gate": "failed in original run; not rerun or claimed passed by this focused replay",
+    "physical_owner_acceptance": "HOLD",
+    "mainline_promotion": "DRAFT/HOLD"
+  }
+}

@@ -16,7 +16,12 @@ related-documents: [ordinary-and-fire-resulting-source-audit.json, ../pubpres-ma
 
 The exact-source evaluator artifact is [run 46175797719, artifact 15276792408](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408). Its inner ZIP is **1,480,354,691 bytes**, SHA-256 `407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13`; package manifest SHA-256 `e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a`. It binds application commit `a621611baeb6ff442954e402300c6e576b8a010c`, tree `b138e9361826ec6f7e0f73196c08021ed2540f9b`.
 
-**This artifact is not yet independently extracted-package qualified.** The corrected independent extraction route is in progress. Do not mark its package qualification PASS until that route completes and the recovery ledger is refreshed with its result.
+**This artifact passed complete independent extracted-package qualification** in
+[run 46182063990](https://github.com/techrote/cybersand/actions/runs/46182063990),
+including the real Lab Build + run comparison and fresh-process reopen. The
+[final custody ledger](delivery-custody-final.md) binds source, manifest, archive,
+raw receipts and the separate qualification driver. It is ready for physical
+owner evaluation; physical acceptance and mainline promotion remain HOLD.
 
 ## Physical evaluation route
 
@@ -56,7 +61,7 @@ The [package acceptance checklist](https://github.com/techrote/cybersand/blob/a6
 
 ## Promotion checklist
 
-1. Complete and publish the full independent extraction and execution of artifact 15276792408, including Materials Lab compile/run, save and fresh-process reopen, diagnostics collection, verifier, payload integrity and source checks. Keep the separate focused firewall control as a separate offline-scope result. Update this guide and the evidence ledger with the actual run and artifact result.
+1. **Completed:** full independent extraction and execution of artifact 15276792408 passed in run 46182063990, including real Materials Lab compile/run, save and fresh-process reopen, diagnostics, verifier and payload/source checks. Preserve this exact ZIP and receipts. The focused firewall result remains separate offline evidence; a changed application or payload needs appropriate new qualification.
 2. Complete the physical NVIDIA rows above on the exact resulting-source package. Return the collected ZIP/checksum and an owner decision on the performance deficits and residual observations.
 3. Keep PR #767 **Draft / HOLD** until the owner explicitly authorizes promotion. Physical evaluation alone does not grant permission to change PR readiness or merge.
 4. After explicit authorization, move to Ready only with exact-head Documentation/provenance checks and every applicable Native C++, GDExtension/Godot, scoped Water and other promotion gate completed or explicitly dispositioned. Never report a gate skipped by Draft suppression as passing; run its exact-head equivalent where allowed.
@@ -66,7 +71,7 @@ The [package acceptance checklist](https://github.com/techrote/cybersand/blob/a6
 |---|---|
 | Implemented corrective candidate | Present at `a621611baeb6ff442954e402300c6e576b8a010c` |
 | Resulting-source hosted sustained/fire execution | Passed for the named workloads; performance acceptance remains open |
-| Complete independent extraction of artifact 15276792408 | **In progress / not yet qualified** |
+| Complete independent extraction of artifact 15276792408 | **Passed — run 46182063990; physical acceptance remains separate** |
 | Physical owner evaluation on NVIDIA TITAN RTX | **Not run / HOLD** |
 | Explicit authorization to Ready or merge | **Not granted** |
 | Authorized for merge / actually merged | **No / no** |

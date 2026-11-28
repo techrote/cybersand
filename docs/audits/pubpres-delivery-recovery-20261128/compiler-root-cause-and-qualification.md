@@ -2,7 +2,7 @@
 title: PUBPRES portable compiler root cause and qualification
 status: Current
 document-kind: evidence
-scope: Source-bound diagnosis and focused Windows portable Materials Lab compiler evidence; not complete evaluator qualification
+scope: Source-bound portable Materials Lab compiler diagnosis, focused offline evidence and resulting extracted qualification
 canonical-for: []
 last-reviewed: 2026-11-28
 related-documents: [original-compiler-reproduction.json, utf8-resource-insertion-diagnostic.json, utf8-relocation-correction-local.json, utf8-linker-file-open-refusal.json, utf8-candidate-local-validation.json, lld-candidate-local-controls.json, focused-windows-success.json, ../pubpres-mainline-convergence-20261128/independent-delivery-custody.md, ../../operations/materials-lab-authoring.md]
@@ -10,7 +10,7 @@ related-documents: [original-compiler-reproduction.json, utf8-resource-insertion
 
 # PUBPRES portable compiler root cause and qualification — 2026-11-28
 
-This record separates observed failures from source-based explanations and records the narrow focused Windows success. It does not qualify the complete extracted evaluator, the ordinary application, or physical-owner acceptance. PR #767 remains Draft/HOLD; merge and promotion remain unauthorized.
+This record separates observed failures from source-based explanations and records the focused Windows success. The complete extracted evaluator later passed in run 46182063990 as bound by the final custody ledger; focused controls and physical owner acceptance remain separate evidence. PR #767 remains Draft/HOLD; merge and promotion remain unauthorized.
 
 ## Observed failure boundaries
 
@@ -42,7 +42,18 @@ The concise result and artifact identities are in [focused-windows-success.json]
 
 These compiler changes do not modify production C++ inputs. The existing native objects remain bound to the original native build; they were not rebuilt or relabelled as a newer compilation. The established custody record accounts for **115 native inputs plus 8 build inputs (123 total)** and requires exact input equivalence before reuse. The source/runtime and original build identities are in the [independent delivery custody record](../pubpres-mainline-convergence-20261128/independent-delivery-custody.md); the original native build source remains `b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34`.
 
-**Complete extracted-package qualification is pending.** The focused six-path and offline World result does not establish a newly built 1.4 GB evaluator, independent archive extraction, shipped launcher, durable save/reopen, downstream extracted features, runtime module loading, diagnostics collection, or final payload integrity. Do not promote this evidence to a complete evaluator pass. Physical owner acceptance remains HOLD and PR #767 remains Draft/HOLD.
+**Complete extracted-package qualification subsequently passed** in
+[run 46182063990](https://github.com/techrote/cybersand/actions/runs/46182063990) for
+application `a621611baeb6ff442954e402300c6e576b8a010c`, including real mounted Lab
+Build + run comparison (102 checks, zero failures) and fresh-process reopen
+(37 checks). The [final custody ledger](delivery-custody-final.md) and independent
+raw receipt audit bind the exact archive and separate driver. This full route
+did not enforce network isolation; the focused firewall-controlled World run
+supplies that separate offline evidence. Actual linker-child process paths were
+observed in the focused witness; the full extraction's LLD audit proves compiler
+argv and dependency/source custody and explicitly records no linker-child
+sampling. Lab resource coverage is partial where the sampler reported refusals.
+Physical owner acceptance remains HOLD and PR #767 remains Draft/HOLD.
 
 ## Primary sources and retained evidence
 

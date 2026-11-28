@@ -5,12 +5,12 @@ document-kind: evidence
 scope: Exact Windows evaluator, independently executed qualification, native reuse and outstanding owner and promotion decisions
 canonical-for: []
 last-reviewed: 2026-11-28
-related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, measurement-observer-disposition.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
+related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, measurement-observer-disposition.json, process-lifetime-replay-control.json, extracted-independent-audit.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
 ---
 
 # PUBPRES delivery recovery — custody and acceptance
 
-**Draft/HOLD. Independent extraction is in progress; the evaluator is not yet qualified.**
+**Complete independent Windows extraction and portable authoring qualified. PR #767 remains Draft/HOLD.**
 No physical owner acceptance, Ready promotion or merge authorization follows from this record.
 
 ## Exact application and separate qualification driver
@@ -44,8 +44,8 @@ This is not a relabelled application or a new native compilation.
 [Actual uploaded evaluator artifact 15276792408](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
 contains one complete Windows ZIP; no companion dependency artifact is needed.
 Download the Actions artifact and extract the Windows ZIP inside it, keeping its
-contents together. Until independent extraction completes, this link is a built
-candidate rather than an accepted delivery.
+contents together. This exact archive passed the complete independent extraction route; it is
+ready for physical owner evaluation, with acceptance and promotion still on HOLD.
 
 | Archive contract | Identity |
 | --- | --- |
@@ -78,12 +78,17 @@ campaign is **failed** because its independent extraction invocation lacked the
 archive argument; no extracted application launched in that job.
 
 The [replacement extraction campaign 46182063990](https://github.com/techrote/cybersand/actions/runs/46182063990)
-uses a separate Windows runner and must pass the entire original route, including
+used a separate Windows runner and passed the entire original route, including
 the actual uploaded archive, shipped cold launcher, persistent close/reopen,
 all extracted RAMCACHE/Strata/Lab entries, real World compilation and Lab reopen,
 compiler receipt, loaded-module observation, collector, verifier and final full
-payload/source verification. Its additional linker audit must pass independently.
-**Result: pending.**
+payload/source verification. Its additional linker audit also passed independently.
+**Result: passed**, Windows job 141093616853, 43 minutes 9 seconds. The [raw
+execution artifact](https://github.com/techrote/cybersand/actions/runs/46182063990/artifacts/15279641622)
+is 53,093,303 bytes, GitHub digest
+`6145acf5d757ebdcd0172a7da76b5a0d1da8616759e2e226f7c81bd6235018f7`.
+The [independent raw-evidence audit](extracted-independent-audit.json) records the
+original receipts and the limits of the process/resource observations.
 
 The first recovery driver [46180578961](https://github.com/techrote/cybersand/actions/runs/46180578961)
 failed a new unit fixture before archive admission because Windows short and long
@@ -99,14 +104,26 @@ native area blobs verified. Its downstream RAMCACHE/Strata/Lab/collector/verifie
 phases were not reached. Its failed outcome and [raw artifact 15277227648](https://github.com/techrote/cybersand/actions/runs/46180803063/artifacts/15277227648)
 remain preserved (223,857 bytes; artifact digest
 `567c1fbbaf7a8dc07d4cab9d7ecd7f1a2c26680f5beb3c46d5b54e635ebe1a89`).
-No partial result replaces execution of the entire corrected route.
+No partial result replaces execution of the entire corrected route. The
+[focused genuine-data replay](process-lifetime-replay-control.json) also shows
+that the original bare-PID predicate refused the unchanged old records at PID
+1784, while the corrected exact-instance validator accepts their distinct
+creation identities and ordered exits. This replay does not change the failed
+old campaign into a pass.
 
 The [focused Windows gate 46174511004](https://github.com/techrote/cybersand/actions/runs/46174511004)
 passed all six installation paths, actual compiler/front-end/assembler/collect2/
 LLD process observations and real generated reference/candidate World execution.
 Its per-executable firewall controls establish offline authoring within that
 focused route. The complete extraction route is a separate assertion and does
-not itself block network access. See the [compiler diagnosis and qualifications](compiler-root-cause-and-qualification.md).
+not itself block network access. See the [compiler diagnosis and qualifications](compiler-root-cause-and-qualification.md). The successful extracted
+receipt's legacy `offline_authoring` key and scope text are not a network-block
+receipt; its contents establish compiler/source identity. The focused firewall
+witness supplies the separate offline proof. The extraction's additional LLD
+audit explicitly records no process-level linker-child observation. Lab author
+resource sampling includes PID-reuse refusals and unavailable-process warnings,
+so its resource coverage is partial; required semantic authoring/reopen checks
+passed. No missing resource sample receives credit.
 
 Local resulting-driver controls passed: 76 PUBPRES tests, including 21 new archive
 admission/linker/process-identity controls; pinned Actionlint 1.7.12; CI provider policy; current
@@ -118,6 +135,23 @@ not passing. Skipped Draft-only runtime/promotion checks are not passes. The
 automatically triggered unchanged compiler-witness repeat 46182063897 was
 intentionally cancelled; it is not counted as a pass and does not replace the
 original successful focused campaign.
+
+The passed extracted receipt SHA-256 is
+`1e93e366ba6b614b78049e4b0b67f18a706ebe1dfc065392aabbef08f2c45974`;
+the LLD audit SHA-256 is
+`05f890493b7bde490e7eac70b0747c0ad92e88b039f0f6bd8b7d81186bc3961e`;
+the driver custody SHA-256 is
+`30ab711883f4f10f9f842a018dff4b4d7dfc81a6a0825323011a3e0350d6a9aa`.
+The original persistent close/reopen receipt SHA-256 is
+`8f6d4afb5fe317c32260122314e7b97ab418dad0211399ed804520096f9d686a`.
+Lab author/reopen completed **102/37 checks**, with zero semantic failures.
+Actual loaded-module receipt SHA-256 is
+`bf07ed56723b15cdcbc4429090a012c35876b4100eff713717daab2ce26e984b`.
+Both shipped collector and verifier commands exited zero; the actual collected
+results ZIP SHA-256 is
+`e26d89e30bc4e310581ce451480a9c838b93f1d5d6a18839f47718b08171a3c1`.
+Final verification reported all original payload and committed source bytes
+verified. Build-time manifest bytes remain unchanged.
 
 ## Native runtime custody
 
