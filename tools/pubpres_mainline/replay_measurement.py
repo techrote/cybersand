@@ -21,7 +21,7 @@ def refusal_controls(data, events, role):
         change(receipt, rows)
         try:
             adapt_trace(receipt, rows, source_role=role)
-        except (EvidenceError, KeyError, TypeError) as error:
+        except EvidenceError as error:
             cases[name] = str(error)
         else:
             raise EvidenceError("Mutation was accepted: " + name)
@@ -44,6 +44,11 @@ def refusal_controls(data, events, role):
     if held:
         case("held_ticket_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution")["executed_ticket_identity"].__setitem__("tick",-1))
         case("held_origin_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution").__setitem__("origin_callback_id",999999))
+    witnessed=next((r for r in events if r.get("event")=="held_service_execution" and r.get("ticket_bindings")),None)
+    if witnessed:
+        case("held_bindings_removed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"].clear())
+        case("held_binding_world_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"][0]["ticket"].__setitem__("world_generation",999999))
+        case("held_binding_commands_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution" and r.get("ticket_bindings"))["ticket_bindings"][0]["ticket"].__setitem__("commands",[]))
     return cases
 
 
