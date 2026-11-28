@@ -82,10 +82,14 @@ def cohort(arms, sources, engine, registered):
         selected = [dict(arms[index], index=order) for order, index in enumerate(indices)]
         comparisons[role] = compare_registered_direction(selected, reference=role)
     parity_ok = len(parity["pairs"]) == 15 and all(row["bodies_equal"] and row["admitted_moves_equal"] for row in parity["pairs"])
+    for comparison in comparisons.values():
+        comparison["physical_outcome_attribution_qualified"] = parity_ok
+        comparison["attribution_scope"] = "First 144 genuine physical steps and exact admitted moves across all fifteen pairs; raw direction remains descriptive if this fails."
     return {"physical_outcome_parity": parity, "all_equal_step_pairs_match": parity_ok,
+            "comparative_timing_window": "first_144_steps",
             "registered_direction": comparisons, "physical_targets": targets,
             "comparative_timing_qualified": parity_ok,
-            "scope": "Raw rates/tails remain descriptive if any equal-step outcome differs. No physical monitor acceptance."}
+            "scope": "First-144 comparison only. Whole-capture rates/tails/targets are descriptive; raw direction remains descriptive if any of fifteen equal-step body/input outcomes differs. No physical monitor acceptance."}
 
 
 def main():

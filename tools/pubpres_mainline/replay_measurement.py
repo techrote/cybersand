@@ -8,6 +8,7 @@ import argparse
 import copy
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 from measurement_observer import adapt_trace, EvidenceError
 from measurement_custody import admit_capture, registered_sources
@@ -78,7 +79,27 @@ def main():
     for spec in args.receipt:
         role, path=spec.split("=",1)
         data,events,custody=admit_capture(Path(path),role=role,registered=registered,source_root=args.source_root)
-        reports.append({"custody":custody,"observation":adapt_trace(data,events,source_role=role),
+        custody_refusals={}
+        with tempfile.TemporaryDirectory(prefix="pubpres-measurement-custody-") as directory:
+            original=Path(path)
+            copied=Path(directory)/"receipt.json"
+            copied.write_bytes(original.read_bytes())
+            copied.with_name("receipt-events.jsonl").write_bytes(original.with_name(original.stem+"-events.jsonl").read_bytes()+b" ")
+            try:
+                admit_capture(copied,role=role,registered=registered,source_root=args.source_root)
+            except EvidenceError as error:
+                custody_refusals["original_raw_digest_changed"]=str(error)
+            else:
+                raise EvidenceError("Changed original raw trace was accepted")
+        foreign_role=next(other for other in registered if other!=role)
+        try:
+            admit_capture(Path(path),role=foreign_role,registered=registered,source_root=args.source_root)
+        except EvidenceError as error:
+            custody_refusals["foreign_registered_source_role"]=str(error)
+        else:
+            raise EvidenceError("Foreign registered source role was accepted")
+        reports.append({"custody":custody,"custody_refusals":custody_refusals,
+                        "observation":adapt_trace(data,events,source_role=role),
                         "refusals":refusal_controls(data,events,role)})
     if set(r["custody"]["role"] for r in reports)!={"M","P","C"}: raise EvidenceError("All three original application roles required")
     report={"schema":"pubpres-measurement-raw-replay-v1","complete":True,"roles":reports,

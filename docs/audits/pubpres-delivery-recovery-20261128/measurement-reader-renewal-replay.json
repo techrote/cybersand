@@ -13,6 +13,10 @@
         "receipt_sha256": "d3685da700b5b45c8e88aefbbe1db6a2a38c7c4ef64ba8d4b04a58c356f591be",
         "trace_sha256": "d361573d1881e081694e421022cf5996a550afdf10c6cdae47488700c7653d30"
       },
+      "custody_refusals": {
+        "original_raw_digest_changed": "raw event trace digest changed",
+        "foreign_registered_source_role": "receipt source differs from registered application role"
+      },
       "observation": {
         "schema": "pubpres-measurement-observer-v2",
         "source_role": "M",
@@ -57,6 +61,10 @@
         "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
         "receipt_sha256": "1059c6ab54df818c88aa45b1e478c81ee97ed305e852de69a29e4ab562e6dda8",
         "trace_sha256": "8320ac0e273eef2b389db4413e1c3ea6de1e04de480653cd0d81f75a13a123a6"
+      },
+      "custody_refusals": {
+        "original_raw_digest_changed": "raw event trace digest changed",
+        "foreign_registered_source_role": "receipt source differs from registered application role"
       },
       "observation": {
         "schema": "pubpres-measurement-observer-v2",
@@ -104,6 +112,10 @@
         "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
         "receipt_sha256": "d54846fe4f35ab7213ce62219e48fb8f51ea3f33670b1933155b911b166abaed",
         "trace_sha256": "390bec69a3cb3b7a8a609db7110de86e340f00e7d8864b6f133356980a51c34f"
+      },
+      "custody_refusals": {
+        "original_raw_digest_changed": "raw event trace digest changed",
+        "foreign_registered_source_role": "receipt source differs from registered application role"
       },
       "observation": {
         "schema": "pubpres-measurement-observer-v2",
@@ -197,7 +209,7 @@
     "tools/pubpres_mainline/measurement_observer.py": "26fbab720419cce0d7616cc37b64e3aaefa9c6dcbc30c0a5c5c8aca40791fc16",
     "tools/pubpres_mainline/measurement_registered_renderer.py": "017c533670b78fa07b42e9b9ed2b5b15e98b6e408a7a50997dd8d17f5d262fa3",
     "tools/pubpres_mainline/measurement_custody.py": "05b0222ac51b705f915863b1de2e130664e6d1420cfa7cb045efb54db0f138d0",
-    "tools/pubpres_mainline/replay_measurement.py": "da0ddf2c5d025879d2ba3458b28e0cd5e522698dcbc148c6132820956d43e9e2"
+    "tools/pubpres_mainline/replay_measurement.py": "3e99c4a0baa1d66ddef7865d10267d6589ba34114a6450924eb12e42f8627751"
   },
   "verified_reader_checkpoint": "543659d83 plus exact +1 renewal and extra four raw mutation controls recorded by reader_files_sha256"
 }
