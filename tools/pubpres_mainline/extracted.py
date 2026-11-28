@@ -13,6 +13,7 @@ import zipfile
 import common
 import package as evaluator
 import qualification
+import workshop_visibility
 
 sys.path[:0] = [str(evaluator.ROOT / 'tools/ci'), str(evaluator.ROOT / 'tools')]
 import strata3_cold_launcher as cold
@@ -161,6 +162,31 @@ def invoke_cmd(package, name, arguments, *, output, environment, timeout=300):
     return {'command': command, 'exit_code': result.returncode, 'log_sha256': digest(output)}
 
 
+def verify_workshop(package, output, manifest, environment):
+    project = package / 'source/godot'
+    folder = output / 'running-workshop'
+    profile = folder / 'profile'
+    for path in (profile / 'roaming', profile / 'local'):
+        path.mkdir(parents=True)
+    receipt_path = folder / 'receipt.json'
+    env = dict(environment, APPDATA=str(profile / 'roaming'), LOCALAPPDATA=str(profile / 'local'),
+               XDG_DATA_HOME=str(profile / 'roaming'), CYBERSAND_SOURCE_REVISION=manifest['source_commit'],
+               CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT=str(receipt_path))
+    command = [str(package / cold.CONSOLE), '--path', str(project), '--render-thread', 'safe',
+               '--audio-driver', 'Dummy', '--rendering-method', 'gl_compatibility', '--rendering-driver', 'opengl3_angle',
+               '--script', 'res://tests/test_workbench_running_workshop.gd']
+    log = folder / 'process.log'
+    with log.open('wb') as stream:
+        process = subprocess.run(command, cwd=package, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+    require(process.returncode == 0, 'The extracted Workshop lost an actor or failed its ownership controls')
+    receipt = json.loads(receipt_path.read_bytes())
+    observed = qualification.inherited.validate_marker(log.read_text(encoding='utf-8'), 'WORKBENCH_WORKSHOP_VISIBILITY_RESULT ')
+    require(receipt == observed, 'Extracted Workshop terminal and graphical receipt differ')
+    workshop_visibility.validate(receipt, source=manifest['source_commit'], engine=manifest['engine']['gui']['sha256'],
+                                 platform='Windows', project=project)
+    return {'receipt_sha256': digest(receipt_path), 'process_log_sha256': digest(log), 'phases': receipt['phases']}
+
+
 def run(args):
     require(sys.platform == 'win32', 'Extracted-package execution requires actual Windows')
     package, output = args.installation.resolve(), args.output.resolve()
@@ -206,6 +232,7 @@ def run(args):
         source = package / 'source'
         python = package / 'dependencies/python/python.exe'
         runtime = package / 'provenance/windows'
+        result['running_workshop'] = verify_workshop(package, output, manifest, env)
         result['extracted_modes'] = {}
         for mode in ('ramcache', 'strata', 'lab'):
             command = [str(python), '-B', str(source / 'tools/pubpres_mainline/qualification.py'), 'run',
@@ -261,7 +288,7 @@ def run(args):
         evaluator.verify(package, pristine=False, execute_tools=True)
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
                       network_isolation='not_enforced_by_this_route',
-                      scope='Actual shipped launch, native/physical initialization, durable area reopening, extracted RAMCACHE/Strata/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+                      scope='Actual shipped launch, native/physical initialization, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))
         raise

@@ -643,6 +643,10 @@ jobs:
         run: |
           python tools/pubpres_mainline/extracted.py --archive $env:INDEPENDENT_INNER_ARCHIVE --sha256 $env:EXPECTED_INNER_SHA256 --installation "$env:RUNNER_TEMP/Owner (PUBPRES) Ω/nested/CyberSand Workbench" --output "$env:RUNNER_TEMP/mainline-extracted"
           if ($LASTEXITCODE -ne 0) { throw 'Actual shipped CMD, portable source/tools, authored persistence or extracted feature qualification failed' }
+      - name: Verify the real extracted Materials Lab linker commands
+        run: |
+          python tools/pubpres_mainline/extracted_linker_audit.py --installation "$env:RUNNER_TEMP/Owner (PUBPRES) Ω/nested/CyberSand Workbench" --output "$env:RUNNER_TEMP/mainline-extracted"
+          if ($LASTEXITCODE -ne 0) { throw 'Actual extracted LLD receipt audit failed' }
       - name: Preserve independent extracted original evidence, including refusals
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
