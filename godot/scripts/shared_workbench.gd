@@ -1926,10 +1926,11 @@ func _set_view(origin: Vector2, size: Vector2i) -> void:
 func focus_selected(presentation: Dictionary = {}) -> void:
 	if presentation.is_empty() and host != null:
 		presentation = host.workbench_presentation_frame
-	if presentation.is_empty() and host != null and host._workbench_presentation_mode() == "coherent":
+	if presentation.is_empty() and host != null and (host.workbench_actor_authority() == "physical_owner"
+			or host._workbench_presentation_mode() == "coherent"):
 		_focus_pending = selected_id() > 0
 		return
-	if not presentation.is_empty() and str(presentation.get("policy","")) == "coherent":
+	if str(presentation.get("policy","")) in ["physical_owner","coherent"]:
 		if int(presentation.get("follow_instance_id",-1)) != selected_id():
 			_focus_pending = selected_id() > 0
 			return
@@ -2008,7 +2009,15 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func _submitted_pick_frame_valid(presentation: Dictionary) -> bool:
+	var physical: bool = presentation.get("actor_authority","") == "completed_physics"
+	if physical:
+		var owner: Dictionary = presentation.get("physical_frame",{})
+		if not presentation.get("valid",false) or not host.workbench_physical_frame_owned(owner) \
+				or presentation.get("session") != owner.session or presentation.get("epoch") != owner.epoch \
+				or presentation.get("world_generation") != owner.world_generation or presentation.get("rapier_step") != owner.step:
+			return false
 	if not host.workbench_presentation_submission_enabled():
+		if physical: return presentation.is_read_only() and is_same(presentation,host._workbench_applied_actor_frame)
 		return host._valid_workbench_mask_frame(presentation.get("mask_frame",{}))
 	# An upload can precede actual draw admission. Its newer revision cannot
 	# invalidate the actor still visible in the last submitted framebuffer.
@@ -2019,16 +2028,16 @@ func _submitted_pick_frame_valid(presentation: Dictionary) -> bool:
 			or not host._workbench_submission.connected() or not host._workbench_submission.source_valid(): return false
 	var bridge: Variant = host.physical_actor_session.bridge
 	if not bridge is WorkbenchBridge: return false
-	var mask: Dictionary = presentation.get("mask_frame",{})
+	var receipt: Dictionary = presentation.get("physical_frame" if physical else "mask_frame",{})
 	var serial: Variant = presentation.get("submission_serial")
 	return serial is int and int(serial)>0 and int(serial)==host._workbench_submission.committed_count \
 		and presentation.get("submission_scope")=="actual_cpu_draw_admission_no_gpu_or_display_completion" \
 		and presentation.get("session",-1)==bridge._session and presentation.get("epoch",-1)==bridge._epoch \
-		and mask.get("session",-1)==bridge._session and mask.get("epoch",-1)==bridge._epoch \
+		and receipt.get("session",-1)==bridge._session and receipt.get("epoch",-1)==bridge._epoch \
 		and presentation.get("world_generation",-1)==host.last_uploaded_world_generation \
-		and mask.get("world_generation",-1)==presentation.get("world_generation",-2) \
-		and mask.get("revision",-1)==presentation.get("material_revision",-2) \
-		and mask.get("instances") is Dictionary
+		and receipt.get("world_generation",-1)==presentation.get("world_generation",-2) \
+		and (physical or receipt.get("revision",-1)==presentation.get("material_revision",-2)) \
+		and receipt.get("instances") is Dictionary
 
 
 func presented_part_at(point: Vector2, padding: float = 0.0) -> Dictionary:

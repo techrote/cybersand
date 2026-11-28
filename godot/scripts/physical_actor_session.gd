@@ -688,7 +688,11 @@ func pick_workbench_part(point: Vector2, presentation: Variant = null, padding: 
 				if body_slot < 0 or body_slot >= bridge._members.size(): continue
 				var member: Dictionary = bridge._members[body_slot]
 				if member.actor_slot != slot or member.actor_instance_id != _definitions[slot].instance_id or member.part_index != part: continue
-				var receipt: Dictionary = presentation.mask_frame.instances.get(int(member.instance_id), {})
+				var physical: bool = presentation.get("actor_authority","") == "completed_physics"
+				var frame: Dictionary = presentation.get("physical_frame" if physical else "mask_frame",{})
+				var receipt: Dictionary = frame.get("instances",{}).get(int(member.instance_id), {})
+				if physical and (receipt.get("slot",-1) != body_slot or receipt.get("rid",-1) != bridge._body_rids[body_slot].get_id()
+						or receipt.get("pose") != presentation.poses.get(body_slot)): continue
 				var pose: Variant = presentation.poses.get(body_slot)
 				if receipt.get("generation",-1) == member.generation and receipt.get("pose") is Transform2D \
 						and receipt.pose.is_finite() and pose is Transform2D and pose.is_finite():
@@ -1345,13 +1349,13 @@ func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 
 
 func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary = {},
-		require_mask_receipt: bool = false) -> Array:
+		require_owner_receipt: bool = false, require_selected_pose: bool = false) -> Array:
 	var result: Array = []
 	# Direct callers historically use render_parts() for geometry inspection
-	# without a display receipt. Preserve that API. Main's Workbench overlay
-	# explicitly opts into strict validation; ONLY that path can be rendered
-	# ahead of a material texture and must never use live fallback on refusal.
-	var strict_workbench: bool = require_mask_receipt and bridge is WorkbenchBridge
+	# without a display receipt. The Workbench overlay requires the submitted
+	# owner and member identities. Its physical policy also requires an
+	# admitted pose for each part. Missing members stay absent.
+	var strict_workbench: bool = require_owner_receipt and bridge is WorkbenchBridge
 	var workbench_frame_ok: bool = true
 	if strict_workbench:
 		workbench_frame_ok = display_frame.get("session",-1) == bridge._session \
@@ -1368,7 +1372,7 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 			# may admit an optional visual-only live transform after clearance.
 			var physical_pose: Transform2D
 			if strict_workbench:
-				if not workbench_frame_ok or body_index >= bridge._members.size():
+				if not workbench_frame_ok or body_index >= bridge._members.size() or (require_selected_pose and not presentation_poses.has(body_index)):
 					continue
 				var member: Dictionary = bridge._members[body_index]
 				var instance: Dictionary = display_frame.instances.get(int(member.instance_id),{})

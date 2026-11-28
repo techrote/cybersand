@@ -124,6 +124,8 @@ var _workbench_sample_identity: Array = []
 var _workbench_presentation_history = WorkbenchPresentationHistory.new()
 var _workbench_completed_step: int = -1
 var _workbench_completed_step_usec: int = 0
+var _workbench_actor_frame: Dictionary = {}
+var _workbench_applied_actor_frame: Dictionary = {}
 var _workbench_water_dependencies: Dictionary = {}
 var _workbench_water_completion_context: Dictionary = {}
 var _workbench_water_closure_cache: Dictionary = {}
@@ -2686,7 +2688,10 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				_workbench_completed_step_usec = cadence_step_completed_usec
 				if _owner_gameplay != null and rapier_bridge is WorkbenchBridge and physics_snapshot != null:
 					_owner_gameplay.physics_step(self,cadence_step_completed_usec,physics_snapshot,single_step)
-				_capture_workbench_water_dependencies(physics_snapshot)
+				if rapier_bridge is WorkbenchBridge and workbench_actor_authority() == "physical_owner":
+					_capture_workbench_actor_frame(physics_snapshot)
+				else:
+					_capture_workbench_water_dependencies(physics_snapshot)
 				_record_completed_playable_course_step()
 				_cadence_rapier_completed(cadence_step_started_usec,cadence_step_completed_usec,physics_snapshot)
 	_publish_physical_body_state()
@@ -4095,8 +4100,14 @@ func _assess_workbench_presented_sweep(start: Transform2D, target: Transform2D,
 	return result
 
 
+func workbench_actor_authority() -> String:
+	if OS.get_environment("CYBERSAND_DIAG_ACTOR_AUTHORITY") == "material_history" or OS.get_environment("CYBERSAND_DIAG_FLYER_POSE") == "mask":
+		return "material_history"
+	return "physical_owner"
+
+
 func _workbench_water_composition_enabled() -> bool:
-	return OS.get_environment("CYBERSAND_DIAG_WATER_COMPOSITION") == "1" \
+	return workbench_actor_authority() == "material_history" and OS.get_environment("CYBERSAND_DIAG_WATER_COMPOSITION") == "1" \
 		and _workbench_presentation_mode() == "coherent"
 
 
@@ -4499,6 +4510,97 @@ func _initial_workbench_water_coverage(frame: Dictionary, context: Dictionary, s
 	return results
 
 
+# Captured only after Rapier returned and the physical session completed the
+# step, or once from the real frozen sample accepted during owner adoption.
+# Material publication has a separate clock and never supplies these poses.
+func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: Dictionary = {}) -> void:
+	_workbench_actor_frame = {}
+	if snapshot == null or snapshot.simulation_failed or snapshot.physics_world_generation < 0 \
+			or physical_actor_session == null or not rapier_bridge is WorkbenchBridge:
+		return
+	var bridge: WorkbenchBridge = rapier_bridge
+	var step: int = physical_actor_session.tick
+	var initialized := not initial.is_empty()
+	if bridge != physical_actor_session.bridge or not bridge.is_initialized() or bridge._epoch != _physical_epoch \
+			or step != bridge.manual_step_count() or bridge._members.size() != bridge._body_rids.size():
+		return
+	if initialized:
+		if step != 0 or initial.get("session",-1) != bridge._session or initial.get("epoch",-1) != bridge._epoch \
+				or initial.get("display_poses",[]).size() != bridge._members.size() \
+				or initial.get("bodies",[]).size() != bridge._members.size():
+			return
+	elif step <= 0 or step != _workbench_completed_step or _workbench_completed_step_usec <= 0 \
+			or snapshot.rigid_body_epoch != bridge._epoch:
+		return
+	var instances := {}
+	for slot: int in range(bridge._members.size()):
+		var member: Dictionary = bridge._members[slot]
+		var rid: RID = bridge._body_rids[slot]
+		var pose := bridge.body_transform(slot)
+		if not pose.is_finite() or not rid.is_valid(): continue
+		if initialized and (initial.display_poses[slot] != pose or initial.bodies[slot].instance_id != member.instance_id \
+				or initial.bodies[slot].generation != member.generation):
+			continue
+		var row := {"instance_id":member.instance_id,"generation":member.generation,"slot":slot,
+			"rid":rid.get_id(),"pose":pose,"step":step,"completed_usec":0 if initialized else _workbench_completed_step_usec}
+		row.make_read_only()
+		instances[member.instance_id] = row
+	instances.make_read_only()
+	_workbench_actor_frame = {"session":bridge._session,"epoch":bridge._epoch,"bridge":bridge.get_instance_id(),
+		"owner":physical_actor_session.get_instance_id(),"world_generation":snapshot.physics_world_generation,
+		"step":step,"completed_usec":0 if initialized else _workbench_completed_step_usec,"instances":instances}
+	_workbench_actor_frame.make_read_only()
+
+
+func workbench_physical_frame_owned(receipt: Dictionary) -> bool:
+	if not receipt.is_read_only() or receipt.is_empty() or shared_workbench == null or physical_actor_session == null \
+			or not physical_actor_session._active \
+			or not rapier_bridge is WorkbenchBridge or rapier_bridge != physical_actor_session.bridge \
+			or not rapier_bridge.is_initialized() or not _physical_terrain_ready or simulation_worker.has_failed() \
+			or not _workbench_frame_error.is_empty() or _actor_reset_receipt != 0 or _pending_physical_candidate != null \
+			or not pending_microscenario_apply.is_empty():
+		return false
+	var bridge: WorkbenchBridge = rapier_bridge
+	return receipt.get("owner",-1) == physical_actor_session.get_instance_id() and receipt.get("bridge",-1) == bridge.get_instance_id() \
+		and receipt.get("session",-1) == bridge._session and receipt.get("epoch",-1) == _physical_epoch \
+		and bridge._epoch == _physical_epoch and receipt.get("world_generation",-1) == last_uploaded_world_generation \
+		and last_uploaded_world_generation >= 0 and receipt.get("instances") is Dictionary \
+		and receipt.get("step",-1) >= 0 and receipt.step <= physical_actor_session.tick
+
+
+func _resolve_workbench_actor_poses(resolved: Dictionary, bridge: WorkbenchBridge, summary: Dictionary) -> void:
+	var receipt := _workbench_actor_frame
+	resolved.policy = "physical_owner"
+	resolved.actor_authority = "completed_physics"
+	resolved.reason = "physical_owner_unavailable"
+	if not workbench_physical_frame_owned(receipt) or receipt.step != physical_actor_session.tick \
+			or receipt.step != bridge.manual_step_count() \
+			or (receipt.step > 0 and (receipt.step != _workbench_completed_step or receipt.completed_usec != _workbench_completed_step_usec)):
+		return
+	resolved.physical_frame = receipt
+	resolved.valid = true
+	resolved.reason = "resolved"
+	var reason := "initialized_physics" if receipt.step == 0 else "completed_physics"
+	for slot: int in range(bridge._members.size()):
+		var member: Dictionary = bridge._members[slot]
+		var row: Dictionary = receipt.instances.get(member.instance_id,{})
+		if row.get("generation",-1) != member.generation or row.get("slot",-1) != slot or row.get("rid",-1) != bridge._body_rids[slot].get_id():
+			resolved.sources[slot] = "hidden"
+			resolved.reasons[slot] = "physical_member_unavailable"
+			continue
+		resolved.poses[slot] = row.pose
+		resolved.sources[slot] = "live"
+		resolved.reasons[slot] = reason
+		resolved.selected_steps[slot] = receipt.step
+		resolved.desired_steps[slot] = receipt.step
+		resolved.selected_observations[slot] = row
+	summary.safe_live = resolved.poses.size()
+	summary.withheld = bridge._members.size()-resolved.poses.size()
+	# Strict rendering consumes this captured owner receipt. The independently
+	# uploaded material mask remains available for diagnostics in mask_frame.
+	resolved.parts = physical_actor_session.render_parts(receipt,resolved.poses,true,true)
+
+
 func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 	var started_usec: int = Time.get_ticks_usec()
 	# Charge immutable byte capture once to the presentation frame consuming
@@ -4549,7 +4651,11 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 	if bridge is WorkbenchBridge:
 		resolved.session = bridge._session
 		resolved.epoch = bridge._epoch
-	if _valid_workbench_mask_frame(frame) and image != null:
+	var physical := bridge is WorkbenchBridge and workbench_actor_authority() == "physical_owner"
+	if physical:
+		if _valid_workbench_mask_frame(frame): resolved.mask_frame = frame
+		_resolve_workbench_actor_poses(resolved,bridge,summary)
+	elif _valid_workbench_mask_frame(frame) and image != null:
 		resolved.mask_frame = frame
 		resolved.valid = true
 		resolved.reason = "resolved"
@@ -4875,6 +4981,7 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 			for part: Dictionary in resolved.parts:
 				part["water_composed"] = resolved.water_proofs.has(int(part.get("physical_body_index",
 					part.get("water_body_index",-1))))
+	if resolved.valid:
 		var pilot_slot: int = physical_actor_session.slot_for_instance(int(resolved.follow_instance_id))
 		var pilot_body: int = bridge.actor_body_index(pilot_slot)
 		if resolved.poses.has(pilot_body):
@@ -4888,12 +4995,12 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 				_workbench_presentation_state[slot].desired_step = physical_actor_session.tick
 				_workbench_presentation_state[slot].withheld_frames = int(
 					_workbench_presentation_state[slot].get("withheld_frames",0))+1
-	if not Vector2(resolved.follow_target).is_finite() \
+	if not physical and not Vector2(resolved.follow_target).is_finite() \
 			and _workbench_follow_state.get("instance_id",-1) == resolved.follow_instance_id:
 		resolved.follow_target = _workbench_follow_state.position
 		resolved.follow_source_step = _workbench_follow_state.step
 		resolved.follow_held = true
-	if mode != "coherent" and shared_workbench != null:
+	if not physical and mode != "coherent" and shared_workbench != null:
 		# Baseline Follow deliberately retains its independently sampled live
 		# target. Trace that actual target, not the selected overlay position.
 		var pilot: Dictionary = shared_workbench.body_state(int(resolved.follow_instance_id))
@@ -4902,12 +5009,12 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 		resolved.follow_held = false
 	resolved.selection_usec = Time.get_ticks_usec()-started_usec
 	resolved.resolve_usec = resolved.selection_usec+cache_usec
-	if mode == "coherent" or not resolved.valid:
+	if physical or mode == "coherent" or not resolved.valid:
 		summary.elapsed_usec = resolved.resolve_usec
 		workbench_presentation_totals.frames += 1
 		for key: String in summary:
 			workbench_presentation_totals[key] = int(workbench_presentation_totals.get(key,0))+int(summary[key])
-		summary.status = "coherent" if resolved.valid else "invalid_frame"
+		summary.status = ("completed_physics" if physical else "coherent") if resolved.valid else "invalid_frame"
 		workbench_presentation_last = summary
 	_workbench_pose_trace_reasons = resolved.reasons
 	workbench_presentation_frame = resolved
@@ -4931,6 +5038,12 @@ func _submit_workbench_presentation_frame() -> void:
 		shared_workbench.actor_interaction.present_mapping(resolved.screen_transform.affine_inverse() * resolved.camera_mapping)
 	physical_actor_overlay.present(resolved.parts,resolved.camera_origin,resolved.view_size,resolved.content_rect,
 		resolved.get("water_composition",{}))
+	if not _workbench_submission_preparing and resolved.get("actor_authority") == "completed_physics":
+		# Bind stock picking to the exact envelope that was applied, including
+		# its camera. Preparing the next frame cannot authorize its input.
+		resolved.poses.make_read_only()
+		resolved.make_read_only()
+		_workbench_applied_actor_frame = resolved
 	if _owner_gameplay != null and not _workbench_submission_preparing:
 		_owner_gameplay.presentation(self,resolved,"stock_overlay_applied")
 	if not _workbench_submission_preparing and workbench_pose_trace.active and physical_actor_session != null:
@@ -6194,6 +6307,8 @@ func _adopt_prepared_physical_candidate() -> void:
 		# provisional force ring. This records no new native publication, wait
 		# target or completed physical step; the birth closure remains step zero.
 		_record_workbench_presentation_sample(accepted.initial_workbench_sample())
+	if rapier_bridge is WorkbenchBridge and workbench_actor_authority() == "physical_owner":
+		_capture_workbench_actor_frame(latest_snapshot,accepted.initial_workbench_sample())
 	accepted.adopt()
 	_prepared_physical_identity = {};_prepared_physical_ready_sent = false
 
@@ -6254,6 +6369,8 @@ func _close_physical_actors() -> void:
 	_workbench_observation_identity.clear()
 	_workbench_completed_step = -1
 	_workbench_completed_step_usec = 0
+	_workbench_actor_frame = {}
+	_workbench_applied_actor_frame = {}
 	_workbench_water_dependencies.clear()
 	_workbench_water_completion_context = {}
 	_workbench_water_closure_cache.clear()
