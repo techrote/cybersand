@@ -4522,7 +4522,8 @@ func _prepare_workbench_running_contacts(order: Array[int], bridge: WorkbenchBri
 	var prepared: Dictionary = {}
 	if paused or not _workbench_water_composition_enabled() or bridge != rapier_bridge \
 			or bridge._actor_body_counts.size() < 2 or not _physical_terrain_ready \
-			or _workbench_water_completion_context.get("step",-1) != physical_actor_session.tick \
+			or physical_actor_session.tick <= 0 or physical_actor_session.tick != _workbench_completed_step \
+			or _workbench_completed_step_usec <= 0 or not _workbench_frame_error.is_empty() \
 			or context.material_contents.is_empty() or context.current_texture_id == 0 \
 			or (context.previous_blend_active and (_presentation_previous_unknown or context.previous_texture_id == 0)):
 		return prepared
@@ -4694,6 +4695,12 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 			var hold_started_usec: int = int(previous.get("hold_started_usec",0))
 			var reason: String = ""
 			var decision: Dictionary
+			var prepared: Dictionary = running_contacts.get(slot,{})
+			var current_sweep: bool = not prepared.is_empty() and prepared.anchor == anchor \
+				and prepared.desired == target and target_step == physical_actor_session.tick \
+				and target_observation.get("step",-1) == target_step and target_observation.get("pose") == target \
+				and target_observation.get("instance_id",-1) == member.instance_id \
+				and target_observation.get("generation",-1) == member.generation
 			if not initial and int(previous.step) > physical_actor_session.tick:
 				decision = {"safe":false,"reason":"rapier_step_regressed"}
 			elif recovering and target_observation.is_empty():
@@ -4702,6 +4709,11 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 				decision = {"safe":false,"reason":"recovery_time_unknown" if int(target_observation.get("completed_usec",0)) <= 0 else "recovery_age_expired"}
 			elif certificate_valid and anchor == target:
 				decision = {"safe":true,"reason":"same_presented_pose"}
+			elif current_sweep and prepared.coverage.get("safe",false) and prepared.coverage.reason == "empty_swept_mask":
+				# Both visible planes were completely Empty across the entire
+				# rigid sweep. This is an ordinary dry-geometry proof. Water
+				# and clipped contacts still require the native join below.
+				decision = prepared.coverage
 			elif not _workbench_dry_region.is_empty() and not _presentation_previous_unknown \
 					and _workbench_dry_region.world == last_uploaded_world_generation \
 					and _workbench_dry_region.session == bridge._session and _workbench_dry_region.epoch == bridge._epoch \
@@ -4735,9 +4747,8 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 							# Independent native authority applies the actual physical endpoint.
 							# The texture-backed clip cannot legalize a jump across a wall:
 							# test the prior presented pose even after a withheld draw.
-							var prepared: Dictionary = running_contacts.get(slot,{})
 							var contact: Dictionary
-							if prepared.get("anchor") == anchor and prepared.get("desired") == desired:
+							if current_sweep:
 								contact = prepared.coverage
 							else:
 								contact = _workbench_measured_contact(slot,anchor,desired,bridge,resolved,summary)
