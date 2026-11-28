@@ -73,6 +73,23 @@ def validate_continuations(data, campaign, events, letter):
     return {"enabled":False, "scope":"Actual callback and held-service executions validated by measurement observer"}
 
 
+def severe_gap_runs(gaps_ms):
+    """Count strictly over-threshold intervals and runs within this window."""
+    report = {}
+    for threshold in (100, 250, 500, 1000):
+        count = chains = longest = consecutive = 0
+        for gap in gaps_ms:
+            if gap > threshold:
+                chains += int(consecutive == 0)
+                consecutive += 1
+                count += 1
+                longest = max(longest, consecutive)
+            else:
+                consecutive = 0
+        report[str(threshold)] = {"count": count, "chains": chains, "longest_chain": longest}
+    return report
+
+
 def window(events, data, end):
     # Native/publication/body windows use the unchanged common arithmetic.
     # V3 names physical execution separately because its start can now be a
@@ -104,7 +121,7 @@ def window(events, data, end):
     result["same_frame_hold_to_attempt_ms"] = distribution((r["start_usec"]-r["held_usec"])/1000 for r in attempts)
     steps = sorted((r for r in rows if r["event"] == "rapier_step"), key=lambda r:r["step"])
     gaps = [(b["time_usec"]-a["time_usec"])/1000 for a,b in zip(steps,steps[1:])]
-    result["physical_severe_gaps_ms"] = {str(limit): {"count":sum(gap>limit for gap in gaps)} for limit in (100,250,500,1000)}
+    result["physical_severe_gaps_ms"] = severe_gap_runs(gaps)
     return result
 
 
