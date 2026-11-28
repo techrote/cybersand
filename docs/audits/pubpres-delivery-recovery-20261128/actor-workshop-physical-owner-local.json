@@ -297,5 +297,73 @@
       "whole_actor_present_to_absent_edges": 0,
       "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
     }
+  },
+  "final_candidate": {
+    "head": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+    "tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+    "application_runtime_scripts_unchanged_from_extended_run": true,
+    "a621_delta_path_count": 48,
+    "native_build_input_blob_matches_union_windows_and_linux": 124,
+    "native_build_input_per_platform": 123,
+    "changed_native_build_inputs": [],
+    "changed_standard_godot_regression_runner_is_a_native_compile_input": false,
+    "named_control_witness": {
+      "exercised_project_delta_sha256": {
+        "scripts/main.gd": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+        "scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+        "tests/test_workbench_running_workshop.gd": "890e1c61a7954109aadf1751b66c003530058bbd33fb3904903e9402383ee419"
+      },
+      "tracked_file_sha256": {
+        "scripts/main.gd": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+        "scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+        "tests/test_workbench_running_workshop.gd": "b80fae59f2153106b6258f28269b87d49ba007b92a7f5747579809f40d548e6e"
+      },
+      "process_reported_revision": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-4893fd96719f",
+      "json_receipt_sha256": "47d0294dec749cb12e698c45a80bc03c9323e83026e6d7ecc6cd37170ae16018",
+      "terminal_log_sha256": "8b2e918a3953761edf5e75552da637c2a8935bec0585c69bb586c091ccb1faf4",
+      "source_receipt_sha256": "92be91835e22822ae13b8a7ad110dd8676263dd8e4e6edc5f3e911ec2e990eb0",
+      "checked_named_controls": 18,
+      "all_named_controls_passed": true,
+      "phase_counts": {
+        "paused": {
+          "complete_frames": 79,
+          "observations": 79,
+          "invalid_frames": 0,
+          "draw_gaps": 0,
+          "member_omissions": 0,
+          "actor_disappearances": 0,
+          "wrong_authority": 0
+        },
+        "repaused": {
+          "complete_frames": 79,
+          "observations": 79,
+          "invalid_frames": 0,
+          "draw_gaps": 0,
+          "member_omissions": 0,
+          "actor_disappearances": 0,
+          "wrong_authority": 0
+        },
+        "restored": {
+          "complete_frames": 79,
+          "observations": 79,
+          "invalid_frames": 0,
+          "draw_gaps": 0,
+          "member_omissions": 0,
+          "actor_disappearances": 0,
+          "wrong_authority": 0
+        },
+        "running": {
+          "complete_frames": 840,
+          "observations": 840,
+          "invalid_frames": 0,
+          "draw_gaps": 0,
+          "member_omissions": 0,
+          "actor_disappearances": 0,
+          "wrong_authority": 0
+        }
+      }
+    }
   }
 }
