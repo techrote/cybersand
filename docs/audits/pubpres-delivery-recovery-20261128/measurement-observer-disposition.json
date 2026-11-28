@@ -1,0 +1,132 @@
+{
+  "schema": "pubpres-measurement-observer-disposition-v1",
+  "date": "2026-11-28",
+  "mission": "PUBPRES-DELIVERY-RECOVERY-001",
+  "scope": "Isolated Python measurement-evidence adapter and source-bound gap review. No campaign integration, reducer replacement, or production application change.",
+  "implementation": {
+    "repository": "https://github.com/techrote/cybersand",
+    "branch": "codex/pubpres-measurement-recovery-001",
+    "base_commit": "fdbc0d6486347ad48dc33243396392fd9e49174c",
+    "base_tree": "076a9c68b30c14efd2454531e9f980ca003b9142",
+    "paths": {
+      "tools/pubpres_mainline/measurement_observer.py": {
+        "sha256": "2140aebbf351788e4c0387cd600f8f0122bb06b571c427b5d7292c1c871e900c",
+        "status": "isolated adapter; not imported by run_performance.py"
+      },
+      "tools/pubpres_mainline/test_measurement_observer.py": {
+        "sha256": "7bf723e1200aa4687265647d57978493b85a636ecb7eb9f46145b1b56fe57f28",
+        "status": "synthetic evidence-admission controls only"
+      }
+    },
+    "source_commit": "8adfdd25a99e3ecd201eeb82d4e4d92f4be3cc10",
+    "source_tree": "6e385383d28422e8519923a52139f3886ce1b9da",
+    "source_commit_pushed": true,
+    "principal_pr_integration": "none"
+  },
+  "reviewed_boundary_record": {
+    "path": "docs/audits/pubpres-delivery-recovery-20261128/performance-observer-repair-boundaries.json",
+    "sha256": "19adaeada09f9e10674390199b148715a3bd434ea597bbb46b4cad99c5522bb3",
+    "source_commit": "f803eacc017dabb415b30d908352e8aff018dee7",
+    "source_tree": "5012a25f5eb2f369b9aadf777452b134fd224acf",
+    "relevant_later_source_commit": "4232a25995650e1846c1ee7cc8d550c1210e5a13",
+    "relevant_later_source_tree": "c108244a670106469dffee26bfd069d3f9e8e5e5"
+  },
+  "inspected_source_files": [
+    {
+      "path": "tools/pubpres003/pubpres_causal_gameplay.gd",
+      "sha256": "24e61a18db9748f3cdef11e62f28e2e3ee26c030ad83d9cb200a66aec3a7c37e",
+      "relevant_symbols": [
+        "ObservedWorker._capture_workbench_result",
+        "ObservedMain._publish_workbench_keyboard",
+        "ObservedMain._physics_process",
+        "ObservedMain._same_frame_continuation_observed",
+        "ObservedMain._record_completed_playable_course_step",
+        "finish"
+      ]
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "sha256": "91dd50d2d208bd9f57f454d97e2d2c6f0848a8356f87d69816e0efb6c2666e3f",
+      "relevant_symbols": [
+        "Main._complete_physics_callback",
+        "Main._hold_flight_callback",
+        "Main._service_held_flight_callback",
+        "Main._try_same_frame_continuation",
+        "Main._same_frame_identity"
+      ]
+    },
+    {
+      "path": "tools/pubpres_final/results_registered_renderer.py",
+      "sha256": "85d3706be03317959aea715ca6cee74a88a02bd4d24e798d8521c7d3c480a1b2",
+      "relevant_symbols": [
+        "validate_measurement_trace",
+        "validate_callback_credit",
+        "reduce_receipt"
+      ]
+    },
+    {
+      "path": "tools/pubpres_mainline/run_performance.py",
+      "sha256": "e5c7b2d194efff72c04f97ab059dcd5ea5c027c8b2c1be8607a04a2753368f2b",
+      "relevant_symbols": [
+        "additional_driver_identity",
+        "reduce_receipt call",
+        "cohort source-role admission"
+      ]
+    }
+  ],
+  "adapter_contract": {
+    "physical_progression": "Requires contiguous actual Rapier step and manual-step counters, increasing physical sample identity, current World/session/epoch, accepted response identity, and hard-surface fences.",
+    "semantic_native_tick": "Allows a repeated semantic tick only with a distinct increasing consumed physical sample and stable native completion identity. Regression, reused samples, foreign completion owner, or completion sample ahead of the physical sample is refused.",
+    "material_publication": "Modern P/C roles require explicit copied-packet material evidence. A -1 generation alone is insufficient; absence requires a mutually consistent empty identity. M retains render generation as its owner contract.",
+    "execution_provenance": "Requires a real callback, continuation attempt, or separate held-service event. Deferred execution must begin after the retained origin callback ends. A held service must retain identical origin/executed ticket identity, World/session/epoch, body sample, and command lease.",
+    "input_admission": "Requires every registered tape transition at its exact boundary; maps each physical step to the latest live lease selected for that boundary; validates actor/slot/producer/epoch, sequence, deadline, counters, accepted vector, and consumed command identity. A live unchanged lease may cover multiple physical completions until a tape boundary or expiry.",
+    "clock_semantics": "Uses copied native completion and physics handoff stamps to establish readiness before execution; the actual native completion source time must precede its matching observation event. That observation may arrive after the physical step row and is never treated as the execution timestamp.",
+    "qualification_limit": "The adapter is a proposed fail-closed contract, not integrated or runtime-qualified evidence."
+  },
+  "focused_controls": {
+    "command": "python -m unittest discover -s tools/pubpres_mainline -p test_measurement_observer.py -v",
+    "result": "PASS: 20 tests; independent read-only review clear",
+    "additional_commands": [
+      {
+        "command": "python -m py_compile tools/pubpres_mainline/measurement_observer.py tools/pubpres_mainline/test_measurement_observer.py",
+        "result": "PASS"
+      }
+    ],
+    "controls": [
+      "same semantic native tick with distinct physical samples accepted",
+      "explicit present and absent material witnesses accepted",
+      "delayed event observation distinguished from timely execution stamps",
+      "legacy M render-generation ownership preserved",
+      "multiple physical steps may consume one still-live unchanged command lease",
+      "all tape transitions require exact-boundary command admission",
+      "ordinary callback and same-frame continuation positive joins",
+      "held service requires a separate exact ticket-bound event",
+      "foreign or missing material, owner, sample, timestamp, callback, command, lease, or tape evidence refused",
+      "missing, duplicate, reordered, or skipped physical completion refused",
+      "native clock capability absence, future completion sample, semantic regression, and reused sample refused",
+      "continuation and held-service execution before origin callback completion refused",
+      "matching native completion observation before source completion refused; delayed post-step observation accepted",
+      "first captured semantic native-tick advance requires completion, owner/sample, and source/handoff proof"
+    ],
+    "data_kind": "Hand-built synthetic rows exercising Python validation predicates only; no runtime trace was replayed."
+  },
+  "runtime_and_campaign_status": {
+    "godot_positive_controls": "NOT RUN",
+    "godot_negative_controls": "NOT RUN",
+    "observer_adapter_integrated": false,
+    "input_boundary_equivalence_demonstrated": false,
+    "pause_manual_step_resume_control": "NOT RUN; current observer receipt has a manual-step counter but no explicit pause/step/resume event stream.",
+    "independent_adapter_review": "CLEAR; no remaining concrete blocker in bounded Python adapter contract. Review did not qualify any runtime producer or campaign.",
+    "matched_M_P_C_cohorts": "HOLD",
+    "performance_non_regression": "UNESTABLISHED",
+    "original_failed_campaigns": "Retained unchanged in the boundary record and original run artifacts; no rerun or reinterpretation here.",
+    "physical_owner_acceptance": "HOLD",
+    "promotion_authorized": false
+  },
+  "required_measurement_only_tap": {
+    "material": "At ObservedMain._record_completed_playable_course_step, copy render_world_generation, render_snapshot_serial, render_patch_cells byte count, render_patch_rectangles count, render_channels, and render_full_refresh from the exact common_applied_snapshot into a nested measurement_material record. Do not infer absence from -1 alone.",
+    "physical_step_and_input": "At the actual Main._complete_physics_callback entry seam in the measurement-only ObservedMain wrapper, capture the selected tape segment and the current admitted actor/slot/epoch/producer/command/sequence/deadline before delegating to production. Join this immutable pre-step record to exactly one completed rapier_step and _workbench_completed_step_usec; preserve fail-closed boundary and owner checks.",
+    "held_service": "Wrap Main._service_held_flight_callback in the measurement-only observer. Capture its actual invocation start/frame and the retained _held_flight_ticket before delegation; after delegation, pair a physical-step counter advance with the exact executed step, callback interval, ticket identity, owner, body sample, hard-surface revision, command sequence, and deadline. Emit a separate held_service_execution row. Do not assign completion credit from the origin callback or infer service from a later observation.",
+    "control_modes": "A separate bounded Godot control must record pause, one manual Step, and resume as explicit observer events and demonstrate exact physical progression and input identity across those transitions before the adapter is treated as runtime-qualified."
+  }
+}

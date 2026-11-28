@@ -5,6 +5,50 @@
     "physical_owner_evaluated": false,
     "promotion_authorized": false
   },
+  "driver_native_input_disjointness_followup": {
+    "application_source_A": {
+      "commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b"
+    },
+    "current_qualification_driver_B": {
+      "commit": "4f1e2978e7ecc9666f8114cd93772f4f65faf328",
+      "meaning": "Recovery workflow/audit-driver source only; the package application remains A621.",
+      "tree": "cf1c101e80900f6c37dca28a26ff8130dd0b8f21"
+    },
+    "delta": {
+      "base_application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "changed_path_count": 11,
+      "changed_paths": [
+        ".github/pubpres-extracted-run.json",
+        ".github/workflows/pubpres-extracted-recovery.yml",
+        ".github/workflows/pubpres-mainline.yml",
+        "docs/audits/pubpres-delivery-recovery-20261128/extraction-handoff-recovery.json",
+        "tools/pubpres_mainline/extracted.py",
+        "tools/pubpres_mainline/extracted_linker_audit.py",
+        "tools/pubpres_mainline/reextract.py",
+        "tools/pubpres_mainline/run_extracted.py",
+        "tools/pubpres_mainline/test_extracted_linker_audit.py",
+        "tools/pubpres_mainline/test_extracted_process_identity.py",
+        "tools/pubpres_mainline/test_reextract.py"
+      ],
+      "driver_commit": "4f1e2978e7ecc9666f8114cd93772f4f65faf328"
+    },
+    "observed_utc": "2026-11-28T19:45:05Z",
+    "previous_package_build_custody_audit_sha256": "1f755b795df4c2f5df4e205d81569599fe154aded8166b6058137b1fec3f1a06",
+    "registered_native_input_sets": {
+      "basis": "The full A621-to-4f1e2978 committed path delta was compared with the previously verified 115 native paths plus each platform’s eight registered build inputs. Neither platform has an intersecting path; no prior input map or app identity was rewritten.",
+      "linux_input_identity_remains_equal_to_original_b7_build": true,
+      "linux_intersection_with_driver_delta": [],
+      "linux_total_input_count": 123,
+      "native_rebuild_required_by_this_driver_delta": false,
+      "native_source_input_count": 115,
+      "shared_build_input_count": 7,
+      "windows_input_identity_remains_equal_to_original_b7_build": true,
+      "windows_intersection_with_driver_delta": [],
+      "windows_total_input_count": 123
+    },
+    "schema": "pubpres-native-input-driver-delta-audit-v1"
+  },
   "independent_extraction_status": {
     "complete_extracted_package_qualification": "not established by this package-build audit; the replacement independent run had not passed at the observation time",
     "original_build_run_attempt": {

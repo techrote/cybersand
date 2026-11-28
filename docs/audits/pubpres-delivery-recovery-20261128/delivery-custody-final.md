@@ -5,7 +5,7 @@ document-kind: evidence
 scope: Exact Windows evaluator, independently executed qualification, native reuse and outstanding owner and promotion decisions
 canonical-for: []
 last-reviewed: 2026-11-28
-related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
+related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, measurement-observer-disposition.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
 ---
 
 # PUBPRES delivery recovery — custody and acceptance
@@ -58,6 +58,11 @@ candidate rather than an accepted delivery.
 | Manifest SHA-256 | `e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a` |
 | Payload files / expanded bytes | `25676` / `2511898237` |
 
+The [separate package-custody artifact](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276364291)
+contains the complete manifest and archive annotation; the [independent build audit](package-build-custody-audit.json)
+checks their declared identities, compiler/linker closure and native inputs. The
+full evaluator itself is the single artifact linked above.
+
 The immutable build-time manifest says independent execution is pending. A later
 execution receipt must bind this archive and manifest; editing the manifest to
 replace that historical build-time state would invalidate custody.
@@ -107,7 +112,9 @@ Local resulting-driver controls passed: 76 PUBPRES tests, including 21 new archi
 admission/linker/process-identity controls; pinned Actionlint 1.7.12; CI provider policy; current
 documentation/repository checks in the pinned companion layout; historical M11
 integrity separately. Hosted results retain their actual source and run identities.
-Skipped Draft-only provenance/runtime/promotion checks are not passes. The
+The [hosted Documentation workflow at driver 4f1e2978](https://github.com/techrote/cybersand/actions/runs/46182070145)
+passed. Its Draft-suppressed dependency/runtime provenance substep is skipped,
+not passing. Skipped Draft-only runtime/promotion checks are not passes. The
 automatically triggered unchanged compiler-witness repeat 46182063897 was
 intentionally cancelled; it is not counted as a pass and does not replace the
 original successful focused campaign.
@@ -153,6 +160,14 @@ non-regression, V3 Water2048 replacement result or FreeMass2048 result is claime
 Original failed cohorts and earlier 100 ms p95 / 250 ms maximum deficits remain
 adverse evidence; a new observer's acceptance cannot waive them.
 
+A separately reviewed [isolated Python observer adapter](https://github.com/techrote/cybersand/commit/8adfdd25a99e3ecd201eeb82d4e4d92f4be3cc10)
+passes 20 synthetic positive/negative controls. Its [failure disposition](measurement-observer-disposition.json)
+records exact code hashes, review corrections and the actual production tap gaps.
+It is not imported by the campaign and is not integrated into this principal
+candidate. Godot runtime controls, complete tape-boundary equivalence and actual
+pause/manual-Step/resume controls remain **NOT RUN**. No general cohort or
+non-regression result follows from those synthetic tests.
+
 The [residual correctness review](residual-correctness-review.md) distinguishes
 2,056 genuine publications exhausting the 2,048-entry history from ordinary
 short native-response absence. Three selected manual-step withholds and legacy
@@ -160,6 +175,12 @@ history/budget refusals remain precise fail-closed limitations. The original
 100 ms endpoint deadline, authority, material occlusion and accepted-frame picking
 were not weakened. New Mixed2048 contact observations also retain repeated moving
 poses without claiming they prove a physical display defect or its resolution.
+
+The preceding mission's [final custody ledger](https://github.com/techrote/cybersand/blob/21957d0df95800b0f418c078ebef7ee070c541af/docs/audits/pubpres-mainline-convergence-20261128/independent-final-custody.md),
+[native/spawn/performance report](https://github.com/techrote/cybersand/blob/21957d0df95800b0f418c078ebef7ee070c541af/docs/audits/pubpres-mainline-convergence-20261128/native-spawn-performance-final.md)
+and [presentation qualification](https://github.com/techrote/cybersand/blob/21957d0df95800b0f418c078ebef7ee070c541af/docs/audits/pubpres-mainline-convergence-20261128/presentation-final-qualification.md)
+remain immutable historical evidence. Their failed archive and general-performance
+outcomes are not replaced by this recovery's positive focused controls.
 
 ## Owner and promotion boundary
 
