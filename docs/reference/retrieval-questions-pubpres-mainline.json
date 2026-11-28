@@ -86,8 +86,9 @@
       ],
       "facts": [
         "The exact original compiler population contains ld; Unicode paths reproduce collect2 linker discovery failure with inherited GNU search overrides empty.",
-        "A copied-tool per-process UTF-8 manifest is a candidate correction with original and derived byte custody, unchanged compiler instruction sections and no owner system-locale or PATH change.",
-        "Focused compiler and real Lab execution, complete independent extraction, and physical owner acceptance remain separate results; a candidate implementation is not an evaluator pass."
+        "Copied GNU tools use verified per-process UTF-8 manifests; pinned LLVM LLD 23.1.0 and its bundled DLL/license closure avoid the remaining GNU BFD Unicode file-opening failure without an owner locale, installation or system PATH change.",
+        "Application a621611baeb6ff442954e402300c6e576b8a010c passed complete independent Windows extraction in run 46182063990, including actual Materials Lab compilation and fresh-process reopen; focused offline authoring is a separate passed gate.",
+        "The frozen application and qualification driver have separate identities. Physical owner acceptance and promotion remain HOLD; skipped Draft gates and incomplete general performance cohorts are not passing results."
       ],
       "sources": [
         "operations/pubpres-mainline-convergence.md"

@@ -229,7 +229,9 @@ def run(args):
         (output / 'portable-lab-source-snapshot.json').write_bytes(snapshot.stdout)
         accepted.validate_portable_compiler(lab_receipt, str(package), manifest['offline_authoring'],
                                            manifest['source_commit'], json.loads(snapshot.stdout))
-        result['offline_authoring'] = {'status': 'passed', 'source_snapshot_sha256': digest(output / 'portable-lab-source-snapshot.json'),
+        result['offline_authoring'] = {'status': 'passed',
+                                      'proof_scope': 'Bundled compiler identity and source snapshot; no network isolation assertion.',
+                                      'source_snapshot_sha256': digest(output / 'portable-lab-source-snapshot.json'),
                                       'source_snapshot_command': snapshot_cmd, 'compiler': manifest['offline_authoring']['tools']['compiler']}
         powershell = Path(os.environ.get('SystemRoot', r'C:\Windows')) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
         command = [str(powershell), '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -255,7 +257,8 @@ def run(args):
         result['verifier'] = invoke_cmd(package, 'Verify Evaluator.cmd', '', output=output / 'verifier-command.log', environment=env)
         evaluator.verify(package, pristine=False, execute_tools=True)
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
-                      scope='Actual shipped launch, native/physical initialization, durable area reopening, extracted RAMCACHE/Strata/Lab execution, offline native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+                      network_isolation='not_enforced_by_this_route',
+                      scope='Actual shipped launch, native/physical initialization, durable area reopening, extracted RAMCACHE/Strata/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))
         raise

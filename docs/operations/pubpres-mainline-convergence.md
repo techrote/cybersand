@@ -175,8 +175,9 @@ exercises RAMCACHE/Strata/Lab and authored-start fresh-process reopen, observes
 loaded modules and runs the actual collector/verifier. Spaces, parentheses,
 Unicode and nested extraction paths are included.
 
-Balanced Windows performance compares M/P/C/C/P/M without changing the original
-fixture/input semantics. Five-minute sessions and 90-second Fire-on patrols
+The registered Windows comparison orders M/P/C/C/P/M without changing the
+original fixture/input semantics; general cohorts remain on the observer hold
+described below. Five-minute sessions and 90-second Fire-on patrols
 retain actual physical completion, material/actor ages, input, CPU, memory and
 draw-gap evidence. The original approximately 100 ms p95/250 ms maximum physical
 gap objectives remain unwaived. Hosted ANGLE and local llvmpipe results never
@@ -186,7 +187,45 @@ skipped, even when this scoped source-owned campaign passes.
 ## Delivery recovery qualification status
 
 **Current, 28 November 2026:** delivery recovery retains Draft/HOLD. The
-principal comparison driver now binds its runtime reader implementation to the
+complete [independent Windows extraction campaign](https://github.com/techrote/cybersand/actions/runs/46182063990)
+passed for application `a621611baeb6ff442954e402300c6e576b8a010c`, tree
+`b138e9361826ec6f7e0f73196c08021ed2540f9b`. It exercised the actual uploaded
+archive, shipped cold launcher, persistent close and fresh-process reopen,
+all twelve RAMCACHE and ten Strata entries, Materials Lab authoring and real
+Build + run comparison, Lab reopen, loaded native/Rapier/VC modules, Collect
+Results.cmd, Verify Evaluator.cmd, and final payload/source integrity.
+
+[Download the complete qualified evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408):
+inner ZIP `CyberSand-PUBPRES-Mainline-Windows-a621611baeb6.zip`, **1,480,354,691
+bytes**, SHA-256 `407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13`.
+The manifest and all dependencies are in that single evaluator. The [original
+execution evidence](https://github.com/techrote/cybersand/actions/runs/46182063990/artifacts/15279641622)
+includes the additional passed LLD command/source/dependency audit.
+The [final custody ledger](https://github.com/techrote/cybersand/blob/ebf9a089592b5a1e01074a7ab4d56821a60d92b1/docs/audits/pubpres-delivery-recovery-20261128/delivery-custody-final.md)
+and [physical evaluation/promotion route](https://github.com/techrote/cybersand/blob/ebf9a089592b5a1e01074a7ab4d56821a60d92b1/docs/audits/pubpres-delivery-recovery-20261128/owner-evaluation-and-promotion.md)
+bind the immutable manifest, original observations, independent audit and
+outstanding owner decisions. The full extraction's legacy `offline_authoring`
+label establishes compiler/source custody, not network isolation; the focused
+firewall witness supplies the separate offline proof. Future driver receipts
+state that boundary explicitly. The observed Lab resource-sampler warnings
+leave its resource coverage partial; no missing process sample receives credit.
+
+Qualification driver `4f1e2978e7ecc9666f8114cd93772f4f65faf328` is separate from
+that frozen application. Its eleven-file infrastructure delta changes no
+runtime application, native, authoring, packaging or launcher inputs. It repairs
+the GITHUB_ENV step handoff, canonical compiler filename comparison, and the
+fresh-process witness: numeric PID reuse is valid only with distinct OS creation
+times and ordered nonoverlapping lifetimes. Seven original application semantic
+readers remain byte-bound to the separate A621 checkout. Earlier failed runs
+remain failed; their partial results do not replace the complete new execution.
+All 26 core gates passed at A621. Native objects retain original build source
+`b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34` through exact 123-input equivalence,
+including an independent check that the driver delta intersects neither
+platform's native/build inputs. Hosted Windows software rendering does not
+establish physical Windows 11/TITAN RTX owner acceptance. No Ready or merge is
+authorized.
+
+The principal comparison driver now binds its runtime reader implementation to the
 measurement source while passing the measured application's explicit root to
 the original native verifier. Synthetic publication fixtures retain canonical
 LF bytes on Windows. The spawn workflow carries the successful isolated
@@ -199,8 +238,12 @@ Skipped comparison jobs provide no performance acceptance. This does not remove
 any application, packaging or independent extraction prerequisite. The
 [observer repair boundaries](../audits/pubpres-delivery-recovery-20261128/performance-observer-repair-boundaries.json)
 record the exact step/input-admission, semantic tick, physics-only publication,
-held-completion origin and reader-role corrections still needed. That adapter
-and its negative controls are unimplemented; no new comparative result exists.
+held-completion origin and reader-role corrections still needed. A separately
+reviewed [isolated Python adapter](https://github.com/techrote/cybersand/commit/8adfdd25a99e3ecd201eeb82d4e4d92f4be3cc10)
+passes twenty synthetic controls, but is not wired into this campaign. Actual
+Godot positive/negative controls, complete input-boundary equivalence and
+pause/manual-Step/resume evidence remain NOT RUN; no new comparative result or
+broad non-regression claim exists.
 See the
 [initial recovery review](../audits/2026-11-28-pubpres-delivery-recovery-review.md)
 for local validation limits and the
@@ -216,7 +259,7 @@ resolves it; inherited GNU search overrides were empty. Successful binary
 execution in the spaces/nested controls did not earn qualification when the
 original observer lacked complete process evidence.
 
-**Current implementation, candidate qualification pending:** the shared Windows
+**Earlier UTF-8-only candidate, before the LLD correction:** the shared Windows
 copier applies a per-process UTF-8 Fusion manifest to the exact copied GNU 14.2
 UCRT tools. It does not change system locale, owner PATH or compiler instruction
 sections. The [resource transformer](../../tools/ci/portable_compiler_utf8.py)
@@ -279,8 +322,8 @@ packaged GCC/assembler/collect2/LLD paths, and completed the real reference and
 candidate Materials Lab World comparison. Verified per-executable outbound
 blocks covered authoring tools and both generated World probes. The three
 untouched original Unicode controls reproduced their expected failure and
-provide negative-control credit only. The newly corrected archive still needs
-its separate complete extraction campaign. The
+provide negative-control credit only. The corrected archive's separate complete
+extraction campaign now passed as recorded above. The
 [infrastructure failure ledger](../audits/pubpres-delivery-recovery-20261128/infrastructure-failures.json)
 retains the initial workflow/fixture/lint failures; no skipped check is counted
 as passing. General performance admission is emitted as source-controlled

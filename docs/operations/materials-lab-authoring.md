@@ -178,9 +178,15 @@ installation paths; native compiler code payloads and unrelated resources are
 verified unchanged, with any loader relocation-table movement proved separately.
 Verified packaged Lab commands retain GCC 14.2 and select the pinned GNU-compatible
 LLVM LLD linker and its bundled DLL closure. The six-path hosted compiler and real
-offline World comparison controls passed. This grants no pass to an old archive
-or a newly built evaluator before actual independent extraction and Materials Lab
-compilation. Earlier standalone Lab package evidence retains its
+offline World comparison controls passed. The resulting application A621 also
+passed [complete independent Windows extraction](https://github.com/techrote/cybersand/actions/runs/46182063990),
+including the actual mounted Lab Build + run comparison and fresh-process
+reopen. Its [qualified complete evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
+includes the verified compiler, linker, support DLLs and licenses. The focused
+firewall controls establish offline authoring separately; the full extracted
+route does not itself block network access. Physical owner acceptance and
+mainline promotion remain HOLD. Earlier failed archives and standalone Lab
+package evidence retain their
 original source, tools and tested paths.
 
 The branch-scoped **Materials Lab source-matched native runtime publication**

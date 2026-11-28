@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-28
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -252,6 +252,13 @@ reconciles accepted main `50e3bcb839211eac2abe1e065750cbcba4d36f8c` with the own
 adds bounded unchanged-profile reuse and spawn diagnostics, and repairs retained
 Water endpoint visibility without extending its 100 ms proof lifetime. Hosted,
 extracted-package and physical-owner gates are separate; no merge is authorized.
+The [complete extracted Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
+at application `a621611baeb6ff442954e402300c6e576b8a010c` passed
+[independent execution](https://github.com/techrote/cybersand/actions/runs/46182063990),
+including bundled Materials Lab compilation, save/reopen, diagnostics and full
+payload/source verification. Native inputs remain equivalent to the original
+published build. Physical owner evaluation and broad matched performance
+qualification remain open; PR #767 stays Draft/HOLD.
 The [predecessor](../operations/pubpres-playability-final-001.md) and its rejected
 experiments remain reproducible.
 

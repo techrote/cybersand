@@ -4,11 +4,34 @@ status: Current
 document-kind: reference
 scope: Dated source and runtime evidence with platform, artifact identity, coverage and missing gates
 canonical-for: [validation-results, platform-evidence, historical-evidence-boundaries]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-11-28
 related-documents: [../operations/testing-validation-and-replay.md, level-saves-and-replay.md, ../audits/m11/README.md, ../operations/development-claims-remediation-programme.md, ../audits/2026-10-25-lcb002-pressure-variants.md]
 ---
 
 # Validation evidence ledger
+
+## PUBPRES portable delivery recovery — 2026-11-28
+
+Application `a621611baeb6ff442954e402300c6e576b8a010c`, tree
+`b138e9361826ec6f7e0f73196c08021ed2540f9b`, passed all 26 registered core
+gates in [46175797719](https://github.com/techrote/cybersand/actions/runs/46175797719).
+The [actual complete Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
+then passed the separate runner's [full extracted route and LLD audit](https://github.com/techrote/cybersand/actions/runs/46182063990),
+using qualification driver `4f1e2978e7ecc9666f8114cd93772f4f65faf328` and
+byte-bound original application readers. The route includes real Materials Lab
+World compilation/execution and fresh-process reopen, actual native/Rapier/VC
+module observation, collector/verifier and final source/payload integrity.
+
+The [six-path compiler/authoring gate](https://github.com/techrote/cybersand/actions/runs/46174511004)
+separately records real bundled compiler/linker process paths and verified
+outbound-block controls for offline authoring. Native runtime objects retain
+their original build/provenance through exact 123-input equivalence; no identical
+production libraries were rebuilt. Earlier failed extraction and performance
+campaigns retain their failed outcomes. Hosted software rendering and synthetic
+observer controls do not establish physical NVIDIA acceptance or matched M/P/C
+non-regression. The [canonical delivery status](../operations/pubpres-mainline-convergence.md#delivery-recovery-qualification-status)
+owns the current download, source identities and outstanding gates. **Draft/HOLD;
+no Ready or merge authorization.**
 
 ## PUBPRES material deadline implementation screen — 2026-11-24
 
