@@ -36,7 +36,7 @@ INTENT_SCHEMA = "pubpres-mainline-measurement-intent-v1"
 REQUEST_NAME = "SEALED-REQUEST.json"
 PREPARED_NAME = "PREPARED-INPUTS.json"
 INTENT_PATH = ROOT / ".github/pubpres-measurement-request.json"
-MEASUREMENT_BRANCH = "codex/pubpres-runtime-observer-20261128"
+MEASUREMENT_BRANCH = "codex/pubpres-measurement"
 CONTROL_POPULATIONS = {
     "frozen": [
         ("import", 2, False),
@@ -335,6 +335,17 @@ def registration() -> dict[str, Any]:
     return value
 
 
+def validate_driver_checkout(current: Mapping[str, Any], environment: Mapping[str, str]) -> None:
+    if environment.get("GITHUB_ACTIONS") == "true":
+        expected = {"GITHUB_REPOSITORY": REPOSITORY, "GITHUB_EVENT_NAME": "push",
+                    "GITHUB_REF": "refs/heads/" + MEASUREMENT_BRANCH, "GITHUB_SHA": current["commit"]}
+        require(current["branch"] in ("HEAD", MEASUREMENT_BRANCH)
+                and all(environment.get(key) == value for key, value in expected.items()),
+                "Measurement checkout differs from the triggering source push")
+    else:
+        require(current["branch"] == MEASUREMENT_BRANCH, "Use the dedicated measurement branch")
+
+
 def validate_intent(path: Path = INTENT_PATH, *, repository: Path = ROOT) -> dict[str, Any]:
     intent = read_json(path)
     data = registration()
@@ -387,8 +398,7 @@ def validate_intent(path: Path = INTENT_PATH, *, repository: Path = ROOT) -> dic
                                      expected_pins=candidate_controls)
     repo = repository.resolve()
     current = source_snapshot(repo, detached=False, clean=True)
-    require(current["branch"] == MEASUREMENT_BRANCH,
-            "Measurement workflow is restricted to its isolated source branch")
+    validate_driver_checkout(current, os.environ)
     validate_candidate_ancestry(repo, intent["candidate_commit"])
     return {"schema": INTENT_SCHEMA, "phase": "measure", "candidate_commit": candidate,
             "candidate_tree": git(repo, "rev-parse", candidate + "^{tree}"),
@@ -485,13 +495,6 @@ def _read_attempt_info(run_id: int, attempt: int) -> dict[str, Any]:
             "conclusion": raw.get("conclusion"), "attempt": raw.get("run_attempt"),
             "workflowName": raw.get("name"), "workflowPath": raw.get("path"),
             "event": raw.get("event"), "url": raw.get("html_url")}
-
-
-def expected_artifact_identities(candidate: str, extra_controls: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    sources = registration()
-    return {"M": sources["accepted_main"], "P": sources["owner_reference"], "C": candidate,
-            "baseline_controls": BASELINE_CONTROL_COMMIT,
-            "candidate_controls": candidate if extra_controls is not None else None}
 
 
 def artifact_summary_path(root: Path) -> Path:
@@ -1467,10 +1470,6 @@ def validate_acquisition(path: Path | str, roots: Mapping[str, Path], runtimes: 
             "baseline_controls": baseline, "candidate_controls": candidate_controls,
             "engine": request["engine"],
             "scope": "Sealed source/runtime/control inputs only. No application test or workflow dispatch is initiated."}
-
-
-def _subparser(parser: argparse.ArgumentParser, name: str) -> argparse.ArgumentParser:
-    return parser.add_subparsers(dest="command", required=True).add_parser(name)
 
 
 def main(argv: list[str] | None = None) -> int:

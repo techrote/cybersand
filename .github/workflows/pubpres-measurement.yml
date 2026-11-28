@@ -3,7 +3,7 @@ name: PUBPRES sealed mainline measurement
 on:
   push:
     branches:
-      - codex/pubpres-runtime-observer-20261128
+      - codex/pubpres-measurement
     paths:
       - .github/pubpres-measurement-request.json
 
@@ -30,7 +30,7 @@ env:
 jobs:
   measured-cohort:
     name: Source-bound Windows M-P-C comparison
-    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/codex/pubpres-runtime-observer-20261128'
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/codex/pubpres-measurement'
     runs-on: windows-2022
     timeout-minutes: 240
     defaults:

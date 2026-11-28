@@ -353,13 +353,19 @@ extraction campaign now passed as recorded above. The
 retains the initial workflow/fixture/lint failures; no skipped check is counted
 as passing.
 
-The three-source performance comparison uses its own source-bound measurement
-request. Each registered case runs accepted main, the previously owner-evaluated
+The three-source performance comparison runs from a committed
+[`pubpres-measurement-request.json`](../../.github/pubpres-measurement-request.json)
+on the dedicated `codex/pubpres-measurement` branch. Its
+[Windows workflow](../../.github/workflows/pubpres-measurement.yml) binds the
+candidate to the exact frozen and Water producers, checks out each source,
+and admits the original native objects and official engine before launching. Each registered case runs accepted main, the previously owner-evaluated
 application and the exact candidate in M/P/C/C/P/M order. A transaction records
 the real Rapier completion clock separately from a later observer callback.
 The review retains exact step-addressed input, early physics-only packets,
 held-work ownership, repeated native ticks and all fifteen equal-step pair
-comparisons. A timing comparison requires all six original arms. The original
+comparisons. The accepted-main comparison times the same post-completion
+hook on both applications. Both PUBPRES sources also expose a common physical
+completion clock. [Clock evidence and interpretation](../audits/pubpres-delivery-recovery-20261128/measurement-completion-clocks.md). A timing comparison requires all six original arms. The original
 [failed performance campaign inspection](https://github.com/techrote/cybersand/actions/runs/46148434896)
 and the [reader controls](../audits/pubpres-delivery-recovery-20261128/measurement-reader-scope-review.json)
 record the failure boundary and the independently checked correction.

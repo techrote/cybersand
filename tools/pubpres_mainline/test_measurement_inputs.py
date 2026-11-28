@@ -27,6 +27,7 @@ from measurement_inputs import (
     verify_run_and_artifact,
     verify_producer_job,
     validate_intent,
+    validate_driver_checkout,
 )
 from unittest.mock import patch
 
@@ -36,6 +37,19 @@ def git(root: Path, *args: str) -> str:
 
 
 class MeasurementInputTests(unittest.TestCase):
+    def test_hosted_detached_checkout_requires_the_exact_source_push(self):
+        checkout = {"branch": "HEAD", "commit": "f" * 40}
+        event = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "techrote/cybersand",
+                 "GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/" + MEASUREMENT_BRANCH,
+                 "GITHUB_SHA": checkout["commit"]}
+        validate_driver_checkout(checkout, event)
+        for key in ("GITHUB_REPOSITORY", "GITHUB_EVENT_NAME", "GITHUB_REF", "GITHUB_SHA"):
+            with self.subTest(key=key), self.assertRaises(InputError):
+                validate_driver_checkout(checkout, dict(event, **{key: "foreign"}))
+        with self.assertRaises(InputError):
+            validate_driver_checkout(checkout, {})
+
+    @patch.dict(os.environ, {"GITHUB_ACTIONS": "false"})
     def test_future_candidate_intent_requires_ancestor_and_exact_frozen_water_pins(self):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)
