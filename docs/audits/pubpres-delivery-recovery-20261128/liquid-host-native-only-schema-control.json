@@ -25,5 +25,18 @@
   "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
   "scope": "Real Windows native receipt/current-file observations using unchanged published CC82 DLL, two-file script overlay. Internally source-bound native-only manifest absence differs from missing promised maps. Current file observations never prove mapped-module or executed-script identity.",
   "linux_local_gap": "WSL Ubuntu24.04 fails ERROR_INVALID_DATA nested-virtualization detection; original hosted Linux failure retained, Linux rerun pending.",
-  "windows_runner_sidecar": "run_windows_godot_regressions.py writes candidate-provenance only to output/runtime-provenance.json; it retains committed res:// runtime-provenance.json. Source-built Windows candidate must not be mistaken for the resource publication manifest."
+  "windows_runner_sidecar": "run_windows_godot_regressions.py writes candidate-provenance only to output/runtime-provenance.json; it retains committed res:// runtime-provenance.json. Source-built Windows candidate must not be mistaken for the resource publication manifest.",
+  "original_local_delta_note": "Original local files used Windows CRLF presentation of committed text; raw tested-file hashes above preserve those bytes. The following follow-up executes exact committed LF blobs.",
+  "committed_lf_followup": {
+    "source_checkpoint": "f1d9b089a",
+    "date": "2026-11-28",
+    "exit_code": 0,
+    "assertions": 58,
+    "failures": 0,
+    "files_sha256": {
+      "godot/scripts/liquid_host_evidence.gd": "1e8474ac829328dba992896fbde80be35c359e6f80cdf30fb3fb790e0a0d47f6",
+      "godot/tests/test_liquid_host_evidence.gd": "d6cf8ac14b9987201da8f3ccf6fa7d4c3b9dfdaef8e53444e4ec7c6ba6d82c98"
+    },
+    "test_log_sha256": "61a0c6d5c79a5505805fd90b74b5c204f2b57b4f9679ac050f1c0847e9140353"
+  }
 }
