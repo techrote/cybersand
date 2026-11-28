@@ -87,7 +87,7 @@ FULL_IMAGE_HISTORY_SLOTS = {
     "test_material_steps_main_history": 2,
 }
 PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
-    "test_workbench_presentation_submission",
+    "test_workbench_presentation_submission", "test_material_staging_reachability",
 }
 GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",

@@ -818,6 +818,8 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
             process_env["CYBERSAND_DIAG_FULL_IMAGE_SLOTS"] = str(architecture_context.FULL_IMAGE_HISTORY_SLOTS[case.name])
         if case.name == "test_workbench_running_workshop":
             process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
+        elif case.name == "test_material_staging_reachability":
+            process_env["CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT"] = str(evidence / "receipt.json")
         elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
             process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
     if case.name == "test_workbench_sample_idle":
