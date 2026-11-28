@@ -1,0 +1,1155 @@
+{
+  "acceptance": {
+    "actually_merged": false,
+    "merge_authorized": false,
+    "physical_owner_evaluated": false,
+    "promotion_authorized": false
+  },
+  "independent_extraction_status": {
+    "complete_extracted_package_qualification": "not established by this package-build audit; the replacement independent run had not passed at the observation time",
+    "original_build_run_attempt": {
+      "conclusion": "failure",
+      "driver_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "extraction_job_conclusion": "failure",
+      "qualification_credit": false,
+      "run_id": 46175797719,
+      "status": "completed"
+    },
+    "recovery_attempt_before_replacement": {
+      "conclusion": "failure",
+      "driver_commit": "fdbc0d6486347ad48dc33243396392fd9e49174c",
+      "qualification_credit": false,
+      "run_id": 46180578961,
+      "status": "completed"
+    },
+    "replacement_attempt": {
+      "application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "application_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+      "conclusion_at_observation": "failure",
+      "driver_commit": "e3ff74b046fbadb5da29a6b5195beb4dc1a175ad",
+      "driver_tree": "c87ccfd233f03d99cfb4163b186baabcc53f0286",
+      "qualification_credit_at_observation": false,
+      "run_id": 46180803063,
+      "status_at_observation": "completed"
+    }
+  },
+  "manifest": {
+    "all_file_map_sha256_values_well_formed": true,
+    "bytes": 4343866,
+    "expanded_bytes_declared": 2511898237,
+    "expanded_bytes_matches_annotation": true,
+    "expanded_bytes_recomputed_from_payload": false,
+    "extracted_package_qualification": "pending independent execution",
+    "file_count_declared": 25676,
+    "file_count_matches_file_map": true,
+    "file_map_entries": 25676,
+    "path_in_custody_artifact": "mainline-delivery/evaluator/PUBPRES-MAINLINE-EVALUATOR.json",
+    "schema": "pubpres-mainline-windows-evaluator-v1",
+    "sha256": "e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a",
+    "source_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+    "source_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b"
+  },
+  "native_runtime_custody": {
+    "input_equivalence": {
+      "candidate_application_source": {
+        "commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+        "tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b"
+      },
+      "identity_basis": "All 115 native input files and each platform’s eight build inputs have matching A621 and b7 Git blob/mode identities; package manifest source-file SHA values match the retained input SHA values and current Git blob bytes. The build-input replay set is the retained independent replay from the prior custody ledger, rechecked here against A621 and b7.",
+      "linux_all_123_inputs_equal_original_b7_source": true,
+      "linux_total_native_plus_build_inputs": 123,
+      "native_source_input_count": 115,
+      "native_source_inputs": [
+        {
+          "git_blob": "f52e5eecebe33f3682e9fa34d9d09704d048d541",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_demo_bridge.hpp",
+          "sha256": "8e09e35203218d2f48aa1f74c3caa9d7cfd26d6a7679823c8ca2ae307f1aaffe"
+        },
+        {
+          "git_blob": "f186c95fc353addd2068cca28f5c101859c329cc",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_native_cell_world.cpp",
+          "sha256": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9"
+        },
+        {
+          "git_blob": "4a6c1c742a31ea1938f2829a17fb9e61ad1e0e2a",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_native_cell_world.hpp",
+          "sha256": "6aec9297fd67a219ad8cd21f598bc8893eb0e1143bf4b2c88bfb91b7ae4e6d2d"
+        },
+        {
+          "git_blob": "90627da511bdda0aadcda538f224371637df83bc",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_native_paint_planner.hpp",
+          "sha256": "ebd43289791d4638619600b5c5256f86c7625a950f4fda8dc39ca7ce4c364ccd"
+        },
+        {
+          "git_blob": "f5d3184d3da6ac9c286fd12d01e8347124b017a6",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_observation_values.hpp",
+          "sha256": "47af553dafed4129aa689fef0e33214d3612148bbcb6b2c10dd6164dbcc3768f"
+        },
+        {
+          "git_blob": "6ec0e71fa0520c281e21a33f7e84c4f0a3de2b65",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_persistent_area_continuation.hpp",
+          "sha256": "cf4016cd0ed0240522f1c80e0ebda907adff261623e78a40830bfe113afff996"
+        },
+        {
+          "git_blob": "012516ca4912f3f862a3586185e6c22f44674caf",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_persistent_area_residency.hpp",
+          "sha256": "7f503d818aa52b3bf21d298b96d49740b3b9cab856ce81085ab21296d3c5a082"
+        },
+        {
+          "git_blob": "59354236e87e171d97bdea99ab8aa212db66c8df",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_prepared_level_payload.hpp",
+          "sha256": "bb414a0f5d2b6272dec3c9f386cee99eb70e1c2f1b5ce74b23fd5953f06c1b5a"
+        },
+        {
+          "git_blob": "a83ba70c9e3402a09a66e5c617f5549f9d95753d",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_prepared_liquid_world.hpp",
+          "sha256": "4787da8332205117603c53d95d2742aa3808d2699e6211934f28d9319753aade"
+        },
+        {
+          "git_blob": "da3124a53feec1ec804dac30a30fe9e42389be9b",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_world_generator.cpp",
+          "sha256": "7c0570357f3f3a191c131b076ae914980250644ebe8cd017dfed9c57fd2676bd"
+        },
+        {
+          "git_blob": "92b359840978766d56e7a55a2b1e10286b22f4ba",
+          "git_mode": "100644",
+          "path": "godot/native_extension/cyber_world_generator.hpp",
+          "sha256": "8be2561cb5e81dee79b55fbe6431f3f50fca1ba89e4ec693fe12f4bed71e0822"
+        },
+        {
+          "git_blob": "fb5c93c5c4558796ccfd4742ae1ec8d9e4d6e2cc",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_grammar_adapter.inc",
+          "sha256": "363255bf521f90435b620052ee8be288da5cefc4e7afe18f6871512949716b53"
+        },
+        {
+          "git_blob": "2e0a78f449f2d46099280978aa7224dc841935ae",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_grammar_inspection.inc",
+          "sha256": "5557ce1ef75f72862315ea69a196fd8c8449b7a6c9748e9bf57ee42dbfd3664c"
+        },
+        {
+          "git_blob": "82e45c056a5ff6820cb75dc46315036d4f0a1a64",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_planes_adapter.inc",
+          "sha256": "f4b2eeba64b57140fb8e9f4f1ca5830cb12fc19b27c2b60367d65d51ff0e4d6b"
+        },
+        {
+          "git_blob": "dc00dc27f1e672d3a61db1f8ddf47838f42473cb",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_planes_inspection.inc",
+          "sha256": "299e87cf74bac6a4ace81e78e8ee052d4be8487f34be2e4c419680a07f9b0f72"
+        },
+        {
+          "git_blob": "55b0427c56207152824f2f93956ee7214edd2aea",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_planes_methods.inc",
+          "sha256": "fcbffa284c0d2955bfcbf4ec40961f4ac4432400803470fa6f5f2984df6bf051"
+        },
+        {
+          "git_blob": "ac268473e5757864317ad752dad0bff410be0ac5",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_workbench_inspection.inc",
+          "sha256": "13efa68f55fe2273ecf07a041ffcd5b4a274f808c9cb8f18fd260c4302c4e3cf"
+        },
+        {
+          "git_blob": "44e8af1146b6e669dcc5fec646c86d352f5ed665",
+          "git_mode": "100644",
+          "path": "godot/native_extension/generation_workbench_methods.inc",
+          "sha256": "a7b74a41d6282777bd77220e6480258720dfde698938d3bef75d68a2841ae0d8"
+        },
+        {
+          "git_blob": "ea791e393d6ce6674ed3cdf1682655ad8095da43",
+          "git_mode": "100644",
+          "path": "godot/native_extension/material_audition_adapter.inc",
+          "sha256": "9d4ea2d66d8ebfaa96933ace0709d0748335de7370801150e13f447f81b3a116"
+        },
+        {
+          "git_blob": "23740d55e151aca1fbcf71bb840465458521f330",
+          "git_mode": "100644",
+          "path": "godot/native_extension/material_baseline_file.cpp",
+          "sha256": "03d7793bddc38414bca87d01f55d6c8d87553d49582bae547aef9bc6bbfd0873"
+        },
+        {
+          "git_blob": "cb6a7a310d1531138587879b9454616e2930ccce",
+          "git_mode": "100644",
+          "path": "godot/native_extension/material_baseline_file.hpp",
+          "sha256": "414558d0ebbdc73fcc43e216dd497a91d47ba142ef008cf7bbdd3352825a829f"
+        },
+        {
+          "git_blob": "4c4557874c2a228673c95d9cd00be43b8b606621",
+          "git_mode": "100644",
+          "path": "godot/native_extension/material_lab_inspection.inc",
+          "sha256": "f02556482a21a8bf989be500a4f41e77144baf152b8fc9cb018db60fbdde67b4"
+        },
+        {
+          "git_blob": "3572764df6be579db9c88d594bd95589c7534b35",
+          "git_mode": "100644",
+          "path": "godot/native_extension/persistent_area_storage.cpp",
+          "sha256": "4418669d1e82b5bb3cd8d0fbe075a5cf474acef3c37253d775976b3e6d2fa5e3"
+        },
+        {
+          "git_blob": "fc0b307921ceb2694096dbececeaebca9b0a2c0f",
+          "git_mode": "100644",
+          "path": "godot/native_extension/persistent_area_storage.hpp",
+          "sha256": "004bbd028c7a9f298f0f322111830977fbd5f3875e5011bffc1d74d178a9e0a8"
+        },
+        {
+          "git_blob": "9246f76d9f9dc6a8e2194edbbaf70d4eb49ddf3b",
+          "git_mode": "100644",
+          "path": "godot/native_extension/pressure_optimization_inspection.inc",
+          "sha256": "d1d3044c05a50cddcae90fc96f46a3e04656e0ce034f650de50ecd431dc66b67"
+        },
+        {
+          "git_blob": "436fa0024e77f57f0aef1371c068aab3a98881be",
+          "git_mode": "100644",
+          "path": "godot/native_extension/register_types.cpp",
+          "sha256": "95710dfa5e9dafd891dd4bc85b979a5f4062d665fee466bcda8d8fbcd78fc791"
+        },
+        {
+          "git_blob": "25ae7d3de3a6bb854e7d467dd022d2e8ebf9b75e",
+          "git_mode": "100644",
+          "path": "godot/native_extension/water_spray_coupling.inc",
+          "sha256": "02145fc4da1e45a99e2f46e3169f326aed89f22b44fb2189a1782dd284a095e9"
+        },
+        {
+          "git_blob": "7a26be1a2a47f3880992d0ff86c7e6e82d86f829",
+          "git_mode": "100644",
+          "path": "godot/native_extension/workbench_granular_coupling.inc",
+          "sha256": "db15dcc8cc55d4d197ab05ba127a6f38d30b4d1d88dbfc717435e3ac46645881"
+        },
+        {
+          "git_blob": "8a8c2a6d084722ae4ba296fac54f357443174cb7",
+          "git_mode": "100644",
+          "path": "godot/native_extension/workbench_retained_setup.hpp",
+          "sha256": "801fd58a1560a57cd5d14383ee69b8d243d8245719f786806f196a5ec06edb36"
+        },
+        {
+          "git_blob": "bc11e9c63cd9ffc91bdf1ff32787c9e22636af7e",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/ballistic_water.hpp",
+          "sha256": "a278129b53d3fe5d67f8fcfc73af6b40d5603fbdda32ddacef27a9460ae2d534"
+        },
+        {
+          "git_blob": "f7fd6183a50799d49df489e734a7e1379d8cd382",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/bounded_ordered_index.hpp",
+          "sha256": "79105fd5fe6f3a7f1bda463984aec01b2d067400957c60f88e38db86cc180147"
+        },
+        {
+          "git_blob": "2167bd103ca06b717c325b0622700c39ae25fa5d",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/c_api.h",
+          "sha256": "2b92b5b79176ffc92d9d7e67f0ee087cd7200586d9024caa4e8dc46b0b600b45"
+        },
+        {
+          "git_blob": "77e4a783b8e41a90650966a923e7ec2df698b504",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/default_demo_recipe.hpp",
+          "sha256": "1ca54bd4939c2e7e458279fbd928c700cf835be5f72772472f7f01e911c69df4"
+        },
+        {
+          "git_blob": "ca0ce6f74c1525726f1129b725c71f226280482e",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/demo_snapshot.hpp",
+          "sha256": "d0110a269002fcc001619bb363c9ca83ec36de4e45517eebe525f40a46ffbc8d"
+        },
+        {
+          "git_blob": "90efc9d9f3979c6466c2bc93f5aa0042608e7699",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_fields.hpp",
+          "sha256": "e405c49a96e912ce07535c57fc42467849384eddb43d405718bbefa98356da79"
+        },
+        {
+          "git_blob": "0755a8f092994a60ea67df004b2c0124314338e1",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_grammar.hpp",
+          "sha256": "c44524b7523b93f403fb5e8cf751040197e7689850c980fe21bb9dd8a8c922a0"
+        },
+        {
+          "git_blob": "5bfd732e8703925b680cdb4a19716f29ab68667b",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_numeric.hpp",
+          "sha256": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a"
+        },
+        {
+          "git_blob": "84c68759c4a2391593745127e6cfee58e3a492d1",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_planes.hpp",
+          "sha256": "b0a2cf2c045664cff32818f0e3a6a36b64e95a61d52923091fe1201673968947"
+        },
+        {
+          "git_blob": "2c0e81efb5bfe4e4c5cf2131c03dd6760dd767d9",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_spatial.hpp",
+          "sha256": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2"
+        },
+        {
+          "git_blob": "acf86ffa93fd35ffd067ffaef5a4722de00ccac7",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/generation_typed_fields.hpp",
+          "sha256": "012dc286192086b134b1b0e21811aac25ca4cb62b20fd742895698c90d13f151"
+        },
+        {
+          "git_blob": "88e6565a137c84cb7a7a30162f686b74c09f4010",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/granular_contact_response.hpp",
+          "sha256": "32877bbd6fc7eb85feabab5452250f4a318388cd7b5e7a64b93576123c7caedb"
+        },
+        {
+          "git_blob": "8c37a80995a3dd7ed6343584608d5c36dea833c8",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/inertial_cellular.hpp",
+          "sha256": "826af4e7b9c8d3d2ba0f7d7a6be98e4bbb7575bc12525fc6e7818f499a6c44f8"
+        },
+        {
+          "git_blob": "9c448747bb5219d37e480caa5ed390e54a527f70",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/interaction_policy.hpp",
+          "sha256": "d959a2ef74afee0f9c2f794ef5ee5362f1d8cfe6fc86a733acf2a17fec54d5ff"
+        },
+        {
+          "git_blob": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/interaction_rules.hpp",
+          "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
+        },
+        {
+          "git_blob": "341411f0ebff9add102a23a8418ff06f17656601",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_comparison.hpp",
+          "sha256": "9212e0833cd5d2ff07ec37584a1579440991e87bcba7ee4aae88e4fc798e3105"
+        },
+        {
+          "git_blob": "b2f7e698686d6617d0fb0315a8649911d3198ae6",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_construction_refusal.hpp",
+          "sha256": "542db1338fc6bb86abf8d7b5c9eda664a4f172e19c99c94c9ee0da737d9f0c61"
+        },
+        {
+          "git_blob": "c7b68513b14335bf33ffcbe96ed77118a55529d0",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_policy_catalogue.hpp",
+          "sha256": "ec9153f5cf921d2834116831908e9feb16148695aa433a21b0e62a0981072303"
+        },
+        {
+          "git_blob": "e54da72daf97b55972a158d73e93b228b47fe0c5",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_run_receipt.hpp",
+          "sha256": "0279b397afef4363122e67ffe3f4f543559b60d140232f7e188722c23498ac5c"
+        },
+        {
+          "git_blob": "f5c3bec48f35780fefee4ef4107b8190d2612515",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_run_receipt_native_capture.hpp",
+          "sha256": "2c67c60aacb4ed160d69deef995f4d628fdc1714cdaadfadda80492b035901c2"
+        },
+        {
+          "git_blob": "052b6ea6ba7c18ca5997c310abb1951f6b56cd77",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/liquid_solver_policy.hpp",
+          "sha256": "c1f2e6b19ad57313eb1c5dd1a4ad56501140d4574f15b26463b4fb513a53827e"
+        },
+        {
+          "git_blob": "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material.hpp",
+          "sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375"
+        },
+        {
+          "git_blob": "91b74415ffafbf667b3a4beeabcf0ec28ff51c5b",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material_appearance.hpp",
+          "sha256": "512ae47aeb6e4d3d88d9e5388c6954ae1150cc1ebdfd5bef01483984da9fb0a0"
+        },
+        {
+          "git_blob": "ff30a08e3414102ed5dea11ff4d3d0b1d4589dff",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material_audition.hpp",
+          "sha256": "eae75d534293370f48212052ff0e36c397f29a983616652cf218235d9d4b9ff4"
+        },
+        {
+          "git_blob": "70fbc1abbd9b8103851494b6fc153eefdd2ae9bb",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material_baseline.hpp",
+          "sha256": "f30727779d12bdcf7dd00f7fb7dc126b2c4d69ad9f289e3c94d4cf65398bc345"
+        },
+        {
+          "git_blob": "2a2b111d46139122556b67a1e130994f5c8df873",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material_capabilities.hpp",
+          "sha256": "564c15e56a7bbed737d5a495e24d311e3522bd57bcdff9a2d2752500532492c8"
+        },
+        {
+          "git_blob": "7ddd89aea49c9f22c3afedb329ab5b6efde0650b",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/material_rules.hpp",
+          "sha256": "175b44abd8585b909cb1a85f31b0ba810cf2f7050898bf8b6006a8cc17577362"
+        },
+        {
+          "git_blob": "64fd795d44efca47178a38ce7b1b31af0857b7d2",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/paint_fill_planner.hpp",
+          "sha256": "ea2296d9cc3bfb57c506af4abcccef57bd92447e24ff4aa72aed33f1cf0f7cd1"
+        },
+        {
+          "git_blob": "985a3cec74a7c03162cbb2696c1fd4f375cd42a7",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/persistent_area_continuation.hpp",
+          "sha256": "a20d29b7dfb9c33d7b050e875ba5f6a25c7aabcedbf8658b512cf14e7d82e043"
+        },
+        {
+          "git_blob": "dd39df2cdf3298c95166bd6625b97bc50da61e12",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/physics_diagnostics.hpp",
+          "sha256": "f027346b04b12ca67a1d38d1e772ff3992ab0a1807f710ca4b709631dac7f0e4"
+        },
+        {
+          "git_blob": "92788b111182b977ba7a781f367732560fefb8fc",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/precision_storage.hpp",
+          "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266"
+        },
+        {
+          "git_blob": "0d6b884f4690e1b3e54da099d32edfb835908699",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/prepared_setup_identity.hpp",
+          "sha256": "c923cf352014e143abca6ce8837e536edf3b9d69ea444a6cef805ddc8ea034ee"
+        },
+        {
+          "git_blob": "cecd14c581e8b7be9aaa159d2da29760df8ab37a",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/prepared_world.hpp",
+          "sha256": "bf1fb2f551c54ab8818dcc6bb4486c0ecbf5997b98debd3b964e899bc159b8f2"
+        },
+        {
+          "git_blob": "9e04146cbd66a52ef7459db7001fa623c79a80e4",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/pressure_flow.hpp",
+          "sha256": "a01e3a6f8f95d52f6e370edacb29cc7408f5dc151b280acf7ad241b46e49627d"
+        },
+        {
+          "git_blob": "3fffc9cbcbd46f8e0b3376ed59a6ee4e48e8a27a",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/pressure_optimization.hpp",
+          "sha256": "4ecc1609b07fd4ecbd50c752e11d8722c3353e3e6bbc17097c7a59967d9b6d33"
+        },
+        {
+          "git_blob": "912f2084145332e63c15db6f6b86a98e62562e03",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/pressure_setup_capacity.hpp",
+          "sha256": "8461ef15f8603a39ae1c45d9a983370131f90c28f646173d03927cc3689c0239"
+        },
+        {
+          "git_blob": "85fce61383b55161cef1fd5bf3ebfc8b07cbaba6",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/quantity_ledger.hpp",
+          "sha256": "d8c6463c7cea7193e8257115f6eddee911cc85467d5f2ab9be830f6ee7756a79"
+        },
+        {
+          "git_blob": "749ee7b45ce3b7b05314eab7dc16bce789f81bc2",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/render_snapshot.hpp",
+          "sha256": "2b7cefd96ab65aced44d117682ca560f5530bf02fdb6ef4e21150c6ef9a456fb"
+        },
+        {
+          "git_blob": "e03a94ef0328ff71c4458d45ee08ed9514ef94c9",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/scheduler_geometry.hpp",
+          "sha256": "69ad265aa5cb9823131b46c533a511c71fe089c2f2e3cae3d9950086f6f51460"
+        },
+        {
+          "git_blob": "e81f987d81d8844551d41eae53e907f702320a0e",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/settled_discovery.hpp",
+          "sha256": "e98d772de9ed42397da48b30dc20cd8527ef1100a71757cf0b8a0a6811b150c3"
+        },
+        {
+          "git_blob": "7fb02f5e41acb9c018f32bb13af3d9621a0a6a2b",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/settled_regions.hpp",
+          "sha256": "05577c38da9e7fa6f2bbf1e6d589ee104dba71a840974843ff582326900493a1"
+        },
+        {
+          "git_blob": "7dcdd04cd77a4c7eed7d4afbb4c26ca3a6780523",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/settled_world_discovery.hpp",
+          "sha256": "ab71dc2e0e13b0cc580ba3ce981a321f36b7b83d7904dd899f8746fd0e8d7138"
+        },
+        {
+          "git_blob": "78f6c401fecf2b87a5d20a6993a326dc5e59aafe",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/sha256.hpp",
+          "sha256": "0dd46c3dd8d3222c659b6b602e0c798f3c22afc034a7f1587d6ca7bcb5b1fcf7"
+        },
+        {
+          "git_blob": "78be9462ab196477bf48c7759352466aa8efe5f4",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/soliding_lifecycle.hpp",
+          "sha256": "044335712b4bfcec62a239a57092f11bc5598cc1b9a2427ef0ddbaf1d1d214cd"
+        },
+        {
+          "git_blob": "9998aa1c327bc58b98f64e24813a8dc51aa73674",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/transport_policy.hpp",
+          "sha256": "5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29"
+        },
+        {
+          "git_blob": "8dfef315501ce133f0e7b8f4ad44712264f235d2",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/water_cellular_yield.hpp",
+          "sha256": "64166e69983a5373a5d61539126e813d7797a69b61abd2d314f723bedd4fdd85"
+        },
+        {
+          "git_blob": "009664f99889797242522b3a76240ebde8867316",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/water_experiment_policy.hpp",
+          "sha256": "60b6ef5e611ba39eb0d6220115eb2f0662bc58e02b56c0966a239e30ad57dfaf"
+        },
+        {
+          "git_blob": "cc63976e3de99cd4589ad471929c0f487dc9df97",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/water_normalization.hpp",
+          "sha256": "5f33817ee4b1600e8d16efb861b5a532222c8b8f95c05e05333c371518158d49"
+        },
+        {
+          "git_blob": "45e2c62032fe091ed09d13777a39bfb54914acca",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/wave_flow.hpp",
+          "sha256": "4166f4622ce64ced588afc7bac8e4c6c52aa68134d4bc983e28a8cd56341200b"
+        },
+        {
+          "git_blob": "44bfc284011d52b0fc4ed53741d2064c18c7d84a",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/workbench_authoring_patch.hpp",
+          "sha256": "ac2b359e9b4daba1d6ef57fa65e813475d247dddb49cc634b0104262f0517314"
+        },
+        {
+          "git_blob": "675ddf61648466340595effa620d9ae25dd23c21",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/world.hpp",
+          "sha256": "e14e094d556d3cf04e1dead54cea856297b0c8a36c6b5867d7f6049c2338b16d"
+        },
+        {
+          "git_blob": "825b1a64c9986521e54a208b558341b5a904711c",
+          "git_mode": "100644",
+          "path": "native/include/cybersand/world_generation.hpp",
+          "sha256": "48df4a3434ea9253527c8df3a315c5b52909aedc7ca95d2c827d63ba3c4d8d4d"
+        },
+        {
+          "git_blob": "e18cb9bc975d8237b417adfe8b9e1e084cc38331",
+          "git_mode": "100644",
+          "path": "native/src/c_api.cpp",
+          "sha256": "b5be05c36810bbb08268e81d1ecd093dd5970288a51346dd36ba3c6048dc1344"
+        },
+        {
+          "git_blob": "394d9175b55e95bc693f921eff680024b4f5e4e3",
+          "git_mode": "100644",
+          "path": "native/src/generation_architecture_classic.inc",
+          "sha256": "ae2ce0a5540619d3d81dfb6f6d075d11c13822d36d8e2848047adcf238937c6a"
+        },
+        {
+          "git_blob": "f9eb42830d4c7cd0a65e26741cb8836efa455670",
+          "git_mode": "100644",
+          "path": "native/src/generation_architecture_megablock.inc",
+          "sha256": "d623a38d484c6b4a6d252c3404854a58f8297dfb7d5878bd226b5ac8b68da8b8"
+        },
+        {
+          "git_blob": "e172db6fd4987586002d6a052d91131a6fa424b5",
+          "git_mode": "100644",
+          "path": "native/src/generation_architecture_metabolist.inc",
+          "sha256": "82c8431eb007ff864b8b56408d63f7ec42afb2f02728f756b7e5d7aab5cf2101"
+        },
+        {
+          "git_blob": "514e876a41545c10e5dc7bf65c9e89b89b27506c",
+          "git_mode": "100644",
+          "path": "native/src/generation_architecture_modules.inc",
+          "sha256": "3bab22d7ab5430d083991c6dcfdafc2ae74fff64f57b042ccd04c4f4ba6fb732"
+        },
+        {
+          "git_blob": "36bef469ce3bbac803b7e8e9490e168160cc7392",
+          "git_mode": "100644",
+          "path": "native/src/generation_architecture_rosework.inc",
+          "sha256": "9782c6c9b5e7f90a74f0282c467c2206c50ceac93211d5f34435665dd8ea3823"
+        },
+        {
+          "git_blob": "3fcb97bfb0a4a9b000e2def957f89e739b09bd53",
+          "git_mode": "100644",
+          "path": "native/src/generation_fields.cpp",
+          "sha256": "0f4139421792d9e17c069b542620356a2978a09f7254bc4f11c1b725729a4df3"
+        },
+        {
+          "git_blob": "574bf8153ecc5bcf32d5c0a4143fd32a7f58a6a2",
+          "git_mode": "100644",
+          "path": "native/src/generation_grammar.cpp",
+          "sha256": "9c0367c885f1107c00cc143334c57b49617bb7b0e7a02f5373fdd4d4bdf40453"
+        },
+        {
+          "git_blob": "2d9b8f5b3da042f6fce786c34deccf048ab1bc3c",
+          "git_mode": "100644",
+          "path": "native/src/generation_interlaced_viaduct.inc",
+          "sha256": "b5e48c47fced9c916b62334ba8805d5a3f291900d17d58f0c1c1c6c68c001986"
+        },
+        {
+          "git_blob": "6fb93db87c2320d32aa3249e7764b74559d08c21",
+          "git_mode": "100644",
+          "path": "native/src/generation_interlock_brutalism.inc",
+          "sha256": "83ef2033d7ac84f77a16aae871c23144f841836f46210a0402c51f1c655cec03"
+        },
+        {
+          "git_blob": "544b2e32fab07a96a223cb1796f53f8d683a17df",
+          "git_mode": "100644",
+          "path": "native/src/generation_megablock_programme.hpp",
+          "sha256": "578100da73227831b1da418bed63ef6e4931565cd56cc04971926aa73b3cb369"
+        },
+        {
+          "git_blob": "9d1ebf39da2da43e32bf8ac9c76e286836f9aa3e",
+          "git_mode": "100644",
+          "path": "native/src/generation_planes.cpp",
+          "sha256": "fde22fa3495dacefc779a6187dd954289c9e0fc4c5ba83036a036f42d537a7cb"
+        },
+        {
+          "git_blob": "23d7b8916748650b388611fd7063e665d2273af3",
+          "git_mode": "100644",
+          "path": "native/src/generation_spatial.cpp",
+          "sha256": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
+        },
+        {
+          "git_blob": "b4864ed00eb7909905dafd3322c91a064e80bcc2",
+          "git_mode": "100644",
+          "path": "native/src/generation_suspended_arcology.inc",
+          "sha256": "e4210a8e9401621c8aa12c2781218dc77842dcaa4d50afcf05ca0b72aed12258"
+        },
+        {
+          "git_blob": "8a30a4dee5304cabe0b52bd3e0f8c10121d16e35",
+          "git_mode": "100644",
+          "path": "native/src/generation_typed_fields.cpp",
+          "sha256": "c3d2c2767cd0a10af967e8c975f11cbad9761e2b819d013fc5f7cf91bd832f5d"
+        },
+        {
+          "git_blob": "42971c901cc8d7bdedf184cb5a5e9e982a089a21",
+          "git_mode": "100644",
+          "path": "native/src/material_rules.cpp",
+          "sha256": "94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d"
+        },
+        {
+          "git_blob": "2fc0e7f74fb7e01b834fb6c465a0d0c1dd027ec6",
+          "git_mode": "100644",
+          "path": "native/src/persistent_worker_pool.hpp",
+          "sha256": "ec16a2b99c478444cdf3577cc7e18bafe9498a24e543ab401ead3c811119ea8c"
+        },
+        {
+          "git_blob": "343aa833e8eb09c7b05a6b20c523dcc709a0e5a1",
+          "git_mode": "100644",
+          "path": "native/src/render_snapshot.cpp",
+          "sha256": "3239c4379f556f3a1e602d109b975e7d5522c3038dc7c9580e89a800c15f2f3c"
+        },
+        {
+          "git_blob": "43677d33d8040422c3bacbeef87cafc16121828b",
+          "git_mode": "100644",
+          "path": "native/src/render_snapshot_internal.hpp",
+          "sha256": "c36e3b4f41db0f4ac96788a74f66b92407690dccc8609951428ec7b54c292998"
+        },
+        {
+          "git_blob": "97691f1119770d88e504fcbee91ba7e12788273a",
+          "git_mode": "100644",
+          "path": "native/src/scheduler_geometry.cpp",
+          "sha256": "6ddfd5c5601a63edbcc1a8c430dcfe6332cbe54109c6b1d3763f933a6be38764"
+        },
+        {
+          "git_blob": "2b63dc44d9da6f9c423f7e81de4da340a63f1c78",
+          "git_mode": "100644",
+          "path": "native/src/settled_world_discovery.cpp",
+          "sha256": "5f56ab11ac22eb6af105f52a3abca4ef91a0db1d0046855793123fa941e728b6"
+        },
+        {
+          "git_blob": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c",
+          "git_mode": "100644",
+          "path": "native/src/world.cpp",
+          "sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10"
+        },
+        {
+          "git_blob": "b5617b1b298f1c556f8c12a119918fcc84b2efce",
+          "git_mode": "100644",
+          "path": "native/src/world_ballistic.inc",
+          "sha256": "081e0a2e9454658326ed847e7c87e8042b38839835c32b2cd0038855b59548dc"
+        },
+        {
+          "git_blob": "988151f280508c22747fafa5855cefe8137ecdbb",
+          "git_mode": "100644",
+          "path": "native/src/world_generation.cpp",
+          "sha256": "9d9d6e672f689b5824ab8869232070aa2bef61cd8c42869cc41430bc2f67cb52"
+        },
+        {
+          "git_blob": "da44b76b699bb459d88128b8dbc5106f24ddaa17",
+          "git_mode": "100644",
+          "path": "native/src/world_inertial.inc",
+          "sha256": "51fa78b33df7ea5e7e468c670b348ae24a19fd41905e2e78d9e841fa99af1491"
+        },
+        {
+          "git_blob": "c5f9fd01f5d0901f5c6d52ce3e25a007e3a3fa2b",
+          "git_mode": "100644",
+          "path": "native/src/world_material_audition.inc",
+          "sha256": "d9651d0d651c0b4272be4530303e2cec13478438ae241c170c5a19d2cecfb2fd"
+        },
+        {
+          "git_blob": "fee930949698c2b208fa95cb4d58f4231bcd35cb",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure.inc",
+          "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+        },
+        {
+          "git_blob": "98de8a5621f5968cf3016e7f10d500da9bef9c15",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure_cache.inc",
+          "sha256": "9a90d1cae841fbb151658c4ed130d3f7b7fdb2bc883d2d2bfec54715476511b7"
+        },
+        {
+          "git_blob": "02c38e41d3176f8372a3f6d7695d4fbe5a754d52",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure_cache_state.inc",
+          "sha256": "cf516d4d6d3363563c2273e29ee0ef2525654cf552031c74efb923ed4ac062b3"
+        },
+        {
+          "git_blob": "b1fb2afa981fdfccccb3db04230a3d4483aebfa6",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure_column_failure.inc",
+          "sha256": "103cd884f1fd1ed6ca279be47aa6b8ba9f848f1c1205c632fa176c02e182a268"
+        },
+        {
+          "git_blob": "d3f35e558adb5ce411e20bdbb138cf1f8b31fceb",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure_gas_cache.inc",
+          "sha256": "a93ee3fbd9911a4eba673ce3f5af573f8df8c66fe7f0dce7053921ebd22b4962"
+        },
+        {
+          "git_blob": "f087da3c90bf26f5c8ea329fdf30769db61045ba",
+          "git_mode": "100644",
+          "path": "native/src/world_pressure_state.inc",
+          "sha256": "e7444b96c7e03cbd83b352707e55d999fb939859b41783f5bf51bb40b4d2caa2"
+        },
+        {
+          "git_blob": "60125b4b2f987755dd1e81bade2c66761a700c84",
+          "git_mode": "100644",
+          "path": "native/src/world_quantity.inc",
+          "sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489"
+        },
+        {
+          "git_blob": "5f1d0e47e3d59594dbd5ea5f259225754e22d36b",
+          "git_mode": "100644",
+          "path": "native/src/world_wave.inc",
+          "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+        }
+      ],
+      "no_native_rebuild_or_relabel": true,
+      "original_build_source": {
+        "commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "tree": "5d292e17fdeba0466ee744d8d23e719039908c7f"
+      },
+      "platform_specific_build_inputs": {
+        "linux": {
+          "git_blob": "ccf8c7ef9779c6a6eede0181ede1f692a3ab0355",
+          "git_mode": "100755",
+          "path": "tools/build_native_extension.sh",
+          "sha256": "4bc6bc179c763b3bd64d2a59c536e73ecb6b7d6677806b8457f3a5b747ec64a7"
+        },
+        "windows": {
+          "git_blob": "40fe8aecce6c0d9ecb4d6e314e4d283275fb0875",
+          "git_mode": "100755",
+          "path": "tools/build_native_extension_windows.sh",
+          "sha256": "8839324c107ead3f5c4c68a261452f967d3f671391043a5eb27a7f6681e22e52"
+        }
+      },
+      "shared_build_input_count": 7,
+      "shared_build_inputs": [
+        {
+          "git_blob": "26907e1dff6eee6de8438a35b3d1300537934554",
+          "git_mode": "100644",
+          "path": "third_party/native-toolchain.lock.json",
+          "sha256": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414"
+        },
+        {
+          "git_blob": "0101f96c42e52b1a795f559a811f9373148221b9",
+          "git_mode": "100755",
+          "path": "tools/build_pinned_godot_cpp.sh",
+          "sha256": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea"
+        },
+        {
+          "git_blob": "63b5e8bf16e7f35e7505a9cf8ad77b3119d97a1f",
+          "git_mode": "100644",
+          "path": "tools/pubpres_playability_build/build_runtime.py",
+          "sha256": "4d060035fce21ff0d17e72bc8ebc69cb2228fa6ec0a282055db4b68170245483"
+        },
+        {
+          "git_blob": "5e4868eca5b5cac30ccab23bbe1567ba2c0c5943",
+          "git_mode": "100644",
+          "path": "tools/pubpres_playability_build/dependency_custody.py",
+          "sha256": "ed8c842262d74b3fa1a8f1305baa21197d2387dfe46494513cc9753424e94681"
+        },
+        {
+          "git_blob": "007d6304182ac16484b13ca8a50bd42297be2e61",
+          "git_mode": "100644",
+          "path": "tools/pubpres_playability_build/process_owner.py",
+          "sha256": "55590c18d86807d3d2afc640cf90dad380525e97adb67e9290c77823d34a5b8a"
+        },
+        {
+          "git_blob": "821fb1eea3b1029e16664f0babb61ae735e719fa",
+          "git_mode": "100644",
+          "path": "tools/requirements-build.txt",
+          "sha256": "6ef2d94fd9f11d4b4e95730c9c14468c739f51f22d175212b5019edd9dbe7409"
+        },
+        {
+          "git_blob": "770c78de035f7a445db45bee27cd7463215d00df",
+          "git_mode": "100755",
+          "path": "tools/toolchains/g++",
+          "sha256": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09"
+        }
+      ],
+      "status": "passed by exact Git mode/blob comparison and package-manifest SHA reconciliation",
+      "windows_all_123_inputs_equal_original_b7_source": true,
+      "windows_total_native_plus_build_inputs": 123
+    },
+    "original_native_build_campaign": {
+      "independent_original_readers_replayed": true,
+      "platform_source_roles": {
+        "linux_C": {
+          "binary_bytes": 5633848,
+          "binary_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "native_source_count": 115,
+          "original_manifest_sha256": "11acf99a7b78ac01a290a461d71c875cdd1212a43295c4cd8bba2a2d51c1a57f",
+          "source": {
+            "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "source_tree": "5d292e17fdeba0466ee744d8d23e719039908c7f"
+          }
+        },
+        "windows_C": {
+          "binary_bytes": 6901760,
+          "binary_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "native_source_count": 115,
+          "original_manifest_sha256": "127932e1c12e778149beaf8ba44ef0b81cd9f6bda60395add0086a1acaef1f99",
+          "source": {
+            "source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "source_tree": "5d292e17fdeba0466ee744d8d23e719039908c7f"
+          }
+        }
+      },
+      "status": "passed",
+      "workflow_run": 46132881112
+    },
+    "publication": {
+      "current_production_pointers_retained": true,
+      "exact_four_path_result_verified": true,
+      "mainline_merge_authorized": false,
+      "original_build_source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "publication_commit": "427c0ea3b6326f3ebda71fbbff7e40564757de2b",
+      "qualified_source_commit": "ff7a9e87b5d37fde66d4d932c9fa84cc0b3a4dae",
+      "workflow_run": 46143827387
+    },
+    "published_runtime_objects": {
+      "linux": {
+        "bytes": 5633848,
+        "published_native_manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+      },
+      "object_identities_match_guarded_publication": true,
+      "windows": {
+        "bytes": 6901760,
+        "published_native_manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+      }
+    },
+    "runtime_build_source_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "runtime_source_commit": "a621611baeb6ff442954e402300c6e576b8a010c"
+  },
+  "observed_utc": "2026-11-28T19:32:22Z",
+  "offline_authoring_dependencies": {
+    "portable_compiler_utf8": {
+      "executables": [
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "0e9a7ee4f5f2c51744a8de0f0ddd8b57ee86926556c4cc7fd03a6eb6d9dbbb8f",
+          "path": "bin/as.exe",
+          "sha256": "37b9e05f83eae1e0ec92d321faa0378b6013f5d689bb122d8beb1a62d5a39dce"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "34e0cc3a403315141ca5314275f25d86b3c492c23293485f55b3ae1eeb79e35b",
+          "path": "bin/c++.exe",
+          "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "e15bddab767240078b5930704637bcde3bda7f2cfe43b5cfd690c5d59a0ebd09",
+          "path": "bin/cc.exe",
+          "sha256": "3be32043b84d8f40e22dddbf9ac8ed8c32bd7bcb01a94eeea2eeba45f9cba8b5"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "34e0cc3a403315141ca5314275f25d86b3c492c23293485f55b3ae1eeb79e35b",
+          "path": "bin/g++.exe",
+          "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "e15bddab767240078b5930704637bcde3bda7f2cfe43b5cfd690c5d59a0ebd09",
+          "path": "bin/gcc.exe",
+          "sha256": "3be32043b84d8f40e22dddbf9ac8ed8c32bd7bcb01a94eeea2eeba45f9cba8b5"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "23200b3893d3bfbbad2a903158505d43aadaf00e9bf348114645442b30882c47",
+          "path": "bin/ld.exe",
+          "sha256": "24b89efbc52bcb4d76c2d8a9c394fe4f9377a0ecf0d61f3640e0c371cf830fe0"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "34e0cc3a403315141ca5314275f25d86b3c492c23293485f55b3ae1eeb79e35b",
+          "path": "bin/x86_64-w64-mingw32-c++.exe",
+          "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "34e0cc3a403315141ca5314275f25d86b3c492c23293485f55b3ae1eeb79e35b",
+          "path": "bin/x86_64-w64-mingw32-g++.exe",
+          "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "e15bddab767240078b5930704637bcde3bda7f2cfe43b5cfd690c5d59a0ebd09",
+          "path": "bin/x86_64-w64-mingw32-gcc-14.2.0.exe",
+          "sha256": "3be32043b84d8f40e22dddbf9ac8ed8c32bd7bcb01a94eeea2eeba45f9cba8b5"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "e15bddab767240078b5930704637bcde3bda7f2cfe43b5cfd690c5d59a0ebd09",
+          "path": "bin/x86_64-w64-mingw32-gcc.exe",
+          "sha256": "3be32043b84d8f40e22dddbf9ac8ed8c32bd7bcb01a94eeea2eeba45f9cba8b5"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "b1a10424fc0e05f50aece2dda2c49b8a976a293595a788bec4922467e93d84fd",
+          "path": "libexec/gcc/x86_64-w64-mingw32/14.2.0/cc1.exe",
+          "sha256": "1233d3b0788c75dc0cd7c0535d0a21a58725af28983a1447085c9991b88dfc94"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "842cd5cbbeeeafd8708faf694e6dd9bda953d9d5deb705295f418c522d2ddd29",
+          "path": "libexec/gcc/x86_64-w64-mingw32/14.2.0/cc1plus.exe",
+          "sha256": "14bd4a3ce4624e7afb83e514baf9d9b11d723a62e2cf9fdf9034ed378084dd66"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "45f4b04dde4d0d7b498cd9cc6fd3f2376eb5b11a1a19e5ddabc5dc82c3d0c183",
+          "path": "libexec/gcc/x86_64-w64-mingw32/14.2.0/collect2.exe",
+          "sha256": "89d1573f365efb265c4f3ab238b504c0860f224bffebe12e2c2e9d490c83e026"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "0e9a7ee4f5f2c51744a8de0f0ddd8b57ee86926556c4cc7fd03a6eb6d9dbbb8f",
+          "path": "x86_64-w64-mingw32/bin/as.exe",
+          "sha256": "37b9e05f83eae1e0ec92d321faa0378b6013f5d689bb122d8beb1a62d5a39dce"
+        },
+        {
+          "active_code_page_manifests": 1,
+          "nonresource_sections_sha256": "23200b3893d3bfbbad2a903158505d43aadaf00e9bf348114645442b30882c47",
+          "path": "x86_64-w64-mingw32/bin/ld.exe",
+          "sha256": "24b89efbc52bcb4d76c2d8a9c394fe4f9377a0ecf0d61f3640e0c371cf830fe0"
+        }
+      ],
+      "gnu_executables_verified_against_full_manifest": 15,
+      "marker_sha256_matches_receipt_and_manifest": true,
+      "receipt_sha256": "cfe3237835548faf0066d659ed05391f6314cb2bf4bd2156406446ffb1344708",
+      "schema": "cybersand.portable-compiler-utf8-v1",
+      "status": "verified"
+    },
+    "portable_lld": {
+      "archive_sha256": "ae601f4e0f72bbdf441ad2df8bb16f037e2e9251559ea6b37b4057aef39c06c3",
+      "binary_and_runtime_closure_entries": 8,
+      "closure_entries_verified_against_full_manifest": 14,
+      "entries": [
+        {
+          "bytes": 5184512,
+          "path": "bin/ld.lld.exe",
+          "role": "binary_or_runtime_closure",
+          "sha256": "284daba5d41833c41d164d3b8b4715a41a11f0c8fd22c19eabc0929cbf081db8"
+        },
+        {
+          "bytes": 77647360,
+          "path": "bin/libLLVM-23.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "54fc3fec74719abc7ee3f49a6cf95a446d5c8efbcf3613de422126a79256ad60"
+        },
+        {
+          "bytes": 2009088,
+          "path": "bin/libc++.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "ead28c39ac69358c29e3cdfb309051c4d1848242b0e2dee81a3fa7bff00bdeb9"
+        },
+        {
+          "bytes": 190976,
+          "path": "bin/libunwind.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "f45604a12e8bcd839fd86f667c1be1cc7c4f9da2b3c69ff381ac708f0e1ae7d4"
+        },
+        {
+          "bytes": 15141,
+          "path": "licenses/llvm-mingw/LICENSE.TXT",
+          "role": "license",
+          "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+        },
+        {
+          "bytes": 2326,
+          "path": "licenses/llvm-mingw/x86_64-w64-mingw32/share/mingw32/COPYING",
+          "role": "license",
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "bytes": 12155,
+          "path": "licenses/llvm-mingw/x86_64-w64-mingw32/share/mingw32/COPYING.MinGW-w64-runtime.txt",
+          "role": "license",
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        },
+        {
+          "bytes": 5905,
+          "path": "licenses/llvm-mingw/x86_64-w64-mingw32/share/mingw32/COPYING.MinGW-w64.txt",
+          "role": "license",
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "bytes": 2883,
+          "path": "licenses/llvm-mingw/x86_64-w64-mingw32/share/mingw32/COPYING.winpthreads.txt",
+          "role": "license",
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "bytes": 1099,
+          "path": "licenses/llvm-mingw/x86_64-w64-mingw32/share/mingw32/COPYING.winstorecompat.txt",
+          "role": "license",
+          "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+        },
+        {
+          "bytes": 5184512,
+          "path": "x86_64-w64-mingw32/bin/ld.lld.exe",
+          "role": "binary_or_runtime_closure",
+          "sha256": "284daba5d41833c41d164d3b8b4715a41a11f0c8fd22c19eabc0929cbf081db8"
+        },
+        {
+          "bytes": 77647360,
+          "path": "x86_64-w64-mingw32/bin/libLLVM-23.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "54fc3fec74719abc7ee3f49a6cf95a446d5c8efbcf3613de422126a79256ad60"
+        },
+        {
+          "bytes": 2009088,
+          "path": "x86_64-w64-mingw32/bin/libc++.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "ead28c39ac69358c29e3cdfb309051c4d1848242b0e2dee81a3fa7bff00bdeb9"
+        },
+        {
+          "bytes": 190976,
+          "path": "x86_64-w64-mingw32/bin/libunwind.dll",
+          "role": "binary_or_runtime_closure",
+          "sha256": "f45604a12e8bcd839fd86f667c1be1cc7c4f9da2b3c69ff381ac708f0e1ae7d4"
+        }
+      ],
+      "licensed_entries_verified_against_full_manifest": 6,
+      "marker_sha256_matches_receipt_and_manifest": true,
+      "receipt_sha256": "bb5ce55c13cf5220a0d05dd7d4178a64f61889d4d1d0c74a277ef6cc276fbb6b",
+      "release_tag": "20260826",
+      "schema": "cybersand.portable-linker-v1",
+      "status": "verified",
+      "version": "LLD 23.1.0"
+    }
+  },
+  "package_build": {
+    "custody_artifact": {
+      "expired": false,
+      "id": 15276364291,
+      "name": "pubpres-mainline-package-custody-46175797719-1",
+      "sha256": "3697c91e5f596f01810458924e202de0665e2a8d6a8c7acb07534860c279d5ef",
+      "size_bytes": 1340260,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15276364291/zip"
+    },
+    "evaluator_artifact": {
+      "expired": false,
+      "id": 15276792408,
+      "name": "pubpres-mainline-windows-evaluator-46175797719-1",
+      "sha256": "bad355ef6316441b15139ca9ab264d6de04f5cd45acb79aba13ab470e50e509b",
+      "size_bytes": 1480355965,
+      "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15276792408/zip"
+    },
+    "evaluator_job": {
+      "conclusion": "success",
+      "name": "Complete source-exact Windows evaluator"
+    },
+    "independent_extraction_job": {
+      "conclusion": "failure",
+      "disposition": "Failed before archive extraction because the original workflow read a same-step GITHUB_ENV update; no extraction qualification credit.",
+      "name": "Independent extracted Windows application and authoring"
+    },
+    "inner_archive": {
+      "annotated_bytes": 1480354691,
+      "annotated_sha256": "407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13",
+      "annotation_sha256": "51ec4340213aca00381bc50fa169e4ba92620ade4ad33f444296b880392db37c",
+      "annotation_source_and_tree_match_manifest": true,
+      "filename": "CyberSand-PUBPRES-Mainline-Windows-a621611baeb6.zip",
+      "inner_archive_rehashed_locally": false,
+      "manifest_bytes": 4343866,
+      "manifest_sha256": "e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a",
+      "manifest_sha_verified": true,
+      "reason": "The local custody artifact contains the archive annotation and complete evaluator manifest, but not the 1.48 GB inner ZIP. GitHub API metadata authenticates the outer evaluator artifact. Actual inner archive admission and execution are reserved for the independent recovery run."
+    },
+    "workflow_run": {
+      "attempt": 1,
+      "conclusion": "failure",
+      "head_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "id": 46175797719,
+      "workflow": "PUBPRES mainline convergence and source-exact qualification"
+    }
+  },
+  "schema": "pubpres-package-build-custody-audit-v1",
+  "scope": "Package-build custody only. This audit does not qualify independent extraction, owner acceptance, promotion or merge.",
+  "source_records": {
+    "package_archive_annotation_local_path": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-package-custody-a621611-46175797719\\mainline-delivery\\archive\\CyberSand-PUBPRES-Mainline-Windows-a621611baeb6.zip.json",
+    "package_manifest_local_path": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-package-custody-a621611-46175797719\\mainline-delivery\\evaluator\\PUBPRES-MAINLINE-EVALUATOR.json",
+    "prior_native_custody_ledger_path": "docs/audits/pubpres-mainline-convergence-20261128/independent-delivery-custody.json",
+    "prior_native_custody_ledger_sha256": "db5a1baf66f624bd6470aef611e38e7fa424268b47ca847c5c8daf0bcf53e50f",
+    "replacement_extraction_request": {
+      "application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "driver_commit": "e3ff74b046fbadb5da29a6b5195beb4dc1a175ad",
+      "run_id": 46180803063
+    }
+  },
+  "source_roles": {
+    "application_A": {
+      "commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+      "meaning": "Exact application and package payload identity.",
+      "repository": "techrote/cybersand",
+      "tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b"
+    },
+    "independent_extraction_driver_B": {
+      "commit": "e3ff74b046fbadb5da29a6b5195beb4dc1a175ad",
+      "meaning": "Separate recovery/audit driver; not the evaluator application source.",
+      "repository": "techrote/cybersand",
+      "run_attempt": 1,
+      "run_conclusion_at_observation": "failure",
+      "run_id": 46180803063,
+      "run_status_at_observation": "completed",
+      "tree": "c87ccfd233f03d99cfb4163b186baabcc53f0286"
+    },
+    "original_native_build_source": {
+      "commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "tree": "5d292e17fdeba0466ee744d8d23e719039908c7f"
+    }
+  }
+}

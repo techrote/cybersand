@@ -1,0 +1,177 @@
+---
+title: PUBPRES delivery recovery custody and acceptance
+status: Current
+document-kind: evidence
+scope: Exact Windows evaluator, independently executed qualification, native reuse and outstanding owner and promotion decisions
+canonical-for: []
+last-reviewed: 2026-11-28
+related-documents: [compiler-root-cause-and-qualification.md, owner-evaluation-and-promotion.md, spawn-resulting-source-audit.json, ordinary-and-fire-resulting-source-audit.json, performance-observer-repair-boundaries.json, residual-correctness-review.md, ../../operations/pubpres-mainline-convergence.md]
+---
+
+# PUBPRES delivery recovery — custody and acceptance
+
+**Draft/HOLD. Independent extraction is in progress; the evaluator is not yet qualified.**
+No physical owner acceptance, Ready promotion or merge authorization follows from this record.
+
+## Exact application and separate qualification driver
+
+| Role | Immutable identity |
+| --- | --- |
+| Evaluator application | `a621611baeb6ff442954e402300c6e576b8a010c` |
+| Evaluator application tree | `b138e9361826ec6f7e0f73196c08021ed2540f9b` |
+| Accepted main reconciled | `50e3bcb839211eac2abe1e065750cbcba4d36f8c` |
+| Previously physically evaluated application | `9f2127256a555d177536cbb5fad2be7dcb322c8e` |
+| Extraction driver / principal infrastructure head | `4f1e2978e7ecc9666f8114cd93772f4f65faf328` |
+| Extraction driver tree | `cf1c101e80900f6c37dca28a26ff8130dd0b8f21` |
+
+The application was frozen and qualified on the principal PR. Its later 11-file
+infrastructure delta contains the durable workflow handoff repair, independent
+extraction driver, request, regression controls and adverse-evidence record. It
+changes no runtime application, native, packaging, authoring or launcher bytes.
+The corrected extraction observer compares PID plus OS process creation time;
+numeric PID reuse alone no longer refuses a genuine fresh launch. It additionally
+requires ordered, nonoverlapping lifetimes and the same saved session.
+
+The driver admits that exact path allowlist and binds seven original application
+semantic-reader modules to a separate exact A621 checkout, checking their paths
+and raw bytes against committed Git blobs. The corrected observer's own source,
+commit/tree and unchanged reader hashes are recorded separately. It does not
+edit the uploaded ZIP, extracted source or original raw process observations.
+This is not a relabelled application or a new native compilation.
+
+## Complete Windows evaluator
+
+[Actual uploaded evaluator artifact 15276792408](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
+contains one complete Windows ZIP; no companion dependency artifact is needed.
+Download the Actions artifact and extract the Windows ZIP inside it, keeping its
+contents together. Until independent extraction completes, this link is a built
+candidate rather than an accepted delivery.
+
+| Archive contract | Identity |
+| --- | --- |
+| Inner filename | `CyberSand-PUBPRES-Mainline-Windows-a621611baeb6.zip` |
+| Inner ZIP bytes | `1480354691` |
+| Inner ZIP SHA-256 | `407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13` |
+| GitHub artifact bytes | `1480355965` |
+| GitHub artifact digest | `bad355ef6316441b15139ca9ab264d6de04f5cd45acb79aba13ab470e50e509b` |
+| Manifest | `PUBPRES-MAINLINE-EVALUATOR.json` |
+| Manifest SHA-256 | `e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a` |
+| Payload files / expanded bytes | `25676` / `2511898237` |
+
+The immutable build-time manifest says independent execution is pending. A later
+execution receipt must bind this archive and manifest; editing the manifest to
+replace that historical build-time state would invalidate custody.
+
+## Executed qualification and adverse campaigns
+
+The [resulting-application campaign 46175797719](https://github.com/techrote/cybersand/actions/runs/46175797719)
+passed all 26 registered core gates: admission and source gates, nine Linux and
+nine Windows qualification foci, and RAMCACHE, Strata and shared feature modes on
+both platforms. Its Windows package, 12-process spawn comparison, Fire patrols
+and both five-minute sessions passed their execution assertions. The overall
+campaign is **failed** because its independent extraction invocation lacked the
+archive argument; no extracted application launched in that job.
+
+The [replacement extraction campaign 46182063990](https://github.com/techrote/cybersand/actions/runs/46182063990)
+uses a separate Windows runner and must pass the entire original route, including
+the actual uploaded archive, shipped cold launcher, persistent close/reopen,
+all extracted RAMCACHE/Strata/Lab entries, real World compilation and Lab reopen,
+compiler receipt, loaded-module observation, collector, verifier and final full
+payload/source verification. Its additional linker audit must pass independently.
+**Result: pending.**
+
+The first recovery driver [46180578961](https://github.com/techrote/cybersand/actions/runs/46180578961)
+failed a new unit fixture before archive admission because Windows short and long
+filenames identified the same compiler differently. Canonical existing-file
+comparison now passes, with a Windows alias control and refusal of a separate
+foreign compiler containing identical bytes. That failed run remains failed.
+
+The [second recovery run 46180803063](https://github.com/techrote/cybersand/actions/runs/46180803063)
+passed the actual cold launcher and both persistent commands, then incorrectly
+refused numeric PID reuse. Raw creation FILETIMEs prove separate exited process
+instances; the saved session matched, revision advanced 4 to 7, and all three
+native area blobs verified. Its downstream RAMCACHE/Strata/Lab/collector/verifier
+phases were not reached. Its failed outcome and [raw artifact 15277227648](https://github.com/techrote/cybersand/actions/runs/46180803063/artifacts/15277227648)
+remain preserved (223,857 bytes; artifact digest
+`567c1fbbaf7a8dc07d4cab9d7ecd7f1a2c26680f5beb3c46d5b54e635ebe1a89`).
+No partial result replaces execution of the entire corrected route.
+
+The [focused Windows gate 46174511004](https://github.com/techrote/cybersand/actions/runs/46174511004)
+passed all six installation paths, actual compiler/front-end/assembler/collect2/
+LLD process observations and real generated reference/candidate World execution.
+Its per-executable firewall controls establish offline authoring within that
+focused route. The complete extraction route is a separate assertion and does
+not itself block network access. See the [compiler diagnosis and qualifications](compiler-root-cause-and-qualification.md).
+
+Local resulting-driver controls passed: 76 PUBPRES tests, including 21 new archive
+admission/linker/process-identity controls; pinned Actionlint 1.7.12; CI provider policy; current
+documentation/repository checks in the pinned companion layout; historical M11
+integrity separately. Hosted results retain their actual source and run identities.
+Skipped Draft-only provenance/runtime/promotion checks are not passes. The
+automatically triggered unchanged compiler-witness repeat 46182063897 was
+intentionally cancelled; it is not counted as a pass and does not replace the
+original successful focused campaign.
+
+## Native runtime custody
+
+| Native role | Identity |
+| --- | --- |
+| Original compilation source | `b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34` |
+| Original build run | [46132881112, attempt 1](https://github.com/techrote/cybersand/actions/runs/46132881112) |
+| Original native qualification | [46140937427](https://github.com/techrote/cybersand/actions/runs/46140937427) |
+| Guarded publication | `427c0ea3b6326f3ebda71fbbff7e40564757de2b`, [46143827387](https://github.com/techrote/cybersand/actions/runs/46143827387) |
+| Windows native SHA-256 | `0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8` |
+| Linux native SHA-256 | `c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d` |
+
+The original objects retain their real build source and provenance. All 115 native
+and eight build/dependency input identities remain equivalent on both platforms;
+no identical native objects were rebuilt or republished. New native build phases
+were skipped, with exact-input reuse and applicable resulting-application runtime
+execution recorded separately.
+
+## Performance and residual correctness disposition
+
+The [spawn audit](spawn-resulting-source-audit.json) binds all 609 payload files,
+12 processes and 72 accepted observations. It is a descriptive P/C comparison,
+balanced four P/off and four C/off processes plus four C/on controls. Preparation
+and coherent-draw improvements retain multi-second scene-replacement gaps and
+limited observable-response coverage. It does not establish broad non-regression.
+
+The [sustained/Fire audit](ordinary-and-fire-resulting-source-audit.json) records
+actual rates and explicit missing observations. Sustained Wave512/Mixed2048 rates
+were 32.05/15.56 Rapier steps/s, including the registered pauses. Mixed2048's
+observed whole-run physical-gap p95 was 136.04 ms, above the approximate 100 ms
+objective. Those percentile populations omit completions between polls; no full
+maximum acceptance follows. The 90-second Fire runs retained the Needle in all
+1,137/936 draw samples but did not record complete gap distributions. Hosted
+software rendering is not physical TITAN RTX acceptance.
+
+General M/P/C cohorts remain held pending actual observer and input-admission
+controls. The [registered failure boundaries](performance-observer-repair-boundaries.json)
+remain the repair contract. No complete matched three-source cohort, general
+non-regression, V3 Water2048 replacement result or FreeMass2048 result is claimed.
+Original failed cohorts and earlier 100 ms p95 / 250 ms maximum deficits remain
+adverse evidence; a new observer's acceptance cannot waive them.
+
+The [residual correctness review](residual-correctness-review.md) distinguishes
+2,056 genuine publications exhausting the 2,048-entry history from ordinary
+short native-response absence. Three selected manual-step withholds and legacy
+history/budget refusals remain precise fail-closed limitations. The original
+100 ms endpoint deadline, authority, material occlusion and accepted-frame picking
+were not weakened. New Mixed2048 contact observations also retain repeated moving
+poses without claiming they prove a physical display defect or its resolution.
+
+## Owner and promotion boundary
+
+Follow the [physical evaluation and promotion route](owner-evaluation-and-promotion.md).
+The resulting application has **not** been physically owner-evaluated. PR #767
+remains **Draft/HOLD**, with **no Ready authorization, no merge authorization and
+no actual merge**. Standard exact-head checks suppressed by Draft must be executed
+or explicitly dispositioned after authorization; a skipped check never passes.
+
+ObjectShard [PR #754](https://github.com/techrote/cybersand/pull/754) remains a separate
+Draft at `ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`, unmerged and unchanged. The
+delivery repair changes no shared runtime contract requiring a handover rewrite.
+Programme order remains delivery recovery, owner acceptance, authorized PUBPRES
+promotion, then ObjectShard integration and unified qualification. Issue #792's
+performance monitor remains secondary and unimplemented by this recovery.
