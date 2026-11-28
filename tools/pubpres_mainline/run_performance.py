@@ -22,7 +22,7 @@ from run_focus import ENGINE_SHA256, selectors, observed_gap_counts, write_json
 from results import canonical, need
 from renderer_contract import verify_renderer_reducer
 from measurement_custody import admit_capture, registered_sources
-from measurement_registered_renderer import reduce_receipt
+from measurement_registered_renderer import reduce_receipt, HOOK_CLOCK, SOURCE_CLOCK, HOOK_POINT, SOURCE_POINT
 from run_source_abba import compare_registered_direction
 from observer_support import execute_with_resources, validate_observers, SELECTOR
 from requested_capture import validate_requested_renderer
@@ -78,7 +78,7 @@ def cohort(arms, sources, engine, registered):
         window = stats["windows"]["whole_capture"]
         gaps = window["physical_gap_ms"]
         observed_max = max(gaps["max"], window["physical_no_step_prefix_ms"], window["physical_no_step_suffix_ms"])
-        targets.append({"role": row["arm"], "index": row["index"], "p95_ms": gaps["p95"],
+        targets.append({"role": row["arm"], "index": row["index"], "physical_completion_clock":window.get("physical_completion_clock"), "p95_ms": gaps["p95"],
                         "maximum_including_censored_boundaries_ms": observed_max,
                         "p95_deficit_ms": max(0, gaps["p95"] - registered["physical_targets"]["p95_ms"]),
                         "maximum_deficit_ms": max(0, observed_max - registered["physical_targets"]["maximum_ms"])})
@@ -86,17 +86,34 @@ def cohort(arms, sources, engine, registered):
          "Hardware, fixture, Water law, camera, workers or physical workload differs")
     parity = physical_outcome_parity(arms)
     comparisons = {}
-    for role, indices in (("M", (0, 2, 3, 5)), ("P", (1, 2, 3, 4))):
-        selected = [dict(arms[index], index=order) for order, index in enumerate(indices)]
-        comparisons[role] = compare_registered_direction(selected, reference=role)
     parity_ok = len(parity["pairs"]) == 15 and all(row["bodies_equal"] and row["admitted_moves_equal"] for row in parity["pairs"])
-    for comparison in comparisons.values():
-        comparison["physical_outcome_attribution_qualified"] = parity_ok
-        comparison["attribution_scope"] = "First 144 genuine physical steps and exact admitted moves across all fifteen pairs; raw direction remains descriptive if this fails."
+    for role, indices, clock in (("M", (0, 2, 3, 5), HOOK_CLOCK), ("P", (1, 2, 3, 4), SOURCE_CLOCK)):
+        families=[arms[index]["statistics"].get("comparison_clock_measurements",{}).get(clock) for index in indices]
+        expected_point=HOOK_POINT if clock==HOOK_CLOCK else SOURCE_POINT
+        equivalent=all(isinstance(value,dict) and value.get("clock")==clock and value.get("sampling_point_verified") is True
+                       and value.get("sampling_point")==expected_point for value in families)
+        if equivalent and clock==HOOK_CLOCK:
+            equivalent=len({value.get("sampling_source_sha256") for value in families})==1 and bool(families[0].get("sampling_source_sha256"))
+        if equivalent:
+            selected=[]
+            for order,(index,family) in enumerate(zip(indices,families)):
+                stats=dict(arms[index]["statistics"],windows=family["windows"],
+                    physical_gap_counts_above_ms={name:{limit:row["count"] for limit,row in view["physical_severe_gaps_ms"].items()}
+                                                 for name,view in family["windows"].items()})
+                selected.append(dict(arms[index],index=order,statistics=stats))
+            comparison=compare_registered_direction(selected,reference=role)
+        else:
+            comparison={"window":"first_144_steps","reference_role":role,"repeatable_direction":None,
+                "disposition":"ATTRIBUTION_LIMIT_SAMPLING_POINT_UNVERIFIED",
+                "attribution_limit":"Matching recorded sampling-point/source evidence is unavailable or differs; per-source gaps remain descriptive."}
+        comparison.update(physical_completion_clock=clock,sampling_point_equivalence_verified=bool(equivalent),
+            physical_outcome_attribution_qualified=parity_ok and bool(equivalent),
+            attribution_scope="First 144 genuine physical steps; exact body/input outcomes across all fifteen pairs and matching recorded sampling points are both required.")
+        comparisons[role]=comparison
     return {"physical_outcome_parity": parity, "all_equal_step_pairs_match": parity_ok,
             "comparative_timing_window": "first_144_steps",
             "registered_direction": comparisons, "physical_targets": targets,
-            "comparative_timing_qualified": parity_ok,
+            "comparative_timing_qualified": parity_ok and all(value["sampling_point_equivalence_verified"] for value in comparisons.values()),
             "scope": "First-144 comparison only. Whole-capture rates/tails/targets are descriptive; raw direction remains descriptive if any of fifteen equal-step body/input outcomes differs. No physical monitor acceptance."}
 
 
@@ -234,7 +251,7 @@ def main():
         try:
             result.update(cohort(arms, sources, engine, registered))
             if not result["comparative_timing_qualified"]:
-                report["failures"].append({"case": case["id"], "reason": "Equal-step physical/input outcomes differ; descriptive timing retained, comparative qualification refused"})
+                report["failures"].append({"case": case["id"], "reason": "Comparative timing attribution refused; inspect exact physical/input pairs and clock sampling-point limits; descriptive timing retained"})
         except Exception as error:
             report["failures"].append({"case": case["id"], "reason": str(error)})
         report["cases"].append(result)
