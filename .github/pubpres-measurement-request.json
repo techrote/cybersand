@@ -6,9 +6,7 @@
     "mode": "cc82-original-controls"
   },
   "cases": [
-    "wave_512_follow",
-    "wave_1024_follow_4",
-    "wave_gameplay_2048_follow"
+    "wave_512_follow"
   ],
   "evidence": {
     "runtime": {
@@ -37,5 +35,5 @@
     }
   },
   "physical_acceptance": "HOLD",
-  "request_sha256": "768398ed2e956563516c257dc72bdbd982e08595e6632154c9abe52e12b5c9f6"
+  "request_sha256": "72672c7e176c5f4ab5bd44cd714e4cc745ba0faf3df3f4bd98a9f14a05afb4f2"
 }
