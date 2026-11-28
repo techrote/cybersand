@@ -1,0 +1,65 @@
+name: PUBPRES CC82 Mixed2048 pause diagnostic
+on:
+  push:
+    branches: [codex/pubpres-mixed-pause-diagnostic-20261128]
+    paths: ['.github/pubpres-mixed-pause-diagnostic-request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pubpres-mixed-pause-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+jobs:
+  diagnostic:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    defaults:
+      run: {shell: pwsh}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: techrote/cybersand
+          run-id: 46132881112
+          artifact-ids: '15258800849'
+          path: runtimes
+          merge-multiple: true
+      - name: Admit original native archive and isolated application
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { throw 'CI provider policy failed' }
+          $record = gh api repos/techrote/cybersand/actions/artifacts/15258800849 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $record.digest -ne 'sha256:526238d54b20b6b288b314ae22543429bd11984a9c242d64b93a4ed7cca02ded' -or $record.workflow_run.id -ne 46132881112 -or $record.expired) { throw 'Original native archive custody differs' }
+          git worktree add --detach "$env:RUNNER_TEMP/cc82-app" cc82ceaf38d666233cd24918279dbdbd5e2af4b2
+          if ($LASTEXITCODE -ne 0) { throw 'Independent CC82 checkout failed' }
+          python "$env:RUNNER_TEMP/cc82-app/tools/ci/materialize_lfs.py" --expected-source cc82ceaf38d666233cd24918279dbdbd5e2af4b2 --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/mixed-runtime-acquisition.json" --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned runtime dependency acquisition failed' }
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 600 --output "$env:RUNNER_TEMP/godot-windows.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Official engine acquisition failed' }
+      - name: Execute original action population with copy-only pause observations
+        run: |
+          python tools/pubpres_mainline/run_mixed_pause_diagnostic.py --source "$env:RUNNER_TEMP/cc82-app" --runtime "$PWD/runtimes/C" --godot-archive "$env:RUNNER_TEMP/godot-windows.zip" --output "$env:RUNNER_TEMP/mixed-pause-diagnostic"
+          if ($LASTEXITCODE -ne 0) { throw 'Diagnostic capture incomplete; preserve raw output' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pubpres-cc82-mixed-pause-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mixed-pause-diagnostic/
+            ${{ runner.temp }}/mixed-runtime-acquisition.json
+          include-hidden-files: true
+          retention-days: 90
+          if-no-files-found: warn
