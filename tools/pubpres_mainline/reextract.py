@@ -22,6 +22,9 @@ ALLOWED = {REQUEST, '.github/workflows/pubpres-mainline.yml',
            'tools/pubpres_mainline/test_reextract.py',
            'tools/pubpres_mainline/extracted_linker_audit.py',
            'tools/pubpres_mainline/test_extracted_linker_audit.py',
+           'tools/pubpres_mainline/extracted.py',
+           'tools/pubpres_mainline/run_extracted.py',
+           'tools/pubpres_mainline/test_extracted_process_identity.py',
            'docs/audits/pubpres-delivery-recovery-20261128/extraction-handoff-recovery.json'}
 
 

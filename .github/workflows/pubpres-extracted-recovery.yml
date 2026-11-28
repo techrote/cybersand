@@ -59,6 +59,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Admission negative controls failed' }
           python -m unittest discover -s driver/tools/pubpres_mainline -p 'test_extracted_linker_audit.py'
           if ($LASTEXITCODE -ne 0) { throw 'Linker audit positive/negative controls failed' }
+          python -m unittest discover -s driver/tools/pubpres_mainline -p 'test_extracted_process_identity.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Persistent process identity controls failed' }
           python driver/tools/pubpres_mainline/reextract.py metadata --app app --output "$env:RUNNER_TEMP/evaluator-download-admission.json"
           if ($LASTEXITCODE -ne 0) { throw 'Exact source/archive/gate admission failed' }
       - name: Download actual uploaded owner archive on this separate runner
@@ -72,9 +74,9 @@ jobs:
         run: |
           python driver/tools/pubpres_mainline/reextract.py archive --folder "$env:RUNNER_TEMP/mainline-independent-archive"
           if ($LASTEXITCODE -ne 0) { throw 'Delivered archive integrity failed' }
-      - name: Execute unchanged application extracted qualification including shipped launchers
+      - name: Execute source-bound extracted qualification including shipped launchers
         run: |
-          python app/tools/pubpres_mainline/extracted.py --archive $env:INDEPENDENT_INNER_ARCHIVE --sha256 $env:INNER_SHA256 --installation "$env:RUNNER_TEMP/Owner (PUBPRES) Ω/nested/CyberSand Workbench" --output "$env:RUNNER_TEMP/mainline-extracted"
+          python driver/tools/pubpres_mainline/run_extracted.py --application app --archive $env:INDEPENDENT_INNER_ARCHIVE --sha256 $env:INNER_SHA256 --installation "$env:RUNNER_TEMP/Owner (PUBPRES) Ω/nested/CyberSand Workbench" --output "$env:RUNNER_TEMP/mainline-extracted"
           if ($LASTEXITCODE -ne 0) { throw 'Actual complete extracted application qualification failed' }
       - name: Independently validate real Lab LLD commands and dependency custody
         run: |

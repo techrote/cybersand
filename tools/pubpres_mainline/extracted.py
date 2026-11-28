@@ -119,9 +119,31 @@ def launcher_observation(location, package, manifest, *, persistent=False):
                 and ready.get('coupling_clock_requested') == '1' and ready.get('coupling_clock_enabled') is True,
                 'Actual startup did not retain all selected PUBPRES controls')
         result['pubpres_startup'] = ready
-    result.update(engine_process_ids=[row['pid'] for row in engines], portable_python_pid=python['pid'],
+    result.update(engine_process_ids=[row['pid'] for row in engines],
+                  engine_process_instances=[{key: row[key] for key in ('pid', 'start_id', 'exit_filetime_100ns')}
+                                            for row in engines], portable_python_pid=python['pid'],
                   importer_seconds=consoles[0]['lifetime_seconds'], application_seconds=consoles[1]['lifetime_seconds'])
     return result
+
+
+def validate_fresh_persistent_processes(shortcuts):
+    require(len(shortcuts) == 2 and shortcuts[0]['profile']['session_id'] == shortcuts[1]['profile']['session_id'],
+            'Fresh persistent process did not reopen the same saved profile')
+    populations = []
+    for observation in shortcuts:
+        rows = observation.get('engine_process_instances', [])
+        require(len(rows) == 2 and all(type(row.get('pid')) is int and row['pid'] > 0
+                and type(row.get('start_id')) is int and row['start_id'] > 0
+                and type(row.get('exit_filetime_100ns')) is int
+                and row['exit_filetime_100ns'] > row['start_id'] for row in rows),
+                'Persistent process lacks exact creation/exit identities')
+        identities = {(row['pid'], row['start_id']) for row in rows}
+        require(len(identities) == 2, 'Persistent engine process instance was duplicated')
+        populations.append(identities)
+    require(populations[0].isdisjoint(populations[1])
+            and max(row['exit_filetime_100ns'] for row in shortcuts[0]['engine_process_instances'])
+                <= min(row['start_id'] for row in shortcuts[1]['engine_process_instances']),
+            'Persistent reopen reused a process instance or overlapped the first launch')
 
 
 def invoke_cmd(package, name, arguments, *, output, environment, timeout=300):
@@ -174,9 +196,7 @@ def run(args):
                     and observation['admission']['area'] == observation['profile']['active_area'],
                     'Readiness and actually saved profile identify different areas')
             shortcuts.append(observation)
-        require(shortcuts[0]['profile']['session_id'] == shortcuts[1]['profile']['session_id']
-                and set(shortcuts[0]['engine_process_ids']).isdisjoint(shortcuts[1]['engine_process_ids']),
-                'Fresh persistent process did not reopen the same saved profile')
+        validate_fresh_persistent_processes(shortcuts)
         write_json(output / 'persistent-shortcut-verification.json', shortcuts)
         env = common.selected_environment(evaluator.lab.dependency_environment(package))
         env.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
