@@ -1,10 +1,10 @@
 {
   "schema": "pubpres-mainline-request-v2",
   "phase": "delivery",
-  "purpose": "Run the final ordinary Workshop and historical comparisons with their registered startup policies, package the resulting Workbench and independently exercise the uploaded evaluator.",
+  "purpose": "Qualify the ordinary stock Workbench, its source-bound diagnostic receipts and the corrected portable actor Workshop evaluator, including independent execution of the uploaded Windows archive.",
   "accepted_main": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
   "owner_reference": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
-  "payload_sha256": "be85de33df98638b7d9a2502b7e80932138b279d76dc0a3f646c729b244a8ba1",
+  "payload_sha256": "820a08115803560d44bdbb6d9f80c0a9e6f52f72d29eef65b6ec9bbe63297ae0",
   "runtime_run": 46132881112,
   "runtime_attempt": 1,
   "runtime_source": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
