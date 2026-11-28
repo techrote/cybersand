@@ -101,5 +101,22 @@
       ]
     }
   ],
-  "scope": "Private non-input Windows desktop; unchanged production code and original300s actions with additive copied/main-owned observation. Local graphics differ from Windows2022 hosted adapter; neither local attempt is a replacement gameplay pass. No candidate repair selected."
+  "scope": "Private non-input Windows desktop; unchanged production code and original300s actions with additive copied/main-owned observation. Local graphics differ from Windows2022 hosted adapter; neither local attempt is a replacement gameplay pass. No candidate repair selected.",
+  "original_frame_cap_tradeoff": {
+    "unchanged_cap": 40000,
+    "capture_duration_seconds_required": 300,
+    "maximum_average_observed_frames_per_second_before_cap": 133.33333333333334,
+    "local_observed_frames": 40000,
+    "local_elapsed_seconds": 236.660149,
+    "local_average_observed_frames_per_second": 169.01873918789767,
+    "failure_semantics": "The inherited observer checks the40000 count before each append. At capacity the next interval is not appended; it records frame observation capacity exceeded and immediately breaks. The existing40000 entries remain intact. No continued capture or subsampling is presented as complete.",
+    "purpose": "Bound retained per-frame interval storage and refuse capacity exhaustion explicitly.",
+    "cost_in_faster_environment": "At an average above133.333 delivered process frames/s over300s, the original full-frame observer cannot finish its required capture within this bound. Local169fps reached it at236.660149s; only23 of30 timed pulses ran. That is an apparatus-capacity failure and an incomplete workload, not a five-minute gameplay pass.",
+    "excluded_changes": [
+      "Increasing40000 changes the registered apparatus memory/capacity and failure boundary.",
+      "Imposing a lower frame cap changes actual graphics/CPU/cadence workload.",
+      "Dropping or subsampling frames changes the full interval population and loses adverse intervals."
+    ],
+    "disposition": "Campaign and cap remain unchanged. The explicitly incomplete local capture is preserved; no dropped/subsampled continuing population or replacement pass is claimed."
+  }
 }

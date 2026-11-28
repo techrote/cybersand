@@ -1,0 +1,40 @@
+{
+  "schema": "pubpres-mixed-pause-hosted-control-v1",
+  "date": "2026-11-28",
+  "run": 46199750171,
+  "attempt": 1,
+  "request_commit": "577314889aba4b2f1125147c45f1536558ae45f9",
+  "artifact": {
+    "id": 15285148687,
+    "sha256": "8b375362399fa118adc1672d7413d141862694588bd0d25620b113db1efb8a7d",
+    "bytes": 20493884
+  },
+  "application": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+  "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+  "original_workload_sha256": "9ed83934efd5e62782dbcbf026c1b7331df852c23677f3604d01bc3e091f5e22",
+  "observer_sha256": "f12181fae4c718eaa4484850404bbfd45c03eb327bb602ba17db9bda679f6b55",
+  "observed_production_resource_hashes_equal_CC82": {
+    "scripts/main.gd": true,
+    "scripts/simulation_worker.gd": true,
+    "scripts/physical_actor_session.gd": true,
+    "scripts/shared_workbench.gd": true
+  },
+  "original_workload_duration_seconds": 300.02901,
+  "action_count": 79,
+  "all_actions_accepted": true,
+  "workload_failures": [],
+  "last_physical_step": 5572,
+  "last_native_tick": 5344,
+  "diagnostic_rows": 311,
+  "refusal_or_frame_or_native_failure_rows": 0,
+  "startup_sha256": "90f28fae036208c24933c3192d72a403f0c3953b648aa2fe81551c1e417941a4",
+  "session_sha256": "66dfdbc98e0674bae456fefd962b13ded9707113934d7b19c1716a94f6f1a9c8",
+  "diagnostic_trace_sha256": "b0a1b2c2b291d2993eadb764e8cc2ff4e529cacc5405327e71557c8cba17a10c",
+  "original_failure_preserved": {
+    "run": 46194007106,
+    "job": 141141074475,
+    "artifact": 15283894026
+  },
+  "disposition": "Original halt NOT REPRODUCED for a second full hosted control; original failed Mixed2048 run remains failed and its cause remains unresolved. No production repair selected and no more diagnostic launches authorized in this lane."
+}
