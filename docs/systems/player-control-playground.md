@@ -96,7 +96,11 @@ simultaneous execution or utilization. Sampling defaults off, stops when details
 close, and Main sends a request only when that choice changes.
 
 Owner-publication serial gaps count snapshots coalesced before Main consumed
-them. They are separate from native tick deltas, rejected serials and rejected
+them. In early physics mode the early and full snapshots from one turn share
+one serial. A coupling-only packet consumes a separate serial when the
+physical mailbox admits it. Retiring that owner before admission leaves the
+next serial available to the full fallback. The [Windows regression](../audits/pubpres-delivery-recovery-20261128/coupling-publication-serial.md)
+exercises both outcomes. Serial gaps are separate from native tick deltas, rejected serials and rejected
 render payloads. An unavailable sample is labelled unavailable, not replaced
 by the configured capacity. No production shader, default solver, mechanical
 tuning or additional simulation owner is introduced.

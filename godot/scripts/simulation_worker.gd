@@ -4229,7 +4229,6 @@ func _publish_coupling_completion(epoch: int) -> bool:
 	_mutex.unlock()
 	if not eligible: return false
 	source.lab_context = {"workbench_hard_surface_revision":required}
-	_snapshot_serial += 1
 	if _publish_workbench_physics_snapshot(source,0) == null: return false
 	_notify_workbench_completion(epoch)
 	return true
@@ -4256,7 +4255,6 @@ func _coupling_response_time(snapshot: CyberSimulationSnapshot) -> int:
 func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 		trace_generation: int) -> CyberSimulationSnapshot:
 	var snapshot: CyberSimulationSnapshot = CyberSimulationSnapshot.new()
-	snapshot.serial = _snapshot_serial
 	snapshot.published_usec = Time.get_ticks_usec()
 	var rigid_body_epoch: int = source.rigid_body_epoch
 	snapshot.rigid_body_epoch = rigid_body_epoch
@@ -4301,6 +4299,12 @@ func _publish_workbench_physics_snapshot(source: CyberSimulationSnapshot,
 		or _workbench_sample.get("epoch",-1) != rigid_body_epoch:
 		_mutex.unlock()
 		return null
+	# A paired early/full publication shares the full snapshot's reserved serial.
+	# A coupling-only packet gets its own serial once the mailbox admits it.
+	snapshot.serial = source.serial
+	if snapshot.serial == 0:
+		_snapshot_serial += 1
+		snapshot.serial = _snapshot_serial
 	snapshot.physics_handoff_usec = Time.get_ticks_usec()
 	snapshot.worker_handoff_usec = snapshot.physics_handoff_usec
 	if _record_owner_first_handoff: _record_first_handoff_locked(snapshot)
