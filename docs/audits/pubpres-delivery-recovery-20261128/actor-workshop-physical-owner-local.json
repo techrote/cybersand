@@ -1,0 +1,301 @@
+{
+  "schema": "pubpres-physical-owner-workshop-rendered-evidence-v1",
+  "date_utc": "2026-11-28",
+  "compared_pr_head": "561c865ccf4c10634d6c5459c9912c9791a1f876",
+  "compared_pr_tree": "6b7aa05cd992ade403273caf70a4552601f7b4e7",
+  "scope": "Two locally executed graphical runs on a non-input Windows desktop. Actual frame_post_draw observations of submitted parts. No physical human evaluation of the correction, GPU timing or monitor scanout recorded.",
+  "git_source_for_modified_runtime_files": "417518d5cc7d70e8e3c9a1af6961ace9f0711158",
+  "tested_fixture_git_lf_sha256": "494e95671b340cecadbf2ff26560260f5eb9f1e58171b8845fa6f494311b6882",
+  "tested_fixture_raw_crlf_sha256": "197f6506445efe97fece8cb87f78b68356aa469507c3f203ec1545cb8871b499",
+  "git_source_including_tested_fixture": "882faf933d0a0420cc2edb7afbe4e048a567b590",
+  "bounded_controls": {
+    "source": {
+      "receipt": {
+        "sha256": "6e7c85e5fb1597027c7d9e9e0d195fba1770cac3a0eb408fcee063f4664dd0ec",
+        "bytes": 2403
+      },
+      "reported_application": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-a1ae631920c6",
+      "checked_original_inputs": 2481,
+      "delta_sha256": {
+        "scripts/main.gd": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+        "scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+        "tests/test_workbench_running_workshop.gd": "197f6506445efe97fece8cb87f78b68356aa469507c3f203ec1545cb8871b499"
+      },
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "probe_sha256": "197f6506445efe97fece8cb87f78b68356aa469507c3f203ec1545cb8871b499",
+      "platform_dependency_sha256": {
+        "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      }
+    },
+    "result": {
+      "sha256": "6bd901bde917583455a18698ddafca0e91ee13864cc3d60650813a66e9083993",
+      "bytes": 4257
+    },
+    "log": {
+      "sha256": "b39c0221838d65856360c0d7b2b0a5bf328bb524892b95cde8bc4ad39f73e21b",
+      "bytes": 4171
+    },
+    "desktop": {
+      "sha256": "b74776f9d2fa9fed19004d7b019b886a1fb912770ee012cfb4b636347a197014",
+      "bytes": 84
+    },
+    "controls": {
+      "absent_material_mask_preserves_completed_cast_and_pick": true,
+      "capacity_control_has_healthy_owner": true,
+      "capacity_control_play_admitted": true,
+      "capacity_control_starts_visible": true,
+      "failed_owner_refuses_submission": true,
+      "failed_owner_rejects_previous_frame_and_pick": true,
+      "foreign_physical_owner_refused": true,
+      "foreign_world_rejects_pick": true,
+      "fresh_world_adopted": true,
+      "fresh_world_has_distinct_owner": true,
+      "fresh_world_requested": true,
+      "manual_single_completed_step": true,
+      "manual_step_admitted": true,
+      "manual_step_owner_acknowledged": true,
+      "pick_exact_accepted_member": true,
+      "real_native_capacity_failure": true,
+      "retired_frame_rejects_pick": true,
+      "staging_rejects_interaction": true
+    },
+    "phases": {
+      "paused": {
+        "observations": 79,
+        "complete_frames": 79,
+        "draw_gaps": 0,
+        "member_omissions": 0,
+        "actor_disappearances": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "wrong_authority": 0,
+        "first_step": 0,
+        "final_step": 0,
+        "completed_draws": 0
+      },
+      "repaused": {
+        "observations": 79,
+        "complete_frames": 79,
+        "draw_gaps": 0,
+        "member_omissions": 0,
+        "actor_disappearances": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "wrong_authority": 0,
+        "first_step": 840,
+        "final_step": 840,
+        "completed_draws": 79
+      },
+      "restored": {
+        "observations": 79,
+        "complete_frames": 79,
+        "draw_gaps": 0,
+        "member_omissions": 0,
+        "actor_disappearances": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "wrong_authority": 0,
+        "first_step": 0,
+        "final_step": 0,
+        "completed_draws": 0
+      },
+      "running": {
+        "observations": 840,
+        "complete_frames": 840,
+        "draw_gaps": 0,
+        "member_omissions": 0,
+        "actor_disappearances": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "wrong_authority": 0,
+        "first_step": 0,
+        "final_step": 839,
+        "completed_draws": 839
+      }
+    }
+  },
+  "extended_run": {
+    "source": {
+      "receipt": {
+        "sha256": "9d4af01e0f4c7a70633a66bd13492611722f44770678e8428da7558aaa321583",
+        "bytes": 2231
+      },
+      "reported_application": "local-delta-a621611baeb6ff442954e402300c6e576b8a010c-7f67ffe495b3",
+      "checked_original_inputs": 2481,
+      "delta_sha256": {
+        "scripts/main.gd": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scripts/physical_actor_session.gd": "6df4302d2f9c7ccfac449f9e115ae05aaae84450bcdd4f7c6453afb42702d6a0",
+        "scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18"
+      },
+      "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+      "probe_sha256": "9f1c5d2f864a78c12adec025201505fbfe44094d0e3babc5ff1ea22488e46057",
+      "platform_dependency_sha256": {
+        "addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      }
+    },
+    "recorded_selection_policy": "physical_owner",
+    "raw": {
+      "sha256": "7178e3bceb4a78bb9169da6903dd698bf5203919c7fdccb373fcfb5c62d1c7b0",
+      "bytes": 18311961
+    },
+    "log": {
+      "sha256": "53fa57d3faa7b17adefcf403c6e85042d1a45e137818f98edddef9496f464c97",
+      "bytes": 3703
+    },
+    "desktop": {
+      "sha256": "77d227685dde6910cac3f5e342be013327485d7883deec08bd1f309e45aab5d9",
+      "bytes": 84
+    },
+    "all_phases": {
+      "rows": 12339,
+      "drawn_ordinal_bounds": [
+        43,
+        12381
+      ],
+      "drawn_adjacent_deltas": {
+        "1": 12338
+      },
+      "completed_step_bounds": [
+        0,
+        12130
+      ],
+      "completed_step_observation_adjacent_deltas": {
+        "0": 521,
+        "1": 11504,
+        "2": 313
+      },
+      "wall_usec": 205840878,
+      "all_24_parts": 12339,
+      "missing_part_frames": 0,
+      "minimum_present_parts": 24,
+      "minimum_participating_actor_slots": 6,
+      "longest_consecutive_incomplete_rows": 0,
+      "missing_slot_source_and_reason": {},
+      "overlay_slot_set_differs_from_selected_pose_set": 0,
+      "visibility_transitions_across_adjacent_rows": 0,
+      "whole_actor_present_to_absent_edges": 0,
+      "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+    },
+    "phases": {
+      "paused": {
+        "rows": 79,
+        "drawn_ordinal_bounds": [
+          43,
+          121
+        ],
+        "drawn_adjacent_deltas": {
+          "1": 78
+        },
+        "completed_step_bounds": [
+          0,
+          0
+        ],
+        "completed_step_observation_adjacent_deltas": {
+          "0": 78
+        },
+        "wall_usec": 1299227,
+        "all_24_parts": 79,
+        "missing_part_frames": 0,
+        "minimum_present_parts": 24,
+        "minimum_participating_actor_slots": 6,
+        "longest_consecutive_incomplete_rows": 0,
+        "missing_slot_source_and_reason": {},
+        "overlay_slot_set_differs_from_selected_pose_set": 0,
+        "visibility_transitions_across_adjacent_rows": 0,
+        "whole_actor_present_to_absent_edges": 0,
+        "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+      },
+      "running": {
+        "rows": 12181,
+        "drawn_ordinal_bounds": [
+          122,
+          12302
+        ],
+        "drawn_adjacent_deltas": {
+          "1": 12180
+        },
+        "completed_step_bounds": [
+          0,
+          12129
+        ],
+        "completed_step_observation_adjacent_deltas": {
+          "0": 364,
+          "1": 11503,
+          "2": 313
+        },
+        "wall_usec": 203208686,
+        "all_24_parts": 12181,
+        "missing_part_frames": 0,
+        "minimum_present_parts": 24,
+        "minimum_participating_actor_slots": 6,
+        "longest_consecutive_incomplete_rows": 0,
+        "missing_slot_source_and_reason": {},
+        "overlay_slot_set_differs_from_selected_pose_set": 0,
+        "visibility_transitions_across_adjacent_rows": 0,
+        "whole_actor_present_to_absent_edges": 0,
+        "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+      },
+      "repaused": {
+        "rows": 79,
+        "drawn_ordinal_bounds": [
+          12303,
+          12381
+        ],
+        "drawn_adjacent_deltas": {
+          "1": 78
+        },
+        "completed_step_bounds": [
+          12130,
+          12130
+        ],
+        "completed_step_observation_adjacent_deltas": {
+          "0": 78
+        },
+        "wall_usec": 1292919,
+        "all_24_parts": 79,
+        "missing_part_frames": 0,
+        "minimum_present_parts": 24,
+        "minimum_participating_actor_slots": 6,
+        "longest_consecutive_incomplete_rows": 0,
+        "missing_slot_source_and_reason": {},
+        "overlay_slot_set_differs_from_selected_pose_set": 0,
+        "visibility_transitions_across_adjacent_rows": 0,
+        "whole_actor_present_to_absent_edges": 0,
+        "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+      }
+    },
+    "owner_numeric_step_interval": {
+      "rows": 2662,
+      "drawn_ordinal_bounds": [
+        9419,
+        12080
+      ],
+      "drawn_adjacent_deltas": {
+        "1": 2661
+      },
+      "completed_step_bounds": [
+        9257,
+        11907
+      ],
+      "completed_step_observation_adjacent_deltas": {
+        "0": 139,
+        "1": 2394,
+        "2": 128
+      },
+      "wall_usec": 44386370,
+      "all_24_parts": 2662,
+      "missing_part_frames": 0,
+      "minimum_present_parts": 24,
+      "minimum_participating_actor_slots": 6,
+      "longest_consecutive_incomplete_rows": 0,
+      "missing_slot_source_and_reason": {},
+      "overlay_slot_set_differs_from_selected_pose_set": 0,
+      "visibility_transitions_across_adjacent_rows": 0,
+      "whole_actor_present_to_absent_edges": 0,
+      "whole_actor_present_to_absent_edges_by_zero_based_actor_slot": {}
+    }
+  }
+}
