@@ -1,0 +1,772 @@
+{
+  "schema": "pubpres-liquid-desktop-shutdown-control-v1",
+  "date": "2026-11-28",
+  "status": "unresolved_abnormal_exit_preserved",
+  "source_base": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "accepted_main": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+  "fixture": "godot/tests/test_liquid_desktop_default_host.gd",
+  "diagnostic_fixture_sha256": "07e7c5d025f4cb336cee8eb870eef99cab61371d7ca9565cdbff210b37e6ff68",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpu_affinity_mask": 15,
+  "case_timeout_seconds": 180,
+  "command": [
+    "C:/Godot47/Godot_v4.7-stable_win64_console.exe",
+    "--headless",
+    "--path",
+    "<private copied original project>",
+    "--script",
+    "res://tests/test_liquid_desktop_default_host.gd"
+  ],
+  "private_profile": "Four-core lifecycle and accepted-main runs use a separate APPDATA/LOCALAPPDATA/XDG profile per repetition; initial C original runs used inherited local profile. No graphical window.",
+  "engine": {
+    "version": "4.7.stable.official.5b4e0cb0f",
+    "runtime_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+  },
+  "original_failed_hosted": {
+    "run": 46194012390,
+    "job": 141136894806,
+    "returncode": 3221225477,
+    "seconds": 13.655,
+    "assertions": 86,
+    "assertion_failures": 0,
+    "report_sha256": "b1330da865824e6cf5d595a14b580862261f8d9700e572bce4fbf55663c63354",
+    "log_sha256": "d398ad90fd5dcaf2628917288dd05b3e0876efd2cb48e88f57d8bbdf8b6625f2"
+  },
+  "prior_accepted_main_hosted": {
+    "run": 46114390425,
+    "shard": 18,
+    "returncode": 0,
+    "assertions": 86,
+    "assertion_failures": 0,
+    "report_sha256": "e95ea9d62161b0e60cd42a7e23399a08f24be057a796bc285cc042ba00e74a75",
+    "log_sha256": "2aaf24c94dc99d52570cd112b51d208583650e9e3b2212e00fa487eb261aeee1"
+  },
+  "controls": {
+    "candidate_original": {
+      "raw_receipt_sha256": "7344b15c6b3524df1880e23f2d22cff53cb488a887c7e89acd9bfa7ae25d4f2a",
+      "runs": [
+        {
+          "cohort": "hosted84",
+          "repeat": 0,
+          "exit_code": 0,
+          "seconds": 12.386573399999179,
+          "log_sha256": "db1e1d9e827035bdbd1f2316179ebe7a422c86eef46b12f5c2c633e9c3f703b6",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-4core-0.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 1,
+          "exit_code": 0,
+          "seconds": 12.51816689997213,
+          "log_sha256": "5c0da1109562d320727c21af0c80c2f799db2b798ddd296b53e792ac2ef6ba27",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-4core-1.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 2,
+          "exit_code": 0,
+          "seconds": 13.09885100001702,
+          "log_sha256": "1fe693fc27249da51329b0fcb4dd7727e596354c10b1f5fb5e081f4b208a980d",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-4core-2.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 3,
+          "exit_code": 0,
+          "seconds": 12.778687299985904,
+          "log_sha256": "48669015efef6287233c8898465ec88384ee10b208df78d9d87570747185d741",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-4core-3.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 4,
+          "exit_code": 0,
+          "seconds": 13.401408899982926,
+          "log_sha256": "1d14d77cc6a268fb79047282eed921e4b63864fda7aef7619263dcf898668660",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-4core-4.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 0,
+          "exit_code": 0,
+          "seconds": 12.70302700001048,
+          "log_sha256": "d0dbf1ed0b4a698b388ff4c9617d715d82fd93292da4693496240fd95f7b396f",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-4core-0.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 1,
+          "exit_code": 0,
+          "seconds": 12.062526300025638,
+          "log_sha256": "89737eef71d1a8c25a7d85a2e218a4bdc0cb0e45029f5a0413e67fde38fba6da",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-4core-1.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 2,
+          "exit_code": 0,
+          "seconds": 12.253322499978822,
+          "log_sha256": "7d31a0ef60d155e7a3c26f111af68def1f1420b68b7fa8e2e24bbaf817c3f9fd",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-4core-2.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 3,
+          "exit_code": 3221225477,
+          "seconds": 12.124105099996086,
+          "log_sha256": "6b8163fb1a8df90c08d7caf6dd6a8b2e8089c9b519ccb1f9308950c19f61e709",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-4core-3.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 4,
+          "exit_code": 0,
+          "seconds": 12.06960300001083,
+          "log_sha256": "f2076e3cb1b53f7aae1ffac13957d94bef410bb4db350b613f8443259e379491",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-4core-4.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture, original candidate application",
+          "retirement_phases": []
+        }
+      ]
+    },
+    "candidate_explicit_retirement": {
+      "raw_receipt_sha256": "5f8e17da7020c04b0f43697625056d9275e06cc5e45a89c9a11faa6bb1fae9ad",
+      "runs": [
+        {
+          "cohort": "hosted84",
+          "repeat": 0,
+          "exit_code": 3221225477,
+          "seconds": 12.725911499990616,
+          "log_sha256": "1b5eb11cfc8733c0e041a9b2d74fa66b8992300eb47143188325875902c85d2c",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-lifecycle-0.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 1,
+          "exit_code": 0,
+          "seconds": 12.187203200010117,
+          "log_sha256": "ddb0fa3ba2e00444e4a4859e4fb02dbd83894a41cd6cb813e39966d352829ca9",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-lifecycle-1.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 2,
+          "exit_code": 0,
+          "seconds": 12.094347100006416,
+          "log_sha256": "006a5f2c3990d1bc6d9e9bafc21970e18dbe938015e9b3c8164238169c8617ff",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-lifecycle-2.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 3,
+          "exit_code": 0,
+          "seconds": 11.788425099977758,
+          "log_sha256": "413a89a83ebbbbe183c4f7c729fdf5d74b772bf602231aad32aea32f9cce083c",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-lifecycle-3.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "hosted84",
+          "repeat": 4,
+          "exit_code": 0,
+          "seconds": 11.784720900002867,
+          "log_sha256": "a4e4c5073191f4075846347a8ecba33012cb6d74cbe2eb3437e8d982267c6e91",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\hosted84-lifecycle-4.log",
+          "native_sha256": "84dd305a094e2e845bf05f88db374ac09d3f2beaac3d734404b5b022f08c6249",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 0,
+          "exit_code": 0,
+          "seconds": 12.356905499997083,
+          "log_sha256": "b46a4ab5913320ebd8dbf424b5f6f7f412e73f9b627dae9f1dad785b9e2bbb3d",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-lifecycle-0.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 1,
+          "exit_code": 0,
+          "seconds": 12.284578499966301,
+          "log_sha256": "9929e41e5ac03489bbcdb13aee522749012158c88655d585cc52464ee6d2d5d2",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-lifecycle-1.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 2,
+          "exit_code": 0,
+          "seconds": 14.719955699983984,
+          "log_sha256": "ae2bdf5b2333fceed5e26c715f277eff726ccbc6a822ec172d870c4ea01e2a56",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-lifecycle-2.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 3,
+          "exit_code": 0,
+          "seconds": 15.389578700007405,
+          "log_sha256": "251c4401f5b17d943fae89386b2e5a8a226f4293c782a95519a20077aba53cf5",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-lifecycle-3.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        },
+        {
+          "cohort": "published0fa",
+          "repeat": 4,
+          "exit_code": 0,
+          "seconds": 14.271185499965213,
+          "log_sha256": "114ef9b3f9a671dc0a95c90073b5b5dca16fc4ac2f3a3883c9e4d37178204873",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\published0fa-lifecycle-4.log",
+          "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "application_assertions": 98,
+          "application_failures": 0,
+          "phase": "fixture-only worker join, scene/space/bridge retirement assertions",
+          "retirement_phases": [
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            },
+            {
+              "bridge_closed": true,
+              "owner_released": true,
+              "space_closed": true,
+              "worker_joined": true
+            }
+          ]
+        }
+      ]
+    },
+    "accepted_main_original": {
+      "raw_receipt_sha256": "928ef0557d313b23885663dc92fdfb6dab39af8454496fd6b8ffd68472fcd0d4",
+      "runs": [
+        {
+          "cohort": "accepted-main-M",
+          "repeat": 0,
+          "exit_code": 0,
+          "seconds": 33.14104690001113,
+          "log_sha256": "096a565fbc0e5871830ff8b8be02d7e1a04a88de7154a18870e65d7b60d1b999",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\main-M-original-4core-0.log",
+          "native_sha256": "3646940af7df53002db67260b8e45dc9500e434ca755ff0b2fa7c5613eb2c0f3",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture and original accepted-main application plus its matching native runtime",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "accepted-main-M",
+          "repeat": 1,
+          "exit_code": 3221225477,
+          "seconds": 29.622334700019564,
+          "log_sha256": "8f7cf66fccd8b1b93bb46609585caf9bda66002676315ed20956d5027cd635ce",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\main-M-original-4core-1.log",
+          "native_sha256": "3646940af7df53002db67260b8e45dc9500e434ca755ff0b2fa7c5613eb2c0f3",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture and original accepted-main application plus its matching native runtime",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "accepted-main-M",
+          "repeat": 2,
+          "exit_code": 0,
+          "seconds": 30.020277499977965,
+          "log_sha256": "55848f6e5cc0ebd00b94b69ec2a965b5ceb7fa02153080c486d53c48ce692930",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\main-M-original-4core-2.log",
+          "native_sha256": "3646940af7df53002db67260b8e45dc9500e434ca755ff0b2fa7c5613eb2c0f3",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture and original accepted-main application plus its matching native runtime",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "accepted-main-M",
+          "repeat": 3,
+          "exit_code": 0,
+          "seconds": 27.188658100028988,
+          "log_sha256": "fed17a9e5663d7608c83e53f68e443dc01ea102139954feb094d6198f006bec4",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\main-M-original-4core-3.log",
+          "native_sha256": "3646940af7df53002db67260b8e45dc9500e434ca755ff0b2fa7c5613eb2c0f3",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture and original accepted-main application plus its matching native runtime",
+          "retirement_phases": []
+        },
+        {
+          "cohort": "accepted-main-M",
+          "repeat": 4,
+          "exit_code": 0,
+          "seconds": 33.892328099987935,
+          "log_sha256": "0a657aca7d06054961184dbc0f274231c74af2ef5e461f3f82f2d7c1e5f78026",
+          "log": "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-desktop-exit-control\\main-M-original-4core-4.log",
+          "native_sha256": "3646940af7df53002db67260b8e45dc9500e434ca755ff0b2fa7c5613eb2c0f3",
+          "application_assertions": 86,
+          "application_failures": 0,
+          "phase": "original fixture and original accepted-main application plus its matching native runtime",
+          "retirement_phases": []
+        }
+      ]
+    }
+  },
+  "interpretation": {
+    "no_retry_qualification": "Every abnormal exit remains failed regardless of printed assertion summary or later clean repetition. These bounded repetitions diagnose scope and do not replace exact-source release gates.",
+    "application_boundary": "All six instrumented scene retirements reported joined worker, destroyed Main, closed prepared viewport and bridge; the same abnormal exit still occurred afterward. Extra drain frames are not a demonstrated fix.",
+    "comparison": "The same ordinary post-summary abnormal exit reproduced on accepted main with its matching native runtime and on the candidate. No candidate-specific ownership cause has been established.",
+    "resource_review": "The fixture and its external preparation/observer fixtures are unchanged from accepted main. Worker stop joins its Thread; prepared reference close shuts its bridge before freeing its viewport. Dynamic LiquidHostEvidence self-load is identical in M/C and its script is retained by a preload. No manual Script.free/set_script occurs in the reviewed fixture/worker path.",
+    "production_changes": "None. Native binaries, runtime provenance and application scheduling/ownership remain unchanged. The stronger fixture remains isolated diagnostic coverage.",
+    "limitations": "Windows 11 local controls and one Windows Server hosted failure; bounded counts cannot estimate failure probability. Original raw logs remain in local temporary custody; this compact record permanently retains commands, identities, summaries and hashes. Detailed private diagnostics are excluded."
+  },
+  "validation": {
+    "git_diff_check": "passed",
+    "m11_historical_integrity": "passed",
+    "retrieval": "completed;31/33canonical hits at k; this is not answer-correctness acceptance",
+    "docs_and_repository": "failed with the same6missing companion-workspace expected-fact sources on unchanged observer baseline and diagnostic branch; no new documentation errors",
+    "scope": "Targeted actual-Godot application assertions, lifecycle phases and process exits retained separately; no complete release acceptance"
+  }
+}
