@@ -65,8 +65,59 @@ func run() -> void:
 	fixture.values.current_file_sha256 = declared_hash
 	expect(not Evidence.runtime_observation(fixture).publication_manifest.artifact_matches_current_path_file,
 		"a matching hash without a current path-file observation cannot qualify publication match")
-	expect(runtime.publication_manifest.script_status == "observed" and not runtime.publication_manifest.resource_script_observations.is_empty(),
-		"manifest-listed script files are bounded current-file observations")
+	var declared_scripts: Dictionary = Evidence.resource_script_observations(manifest)
+	expect(runtime.publication_manifest.script_status == declared_scripts.script_status
+		and runtime.publication_manifest.resource_script_observations == declared_scripts.resource_script_observations,
+		"actual manifest determines bounded script observations without inventing an absent input map")
+	var script_path: String = "godot/tests/test_liquid_host_evidence.gd"
+	var script_hash: String = FileAccess.get_file_as_string("res://tests/test_liquid_host_evidence.gd").replace("\r\n","\n").sha256_text()
+	var listed: Dictionary = Evidence.resource_script_observations({"build_inputs":{script_path:script_hash}})
+	expect(listed.script_status == "observed" and listed.resource_script_observations.size() == 1
+		and listed.resource_script_observations[0].status == "observed"
+		and listed.resource_script_observations[0].matches_declared_git_text,
+		"a declared current script has its actual bounded file hash")
+	var native_only: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://addons/cybersand_native/runtime-provenance.linux.json"))
+	var absent: Dictionary = Evidence.resource_script_observations(native_only)
+	expect(absent.script_status == "not_declared_native_only" and absent.resource_script_observations.is_empty(),
+		"known internally source-bound native-only publication declares no script-file identity")
+	expect(Evidence.resource_script_observations({}).script_status == "missing_or_invalid_input_map",
+		"unknown publication cannot silently omit its promised input map")
+	var copied: Dictionary = {"kind":"source-matched-pubpres-mainline-draft-runtime","schema_version":1}
+	expect(Evidence.resource_script_observations(copied).script_status == "missing_or_invalid_input_map",
+		"copied kind without source/input binding cannot claim native-only absence")
+	var promised: Dictionary = {"kind":"source-matched-native-runtime","build_inputs":{script_path:script_hash}}
+	promised.erase("build_inputs")
+	expect(Evidence.resource_script_observations(promised).script_status == "missing_or_invalid_input_map",
+		"deleting a script-promising input map refuses observation")
+	for mutation: String in ["source","binary","input_hash","input_type","missing_inputs","script_input","missing_binding","promised_type"]:
+		var malformed: Dictionary = native_only.duplicate(true)
+		match mutation:
+			"source": malformed.source_commit = "1".repeat(40)
+			"binary": malformed.native_input_binding.binary_sha256 = "1".repeat(64)
+			"input_hash": malformed.source_inputs[malformed.source_inputs.keys()[0]] = "1".repeat(64)
+			"input_type": malformed.source_inputs = []
+			"missing_inputs": malformed.erase("source_inputs")
+			"script_input": malformed.source_inputs[script_path] = script_hash
+			"missing_binding": malformed.erase("native_input_binding")
+			"promised_type": malformed.build_inputs = null
+		expect(Evidence.resource_script_observations(malformed).script_status in ["missing_or_invalid_input_map","invalid_input_map"],
+			"malformed or unrelated native-only binding refuses: "+mutation)
+	expect(Evidence.resource_script_observations({"build_inputs":{script_path:"not-a-digest"}}).script_status == "invalid_input_map",
+		"promised script hash must be a complete SHA-256 identity")
+	expect(Evidence.resource_script_observations({"build_inputs":{}}).script_status == "no_resource_scripts_listed",
+		"an explicitly empty input map is not reported as observed scripts")
+	expect(Evidence.resource_script_observations({"build_inputs":[]}).script_status == "invalid_input_map",
+		"a malformed script-input map refuses observation")
+	expect(Evidence.resource_script_observations({"build_inputs":{"godot/../outside.gd":script_hash}}).script_status == "invalid_resource_path",
+		"a declared script cannot escape the project resource path")
+	var full: Dictionary = {}
+	for i: int in range(Evidence.MAX_SCRIPT_INPUTS): full["godot/tests/missing_%04d.gd"%i] = script_hash
+	expect(Evidence.resource_script_observations({"build_inputs":full}).script_status == "observed",
+		"the exact script-input bound is admitted")
+	full["godot/tests/missing_overflow.gd"] = script_hash
+	var overflow: Dictionary = Evidence.resource_script_observations({"build_inputs":full})
+	expect(overflow.script_status == "capacity_refused" and overflow.resource_script_observations.size() == Evidence.MAX_SCRIPT_INPUTS,
+		"one additional script refuses at the unchanged bound")
 	expect(runtime.source_execution_binding == "unverified" and runtime.mapped_module_binding == "unverified",
 		"current files do not assert executed script or mapped library identity")
 	var source: Dictionary = Runner.read_text(PATH)
