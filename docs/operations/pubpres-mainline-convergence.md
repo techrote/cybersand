@@ -42,6 +42,13 @@ Follow and picking use the geometry actually accepted for that presentation.
 An old or foreign World cannot supply a substitute body. Authored starts and
 the first completed step have distinct identities.
 
+The reviewed physical overlay submitted all 24 parts in each of 12,181
+consecutive running draws on Windows 11 with the TITAN RTX. The 203-second
+run reached physical step 12,130. A separate graphical test also exercised
+picking without a material mask, manual Step, fresh-owner adoption and refusal
+of failed and retired owners. These tests ran on a private desktop.
+[Target-machine results](https://github.com/techrote/cybersand/blob/2a07963430767faec9543a8ec14d37a6a0ccff34/docs/audits/pubpres-delivery-recovery-20261128/actor-workshop-physical-owner-local.md)
+
 ## Selected architecture and production authority
 
 The ordinary evaluator launchers explicitly select official Godot
