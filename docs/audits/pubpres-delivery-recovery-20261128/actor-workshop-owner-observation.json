@@ -1,0 +1,261 @@
+{
+  "schema": "pubpres-actor-workshop-owner-incident-v1",
+  "date_utc": "2026-11-28",
+  "disposition": "physical_owner_acceptance_blocked_by_running_actor_strobing",
+  "source": {
+    "application_commit": "a621611baeb6ff442954e402300c6e576b8a010c",
+    "application_tree": "b138e9361826ec6f7e0f73196c08021ed2540f9b",
+    "build_artifact": 15276792408,
+    "inner_zip_sha256": "407a2de491af081bc7542fab0a1ff32fa6c9e3291fd744e5e35ba0e121a00d13",
+    "manifest_sha256": "e79c9de8c1e94debfe1d599afc79046d3f5d8a1f8e2e278647de86e5e47ef89a"
+  },
+  "platform": {
+    "os": "Windows 11",
+    "gpu": "NVIDIA TITAN RTX",
+    "renderer": "OpenGL 3.3 compatibility",
+    "godot": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "render_thread": "safe",
+    "recorder": "on"
+  },
+  "scene": {
+    "selection_reported_by_owner": "Mixed Actor Workshop",
+    "session": 5,
+    "epoch": 5,
+    "material_world": 8,
+    "extent_cells": [
+      1024,
+      512
+    ],
+    "part_count_by_authored_actor": {
+      "1": 1,
+      "2": 6,
+      "3": 4,
+      "4": 4,
+      "5": 8,
+      "6": 1
+    }
+  },
+  "source_data": {
+    "method": "Read-only sampling of rotating owner gameplay recorder files. Running capture retains complete unpaused presentation rows and physical step, upload and unpaused hold rows. Draw rows were filtered. Time ordering is reconstructed by local presentation serial.",
+    "published_scope": "Aggregate statistics only. Original process data and local file paths are private.",
+    "raw_files": [
+      {
+        "role": "launch",
+        "sha256": "105c4975464c8cafd130ab72a6b19b846076783a472681bba6526c046479d766",
+        "bytes": 2172
+      },
+      {
+        "role": "observed-live",
+        "sha256": "a936f6d5dd4f352d7159d720606c94c5b710f70e6e09c607fe9efdb157b2f752",
+        "bytes": 9635778
+      },
+      {
+        "role": "owner-ready",
+        "sha256": "3444546bc6a9d41a9d0ad9c799d802b42a8214bc0954c7548191c24c0b38b3a0",
+        "bytes": 7761
+      },
+      {
+        "role": "paused_initial_rotating_segment_0",
+        "sha256": "cb94c81aabeea85e2e36a80ff415e0ff07bd01cc400fb72b52aec2df473e508d",
+        "bytes": 2093211
+      },
+      {
+        "role": "paused_initial_rotating_segment_1",
+        "sha256": "3fdc69f9d6a8993a0e49903e8cd5d7a0a9099827aa44a8504799adf2ae779762",
+        "bytes": 61423
+      },
+      {
+        "role": "paused_initial_rotating_segment_2",
+        "sha256": "1f480ea65a21fcdf287f77107b81cb4fde79a81667a2c61da81d2ba563d2b06d",
+        "bytes": 2093194
+      },
+      {
+        "role": "paused_initial_rotating_segment_3",
+        "sha256": "2ca5d52efe83b9d1675498ed56e212e2fed88c86a714c69c6ab609176d413906",
+        "bytes": 2093247
+      },
+      {
+        "role": "subsequent-pause",
+        "sha256": "1ed986bb5aa2764052d535fa1b9caa911fb03848db693b2dbfbe2a23e7e3dec4",
+        "bytes": 11876
+      }
+    ]
+  },
+  "preceding_paused_sample": {
+    "presentation_serial_first_last": [
+      22883,
+      24405
+    ],
+    "presentation_rows": 1523,
+    "missing_serials_in_interval": 0,
+    "monotonic_timestamp_first_last_usec": [
+      395242250,
+      420628862
+    ],
+    "physical_step_first_last": [
+      9257,
+      9257
+    ],
+    "complete_cast_presentations": 1523
+  },
+  "running_sample": {
+    "presentation_serial_first_last": [
+      25228,
+      27851
+    ],
+    "presentation_rows": 2624,
+    "missing_serials_in_interval": 0,
+    "monotonic_timestamp_first_last_usec": [
+      434362589,
+      478647477
+    ],
+    "physical_step_first_last": [
+      9257,
+      11907
+    ],
+    "complete_cast_presentations": 5,
+    "all_frames_whole_frame_valid": true,
+    "boundary": "stock_overlay_applied",
+    "body_part_rows": 62976,
+    "source_reason_part_frame_counts": {
+      "live / material_clipped:current_completed_native_dependency": 8812,
+      "live / same_presented_pose": 298,
+      "live / empty_swept_mask": 19969,
+      "hidden / shared_budget": 31808,
+      "held / shared_budget": 1609,
+      "live / paced_observed_recovery": 433,
+      "history / paced_observed_recovery": 28,
+      "hidden / time_budget": 14,
+      "hidden / material_in_swept_mask": 4,
+      "hidden / hold_expired:shared_budget": 1
+    },
+    "selected_part_count_by_frame_histogram": {
+      "1": 1,
+      "2": 2,
+      "3": 8,
+      "4": 18,
+      "5": 47,
+      "6": 52,
+      "7": 96,
+      "8": 148,
+      "9": 215,
+      "10": 279,
+      "11": 341,
+      "12": 337,
+      "13": 315,
+      "14": 288,
+      "15": 183,
+      "16": 98,
+      "17": 62,
+      "18": 47,
+      "19": 28,
+      "20": 24,
+      "21": 12,
+      "22": 13,
+      "23": 5,
+      "24": 5
+    },
+    "actor_frame_counts_hidden_partial_full": {
+      "1": [
+        1371,
+        0,
+        1253
+      ],
+      "2": [
+        866,
+        1094,
+        664
+      ],
+      "3": [
+        1038,
+        644,
+        942
+      ],
+      "4": [
+        1000,
+        585,
+        1039
+      ],
+      "5": [
+        487,
+        1528,
+        609
+      ],
+      "6": [
+        1368,
+        0,
+        1256
+      ]
+    },
+    "visibility_transitions_by_body_slot": {
+      "0": 458,
+      "1": 468,
+      "2": 466,
+      "3": 464,
+      "4": 446,
+      "5": 440,
+      "6": 420,
+      "7": 388,
+      "8": 424,
+      "9": 400,
+      "10": 382,
+      "11": 382,
+      "12": 384,
+      "13": 386,
+      "14": 401,
+      "15": 395,
+      "16": 397,
+      "17": 443,
+      "18": 409,
+      "19": 459,
+      "20": 425,
+      "21": 417,
+      "22": 459,
+      "23": 495
+    },
+    "resolve_usec": {
+      "min": 1700,
+      "median": 3515.5,
+      "max": 7196
+    },
+    "upload_cache_usec": {
+      "min": 0,
+      "median": 19.0,
+      "max": 96
+    },
+    "hidden_shared_budget_contact_guard": {
+      "recorded_slot": 0,
+      "records": 1371,
+      "remaining_usec": {
+        "min": -3706,
+        "median": -636,
+        "max": 50
+      },
+      "nonpositive_remaining_usec": 1340,
+      "cells_at_entry": {
+        "min": 29,
+        "median": 1230,
+        "max": 4414
+      },
+      "unobserved": 30437
+    },
+    "display_readback_per_presentation": false
+  },
+  "subsequent_paused_sample": {
+    "presentation_serial_first_last": [
+      34932,
+      34933
+    ],
+    "presentation_rows": 2,
+    "missing_serials_in_interval": 0,
+    "monotonic_timestamp_first_last_usec": [
+      596850479,
+      596865941
+    ],
+    "physical_step_first_last": [
+      12130,
+      12130
+    ],
+    "complete_cast_presentations": 2
+  }
+}
