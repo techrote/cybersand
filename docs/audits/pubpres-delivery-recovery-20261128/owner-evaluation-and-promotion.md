@@ -10,6 +10,21 @@ related-documents: [ordinary-and-fire-resulting-source-audit.json, ../pubpres-ma
 
 # PUBPRES owner evaluation and promotion route
 
+## Current evaluator and physical check
+
+**The shipped A621 Mixed Actor Workshop caused severe visible strobing on the owner's TITAN RTX. Skip that preset in the A621 archive.** The corrected application is `cc82ceaf38d666233cd24918279dbdbd5e2af4b2`. In unattended checks on the same machine, all 24 parts remained submitted for 12,181 consecutive running draws. A separate rendered-pixel check kept the pilot visible on every one of 359 consecutive draws. The owner authorized promotion after correction. The exact-head Windows archive is undergoing independent execution and the PR is Ready. [Framebuffer and ownership evidence](actor-workshop-physical-owner-local.md) · [Delivery and extraction](https://github.com/techrote/cybersand/actions/runs/46194007106) · [PR status](https://github.com/techrote/cybersand/pull/767)
+
+Use the independently qualified corrected ZIP when its download appears in the PR. Unpack it into a new writable folder. `Verify Evaluator.cmd` checks the installation. `Open Workbench.cmd` starts the ordinary application. The expected actor authority is `physical_owner` and ordinary actors appear in front of material, including Water. The owner can exercise the other routes independently of the Workshop preset.
+
+1. Launch **Open Wave 512.cmd** and compare the first and second Needle spawns. Fly, use Thruster fire, switch Follow and Free cameras, and paint or erase material during ordinary play.
+2. Launch **Open Mixed 2048.cmd**, pilot through contact, select and manipulate a visible part, pause, Step and resume. Record any unresponsive interval. Use **Open Persistent Areas.cmd** to restore an area, then open Strata Theatre in the Workbench.
+3. Save a named authored start. Close normally, reopen the same launcher and load that start. In Materials Lab, **Make editable copy** and **Build + run comparison** should produce a real candidate World. Close and reopen the Lab copy.
+4. For matched recording checks, use the same start, scene, resolution and controls in fresh processes. Check the HUD, use **F10** to select the desired state, then repeat with recording OFF and ON. After the recording finishes and the Workbench closes, run **Collect Results.cmd**.
+
+## Historical A621 qualification and promotion record
+
+The following sections preserve the source identities, measurements and decisions recorded before the physical incident.
+
 **Disposition: Draft / HOLD.** This guide prepares physical evaluation of the resulting-source Windows package. Hosted passes do not equal NVIDIA owner acceptance, and neither is authorization to merge.
 
 ## Candidate package status
