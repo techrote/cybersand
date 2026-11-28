@@ -3,19 +3,31 @@ extends "res://tests/measurement_host.gd"
 var held_origins: Dictionary = {}
 var service_number := 0
 
+func _retain_ticket_bindings(kind: String, observed_usec: int) -> void:
+	var surviving: Dictionary = {}
+	for stamp: int in _held_flight_times:
+		var binding := {"kind":kind,"time_usec":observed_usec,"origin":_callback_origin(),
+			"execution_id":service_number if kind == "service_successor" else -1,
+			"ticket":_held_flight_ticket.duplicate(true)}
+		var record: Dictionary
+		if held_origins.has(stamp):
+			record = held_origins[stamp]
+			if record.bindings.back().ticket != binding.ticket:
+				if record.bindings.size() >= 32:
+					common_input_error = "held credit ticket-binding capacity exceeded"
+					return
+				record.bindings.append(binding)
+		else:
+			record = {"origin":_callback_origin(),"ticket":_held_flight_ticket.duplicate(true),"bindings":[binding]}
+		surviving[stamp] = record
+	held_origins = surviving
+
 func _hold_flight_callback(snapshot: CyberSimulationSnapshot) -> void:
 	if not common_active:
 		super._hold_flight_callback(snapshot)
 		return
-	var prior: PackedInt64Array = _held_flight_times.duplicate()
 	super._hold_flight_callback(snapshot)
-	var surviving: Dictionary = {}
-	for stamp: int in _held_flight_times:
-		if held_origins.has(stamp):
-			surviving[stamp] = held_origins[stamp]
-		elif stamp not in prior:
-			surviving[stamp] = {"origin":_callback_origin(), "ticket":_held_flight_ticket.duplicate(true)}
-	held_origins = surviving
+	_retain_ticket_bindings("callback_hold", Time.get_ticks_usec())
 
 func _service_held_flight_callback() -> void:
 	if not common_active or _held_flight_times.is_empty():
@@ -30,6 +42,7 @@ func _service_held_flight_callback() -> void:
 	var ended := Time.get_ticks_usec()
 	var service := measurement_service
 	measurement_service = {}
+	_retain_ticket_bindings("service_successor", ended)
 	if physical_actor_session.tick == service.before_step: return
 	var row := _close_measurement_execution("held_service", service_number, ended)
 	if row.is_empty() or not service.has("origin_ticket"):
@@ -45,6 +58,8 @@ func _service_held_flight_callback() -> void:
 		"step_completed_usec":row.measurement_execution.completed_usec,
 		"before_step":service.before_step, "after_step":physical_actor_session.tick,
 		"origin_ticket_identity":service.origin_ticket.identity,
+		"origin_ticket_commands":service.origin_ticket.commands,
+		"executed_ticket_commands":ticket.commands,"ticket_bindings":service.ticket_bindings,
 		"executed_ticket_identity":ticket.identity, "origin_held_usec":service.origin_stamp,
 		"world_generation":ticket.world_generation, "required_revision":ticket.required_revision,
 		"session":ticket.identity.session, "epoch":ticket.identity.epoch,
@@ -64,5 +79,6 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 			var stamp: int = prior[next_index-1]
 			measurement_service["origin"] = held_origins[stamp].origin
 			measurement_service["origin_ticket"] = held_origins[stamp].ticket
+			measurement_service["ticket_bindings"] = held_origins[stamp].bindings.duplicate(true)
 			measurement_service["origin_stamp"] = stamp
 	super.apply_latest_rigid_body_results(snapshot)
