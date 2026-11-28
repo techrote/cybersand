@@ -49,7 +49,7 @@ class MeasurementInputTests(unittest.TestCase):
         with self.assertRaises(InputError):
             validate_driver_checkout(checkout, {})
 
-    @patch.dict(os.environ, {"GITHUB_ACTIONS": "false"})
+    @patch("measurement_inputs.os.environ", {"GITHUB_ACTIONS": "false"})
     def test_future_candidate_intent_requires_ancestor_and_exact_frozen_water_pins(self):
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)
