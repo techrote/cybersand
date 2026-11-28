@@ -1,0 +1,29 @@
+{
+  "schema": "pubpres-liquid-host-diagnostic-correction-v1",
+  "date": "2026-11-28",
+  "source_checkpoint": "f1d9b089a",
+  "base_application": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "command": [
+    "C:\\Godot47\\Godot_v4.7-stable_win64_console.exe",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-liquid-evidence-schema-7fv1w1mn\\project",
+    "--script",
+    "res://tests/test_liquid_host_evidence.gd"
+  ],
+  "timeout_seconds": 180,
+  "exit_code": 0,
+  "assertions": 58,
+  "failures": 0,
+  "test_log_sha256": "61a0c6d5c79a5505805fd90b74b5c204f2b57b4f9679ac050f1c0847e9140353",
+  "files_sha256": {
+    "godot/scripts/liquid_host_evidence.gd": "edab3497b41e291971d0706215b72ecacb8b5d98802c7e220aeb30ef96da9c99",
+    "godot/tests/test_liquid_host_evidence.gd": "6da96ff349278f2fd949033709c8a272e33e7c0461ecaa9b4ac6a0cc9f3b7483"
+  },
+  "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+  "scope": "Real Windows native receipt/current-file observations using unchanged published CC82 DLL, two-file script overlay. Internally source-bound native-only manifest absence differs from missing promised maps. Current file observations never prove mapped-module or executed-script identity.",
+  "linux_local_gap": "WSL Ubuntu24.04 fails ERROR_INVALID_DATA nested-virtualization detection; original hosted Linux failure retained, Linux rerun pending.",
+  "windows_runner_sidecar": "run_windows_godot_regressions.py writes candidate-provenance only to output/runtime-provenance.json; it retains committed res:// runtime-provenance.json. Source-built Windows candidate must not be mistaken for the resource publication manifest."
+}
