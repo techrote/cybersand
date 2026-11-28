@@ -1,0 +1,116 @@
+{
+  "schema": "pubpres-cc82-independent-extracted-audit-v1",
+  "date": "2026-11-28",
+  "status": "pending_extracted_original_evidence",
+  "scope": "Independent read-only source/custody/raw-summary audit. No evaluator archive duplicated. No principal/source/UI changes. Physical NVIDIA acceptance and release ownership remain separate.",
+  "run_id": 46194007106,
+  "attempt": 1,
+  "extracted_job_id": 141143319925,
+  "package_custody_artifact_id": 15284362757,
+  "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+  "archive": {
+    "archive_sha256": "21c5a785b6f06c5eae77cb90798addff4b95dba79ee8023888e327592c62a1ce",
+    "archive_bytes": 1480827062,
+    "expanded_bytes": 2512452895
+  },
+  "manifest_sha256": "ceb69b0728684f45e1df77ca39addee99bf2722df92bbd797ba8b8195debcfa9",
+  "static_checks": {
+    "original_git_file_oids_match_exact_source": 7466,
+    "declared_payload_file_count": 25687,
+    "declared_paths_bounded": true,
+    "all_eight_shipped_command_hashes_match_source_generator": true,
+    "selected_flags_match_source": true,
+    "critical_source_payload_hashes_match_exact_git_blobs": true,
+    "materialized_lfs_objects": 3,
+    "lfs_acquisition_status": "passed",
+    "official_engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+    "official_console_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "runtime": {
+      "cybersand_runtime": {
+        "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760
+      },
+      "rapier_runtime": {
+        "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "size": 9987072
+      },
+      "runtime_build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "runtime_source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2"
+    },
+    "portable_linker_status": "verified",
+    "portable_linker_version": "LLD 23.1.0",
+    "source_history_declared_bundle_sha256": "3152899b04b18d531b332ab0485f92410604673433fc6ecfabd9cab43dfcef40"
+  },
+  "source_gate_originals": {
+    "ramcache": {
+      "artifact_id": 15282848551,
+      "qualification_sha256": "3684477e0b933c14bb4b6cd5055b0b8abb9ac862890767acb19564579ee207c4",
+      "original_integration_sha256": "3f21dabfab9a6650070060e1d90bfeaf5054722533841d916e6af7cd21658eb0",
+      "packaged_wrapper_sha256": "8cdb5880833fef55b7d4da87939e3a059fe41d91918b4ff7d19a30432f422daa",
+      "status": "passed",
+      "completed": true,
+      "case_count": 12,
+      "all_cases_exit_zero": true,
+      "exact_registered_labels_verified": true,
+      "run_id": "46194007106",
+      "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+      "raw_summary_bytes_read": 254646,
+      "whole_artifact_downloaded": false
+    },
+    "shared": {
+      "artifact_id": 15284030102,
+      "qualification_sha256": "f53cc6ebce2e12f9aed6fab69a334f8ee708642d54820400d2d57eda1f9fb8f8",
+      "original_integration_sha256": "a9870de295c2a622c406ba01dd00cfaf5fff518b1de93a621e1a5d3fe0987751",
+      "packaged_wrapper_sha256": "406273e6490b13d019834bdff3feb788f0a2556792c313e100c3985cfe8767d3",
+      "status": "passed",
+      "completed": true,
+      "case_count": 19,
+      "all_cases_exit_zero": true,
+      "exact_registered_labels_verified": true,
+      "run_id": "46194007106",
+      "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+      "raw_summary_bytes_read": 375130,
+      "whole_artifact_downloaded": false
+    },
+    "strata": {
+      "artifact_id": 15284265133,
+      "qualification_sha256": "7e66d2a8e0112df033be96d92652e17ea6861d3cd21b8f4a61c2aa72df9f3d9a",
+      "original_integration_sha256": "5ab081b39763025cb2e8ace9b722e97782e0699d582a0b6ed1e96ea3b4e9bb5a",
+      "packaged_wrapper_sha256": "2182aecade9998ffda9ed21b1eead600f3279f25a475efd3a218a1c4e7d6ebfd",
+      "status": "passed",
+      "completed": true,
+      "case_count": 10,
+      "all_cases_exit_zero": true,
+      "exact_registered_labels_verified": true,
+      "run_id": "46194007106",
+      "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+      "raw_summary_bytes_read": 350958,
+      "whole_artifact_downloaded": false
+    }
+  },
+  "extracted_observations": {
+    "status": "pending",
+    "expected": [
+      "actual shipped CMD and owned child exits",
+      "fresh durable reopen",
+      "complete running Workshop cast and controls",
+      "RAMCACHE/Strata/Lab raw execution",
+      "actual reference and candidate LLD invocations",
+      "loaded native/Rapier/VC module paths",
+      "local diagnostic collector and actual verifier commands",
+      "unchanged original payload after execution"
+    ]
+  },
+  "qualifications": [
+    "Manifest declarations alone are not package execution proof.",
+    "Only selected JSON entries were fetched from source-feature artifacts; matching record SHA256 and packaged wrapper joins were checked.",
+    "Physical owner evaluated and merge-authorized flags in the historical package remain false; this audit grants neither.",
+    "Network isolation is not asserted."
+  ]
+}
