@@ -1,8 +1,8 @@
 {
   "schema": "pubpres-cc82-independent-extracted-audit-v1",
   "date": "2026-11-28",
-  "status": "pending_extracted_original_evidence",
-  "scope": "Independent read-only source/custody/raw-summary audit. No evaluator archive duplicated. No principal/source/UI changes. Physical NVIDIA acceptance and release ownership remain separate.",
+  "status": "passed",
+  "scope": "Independent read-only audit of original CC82 package custody, source prerequisites and extracted Windows execution. This scoped acceptance does not rewrite separately retained ordinary-suite failures or grant physical acceptance, general performance qualification or release authorization.",
   "run_id": 46194007106,
   "attempt": 1,
   "extracted_job_id": 141143319925,
@@ -95,22 +95,226 @@
     }
   },
   "extracted_observations": {
-    "status": "pending",
-    "expected": [
-      "actual shipped CMD and owned child exits",
-      "fresh durable reopen",
-      "complete running Workshop cast and controls",
-      "RAMCACHE/Strata/Lab raw execution",
-      "actual reference and candidate LLD invocations",
-      "loaded native/Rapier/VC module paths",
-      "local diagnostic collector and actual verifier commands",
-      "unchanged original payload after execution"
+    "status": "passed",
+    "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+    "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e",
+    "extracted_verification_sha256": "b493f309b93bb01c2115ac5f43f9c125671bd2b922c654bcdfcf62f146a665de",
+    "linker_audit_sha256": "cafd7af3a32c4cbaffc18f7980e81306fe6879f3a6da8ef95f65fffc82d847cc",
+    "extracted_modes": {
+      "ramcache": {
+        "qualification_sha256": "84fe5ca2edd4931b229e3d4b2aed730b4548dfdd4661a88725ca5152ea9647c2",
+        "integration_sha256": "62196143e51513adaa140eb63ac4adf760b86e63b920ab4eef64cd0afdefb44b",
+        "case_count": 12,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "test_persistent_area_cache",
+          "test_persistent_area_clock",
+          "test_persistent_area_writeback",
+          "test_persistent_area_metadata_bounds",
+          "test_persistent_area_native_bridge",
+          "test_persistent_area_residency_native",
+          "ramcache-write",
+          "ramcache-reopen",
+          "cache-off-write",
+          "cache-off-reopen",
+          "exit-fault"
+        ],
+        "raw_file_hashes_recomputed": 358
+      },
+      "strata": {
+        "qualification_sha256": "da9d2f8b9aec870f35d282638b5f0e1f879d857e621ca807f3dddce684e4fd75",
+        "integration_sha256": "e83ed5162e1c113954d100e1e54948eee1bd804d79420eba91247a894684d7b6",
+        "case_count": 10,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "optical-smoke",
+          "test_strata2_mounted_failures",
+          "test_strata2_workflow",
+          "test_strata2_actor_route",
+          "optical-motion",
+          "boundaries-write",
+          "boundaries-reopen",
+          "preference-install",
+          "preference-reopen"
+        ],
+        "raw_file_hashes_recomputed": 749
+      },
+      "lab": {
+        "qualification_sha256": "2f285523322857a92fc77962832fea4ba0873dc4bb3ac340389c362d0ced03a7",
+        "integration_sha256": "fbc623ce169fbf49af8e4631d25b438faa7d460fe8fc61bd0bf4585c6c560f05",
+        "case_count": 3,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "material-lab-author",
+          "material-lab-reopen"
+        ],
+        "raw_file_hashes_recomputed": 64
+      }
+    },
+    "launches": {
+      "cold-launch": {
+        "process_sha256": "c4f4e3ec598d1baf575e9a76af8036154feada5ad0615bd85d91153c88b8f485",
+        "log_sha256": "bceed775855fc4deca5dc23e557bc3404a7e438a9de93b72a8489a1dcb6f18e9",
+        "owned_process_count": 28,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 87.48399999999998,
+        "normal_close": false
+      },
+      "persistent-shortcut-first": {
+        "process_sha256": "0d3ff03b6265c6b27cf7e2ebbcaaec67c83f1a517985525361580301afcd922a",
+        "log_sha256": "2b1e62f543d7efabe768299fcc27286a8a895d2e97e6ba8839133240d55c60a0",
+        "owned_process_count": 28,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 40.452999999999975,
+        "normal_close": true
+      },
+      "persistent-shortcut-reopen": {
+        "process_sha256": "6083e7f5441892fcf04d52134eb833cb76a4f6cadfbad32a1c79c3b17336de76",
+        "log_sha256": "efd28c6d280f5358a24cf5b8c43a171f49223228065977a0c0323c3fcc4445ed",
+        "owned_process_count": 25,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 36.81299999999999,
+        "normal_close": true
+      }
+    },
+    "persistent_reopen": {
+      "same_session": true,
+      "first_revision": 4,
+      "reopen_revision": 7,
+      "manifest_sha256s": [
+        "127fb4433abba572caf79506dbe3edfb7656487ec43de1ab2d6d8210184b080d",
+        "75c573b572322f9336673dc45ccd9eb2973b122fcfb159f8958981ac2730fd02"
+      ]
+    },
+    "workshop": {
+      "expected_actors": 6,
+      "expected_members": 24,
+      "checks": 18,
+      "all_named_controls_passed": true,
+      "running": {
+        "actor_disappearances": 0,
+        "budget_disappearances": 0,
+        "budget_omissions": 0,
+        "complete_frames": 100,
+        "completed_draws": 99,
+        "draw_gaps": 0,
+        "final_step": 267,
+        "first_complete_usec": 49130530,
+        "first_step": 0,
+        "incomplete_after_first_complete": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "last_complete_usec": 62780732,
+        "last_draw_serial": 129,
+        "member_disappearances": 0,
+        "member_omissions": 0,
+        "missing_reasons": {},
+        "observations": 100,
+        "wrong_authority": 0
+      },
+      "phase_observations": {
+        "paused": 14,
+        "repaused": 15,
+        "restored": 15,
+        "running": 100
+      },
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "receipt_sha256": "9d8477a962071252d27d859c9e9a0dd6cd94418ea8625604544f972b0f76b80b"
+    },
+    "lab": {
+      "reference_executable_sha256": "549626827c5cfe6be06821ac3526e1bf60a11846f3e3689d89d3bd1099fc6584",
+      "candidate_executable_sha256": "1902ba65fd187aa48518125b881d5a81743aaca97e2dacdede3552c3eb64fd8d",
+      "both_compiler_invocations_select_lld": true,
+      "source_snapshot_files": 116,
+      "source_snapshot_digest": "6e0fa460a96307abd9b451504e8ccf0c82a0c4191ffdc670ee2b17a9de44363d",
+      "source_snapshot_sidecar_sha256": "f23ebad9731666758918bccd9cd7defa2e30452ea6cb997340dd316f21370545",
+      "lld_version": "LLD 23.1.0",
+      "lld_files_checked": 14,
+      "licensed_files_checked": 6,
+      "process_level_lld_child_observed": false
+    },
+    "module_probe": {
+      "receipt_sha256": "21e5730accc76d8e2d78a2b9f1206b9f2f14ddcfb163bf1c2cee0b81b15d1d21",
+      "executable_verified": true,
+      "module_hashes": {
+        "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "controlled_probe_termination": true,
+      "ordinary_teardown_acceptance": false,
+      "all_required_observed_module_paths_equal_packaged_paths": true
+    },
+    "collector": {
+      "archive_sha256": "81f005f794c2c74e49ffac60492e6b35acc663bcbc2f2a57ba0763b2bc65b6bf",
+      "files": 15,
+      "uploads_performed": false
+    },
+    "verifier": {
+      "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\_temp\\Owner (PUBPRES) \u03a9\\nested\\CyberSand Workbench\\Verify Evaluator.cmd\" \"",
+      "exit_code": 0,
+      "log_sha256": "842ec7a58e11c31bf7004358b24933cea6385ff25c17e6d61d6b650ce1e729f6"
+    },
+    "adverse_scope": [
+      "Hosted Windows Server software ANGLE rendering, not physical NVIDIA acceptance.",
+      "The dedicated module-inspection probe intentionally terminates only its owned process and does not qualify ordinary shutdown.",
+      "Raw GNU compiler argv selects -fuse-ld=lld; process-level ld.lld child observation is not asserted.",
+      "Network isolation was not enforced.",
+      "Actual startup selected the foreground physical-owner overlay: Water composition was requested but material-dependent actor composition read back disabled, matching its source-defined overlay route.",
+      "This extracted pass does not rewrite the separately retained ordinary-suite post-exit failures or establish a fix for them.",
+      "Package payload inventory verification after execution is recorded by the exact-source verifier and independently downloaded package custody remains owned by root."
     ]
   },
   "qualifications": [
-    "Manifest declarations alone are not package execution proof.",
-    "Only selected JSON entries were fetched from source-feature artifacts; matching record SHA256 and packaged wrapper joins were checked.",
-    "Physical owner evaluated and merge-authorized flags in the historical package remain false; this audit grants neither.",
-    "Network isolation is not asserted."
-  ]
+    "No evaluator archive was downloaded or executed again by this audit lane; root separately owns local full-package verification.",
+    "The immutable evaluator manifest retains its pre-execution pending label; final original extracted and linker receipts supply separate completed evidence.",
+    "Module-inspection cleanup intentionally terminates its own observer and supplies no ordinary teardown acceptance.",
+    "Compiler argv proves -fuse-ld=lld selection; process-level linker-child observation is not claimed.",
+    "Software ANGLE on hosted Windows Server supplies no physical NVIDIA or general performance acceptance.",
+    "Actual foreground actor-overlay startup requests Water composition but reads material-dependent actor composition disabled, matching the selected source route.",
+    "The separately retained ordinary-fixture post-exit failures on accepted main and candidate remain failed and unresolved.",
+    "No network isolation, merge authorization or principal modification is supplied by this audit."
+  ],
+  "original_extracted_artifact": {
+    "id": 15285394828,
+    "name": "pubpres-mainline-extracted-windows-46194007106-1",
+    "bytes": 53711271,
+    "archive_sha256": "25db529d2882ba9d706b0918ae8a50897adc585d3bb6579e9917920ca2a754b8",
+    "archive_sha256_recomputed": true,
+    "zip_crc_passed": true,
+    "extracted_files_compared_byte_for_byte": 1268,
+    "api_metadata_sha256": "0afd1391fdd1310b1c635aeae080fe3a0b9a3bb9fe4370135175d78b8f0a87fe",
+    "job_id": 141143319925,
+    "job_conclusion": "success",
+    "job_completed_at": "2026-11-28T23:22:57Z",
+    "job_api_sha256": "166c147408cec8f6fb4b36a7cfc4395a027d3d080dd130944ff2818a13ce1220"
+  },
+  "independent_owner_archive_admission": {
+    "artifact_id": 15284188672,
+    "name": "pubpres-mainline-windows-evaluator-46194007106-1",
+    "outer_bytes": 1480828336,
+    "outer_digest": "sha256:6d05ae326e83d5cff547bd0f7e4c5dc8ffe6c07502a8d3d6846d6522986daaa6",
+    "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+    "run_id": 46194007106,
+    "raw_admission_sha256": "9135e9f8e39f233ddc49274fd1646d7c418c5de458e3d1faaefdc2ba452d2bd0",
+    "scope": "Hosted original admission record; inner archive and manifest identities independently join this audit custody."
+  },
+  "verification_methods": [
+    "Authenticated original artifact run/head identity; recomputed complete artifact ZIP SHA256/CRC and all1268extracted-file equality.",
+    "Recomputed1171raw feature-evidence hashes; registered case inventory; exact-source process and resource receipt validators.",
+    "Exact shipped CMD, portable Python, importer then application process ancestry and held-handle exits; normal persistent WM_CLOSE and fresh process identity checks.",
+    "Source-bound Workshop receipt and terminal equality; existing independent physical-visibility validator; all named negative/lifecycle controls.",
+    "Original Lab World marker, full116-file source snapshot and digest, both GNU compiler argv/LLD selections and generated executable hashes.",
+    "Observed packaged engine/native/Rapier/VC module paths and hashes; local diagnostic ZIP CRC/all15file hashes; actual verifier CMD exit and source-bound terminal."
+  ],
+  "validation": {
+    "documentation": "passed in pinned companion layout before finalization; repeated after finalization",
+    "repository_identity": "passed with explicitly unmaterialized runtime files in evidence-only worktree",
+    "historical_m11_integrity": "passed",
+    "retrieval": "31/33canonical hits at k; answer correctness remains a separate review",
+    "git_diff_check": "passed"
+  }
 }
