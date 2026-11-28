@@ -605,6 +605,15 @@ func draw_observed() -> void:
 		"render_serial":host.last_uploaded_render_snapshot_serial,
 		"inline_main":RenderingServer.is_on_render_thread()})
 
+func observer_host_script() -> GDScript:
+	return ObservedMain
+
+func measurement_receipt_fields() -> Dictionary:
+	return {}
+
+func after_measurement_capture() -> void:
+	pass
+
 func _run() -> void:
 	await process_frame
 	runtime_render_thread = "safe" if RenderingServer.is_on_render_thread() else "separate"
@@ -614,7 +623,7 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless":
 		RenderingServer.call_on_render_thread(Callable(DisplayServer,"window_set_vsync_mode").bind(DisplayServer.VSYNC_DISABLED))
 	var loaded: Control = load("res://main.tscn").instantiate()
-	loaded.set_script(ObservedMain)
+	loaded.set_script(observer_host_script())
 	host = loaded
 	host.causal_requested = OS.get_environment("CYBERSAND_DIAG_PUBPRES_CAUSAL") == "1"
 	root.add_child(host)
@@ -798,6 +807,7 @@ func finish() -> void:
 			causal_worker = host.simulation_worker.finish_render_cadence_trace()
 			check(not host.causal_overflow and int(causal_worker.get("dropped",0)) == 0,"bounded causal trace retained every observation")
 		if RenderingServer.frame_post_draw.is_connected(draw_observed): RenderingServer.frame_post_draw.disconnect(draw_observed)
+		await after_measurement_capture()
 		if host.shared_workbench != null and not host.paused: host.shared_workbench.toggle_pause()
 		await process_frame
 		await process_frame
@@ -908,6 +918,7 @@ func finish() -> void:
 		"display":{"window":[root.size.x,root.size.y],"fps_cap":Engine.max_fps,"physics_callbacks_hz":Engine.physics_ticks_per_second,
 			"server":DisplayServer.get_name(),"vsync_mode":DisplayServer.window_get_vsync_mode() if DisplayServer.get_name() != "headless" else -1},
 		"observation_scope":"identical test subclass delegates each Main/worker callback once; production scheduling, native health and physics fences unchanged"}
+	result.merge(measurement_receipt_fields())
 	writer = FileAccess.open(output,FileAccess.WRITE)
 	if writer != null:
 		writer.store_string(JSON.stringify(result,"  ")+"\n")
