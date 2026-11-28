@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import signal
 import subprocess
@@ -31,7 +32,7 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -87,7 +88,7 @@ CASE_WEIGHTS_SECONDS = {
     # LCB physics contracts: 43 s on the same workstation (dam ladder to t240 at 1/4 workers).
     "test_lcb_physics_contracts": 100.0,
     # LCB-001 pressure reference: 23 s on a 2026-10-24 Windows workstation
-    # (1024² gas fixtures at 1/4 workers, two-limb, dam and default goldens).
+    # (1024Â² gas fixtures at 1/4 workers, two-limb, dam and default goldens).
     "test_lcb_pressure_reference": 45.0,
     "test_interaction_policy": 105.0,
     "profile_scheduler": 40.0,
@@ -797,6 +798,16 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if case.name == "test_workbench_running_workshop":
+        # The generic script runner bypasses the evaluator launcher. Bind this
+        # child to the same canonical selectors and retain its independent receipt.
+        selectors = runpy.run_path(str(ROOT / "tools/pubpres_mainline/common.py"))["SELECTORS"]
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
+        process_env.update(selectors)
+        process_env.update({key: userdata for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+        process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
     if case.name in {"test_strata_owner_preference", "test_strata_optics_configuration"}:
         # The exact preset-count and independent quality assertions require a
         # fresh user profile. The dedicated integration campaign separately
