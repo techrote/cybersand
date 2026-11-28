@@ -180,9 +180,9 @@ def _validate_ticket_bindings(service, callbacks, held_services, commands):
             else:
                 unchanged = set(origin)-{"accepted_commands","sequences","deadlines"}
                 _need(all(identity.get(key)==previous.get(key) for key in unchanged)
-                      and _int(identity.get("accepted_commands"),previous["accepted_commands"]+1)
+                      and identity.get("accepted_commands")==previous["accepted_commands"]+1
                       and len(identity.get("sequences",[]))==len(previous["sequences"])
-                      and all(b>=a for a,b in zip(previous["sequences"],identity["sequences"])),
+                      and all(b==a+1 for a,b in zip(previous["sequences"],identity["sequences"])),
                       "held callback renewal changed more than command admission identity")
             admitted = [command for command in commands if command.get("sequence_after") in identity.get("sequences",[])
                         and command.get("accepted_after")==identity.get("accepted_commands")
