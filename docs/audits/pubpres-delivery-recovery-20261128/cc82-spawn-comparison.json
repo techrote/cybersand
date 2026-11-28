@@ -1,0 +1,228 @@
+{
+  "source": {
+    "C": {
+      "native_runtime_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "source_commit": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "source_tree": "b97f3923bf083a608f547d8e54b203e548a4df6e"
+    },
+    "P": {
+      "native_runtime_sha256": "619818a83a2c3f4514c70d095871bc1b450eb6c89f6376c88c6bc80e278d4e8c",
+      "source_commit": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+      "source_tree": "ff8466056bf6cb736436a59181bbcb1245aced91"
+    }
+  },
+  "run": 46194007106,
+  "artifact": 15283212786,
+  "job": 141131118448,
+  "manifest_sha256": "61d72e45acf24eaae92cd7bb56fb9e0f3f8ea44e58187893eee309af19c1fd24",
+  "summary_sha256": "e444a891d1737cf47cd88362dacdeed33a79f02c743dda1c685222df28d73db3",
+  "matched_payload_files": 577,
+  "processes": 12,
+  "replayed_comparisons": 12,
+  "early_physical_gap_repetitions": 24,
+  "recording_on_gap_p95_over_100ms": 11,
+  "recording_on_max_including_censored_over_250ms": 24,
+  "worst_completed_gap_usec": 3032591,
+  "worst_unfinished_suffix_lower_bound_usec": 124920,
+  "rows": [
+    {
+      "scene": "wave512",
+      "case": "first-air-fire-off",
+      "request_latency_usec": [
+        84807.5,
+        9081.5
+      ],
+      "owner_admission_observed_usec": [
+        2028618.0,
+        486991.0
+      ],
+      "first_coherent_draw_observed_usec": [
+        2001678.0,
+        440646.5
+      ]
+    },
+    {
+      "scene": "wave512",
+      "case": "warm-air-fire-off",
+      "request_latency_usec": [
+        103857.0,
+        8599.5
+      ],
+      "owner_admission_observed_usec": [
+        2187130.0,
+        563908.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        2160727.0,
+        529043.5
+      ]
+    },
+    {
+      "scene": "wave512",
+      "case": "warm-air-fire-on",
+      "request_latency_usec": [
+        104700.5,
+        8599.5
+      ],
+      "owner_admission_observed_usec": [
+        2377248.5,
+        496399.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        2347658.0,
+        448834.5
+      ]
+    },
+    {
+      "scene": "wave512",
+      "case": "near-material-fire-on",
+      "request_latency_usec": [
+        115858.0,
+        11391.0
+      ],
+      "owner_admission_observed_usec": [
+        1944481.5,
+        596624.0
+      ],
+      "first_coherent_draw_observed_usec": [
+        1876894.5,
+        524318.0
+      ]
+    },
+    {
+      "scene": "wave512",
+      "case": "scene-replacement",
+      "request_latency_usec": [
+        126776.0,
+        30250.5
+      ],
+      "owner_admission_observed_usec": [
+        1932351.5,
+        589225.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        1889306.0,
+        545351.0
+      ]
+    },
+    {
+      "scene": "wave512",
+      "case": "post-replacement-spawn",
+      "request_latency_usec": [
+        109062.0,
+        13550.0
+      ],
+      "owner_admission_observed_usec": [
+        2284729.0,
+        507987.0
+      ],
+      "first_coherent_draw_observed_usec": [
+        2257489.0,
+        473588.0
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "first-air-fire-off",
+      "request_latency_usec": [
+        93433.0,
+        14251.0
+      ],
+      "owner_admission_observed_usec": [
+        3504025.0,
+        2429648.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        3496942.5,
+        2390747.0
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "warm-air-fire-off",
+      "request_latency_usec": [
+        114870.5,
+        14234.5
+      ],
+      "owner_admission_observed_usec": [
+        3692862.5,
+        2067006.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        3685469.0,
+        2054968.0
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "warm-air-fire-on",
+      "request_latency_usec": [
+        115600.0,
+        15232.5
+      ],
+      "owner_admission_observed_usec": [
+        3769488.0,
+        2499189.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        3693490.0,
+        2455784.5
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "near-material-fire-on",
+      "request_latency_usec": [
+        121204.0,
+        16545.5
+      ],
+      "owner_admission_observed_usec": [
+        3901628.5,
+        2346428.5
+      ],
+      "first_coherent_draw_observed_usec": [
+        3825478.5,
+        2260541.5
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "scene-replacement",
+      "request_latency_usec": [
+        295041.0,
+        209731.0
+      ],
+      "owner_admission_observed_usec": [
+        3401800.5,
+        2566304.0
+      ],
+      "first_coherent_draw_observed_usec": [
+        3360085.5,
+        2541587.0
+      ]
+    },
+    {
+      "scene": "mixed2048",
+      "case": "post-replacement-spawn",
+      "request_latency_usec": [
+        124057.5,
+        19859.0
+      ],
+      "owner_admission_observed_usec": [
+        3693478.0,
+        2166803.0
+      ],
+      "first_coherent_draw_observed_usec": [
+        3611218.0,
+        2152326.5
+      ]
+    }
+  ],
+  "metric_order": [
+    "P recording off median of two",
+    "C recording off median of two"
+  ],
+  "metric_unit": "microseconds",
+  "aggregation": "Within-case median of two registered repetitions per application and recording state",
+  "platform": "GitHub-hosted Windows graphical run with four source-role arms in P/C/C/P order"
+}
