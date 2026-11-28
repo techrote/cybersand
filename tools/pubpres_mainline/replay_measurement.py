@@ -1,0 +1,73 @@
+"""Replay original measurement traces and mutate copies to verify semantic refusal.
+
+Headless focus is an observer control only; graphical cohort qualification remains
+owned by run_performance.py. Originals are read without modification.
+"""
+from __future__ import annotations
+import argparse
+import copy
+import hashlib
+import json
+from pathlib import Path
+from measurement_observer import adapt_trace, EvidenceError
+from measurement_custody import admit_capture, registered_sources
+
+
+def refusal_controls(data, events, role):
+    """Mutations target genuine rows after digest custody has independently passed."""
+    cases = {}
+    def case(name, change):
+        receipt, rows = copy.deepcopy(data), copy.deepcopy(events)
+        change(receipt, rows)
+        try:
+            adapt_trace(receipt, rows, source_role=role)
+        except (EvidenceError, KeyError, TypeError) as error:
+            cases[name] = str(error)
+        else:
+            raise EvidenceError("Mutation was accepted: " + name)
+    def step(rows):
+        return next(row for row in rows if row.get("event")=="rapier_step" and row.get("response_accepted"))
+    case("foreign_world", lambda d,e: step(e).__setitem__("world_generation",999999))
+    case("stale_session", lambda d,e: step(e).__setitem__("session",999999))
+    case("stale_epoch", lambda d,e: step(e).__setitem__("epoch",999999))
+    case("pending_terrain", lambda d,e: step(e).__setitem__("pending_hard_chunks",1))
+    case("lease_changed", lambda d,e: step(e).__setitem__("command_deadline_tick",-1))
+    case("command_changed", lambda d,e: step(e)["measurement_input"].__setitem__("sequence",-1))
+    case("execution_outside_callback", lambda d,e: step(e)["measurement_execution"].__setitem__("start_usec",1))
+    case("missing_first_step", lambda d,e: e.remove(next(r for r in e if r.get("event")=="rapier_step")))
+    case("missing_tape_transition", lambda d,e: d["input_events"].pop())
+    case("false_terminal", lambda d,e: d["measurement_terminal"].__setitem__("step",-1))
+    if role != "M":
+        case("invented_material_presence", lambda d,e: step(e)["measurement_material"].__setitem__("publication_present",True))
+        case("foreign_native_completion", lambda d,e: step(e).__setitem__("native_completion_world_generation",999999))
+    held=next((r for r in events if r.get("event")=="held_service_execution"),None)
+    if held:
+        case("held_ticket_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution")["executed_ticket_identity"].__setitem__("tick",-1))
+        case("held_origin_changed", lambda d,e: next(r for r in e if r.get("event")=="held_service_execution").__setitem__("origin_callback_id",999999))
+    return cases
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--driver",type=Path,default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--candidate-commit",required=True)
+    parser.add_argument("--source-root",type=Path,required=True)
+    parser.add_argument("--receipt",action="append",required=True,help="ROLE=original receipt.json")
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    if args.output.exists(): raise EvidenceError("Preserve existing replay report")
+    registered=registered_sources(args.driver,args.candidate_commit)
+    reports=[]
+    for spec in args.receipt:
+        role, path=spec.split("=",1)
+        data,events,custody=admit_capture(Path(path),role=role,registered=registered,source_root=args.source_root)
+        reports.append({"custody":custody,"observation":adapt_trace(data,events,source_role=role),
+                        "refusals":refusal_controls(data,events,role)})
+    if set(r["custody"]["role"] for r in reports)!={"M","P","C"}: raise EvidenceError("All three original application roles required")
+    report={"schema":"pubpres-measurement-raw-replay-v1","complete":True,"roles":reports,
+            "scope":"Original headless observer control and semantic mutation refusals; no graphical or performance acceptance"}
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(report,indent=2)+"\n")
+    print(json.dumps(report,indent=2))
+
+if __name__=="__main__": main()
