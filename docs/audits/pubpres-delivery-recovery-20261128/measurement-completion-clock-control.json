@@ -65,6 +65,8 @@
           "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
           "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
           "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "621f25e003f24ff7dfa4a9f1677b21f080aa9ce72424039a13874399bc199afe",
           "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
           "windows": {
             "first_10s": {
@@ -238,6 +240,8 @@
           "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
           "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
           "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "1fbfecf07577dc03c4bcff86b82026fe0b749d995ba8931a121de65a13a5a6b7",
           "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
           "windows": {
             "first_10s": {
@@ -537,6 +541,8 @@
           "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
           "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
           "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
           "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
           "windows": {
             "first_10s": {
@@ -837,6 +843,8 @@
           "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
           "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
           "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
           "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
           "windows": {
             "first_10s": {
@@ -1095,12 +1103,13 @@
     "A failed physical pair cannot become qualified through a supported timing direction."
   ],
   "files_sha256": {
-    "tools/pubpres_mainline/measurement_registered_renderer.py": "aa88c030e4c513cb533754ff5081d2f171b745211823acfb81083100857842b7",
+    "tools/pubpres_mainline/measurement_registered_renderer.py": "46301dde259ef000121dbcf53d8e895e868723fabf961be539f29ae463e2dfd3",
     "tools/pubpres_mainline/run_performance.py": "789b57bee57eea60e283a4a912f4efe3eb25459e050b56125dcee17b232c62ec",
-    "tools/pubpres_mainline/test_measurement_campaign.py": "08d65e7c532a1ef6955595da926ff5fa162f898239d0fae6518c4bf0fb492935"
+    "tools/pubpres_mainline/test_measurement_campaign.py": "8def04c443c57d9bc6bb2fd642a906a98ae27f361eccd25dff23b0342b2f28f0"
   },
   "focused_test_results": {
     "command": "python -m unittest discover -s tools/pubpres_mainline -p test_measurement_campaign.py",
     "passed": 10
-  }
+  },
+  "caller_binding": "Every actual M/P/C Main has one hook call in the same function after complete_step and its tick-advanced guard; hash-bound caller-site verification is required for hook attribution."
 }

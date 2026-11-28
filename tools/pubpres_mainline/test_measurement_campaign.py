@@ -117,7 +117,7 @@ class ClockViewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);hook=root/'hook.gd';main=root/'main.gd'
             hook.write_text('func _record_completed_playable_course_step() -> void:\n\t\tvar completed_usec := Time.get_ticks_usec()\n\t\tsuper._record_completed_playable_course_step()\n{\"time_usec\":completed_usec}',newline='\n')
-            main.write_text('physical_actor_session.complete_step()\n\t\t\tvar cadence_step_completed_usec: int = Time.get_ticks_usec()\n_workbench_completed_step_usec = cadence_step_completed_usec',newline='\n')
+            main.write_text('func _complete() -> void:\n\t\t\tphysical_actor_session.complete_step()\n\t\t\tvar cadence_step_completed_usec: int = Time.get_ticks_usec()\n\t\t\tif physical_actor_session.tick > before_completed_tick:\n\t\t\t\t_workbench_completed_step_usec = cadence_step_completed_usec\n\t\t\t\t_record_completed_playable_course_step()',newline='\n')
             data={'capture_start_usec':100,'capture_end_usec':20000000,'source_identity':{'files':{HOOK_RESOURCE:hashlib.sha256(hook.read_bytes()).hexdigest(),'res://scripts/main.gd':hashlib.sha256(main.read_bytes()).hexdigest()}}}
             events=[{'event':'rapier_step','step':i+1,'time_usec':1000+i*1000+10+i%2,
                      'measurement_execution':{'completed_usec':1000+i*1000,'completed_clock':SOURCE_CLOCK}} for i in range(144)]
@@ -128,6 +128,8 @@ class ClockViewTests(unittest.TestCase):
             self.assertNotEqual(result[HOOK_CLOCK]['windows']['first_144_steps']['end_usec'],result[SOURCE_CLOCK]['windows']['first_144_steps']['end_usec'])
             self.assertNotEqual(result[HOOK_CLOCK]['windows']['first_144_steps']['physical_gap_ms'],result[SOURCE_CLOCK]['windows']['first_144_steps']['physical_gap_ms'])
             self.assertEqual(events,original)
+            main.write_text(main.read_text().replace('if physical_actor_session.tick > before_completed_tick:','if true:'),newline='\n')
+            self.assertFalse(clock_measurements(data,events,hook_path=hook,main_path=main)[HOOK_CLOCK]['sampling_point_verified'])
             hook.write_text('different observer',newline='\n')
             self.assertFalse(clock_measurements(data,events,hook_path=hook,main_path=main)[HOOK_CLOCK]['sampling_point_verified'])
 

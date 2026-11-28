@@ -111,6 +111,16 @@ def sampling_sources(hook_path, main_path):
     main = inspect(main_path,
         "physical_actor_session.complete_step()\n\t\t\tvar cadence_step_completed_usec: int = Time.get_ticks_usec()",
         "_workbench_completed_step_usec = cadence_step_completed_usec")
+    main["post_completion_hook_verified"] = False
+    if main_path and Path(main_path).is_file():
+        text=Path(main_path).read_text(encoding="utf8")
+        complete="physical_actor_session.complete_step()"
+        hook_call="\n\t\t\t\t_record_completed_playable_course_step()"
+        if text.count(complete)==1 and text.count(hook_call)==1:
+            completed_at=text.index(complete);hook_at=text.index(hook_call)
+            next_function=text.find("\nfunc ",completed_at)
+            main["post_completion_hook_verified"] = (completed_at<hook_at and (next_function<0 or hook_at<next_function)
+                and "if physical_actor_session.tick > before_completed_tick:" in text[completed_at:hook_at])
     return hook, main
 
 
@@ -121,9 +131,13 @@ def clock_measurements(data, events, *, hook_path, main_path):
     hook_source, main_source = sampling_sources(hook_path, main_path)
     files=data["source_identity"]["files"]
     hook_hash=files.get(HOOK_RESOURCE)
+    main_hash=files.get("res://scripts/main.gd")
     protocols={HOOK_CLOCK:{"clock":HOOK_CLOCK,"sampling_point":HOOK_POINT,
         "sampling_source_sha256":hook_hash,
-        "sampling_point_verified":bool(hook_source["verified"] and hook_hash==hook_source["sha256"]),
+        "sampling_point_verified":bool(hook_source["verified"] and hook_hash==hook_source["sha256"]
+            and main_source["post_completion_hook_verified"] and main_hash==main_source["sha256"]),
+        "completion_call_site_verified":main_source["post_completion_hook_verified"],
+        "completion_call_source_sha256":main_hash,
         "scope":"Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock."}}
     if all(row["measurement_execution"]["completed_clock"]==SOURCE_CLOCK for row in steps):
         main_hash=files.get("res://scripts/main.gd")
