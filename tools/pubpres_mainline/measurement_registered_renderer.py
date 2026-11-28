@@ -90,6 +90,68 @@ def severe_gap_runs(gaps_ms):
     return report
 
 
+ROOT = Path(__file__).resolve().parents[2]
+HOOK_CLOCK = "post_complete_hook_entry_upper_bound"
+SOURCE_CLOCK = "source_completed_step_usec"
+HOOK_RESOURCE = "res://tests/pubpres003_causal_gameplay.gd"
+HOOK_POINT = "ObservedMain._record_completed_playable_course_step entry"
+SOURCE_POINT = "Main immediately after physical_actor_session.complete_step"
+
+
+def sampling_sources(hook_path, main_path):
+    """Recognise the reviewed sampling sites in the actual hash-bound sources."""
+    def inspect(path, marker, required):
+        path = Path(path) if path else None
+        if path is None or not path.is_file(): return {"sha256":None,"verified":False}
+        text = path.read_text(encoding="utf8").replace("\r\n","\n")
+        return {"sha256":digest(path),"verified":marker in text and required in text}
+    hook = inspect(hook_path,
+        "func _record_completed_playable_course_step() -> void:\n\t\tvar completed_usec := Time.get_ticks_usec()\n\t\tsuper._record_completed_playable_course_step()",
+        '\"time_usec\":completed_usec')
+    main = inspect(main_path,
+        "physical_actor_session.complete_step()\n\t\t\tvar cadence_step_completed_usec: int = Time.get_ticks_usec()",
+        "_workbench_completed_step_usec = cadence_step_completed_usec")
+    return hook, main
+
+
+def clock_measurements(data, events, *, hook_path, main_path):
+    """Parallel timing views over the same genuine steps; raw events stay intact."""
+    steps = sorted((row for row in events if row["event"]=="rapier_step"), key=lambda row:row["step"])
+    need(len(steps)>=144, "Clock views require first 144 genuine steps")
+    hook_source, main_source = sampling_sources(hook_path, main_path)
+    files=data["source_identity"]["files"]
+    hook_hash=files.get(HOOK_RESOURCE)
+    protocols={HOOK_CLOCK:{"clock":HOOK_CLOCK,"sampling_point":HOOK_POINT,
+        "sampling_source_sha256":hook_hash,
+        "sampling_point_verified":bool(hook_source["verified"] and hook_hash==hook_source["sha256"]),
+        "scope":"Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock."}}
+    if all(row["measurement_execution"]["completed_clock"]==SOURCE_CLOCK for row in steps):
+        main_hash=files.get("res://scripts/main.gd")
+        protocols[SOURCE_CLOCK]={"clock":SOURCE_CLOCK,"sampling_point":SOURCE_POINT,
+            "sampling_source_sha256":main_hash,
+            "sampling_point_verified":bool(main_source["verified"] and main_hash==main_source["sha256"]),
+            "scope":"Recorded source clock immediately after complete_step; available on P/C only."}
+    for clock, protocol in protocols.items():
+        stamp=lambda row: row["time_usec"] if clock==HOOK_CLOCK else row["measurement_execution"]["completed_usec"]
+        clocks=[stamp(row) for row in steps]
+        need(all(integer(value,1) and data["capture_start_usec"]<=value<=data["capture_end_usec"] for value in clocks)
+             and all(b>=a for a,b in zip(clocks,clocks[1:])), "Physical clock is invalid, outside capture or regresses")
+        views={}
+        for name,end in (("first_10s",data["capture_start_usec"]+10000000),
+                         ("first_144_steps",clocks[143]),("whole_capture",data["capture_end_usec"])):
+            selected=steps[:144] if name=="first_144_steps" else [row for row in steps if data["capture_start_usec"]<=stamp(row)<=end]
+            elapsed=(end-data["capture_start_usec"])/1e6
+            need(elapsed>0,"Invalid physical-clock window")
+            gaps=[(stamp(b)-stamp(a))/1000 for a,b in zip(selected,selected[1:])]
+            views[name]={"physical_completion_clock":clock,"start_usec":data["capture_start_usec"],"end_usec":end,
+                "duration_seconds":elapsed,"completed_rapier_steps":len(selected),"rapier_steps_per_second":len(selected)/elapsed,
+                "physical_gap_ms":distribution(gaps),"physical_severe_gaps_ms":severe_gap_runs(gaps),
+                "physical_no_step_prefix_ms":(stamp(selected[0])-data["capture_start_usec"])/1000 if selected else elapsed*1000,
+                "physical_no_step_suffix_ms":(end-stamp(selected[-1]))/1000 if selected else elapsed*1000}
+        protocol["windows"]=views
+    return protocols
+
+
 def window(events, data, end):
     # Native/publication/body windows use the unchanged common arithmetic.
     # V3 names physical execution separately because its start can now be a
@@ -122,6 +184,7 @@ def window(events, data, end):
     steps = sorted((r for r in rows if r["event"] == "rapier_step"), key=lambda r:r["step"])
     gaps = [(b["time_usec"]-a["time_usec"])/1000 for a,b in zip(steps,steps[1:])]
     result["physical_severe_gaps_ms"] = severe_gap_runs(gaps)
+    result["physical_completion_clock"] = next(iter({row["measurement_execution"]["completed_clock"] for row in events if row["event"]=="rapier_step"}))
     return result
 
 
@@ -263,6 +326,9 @@ def reduce_receipt(path, campaign, project=None, engine=None, *, source_role, ex
         "windows": {"first_10s": window(events, data, data["capture_start_usec"] + 10000000), "first_144_steps": window(events, data, steps[143]["measurement_execution"]["completed_usec"]), "whole_capture": window(events, data, data["capture_end_usec"])},
         "actual_worker_participation": participation,
         "measurement_coverage":coverage,
+        "comparison_clock_measurements":clock_measurements(data,events,
+            hook_path=Path(project)/HOOK_RESOURCE.removeprefix("res://") if project else ROOT/"tools/pubpres003/pubpres_causal_gameplay.gd",
+            main_path=Path(project)/"scripts/main.gd" if project else None),
         "memory": {"godot_static_peak_bytes": data["static_memory_peak_bytes"], "reported_video_final_bytes": data["video_memory_bytes"]},
         "water_quantity_before": before["wave_flow"].get("water_quantity"), "water_quantity_after": after["wave_flow"].get("water_quantity"),
         "water_ledger_before": before["water_ledger"], "water_ledger_after": after["water_ledger"], "water_by_native_tick": quantities,
