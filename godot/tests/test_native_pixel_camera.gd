@@ -563,17 +563,24 @@ func mounted_sample_bounds() -> void:
 
 
 func root_canvas_stretch() -> void:
-	# Resize the actual project Window; scaling a child Control alone misses
-	# canvas_items root stretch. Keep the configured 1920x1080 logical canvas
-	# and use its renderer transform as an independent physical-pixel oracle.
+	# The production Workbench now reflows at native window size. Retain the
+	# historical camera stretch regression as an explicit, isolated oracle:
+	# scaling a child Control alone misses the Window's canvas_items transform.
 	var saved_window: Vector2i = root.size
+	var saved_scale_size: Vector2i = root.content_scale_size
+	var saved_scale_mode: Window.ContentScaleMode = root.content_scale_mode
 	var saved_origin: Vector2 = host.camera_origin
 	var saved_view: Vector2i = host.current_view_size
 	var native_before: Dictionary = host.simulation_worker.paint_state()
 	var windows: Array[Vector2i] = [Vector2i(960,720),Vector2i(1280,960),Vector2i(1920,1080)]
+	check(saved_scale_size == Vector2i.ZERO, "production Workbench uses native window reflow before the explicit stretch oracle")
+	root.content_scale_size = Vector2i(1920,1080)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	await process_frame
+	await process_frame
 	check(root.content_scale_size == Vector2i(1920,1080)
 		and root.content_scale_mode == Window.CONTENT_SCALE_MODE_CANVAS_ITEMS,
-		"mounted root uses the actual default 1920x1080 canvas_items configuration")
+		"isolated root oracle explicitly exercises historical 1920x1080 canvas_items stretch")
 	var shared_content := Rect2()
 	for index: int in range(windows.size()):
 		root.size = windows[index]
@@ -673,9 +680,13 @@ func root_canvas_stretch() -> void:
 	host.world_view.mouse_exited.emit()
 	root.gui_disable_input = input_was_disabled
 	check(root.gui_disable_input == input_was_disabled,"root viewport input is restored after the fixed hover probe")
+	root.content_scale_size = saved_scale_size
+	root.content_scale_mode = saved_scale_mode
 	root.size = saved_window
 	await process_frame
 	await process_frame
+	check(root.content_scale_size == saved_scale_size and root.content_scale_mode == saved_scale_mode,
+		"production Workbench reflow is restored after the explicit root-stretch oracle")
 	bench._set_view(saved_origin,saved_view)
 	check(host.simulation_worker.paint_state().revision == native_before.revision,
 		"actual root resize and stationary hover do not mutate native cells")

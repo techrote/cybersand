@@ -281,6 +281,7 @@ func run() -> void:
 	check(ui.apply(data),"camera and input fixture uses ordinary native actor scene")
 	if not await until(installed,"native actor fixture settles"):
 		finish(); return
+	check(root.content_scale_size == Vector2i.ZERO,"production Workbench reflows at actual window dimensions")
 	await numeric_main()
 	await camera_modes()
 	ui.open_art_batches()
@@ -291,12 +292,23 @@ func run() -> void:
 	await window_navigation(ui._materials_lab_window,"Materials")
 	ui.open_actor_composition()
 	await window_navigation(ui._actor_panel,"Configuration")
-	root.size = Vector2i(1440,900)
+	root.size = Vector2i(1280,720)
 	await process_frame
 	await process_frame
 	ui.open_art_batches()
-	await window_navigation(ui.art_batches,"Art at resized fractional root scale")
+	await window_navigation(ui.art_batches,"Art after production 1280x720 reflow")
 	root.size = Vector2i(1920,1080)
+	await process_frame
+	await process_frame
+	# Preserve an explicit nonunit Window transform test as the ordinary root
+	# no longer shrinks a fixed1920 canvas when the owner resizes their window.
+	var saved_scale_factor: float = root.content_scale_factor
+	root.content_scale_factor = 1.25
+	await process_frame
+	await process_frame
+	ui.open_art_batches()
+	await window_navigation(ui.art_batches,"Art at explicit 1.25 UI scale")
+	root.content_scale_factor = saved_scale_factor
 	await process_frame
 	await process_frame
 	await native_busy_navigation()
