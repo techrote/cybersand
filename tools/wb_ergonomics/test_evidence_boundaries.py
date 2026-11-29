@@ -58,7 +58,8 @@ class Boundaries(unittest.TestCase):
         names = [row[0] for row in qualification.CASES]
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue({"input-camera", "numeric-focus", "canvas-save-load", "workspace-layout", "netgraph",
-                         "actor-manipulation", "art-architecture", "persistent-launcher"}.issubset(names))
+                         "native-pixel-camera", "actor-manipulation", "art-architecture", "persistent-launcher",
+                         "persistent-reflow"}.issubset(names))
 
 
 if __name__ == "__main__":

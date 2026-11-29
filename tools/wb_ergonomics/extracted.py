@@ -376,7 +376,7 @@ def run(args):
         c.write_json(output / "extracted.json", record)
         print("WB_EXTRACTED_FAILED " + record["failures"][-1], flush=True)
         return 1
-    print("WB_EXTRACTED_VERIFIED five shipped commands and twelve new graphical processes", flush=True)
+    print("WB_EXTRACTED_VERIFIED five shipped commands and " + str(len(qualification.CASES)) + " new graphical processes", flush=True)
     return 0
 
 

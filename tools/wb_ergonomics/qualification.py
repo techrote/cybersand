@@ -13,6 +13,7 @@ import common as c
 CASES = (
     ("numeric-focus", "test_workbench_numeric_focus.gd", "WB_NUMERIC_FOCUS", None),
     ("input-camera", "test_workbench_input_ergonomics.gd", "WB_INPUT_ERGONOMICS", None),
+    ("native-pixel-camera", "test_native_pixel_camera.gd", "NATIVE_PIXEL_CAMERA_RESULT", None),
     ("workspace-layout", "test_workbench_workspace_layout.gd", None, "workspace-layout.json"),
     ("netgraph", "test_workbench_netgraph.gd", None, "netgraph-controls.json"),
     ("canvas-save-load", "test_workbench_canvas.gd", "WORKBENCH_CANVAS", None),
@@ -22,6 +23,7 @@ CASES = (
     ("strata-document", "test_workbench_strata_document.gd", "STRATA_DOCUMENT", None),
     ("art-architecture", "test_art_architecture_workbench.gd", "ART_ARCHITECTURE_WORKBENCH_RESULT", None),
     ("persistent-launcher", "test_persistent_areas_ordinary_launcher.gd", "GEN006_ORDINARY_WORKBENCH", None),
+    ("persistent-reflow", "test_workbench_persistent_reflow.gd", "WB_PERSISTENT_REFLOW", None),
     ("failure-containment", "test_workbench_failure_containment.gd", "WORKBENCH_FAILURE_CONTAINMENT", None),
 )
 SCHEMA = "wb-ergonomics-graphical-qualification-v1"
@@ -85,7 +87,11 @@ def run(args):
                                                 "--", "--wb-evidence=" + str(location)]
         if name == "persistent-launcher":
             argv.append("--workbench")
+        if name == "persistent-reflow":
+            argv += ["--persistent-start-paused", "--persistent-profile=" + str(output / "profiles" / name / "persistent-store")]
         env = c.environment(source, output / "profiles" / name, source_identity=who)
+        if name == "native-pixel-camera":
+            env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(location)
         print("WB_QUALIFICATION_START " + name, flush=True)
         process = c.execute(argv, location / "process.log", env, timeout=900, cwd=source)
         row = {"name": name, "script": "godot/tests/" + script,
@@ -127,6 +133,12 @@ def verify(source, engine, output):
         argv = row["process"]["argv"]
         c.need("--headless" not in argv and "res://tests/" + script in argv and "--rendering-driver" in argv,
                "Wrong graphical command")
+        if name == "persistent-launcher":
+            c.need("--workbench" in argv, "Ordinary launcher route was not selected")
+        if name == "persistent-reflow":
+            c.need("--persistent-start-paused" in argv
+                   and any(value.startswith("--persistent-profile=") and value != "--persistent-profile=" for value in argv),
+                   "Persistent reflow did not use an explicit isolated profile")
     c.need(record["files_sha256"] == files(output), "Qualification payload differs")
     print("WB_QUALIFICATION_VERIFIED " + str(len(CASES)) + " complete graphical processes", flush=True)
     return record
