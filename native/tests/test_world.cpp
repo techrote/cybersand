@@ -3879,6 +3879,44 @@ static std::vector<std::int32_t> reference_hard_surface_chunks(const std::vector
     return packed;
 }
 
+void test_copy_stored_cells_matches_per_cell_reads() {
+    WorldConfig config{};
+    config.worker_threads = 1;
+    World world(config);
+    world.reserve_region({0, 0, 256, 128});
+    world.reserve_temperature_region({0, 0, 256, 128});
+    for (std::int64_t y = 0; y < 128; ++y)
+        for (std::int64_t x = 0; x < 256; ++x) {
+            const auto id = static_cast<std::uint8_t>((x * 5 + y * 11) % 132);
+            if (id == 10) continue;
+            const auto material = static_cast<Material>(id);
+            if (material == Material::Water)
+                require(world.set_cell_state(x, y, Material::Water, static_cast<std::uint16_t>(1 + (x + y) % 200), 3),
+                        "fractional Water accepted");
+            else
+                world.set(x, y, material);
+            if ((x + 3 * y) % 17 == 0) world.set_temperature(x, y, static_cast<std::int16_t>(-40 + (x % 90)));
+        }
+    const cybersand::RectI64 region{-64, -32, 384, 192}; // non-resident chunks on every side
+    std::vector<World::StoredCellValue> values(static_cast<std::size_t>(region.width * region.height));
+    world.copy_stored_cells(region, values);
+    std::size_t nonambient = 0;
+    for (std::int64_t y = 0; y < region.height; ++y)
+        for (std::int64_t x = 0; x < region.width; ++x) {
+            const auto wx = region.x + x, wy = region.y + y;
+            const auto& value = values[static_cast<std::size_t>(y * region.width + x)];
+            require(value.material == world.stored_material(wx, wy) && value.state_a == world.stored_state_a(wx, wy) &&
+                        value.state_b == world.stored_state_b(wx, wy) && value.temperature == world.stored_temperature(wx, wy),
+                    "bulk stored lanes differ from per-cell stored reads");
+            nonambient += value.temperature != config.ambient_temperature ? 1U : 0U;
+        }
+    require(nonambient > 0U, "fixture must contain non-ambient temperatures");
+    bool refused = false;
+    try { world.copy_stored_cells({0, 0, 8, 8}, std::span<World::StoredCellValue>{values.data(), 63}); }
+    catch (const std::invalid_argument&) { refused = true; }
+    require(refused, "undersized stored-cell destination accepted");
+}
+
 void test_hard_surface_rectangles_match_reference() {
     std::uint32_t seed = 12345U;
     const auto next = [&] { seed = seed * 1664525U + 1013904223U; return seed >> 8U; };
@@ -4444,6 +4482,7 @@ int main(int argc, char** argv) {
         {"Active-core capacity counts distinct cores", test_active_core_capacity_counts_distinct_cores},
         {"Hard-surface bits match the display projection", test_hard_surface_bits_match_projection},
         {"Hard-surface collider rectangles match the original builder", test_hard_surface_rectangles_match_reference},
+        {"Bulk stored cell lanes match per-cell stored reads", test_copy_stored_cells_matches_per_cell_reads},
         {"Hard-surface invalidation is independent and tile exact", test_hard_surface_invalidation_tracking},
         {"Hard-surface invalidation matches across worker counts", test_hard_surface_parallel_invalidation_parity},
         {"LCB-002 PressureFlow pocket sealed from open air is atmospheric", test_pressure_seal_from_open_is_atmospheric},

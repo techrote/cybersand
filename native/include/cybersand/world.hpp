@@ -570,6 +570,17 @@ public:
     // only exchange Water and Empty, neither of which is a hard surface, so
     // this mask equals is_hard_surface of that projection cell by cell.
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
+    // Exact stored lanes, row-major, as stored_material/stored_state_a/
+    // stored_state_b/stored_temperature return them cell by cell (non-resident
+    // cells read Empty with zero state at ambient temperature), but with one
+    // chunk lookup per row run. Construction-time capture only.
+    struct StoredCellValue {
+        Material material = Material::Empty;
+        std::uint16_t state_a = 0;
+        std::uint8_t state_b = 0;
+        std::int16_t temperature = 0;
+    };
+    void copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const;
 
 private:
     [[nodiscard]] std::uint64_t physical_state_hash_impl(

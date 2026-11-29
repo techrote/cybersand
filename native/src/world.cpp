@@ -5605,6 +5605,41 @@ void World::copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> dest
     }
 }
 
+void World::copy_stored_cells(RectI64 region, std::span<StoredCellValue> destination) const {
+    if (region.width < 0 || region.height < 0)
+        throw std::invalid_argument("stored cell region must be non-negative");
+    if (region.width == 0 || region.height == 0) return;
+    if (region.x > std::numeric_limits<std::int64_t>::max() - (region.width - 1) ||
+        region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1))
+        throw std::overflow_error("stored cell region exceeds signed coordinate range");
+    const auto width = static_cast<std::size_t>(region.width);
+    if (destination.size() / width < static_cast<std::size_t>(region.height))
+        throw std::invalid_argument("stored cell destination is too small");
+    for (std::int64_t row = 0; row < region.height; ++row) {
+        auto* output = destination.data() + static_cast<std::size_t>(row) * width;
+        const auto world_y = region.y + row;
+        std::int64_t processed = 0;
+        while (processed < region.width) {
+            const auto first = address(region.x + processed, world_y);
+            const auto* chunk = find_chunk(first.chunk);
+            const auto run = std::min<std::int64_t>(
+                region.width - processed, static_cast<std::int64_t>(config_.chunk_size - first.local_x));
+            auto* out = output + static_cast<std::size_t>(processed);
+            for (std::int64_t offset = 0; offset < run; ++offset) {
+                if (chunk == nullptr) {
+                    out[offset] = {Material::Empty, 0, 0, config_.ambient_temperature};
+                    continue;
+                }
+                const auto index = first.index + static_cast<std::size_t>(offset);
+                const auto& cell = chunk->cells[index];
+                out[offset] = {cell.material_value(), cell.state_a_value(), cell.state_b_value(),
+                               chunk->temperatures == nullptr ? config_.ambient_temperature : (*chunk->temperatures)[index]};
+            }
+            processed += run;
+        }
+    }
+}
+
 void World::copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::size_t stride_bytes) const {
     (void)validate_copy_layout(region, 4U, stride_bytes, destination.size());
     if (region.width == 0 || region.height == 0) return;
