@@ -6248,6 +6248,8 @@ func _advance_prepared_physical_candidate() -> void:
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,"initial body identity changed")
 			_prepared_physical_ready_sent = true
 			return
+		if _pending_physical_candidate.has_method(&"observe_worker_admission"):
+			_pending_physical_candidate.observe_worker_admission(publication.get("worker_admission_usec",{}))
 		if not _pending_physical_candidate.install_terrain(publication.terrain):
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,_pending_physical_candidate.last_error)
 			_prepared_physical_ready_sent = true

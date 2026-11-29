@@ -134,6 +134,16 @@ func verify_physics_frame() -> bool:
 		_last_physics_frame = frame
 	return true
 
+# Diagnostic-only: bounded integer worker admission marks on the same process
+# clock, copied from the publication. No readiness, identity or receipt uses them.
+var _worker_marks: Dictionary = {}
+
+func observe_worker_admission(marks: Dictionary) -> void:
+	_worker_marks = {}
+	for key: Variant in marks:
+		if _worker_marks.size() < 24 and key is String and str(key).ends_with("_usec") and marks[key] is int:
+			_worker_marks[key] = marks[key]
+
 func install_terrain(chunks: PackedInt32Array) -> bool:
 	var started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
 	if _terrain_installed:
@@ -144,8 +154,11 @@ func install_terrain(chunks: PackedInt32Array) -> bool:
 		last_error = "Provisional terrain snapshot refused"
 		return false
 	_terrain_installed = true
-	_diagnostic("terrain_packet",started,{"chunk_values":chunks.size(),
-		"since_preparation_usec":Time.get_ticks_usec()-_diagnostic_started_usec if _diagnostic_started_usec > 0 else 0})
+	if diagnostic_observer.is_valid():
+		var details: Dictionary = {"chunk_values":chunks.size(),
+			"since_preparation_usec":Time.get_ticks_usec()-_diagnostic_started_usec if _diagnostic_started_usec > 0 else 0}
+		details.merge(_worker_marks)
+		_diagnostic("terrain_packet",started,details)
 	return true
 
 func prepare_terrain_budget(chunks: int = 8, microseconds: int = 2000) -> bool:

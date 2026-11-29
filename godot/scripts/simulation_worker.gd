@@ -472,6 +472,12 @@ var _prepared_physical_publication: Dictionary = {}
 var _prepared_physical_ready: Dictionary = {}
 var _prepared_physical_frame_hold: Dictionary = {}
 var _prepared_liquid_owner_error: String = ""
+# Diagnostic-only absolute Time.get_ticks_usec() marks for one prepared physical
+# admission. Bounded scalars, copied into the Main-bound publication beside (not
+# inside) its identity, receipt and hash inputs. They never decide ownership.
+var _lab_request_usec: int = 0
+var _admission_marks: Dictionary = {}
+var _admission_host: CyberMicroScenarioHost
 var _default_liquid_identity: Dictionary = {}
 var _default_liquid_published_record: Dictionary = {} # Mutex-owned immutable slot.
 # Private dependency seams exercise declared precommit actor/equipment failures.
@@ -554,6 +560,7 @@ func queue_lab(command: Dictionary) -> void:
 	_invalidate_art_locked("Canvas command changed")
 	_lab_request = command.duplicate(true)
 	_lab_request["_owner_request_revision"] = _lab_request_revision
+	_lab_request_usec = Time.get_ticks_usec()
 	_pending_physical_effects.clear()
 	_cancel_physical_usables_locked()
 	if command.has("step") or command.has("reset") or command.has("water_reset") or command.has("scenario_reset") or command.has("default_liquid_reset") or command.has("floor"): _paused = true
@@ -667,6 +674,7 @@ func _prepared_liquid_continuation_token(command: Dictionary) -> int:
 func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_revision: int,
 		settings_revision: int, command: Dictionary, definition: Dictionary, profile: Dictionary,
 		owner_execution: Dictionary) -> Variant:
+	var guard_started_usec: int = Time.get_ticks_usec()
 	var physical: Dictionary = command.get("controlled_liquid_setup",{}).get("physical_owner",{})
 	var completing: bool = bool(command.get("_prepared_physical_commit",false))
 	var persistent_completing: bool = bool(command.get("_prepared_persistent_commit",false))
@@ -695,10 +703,17 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		_mutex.unlock()
 		return {"deferred":true} if persistent_current else false
 	if not physical.is_empty() and not completing:
+		var sampled_usec: int = Time.get_ticks_usec()
 		var values: Dictionary = bridge.prepared_liquid_world_values(_world,token)
 		if values.is_empty():
 			_prepared_liquid_owner_error = bridge.get_last_error()
 			return false
+		var marks: Dictionary = _admission_marks.duplicate()
+		if _admission_host != null: marks.merge(_admission_host.admission_marks)
+		marks["worker_guard_started_usec"] = guard_started_usec
+		marks["worker_sampled_usec"] = sampled_usec
+		marks["worker_values_usec"] = Time.get_ticks_usec()
+		values.worker_admission_usec = marks
 		values.serial = int(command.get("scenario_request_serial",0))
 		values.epoch = int(physical.epoch)
 		values.instance_id = int(physical.instance_id)
@@ -1212,6 +1227,8 @@ func _apply_lab(command: Dictionary) -> bool:
 		# commit use a different host, assigned only after native success.
 		var install_host: CyberMicroScenarioHost = MicroHost.new() if not _persistent_resident_hosts.is_empty() \
 			and not str(controlled_setup.get("persistent_operation_id","")).is_empty() else _scenario_host
+		_admission_marks["worker_install_options_usec"] = Time.get_ticks_usec()
+		_admission_host = install_host
 		if not install_host.install(_world, command.scenario_reset, str(command.get("scenario_mode", "Inspect")),
 			command.scenario_reset.get("id", "") != CyberMicroScenarioContract.WORKBENCH_ID,
 			command.get("liquid_policy", null), controlled_setup, guard, continuation_token):
@@ -3720,6 +3737,8 @@ func _worker_loop() -> void:
 			local_player_environment_profile = _pending_player_environment_profile
 			_pending_player_environment_profile = {}
 		local_lab = _lab_request
+		if not _lab_request.is_empty():
+			_admission_marks = {"worker_requested_usec":_lab_request_usec,"worker_latched_usec":Time.get_ticks_usec()}
 		_lab_request = {}
 		if not persistent_command.is_empty(): local_lab = persistent_command
 		_legacy_edit_inflight = not local_emissions.is_empty() or not local_cell_emissions.is_empty()
@@ -3771,6 +3790,7 @@ func _worker_loop() -> void:
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
+		if not local_lab.is_empty(): _admission_marks["worker_apply_started_usec"] = Time.get_ticks_usec()
 		var lab_applied := _apply_lab(local_lab)
 		if not persistent_command.is_empty():
 			var commit_token := _persistent_commit_token
