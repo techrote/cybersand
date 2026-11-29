@@ -18,6 +18,7 @@
 #include <godot_cpp/variant/vector2i.hpp>
 
 #include <array>
+#include <optional>
 #include <span>
 #include <cstdint>
 #include <memory>
@@ -356,6 +357,10 @@ private:
         String source_checkpoint_sha256;
         std::uint64_t source_checkpoint_tick = 0;
         bool continuation = false, continuation_dirty = false;
+        // physical_state_hash() of the private candidate, captured once in
+        // its facts after the last construction write. Pending Worlds are only
+        // read (const) until commit or discard. Unset for continuations.
+        std::optional<std::uint64_t> candidate_physical_hash;
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;
         String initial_body_digest, workbench_initial_digest;

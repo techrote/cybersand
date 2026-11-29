@@ -1051,6 +1051,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         }
         pending->receipt["policy_hash"] = String(pending->world->liquid_solver_policy().policy_hash_hex().c_str());
         pending->receipt["physical_state_hash"] = String::num_uint64(facts->values().physical_hash, 16).lpad(16,"0");
+        pending->candidate_physical_hash = facts->values().physical_hash;
         pending->receipt["physical_state_hash_version"] = static_cast<std::int64_t>(facts->values().physical_hash_version);
         Array extensions;
         for (const auto& extension : facts->values().solver_state_extensions) {

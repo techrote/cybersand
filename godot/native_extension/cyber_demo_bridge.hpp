@@ -850,7 +850,8 @@ public:
             out["initial_bodies"] = pending.initial_body_input.duplicate();
             if (pending.workbench) out["workbench_initial_sample_sha256"] = pending.workbench_initial_digest;
             out["initial_body_state_sha256"] = pending.initial_body_digest;
-            out["candidate_physical_state_hash"] = String::num_uint64(pending.world->physical_state_hash(),16).lpad(16,"0");
+            out["candidate_physical_state_hash"] = String::num_uint64(pending.candidate_physical_hash
+                ? *pending.candidate_physical_hash : pending.world->physical_state_hash(),16).lpad(16,"0");
             // Candidate facts are explicitly pending values. No applied receipt
             // or mutable native storage is exposed before the final owner swap.
             return out;
