@@ -1886,7 +1886,9 @@ func paint(pos: Vector2i, material: int) -> bool:
 	for old: Array in applied.edits: runs += Setup.stamp_rows(old)
 	if not has_baseline and new_stamp and runs > Setup.MAX_RUNS:
 		applied.edits.append(stamp)
-		var recipe := Setup.rectangles(applied)
+		# Transient capacity probe: compile directly so it neither copies the
+		# stamps into nor evicts the installed start's Restore memo.
+		var recipe := Setup.compile_rectangles(applied)
 		applied.edits.pop_back()
 		if recipe.has("error"): return refuse(recipe.error)
 	if not host.queue_brush_mutation(pos.x,pos.y,int(applied.brush),material): return refuse("Worker refused brush.")

@@ -53,6 +53,21 @@ func _initialize() -> void:
 	check(Setup.rectangles(big) == Setup.compile_rectangles(big),"large extent compiles")
 	check(Setup.rectangles(smaller) == Setup.compile_rectangles(smaller)
 		and Setup.rectangles(smaller) != Setup.rectangles(big),"extent change recompiles")
+	# Off-Main callers (the paint planner Thread) compile directly and never
+	# touch the memo: the next Main call for the memoized start stays warm.
+	var installed := mixed2048()
+	Setup.rectangles(installed)
+	var other := mixed2048()
+	other.edits.append([40,40,8,8,58])
+	var worker := Thread.new()
+	worker.start(func() -> Dictionary: return Setup.rectangles(other))
+	var off_main: Dictionary = worker.wait_to_finish()
+	check(off_main == Setup.compile_rectangles(other),"planner-thread call compiles exactly")
+	t0 = Time.get_ticks_usec()
+	var still: Dictionary = Setup.rectangles(installed)
+	var still_usec := Time.get_ticks_usec()-t0
+	check(still == Setup.compile_rectangles(installed) and still_usec*10 < cold,
+		"planner-thread call neither replaces nor evicts the Main memo")
 	# A blank start compiles to no runs.
 	var empty := mixed2048()
 	empty.edits = []

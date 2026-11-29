@@ -637,10 +637,12 @@ static func physical_definitions(setup: Dictionary) -> Array:
 # Main-thread frame on the physical owner machine. The key is the exact extent
 # and a private deep copy of the stamps compared with strict Array equality, so
 # any in-place edit or changed value recompiles. Callers receive a fresh copy.
-# Main-thread use only, like every other caller of this compiler.
+# Only the Main thread reads or replaces the memo; the paint planner Thread and
+# any other caller compile directly, so the static slot is never shared.
 static var _rectangles_memo: Dictionary = {}
 
 static func rectangles(setup: Dictionary) -> Dictionary:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return compile_rectangles(setup)
 	var size := extent_of(setup)
 	if not _rectangles_memo.is_empty() and _rectangles_memo.extent == size \
 			and setup.edits is Array and _rectangles_memo.edits == setup.edits:
