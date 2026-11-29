@@ -118,6 +118,14 @@ class ReadOnlySourceGitTests(unittest.TestCase):
 
     def test_racy_same_size_same_mtime_change_matches_original_git_without_index_write(self):
         path = self.root / self.MAIN
+        # Isolate Git's mtime/racy-entry rule from ctime and inode checks. Age
+        # the clean cached entry deterministically so a freshly written private
+        # index cannot accidentally share this timestamp in a fast test run.
+        self.git('config', 'core.trustctime', 'false')
+        self.git('config', 'core.checkstat', 'minimal')
+        stamp = 1_600_000_000_123_456_789
+        os.utime(path, ns=(stamp, stamp))
+        self.git('add', '--', self.MAIN)
         index_before = self.index.read_bytes()
         path_stat = path.stat()
         index_stat = self.index.stat()

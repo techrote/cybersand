@@ -236,6 +236,8 @@ def lifetime_reader(metrics):
         def __init__(self):
             super().__init__()
             self.held={}
+            self.rejected_queries=[]
+            self.rejected_query_count=0
             self.kernel.QueryFullProcessImageNameW.argtypes=[W.HANDLE,W.DWORD,W.LPWSTR,ctypes.POINTER(W.DWORD)]
             self.kernel.QueryFullProcessImageNameW.restype=W.BOOL
             self.kernel.GetExitCodeProcess.argtypes=[W.HANDLE,ctypes.POINTER(W.DWORD)]
@@ -264,6 +266,31 @@ def lifetime_reader(metrics):
                     raise
             return dict(result,image_path=self.held[key][1]['image_path'])
 
+        def retire_unadmitted(self,identities):
+            # observe() precedes ProcessTree's parent/start checks. Query-only
+            # handles remain provisional until that exact identity enters
+            # latest; never query them for final times or retain them into the
+            # next sample after a rejection. Inventory/identity bounds remain
+            # the generic sampler's, with a separately bounded diagnostic list.
+            failure=None
+            for key in tuple(self.held):
+                if key in identities: continue
+                handle,row=self.held.pop(key)
+                self.rejected_query_count+=1
+                if len(self.rejected_queries)<32:
+                    self.rejected_queries.append({name:row[name] for name in
+                        ('pid','parent_pid','start_id','image_path')})
+                try:
+                    require(self.kernel.CloseHandle(handle),'Rejected lifetime handle closure failed')
+                except BaseException as error:
+                    if failure is None: failure=error
+            if failure is not None: raise failure
+
+        def rejected_query_receipt(self):
+            return {'count':self.rejected_query_count,'maximum_retained_observations':32,
+                    'observations':list(self.rejected_queries),
+                    'semantics':'Query identities absent from ProcessTree.latest; no export, close-window or termination authority.'}
+
         def final_rows(self):
             rows=[]
             for (pid,start),(handle,row) in sorted(self.held.items()):
@@ -281,9 +308,25 @@ def lifetime_reader(metrics):
             return rows
 
         def close(self):
-            for handle,_ in self.held.values(): self.kernel.CloseHandle(handle)
-            self.held.clear()
+            failure=None
+            for key in tuple(self.held):
+                handle,_=self.held.pop(key)
+                try:
+                    require(self.kernel.CloseHandle(handle),'Lifetime handle closure failed')
+                except BaseException as error:
+                    if failure is None: failure=error
+            if failure is not None: raise failure
     return Reader()
+
+
+def sample_lifetimes(tree,reader):
+    """Apply unchanged sampling gates before retaining query-handle authority."""
+    try:
+        tree.sample()
+    finally:
+        # Also drain queries if sampling fails after observe but before latest
+        # is updated. Previously admitted identities retain their exit handles.
+        reader.retire_unadmitted(tree.latest)
 
 
 def admitted_lifetime_rows(reader, tree):
@@ -298,7 +341,9 @@ def admitted_lifetime_rows(reader, tree):
 def kill_owned_tree(process,reader,tree=None):
     """Only clean up this launch, never unrelated processes or a reused PID."""
     if process.poll() is None:
-        subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,timeout=20,check=False)
+        # Popen holds the actual root process handle. Numeric taskkill /T can
+        # traverse a reused parent PID outside the sampled ownership boundary.
+        process.kill()
     if reader is None:
         if process.poll() is None: process.wait(timeout=10)
         return
@@ -403,7 +448,7 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
                                      stdout=log,stderr=subprocess.STDOUT,shell=False)
             tree=metrics.ProcessTree(process.pid,began);tree.reader=reader
             while True:
-                tree.sample()
+                sample_lifetimes(tree,reader)
                 if process.poll() is not None: break
                 if time.monotonic()-began>=180:
                     timed_out=True;kill_owned_tree(process,reader,tree);break
@@ -414,7 +459,7 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
                         close_record=close_persistent_window(folder,reader,tree,ready,ready_observed)
                 time.sleep(min(metrics.SAMPLE_SECONDS,max(0.001,180-(time.monotonic()-began))))
             process.wait(timeout=10)
-            tree.sample()
+            sample_lifetimes(tree,reader)
     except BaseException as error:
         failure=type(error).__name__+': '+str(error)
         if process is not None:
@@ -422,7 +467,7 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
             except BaseException as cleanup: cleanup_errors.append(type(cleanup).__name__+': '+str(cleanup))
     finally:
         duration=time.monotonic()-began
-        resources={};rows=[]
+        resources={};rows=[];rejected_queries=None
         try:
             if tree is not None: resources=tree.receipt()
         except BaseException as error: cleanup_errors.append('Resource receipt: '+str(error))
@@ -431,11 +476,14 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
         except BaseException as error: cleanup_errors.append('Process lifetimes: '+str(error))
         finally:
             if reader is not None:
+                try: rejected_queries=reader.rejected_query_receipt()
+                except BaseException as error: cleanup_errors.append('Rejected query receipt: '+str(error))
                 try: reader.close()
                 except BaseException as error: cleanup_errors.append('Handle closure: '+str(error))
         if cleanup_errors and failure is None: failure='Observer cleanup/receipt failure'
         write(output/'resources.json',resources)
         write(output/'lifetimes.json',{'schema':'strata3-cold-process-lifetimes-v1','rows':rows,
+            'rejected_queries':rejected_queries,
             'semantics':'Creation/exit times from held query-only Win32 process handles. Console stage lifetime includes startup, work and teardown; it is not pure import CPU time.'})
         receipt={'schema':'strata3-cold-process-v1','label':'launcher','command':command,'executable':comspec,
             'cwd':str(folder),'pid':process.pid if process else None,'platform':sys.platform,

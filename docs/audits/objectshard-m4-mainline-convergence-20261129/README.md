@@ -43,6 +43,14 @@ repairs. The original query uses an external exact index copy while retaining
 strict raw-index and complete payload enforcement; failure-only diagnostics preserve original/current index
 bytes and a complete expected-payload census without repairing the installation.
 
+The [process lifetime ownership review](process-lifetime-ownership-review.md)
+preserves the sequence-14 extracted Windows failure: an older unrelated process
+was correctly rejected by the process-tree sampler but retained by its separate
+query-handle reader. It records the concurrent sequence-15/16 source corrections,
+the remaining bounded handle-lifecycle and cleanup correction, the unchanged
+strict exit oracles, and the real-Git racy-index counterfactual. Sequence 17 must
+complete fresh source-matched Windows execution before evaluator acceptance.
+
 The [input identity boundary review](input-identity-boundary-review.md) records
 the authentic sequence-12 Windows live-publication failure and a real native
 negative control. The bounded Workbench correction synchronizes its diagnostic

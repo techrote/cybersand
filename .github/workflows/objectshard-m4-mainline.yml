@@ -261,6 +261,8 @@ jobs:
         git diff --check HEAD
         python3 -m unittest discover -s tools/objectshard_mainline -p 'test_*.py' > build/mainline-source/objectshard-mainline-tests.log 2>&1
         python3 -m unittest discover -s tools/objectshard -p 'test_*.py' > build/mainline-source/objectshard-driver-tests.log 2>&1
+        python3 -m unittest discover -s tools/ci -p 'test_strata3_cold_launcher.py' -v > build/mainline-source/launcher-lifetime-tests.log 2>&1
+        python3 -m unittest discover -s tools/ci -p 'test_ramcache_strata_qualification.py' -v > build/mainline-source/persistent-launcher-tests.log 2>&1
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()
       with:
@@ -675,6 +677,10 @@ jobs:
         if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
         python -m unittest discover -s tools/objectshard_mainline -p 'test_*.py' -v
         if ($LASTEXITCODE -ne 0) { throw 'Portable delivery integrity/refusal controls failed' }
+        python -m unittest discover -s tools/ci -p 'test_strata3_cold_launcher.py' -v
+        if ($LASTEXITCODE -ne 0) { throw 'Owned launcher lifetime controls failed' }
+        python -m unittest discover -s tools/ci -p 'test_ramcache_strata_qualification.py' -v
+        if ($LASTEXITCODE -ne 0) { throw 'Persistent launcher and Windows discovery controls failed' }
     - name: Acquire pinned offline GNU-compatible linker input
       run: |
         $env:CYBERSAND_PORTABLE_LLD_ARCHIVE = Join-Path $env:RUNNER_TEMP 'pubpres-llvm-mingw-20260826-ucrt-x86_64.zip'
