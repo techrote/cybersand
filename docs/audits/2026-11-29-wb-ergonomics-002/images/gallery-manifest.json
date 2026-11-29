@@ -8,7 +8,7 @@
     "The original unchanged-source Windows attempt 2 driver passed all 25 registered cases and exited successfully. Its committed run() invokes whole qualification.verify before success.",
     "The read-only relay authenticated original artifact metadata/SHA-256, safe ZIP membership, the complete 109-member case index, exact-source scripts/provenance, per-case summaries and both restart chains.",
     "Specialist A independently fetched all 24 unique script bodies from Git 421 and matched their hashes, reviewed actual camera/popup/native/restart/deferred routes, and closed the 25-case source-bound receipt review.",
-    "Specialist C reconstructed original image bytes, verified original file-index hashes and PNG dimensions, visually inspected all 9 current images, and verified each Git content address.",
+    "Specialist C reconstructed original image bytes, verified original file-index hashes and PNG dimensions, visually inspected all 10 current images, and verified each Git content address.",
     "The relay does not invoke whole qualification.verify without engine/native payloads. No local fresh binary hash or Python curator execution is claimed after the local environment became unavailable."
   ],
   "current_application": {
@@ -27,7 +27,7 @@
     "actual_checks": 4416,
     "indexed_files": 109,
     "indexed_pngs": 63,
-    "package_status_at_review": "Source-matched evaluator build/upload and fresh independent extracted execution remain pending; graphical success does not close those gates."
+    "package_status_at_review": "The source-matched evaluator is built and uploaded; producer manifest and inner-receipt identities are verified. Fresh independent extracted Windows execution remains pending at this review; graphical success alone does not close that gate."
   },
   "predecessor": {
     "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
@@ -421,6 +421,28 @@
       "visually_reviewed": true,
       "git_content_address_verified": true,
       "binary_git_readback_performed": false
+    },
+    {
+      "id": "current/professional-workspace/workspace-professional-architecture-1920.png",
+      "file_name": "421376ab-attempt2-architecture-1920x1080.png",
+      "git_blob": "afd389b65bcae1470bc1b07a3cea835718916d03",
+      "sha256": "a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0",
+      "bytes": 124568,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "original_artifact_id": 15326105655,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-professional-architecture-1920.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 attempt 2 Architecture at 1920×1080; same paused representative World and passing professional-workspace case, with optional blueprint guides",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
     }
   ],
   "comparisons": [
@@ -538,11 +560,45 @@
   "limitations": [
     "The unchanged-source second cohort supplies additional coverage; it does not explain or erase the original deferred-paint initial-readiness failure.",
     "This visual review does not establish acceptable observer cost, tails, native throughput, physical NVIDIA behavior or long-duration human usability.",
-    "The current source's source-matched Windows package and independent extracted execution must be assessed separately after actual completion.",
+    "The source-matched package is uploaded and producer manifest identities are verified separately; independent fresh extracted Windows execution remains pending at this gallery addendum.",
     "Animated material shader phase and cursor observations can vary despite the identical paused native World recipe.",
     "Current professional after_normal metadata was overwritten during later settings/default recovery. Do not attribute that geometry to the initial normal image or Creative preset.",
     "The 116-pixel collapse gain was inherited from 001; no new 002 Creative canvas-area percentage is asserted.",
     "No PNG was cropped, resized, recompressed or regenerated for the gallery. Display scaling by a viewer does not change original artifact bytes."
   ],
-  "additional_original_image_review": "The existing 1920×1080 Architecture PNG is selected for the forthcoming producer/extracted receipt relay; no new application test is requested and no completed 1920 image review is claimed here."
+  "additional_original_image_review": {
+    "status": "COMPLETED_WITHIN_IMAGE_REVIEW_SCOPE",
+    "image_id": "current/professional-workspace/workspace-professional-architecture-1920.png",
+    "acquisition": "Original small producer artifact independently SHA256/size/safe-ZIP/CRC/member verified after the relay job-log connector returned Transport closed. No new application test, engine run or image transformation.",
+    "artifact": {
+      "artifact_id": 15326105655,
+      "bytes": 11030795,
+      "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+      "members": 200,
+      "files": 200,
+      "expanded_bytes": 17420268,
+      "all_members_match_local_originals": true,
+      "crc_safe_paths_case_symlink_encryption_guards": true
+    },
+    "qualification": {
+      "bytes": 1207147,
+      "sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+      "passed": true,
+      "case_count": 25,
+      "indexed_files": 109,
+      "all_indexed_originals_match": true
+    },
+    "visual_findings": [
+      "The actual 1920×1080 original shows the Architecture preset, paused representative 512² World, and optional blueprint guides.",
+      "Main control row, Commands, Stop / Cancel, authoring material/radius controls and save/load controls remain visible; the main control row fits at this size.",
+      "Minor and major grid lines remain restrained relative to authored materials. Coordinate references and actor labels are readable in this rendered image.",
+      "No new visual blocker was observed. This image is not physical-DPI, hardware-performance, accessibility certification or a timed usability study."
+    ],
+    "review_scope": "C directly inspected original PNG; Python and independently validated JavaScript codecs agree on byte length, SHA256, dimensions and Git blob content address. No binary Git readback is claimed."
+  },
+  "preceding_gallery_manifest": {
+    "blob": "ff8640c348a84c380654fc475380c54ba038118e",
+    "sha256": "62335d96d01b85cbae3e53eb67d192825132c3370d955411983a1b62e17e024d",
+    "bytes": 24381
+  }
 }

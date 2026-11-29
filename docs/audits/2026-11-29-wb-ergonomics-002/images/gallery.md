@@ -52,6 +52,12 @@ At 960×640, Commands wraps onto a visible second row. Optional native-coordinat
 
 The 1920×1080 image is already present in the original complete qualification artifact; its separate original-byte visual review is tracked in the manifest's additional-image entry.
 
+### Architecture at 1920×1080
+
+The same paused representative World retains a single row of main commands and visible material, radius, save/load and Stop/Cancel controls. The optional grid and coordinate labels remain restrained. This is the original source-bound 1920-pixel capture, not an upscaled image or a physical DPI assessment.
+
+![Architecture at 1920 by 1080](421376ab-attempt2-architecture-1920x1080.png)
+
 ## Diagnostics
 
 This 1440×900 capture shows actual **PAUSE**, zero current native rate, AGE/UPAGE of **20.7 seconds** and unavailable RSS/NATIVE/GPU observations. It does not display a STALE state label. The panel retains slow hosted intervals rather than concealing them.
@@ -74,7 +80,7 @@ The following are **isolated grey-background control fixtures at 1028×578**. Th
 
 ## Review and custody
 
-All nine current PNGs match their original complete qualification index, byte size, SHA-256, actual IHDR dimensions and returned Git blob content address. Specialist C inspected every image. Specialist A independently verified all nine identities and visually inspected the Creative, Architecture, Diagnostics and Engine Lab captures; the principal agent independently checked all nine identities and representative views.
+All ten current PNGs match their original complete qualification index, byte size, SHA-256, actual IHDR dimensions and Git blob content address. Specialist C inspected every image. Specialist A independently verified the first nine identities and visually inspected the Creative, Architecture, Diagnostics and Engine Lab captures; the principal independently checked those nine identities and representative views, then verified and viewed the additional 1920×1080 Architecture original. Specialist A subsequently verified and visually reviewed that additional original in the [independent producer review](../reviews/windows-producer-a.json). The [producer and 1920 review](../reviews/windows-producer-c.json) records the additional authenticated original-artifact acquisition.
 
 The original Windows worker invoked its full qualification verifier. The hosted read-only relay performs source/index/summary/restart replay without downloading or executing a fresh engine/native binary. It does not replace the separate Windows extraction job. Original JSON and PNG bytes remain unchanged; text-oriented GitHub binary readback is not claimed.
 

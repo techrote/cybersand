@@ -1,0 +1,25 @@
+{
+  "schema": "wb002-root-additional-1920-review-v1",
+  "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "artifact_id": 15326105655,
+  "archive_sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+  "original_member": "wb-windows-qualification/professional-workspace/workspace-professional-architecture-1920.png",
+  "bytes": 124568,
+  "sha256": "a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0",
+  "git_blob": "afd389b65bcae1470bc1b07a3cea835718916d03",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "original_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+  "index_entries_rehashed": 109,
+  "index_mismatches": 0,
+  "reviewed_original_pixels": true,
+  "findings": [
+    "Single-row main controls and accessible Commands, Stop/Cancel, material/radius and save/load controls.",
+    "Restrained visual grid and native-coordinate references; no visible overlap in this capture."
+  ],
+  "scope": "Original graphical capture only; no physical DPI, human multi-hour use, performance pass or fresh package execution claim.",
+  "prior_nine_current_image_reviews_preserved": true
+}

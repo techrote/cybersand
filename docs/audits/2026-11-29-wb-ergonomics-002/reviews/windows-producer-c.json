@@ -1,0 +1,231 @@
+{
+  "schema": "wb-ergonomics-002-producer-package-and-visual-review-v1",
+  "status": "PRODUCER_IDENTITY_AND_1920_IMAGE_VERIFIED_FRESH_EXTRACTION_PENDING",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "run_id": 46286482159,
+  "attempt": 2,
+  "reviewed_by": "Specialist C",
+  "scope": "Independent read-only verification of the original small producer evidence archive, original inner-archive receipt and evaluator manifest, source graphical receipt continuity, and original 1920×1080 image. No local acquisition, extraction or hashing of the large owner evaluator payload; no local engine execution.",
+  "original_producer_job": {
+    "id": 141445515679,
+    "conclusion": "success",
+    "decoded_log_bytes": 192791,
+    "decoded_log_sha256": "4221b7aecec683f35492db47449293417ab0a2929c9777bd6a893f747b61f636",
+    "actual_source_graphical_marker_utc": "2026-11-29T18:42:56.7989993Z",
+    "packager_replay_marker_utc": "2026-11-29T19:20:10.4878384Z",
+    "marker_scope": "The latter marker replays the same source cohort; it is not 25 additional application processes."
+  },
+  "original_small_evidence": {
+    "artifact_id": 15326105655,
+    "bytes": 11030795,
+    "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+    "members": 200,
+    "files": 200,
+    "expanded_bytes": 17420268,
+    "all_members_match_local_originals": true,
+    "crc_safe_paths_case_symlink_encryption_guards": true
+  },
+  "hosted_relay": {
+    "run_id": 46300949580,
+    "job_id": 141465487643,
+    "conclusion": "success",
+    "source": "e2cd56847a015159f5af1d6ea520943cc4290b7c",
+    "reader_blob": "995ea3f8512d24991619e1ecc07b26e029c13a5a",
+    "reader_sha256": "000fe0590e066e54f7369b7e06c083a0c246455b6d52d409b3ce7966e6802a13",
+    "request_blob": "ebd145d5117787ad3d547ed5b965c898b1689c74",
+    "request_sha256": "c51b48e13e561f96e54d3e28fa92a98787b270bfea897afe0058884a6bc484c8",
+    "decoded_log_available_to_this_review": false,
+    "limitation": "Connector returned Transport closed. This review uses directly recovered original producer ZIP bytes, independently rehashed and safely inspected, rather than an unreceived relay log."
+  },
+  "owner_artifact_metadata": {
+    "id": 15325528873,
+    "name": "wb-ergonomics-windows-evaluator-46286482159-2",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15325528873",
+    "bytes": 1490360045,
+    "sha256": "035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "created_at": "2026-11-29T19:23:26Z",
+    "expired": false,
+    "local_payload_downloaded": false
+  },
+  "original_inner_archive_receipt": {
+    "path": "wb-delivery/archive/CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip.json",
+    "bytes": 513,
+    "sha256": "78207532ab2761cc8e6688b1f8e74aa63d7522a23d45f738e358cf293669504d",
+    "archive_name": "CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip",
+    "archive_bytes": 1490358806,
+    "archive_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+    "expanded_bytes": 2520795202,
+    "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "independent_extracted_execution": "pending",
+    "physical_owner_evaluated": false
+  },
+  "original_manifest": {
+    "path": "wb-delivery/evaluator/WB-ERGONOMICS-EVALUATOR.json",
+    "bytes": 4404753,
+    "sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "schema": "wb-ergonomics-windows-evaluator-v1",
+    "file_count": 25910,
+    "indexed_file_count": 25910,
+    "expanded_bytes": 2520795202,
+    "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "source_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "source_original_file_count": 7568,
+    "source_history": {
+      "bundle_bytes": 511905198,
+      "bundle_sha256": "300ca4349ad80bdaef4498474f4fb987182cece08b3726005641c542fb705c10",
+      "scope": "self-contained HEAD ancestry; no original checkout configuration",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd"
+    },
+    "engine": {
+      "archive_sha512": "41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9",
+      "console": {
+        "path": "Godot_v4.7-stable_win64_console.exe",
+        "sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c"
+      },
+      "gui": {
+        "path": "Godot_v4.7-stable_win64.exe",
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+      },
+      "vc_runtime_sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "retained_runtimes": {
+      "godot/addons/cybersand_native/runtime-provenance.json": {
+        "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+        "bytes": 6901760,
+        "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "unchanged_source_inputs": 115
+      },
+      "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+        "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "bytes": 9987072,
+        "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "unchanged_source_inputs": 4
+      }
+    },
+    "materialized_lfs": {
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+        "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "size": 6901760
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "size": 9987072
+      },
+      "godot/tools/gentek_reciprocal.exe": {
+        "sha256": "6da5e8c4f88783073dbeb3e0526b4434dc0183c056960e2c679ade03c68d484d",
+        "size": 3283968
+      }
+    },
+    "commands": {
+      "Open Actor Workshop.cmd": "ceb3ca4fb422ddd4d6ea7633c30ca8c56c6728e9e1f208a6dd4a19490912694a",
+      "Open Blueprint Inspection.cmd": "aeee68381c4b6acfb0098dbdfca93c46973ab456ec151583c1b794d300130f67",
+      "Open Diagnostics.cmd": "df121bee9a03a7cc02113571875b5555a05c326b2f16ef101a780d4faf22d2ca",
+      "Open Persistent Areas.cmd": "8f8fcd57b5e46cd78140b559ba8fe47e3ea439cfa323a45b1f1eb4f9183477ae",
+      "Open Water 512.cmd": "de540d7fe88af958092640db566a2f0851ba1184524960c6e8988e566c9efa6d",
+      "Open Workbench.cmd": "f6ddc3cdb338edc71f08c871ebd5c5ff7a5c520f0c8154ac36b98baac4275ce3",
+      "Verify Evaluator.cmd": "0ae961054c40ec3bd46f35d1241920271be489e49d8ef3c28b1317e6c77785f6"
+    },
+    "portable_tools": {
+      "compiler": {
+        "bytes": 2844160,
+        "path": "cxx/bin/g++.exe",
+        "sha256": "3a7a64c4d825bd07fc8389eeb3bcdddeddc50e77d458063fc92a383ea21d441c",
+        "version": "g++.exe (x86_64-posix-seh-rev2, Built by MinGW-Builds project) 14.2.0\r\nCopyright (C) 2024 Free Software Foundation, Inc.\r\nThis is free software; see the source for copying conditions.  There is NO\r\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+      },
+      "git": {
+        "bytes": 44872,
+        "path": "git/cmd/git.exe",
+        "sha256": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+        "version": "git version 2.56.1.windows.1"
+      },
+      "python": {
+        "bytes": 104952,
+        "path": "python/python.exe",
+        "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "version": "Python 3.12.10"
+      }
+    },
+    "portable_linker": {
+      "status": "verified",
+      "schema": "cybersand.portable-linker-v1",
+      "receipt_sha256": "bb5ce55c13cf5220a0d05dd7d4178a64f61889d4d1d0c74a277ef6cc276fbb6b",
+      "version": "LLD 23.1.0"
+    },
+    "omitted_regenerated_imports": {
+      "godot/addons/godot-rapier2d/Radial2D.svg.import": "144414e0a3068759478e69d7af908620b3a396fb075944cf258cb5051d313d82",
+      "godot/addons/godot-rapier2d/icons/Fluid2D.svg.import": "f4624fa6418203f7d3f58a65703d450cd80f6900750736b72cd2b1215bdf5e2e",
+      "godot/addons/godot-rapier2d/icons/StateManager2D.svg.import": "3b4d1ae5b01aad5f1b62aef26fe06c09d6766d579e9d43bae3859b6686e644a0",
+      "godot/addons/godot-rapier2d/logo_square_2d.png.import": "2f5527b8bea78ee1ca403de3de46844b375a8f1fff140994171a75ebd79dfd07"
+    },
+    "physical_owner_evaluated": false,
+    "merge_authorized": false,
+    "immutable_receipt_status": "pending separate Windows job"
+  },
+  "source_qualification": {
+    "bytes": 1207147,
+    "sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+    "passed": true,
+    "case_count": 25,
+    "indexed_files": 109,
+    "all_indexed_originals_match": true,
+    "actual_checks": 4416,
+    "independent_A_review_blob": "812f69af353f74ed6ec869e6e25b77d24a7df2ce",
+    "independent_A_review_sha256": "6b36178c60271671d4f0ee3d0e7c0ff449f8505f1ca8a32b20015736747fda2f",
+    "process_population": "25 completed passing source graphical processes, unchanged bytes from the earlier source graphical-success artifact15324685569; no new run inferred from repackaging."
+  },
+  "image_1920": {
+    "member": "professional-workspace/workspace-professional-architecture-1920.png",
+    "filename": "421376ab-attempt2-architecture-1920x1080.png",
+    "bytes": 124568,
+    "sha256": "a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0",
+    "git_blob_sha": "afd389b65bcae1470bc1b07a3cea835718916d03",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "original_source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "producer_artifact_id": 15326105655,
+    "source_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+    "viewed_original": true,
+    "git_blob_content_address_independently_computed": true,
+    "binary_fetch_readback": false
+  },
+  "complete_image_gallery": {
+    "blob_sha": "9dfefc6f3c512de6e298de1e484c3413f82258a7",
+    "bytes": 27460,
+    "sha256": "f87403fa5e4d2b90cafd543e413306227a6cd0fef9d0ca5efc79c43a92c2b0cb",
+    "readback_exact": true,
+    "current_images": 10,
+    "predecessor_images": 3,
+    "includes_1920": true
+  },
+  "owner_route_review": [
+    "Download the GitHub outer artifact ZIP, extract it, then fully extract the complete inner CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip into a short writable folder.",
+    "Run Verify Evaluator.cmd before use; launch through the seven preserved shipped CMD entries.",
+    "For packaged physical benchmark execution, open Workbench once, wait for a ready World and exit normally to establish imports/class cache; close other CyberSand windows and use fresh output.",
+    "Explicitly saved UI settings persist in the package userdata profile. Restore Defaults is session-only until Save interface preferences is invoked.",
+    "Do not modify payload, source or index to make verification pass. Diagnostic outputs and userdata are separate from immutable original payload.",
+    "Hosted graphical and timing evidence does not establish physical Windows/NVIDIA acceptance."
+  ],
+  "remaining_gate": {
+    "independent_windows_job_id": 141464478043,
+    "status_at_review": "in_progress",
+    "required": "Fresh download of actual uploaded owner artifact, complete extraction, pristine payload verification, seven shipped command executions, 25 new graphical cases, clean process lifetime and full immutable payload/source-index rehash after use. The actual Windows worker must provide the original receipts and final verification marker."
+  },
+  "preserved_negative_findings": [
+    "Original final-source Windows cohort remained24/25 with an initial deferred-paint readiness failure. Its unchanged-source repeat supplies coverage without explaining or erasing that failure.",
+    "Package receipt state remains immutable at construction-time pending; fresh execution is closed by a separate external receipt, not mutation of the package manifest.",
+    "Performance budgets, adverse tails, unavailable physical hardware and unexecuted sustained-soak gate remain separate. This review is not mission acceptance."
+  ],
+  "no_application_changes": true,
+  "no_ref_mutation": true
+}
