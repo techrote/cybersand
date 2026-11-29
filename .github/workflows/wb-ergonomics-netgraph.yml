@@ -1,0 +1,227 @@
+name: Workbench ergonomics, netgraph and portable evaluator
+
+on:
+  push:
+    branches: [feat/wb-ergonomics-netgraph-001]
+    paths: ['.github/wb-ergonomics-netgraph-run.json']
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: wb-ergonomics-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - name: Admit only the activated Draft/HOLD mission
+        env: {GITHUB_TOKEN: '${{ github.token }}'}
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/wb_ergonomics/request.py
+          python3 -m unittest discover -s tools/wb_ergonomics -p 'test_*.py' -v
+
+  linux:
+    name: Linux graphical interaction and matched overlay observation
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Materialize retained Linux runtime and pinned official engine
+        id: prepare
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/wb-linux-acquisition.json" --allowance-seconds 600
+          chmod +x godot/tools/gentek_reciprocal
+          python3 tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/wb-linux-engine"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri libxi6 libxrandr2 libxcursor1 libxinerama1 libasound2t64
+      - name: Execute the complete graphical regression population
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/qualification.py run --engine "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-qualification"
+      - name: Execute four balanced matched pairs per workload and separate cadence control
+        if: always() && steps.prepare.outcome == 'success'
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/benchmark.py run --source "$GITHUB_WORKSPACE" --godot "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-benchmark"
+      - name: Observe the optional blueprint separately
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/benchmark.py run --source "$GITHUB_WORKSPACE" --godot "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-blueprint" --blueprint-pilot
+      - name: Preserve original Linux evidence, including any failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wb-linux-acquisition.json
+            ${{ runner.temp }}/wb-linux-engine/ENGINE.json
+            ${{ runner.temp }}/wb-linux-qualification/
+            ${{ runner.temp }}/wb-linux-benchmark/
+            ${{ runner.temp }}/wb-linux-blueprint/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
+
+  windows:
+    name: Windows graphical interaction, matched observation and evaluator
+    needs: admission
+    runs-on: windows-2022
+    timeout-minutes: 110
+    defaults:
+      run: {shell: pwsh}
+    outputs:
+      archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
+      archive_bytes: ${{ steps.package.outputs.archive_bytes }}
+      manifest_sha256: ${{ steps.package.outputs.manifest_sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Materialize retained Windows runtime and pinned official engine
+        id: prepare
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/wb-windows-acquisition.json" --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Retained Windows runtime acquisition failed' }
+          python tools/wb_ergonomics/setup_engine.py --output "$env:RUNNER_TEMP/wb-windows-engine"
+          if ($LASTEXITCODE -ne 0) { throw 'Official pinned engine admission failed' }
+      - name: Execute the complete graphical regression population
+        id: qualification
+        run: |
+          python tools/wb_ergonomics/qualification.py run --engine $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-qualification"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows graphical qualification failed' }
+      - name: Execute four balanced matched pairs per workload and separate cadence control
+        if: always() && steps.prepare.outcome == 'success'
+        run: |
+          python tools/wb_ergonomics/benchmark.py run --source "$PWD" --godot $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-benchmark"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows matched observation failed' }
+      - name: Observe the optional blueprint separately
+        run: |
+          python tools/wb_ergonomics/benchmark.py run --source "$PWD" --godot $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-blueprint" --blueprint-pilot
+          if ($LASTEXITCODE -ne 0) { throw 'Windows blueprint observation failed' }
+      - name: Stage pinned portable authoring and licensed runtime inputs
+        run: |
+          $env:CYBERSAND_PORTABLE_LLD_ARCHIVE = Join-Path $env:RUNNER_TEMP 'wb-llvm-mingw-20260826-ucrt-x86_64.zip'
+          "CYBERSAND_PORTABLE_LLD_ARCHIVE=$env:CYBERSAND_PORTABLE_LLD_ARCHIVE" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_ENV
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 600 --silent --show-error --output $env:CYBERSAND_PORTABLE_LLD_ARCHIVE https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-x86_64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned portable linker acquisition failed' }
+          $archive = Get-Item -LiteralPath $env:CYBERSAND_PORTABLE_LLD_ARCHIVE
+          if ($archive.Length -ne 190721391 -or (Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'ae601f4e0f72bbdf441ad2df8bb16f037e2e9251559ea6b37b4057aef39c06c3') { throw 'Portable linker input differs' }
+          $notices = Join-Path $env:RUNNER_TEMP 'wb-package-notices'
+          New-Item -ItemType Directory -Path $notices | Out-Null
+          foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+            curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+            if ($LASTEXITCODE -ne 0) { throw 'Godot licence acquisition failed' }
+          }
+          $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+          $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft runtime licence acquisition failed' }
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+          if ($LASTEXITCODE -ne 0) { throw 'Microsoft redistribution licence acquisition failed' }
+          & tools/ci/stage_windows_vc_runtime.ps1 -Output "$env:RUNNER_TEMP/wb-package-vc" -License $runtimeLicense -DeveloperLicense $developerLicense
+          if ($LASTEXITCODE -ne 0) { throw 'Signed release runtime staging failed' }
+      - name: Build complete source-matched Windows owner evaluator
+        id: package
+        run: |
+          $archive = "$env:RUNNER_TEMP/wb-delivery/archive/CyberSand-WB-Ergonomics-Windows-$($env:GITHUB_SHA.Substring(0,12)).zip"
+          python tools/wb_ergonomics/evaluator.py build --source "$PWD" --engine $env:GODOT_EXE --godot-zip $env:GODOT_ARCHIVE --vc-runtime "$env:RUNNER_TEMP/wb-package-vc" --notices "$env:RUNNER_TEMP/wb-package-notices" --qualification "$env:RUNNER_TEMP/wb-windows-qualification" --benchmark "$env:RUNNER_TEMP/wb-windows-benchmark" --output "$env:RUNNER_TEMP/wb-delivery/evaluator" --archive $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Source-exact portable evaluator build refused' }
+      - name: Publish the exact Windows evaluator for independent extraction
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wb-delivery/archive/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+      - name: Preserve original Windows qualification, timing and package evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wb-windows-acquisition.json
+            ${{ runner.temp }}/wb-windows-engine/ENGINE.json
+            ${{ runner.temp }}/wb-windows-qualification/
+            ${{ runner.temp }}/wb-windows-benchmark/
+            ${{ runner.temp }}/wb-windows-blueprint/
+            ${{ runner.temp }}/wb-delivery/archive/*.json
+            ${{ runner.temp }}/wb-delivery/evaluator/WB-ERGONOMICS-EVALUATOR.json
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
+
+  extracted-windows:
+    name: Independent extracted Windows execution
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 95
+    defaults:
+      run: {shell: pwsh}
+    env:
+      EXPECTED_ARCHIVE_SHA256: ${{ needs.windows.outputs.archive_sha256 }}
+      EXPECTED_ARCHIVE_BYTES: ${{ needs.windows.outputs.archive_bytes }}
+      EXPECTED_MANIFEST_SHA256: ${{ needs.windows.outputs.manifest_sha256 }}
+      EXPECTED_ARTIFACT_ID: ${{ needs.windows.outputs.artifact_id }}
+      EXPECTED_ARTIFACT_DIGEST: ${{ needs.windows.outputs.artifact_digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Authenticate current-run uploaded artifact identity
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if ($env:EXPECTED_ARTIFACT_ID -notmatch '^[0-9]+$' -or $env:EXPECTED_ARTIFACT_DIGEST -notmatch '^[a-f0-9]{64}$') { throw 'Missing uploaded artifact identity' }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $artifact = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/techrote/cybersand/actions/artifacts/$env:EXPECTED_ARTIFACT_ID"
+          if ($artifact.name -ne "wb-ergonomics-windows-evaluator-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" -or $artifact.expired -or $artifact.digest -ne "sha256:$env:EXPECTED_ARTIFACT_DIGEST" -or $artifact.workflow_run.id -ne [long]$env:GITHUB_RUN_ID -or $artifact.workflow_run.head_sha -ne $env:GITHUB_SHA) { throw 'Independent artifact identity differs' }
+          $artifact | ConvertTo-Json -Depth 20 | Set-Content -Encoding utf8 "$env:RUNNER_TEMP/wb-download-admission.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: wb-ergonomics-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wb-independent-archive
+      - name: Extract, verify and actually execute the shipped application
+        run: |
+          $archives = @(Get-ChildItem "$env:RUNNER_TEMP/wb-independent-archive/*.zip")
+          if ($archives.Count -ne 1 -or $archives[0].Length -ne [long]$env:EXPECTED_ARCHIVE_BYTES) { throw 'Missing or incorrect owner ZIP' }
+          python tools/wb_ergonomics/extracted.py run --archive $archives[0].FullName --sha256 $env:EXPECTED_ARCHIVE_SHA256 --manifest-sha256 $env:EXPECTED_MANIFEST_SHA256 --destination "$env:RUNNER_TEMP/Workbench Evaluator" --output "$env:RUNNER_TEMP/wb-extracted-evidence"
+          if ($LASTEXITCODE -ne 0) { throw 'Independent extracted execution failed' }
+      - name: Preserve original independent execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-extracted-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wb-download-admission.json
+            ${{ runner.temp }}/wb-extracted-evidence/
+            ${{ runner.temp }}/Workbench Evaluator/diagnostics/
+            !${{ runner.temp }}/**/profiles/**
+          if-no-files-found: warn
+          retention-days: 90
