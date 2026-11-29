@@ -2477,6 +2477,12 @@ func _process(delta: float) -> void:
 		elif shared_workbench.object_shard_m4_port.enabled and not object_shard_m4_runtime.enabled:
 			object_shard_m4_runtime.enable(self)
 	object_shard_m4_runtime.poll(self)
+	if object_shard_m4_runtime.owns_terrain():
+		# The bounded owner pump can finish a newer native interval after this
+		# callback's first mailbox read. Refresh its matching material packet
+		# before retrying; an older packet can otherwise trail every moving tick.
+		consume_worker_snapshot()
+	# The refreshed packet can install a replacement and retire M4 ownership.
 	if object_shard_m4_runtime.owns_terrain() and latest_snapshot != null:
 		# Runtime may finish the native/physical handoff in this callback.
 		# Retry through the accepted publication policy; a structural readiness

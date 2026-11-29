@@ -3,6 +3,11 @@ extends SceneTree
 # Compound integration witness: ordinary configured actors, a collapsing native
 # structure, segmented Main-owned Rapier, and accepted full material publication.
 const Fixture = preload("res://tests/support/object_shard_m4_workbench_fixture.gd")
+const SAND_RADIUS: int = 2
+const SAND_CELLS_PER_STAMP: int = 13
+# Halfway from the lowest authored stamp (y=80) to the tower scene floor (464).
+# The first visible edit must show real material during its free fall.
+const SAND_FLIGHT_CHECKPOINT_Y: int = 272
 var f: RefCounted
 var evidence: Dictionary = {}
 var observing: bool = false
@@ -12,6 +17,89 @@ var actor_steps: Dictionary = {}
 var material_serials: Dictionary = {}
 var initial_actor_count: int = 0
 var examples: Array[Dictionary] = []
+var material_timeline: Array[Dictionary] = []
+var material_timeline_omitted: int = 0
+var material_edits: Array[Dictionary] = []
+
+func _publication_identity(at: String) -> Dictionary:
+	var snapshot: Variant = f.host.latest_snapshot
+	return {"at":at,"observed_usec":Time.get_ticks_usec(),"native_tick":f.tick(),"actor_tick":f.host.physical_actor_session.tick,
+		"native_world_generation":f.frame().get("world_generation",-1),
+		"native_world_revision":f.frame().get("world_revision",-1),
+		"native_publication_sequence":f.frame().get("publication_sequence",-1),
+		"uploaded_world_generation":f.host.last_uploaded_world_generation,
+		"uploaded_world_revision":f.host.last_uploaded_revision,
+		"uploaded_render_serial":f.host.last_uploaded_render_snapshot_serial,
+		"visible_world_revision":f.runtime().publication.get("world_revision",-1),
+		"snapshot_simulation_world_revision":snapshot.simulation_world_revision,
+		"snapshot_world_revision":snapshot.world_revision,
+		"snapshot_render_serial":snapshot.render_snapshot_serial,
+		"render_acknowledged_serial":snapshot.render_acknowledged_serial,
+		"pending_patch_bytes":snapshot.render_patch_cells.size(),
+		"coherent":f.coherent()}
+
+func _sand_in_flight_column(point: Vector2i) -> Dictionary:
+	var count: int = 0
+	var minimum_y: int = -1
+	for y: int in range(SAND_FLIGHT_CHECKPOINT_Y):
+		for x: int in range(point.x-4,point.x+5):
+			if f.host.image.get_pixel(x,y).r8==CyberCellWorld.SAND:
+				count += 1
+				if minimum_y<0: minimum_y = y
+	return {"count":count,"minimum_y":minimum_y,"x_min":point.x-4,"x_max":point.x+4,
+		"checkpoint_y_exclusive":SAND_FLIGHT_CHECKPOINT_Y,
+		"scope":"independently sampled actual uploaded material pixels in this stamp's isolated upper-air column"}
+
+func _paint_changing_material() -> bool:
+	# A detached body's poses can advance while its former World cells stay
+	# unchanged. Accepted publication correctly reuses that material image.
+	# Exercise repeated full uploads with three real ordinary terrain mutations,
+	# rather than relying on incidental contact damage to dirty the static grid.
+	f.bench._brush.value = SAND_RADIUS
+	if not f.expect(int(f.bench.applied.brush)==SAND_RADIUS and f.material_count(CyberCellWorld.SAND)==0,
+		"ordinary radius-two Sand brush starts with an independently empty Sand inventory"): return false
+	for index: int in range(3):
+		var point := Vector2i(456+12*index,80-16*index)
+		var before: Dictionary = _publication_identity("before_ordinary_paint")
+		var flight_before: Dictionary = _sand_in_flight_column(point)
+		var empty_footprint_cells: int = 0
+		for y: int in range(-SAND_RADIUS,SAND_RADIUS+1):
+			for x: int in range(-SAND_RADIUS,SAND_RADIUS+1):
+				if x*x+y*y<=SAND_RADIUS*SAND_RADIUS \
+					and f.host.image.get_pixelv(point+Vector2i(x,y)).r8==CyberCellWorld.EMPTY:
+					empty_footprint_cells += 1
+		if not f.expect(not f.host.paused and f.body_count()>0 and f.whole_canvas_coherent() \
+			and empty_footprint_cells==SAND_CELLS_PER_STAMP \
+			and int(flight_before.count)==0 \
+			and f.material_count(CyberCellWorld.SAND)==index*SAND_CELLS_PER_STAMP,
+			"each ordinary Sand mutation starts in thirteen visible empty cells during live actor and structural progression"): return false
+		if not f.expect(f.bench.paint(point,CyberCellWorld.SAND),
+			"ordinary worker queue admits an actual Sand mutation during collapse"): return false
+		var admitted_usec: int = Time.get_ticks_usec()
+		if not await f.until(func(): return not f.host.simulation_worker.paint_state().get("legacy_busy",true) \
+			and int(f.frame().get("world_generation",-1))==int(before.native_world_generation) \
+			and int(f.frame().get("world_revision",-1))>int(before.native_world_revision) \
+			and f.host.last_uploaded_world_generation==int(before.uploaded_world_generation) \
+			and f.host.last_uploaded_revision>int(before.uploaded_world_revision) \
+			and f.host.last_uploaded_render_snapshot_serial>int(before.uploaded_render_serial) \
+			and f.whole_canvas_coherent() and f.material_count(CyberCellWorld.SAND)==(index+1)*SAND_CELLS_PER_STAMP,
+			"queued ordinary Sand mutation reaches a changed native revision and coherent uploaded material"): return false
+		var coherent_observed_usec: int = Time.get_ticks_usec()
+		var flight_after: Dictionary = _sand_in_flight_column(point)
+		# Continue every later accounting/physical assertion even if this real
+		# liveness witness fails; eventual conservation cannot erase that failure.
+		f.expect(int(flight_after.count)>0,
+			"first coherent Sand publication visibly arrives before material crosses the halfway free-fall plane")
+		material_edits.append({"point":point,"material":CyberCellWorld.SAND,"radius":SAND_RADIUS,
+			"empty_footprint_cells":empty_footprint_cells,"added_cells":SAND_CELLS_PER_STAMP,
+			"in_flight_before":flight_before,"in_flight_after":flight_after,
+			"queue_admitted_usec":admitted_usec,"coherent_observed_usec":coherent_observed_usec,
+			"admission_to_coherent_observation_usec":coherent_observed_usec-admitted_usec,
+			"queue_admitted":true,"before":before,"after":_publication_identity("ordinary_paint_published"),
+			"visible_sand_cells":f.material_count(CyberCellWorld.SAND),
+			"paint_state":f.host.simulation_worker.paint_state(),
+			"scope":"ordinary queue admission plus drained native/publication/content observations; no invented per-brush native transaction receipt"})
+	return true
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -36,6 +124,8 @@ func _observe() -> void:
 	else:
 		actor_steps[int(receipt.step)] = true
 	material_serials[int(f.host.last_uploaded_render_snapshot_serial)] = true
+	if material_timeline.size()<256: material_timeline.append(_publication_identity("callback"))
+	else: material_timeline_omitted += 1
 
 func _run() -> void:
 	f = Fixture.new(self)
@@ -57,10 +147,15 @@ func _run() -> void:
 	var wood: int = f.material_count(7)
 	var brick: int = f.material_count(43)
 	evidence.before = {"actor_tick":before_actor_tick,"native":before,"material_publication":f.host.material_publication_status()}
+	f.expect(evidence.before.material_publication.get("backend")=="full" \
+		and int(evidence.before.material_publication.get("full_image_slots",0))==2,
+		"ordinary accepted full two-slot material publication is active for the compound workload")
 	if not await f.cut_supports("tower",2): await _finish(); return
 	observing = true
 	process_frame.connect(_observe)
-	if not f.play() or not await f.until(func(): return f.body_count()>0,"tower detaches beside the active actor") \
+	if not f.play() or not await f.until(func(): return f.body_count()>0,"tower detaches beside the active actor"):
+		await _finish(); return
+	if not await _paint_changing_material() \
 		or not await f.advance(90,"actor, structural bodies and native material advance together"):
 		await _finish(); return
 	if not await f.pause(): await _finish(); return
@@ -78,7 +173,15 @@ func _run() -> void:
 		"actor and structure retain one original native World and one worker")
 	f.expect(f.material_count(7)==wood and f.material_count(43)==brick,
 		"collapse beside actors preserves exact Wood and Brick quantities across terrain and bodies")
-	await f.validate_quantity_ledger()
+	f.expect(material_edits.size()==3 and f.material_count(CyberCellWorld.SAND)==3*SAND_CELLS_PER_STAMP,
+		"all three actual ordinary terrain edits retain exactly thirty-nine visible Sand cells")
+	var inventory: Dictionary = await f.validate_quantity_ledger()
+	var raw_counts: Variant = inventory.get("raw_world_material_counts",PackedInt64Array())
+	var total_counts: Variant = inventory.get("total_material_counts",PackedInt64Array())
+	f.expect(raw_counts.size()>CyberCellWorld.SAND and total_counts.size()>CyberCellWorld.SAND \
+		and int(raw_counts[CyberCellWorld.SAND])==3*SAND_CELLS_PER_STAMP \
+		and int(total_counts[CyberCellWorld.SAND])==3*SAND_CELLS_PER_STAMP,
+		"independent raw native grid and total ownership ledger contain exactly thirty-nine admitted Sand cells")
 	f.validate_physics()
 	evidence.after = {"actor_tick":f.host.physical_actor_session.tick,"native":f.diagnostics(),
 		"material_publication":f.host.material_publication_status()}
@@ -123,6 +226,9 @@ func _finish() -> void:
 		await f.close()
 	evidence.actor_observations = {"samples":samples,"invalid_frames":invalid_actor_frames,
 		"distinct_completed_steps":actor_steps.size(),"distinct_material_publications":material_serials.size(),"examples":examples}
+	evidence.material_edits = material_edits
+	evidence.material_timeline = {"samples":material_timeline,"omitted_samples":material_timeline_omitted,
+		"scope":"bounded actual native, uploaded and visible identities; omitted callbacks are explicit, not reconstructed"}
 	print(JSON.stringify({"schema":"objectshard-mainline-actor-publication-v1","checks":f.checks,
 		"failures":f.failures,"evidence":evidence,"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"scope":"actual ordinary actor/structure/native publication integration; renderer callbacks are not physical monitor acceptance"}))

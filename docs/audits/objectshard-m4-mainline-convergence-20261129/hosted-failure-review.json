@@ -400,12 +400,570 @@
     "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/test_object_shard_m4_disabled_input-corrected.log": "b0cf8c619157bdf36b1cfc8b16527dca797e6f35282d83b336a9eb393e8996b5",
     "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/test_object_shard_m4_fragment_reabsorption-corrected.log": "e0d7459fdce0080a25d3cfb4338f9053d456b2f79803cadcd5db360f92165e5a",
     "/workspace/scratch/cec9ff291143/review-workbench/capacity-order-run-01/original-wait-diagnostic.log": "6b1da1a7bfbcdccbdff23bd56c668d155a3934d590bfd48d3dc425d686e20ea7",
-    "/workspace/scratch/cec9ff291143/review-workbench/hosted/46216164008/windows-20/test_object_shard_mainline_capacity.log": "ba8f0a733b89ba0f60ffa66bfefef4964077de33f0c5d88131e67057e4f82d20"
+    "/workspace/scratch/cec9ff291143/review-workbench/hosted/46216164008/windows-20/test_object_shard_mainline_capacity.log": "ba8f0a733b89ba0f60ffa66bfefef4964077de33f0c5d88131e67057e4f82d20",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/before-main.gd": "4cc3797844b383204e74e43253dc96768b18dbfc385e022debdbe607157b283b",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/after-main.gd": "596d8b212e2c56926cdd73135e3886389d74a746c5487673178a0dcca666c7e7",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/executed-fixture.gd": "b6ba1d5d367d40798479c5164e8dae4be23e6bdd8338bad839ad4edb692c0687",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production/receipt.json": "c9ffc2c45209827c0c26c25ef087dfffdf61f66752f5ad1058457b1e03b416a1",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production/process.json": "5be199bf364b567848b16d4aac3d48bf3aa10ab954cfcb90a40a28120c9355e4",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production/original-stdout.log": "6e9aca29cf8e557bdaedb963c415868a91005fda5aa37864b0675f96d3bb87f6",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/post-poll-fix/receipt.json": "dc95d7f6f6a66545c4817bd207fe279609b96e71e07f384764e84c3fd94e95fb",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/post-poll-fix/process.json": "1f32726248ce22433013407e1367ec56354e712c1c9a182c2e9949b9043e978a",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/post-poll-fix/original-stdout.log": "bccd566f16dce37dd0e7e366b33728c5d5f8b034b9ad4b46d2bf592d6b295b17",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production-repeat1/receipt.json": "a0a4ba6c80cb99ed18febc4cd420b944eb8d8460ff140fd8a1eaa78f0ceb1479",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production-repeat1/process.json": "f3670221497b45ec5a1a8205c5bad7ae334c3eea8096425bc0d35e2bbf2a3214",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/liveness-controls/old-production-repeat1/original-stdout.log": "c8637f305f33832a5bb19af4cd8512dbfac40d2538211382fcee6cba1ead00d5",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/corrected-maxfps30/receipt.json": "674b79b377ea5889359d31dbdd8f69d1ee23826c49cab3cacad5e5180b83058e",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/corrected-maxfps30/process.json": "f4ebe862aa27769196869bb527d541cd91d85dc618ed21c90cd9aab9c4dc1813",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/corrected-maxfps30/original-stdout.log": "bdaf5cea0e879260d9d0dbdee0e57135bb685c029c01e3b8a33dc53c9e67231e",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/radius2-maxfps30/receipt.json": "3b2851d77f69c1087fb70148770e70a063248e4acce7773c8b548fd4bd6e9778",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/radius2-maxfps30/process.json": "ba7c6cbf9808a17295dcea76b267d3717ec9feb06856b3be4fbe062e1cbd3930",
+    "/workspace/scratch/cec9ff291143/review-qualification/actor-publication-review/radius2-maxfps30/original-stdout.log": "dcfddcfba04c0e6330cd00380c10abcc2a16c6a9c8045d8b04659cbce0cce553"
   },
   "limits": [
     "Local proposed-fixture validation is not final committed-source or hosted Windows requalification.",
     "Headless viewport geometry is not renderer evidence.",
     "Original Windows/Linux graphical and full regression failures remain retained.",
-    "No timeout or conservation tolerance was relaxed."
-  ]
+    "No timeout or conservation tolerance was relaxed.",
+    "Eventual publication/count success is insufficient for live falling-material visibility; retained negative and corrected positive establish only the exact local control, with final hosted Windows/rendered requalification still required."
+  ],
+  "actor_publication": {
+    "schema": "objectshard-mainline-actor-publication-observation-review-v1",
+    "hosted_failed_source": "4e87f072a267e5cc9d4a89d9b0ef5f1c1d23250a",
+    "hosted_case": {
+      "name": "test_object_shard_mainline_actor_publication",
+      "requires_display": true,
+      "seconds": 121.325,
+      "returncode": 1,
+      "natural_completion": true,
+      "timeout_kind": null,
+      "log_sha256": "8454e97f35c51a337853d5d5acdcbbd620d61c5937fb469483da0c924d9650f8"
+    },
+    "hosted_failed_checks": 134,
+    "hosted_failures": [
+      "actual full material publication continues during the structural collapse"
+    ],
+    "original_actor_observations": {
+      "distinct_completed_steps": 57,
+      "distinct_material_publications": 2,
+      "examples": [],
+      "invalid_frames": 0,
+      "samples": 57
+    },
+    "original_draw_observations": {
+      "between_callback_observations": 117,
+      "draw_observations": 116,
+      "examples": [],
+      "foreign_draw_callbacks": 0,
+      "incoherent_observations": 0,
+      "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+    },
+    "original_final_native_source": {
+      "native_instance_id": -9223371943657339305,
+      "next_transaction": 2,
+      "owner_epoch": 4,
+      "publication_sequence": 264,
+      "session": 2,
+      "shard_session": 2,
+      "tick": 118,
+      "transport_generation": 4,
+      "world_generation": 4,
+      "world_incarnation": 2,
+      "world_revision": 53
+    },
+    "archive": {
+      "artifact_id": 15293157946,
+      "sha256": "477e3a2e7a6f203770f8ee866445508625c180148d229fc91701197f7be7feb8"
+    },
+    "static_material_diagnostic": {
+      "scope": "original assertions retained plus extra read-only timeline; actual Linux hosted runtime, headless30FPS; not a claim to reproduce exact Windows sequence",
+      "receipt_sha256": "efa95063031fd4ebd48aa5dcf96fb12c88147ca7b1abbcfc980437e6764cf63c",
+      "same_material_observations": 59,
+      "first": {
+        "actor_tick": 27,
+        "at": "observe",
+        "native_publication_sequence": 83,
+        "native_tick": 28,
+        "native_world_revision": 53,
+        "pending_patches": 4,
+        "render_acknowledged_serial": 52,
+        "render_gate_holds": 0,
+        "snapshot_material_bytes": 23920,
+        "snapshot_render_serial": 53,
+        "snapshot_simulation_world_revision": 53,
+        "snapshot_tick": 26,
+        "snapshot_world_revision": 53,
+        "uploaded_render_serial": 53,
+        "uploaded_world_revision": 53,
+        "visible_world_revision": 53
+      },
+      "last": {
+        "actor_tick": 86,
+        "at": "observe",
+        "native_publication_sequence": 200,
+        "native_tick": 86,
+        "native_world_revision": 53,
+        "pending_patches": 0,
+        "render_acknowledged_serial": 53,
+        "render_gate_holds": 0,
+        "snapshot_material_bytes": 0,
+        "snapshot_render_serial": 53,
+        "snapshot_simulation_world_revision": 53,
+        "snapshot_tick": 85,
+        "snapshot_world_revision": 53,
+        "uploaded_render_serial": 53,
+        "uploaded_world_revision": 53,
+        "visible_world_revision": 53
+      },
+      "pending_cleared_observations": 58,
+      "native_tick_advancement": 58
+    },
+    "radius_zero_premise": {
+      "command": [
+        "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--max-fps",
+        "30",
+        "--path",
+        "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+        "--script",
+        "res://tests/test_object_shard_mainline_actor_publication.gd",
+        "--",
+        "--objectshard-m4-workbench"
+      ],
+      "seconds": 8.549355733000084,
+      "returncode": 1,
+      "censored": false,
+      "source_scope": "local fixture delta over79cbd source; all production GD/native unchanged from4e87; actual hosted Linux native9e1d",
+      "selectors": {
+        "CYBERSAND_MATERIAL_PUBLICATION": "full",
+        "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+        "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+        "CYBERSAND_DIAG_PRESENTATION": "coherent",
+        "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+        "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+        "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+        "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+        "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+        "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+        "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+        "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+        "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+        "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+        "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+        "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+        "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+        "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+        "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+        "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+        "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+      },
+      "fixture_sha256": "77b05ebf7c13f04b52806abf12ef55db46d9cc1840f4f352733baa54b1339d1a",
+      "log_sha256": "bdaf5cea0e879260d9d0dbdee0e57135bb685c029c01e3b8a33dc53c9e67231e",
+      "checks": 71,
+      "failures": [
+        "ordinary one-cell Sand brush starts with an independently empty Sand inventory"
+      ],
+      "schema": "objectshard-mainline-actor-publication-v1",
+      "actor_observations": {
+        "distinct_completed_steps": 25,
+        "distinct_material_publications": 1,
+        "examples": [],
+        "invalid_frames": 0,
+        "samples": 25
+      }
+    },
+    "radius_two_initial_control": {
+      "command": [
+        "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--max-fps",
+        "30",
+        "--path",
+        "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+        "--script",
+        "res://tests/test_object_shard_mainline_actor_publication.gd",
+        "--",
+        "--objectshard-m4-workbench"
+      ],
+      "seconds": 37.111222185999395,
+      "returncode": 0,
+      "censored": false,
+      "source_scope": "local fixture delta over79cbd source; all production GD/native unchanged from4e87; actual hosted Linux native9e1d",
+      "selectors": {
+        "CYBERSAND_MATERIAL_PUBLICATION": "full",
+        "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+        "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+        "CYBERSAND_DIAG_PRESENTATION": "coherent",
+        "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+        "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+        "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+        "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+        "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+        "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+        "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+        "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+        "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+        "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+        "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+        "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+        "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+        "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+        "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+        "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+        "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+      },
+      "fixture_sha256": "8c41c5b70ea092d5a3c92ce1008a6f03b8dd2cd2882138ccc572d70cec143e58",
+      "log_sha256": "dcfddcfba04c0e6330cd00380c10abcc2a16c6a9c8045d8b04659cbce0cce553",
+      "checks": 362,
+      "failures": [],
+      "schema": "objectshard-mainline-actor-publication-v1",
+      "actor_observations": {
+        "distinct_completed_steps": 895,
+        "distinct_material_publications": 5,
+        "examples": [],
+        "invalid_frames": 0,
+        "samples": 917
+      },
+      "edits": 3
+    },
+    "changing_material_review_status": "Genuine old-production late-publication failure retained; narrow post-poll Main snapshot refresh independently reviewed and controlled local positive passed; final hosted Windows and renderer requalification remain required.",
+    "liveness_oracle": {
+      "scope": "First coherent exact-count upload must independently show newly painted Sand in an initially empty isolated x\u00b14 column above fixed y272, midway between firststamp y80 and authoredfloor464; keep all later quantity and physical checks afterfailure.",
+      "checkpoint_y_exclusive": 272,
+      "width_cells": 9,
+      "changed_threshold_after_results": false
+    },
+    "liveness_controls": [
+      {
+        "label": "old-production",
+        "command": [
+          "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--max-fps",
+          "30",
+          "--path",
+          "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+          "--script",
+          "res://tests/test_object_shard_mainline_actor_publication.gd",
+          "--",
+          "--objectshard-m4-workbench"
+        ],
+        "seconds": 20.070514560000447,
+        "returncode": 0,
+        "censored": false,
+        "native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "production_base_source": "79cbdc6741b2b9df3a75e1704a203ea1c5e22185",
+        "production_inputs_compared": 386,
+        "other_production_deltas": [],
+        "main_sha256": "4cc3797844b383204e74e43253dc96768b18dbfc385e022debdbe607157b283b",
+        "fixture_sha256": "b6ba1d5d367d40798479c5164e8dae4be23e6bdd8338bad839ad4edb692c0687",
+        "source_scope": "explicit local fixture and Main bytes; actual hosted Linux native4e87, selected accepted profile; not committed-source or Windows qualification",
+        "selectors": {
+          "CYBERSAND_MATERIAL_PUBLICATION": "full",
+          "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+          "CYBERSAND_DIAG_PRESENTATION": "coherent",
+          "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+          "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+          "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+          "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+          "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+          "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+          "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+          "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+          "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+          "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+          "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+          "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+          "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+          "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+          "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+          "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+        },
+        "log_sha256": "6e9aca29cf8e557bdaedb963c415868a91005fda5aa37864b0675f96d3bb87f6",
+        "checks": 305,
+        "failures": [],
+        "schema": "objectshard-mainline-actor-publication-v1",
+        "actor_observations": {
+          "distinct_completed_steps": 340,
+          "distinct_material_publications": 7,
+          "examples": [],
+          "invalid_frames": 0,
+          "samples": 372
+        },
+        "edits": [
+          {
+            "point": "(456, 80)",
+            "before_tick": 26,
+            "after_tick": 83,
+            "latency_usec": 1865077,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 134,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 460,
+              "x_min": 452
+            }
+          },
+          {
+            "point": "(468, 64)",
+            "before_tick": 83,
+            "after_tick": 187,
+            "latency_usec": 3513130,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 163,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 472,
+              "x_min": 464
+            }
+          },
+          {
+            "point": "(480, 48)",
+            "before_tick": 187,
+            "after_tick": 286,
+            "latency_usec": 3392244,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 143,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 484,
+              "x_min": 476
+            }
+          }
+        ],
+        "raw_sand": 39
+      },
+      {
+        "label": "post-poll-fix",
+        "command": [
+          "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--max-fps",
+          "30",
+          "--path",
+          "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+          "--script",
+          "res://tests/test_object_shard_mainline_actor_publication.gd",
+          "--",
+          "--objectshard-m4-workbench"
+        ],
+        "seconds": 10.645176527999865,
+        "returncode": 0,
+        "censored": false,
+        "native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "production_base_source": "79cbdc6741b2b9df3a75e1704a203ea1c5e22185",
+        "production_inputs_compared": 386,
+        "other_production_deltas": [],
+        "main_sha256": "596d8b212e2c56926cdd73135e3886389d74a746c5487673178a0dcca666c7e7",
+        "fixture_sha256": "b6ba1d5d367d40798479c5164e8dae4be23e6bdd8338bad839ad4edb692c0687",
+        "source_scope": "explicit local fixture and Main bytes; actual hosted Linux native4e87, selected accepted profile; not committed-source or Windows qualification",
+        "selectors": {
+          "CYBERSAND_MATERIAL_PUBLICATION": "full",
+          "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+          "CYBERSAND_DIAG_PRESENTATION": "coherent",
+          "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+          "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+          "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+          "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+          "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+          "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+          "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+          "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+          "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+          "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+          "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+          "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+          "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+          "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+          "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+          "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+        },
+        "log_sha256": "bccd566f16dce37dd0e7e366b33728c5d5f8b034b9ad4b46d2bf592d6b295b17",
+        "checks": 215,
+        "failures": [],
+        "schema": "objectshard-mainline-actor-publication-v1",
+        "actor_observations": {
+          "distinct_completed_steps": 105,
+          "distinct_material_publications": 43,
+          "examples": [],
+          "invalid_frames": 0,
+          "samples": 117
+        },
+        "edits": [
+          {
+            "point": "(456, 80)",
+            "before_tick": 26,
+            "after_tick": 30,
+            "latency_usec": 116650,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 80,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 460,
+              "x_min": 452
+            }
+          },
+          {
+            "point": "(468, 64)",
+            "before_tick": 30,
+            "after_tick": 35,
+            "latency_usec": 155525,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 64,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 472,
+              "x_min": 464
+            }
+          },
+          {
+            "point": "(480, 48)",
+            "before_tick": 35,
+            "after_tick": 38,
+            "latency_usec": 88264,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 47,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 484,
+              "x_min": 476
+            }
+          }
+        ],
+        "raw_sand": 39
+      },
+      {
+        "label": "old-production-repeat1",
+        "command": [
+          "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--max-fps",
+          "30",
+          "--path",
+          "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+          "--script",
+          "res://tests/test_object_shard_mainline_actor_publication.gd",
+          "--",
+          "--objectshard-m4-workbench"
+        ],
+        "seconds": 38.35946420699929,
+        "returncode": 1,
+        "censored": false,
+        "native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+        "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "production_base_source": "79cbdc6741b2b9df3a75e1704a203ea1c5e22185",
+        "production_inputs_compared": 386,
+        "other_production_deltas": [],
+        "main_sha256": "4cc3797844b383204e74e43253dc96768b18dbfc385e022debdbe607157b283b",
+        "fixture_sha256": "b6ba1d5d367d40798479c5164e8dae4be23e6bdd8338bad839ad4edb692c0687",
+        "source_scope": "explicit local fixture and Main bytes; actual hosted Linux native4e87, selected accepted profile; not committed-source or Windows qualification",
+        "selectors": {
+          "CYBERSAND_MATERIAL_PUBLICATION": "full",
+          "CYBERSAND_DIAG_FULL_IMAGE_SLOTS": "2",
+          "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "early",
+          "CYBERSAND_DIAG_PRESENTATION": "coherent",
+          "CYBERSAND_DIAG_MATERIAL_TIMING": "measured",
+          "CYBERSAND_DIAG_RENDER_CADENCE": "repaired",
+          "CYBERSAND_DIAG_SAME_FRAME_CONTINUATION": "0",
+          "CYBERSAND_DIAG_NATIVE_RENDEZVOUS": "0",
+          "CYBERSAND_DIAG_MATERIAL_DEADLINE_HZ": "0",
+          "CYBERSAND_DIAG_MATERIAL_POOL_POLICY": "eager",
+          "CYBERSAND_MATERIAL_QUEUE_THREAD": "safe",
+          "CYBERSAND_PLAYABILITY_RENDER_THREAD": "safe",
+          "CYBERSAND_DIAG_WATER_COMPOSITION": "1",
+          "CYBERSAND_DIAG_ACTUAL_SUBMISSION": "0",
+          "CYBERSAND_ENGINE_RENDER_LOOKAHEAD": "0",
+          "CYBERSAND_DIAG_MATERIAL_STEP_INTERVAL": "0",
+          "CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE": "0",
+          "CYBERSAND_PLAYABILITY_TASK_COMPLETION_BARRIER": "0",
+          "CYBERSAND_WORKBENCH_FLIGHT_PACING": "1",
+          "CYBERSAND_WORKBENCH_EMPTY_EFFECTS": "1",
+          "CYBERSAND_WORKBENCH_COUPLING_CLOCK": "1"
+        },
+        "log_sha256": "c8637f305f33832a5bb19af4cd8512dbfac40d2538211382fcee6cba1ead00d5",
+        "scope_note": "one prespecified repeat to observe timing-dependent old failure; original passing attempt retained, same unchanged liveness oracle",
+        "checks": 365,
+        "failures": [
+          "first coherent Sand publication visibly arrives before material crosses the halfway free-fall plane",
+          "first coherent Sand publication visibly arrives before material crosses the halfway free-fall plane"
+        ],
+        "schema": "objectshard-mainline-actor-publication-v1",
+        "actor_observations": {
+          "distinct_completed_steps": 913,
+          "distinct_material_publications": 6,
+          "examples": [],
+          "invalid_frames": 0,
+          "samples": 929
+        },
+        "edits": [
+          {
+            "point": "(456, 80)",
+            "before_tick": 26,
+            "after_tick": 30,
+            "latency_usec": 124295,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 13,
+              "minimum_y": 82,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 460,
+              "x_min": 452
+            }
+          },
+          {
+            "point": "(468, 64)",
+            "before_tick": 30,
+            "after_tick": 364,
+            "latency_usec": 11247832,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 0,
+              "minimum_y": -1,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 472,
+              "x_min": 464
+            }
+          },
+          {
+            "point": "(480, 48)",
+            "before_tick": 364,
+            "after_tick": 849,
+            "latency_usec": 16141013,
+            "flight_after": {
+              "checkpoint_y_exclusive": 272,
+              "count": 0,
+              "minimum_y": -1,
+              "scope": "independently sampled actual uploaded material pixels in this stamp's isolated upper-air column",
+              "x_max": 484,
+              "x_min": 476
+            }
+          }
+        ],
+        "raw_sand": 39
+      }
+    ],
+    "production_compatibility_fix": {
+      "scope": "Main polls its already-admitted M4 owner, then reuses ordinary serial-guarded consume_worker_snapshot; rechecks structural ownership after possible scene reconciliation; existing material equality/deadline/step policies unchanged.",
+      "old_main_sha256": "4cc3797844b383204e74e43253dc96768b18dbfc385e022debdbe607157b283b",
+      "new_main_sha256": "596d8b212e2c56926cdd73135e3886389d74a746c5487673178a0dcca666c7e7",
+      "fixture_sha256": "b6ba1d5d367d40798479c5164e8dae4be23e6bdd8338bad839ad4edb692c0687",
+      "other_production_deltas": [],
+      "production_inputs_compared": 386,
+      "native_changed": false,
+      "ordinary_non_m4_path_changed": false
+    }
+  }
 }
