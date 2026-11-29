@@ -1,0 +1,83 @@
+{
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "outer_artifact": 15325528873,
+  "outer_sha256": "035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+  "inner_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+  "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+  "producer_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
+  "fresh_qualification_sha256": "31e833d959cc43d98a5bbfe5222f0eff436ee46d4267a6f5a7c350f40bc629e4",
+  "fresh_checks": 4416,
+  "fresh_cases": 25,
+  "commands": [
+    {
+      "name": "verify",
+      "passed": true
+    },
+    {
+      "name": "ordinary",
+      "passed": true
+    },
+    {
+      "name": "water512",
+      "passed": true
+    },
+    {
+      "name": "workshop",
+      "passed": true
+    },
+    {
+      "name": "persistent",
+      "passed": true
+    },
+    {
+      "name": "diagnostics",
+      "passed": true
+    },
+    {
+      "name": "blueprint",
+      "passed": true
+    }
+  ],
+  "immutable_manifest_population": 25910,
+  "expanded_bytes": 2520795202,
+  "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+  "download_admission_sha256": "5a54c3871f9d5ca1327f0483da86c99d8e83623bb20ceba06dab436c7dda38bd",
+  "extracted_record_sha256": "2d5ed20a7f5b42c4dbcf3ec51182fe9229855c628c3cacfcaf0b02cf4ceb9369",
+  "extracted_index_entries": 163,
+  "fresh_graphical_index_entries": 109,
+  "physical_owner_evaluated": false,
+  "merge_authorized": false,
+  "portable_materials_compile": "Tool payload and version execution authenticated; new native compilation is outside this ergonomics population",
+  "scope": "Root independently authenticated original small artifact, indexed evidence and receipt chain. Actual large-payload execution and complete original-file rehash are performed by the independent Windows worker, not locally.",
+  "schema": "wb002-root-extracted-receipt-chain-v1",
+  "actual_windows_job": 141464478043,
+  "original_small_artifact": {
+    "id": 15326982704,
+    "bytes": 8326318,
+    "sha256": "d9fdf6c262e511cab79778669ce177ea4876c4b477e89bab9f575673f339b73e",
+    "safe_members": 188,
+    "expanded_bytes": 15098127
+  },
+  "original_worker_log": {
+    "job": 141464478043,
+    "bytes": 155122,
+    "sha256": "8a5a3d8495091261c94e6c82137aea39946ec79af75361d23699240cf3c54432"
+  },
+  "original_worker_terminal_markers": [
+    "WB_QUALIFICATION_VERIFIED 25 complete graphical processes",
+    "WB_EXTRACTED_VERIFIED 7 shipped commands and 25 new graphical processes"
+  ],
+  "independent_reviews": {
+    "A": "ae0462cda3db7edaf8223ba1a04746f57c568cdb",
+    "C": "38198b2f0e21843bb76150e7c977b8ef1e3cd6fc"
+  },
+  "retained_limits": [
+    "Three original process-sampler availability diagnostics; exact admitted identities match, but exhaustive descendant enumeration is not claimed.",
+    "An admitted host Java keytool child ran during first editor import; purpose/necessity and clean-host dependency independence are unproved.",
+    "Portable tool payload/version execution authenticated; no new native compilation performed.",
+    "The original producer manifest's pending field remains immutable; separate fresh receipts provide completion.",
+    "Root's initial supplemental description of the Workbench Evaluator root was corrected: it contains23 original diagnostics, not another manifest."
+  ],
+  "disposition": "Hosted source-matched distribution PASS within scope; overall REPAIR / Draft / HOLD"
+}

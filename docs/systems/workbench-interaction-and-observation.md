@@ -13,6 +13,9 @@ related-documents: [workbench-netgraph.md, ../operations/workbench-ergonomics-ev
 WB-ERGONOMICS-NETGRAPH-002 continues #796 on accepted main. The source behavior
 below is an implemented Draft/HOLD candidate. Platform, performance, physical
 Windows/NVIDIA and human usability claims require their own dated evidence.
+The exact421 [engineering disposition](../audits/2026-11-29-wb-ergonomics-002/decision.md)
+records the completed graphical cohorts, retained performance failures and
+source-matched Windows delivery. The recommendation remains REPAIR / Draft / HOLD.
 
 ## One guarded command route
 

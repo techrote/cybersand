@@ -1,0 +1,31 @@
+{
+  "schema": "wb002-integrated-disposition-review-a-v2",
+  "reviewed_application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "reviewed_application_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "draft_blob": "944454e6bd02d535ecc9b93195aa36ad6985d0ad",
+  "draft_bytes": 56121,
+  "draft_sha256": "c9a7661225948272cf51c821cdf6ba514cdb02c3653a39c0bff57d6f151a6295",
+  "disposition": "PASS within the currently available evidence; final extracted distribution review remains pending",
+  "confirmed": [
+    "Free and Follow plus Overview are distinguished from the one-shot Focus action; Fit World selects Overview, while actual manual pan, zoom and view recall select Free.",
+    "Inherited identical World fixture bytes are distinguished from the new professional-workspace test and its additional routes.",
+    "The original failed deferred-paint process is limited to the actual known initial-ready failure before the fixture's subsequent blank action; unknown initial component state and cause remain undisclosed.",
+    "Netgraph Off does not imply that a separately initiated Engine Lab capture is inactive.",
+    "Versioned interface preferences remain separate from World data; explicit save, previous-existing-file backup and session-only Restore Defaults wording match source.",
+    "The complete Linux 4,414 and repeated Windows 4,416 source graphical populations remain separate from original failures, separate Art populations and pending new extracted execution.",
+    "Original and repeated Windows Compact campaigns, native-throughput uncertainty, adverse tails and the one-pair Blueprint result are not pooled or promoted to acceptance.",
+    "Full 96-entry owner histories are distinguished from actual callback populations and the 512-entry capacity; no source, protocol or threshold change is implied by the review correction.",
+    "The uploaded exact-source evaluator, original manifest and source index are identified, while independent extracted verification is explicitly still pending.",
+    "Physical DPI, multi-hour usability, sustained observer lifecycle and final-source versus accepted-main matched comparison remain explicitly unqualified.",
+    "No unaccepted programme, merge, auto-merge or experimental default activation is authorized."
+  ],
+  "precision_note": "Until final extracted receipts are authenticated, label the Independent review gate completed for available evidence with final extracted review pending, then close it together with Distribution. Root was notified.",
+  "authoritative_review_refs": [
+    "812f69af353f74ed6ec869e6e25b77d24a7df2ce",
+    "e9783d511f26d2a9bd28ef6a4dcd8f2d1612fe5b",
+    "d4e34a99ad1c434a07b1c82858d320a3bc72c6f1",
+    "41f78385e5f0509104b954002715a1ec01922a2e"
+  ],
+  "no_new_engine_test_or_measurement": true,
+  "final_recommendation_unchanged": "REPAIR / Draft / HOLD"
+}

@@ -12,15 +12,21 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 ## Workbench ergonomics, camera navigation and dense telemetry
 
-For WB-ERGONOMICS-NETGRAPH-001's five-minute Windows route, numeric focus,
-exposed-canvas navigation, collapsible controls, safe F2, optional blueprint and
-ENG versus NAT interpretation, read the
+For WB-ERGONOMICS-NETGRAPH-002's Windows evaluator, guarded commands,
+workspace presets, precise camera navigation, explicit preferences, passive
+observation and retained 001 controls, read the
 [owner evaluation guide](../operations/workbench-ergonomics-evaluation.md).
 The [netgraph observation contract](../systems/workbench-netgraph.md) owns metric
 sources, sample/reset semantics, bounds and overhead qualification.
 [Focused questions](retrieval-questions-workbench-ergonomics.json) preserve the
 frozen retrieval set. Netgraph and Blueprint are OFF by default; source-qualified
 graphical evidence does not grant physical owner acceptance. Draft/HOLD remains.
+The [interaction contract](../systems/workbench-interaction-and-observation.md)
+owns command, camera and preference behavior. The dated
+[engineering disposition](../audits/2026-11-29-wb-ergonomics-002/decision.md)
+records exact421 sources, both complete Windows Compact campaigns, original
+failures, package custody and the REPAIR recommendation; it is an evidence record,
+not a replacement owner for current interface contracts.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 
