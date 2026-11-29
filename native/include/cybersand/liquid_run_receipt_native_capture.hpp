@@ -3,7 +3,10 @@
 #include "cybersand/liquid_run_receipt.hpp"
 
 namespace cybersand::receipt {
-inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
+// The exact canonical final-cell payload digest of a healthy completed
+// boundary, with the same preconditions as a full facts capture. Callers that
+// need only the payload binding avoid the whole-World physical hash.
+inline Digest capture_native_payload(const World& world, const SetupDescriptor& setup) {
     validate_setup_descriptor(setup);
     if (world.has_failed() || world.tick_index() != world.completed_tick_index())
         throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
@@ -18,10 +21,14 @@ inline NativeFacts capture_native_facts(const World& world, const SetupDescripto
         if (material == Material::Empty && temperature == config.ambient_temperature) continue;
         cells.push_back({x, y, material, world.stored_state_a(x, y), world.stored_state_b(x, y), temperature});
     }
-    NativeFactValues value;
-    value.config = config; value.setup = setup;
-    value.prepared_native_payload = normalization::native_payload_digest(config.water_experiment_policy.mass_bits(),
+    return normalization::native_payload_digest(config.water_experiment_policy.mass_bits(),
         config.ambient_temperature, d, cells);
+}
+
+inline NativeFacts capture_native_facts(const World& world, const SetupDescriptor& setup) {
+    NativeFactValues value;
+    value.prepared_native_payload = capture_native_payload(world, setup);
+    value.config = world.config(); value.setup = setup;
     value.selected_region = world.simulation_region(); value.adhesion = world.liquid_surface_adhesion_enabled();
     value.selected_cores = world.selected_simulation_cores();
     value.applied_cores = world.applied_simulation_cores();

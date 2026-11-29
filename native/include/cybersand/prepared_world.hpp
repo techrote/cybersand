@@ -156,9 +156,9 @@ public:
                 candidate->set_temperature(cell.x, cell.y, cell.temperature);
             }
             lap(&PreparationTiming::install_us);
-            const auto actual = receipt::capture_native_facts(*candidate, prepared.setup_descriptor());
+            const auto actual_payload = receipt::capture_native_payload(*candidate, prepared.setup_descriptor());
             lap(&PreparationTiming::capture_us);
-            if (actual.values().prepared_native_payload != prepared.native_payload_hash())
+            if (actual_payload != prepared.native_payload_hash())
                 throw std::logic_error("prepared World does not match the immutable final setup payload");
             const auto quantity = candidate->water_quantity({domain.x, domain.y, domain.width, domain.height});
             QuantityConstructionSeed seed;
