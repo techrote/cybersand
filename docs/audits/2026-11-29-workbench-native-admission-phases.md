@@ -334,6 +334,92 @@ locally, so WASM itself remains a qualification gap. The 32-bit run covers the s
   separately; it is the same order as the GDScript figure. All are below 0.01% of a
   ~580 ms spawn.
 
+## Definitive boundary and diagnostic closure (WB800-03B)
+
+### Native corrections
+
+`6ed7bad04` derives each hard-surface bit's word and bit in 64-bit arithmetic before
+narrowing (`bit_rows::position`); the reviewed transition is commit `f64d61643`, recorded in
+the [hard-surface transition record](2026-11-29-world-hard-surface-bits-transition.md).
+On 32-bit i686 Windows the regression reports the original narrowed arithmetic wrong for
+all 7 offsets at or beyond 2^32; Linux g++ (196), AddressSanitizer/UBSan and 32-bit
+Windows (196) pass. A bounded inspection of both copy functions found no other
+narrowing, overflow or indexing defect.
+
+### Real worker-loop qualification
+
+`test_prepared_admission_diagnostics` (182–183 assertions; the count varies only with
+how many frozen frames readiness takes) passed twice on the rebuilt DLL.
+
+**Worker-thread part.** Runs the actual worker thread (`start_worker`). Before the first
+latch it seeds a stale decoy host whose marks are 7 µs. It then drives these
+transactions: accepted (recording on), Main-refused, superseded, accepted (recording
+off), commit-refused through the actual commit guard, accepted twice more, and stopped
+while pending. It checks:
+- Each publication's diagnostics carry its own token and only its own install's host
+  marks; the decoy never appears.
+- Request, latch, apply, install and publication marks are ordered in the real loop.
+- Readiness accepts the identity with diagnostics stripped.
+- Accepted commits publish observations bound to their own token: `committed_flag=1`,
+  ordered ready, re-observation, commit, apply-finished, snapshot-started and
+  snapshot-published marks, and direct native commit phases inside both their total and
+  the worker window.
+- Refused, superseded and stopped transactions publish nothing; the published marks
+  still name the last real commit.
+- With recording on, Main rows carry exactly that token's bounded observations. With
+  recording off, Main copies nothing.
+- Committed Worlds equal their prepared candidates, and receipts carry no diagnostic
+  fields.
+- Observation state stays bounded across repeated admissions.
+
+**Desktop part.** Alternates real Main/worker water reference-body, tower, water,
+ordinary articulated and water admissions (recording disabled), each with a fresh
+token, matching commit observations and a diagnostics-free receipt equal to the
+prepared candidate.
+
+**Physical witness.** Workbench admissions were checked in a bounded physical witness:
+local DLL `837ae89a…`, source `097e3897b`, Mixed2048 and Wave512, recording on and off;
+all four processes passed. In every one of the 12 recorded cases, the `terrain_packet`
+and `physical_adopted` rows carry the same `preparation_token_id`, `committed_flag=1`,
+disjoint native laps, nested builder parts within their lap and native commit phases
+within their worker window. Each row has at most 33 fields.
+
+**Remaining gap.** The actual persistent resident-host path (`MicroHost.new()` for a
+persistent operation) is not driven. Its effect, a different host object left in
+`_admission_host`, is covered by the decoy, and the persistent path cannot stage a
+physical candidate.
+
+### Measurement integrity
+
+- **Disjoint laps (corrected).** `PhaseClock` laps are now disjoint and exclude their
+  own Dictionary bookkeeping. Previously each lap's write was charged to the next phase
+  and construction setup to the first. The bookkeeping is reported in situ as
+  `instrumentation_overhead_duration_nsec`.
+- **Measured overhead.** Physical medians: 45.6 µs per Mixed2048 preparation and 28 µs
+  per commit; Wave512 28 µs and 19 µs.
+- **Nesting.** `builder_*` sub-phases are nested within `builder_duration_usec`.
+  `total_duration_usec` spans construction to destruction. The regression and witness
+  both confirm the sums.
+- **Commit turn timed directly.** A commit-side clock surrounds the unchanged guards.
+  The host now marks `host_observation_started_at_usec` immediately before evidence
+  re-observation.
+
+| Mixed2048 commit turn, median (ms) | Recorded |
+|---|---:|
+| Native commit total | 80.1 |
+| · retained-World guard (dominated by `physical_state_hash`) | 61.4 |
+| · retired candidate/old World release | 19.8 |
+| · swap | 0.1 |
+| Host evidence re-observation | 33.5 |
+
+  The 20 ms release of the replaced World is a newly attributed, previously hidden
+  commit cost. Wave512 shows guard 7.5 ms, release 3.4 ms and re-observation 27.4 ms.
+  No commit-turn optimization or guard change was made.
+- **Baseline for the next performance investigation.** At `097e3897b` (local DLL):
+  - Mixed2048 owner admission is 598 ms with recording on and 595 ms off.
+  - Native preparation is 315 ms: candidate capture 88 ms and retained hash 63 ms.
+  - Wave512 admission is 207 ms with recording on and 193 ms off.
+
 ## Residuals and unresolved findings
 
 - Mixed2048 owner admission is about 0.57–0.60 s per spawn (from 0.93–1.05 s), against
@@ -354,11 +440,12 @@ locally, so WASM itself remains a qualification gap. The 32-bit run covers the s
   `physical_state_hash` is a byte-serial FNV-1a in protected `world_pressure.inc`. Its
   value is identity, so it cannot be accelerated without an identity transition. It runs
   three times per spawn: candidate capture, retained guard and commit guard.
-- **Commit turn (unresolved).** About 123–150 ms, waiting on its own work: pickup takes
-  0.4–2 ms. Native commit is 78–80 ms; about 57 ms of that is the inferred
-  retained-World hash guard against "World changed after preparation". The host
-  re-validation and re-observation is 26–29 ms, a repeat of the preparation turn's, and
-  the first snapshot about 13 ms. Narrowing either is an ownership/evidence decision.
+- **Commit turn (unresolved, now timed directly).** About 123–150 ms, waiting on its own
+  work: pickup takes 0.4–2 ms. Native commit is 80 ms, made up of the retained-World
+  guard (61 ms, measured), the release of the replaced World (20 ms) and the swap
+  (0.1 ms). Host evidence re-observation is 33.5 ms and the first snapshot about 13 ms.
+  The guard and re-observation are ownership/evidence decisions. Moving the World
+  release off the commit turn is a separate design question.
 - **Main-side stall.** The scene-replacement Main request (the GDScript
   `Setup.rectangles` compile, 220–360 ms) is removed by the separate Restore memo branch.
 - **Runtime publication dependency.** The committed runtimes predate these native
