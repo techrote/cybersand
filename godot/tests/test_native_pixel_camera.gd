@@ -24,6 +24,7 @@ var native_receipts: Array[Dictionary] = []
 var moving_follow_receipts: Array[Dictionary] = []
 var root_stretch_receipts: Array[Dictionary] = []
 var geometry_receipts: Array[Dictionary] = []
+var pointer_boundary_receipts: Array[Dictionary] = []
 var mounted_bounds_receipt: Dictionary = {}
 var moving_follow_invalid := false
 var rotating_follow_enabled: bool = OS.get_environment("CYBERSAND_TEST_ROTATING_FOLLOW") == "1"
@@ -194,7 +195,46 @@ func physical_sample_mapping() -> void:
 		Transform2D.IDENTITY,maximum)
 	check(one_bound.origin.x == roundf(one_bound.origin.x) and one_bound.origin.y == fitted.position.y,
 		"clamping one axis preserves the other axis's physical pixel phase")
+	fractional_pointer_boundaries()
 	physical_sample_bounds()
+
+
+func fractional_pointer_boundaries() -> void:
+	# Retain the two exact boundaries observed in the hosted native-window
+	# layout. Reconstructing an inverse camera origin rounds their coordinates
+	# up to 27/39, while the fragment shader's subtract-then-multiply arithmetic
+	# remains below those integers. Expected cells are fixed independently.
+	var content := Rect2(0,4.25,1400,787.5)
+	var screen := Transform2D(0,Vector2(20,188))
+	var view := Vector2i(240,135)
+	var requested := Vector2(24.75,20.75)
+	var physical_size := content.size*Vector2(screen.x.x,screen.y.y)
+	var pixels_per_cell := physical_size/Vector2(view)
+	var phase := (screen*content.position-requested*pixels_per_cell).round()
+	var reciprocal := Vector2.ONE/pixels_per_cell
+	var reconstructed_origin := (screen*content.position-phase)*reciprocal
+	var mapping: Transform2D = Camera.presentation_screen_transform(requested,view,content,screen)
+	for witness: Dictionary in [
+			{"index":10,"expected":Vector2i(31,26),"legacy":Vector2i(31,27)},
+			{"index":28,"expected":Vector2i(38,30),"legacy":Vector2i(39,30)}]:
+		var index: int = witness.index
+		var pointer := content.position+Vector2(17.13+index*2.371,24.77+index*1.117)
+		var sample := (screen*pointer).floor()+Vector2(0.5,0.5)
+		var fragment_world := (sample-phase)*reciprocal
+		var reconstructed_world := reconstructed_origin \
+			+(screen.affine_inverse()*sample-content.position)*Vector2(view)/content.size
+		var expected: Vector2i = witness.expected
+		check(Vector2i(fragment_world.floor()) == expected,
+			"independent fragment arithmetic retains recorded boundary "+str(index))
+		check(Camera.screen_to_cell(screen*pointer,mapping) == expected,
+			"physical mapping selects the exact recorded boundary cell "+str(index))
+		check(Vector2i(reconstructed_world.floor()) == witness.legacy and witness.legacy != expected,
+			"inverse-camera rounding is a discriminating negative control "+str(index))
+		pointer_boundary_receipts.append({"index":index,"sample":[sample.x,sample.y],
+			"phase":[phase.x,phase.y],"pixels_per_cell":[pixels_per_cell.x,pixels_per_cell.y],
+			"fragment_world":[fragment_world.x,fragment_world.y],
+			"reconstructed_world":[reconstructed_world.x,reconstructed_world.y],
+			"expected_cell":[expected.x,expected.y],"legacy_cell":[witness.legacy.x,witness.legacy.y]})
 
 
 func physical_sample_bounds() -> void:
@@ -395,9 +435,9 @@ func mounted() -> void:
 	screen = renderer_screen_transform()
 	for index: int in range(32):
 		var pointer: Vector2 = area.position + Vector2(17.13+index*2.371,24.77+index*1.117)
-		var pixel_centre: Vector2 = screen.affine_inverse()*((screen*pointer).floor()+Vector2(0.5,0.5))
-		var expected: Vector2i = Vector2i((host.presentation_camera_origin()
-			+(pixel_centre-area.position)*Vector2(host.current_view_size)/area.size).floor())
+		# Derive the fragment sample independently from the renderer's integer
+		# screen phase. Inverting a camera float first changes boundary cells.
+		var expected: Vector2i = rendered_interior_cell(screen*pointer)
 		check(host.world_cell_from_local_point(pointer) == expected,"Main pointer uses displayed pixel " + str(index))
 		check(editor.local_to_cell(pointer) == expected,"PAINT pointer uses same displayed pixel " + str(index))
 	check(host.world_cell_from_local_point(area.position-Vector2.ONE) == Vector2i(-1,-1),
@@ -896,7 +936,7 @@ func run() -> void:
 		"source_hashes":source_hashes,"native_runtime_sha256":FileAccess.get_sha256(native_path),
 		"native_receipts":native_receipts,"moving_follow_receipts":moving_follow_receipts,
 		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt,
-		"geometry_receipts":geometry_receipts}
+		"geometry_receipts":geometry_receipts,"pointer_boundary_receipts":pointer_boundary_receipts}
 	if rotating_follow_enabled:
 		result["rotating_follow"] = {"initial_speed_radians_per_second":ROTATING_FOLLOW_INITIAL_SPEED,
 			"threshold_radians_per_second":ROTATING_FOLLOW_MIN_SPEED,"fast_steps":fast_rotation_samples,
