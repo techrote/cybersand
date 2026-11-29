@@ -3879,6 +3879,76 @@ static std::vector<std::int32_t> reference_hard_surface_chunks(const std::vector
     return packed;
 }
 
+void test_hard_surface_bits_boundaries() {
+    WorldConfig config{};
+    config.worker_threads = 1;
+    World world(config);
+    // Hard cells straddle chunk seams on both sides of zero (chunk 128).
+    world.reserve_region({-256, -256, 512, 512});
+    std::uint8_t hard = 0;
+    for (unsigned id = 1; id < 256U && hard == 0U; ++id)
+        if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(id))) hard = static_cast<std::uint8_t>(id);
+    require(hard != 0U, "fixture has a hard-surface material");
+    for (std::int64_t y = -200; y < 200; ++y)
+        for (std::int64_t x = -250; x < 250; ++x)
+            if ((x * 3 + y * 5 + 1000) % 7 < 3 || x == -129 || x == -128 || x == 127 || x == 128 || y == -1 || y == 0)
+                world.set(x, y, static_cast<Material>(hard));
+    const cybersand::RectI64 region{-192, -130, 448, 260}; // crosses four chunk columns and both signs
+    std::vector<std::uint64_t> bits(static_cast<std::size_t>(region.width / 64 * region.height), ~std::uint64_t{0});
+    world.copy_hard_surface_bits(region, bits);
+    for (std::int64_t y = 0; y < region.height; ++y)
+        for (std::int64_t x = 0; x < region.width; ++x) {
+            const bool expected = cybersand::MaterialRules::is_hard_surface(world.stored_material(region.x + x, region.y + y));
+            const auto word = bits[static_cast<std::size_t>(y * (region.width / 64) + x / 64)];
+            require(((word >> (x % 64)) & 1U) == (expected ? 1U : 0U), "cross-chunk/negative hard-surface bit differs");
+        }
+
+    // Sentinel no-partial-write: every refusal precedes any destination word.
+    constexpr std::uint64_t sentinel = 0xA5A5A5A5A5A5A5A5ULL;
+    std::vector<std::uint64_t> guard(16, sentinel);
+    const auto untouched = [&] { return std::all_of(guard.begin(), guard.end(), [](std::uint64_t v) { return v == sentinel; }); };
+    const auto refuses = [&](cybersand::RectI64 r, std::size_t size, const char* message) {
+        bool refused = false;
+        try { world.copy_hard_surface_bits(r, std::span<std::uint64_t>{guard.data(), size}); }
+        catch (const std::logic_error&) { refused = true; }
+        catch (const std::overflow_error&) { refused = true; }
+        require(refused && untouched(), message);
+    };
+    constexpr auto kMax = std::numeric_limits<std::int64_t>::max();
+    constexpr auto kMin = std::numeric_limits<std::int64_t>::min();
+    refuses({0, 0, 0, 1}, 16, "zero hard-surface width accepted or written");
+    refuses({0, 0, -64, 1}, 16, "negative hard-surface width accepted or written");
+    refuses({0, 0, 64, 0}, 16, "zero hard-surface height accepted or written");
+    refuses({0, 0, 64, -1}, 16, "negative hard-surface height accepted or written");
+    refuses({0, 0, 100, 1}, 16, "non-multiple-of-64 hard-surface width accepted or written");
+    refuses({0, 0, 63, 1}, 16, "sub-word hard-surface width accepted or written");
+    // Word count 2^32 truncates to zero on 32-bit size_t (then divides by it).
+    refuses({0, 0, std::int64_t{64} << 32, 1}, 16, "word count truncating on 32-bit accepted or written");
+    refuses({0, 0, 64, (std::int64_t{1} << 32) + 1}, 16, "height exceeding 32-bit size_t accepted or written");
+    refuses({0, 0, 128, 8}, 15, "undersized hard-surface destination accepted or written");
+    refuses({0, 0, std::int64_t{64} << 31, std::int64_t{1} << 34}, 16, "overflowing hard-surface product accepted or written");
+    refuses({kMax - 62, 0, 64, 1}, 16, "last included x beyond int64 accepted or written");
+    refuses({0, kMax, 64, 2}, 16, "last included y beyond int64 accepted or written");
+    refuses({kMax, kMax, 64, 1}, 16, "maximal x origin with full word accepted or written");
+    require(untouched(), "refusals left the destination untouched");
+
+    // Boundary regions whose exclusive end is not representable succeed.
+    std::vector<std::uint64_t> edge(2, sentinel);
+    world.copy_hard_surface_bits({kMax - 63, kMax - 1, 64, 2}, edge);
+    require(edge[0] == 0U && edge[1] == 0U, "maximal representable region reads non-resident Empty");
+    edge.assign(2, sentinel);
+    world.copy_hard_surface_bits({kMin, kMin, 128, 1}, edge);
+    require(edge[0] == 0U && edge[1] == 0U, "minimal coordinate region reads non-resident Empty");
+    std::vector<std::uint64_t> exact(16, sentinel);
+    world.copy_hard_surface_bits({-128, -1, 128, 8}, exact); // exact capacity, crosses x/y zero
+    for (std::int64_t y = 0; y < 8; ++y)
+        for (std::int64_t x = 0; x < 128; ++x) {
+            const bool expected = cybersand::MaterialRules::is_hard_surface(world.stored_material(-128 + x, -1 + y));
+            require(((exact[static_cast<std::size_t>(y * 2 + x / 64)] >> (x % 64)) & 1U) == (expected ? 1U : 0U),
+                    "exact-capacity hard-surface bits differ");
+        }
+}
+
 void test_copy_stored_cells_matches_per_cell_reads() {
     WorldConfig config{};
     config.worker_threads = 1;
@@ -4511,6 +4581,7 @@ int main(int argc, char** argv) {
         {"Hard-surface bits match the display projection", test_hard_surface_bits_match_projection},
         {"Hard-surface collider rectangles match the original builder", test_hard_surface_rectangles_match_reference},
         {"Bulk stored cell lanes match per-cell stored reads", test_copy_stored_cells_matches_per_cell_reads},
+        {"Hard-surface bits respect host and coordinate boundaries", test_hard_surface_bits_boundaries},
         {"Hard-surface invalidation is independent and tile exact", test_hard_surface_invalidation_tracking},
         {"Hard-surface invalidation matches across worker counts", test_hard_surface_parallel_invalidation_parity},
         {"LCB-002 PressureFlow pocket sealed from open air is atmospheric", test_pressure_seal_from_open_is_atmospheric},

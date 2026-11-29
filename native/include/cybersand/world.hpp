@@ -568,7 +568,10 @@ public:
     // region.width must be a positive multiple of 64; non-resident cells are
     // Empty. The display dithering and parcel overlay of copy_material_cells
     // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell.
+    // this mask equals is_hard_surface of that projection cell by cell. The
+    // last included coordinate must be representable (the exclusive end need
+    // not be); host-unrepresentable or undersized requests throw before any
+    // destination word is written.
     void copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> destination) const;
     // Exact stored lanes, row-major, as stored_material/stored_state_a/
     // stored_state_b/stored_temperature return them cell by cell (non-resident
