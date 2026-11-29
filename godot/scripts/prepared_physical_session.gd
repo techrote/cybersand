@@ -134,22 +134,33 @@ func verify_physics_frame() -> bool:
 		_last_physics_frame = frame
 	return true
 
-# Diagnostic-only: bounded integer worker admission marks on the same process
-# clock, copied from the publication. No readiness, identity or receipt uses them.
+# Diagnostic-only worker observations copied into the existing spawn rows.
+# Only bounded integer scalars with a declared kind suffix are kept, only while
+# an observer is attached, and commit observations only for this owner's own
+# preparation token. No readiness, identity, ownership or receipt uses them.
+const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_count","_flag","_id"]
+const MAX_DIAGNOSTIC_FIELDS: int = 48
 var _worker_marks: Dictionary = {}
 var _commit_marks: Dictionary = {}
 
-func observe_worker_admission(marks: Dictionary) -> void:
-	_worker_marks = {}
+static func bounded_diagnostics(marks: Dictionary) -> Dictionary:
+	var result := {}
 	for key: Variant in marks:
-		if _worker_marks.size() < 48 and key is String and str(key).ends_with("_usec") and marks[key] is int:
-			_worker_marks[key] = marks[key]
+		if result.size() >= MAX_DIAGNOSTIC_FIELDS: break
+		if not key is String or not marks[key] is int: continue
+		for suffix: String in DIAGNOSTIC_SUFFIXES:
+			if str(key).ends_with(suffix):
+				result[key] = marks[key]
+				break
+	return result
 
-func observe_worker_commit(marks: Dictionary) -> void:
+func observe_worker_admission(marks: Dictionary) -> void:
+	_worker_marks = bounded_diagnostics(marks) if diagnostic_observer.is_valid() else {}
+
+func observe_worker_commit(marks: Dictionary, preparation_token: int) -> void:
 	_commit_marks = {}
-	for key: Variant in marks:
-		if _commit_marks.size() < 48 and key is String and str(key).ends_with("_usec") and marks[key] is int:
-			_commit_marks[key] = marks[key]
+	if diagnostic_observer.is_valid() and preparation_token > 0 and marks.get("preparation_token_id",0) == preparation_token:
+		_commit_marks = bounded_diagnostics(marks)
 
 func install_terrain(chunks: PackedInt32Array) -> bool:
 	var started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
@@ -190,9 +201,10 @@ func adopt() -> void:
 	_adopted = true
 	for body: RigidBody2D in bodies(): body.freeze = false
 	if session != null: session.adopt_retained_motion()
-	var details: Dictionary = {"frozen_physics_frames":_verified_physics_frames}
-	details.merge(_commit_marks)
-	_diagnostic("physical_adopted",_diagnostic_started_usec,details)
+	if diagnostic_observer.is_valid():
+		var details: Dictionary = {"frozen_physics_frames":_verified_physics_frames}
+		details.merge(_commit_marks)
+		_diagnostic("physical_adopted",_diagnostic_started_usec,details)
 
 func close() -> void:
 	_close_prepared_owner()

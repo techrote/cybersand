@@ -47,6 +47,41 @@ func command(definition: Dictionary, policy: PackedInt32Array, serial: int, cand
 		"controlled_liquid_setup":{"intent":"exploratory","normalization":"",
 		"physical_owner":{"epoch":17,"instance_id":candidate.get_instance_id(),"initial_bodies":candidate.initial_body_states()}}}
 
+
+const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_count","_flag","_id"]
+
+# Diagnostics are typed, bounded, bound to their own token and ordered.
+func check_diagnostics(publication: Dictionary, label: String) -> void:
+	var marks: Variant = publication.get("worker_admission_diagnostics")
+	expect(marks is Dictionary and int(marks.get("preparation_token_id",0)) == int(publication.token),
+		label + ": admission diagnostics carry their own preparation token")
+	if not marks is Dictionary: return
+	var typed := true
+	for key: Variant in marks:
+		var suffixed := false
+		for suffix: String in DIAGNOSTIC_SUFFIXES: suffixed = suffixed or str(key).ends_with(suffix)
+		typed = typed and key is String and marks[key] is int and suffixed
+	expect(typed and marks.size() <= 48,label + ": every diagnostic is an integer with a declared kind")
+	var order: Array[String] = ["host_install_started_at_usec","host_validated_at_usec","host_native_prepare_started_at_usec",
+		"host_native_prepared_at_usec","host_observed_at_usec","worker_guard_started_at_usec","worker_sampled_at_usec",
+		"worker_values_at_usec"]
+	var previous := 0
+	var ordered := true
+	for key: String in order:
+		ordered = ordered and marks.has(key) and int(marks[key]) >= previous
+		previous = int(marks.get(key,previous))
+	expect(ordered,label + ": absolute admission timestamps are complete and non-decreasing")
+	var native_total: int = int(marks.get("native_total_duration_usec",-1))
+	expect(native_total >= 0 and native_total <= int(marks.host_native_prepared_at_usec) - int(marks.host_native_prepare_started_at_usec)
+		and int(marks.get("native_input_cell_count",-1)) >= 0 and int(marks.get("native_sha256_x86_extensions_flag",-1)) in [0,1],
+		label + ": native durations fit inside their host window; counts and flags are typed")
+
+func receipt_free_of_diagnostics(receipt: Dictionary) -> bool:
+	for key: Variant in receipt:
+		for suffix: String in ["_at_usec","_duration_usec"]:
+			if str(key).ends_with(suffix): return false
+	return not receipt.has("worker_admission_diagnostics")
+
 func run() -> void:
 	var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 	var policy: PackedInt32Array = bridge.default_liquid_policy()
@@ -77,6 +112,7 @@ func run() -> void:
 			and worker._world.get_applied_liquid_construction_receipt().canonical_bytes == retained_receipt
 			and worker._scenario_host.summary().definition_hash == retained_host_hash,
 			"pending physical continuation retains complete masked World, canonical receipt and old host cursor")
+		check_diagnostics(publication,"serial %d" % serial)
 		var wrong: Dictionary = publication.duplicate(true);wrong.token += 1
 		expect(not worker.complete_prepared_physical_liquid(wrong,true),"stale ready token cannot consume current preparation")
 		if serial == 2:
@@ -119,10 +155,18 @@ func run() -> void:
 		"new command after readiness but before native commit still wins final owner fence")
 	expect(not apply(worker,command(definition,policy,8,candidate)),"final replacement obtains a fresh one-use preparation")
 	publication = worker.prepared_physical_liquid_values()
-	expect(candidate.ready() and worker.complete_prepared_physical_liquid(publication,true),"unchanged actual frozen graph is ready for final matching token")
+	check_diagnostics(publication,"final")
+	# Diagnostics are not identity: readiness accepts the identity without them.
+	var stripped: Dictionary = publication.duplicate(true)
+	stripped.erase("worker_admission_diagnostics")
+	expect(candidate.ready() and worker.complete_prepared_physical_liquid(stripped,true),"unchanged actual frozen graph is ready for final matching token without diagnostics")
 	continuation = worker._advance_prepared_physical_liquid()
+	expect(int(worker._commit_marks.get("preparation_token_id",0)) == int(publication.token)
+		and worker._commit_marks.has("main_ready_at_usec") and not worker._commit_publication_pending,
+		"commit observations start bound to the transaction being committed")
 	expect(not continuation.is_empty() and worker._apply_lab(continuation),"ready continuation commits native World and worker owners once")
 	var receipt: Dictionary = worker._world.get_applied_liquid_construction_receipt()
+	expect(receipt_free_of_diagnostics(receipt),"applied receipt carries no diagnostic observation")
 	expect(worker.prepared_physical_liquid_values().is_empty()
 		and receipt.initial_body_state_sha256 == publication.initial_body_state_sha256
 		and receipt.physical_state_hash == worker._world.get_physical_state_hash()
@@ -140,7 +184,26 @@ func run() -> void:
 	await stop_pending_owner(definition,policy)
 	await admitted_work_survives(definition,policy)
 	await application_route(definition,policy)
+	diagnostic_observation_gates()
 	finish()
+
+func diagnostic_observation_gates() -> void:
+	var observed := Candidate.new()
+	var commit := {"preparation_token_id":5,"main_ready_at_usec":10,"committed_flag":1}
+	observed.observe_worker_commit(commit,5)
+	observed.observe_worker_admission({"host_validated_at_usec":3})
+	expect(observed._commit_marks.is_empty() and observed._worker_marks.is_empty(),
+		"without an attached observer no diagnostic is copied")
+	observed.diagnostic_observer = func(_phase: String, _started: int, _details: Dictionary) -> void: pass
+	observed.observe_worker_commit(commit,6)
+	expect(observed._commit_marks.is_empty(),"commit observations of another preparation token are rejected")
+	observed.observe_worker_commit(commit,5)
+	expect(observed._commit_marks == commit,"commit observations of this owner's own token are kept")
+	var noisy := {"legacy_usec":1,"name_at_usec":"text","ratio_duration_usec":1.5,"kept_count":2}
+	for index: int in range(80): noisy["field_%d_at_usec" % index] = index
+	var bounded: Dictionary = Candidate.bounded_diagnostics(noisy)
+	expect(not bounded.has("legacy_usec") and not bounded.has("name_at_usec") and not bounded.has("ratio_duration_usec")
+		and bounded.size() == Candidate.MAX_DIAGNOSTIC_FIELDS,"only bounded typed integer diagnostics with a declared kind pass")
 
 func application_route(definition: Dictionary, policy: PackedInt32Array) -> void:
 	root.size = Vector2i(1600,1000)

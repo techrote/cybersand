@@ -239,30 +239,137 @@ The scene-replacement Main request (the GDScript `Setup.rectangles` compile) var
 between 243 and 359 ms across these arms in both directions. The separate Restore memo
 removes it.
 
+## Instrumentation integrity and qualification (WB800-R03/R04)
+
+### SHA-256 compression qualification (R03)
+
+- The native suite prints the compression `Sha256::of` actually executes. On the owner
+  Ryzen 5 5600X (`sha_ni` present) it reports `x86_sha_extensions (dual-path parity)`.
+  `portable_of` always runs the portable compression, so these comparisons are real
+  accelerated-vs-portable parity on capable hardware. On a CPU without SHA extensions
+  the same test qualifies only the portable fallback and says so.
+- Native parity evidence:
+  - FIPS known answers
+  - every length 0..1100 under seven split patterns
+  - empty and null spans at buffer phases 0/1/37/63/64/65
+  - one 9 MiB message
+  - 64 random messages up to 200 kB with random split updates
+
+  Linux g++ (194 tests), AddressSanitizer/UBSan, and 32-bit i686 Windows (below) all
+  passed.
+- Shipped-DLL parity: `CyberDemoBridge.get_sha256_compression()` and
+  `CyberDemoBridge.sha256_hex(bytes, portable)` expose the executed compression. The new
+  `test_native_sha256_paths` (75 assertions) reports `compression=x86_sha_extensions
+  qualification=accelerated_and_portable`. Both native paths match Godot's independent
+  `HashingContext` SHA-256 on 37 lengths up to 4 MiB + 13.
+- Each preparation's diagnostics also carry `native_sha256_x86_extensions_flag`.
+- Gap: no CPU without SHA extensions was exercised. Fallback parity there rests on
+  `portable_of` running on this machine.
+
+### 32-bit dimension validation (R03)
+
+The existing llvm-mingw toolchain (clang 23.1.0) has an `i686-w64-mingw32` target. The
+complete native suite (`TEST_SOURCES` plus core sources, `-O1 -static`) was built as a
+PE32 i386 executable and run on Windows 11 under WoW64: 194 tests passed, including the
+stored-cell refusals for widths of 2^32 and `INT64_MAX/2`, which exceed the 32-bit
+`size_t`. Rebuilding the same tests against the pre-fix `world.cpp` (`3c372ba50`) made
+the stored-cell test terminate with `0xC0000094` (STATUS_INTEGER_DIVIDE_BY_ZERO). That
+reproduces WB800-R01, which the correction fixes. No WebAssembly toolchain is installed
+locally, so WASM itself remains a qualification gap. The 32-bit run covers the same
+`size_t` width.
+
+### Diagnostic accuracy (R04)
+
+- **Typed fields.** Every diagnostic now declares its kind:
+  - `*_at_usec`: absolute `Time.get_ticks_usec()`
+  - `*_duration_usec`: elapsed
+  - `*_count`, `*_flag` (0/1) and `*_id`
+
+  The former `native_input_cells_usec` was a cell count with a duration suffix. It is
+  now `native_input_cell_count`. The former `native_retained_capture_usec`, after the
+  lazy capture, measured only preconditions and is now
+  `native_retained_preconditions_duration_usec`. The publication key is
+  `worker_admission_diagnostics`. Main keeps at most 48 integer fields with a declared
+  suffix. Earlier tables in this record use the pre-rename names (worker/host `*_usec`
+  were absolute; `native_*_usec` were durations).
+- **Stale host marks (fixed).** The tower and water installs never set `_admission_host`.
+  A physical candidate they staged could therefore merge marks from a different host's
+  earlier install into its publication and its commit-turn row. Every install site now
+  sets it, and every latch clears it.
+- **Commit association (fixed).** Commit-turn observations carry `preparation_token_id`
+  and `committed_flag`. A refused commit retires its marks instead of publishing them on
+  the next snapshot. Main attaches commit marks only when the token equals its own
+  prepared identity's token. The adopted path could not previously attach another
+  transaction's marks, because adoption follows its own commit snapshot, but it relied
+  on that ordering. The association is now explicit.
+- **Race (fixed).** `main_ready_at_usec` is now read under the worker mutex together
+  with readiness.
+- **No influence on decisions.** Diagnostics ride beside the publication identity.
+  `complete_prepared_physical_liquid` compares only token, serial, epoch, instance and
+  body digest. The receipt never contains them. Native timing is never a refusal or
+  receipt input.
+
+  `test_liquid_physical_transaction` (119 assertions) checks, on every refused,
+  superseded, reset and accepted serial:
+  - diagnostics carry their own token
+  - they are typed and bounded
+  - absolute marks are complete and non-decreasing
+  - native durations fit inside their host window
+  - readiness accepts an identity with diagnostics stripped
+  - commit observations start bound to the committed token
+  - the applied receipt has no diagnostic keys
+  - Main copies nothing without an observer, rejects another token's commit marks and
+    drops untyped, non-integer or excess fields
+- **Phase attribution (corrected).** The original "`prepared_liquid_world_values`
+  (terrain copy) 69 ms" was mostly the candidate's whole-World `physical_state_hash`
+  (~57 ms). Reusing the receipt's value reduced that step to 3.6–4.4 ms. The commit
+  turn's "57 ms hash guard" is inferred from the identical retained-hash duration in
+  preparation; it is not separately timed inside `commit_liquid_world`.
+- **Cost.** In a headless Godot measurement over 20,000 rounds × 3, collecting a full
+  30-field admission set on the worker and host costs about 20 µs per spawn, whether or
+  not recording is enabled. With recording off (no observer), Main's observation calls
+  cost 0.5 µs; with it on, about 29 µs. Ordinary snapshot publication pays one boolean
+  test (~12 ns) instead of the former two dictionary lookups. The native `PhaseClock`
+  (about 15 steady-clock reads and 18 Dictionary writes per preparation) was not timed
+  separately; it is the same order as the GDScript figure. All are below 0.01% of a
+  ~580 ms spawn.
+
 ## Residuals and unresolved findings
 
-- Across all changes, Mixed2048 owner admission is now about 0.57–0.60 s per spawn
-  (from 0.93–1.05 s), against the 250 ms maximum objective. Remaining native admission is
-  about 300 ms:
-  - candidate facts capture ~80 ms, mostly its `physical_state_hash`
-  - retained-World `physical_state_hash` ~58 ms
-  - cell install ~50–56 ms
-  - builder payload capture ~30 ms
-  - input and owner sample ~45 ms
+- Mixed2048 owner admission is about 0.57–0.60 s per spawn (from 0.93–1.05 s), against
+  the 250 ms maximum objective. Latest measured build (`db31294df`, W1/W2 medians,
+  recording on): native preparation 295–305 ms, made up of:
+  - candidate facts capture 81–86 ms (mostly its `physical_state_hash`)
+  - retained-World `physical_state_hash` 58–59 ms
+  - builder cell install 59–61 ms
+  - input map/tuples 29–30 ms
+  - candidate owner sample 21–23 ms
+  - builder payload capture 23–26 ms
+  - ledger 10 ms
+  - setup 7–8 ms
+
+  Host evidence observation adds 29 ms and the terrain step 4 ms. On Main, terrain
+  install is about 17 ms (two frames).
 
   `physical_state_hash` is a byte-serial FNV-1a in protected `world_pressure.inc`. Its
-  value is identity, so it cannot be accelerated without an identity transition. It still
-  runs three times per spawn: candidate capture, retained guard and commit guard.
-- **Commit turn (unresolved).** Its ~123 ms is waiting on its own work, not on another
-  thread: pickup takes 0.4–2 ms. The time is native commit (73 ms, of which 57 ms is the
-  retained-World `physical_state_hash` that guards "World changed after preparation"),
-  the host re-validating and re-collecting the evidence observation (23 ms, a repeat of
-  the preparation turn's) and the first snapshot (~13 ms). The hash guard is a safety
-  check, and the repeated observation is a host evidence contract. Narrowing either is
-  an ownership/evidence decision, not established here.
-- `prepared_liquid_world_values` copies all material cells and rebuilds terrain chunks
-  (69 ms). This is unchanged.
-- The CI/committed runtime predates these native changes. `check_repository.py` and the
-  Godot/provenance gates need a source-matched runtime publication before any merge.
-- The witness records draw callbacks, not scanout, and these are bounded witnesses, not
-  five-minute owner acceptance.
+  value is identity, so it cannot be accelerated without an identity transition. It runs
+  three times per spawn: candidate capture, retained guard and commit guard.
+- **Commit turn (unresolved).** About 123–150 ms, waiting on its own work: pickup takes
+  0.4–2 ms. Native commit is 78–80 ms; about 57 ms of that is the inferred
+  retained-World hash guard against "World changed after preparation". The host
+  re-validation and re-observation is 26–29 ms, a repeat of the preparation turn's, and
+  the first snapshot about 13 ms. Narrowing either is an ownership/evidence decision.
+- **Main-side stall.** The scene-replacement Main request (the GDScript
+  `Setup.rectangles` compile, 220–360 ms) is removed by the separate Restore memo branch.
+- **Runtime publication dependency.** The committed runtimes predate these native
+  changes. The latest hosted Art Workbench Windows campaign passed its behavioural checks
+  but failed packaging on stale runtime provenance. That failure is the expected gate,
+  and was not bypassed. `check_repository.py` and the Godot/provenance gates need a
+  source-matched runtime publication before any merge.
+- **Separate hardening item.** `World::copy_hard_surface_bits` converts its width-derived
+  word count to `size_t` with the same pattern WB800-R01 fixed in `copy_stored_cells`.
+  Current callers pass only bounded Workbench extents, so it is recorded for a separate
+  protected-file change, not this pass.
+- **Measurement method.** Physical timings used local llvm-mingw DLLs (not CI custody)
+  through a scratch custody wrapper. The witness records draw callbacks, not scanout, and
+  these are bounded witnesses, not five-minute owner acceptance.

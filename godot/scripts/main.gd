@@ -6249,7 +6249,7 @@ func _advance_prepared_physical_candidate() -> void:
 			_prepared_physical_ready_sent = true
 			return
 		if _pending_physical_candidate.has_method(&"observe_worker_admission"):
-			_pending_physical_candidate.observe_worker_admission(publication.get("worker_admission_usec",{}))
+			_pending_physical_candidate.observe_worker_admission(publication.get("worker_admission_diagnostics",{}))
 		if not _pending_physical_candidate.install_terrain(publication.terrain):
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,_pending_physical_candidate.last_error)
 			_prepared_physical_ready_sent = true
@@ -6277,7 +6277,8 @@ func _adopt_prepared_physical_candidate() -> void:
 	var accepted: RefCounted = _pending_physical_candidate
 	_pending_physical_candidate = null
 	if accepted.has_method(&"observe_worker_commit"):
-		accepted.observe_worker_commit(simulation_worker.prepared_physical_commit_marks())
+		accepted.observe_worker_commit(simulation_worker.prepared_physical_commit_marks(),
+			int(_prepared_physical_identity.get("token",0)))
 	_close_physical_actors()
 	_close_prepared_reference_bodies()
 	for body: RigidBody2D in [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]:

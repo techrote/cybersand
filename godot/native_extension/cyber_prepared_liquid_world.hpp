@@ -17,15 +17,20 @@ struct PhaseClock {
     Dictionary& out;
     std::chrono::steady_clock::time_point started = std::chrono::steady_clock::now();
     std::chrono::steady_clock::time_point last = started;
-    explicit PhaseClock(Dictionary& target) : out(target) { out.clear(); }
+    explicit PhaseClock(Dictionary& target) : out(target) {
+        out.clear();
+        out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
+    }
     void lap(const char* name) {
         const auto now = std::chrono::steady_clock::now();
         out[name] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now - last).count());
         last = now;
     }
     void put(const char* name, std::int64_t value) { out[name] = value; }
+    // Durations are elapsed steady-clock microseconds (*_duration_usec);
+    // counts and flags say so. Nothing here is an absolute timestamp.
     ~PhaseClock() {
-        out["total_usec"] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        out["total_duration_usec"] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
             std::chrono::steady_clock::now() - started).count());
     }
 };
@@ -124,7 +129,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             if (adapter->world_->tick_index() != adapter->world_->completed_tick_index())
                 throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
         }
-        clock.lap("retained_capture_usec");
+        clock.lap("retained_preconditions_duration_usec");
         const auto request = std::span<const std::int32_t>(liquid_policy.ptr(),
             static_cast<std::size_t>(liquid_policy.size()));
         const auto record_refusal = [&](const cybersand::ConstructionRefusal& refusal) {
@@ -558,7 +563,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
              static_cast<bool>(options.get("liquid_surface_adhesion_enabled", true)) != adapter->liquid_surface_adhesion_enabled_))
             throw std::invalid_argument("Authoring patch may not change the retained physical configuration");
 
-        clock.lap("validation_usec");
+        clock.lap("validation_duration_usec");
         cybersand::normalization::FinalSetupInput input;
         if (default_demo) {
             // Resolve the same ordered native recipe before normalization. The
@@ -763,7 +768,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     input.cells.push_back({x, y, cell.material, cell.a, cell.b, config->ambient_temperature});
             }
         }
-        clock.lap("input_usec");
+        clock.lap("input_duration_usec");
         cybersand::normalization::PreparationLimits limits;
         if (workbench) {
             limits.maximum_side = static_cast<std::uint32_t>(std::max(extent.x,extent.y));
@@ -789,12 +794,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         auto result = std::make_unique<cybersand::PreparedWorldBuilder::Result>(cybersand::PreparedWorldBuilder::prepare(
             *config, input, normalize_water ? cybersand::normalization::NormalizationOptIn::WaterNormalizeV1 :
                 cybersand::normalization::NormalizationOptIn::None, limits, &builder_timing));
-        clock.lap("builder_usec");
-        clock.put("builder_setup_usec", builder_timing.setup_us);
-        clock.put("builder_install_usec", builder_timing.install_us);
-        clock.put("builder_capture_usec", builder_timing.capture_us);
-        clock.put("builder_ledger_usec", builder_timing.ledger_us);
-        clock.put("input_cells", static_cast<std::int64_t>(input.cells.size()));
+        clock.lap("builder_duration_usec");
+        clock.put("builder_setup_duration_usec", builder_timing.setup_us);
+        clock.put("builder_install_duration_usec", builder_timing.install_us);
+        clock.put("builder_capture_duration_usec", builder_timing.capture_us);
+        clock.put("builder_ledger_duration_usec", builder_timing.ledger_us);
+        clock.put("input_cell_count", static_cast<std::int64_t>(input.cells.size()));
         if (const auto* refused = std::get_if<cybersand::ConstructionRefusal>(result.get())) {
             record_refusal(*refused);
             return 0;
@@ -980,7 +985,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             conversion_receipt["normalization_produced"] = produced;
             conversion_receipt["normalization_consumed"] = consumed;
         }
-        clock.lap("candidate_owner_usec");
+        clock.lap("candidate_owner_duration_usec");
         // Census the actual staged topology, including inherited halo cells
         // and gas labels, before any token or authority replacement escapes.
         if (default_demo || workbench) {
@@ -999,10 +1004,10 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, 64,
             static_cast<std::size_t>(extent.x) * extent.y * 2);
         pending->setup = prepared.setup().setup_descriptor();
-        clock.lap("pressure_capacity_and_exchange_usec");
+        clock.lap("pressure_capacity_and_exchange_duration_usec");
         const auto facts = std::make_unique<cybersand::receipt::NativeFacts>(
             cybersand::receipt::capture_native_facts(*pending->world, pending->setup));
-        clock.lap("candidate_capture_usec");
+        clock.lap("candidate_capture_duration_usec");
         cybersand::receipt::HostExecution execution;
         execution.simulation_window_enabled = pending->window; execution.cadence_lod_enabled = pending->cadence;
         execution.pacing = pacing == "host_paced" ? cybersand::receipt::Pacing::HostPaced : cybersand::receipt::Pacing::FixedSteps;
@@ -1122,9 +1127,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->token = ++adapter->next_liquid_preparation_token_;
         pending->retained_generation = adapter->liquid_policy_session_generation_;
         pending->retained_revision = adapter->revision_;
-        clock.lap("receipt_usec");
+        clock.lap("receipt_duration_usec");
         pending->retained_hash = adapter->world_->physical_state_hash();
-        clock.lap("retained_hash_usec");
+        clock.lap("retained_hash_duration_usec");
         pending->retained_cadence = adapter->cadence_lod_enabled_;
         pending->retained_window = adapter->simulation_window_enabled_;
         const auto token = pending->token;
