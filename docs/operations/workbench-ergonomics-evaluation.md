@@ -38,8 +38,10 @@ authoring tools.
 its `.sha256` accompanies it. `source/` contains the source-matched project and
 `dependencies/` its offline tools. Existing persistent user data belongs under
 `userdata/`. A launch creates bounded startup diagnostics under
-`diagnostics/<UTC>-<id>/`: `launch.json`, `import.log`, `workbench.log` and
-`owner-ready.json`. This is startup evidence, not a per-frame recorder.
+`diagnostics/<UTC>-<id>/`: `launch.json`, `import.log` and `workbench.log`.
+Ordinary, Water 512 and Actor Workshop also write `owner-ready.json`; Persistent
+Areas retains its existing readiness message in `workbench.log`. These bounded
+startup records do not enable a per-frame recorder.
 
 The archive's source qualification receipt is
 `qualification/source-windows.json`. Independent extraction/execution evidence

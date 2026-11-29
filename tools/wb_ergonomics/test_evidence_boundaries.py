@@ -35,6 +35,9 @@ class Boundaries(unittest.TestCase):
             self.assertIn('"%~dp0dependencies\\python\\python.exe"', body)
             self.assertIn('--package "%~dp0."', body)
             self.assertIn("exit /b %result%", body)
+            self.assertIn('%~dp0dependencies\\git\\cmd;', body)
+            self.assertIn('set "CYBERSAND_LAB_CXX=%~dp0dependencies\\cxx\\bin\\g++.exe"', body)
+            self.assertNotIn("%PATH%", body)
             self.assertNotIn("--headless", body)
 
     def test_graphical_reader_rejects_false_success(self):

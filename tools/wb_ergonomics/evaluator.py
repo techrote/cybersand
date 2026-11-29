@@ -50,6 +50,10 @@ def command(scene=None, verify=False):
     extra = "" if scene is None else " --scene " + scene
     return ("@echo off\r\nsetlocal\r\n"
             'set "PYTHONHOME="\r\nset "PYTHONPATH="\r\nset "PYTHONNOUSERSITE=1"\r\n'
+            'set "PATH=%~dp0dependencies\\python;%~dp0dependencies\\git\\cmd;'
+            '%~dp0dependencies\\git\\ucrt64\\bin;%~dp0dependencies\\git\\mingw64\\bin;'
+            '%~dp0dependencies\\cxx\\bin;%SystemRoot%\\System32;%SystemRoot%"\r\n'
+            'set "CYBERSAND_LAB_CXX=%~dp0dependencies\\cxx\\bin\\g++.exe"\r\n'
             '"%~dp0dependencies\\python\\python.exe" "%~dp0source\\tools\\wb_ergonomics\\launcher.py" '
             + ("verify" if verify else "open") + ' --package "%~dp0."' + extra + ' %*\r\n'
             'set "result=%errorlevel%"\r\n'
