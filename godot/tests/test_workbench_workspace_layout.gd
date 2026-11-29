@@ -12,6 +12,9 @@ var output := ""
 var before := false
 var screenshots: Array[String] = []
 var metrics: Dictionary = {}
+var initial_scale_size: Vector2i
+var initial_scale_mode: int
+var initial_scale_factor: float
 
 
 func _initialize() -> void:
@@ -129,7 +132,11 @@ func install_fixture() -> bool:
 
 
 func run() -> void:
-	root.content_scale_size = Vector2i.ZERO
+	# Observe the real ordinary startup policy. Older captures forced an
+	# unscaled fixture and therefore did not qualify the shipped window reflow.
+	initial_scale_size = root.content_scale_size
+	initial_scale_mode = root.content_scale_mode
+	initial_scale_factor = root.content_scale_factor
 	root.size = Vector2i(1440, 900)
 	set_meta("cybersand_feature", "shared_workbench")
 	host = load("res://main.tscn").instantiate()
@@ -138,23 +145,38 @@ func run() -> void:
 	if not await until(func() -> bool: return is_instance_valid(host.shared_workbench), "ordinary Workbench mounted"):
 		finish(); return
 	bench = host.shared_workbench
+	if not before:
+		check(root.content_scale_size == Vector2i.ZERO,
+			"ordinary production Workbench owns window-sized reflow without a fixture override")
+		check(root.content_scale_mode == initial_scale_mode and root.content_scale_factor == initial_scale_factor,
+			"ordinary reflow preserves the existing scale mode and DPI factor")
 	if not await until(settled, "ordinary initial native owner acknowledged") or not await install_fixture():
 		finish(); return
 	var prefix: String = "before" if before else "after"
 	metrics[prefix + "_normal"] = layout_metrics()
 	await capture(prefix + "-normal")
+	root.size = Vector2i(1280, 720)
+	await frames(20)
+	if not before: check(root.get_visible_rect().size == Vector2(root.size), "1280-window controls use native window units")
+	metrics[prefix + "_1280"] = layout_metrics()
+	await capture(prefix + "-1280")
 	root.size = Vector2i(960, 640)
 	await frames(20)
+	if not before: check(root.get_visible_rect().size == Vector2(root.size), "960-window controls reflow instead of shrinking a 1920 canvas")
 	metrics[prefix + "_compact"] = layout_metrics()
 	await capture(prefix + "-compact")
 	root.size = Vector2i(1440, 900)
 	await frames(20)
-	if not before: await exercise_layout()
+	if not before:
+		await exercise_layout()
+		await reflow_ownership_cases()
 	finish()
 
 
 func layout_metrics() -> Dictionary:
 	return {"window": [root.size.x, root.size.y], "toolbar_height": bench.size.y,
+		"viewport_size":[root.get_visible_rect().size.x, root.get_visible_rect().size.y],
+		"content_scale_size":[root.content_scale_size.x, root.content_scale_size.y],
 		"canvas_size": [host.world_view.size.x, host.world_view.size.y],
 		"camera_origin": [host.camera_origin.x, host.camera_origin.y],
 		"camera_size": [host.current_view_size.x, host.current_view_size.y],
@@ -333,6 +355,57 @@ func safe_navigation(layout: Node) -> void:
 	await pointer(layout.exit_dialog.get_ok_button())
 	await until(func() -> bool: return is_instance_valid(current_scene) \
 		and current_scene.scene_file_path == "res://feature_launcher.tscn", "explicit confirmed exit reaches the feature launcher", 15000)
+	check(root.content_scale_size == initial_scale_size,
+		"normal confirmed scene exit restores the feature launcher's previous canvas size")
+	check(root.content_scale_mode == initial_scale_mode and root.content_scale_factor == initial_scale_factor,
+		"scene exit leaves unrelated scale mode and DPI settings unchanged")
+
+
+func reflow_ownership_cases() -> void:
+	# Real Window and real layout lifetime; only the second Workbench's
+	# presentation-policy participant is isolated from a native simulation.
+	var layout_script: Script = load("res://scripts/workbench_workspace_layout.gd")
+	for old_exits_first: bool in [true, false]:
+		var first: Node = layout_script.new()
+		var second: Node = layout_script.new()
+		root.add_child(first)
+		first._claim_window_reflow(root)
+		root.add_child(second)
+		second._claim_window_reflow(root)
+		var retiring: Node = first if old_exits_first else second
+		var remaining: Node = second if old_exits_first else first
+		retiring.queue_free()
+		await frames(2)
+		check(root.content_scale_size == Vector2i.ZERO,
+			"overlapping Workbench retains reflow after %s owner exits" % ("old" if old_exits_first else "new"))
+		remaining.queue_free()
+		await frames(2)
+		check(root.content_scale_size == initial_scale_size and not root.has_meta(layout_script.WINDOW_REFLOW_META),
+			"last overlapping owner restores original launcher scale and removes its token")
+	var first: Node = layout_script.new()
+	root.add_child(first)
+	first._claim_window_reflow(root)
+	var external := Vector2i(1152, 648)
+	root.content_scale_size = external
+	first.queue_free()
+	await frames(2)
+	check(root.content_scale_size == external, "newer external window policy survives old Workbench exit")
+	root.content_scale_size = initial_scale_size
+	first = layout_script.new()
+	var replacement: Node = layout_script.new()
+	root.add_child(first)
+	first._claim_window_reflow(root)
+	root.content_scale_size = external
+	root.add_child(replacement)
+	replacement._claim_window_reflow(root)
+	first.queue_free()
+	await frames(2)
+	check(root.content_scale_size == Vector2i.ZERO, "old owner cannot restore over a newer Workbench reflow token")
+	replacement.queue_free()
+	await frames(2)
+	check(root.content_scale_size == external,
+		"replacement Workbench restores the newer external policy instead of a stale original")
+	root.content_scale_size = initial_scale_size
 
 
 func finish() -> void:

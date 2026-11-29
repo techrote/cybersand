@@ -18,6 +18,13 @@ func exercise_layout() -> void:
 	check(graph.enabled and layout.netgraph_toggle.button_pressed,
 		"persistent netgraph checkbox controls the mounted observer")
 	await capture("after-netgraph")
+	root.size = Vector2i(1280, 720)
+	await frames(20)
+	check(root.get_visible_rect().size == Vector2(root.size) and graph.size == Vector2(314, 79),
+		"production 1280 window preserves the compact observer's actual pixel footprint")
+	await capture("after-netgraph-1280")
+	root.size = Vector2i(1440, 900)
+	await frames(12)
 	await key(KEY_F12, false, true)
 	check(graph.enabled and graph.expanded,
 		"Shift+F12 exposes expanded telemetry through the shared input route")

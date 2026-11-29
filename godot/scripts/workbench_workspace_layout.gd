@@ -7,6 +7,7 @@ const Blueprint = preload("res://scripts/depth/workbench_blueprint_backdrop.gd")
 const MENU_BLUEPRINT := 1
 const MENU_NETGRAPH_DETAILS := 2
 const MENU_LAUNCHER := 3
+const WINDOW_REFLOW_META := "cybersand_workbench_window_reflow"
 var wb: Control
 var quick_actions: HFlowContainer
 var collapse_button: Button
@@ -24,10 +25,13 @@ var _netgraph: Control
 var _exit_host_id := 0
 var _exit_request_serial := 0
 var _confirmed_host_id := 0
+var _reflow_window: Window
+var _reflow_token: RefCounted
 
 
 func mount(workbench: Control) -> void:
 	wb = workbench
+	_claim_window_reflow(wb.get_window())
 	name = "WorkbenchWorkspaceLayout"
 	var old_rows: Array[Control] = []
 	for child: Node in wb.get_children():
@@ -162,6 +166,44 @@ func mount(workbench: Control) -> void:
 		wb._details_visibility_changed()
 		_fit_shelf.call_deferred())
 	_fit_shelf.call_deferred()
+
+
+func _claim_window_reflow(window: Window) -> void:
+	# Workbench controls use the available window dimensions. Retaining the
+	# project's 1920x1080 canvas stretch shrinks an 11px netgraph to 7px at 1280.
+	# Scope only this presentation property; mode, DPI factor and other scenes
+	# keep their existing policy. Replacement Workbenches can briefly overlap.
+	_reflow_window = window
+	var existing: Variant = window.get_meta(WINDOW_REFLOW_META, {})
+	var ownership: Dictionary
+	if existing is Dictionary and existing.get("token") is RefCounted \
+			and window.content_scale_size == Vector2i.ZERO:
+		ownership = existing
+	else:
+		ownership = {"token":RefCounted.new(), "previous_size":window.content_scale_size, "owners":[]}
+	_reflow_token = ownership.token
+	if get_instance_id() not in ownership.owners: ownership.owners.append(get_instance_id())
+	window.set_meta(WINDOW_REFLOW_META, ownership)
+	window.content_scale_size = Vector2i.ZERO
+
+
+func _exit_tree() -> void:
+	_release_window_reflow()
+
+
+func _release_window_reflow() -> void:
+	if not is_instance_valid(_reflow_window) or _reflow_token == null: return
+	var ownership: Variant = _reflow_window.get_meta(WINDOW_REFLOW_META, {})
+	if ownership is Dictionary and ownership.get("token") == _reflow_token:
+		ownership.owners.erase(get_instance_id())
+		if ownership.owners.is_empty():
+			_reflow_window.remove_meta(WINDOW_REFLOW_META)
+			# A newer external size wins. Never restore over its presentation
+			# policy merely because the old Workbench was finally destroyed.
+			if _reflow_window.content_scale_size == Vector2i.ZERO:
+				_reflow_window.content_scale_size = ownership.previous_size
+	_reflow_token = null
+	_reflow_window = null
 
 
 func _remember_buttons(container: Control) -> void:
