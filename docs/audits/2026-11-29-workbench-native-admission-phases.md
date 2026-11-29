@@ -354,7 +354,7 @@ how many frozen frames readiness takes) passed twice on the rebuilt DLL.
 **Worker-thread part.** Runs the actual worker thread (`start_worker`). Before the first
 latch it seeds a stale decoy host whose marks are 7 µs. It then drives these
 transactions: accepted (recording on), Main-refused, superseded, accepted (recording
-off), commit-refused through the actual commit guard, accepted twice more, and stopped
+off), commit-refused (see correction below), accepted twice more, and stopped
 while pending. It checks:
 - Each publication's diagnostics carry its own token and only its own install's host
   marks; the decoy never appears.
@@ -398,7 +398,7 @@ physical candidate.
 - **Measured overhead.** Physical medians: 45.6 µs per Mixed2048 preparation and 28 µs
   per commit; Wave512 28 µs and 19 µs.
 - **Nesting.** `builder_*` sub-phases are nested within `builder_duration_usec`.
-  `total_duration_usec` spans construction to destruction. The regression and witness
+  `total_duration_usec` is defined precisely in the correction below. The regression and witness
   both confirm the sums.
 - **Commit turn timed directly.** A commit-side clock surrounds the unchanged guards.
   The host now marks `host_observation_started_at_usec` immediately before evidence
@@ -419,6 +419,127 @@ physical candidate.
   - Mixed2048 owner admission is 598 ms with recording on and 595 ms off.
   - Native preparation is 315 ms: candidate capture 88 ms and retained hash 63 ms.
   - Wave512 admission is 207 ms with recording on and 193 ms off.
+
+### Evidence corrections (WB800-04)
+
+**Injected commit refusal.** The "commit-refused" transaction in
+`test_prepared_admission_diagnostics` uses a test subclass. It overrides the worker's
+commit callback (`_commit_controlled_liquid_candidate`) and returns `false` before that
+callback runs: no `commit_liquid_world` call, no retained-World guard, no native swap. It
+qualifies the worker and host refusal lifecycle: the pending candidate is discarded and
+retired, `_commit_publication_pending` stays false, no commit observation is published,
+and the next accepted commit publishes only its own token. It is not evidence that the
+native commit guard itself executes or refuses. That guard's refusal is exercised
+directly by `test_liquid_default_demo_preparation` ("intervening edit rejects stale token
+and retains edited authority") and its replay and older-token refusals by
+`test_liquid_level_preparation`.
+
+**`PhaseClock` interval.** `started` is read after the constructor's own bookkeeping
+(clearing the output and writing the SHA-256 flag). `total_duration_usec` runs from that
+read to the destructor's first clock read. It therefore includes every lap, every lap's
+and `put()`'s Dictionary bookkeeping, and any unlapped tail. It excludes the
+constructor's bookkeeping and the destructor's two final writes.
+`instrumentation_overhead_duration_nsec` covers the constructor bookkeeping plus all lap
+and `put()` bookkeeping, so part of it lies inside the total and part before it. The
+destructor's final writes are not measured. Laps are disjoint, so the sum of laps is at
+most the total; nested `builder_*` parts fit inside the builder lap.
+
+## Restore authored-run memo convergence (WB800-04)
+
+**Source.** The separate optimization lived only on local branch
+`perf/workbench-restore-authored-runs-cache` (`3f86559c0`, `bb555b479`, evidence
+`2cd968671`, based on `ac17b84c2`). It was cherry-picked unchanged onto this branch as
+`f870626a8`, `d2ab0dc56` and `dca5189e3`. Its record,
+[Restore authored-run memo](2026-11-29-workbench-restore-authored-runs.md), now travels
+with this PR. The only conflict was the parallel status paragraph in
+`pubpres-mainline-convergence.md`; both paragraphs are kept. It is a one-entry,
+Main-thread-only memo inside the existing `Setup.rectangles` entry point, so no new
+cache architecture is introduced. `47989a393` adds a diagnostic
+`authored_runs_memo_hit_flag` to the existing `workbench_request_assembly` row, plus the
+regressions below.
+
+**Invalidation and admission.** `compile_rectangles` reads only `extent` and `edits`, so
+the memo key, exact extent plus a private deep copy of the stamps under strict equality,
+is complete:
+- Material, liquid-policy, normalization, rule-radius, response and actor changes cannot
+  alter the runs; a hit for them is exact.
+- Authored edits, in place or appended, any stamp value, the extent, scene replacement
+  and a 512 persistent-area start all miss and recompile.
+- Failed compilations are never memoized. Callers receive copies. The paint-planner
+  thread and the paint capacity probe compile without touching the memo.
+- Reset and Place with retained cells do not compile runs.
+- Restore of an unchanged start hits. Restore after an authored edit misses.
+- Persistent-area installs without a capsule use the same keyed entry point.
+
+The memo regression, `test_workbench_rectangles_memo` (19 checks), covers every one of
+these, plus a single bounded entry across 12 distinct starts and the deep-copy
+isolation. These also passed on the converged head:
+
+| Suite | Result |
+|---|---|
+| `test_paint_editor_history` | 1884 checks |
+| `test_workbench_actor_sandbox` | 536 checks |
+| `test_workbench_actor_catalog` | 415 checks |
+| `test_workbench_canvas` | 140 checks |
+| `test_persistent_areas_workbench` (write mode, cache off) | 295 checks |
+| `test_persistent_area_ramcache` | 591 checks |
+| `test_prepared_admission_diagnostics` | 191 assertions |
+
+**Memory and lifetime.** The memo holds one entry for the process lifetime, replaced by
+each new successful Main compilation. The owner scenes retain 14 (Mixed2048) and 9
+(Wave512) runs plus their stamp copy, a few kilobytes. The worst case is bounded by the
+32,768-stamp and `MAX_RUNS` limits. Peak RSS did not grow:
+
+| Peak RSS (MB) | B (Y1 / Y2) | C (Z1 / Z2) |
+|---|---|---|
+| Mixed2048, recording on | 912 / 958 | 873 / 865 |
+| Mixed2048, recording off | 872 / 869 | 865 / 869 |
+
+### Matched physical repeat (B-C-C-B)
+
+B is `e12ccefb5` (before convergence) and C is `47989a393` (converged). Both use the same
+local native DLL (`837ae89a…`), because the memo is GDScript-only. Arms ran Y1, Z1, Z2,
+Y2, with all 16 processes passing.
+
+| Mixed2048 Restore (ms) | Y1 | Z1 | Z2 | Y2 |
+|---|---:|---:|---:|---:|
+| Memo hit flag | n/a | 1 | 1 | n/a |
+| Main synchronous request, on / off | 334 / 327 | 22 / 22 | 22 / 23 | 256 / 325 |
+| · request assembly (authored-run compilation) | 316 | 3.3 | 2.8 | 242 |
+| Worst frame during the case, on / off | 346 / 341 | 84 / 81 | 72 / 81 | 265 / 333 |
+| Draw-gap p95, on | 20.0 | 20.9 | 21.8 | 21.2 |
+| Owner admission = first coherent draw, on | 920 | 562 | 628 | 838 |
+| Owner admission, off | 1026 | 605 | 630 | 827 |
+| Native preparation | 323 | 315 | 336 | 293 |
+| Native commit | 79 | 82 | 78 | 81 |
+
+Wave512 Restore: Main request 43/37 → 11/10 ms, worst frame 50/42 → 21/23 ms and
+admission 271/242 → 191/186 ms.
+
+**What improved.** Only the synchronous Main request compilation, which precedes
+admission and is part of the owner-observed interval. Native preparation and commit are
+unchanged within spread. The memo removed a 240–330 ms single Main frame, so the worst
+frame of a Mixed2048 Restore now matches ordinary Place/Reset (70–95 ms). Restore
+admission fell by about the removed compilation. Place and Reset do not compile runs
+(flag −1), so their admissions are not expected to change. The C arms' 530–665 ms sit
+inside the B arms' 555–812 ms spread. Y1, the first arm, was a slow outlier on every
+case, with native preparation 432–456 ms against 293–360 elsewhere.
+
+**Cold and warm.** In these processes the startup install compiles the start (cold), so
+every later unchanged Restore is warm (flag 1). A cold compilation costs what B's
+Restore did: 240–330 ms physical, or 246–326 ms headless in the memo test against
+25–83 µs warm. A cold compilation still happens on the first install of a start and on
+a Restore after an authored edit.
+
+### Residual bottlenecks after convergence
+
+Every Mixed2048 Place, Reset and Restore now freezes physics for about 0.53–0.67 s
+(first coherent draw is the same), with no Main frame above about 95 ms:
+- Native preparation is about 290–355 ms. Candidate facts capture (mostly its
+  `physical_state_hash`) and the retained-World hash take about 60 ms each.
+- The commit turn is about 120–150 ms: guard 61 ms, World release 20 ms and evidence
+  re-observation 33 ms.
+- Host evidence observation is about 30 ms; Main terrain install about 17 ms.
 
 ## Residuals and unresolved findings
 
@@ -446,8 +567,9 @@ physical candidate.
   (0.1 ms). Host evidence re-observation is 33.5 ms and the first snapshot about 13 ms.
   The guard and re-observation are ownership/evidence decisions. Moving the World
   release off the commit turn is a separate design question.
-- **Main-side stall.** The scene-replacement Main request (the GDScript
-  `Setup.rectangles` compile, 220–360 ms) is removed by the separate Restore memo branch.
+- **Main-side stall (resolved for unchanged Restore, WB800-04).** The converged memo
+  removes the 240–330 ms `Setup.rectangles` frame from Restore of an unchanged start. A
+  cold compilation remains on first install and after an authored edit.
 - **Runtime publication dependency.** The committed runtimes predate these native
   changes. The latest hosted Art Workbench Windows campaign passed its behavioural checks
   but failed packaging on stale runtime provenance. That failure is the expected gate,

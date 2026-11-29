@@ -125,7 +125,7 @@ material history or publication is cached. The original three preset packet
 hashes, mutation controls, invalid inputs, concurrent callers and weak-reference
 lifetime control are checked by the 20-assertion focused regression.
 
-**Current on branch `perf/workbench-restore-authored-runs-cache`:**
+**Current on branch `perf/workbench-native-admission-phases` (converged from `perf/workbench-restore-authored-runs-cache`):**
 `Setup.rectangles` (`godot/scripts/workbench_setup.gd`) memoizes the last
 successful authored-run compilation, keyed by exact extent and a deep copy of
 the stamps. Only the Main thread uses the memo. Restore of an unchanged

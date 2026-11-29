@@ -1,5 +1,9 @@
 # Ordinary Workbench performance: Restore authored-run memo
 
+> Converged onto `perf/workbench-native-admission-phases` (PR #800) as `f870626a8`,
+> `d2ab0dc56` and `dca5189e3`; the combined measurements are in
+> [native admission phases](2026-11-29-workbench-native-admission-phases.md).
+
 Dated engineering evidence, 29 November 2026. It records one localized
 user-visible delay, one narrow change and its matched physical repeat. It grants
 no mainline promotion, physical owner acceptance or default change beyond the
