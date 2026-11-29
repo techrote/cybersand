@@ -23,6 +23,12 @@ records the completed earlier Windows graphical population and the exact
 small-window fixture reproduction. Its supported zoom precondition preserves
 the original exact-cell native assertions without changing production mapping.
 
+The [extracted-route reader review](extracted-route-review.md) separates the
+three autonomous graphical compounds from the added headless ordering control.
+It preserves the original reader refusal, authentic receipt replay and actual
+pre-upload package-admission preflight; independent Windows execution remains
+required after this release-tool correction.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.

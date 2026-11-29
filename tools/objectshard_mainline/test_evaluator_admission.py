@@ -182,6 +182,47 @@ class M4GateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'executed source'): self.verify()
 
 
+class ExtractedRouteTests(unittest.TestCase):
+    def setUp(self):
+        # Reader-only custody fixtures; no Godot or graphical execution claim.
+        self.record = {'render_requested': True, 'cases': []}
+        for display, registered in ((True, run_m4.COMPOUND), (False, run_m4.CONTROLLED)):
+            for name, _ in registered:
+                self.record['cases'].append({'name': name, 'requires_display': display,
+                    'command': ['unit-engine', *([] if display else ['--headless']),
+                                '--script', 'res://tests/' + name + '.gd']})
+
+    def test_three_graphical_compounds_and_separate_headless_control_are_required(self):
+        routes = extracted.verify_compound_routes(self.record)
+        self.assertEqual(routes['compound_cases'], [name for name, _ in run_m4.COMPOUND])
+        self.assertEqual(routes['controlled_cases'], [name for name, _ in run_m4.CONTROLLED])
+
+    def test_missing_duplicate_foreign_or_unrendered_routes_refuse(self):
+        original = copy.deepcopy(self.record)
+        variants = [dict(original, cases=original['cases'][:index] + original['cases'][index + 1:])
+                    for index in range(len(original['cases']))]
+        variants += [dict(original, cases=original['cases'] + [original['cases'][0]]),
+                     dict(original, cases=original['cases'] + [{'name': 'test_object_shard_mainline_foreign'}]),
+                     dict(original, render_requested=False)]
+        for record in variants:
+            with self.subTest(record=record), self.assertRaisesRegex(ValueError, 'inventory'):
+                extracted.verify_compound_routes(record)
+
+    def test_mislabeled_or_changed_actual_execution_routes_refuse(self):
+        for index, original in enumerate(self.record['cases']):
+            variants = [dict(original, requires_display=not original['requires_display']),
+                        dict(original, command=['unit-engine', '--script', 'res://tests/foreign.gd'])]
+            command = list(original['command'])
+            if '--headless' in command: command.remove('--headless')
+            else: command.append('--headless')
+            variants.append(dict(original, command=command))
+            for changed in variants:
+                record = copy.deepcopy(self.record)
+                record['cases'][index] = changed
+                with self.subTest(case=original['name'], changed=changed), self.assertRaisesRegex(ValueError, 'display route'):
+                    extracted.verify_compound_routes(record)
+
+
 class AdapterIsolationTests(unittest.TestCase):
     def test_actual_child_inherits_explicit_selected_controls_and_scope_restores(self):
         with patch.dict(os.environ, {'CYBERSAND_DIAG_PHYSICS_PUBLICATION': 'foreign',

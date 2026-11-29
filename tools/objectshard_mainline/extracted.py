@@ -231,6 +231,32 @@ def verify_workshop(package, output, manifest, environment):
     return {'receipt_sha256': digest(receipt_path), 'process_log_sha256': digest(log), 'phases': receipt['phases']}
 
 
+def verify_compound_routes(record):
+    """Keep autonomous display cases and explicit headless scheduling distinct."""
+    import run_m4
+    graphical = [name for name, _ in run_m4.COMPOUND]
+    controlled = [name for name, _ in run_m4.CONTROLLED]
+    cases = [case for case in record.get('cases', [])
+             if str(case.get('name', '')).startswith('test_object_shard_mainline_')]
+    names = [case.get('name') for case in cases]
+    require(record.get('render_requested') is True
+            and len(graphical) == 3 and len(controlled) == 1
+            and len(names) == len(set(names))
+            and set(names) == set(graphical + controlled),
+            'Extracted compound/controlled case inventory differs from the registered routes')
+    for case in cases:
+        name = case['name']
+        command = case.get('command', [])
+        display = name in graphical
+        require(case.get('requires_display') is display
+                and isinstance(command, list) and command.count('--script') == 1
+                and command.index('--script') + 1 < len(command)
+                and command[command.index('--script') + 1] == 'res://tests/' + name + '.gd'
+                and command.count('--headless') == (0 if display else 1),
+                'Extracted compound/controlled case changed its actual display route: ' + name)
+    return {'compound_cases': graphical, 'controlled_cases': controlled}
+
+
 def run(args):
     require(sys.platform == 'win32', 'Extracted-package execution requires actual Windows')
     package, output = args.installation.resolve(), args.output.resolve()
@@ -293,12 +319,10 @@ def run(args):
                                         stderr=subprocess.STDOUT, timeout=10800)
         require(m4_process.returncode == 0, 'Actual extracted native/graphical structural campaign failed')
         m4_receipt = evaluator.verify_m4_gate(m4_output, source, runtime)
-        compounds = [case for case in m4_receipt['cases'] if case['name'].startswith('test_object_shard_mainline_')]
-        require(len(compounds) == 3 and all(case.get('requires_display') is True for case in compounds),
-                'Extracted compound scenarios were not genuinely graphical')
+        routes = verify_compound_routes(m4_receipt)
         result['objectshard'] = {'record_sha256': digest(m4_output / 'qualification.json'),
                                 'command': m4_command, 'cases': len(m4_receipt['cases']),
-                                'compound_cases': [case['name'] for case in compounds],
+                                **routes,
                                 'scope': 'Fresh execution of shipped runtime and source; no source-result reuse.'}
         result['running_workshop'] = verify_workshop(package, output, manifest, env)
         result['extracted_modes'] = {}
@@ -356,7 +380,7 @@ def run(args):
         evaluator.verify(package, pristine=False, execute_tools=True)
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
                       network_isolation='not_enforced_by_this_route',
-                      scope='Actual ordinary and structural shipped CMD launches, full M4 and three compound graphical scenarios, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+                      scope='Actual ordinary and structural shipped CMD launches, full M4, three compound graphical scenarios and the separate headless real-worker boundary regression, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))
         raise
