@@ -43,11 +43,18 @@ def diff_output(root: Path, *arguments: str, timeout: float = 300, stderr=None) 
     if not index.is_file() or index.is_symlink():
         raise IndexIsolationError('Missing or linked source index')
     original = index.read_bytes()
+    source_stat = index.stat()
     with tempfile.TemporaryDirectory(prefix='cybersand-source-index-') as folder:
         copied = Path(folder) / 'index'
         if copied.resolve().is_relative_to(root.resolve()):
             raise IndexIsolationError('Source index copy must be outside the source tree')
         copied.write_bytes(original)
+        # Git's racy-entry detection depends on the index timestamp. A fresh
+        # temporary file can otherwise make a same-size/same-mtime dirty file
+        # look clean even though the original index would re-hash it.
+        os.utime(copied, ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns))
+        if copied.stat().st_mtime_ns != source_stat.st_mtime_ns:
+            raise IndexIsolationError('Source index timestamp could not be preserved')
         environment = dict(os.environ, GIT_INDEX_FILE=str(copied))
         try:
             return run('diff', *arguments, environment=environment)

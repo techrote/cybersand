@@ -116,6 +116,32 @@ class ReadOnlySourceGitTests(unittest.TestCase):
         self.assert_changed_without_index_write(set())
         self.assertEqual(self.index.read_bytes(), self.original_index)
 
+    def test_racy_same_size_same_mtime_change_matches_original_git_without_index_write(self):
+        path = self.root / self.MAIN
+        index_before = self.index.read_bytes()
+        path_stat = path.stat()
+        index_stat = self.index.stat()
+
+        # Reproduce Git's racy-entry boundary: the tracked file retains the
+        # exact cached size and timestamp while its bytes change, and the real
+        # index has the same mtime. The original query must re-hash the file.
+        os.utime(self.index, ns=(index_stat.st_atime_ns, path_stat.st_mtime_ns))
+        racy_index_mtime = self.index.stat().st_mtime_ns
+        replacement = self.CONTENT[self.MAIN].replace(b'Node', b'node', 1)
+        self.assertEqual(len(replacement), len(self.CONTENT[self.MAIN]))
+        path.write_bytes(replacement)
+        os.utime(path, ns=(path_stat.st_atime_ns, path_stat.st_mtime_ns))
+
+        direct = self.git('diff', '--name-only', '-z', 'HEAD', '--', *self.SCOPES)
+        self.assertIn(self.MAIN.encode() + b'\0', direct)
+
+        # Restore only the disposable fixture between oracle and subject. The
+        # production helper itself must never restore or exempt source bytes.
+        self.index.write_bytes(index_before)
+        os.utime(self.index, ns=(index_stat.st_atime_ns, racy_index_mtime))
+        self.assertEqual(self.index.read_bytes(), index_before)
+        self.assert_changed_without_index_write({self.MAIN})
+
     def test_unstaged_source_change_is_reported_without_index_write(self):
         self.stale_stat_cache()
         (self.root / self.MAIN).write_bytes(self.CONTENT[self.MAIN] + b'# Unstaged change.\n')
@@ -169,6 +195,7 @@ class ReadOnlySourceGitTests(unittest.TestCase):
                 copied = Path(kwargs['env']['GIT_INDEX_FILE'])
                 self.assertFalse(copied.resolve().is_relative_to(self.root.resolve()))
                 self.assertEqual(copied.read_bytes(), self.index.read_bytes())
+                self.assertEqual(copied.stat().st_mtime_ns, self.index.stat().st_mtime_ns)
                 self.assertEqual(dict(os.environ), original_environment)
                 copies.append(copied)
             return original_call(command, *args, **kwargs)
