@@ -65,6 +65,17 @@ differently shaped atlases whose area is at least the actual image area always
 select the exact full-image pool instead. An exact-shape full-image alias and
 its cursor are retained. The receipt reports `staging_pool_policy`.
 
+The standard runner binds `test_material_staging_reachability.gd` to the already
+registered `target` retirement algorithm. The shared fixture honors an explicit
+`target` or `stage` request, records that request and verifies that each actual
+publisher selected it. It retains all original independent GPU
+history, queued immutable-input and resource/submission comparisons. The
+historical staged-retirement first-read failure remains a negative control;
+the [2026-11-29 source-bound controls](../audits/pubpres-mainline-convergence-20261128/staging-positive-contract.json)
+preserve the failed hosted case, local staged and forced-selector negatives,
+and repeated Safe/Separate target positives. This fixture correction changes no
+production default or full-renderer contract.
+
 Setup still preallocates the complete reachable resource set. The change adds
 no lazy gameplay allocation, eviction or new publication fallback. The same
 immutable queued inputs, staging slots, logical texture identities, formats,
