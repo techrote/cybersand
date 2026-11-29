@@ -2,9 +2,9 @@
 title: Collaborative architectural construction owner walkthrough
 status: Current
 document-kind: guide
-scope: WORLD-STEER-COLLABORATIVE-ARCHITECTURE-M6-M7-001 native controls and physical owner review
+scope: Collaborative Architecture native controls, WORKFLOW-003 progressive disclosure and physical owner review
 canonical-for: [collaborative-architecture-owner-workflow]
-last-reviewed: 2026-11-25
+last-reviewed: 2026-11-29
 related-documents: [world-steer-architecture.md, ../systems/native-curated-parts.md, ../systems/native-detail-jobs.md]
 ---
 
@@ -26,7 +26,10 @@ and recorded actor trials also remain separate from physical owner acceptance.
 
 Launch the complete evaluator through **Open Workbench.cmd**. Keep its Godot,
 native extension, Rapier and project files together. In Shared Workbench, pause
-the World and open **Architecture…**.
+the World and open **Architecture…**. The routine opening is empty: it does not
+admit an unrelated example plan. Choose a part in Modules, describe an intent,
+or explicitly enable Advanced tools and Load example. This presentation choice
+keeps the proposal status tied to work you actually selected.
 
 ### Open an already constructed flagship
 
@@ -61,6 +64,32 @@ These flagship starts contain no actor. Add an accepted actor through ordinary
 Workbench controls when you want to try movement, or edit the structure first.
 The separate recorded gameplay starts retain an external-policy controller and
 need an explicit owner control choice before manual play.
+
+## Choose how much guidance to show
+
+The Workflow selector changes presentation while retaining the same native
+construction checks and a separate approval for every stage:
+
+| Mode | Default presentation |
+| --- | --- |
+| Rapid prototype | Persistent next action and concise current-stage summary; open stage details to inspect the full list |
+| Guided | Complete ordered stage list, proposal parts and preview, with optional detailed stage editing |
+| Structured collaborative | Stage intent, exact region and revision controls open alongside the ordered stage list |
+| Advanced | Detailed stage controls plus session/library tools, examples, References and Detail jobs |
+
+The persistent strip states what has happened and offers the next useful action.
+**Inspect + zero-write preview** reads native materials and predicts a result.
+**Approve this native stage** separately authorizes construction. When its exact
+readback is verified, the strip offers **Inspect next stage** or **Choose next
+part**. A partial result directs you to its retained native prefix and recovery.
+The **Undo native edit**, **Redo native edit** and **Stop / cancel** controls stay
+at the top in every mode. Changing modes grants no additional region, material,
+model or construction authority; none runs an automatic paid model loop.
+
+**Advanced tools** reveals session/library import and save, large examples,
+References and Detail jobs. The Modules page separately expands **Module details,
+palette, repetition and harvesting**. Common placement and connector controls
+remain available without these specialist sections.
 
 The Construction tab separates three kinds of evidence:
 
@@ -135,7 +164,8 @@ templates. **Save modules**, **Import module…**, **Export module…** and
 
 ## Declare meaningful local semantics
 
-Select a module and choose **Edit module semantics…**. The form exposes anchor,
+Select a module, expand **Module details, palette, repetition and harvesting**,
+then choose **Edit module semantics…**. The form exposes anchor,
 allowed grid transforms, material roles, connectors, clearances, protected
 regions, fixed geometry and variable geometry. Geometry, provenance and original
 recipe remain immutable through this editor.
@@ -163,17 +193,35 @@ regions and attachment faces remain protected.
 A compact native connection exercise uses **Stepped bearing foundation** and
 **Tapered monumental pier** on an Empty 512 × 512 World:
 
-The Modules tab scrolls vertically. Native target and snap-candidate controls
-are below the placement and palette controls; scroll down to reach them in a
-small window.
+In Modules, **Add curated templates** sits beside the library browser. Search
+for the part, set **Allowed World region** and **Destination (World cells)**,
+then use the adjacent **Propose placement** button. The visible footprint states
+whether the whole repeated bounding extent fits. A disabled placement button
+explains the out-of-region condition in that summary.
+
+**Choose destination on an inspected canvas** is optional. Select **Inspect
+placement region**, then click the displayed native snapshot to set the
+World-cell destination. This changes coordinates only. A stale inspection or
+changed region refuses picking until reinspected. It does not enlarge the allowed
+region or write native cells. **Use selected stage region** copies the selected
+stage's existing bounds into the placement fields without granting approval.
+
+Expand **Connect to an installed part** for connector inspection and bounded
+pose search. The selected source and native target, matching declared tags,
+contact length, candidate footprint and declared clearances are stated beside
+the controls. A tag match is guidance; only the existing native stage compiler
+admits the complete connection and actual readback verifies its installation.
 
 1. In Modules set the authorized region to X128, Y128, W256, H256. Select the
    foundation, choose identity transform, one column and one row, and destination
    X200, Y250. Choose **Propose placement**.
-2. In Construction choose **Inspect + zero-write preview**. Inspect the source,
-   projection, native checks and refusal conditions. Choose **Approve stage**
-   and wait for actual **completed** status and its retained native result.
-3. Return to Modules and select the pier's `foot` connector. Set the preferred
+2. Proposing opens Construction and the persistent strip offers **Inspect +
+   zero-write preview**. Inspect the source, projection, native checks and refusal
+   conditions. Choose **Approve this native stage** and wait for **Native result
+   verified** and the retained native result. **Approve stage** remains available
+   in the Construction action row with the same one-stage meaning.
+3. Choose **Choose next part**, select the pier, expand **Connect to an installed
+   part**, and choose its `foot` connector. Set the preferred
    destination to X212, Y186. Choose **Inspect native target connectors**, then
    select the completed foundation's `bearing` contact.
 4. Choose **Find bounded snap poses**. The identity proposal at X212, Y186 joins
@@ -181,6 +229,21 @@ small window.
    Searching poses has performed no writes.
 5. Choose **Propose selected snapped placement**, inspect its fresh native
    zero-write preview and explicitly approve. Inspect the final native result.
+
+The keyless WORKFLOW-003 specimen then places **Asymmetric cable gallery** at
+X176/Y154 above the pier. Its lower deck and the pier head share 24 pairs of
+face-adjacent native Hard wall cells. The corpus does not declare a `bearing-24`
+gallery connector: a `deck-4` to `bearing-24` snap is correctly refused. The
+ordinary adjacent placement is explicitly a material connection, not an invented
+connector binding or a structural-support certificate. Preview and approval are
+still separate. Undo restores the foundation/pier plane; Redo restores the exact
+three-part result.
+
+Status updates preserve the selected stage and deliberately inspected result
+view. The Native result pane labels retained actual readback; after Undo it
+remains historical evidence, and later construction requires fresh inspection.
+Do not refresh a completed stage merely to continue: choose a new part or the
+next stage from the persistent strip.
 
 Only contacts retained from completed placements in the current session become
 native targets. Importing a connector declaration does not create a target.
@@ -197,7 +260,7 @@ out-of-region operation refuses before approval.
 
 ## Shape bounded detail deliberately
 
-Open **Detail jobs**. The eight executors are mounted ribs, surface trim, anchored
+Enable **Advanced tools**, then open **Detail jobs**. The eight executors are mounted ribs, surface trim, anchored
 service clutter, framed service panels, mechanical infill, short service routes,
 door/window frames and noncritical edge wear. Every executor has code-owned typed
 parameters. There is no arbitrary code or model response execution field.

@@ -19,6 +19,7 @@ const Catalogue = preload("res://scripts/batch_lab/native_module_catalogue.gd")
 const Flagships = preload("res://scripts/batch_lab/architecture_flagships.gd")
 const HierarchyDemo = preload("res://scripts/batch_lab/architecture_hierarchy_demo.gd")
 const DetailPanel = preload("res://scripts/batch_lab/architecture_detail_panel.gd")
+const CreativeWorkflow = preload("res://scripts/creative_workflow_policy.gd")
 var wb: Node
 var library := Library.new()
 var session: Node
@@ -99,6 +100,34 @@ var _building_starters := false
 var art_proposal_mount: Node
 var art_proposal_dialog: ConfirmationDialog
 var _art_proposal_digest := ""
+var workflow_mode := CreativeWorkflow.DEFAULT_MODE
+var mode_selector := OptionButton.new()
+var advanced_tools := CheckBox.new()
+var workflow_heading := Label.new()
+var workflow_next := Label.new()
+var next_action_button: Button
+var _next_action := ""
+var _session_tools: Control
+var _module_advanced: Control
+var _stage_tools: Control
+var _stage_details: Control
+var _show_module_advanced := CheckBox.new()
+var _show_stage_details := CheckBox.new()
+var _snap_toggle := CheckBox.new()
+var _snap_body: Control
+var placement_canvas: Control
+var placement_canvas_label := Label.new()
+var placement_summary := Label.new()
+var snap_detail := Label.new()
+var _placement_region := Rect2i()
+var _placement_source := ""
+var _stage_list_identity := ""
+var preview_button: Button
+var approve_button: Button
+var next_stage_button: Button
+var place_button: Button
+var snap_button: Button
+var _construction_note := Label.new()
 
 func _ready() -> void:
 	title = "Architecture · native modules and staged construction"
@@ -126,7 +155,8 @@ func _ready() -> void:
 		var restored: Dictionary = library.load_library()
 		_note(str(restored.get("reason","Saved module library loaded.")))
 	_refresh_modules()
-	load_example()
+	_refresh_session()
+	_note("Choose a module or describe your intent. Opening Architecture admits no construction proposal or model request.")
 
 func _row(parent: Node) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -184,19 +214,41 @@ func _build() -> void:
 	margin.add_child(body)
 	var top := HFlowContainer.new()
 	body.add_child(top)
-	_button(top,"Save session…",func() -> void: _choose_file("save_session"))
-	_button(top,"Open session…",func() -> void: _choose_file("open_session"))
-	_button(top,"Save modules",save_modules)
-	_button(top,"Build 8 starter parts",build_starter_parts,"Construct the typed structural parts in private native Batch tiles, then harvest their actual readback. Existing Batch experiments are preserved.")
-	_button(top,"Add curated templates",add_curated_templates,"Add forty code-authored part templates without writing to a World. They remain unexecuted source projections until an exact native replay is observed.")
-	_button(top,"Import module…",func() -> void: _choose_file("import_module"))
-	_button(top,"Import library…",func() -> void: _choose_file("import_library"),"Open a bounded library with its exact source module identities. Imported qualification remains historical.")
-	_button(top,"Export module…",func() -> void: _choose_file("export_module"))
-	_button(top,"Undo native edit",func() -> void: _history(false),"Uses the ordinary Workbench authoring history.")
+	_label(top,"Workflow")
+	for mode: Dictionary in CreativeWorkflow.modes():
+		mode_selector.add_item(str(mode.label))
+		mode_selector.set_item_metadata(mode_selector.item_count-1,str(mode.id))
+	mode_selector.select(CreativeWorkflow.MODE_IDS.find(workflow_mode))
+	mode_selector.item_selected.connect(func(index: int) -> void: set_workflow_mode(str(mode_selector.get_item_metadata(index))))
+	top.add_child(mode_selector)
+	_button(top,"Undo native edit",func() -> void: _history(false),"Uses ordinary Workbench history. A completed result remains historical after Undo.")
 	_button(top,"Redo native edit",func() -> void: _history(true))
-	_button(top,"Stop / cancel",stop_all,"Cancel planning and stop any admitted native work. Already applied cells remain in ordinary Undo history.")
+	_button(top,"Stop / cancel",stop_all,"Stop this workflow. Native changes already acknowledged remain in Undo history.")
+	advanced_tools.text="Advanced tools"
+	advanced_tools.toggled.connect(_show_advanced_tools)
+	top.add_child(advanced_tools)
+	_session_tools=HFlowContainer.new()
+	body.add_child(_session_tools)
+	_button(_session_tools,"Save session…",func() -> void: _choose_file("save_session"))
+	_button(_session_tools,"Open session…",func() -> void: _choose_file("open_session"))
+	_button(_session_tools,"Save modules",save_modules)
+	_button(_session_tools,"Build 8 starter parts",build_starter_parts,"Build and harvest actual native parts in private Batch Worlds.")
+	_button(_session_tools,"Import module…",func() -> void: _choose_file("import_module"))
+	_button(_session_tools,"Import library…",func() -> void: _choose_file("import_library"))
+	_button(_session_tools,"Export module…",func() -> void: _choose_file("export_module"))
+	_session_tools.hide()
+	var progress := PanelContainer.new()
+	body.add_child(progress)
+	var progress_body := VBoxContainer.new()
+	progress.add_child(progress_body)
+	workflow_heading.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	workflow_heading.add_theme_font_size_override("font_size",16)
+	progress_body.add_child(workflow_heading)
+	workflow_next.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	progress_body.add_child(workflow_next)
+	next_action_button=_button(progress_body,"Inspect + zero-write preview",_perform_next_action)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status.max_lines_visible = 3
+	status.max_lines_visible = 2
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	body.add_child(status)
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -213,11 +265,18 @@ func _build() -> void:
 	_file.filters = PackedStringArray(["*.json ; Architecture and module documents"])
 	_file.file_selected.connect(_file_selected)
 	add_child(_file)
+	set_workflow_mode(workflow_mode)
 
 func _build_modules() -> void:
 	var body := _scroll_tab("Modules")
+	var introduction := _label(body,"Choose a part → set the allowed region and destination → propose → preview → approve → verify.")
+	introduction.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var library_actions := HFlowContainer.new()
+	body.add_child(library_actions)
+	_button(library_actions,"Add curated templates",add_curated_templates,"Add forty reusable source templates. This does not write native cells.")
+	_button(library_actions,"Clear search",func() -> void: search.clear(); part_filter.select(0); _refresh_modules())
 	var find := _row(body)
-	search.placeholder_text = "Search names, tags and structural parts"
+	search.placeholder_text = "Search parts: foundation, pier, gallery…"
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search.text_changed.connect(func(_text: String) -> void: _schedule_search())
 	_search_timer.one_shot=true
@@ -230,89 +289,197 @@ func _build_modules() -> void:
 	part_filter.item_selected.connect(func(_index: int) -> void: _refresh_modules())
 	find.add_child(part_filter)
 	var split := HSplitContainer.new()
-	split.custom_minimum_size.y = 270
+	split.custom_minimum_size.y = 190
 	body.add_child(split)
 	modules.custom_minimum_size.x = 250
-	modules.fixed_icon_size = Vector2i(80,56)
+	modules.fixed_icon_size = Vector2i(64,44)
 	modules.icon_mode = ItemList.ICON_MODE_LEFT
-	modules.add_theme_constant_override("v_separation",8)
+	modules.add_theme_constant_override("v_separation",6)
 	modules.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	modules.item_selected.connect(_select_module)
 	split.add_child(modules)
 	module_view = ModuleCanvas.new()
-	module_view.custom_minimum_size = Vector2(270,250)
+	module_view.custom_minimum_size = Vector2(250,190)
 	module_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	split.add_child(module_view)
 	_view_controls(body,module_view)
+	module_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(module_summary)
+	var region := HFlowContainer.new()
+	body.add_child(region)
+	_label(region,"Allowed World region")
+	for spec: Array in [["X",0,2047,16],["Y",0,2047,16],["W",1,512,128],["H",1,512,128]]:
+		area_fields.append(_spin(region,spec[0],spec[1],spec[2],spec[3]))
+	_button(region,"Use selected stage region",use_stage_region,"Copy a reviewed stage's bounds into the placement controls. This does not authorize construction.")
+	var place := HFlowContainer.new()
+	body.add_child(place)
+	_label(place,"Destination (World cells)")
+	origin_fields.append(_spin(place,"X",0,2047,16))
+	origin_fields.append(_spin(place,"Y",0,2047,16))
+	for item: String in Module.TRANSFORMS: transform.add_item(item.replace("_"," "))
+	place.add_child(transform)
+	place_button=_button(place,"Propose placement",propose_placement,"Create a bounded proposal only. Native preview and approval follow separately.")
+	placement_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(placement_summary)
+	for field: SpinBox in area_fields+origin_fields: field.value_changed.connect(func(_value: float) -> void: _placement_settings_changed())
+	transform.item_selected.connect(func(_index: int) -> void: _placement_settings_changed())
+	var canvas_toggle:=CheckBox.new()
+	canvas_toggle.text="Choose destination on an inspected canvas"
+	body.add_child(canvas_toggle)
+	var canvas_body:=VBoxContainer.new()
+	body.add_child(canvas_body)
+	canvas_toggle.toggled.connect(func(value: bool) -> void: canvas_body.visible=value)
+	canvas_body.hide()
+	_button(canvas_body,"Inspect placement region",inspect_placement_region,"Read actual native materials in the allowed region, without writing cells.")
+	placement_canvas_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	placement_canvas_label.text="Inspect the region, then click the canvas to set the top-left destination. Picking changes coordinates only."
+	canvas_body.add_child(placement_canvas_label)
+	placement_canvas=ModuleCanvas.new()
+	placement_canvas.custom_minimum_size=Vector2(280,180)
+	placement_canvas.local_cell_selected.connect(_pick_placement_cell)
+	canvas_body.add_child(placement_canvas)
+	_view_controls(canvas_body,placement_canvas)
+	_snap_toggle.text="Connect to an installed part"
+	body.add_child(_snap_toggle)
+	_snap_body=VBoxContainer.new()
+	body.add_child(_snap_body)
+	_snap_toggle.toggled.connect(func(value: bool) -> void: _snap_body.visible=value)
+	_build_snap(_snap_body)
+	_snap_body.hide()
+	_show_module_advanced.text="Module details, palette, repetition and harvesting"
+	body.add_child(_show_module_advanced)
+	_module_advanced=VBoxContainer.new()
+	body.add_child(_module_advanced)
+	_show_module_advanced.toggled.connect(func(value: bool) -> void: _module_advanced.visible=value)
+	_module_advanced.hide()
 	var guides := HFlowContainer.new()
-	body.add_child(guides)
+	_module_advanced.add_child(guides)
 	module_guides.text = "Show authored / inferred guides"
 	module_guides.button_pressed = true
 	module_guides.toggled.connect(func(value: bool) -> void: module_view.show_guides=value; module_view.queue_redraw())
 	guides.add_child(module_guides)
-	_label(guides,"White anchor · green authored connector · purple inferred · blue clearance · red protected · gold variable")
-	module_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(module_summary)
-	var connector_row := _row(body)
-	_label(connector_row,"Inspect connector")
-	source_connector.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	source_connector.item_selected.connect(func(index: int) -> void:
-		module_view.selected_connector=str(source_connector.get_item_metadata(index))
-		module_view.queue_redraw())
-	connector_row.add_child(source_connector)
-	_button(guides,"Edit module semantics…",edit_semantics,"Edit anchor, roles, connectors and local regions as explicit authored metadata. Geometry and provenance stay read-only.")
+	var legend:=_label(_module_advanced,"White anchor · green declared connector · purple inferred · blue clearance · red protected · gold variable. Declarations are not installed contacts.")
+	legend.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_button(guides,"Edit module semantics…",edit_semantics,"Explicit metadata edits. Geometry and provenance remain read-only.")
 	inspect.editable = false
-	body.add_child(inspect)
+	_module_advanced.add_child(inspect)
 	inspect.hide()
 	module_semantics = SemanticsEditor.new()
 	module_semantics.library = library
 	module_semantics.committed.connect(func(_id: String) -> void: _selected_content=""; _refresh_modules(); _result(library.save()))
 	add_child(module_semantics)
-	var name_row := _row(body)
+	var name_row := HFlowContainer.new()
+	_module_advanced.add_child(name_row)
 	_label(name_row,"Name")
 	module_name.text = "Native structural part"
-	module_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	module_name.custom_minimum_size.x=180
 	name_row.add_child(module_name)
 	_label(name_row,"Tags")
 	module_tags.placeholder_text = "industrial, support"
-	module_tags.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	module_tags.custom_minimum_size.x=160
 	name_row.add_child(module_tags)
 	for part: String in Module.PART_TYPES: module_kind.add_item(part.replace("_"," "))
 	module_kind.select(Module.PART_TYPES.size()-1)
 	name_row.add_child(module_kind)
 	_button(name_row,"Rename / tag",annotate_module)
-	var region := _row(body)
-	_label(region,"Harvest / authorized region")
-	for spec: Array in [["X",0,2047,16],["Y",0,2047,16],["W",1,512,128],["H",1,512,128]]:
-		area_fields.append(_spin(region,spec[0],spec[1],spec[2],spec[3]))
-	var harvest := _row(body)
-	_button(harvest,"Harvest native region",harvest_region,"Capture actual stored material identities. Geometry is observed; structural semantics remain explicitly authored.")
+	var harvest := HFlowContainer.new()
+	_module_advanced.add_child(harvest)
+	_button(harvest,"Harvest native region",harvest_region,"Capture actual stored materials from the allowed World region.")
 	_button(harvest,"Harvest selected Batch tile",harvest_selected_tile)
 	allow_turns.text = "Allow grid mirror / quarter turns"
-	allow_turns.tooltip_text = "Explicit author permission. This does not establish support orientation or physical suitability."
 	harvest.add_child(allow_turns)
-	var place := _row(body)
-	_label(place,"Placement")
-	origin_fields.append(_spin(place,"X",0,2047,16))
-	origin_fields.append(_spin(place,"Y",0,2047,16))
-	for item: String in Module.TRANSFORMS: transform.add_item(item.replace("_"," "))
-	place.add_child(transform)
-	columns = _spin(place,"Columns",1,8,1)
-	rows = _spin(place,"Rows",1,8,1)
-	gap = _spin(place,"Gap",0,128,8)
-	var variant := _row(body)
-	_label(body,"Compatible material roles · unchanged geometry uses the original material identities")
-	body.add_child(palette_controls)
+	var repeat := HFlowContainer.new()
+	_module_advanced.add_child(repeat)
+	columns = _spin(repeat,"Columns",1,8,1)
+	rows = _spin(repeat,"Rows",1,8,1)
+	gap = _spin(repeat,"Gap",0,128,8)
+	for field: SpinBox in [columns,rows,gap]: field.value_changed.connect(func(_value: float) -> void: _placement_settings_changed())
+	_label(_module_advanced,"Compatible material roles · Keep original retains exact material identities")
+	_module_advanced.add_child(palette_controls)
 	palette.text = "{}"
-	# Kept as a bounded programmatic value for existing typed integrations; the
-	# ordinary flow uses named role/material choices instead of JSON entry.
 	palette.max_length = 8192
-	body.add_child(palette)
+	_module_advanced.add_child(palette)
 	palette.hide()
+	var variant := HFlowContainer.new()
+	_module_advanced.add_child(variant)
 	seed = _spin(variant,"Seed",0,2147483647,37901)
 	keep = _spin(variant,"Detail retained",0,1,1,0.05)
-	_button(variant,"Propose placement",propose_placement,"Create a finite stage; inspect and approve its actual footprint before native construction.")
-	_build_snap(body)
+
+func set_workflow_mode(value: String) -> void:
+	var profile:=CreativeWorkflow.profile(value)
+	workflow_mode=str(profile.id)
+	mode_selector.select(CreativeWorkflow.MODE_IDS.find(workflow_mode))
+	mode_selector.tooltip_text=str(profile.description)
+	if is_instance_valid(_module_advanced):
+		_show_module_advanced.button_pressed=bool(profile.show_advanced)
+		_show_stage_details.button_pressed=bool(profile.show_stage_details)
+		stage_list.visible=workflow_mode!="rapid" or _show_stage_details.button_pressed
+		evidence_text.visible=bool(profile.show_stage_details)
+		advanced_tools.button_pressed=bool(profile.show_advanced)
+		_show_advanced_tools(bool(profile.show_advanced))
+	_refresh_workflow_strip()
+
+func _show_advanced_tools(value: bool) -> void:
+	if is_instance_valid(_session_tools): _session_tools.visible=value
+	if is_instance_valid(_stage_tools): _stage_tools.visible=value
+	# Existing tab indices and owned controllers remain stable. Only specialist
+	# pages are folded; routine placement and intent planning always stay visible.
+	if tabs.get_tab_count()>4:
+		tabs.set_tab_hidden(2,not value)
+		tabs.set_tab_hidden(4,not value)
+		if not value and tabs.current_tab in [2,4]: tabs.current_tab=0
+
+func use_stage_region() -> void:
+	if session==null or session.stage().is_empty(): _note("Choose a construction stage first, or enter the allowed World region."); return
+	var source: Array=session.stage().region
+	for index: int in 4: area_fields[index].value=int(source[index])
+	_note("Selected stage region copied. Preview and native approval are still required for any placement.")
+
+func _placement_controls_changed() -> void:
+	if not is_instance_valid(columns) or not is_instance_valid(rows): return
+	var module:=_selected_module()
+	if module.is_empty():
+		placement_summary.text="Add curated templates and select a part. No native cells have changed."
+		if is_instance_valid(place_button): place_button.disabled=true
+		return
+	var size: Vector2i=Module.transformed_size(Vector2i(module.extent[0],module.extent[1]),Module.TRANSFORMS[transform.selected])
+	var footprint:=Rect2i(Vector2i(int(origin_fields[0].value),int(origin_fields[1].value)),Vector2i(int(columns.value)*(size.x+int(gap.value))-int(gap.value),int(rows.value)*(size.y+int(gap.value))-int(gap.value)))
+	var fits:=_region().encloses(footprint)
+	placement_summary.text="Proposed footprint X%d Y%d · %d × %d cells · %d part(s) · %d declared clearance(s). %s" % [footprint.position.x,footprint.position.y,footprint.size.x,footprint.size.y,int(columns.value)*int(rows.value),module.clearances.size(),"Inside the selected region; native preview still checks materials and protection." if fits else "Outside the selected region. Move the destination or explicitly adjust the region before proposing."]
+	if is_instance_valid(place_button): place_button.disabled=not fits or authoring_busy()
+	if not _placement_source.is_empty() and _region()!=_placement_region:
+		placement_canvas_label.text="Region controls changed. Inspect the new region before picking coordinates. The retained image is historical."
+
+func _placement_settings_changed() -> void:
+	_placement_controls_changed()
+	_invalidate_snap_poses()
+
+func inspect_placement_region() -> void:
+	if authoring_busy(): _note("Wait for the current native action."); return
+	var epoch:=_epoch
+	var captured: Dictionary=await session.inspect_region(_region())
+	if epoch!=_epoch: return
+	if not _result(captured): return
+	var inspected: Dictionary=session.inspection_view()
+	if not inspected.get("ok",false) or inspected.get("stale",true): return
+	_placement_region=Compiler.rect(inspected.region)
+	_placement_source=str(inspected.source_sha256)
+	placement_canvas.set_result(ImageTexture.create_from_image(Controller.material_image(inspected.cells,_placement_region.size)),_placement_region.size,inspected.cells,"Inspected native placement region; click changes destination only")
+	placement_canvas.set_semantics({})
+	placement_canvas.fit()
+	placement_canvas_label.text="Inspected X%d Y%d · %d × %d cells. Click to choose the destination; no native construction occurs." % [_placement_region.position.x,_placement_region.position.y,_placement_region.size.x,_placement_region.size.y]
+
+func _pick_placement_cell(cell: Vector2i) -> void:
+	if authoring_busy(): _note("Wait for native acknowledgement before changing the destination."); return
+	var inspected: Dictionary=session.inspection_view()
+	if _placement_source.is_empty() or _placement_region!=_region() or not inspected.get("ok",false) or inspected.get("stale",true) or inspected.get("source_sha256")!=_placement_source:
+		placement_canvas_label.text="The inspected canvas is stale. Inspect placement region again; no coordinates or native cells changed."
+		return
+	if not Rect2i(Vector2i.ZERO,_placement_region.size).has_point(cell): return
+	var point:=_placement_region.position+cell
+	origin_fields[0].value=point.x
+	origin_fields[1].value=point.y
+	placement_canvas_label.text="Destination selected: X%d Y%d (World cells). Propose placement, then review its zero-write preview." % [point.x,point.y]
 
 func _actions() -> Node:
 	return workflow if is_instance_valid(workflow) else session
@@ -389,19 +556,62 @@ func _art_proposal_changed(message: String) -> void:
 		art_proposal_dialog.hide()
 
 func _build_snap(parent: Node) -> void:
-	_label(parent,"Connection proposals · exact grid poses against inspected native contacts")
+	var intro:=_label(parent,"Connect a declared source face to a freshly inspected installed face. A template declaration alone is not a native target.")
+	intro.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var source_row:=HFlowContainer.new()
+	parent.add_child(source_row)
+	_label(source_row,"Source connector")
+	source_connector.custom_minimum_size.x=270
+	source_connector.item_selected.connect(func(index: int) -> void:
+		module_view.selected_connector=str(source_connector.get_item_metadata(index))
+		module_view.queue_redraw()
+		_invalidate_snap_poses()
+		_describe_snap_target())
+	source_row.add_child(source_connector)
 	var row:=HFlowContainer.new()
 	parent.add_child(row)
 	_button(row,"Inspect native target connectors",inspect_snap_targets)
 	row.add_child(target_connector)
-	target_connector.custom_minimum_size.x=280
+	target_connector.custom_minimum_size.x=260
+	target_connector.item_selected.connect(func(_index: int) -> void: _invalidate_snap_poses(); _describe_snap_target())
 	_button(row,"Find bounded snap poses",find_snap_poses)
 	snap_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(snap_status)
-	snap_status.text="Targets are contacts from completed native placements in this session. Inspect the authorized region; imported declarations alone are not target authority."
-	snap_list.custom_minimum_size.y=100
+	snap_status.text="Place and verify a foundation first, then inspect native target connectors in the allowed region."
+	snap_list.custom_minimum_size.y=92
+	snap_list.item_selected.connect(_describe_snap_candidate)
 	parent.add_child(snap_list)
-	_button(parent,"Propose selected snapped placement",propose_snap,"Create one content-pinned stage with an explicit connector binding; fresh native preview and approval still follow.")
+	snap_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(snap_detail)
+	snap_button=_button(parent,"Propose selected snapped placement",propose_snap,"Create one pinned stage. Preview and native construction approval remain separate.")
+	snap_button.disabled=true
+
+func _invalidate_snap_poses() -> void:
+	_snap_candidates.clear(); _snap_request.clear(); snap_list.clear()
+	if is_instance_valid(snap_button): snap_button.disabled=true
+	snap_detail.text="No current pose selected. Find bounded snap poses after selecting the source and target connectors."
+
+func _describe_snap_target() -> void:
+	if target_connector.selected<0 or target_connector.selected>=_snap_inventory.get("targets",[]).size(): return
+	var target: Dictionary=_snap_inventory.targets[target_connector.selected]
+	var source: Dictionary={}
+	for connector: Dictionary in _selected_module().get("attachments",[]):
+		if source_connector.selected>=0 and connector.id==source_connector.get_item_metadata(source_connector.selected): source=connector; break
+	var shared: Array=[]
+	for tag: String in source.get("compatibility",[]):
+		if tag in target.get("compatibility",[]): shared.append(tag)
+	snap_status.text="Inspected target %s · %s · World %s → %s
+%s. Pose search still checks facing, full contact, footprint, clearance and reservations." % [target.get("id",""),target.get("role","declared contact"),str(target.get("point",[])),str(target.get("end",target.get("point",[]))),"Matching declared tags: "+", ".join(shared) if not shared.is_empty() else "No matching declared tags: choose another face or compatible part"]
+
+func _describe_snap_candidate(index: int) -> void:
+	if index<0 or index>=_snap_candidates.size(): return
+	var candidate: Dictionary=_snap_candidates[index]
+	var module:=_selected_module()
+	var pose: Dictionary=candidate.placement
+	var extent: Vector2i=Module.transformed_size(Vector2i(module.extent[0],module.extent[1]),str(pose.transform))
+	snap_detail.text="Selected pose: %s · World %s · footprint %d × %d · %d contact cells
+%d declared clearance(s) checked by search. Proposal only; inspect the fresh native preview before approval." % [pose.transform,str(pose.origin),extent.x,extent.y,candidate.contact.cell_count,module.clearances.size()]
+	if is_instance_valid(snap_button): snap_button.disabled=authoring_busy()
 
 func inspect_snap_targets() -> void:
 	if _harvesting or _building_starters or _actions().busy(): _note("Wait for the current native action."); return
@@ -412,13 +622,14 @@ func inspect_snap_targets() -> void:
 	_snap_inventory=session.connection_targets()
 	target_connector.clear(); snap_list.clear(); _snap_candidates.clear(); _snap_request.clear()
 	for target: Dictionary in _snap_inventory.get("targets",[]):
-		target_connector.add_item("%s / %s · %s" % [target.module_instance,target.id,str(target.point)])
+		target_connector.add_item("%s · %s · %s" % [target.id,", ".join(target.get("compatibility",[])),str(target.point)])
 	target_connector.disabled=target_connector.item_count==0
 	snap_status.text="%d contact descriptor(s) rechecked against the current native snapshot. This verifies contact material cells, not the whole part or physical support. %d omitted revision(s)." % [target_connector.item_count,_snap_inventory.get("omissions",[]).size()]
+	if target_connector.item_count>0: _describe_snap_target()
 	_refresh_result_views(true)
 
 func find_snap_poses() -> void:
-	_snap_candidates.clear(); snap_list.clear(); _snap_request.clear()
+	_invalidate_snap_poses()
 	var module:=_selected_module()
 	if module.is_empty() or source_connector.item_count==0 or str(source_connector.get_item_metadata(source_connector.selected)).is_empty(): snap_status.text="Select a version 2 source module and declared connector."; return
 	if target_connector.selected<0 or target_connector.selected>=_snap_inventory.get("targets",[]).size(): snap_status.text="Inspect and select a native target connector first."; return
@@ -455,7 +666,7 @@ func find_snap_poses() -> void:
 		snap_list.add_item("%s at %s · %d contact cells · %s ↔ %s" % [placement.transform,str(placement.origin),candidate.contact.cell_count,str(candidate.contact.a_span),str(candidate.contact.b_span)])
 	_snap_request={"module_id":module.id,"module_sha256":module.content_sha256,"instance_id":instance,"source_sha256":inspected.source_sha256,
 		"generation":inspected.generation,"region":inspected.region.duplicate(),"palette":palette_value.duplicate(),"variation":controls.variation.duplicate()}
-	if not _snap_candidates.is_empty(): snap_list.select(0)
+	if not _snap_candidates.is_empty(): snap_list.select(0); _describe_snap_candidate(0)
 	snap_status.text="%d zero-write pose proposal(s) · %d considered%s. Contact spans are exact grid declarations; native preview still checks permissions, protected geometry and current capacity." % [_snap_candidates.size(),answer.get("considered",0)," · finite search exhausted" if answer.get("truncated",false) else ""]
 	if _snap_candidates.is_empty(): snap_status.text+="\n"+"; ".join(answer.get("reasons",[]))
 
@@ -468,6 +679,11 @@ func propose_snap() -> void:
 	if module.get("content_sha256")!=_snap_request.get("module_sha256") or not inspected.get("ok",false) or inspected.get("stale",true) or inspected.source_sha256!=_snap_request.source_sha256:
 		_note("Source module or native inspection changed. Find fresh snap poses."); return
 	var candidate: Dictionary=_snap_candidates[selection[0]]
+	if target_connector.selected<0 or target_connector.selected>=_snap_inventory.get("targets",[]).size():
+		_note("Select and inspect the intended native target again."); return
+	var target: Dictionary=_snap_inventory.targets[target_connector.selected]
+	if str(target.module_instance)!=str(candidate.target.instance) or str(target.id)!=str(candidate.target.connector):
+		_note("Target selection changed. Find fresh snap poses before proposing."); return
 	var current_palette: Variant=JSON.parse_string(palette.text)
 	if not current_palette is Dictionary or Module.json_bytes(current_palette)!=Module.json_bytes(_snap_request.palette) or \
 		Module.json_bytes({"seed":int(seed.value),"keep_fraction":keep.value})!=Module.json_bytes(_snap_request.variation) or _region()!=Compiler.rect(_snap_request.region) or \
@@ -486,7 +702,11 @@ func _build_stages() -> void:
 	var body := VBoxContainer.new()
 	body.name = "Construction"
 	tabs.add_child(body)
-	var top := _row(body)
+	_construction_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(_construction_note)
+	_stage_tools=VBoxContainer.new()
+	body.add_child(_stage_tools)
+	var top := _row(_stage_tools)
 	for family: String in Examples.families(): example.add_item(family)
 	for family: String in ModuleCompositions.families(): example.add_item(family)
 	example.tooltip_text = "Six typed side elevations and three compositions of harvested starter parts. Build the starter library before loading a modular example."
@@ -494,7 +714,7 @@ func _build_stages() -> void:
 	top.add_child(example)
 	_button(top,"Load example",load_example)
 	_button(top,"Import typed plan…",func() -> void: _choose_file("import_plan"))
-	var large:=_row(body)
+	var large:=_row(_stage_tools)
 	for family: String in Flagships.families():
 		var extent: Vector2i=Flagships.extent(family)
 		flagship.add_item("%s · %d × %d" % [Flagships.TITLES[family],extent.x,extent.y])
@@ -503,7 +723,7 @@ func _build_stages() -> void:
 	large.add_child(flagship)
 	_button(large,"Load flagship tasks",load_flagship,"Load a finite hierarchy into the existing World. A smaller World is refused; use ordinary New to choose the stated size first. Loading does not construct or erase geometry.")
 	var workshop := HFlowContainer.new()
-	body.add_child(workshop)
+	_stage_tools.add_child(workshop)
 	_button(workshop,"Load delegated workshop",load_delegated_workshop,"Load a finite proposal with three bounded local workers. Requires a 512 × 512 World and the curated parts; nothing is approved or constructed.")
 	workshop_revision_button=_button(workshop,"Propose clear access gallery",revise_workshop_gallery,"Replace the selected workshop access proposal with a side gallery around the protected passage. Preview and approval remain separate.")
 	workshop_recovery_button=_button(workshop,"Propose recovery from stopped trial",recover_workshop,"Requires the current workshop's acknowledged partial cladding receipt and an unchanged native region. Loading recovery does not apply it.")
@@ -514,7 +734,7 @@ func _build_stages() -> void:
 	left.custom_minimum_size.x = 310
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	split.add_child(left)
-	stage_list.custom_minimum_size.y = 120
+	stage_list.custom_minimum_size.y = 84
 	stage_list.item_selected.connect(func(index: int) -> void:
 		var answer: Dictionary = _actions().select(index)
 		if answer.ok: _last_stage = ""; _refresh_session())
@@ -526,24 +746,30 @@ func _build_stages() -> void:
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details_scroll.add_child(details)
-	_label(details,"Stage intent")
+	_show_stage_details.text="Inspect / revise stage details"
+	details.add_child(_show_stage_details)
+	_stage_details=VBoxContainer.new()
+	details.add_child(_stage_details)
+	_show_stage_details.toggled.connect(func(value: bool) -> void: _stage_details.visible=value; stage_list.visible=workflow_mode!="rapid" or value; evidence_text.visible=value)
+	_stage_details.hide()
+	_label(_stage_details,"Stage intent")
 	stage_intent.custom_minimum_size.y = 70
 	stage_intent.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	details.add_child(stage_intent)
+	_stage_details.add_child(stage_intent)
 	var region := HFlowContainer.new()
-	details.add_child(region)
+	_stage_details.add_child(region)
 	for spec: Array in [["X",0,2047,0],["Y",0,2047,0],["W",1,512,128],["H",1,512,128]]:
 		stage_region.append(_spin(region,spec[0],spec[1],spec[2],spec[3]))
 	stage_brief.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.add_child(stage_brief)
-	stage_parts.custom_minimum_size.y = 100
+	stage_parts.custom_minimum_size.y = 80
 	details.add_child(stage_parts)
 	stage_advanced.text = "Advanced typed stage · optional paged editor"
 	stage_advanced.toggled.connect(func(value: bool) -> void:
 		stage_editor.visible=value
 		if value and not session.plan.is_empty(): stage_editor.text=JSON.stringify(session.stage(),"  "))
-	details.add_child(stage_advanced)
-	details.add_child(stage_editor)
+	_stage_details.add_child(stage_advanced)
+	_stage_details.add_child(stage_editor)
 	stage_editor.hide()
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -557,21 +783,20 @@ func _build_stages() -> void:
 	preview_label.text = "No current approval preview."
 	native_label.text = "No verified native result retained for this stage."
 	evidence_text.editable = false
-	evidence_text.custom_minimum_size.y = 96
+	evidence_text.custom_minimum_size.y = 64
 	evidence_text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	right.add_child(evidence_text)
 	var actions := HFlowContainer.new()
 	body.add_child(actions)
 	prepare_local_button=_button(actions,"Prepare local job",prepare_local_job,"For a ready delegated task, inspect its actual source and prepare a finite procedural proposal. Preview and approval remain separate owner decisions.")
 	prepare_local_button.disabled=true
-	_button(actions,"Inspect + zero-write preview",preview_stage)
-	_button(actions,"Approve stage",approve_stage)
+	preview_button=_button(actions,"Inspect + zero-write preview",preview_stage)
+	approve_button=_button(actions,"Approve stage",approve_stage)
 	_button(actions,"Revise stage",revise_stage)
 	_button(actions,"Skip stage",func() -> void: _actions().skip())
 	_button(actions,"Stop / cancel",stop_all)
-	_button(actions,"Next stage",func() -> void:
-		if not session.plan.is_empty():
-			if _actions().select(mini(session.selected+1,session.plan.stages.size()-1)).ok: _last_stage=""; _refresh_session())
+	next_stage_button=_button(actions,"Next stage",_select_next_stage)
+	_button(actions,"Choose next part",continue_assembly)
 
 func _result_pane(name_text: String, label: Label) -> Control:
 	var body := VBoxContainer.new()
@@ -582,7 +807,7 @@ func _result_pane(name_text: String, label: Label) -> Control:
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	body.add_child(label)
 	var view := View.new()
-	view.custom_minimum_size = Vector2(310,220)
+	view.custom_minimum_size = Vector2(280,160)
 	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(view)
 	_view_controls(body,view)
@@ -660,6 +885,7 @@ func _refresh_modules() -> void:
 		_selected_content=""
 		module_view.set_result(null,Vector2i.ZERO,PackedByteArray(),"No selected native module")
 		module_view.set_semantics({})
+	_placement_controls_changed()
 
 func _schedule_search() -> void:
 	_search_timer.start()
@@ -738,7 +964,8 @@ func _select_module(index: int) -> void:
 	var value := library.get_module(module_ids[index])
 	var checked := Module.validate(value)
 	if not checked.ok: _result(checked); return
-	if _selected_content!=value.content_sha256:
+	var content_changed: bool=_selected_content!=value.content_sha256
+	if content_changed:
 		module_view.set_result(ImageTexture.create_from_image(Controller.material_image(checked.cells,checked.extent)),checked.extent,checked.cells,"Exact stored native material identities · authored guides are separate")
 		module_view.set_semantics(value)
 		module_view.fit()
@@ -768,7 +995,10 @@ func _select_module(index: int) -> void:
 	module_tags.text = ", ".join(value.tags)
 	module_kind.select(Module.PART_TYPES.find(value.part_type))
 	for i: int in transform.item_count: transform.set_item_disabled(i,Module.TRANSFORMS[i] not in value.allowed_transforms)
-	transform.select(Module.TRANSFORMS.find(value.allowed_transforms[0]))
+	if content_changed or transform.selected<0 or Module.TRANSFORMS[transform.selected] not in value.allowed_transforms:
+		transform.select(Module.TRANSFORMS.find(value.allowed_transforms[0]))
+	_placement_controls_changed()
+	if content_changed: _invalidate_snap_poses()
 
 func harvest_region() -> void:
 	if session.busy() or _harvesting: _note("Wait for the current architecture action."); return
@@ -904,6 +1134,7 @@ func propose_placement() -> void:
 		_last_stage = ""
 		tabs.current_tab = 1
 		_refresh_session()
+		_note("Placement proposed. No native writes. Inspect + zero-write preview is the next action.")
 
 func load_example() -> void:
 	if session==null or example.item_count==0: return
@@ -1016,10 +1247,17 @@ func _refresh_session() -> void:
 	if is_instance_valid(workshop_revision_button): workshop_revision_button.disabled=not (workshop_current and selected_state.get("id")=="access-gallery" and selected_state.get("state")!="completed")
 	if is_instance_valid(workshop_recovery_button): workshop_recovery_button.disabled=not (workshop_current and selected_state.get("id")=="cladding-trial" and selected_state.get("state")=="partial")
 	_note(str(summary.message))
-	stage_list.clear()
-	if not summary.stages.is_empty():
+	var list_identity:=str(summary.plan_id)+"/"+str(summary.stages.map(func(item: Dictionary) -> String: return str(item.id)))
+	var scroll_value:=stage_list.get_v_scroll_bar().value
+	if list_identity!=_stage_list_identity:
+		stage_list.clear()
 		for item: Dictionary in summary.stages: stage_list.add_item(str(item.title)+" · "+str(item.state))
+		_stage_list_identity=list_identity
+	else:
+		for index: int in summary.stages.size(): stage_list.set_item_text(index,str(summary.stages[index].title)+" · "+str(summary.stages[index].state))
+	if not summary.stages.is_empty():
 		stage_list.select(summary.selected)
+		stage_list.get_v_scroll_bar().value=scroll_value
 		var selected: Dictionary = summary.stages[summary.selected]
 		var identity := "%d/%s" % [int(summary.revision),str(selected.id)]
 		if identity!=_last_stage:
@@ -1037,6 +1275,7 @@ func _refresh_session() -> void:
 			"none" if selected.depends_on.is_empty() else ", ".join(selected.depends_on),
 			"Blocked by: "+", ".join(selected.blocked_by) if not selected.blocked_by.is_empty() else "Dependencies currently satisfied."]
 		if not budget.is_empty(): stage_brief.text+="\nHost compilation: %d native checks · %d changed cells · %d scan bound" % [budget.get("checked_cells",0),budget.get("changed_cells",0),budget.get("conservative_scan_bound",0)]
+		elif selected.state=="completed": stage_brief.text+="\nStage verified. Native result shows actual counts; choose another part or next stage."
 		else: stage_brief.text+="\nNo current host budget. Inspect + preview computes actual footprint and cost."
 		if coordinated.get("prepared_local_job",false): stage_brief.text+="\nLOCAL JOB PREPARED · source-bound proposal only; preview and approval are still required."
 		elif coordinated.get("can_prepare_local_job",false): stage_brief.text+="\nReady delegated task. Prepare local job before previewing its actual proposed geometry."
@@ -1051,7 +1290,97 @@ func _refresh_session() -> void:
 			_refresh_result_views()
 			_last_view_state=view_state
 	if not summary.has_current_preview:
-		preview_label.text = "NO CURRENT APPROVAL PREVIEW · any visible projection is retained history. Inspect + preview again before approval; it is not the live World."
+		preview_label.text = "NO CURRENT APPROVAL PREVIEW · retained projection is historical. Completed stages need no new preview; a new or revised stage needs inspection before approval."
+	_refresh_workflow_strip()
+
+func _refresh_workflow_strip() -> void:
+	if session==null or not is_instance_valid(next_action_button): return
+	var summary: Dictionary=session.summary()
+	var selected: Dictionary=summary.stages[summary.selected] if summary.get("selected",-1)>=0 and summary.selected<summary.stages.size() else {}
+	var state: String=str(selected.get("state","idle"))
+	var native: Dictionary=selected.get("native_result",{})
+	var verified: bool=state=="completed" and native.get("same_stage",false) and native.get("status")=="completed" and not str(native.get("result_sha256","")).is_empty()
+	var current_preview: bool=summary.get("has_current_preview",false) and state=="previewed"
+	var canonical: String={"proposed":"idle","inspecting":"preview","previewed":"construction_approval","queued":"execution","partial":"failed"}.get(state,state)
+	if session.get("_verifying")==true: canonical="verification"
+	var present:=CreativeWorkflow.presentation(canonical,{"proposal_admitted":not selected.is_empty(),"preview_ready":current_preview,"native_verified":verified,"native_changed":native.get("changed_cells",0)})
+	workflow_heading.text=str(present.label)
+	var stage_position:="Stage %d/%d" % [summary.selected+1,summary.stages.size()] if not selected.is_empty() else "No construction proposal"
+	var next_text:=""
+	_next_action="preview"
+	next_action_button.disabled=authoring_busy()
+	if selected.is_empty():
+		workflow_heading.text="Choose a module or describe your intent"
+		next_text="Add curated templates in Modules, choose a part and set its allowed World region."
+		_next_action="choose_part"
+	elif authoring_busy():
+		next_text="Wait for native acknowledgement. Stop / cancel is always available; construction is incremental."
+		_next_action="wait"
+	elif verified:
+		workflow_heading.text="Native result verified · %d changed cells" % int(native.changed_cells)
+		next_text="The exact retained readback matches this stage. Undo/Redo changes native history."
+		_next_action="next_stage" if summary.selected+1<summary.stages.size() else "choose_part"
+	elif state=="partial":
+		workflow_heading.text="Construction stopped with a retained native prefix"
+		next_text="Inspect actual changed cells and the refusal. Use Undo or revise explicitly; do not assume rollback."
+		_next_action="inspect_result"
+	elif current_preview:
+		var budget: Dictionary=selected.get("host_budget",{})
+		next_text="Zero-write preview predicts %d changes from %d checked cells. Approve only this stage; actual results follow native readback." % [budget.get("changed_cells",0),budget.get("checked_cells",0)]
+		_next_action="approve"
+	elif state in ["refused","cancelled"]:
+		next_text="%s Review the blocker or revise the stage, then inspect a fresh preview. No new approval is retained." % ("Cancelled." if state=="cancelled" else "Refused.")
+	elif not selected.get("blocked_by",[]).is_empty():
+		next_text="This stage depends on: %s. Select and verify its prerequisites before continuing." % ", ".join(selected.blocked_by)
+		next_action_button.disabled=true
+	else:
+		workflow_heading.text="Proposal admitted · awaiting inspection"
+		next_text="Inspect the native source and zero-write preview. A proposal has not written any cells."
+	var coordinated: Dictionary=workflow.summary() if is_instance_valid(workflow) else {}
+	if not authoring_busy() and coordinated.get("can_prepare_local_job",false):
+		next_text="This delegated stage first needs a bounded local proposal from its inspected source."
+		_next_action="prepare_local"
+	workflow_next.text=stage_position+" · "+next_text
+	var captions:={"preview":"Inspect + zero-write preview","approve":"Approve this native stage","next_stage":"Inspect next stage","choose_part":"Choose next part","wait":"Waiting for native acknowledgement…","inspect_result":"Inspect partial native result","prepare_local":"Prepare bounded local job"}
+	next_action_button.text="Choose a part" if selected.is_empty() and _next_action=="choose_part" else str(captions.get(_next_action,"Inspect proposal"))
+	_construction_note.text=stage_position+" · "+str(selected.get("title","Choose a part in Modules or an offline example in Advanced tools."))+"
+"+next_text
+	if is_instance_valid(preview_button):
+		preview_button.disabled=authoring_busy() or selected.is_empty() or state=="completed" or not selected.get("blocked_by",[]).is_empty()
+		preview_button.tooltip_text="Already verified; choose another part or next stage." if state=="completed" else "Inspect current materials and calculate a zero-write projection."
+	if is_instance_valid(approve_button):
+		approve_button.disabled=authoring_busy() or not current_preview
+		approve_button.tooltip_text="A fresh admitted zero-write preview is required." if not current_preview else "Authorize only this exact stage. The native owner rechecks source and constraints."
+	if is_instance_valid(next_stage_button): next_stage_button.disabled=authoring_busy() or summary.selected+1>=summary.stages.size()
+
+func _perform_next_action() -> void:
+	match _next_action:
+		"preview": tabs.current_tab=1; await preview_stage()
+		"approve": tabs.current_tab=1; await approve_stage()
+		"next_stage": _select_next_stage()
+		"choose_part": continue_assembly()
+		"prepare_local": tabs.current_tab=1; await prepare_local_job()
+		"inspect_result":
+			tabs.current_tab=1
+			result_tabs.current_tab=2
+			_show_stage_details.button_pressed=true
+			_note("Review the retained native prefix and its reason. Undo, or revise the bounded stage before another fresh preview and approval.")
+
+func _select_next_stage() -> void:
+	if session==null or session.plan.is_empty() or authoring_busy(): return
+	if _actions().select(mini(session.selected+1,session.plan.stages.size()-1)).ok:
+		_last_stage=""
+		tabs.current_tab=1
+		_refresh_session()
+
+func continue_assembly() -> void:
+	if authoring_busy(): _note("Wait for native acknowledgement before choosing the next part."); return
+	tabs.current_tab=0
+	search.clear()
+	part_filter.select(0)
+	_refresh_modules()
+	search.grab_focus()
+	_note("Choose the next part. Connect to an installed part finds freshly inspected native targets; every new placement still needs preview and approval.")
 
 func _refresh_result_views(force := false) -> void:
 	var inspected: Dictionary=session.inspection_view()
@@ -1066,7 +1395,7 @@ func _refresh_result_views(force := false) -> void:
 	else: source_label.text=str(inspected.get("reason","No inspected native source."))
 	var retained: Dictionary=session.native_result_view()
 	if retained.get("ok",false):
-		var result_key := "%s/%s" % [retained.stage_id,retained.source_sha256]
+		var result_key := "%s/%s/%s/%s" % [retained.stage_id,retained.source_sha256,str(retained.generation),str(retained.native_receipts_sha256)]
 		if result_key!=_last_native:
 			var region:=Compiler.rect(retained.region)
 			native_view.set_result(ImageTexture.create_from_image(Controller.material_image(retained.cells,region.size)),region.size,retained.cells,"Verified native material result retained at stage retirement")
@@ -1096,7 +1425,8 @@ func _history(redo: bool) -> void:
 		# must be re-established after the owner edits its authored geometry.
 		for identity: String in session.states:
 			if session.states[identity]=="completed": session.states[identity]="proposed"
-		_note("Ordinary native history requested. Stage dependencies now require fresh inspection and approval.")
+		_refresh_session()
+		_note("Ordinary native history requested. Wait for acknowledgement. Retained receipts describe earlier construction; dependencies need fresh inspection.")
 	else: _note(wb.message)
 
 func _choose_file(action: String) -> void:
