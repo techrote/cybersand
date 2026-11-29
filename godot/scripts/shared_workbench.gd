@@ -18,6 +18,7 @@ const RESPONSE_LABELS := ["LA-SA · selective arrivals","LA · all events","LA �
 const ZOOMS := [Vector2i(240,135),Vector2i(480,270),Vector2i(960,540)]
 const TOOL_NAMES := ["Paint","Place body","Select body","Move selected","Place source","Grab physical part","Place / rotate (paused)"]
 var actor_interaction: RefCounted
+var input_policy: Node
 var _pending_sandbox_demo := ""
 var _generated_dialog := preload("res://scripts/workbench_generator_dialog.gd").new()
 var _materials_lab_window: Window
@@ -259,6 +260,9 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 		if child != host.world_view: child.hide()
 	layout.add_child(self)
 	layout.move_child(self,0)
+	input_policy = preload("res://scripts/workbench_input_policy.gd").new()
+	add_child(input_policy)
+	input_policy.mount(self)
 	host.world_view.custom_minimum_size = Vector2(0,180)
 	host.world_view.mouse_filter = Control.MOUSE_FILTER_STOP
 	host.world_view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -1502,6 +1506,9 @@ func select_instance(id: int, installing: bool = false) -> bool:
 
 
 func _reveal_selected() -> void:
+	# Selection changes the inspector. Focus and Follow are the explicit
+	# commands that move a deliberately placed Free camera.
+	if _camera.selected != 1: return
 	var state := body_state(selected_id())
 	var visible_cells := Rect2(Vector2(host.camera_origin),Vector2(host.current_view_size))
 	if not state.is_empty() and not visible_cells.grow(-8).has_point(state.position): focus_selected()
@@ -1946,36 +1953,112 @@ func focus_selected(presentation: Dictionary = {}) -> void:
 	if not state.is_empty(): _set_view(Vector2(state.position)-Vector2(host.current_view_size)*0.5,host.current_view_size)
 
 func set_camera(index: int) -> void:
-	if applied.is_empty(): return
+	if applied.is_empty() or index < 0 or index > 2: return
 	_focus_pending = false
+	_camera.select(index)
 	if index == 2:
 		_set_view(Vector2.ZERO,Setup.extent_of(applied))
 	elif index == 1:
 		_set_view(host.camera_origin,ZOOMS[_zoom])
 		focus_selected(host.workbench_presentation_frame)
-	else:
-		_set_view(host.camera_origin,ZOOMS[_zoom])
+	# Choosing Free stops following without changing the view or magnification.
 
 func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF) -> void:
-	if applied.is_empty(): return
-	_focus_pending = false
+	if applied.is_empty() or direction == 0 or modal_input_blocked(): return
+	if actor_interaction != null and actor_interaction.actively_manipulating(): return
 	var old_content: Rect2 = host.view_content_rect()
 	if not old_content.has_area(): return
+	var extent := Setup.extent_of(applied)
+	var choices: Array[Vector2i] = []
+	for candidate: Vector2i in ZOOMS:
+		var size := candidate.min(extent)
+		if size not in choices: choices.append(size)
+	if extent not in choices: choices.append(extent)
+	var current_area: int = host.current_view_size.x * host.current_view_size.y
+	var next_size: Vector2i = host.current_view_size
+	if direction < 0:
+		for candidate: Vector2i in choices:
+			if candidate.x*candidate.y < current_area: next_size = candidate
+	else:
+		for candidate: Vector2i in choices:
+			if candidate.x*candidate.y > current_area:
+				next_size = candidate
+				break
+	# A wheel event at a legal limit is a true no-op. In particular, zooming
+	# out from Overview must never unexpectedly zoom back into the actor.
+	if next_size == host.current_view_size: return
 	if not local_anchor.is_finite() or not old_content.has_point(local_anchor):
 		local_anchor = old_content.get_center()
-	# Anchor the continuous camera, retaining its subpixel remainder. Feeding
-	# the snapped presentation back into camera state accumulates zoom drift.
 	var anchor: Vector2 = host.PixelCamera.local_to_world(local_anchor,host.camera_origin,
 		host.current_view_size,old_content)
-	_zoom = clampi(_zoom+direction,0,ZOOMS.size()-1)
+	_focus_pending = false
 	_camera.select(0)
-	_set_view(host.camera_origin,ZOOMS[_zoom])
-	# Extent clamping can change the aspect ratio, hence the content rectangle.
+	_zoom = mini(choices.find(next_size),ZOOMS.size()-1)
+	_set_view(host.camera_origin,next_size)
+	# Keep the continuous requested camera; presentation rounds only at draw.
 	var origin: Vector2 = host.PixelCamera.origin_for_anchor(anchor,local_anchor,
 		host.current_view_size,host.view_content_rect())
 	_set_view(origin,host.current_view_size)
 
+func modal_input_blocked(except_window: Window = null) -> bool:
+	return input_policy != null and input_policy.modal_blocked(except_window)
+
+func _camera_gesture_active() -> bool:
+	return (actor_interaction != null and actor_interaction.actively_manipulating()) \
+		or (paint_editor != null and paint_editor.dragging) or _drag_button != 0 \
+		or (reciprocal_panel != null and reciprocal_panel._dragging) \
+		or (is_instance_valid(strata) and not strata._gesture.is_empty())
+
+func _camera_world_input(event: InputEvent, exposed_window_route: bool = false) -> bool:
+	# World.gui_input and the guarded exposed-window route retain covered
+	# controls' routing. Presentation navigation precedes authoring locks; it never asks the native
+	# worker for edit ownership, cancels a job, or retires a prepared proposal.
+	var middle: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE
+	var wheel: bool = event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]
+	if not middle and not wheel and not (event is InputEventMouseMotion and _pan): return false
+	if middle and not event.pressed:
+		_pan = false
+		return true
+	if applied.is_empty() or modal_input_blocked() or _camera_gesture_active():
+		_pan = false
+		return true
+	if middle:
+		if host.view_content_rect().has_point(event.position):
+			_pan = true
+			_camera.select(0)
+			_focus_pending = false
+		return true
+	if wheel:
+		if event.pressed and host.view_content_rect().has_point(event.position):
+			zoom_by(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1,event.position)
+			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
+		return true
+	if (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) == 0:
+		_pan = false
+		return true
+	var area: Rect2 = host.view_content_rect()
+	# Do not keep dragging through covered UI after capture leaves the canvas.
+	var hovered := get_viewport().gui_get_hovered_control()
+	if not exposed_window_route and hovered != null and hovered != host.world_view and not host.world_view.is_ancestor_of(hovered):
+		_pan = false
+		return true
+	if area.has_area():
+		_set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size,host.current_view_size)
+	if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
+	return true
+
 func _input(event: InputEvent) -> void:
+	# Releases must retire a camera drag even over a toolbar. Secondary-window
+	# releases are handled by the same scoped input policy.
+	if _pan and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and not event.pressed:
+		_pan = false
+	if modal_input_blocked():
+		_pan = false
+		return
+	if _pan and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		_pan = false
+		get_viewport().set_input_as_handled()
+		return
 	if actor_interaction != null and actor_interaction.global_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -1999,7 +2082,7 @@ func _input(event: InputEvent) -> void:
 		var mode := (_camera.selected+1) % _camera.item_count
 		_camera.select(mode)
 		set_camera(mode)
-	elif event.keycode == KEY_TAB and not applied.actors.is_empty():
+	elif event.keycode == KEY_TAB and focus == null and not applied.actors.is_empty():
 		var current := _instances.selected-1
 		var direction := -1 if event.shift_pressed else 1
 		var next := posmod(current+direction,applied.actors.size())+1
@@ -2055,6 +2138,8 @@ func _pick(pos: Vector2) -> void:
 
 
 func _world_input(event: InputEvent) -> void:
+	if modal_input_blocked(): return
+	if _camera_world_input(event): return
 	# An external reciprocal job owns this source until it settles, including
 	# when its dock is hidden or territory painting is switched off. PAINT's
 	# own gesture routing remains unchanged when that separate job is idle.
@@ -2065,27 +2150,11 @@ func _world_input(event: InputEvent) -> void:
 	if not applied.is_empty() and paint_editor != null and paint_editor.world_input(event): return
 	if applied.is_empty() or busy(): return
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_MIDDLE:
-			_pan = event.pressed
-			if _pan:
-				_camera.select(0)
-				_focus_pending = false
-			return
-		if event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-			zoom_by(-1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1,event.position)
-			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
-			return
 		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return
 		_commit_field()
 		_drag_button = event.button_index if event.pressed else 0
 		_last_cell = Vector2i(-1,-1)
-	elif event is InputEventMouseMotion:
-		if _pan:
-			var area: Rect2 = host.view_content_rect()
-			if area.has_area(): _set_view(Vector2(host.camera_origin)-event.relative*Vector2(host.current_view_size)/area.size,host.current_view_size)
-			if paint_editor != null: paint_editor.cursor = host.world_cell_from_local_point(event.position)
-			return
-	else: return
+	elif not event is InputEventMouseMotion: return
 	var pos: Vector2i = host.world_cell_from_local_point(event.position, true)
 	if pos.x < 0: return
 	if _drag_button == 0 or pos == _last_cell: return
