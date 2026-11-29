@@ -125,6 +125,25 @@ check passes 11 assertions without changing its lifecycle implementation.
 These are local graphical results; the final delivered source has separate
 Windows qualification.
 
+The [new actual-startup baseline provenance](../images/wb-ergonomics/before-production-provenance.json)
+records a fresh **7/7** capture on unchanged accepted main `ac17b84c`, using the
+same external observer and native fixture without changing its scale policy.
+Before and after both request the same 1280 × 720 window, camera and materials:
+
+![Accepted main at an actual 1280 pixel window, retaining its original shrunken UI](../images/wb-ergonomics/before-production-ac17b84c-1280-linux.png)
+
+![Corrected production Workbench at 1280 pixels with ordinary readable controls](../images/wb-ergonomics/reflow-fa6a4749-1280-linux.png)
+
+The corresponding 960 × 640 comparison is retained as
+[actual-startup before](../images/wb-ergonomics/before-production-ac17b84c-compact-linux.png)
+and [production reflow after](../images/wb-ergonomics/reflow-fa6a4749-compact-linux.png).
+These captures read the viewport framebuffer. Accepted main keeps a 1920 × 1080
+logical canvas, so its 960 × 640 window yields a 960 × 540 framebuffer with
+outer window letterboxing excluded; the reflow candidate yields 960 × 640.
+The provenance records both requested window size and actual PNG dimensions.
+Readable expanded controls consume more pixels than a shrunken interface;
+the persistent collapse control provides deliberate additional canvas space.
+
 ![Production 1280 pixel Workbench window with full-size compact netgraph](../images/wb-ergonomics/reflow-fa6a4749-netgraph-1280-linux.png)
 
 [Production 960-pixel window with collapsed controls, optional grid and netgraph](../images/wb-ergonomics/reflow-fa6a4749-blueprint-netgraph-960-linux.png)
@@ -181,7 +200,7 @@ establishes the logical control grouping and canvas geometry. The subsequent
 [window reflow correction](#window-reflow-correction) removes the fixture
 override and qualifies actual production resizing separately.
 
-| Actual framebuffer geometry | Accepted main | Integrated candidate | Canvas height gained |
+| Original unscaled fixture geometry | Accepted main | Integrated candidate | Canvas height gained |
 | --- | ---: | ---: | ---: |
 | 1440 × 900, controls expanded | 645 px | 675 px | 30 px |
 | 960 × 640, controls expanded | 299 px | 415 px | 116 px |

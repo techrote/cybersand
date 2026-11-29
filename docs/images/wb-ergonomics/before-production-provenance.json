@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "source_commit": "ac17b84c269614e161a387eca255b3d8d199de12",
+  "source_tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+  "source_application_delta": [],
+  "observer_source_commit": "fa6a4749dd542230af41a40552386dcd88fa0466",
+  "observer_path": "godot/tests/test_workbench_workspace_layout.gd",
+  "observer_sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590",
+  "observer_route": "External --script with --path pointing at untouched accepted main, --wb-before; no content_scale_size override",
+  "checks": 7,
+  "failures": 0,
+  "godot": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "metrics": {
+    "before_1280": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1880.0,
+        874.0
+      ],
+      "content_scale_size": [
+        1920,
+        1080
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 166.0,
+      "viewport_size": [
+        1920.0,
+        1080.0
+      ],
+      "window": [
+        1280,
+        720
+      ]
+    },
+    "before_compact": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1880.0,
+        874.0
+      ],
+      "content_scale_size": [
+        1920,
+        1080
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 166.0,
+      "viewport_size": [
+        1920.0,
+        1080.0
+      ],
+      "window": [
+        960,
+        640
+      ]
+    },
+    "before_normal": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1880.0,
+        874.0
+      ],
+      "content_scale_size": [
+        1920,
+        1080
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 166.0,
+      "viewport_size": [
+        1920.0,
+        1080.0
+      ],
+      "window": [
+        1440,
+        900
+      ]
+    }
+  },
+  "scope": "Actual accepted-main startup scaling. Window resize only. Captures read the viewport framebuffer and exclude any outer Window aspect letterboxing.",
+  "receipt_sha256": "835e2edda60b3ebf03b814075651e590c4774b3ef7fbc7a5fff0244cd0f0097c",
+  "images": [
+    {
+      "file": "before-production-ac17b84c-normal-linux.png",
+      "sha256": "5a911f176b1bb2d6df93a2388a0f5f16d9e1e30b308192129597f33479e38e4b",
+      "framebuffer_size": [
+        1440,
+        810
+      ],
+      "requested_window_size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "before-production-ac17b84c-1280-linux.png",
+      "sha256": "25491de29256d4acfa4551ab2107169801fb3a852a83c9185c5f7ff92bd3293d",
+      "framebuffer_size": [
+        1280,
+        720
+      ],
+      "requested_window_size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "before-production-ac17b84c-compact-linux.png",
+      "sha256": "948dfd1e2c8660d69b49603b2958387545c85f3e081d6aeaa04d601804b8e3ee",
+      "framebuffer_size": [
+        960,
+        540
+      ],
+      "requested_window_size": [
+        960,
+        640
+      ]
+    }
+  ],
+  "materialized_runtime": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": {
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "bytes": 5633848
+    },
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": {
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "bytes": 117275416
+    },
+    "godot/tools/gentek_reciprocal": {
+      "sha256": "8060bcf839174256776614ea8d0a08c52d0bb268973d6f2acd2d5da986b4d206",
+      "bytes": 1554128
+    }
+  },
+  "tracked_source_delta_check": "All tracked differences are the three validated LFS materializations; no source or settings changes.",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+}
