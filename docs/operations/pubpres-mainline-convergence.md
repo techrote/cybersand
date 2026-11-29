@@ -125,6 +125,15 @@ material history or publication is cached. The original three preset packet
 hashes, mutation controls, invalid inputs, concurrent callers and weak-reference
 lifetime control are checked by the 20-assertion focused regression.
 
+**Current on branch `perf/workbench-restore-authored-runs-cache`:**
+`Setup.rectangles` (`godot/scripts/workbench_setup.gd`) memoizes the last
+successful authored-run compilation, keyed by exact extent and a deep copy of
+the stamps. Only the Main thread uses the memo. Restore of an unchanged
+Mixed2048 start no longer recompiles 2048 rows on Main. On the physical owner
+machine its synchronous request fell from about 221–239 ms to 12–20 ms, and its
+frame gap from 228–247 ms to 67–69 ms. The roughly 0.9 s native admission of every Mixed2048
+spawn remains. See the [dated evidence](../audits/2026-11-29-workbench-restore-authored-runs.md).
+
 **Current on branch `perf/workbench-native-admission-phases`:** the worker,
 host and native prepared candidate report diagnostic phase timings in the
 `terrain_packet` and `physical_adopted` spawn rows (never receipt or hash inputs).
