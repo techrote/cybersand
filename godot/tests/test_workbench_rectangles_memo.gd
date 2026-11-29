@@ -98,16 +98,26 @@ func _initialize() -> void:
 		"persistent-area-sized start compiles under its own key")
 	check(Setup.rectangles(base) == installed_runs and Setup.last_rectangles_memo_hit == 0,
 		"returning to the previous scene recompiles (one-entry memo)")
-	# Failures are never memoized: an over-budget start errors every time.
-	var over := Setup.fresh([0],Vector2i(2048,2048))
+	# Failures are never memoized. Each of 1024 rows holds 16 one-cell stamps
+	# offset by row parity inside a full-width row, so no run extends
+	# vertically: 33 runs per row (33,792 > MAX_RUNS) must refuse.
+	var valid := mixed2048()
+	var valid_runs: Dictionary = Setup.rectangles(valid)
+	var over := Setup.fresh([0],Vector2i(2048,1024))
 	over.edits = []
-	for row: int in range(0,2048,2): over.edits.append([0,row,2048,1,58])
-	for column: int in range(0,2048,64): over.edits.append([column,0,32,2048,3])
+	for row: int in range(1024):
+		over.edits.append([0,row,2048,1,58])
+		for k: int in range(16): over.edits.append([64+k*120+(row%2),row,1,1,3])
+	var memo_before: Dictionary = Setup._rectangles_memo.duplicate(true)
 	var first_error: Dictionary = Setup.rectangles(over)
-	var memo_after_error: Dictionary = Setup._rectangles_memo.duplicate(true)
-	check((first_error.has("error") or first_error == Setup.compile_rectangles(over))
-		and (not first_error.has("error") or (Setup.rectangles(over).has("error") and Setup._rectangles_memo == memo_after_error)),
-		"failed compilations are not memoized")
+	check(first_error.has("error") and Setup.last_rectangles_memo_hit == 0 and Setup.compile_rectangles(over).has("error"),
+		"over-budget fixture actually exceeds the rectangle budget")
+	check(Setup._rectangles_memo == memo_before,"a failed compilation leaves the memo untouched")
+	var second_error: Dictionary = Setup.rectangles(over)
+	check(second_error.has("error") and Setup.last_rectangles_memo_hit == 0 and Setup._rectangles_memo == memo_before,
+		"the same failing start recompiles and fails again instead of being served")
+	check(Setup.rectangles(valid) == valid_runs and Setup.last_rectangles_memo_hit == 1,
+		"the previous successful entry still hits after the failures")
 	# The memo retains exactly one entry with private copies, however many starts.
 	for index: int in range(12):
 		var other_start := mixed2048()
