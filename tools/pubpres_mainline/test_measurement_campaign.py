@@ -133,4 +133,57 @@ class ClockViewTests(unittest.TestCase):
             hook.write_text('different observer',newline='\n')
             self.assertFalse(clock_measurements(data,events,hook_path=hook,main_path=main)[HOOK_CLOCK]['sampling_point_verified'])
 
+
+class PresentationContractTests(unittest.TestCase):
+    def fixture(self):
+        import hashlib, subprocess
+        import measurement_registered_renderer as reader
+        source="cc82ceaf38d666233cd24918279dbdbd5e2af4b2"
+        raw=subprocess.check_output(["git","-C",str(reader.ROOT),"show",source+":godot/scripts/main.gd"])
+        status={"requested":{"CYBERSAND_DIAG_PRESENTATION":"coherent"},"physics":"early","presentation":"physical_owner","cadence":"repaired","rendezvous":{"mode":"off","separate_render_thread":False}}
+        data={"source_identity":{"source_sha":source,"engine_sha256":"engine","files":{"res://scripts/main.gd":hashlib.sha256(raw).hexdigest()}},"case_nonce":"nonce","fixture":{"name":"fixture"},"renderer":"gl_compatibility","render_thread":{"requested":"safe","runtime":"safe"},"camera":"follow","workers":4,"water_law":"wave_flow_v1","water_profile":"profile","water_variant":"reference","input_mode":"tape","command_mode":"repeated_callback","observer_mode":"full","selectors_before":copy.deepcopy(status),"selectors_after":copy.deepcopy(status)}
+        case={"fixture":"fixture","camera":"follow","workers":4,"water_law":"wave_flow_v1"}
+        campaign={"measurement_sources":{"C":source},"measurement":{"water_profile":"profile"}}
+        return reader,data,case,campaign
+    def validate(self, reader,data,case,campaign):
+        return reader.validate_requested_measurement_renderer(data,case,campaign,data['source_identity']['source_sha'],'nonce','engine','safe',expected_driver='gl_compatibility',source_role='C')
+    def test_hash_bound_actual_c_policy_and_requested_mode_remain_distinct(self):
+        reader,data,case,campaign=self.fixture()
+        self.assertEqual(self.validate(reader,data,case,campaign)['effective'],'physical_owner')
+        self.assertEqual(data['selectors_before']['requested']['CYBERSAND_DIAG_PRESENTATION'],'coherent')
+    def test_foreign_and_unexpected_raw_policies_refuse(self):
+        for mutation in ('hash','source','effective','requested','owner','after'):
+            reader,data,case,campaign=self.fixture()
+            if mutation=='hash':data['source_identity']['files']['res://scripts/main.gd']='0'*64
+            if mutation=='source':campaign['measurement_sources']['C']='0'*40
+            if mutation=='effective':data['selectors_before']['presentation']='coherent'
+            if mutation=='requested':data['selectors_before']['requested']['CYBERSAND_DIAG_PRESENTATION']='physical_owner'
+            if mutation=='owner':data['selectors_before']['rendezvous']['separate_render_thread']=True
+            if mutation=='after':data['selectors_after']['presentation']='foreign'
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):self.validate(reader,data,case,campaign)
+    def test_p_is_still_exact_historical_coherent(self):
+        reader,data,case,campaign=self.fixture()
+        registration=json.loads((reader.ROOT/'tools/pubpres_mainline/performance-registration.json').read_bytes())
+        data['source_identity']['source_sha']=registration['owner_reference']
+        self.assertEqual(reader.effective_presentation_contract(data,'P')['effective'],'coherent')
+        with self.assertRaises(ValueError):reader.effective_presentation_contract(data,'C')
+        data['source_identity']['source_sha']='0'*40
+        with self.assertRaises(ValueError):reader.effective_presentation_contract(data,'P')
+    def test_unknown_c_source_implementation_refuses_even_matching_file_hash(self):
+        import hashlib
+        reader,data,case,campaign=self.fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            project=Path(folder);(project/'scripts').mkdir();raw=b'func workbench_actor_authority():\n\treturn "physical_owner"\n'
+            (project/'scripts/main.gd').write_bytes(raw)
+            data['source_identity']['files']['res://scripts/main.gd']=hashlib.sha256(raw).hexdigest()
+            with self.assertRaises(ValueError):reader.effective_presentation_contract(data,'C',project)
+    def test_optional_confirmation_preserves_primary_registration(self):
+        reader,_,_,_=self.fixture()
+        registration=json.loads((reader.ROOT/'tools/pubpres_mainline/performance-registration.json').read_bytes())
+        original=json.loads((reader.ROOT/'tools/pubpres_final/registration.json').read_bytes())
+        self.assertEqual(registration['cases'][:3],['wave_512_follow','wave_1024_follow_4','wave_gameplay_2048_follow'])
+        self.assertEqual(registration['cases'][3:],['freemass_2048_follow'])
+        self.assertIn(registration['cases'][3],original['confirmation_cases'])
+        self.assertIn('optional secondary',registration['fixtures'])
+
 if __name__=='__main__':unittest.main()

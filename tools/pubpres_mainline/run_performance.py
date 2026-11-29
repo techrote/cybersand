@@ -22,10 +22,9 @@ from run_focus import ENGINE_SHA256, selectors, observed_gap_counts, write_json
 from results import canonical, need
 from renderer_contract import verify_renderer_reducer
 from measurement_custody import admit_capture, registered_sources
-from measurement_registered_renderer import reduce_receipt, HOOK_CLOCK, SOURCE_CLOCK, HOOK_POINT, SOURCE_POINT
+from measurement_registered_renderer import reduce_receipt, HOOK_CLOCK, SOURCE_CLOCK, HOOK_POINT, SOURCE_POINT, validate_requested_measurement_renderer
 from run_source_abba import compare_registered_direction
 from observer_support import execute_with_resources, validate_observers, SELECTOR
-from requested_capture import validate_requested_renderer
 from run_renderer_comparison import strict_logs, validate_draw_identity
 from run_bounded_comparison import validate_selectors
 from run_current_main_comparison import validate_control
@@ -226,7 +225,7 @@ def main():
                     source_root=roots[role], native_binary=source["native_runtime"]["binary_sha256"])
                 if role == "M": validate_control(data, case, campaign, source, nonce, engine, backend)
                 else:
-                    validate_requested_renderer(data, case, campaign, source["source_commit"], nonce, digest(engine), "safe", expected_driver=backend)
+                    validate_requested_measurement_renderer(data, case, campaign, source["source_commit"], nonce, digest(engine), "safe", expected_driver=backend, source_role=role, project=project)
                     validate_selectors(data, TREATMENT, 1, False)
                     validate_task_completion(data, False)
                 for phase in ("selectors_before", "selectors_after"):
