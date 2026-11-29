@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""Run, independently verify and reduce a registered netgraph OFF/ON campaign.
+
+Every arm is a fresh graphical process. Failed attempts remain immutable in
+their original output directory; a new run needs a new empty directory.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import itertools
+import json
+import math
+import os
+from pathlib import Path
+import platform as host_platform
+import statistics
+import subprocess
+import sys
+import time
+
+import common
+
+SCHEMA = "wb-netgraph-campaign-v1"
+SCRIPT = "godot/tests/measure_workbench_netgraph.gd"
+WORKLOADS = ("ordinary", "actors")
+PAIRS = 4
+DURATION = 12.0
+WARMUP = 3.0
+OBSERVER_MS_BUDGET = 0.25
+PAIRED_PERCENT_TARGET = 5.0
+SOURCE_SUFFIXES = {".gd", ".tscn", ".tres", ".godot", ".gdshader", ".json", ".cfg", ".gdextension", ".svg", ".png"}
+BINARY_SUFFIXES = {".png"}
+
+
+def canonical(value):
+    return (json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+
+
+def read_json(path):
+    def reject(value):
+        raise ValueError("Nonfinite JSON value: " + value)
+    return json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=reject)
+
+
+def finite(value, label):
+    common.need(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value),
+                "Missing/nonfinite numeric " + label)
+    return float(value)
+
+
+def source_inputs(source):
+    """Hash executed source bytes and identify provisional local changes honestly."""
+    tracked = {}
+    for entry in common.git(source, "ls-tree", "-r", "-z", "HEAD").split(b"\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split(b"\t", 1)
+        tracked[name.decode()] = metadata.split()[2].decode()
+    paths = set()
+    for path in (source / "godot").rglob("*"):
+        relative = path.relative_to(source).as_posix()
+        if path.is_file() and path.suffix in SOURCE_SUFFIXES and "/.godot/" not in relative:
+            if not relative.startswith("godot/tests/") or relative == SCRIPT:
+                paths.add(relative)
+    paths.update((SCRIPT, "tools/wb_ergonomics/common.py", "tools/wb_ergonomics/benchmark.py",
+                  "tools/pubpres_mainline/common.py"))
+    result, changed = {}, []
+    for relative in sorted(paths):
+        path = source / relative
+        common.need(path.is_file() and not path.is_symlink(), "Missing/nonregular source input: " + relative)
+        data = path.read_bytes()
+        if path.suffix not in BINARY_SUFFIXES:
+            data = data.replace(b"\r\n", b"\n")
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        result[relative] = hashlib.sha256(data).hexdigest()
+        if tracked.get(relative) != blob:
+            changed.append(relative)
+    return {"sha256": hashlib.sha256(canonical(result)).hexdigest(), "files": result,
+            "matches_committed_inputs": not changed, "local_delta_paths": changed}
+
+
+def schedule(smoke=False, blueprint_pilot=False):
+    if blueprint_pilot:
+        return [{"id": "blueprint-pilot-off", "workload": "ordinary", "pair": 1, "overlay": False, "separated": False, "blueprint": False},
+                {"id": "blueprint-pilot-on", "workload": "ordinary", "pair": 1, "overlay": False, "separated": False, "blueprint": True}]
+    if smoke:
+        return [{"id": "smoke-ordinary-on", "workload": "ordinary", "pair": None, "overlay": True, "separated": False, "blueprint": False},
+                {"id": "smoke-separated-on", "workload": "ordinary", "pair": None, "overlay": True, "separated": True, "blueprint": False}]
+    result = []
+    for pair in range(PAIRS):
+        for workload_index, workload in enumerate(WORKLOADS):
+            # Two OFF-first and two ON-first pairs in each workload. Interleave
+            # workload families to avoid assigning all late runs to one family.
+            order = (False, True) if (pair + workload_index) % 2 == 0 else (True, False)
+            for enabled in order:
+                result.append({"id": f"{workload}-pair{pair + 1}-{'on' if enabled else 'off'}",
+                               "workload": workload, "pair": pair + 1, "overlay": enabled, "separated": False, "blueprint": False})
+    result.append({"id": "separated-native2hz-on", "workload": "ordinary", "pair": None,
+                   "overlay": True, "separated": True, "blueprint": False})
+    return result
+
+
+def percentile(values, percent):
+    common.need(bool(values), "Cannot reduce an empty sample")
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * percent / 100.0
+    low = math.floor(position)
+    high = math.ceil(position)
+    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
+
+
+def describe(values):
+    return {"count": len(values), "median": statistics.median(values), "min": min(values), "max": max(values)}
+
+
+def paired_description(values):
+    common.need(len(values) == PAIRS, "Exactly four registered paired observations are required")
+    # Exhaustive n-of-n empirical bootstrap: 4**4 = 256 ordered resamples.
+    # This is a small descriptive interval, not a confirmatory equivalence test.
+    resampled = [statistics.median(sample) for sample in itertools.product(values, repeat=len(values))]
+    result = describe(values)
+    result.update(values=values, descriptive_bootstrap95=[percentile(resampled, 2.5), percentile(resampled, 97.5)],
+                  method="exhaustive paired n-of-n percentile bootstrap of median; four pairs, descriptive only")
+    return result
+
+
+def _target(interval):
+    low, high = interval
+    if low > PAIRED_PERCENT_TARGET:
+        return "above_diagnostic_target"
+    if high <= PAIRED_PERCENT_TARGET:
+        return "within_sample_diagnostic_target"
+    return "inconclusive_interval_crosses_target"
+
+
+def _arm_metrics(data, receipt, registered):
+    common.need(data.get("schema") == "wb-netgraph-matched-window-v1", "Wrong measurement schema")
+    common.need(data.get("failures") == [] and int(data.get("checks", 0)) >= 14, "Workload behavior checks did not pass")
+    common.need(data.get("engine") == common.VERSION, "Measurement engine differs from pinned version")
+    for key in ("workload", "overlay", "separated", "blueprint"):
+        common.need(data.get(key) == registered[key], "Measurement arm changed " + key)
+    common.need(data.get("display") not in (None, "", "headless") and data.get("renderer") and data.get("adapter"),
+                "Actual graphical renderer identity is required")
+    seconds = finite(data.get("elapsed_seconds"), "elapsed_seconds")
+    frames = [finite(value, "frame interval") for value in data.get("frame_intervals_ms", [])]
+    common.need(5 < len(frames) <= 20000 and all(value > 0.0 for value in frames), "Missing/invalid bounded frame intervals")
+    common.need(seconds > 0.0 and abs(sum(frames) / 1000.0 - seconds) < 0.1, "Frame intervals do not cover measured wall window")
+    settings = data.get("settings", {})
+    requested = finite(settings.get("requested_measurement_seconds"), "requested_measurement_seconds")
+    common.need(seconds >= requested and seconds <= requested + max(frames) / 1000.0 + 0.1, "Measured duration differs from registered window")
+    common.need(settings.get("frame_cap") == 60 and settings.get("native_workers_requested") == 2
+                and settings.get("warmup_seconds") == WARMUP, "Fixed matched settings changed")
+    common.need(settings.get("native_pixel_target_hz") == (2 if registered["separated"] else 60), "Native cadence target changed")
+    common.need(data.get("world_generation_start") == data.get("world_generation_end"), "World changed inside measurement")
+    ticks = finite(data.get("native_tick_end"), "native_tick_end") - finite(data.get("native_tick_start"), "native_tick_start")
+    publications = finite(data.get("material_serial_end"), "material_serial_end") - finite(data.get("material_serial_start"), "material_serial_start")
+    common.need(ticks > 0 and publications >= 0, "Native/material counters did not advance monotonically")
+    actors, bodies = int(data.get("actors", -1)), int(data.get("bodies", -1))
+    common.need((actors == 0 and bodies == 0) if registered["workload"] == "ordinary" else (actors == 6 and bodies >= 6),
+                "Registered ordinary/mixed-actor workload population differs")
+    observer_start, observer_end = data.get("observer_start", {}), data.get("observer_end", {})
+    deltas = {}
+    for key in ("processing_cpu_usec", "sampling_cpu_usec", "draw_submission_cpu_usec", "processing_calls", "sampling_calls", "draw_calls"):
+        deltas[key] = finite(observer_end.get(key), key) - finite(observer_start.get(key), key)
+        common.need(deltas[key] >= 0, "Observer counters moved backwards")
+    if registered["overlay"]:
+        common.need(deltas["processing_calls"] > 0 and deltas["sampling_calls"] > 0 and deltas["draw_calls"] > 0,
+                    "Enabled observer did not process/sample/draw")
+        common.need(observer_end.get("history_size", 10000) <= observer_end.get("history_capacity", 0) == 96,
+                    "Observer exceeded fixed history capacity")
+    else:
+        common.need(all(value == 0 for value in deltas.values()), "Disabled observer performed measured work")
+    blueprint_statistics = data.get("blueprint_statistics", {})
+    if registered["blueprint"]:
+        common.need(blueprint_statistics.get("effective") is True and blueprint_statistics.get("enabled") is True,
+                    "Blueprint pilot did not actually display the backdrop")
+    elif blueprint_statistics:
+        common.need(blueprint_statistics.get("enabled") is False, "Blueprint contaminated an overlay/control arm")
+    first = finite(data.get("measurement_started_unix_seconds"), "measurement_started_unix_seconds")
+    last = finite(data.get("measurement_ended_unix_seconds"), "measurement_ended_unix_seconds")
+    common.need(abs(last - first - seconds) < 0.25, "System clock moved during measured RSS alignment")
+    memory = receipt.get("process", {}).get("memory", {})
+    memory_samples = memory.get("samples", [])
+    common.need(0 < len(memory_samples) <= 4096, "External memory witness is missing/unbounded")
+    measurement_rss = [int(row["rss_bytes"]) for row in memory_samples if first <= finite(row.get("unix_seconds"), "RSS timestamp") <= last]
+    common.need(len(measurement_rss) >= 2 and all(value > 0 for value in measurement_rss), "No measurement-window process RSS witness")
+    common.need(memory.get("max_bytes") == max(row["rss_bytes"] for row in memory_samples), "External process peak does not replay")
+    if registered["separated"]:
+        common.need(data.get("single_injected_stall_ms") == 80 and len(frames) > 4.0 * ticks,
+                    "Native/render separation and registered stall were not demonstrated")
+        common.need(settings.get("native_sample_wake") is False, "Early sample wake defeated 2Hz control")
+        observed_peaks = [float(row.get("netgraph", {}).get("frame_peak_ms", -1)) for row in data.get("observations", [])]
+        common.need(observed_peaks and max(observed_peaks) >= 75.0, "Actual netgraph did not show the injected stall")
+    else:
+        common.need(data.get("single_injected_stall_ms") == 0, "A performance arm contained an injected stall")
+    observer_ms = (deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"]) / 1000.0 / len(frames)
+    return {"frame_count": len(frames), "engine_process_callbacks_per_second": len(frames) / seconds,
+            "frame_p50_ms": percentile(frames, 50), "frame_p95_ms": percentile(frames, 95), "frame_p99_ms": percentile(frames, 99),
+            "frame_max_ms": max(frames), "native_steps_per_second": ticks / seconds,
+            "material_publications_per_second": publications / seconds,
+            "process_rss_measurement_median_bytes": statistics.median(measurement_rss),
+            "process_rss_measurement_max_bytes": max(measurement_rss), "process_rss_measurement_samples": len(measurement_rss),
+            "process_rss_whole_process_max_bytes": memory["max_bytes"],
+            "godot_static_bytes": int(data["godot_static_bytes"]), "observer_counters_delta": deltas,
+            "observer_cpu_mean_ms_per_frame": observer_ms,
+            "observer_cpu_percent_wall": (deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"]) / (seconds * 10000.0)}
+
+
+def verify(directory):
+    directory = Path(directory).resolve()
+    registration = read_json(directory / "registration.json")
+    common.need(registration.get("schema") == SCHEMA, "Wrong campaign registration schema")
+    smoke = bool(registration.get("development_smoke", False))
+    blueprint_pilot = bool(registration.get("blueprint_pilot", False))
+    common.need(not (smoke and blueprint_pilot), "Pilot and development smoke are distinct campaigns")
+    common.need(registration.get("schedule") == schedule(smoke, blueprint_pilot), "Registered schedule differs from fixed balanced schedule")
+    common.need(registration.get("measurement_seconds") == (4.0 if smoke else DURATION), "Registered duration differs")
+    common.need(registration.get("pairs_per_workload") == (0 if smoke else (1 if blueprint_pilot else PAIRS)), "Registered pair count differs")
+    common.need(registration.get("engine", {}).get("version") == common.VERSION, "Unpinned registered engine")
+    common.need(smoke or registration.get("source_inputs", {}).get("matches_committed_inputs") is True,
+                "Full campaign did not execute committed source inputs")
+    inputs = registration["source_inputs"]
+    common.need(inputs["sha256"] == hashlib.sha256(canonical(inputs["files"])).hexdigest(), "Source-input manifest digest differs")
+    common.need(not inputs["matches_committed_inputs"] or inputs.get("local_delta_paths") == [], "Committed-input claim contains local deltas")
+    registration_hash = common.digest(directory / "registration.json")
+    campaign = read_json(directory / "campaign.json")
+    common.need(campaign.get("registration_sha256") == registration_hash, "Campaign registration bytes changed")
+    recorded = campaign.get("arms", [])
+    common.need(len(recorded) <= len(registration["schedule"]), "Unexpected additional arm")
+    results, errors = [], []
+    for index, item in enumerate(recorded):
+        arm = registration["schedule"][index]
+        common.need(item.get("id") == arm["id"], "Campaign order/arm identity differs from registration")
+        arm_path = directory / arm["id"]
+        receipt_path = arm_path / "receipt.json"
+        common.need(common.digest(receipt_path) == item["receipt_sha256"], "Original arm receipt bytes changed")
+        receipt = read_json(receipt_path)
+        common.need(receipt.get("registration_sha256") == registration_hash and receipt.get("arm") == arm,
+                    "Arm receipt lost registered identity")
+        for name, digest in receipt.get("files", {}).items():
+            common.need(name in ("process.log", "measurement.json", "workload.png"), "Unexpected arm artifact path")
+            common.need(common.digest(arm_path / name) == digest, "Original artifact bytes changed: " + name)
+        common.need(receipt.get("files", {}).get("process.log") == receipt["process"]["log_sha256"], "Process log is not bound")
+        record = {"id": arm["id"], "registered": arm, "receipt_sha256": item["receipt_sha256"]}
+        try:
+            common.need(receipt["process"].get("exit_code") == 0 and receipt["process"].get("timed_out") is False,
+                        "Original process failed or timed out")
+            log = (arm_path / "process.log").read_text(encoding="utf-8", errors="replace")
+            common.need("SCRIPT ERROR:" not in log and "\nERROR:" not in log and "Parse Error:" not in log,
+                        "Original process log contains an engine/script error")
+            common.need("measurement.json" in receipt["files"], "Measurement receipt is absent")
+            data = read_json(arm_path / "measurement.json")
+            common.need(data.get("source_commit") == registration["source"]["source_commit"], "Measured source commit differs")
+            common.need(data.get("settings", {}).get("requested_measurement_seconds") == registration["measurement_seconds"],
+                        "Actual duration differs from registration")
+            record["metrics"] = _arm_metrics(data, receipt, arm)
+            record["matching_identity"] = {key: data[key] for key in ("setup_sha256", "extent", "camera_origin", "camera_size",
+                "viewport", "actors", "bodies", "settings", "engine", "platform", "renderer", "adapter")}
+            record["matching_identity"]["blueprint"] = data["blueprint"]
+            record["status"] = "pass"
+        except (ValueError, KeyError, TypeError) as exc:
+            record.update(status="failed", error=str(exc))
+            errors.append(arm["id"] + ": " + str(exc))
+        results.append(record)
+    if len(recorded) != len(registration["schedule"]):
+        errors.append(f"Campaign incomplete: {len(recorded)}/{len(registration['schedule'])} arms recorded")
+    common.need(campaign.get("source_inputs_after_sha256") in (None, registration["source_inputs"]["sha256"]),
+                "Source inputs changed while campaign was running")
+    if campaign.get("source_inputs_after_sha256") is None:
+        errors.append("Final source-input continuity check is absent")
+    common.need(campaign.get("runtime_after") in (None, registration["runtime"]), "Retained runtimes changed during the campaign")
+    if campaign.get("runtime_after") is None:
+        errors.append("Final runtime continuity check is absent")
+    common.need(campaign.get("engine_after_sha256") in (None, registration["engine"]["sha256"]), "Engine bytes changed during the campaign")
+    if campaign.get("engine_after_sha256") is None:
+        errors.append("Final engine continuity check is absent")
+    return {"schema": SCHEMA, "registration": registration, "registration_sha256": registration_hash,
+            "arms": results, "errors": errors, "functional_status": "pass" if not errors else "failed_or_incomplete"}
+
+
+def reduce(directory):
+    directory = Path(directory).resolve()
+    verified = verify(directory)
+    registration = verified["registration"]
+    workloads = {}
+    if not registration["development_smoke"] and not registration["blueprint_pilot"]:
+        by_id = {row["id"]: row for row in verified["arms"]}
+        for workload in WORKLOADS:
+            pairs = []
+            for pair in range(1, PAIRS + 1):
+                off = by_id.get(f"{workload}-pair{pair}-off", {})
+                on = by_id.get(f"{workload}-pair{pair}-on", {})
+                if off.get("status") != "pass" or on.get("status") != "pass":
+                    continue
+                if off["matching_identity"] != on["matching_identity"]:
+                    verified["errors"].append(f"{workload} pair {pair}: OFF/ON workload/settings identity differs")
+                    continue
+                a, b = off["metrics"], on["metrics"]
+                pairs.append({"pair": pair,
+                              "frame_p50_overhead_percent": 100.0 * (b["frame_p50_ms"] / a["frame_p50_ms"] - 1.0),
+                              "frame_p95_overhead_percent": 100.0 * (b["frame_p95_ms"] / a["frame_p95_ms"] - 1.0),
+                              "native_throughput_loss_percent": 100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]),
+                              "rss_median_delta_mib": (b["process_rss_measurement_median_bytes"] - a["process_rss_measurement_median_bytes"]) / 1048576.0,
+                              "off": a, "on": b})
+            entry = {"pairs": pairs, "paired_count": len(pairs)}
+            if len(pairs) == PAIRS:
+                for metric in ("frame_p50_overhead_percent", "frame_p95_overhead_percent", "native_throughput_loss_percent", "rss_median_delta_mib"):
+                    entry[metric] = paired_description([row[metric] for row in pairs])
+                observer = [row["on"]["observer_cpu_mean_ms_per_frame"] for row in pairs]
+                entry["observer_cpu_mean_ms_per_frame"] = describe(observer)
+                entry["targets"] = {
+                    "observer_cpu": "within_budget" if max(observer) < OBSERVER_MS_BUDGET else "above_budget",
+                    "frame_p50": _target(entry["frame_p50_overhead_percent"]["descriptive_bootstrap95"]),
+                    "native_throughput": _target(entry["native_throughput_loss_percent"]["descriptive_bootstrap95"])}
+            else:
+                entry["targets"] = {"status": "not_qualified_incomplete_pairs"}
+            workloads[workload] = entry
+    blueprint_result = {}
+    if registration["blueprint_pilot"] and len(verified["arms"]) == 2 and all(arm["status"] == "pass" for arm in verified["arms"]):
+        off, on = verified["arms"]
+        off_identity, on_identity = dict(off["matching_identity"]), dict(on["matching_identity"])
+        off_identity.pop("blueprint")
+        on_identity.pop("blueprint")
+        if off_identity != on_identity:
+            verified["errors"].append("Blueprint pilot OFF/ON workload/settings identity differs")
+        else:
+            a, b = off["metrics"], on["metrics"]
+            blueprint_result = {"status": "single_pair_descriptive_only", "off": a, "on": b,
+                "frame_p50_overhead_percent": 100.0 * (b["frame_p50_ms"] / a["frame_p50_ms"] - 1.0),
+                "frame_p95_overhead_percent": 100.0 * (b["frame_p95_ms"] / a["frame_p95_ms"] - 1.0),
+                "native_throughput_loss_percent": 100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]),
+                "rss_median_delta_mib": (b["process_rss_measurement_median_bytes"] - a["process_rss_measurement_median_bytes"]) / 1048576.0,
+                "uncertainty": "One fixed-order OFF/ON pair; no replication or inferred direction, confidence interval, equivalence or target pass"}
+    status = "development_smoke_only" if registration["development_smoke"] and not verified["errors"] else (
+        "blueprint_pilot_descriptive_only" if registration["blueprint_pilot"] and not verified["errors"] else (
+        "functional_campaign_complete" if not verified["errors"] else "failed_or_incomplete"))
+    result = {"schema": SCHEMA, "status": status, "registration_sha256": verified["registration_sha256"],
+              "source": registration["source"], "source_inputs_sha256": registration["source_inputs"]["sha256"],
+              "engine": registration["engine"], "runtime": registration["runtime"], "errors": verified["errors"],
+              "workloads": workloads, "blueprint_pilot": blueprint_result, "arms": verified["arms"], "budgets": registration["budgets"],
+              "scope": "Matched graphical host observations; not monitor scanout, owner NVIDIA acceptance, or statistical equivalence",
+              "observer_timing_scope": "CPU-side elapsed wall time; not OS CPU consumption. Processing includes scheduled sampling; do not add sampling twice.",
+              "uncertainty": "Four balanced pairs per workload; paired ranges and exhaustive descriptive percentile bootstrap. An interval crossing a target is inconclusive."}
+    common.write_json(directory / "summary.json", result)
+    lines = ["# Workbench netgraph matched measurement", "", f"Status: **{status}**", "",
+             f"Source `{registration['source']['source_commit']}`; tree `{registration['source']['source_tree']}`.", "",
+             "These are graphical host measurements. Engine/process cadence is not physical display cadence. "
+             "Observer CPU regions exclude GPU work. Four paired processes provide descriptive uncertainty only.", "",
+             "| Workload | Pairs | Median frame p50 effect | Native throughput loss | Observer CPU ms/frame |",
+             "| --- | ---: | ---: | ---: | ---: |"]
+    for name, value in workloads.items():
+        def effect(key):
+            data = value.get(key)
+            return "unqualified" if not data else f"{data['median']:+.2f}% [{data['descriptive_bootstrap95'][0]:+.2f}, {data['descriptive_bootstrap95'][1]:+.2f}]"
+        cpu = value.get("observer_cpu_mean_ms_per_frame", {}).get("median")
+        cpu_text = "unqualified" if cpu is None else f"{cpu:.4f}"
+        lines.append(f"| {name} | {value['paired_count']} | {effect('frame_p50_overhead_percent')} | {effect('native_throughput_loss_percent')} | {cpu_text} |")
+    lines += ["", "Full per-arm p50/p95/p99 intervals, publication cadence, process RSS, Godot allocation counts, "
+              "paired ranges, targets and original failures are in summary.json. RSS during the measured window "
+              "is separate from the whole-process peak, which also includes startup and teardown.", ""]
+    if result["errors"]:
+        lines += ["## Retained failures", ""] + ["- " + error for error in result["errors"]] + [""]
+    if blueprint_result:
+        lines += ["## Blueprint pilot", "", "One separate OFF/ON pair, with netgraph OFF; descriptive only. "
+                  f"Frame p50 effect {blueprint_result['frame_p50_overhead_percent']:+.2f}%; "
+                  f"native throughput loss {blueprint_result['native_throughput_loss_percent']:+.2f}%. "
+                  "No repeatability or directional effect is established.", ""]
+    (directory / "summary.md").write_text("\n".join(lines), encoding="utf-8")
+    return result
+
+
+def run(args):
+    source, engine, output = args.source.resolve(), args.godot.resolve(), args.output.resolve()
+    common.need(source == common.ROOT.resolve(), "Run the measurement driver from the measured checkout; foreign driver/source mixtures are refused")
+    common.need(not output.exists() or not any(output.iterdir()), "Use a new empty output directory; original attempts are immutable")
+    output.mkdir(parents=True, exist_ok=True)
+    version = subprocess.check_output([str(engine), "--version"], timeout=30).decode().strip()
+    common.need(version == common.VERSION, "Exact Godot 4.7 runtime is required")
+    inputs = source_inputs(source)
+    common.need(args.smoke or inputs["matches_committed_inputs"], "Commit the measured source before a full campaign; --smoke explicitly permits local development inputs")
+    source_identity = common.identity(source)
+    registration = {"schema": SCHEMA, "mission": common.MISSION, "registered_unix_seconds": time.time(),
+        "development_smoke": args.smoke, "blueprint_pilot": args.blueprint_pilot, "source": source_identity, "source_inputs": inputs,
+        "runtime": common.runtime(source), "engine": {"version": version, "sha256": common.digest(engine), "bytes": engine.stat().st_size},
+        "host": {"platform": common.platform(), "os": host_platform.platform(), "machine": host_platform.machine(),
+                 "logical_cpus": os.cpu_count()}, "schedule": schedule(args.smoke, args.blueprint_pilot),
+        "pairs_per_workload": 0 if args.smoke else (1 if args.blueprint_pilot else PAIRS), "measurement_seconds": 4.0 if args.smoke else DURATION,
+        "warmup_seconds": WARMUP, "native_worker_request": 2,
+        "budgets": {"observer_cpu_mean_ms_per_frame": OBSERVER_MS_BUDGET, "paired_median_frame_time_overhead_percent": PAIRED_PERCENT_TARGET,
+                    "paired_median_native_throughput_loss_percent": PAIRED_PERCENT_TARGET,
+                    "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"},
+        "failure_policy": "Stop after the first failed original arm; retain its process/data/log evidence; never overwrite or silently retry"}
+    common.write_json(output / "registration.json", registration)
+    registration_hash = common.digest(output / "registration.json")
+    campaign = {"schema": SCHEMA, "registration_sha256": registration_hash, "arms": []}
+    common.write_json(output / "campaign.json", campaign)
+    for arm in registration["schedule"]:
+        folder = output / arm["id"]
+        folder.mkdir()
+        env = common.environment(source, folder / "profile", source_identity=source_identity)
+        argv = common.engine_flags(engine, source) + ["--script", "res://tests/measure_workbench_netgraph.gd", "--",
+            "--wb-evidence=" + str(folder), "--wb-workload=" + arm["workload"],
+            "--wb-overlay=" + ("on" if arm["overlay"] else "off"), "--wb-duration=" + str(registration["measurement_seconds"]),
+            "--wb-blueprint=" + ("on" if arm["blueprint"] else "off")]
+        if arm["separated"]:
+            argv.append("--wb-separated")
+        print(json.dumps({"starting": arm["id"], "ordinal": len(campaign["arms"]) + 1, "registered_arms": len(registration["schedule"])}), flush=True)
+        process = common.execute(argv, folder / "process.log", env, timeout=240, cwd=source)
+        files = {name: common.digest(folder / name) for name in ("process.log", "measurement.json", "workload.png") if (folder / name).is_file()}
+        receipt = {"schema": SCHEMA, "registration_sha256": registration_hash, "arm": arm, "process": process, "files": files}
+        common.write_json(folder / "receipt.json", receipt)
+        campaign["arms"].append({"id": arm["id"], "receipt_sha256": common.digest(folder / "receipt.json")})
+        common.write_json(output / "campaign.json", campaign)
+        print(json.dumps({"finished": arm["id"], "exit_code": process["exit_code"], "seconds": process["seconds"]}), flush=True)
+        if process["exit_code"] != 0 or process["timed_out"] or "measurement.json" not in files:
+            break
+        try:
+            _arm_metrics(read_json(folder / "measurement.json"), receipt, arm)
+        except (ValueError, KeyError, TypeError) as exc:
+            print(json.dumps({"verification_failed": arm["id"], "error": str(exc)}), flush=True)
+            break
+    campaign["source_inputs_after_sha256"] = source_inputs(source)["sha256"]
+    campaign["runtime_after"] = common.runtime(source)
+    campaign["engine_after_sha256"] = common.digest(engine)
+    common.write_json(output / "campaign.json", campaign)
+    return reduce(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    launch = commands.add_parser("run")
+    launch.add_argument("--source", type=Path, default=common.ROOT)
+    launch.add_argument("--godot", type=Path, required=True)
+    launch.add_argument("--output", type=Path, required=True)
+    mode = launch.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true", help="two short ON/control arms; explicitly not matched performance qualification")
+    mode.add_argument("--blueprint-pilot", action="store_true", help="separate one-pair blueprint OFF/ON pilot with netgraph OFF; descriptive only")
+    for command in ("verify", "reduce"):
+        entry = commands.add_parser(command)
+        entry.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    try:
+        result = run(args) if args.command == "run" else (verify(args.directory) if args.command == "verify" else reduce(args.directory))
+        print(json.dumps({"status": result.get("status", result.get("functional_status")), "errors": result["errors"]}, indent=2))
+        return 1 if result["errors"] else 0
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+        print("WB_NETGRAPH_BENCHMARK: " + str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
