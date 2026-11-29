@@ -258,6 +258,20 @@ void test_liquid_policy_sha256_known_answers() {
             require(split.finish() == portable, "SHA-256 split update digest matches portable");
         }
     }
+    // Empty spans, including null-backed ones, are no-ops in every buffer state.
+    for (const std::size_t prefix : {0U, 1U, 37U, 63U, 64U, 65U}) {
+        const std::span<const std::uint8_t> view{bytes.data(), prefix + 100U};
+        Sha256 hash;
+        hash.update(std::span<const std::uint8_t>{});
+        hash.update(view.first(prefix));
+        hash.update(std::span<const std::uint8_t>{static_cast<const std::uint8_t*>(nullptr), 0U});
+        hash.update(view.subspan(prefix, 0U));
+        hash.update(view.subspan(prefix));
+        hash.update(std::span<const std::uint8_t>{});
+        require(hash.finish() == Sha256::portable_of(view), "SHA-256 empty or null span changed the digest");
+    }
+    require(Sha256::of(std::span<const std::uint8_t>{static_cast<const std::uint8_t*>(nullptr), 0U}) == Sha256::of({}),
+            "SHA-256 null empty message differs from the empty digest");
 }
 
 void test_liquid_policy_identity_matches_source() {

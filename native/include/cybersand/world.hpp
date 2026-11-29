@@ -573,7 +573,9 @@ public:
     // Exact stored lanes, row-major, as stored_material/stored_state_a/
     // stored_state_b/stored_temperature return them cell by cell (non-resident
     // cells read Empty with zero state at ambient temperature), but with one
-    // chunk lookup per row run. Construction-time capture only.
+    // chunk lookup per row run. Construction-time capture only. Negative,
+    // coordinate-overflowing, host-unrepresentable or undersized requests
+    // throw before any destination cell is written.
     struct StoredCellValue {
         Material material = Material::Empty;
         std::uint16_t state_a = 0;

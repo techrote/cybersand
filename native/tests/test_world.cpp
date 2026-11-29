@@ -3911,10 +3911,38 @@ void test_copy_stored_cells_matches_per_cell_reads() {
             nonambient += value.temperature != config.ambient_temperature ? 1U : 0U;
         }
     require(nonambient > 0U, "fixture must contain non-ambient temperatures");
-    bool refused = false;
-    try { world.copy_stored_cells({0, 0, 8, 8}, std::span<World::StoredCellValue>{values.data(), 63}); }
-    catch (const std::invalid_argument&) { refused = true; }
-    require(refused, "undersized stored-cell destination accepted");
+    // Boundary and no-partial-write controls: every refusal precedes any write.
+    const World::StoredCellValue sentinel{Material::Sand, 0xBEEF, 0xAB, -123};
+    std::vector<World::StoredCellValue> guard(64, sentinel);
+    const auto untouched = [&] {
+        return std::all_of(guard.begin(), guard.end(), [&](const auto& v) {
+            return v.material == sentinel.material && v.state_a == sentinel.state_a &&
+                   v.state_b == sentinel.state_b && v.temperature == sentinel.temperature; });
+    };
+    const auto refuses = [&](cybersand::RectI64 region, std::size_t size, const char* message) {
+        bool refused = false;
+        try { world.copy_stored_cells(region, std::span<World::StoredCellValue>{guard.data(), size}); }
+        catch (const std::logic_error&) { refused = true; }
+        catch (const std::overflow_error&) { refused = true; }
+        require(refused && untouched(), message);
+    };
+    constexpr auto kMax = std::numeric_limits<std::int64_t>::max();
+    refuses({0, 0, 8, 8}, 63, "undersized stored-cell destination accepted or partially written");
+    refuses({0, 0, -1, 8}, 64, "negative stored-cell width accepted or partially written");
+    refuses({0, 0, 8, -1}, 64, "negative stored-cell height accepted or partially written");
+    refuses({kMax, 0, 2, 1}, 64, "stored-cell x overflow accepted or partially written");
+    refuses({0, kMax, 1, 2}, 64, "stored-cell y overflow accepted or partially written");
+    // Extents whose product exceeds any destination (and, on 32-bit/WASM,
+    // exceed size_t itself) must refuse instead of truncating or dividing by zero.
+    refuses({0, 0, kMax / 2, 4}, 64, "unrepresentable stored-cell width accepted or partially written");
+    refuses({0, 0, 4, kMax / 2}, 64, "unrepresentable stored-cell height accepted or partially written");
+    refuses({0, 0, std::int64_t{1} << 32, std::int64_t{1} << 32}, 64, "overflowing stored-cell product accepted");
+    world.copy_stored_cells({0, 0, 0, 8}, std::span<World::StoredCellValue>{guard.data(), 0});
+    world.copy_stored_cells({0, 0, 8, 0}, std::span<World::StoredCellValue>{});
+    require(untouched(), "empty stored-cell region wrote cells");
+    world.copy_stored_cells({0, 0, 8, 8}, guard); // exact-size boundary succeeds
+    require(guard[63].material == world.stored_material(7, 7) && guard[0].material == world.stored_material(0, 0),
+            "exact-size stored-cell destination was not filled");
 }
 
 void test_hard_surface_rectangles_match_reference() {

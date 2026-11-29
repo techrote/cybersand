@@ -5612,12 +5612,19 @@ void World::copy_stored_cells(RectI64 region, std::span<StoredCellValue> destina
     if (region.x > std::numeric_limits<std::int64_t>::max() - (region.width - 1) ||
         region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1))
         throw std::overflow_error("stored cell region exceeds signed coordinate range");
+    // Both positive extents must be exact size_t values (32-bit/WASM hosts)
+    // and their product must fit the destination, before any cell is written.
+    constexpr auto kSizeMaximum = static_cast<std::uint64_t>(std::numeric_limits<std::size_t>::max());
+    if (static_cast<std::uint64_t>(region.width) > kSizeMaximum ||
+        static_cast<std::uint64_t>(region.height) > kSizeMaximum)
+        throw std::length_error("stored cell region is not representable on this host");
     const auto width = static_cast<std::size_t>(region.width);
-    if (destination.size() / width < static_cast<std::size_t>(region.height))
+    const auto height = static_cast<std::size_t>(region.height);
+    if (destination.size() / width < height)
         throw std::invalid_argument("stored cell destination is too small");
-    for (std::int64_t row = 0; row < region.height; ++row) {
-        auto* output = destination.data() + static_cast<std::size_t>(row) * width;
-        const auto world_y = region.y + row;
+    for (std::size_t row = 0; row < height; ++row) {
+        auto* output = destination.data() + row * width;
+        const auto world_y = region.y + static_cast<std::int64_t>(row);
         std::int64_t processed = 0;
         while (processed < region.width) {
             const auto first = address(region.x + processed, world_y);

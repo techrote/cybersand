@@ -34,6 +34,9 @@ public:
     // FIPS 180-4 output is independent of how input is split or which
     // compression path (portable or x86 SHA extensions) runs.
     void update(std::span<const std::uint8_t> bytes) noexcept {
+        // An empty span may have a null data pointer; never hand it to memcpy,
+        // even while a partial block is buffered.
+        if (bytes.empty()) return;
         const std::uint8_t* data = bytes.data();
         std::size_t size = bytes.size();
         length_ += static_cast<std::uint64_t>(size);
