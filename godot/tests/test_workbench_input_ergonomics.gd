@@ -23,10 +23,11 @@ func event_motion(viewport: Viewport, position: Vector2, relative: Vector2, butt
 	event.button_mask = buttons
 	viewport.push_input(event,true)
 
-func event_key(code: Key) -> void:
+func event_key(code: Key, shift: bool = false) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
 	event.physical_keycode = code
+	event.shift_pressed = shift
 	event.pressed = true
 	root.push_input(event,true)
 	event.pressed = false
@@ -62,13 +63,49 @@ func reset_view() -> void:
 
 func numeric_main() -> void:
 	var line: LineEdit = ui._position[0].get_line_edit()
+	var layout: Node = ui.get("workspace_layout")
+	if is_instance_valid(layout):
+		layout.set_collapsed(false)
+		var bar: TabBar = layout.tabs.get_tab_bar()
+		var tab_point := bar.get_global_transform_with_canvas()*bar.get_tab_rect(1).get_center()
+		event_mouse(root,tab_point,MOUSE_BUTTON_LEFT,true)
+		event_mouse(root,tab_point,MOUSE_BUTTON_LEFT,false)
+		await process_frame
+		await process_frame
+		layout.shelf.ensure_control_visible(line)
 	await process_frame
+	check(line.is_visible_in_tree(),"ordinary X field is exposed before first-focus dispatch")
 	line.release_focus()
 	var point: Vector2 = line.get_global_transform_with_canvas()*Vector2(12,line.size.y*0.5)
 	event_mouse(root,point,MOUSE_BUTTON_LEFT,true)
 	event_mouse(root,point,MOUSE_BUTTON_LEFT,false)
 	check(line.has_focus() and line.get_selected_text()==line.text,"ordinary X field first mouse release retains whole value")
+	var overlay: Control = ui.get("netgraph")
+	if is_instance_valid(overlay):
+		var enabled: bool = overlay.enabled
+		event_key(KEY_F12)
+		check(overlay.enabled==enabled and line.has_focus(),"F12 preserves numeric text entry without toggling telemetry")
 	line.release_focus()
+	if is_instance_valid(layout):
+		layout.collapse_button.grab_focus()
+		var selected: int = ui._instances.selected
+		event_key(KEY_TAB)
+		check(root.gui_get_focus_owner()!=layout.collapse_button and ui._instances.selected==selected,
+			"Tab traverses focused toolbar controls without cycling actors")
+		var owner: Control = root.gui_get_focus_owner()
+		if owner!=null: owner.release_focus()
+		layout.tabs.current_tab = 0
+		await process_frame
+		await process_frame
+	if is_instance_valid(overlay):
+		var enabled: bool = overlay.enabled
+		var expanded: bool = overlay.expanded
+		event_key(KEY_F12)
+		check(overlay.enabled!=enabled,"unmodified F12 toggles netgraph through actual viewport routing")
+		event_key(KEY_F12,true)
+		check(overlay.enabled and overlay.expanded!=expanded,"Shift+F12 enables and expands diagnostics through actual viewport routing")
+		overlay.set_expanded(expanded)
+		overlay.set_enabled(enabled)
 
 func window_navigation(window: Window, label: String) -> void:
 	# Deliberately leave a strip of the real canvas exposed. Native windows
@@ -158,6 +195,12 @@ func native_busy_navigation() -> void:
 	ui.paint_editor.selection = Rect2i(20,20,96,96)
 	check(ui.paint_editor.copy_selection(),"real native read capture queued")
 	check(ui.busy(),"actual read operation holds authoring lock")
+	var overlay: Control = ui.get("netgraph")
+	if is_instance_valid(overlay):
+		var enabled: bool = overlay.enabled
+		event_key(KEY_F12)
+		check(overlay.enabled!=enabled,"F12 remains available during a real native read operation")
+		overlay.set_enabled(enabled)
 	pan(local_point(),"native capture pending")
 	wheel(local_point(),true)
 	check(host.current_view_size==Vector2i(240,135),"camera zoom does not need native edit ownership")
@@ -174,6 +217,11 @@ func modal_and_active_gestures() -> void:
 	await process_frame
 	await process_frame
 	check(ui.modal_input_blocked(),"exclusive disclosure nested in Art blocks all camera entry points")
+	var overlay: Control = ui.get("netgraph")
+	if is_instance_valid(overlay):
+		var enabled: bool = overlay.enabled
+		event_key(KEY_F12)
+		check(overlay.enabled==enabled,"protected modal disclosure prevents netgraph shortcut leakage")
 	reset_view()
 	var before: Vector2 = host.camera_origin
 	var size: Vector2i = host.current_view_size
