@@ -78,6 +78,25 @@ func _run() -> void:
 	bench.set_camera(2)
 	await process_frame
 	await process_frame
+	# Overview can show fewer physical pixels than World cells on a small
+	# window. Preserve the exact target; use the ordinary zoom control before
+	# asking the GUI to address a cell that may have no Overview pixel sample.
+	var before_local: Vector2 = _local(Vector2i(256,256))
+	var before_sample: Vector2 = (host._world_view_screen_transform()*before_local).floor()+Vector2(0.5,0.5)
+	var before_origin: Vector2 = host.world_shader.get_shader_parameter("world_zero_screen")
+	var before_units: Vector2 = host.world_shader.get_shader_parameter("world_units_per_screen_pixel")
+	evidence.overview_pointer_mapping = {"requested":Vector2i(256,256),"event_local":before_local,
+		"physical_sample":before_sample,"shader_origin":before_origin,"shader_units":before_units,
+		"shader_cell":Vector2i(((before_sample-before_origin)*before_units).floor()),
+		"submitted_cell":host.world_cell_from_local_point(before_local,true),
+		"viewport_extent":root.size,"view_size":host.current_view_size,
+		"submitted_view_size":host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)}
+	bench.zoom_by(-1,before_local)
+	if not await _until(func(): return host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)==host.current_view_size,
+		"ordinary supported zoom reaches the submitted camera before exact-cell input"):
+		await _finish(); return
+	evidence.zoomed_camera = {"viewport_extent":root.size,"view_size":host.current_view_size,
+		"submitted_view_size":host.workbench_presentation_frame.get("view_size",Vector2i.ZERO)}
 	_check(_cell(Vector2i(256,256))==1,"ordinary target starts as actual Wall material")
 	bench._tool.select(0)
 	bench._brush.value = 4

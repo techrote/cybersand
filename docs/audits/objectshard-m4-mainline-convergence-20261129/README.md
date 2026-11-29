@@ -18,6 +18,11 @@ records the authentic remaining `3b2808d` publication race, its independent
 real-worker negative control, the narrow pre-interval correction and preserved
 graphical/fixture failures. Earlier results below retain their original scope.
 
+The subsequent [physical-pixel addressability review](physical-pixel-addressability-review.md)
+records the completed earlier Windows graphical population and the exact
+small-window fixture reproduction. Its supported zoom precondition preserves
+the original exact-cell native assertions without changing production mapping.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.
