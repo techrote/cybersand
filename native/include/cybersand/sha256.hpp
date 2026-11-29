@@ -3,8 +3,15 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <span>
 #include <string>
+
+#if (defined(__x86_64__) || defined(__i386__)) && (defined(__GNUC__) || defined(__clang__)) && !defined(__EMSCRIPTEN__)
+#define CYBERSAND_SHA256_X86_SHA 1
+#include <cpuid.h>
+#include <immintrin.h>
+#endif
 
 namespace cybersand {
 
@@ -23,15 +30,29 @@ public:
         length_ = 0;
     }
 
+    // Whole 64-byte blocks are compressed straight from the caller's bytes.
+    // FIPS 180-4 output is independent of how input is split or which
+    // compression path (portable or x86 SHA extensions) runs.
     void update(std::span<const std::uint8_t> bytes) noexcept {
-        for (const auto byte : bytes) {
-            buffer_[buffered_++] = byte;
-            if (buffered_ == buffer_.size()) {
-                compress();
-                buffered_ = 0;
-            }
+        const std::uint8_t* data = bytes.data();
+        std::size_t size = bytes.size();
+        length_ += static_cast<std::uint64_t>(size);
+        if (buffered_ != 0U) {
+            const auto take = size < buffer_.size() - buffered_ ? size : buffer_.size() - buffered_;
+            std::memcpy(buffer_.data() + buffered_, data, take);
+            buffered_ += take; data += take; size -= take;
+            if (buffered_ < buffer_.size()) return;
+            compress_blocks(buffer_.data(), 1U);
+            buffered_ = 0;
         }
-        length_ += static_cast<std::uint64_t>(bytes.size());
+        if (const auto blocks = size / buffer_.size(); blocks != 0U) {
+            compress_blocks(data, blocks);
+            data += blocks * buffer_.size(); size -= blocks * buffer_.size();
+        }
+        if (size != 0U) {
+            std::memcpy(buffer_.data(), data, size);
+            buffered_ = size;
+        }
     }
 
     [[nodiscard]] Digest finish() noexcept {
@@ -39,13 +60,13 @@ public:
         buffer_[buffered_++] = 0x80U;
         if (buffered_ > 56U) {
             while (buffered_ < buffer_.size()) buffer_[buffered_++] = 0U;
-            compress();
+            compress_blocks(buffer_.data(), 1U);
             buffered_ = 0;
         }
         while (buffered_ < 56U) buffer_[buffered_++] = 0U;
         for (int shift = 56; shift >= 0; shift -= 8)
             buffer_[buffered_++] = static_cast<std::uint8_t>(bit_length >> shift);
-        compress();
+        compress_blocks(buffer_.data(), 1U);
         Digest digest{};
         for (std::size_t i = 0; i < state_.size(); ++i) {
             for (std::size_t b = 0; b < 4U; ++b)
@@ -59,6 +80,30 @@ public:
         Sha256 hash;
         hash.update(bytes);
         return hash.finish();
+    }
+
+    // Regression control: the same digest using only the portable compression.
+    [[nodiscard]] static Digest portable_of(std::span<const std::uint8_t> bytes) noexcept {
+        Sha256 hash;
+        hash.portable_only_ = true;
+        hash.update(bytes);
+        return hash.finish();
+    }
+
+    // True when this process uses the x86 SHA extensions for compression.
+    [[nodiscard]] static bool hardware_accelerated() noexcept {
+#ifdef CYBERSAND_SHA256_X86_SHA
+        static const bool available = [] {
+            unsigned a = 0, b = 0, c = 0, d = 0;
+            if (!__get_cpuid(1, &a, &b, &c, &d)) return false;
+            const bool ssse3 = (c >> 9U) & 1U, sse41 = (c >> 19U) & 1U;
+            if (!__get_cpuid_count(7, 0, &a, &b, &c, &d)) return false;
+            return ssse3 && sse41 && ((b >> 29U) & 1U);
+        }();
+        return available;
+#else
+        return false;
+#endif
     }
 
     [[nodiscard]] static std::string hex(const Digest& digest) {
@@ -76,8 +121,17 @@ private:
         return (value >> bits) | (value << (32U - bits));
     }
 
-    void compress() noexcept {
-        static constexpr std::array<std::uint32_t, 64> kRound{
+    void compress_blocks(const std::uint8_t* data, std::size_t blocks) noexcept {
+#ifdef CYBERSAND_SHA256_X86_SHA
+        if (!portable_only_ && hardware_accelerated()) {
+            compress_x86_sha(state_.data(), data, blocks);
+            return;
+        }
+#endif
+        for (; blocks != 0U; --blocks, data += 64) compress_portable(data);
+    }
+
+    static constexpr std::array<std::uint32_t, 64> kRound{
             0x428a2f98U, 0x71374491U, 0xb5c0fbcfU, 0xe9b5dba5U, 0x3956c25bU, 0x59f111f1U,
             0x923f82a4U, 0xab1c5ed5U, 0xd807aa98U, 0x12835b01U, 0x243185beU, 0x550c7dc3U,
             0x72be5d74U, 0x80deb1feU, 0x9bdc06a7U, 0xc19bf174U, 0xe49b69c1U, 0xefbe4786U,
@@ -89,12 +143,54 @@ private:
             0x19a4c116U, 0x1e376c08U, 0x2748774cU, 0x34b0bcb5U, 0x391c0cb3U, 0x4ed8aa4aU,
             0x5b9cca4fU, 0x682e6ff3U, 0x748f82eeU, 0x78a5636fU, 0x84c87814U, 0x8cc70208U,
             0x90befffaU, 0xa4506cebU, 0xbef9a3f7U, 0xc67178f2U};
+
+#ifdef CYBERSAND_SHA256_X86_SHA
+    // Intel SHA-extension compression of whole blocks (four rounds per step).
+    __attribute__((target("sha,sse4.1,ssse3")))
+    static void compress_x86_sha(std::uint32_t* state, const std::uint8_t* data, std::size_t blocks) noexcept {
+        const __m128i mask = _mm_set_epi64x(0x0c0d0e0f08090a0bULL, 0x0405060700010203ULL);
+        __m128i tmp = _mm_loadu_si128(reinterpret_cast<const __m128i*>(state));
+        __m128i state1 = _mm_loadu_si128(reinterpret_cast<const __m128i*>(state + 4));
+        tmp = _mm_shuffle_epi32(tmp, 0xB1);
+        state1 = _mm_shuffle_epi32(state1, 0x1B);
+        __m128i state0 = _mm_alignr_epi8(tmp, state1, 8);
+        state1 = _mm_blend_epi16(state1, tmp, 0xF0);
+        for (; blocks != 0U; --blocks, data += 64) {
+            const __m128i abef = state0, cdgh = state1;
+            __m128i m[4];
+            for (int i = 0; i < 16; ++i) {
+                if (i < 4) m[i] = _mm_shuffle_epi8(
+                    _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + 16 * i)), mask);
+                __m128i msg = _mm_add_epi32(m[i & 3],
+                    _mm_loadu_si128(reinterpret_cast<const __m128i*>(kRound.data() + 4 * i)));
+                state1 = _mm_sha256rnds2_epu32(state1, state0, msg);
+                if (i >= 3 && i <= 14) {
+                    const __m128i carried = _mm_alignr_epi8(m[i & 3], m[(i + 3) & 3], 4);
+                    m[(i + 1) & 3] = _mm_sha256msg2_epu32(_mm_add_epi32(m[(i + 1) & 3], carried), m[i & 3]);
+                }
+                msg = _mm_shuffle_epi32(msg, 0x0E);
+                state0 = _mm_sha256rnds2_epu32(state0, state1, msg);
+                if (i >= 1 && i <= 12) m[(i + 3) & 3] = _mm_sha256msg1_epu32(m[(i + 3) & 3], m[i & 3]);
+            }
+            state0 = _mm_add_epi32(state0, abef);
+            state1 = _mm_add_epi32(state1, cdgh);
+        }
+        tmp = _mm_shuffle_epi32(state0, 0x1B);
+        state1 = _mm_shuffle_epi32(state1, 0xB1);
+        state0 = _mm_blend_epi16(tmp, state1, 0xF0);
+        state1 = _mm_alignr_epi8(state1, tmp, 8);
+        _mm_storeu_si128(reinterpret_cast<__m128i*>(state), state0);
+        _mm_storeu_si128(reinterpret_cast<__m128i*>(state + 4), state1);
+    }
+#endif
+
+    void compress_portable(const std::uint8_t* block) noexcept {
         std::array<std::uint32_t, 64> w{};
         for (std::size_t i = 0; i < 16U; ++i) {
-            w[i] = (static_cast<std::uint32_t>(buffer_[i * 4U]) << 24U) |
-                   (static_cast<std::uint32_t>(buffer_[i * 4U + 1U]) << 16U) |
-                   (static_cast<std::uint32_t>(buffer_[i * 4U + 2U]) << 8U) |
-                   static_cast<std::uint32_t>(buffer_[i * 4U + 3U]);
+            w[i] = (static_cast<std::uint32_t>(block[i * 4U]) << 24U) |
+                   (static_cast<std::uint32_t>(block[i * 4U + 1U]) << 16U) |
+                   (static_cast<std::uint32_t>(block[i * 4U + 2U]) << 8U) |
+                   static_cast<std::uint32_t>(block[i * 4U + 3U]);
         }
         for (std::size_t i = 16; i < 64U; ++i) {
             const auto s0 = rotr(w[i - 15U], 7U) ^ rotr(w[i - 15U], 18U) ^ (w[i - 15U] >> 3U);
@@ -118,6 +214,7 @@ private:
     std::array<std::uint8_t, 64> buffer_{};
     std::size_t buffered_ = 0;
     std::uint64_t length_ = 0;
+    bool portable_only_ = false;
 };
 
 }  // namespace cybersand

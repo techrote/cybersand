@@ -153,11 +153,24 @@ inline Sha256::Digest native_payload_hash(std::uint8_t mass_bits,
     out.integer(ambient_temperature);
     out.integer(domain.x); out.integer(domain.y); out.integer(domain.width); out.integer(domain.height);
     out.integer(static_cast<std::uint64_t>(row_major_cells.size()));
+    // Exactly the per-field little-endian bytes of integer(x), integer(y),
+    // material, state_a, state_b and temperature (22 bytes per cell), staged
+    // in bounded batches so whole-World payloads hash in bulk.
+    constexpr std::size_t kCellBytes = 22U, kBatchCells = 512U;
+    std::array<std::uint8_t, kCellBytes * kBatchCells> batch{};
+    std::size_t used = 0;
+    const auto put = [&](std::uint64_t value, std::size_t width) noexcept {
+        for (std::size_t index = 0; index < width; ++index)
+            batch[used++] = static_cast<std::uint8_t>(value >> (8U * index));
+    };
     for (const auto& cell : row_major_cells) {
-        out.integer(cell.x); out.integer(cell.y);
-        out.integer(static_cast<std::uint8_t>(cell.material));
-        out.integer(cell.state_a); out.integer(cell.state_b); out.integer(cell.temperature);
+        put(static_cast<std::uint64_t>(cell.x), 8U); put(static_cast<std::uint64_t>(cell.y), 8U);
+        put(static_cast<std::uint8_t>(cell.material), 1U);
+        put(cell.state_a, 2U); put(cell.state_b, 1U);
+        put(static_cast<std::uint16_t>(cell.temperature), 2U);
+        if (used == batch.size()) { out.bytes(batch); used = 0; }
     }
+    if (used != 0U) out.bytes({batch.data(), used});
     return out.finish();
 }
 } // namespace detail
