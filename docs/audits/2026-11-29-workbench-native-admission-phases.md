@@ -543,6 +543,9 @@ Every Mixed2048 Place, Reset and Restore now freezes physics for about 0.53–0.
 
 ## Residuals and unresolved findings
 
+The ranked follow-up research (exact hash acceleration, evidence file hashing and
+retired-World release) is in [WB800-05 research](2026-11-29-wb800-05-fingerprint-admission-research.md).
+
 - Mixed2048 owner admission is about 0.57–0.60 s per spawn (from 0.93–1.05 s), against
   the 250 ms maximum objective. Latest measured build (`db31294df`, W1/W2 medians,
   recording on): native preparation 295–305 ms, made up of:
