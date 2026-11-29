@@ -41,6 +41,7 @@ var _flatten_button: Button
 var _flatten_confirmation := ConfirmationDialog.new()
 var art_batches: Window
 var engine_lab: Window
+var netgraph: Control
 # A small session association is read once without constructing Art or opening
 # any traffic archive. It binds native completions through profile outages.
 var _art_history_session: Dictionary = {}
@@ -418,6 +419,8 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
+	netgraph = preload("res://scripts/workbench_netgraph.gd").new()
+	netgraph.mount(self)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
