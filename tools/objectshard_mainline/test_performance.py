@@ -1,14 +1,67 @@
 """Negative admission tests; synthetic values never enter campaign evidence."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import performance
 
 
 class PerformanceAdmissionTests(unittest.TestCase):
+    def test_fresh_baseline_cannot_alias_candidate_foreign_tree_or_drift(self):
+        source={'source_commit':performance.common.QUALIFIED_M4,'source_tree':'a'*40}
+        record={**source,'toolchain_drift_allowed':False,'production_runtime_promotion':False}
+        performance.original_baseline_identity(source,record,'c'*40)
+        cases=[({**source,'source_commit':'d'*40},record,'c'*40),
+               (source,{**record,'source_commit':performance.common.ACCEPTED_MAIN},'c'*40),
+               (source,{**record,'source_tree':'b'*40},'c'*40),
+               (source,{**record,'toolchain_drift_allowed':True},'c'*40),
+               (source,{**record,'production_runtime_promotion':True},'c'*40),
+               (source,record,'')]
+        for observed,receipt,producer in cases:
+            with self.assertRaises(ValueError):
+                performance.original_baseline_identity(observed,receipt,producer)
+
+    def test_original_application_and_producer_have_distinct_committed_byte_owners(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            application=Path(tmp)/'application';producer_root=Path(tmp)/'producer'
+            source={'source_commit':performance.common.QUALIFIED_M4,'source_tree':'a'*40}
+            producer='c'*40
+            contents={'native/src/example.cpp':b'original native\n',
+                      'tools/build_native_extension.sh':b'original native builder\n',
+                      'tools/pubpres_playability_build/build_runtime.py':b'producer orchestration\n'}
+            owners={name:producer_root if 'pubpres_playability_build' in name else application for name in contents}
+            commits={}
+            for name,raw in contents.items():
+                p=owners[name]/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+                commits[(str(owners[name]),(producer if owners[name]==producer_root else source['source_commit'])+':'+name)]=raw
+            record={'source_inputs_sha256':{'native/src/example.cpp':hashlib.sha256(contents['native/src/example.cpp']).hexdigest()},
+                    'build_script':'tools/build_native_extension.sh',
+                    'build_script_sha256':hashlib.sha256(contents['tools/build_native_extension.sh']).hexdigest(),
+                    'driver_inputs_sha256':{'build_runtime.py':hashlib.sha256(contents['tools/pubpres_playability_build/build_runtime.py']).hexdigest()}}
+            def committed(root,*arguments):
+                self.assertEqual(arguments[0],'show')
+                return commits.get((str(root),arguments[1]),b'foreign committed bytes')
+            with mock.patch.object(performance,'ROOT',producer_root),mock.patch.object(performance.common,'git',side_effect=committed):
+                bound=performance.original_baseline_inputs(application,source,record,producer)
+                self.assertEqual(set(bound['application_inputs_sha256']),{'native/src/example.cpp','tools/build_native_extension.sh'})
+                self.assertEqual(set(bound['producer_inputs_sha256']),{'tools/pubpres_playability_build/build_runtime.py'})
+                for name,raw in contents.items():
+                    p=owners[name]/name;p.write_bytes(b'changed working bytes')
+                    with self.assertRaisesRegex(ValueError,'input differs'):
+                        performance.original_baseline_inputs(application,source,record,producer)
+                    p.write_bytes(raw)
+                    key=(str(owners[name]),(producer if owners[name]==producer_root else source['source_commit'])+':'+name)
+                    commits[key]=b'changed committed bytes'
+                    with self.assertRaisesRegex(ValueError,'input differs'):
+                        performance.original_baseline_inputs(application,source,record,producer)
+                    commits[key]=raw
+                with self.assertRaisesRegex(ValueError,'input differs'):
+                    performance.original_baseline_inputs(application,source,record,'d'*40)
+
     def ordinary(self, workload='playing', rendered=False):
         return {'schema':'objectshard-mainline-ordinary-throughput-v1','source_commit':'c'*40,
                 'workload':workload,'failures':[],'checks':12,'process_fps_cap':60,'canvas_extent':[512,512],

@@ -39,7 +39,10 @@ class M4GateTests(unittest.TestCase):
                        test_object_shard_m4_optional_diagnostics_cli='objectshard-m4-optional-diagnostics-v1')
         self.record = {'schema': 'objectshard-m4-workbench-qualification-v1', 'status': 'passed',
                        **self.identity, 'failures': [], 'render_requested': False,
-                       'runtime': {'platform': 'win32', 'native_sha256': self.native['runtime_sha256']},
+                       'runtime': {'platform': 'win32', 'native_sha256': self.native['runtime_sha256'],
+                                   'godot_version': package.base.GODOT_VERSION,
+                                   'godot_sha256': package.base.GODOT_EXECUTABLE_SHA256[package.base.CONSOLE],
+                                   'rapier_sha256': '9' * 64},
                        'native_source_inputs': self.native['source_inputs_sha256'], 'cases': [],
                        'executed_script_inputs': {},
                        'mainline_admission': {
@@ -69,6 +72,8 @@ class M4GateTests(unittest.TestCase):
             path.write_text('unit source custody fixture: ' + name)
             self.record['executed_script_inputs'][name] = common.digest(path)
         self.addCleanup(patch.stopall)
+        patch.object(common, 'git', return_value=(
+            'version https://git-lfs.github.com/spec/v1\noid sha256:' + '9' * 64 + '\nsize 123\n').encode()).start()
         patch.object(common, 'source_identity', return_value=self.identity).start()
         patch.object(common, 'runtime_record', return_value=(self.native, {'application_binding': self.binding})).start()
 
@@ -117,6 +122,22 @@ class M4GateTests(unittest.TestCase):
             self.record = copy.deepcopy(baseline)
             mutate(self.record)
             with self.assertRaises(ValueError): self.verify()
+
+    def test_foreign_engine_version_console_role_or_rapier_receipts_refuse(self):
+        original = copy.deepcopy(self.record['runtime'])
+        substitutions = [('godot_version', 'foreign version'), ('godot_sha256', 'f' * 64),
+                         ('godot_sha256', package.base.GODOT_EXECUTABLE_SHA256[package.base.GUI]),
+                         ('rapier_sha256', 'f' * 64), ('godot_version', None), ('godot_sha256', None),
+                         ('rapier_sha256', None)]
+        for key, value in substitutions:
+            self.record['runtime'] = copy.deepcopy(original)
+            if value is None: self.record['runtime'].pop(key)
+            else: self.record['runtime'][key] = value
+            with self.subTest(field=key, value=value), self.assertRaisesRegex(ValueError, 'shipped pins'):
+                self.verify()
+        self.record['runtime'] = original
+        with patch.object(common, 'git', return_value=b'foreign non-pointer bytes'):
+            with self.assertRaisesRegex(ValueError, 'canonical source-pinned Rapier'): self.verify()
 
     def test_process_failures_and_censored_completion_refuse(self):
         original = copy.deepcopy(self.case())

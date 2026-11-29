@@ -108,6 +108,13 @@ def verify_m4_gate(folder: Path, source: Path, runtime: Path) -> dict:
     record = json.loads((folder / 'qualification.json').read_bytes())
     identity = common.source_identity(source)
     native, checked = common.runtime_record(source, runtime, 'windows')
+    pointer = lab.LFS_POINTER.fullmatch(common.git(source, 'show', 'HEAD:' + common.RAPIER['windows']))
+    require(pointer is not None, 'M4 qualification has no canonical source-pinned Rapier dependency')
+    observed = record.get('runtime', {})
+    require(observed.get('godot_version') == base.GODOT_VERSION
+            and observed.get('godot_sha256') == base.GODOT_EXECUTABLE_SHA256[base.CONSOLE]
+            and observed.get('rapier_sha256') == pointer[1].decode(),
+            'M4 qualification engine/version/Rapier differs from the exact shipped pins')
     require(record.get('schema') == 'objectshard-m4-workbench-qualification-v1'
             and record.get('status') == 'passed' and record.get('failures') == []
             and record.get('source_commit') == identity['source_commit']

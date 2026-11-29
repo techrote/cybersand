@@ -169,3 +169,60 @@ execution and its independent linker/module checks remain authoritative.
 Failed, censored or skipped evidence must remain visible. Owner evaluation of
 Windows/NVIDIA appearance, input feel, sustained interaction and practical
 performance remains pending. No result here authorizes merge or default enable.
+
+## First hosted source and custody review
+
+The first delivery application was
+`4e87f072a267e5cc9d4a89d9b0ef5f1c1d23250a`, tree
+`37429a24a98a9335f85741600e6dc727478843c4`, in
+[run 46216164012](https://github.com/techrote/cybersand/actions/runs/46216164012).
+Independent review confirmed admission and source gates passed. The source
+artifact retains the accepted PUBPRES suite's two skips and linker custody's
+one skip; neither is converted to a pass. The earlier HOLD run's discovery
+failure was independently confirmed from its original job log (zero discovered
+tests, exit 5).
+
+Both native build jobs completed. Independent review of Windows artifact
+`15291614845`, ZIP SHA-256
+`7cf80f2b16a066673155712f63ae89f62e9d19b6fbc0129f670bd66b4bac9b96`,
+matched all native committed inputs for accepted-main M (115), predecessor P
+(126), and integrated C (127), plus their original platform build scripts,
+source trees, DLL sizes and hashes. Each build correctly identifies producer
+`4e87f072a267e5cc9d4a89d9b0ef5f1c1d23250a` for its three shared driver
+files. The integrated Windows DLL is 7,363,584 bytes, SHA-256
+`9977cced4ea5b4957307f3b9400de91c686c4c14bd73eb1f214ccbbe9a521096`.
+These are custody checks, not Windows execution results.
+
+An actual independent replay of that fresh P artifact exposed a compatibility
+failure in the generic retained-input binding: after original exact-source
+runtime verification, it requested
+`ba6d8de45bd4d38717d92bdece7153bff115c0f0:tools/pubpres_playability_build/build_runtime.py`,
+which predates that driver's existence. The replay exited 1 and retained its
+original traceback. The proposed performance-only correction keeps P's exact
+native source/build-script closure separate from the C producer's complete
+driver/dependency custody. It must not relabel a fresh P build as retained
+cross-source equivalence. The later original hosted performance job
+`141203211978` independently failed with the same missing-P-driver traceback
+at 02:42 UTC and exited 1. Its original log and artifact `15292720129` remain
+retained. No performance population from that interrupted job is credited.
+
+The independent package reader also lacked explicit Godot version, console
+executable hash and committed Rapier hash predicates. Negative fixtures showed
+those metadata substitutions were accepted even though the actual setup,
+packager and fresh execution routes independently authenticate those bytes.
+The correction adds the missing predicates without reducing prior assertions;
+all 15 evaluator/admission tests pass, including missing/foreign metadata,
+GUI-for-console substitution and noncanonical Rapier pointer refusals. No
+actual campaign engine mismatch was observed.
+
+Static review confirmed the final publisher omitted the pinned companion
+checkout needed by `check_repository.py` through `check_docs.py`. Simulating
+its absence produced six missing retrieval-source errors. The correction
+reuses source-gates' exact companion commit
+`6a58311982941b75f46e22109a0829e5acb83c7e` at `workspace`, nests the source at
+`workspace/source`, and adjusts only working and artifact directories. All
+publication prerequisites, four allowed paths and branch lease remain intact;
+pinned actionlint passes. The old publisher was not executed during this
+review and is not recorded as a failed hosted job. The predicted refusal would
+occur before any publication commit or push. Original run evidence remains
+unchanged; a corrective source must qualify independently.

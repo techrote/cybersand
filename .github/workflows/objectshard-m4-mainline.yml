@@ -859,21 +859,30 @@ jobs:
     permissions:
       actions: read
       contents: write
+    defaults:
+      run:
+        working-directory: workspace/source
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with:
+        ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+        path: workspace
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
         ref: ${{ github.sha }}
+        path: workspace/source
         lfs: false
     - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
         artifact-ids: ${{ needs.production-linux.outputs.artifact_id }}
         merge-multiple: true
-        path: build/production-linux
+        path: workspace/source/build/production-linux
     - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
         artifact-ids: ${{ needs.production-windows.outputs.artifact_id }}
         merge-multiple: true
-        path: build/production-windows
+        path: workspace/source/build/production-windows
     - name: Revalidate both build and target execution receipts and publish four paths
       shell: bash
       run: |

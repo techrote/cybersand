@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -33,6 +34,80 @@ FIXTURE = 'godot/tests/profile_object_shard_m4_throughput.gd'
 HELPER = 'godot/tests/support/object_shard_m4_workbench_fixture.gd'
 ORDINARY = 'godot/tests/objectshard_mainline_ordinary_profile.gd'
 CODE_SUFFIXES = {'.gd', '.gdshader', '.tscn', '.tres', '.godot', '.gdextension', '.json'}
+
+
+def original_baseline_identity(source: dict, record: dict, producer: str) -> None:
+    """A freshly rebuilt baseline is never a retained/new-application alias."""
+    common.require(source.get('source_commit') in (common.ACCEPTED_MAIN, common.QUALIFIED_M4),
+                   'Original baseline is not a registered M/P source')
+    common.require(all(record.get(key) == source.get(key) for key in ('source_commit', 'source_tree')),
+                   'Original baseline build identifies another source HEAD/tree')
+    common.require(common.HEX40.fullmatch(producer or '') is not None,
+                   'Original baseline has no exact candidate build producer')
+    common.require(record.get('toolchain_drift_allowed') is False
+                   and record.get('production_runtime_promotion') is False,
+                   'Original baseline cannot grant toolchain drift or promotion')
+
+
+def original_baseline_inputs(root: Path, source: dict, record: dict, producer: str) -> dict:
+    """Bind application inputs to M/P and orchestration inputs to their C producer."""
+    application_inputs = dict(record['source_inputs_sha256'])
+    application_inputs[record['build_script']] = record['build_script_sha256']
+    producer_inputs = {'tools/pubpres_playability_build/' + name: wanted
+                       for name, wanted in record['driver_inputs_sha256'].items()}
+    for owner, commit, values in ((root, source['source_commit'], application_inputs),
+                                  (ROOT, producer, producer_inputs)):
+        for relative, wanted in values.items():
+            committed = common.git(owner, 'show', commit + ':' + relative)
+            current = (owner / relative).read_bytes()
+            common.require(all(hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest() == wanted
+                               for raw in (committed, current)),
+                           'Original baseline application/producer input differs: ' + relative)
+    return {'application_inputs_sha256': application_inputs, 'producer_inputs_sha256': producer_inputs}
+
+
+def original_baseline_reader(producer: str):
+    """Reuse the accepted overlay implementation with a source-exact M/P reader.
+
+    P predates the PUBPRES build driver. Its freshly built native library belongs
+    to P while its independently recorded driver/dependency producer belongs to
+    C. Applying the later-application reuse binding would incorrectly attribute
+    C's driver files to P. C continues to use the complete existing reuse reader.
+    """
+    spec = importlib.util.spec_from_file_location(
+        '_objectshard_original_baseline_overlay', ROOT / 'tools/pubpres_mainline/common.py')
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    reader.MISSION = common.MISSION
+    reader.SCHEMA = 'objectshard-mainline-original-baseline-overlay-v1'
+
+    def record_original(root, directory, platform):
+        root, directory = Path(root).resolve(), Path(directory).resolve()
+        source = common.source_identity(root)
+        record = json.loads((directory / 'PUBPRES-RUNTIME.json').read_bytes())
+        original_baseline_identity(source, record, producer)
+        sys.path[:0] = [str(ROOT / 'tools/pubpres_final'), str(ROOT / 'tools/pubpres_playability_build'),
+                        str(ROOT / 'tools/pubpres_playability')]
+        import runtime_replay
+        common.require(Path(runtime_replay.__file__).resolve() == ROOT / 'tools/pubpres_final/runtime_replay.py',
+                       'Original baseline runtime reader came from another measurement source')
+        checked = runtime_replay.verify_recorded_runtime(root, source, directory, target_platform=platform)
+        common.require(checked['dependency_builder_commit'] == producer,
+                       'Original baseline dependency/driver producer differs from candidate build')
+        bound = original_baseline_inputs(root, source, record, producer)
+        checked['application_binding'] = {
+            'schema': 'objectshard-mainline-exact-original-baseline-build-v1',
+            'application': source, 'original_build': {key: record[key] for key in ('source_commit', 'source_tree')},
+            'platform': platform, 'producer_commit': producer,
+            'original_manifest_sha256': common.digest(directory / 'PUBPRES-RUNTIME.json'),
+            'binary_sha256': checked['binary_sha256'], **bound,
+            'scope': 'Fresh original baseline build. Application native inputs and build script belong to M/P; '
+                     'the authenticated driver and dependency producer belong to C. No application reuse or inherited gameplay qualification.',
+            'production_runtime_promotion': False}
+        return record, checked
+
+    reader.runtime_record = record_original
+    return reader
 
 
 def inputs(root: Path, overlay: bool = False) -> dict:
@@ -211,6 +286,13 @@ def main() -> int:
               'scope':'Interleaved source-bound hosted native/Rapier timing. No owner GPU or physical display extrapolation. Local diagnostic mode gives no pinned runtime or qualified comparative credit.'}
     def save(): common.write_json(output/'SUMMARY.json',report)
     save()
+    runtime_readers = {role: common for role in roots}
+    if not args.diagnostic:
+        # Authenticate the candidate through its unchanged complete reader
+        # before accepting that build's producer identity for either baseline.
+        candidate_record, _ = common.runtime_record(roots['C'], args.runtime_root.resolve()/'C', 'linux')
+        baselines = original_baseline_reader(candidate_record['source_commit'])
+        runtime_readers.update(M=baselines, P=baselines)
     original_inputs = {}
     for role,root in roots.items():
         existing_observer = role != 'P' and (root/ORDINARY).is_file()
@@ -229,14 +311,15 @@ def main() -> int:
                                       'qualification':'local diagnostic runtime only'}
             (root/'godot/override.cfg').write_text(common.OVERRIDE,encoding='utf-8')
         else:
-            record,checked = common.runtime_record(root,runtime,'linux')
-            common.install_runtime(root,runtime,root/'godot','linux')
+            reader = runtime_readers[role]
+            record,checked = reader.runtime_record(root,runtime,'linux')
+            reader.install_runtime(root,runtime,root/'godot','linux')
             sources[role]['runtime'] = {'build_source':record['source_commit'],'sha256':record['runtime_sha256'],
                                       'receipt_sha256':common.digest(runtime/'PUBPRES-RUNTIME.json'),
                                       'binding':checked['application_binding'],'toolchain':checked['toolchain']}
         if args.rapier.resolve() != (root/common.RAPIER['linux']).resolve():
             shutil.copyfile(args.rapier.resolve(),root/common.RAPIER['linux'])
-        if not args.diagnostic: common.observed_runtime(root,runtime,root/'godot','linux')
+        if not args.diagnostic: runtime_readers[role].observed_runtime(root,runtime,root/'godot','linux')
         for relative in (FIXTURE,HELPER):
             if role != 'M':
                 common.require(common.digest(root/relative) == common.digest(roots['P']/relative),
@@ -316,7 +399,7 @@ def main() -> int:
         observed = inputs(root,overlay=role!='P')
         observed.pop(ORDINARY,None)
         common.require(observed==original_inputs[role],'Application changed during matched timing: '+role)
-        if not args.diagnostic: common.observed_runtime(root,args.runtime_root.resolve()/role,root/'godot','linux')
+        if not args.diagnostic: runtime_readers[role].observed_runtime(root,args.runtime_root.resolve()/role,root/'godot','linux')
     report['complete'] = True
     report['status'] = 'passed' if not report['failures'] else 'failed'
     save()
