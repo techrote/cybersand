@@ -1,6 +1,27 @@
 extends SceneTree
 ## Actual Control behavior and bounded projections, without provider or World.
 const Workspace = preload("res://scripts/art_collaboration_workspace.gd")
+const Session = preload("res://scripts/art_collaboration_session.gd")
+
+class TerminalProvider extends RefCounted:
+	var active := false
+	var events: Array = []
+	func log_event(kind: String, value: Variant) -> void: events.append({"kind":kind,"value":value})
+
+class TerminalExecutor extends RefCounted:
+	var active := false
+	var result: Dictionary = {}
+
+class TerminalOwner extends Window:
+	var provider := TerminalProvider.new()
+	var executor := TerminalExecutor.new()
+	var wb: Control
+	var remaining_turns := 0
+	var waiting_until_ms := 0
+	var capturing := false
+	var log_draw := false
+	func conversation_apply_pending() -> bool: return false
+	func remember_turn(_role: String, _text: String) -> void: pass
 var view
 var window: Window
 var checks := 0
@@ -230,8 +251,57 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		check(root.get_texture().get_image().save_png(evidence.path_join("art-collaborative-ui.png")) == OK,
 			"displayed workspace framebuffer retained")
+	_terminal_phase_contracts()
 	window.queue_free()
 	await process_frame
 	print("ART_COLLABORATION_UI_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
 		"display":DisplayServer.get_name(),"requests":requests.size(),"approvals":approvals}))
 	quit(0 if failures.is_empty() else 1)
+
+func _terminal_phase_contracts() -> void:
+	# Synthetic reported receipts exercise presentation only. Actual cancelled
+	# native-prefix custody is separately asserted in the retained native suite.
+	var owner := TerminalOwner.new()
+	root.add_child(owner)
+	var session := Session.new()
+	session.panel = owner
+	session.view = view
+	session.generation = 11
+	session.compiled = {"ok":true,"proposal_digest":"terminal-fixture","requires_resolution":false,
+		"proposal":{"title":"Synthetic terminal-state receipt"},"stages":[{"id":"stage","title":"Fixture stage"}]}
+	for item: Array in [["failure","failed"],["cancelled","cancelled"]]:
+		session._provider_id = 7
+		session.workflow_state = "awaiting_response"
+		session._response(7,"",{"state":item[0]},"Fixture transport outcome",11)
+		check(session.workflow_state==item[1] and not session.busy(),"provider "+item[0]+" leaves an explicit terminal phase")
+		check(view.workflow_label.text.begins_with("Failed" if item[1]=="failed" else "Cancelled"),"provider terminal heading is visible")
+	for item: Array in [["partial",3,"execution","failed"],["partial",3,"cancelled","cancelled"],["refused",0,"execution","refused"]]:
+		session.receipts.clear()
+		session.workflow_state = item[2]
+		session.running_batch = 1
+		session.stale = false
+		owner.executor.result = {"status":item[0],"checked":4,"changed":item[1],"excluded":0,"refused":0,"reason":"Synthetic terminal receipt"}
+		session._stage_finished()
+		check(session.workflow_state==item[3],"native reported "+item[0]+" from "+item[2]+" is classified "+item[3])
+		check(session.receipts.size()==1 and session.receipts[0].changed==item[1] and not session.receipts[0].verified,"terminal phase preserves exact acknowledged prefix without verification")
+	var policy := {"extent":Vector2i(8,8),"region":Rect2i(0,0,8,8),"allowed":[58]}
+	for item: Array in [["refused","refused"],["cancelled","cancelled"],["completed","failed"]]:
+		session.workflow_state = "preparing_context"
+		session.capture_id = 9
+		session._capture_finished({"status":item[0]},11,"inspection",policy)
+		check(session.workflow_state==item[1] and session.capture_id<0,"capture "+item[0]+" cannot leave Preparing context heading")
+	session.receipts.clear()
+	session.workflow_state = "verification"
+	session.pending_stage_receipt = {"stage":"stage","status":"completed","changed":25}
+	session._capture_finished({"status":"refused"},11,"verify",policy)
+	check(session.workflow_state=="failed" and session.receipts[0].changed==25 and not session.receipts[0].verified,"failed readback retains completed native receipt and explicit Failed phase")
+	session.receipts.clear()
+	session.workflow_state = "verification"
+	session.pending_stage_receipt = {"stage":"stage","status":"completed","changed":25}
+	session.preview_result = {"stages":[{"after_materials_sha256":"expected","predicted_changed":25}]}
+	session.context = {"source":{"generation":1},"inspector":{"materials_sha256":"different"}}
+	session._finish_stage_verification()
+	check(session.workflow_state=="failed" and session.stage_index==0 and session.stale,"readback mismatch is Failed and cannot advance its stage")
+	check(session.receipts.size()==1 and session.receipts[0].changed==25 and not session.receipts[0].verified,"readback mismatch preserves actual acknowledged result")
+	check(view.workflow_label.text.begins_with("Failed") and view.approve_button.disabled,"failed native verification displays its terminal heading and disabled approval")
+	owner.queue_free()

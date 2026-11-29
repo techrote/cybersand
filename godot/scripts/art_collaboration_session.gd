@@ -117,6 +117,12 @@ func _refuse(code: String, message: String, identity: Dictionary = {}) -> void:
 	panel.provider.log_event("collaboration_refusal",_last_refusal)
 	_set_status(message,"refused")
 
+func _fail(code: String, message: String) -> void:
+	var ticket := generation
+	panel.provider.log_event("collaboration_failure",{"code":code,"reason":message,
+		"proposal_digest":compiled.get("proposal_digest",""),"native_receipts_retained":receipts.size()})
+	if ticket == generation: _set_status(message,"failed")
+
 func _construction_policy() -> Dictionary:
 	var current := _policy_snapshot()
 	if current.has("error") or proposal_policy.is_empty(): return current
@@ -214,14 +220,14 @@ func apply_brief(value: Dictionary) -> bool:
 	if validation.has("error"):
 		brief = previous
 		view.set_brief(brief)
-		_set_status(str(validation.error))
+		_refuse("brief_validation",str(validation.error))
 		return false
 	stop("Creative brief changed; inspect and preview against the applied constraints.")
 	context = {}
 	policy = {}
 	stale = not compiled.is_empty()
 	view.set_brief(brief)
-	_publish()
+	_set_status("Creative brief applied. "+("The earlier proposal needs revision against these constraints." if stale else "Review context to prepare a request."),"idle")
 	return true
 
 func select_region(kind: String) -> void:
@@ -246,7 +252,7 @@ func select_region(kind: String) -> void:
 	panel.focus_selection(region)
 	context = {}
 	stale = not compiled.is_empty()
-	_set_status("Focus set to %d × %d native cells. Inspect context before sending." % [region.size.x,region.size.y])
+	_set_status("Focus set to %d × %d native cells. Review context before sending; an earlier proposal must be revised for changed bounds." % [region.size.x,region.size.y],"idle")
 
 func _option_signature(options: Dictionary) -> Dictionary:
 	return {"native":bool(options.get("native",true)),"knowledge":bool(options.get("knowledge",true)),
@@ -258,7 +264,7 @@ func inspect_context(options: Dictionary) -> void:
 		_set_status("Finish or Stop current work before observing a new context.")
 		return
 	var proposed := _policy_snapshot()
-	if proposed.has("error"): _set_status(str(proposed.error)); return
+	if proposed.has("error"): _refuse("context_policy",str(proposed.error)); return
 	policy = proposed
 	_inspection_options = _option_signature(options)
 	policy.include_knowledge = bool(_inspection_options.get("knowledge",true))
@@ -274,7 +280,7 @@ func _begin_capture(purpose: String) -> void:
 	var editor := _editor()
 	if editor == null:
 		if purpose == "verify": _retire_pending_verification("Native context owner is unavailable.")
-		_set_status("Native context owner is unavailable.")
+		_fail("capture_owner_unavailable","Native context owner is unavailable. Any acknowledged native receipt is retained without verification.")
 		return
 	_capture_generation = generation
 	_capture_purpose = purpose
@@ -283,7 +289,7 @@ func _begin_capture(purpose: String) -> void:
 	if not answer.get("ok",false):
 		capture_id = -1
 		if purpose == "verify": _retire_pending_verification(str(answer.get("error","Native observation refused.")))
-		_set_status(str(answer.get("error","Native observation refused.")))
+		else: _refuse("capture_admission",str(answer.get("error","Native observation refused.")))
 		return
 	capture_id = int(answer.operation_id)
 	_set_status("Reading actual native materials for stage verification…" if purpose == "verify" else "Preparing context · reading native materials; no request sent and no World writes…", "verification" if purpose == "verify" else "preparing_context")
@@ -294,8 +300,13 @@ func _capture_finished(receipt: Dictionary, ticket: int, purpose: String, captur
 	var observed := Context.build(receipt,capture_policy,decisions)
 	if not observed.get("ok",false):
 		stale = not compiled.is_empty()
-		if purpose == "verify": _retire_pending_verification(str(observed.get("error","Native observation refused.")))
-		_set_status(str(observed.get("error","Native observation refused.")))
+		var message := str(observed.get("error","Native observation failed."))
+		var receipt_status := str(receipt.get("status",""))
+		if purpose == "verify":
+			_retire_pending_verification(message,"cancelled" if receipt_status=="cancelled" else "failed")
+		elif receipt_status=="cancelled": _set_status(message+" Review context to retry.","cancelled")
+		elif receipt_status=="refused": _refuse("capture_refused",message)
+		else: _fail("capture_invalid",message+" Review context to retry.")
 		return
 	context = observed
 	_inspection_source = context.source.duplicate()
@@ -373,7 +384,7 @@ func _publish_inspection(review_requested: bool = false) -> void:
 
 func _capture_image(ticket: int) -> void:
 	if DisplayServer.get_name() == "headless":
-		_set_status("Rendered context requires a graphical Workbench. Turn Rendered image off for text/native context.")
+		_refuse("image_unavailable","Rendered context requires a graphical Workbench. Turn Rendered image off for text/native context.")
 		return
 	_image_capturing = true
 	var windows: Array = []
@@ -394,18 +405,18 @@ func _capture_image(ticket: int) -> void:
 	var frame: Image = host.get_viewport().get_texture().get_image()
 	_image_capturing = false
 	if _state().get("source",{}) != context.source:
-		stale = true; _set_status("World changed during image capture; inspect again."); return
+		stale = true; _refuse("image_source_changed","World changed during image capture; inspect again."); return
 	var logical: Vector2 = host.get_viewport().get_visible_rect().size
 	var pixel_scale := Vector2(frame.get_width(),frame.get_height())/logical
 	var area: Rect2 = host.view_content_rect()
 	area.position += host.world_view.get_global_rect().position
 	var visible_cells := Rect2(Vector2(host.camera_origin.floor()),Vector2(host.current_view_size))
 	var image_cells := visible_cells if _inspection_options.image_scope == "viewport" else visible_cells.intersection(Rect2(policy.region))
-	if not image_cells.has_area(): _set_status("Selected native region is outside the current viewport; move the camera or use Current viewport."); return
+	if not image_cells.has_area(): _refuse("image_outside_view","Selected native region is outside the current viewport; move the camera or use Current viewport."); return
 	var cells_to_pixels := area.size/visible_cells.size
 	var image_rect := Rect2(area.position+(image_cells.position-visible_cells.position)*cells_to_pixels,image_cells.size*cells_to_pixels)
 	var crop := Rect2i(image_rect.position*pixel_scale,image_rect.size*pixel_scale).intersection(Rect2i(Vector2i.ZERO,frame.get_size()))
-	if not crop.has_area(): _set_status("The canvas image crop is empty."); return
+	if not crop.has_area(): _refuse("image_empty_crop","The canvas image crop is empty."); return
 	var image := frame.get_region(crop)
 	if maxi(image.get_width(),image.get_height()) > 768:
 		var ratio := 768.0/maxi(image.get_width(),image.get_height())
@@ -423,10 +434,10 @@ func _is_loopback() -> bool:
 func request(mode: String, prompt: String, current_brief: Dictionary, options: Dictionary) -> void:
 	if mode not in ["discuss","propose","develop","review"] or busy() or _direct_pending() or panel.provider.active or panel.executor.active:
 		_set_status("Finish or Stop current work before sending another collaborative request."); return
-	if prompt.strip_edges().is_empty() or prompt.length() > 4096: _set_status("Use a request of one to 4096 characters."); return
+	if prompt.strip_edges().is_empty() or prompt.length() > 4096: _refuse("request_text_bound","Use a request of one to 4096 characters."); return
 	if current_brief != brief and not apply_brief(current_brief): return
 	var live_policy := _policy_snapshot()
-	if live_policy.has("error"): _set_status(str(live_policy.error)); return
+	if live_policy.has("error"): _refuse("request_policy",str(live_policy.error)); return
 	if context.is_empty() or not context.has("disclosure_digest") or _state().get("source",{}) != context.get("source",{}) \
 			or Context.policy_digest(live_policy) != context.get("policy_digest","") \
 			or _option_signature(options) != _inspection_options \
@@ -442,7 +453,7 @@ func request(mode: String, prompt: String, current_brief: Dictionary, options: D
 		return
 	if not bool(options.get("external_authorized",false)) or str(options.get("inspected_digest","")) != str(context.disclosure_digest):
 		_refuse("disclosure_not_authorized","Review Context, then use Approve and send for this exact disclosure. No request was sent."); return
-	if mode == "develop" and compiled.is_empty(): _set_status("Create or load a proposal before asking to Develop it."); return
+	if mode == "develop" and compiled.is_empty(): _refuse("develop_missing_proposal","Create or load a proposal before asking to Develop it."); return
 	generation += 1
 	var ticket := generation
 	_request_mode = mode
@@ -460,7 +471,7 @@ func request(mode: String, prompt: String, current_brief: Dictionary, options: D
 	if mode == "review": body += "\nHost-acknowledged recent native receipts:\n"+JSON.stringify(context.wire_receipts)
 	if body.to_utf8_buffer().size() > 524288:
 		_provider_id = -1
-		_set_status("This request exceeds the bounded 512 KiB text envelope. Shorten the proposal or context before sending.")
+		_refuse("request_envelope_bound","This request exceeds the bounded 512 KiB text envelope. Shorten the proposal or context before sending.")
 		return
 	var parameters := {"mode":mode,"request_id":_request_id,"provider":panel.current_provider,
 		"endpoint":panel.endpoint.text.strip_edges(),"model":panel.model.text.strip_edges(),
@@ -512,7 +523,11 @@ func _response(id: int, text: String, response: Dictionary, error: String, ticke
 	if ticket != generation or id != _provider_id: return
 	_provider_id = -1
 	_pending_turn = {}
-	if not error.is_empty(): _refuse("provider_response",error+" Review context to retry; the earlier proposal is retained."); return
+	if not error.is_empty():
+		var message := error+" Review context to retry; the earlier proposal is retained."
+		if str(response.get("state","")) == "cancelled": _set_status(message,"cancelled")
+		else: _fail("provider_response",message)
+		return
 	panel.remember_turn("assistant",text)
 	if ticket != generation: return
 	if _request_mode in ["discuss","review"]:
@@ -534,13 +549,13 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 		return {"ok":false,"error":"Finish or Stop the active request, preview or native verification before replacing its proposal."}
 	if _direct_pending():
 		var error := "Finish or Stop the pending direct authoring run before admitting a collaborative proposal."
-		_set_status(error)
+		_refuse("proposal_direct_pending",error)
 		return {"ok":false,"error":error}
 	var captured := context if bound_context.is_empty() else bound_context
 	var constraints := policy if bound_policy.is_empty() else bound_policy
 	if captured.is_empty() or _state().get("source",{}) != captured.get("source",{}):
 		var error := "Inspect fresh native context before admitting a proposal."
-		_set_status(error)
+		_refuse("proposal_capture_stale",error)
 		return {"ok":false,"error":error}
 	var candidate := Proposal.compile(raw,captured,constraints,compiled)
 	if not candidate.get("ok",false):
@@ -627,7 +642,7 @@ func approve_next() -> void:
 		stale = true; _refuse("approval_source_changed","Native source or creative constraints changed. Inspect and Develop a fresh proposal."); return
 	var stage: Dictionary = compiled.stages[stage_index]
 	for dependency: String in stage.depends_on:
-		if stage_status.get(dependency,"") != "verified": _set_status("This stage depends on unverified work: "+dependency); return
+		if stage_status.get(dependency,"") != "verified": _refuse("approval_dependency_unverified","This stage depends on unverified work: "+dependency); return
 	var prediction: Dictionary = preview_result.stages[stage_index]
 	if execution_context.inspector.materials_sha256 != prediction.before_materials_sha256:
 		stale = true; _refuse("approval_material_drift","Native material dependencies changed; preview is obsolete."); return
@@ -662,19 +677,23 @@ func _stage_finished() -> void:
 	# retains custody even when readback can no longer start.
 	if pending_stage_receipt.is_empty(): return
 	if result.get("status","") != "completed" or int(result.get("excluded",0)) != 0 or int(result.get("refused",0)) != 0:
+		var terminal_phase := "cancelled" if workflow_state=="cancelled" or str(result.get("status",""))=="cancelled" else \
+			("refused" if int(result.get("changed",0))==0 and (str(result.get("status",""))=="refused" or int(result.get("excluded",0))>0 or int(result.get("refused",0))>0) else "failed")
 		pending_stage_receipt = {}
 		result.verified = false
 		stage_status[result.stage] = "partial" if int(result.get("changed",0)) > 0 else "refused"
+		var terminal_ticket := generation
 		_remember_receipt(result)
 		stale = true
-		_set_status("Stage stopped or incomplete: %d changed, %d excluded. Prefix retained; inspect and Develop a fresh continuation." % [int(result.get("changed",0)),int(result.get("excluded",0))])
+		if terminal_ticket != generation: return
+		_set_status("Stage stopped or incomplete: %d changed, %d excluded. Prefix retained; inspect and Develop a fresh continuation." % [int(result.get("changed",0)),int(result.get("excluded",0))],terminal_phase)
 		return
 	if stale:
-		_retire_pending_verification("Work stopped or the proposal was invalidated before native readback.")
+		_retire_pending_verification("Work stopped or the proposal was invalidated before native readback.","cancelled" if workflow_state=="cancelled" else "failed")
 		return
 	_begin_capture("verify")
 
-func _retire_pending_verification(reason: String) -> void:
+func _retire_pending_verification(reason: String, phase: String = "failed") -> void:
 	if pending_stage_receipt.is_empty(): return
 	var result := pending_stage_receipt
 	pending_stage_receipt = {}
@@ -682,7 +701,10 @@ func _retire_pending_verification(reason: String) -> void:
 	result.verification_error = reason
 	stage_status[str(result.get("stage",""))] = "unverified"
 	stale = true
+	var ticket := generation
 	_remember_receipt(result)
+	if ticket == generation:
+		_set_status("Native result retained without verification: "+reason+" Inspect actual changes before retrying or undoing.",phase)
 
 func _finish_stage_verification() -> void:
 	var result := pending_stage_receipt
@@ -699,7 +721,7 @@ func _finish_stage_verification() -> void:
 	if not result.verified:
 		stage_status[result.stage] = "unverified"
 		stale = true
-		_set_status("Native stage completed but readback differs from preview. Preserve the actual receipt; inspect and revise.")
+		_fail("verification_mismatch","Native stage completed but readback differs from preview. Preserve the actual receipt; inspect and revise.")
 		return
 	stage_status[result.stage] = "verified"
 	stage_index += 1
@@ -726,7 +748,7 @@ func skip_next() -> void:
 	panel.provider.log_event("collaboration_skip",{"proposal_digest":compiled.proposal_digest,"stage":stage.id,"reason":"Owner skipped. Dependent preview is retired; replan from current native World."})
 	if revision != proposal_generation: return
 	if overlay != null: overlay.clear()
-	_set_status("Stage skipped. Develop a fresh proposal from the current World before continuing.")
+	_set_status("Stage skipped. Develop a fresh proposal from the current World before continuing.","cancelled")
 
 func stop(reason: String) -> void:
 	if _stopping: return
@@ -737,7 +759,7 @@ func stop(reason: String) -> void:
 	var editor := _editor()
 	if capture_id >= 0 and editor != null: editor.art_context_cancel(capture_id)
 	capture_id = -1
-	_retire_pending_verification(reason)
+	_retire_pending_verification(reason,"cancelled")
 	if _provider_id >= 0: panel.provider.cancel_owned(_provider_id,_request_id,reason)
 	_provider_id = -1
 	_pending_turn = {}
