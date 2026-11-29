@@ -616,6 +616,15 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
     "issue": 717, "pr": 800},)
 
+
+# WB800-03B: derive hard-surface word and bit before narrowing the bit offset.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "ff834290732d8c83dafd35a35dc3b865e43e820ad377834bb9a740b8a1892972",
+    "to_lf_sha256": "d1652272d189640aa7af647a9bb2f521746a6f94edc4aec99616a36c68ce4dc3",
+    "source_commit": "6ed7bad0465037c3f8db92e90fa6557bc34f24f7",
+    "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
