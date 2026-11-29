@@ -821,6 +821,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         elif case.name == "test_workbench_presentation_submission":
             process_env.update(CYBERSAND_ENGINE_RENDER_LOOKAHEAD="", CYBERSAND_DIAG_WATER_COMPOSITION="0")
         elif case.name == "test_material_staging_reachability":
+            # Registered positive algorithm; the shared fixture still honors
+            # explicit standalone stage runs with identical pixel assertions.
+            process_env["CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE"] = "target"
             process_env["CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT"] = str(evidence / "receipt.json")
         elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
             process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")

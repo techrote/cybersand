@@ -4,7 +4,8 @@
   "base_source": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
   "base_tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
   "changed_source": {
-    "godot/tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+    "godot/tests/test_material_staging_reachability.gd": "6a99403f44f1852bed19355a8cd6dba2c20d6ec1642e892653f875b131237086",
+    "tools/ci/run_godot_regressions.py": "de1783a52aef0f2d2fa905c1478ca5fe5b75a9615dff5698a9d3f84083c2aa3b"
   },
   "hosted_original": {
     "run": 46203380354,
@@ -34,7 +35,7 @@
     "full_project_rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
   },
   "cause": "Standard suite admitted the historical staged-retirement experimental negative as the positive allocation fixture. Existing registered target retirement supplies its established dependency using the same1x1 sink. This is an observed first-read ordering sensitivity; internal driver completion is unobserved.",
-  "change": "Fixture explicitly selects target, asserts35 actual owners select target, restores caller environment and records selected mode. Every original independent pixel/resource/submission assertion remains. No production renderer/default or engine change.",
+  "change": "Only the specific standard run_case environment binds target. Shared fixture recognizes explicit target/stage, records requested selector and asserts35 owners match it; same pixel comparisons remain. No production default/renderer change.",
   "controls": [
     {
       "name": "original-stage-negative",
@@ -264,6 +265,247 @@
     "check_m11_consistency": "passed historical integrity; no compare-working-tree reattestation",
     "retrieval_evaluation": "completed exit0; existing Q19/Q32 absent from top5, preserved as retrieval limitations",
     "git_diff_check": "passed",
-    "full_project_import": "headless editor --import natural exit0; no logs/import products committed"
+    "full_project_import": "headless editor --import natural exit0; no logs/import products committed",
+    "ci_provider_policy": "passed; only this case process environment changed, no workflow/provider routing"
+  },
+  "earlier_checkpoint": {
+    "commit": "7fe9c40ed7961cb28a87dd27cb9a8ef41d383e2a",
+    "change": "Fixture explicitly selects target, asserts35 actual owners select target, restores caller environment and records selected mode. Every original independent pixel/resource/submission assertion remains. No production renderer/default or engine change.",
+    "controls_scope": "The earlier controls below retain the initial implementation hash; followup_controls verify the final shared-fixture contract."
+  },
+  "followup_controls": [
+    {
+      "name": "followup-explicit-stage",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE=stage CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/followup-explicit-stage.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 1,
+      "seconds": 10.24,
+      "checks": 3273,
+      "requested_retirement_source": "stage",
+      "failures": [
+        "queued-history/reachable/R8/2 burst completion exact current GPU bytes",
+        "queued policies preserve submissions and both complete GPU histories",
+        "queued-history/eager/R8/3 burst completion exact current GPU bytes",
+        "queued policies preserve submissions and both complete GPU histories"
+      ],
+      "receipt_sha256": "dc5961bdeab0499bf73ca42bafab313c6e065a0f131754a09d7538a4760c24fc",
+      "log_sha256": "4239de46a88c28b9708370e54659558ff9edfe1baac835ffbb7bd71073058648",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "6a99403f44f1852bed19355a8cd6dba2c20d6ec1642e892653f875b131237086"
+      }
+    },
+    {
+      "name": "followup-mismatched-target",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; sed -i 's/retirement_source = \"target\" if OS.get_environment(\"CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE\") == \"target\" else \"stage\"/retirement_source = \"stage\"/' /home/i/pubpres-staging-20261129/scripts/blit_material_publisher.gd; CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE=target CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/followup-mismatched-target.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 1,
+      "seconds": 12.498,
+      "checks": 3273,
+      "requested_retirement_source": "target",
+      "failures": [
+        "padded-small/eager/R8/1 uses requested retirement",
+        "padded-small/reachable/R8/1 uses requested retirement",
+        "padded-small/eager/R8/2 uses requested retirement",
+        "padded-small/reachable/R8/2 uses requested retirement",
+        "padded-small/eager/R8/3 uses requested retirement",
+        "padded-small/reachable/R8/3 uses requested retirement",
+        "padded-small/eager/R16/1 uses requested retirement",
+        "padded-small/reachable/R16/1 uses requested retirement",
+        "padded-small/eager/R16/2 uses requested retirement",
+        "padded-small/reachable/R16/2 uses requested retirement",
+        "padded-small/eager/R16/3 uses requested retirement",
+        "padded-small/reachable/R16/3 uses requested retirement",
+        "padded-large/eager/R16/3 uses requested retirement",
+        "padded-large/reachable/R16/3 uses requested retirement",
+        "admitted-rectangle/eager/R16/3 uses requested retirement",
+        "admitted-rectangle/reachable/R16/3 uses requested retirement",
+        "square-no-saving/eager/R16/3 uses requested retirement",
+        "square-no-saving/reachable/R16/3 uses requested retirement",
+        "landscape-no-saving/eager/R16/3 uses requested retirement",
+        "landscape-no-saving/reachable/R16/3 uses requested retirement",
+        "maximum-height/eager/R16/3 uses requested retirement",
+        "maximum-height/reachable/R16/3 uses requested retirement",
+        "padded-small/eager/R8/1 uses requested retirement",
+        "queued-history/eager/R8/1 uses requested retirement",
+        "queued-history/reachable/R8/1 uses requested retirement",
+        "queued-history/eager/R8/2 uses requested retirement",
+        "queued-history/reachable/R8/2 uses requested retirement",
+        "queued-history/eager/R8/3 uses requested retirement",
+        "queued-history/reachable/R8/3 uses requested retirement",
+        "queued-history/eager/R16/1 uses requested retirement",
+        "queued-history/reachable/R16/1 uses requested retirement",
+        "queued-history/eager/R16/2 uses requested retirement",
+        "queued-history/reachable/R16/2 uses requested retirement",
+        "queued-history/eager/R16/3 uses requested retirement",
+        "queued-history/reachable/R16/3 uses requested retirement"
+      ],
+      "receipt_sha256": "41606e51ed10503fb95f4700dca9f13f8bfc8a8504591c235a3add7c2122672f",
+      "log_sha256": "c8b1eb3d9349ff612dc2be84c68d1d1e1a1e8a0671868b60134eae3deafadd48",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "379ce98c8b8bfbebfc5376becf7c55cb596f6ffc169277d310eddec8484e3756",
+        "res://tests/test_material_staging_reachability.gd": "6a99403f44f1852bed19355a8cd6dba2c20d6ec1642e892653f875b131237086"
+      }
+    },
+    {
+      "name": "followup-target-safe",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE=target CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/followup-target-safe.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 10.917,
+      "checks": 3273,
+      "requested_retirement_source": "target",
+      "failures": [],
+      "receipt_sha256": "bc03075ef23958adee301c69952718411a36d76ccbb6db715aaf5bec9baacda4",
+      "log_sha256": "0e9b3db9b122e9a33cd49181814d95262ad134129a48187a87b0e75b66385681",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "6a99403f44f1852bed19355a8cd6dba2c20d6ec1642e892653f875b131237086"
+      }
+    },
+    {
+      "name": "followup-target-separate",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE=target CYBERSAND_MATERIAL_QUEUE_THREAD=separate CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/followup-target-separate.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread separate --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 11.026,
+      "checks": 3285,
+      "requested_retirement_source": "target",
+      "failures": [],
+      "receipt_sha256": "e360f3c60b5b5db45387a4913b1dfa6ff983ac30dd9fa1fc059dc884691c7221",
+      "log_sha256": "4643f05c5c4245be9db1ca49e799766fb33d65f74758754e5afe49c2f47f5533",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "6a99403f44f1852bed19355a8cd6dba2c20d6ec1642e892653f875b131237086"
+      }
+    }
+  ],
+  "actual_run_case_control": {
+    "entrypoint": "tools/ci/run_godot_regressions.py::run_case using its actual discovered staging Case, full existing project and real child process",
+    "parent_retirement_selector": "stage",
+    "child_requested_retirement_selector": "target",
+    "parent_selector_preserved": true,
+    "checks": 3273,
+    "exit": 0,
+    "status": "passed",
+    "timeout_seconds": 1200,
+    "raw_files": {
+      "run-case.json": {
+        "sha256": "5dbdeb4e75ce765b18eab27417246c5432ecba813c4e22b496623ddd392b0b65",
+        "bytes": 2359
+      },
+      "run-case-receipt.json": {
+        "sha256": "423412c590f2d8c57c5e390ced65850f892af8c7f78ffd7f6e38f007a47519aa",
+        "bytes": 442961
+      },
+      "run-case.log": {
+        "sha256": "74ae3469b67c054e90ae689fefb6c7c8be10dfad94c0899d81c9f478456aac21",
+        "bytes": 601
+      }
+    },
+    "runner_receipt": {
+      "name": "test_material_staging_reachability",
+      "execution_policy": {
+        "schema_version": 1,
+        "policy_id": "github-hosted-complete-execution-v1",
+        "scale": 1.0,
+        "watchdogs": {
+          "main_ack_seconds": 600.0,
+          "graphical_case_seconds": 1200.0,
+          "godot_import_seconds": 1200.0,
+          "operation_seconds": 300.0,
+          "complex_fixture_seconds": 3600.0,
+          "hosted_job_minutes": 180.0,
+          "diagnostic_capture_seconds": 30.0,
+          "terminate_grace_seconds": 10.0,
+          "native_suite_seconds": 7200.0,
+          "native_compile_seconds": 3600.0,
+          "native_case_seconds": 3600.0,
+          "dependency_prepare_seconds": 1200.0,
+          "aggregate_headroom_seconds": 600.0,
+          "ordinary_case_seconds": 1200.0,
+          "godot_job_minutes": 360.0,
+          "godot_setup_seconds": 4200.0,
+          "godot_metadata_seconds": 900.0
+        },
+        "advisories": {
+          "warning_ratio": 1.5,
+          "prominent_ratio": 2.0,
+          "rolling_window": 10,
+          "minimum_baseline_samples": 3,
+          "drift_window": 5,
+          "drift_ratio": 1.2
+        },
+        "path": "godot/tests/support/ci_execution_policy.json",
+        "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+      },
+      "natural_completion": true,
+      "resources": {
+        "scope": "direct_process_only",
+        "available": true,
+        "cpu_seconds": 12.61,
+        "peak_rss_bytes": 457961472
+      },
+      "role": "case",
+      "status": "passed",
+      "seconds": 12.115,
+      "diagnostic_seconds": 0.0,
+      "timeout_seconds": 1200.0,
+      "timeout_kind": null,
+      "returncode": 0,
+      "diagnostic_error": false,
+      "launch_error": null,
+      "capture_error": null,
+      "skip_messages": [],
+      "requires_display": true,
+      "command": [
+        "/home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--display-driver",
+        "x11",
+        "--render-thread",
+        "safe",
+        "--path",
+        "/mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot",
+        "--script",
+        "res://tests/test_material_staging_reachability.gd"
+      ],
+      "log": "test_material_staging_reachability.log",
+      "log_sha256": "74ae3469b67c054e90ae689fefb6c7c8be10dfad94c0899d81c9f478456aac21",
+      "pid": 698,
+      "timeout_diagnostics": null,
+      "timeout_diagnostic_error": null,
+      "last_progress": null,
+      "last_heartbeat": null,
+      "diagnostics": null
+    },
+    "scope": "Focused maintained process-launch entrypoint. The full CLI shard orchestrator/import/metadata was not rerun."
   }
 }
