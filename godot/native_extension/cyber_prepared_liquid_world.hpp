@@ -115,9 +115,15 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
     adapter->liquid_construction_attempt_.clear();
     prepared_liquid_detail::PhaseClock clock(last_liquid_preparation_timing_);
     try {
-        const auto retained_before = adapter->liquid_policy_session_generation_ != 0
-            ? std::make_unique<cybersand::receipt::NativeFacts>(cybersand::receipt::capture_native_facts(
-                *adapter->world_, adapter->applied_liquid_setup_)) : nullptr;
+        // The retained World is only read until commit, so its facts are
+        // identical at every refusal point. Capture them only when a refusal
+        // receipt needs them (one whole-World pass saved per accepted
+        // preparation), but keep the capture's admission preconditions here.
+        if (adapter->liquid_policy_session_generation_ != 0) {
+            cybersand::setup::validate_setup_descriptor(adapter->applied_liquid_setup_);
+            if (adapter->world_->tick_index() != adapter->world_->completed_tick_index())
+                throw std::invalid_argument("native receipt capture requires a healthy completed boundary");
+        }
         clock.lap("retained_capture_usec");
         const auto request = std::span<const std::int32_t>(liquid_policy.ptr(),
             static_cast<std::size_t>(liquid_policy.size()));
@@ -127,6 +133,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Initial legacy Worlds have no committed construction generation.
             // Never fabricate a native attempt receipt for that state.
             if (adapter->liquid_policy_session_generation_ != 0) {
+                const auto retained_before = std::make_unique<cybersand::receipt::NativeFacts>(
+                    cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto after = std::make_unique<cybersand::receipt::NativeFacts>(
                     cybersand::receipt::capture_native_facts(*adapter->world_, adapter->applied_liquid_setup_));
                 const auto attempt = cybersand::receipt::build_construction_attempt_receipt(*retained_before, *after,
