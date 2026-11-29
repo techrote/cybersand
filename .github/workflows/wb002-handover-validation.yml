@@ -1,0 +1,102 @@
+name: Verify frozen WB002 archival documentation
+
+on:
+  push:
+    branches: [audit/wb002-handover-validation-421376ab-v2]
+    paths: ['.github/workflows/wb002-handover-validation.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wb002-handover-validation-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_OPTIONAL_LOCKS: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  verify-archival-documentation:
+    name: Exact archival source, documentation, provenance and retrieval
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the isolated validation workflow
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: validation
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - name: Check out the pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '6a58311982941b75f46e22109a0829e5acb83c7e'
+          path: workspace
+          persist-credentials: false
+          lfs: false
+      - name: Check out the exact archival source under review
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '16ec87059af34637e33e438fa556a6f6792d2689'
+          path: workspace/source
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify exact source and documentation-only delta
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root = pathlib.Path('workspace/source')
+          def git(*args):
+              return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
+          assert git('rev-parse', 'HEAD') == '16ec87059af34637e33e438fa556a6f6792d2689'
+          assert git('rev-parse', 'HEAD^{tree}') == '1e7e77ee3c0c3ed6d6771ab8ed8b23748850f843'
+          subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', '421376abe3ce60b33368c9822f6b25c3d3765edd', 'HEAD'], check=True)
+          validation_delta = subprocess.check_output(['git', '-C', 'validation', 'diff', '--name-only', '16ec87059af34637e33e438fa556a6f6792d2689', 'HEAD'], text=True).splitlines()
+          assert validation_delta == ['.github/workflows/wb002-handover-validation.yml'], validation_delta
+          changed = git('diff', '--name-only', '421376abe3ce60b33368c9822f6b25c3d3765edd', 'HEAD').splitlines()
+          assert changed and all(path.startswith('docs/') for path in changed), changed
+          output = root / 'build/wb002-archival-validation'
+          output.mkdir(parents=True, exist_ok=False)
+          record = {'application_commit': '421376abe3ce60b33368c9822f6b25c3d3765edd', 'application_tree': '4577e81c4f70967a423200d4f50436da92fb6b4d', 'archival_commit': git('rev-parse', 'HEAD'), 'archival_tree': git('rev-parse', 'HEAD^{tree}'), 'changed_paths': changed, 'scope': 'Documentation/provenance/retrieval only; no application execution or performance measurement'}
+          (output / 'source-scope.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(record))
+          PY
+          python3 validation/tools/ci/check_ci_provider_policy.py --root validation
+          git -C validation diff --check 16ec87059af34637e33e438fa556a6f6792d2689 HEAD
+          git -C workspace/source diff --check 421376abe3ce60b33368c9822f6b25c3d3765edd HEAD
+      - name: Validate current documentation
+        working-directory: workspace/source
+        shell: bash
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py | tee build/wb002-archival-validation/documentation.log
+      - name: Validate retained M11 historical identity
+        working-directory: workspace/source
+        shell: bash
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_m11_consistency.py | tee build/wb002-archival-validation/m11.log
+      - name: Validate source and published-runtime pointer provenance
+        working-directory: workspace/source
+        shell: bash
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_repository.py --json build/wb002-archival-validation/repository.json
+      - name: Evaluate frozen and focused retrieval routes
+        working-directory: workspace/source
+        shell: bash
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/wb002-archival-validation/retrieval-frozen.json
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/wb002-archival-validation/retrieval-challenges.json
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-workbench-ergonomics.json --output build/wb002-archival-validation/retrieval-workbench.json
+      - name: Preserve exact archival validation, including refusals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb002-archival-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/wb002-archival-validation/
+          if-no-files-found: error
+          retention-days: 90
