@@ -3,13 +3,13 @@
   "repository": "techrote/cybersand",
   "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
   "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
-  "purpose": "Read the newly completed unchanged-source Windows attempt2 graphical cohort and its original images. Preserve failed attempt1 separately. Package/extracted qualification remains pending; no new application execution.",
+  "purpose": "Read original attempt2 small producer evidence. No owner-archive acquisition, new engine execution, source mutation or qualification repetition.",
   "artifacts": [
     {
-      "id": 15324685569,
+      "id": 15326105655,
       "run_id": 46286482159,
-      "size_in_bytes": 6785775,
-      "sha256": "d235a38ab32eba1bd55baff1d2d60f4611d041656d36ca9969f9a139cf19c6bb",
+      "size_in_bytes": 11030795,
+      "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
       "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
       "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
       "inspections": [
@@ -17,26 +17,53 @@
           "kind": "qualification",
           "root": "wb-windows-qualification",
           "files": [
-            "deferred-paint/process.log",
             "professional-workspace/workspace-layout.json",
-            "professional-workspace/workspace-after-normal.png",
-            "professional-workspace/workspace-after-1280.png",
-            "professional-workspace/workspace-after-compact.png",
-            "professional-workspace/workspace-professional-creative.png",
-            "professional-workspace/workspace-professional-architecture-960.png",
-            "professional-workspace/workspace-professional-diagnostics.png",
-            "netgraph-modes/netgraph-mode-compact.png",
-            "netgraph-modes/netgraph-mode-laboratory-ui150.png",
-            "observation-lab/observation-lab.png"
+            "professional-workspace/workspace-professional-architecture-1920.png"
+          ]
+        },
+        {
+          "kind": "benchmark",
+          "root": "wb-windows-benchmark"
+        },
+        {
+          "kind": "benchmark",
+          "root": "wb-windows-blueprint"
+        },
+        {
+          "kind": "inventory",
+          "root": "wb-delivery/archive",
+          "files": [
+            "CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip.json"
+          ]
+        },
+        {
+          "kind": "inventory",
+          "root": "wb-delivery/evaluator",
+          "files": [
+            "WB-ERGONOMICS-EVALUATOR.json"
           ]
         }
       ]
     }
   ],
+  "scope": "Original Windows worker performs actual source-matched execution and full payload verification. This relay authenticates original small receipts; it is not a local full-package rehash.",
+  "owner_artifact_metadata": {
+    "id": 15325528873,
+    "name": "wb-ergonomics-windows-evaluator-46286482159-2",
+    "run_id": 46286482159,
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "size_in_bytes": 1490360045,
+    "digest": "sha256:035f66e7c3cf54a952b14da1569da96ee2375bb14e62d02736b89f6509990b88",
+    "created_at": "2026-11-29T19:23:26Z",
+    "expires_at": "2027-02-27T18:19:28Z",
+    "scope": "Metadata binding only; this request does not download or extract the owner evaluator archive."
+  },
+  "expected_prior_source_qualification_sha256": "266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81",
   "review_conditions": [
-    "Require original full25-case passed status and exact source/index before final image curation.",
-    "Original exported bytes and original attempt1 failures remain separately preserved.",
-    "Actual original image dimensions/hash and production fixture recipe must be checked after export.",
-    "These graphical images do not confer performance, physical GPU or package qualification."
+    "Compare the copied producer qualification bytes with the already authenticated complete attempt2 source cohort.",
+    "Reconstruct and preserve both Compact and Blueprint original registered observations; step success is not numerical acceptance.",
+    "Bind inner owner ZIP receipt, manifest and original uploaded outer artifact metadata before reporting package identities.",
+    "Inspect the already-produced Architecture1920 PNG only; no new application or graphical test is run.",
+    "Independent fresh Windows extraction remains a separate pending job."
   ]
 }
