@@ -1,0 +1,2038 @@
+{
+  "schema": "wb002-final-windows-modes-independent-b-v1",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "run_id": 46286482159
+  },
+  "relay": {
+    "commit": "f3f7673b2920deb54a30c07a7dc805d60a47458e",
+    "tool_blob": "2d1105e6bf79f276a111d0544d5472bec01b5036",
+    "run_id": 46292017910,
+    "job_id": 141437513391,
+    "evidence_artifact_id": 15322641144,
+    "decoded_log": {
+      "characters": 793556,
+      "utf8_bytes": 793599,
+      "sha256": "20aae6f4e7912a623101d9556692de222f122e37e961061ba842b0d816bc3219",
+      "scope": "Exact UTF-8 bytes of the connector-decoded complete job log; independently hashed by specialist C, not GitHub's zipped log bytes"
+    }
+  },
+  "method": {
+    "reader": "Exact application 421 committed benchmark.verify; benchmark.reduce/run and engines were never executed by the relay.",
+    "custody": "Authenticated GitHub metadata and expected outer ZIP SHA/bytes; safe complete extraction for these numerical artifacts; 560 registered committed source paths and 119 native source inputs; original receipt/log/data hashes, histories and source/runtime continuity checked.",
+    "runtime_limit": "Git native provenance/LFS identities and recorded original engine/native digests were independently checked; the relay did not freshly download or execute those binaries.",
+    "javascript_replay": "Reassembled 153 original numerical arrays, recomputed all 51 arm frame percentiles/native rates/observer means plus each set of four paired medians, true min/max values and exhaustive descriptive bootstrap intervals; zero discrepancies.",
+    "rss_limit": "Original Python readers and the independent Python relay validated RSS; this separate JavaScript replay did not recompute raw RSS.",
+    "cross_review": "Specialist A additionally validated all 153 canonical array hashes from original numeric token spans and independently reconstructed all 17 Micro arms. Specialist C independently hashed the complete decoded log. Root independently replayed the decisive Micro/Expanded arms and Laboratory native losses.",
+    "classification": "Registered budgets remain unchanged. Within sample diagnostic target is not statistical equivalence or physical Windows/NVIDIA acceptance."
+  },
+  "artifacts": [
+    {
+      "archive_bytes": 2656334,
+      "archive_sha256": "aa9071d508cf83a9223bca11b39808650e8c4f6cf89435ef08de445b9794dc5e",
+      "artifact_id": 15322001136,
+      "declared_total_expanded_bytes": 3820673,
+      "expanded_bytes": 3820673,
+      "extraction_scope": "complete original ZIP extraction",
+      "index_sha256": "654475c48bcd2cc299ae77e9b18ec64d46f8d7545a278cd0a68ce2ac9f679c2c",
+      "kind": "artifact",
+      "members": 76,
+      "run_id": 46286482159,
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "zip_members": 76
+    },
+    {
+      "archive_bytes": 2477086,
+      "archive_sha256": "9b35ccf54a7bb12511b61e81ca36f8e2b3597bb9885a83b46101855925618650",
+      "artifact_id": 15321866899,
+      "declared_total_expanded_bytes": 3614417,
+      "expanded_bytes": 3614417,
+      "extraction_scope": "complete original ZIP extraction",
+      "index_sha256": "d4a0d6d2297e7d751e1ea75c103c203ee4888e04c8b4b0ecc178916c43af3a80",
+      "kind": "artifact",
+      "members": 76,
+      "run_id": 46286482159,
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "zip_members": 76
+    },
+    {
+      "archive_bytes": 2724841,
+      "archive_sha256": "f6148021ce955d463a8628434527bdfdc79550554bb1704fb730fe050e1eee14",
+      "artifact_id": 15321622190,
+      "declared_total_expanded_bytes": 3815894,
+      "expanded_bytes": 3815894,
+      "extraction_scope": "complete original ZIP extraction",
+      "index_sha256": "6eef342f0da23445eb8793bb8bd6424ff060869d1808984c8c77bad70941dc1a",
+      "kind": "artifact",
+      "members": 76,
+      "run_id": 46286482159,
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "zip_members": 76
+    },
+    {
+      "archive_bytes": 6848004,
+      "archive_sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "artifact_id": 15321558902,
+      "declared_total_expanded_bytes": 9271680,
+      "expanded_bytes": 9271680,
+      "extraction_scope": "complete original ZIP extraction",
+      "index_sha256": "113dabec1a19ede70b94999dc776d5257bc02d54cbc5caff626a4156952ff26a",
+      "kind": "artifact",
+      "members": 114,
+      "run_id": 46286482159,
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "zip_members": 114
+    },
+    {
+      "archive_bytes": 38669,
+      "archive_sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
+      "artifact_id": 15320520902,
+      "declared_total_expanded_bytes": 116885,
+      "expanded_bytes": 116885,
+      "extraction_scope": "complete original ZIP extraction",
+      "index_sha256": "a72103b3ce9e6a547236c3bf9fc77215759169f186b2ffcef1c916171b87dc72",
+      "kind": "artifact",
+      "members": 11,
+      "run_id": 46286482159,
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "zip_members": 11
+    }
+  ],
+  "campaign_bindings": [
+    {
+      "artifact_id": 15322001136,
+      "budgets": {
+        "observer_cpu_mean_ms_per_frame": 0.5,
+        "paired_median_frame_time_overhead_percent": 5,
+        "paired_median_native_throughput_loss_percent": 5,
+        "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+      },
+      "diagnostic_only": false,
+      "errors": [],
+      "kind": "campaign",
+      "original_status": "pass",
+      "original_summary_sha256": "0d4f3cce7af7f9d221ab6fba84f5c72f79f348d6a0f7114d09f80afbb1678fed",
+      "planned": 17,
+      "recorded": 17,
+      "registration_sha256": "7dd240669b62cee2329ce2a9a2d0a61f78eb1823174bf7ebced52a6c29d75d55",
+      "root": "mode-benchmark",
+      "runtime_closure": {
+        "engine": {
+          "bytes": 178485256,
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "version": "4.7.stable.official.5b4e0cb0f"
+        },
+        "native_source_inputs": 119,
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+      },
+      "source": {
+        "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+      },
+      "source_closure": {
+        "paths": 560,
+        "scope": "Exact committed Git bytes and complete registered path population",
+        "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+      }
+    },
+    {
+      "artifact_id": 15321866899,
+      "budgets": {
+        "observer_cpu_mean_ms_per_frame": 0.1,
+        "paired_median_frame_time_overhead_percent": 5,
+        "paired_median_native_throughput_loss_percent": 5,
+        "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+      },
+      "diagnostic_only": false,
+      "errors": [],
+      "kind": "campaign",
+      "original_status": "pass",
+      "original_summary_sha256": "640e7c425efe5f06aaf1e7a587f668c9f5c6998a9e1e933fcf787229a01c5e66",
+      "planned": 17,
+      "recorded": 17,
+      "registration_sha256": "cd4808fa29ef428875a979e2a277ad14289be91923641133079f410939177792",
+      "root": "mode-benchmark",
+      "runtime_closure": {
+        "engine": {
+          "bytes": 178485256,
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "version": "4.7.stable.official.5b4e0cb0f"
+        },
+        "native_source_inputs": 119,
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+      },
+      "source": {
+        "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+      },
+      "source_closure": {
+        "paths": 560,
+        "scope": "Exact committed Git bytes and complete registered path population",
+        "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+      }
+    },
+    {
+      "artifact_id": 15321622190,
+      "budgets": {
+        "observer_cpu_mean_ms_per_frame": 0.75,
+        "paired_median_frame_time_overhead_percent": 5,
+        "paired_median_native_throughput_loss_percent": 5,
+        "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+      },
+      "diagnostic_only": false,
+      "errors": [],
+      "kind": "campaign",
+      "original_status": "pass",
+      "original_summary_sha256": "ac4d4dc5e929d308ff169b641ce24ebe631894c0504888ed0bfa278f8f8019a3",
+      "planned": 17,
+      "recorded": 17,
+      "registration_sha256": "0eca0f6d89827c7f5d9410c0c7684176bc18999e9bb615334273d8b3a9125621",
+      "root": "mode-benchmark",
+      "runtime_closure": {
+        "engine": {
+          "bytes": 178485256,
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "version": "4.7.stable.official.5b4e0cb0f"
+        },
+        "native_source_inputs": 119,
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+      },
+      "source": {
+        "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+      },
+      "source_closure": {
+        "paths": 560,
+        "scope": "Exact committed Git bytes and complete registered path population",
+        "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+      }
+    },
+    {
+      "artifact_id": 15320520902,
+      "budgets": {
+        "observer_cpu_mean_ms_per_frame": 0.25,
+        "paired_median_frame_time_overhead_percent": 5,
+        "paired_median_native_throughput_loss_percent": 5,
+        "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+      },
+      "diagnostic_only": false,
+      "errors": [
+        "paused_small-pair1-off: Original process failed or timed out",
+        "Campaign incomplete: 1/12 arms recorded"
+      ],
+      "kind": "campaign",
+      "original_status": "failed_or_incomplete",
+      "original_summary_sha256": "da489bb18c679be3c1d0d3ca6339991dd1f1ec64c7f282fe5b3aa88aac69d183",
+      "planned": 12,
+      "recorded": 1,
+      "registration_sha256": "ee1cdd082ce48ca144ebde5f50d0492e1ad16d9670489edc73ba4a9db588a9eb",
+      "root": "mode-benchmark",
+      "runtime_closure": {
+        "engine": {
+          "bytes": 178485256,
+          "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+          "version": "4.7.stable.official.5b4e0cb0f"
+        },
+        "native_source_inputs": 119,
+        "runtime": {
+          "godot/addons/cybersand_native/runtime-provenance.json": {
+            "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+            "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+            "bytes": 6901760,
+            "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+            "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+            "unchanged_source_inputs": 115
+          },
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+            "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+            "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+            "bytes": 9987072,
+            "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+            "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "unchanged_source_inputs": 4
+          }
+        },
+        "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+      },
+      "source": {
+        "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+      },
+      "source_closure": {
+        "paths": 560,
+        "scope": "Exact committed Git bytes and complete registered path population",
+        "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+      }
+    }
+  ],
+  "original_failure": [
+    {
+      "artifact_id": 15320520902,
+      "arm_id": "paused_small-pair1-off",
+      "original_reader": {
+        "error": "Original process failed or timed out",
+        "id": "paused_small-pair1-off",
+        "receipt_sha256": "167dc32db0b85ac578851173129a0fe41077b0c572cccebcac94fcdc029d5339",
+        "registered": {
+          "blueprint": false,
+          "id": "paused_small-pair1-off",
+          "overlay": false,
+          "pair": 1,
+          "presentation_mode": "off",
+          "separated": false,
+          "workload": "paused_small"
+        },
+        "status": "failed"
+      },
+      "checks": 3,
+      "failures": [
+        "ordinary native Workbench startup"
+      ],
+      "process_exit_code": 1,
+      "timed_out": false,
+      "seconds": 105.45299999999997
+    }
+  ],
+  "relay_errors": [
+    {
+      "artifact_id": 15321558902,
+      "error": "A relay log record exceeded its bound",
+      "kind": "relay_failure",
+      "type": "ValueError"
+    }
+  ],
+  "outcome": {
+    "numerical_campaigns_complete": 3,
+    "valid_numerical_arms": 51,
+    "primary_enabled_arms": 24,
+    "primary_observer_budget_failures": 5,
+    "graphical_relay": "The original ZIP was authenticated, but exporting the large liquid-edge summary exceeded the unchanged 128 KiB log-record bound after nine cases. This apparatus refusal does not identify the original failed graphical case. A separately committed graphical-only export repair preserves the first relay."
+  },
+  "independent": {
+    "source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "relay_run": 46292017910,
+    "relay_job": 141437513391,
+    "original_array_count": 153,
+    "arms": [
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair1-off",
+        "metrics": {
+          "frame_count": 87,
+          "frame_p50_ms": 143.615,
+          "frame_p95_ms": 212.8130000000002,
+          "frame_p99_ms": 271.5799,
+          "frame_max_ms": 284.08,
+          "engine_process_callbacks_per_second": 7.158276823400292,
+          "native_steps_per_second": 53.06998334589871,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair1-on",
+        "metrics": {
+          "frame_count": 87,
+          "frame_p50_ms": 140.951,
+          "frame_p95_ms": 265.6567,
+          "frame_p99_ms": 271.6763,
+          "frame_max_ms": 272.188,
+          "engine_process_callbacks_per_second": 7.225074096456733,
+          "native_steps_per_second": 52.070361591705414,
+          "observer_cpu_mean_ms_per_frame": 0.3426551724137931
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair1-on",
+        "metrics": {
+          "frame_count": 55,
+          "frame_p50_ms": 223.772,
+          "frame_p95_ms": 239.0819,
+          "frame_p99_ms": 315.2316000000001,
+          "frame_max_ms": 398.208,
+          "engine_process_callbacks_per_second": 4.43671255410571,
+          "native_steps_per_second": 9.115427611162639,
+          "observer_cpu_mean_ms_per_frame": 0.5513454545454546
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair1-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 224.051,
+          "frame_p95_ms": 392.13635,
+          "frame_p99_ms": 398.80564000000004,
+          "frame_max_ms": 404.112,
+          "engine_process_callbacks_per_second": 4.4891508446960815,
+          "native_steps_per_second": 9.3939638046418,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair2-on",
+        "metrics": {
+          "frame_count": 84,
+          "frame_p50_ms": 144.6245,
+          "frame_p95_ms": 265.4366,
+          "frame_p99_ms": 273.98306,
+          "frame_max_ms": 282.298,
+          "engine_process_callbacks_per_second": 6.981630167424478,
+          "native_steps_per_second": 53.27648734903679,
+          "observer_cpu_mean_ms_per_frame": 0.37474999999999997
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair2-off",
+        "metrics": {
+          "frame_count": 85,
+          "frame_p50_ms": 143.699,
+          "frame_p95_ms": 161.193,
+          "frame_p99_ms": 270.90655999999996,
+          "frame_max_ms": 293.012,
+          "engine_process_callbacks_per_second": 7.062568205713833,
+          "native_steps_per_second": 54.42331970285366,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair2-off",
+        "metrics": {
+          "frame_count": 55,
+          "frame_p50_ms": 221.553,
+          "frame_p95_ms": 242.0513,
+          "frame_p99_ms": 303.2314000000001,
+          "frame_max_ms": 367.486,
+          "engine_process_callbacks_per_second": 4.504960534907546,
+          "native_steps_per_second": 9.173737816539004,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair2-on",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 226.70600000000002,
+          "frame_p95_ms": 296.4738500000002,
+          "frame_p99_ms": 386.53499999999997,
+          "frame_max_ms": 391.252,
+          "engine_process_callbacks_per_second": 4.416449967551361,
+          "native_steps_per_second": 9.814333261225245,
+          "observer_cpu_mean_ms_per_frame": 0.5100370370370371
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair3-off",
+        "metrics": {
+          "frame_count": 85,
+          "frame_p50_ms": 144.384,
+          "frame_p95_ms": 160.7848,
+          "frame_p99_ms": 252.12687999999994,
+          "frame_max_ms": 264.112,
+          "engine_process_callbacks_per_second": 7.071292101433276,
+          "native_steps_per_second": 54.82331170405328,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair3-on",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 138.487,
+          "frame_p95_ms": 270.014,
+          "frame_p99_ms": 274.30705,
+          "frame_max_ms": 274.653,
+          "engine_process_callbacks_per_second": 7.163191921652006,
+          "native_steps_per_second": 52.64113133121009,
+          "observer_cpu_mean_ms_per_frame": 0.3710116279069767
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair3-on",
+        "metrics": {
+          "frame_count": 53,
+          "frame_p50_ms": 228.304,
+          "frame_p95_ms": 386.8972,
+          "frame_p99_ms": 401.77452,
+          "frame_max_ms": 408.482,
+          "engine_process_callbacks_per_second": 4.413434193905814,
+          "native_steps_per_second": 9.659591820624044,
+          "observer_cpu_mean_ms_per_frame": 0.46647169811320754
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair3-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 225.0925,
+          "frame_p95_ms": 378.71680000000003,
+          "frame_p99_ms": 392.58999,
+          "frame_max_ms": 396.468,
+          "engine_process_callbacks_per_second": 4.457111077233399,
+          "native_steps_per_second": 9.822152188718045,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair4-on",
+        "metrics": {
+          "frame_count": 83,
+          "frame_p50_ms": 144.083,
+          "frame_p95_ms": 276.1718,
+          "frame_p99_ms": 288.02642000000003,
+          "frame_max_ms": 293.29,
+          "engine_process_callbacks_per_second": 6.909083371909049,
+          "native_steps_per_second": 53.60782760854732,
+          "observer_cpu_mean_ms_per_frame": 0.6823373493975904
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "ordinary-pair4-off",
+        "metrics": {
+          "frame_count": 85,
+          "frame_p50_ms": 143.452,
+          "frame_p95_ms": 237.37059999999983,
+          "frame_p99_ms": 265.22088,
+          "frame_max_ms": 267.357,
+          "engine_process_callbacks_per_second": 7.061936841692479,
+          "native_steps_per_second": 54.83386253549454,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair4-off",
+        "metrics": {
+          "frame_count": 59,
+          "frame_p50_ms": 212.139,
+          "frame_p95_ms": 351.52230000000003,
+          "frame_p99_ms": 376.84450000000004,
+          "frame_max_ms": 377.062,
+          "engine_process_callbacks_per_second": 4.836268538482926,
+          "native_steps_per_second": 8.606918585435716,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "actors-pair4-on",
+        "metrics": {
+          "frame_count": 53,
+          "frame_p50_ms": 227.691,
+          "frame_p95_ms": 241.02300000000002,
+          "frame_p99_ms": 372.2454799999998,
+          "frame_max_ms": 400.781,
+          "engine_process_callbacks_per_second": 4.387299545939331,
+          "native_steps_per_second": 9.7679499324687,
+          "observer_cpu_mean_ms_per_frame": 0.5317169811320754
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "arm_id": "separated-native2hz-on",
+        "metrics": {
+          "frame_count": 114,
+          "frame_p50_ms": 96.0095,
+          "frame_p95_ms": 310.0252,
+          "frame_p99_ms": 312.65365,
+          "frame_max_ms": 314.545,
+          "engine_process_callbacks_per_second": 9.467454835049946,
+          "native_steps_per_second": 1.9931483863263044,
+          "observer_cpu_mean_ms_per_frame": 0.24635087719298246
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair1-off",
+        "metrics": {
+          "frame_count": 110,
+          "frame_p50_ms": 111.8665,
+          "frame_p95_ms": 115.22099999999999,
+          "frame_p99_ms": 198.84654999999998,
+          "frame_max_ms": 201.654,
+          "engine_process_callbacks_per_second": 9.149664302975662,
+          "native_steps_per_second": 58.89056660460699,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair1-on",
+        "metrics": {
+          "frame_count": 111,
+          "frame_p50_ms": 111.872,
+          "frame_p95_ms": 114.11349999999999,
+          "frame_p99_ms": 201.78560000000007,
+          "frame_max_ms": 204.124,
+          "engine_process_callbacks_per_second": 9.171953554218764,
+          "native_steps_per_second": 58.41956002551951,
+          "observer_cpu_mean_ms_per_frame": 0.08763063063063063
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair1-on",
+        "metrics": {
+          "frame_count": 71,
+          "frame_p50_ms": 174.745,
+          "frame_p95_ms": 278.994,
+          "frame_p99_ms": 329.26439999999997,
+          "frame_max_ms": 336.242,
+          "engine_process_callbacks_per_second": 5.845201287327373,
+          "native_steps_per_second": 10.620154451622973,
+          "observer_cpu_mean_ms_per_frame": 0.0866338028169014
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair1-off",
+        "metrics": {
+          "frame_count": 71,
+          "frame_p50_ms": 175.292,
+          "frame_p95_ms": 295.415,
+          "frame_p99_ms": 313.97779999999995,
+          "frame_max_ms": 328.738,
+          "engine_process_callbacks_per_second": 5.860422240946225,
+          "native_steps_per_second": 10.317644790398283,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair2-on",
+        "metrics": {
+          "frame_count": 111,
+          "frame_p50_ms": 111.463,
+          "frame_p95_ms": 115.132,
+          "frame_p99_ms": 195.39340000000004,
+          "frame_max_ms": 198.731,
+          "engine_process_callbacks_per_second": 9.198681323453231,
+          "native_steps_per_second": 58.5897990601931,
+          "observer_cpu_mean_ms_per_frame": 0.08696396396396397
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair2-off",
+        "metrics": {
+          "frame_count": 110,
+          "frame_p50_ms": 111.99549999999999,
+          "frame_p95_ms": 113.86105,
+          "frame_p99_ms": 169.22171999999978,
+          "frame_max_ms": 187.507,
+          "engine_process_callbacks_per_second": 9.104688774009787,
+          "native_steps_per_second": 57.85615866393493,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair2-off",
+        "metrics": {
+          "frame_count": 71,
+          "frame_p50_ms": 175.511,
+          "frame_p95_ms": 198.973,
+          "frame_p99_ms": 300.08379999999994,
+          "frame_max_ms": 307.2,
+          "engine_process_callbacks_per_second": 5.867024307246973,
+          "native_steps_per_second": 10.742438872424035,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair2-on",
+        "metrics": {
+          "frame_count": 70,
+          "frame_p50_ms": 174.3795,
+          "frame_p95_ms": 320.5974,
+          "frame_p99_ms": 375.4821900000004,
+          "frame_max_ms": 486.675,
+          "engine_process_callbacks_per_second": 5.788770892604489,
+          "native_steps_per_second": 10.41978760668808,
+          "observer_cpu_mean_ms_per_frame": 0.09128571428571428
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair3-off",
+        "metrics": {
+          "frame_count": 110,
+          "frame_p50_ms": 111.985,
+          "frame_p95_ms": 113.8009,
+          "frame_p99_ms": 124.69400999999996,
+          "frame_max_ms": 126.84,
+          "engine_process_callbacks_per_second": 9.091650699110746,
+          "native_steps_per_second": 57.608004884365364,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair3-on",
+        "metrics": {
+          "frame_count": 111,
+          "frame_p50_ms": 111.756,
+          "frame_p95_ms": 193.8385,
+          "frame_p99_ms": 213.9752000000001,
+          "frame_max_ms": 218.767,
+          "engine_process_callbacks_per_second": 9.222924567777195,
+          "native_steps_per_second": 57.58096149071709,
+          "observer_cpu_mean_ms_per_frame": 0.08277477477477478
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair3-on",
+        "metrics": {
+          "frame_count": 69,
+          "frame_p50_ms": 177.533,
+          "frame_p95_ms": 252.8219999999995,
+          "frame_p99_ms": 322.88344,
+          "frame_max_ms": 324.731,
+          "engine_process_callbacks_per_second": 5.692818954413968,
+          "native_steps_per_second": 10.808105551133766,
+          "observer_cpu_mean_ms_per_frame": 0.0948695652173913
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair3-off",
+        "metrics": {
+          "frame_count": 71,
+          "frame_p50_ms": 175.732,
+          "frame_p95_ms": 216.2985,
+          "frame_p99_ms": 317.34999999999997,
+          "frame_max_ms": 328.69,
+          "engine_process_callbacks_per_second": 5.851019206341384,
+          "native_steps_per_second": 10.46590759444163,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair4-on",
+        "metrics": {
+          "frame_count": 113,
+          "frame_p50_ms": 110.465,
+          "frame_p95_ms": 193.5846,
+          "frame_p99_ms": 200.91288,
+          "frame_max_ms": 214.997,
+          "engine_process_callbacks_per_second": 9.389266439878492,
+          "native_steps_per_second": 59.49305107038053,
+          "observer_cpu_mean_ms_per_frame": 0.0775221238938053
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "ordinary-pair4-off",
+        "metrics": {
+          "frame_count": 110,
+          "frame_p50_ms": 111.519,
+          "frame_p95_ms": 113.89895,
+          "frame_p99_ms": 114.19073,
+          "frame_max_ms": 194.467,
+          "engine_process_callbacks_per_second": 9.152542006215574,
+          "native_steps_per_second": 57.66101463915812,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair4-off",
+        "metrics": {
+          "frame_count": 70,
+          "frame_p50_ms": 171.9065,
+          "frame_p95_ms": 312.3481,
+          "frame_p99_ms": 324.95451,
+          "frame_max_ms": 333.18,
+          "engine_process_callbacks_per_second": 5.792464120029125,
+          "native_steps_per_second": 9.847189004049511,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "actors-pair4-on",
+        "metrics": {
+          "frame_count": 71,
+          "frame_p50_ms": 172.861,
+          "frame_p95_ms": 319.2935,
+          "frame_p99_ms": 390.6728999999996,
+          "frame_max_ms": 498.335,
+          "engine_process_callbacks_per_second": 5.7863984429209285,
+          "native_steps_per_second": 9.69832978461395,
+          "observer_cpu_mean_ms_per_frame": 4.732366197183098
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "arm_id": "separated-native2hz-on",
+        "metrics": {
+          "frame_count": 143,
+          "frame_p50_ms": 73.332,
+          "frame_p95_ms": 252.804,
+          "frame_p99_ms": 255.08782000000002,
+          "frame_max_ms": 257.713,
+          "engine_process_callbacks_per_second": 11.889559461890178,
+          "native_steps_per_second": 1.9954505390584916,
+          "observer_cpu_mean_ms_per_frame": 0.048216783216783216
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair1-off",
+        "metrics": {
+          "frame_count": 85,
+          "frame_p50_ms": 144.104,
+          "frame_p95_ms": 160.0446,
+          "frame_p99_ms": 264.53448000000003,
+          "frame_max_ms": 268.254,
+          "engine_process_callbacks_per_second": 7.03339563818591,
+          "native_steps_per_second": 55.93618178133736,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair1-on",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 143.452,
+          "frame_p95_ms": 263.22325,
+          "frame_p99_ms": 276.85900000000004,
+          "frame_max_ms": 280.565,
+          "engine_process_callbacks_per_second": 7.128043954502856,
+          "native_steps_per_second": 53.12879273065501,
+          "observer_cpu_mean_ms_per_frame": 0.3803372093023256
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair1-on",
+        "metrics": {
+          "frame_count": 57,
+          "frame_p50_ms": 222.072,
+          "frame_p95_ms": 239.5338,
+          "frame_p99_ms": 244.25571999999997,
+          "frame_max_ms": 248.757,
+          "engine_process_callbacks_per_second": 4.70201670321316,
+          "native_steps_per_second": 9.07406732199031,
+          "observer_cpu_mean_ms_per_frame": 0.5115964912280702
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair1-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 224.41449999999998,
+          "frame_p95_ms": 243.4335,
+          "frame_p99_ms": 320.9345999999998,
+          "frame_max_ms": 404.77,
+          "engine_process_callbacks_per_second": 4.467329303967758,
+          "native_steps_per_second": 9.844670132817836,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair2-on",
+        "metrics": {
+          "frame_count": 87,
+          "frame_p50_ms": 143.331,
+          "frame_p95_ms": 259.18800000000005,
+          "frame_p99_ms": 269.40639999999996,
+          "frame_max_ms": 274.274,
+          "engine_process_callbacks_per_second": 7.132543648707633,
+          "native_steps_per_second": 53.20713595415234,
+          "observer_cpu_mean_ms_per_frame": 0.37917241379310346
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair2-off",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 143.514,
+          "frame_p95_ms": 159.17825,
+          "frame_p99_ms": 263.47485,
+          "frame_max_ms": 267.945,
+          "engine_process_callbacks_per_second": 7.087990562093311,
+          "native_steps_per_second": 55.46764707312556,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair2-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 223.351,
+          "frame_p95_ms": 386.44735000000003,
+          "frame_p99_ms": 395.24797,
+          "frame_max_ms": 402.43,
+          "engine_process_callbacks_per_second": 4.465896183792469,
+          "native_steps_per_second": 9.262599492310306,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair2-on",
+        "metrics": {
+          "frame_count": 58,
+          "frame_p50_ms": 216.515,
+          "frame_p95_ms": 376.94075,
+          "frame_p99_ms": 395.8197,
+          "frame_max_ms": 397.467,
+          "engine_process_callbacks_per_second": 4.758432044134621,
+          "native_steps_per_second": 8.286235111337875,
+          "observer_cpu_mean_ms_per_frame": 0.4843103448275862
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair3-off",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 142.523,
+          "frame_p95_ms": 223.15349999999998,
+          "frame_p99_ms": 265.6255500000001,
+          "frame_max_ms": 276.945,
+          "engine_process_callbacks_per_second": 7.136562268165455,
+          "native_steps_per_second": 54.271066550932645,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair3-on",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 144.58100000000002,
+          "frame_p95_ms": 265.11775,
+          "frame_p99_ms": 290.0808000000007,
+          "frame_max_ms": 392.839,
+          "engine_process_callbacks_per_second": 7.045966327654639,
+          "native_steps_per_second": 52.435098252313594,
+          "observer_cpu_mean_ms_per_frame": 0.3653953488372093
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair3-on",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 221.429,
+          "frame_p95_ms": 236.2423,
+          "frame_p99_ms": 315.57244999999983,
+          "frame_max_ms": 397.529,
+          "engine_process_callbacks_per_second": 4.489734595990816,
+          "native_steps_per_second": 8.896325958722544,
+          "observer_cpu_mean_ms_per_frame": 0.545074074074074
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair3-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 224.22899999999998,
+          "frame_p95_ms": 241.9502,
+          "frame_p99_ms": 397.75564,
+          "frame_max_ms": 399.511,
+          "engine_process_callbacks_per_second": 4.440188441597462,
+          "native_steps_per_second": 9.949311137653572,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair4-on",
+        "metrics": {
+          "frame_count": 87,
+          "frame_p50_ms": 142.234,
+          "frame_p95_ms": 264.4833,
+          "frame_p99_ms": 270.1705,
+          "frame_max_ms": 274.105,
+          "engine_process_callbacks_per_second": 7.246212042654702,
+          "native_steps_per_second": 53.805206661551004,
+          "observer_cpu_mean_ms_per_frame": 0.36783908045977015
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "ordinary-pair4-off",
+        "metrics": {
+          "frame_count": 86,
+          "frame_p50_ms": 142.9915,
+          "frame_p95_ms": 245.41899999999998,
+          "frame_p99_ms": 269.58600000000007,
+          "frame_max_ms": 278.528,
+          "engine_process_callbacks_per_second": 7.127969514171689,
+          "native_steps_per_second": 55.6976222502718,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair4-off",
+        "metrics": {
+          "frame_count": 54,
+          "frame_p50_ms": 223.973,
+          "frame_p95_ms": 374.2154,
+          "frame_p99_ms": 399.63694999999996,
+          "frame_max_ms": 400.265,
+          "engine_process_callbacks_per_second": 4.489891010390107,
+          "native_steps_per_second": 9.478658799712447,
+          "observer_cpu_mean_ms_per_frame": 0
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "actors-pair4-on",
+        "metrics": {
+          "frame_count": 55,
+          "frame_p50_ms": 223.437,
+          "frame_p95_ms": 291.1913999999997,
+          "frame_p99_ms": 402.40864000000005,
+          "frame_max_ms": 413.929,
+          "engine_process_callbacks_per_second": 4.509364720698148,
+          "native_steps_per_second": 9.100717890863535,
+          "observer_cpu_mean_ms_per_frame": 0.5398363636363637
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "arm_id": "separated-native2hz-on",
+        "metrics": {
+          "frame_count": 113,
+          "frame_p50_ms": 88.462,
+          "frame_p95_ms": 312.36,
+          "frame_p99_ms": 316.144,
+          "frame_max_ms": 316.587,
+          "engine_process_callbacks_per_second": 9.3740670003558,
+          "native_steps_per_second": 1.9909522832614088,
+          "observer_cpu_mean_ms_per_frame": 0.2714336283185841
+        }
+      }
+    ],
+    "failures": [],
+    "table": [
+      {
+        "artifact_id": 15322001136,
+        "mode": "expanded",
+        "workload": "ordinary",
+        "observer": {
+          "count": 4,
+          "max": 0.6823373493975904,
+          "median": 0.3728808139534884,
+          "min": 0.3426551724137931
+        },
+        "budget": 0.5,
+        "failed_observer_arms": [
+          4
+        ],
+        "p50": {
+          "median": -0.7075455260688424,
+          "range": [
+            -4.084247562056731,
+            0.6440545863227953
+          ],
+          "bootstrap": [
+            -4.084247562056731,
+            0.6440545863227953
+          ]
+        },
+        "native": {
+          "median": 2.171576386809282,
+          "range": [
+            1.883591610869706,
+            3.9803877310860325
+          ],
+          "bootstrap": [
+            1.883591610869706,
+            3.9803877310860325
+          ]
+        },
+        "p95": {
+          "median": 44.75055138281382,
+          "range": [
+            16.346253495588847,
+            67.9350286843035
+          ],
+          "bootstrap": [
+            16.346253495588847,
+            67.9350286843035
+          ]
+        },
+        "p99": {
+          "median": 4.867164235292764,
+          "range": [
+            0.035495999519863375,
+            8.79722542872068
+          ],
+          "bootstrap": [
+            0.035495999519863375,
+            8.79722542872068
+          ]
+        },
+        "worst_off": 293.012,
+        "worst_on": 293.29,
+        "targets": {
+          "frame_p50": "within_sample_diagnostic_target",
+          "native_throughput": "within_sample_diagnostic_target",
+          "observer_cpu": "above_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": true,
+          "frame_p99_overhead_percent": true
+        }
+      },
+      {
+        "artifact_id": 15322001136,
+        "mode": "expanded",
+        "workload": "actors",
+        "observer": {
+          "count": 4,
+          "max": 0.5513454545454546,
+          "median": 0.5208770090845563,
+          "min": 0.46647169811320754
+        },
+        "budget": 0.5,
+        "failed_observer_arms": [
+          1,
+          2,
+          4
+        ],
+        "p50": {
+          "median": 1.8763005460669446,
+          "range": [
+            -0.12452521970444108,
+            7.3310423825887705
+          ],
+          "bootstrap": [
+            -0.12452521970444108,
+            7.3310423825887705
+          ]
+        },
+        "native": {
+          "median": -2.6639445760442246,
+          "range": [
+            -13.489512367383538,
+            2.965054999908867
+          ],
+          "bootstrap": [
+            -13.489512367383538,
+            2.965054999908867
+          ]
+        },
+        "p95": {
+          "median": -14.637237752772803,
+          "range": [
+            -39.03092636018059,
+            22.48389081157598
+          ],
+          "bootstrap": [
+            -39.03092636018059,
+            22.48389081157598
+          ]
+        },
+        "p99": {
+          "median": 0.559534341900908,
+          "range": [
+            -20.956082767535555,
+            27.471957059855878
+          ],
+          "bootstrap": [
+            -20.956082767535555,
+            27.471957059855878
+          ]
+        },
+        "worst_off": 404.112,
+        "worst_on": 408.482,
+        "targets": {
+          "frame_p50": "inconclusive_interval_crosses_target",
+          "native_throughput": "within_sample_diagnostic_target",
+          "observer_cpu": "above_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": false,
+          "frame_p99_overhead_percent": false
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "mode": "micro",
+        "workload": "ordinary",
+        "observer": {
+          "count": 4,
+          "max": 0.08763063063063063,
+          "median": 0.08486936936936937,
+          "min": 0.0775221238938053
+        },
+        "budget": 0.1,
+        "failed_observer_arms": [],
+        "p50": {
+          "median": -0.3399786025445939,
+          "range": [
+            -0.9451304262053983,
+            0.004916574667124252
+          ],
+          "bootstrap": [
+            -0.9451304262053983,
+            0.004916574667124252
+          ]
+        },
+        "native": {
+          "median": -0.6105490980391814,
+          "range": [
+            -3.1772531973071727,
+            0.7997997068865614
+          ],
+          "bootstrap": [
+            -3.1772531973071727,
+            0.7997997068865614
+          ]
+        },
+        "p95": {
+          "median": 35.53896811637469,
+          "range": [
+            -0.961196309700485,
+            70.33125397075068
+          ],
+          "bootstrap": [
+            -0.961196309700485,
+            70.33125397075068
+          ]
+        },
+        "p99": {
+          "median": 43.533067130094025,
+          "range": [
+            1.4780492797084488,
+            75.94500008888639
+          ],
+          "bootstrap": [
+            1.4780492797084488,
+            75.94500008888639
+          ]
+        },
+        "worst_off": 201.654,
+        "worst_on": 218.767,
+        "targets": {
+          "frame_p50": "within_sample_diagnostic_target",
+          "native_throughput": "within_sample_diagnostic_target",
+          "observer_cpu": "within_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": false,
+          "frame_p99_overhead_percent": true
+        }
+      },
+      {
+        "artifact_id": 15321866899,
+        "mode": "micro",
+        "workload": "actors",
+        "observer": {
+          "count": 4,
+          "max": 4.732366197183098,
+          "median": 0.09307763975155278,
+          "min": 0.0866338028169014
+        },
+        "budget": 0.1,
+        "failed_observer_arms": [
+          4
+        ],
+        "p50": {
+          "median": 0.12159647195653656,
+          "range": [
+            -0.644688936875748,
+            1.024856030774135
+          ],
+          "bootstrap": [
+            -0.644688936875748,
+            1.024856030774135
+          ]
+        },
+        "native": {
+          "median": -0.7101358878017716,
+          "range": [
+            -3.2696443533848374,
+            3.0035196808445797
+          ],
+          "bootstrap": [
+            -3.2696443533848374,
+            3.0035196808445797
+          ]
+        },
+        "p95": {
+          "median": 9.554650770183326,
+          "range": [
+            -5.558620923108171,
+            61.12608243329496
+          ],
+          "bootstrap": [
+            -5.558620923108171,
+            61.12608243329496
+          ]
+        },
+        "p99": {
+          "median": 12.546280982690327,
+          "range": [
+            1.7436395147313766,
+            25.125778199289826
+          ],
+          "bootstrap": [
+            1.7436395147313766,
+            25.125778199289826
+          ]
+        },
+        "worst_off": 333.18,
+        "worst_on": 498.335,
+        "targets": {
+          "frame_p50": "within_sample_diagnostic_target",
+          "native_throughput": "within_sample_diagnostic_target",
+          "observer_cpu": "above_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": false,
+          "frame_p99_overhead_percent": true
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "mode": "laboratory",
+        "workload": "ordinary",
+        "observer": {
+          "count": 4,
+          "max": 0.3803372093023256,
+          "median": 0.3735057471264368,
+          "min": 0.3653953488372093
+        },
+        "budget": 0.75,
+        "failed_observer_arms": [],
+        "p50": {
+          "median": -0.2899823498248133,
+          "range": [
+            -0.5297517684617614,
+            1.4439774632866387
+          ],
+          "bootstrap": [
+            -0.5297517684617614,
+            1.4439774632866387
+          ]
+        },
+        "native": {
+          "median": 3.736514123837453,
+          "range": [
+            3.382959678701025,
+            5.018914343593995
+          ],
+          "bootstrap": [
+            3.382959678701025,
+            5.018914343593995
+          ]
+        },
+        "p95": {
+          "median": 40.81694171770455,
+          "range": [
+            7.768061967492335,
+            64.46868560388792
+          ],
+          "bootstrap": [
+            7.768061967492335,
+            64.46868560388792
+          ]
+        },
+        "p99": {
+          "median": 3.4551120163443305,
+          "range": [
+            0.21681392950669842,
+            9.206663289732697
+          ],
+          "bootstrap": [
+            0.21681392950669842,
+            9.206663289732697
+          ]
+        },
+        "worst_off": 278.528,
+        "worst_on": 392.839,
+        "targets": {
+          "frame_p50": "within_sample_diagnostic_target",
+          "native_throughput": "inconclusive_interval_crosses_target",
+          "observer_cpu": "within_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": true,
+          "frame_p99_overhead_percent": true
+        }
+      },
+      {
+        "artifact_id": 15321622190,
+        "mode": "laboratory",
+        "workload": "actors",
+        "observer": {
+          "count": 4,
+          "max": 0.545074074074074,
+          "median": 0.5257164274322169,
+          "min": 0.4843103448275862
+        },
+        "budget": 0.75,
+        "failed_observer_arms": [],
+        "p50": {
+          "median": -1.1462753926134606,
+          "range": [
+            -3.060653410998837,
+            -0.23931456023716935
+          ],
+          "bootstrap": [
+            -3.060653410998837,
+            -0.23931456023716935
+          ]
+        },
+        "native": {
+          "median": 9.184273530879938,
+          "range": [
+            3.9872825558440517,
+            10.583498338351916
+          ],
+          "bootstrap": [
+            3.9872825558440517,
+            10.583498338351916
+          ]
+        },
+        "p95": {
+          "median": -2.4095602955721604,
+          "range": [
+            -22.186152681049542,
+            -1.6019570026311047
+          ],
+          "bootstrap": [
+            -22.186152681049542,
+            -1.6019570026311047
+          ]
+        },
+        "p99": {
+          "median": -10.258538713764516,
+          "range": [
+            -23.892369348770714,
+            0.6935519851205107
+          ],
+          "bootstrap": [
+            -23.892369348770714,
+            0.6935519851205107
+          ]
+        },
+        "worst_off": 404.77,
+        "worst_on": 413.929,
+        "targets": {
+          "frame_p50": "within_sample_diagnostic_target",
+          "native_throughput": "inconclusive_interval_crosses_target",
+          "observer_cpu": "within_budget"
+        },
+        "consistent_tails": {
+          "frame_p95_overhead_percent": false,
+          "frame_p99_overhead_percent": false
+        }
+      }
+    ],
+    "scope": "Independent JS recomputation from exact original arrays and raw boundaries relayed by authenticated GitHub-hosted reader; local executor unavailable. RSS/source/native closure supplied by committed readers and relay, not repeated via local payload."
+  },
+  "selected_decompositions": [
+    {
+      "artifact_id": 15322001136,
+      "arm_id": "ordinary-pair4-on",
+      "decomposition": {
+        "callbacks": 83,
+        "callbacks_per_second": 6.909083371909049,
+        "draw": {
+          "calls": 20,
+          "calls_per_second": 1.664839366725072,
+          "total_usec": 15950,
+          "usec_per_call": 797.5,
+          "usec_per_callback": 192.16867469879517
+        },
+        "elapsed_seconds": 12.013171,
+        "presentation": {
+          "calls": 20,
+          "calls_per_second": 1.664839366725072,
+          "total_usec": 30601,
+          "usec_per_call": 1530.05,
+          "usec_per_callback": 368.68674698795184
+        },
+        "processing": {
+          "calls": 83,
+          "calls_per_second": 6.909083371909049,
+          "total_usec": 40684,
+          "usec_per_call": 490.1686746987952,
+          "usec_per_callback": 490.1686746987952
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 20,
+          "draw_submission_cpu_usec": 15950,
+          "frame_observations": 83,
+          "presentation_calls": 20,
+          "presentation_cpu_usec": 30601,
+          "processing_calls": 83,
+          "processing_cpu_usec": 40684,
+          "sample_count": 39,
+          "sampling_calls": 39,
+          "sampling_cpu_usec": 9061
+        },
+        "sampling": {
+          "calls": 39,
+          "calls_per_second": 3.2464367651138906,
+          "total_usec": 9061,
+          "usec_per_call": 232.33333333333334,
+          "usec_per_callback": 109.16867469879519
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      },
+      "metrics": {
+        "engine_process_callbacks_per_second": 6.909083371909049,
+        "frame_count": 83,
+        "frame_max_ms": 293.29,
+        "frame_p50_ms": 144.083,
+        "frame_p95_ms": 276.1718,
+        "frame_p99_ms": 288.02642000000003,
+        "godot_static_bytes": 151229975,
+        "material_publications_per_second": 36.04377228959781,
+        "native_steps_per_second": 53.60782760854732,
+        "observer_counters_delta": {
+          "draw_calls": 20,
+          "draw_submission_cpu_usec": 15950,
+          "processing_calls": 83,
+          "processing_cpu_usec": 40684,
+          "sampling_calls": 39,
+          "sampling_cpu_usec": 9061
+        },
+        "observer_cpu_mean_ms_per_frame": 0.6823373493975904,
+        "observer_cpu_percent_wall": 0.4714325634755387,
+        "process_rss_measurement_max_bytes": 445349888,
+        "process_rss_measurement_median_bytes": 427843584,
+        "process_rss_measurement_samples": 21,
+        "process_rss_whole_process_max_bytes": 821129216,
+        "stalls_over_50ms": 64
+      },
+      "identity": {
+        "actors": 0,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "bodies": 0,
+        "camera_origin": [
+          0,
+          0
+        ],
+        "camera_size": [
+          512,
+          512
+        ],
+        "diagnostic_variant": null,
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          512,
+          512
+        ],
+        "platform": "Windows",
+        "presentation_mode": "expanded",
+        "renderer": "opengl3_angle",
+        "viewport": [
+          1280,
+          800
+        ],
+        "workload": "ordinary"
+      }
+    },
+    {
+      "artifact_id": 15321866899,
+      "arm_id": "actors-pair1-on",
+      "decomposition": {
+        "callbacks": 71,
+        "callbacks_per_second": 5.845201287327373,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9055945656422691,
+          "total_usec": 779,
+          "usec_per_call": 70.81818181818181,
+          "usec_per_callback": 10.971830985915492
+        },
+        "elapsed_seconds": 12.146716,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9055945656422691,
+          "total_usec": 1522,
+          "usec_per_call": 138.36363636363637,
+          "usec_per_callback": 21.43661971830986
+        },
+        "processing": {
+          "calls": 71,
+          "calls_per_second": 5.845201287327373,
+          "total_usec": 5372,
+          "usec_per_call": 75.66197183098592,
+          "usec_per_callback": 75.66197183098592
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 779,
+          "frame_observations": 71,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 1522,
+          "processing_calls": 71,
+          "processing_cpu_usec": 5372,
+          "sample_count": 36,
+          "sampling_calls": 36,
+          "sampling_cpu_usec": 3185
+        },
+        "sampling": {
+          "calls": 36,
+          "calls_per_second": 2.9637640330110626,
+          "total_usec": 3185,
+          "usec_per_call": 88.47222222222223,
+          "usec_per_callback": 44.859154929577464
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      },
+      "metrics": {
+        "engine_process_callbacks_per_second": 5.845201287327373,
+        "frame_count": 71,
+        "frame_max_ms": 336.242,
+        "frame_p50_ms": 174.745,
+        "frame_p95_ms": 278.994,
+        "frame_p99_ms": 329.26439999999997,
+        "godot_static_bytes": 151523429,
+        "material_publications_per_second": 0,
+        "native_steps_per_second": 10.620154451622973,
+        "observer_counters_delta": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 779,
+          "processing_calls": 71,
+          "processing_cpu_usec": 5372,
+          "sampling_calls": 36,
+          "sampling_cpu_usec": 3185
+        },
+        "observer_cpu_mean_ms_per_frame": 0.0866338028169014,
+        "observer_cpu_percent_wall": 0.05063920157514179,
+        "process_rss_measurement_max_bytes": 553467904,
+        "process_rss_measurement_median_bytes": 527249408,
+        "process_rss_measurement_samples": 23,
+        "process_rss_whole_process_max_bytes": 834584576,
+        "stalls_over_50ms": 65
+      },
+      "identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "bodies": 24,
+        "camera_origin": [
+          0,
+          0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "diagnostic_variant": null,
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "presentation_mode": "micro",
+        "renderer": "opengl3_angle",
+        "viewport": [
+          1280,
+          800
+        ],
+        "workload": "actors"
+      }
+    },
+    {
+      "artifact_id": 15321866899,
+      "arm_id": "actors-pair2-on",
+      "decomposition": {
+        "callbacks": 70,
+        "callbacks_per_second": 5.788770892604489,
+        "draw": {
+          "calls": 12,
+          "calls_per_second": 0.9923607244464838,
+          "total_usec": 710,
+          "usec_per_call": 59.166666666666664,
+          "usec_per_callback": 10.142857142857142
+        },
+        "elapsed_seconds": 12.092377,
+        "presentation": {
+          "calls": 12,
+          "calls_per_second": 0.9923607244464838,
+          "total_usec": 1719,
+          "usec_per_call": 143.25,
+          "usec_per_callback": 24.557142857142857
+        },
+        "processing": {
+          "calls": 70,
+          "calls_per_second": 5.788770892604489,
+          "total_usec": 5680,
+          "usec_per_call": 81.14285714285714,
+          "usec_per_callback": 81.14285714285714
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 12,
+          "draw_submission_cpu_usec": 710,
+          "frame_observations": 70,
+          "presentation_calls": 12,
+          "presentation_cpu_usec": 1719,
+          "processing_calls": 70,
+          "processing_cpu_usec": 5680,
+          "sample_count": 35,
+          "sampling_calls": 35,
+          "sampling_cpu_usec": 3278
+        },
+        "sampling": {
+          "calls": 35,
+          "calls_per_second": 2.8943854463022447,
+          "total_usec": 3278,
+          "usec_per_call": 93.65714285714286,
+          "usec_per_callback": 46.82857142857143
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      },
+      "metrics": {
+        "engine_process_callbacks_per_second": 5.788770892604489,
+        "frame_count": 70,
+        "frame_max_ms": 486.675,
+        "frame_p50_ms": 174.3795,
+        "frame_p95_ms": 320.5974,
+        "frame_p99_ms": 375.4821900000004,
+        "godot_static_bytes": 151471305,
+        "material_publications_per_second": 0,
+        "native_steps_per_second": 10.41978760668808,
+        "observer_counters_delta": {
+          "draw_calls": 12,
+          "draw_submission_cpu_usec": 710,
+          "processing_calls": 70,
+          "processing_cpu_usec": 5680,
+          "sampling_calls": 35,
+          "sampling_cpu_usec": 3278
+        },
+        "observer_cpu_mean_ms_per_frame": 0.09128571428571428,
+        "observer_cpu_percent_wall": 0.05284320857677527,
+        "process_rss_measurement_max_bytes": 530456576,
+        "process_rss_measurement_median_bytes": 514344960,
+        "process_rss_measurement_samples": 22,
+        "process_rss_whole_process_max_bytes": 837079040,
+        "stalls_over_50ms": 61
+      },
+      "identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "bodies": 24,
+        "camera_origin": [
+          0,
+          0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "diagnostic_variant": null,
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "presentation_mode": "micro",
+        "renderer": "opengl3_angle",
+        "viewport": [
+          1280,
+          800
+        ],
+        "workload": "actors"
+      }
+    },
+    {
+      "artifact_id": 15321866899,
+      "arm_id": "actors-pair3-on",
+      "decomposition": {
+        "callbacks": 69,
+        "callbacks_per_second": 5.692818954413968,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9075508478051254,
+          "total_usec": 781,
+          "usec_per_call": 71,
+          "usec_per_callback": 11.318840579710145
+        },
+        "elapsed_seconds": 12.120533,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9075508478051254,
+          "total_usec": 1617,
+          "usec_per_call": 147,
+          "usec_per_callback": 23.434782608695652
+        },
+        "processing": {
+          "calls": 69,
+          "calls_per_second": 5.692818954413968,
+          "total_usec": 5765,
+          "usec_per_call": 83.55072463768116,
+          "usec_per_callback": 83.55072463768116
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 781,
+          "frame_observations": 69,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 1617,
+          "processing_calls": 69,
+          "processing_cpu_usec": 5765,
+          "sample_count": 36,
+          "sampling_calls": 36,
+          "sampling_cpu_usec": 3486
+        },
+        "sampling": {
+          "calls": 36,
+          "calls_per_second": 2.9701664109985924,
+          "total_usec": 3486,
+          "usec_per_call": 96.83333333333333,
+          "usec_per_callback": 50.52173913043478
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      },
+      "metrics": {
+        "engine_process_callbacks_per_second": 5.692818954413968,
+        "frame_count": 69,
+        "frame_max_ms": 324.731,
+        "frame_p50_ms": 177.533,
+        "frame_p95_ms": 252.8219999999995,
+        "frame_p99_ms": 322.88344,
+        "godot_static_bytes": 151496857,
+        "material_publications_per_second": 0,
+        "native_steps_per_second": 10.808105551133766,
+        "observer_counters_delta": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 781,
+          "processing_calls": 69,
+          "processing_cpu_usec": 5765,
+          "sampling_calls": 36,
+          "sampling_cpu_usec": 3486
+        },
+        "observer_cpu_mean_ms_per_frame": 0.0948695652173913,
+        "observer_cpu_percent_wall": 0.054007525906657736,
+        "process_rss_measurement_max_bytes": 547729408,
+        "process_rss_measurement_median_bytes": 528211968,
+        "process_rss_measurement_samples": 23,
+        "process_rss_whole_process_max_bytes": 832606208,
+        "stalls_over_50ms": 65
+      },
+      "identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "bodies": 24,
+        "camera_origin": [
+          0,
+          0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "diagnostic_variant": null,
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "presentation_mode": "micro",
+        "renderer": "opengl3_angle",
+        "viewport": [
+          1280,
+          800
+        ],
+        "workload": "actors"
+      }
+    },
+    {
+      "artifact_id": 15321866899,
+      "arm_id": "actors-pair4-on",
+      "decomposition": {
+        "callbacks": 71,
+        "callbacks_per_second": 5.7863984429209285,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.8964842658046509,
+          "total_usec": 330430,
+          "usec_per_call": 30039.090909090908,
+          "usec_per_callback": 4653.943661971831
+        },
+        "elapsed_seconds": 12.270154,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.8964842658046509,
+          "total_usec": 1540,
+          "usec_per_call": 140,
+          "usec_per_callback": 21.690140845070424
+        },
+        "processing": {
+          "calls": 71,
+          "calls_per_second": 5.7863984429209285,
+          "total_usec": 5568,
+          "usec_per_call": 78.4225352112676,
+          "usec_per_callback": 78.4225352112676
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 330430,
+          "frame_observations": 71,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 1540,
+          "processing_calls": 71,
+          "processing_cpu_usec": 5568,
+          "sample_count": 35,
+          "sampling_calls": 35,
+          "sampling_cpu_usec": 3340
+        },
+        "sampling": {
+          "calls": 35,
+          "calls_per_second": 2.852449936651162,
+          "total_usec": 3340,
+          "usec_per_call": 95.42857142857143,
+          "usec_per_callback": 47.04225352112676
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      },
+      "metrics": {
+        "engine_process_callbacks_per_second": 5.7863984429209285,
+        "frame_count": 71,
+        "frame_max_ms": 498.335,
+        "frame_p50_ms": 172.861,
+        "frame_p95_ms": 319.2935,
+        "frame_p99_ms": 390.6728999999996,
+        "godot_static_bytes": 151508355,
+        "material_publications_per_second": 0,
+        "native_steps_per_second": 9.69832978461395,
+        "observer_counters_delta": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 330430,
+          "processing_calls": 71,
+          "processing_cpu_usec": 5568,
+          "sampling_calls": 35,
+          "sampling_cpu_usec": 3340
+        },
+        "observer_cpu_mean_ms_per_frame": 4.732366197183098,
+        "observer_cpu_percent_wall": 2.7383356394711917,
+        "process_rss_measurement_max_bytes": 523395072,
+        "process_rss_measurement_median_bytes": 504811520,
+        "process_rss_measurement_samples": 23,
+        "process_rss_whole_process_max_bytes": 836243456,
+        "stalls_over_50ms": 59
+      },
+      "identity": {
+        "actors": 6,
+        "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+        "bodies": 24,
+        "camera_origin": [
+          0,
+          0
+        ],
+        "camera_size": [
+          1024,
+          512
+        ],
+        "diagnostic_variant": null,
+        "engine": "4.7.stable.official.5b4e0cb0f",
+        "extent": [
+          1024,
+          512
+        ],
+        "platform": "Windows",
+        "presentation_mode": "micro",
+        "renderer": "opengl3_angle",
+        "viewport": [
+          1280,
+          800
+        ],
+        "workload": "actors"
+      }
+    }
+  ],
+  "interpretation": [
+    "Micro actor pair 4 has 330,430 microseconds of cumulative draw-region elapsed time across 11 submissions. No per-draw records exist, so this does not establish a single 330 ms event or its cause.",
+    "Micro draws no chart geometry. Expensive draw-region observations therefore are not confined to graph-bearing modes. This does not establish font, backend, scheduling or GPU causality.",
+    "Expanded ordinary pair 4 is a separate adverse observation: 490.17 microseconds of processing plus 192.17 microseconds of draw-region elapsed time per callback. Presentation is inside processing and must not be added again.",
+    "Laboratory actor native-throughput-loss median is 9.1843 percent, with an actual paired range of 3.9873 to 10.5835 percent. This is adverse and inconclusive against the 5 percent target even while paired median frame time improves.",
+    "The original failed Windows survey has 1 of 12 arms recorded and zero valid numerical windows. A separately registered single replication is pending overall workflow completion and must never be merged with this failed attempt.",
+    "Final Windows Compact/Blueprint original production remains pending. No extrapolation from these modes or earlier sources is admitted.",
+    "The actual adapter is Microsoft Basic Render Driver through ANGLE. These are hosted software-rendered observations, not physical TITAN RTX measurements."
+  ],
+  "additional_root_review": {
+    "git_blob": "e9427740270a2051c858d583723f5fb9cd1ea9ed",
+    "sha256": "93915b57ad96ac35f4523bb9382c31eb24b16fccbd596dfa8776853cf1357094"
+  }
+}

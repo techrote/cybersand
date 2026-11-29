@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-11-29T17:44:00Z",
+  "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "original_run": 46286482159,
+  "local_environment": "Unavailable since approximately 17:35 UTC; do not infer cause or file loss.",
+  "completed_before_interruption": {
+    "linux_graphical": {
+      "artifact": 15320219041,
+      "cases": 25,
+      "checks": 4414,
+      "review_sha256": "1ee9120aa53e1cabc7297195049699c35799ad9178891831ccd5126b349a8c4a"
+    },
+    "linux_art": {
+      "artifact": 15320842453,
+      "groups": 12,
+      "checks": 1835,
+      "cases": 82,
+      "review_sha256": "9ab7e85949dbbb8a77ec6ccffe5840b7f29018c8ea6ca4de86703d884f8bf396"
+    },
+    "final_windows_draw": {
+      "artifact": 15320864451,
+      "review_b_sha256": "3300f817fab3ec47565d71f84f6fb3b9d2ed3d81bf8362426a0a7e318f3caa46",
+      "review_root_sha256": "d53e9da934e754fd83ed98275f4555087d59f5a6960e3fd3b79e129592903f43"
+    },
+    "soak": {
+      "phase": "pre-copy memory admission refusal",
+      "engine_runs": 0,
+      "observed_phases": 0,
+      "registration_sha256": "694c20fdedad7683856c534b3c64ff5c68603a0d03edb427635499381faf04fa",
+      "closure_sha256": "310afa5d7fbdcbb0d001eba4045bc314d5d4059f09bfeebe6ef7c341d62a7212"
+    },
+    "prior_cbf_windows_distribution": {
+      "source": "cbf0a87821aa68844930c201e1e846249c9b11aa",
+      "run": 46277630117,
+      "artifact": 15320206708,
+      "independent_artifact": 15320894931,
+      "commands": 7,
+      "cases": 25,
+      "checks": 4405,
+      "payload_files": 25910,
+      "payload_bytes": 2521013371,
+      "review_c_sha256": "3457bd042b2bac441437bc748cba56d8b72e44fa7a40131db6e5a72495f12017",
+      "review_a_sha256": "4efad171c1c5fe8d7cbaa74d5c908a45adcb5c399e9f4756fdb7b1e3e7fa1150"
+    }
+  },
+  "remote_adverse": {
+    "windows_graphical": {
+      "artifact": 15321558902,
+      "bytes": 6848004,
+      "sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "whole_cohort": "failure; exact failed case pending artifact relay"
+    },
+    "windows_survey": {
+      "artifact": 15320520902,
+      "attempted_arms": 1,
+      "planned_arms": 12,
+      "numerical_windows": 0,
+      "classification": "initial native readiness failure, cause unclassified",
+      "authorized_complete_replications": 1,
+      "started_replications": 0
+    }
+  },
+  "relay": {
+    "branch": "audit/wb002-evidence-421376ab",
+    "purpose": "Read/authenticate already uploaded evidence without running application or changing cohorts",
+    "status": "in preparation"
+  },
+  "limitations": "This is a new coordinator record of observed results and previously computed hashes, not a reconstruction of inaccessible original receipt bytes."
+}

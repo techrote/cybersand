@@ -1,0 +1,83 @@
+{
+  "schema": "wb002-finite-windows-coverage-replication-v1",
+  "registered_at_utc": "2026-11-29 18:10:16 UTC",
+  "repository": "techrote/cybersand",
+  "application_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "application_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "workflow_run_id": 46286482159,
+  "original_attempt": 1,
+  "original_jobs": {
+    "windows_primary": 141420385894,
+    "windows_survey": 141420385860
+  },
+  "purpose": "Recover one missing complete graphical and distribution cohort, and one zero-window survey cohort, without changing source or selecting performance results.",
+  "originals": {
+    "windows_primary": {
+      "artifact_id": 15321558902,
+      "sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "case_count": 25,
+      "passed_cases": 24,
+      "failed_case": "deferred-paint",
+      "failure": "Unchanged 60-second initial readiness predicate failed before any of six editing scenarios. Exact predicate components and wait elapsed were not recorded. Process exited 1 after 104.484 seconds; it did not exceed the outer 900-second limit.",
+      "executed_checks": 4369,
+      "passing_case_checks": 4367
+    },
+    "windows_survey": {
+      "artifact_id": 15320520902,
+      "sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
+      "attempted_arms": 1,
+      "planned_arms": 12,
+      "measured_windows": 0,
+      "failure": "Initial ordinary Workbench readiness failed before benchmark configuration, fixture, mode or warmup. Cause unclassified; the helper can also stop on an explicit simulation failure."
+    },
+    "prior_survey_registration_sha256": "987a337a7f9f044973c246246330e924b07c258499abfc3e88c0d2c212f262f1",
+    "rejected_survey_schedule": {
+      "job_id": 141420385860,
+      "http_status": 403,
+      "reason": "The workflow run containing this job is already running",
+      "new_attempt_started": false
+    }
+  },
+  "dispatch": {
+    "maximum_successful_replication_dispatches": 1,
+    "method": "rerun_failed_workflow_run_jobs",
+    "preconditions": [
+      "Original run is terminal.",
+      "Run source remains exactly the registered application commit.",
+      "The exact failed job set is {141420385860,141420385894}, with no unexpected failed or cancelled job.",
+      "No prior replication request has started a new attempt.",
+      "A, B and C independent method reviews approve the unchanged finite protocol."
+    ],
+    "unexpected_job_policy": "Do not issue the broad failed-jobs call if the failed or cancelled population differs. Reassess a narrower route without increasing the registered attempt count.",
+    "dependent_extraction": "A successful repeated producer may run its previously skipped independent extraction job. This is the registered distribution dependency, not an additional discretionary repeat."
+  },
+  "unchanged": [
+    "Application and native source identities",
+    "Pinned runtime and portable dependency identities",
+    "All 25 graphical cases and original scripts",
+    "Deferred-paint initial 60000 ms limit",
+    "All other initial and outer deadlines",
+    "12 survey arms and original order",
+    "Compact full balanced population and original order",
+    "96 real owner samples and registered warmup",
+    "Sampling, display, rendering, worker, fixture and measurement settings",
+    "All prospectively registered observer, median and throughput thresholds",
+    "All original verification and post-execution payload integrity gates"
+  ],
+  "analysis_rules": [
+    "Retain both original failed cohorts and their raw evidence.",
+    "Retain original and repeated Compact campaigns as separate source-bound cohorts, including all valid first-attempt arms.",
+    "Do not stitch cases or arms, select faster results, pool into an eight-pair acceptance claim, or erase adverse tails.",
+    "A later pass provides new coverage but does not explain or erase either initial readiness failure.",
+    "Do not rerun successful Micro, Expanded, Laboratory or draw jobs because numerical acceptance failed.",
+    "Do not repeat this route after a new failure or an adverse numerical outcome.",
+    "Keep Draft/HOLD; numerical, long-duration and physical evaluation limits remain independent."
+  ],
+  "reviews": {
+    "interaction": "Approved before this registration; exact source, job set, fresh profiles and attempt-specific package dependency checked.",
+    "telemetry": "Approved before this registration; separate whole cohorts, unchanged budgets/order/warmup and no best-of-two or unregistered pooling.",
+    "presentation": "Approved before this registration; new complete cohort must bind the new evaluator and fresh extracted execution, preserving initial failure."
+  },
+  "recorded_before_dispatch": true,
+  "recorded_before_original_primary_result_readback": true
+}
