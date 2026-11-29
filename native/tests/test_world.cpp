@@ -1,4 +1,5 @@
 #include "cybersand/c_api.h"
+#include "cybersand/hard_surface_rectangles.hpp"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
@@ -19,6 +20,7 @@
 #include <string_view>
 #include <thread>
 #include <tuple>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -3825,6 +3827,97 @@ void test_hard_surface_bits_match_projection() {
     require(refused, "non-multiple-of-64 hard-surface region accepted");
 }
 
+// Verbatim reference of the original byte-projection rectangle builder
+// (CyberNativeCellWorld::hard_surface_chunks_from_cells before the bit core).
+static std::vector<std::int32_t> reference_hard_surface_chunks(const std::vector<std::uint8_t>& cells,
+                                                               std::int32_t width, std::int32_t height) {
+    struct Rectangle { std::int32_t x = 0, y = 0, width = 0, height = 0; };
+    constexpr std::int32_t chunk_size = 64;
+    const auto columns = width / chunk_size, rows = height / chunk_size, count = columns * rows;
+    const auto key_of = [](std::int32_t x, std::int32_t w) {
+        return (static_cast<std::uint64_t>(static_cast<std::uint32_t>(x)) << 32U) | static_cast<std::uint32_t>(w);
+    };
+    std::vector<std::vector<Rectangle>> chunks(static_cast<std::size_t>(count));
+    for (std::int32_t cy = 0; cy < rows; ++cy) for (std::int32_t cx = 0; cx < columns; ++cx) {
+        auto& completed = chunks[static_cast<std::size_t>(cy * columns + cx)];
+        std::unordered_map<std::uint64_t, Rectangle> active, next;
+        for (auto y = cy * chunk_size; y < (cy + 1) * chunk_size; ++y) {
+            next.clear();
+            auto x = cx * chunk_size;
+            const auto end = x + chunk_size;
+            while (x < end) {
+                while (x < end && !cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[y * width + x]))) ++x;
+                if (x >= end) break;
+                const auto first = x;
+                while (x < end && cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[y * width + x]))) ++x;
+                const auto key = key_of(first, x - first);
+                const auto previous = active.find(key);
+                next.emplace(key, previous == active.end() ? Rectangle{first, y, x - first, 1}
+                    : Rectangle{previous->second.x, previous->second.y, previous->second.width, previous->second.height + 1});
+            }
+            for (const auto& [key, rectangle] : active) if (!next.contains(key)) completed.push_back(rectangle);
+            active.swap(next);
+        }
+        for (const auto& [key, rectangle] : active) completed.push_back(rectangle);
+        std::sort(completed.begin(), completed.end(), [](const Rectangle& l, const Rectangle& r) {
+            if (l.y != r.y) return l.y < r.y;
+            if (l.x != r.x) return l.x < r.x;
+            if (l.height != r.height) return l.height < r.height;
+            return l.width < r.width;
+        });
+    }
+    std::vector<std::int32_t> packed{count};
+    std::size_t total = 0;
+    for (const auto& c : chunks) total += c.size();
+    packed.resize(static_cast<std::size_t>(count + 2) + total * 4U);
+    auto cursor = static_cast<std::size_t>(count + 2);
+    for (std::size_t i = 0; i < chunks.size(); ++i) {
+        packed[1U + i] = static_cast<std::int32_t>(cursor);
+        for (const auto& r : chunks[i]) { packed[cursor++] = r.x; packed[cursor++] = r.y; packed[cursor++] = r.width; packed[cursor++] = r.height; }
+    }
+    packed[1U + chunks.size()] = static_cast<std::int32_t>(cursor);
+    return packed;
+}
+
+void test_hard_surface_rectangles_match_reference() {
+    std::uint32_t seed = 12345U;
+    const auto next = [&] { seed = seed * 1664525U + 1013904223U; return seed >> 8U; };
+    std::uint8_t hard = 0;
+    for (unsigned id = 1; id < 256U && hard == 0U; ++id)
+        if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(id))) hard = static_cast<std::uint8_t>(id);
+    const std::uint8_t soft = static_cast<std::uint8_t>(Material::Water);
+    require(hard != 0U && !cybersand::MaterialRules::is_hard_surface(Material::Water), "fixture materials classify as expected");
+    for (int pattern = 0; pattern < 9; ++pattern) {
+        const std::int32_t width = pattern % 3 == 0 ? 64 : (pattern % 3 == 1 ? 192 : 256), height = pattern < 6 ? 128 : 192;
+        std::vector<std::uint8_t> cells(static_cast<std::size_t>(width * height));
+        for (std::int32_t y = 0; y < height; ++y) for (std::int32_t x = 0; x < width; ++x) {
+            bool solid = false;
+            switch (pattern) {
+                case 0: solid = true; break;                               // full words
+                case 1: solid = false; break;                              // empty
+                case 2: solid = ((x + y) & 1) != 0; break;                 // checkerboard
+                case 3: solid = (next() % 100) < 50; break;                // noise
+                case 4: solid = (next() % 100) < 92; break;                // dense noise
+                case 5: solid = (x / 7 + y / 5) % 3 != 0; break;           // aligned runs, width changes
+                case 6: solid = x % 64 == 63 || x % 64 == 0; break;        // tile-edge bits
+                case 7: solid = (y / 9) % 2 == 0 && x % 64 >= (y % 64); break; // staircase
+                default: solid = (next() % 100) < 8; break;                // sparse noise
+            }
+            cells[static_cast<std::size_t>(y * width + x)] = solid ? hard : (next() % 4 == 0 ? soft : 0U);
+        }
+        std::vector<std::uint64_t> bits(static_cast<std::size_t>(width / 64 * height), 0U);
+        for (std::int32_t y = 0; y < height; ++y) for (std::int32_t x = 0; x < width; ++x)
+            if (cybersand::MaterialRules::is_hard_surface(static_cast<Material>(cells[static_cast<std::size_t>(y * width + x)])))
+                bits[static_cast<std::size_t>(y * (width / 64) + x / 64)] |= std::uint64_t{1} << (x % 64);
+        require(cybersand::hard_surface::chunk_rectangles(bits, width, height) ==
+                    reference_hard_surface_chunks(cells, width, height),
+                "bit-scan collider rectangles differ from the original projection builder");
+    }
+    bool refused = false;
+    try { (void)cybersand::hard_surface::chunk_rectangles({}, 100, 64); } catch (const std::invalid_argument&) { refused = true; }
+    require(refused, "non-multiple-of-64 terrain extent accepted");
+}
+
 // Collider invalidation is a separate consumer from render dirtiness. The
 // default 128x128 storage geometry maps to fixed 64x64 tile coordinates, keeps
 // ABA mutations dirty, and falls back explicitly for non-aligned storage.
@@ -4350,6 +4443,7 @@ int main(int argc, char** argv) {
         {"Pair reaction tables match the authored resolver", test_pair_reaction_tables_match_resolver},
         {"Active-core capacity counts distinct cores", test_active_core_capacity_counts_distinct_cores},
         {"Hard-surface bits match the display projection", test_hard_surface_bits_match_projection},
+        {"Hard-surface collider rectangles match the original builder", test_hard_surface_rectangles_match_reference},
         {"Hard-surface invalidation is independent and tile exact", test_hard_surface_invalidation_tracking},
         {"Hard-surface invalidation matches across worker counts", test_hard_surface_parallel_invalidation_parity},
         {"LCB-002 PressureFlow pocket sealed from open air is atmospheric", test_pressure_seal_from_open_is_atmospheric},

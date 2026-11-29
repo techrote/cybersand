@@ -836,14 +836,17 @@ public:
         }
         try {
             const auto& pending = *adapter->pending_liquid_world_;
-            PackedByteArray cells;
-            const auto size = static_cast<std::int64_t>(pending.extent.x) * pending.extent.y;
-            if (cells.resize(size) != OK) throw std::bad_alloc();
-            pending.world->copy_material_cells({0,0,pending.extent.x,pending.extent.y},
-                std::span<std::uint8_t>{cells.ptrw(),static_cast<std::size_t>(size)},pending.extent.x);
+            // Stored hard-surface bits equal is_hard_surface of the display
+            // projection cell by cell, so the tiles are those of that
+            // projection without copying and dithering every material byte.
+            if (pending.extent.x <= 0 || pending.extent.y <= 0 || pending.extent.x % 64 || pending.extent.y % 64)
+                throw std::invalid_argument("Invalid terrain chunk extent");
+            std::vector<std::uint64_t> rows(static_cast<std::size_t>(pending.extent.x / 64) *
+                static_cast<std::size_t>(pending.extent.y));
+            pending.world->copy_hard_surface_bits({0,0,pending.extent.x,pending.extent.y}, rows);
             Dictionary out;
             out["token"] = token;
-            out["terrain"] = CyberNativeCellWorld::hard_surface_chunks_from_cells(cells,pending.extent);
+            out["terrain"] = CyberNativeCellWorld::hard_surface_chunks_from_rows(rows,pending.extent);
             out["initial_bodies"] = pending.initial_body_input.duplicate();
             if (pending.workbench) out["workbench_initial_sample_sha256"] = pending.workbench_initial_digest;
             out["initial_body_state_sha256"] = pending.initial_body_digest;

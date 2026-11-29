@@ -18,6 +18,7 @@
 #include <godot_cpp/variant/vector2i.hpp>
 
 #include <array>
+#include <span>
 #include <cstdint>
 #include <memory>
 #include <vector>
@@ -418,6 +419,8 @@ private:
     void clear_observations();
     static void parse_body_state_values(BodyStates& out, const PackedFloat32Array& states, bool strict);
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    // The same packed tiles from World::copy_hard_surface_bits rows.
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.
     [[nodiscard]] PackedInt32Array diagnostic_full_hard_surface_chunk_rectangles() const;
     [[nodiscard]] Dictionary diagnostic_hard_surface_packet_stats() const;
