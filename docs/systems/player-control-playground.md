@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Experimental movement controls and shared asynchronous desktop composition, input and lap lifetime, lifecycle and bounded native failure validation; isolated Sand and Water player fields
 canonical-for: [player-control-playground, player-movement-presets, player-material-field]
-last-reviewed: 2026-11-05
+last-reviewed: 2026-11-29
 related-documents: [physical-actor-rigs.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md, ../reference/interfaces-and-message-contracts.md, ../reference/configuration-reference.md, ../operations/local-build-and-validation.md, ../audits/2026-10-20-player-control-playground.md]
 ---
 
@@ -773,6 +773,55 @@ establish interactive Windows feel. Generic body/granular, soliding and Water su
 retain their existing programme owners.
 
 ## Development workbench on desktop
+
+### Workspace controls candidate — WB-ERGONOMICS-NETGRAPH-001
+
+**Implemented candidate / Draft-HOLD for owner evaluation.** The ordinary
+Workbench groups its existing controls into **Paint & save**, **Actors & sources**
+and **Tools & settings**. **Controls** or **Ctrl+F1** collapses and restores this
+shelf. Run, Step, camera, Focus, Stop/Cancel, netgraph and Workspace remain in a
+small persistent strip; current status and warnings remain visible underneath.
+The shelf scrolls at a bounded height when the window is compact. Collapsing or
+resizing preserves the requested camera, current control values, native source
+and tool-window state. A gesture active during a layout change is cancelled
+through its existing owner. Hidden Details stops its optional participation
+sampling.
+
+**Stop / Cancel** routes to the existing active tool owners. It does not interrupt
+an admitted native slice or promise rollback; existing completion and partial
+progress rules remain authoritative. Tool windows retain their own detailed
+review and Stop controls.
+
+The visible **Menu [F2]** button is removed. **Workspace → Feature launcher…**
+and **F2** share a confirmation with **Stay** focused initially. The ordinary
+Workbench refuses to leave during pending native or authoring work, and rechecks
+that boundary and the scene identity after confirmation. **Return without
+saving** deliberately closes the scene; unsaved authoring is not saved
+automatically and Save start does not capture the evolved simulation. Protected
+modal and disclosure dialogs retain their input. Persistent-area exits continue
+through their separate durable-exit owner.
+
+**Workspace → Blueprint backdrop** (also in Tools & settings) is an optional,
+session-only presentation preference, off by default. It draws a restrained
+world-anchored grid behind Empty cells through the accepted Strata palette seam.
+No native Worlds, material changes, history entries or saved-world fields are
+created. Authored Strata scenery retains its own backdrop while enabled; the
+grid preference resumes on the ordinary canvas after disabling that scenery.
+
+The provisional design choices keep common simulation and camera controls in
+fixed positions, move secondary controls into explicit groups, and always ask
+before ordinary launcher navigation rather than infer an unreliable dirty state.
+The owner can change groups, collapse state and the blueprint preference during
+evaluation. Reverting the grouping requires only removing the layout adapter;
+the underlying controls and their native owners are preserved.
+
+`test_workbench_workspace_layout.gd` exercises real viewport events, native
+source invariants, compact/expanded layouts, toolbar restore, guarded launcher
+navigation and the optional backdrop. Its `--wb-before` mode captures the same
+three-actor/native-material fixture on accepted main. Source, graphical platform,
+artifact and owner physical results remain separate qualification scopes.
+
+### Ordinary authored-world operations
 
 On the #391 development branch, choose **Development workbench** from F2 or launch Godot with `-- --workbench`. The application opens a paused, empty 2048 × 2048 canvas. Details contains the construction size for the next blank canvas. The two sides are independent multiples of 64 between 512 and 2048. The full finite domain owns simulation interest across the session. Camera pan, overview, follow and zoom only change presentation.
 

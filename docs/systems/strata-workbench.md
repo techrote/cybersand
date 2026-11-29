@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Opt-in four-plane authored composition, native import and construction, presentation-only atmosphere, ownership and versioned persistence
 canonical-for: [workbench-strata-composition, workbench-strata-ownership, workbench-strata-persistence]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [strata-authoring.md, strata-environments.md, depth-layers-and-parallax.md, ../architecture/shared-workbench-authoring-data.md, ../operations/strata-workbench-evaluation.md, ../decisions/2026-11-14-owner-authoring-intent.md]
 ---
 
@@ -105,6 +105,18 @@ owned and unimported. A future accepted presentation change needs qualification
 at this adapter seam, not adoption of Strata's historical prototype clocks.
 
 ## Presentation and input policy
+
+The WB-ERGONOMICS-NETGRAPH-001 candidate adds an optional ordinary Workbench
+**Blueprint backdrop**, off by default. It reuses this adapter's transparent-Empty
+palette helper, preserving all other material texels, and the ordinary submitted
+camera mapping. It allocates no decorative native Worlds or play textures and
+adds no document fields. The bounded grid draws behind Play and ignores input.
+While an authored Strata composition is enabled, its own backdrop takes priority
+and the blueprint is suspended without clearing its session preference. Disabling
+the grid restores the exact prior palette object if that property is still owned;
+a newer external palette replacement is never overwritten. This optional
+presentation preference is separate from native layer settings and optical
+profiles and remains subject to owner visual evaluation.
 
 **Stack** composes the visible planes with bounded parallax and haze. **Flat**
 inspects only the selected plane. Solo filters visibility further. Disable

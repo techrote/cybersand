@@ -104,6 +104,7 @@ var _zoom := 1
 var _last_status_ms := -1000
 var _runtime_label := ""
 var _processor_label := ""
+var workspace_layout: Node
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
@@ -300,9 +301,6 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
-	_button(row,"Menu [F2]",func() -> void:
-		if host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
-		else: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)
 	_tool.item_selected.connect(func(_index: int) -> void: _cancel())
@@ -418,6 +416,9 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	workspace_layout = preload("res://scripts/workbench_workspace_layout.gd").new()
+	add_child(workspace_layout)
+	workspace_layout.mount(self)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"

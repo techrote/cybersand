@@ -185,8 +185,11 @@ func finish() -> void:
 		var navigation := root.get_node_or_null("FeatureNavigation")
 		if check(navigation!=null,"ordinary feature navigation autoload is present"):
 			navigation.return_to_launcher()
+			check(current_scene==host and bench.workspace_layout.exit_dialog.visible,
+				"ordinary menu route requires deliberate launcher confirmation")
+			bench.workspace_layout.exit_dialog.get_ok_button().pressed.emit()
 			await until(func() -> bool: return current_scene!=null and current_scene.scene_file_path=="res://feature_launcher.tscn",
-				"ordinary immediate menu navigation remains functional",30000)
+				"ordinary confirmed menu navigation remains functional",30000)
 	report.merge({"schema":1,"checks":checks,"failures":failures.size(),"errors":failures,
 		"graphical":DisplayServer.get_name()!="headless","process_id":OS.get_process_id(),
 		"godot":Engine.get_version_info(),"display":DisplayServer.get_name()},true)
