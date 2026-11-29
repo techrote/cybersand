@@ -196,12 +196,55 @@ vectors. Replacing them would be a versioned identity transition, and collision
 resistance matters for authored inputs. After these changes SHA-256 costs about 10–20 ms
 per Mixed2048 preparation, so the remaining gain would be small.
 
+## Follow-up: cell read-back and terrain copy
+
+| Commit | Change | Identity evidence |
+|---|---|---|
+| `8eaec7c55` | Prepared collider tiles come from `World::copy_hard_surface_bits`, not a dithered copy of every material byte. `hard_surface::chunk_rectangles` finds runs with bit scans and merges x-ordered lists instead of two hash maps per tile row. The live projection path uses the same core. | The existing test checks stored bits equal the display projection. A new test checks rectangles against a verbatim copy of the original builder on nine patterns. |
+| `7ec799934` | `World::copy_stored_cells` copies exact stored lanes with one chunk lookup per run. `capture_native_payload` counts and then streams canonical cells through a shared `PayloadHashWriter`, without a whole-World tuple list. | A new test checks every lane against per-cell `stored_*` reads. The 1.52 M-cell payload equals the per-field reference. |
+| `3c372ba50` | Reviewed transition for protected `native/src/world.cpp` (`9cdc78a8…` → `bb3a7c70…`). | `docs/audits/2026-11-29-world-copy-stored-cells-transition.md`; `compatibility.py` PASS, 41 compatibility tests OK |
+| `db31294df` | `prepared_liquid_world_values` reuses the candidate `physical_state_hash` already captured in its receipt facts, instead of rehashing the unchanged private World. Continuations still compute it. | The existing transaction test requires receipt hash = publication hash. The level-preparation test checks it against the committed World. |
+
+Offline (2048²): the payload capture fell from 66–72 to 45–50 ms. The stored-bits terrain
+input takes 3–5 ms (a display projection plus bits took 12 ms), and rectangle building
+takes 0.3 ms. Native tests passed 194.
+
+| Mixed2048, median of 6 cases (ms) | R1 | U1 | U2 | R2 | → | V1 | W1 | W2 | V2 |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| Change under test | before read-back/terrain | read-back/terrain | read-back/terrain | before read-back/terrain | | before hash reuse | hash reuse | hash reuse | before hash reuse |
+| Candidate facts capture | 92 | 80 | 81 | 96 | | — | — | — | — |
+| Terrain step (`prepared_liquid_world_values`) | 78 | 64 | 65 | 75 | | 63 | 3.6 | 4.4 | 63 |
+| Preparation → terrain packet | 438 | 414 | 418 | 444 | | 436 | 368 | 348 | 424 |
+| Owner admission, recording on | 680 | 649 | 638 | 661 | | 659 | 597 | 571 | 625 |
+| Owner admission, recording off | 707 | 650 | 661 | 660 | | 649 | 587 | 573 | 630 |
+| Draw-gap p95, on | 19.2 | 19.7 | 19.8 | 19.7 | | 20.6 | 19.2 | 19.0 | 18.6 |
+
+B arms used `8d0c53bc2` (local DLL `0f818f99…`) and then `3c372ba50` (`cbf293c0…`); the
+final C is `db31294df` (`60a225b5…`). All 32 processes passed with complete recorders.
+Focused Godot suites on the final DLL passed with 0 failures:
+
+- `test_liquid_physical_transaction` (93)
+- `test_liquid_physical_preparation` (32)
+- `test_liquid_level_preparation` (493)
+- `test_liquid_prepared_host` (72)
+- `test_liquid_sampled_preparation` (71)
+- `test_liquid_trial_body` (117)
+- `test_liquid_reference_body_poses` (50)
+- `test_liquid_default_demo_preparation` (167)
+
+`test_explore001_generated_workbench` (77), `test_workbench_material_baseline` (102) and
+`test_workbench_canvas` (140) also passed on `3c372ba50`.
+
+The scene-replacement Main request (the GDScript `Setup.rectangles` compile) varied
+between 243 and 359 ms across these arms in both directions. The separate Restore memo
+removes it.
+
 ## Residuals and unresolved findings
 
-- Across all changes, Mixed2048 owner admission is now about 0.63–0.72 s per spawn
+- Across all changes, Mixed2048 owner admission is now about 0.57–0.60 s per spawn
   (from 0.93–1.05 s), against the 250 ms maximum objective. Remaining native admission is
-  about 330 ms:
-  - candidate facts capture ~95–105 ms, mostly its `physical_state_hash`
+  about 300 ms:
+  - candidate facts capture ~80 ms, mostly its `physical_state_hash`
   - retained-World `physical_state_hash` ~58 ms
   - cell install ~50–56 ms
   - builder payload capture ~30 ms

@@ -133,8 +133,10 @@ needs them. Prepared Workbench terrain installs with the existing lock-step
 budget (128 chunks / 4 ms). On the physical owner machine the Mixed2048
 Place/Reset/Restore halt fell from about 0.93–1.05 s to 0.76–0.80 s. Construction
 SHA-256 then moved to x86 SHA extensions with bulk payload bytes, and two redundant
-whole-World hashes were removed. The halt fell to about 0.63–0.72 s with every digest
-and refusal receipt byte-identical. About 0.65 s remains, against the 250 ms objective.
+whole-World hashes were removed. The capture now streams bulk stored rows, and
+prepared collider tiles come from stored hard-surface bits with bit scans and reuse
+the receipt's candidate hash. The halt fell to about 0.57–0.60 s with every digest
+and refusal receipt byte-identical. About 0.58 s remains, against the 250 ms objective.
 See the [dated evidence](../audits/2026-11-29-workbench-native-admission-phases.md).
 
 The [spawn witness](../../tools/pubpres_mainline/README.md) runs actual production
