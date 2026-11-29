@@ -1,7 +1,11 @@
 """Boundary checks for independent package evidence, without simulating Windows."""
 import copy
 import json
+import os
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
 import common as c
 import extracted as observer
@@ -57,6 +61,19 @@ class ExtractionBoundaries(unittest.TestCase):
         for name in ("C:\\Bad%PATH%", "C:\\Bad&escape", 'C:\\Bad"quote'):
             with self.subTest(path=name), self.assertRaises(ValueError):
                 observer.command_line(r"C:\Windows\System32\cmd.exe", name, "Open Workbench.cmd", "ordinary")
+
+    def test_shipped_cmd_bootstraps_without_developer_tools(self):
+        poison = {"PATH": r"D:\Developer Git;D:\Developer Python", "CYBERSAND_LAB_CXX": r"D:\Foreign\g++.exe",
+                  "CYBERSAND_PORTABLE_TEST": "inherited", "CYBERSAND_MATERIALS_LAB_TEST": "inherited",
+                  "CPATH": r"D:\Foreign\headers", "GIT_EXEC_PATH": r"D:\Foreign\git",
+                  "PYTHONHOME": r"D:\Foreign\Python", "SystemRoot": r"C:\Windows"}
+        with tempfile.TemporaryDirectory() as directory, mock.patch.dict(os.environ, poison):
+            environment = observer.command_environment(Path(directory) / "package", Path(directory) / "profile",
+                                                       {"source_commit": "1" * 40})
+        self.assertEqual(environment["PATH"], r"C:\Windows\System32;C:\Windows")
+        self.assertFalse(any(key.startswith(observer.TOOL_SELECTORS) for key in environment))
+        for key in ("CPATH", "GIT_EXEC_PATH", "PYTHONHOME"):
+            self.assertNotIn(key, environment)
 
 
 if __name__ == "__main__":

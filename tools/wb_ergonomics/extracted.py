@@ -36,6 +36,7 @@ COMMANDS = (("verify", "Verify Evaluator.cmd", None),
             ("workshop", "Open Actor Workshop.cmd", "workshop"),
             ("persistent", "Open Persistent Areas.cmd", "persistent"))
 ERRORS = re.compile(r"SCRIPT ERROR:|Parse Error:|Failed to load script|Traceback \(most recent call last\)")
+TOOL_SELECTORS = ("CYBERSAND_LAB_", "CYBERSAND_MATERIALS_LAB_", "CYBERSAND_PORTABLE_")
 
 
 def normalized(path):
@@ -54,6 +55,19 @@ def command_line(comspec, folder, filename, scene):
 def complete_lines(text, prefix):
     lines = text.splitlines() if text.endswith("\n") else text.splitlines()[:-1]
     return [line[len(prefix):] for line in lines if line.startswith(prefix)]
+
+
+def command_environment(folder, profile, identity):
+    # Reuse the accepted compiler/Git/Python environment cleanup, then remove
+    # even its bundled-tool discovery. The unchanged CMD must bootstrap its
+    # own prerequisites; installed CI Git/Python must not hide an owner defect.
+    environment = evaluator.lab.dependency_environment(folder)
+    for name in list(environment):
+        if name.startswith(TOOL_SELECTORS):
+            environment.pop(name)
+    system = environment.get("SystemRoot", r"C:\Windows")
+    environment["PATH"] = ntpath.join(system, "System32") + ";" + system
+    return c.environment(folder / "source", profile, source_identity=identity, base_environment=environment)
 
 
 def readiness(text, manifest, scene):
@@ -157,6 +171,10 @@ def execute_command(folder, location, filename, scene, manifest, environment):
                   "log_sha256": c.digest(location / "process.log") if (location / "process.log").is_file() else None,
                   "resources_sha256": c.digest(location / "resources.json"),
                   "lifetimes_sha256": c.digest(location / "lifetimes.json"), "persistent_close": close_record,
+                  "bootstrap_system_root": environment.get("SystemRoot", r"C:\Windows"),
+                  "bootstrap_path": environment["PATH"],
+                  "bootstrap_tool_selectors": {key: value for key, value in environment.items()
+                                               if key.startswith(TOOL_SELECTORS)},
                   "memory_scope": "Sampled process tree; CMD/Python/engine are separately identified. No CMD-root RSS is reported as engine memory."}
         c.write_json(location / "process.json", result)
     c.need(failed is None and not cleanup_errors and not timed_out and result["exit_code"] == 0,
@@ -175,6 +193,9 @@ def verify_process(folder, location, filename, scene, manifest):
            and result.get("error") is None and result.get("cleanup_errors") == []
            and result.get("timeout_seconds") == 600 and 0 < result.get("seconds", 0) < 630,
            "Failed or substituted shipped CMD process")
+    system = result["bootstrap_system_root"]
+    c.need(normalized(result["bootstrap_path"]) == normalized(ntpath.join(system, "System32") + ";" + system)
+           and result["bootstrap_tool_selectors"] == {}, "Ambient developer tools could mask a nonportable owner command")
     for name, key in (("process.log", "log_sha256"), ("resources.json", "resources_sha256"),
                       ("lifetimes.json", "lifetimes_sha256")):
         c.need(c.digest(location / name) == result[key], "Changed original command evidence: " + name)
@@ -310,7 +331,7 @@ def run(args):
         c.need(not (folder / "source/godot/.godot").exists() and not (folder / "userdata").exists(),
                "Fresh extraction contains prior runtime state")
         shutil.copyfile(folder / evaluator.MANIFEST, output / evaluator.MANIFEST)
-        environment = c.environment(folder / "source", output / "profiles/commands", source_identity=record)
+        environment = command_environment(folder, output / "profiles/commands", record)
         for label, filename, scene in COMMANDS:
             print("WB_EXTRACTED_START " + label, flush=True)
             before = set((folder / "diagnostics").glob("*/launch.json")) if (folder / "diagnostics").exists() else set()
