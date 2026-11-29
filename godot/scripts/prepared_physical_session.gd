@@ -138,7 +138,7 @@ func verify_physics_frame() -> bool:
 # Only bounded integer scalars with a declared kind suffix are kept, only while
 # an observer is attached, and commit observations only for this owner's own
 # preparation token. No readiness, identity, ownership or receipt uses them.
-const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_count","_flag","_id"]
+const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_duration_nsec","_count","_flag","_id"]
 const MAX_DIAGNOSTIC_FIELDS: int = 48
 var _worker_marks: Dictionary = {}
 var _commit_marks: Dictionary = {}

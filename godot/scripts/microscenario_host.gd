@@ -179,12 +179,13 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				for key: Variant in native_timing:
 					var name := str(key)
 					if key is String and native_timing[key] is int and admission_marks.size() < 40 and \
-							(name.ends_with("_duration_usec") or name.ends_with("_count") or name.ends_with("_flag")):
+							(name.ends_with("_duration_usec") or name.ends_with("_duration_nsec") or name.ends_with("_count") or name.ends_with("_flag")):
 						admission_marks["native_" + name] = native_timing[key]
 		if token == 0:
 			last_liquid_policy_refusal = bridge.get_last_liquid_policy_refusal()
 			last_error = str(bridge.get_last_error())
 			return false
+		admission_marks["host_observation_started_at_usec"] = Time.get_ticks_usec()
 		var observed: Dictionary = _prepare_liquid_host_observation(bridge,world,token,checked,mode,instrumentation,options)
 		admission_marks["host_observed_at_usec"] = Time.get_ticks_usec()
 		if not observed.get("ok",false):

@@ -28,6 +28,7 @@ class CyberDemoBridge final : public RefCounted {
     // Diagnostic-only phase durations of the latest prepared candidate. Never
     // a receipt, hash, refusal or admission input.
     Dictionary last_liquid_preparation_timing_;
+    Dictionary last_liquid_commit_timing_;
 
     static PackedInt32Array policy_request_values(const cybersand::LiquidSolverPolicy& policy,
         std::span<const cybersand::LiquidSolverAssignment> assignments,
@@ -614,6 +615,7 @@ public:
 
     [[nodiscard]] Dictionary get_last_liquid_policy_refusal() const { return last_liquid_policy_refusal_; }
     [[nodiscard]] Dictionary get_last_liquid_preparation_timing() const { return last_liquid_preparation_timing_; }
+    [[nodiscard]] Dictionary get_last_liquid_commit_timing() const { return last_liquid_commit_timing_; }
     // Qualification evidence: which SHA-256 compression this process runs, and
     // a digest of caller bytes through it ("x86_sha_extensions" or "portable").
     [[nodiscard]] static String get_sha256_compression() {
@@ -1256,6 +1258,8 @@ protected:
                              &CyberDemoBridge::get_last_liquid_policy_refusal);
         ClassDB::bind_method(D_METHOD("get_last_liquid_preparation_timing"),
                              &CyberDemoBridge::get_last_liquid_preparation_timing);
+        ClassDB::bind_method(D_METHOD("get_last_liquid_commit_timing"),
+                             &CyberDemoBridge::get_last_liquid_commit_timing);
         ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("get_sha256_compression"),
                                     &CyberDemoBridge::get_sha256_compression);
         ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("sha256_hex", "bytes", "portable"),

@@ -13,25 +13,43 @@
 namespace godot {
 namespace prepared_liquid_detail {
 // Diagnostic-only lap clock; written to a Dictionary on every exit path.
+// Laps are sequential and disjoint: each phase runs from the end of the
+// previous lap's bookkeeping to this lap's first clock read, so Dictionary
+// writes are never charged to a phase. That bookkeeping is measured and
+// reported as instrumentation_overhead_duration_nsec; total_duration_usec
+// spans construction to destruction and includes it. Values written with
+// put() describe nested sub-phases or counts and are named so.
 struct PhaseClock {
+    using Clock = std::chrono::steady_clock;
     Dictionary& out;
-    std::chrono::steady_clock::time_point started = std::chrono::steady_clock::now();
-    std::chrono::steady_clock::time_point last = started;
-    explicit PhaseClock(Dictionary& target) : out(target) {
+    Clock::time_point started, last;
+    Clock::duration overhead{};
+    explicit PhaseClock(Dictionary& target, bool report_sha256 = true) : out(target) {
+        const auto entered = Clock::now();
         out.clear();
-        out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
+        if (report_sha256) out["sha256_x86_extensions_flag"] = cybersand::Sha256::hardware_accelerated() ? 1 : 0;
+        started = last = Clock::now();
+        overhead += last - entered;
     }
     void lap(const char* name) {
-        const auto now = std::chrono::steady_clock::now();
+        const auto now = Clock::now();
         out[name] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(now - last).count());
-        last = now;
+        last = Clock::now();
+        overhead += last - now;
     }
-    void put(const char* name, std::int64_t value) { out[name] = value; }
-    // Durations are elapsed steady-clock microseconds (*_duration_usec);
-    // counts and flags say so. Nothing here is an absolute timestamp.
+    void put(const char* name, std::int64_t value) {
+        const auto before = Clock::now();
+        out[name] = value;
+        const auto after = Clock::now();
+        overhead += after - before;
+        last += after - before; // keep put() bookkeeping out of the running phase
+    }
     ~PhaseClock() {
-        out["total_duration_usec"] = static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
-            std::chrono::steady_clock::now() - started).count());
+        const auto ended = Clock::now();
+        out["instrumentation_overhead_duration_nsec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::nanoseconds>(overhead).count());
+        out["total_duration_usec"] = static_cast<std::int64_t>(
+            std::chrono::duration_cast<std::chrono::microseconds>(ended - started).count());
     }
 };
 inline Dictionary encoding(const cybersand::receipt::ReceiptEncoding& value, const char* kind) {
@@ -1157,6 +1175,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
 inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>& adapter, std::int64_t token) {
     error_ = String();
+    // Diagnostic-only: times the unchanged commit guards, staging and swap.
+    prepared_liquid_detail::PhaseClock clock(last_liquid_commit_timing_, false);
     if (adapter.is_null() || !adapter->pending_liquid_world_ || token <= 0 ||
         adapter->pending_liquid_world_->token != static_cast<std::uint64_t>(token)) {
         error_ = "Preparation token is absent or retired";
@@ -1182,6 +1202,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         }
     }
     auto pending = std::move(adapter->pending_liquid_world_); // One use, also on refusal.
+    clock.lap("preconditions_duration_usec");
     if (pending->receipt.has("workbench_authoring_patch")) {
         // The physical hash binds scheduling-core coverage, which can remain
         // unchanged when the exact simulation rectangle moves within a core.
@@ -1199,6 +1220,8 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = "Retained World changed after preparation";
         return false;
     }
+    // Dominated by the retained-World physical_state_hash() comparison above.
+    clock.lap("retained_guard_duration_usec");
     std::unique_ptr<CyberNativeCellWorld::PendingLiquidWorld> resident_departure;
     try {
         if (adapter->active_resident_handle_!=0) {
@@ -1211,6 +1234,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         resident_departure=resident_stage_departure(*adapter.ptr());
     }
     catch (const std::exception& error) { error_=String(error.what()); return false; }
+    clock.lap("resident_staging_duration_usec");
     // No allocations, capture, configuration changes or host callbacks after
     // this fence. All final native facts and copied receipts were prepared.
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
@@ -1243,6 +1267,10 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->render_cells_revision_ = adapter->hard_surface_rectangles_revision_ = adapter->hard_surface_chunk_rectangles_revision_ = UINT64_MAX;
     adapter->render_snapshot_full_refresh_required_ = true;
     ++adapter->revision_; ++adapter->hard_surface_revision_;
+    clock.lap("swap_duration_usec");
+    // The retired World is released here, exactly where scope exit released it.
+    pending.reset();
+    clock.lap("retired_release_duration_usec");
     return true;
 }
 } // namespace godot

@@ -771,6 +771,13 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 	if completing:
 		_commit_marks["worker_commit_ended_at_usec"] = Time.get_ticks_usec()
 		_commit_marks["committed_flag"] = 1 if committed else 0
+		if bridge.has_method(&"get_last_liquid_commit_timing"):
+			var native_commit: Dictionary = bridge.get_last_liquid_commit_timing()
+			for key: Variant in native_commit:
+				var name := str(key)
+				if key is String and native_commit[key] is int and _commit_marks.size() < 40 and \
+						(name.ends_with("_duration_usec") or name.ends_with("_duration_nsec")):
+					_commit_marks["native_commit_" + name] = native_commit[key]
 	if committed:
 		_persistent_mode = not str(persistent_setup.get("persistent_operation_id","")).is_empty()
 		_scheduler_thread_capacity_hint = int(_world.get_worker_threads())

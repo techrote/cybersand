@@ -48,7 +48,8 @@ func command(definition: Dictionary, policy: PackedInt32Array, serial: int, cand
 		"physical_owner":{"epoch":17,"instance_id":candidate.get_instance_id(),"initial_bodies":candidate.initial_body_states()}}}
 
 
-const DIAGNOSTIC_SUFFIXES: Array[String] = ["_at_usec","_duration_usec","_count","_flag","_id"]
+# The one declared list of diagnostic kinds.
+const DIAGNOSTIC_SUFFIXES: Array[String] = Candidate.DIAGNOSTIC_SUFFIXES
 
 # Diagnostics are typed, bounded, bound to their own token and ordered.
 func check_diagnostics(publication: Dictionary, label: String) -> void:
