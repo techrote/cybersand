@@ -67,6 +67,43 @@ can refresh complete data outside scheduled measurement. All original budgets,
 60-second warmup, actual full-history witnesses and four balanced pairs remain
 unchanged. The next source-matched campaigns evaluate the repaired source.
 
+## Evidence-driven presentation repair after epoch 8
+
+Epoch 8 source `7219ebc20cbcea983f720b9fb6a1081b70580fab` retains the next
+Windows failures. Micro ordinary observer means were 0.09224–0.10204 ms and
+actor means 0.09462–0.10432 ms per callback: three of the eight enabled arms
+exceeded the unchanged 0.10-ms budget. Its two-line presentation and draw
+regions still made a material contribution. The 2048-square Compact breadth
+arms cost 0.2662–0.3084 ms, and graph-bearing draw diagnostics retained large
+frame tails and rare roughly 0.33-second first-chart-label regions.
+
+Before measuring the next candidate, register this bounded implementation
+change. Micro's scheduled **display** refresh is at most 1 Hz, explicitly shown
+as `basic obs<=5Hz ui<=1Hz`; the other modes retain at-most-2-Hz presentation.
+Every callback interval, actual sample timestamp and 96-entry history remains
+observed as before, with the unchanged at-most-5-Hz data collection. Explicit
+mode/capture/freeze operations retain their immediate refresh behavior. This
+is a fixed, disclosed presentation policy, not load-dependent filtering or
+slower sampling that can conceal an adverse interval. Its tradeoff is up to
+one second between ordinary Micro text updates. The ordinary Workbench's
+direct simulation and busy-state controls remain independently live.
+
+For chart-bearing modes, prepare exact positive-width line quads and indices
+at the existing presentation rate and submit one triangle array per chart.
+The pinned engine's positive-width multiline implementation otherwise expands
+each segment into its own retained canvas command. Preserve the existing
+one-local-pixel flat-ended geometry, UI-scaled thickness, invalid-sample gaps,
+colour and clipping. Cached text ascent may be prepared alongside text, but
+that preparation remains in the same measured observer processing region;
+moving lazy shaping out of `_draw` is not itself a cost reduction claim.
+
+All original numeric budgets, four-pair schedules, actual full-history
+witnesses, 60-second warmup and measured windows stay unchanged. Retain the
+old results and evaluate total observer cost, paired frame/native effects and
+tails again. A source-supported reduction in canvas commands does not prove
+that a driver/atlas stall is eliminated. Pixel parity and enlarged-scale visual
+checks are required before admitting the altered graph renderer.
+
 ## Frozen failure decomposition
 
 The predecessor Windows Compact ordinary arms cost 0.276–0.299 ms per callback.

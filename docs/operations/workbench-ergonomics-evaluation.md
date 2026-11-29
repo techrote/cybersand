@@ -101,6 +101,11 @@ histories continue at the disclosed cadence. An explicit Netgraph snapshot or
 report refresh can collect full detail; Engine Lab's passive capture has its own
 independent observation fields. Frozen displays retain their timestamp and can
 therefore show unavailable detail after switching from Micro to Laboratory.
+Data collection stays at most 5 Hz and every callback interval is retained.
+Micro's minimal text updates at most once per second; the other modes update
+at most twice per second. This fixed Micro display policy can leave its text
+up to one second behind the latest sample. Direct Workbench state and busy
+controls remain live, and explicit mode/freeze/reset actions refresh immediately.
 
 ### Keyboard and camera reference
 

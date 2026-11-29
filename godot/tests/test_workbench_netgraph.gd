@@ -281,15 +281,15 @@ func overlay_cases() -> void:
 	await process_frame
 
 
-func prime_history(overlay: Control, gaps: bool, isolated: bool) -> void:
+func prime_history(overlay: Control, gaps: bool, isolated: bool, short_history: bool = false, flat_clipped: bool = false) -> void:
 	# Fill and wrap the actual model ring before injecting unavailable graph
 	# samples. The observer is stopped so real time cannot replace this fixture.
 	var now: int = 1000000
 	var ticks: int = 0
 	var publications: int = 0
 	overlay.model.reset(now)
-	for index: int in range(Model.CAPACITY + 17):
-		now += 160000 + (index % 7) * 10000
+	for index: int in range(4 if short_history else Model.CAPACITY + 17):
+		now += 500000 if flat_clipped else 160000 + (index % 7) * 10000
 		ticks += 24 if index % 19 == 0 else 2
 		publications += 20 if index % 23 == 0 else 1
 		overlay.model.observe_frame(now)
@@ -298,7 +298,14 @@ func prime_history(overlay: Control, gaps: bool, isolated: bool) -> void:
 	overlay._display_data = overlay.model.latest.duplicate(true)
 	for key: String in ["frame_peak_ms", "native_steps_per_second", "material_publications_per_second"]:
 		var values: PackedFloat64Array = overlay._history[key]
-		if isolated:
+		if short_history:
+			values.fill(20.0)
+			values[1] = -1.0
+		elif flat_clipped:
+			# A slow real history extends beyond the visible19.2s span. Its
+			# clamped equal points exercise zero-length line/quad primitives.
+			values.fill(20.0)
+		elif isolated:
 			values.fill(-1.0)
 			values[37] = 25.0
 			values[60] = NAN
@@ -322,9 +329,11 @@ func graph_color(pixel: Color, expected: Color) -> bool:
 	return absf(pixel.r - expected.r) < 0.03 and absf(pixel.g - expected.g) < 0.03 and absf(pixel.b - expected.b) < 0.03
 
 
-func graph_pixels(frame: Image, area: Rect2, color: Color, factor: float, column: int = -1) -> int:
+func graph_pixels(frame: Image, area: Rect2, color: Color, factor: float, column: int = -1, include_legend: bool = false) -> int:
 	# Exclude the legend: count only the actual colored trace below its label.
-	var first := Vector2i((area.position + Vector2(0, 10)) * factor)
+	# Flat-peak edge fixtures explicitly include the strip: their valid stroke
+	# lies at its boundary, and trace colors remain distinct from label colors.
+	var first := Vector2i((area.position + Vector2(0, 0 if include_legend else 10)) * factor)
 	var end := Vector2i((area.end * factor).ceil()).min(frame.get_size())
 	var count: int = 0
 	for y: int in range(first.y, end.y):
@@ -356,7 +365,7 @@ func full_history_graphics() -> void:
 	for target: Control in [overlay, reference]:
 		target.set_enabled(true)
 		target.set_process(false)
-	for caption: Dictionary in [{"text":"Batched endpoint pairs", "x":20}, {"text":"Frozen individual-segment reference", "x":400}]:
+	for caption: Dictionary in [{"text":"Batched indexed quads", "x":20}, {"text":"Frozen individual-segment reference", "x":400}]:
 		var label := Label.new()
 		label.text = caption.text
 		label.position = Vector2(caption.x, 12)
@@ -365,6 +374,9 @@ func full_history_graphics() -> void:
 			{"name":"compact-full96", "expanded":false, "gaps":false, "isolated":false, "scale":1.0, "canvas_width":900},
 			{"name":"expanded-full96-gaps", "expanded":true, "gaps":true, "isolated":false, "scale":1.0, "canvas_width":900},
 			{"name":"scaled-compact-full96-gaps", "expanded":false, "gaps":true, "isolated":false, "scale":1.25, "canvas_width":260},
+			{"name":"scaled150-compact-full96-gaps", "expanded":false, "gaps":true, "isolated":false, "scale":1.5, "canvas_width":260},
+			{"name":"compact-short4-gap", "expanded":false, "gaps":false, "isolated":false, "short":true, "scale":1.0, "canvas_width":900},
+			{"name":"compact-flat-clipped96", "expanded":false, "gaps":false, "isolated":false, "flat_clipped":true, "scale":1.0, "canvas_width":900},
 			{"name":"expanded-full96-isolated", "expanded":true, "gaps":false, "isolated":true, "scale":1.0, "canvas_width":900}]:
 		root.content_scale_factor = fixture.scale
 		host.world_view.size.x = fixture.canvas_width
@@ -374,7 +386,7 @@ func full_history_graphics() -> void:
 		reference._place()
 		overlay.position = Vector2(20, 40)
 		reference.position = Vector2(400, 40)
-		prime_history(overlay, fixture.gaps, fixture.isolated)
+		prime_history(overlay, fixture.gaps, fixture.isolated, bool(fixture.get("short",false)), bool(fixture.get("flat_clipped",false)))
 		reference.model = overlay.model
 		reference._history = overlay._history.duplicate(true)
 		reference._display_data = overlay._display_data.duplicate(true)
@@ -386,6 +398,7 @@ func full_history_graphics() -> void:
 		overlay._shape_lines(true)
 		reference._shaped_lines = overlay._shaped_lines.duplicate()
 		reference._shaped_strings = overlay._shaped_strings.duplicate()
+		reference._shaped_ascents = overlay._shaped_ascents.duplicate()
 		reference.queue_redraw()
 		await process_frame
 		await RenderingServer.frame_post_draw
@@ -394,11 +407,16 @@ func full_history_graphics() -> void:
 		var transform: Transform2D = root.get_final_transform() * overlay.get_global_transform_with_canvas()
 		var reference_transform: Transform2D = root.get_final_transform() * reference.get_global_transform_with_canvas()
 		var factor: float = transform.x.x
+		check(is_equal_approx(factor, float(fixture.scale)) and is_zero_approx(transform.x.y)
+			and is_zero_approx(transform.y.x) and is_equal_approx(transform.y.y, factor)
+			and reference_transform.x == transform.x and reference_transform.y == transform.y,
+			"actual physical graph transform equals the registered100/125/150percent scale: " + fixture.name)
 		var dimensions := Vector2i((overlay.size * factor).ceil())
 		var image: Image = frame.get_region(Rect2i(Vector2i((transform * Vector2.ZERO).round()), dimensions))
 		var expected: Image = frame.get_region(Rect2i(Vector2i((reference_transform * Vector2.ZERO).round()), dimensions))
-		check(overlay.model.diagnostics().history_size == 96 and overlay._history.times_usec.size() == 96,
-			"actual wrapped model renders all 96 entries: " + fixture.name)
+		var expected_history: int = 4 if fixture.get("short",false) else 96
+		check(overlay.model.diagnostics().history_size == expected_history and overlay._history.times_usec.size() == expected_history,
+			"actual bounded model renders every registered history entry: " + fixture.name)
 		# The successor adds percentile/quality text, and separate CanvasItem
 		# origins at fractional scale can differ in font edge rasterization.
 		# Keep exact pixel equality for the independent graph geometry oracle;
@@ -412,17 +430,29 @@ func full_history_graphics() -> void:
 		for index: int in range(3):
 			var area: Rect2 = chart_area(overlay, index)
 			var color: Color = [Overlay.FRAME_COLOR, Overlay.NATIVE_COLOR, Overlay.PUBLICATION_COLOR][index]
-			var count: int = graph_pixels(image, area, color, factor)
+			var chart_name: String = ["F ms", "N /s", "P Hz"][index]
+			var mesh: Dictionary = overlay._chart_cache[chart_name]
+			var expected_segments: int = int(reference.segment_counts[chart_name])
+			check(mesh.segment_count == expected_segments and mesh.vertices.size() == expected_segments * 4
+				and mesh.indices.size() == expected_segments * 6 and expected_segments <= 95,
+				"indexed batch retains exactly the independently counted valid segments and fixed bounds: " + fixture.name + " " + chart_name)
+			if fixture.get("flat_clipped",false):
+				check(mesh.vertices[0] == mesh.vertices[1] and mesh.vertices[0] == mesh.vertices[2]
+					and mesh.vertices[0] == mesh.vertices[3],
+					"clamped equal samples retain a finite zero-area primitive matching the legacy line: " + chart_name)
+			var edge_fixture: bool = fixture.get("short",false) or fixture.get("flat_clipped",false)
+			var count: int = graph_pixels(image, area, color, factor, -1, edge_fixture)
 			counts.append(count)
-			check(count == 0 if fixture.isolated else count > 10,
+			check(count == 0 if fixture.isolated else count > (0 if fixture.get("short",false) else 10),
 				"actual trace coverage respects isolated/finite samples: " + fixture.name + " chart " + str(index))
 			if fixture.gaps:
 				var times: PackedInt64Array = overlay._history.times_usec
 				var x: float = area.end.x - float(times[-1] - times[37]) / float(Model.CAPACITY * Model.REFRESH_USEC) * area.size.x
 				check(graph_pixels(image, area, color, factor, int(x * factor)) == 0,
 					"unavailable interval remains visibly disconnected: " + fixture.name + " chart " + str(index))
-		graphical_history_receipts.append({"case":fixture.name, "history_size":96,
+		graphical_history_receipts.append({"case":fixture.name, "history_size":expected_history,
 			"ui_scale":factor, "pixels":[dimensions.x, dimensions.y],
+			"physical_basis":[transform.x.x,transform.x.y,transform.y.x,transform.y.y],
 			"framebuffer_equal":image.get_data() == expected.get_data(), "graph_framebuffer_equal":graph_equal, "colored_trace_pixels":counts,
 			"reference_segments":reference.segment_counts.duplicate(),
 			"scope":"exact graph framebuffer versus frozen individual-line renderer; whole-frame font raster identity reported separately; not a performance measurement"})

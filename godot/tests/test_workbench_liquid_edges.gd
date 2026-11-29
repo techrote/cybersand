@@ -10,6 +10,8 @@ var checks := 0
 var failures: Array[String] = []
 var cases: Array = []
 var wait_observations: Array[Dictionary] = []
+var pointer_observations: Array[Dictionary] = []
+var popup_observations: Array[Dictionary] = []
 
 func _initialize() -> void: run.call_deferred()
 
@@ -33,10 +35,16 @@ func until(predicate: Callable, why: String, watchdog: String = "diagnostic_capt
 	wait_observations.append({"operation":why,"watchdog":watchdog,"elapsed_ms":Time.get_ticks_msec()-started,"completed":false})
 	return require(false,why)
 
-func click_at(viewport: Viewport, position: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
-	# Feed the actual pointer position as well as GUI events. The full native
-	# material menu can cover its trigger; a stale global mouse position would
-	# make the synthetic release select a menu item instead of opening it.
+func click_at(viewport: Viewport, position: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT, atomic_release: bool = false, observation: Dictionary = {}) -> void:
+	# Deliver a real pointer click. OptionButton opens on press; its tall menu
+	# can cover the trigger. Do not turn an ordinary opener into a held gesture
+	# by yielding a rendered frame before release (Godot has a 400 ms opening
+	# release guard). Preserve the existing cadence for ordinary Buttons.
+	if not observation.is_empty():
+		observation["atomic_release"] = atomic_release
+		observation["route_window_id"] = viewport.get_window().get_window_id()
+		observation["target"] = [position.x, position.y]
+		observation["dispatch"] = []
 	var motion := InputEventMouseMotion.new()
 	motion.position = position
 	motion.global_position = position
@@ -52,9 +60,13 @@ func click_at(viewport: Viewport, position: Vector2, button: MouseButton = MOUSE
 		event.button_index = button
 		event.pressed = down
 		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		var dispatched_at := Time.get_ticks_usec()
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
-		await process_frame
+		if not observation.is_empty():
+			observation.dispatch.append({"pressed":down,"before_usec":dispatched_at,"after_usec":Time.get_ticks_usec()})
+		if not atomic_release: await process_frame
+	if atomic_release: await process_frame
 
 func click(button: Button) -> void:
 	if not require(is_instance_valid(button), "requested production control exists"): return
@@ -87,15 +99,19 @@ func click(button: Button) -> void:
 	if not require(button.is_visible_in_tree(), "production control is visible before pointer delivery: " + button.text): return
 	var point := button.get_global_rect().get_center()
 	var window := button.get_window()
-	var pressed := [button is OptionButton]
-	var observe := func() -> void: pressed[0] = true
-	if not button is OptionButton: button.pressed.connect(observe, CONNECT_ONE_SHOT)
+	var observation := {"control":str(button.get_path()),"text":button.text,"geometry":pointer_geometry(button)}
+	pointer_observations.append(observation)
+	var pressed := [false]
+	var observe := func() -> void:
+		pressed[0] = true
+		observation["pressed_signal_usec"] = Time.get_ticks_usec()
+	button.pressed.connect(observe, CONNECT_ONE_SHOT)
 	# Embedded windows (the Water Lab) receive real pointer events through the
 	# root viewport; a direct push to the child Window does not reach its controls.
 	if window != root:
-		await click_at(root,point+Vector2(window.position))
+		await click_at(root,point+Vector2(window.position),MOUSE_BUTTON_LEFT,button is OptionButton,observation)
 	else:
-		await click_at(button.get_viewport(),point)
+		await click_at(button.get_viewport(),point,MOUSE_BUTTON_LEFT,button is OptionButton,observation)
 	if button.pressed.is_connected(observe): button.pressed.disconnect(observe)
 	require(pressed[0],"real pointer event reaches "+button.text+" / "+str(panel.message))
 
@@ -172,10 +188,100 @@ func close_water_lab() -> bool:
 	if lab.visible: await click(button_named("Close Water Lab",lab))
 	return require(not lab.visible,"Water Lab closes")
 
+func rect_observation(rect: Rect2) -> Dictionary:
+	return {"position":[rect.position.x,rect.position.y],"size":[rect.size.x,rect.size.y]}
+
+func transform_observation(transform: Transform2D) -> Array:
+	return [[transform.x.x,transform.x.y],[transform.y.x,transform.y.y],[transform.origin.x,transform.origin.y]]
+
+func pointer_geometry(control: Control) -> Dictionary:
+	var window := control.get_window()
+	var clipped := control.get_global_rect()
+	var ancestor := control.get_parent()
+	while ancestor != null and not ancestor is Window:
+		if ancestor is Control and ancestor.clip_contents:
+			clipped = clipped.intersection(ancestor.get_global_rect())
+		ancestor = ancestor.get_parent()
+	clipped = clipped.intersection(control.get_viewport().get_visible_rect())
+	var canvas_center: Vector2 = control.get_global_transform_with_canvas() * (control.size * 0.5)
+	return {"visible":control.is_visible_in_tree(),"global_rect":rect_observation(control.get_global_rect()),
+		"intersected_visible_rect":rect_observation(clipped),"canvas_center":[canvas_center.x,canvas_center.y],
+		"global_transform_with_canvas":transform_observation(control.get_global_transform_with_canvas()),
+		"viewport_final_transform":transform_observation(control.get_viewport().get_final_transform()),
+		"window_id":window.get_window_id(),"window_position":[window.position.x,window.position.y],
+		"window_size":[window.size.x,window.size.y],"window_embedded":window.is_embedded(),
+		"window_content_scale_factor":window.content_scale_factor,
+		"window_content_scale_size":[window.content_scale_size.x,window.content_scale_size.y],
+		"window_content_scale_mode":window.content_scale_mode,
+		"root_window_id":root.get_window_id(),"root_size":[root.size.x,root.size.y],
+		"root_content_scale_factor":root.content_scale_factor,
+		"root_content_scale_size":[root.content_scale_size.x,root.content_scale_size.y]}
+
+func popup_state(picker: OptionButton, popup: PopupMenu) -> Dictionary:
+	return {"usec":Time.get_ticks_usec(),"visible":popup.visible,
+		"window_id":popup.get_window_id(),"embedded":popup.is_embedded(),
+		"position":[popup.position.x,popup.position.y],"size":[popup.size.x,popup.size.y],
+		"content_scale_factor":popup.content_scale_factor,
+		"selected_index":picker.selected,"selected_id":picker.get_selected_id(),
+		"button_geometry":pointer_geometry(picker)}
+
+func finish_popup_observation(picker: OptionButton, popup: PopupMenu, observation: Dictionary, connections: Array[Dictionary]) -> void:
+	observation["after"] = popup_state(picker,popup)
+	for connection: Dictionary in connections:
+		var signal_value: Signal = connection.signal_value
+		var callback: Callable = connection.callback
+		if signal_value.is_connected(callback): signal_value.disconnect(callback)
+
 func pick(picker: OptionButton, index: int) -> bool:
-	await click(picker)
 	var popup := picker.get_popup()
-	if not require(popup.visible,"real toolbar popup open: "+str(picker.get_path())+" lab="+str(panel.water_lab.window.visible)): return false
+	var selected_before := picker.selected
+	var observation := {"control":str(picker.get_path()),"requested_index":index,"requested_id":picker.get_item_id(index),
+		"requested_text":picker.get_item_text(index),"before":popup_state(picker,popup),
+		"events":[],"button_down_count":0,"gui_press_count":0,"about_to_popup_count":0,
+		"activation_indices":[],"selection_indices":[]}
+	popup_observations.append(observation)
+	var connections: Array[Dictionary] = []
+	var on_down := func() -> void:
+		observation.button_down_count += 1
+		observation.events.append({"event":"button_down","state":popup_state(picker,popup)})
+	var on_up := func() -> void:
+		observation.events.append({"event":"button_up","state":popup_state(picker,popup)})
+	var on_gui := func(event: InputEvent) -> void:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed: observation.gui_press_count += 1
+			observation.events.append({"event":"gui_input","pressed":event.pressed,"button":event.button_index,
+				"position":[event.position.x,event.position.y],"window_id":event.window_id,"state":popup_state(picker,popup)})
+	var on_open := func() -> void:
+		observation.about_to_popup_count += 1
+		observation.events.append({"event":"about_to_popup","state":popup_state(picker,popup)})
+	var on_hide := func() -> void:
+		observation.events.append({"event":"popup_hide","state":popup_state(picker,popup)})
+	var on_activate := func(activated: int) -> void:
+		observation.activation_indices.append(activated)
+		observation.events.append({"event":"index_pressed","index":activated,"state":popup_state(picker,popup)})
+	var on_select := func(selected: int) -> void:
+		observation.selection_indices.append(selected)
+		observation.events.append({"event":"item_selected","index":selected,"state":popup_state(picker,popup)})
+	for pair: Array in [[picker.button_down,on_down],[picker.button_up,on_up],[picker.gui_input,on_gui],
+		[popup.about_to_popup,on_open],[popup.popup_hide,on_hide],[popup.index_pressed,on_activate],[picker.item_selected,on_select]]:
+		pair[0].connect(pair[1])
+		connections.append({"signal_value":pair[0],"callback":pair[1]})
+	if not require(not popup.visible,"picker begins with its popup closed"):
+		finish_popup_observation(picker,popup,observation,connections)
+		return false
+	await click(picker)
+	observation["after_opening_click"] = popup_state(picker,popup)
+	if not require(observation.button_down_count == 1 and observation.gui_press_count == 1 and observation.about_to_popup_count == 1,
+		"actual OptionButton press opens its popup once"):
+		finish_popup_observation(picker,popup,observation,connections)
+		return false
+	if not require(popup.visible,"real toolbar popup open: "+str(picker.get_path())+" lab="+str(panel.water_lab.window.visible)):
+		finish_popup_observation(picker,popup,observation,connections)
+		return false
+	if not require(picker.selected == selected_before and observation.activation_indices.is_empty() and observation.selection_indices.is_empty(),
+		"opening the material or policy menu does not accidentally select an item"):
+		finish_popup_observation(picker,popup,observation,connections)
+		return false
 	popup.set_item_accelerator(index,KEY_F19)
 	var key := InputEventKey.new()
 	key.keycode = KEY_F19
@@ -184,6 +290,15 @@ func pick(picker: OptionButton, index: int) -> bool:
 	popup.set_item_accelerator(index,KEY_NONE)
 	popup.hide()
 	await process_frame
+	# OptionButton intentionally omits item_selected for an unchanged choice.
+	# PopupMenu index_pressed still witnesses the actual requested activation.
+	# Action selectors such as the actor roster may reset their visible choice
+	# inside the production callback; native effects are asserted by each caller.
+	var expected_selections: Array = [index] if selected_before != index or picker.allow_reselect else []
+	observation["expected_selection_indices"] = expected_selections
+	ok = require(observation.activation_indices == [index] and observation.selection_indices == expected_selections,
+		"requested menu item reaches the production picker callback") and ok
+	finish_popup_observation(picker,popup,observation,connections)
 	return ok
 
 func capture(region: Rect2i) -> PackedInt32Array:
@@ -386,5 +501,6 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	print("WORKBENCH_EDGE ",JSON.stringify({"checks":checks,"failures":failures,"cases":cases,
-		"wait_observations":wait_observations,"execution_watchdogs":Watchdogs.identity()}))
+		"wait_observations":wait_observations,"pointer_observations":pointer_observations,"popup_observations":popup_observations,
+		"execution_watchdogs":Watchdogs.identity()}))
 	quit(int(not failures.is_empty()))

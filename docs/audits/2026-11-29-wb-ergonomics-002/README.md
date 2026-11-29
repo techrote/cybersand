@@ -192,3 +192,117 @@ issue before source freeze. The focused development population then passed
 100 original Netgraph checks, 138 successor mode/profile/probe checks and 37
 Python custody tests. Those passes establish functional behavior only. The
 unchanged Windows numerical budgets require fresh source-bound measurement.
+
+## Retained epoch 8 findings and bounded rendering repair
+
+Epoch 8 application `7219ebc20cbcea983f720b9fb6a1081b70580fab`, tree
+`5764bfdf753142b2ac2de12ea6efa837cb79c4e4`, retains its original
+[run](https://github.com/techrote/cybersand/actions/runs/46270141923).
+Local and hosted Linux each completed all 25 graphical processes and 4,278
+checks. The exact-commit documentation/provenance, Art collaborative and
+Architectural Generator A+B gates passed. Draft-suppressed native/backend
+workflows did not execute and are not described as passes.
+
+Hosted Windows completed 23 of 25 graphical cases. The native-pixel-camera
+case returned before its mounted-camera phases because its cold initial
+readiness wait retained a predecessor 60-second constant. Its two final
+population guards then correctly reported the absent root-stretch and moving
+Follow phases. No camera-geometry failure was observed in those unexecuted
+phases, and the original receipt does not establish whether readiness was
+delayed or a native refusal occurred. The bounded apparatus repair adopts the
+existing `main_ack_seconds` allowance only for this initial native admission,
+records the boundary state and actual elapsed time, and preserves every later
+30-second wait, the 10-second draw-geometry bound, the 12 moving-Follow samples,
+the six root-stretch receipts and the outer 900-second process bound.
+
+The liquid-edge case acknowledged its initial blank World in 58,967 ms and its
+fresh extent in 244 ms, but failed its actual material-popup opening assertion.
+The fixture deliberately yielded a rendered frame between synthetic press and
+release. Pinned Godot opens an OptionButton on press; its popup can treat a
+release after 400 ms as selection when the long menu covers the trigger. This
+is a source-supported hypothesis, not a proven explanation of the original
+failure: that receipt lacks popup lifecycle and press-duration witnesses.
+The successor fixture retains real input delivery, releases the OptionButton
+click without a deliberately held frame, and records opener, popup, geometry
+and selected-item witnesses. World-brush event cadence and native assertions
+remain unchanged. The original failed
+[Windows artifact](https://github.com/techrote/cybersand/actions/runs/46270141923/artifacts/15314449650)
+is 6,705,697 bytes, SHA-256
+`164f41ecfc0f9a4b751e1323f94d9bf864b3debc5737abd96ff49532c258080d`.
+No evaluator is admitted from this graphically failed candidate.
+
+The Windows draw diagnostic completed all ten registered arms. Two measured
+first-chart-label regions lasted 328,077 and 330,954 microseconds; their whole
+draw regions were 328,295 and 331,337 microseconds. The region includes label
+lookup, canvas access, baseline/ascent evaluation and `TextLine.draw`; zero
+body fallback-shaping calls does not exclude lazy label shaping or glyph work.
+Graph-bearing arms had callback p95 around 204–206 ms, versus about 116–117 ms
+for Off and text-only. Some long callback gaps occurred outside the local draw
+regions, so the rare local stall does not fully explain the recurring tail
+increase. These elapsed-wall observations establish no OS scheduling, GPU
+execution or physical-display attribution. The original
+[diagnostic artifact](https://github.com/techrote/cybersand/actions/runs/46270141923/artifacts/15314284742)
+has SHA-256 `d042749af80354b6e06e838fd0e11ae2b9c887828e3d2fe6ce197568beb66ccf`.
+
+The Windows Compact breadth survey also retains observer-region means of
+0.2662–0.3084 ms in its 2048-square arms, above the unchanged 0.25-ms budget.
+Publication p95 worsened by 61.04–63.34% in its two descriptive pairs. These
+negative results are not replaced by the Linux survey's lower costs or by
+valid/green collection jobs. Full primary mode results remain separately bound
+to their original source and artifacts.
+
+The completed Windows Micro campaign confirms a substantial reduction from
+epoch 7, but three of eight enabled arms still exceed 0.10 ms: ordinary
+0.09224–0.10204 ms and actors 0.09462–0.10432 ms per callback. Ordinary p95
+changes are positive in all four pairs, +8.89–46.68%; actor native-throughput
+uncertainty still crosses 5%. Expanded also retains a 1.25402-ms actor arm,
+above its 0.50-ms budget. Laboratory retains a 6.85966-ms actor arm, above
+0.75 ms, with 380,194 microseconds across nineteen draw submissions. Its other
+actor means are 0.43236–0.45944 ms. Neither spike is removed or hidden by a
+median summary. These findings remain source-bound to epoch 8.
+
+The final epoch 8 Windows primary Compact campaign is valid for all seventeen
+arms. Ordinary observer means improved to 0.22662–0.23730 ms, within 0.25 ms,
+but its native-throughput interval still reaches 5.57% loss. All four actor
+means exceed 0.25 ms: three are 0.32144–0.32651 ms and the remaining arm is
+3.56610 ms, retaining 194,651 microseconds of draw-region time across nineteen
+submissions and 58 callbacks. Actor frame-p50 spans -1.12–5.53% and throughput
+loss spans -7.21–7.56%, both inconclusive. Nonspiking actor processing already
+costs 0.2216–0.2329 ms per callback before drawing, so fewer retained canvas
+commands cannot be assumed to resolve the full observer budget. The original
+[Windows timing artifact](https://github.com/techrote/cybersand/actions/runs/46270141923/artifacts/15315979113)
+is 9,274,435 bytes, SHA-256
+`90cbbde5b66e5bcd2d87986495e31074baac8706bcf35bfb16c0cecd5c9b653b`.
+Its independent reader reproduced the original summary exactly. The Windows
+Blueprint timing pilot was skipped after the graphical failure; no result is
+inferred from the Linux pilot or invented for that missing population.
+
+The Linux primary Compact campaign is valid for all seventeen arms, with
+observer maxima 0.04813 ms ordinary and 0.10963 ms actors. Ordinary sampled
+median-frame/native targets pass; actor paired frame-p50 spans -5.29–8.40%
+and native-throughput loss spans -1.40–8.36%, both inconclusive. Its separate
+two-arm Blueprint observation remains descriptive only. The principal replayed
+both Linux summaries and the Windows Laboratory summary exactly and verified
+all 560 executed-source inputs against the `7219ebc2` Git objects; this is
+evidence authentication, not performance acceptance.
+
+Independent inspection of the pinned engine found a concrete rendering cost:
+[`canvas_item_add_multiline`](https://github.com/godotengine/godot/blob/5b4e0cb0f/servers/rendering/renderer_canvas_cull.cpp)
+with positive width calls `canvas_item_add_line` once per segment. The existing
+three GDScript multiline calls therefore retain up to 285 engine canvas
+commands, not three geometry commands. The bounded repair prepares the same
+flat-ended, one-local-pixel quads at the existing at-most-2-Hz presentation
+rate and submits one indexed triangle array per chart. It preserves real
+history points, missing-value gaps, colours, clipping and scaled thickness.
+All geometry preparation and command submission remain inside the registered
+observer counters. No new native code, World ownership, render-thread policy,
+sampling-rate change or budget relaxation is introduced. Source inspection
+justifies this repair; only new source-bound timings can establish its benefit.
+
+The external accepted-main comparison attempt 002 is incomplete. Six arms have
+complete receipts; the seventh process reported a screenshot-write failure,
+followed by Python `ENOSPC`, and its measurement, image and receipt originals
+are zero bytes. The eighth arm did not run. Post-exit filesystem observations
+still showed free bytes and inodes, so the storage cause remains unresolved.
+The 19-MiB attempt and earlier import-sidecar preparation failure are retained;
+no missing receipt is reconstructed or incomplete campaign called a pass.

@@ -10,6 +10,7 @@ signal frozen_changed(value: bool)
 const Model = preload("res://scripts/workbench_netgraph_model.gd")
 const MODES := ["off", "micro", "compact", "expanded", "laboratory"]
 const PRESENT_USEC: int = 500000
+const MICRO_PRESENT_USEC: int = 1000000
 const MARKER_CAPACITY: int = 16
 const WIDTH: float = 314.0
 const INSET: float = 6.0
@@ -35,7 +36,9 @@ var _last_present_usec: int = -1
 var _display_data: Dictionary = {}
 var _shaped_lines: Array[TextLine] = []
 var _shaped_strings := PackedStringArray()
+var _shaped_ascents := PackedFloat64Array()
 var _chart_cache: Dictionary = {}
+var _quad_indices := PackedInt32Array()
 var _presentation_usec: int = 0
 var _presentation_calls: int = 0
 var _markers: Array[Dictionary] = []
@@ -139,6 +142,7 @@ func set_enabled(value: bool) -> void:
 	_display_data = {}
 	_shaped_lines.clear()
 	_shaped_strings.clear()
+	_shaped_ascents.clear()
 	_chart_cache.clear()
 	_presentation_usec = 0
 	_presentation_calls = 0
@@ -247,7 +251,8 @@ func _process(_delta: float) -> void:
 	var started: int = Time.get_ticks_usec()
 	if model.observe_frame(started):
 		sample_now(started, false, false)
-	if not frozen and (_last_present_usec < 0 or started - _last_present_usec >= PRESENT_USEC):
+	var interval: int = MICRO_PRESENT_USEC if _selected_mode == "micro" else PRESENT_USEC
+	if not frozen and (_last_present_usec < 0 or started - _last_present_usec >= interval):
 		_present_now(started)
 	_processing_calls += 1
 	_processing_usec += Time.get_ticks_usec() - started
@@ -392,7 +397,7 @@ func _build_lines() -> void:
 	if _selected_mode == "micro":
 		_lines = PackedStringArray([
 			"%sfps  N%s/s  %s" % [_number(data.engine_fps, 0), _number(data.native_steps_per_second), data.state],
-			"basic obs<=5Hz ui<=2Hz" if not frozen else "FROZEN @ %.1fs" % (float(_frozen_at_usec) / 1000000.0)])
+			"basic obs<=5Hz ui<=1Hz" if not frozen else "FROZEN @ %.1fs" % (float(_frozen_at_usec) / 1000000.0)])
 	else:
 		_lines = PackedStringArray([
 			"ENG %5sfps  FRAME %s/%sms" % [_number(data.engine_fps), _number(data.frame_mean_ms), _number(data.frame_peak_ms)],
@@ -419,6 +424,7 @@ func _build_lines() -> void:
 func _shape_lines(force: bool = false) -> void:
 	_shaped_lines.resize(_lines.size())
 	_shaped_strings.resize(_lines.size())
+	_shaped_ascents.resize(_lines.size())
 	for index: int in range(_lines.size()):
 		if force or _shaped_lines[index] == null or _shaped_strings[index] != _lines[index]:
 			var shaped: TextLine = _shaped_lines[index]
@@ -428,6 +434,9 @@ func _shape_lines(force: bool = false) -> void:
 				shaped.clear()
 			shaped.width = maxf(0.0, size.x - 12.0)
 			shaped.add_string(_lines[index], _font, FONT_SIZE)
+			# add_string marks the shape dirty. Resolve actual shaping inside
+			# charged presentation work; glyph/atlas work may still occur in draw.
+			_shaped_ascents[index] = shaped.get_line_ascent()
 			_shaped_lines[index] = shaped
 			_shaped_strings[index] = _lines[index]
 
@@ -436,11 +445,23 @@ func _prepare_charts() -> void:
 	if _selected_mode == "micro" or _history.is_empty():
 		_chart_cache.clear()
 		return
+	if _quad_indices.is_empty():
+		_quad_indices.resize((Model.CAPACITY - 1) * 6)
+		for segment: int in range(Model.CAPACITY - 1):
+			var vertex: int = segment * 4
+			var element: int = segment * 6
+			_quad_indices[element] = vertex
+			_quad_indices[element + 1] = vertex + 1
+			_quad_indices[element + 2] = vertex + 2
+			_quad_indices[element + 3] = vertex
+			_quad_indices[element + 4] = vertex + 2
+			_quad_indices[element + 5] = vertex + 3
 	var chart_y: float = 6.0 + float(_lines.size()) * LINE_HEIGHT
 	var width: float = (size.x - 16.0) / 3.0
 	var keys := ["frame_peak_ms", "native_steps_per_second", "material_publications_per_second"]
 	var labels := ["F ms", "N /s", "P Hz"]
 	var floors := [16.667, 60.0, 30.0]
+	var colors := [FRAME_COLOR, NATIVE_COLOR, PUBLICATION_COLOR]
 	var times: PackedInt64Array = _history.get("times_usec", PackedInt64Array())
 	var last: int = times[-1] if not times.is_empty() else 0
 	var window: float = float(Model.CAPACITY * Model.REFRESH_USEC)
@@ -451,8 +472,8 @@ func _prepare_charts() -> void:
 		for value: float in values:
 			peak = maxf(peak, value)
 		var previous := Vector2.INF
-		var segments := PackedVector2Array()
-		segments.resize(maxi(0, values.size() - 1) * 2)
+		var vertices := PackedVector2Array()
+		vertices.resize(maxi(0, values.size() - 1) * 4)
 		var count: int = 0
 		for index: int in range(values.size()):
 			if values[index] < 0.0 or not is_finite(values[index]):
@@ -461,13 +482,22 @@ func _prepare_charts() -> void:
 			var x: float = area.end.x - clampf(float(last - times[index]) / window, 0.0, 1.0) * area.size.x
 			var point := Vector2(x, area.end.y - 1.0 - clampf(values[index] / peak, 0.0, 1.0) * (area.size.y - 11.0))
 			if previous.is_finite():
-				segments[count] = previous
-				segments[count + 1] = point
-				count += 2
+				# Match Godot 4.7 positive-width non-AA line corners exactly.
+				# Positive draw_multiline expands into one retained engine command
+				# per segment; this indexed mesh is one command per whole chart.
+				var half_width: Vector2 = (previous - point).orthogonal().normalized() * 0.5
+				var vertex: int = count * 4
+				vertices[vertex] = previous + half_width
+				vertices[vertex + 1] = previous - half_width
+				vertices[vertex + 2] = point - half_width
+				vertices[vertex + 3] = point + half_width
+				count += 1
 			previous = point
-		segments.resize(count)
+		vertices.resize(count * 4)
+		var indices: PackedInt32Array = _quad_indices if count == Model.CAPACITY - 1 else _quad_indices.slice(0, count * 6)
 		var cached: Dictionary = _chart_cache.get(labels[chart], {})
 		var label: TextLine = cached.get("label")
+		var label_ascent: float = float(cached.get("label_ascent", 0.0))
 		var label_text: String = "%s %.0f" % [labels[chart], peak]
 		var label_width: float = maxf(0.0, area.size.x - 4.0)
 		if label == null or cached.get("label_text", "") != label_text or not is_equal_approx(float(cached.get("label_width", -1.0)), label_width):
@@ -477,7 +507,9 @@ func _prepare_charts() -> void:
 				label.clear()
 			label.width = label_width
 			label.add_string(label_text, _font, 9)
-		_chart_cache[labels[chart]] = {"segments":segments, "label":label, "area":area,
+			label_ascent = label.get_line_ascent()
+		_chart_cache[labels[chart]] = {"vertices":vertices, "indices":indices, "segment_count":count,
+			"colors":PackedColorArray([colors[chart]]), "label":label, "label_ascent":label_ascent, "area":area,
 			"label_text":label_text, "label_width":label_width}
 
 
@@ -513,7 +545,7 @@ func _draw() -> void:
 			if index == 1 and _selected_mode != "micro":
 				color = NATIVE_COLOR if str(_display_data.get("state", model.latest.get("state", ""))) == "RUN" else PUBLICATION_COLOR
 			var line: TextLine = _shaped_lines[index]
-			line.draw(get_canvas_item(), Vector2(6.0, 12.0 + float(index) * LINE_HEIGHT - line.get_line_ascent()), color)
+			line.draw(get_canvas_item(), Vector2(6.0, 12.0 + float(index) * LINE_HEIGHT - _shaped_ascents[index]), color)
 	if _draw_probe_enabled:
 		_draw_probe_records[_draw_probe_slot + 4] = Time.get_ticks_usec() - stage_started
 	if _selected_mode != "micro" and (not _draw_probe_enabled or _draw_probe_variant != "text_only"):
@@ -546,16 +578,16 @@ func _draw_chart(area: Rect2, label: String, _values: PackedFloat64Array, color:
 	if not _chart_cache.has(label):
 		return
 	var chart: Dictionary = _chart_cache[label]
-	var segments: PackedVector2Array = chart.segments
-	if not segments.is_empty():
-		draw_multiline(segments, color, 1.0, false)
+	var vertices: PackedVector2Array = chart.vertices
+	if not vertices.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), chart.indices, vertices, chart.colors)
 		if _draw_probe_enabled: _draw_probe_records[_draw_probe_slot + 17] += 1
 	if _draw_probe_enabled:
 		var after_geometry: int = Time.get_ticks_usec()
 		_draw_probe_records[_draw_probe_slot + 6 + _draw_probe_chart * 3] = after_geometry - stage_started
 		stage_started = after_geometry
 	var shaped: TextLine = chart.label
-	shaped.draw(get_canvas_item(), area.position + Vector2(2.0, 9.0 - shaped.get_line_ascent()), DIM)
+	shaped.draw(get_canvas_item(), area.position + Vector2(2.0, 9.0 - float(chart.label_ascent)), DIM)
 	if _draw_probe_enabled:
 		_draw_probe_records[_draw_probe_slot + 7 + _draw_probe_chart * 3] = Time.get_ticks_usec() - stage_started
 
@@ -673,7 +705,7 @@ func diagnostic_snapshot() -> Dictionary:
 	result.frozen_at_usec = _frozen_at_usec
 	result.displayed_sample_usec = _display_data.get("sample_usec", -1)
 	result.observation_age_ms = float(Time.get_ticks_usec() - int(model.latest.get("sample_usec", Time.get_ticks_usec()))) / 1000.0
-	result.presentation_ceiling_hz = 2
+	result.presentation_ceiling_hz = 1 if _selected_mode == "micro" else 2
 	result.observation_ceiling_hz = 5
 	result.ui_scale = _ui_scale
 	result.processing_calls = _processing_calls

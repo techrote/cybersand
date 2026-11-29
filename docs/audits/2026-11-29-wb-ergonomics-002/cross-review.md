@@ -111,3 +111,87 @@ No unresolved blocker remains in the scoped C implementation review. Keep
 **Draft/HOLD** through final-source performance, platform/distribution gates and
 physical owner acceptance. This recommendation grants no merge, Ready state,
 new default or exemption from the registered observer budget.
+
+## Epoch 8 failure review and scoped successor apparatus
+
+The principal and Specialist A independently reviewed the liquid-edge correction
+after the retained `7219ebc2` Windows failure. The new helper removes only the
+deliberately yielded frame between an OptionButton press and release. It retains
+actual pointer delivery, production popup callbacks and all native-cell, solver
+and forced-reflow assertions. The previously assumed OptionButton delivery is
+now witnessed by actual signals, popup lifecycle, selected-item callbacks and
+window/control geometry. No direct selection or native mutation bypass is added.
+
+Local development execution completed 352 checks, both 512-square and
+2048-square Worlds, fourteen genuine menu openers and four authenticated
+screenshots. The principal independently replayed every opener/callback witness
+and the closed source/log/image hashes. Script SHA-256 was
+`d6804339b946c757246c6f12bd9156c91428af6675fa6e077b26c85e702348f2`.
+The first popup covered its trigger and every completed opening click left the
+selection unchanged. Its local press-to-release send intervals were
+2.012–14.648 ms. This proves the corrected local route; the old Windows click
+duration remains unknown and fresh Windows execution is still required.
+
+The first correction attempt is retained as a new apparatus failure: an added
+generic postcondition expected an actor selector to keep its chosen index,
+although its production callback correctly resets that action selector. Only
+that incorrect retained-index assertion was removed; exact activation and
+selection signals and the caller's native-effect assertions remain.
+
+The principal also independently reviewed the native-camera cold-ACK correction
+and its strict receipt reader. The change admits the existing source-bound
+execution policy, preserves readiness and all later operation/draw limits, and
+requires the full mounted, native readback, root-stretch and distinct Follow
+populations. Failure/deadline receipts, altered policy/bounds, repeated Follow
+steps and incomplete persisted evidence refuse qualification. This review is
+not a startup-speed pass or proof that the original delayed admission was a
+camera defect.
+
+Scoped visual review of passing `7219ebc2` Windows cases found readable restore
+controls and coordinate guides. At 960 pixels Windows font metrics wrap Commands
+onto a second row while the hosted Linux image fits one row. Both retain access;
+no universal single-row claim is made. These individual observations do not
+turn that candidate's overall 23/25 graphical outcome into a qualification pass.
+
+## Indexed graph and Micro presentation review
+
+The principal and both independent interaction/presentation reviewers accepted
+the bounded renderer repair for new immutable qualification. The reviewed
+Netgraph script has SHA-256
+`9d31dc68f46ab81fbf34d11f9d5ea7e6d420f4210eba78b56b0aeca2be89107c`.
+It uses the pinned engine's positive-width, non-antialiased segment corners,
+with at most 95 segments and one indexed triangle submission per chart.
+Missing values break segments and retained history is unchanged. This reduces
+retained canvas commands; it does not establish a GPU draw-call count or a
+performance pass. Geometry and font-ascent preparation remain inside the
+measured observer region, and subsequent glyph/atlas work can still occur.
+
+The actual local renderer population passed 161 checks. Both reviewers replayed
+all seven original chart-image comparisons; the presentation reviewer also
+compared their original PNG pixels independently. Graph regions matched exactly
+at physical 100%, 125% and 150%, including full and short histories, gaps,
+isolated samples and clamped zero-length segments. Whole-overlay equality is
+separately false at fractional scales: 15 pixels at 125% and seven at 150%
+outside the graph regions. No tolerance was relaxed or whole-frame equality
+claimed. The final renderer receipt SHA-256 is
+`517580061fff34cbd114a3eefe7b0594fd092222c01b36dd1ff8f2ac9e4849b2`.
+
+The mode population passed 144 checks, including actual observations between
+Micro display refreshes. Micro explicitly discloses a fixed one-second display
+interval; its observation ceiling remains 5 Hz, with all actual callback
+intervals retained in the existing 512-entry ring and all 96 sample-history
+entries. No health-state redraw exception was added. The final mode receipt
+SHA-256 is
+`8883df266befdcc7e3e39df1ef2b16b6742d13ed7d24ef74d453654d95c7432f`.
+Off still schedules no observer work. Every prospective numerical budget,
+warmup, duration and paired comparison rule remains unchanged.
+
+Earlier development apparatus failures are retained: a coarse graph-presence
+counter excluded the legend strip occupied by the new flat-peak fixtures, and
+a mode fixture subtracted one second before process uptime reached one second,
+thereby invoking the existing negative-timestamp sentinel. Corrections apply
+only to those test setups; exact graph-pixel comparison and product behavior
+are unchanged. The final independent A review SHA-256 is
+`4da7c7d8b355a48ae7f4a08bc60bee49aa6d9d2c322138d8c02362a96c6a4887`.
+These are local development results. Fresh Windows graphical, numerical and
+independent extracted-package execution remain required for the successor.

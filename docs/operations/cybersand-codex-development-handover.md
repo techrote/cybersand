@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-29
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -18,6 +18,10 @@ and [owner guide](workbench-ergonomics-evaluation.md). Accepted main `2e8d81dd` 
 reconciled without unaccepted feature donors. Preserve `38771d69` as predecessor,
 including its failed Windows observer budget and adverse tails. The same branch
 and request-scoped workflow now qualify 002; do not merge or promote defaults.
+Retain the `d641c621` and `7219ebc2` failed Windows candidates and their numerical
+evidence. The current bounded repair addresses actual chart-command expansion,
+Micro presentation cost and two graphical-apparatus failures; only a fresh
+source-matched Windows pass may admit the next portable package.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

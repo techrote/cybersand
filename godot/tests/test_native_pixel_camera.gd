@@ -5,6 +5,7 @@ extends SceneTree
 ## inferred from a rendered colour. No provider request is made.
 const Camera = preload("res://scripts/pixel_camera_transform.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
 const ROTATING_FOLLOW_INITIAL_SPEED: float = 28.0
 const ROTATING_FOLLOW_MIN_SPEED: float = 14.0
 
@@ -30,6 +31,9 @@ var moving_follow_invalid := false
 var rotating_follow_enabled: bool = OS.get_environment("CYBERSAND_TEST_ROTATING_FOLLOW") == "1"
 var fast_rotation_samples: int = 0
 var verified_rotating_overlay_samples: int = 0
+var execution_watchdogs: Dictionary = {}
+var main_ack_limit_ms: int = 0
+var wait_observations: Array[Dictionary] = []
 
 
 func _initialize() -> void:
@@ -265,13 +269,68 @@ func physical_sample_bounds() -> void:
 		"physical clipping rejects samples in the adjacent letterbox pixels")
 
 
-func until(predicate: Callable, label: String, limit_ms: int = 30000) -> bool:
-	var deadline := Time.get_ticks_msec()+limit_ms
+func readiness_observation() -> Dictionary:
+	# Boundary-only diagnostics. Read accepted/cached state; never ask for a
+	# native edit, worker reset or alternative startup route.
+	if not is_instance_valid(host): return {"host_valid":false}
+	var paint: Dictionary = host.simulation_worker.paint_state()
+	var snapshot: Variant = host.latest_snapshot
+	return {"host_valid":true,"applied":not bench.applied.is_empty(),
+		"workbench_busy":bench.busy(),"editor_busy":editor.busy(),
+		"pending_apply":not host.pending_microscenario_apply.is_empty(),
+		"pending_serial":int(host.pending_microscenario_apply.get("serial",-1)),
+		"pending_route":str(host.pending_microscenario_apply.get("route","")),
+		"paint_busy":bool(paint.get("busy",false)),"native_generation":int(paint.get("generation",-1)),
+		"native_revision":int(paint.get("revision",-1)),"native_tick":int(paint.get("tick",-1)),
+		"native_failed":host.simulation_worker.has_failed(),
+		"snapshot_failed":bool(snapshot.simulation_failed) if snapshot != null else false,
+		"snapshot_tick_error":str(snapshot.last_tick_error) if snapshot != null else "",
+		"owner_refusal":str(host.tower_context.get("workbench_refusal","")),
+		"microscenario_error":str(host.microscenario_error),
+		"physical_frame_error":str(host._workbench_frame_error),"workbench_message":str(bench.message)}
+
+
+func record_wait(row: Dictionary, started: int, completed: bool, stop_reason: String) -> void:
+	row["elapsed_ms"] = Time.get_ticks_msec()-started
+	row["completed"] = completed
+	row["stop_reason"] = stop_reason
+	row["readiness_after"] = readiness_observation()
+	wait_observations.append(row)
+
+
+func until(predicate: Callable, label: String, limit_ms: int = 30000,
+		watchdog: String = "fixed_fixture_30000_ms") -> bool:
+	var started := Time.get_ticks_msec()
+	var deadline := started+limit_ms
+	var row := {"operation":label,"watchdog":watchdog,"limit_ms":limit_ms,
+		"readiness_before":readiness_observation()}
+	var stop_reason := "deadline"
 	while Time.get_ticks_msec() < deadline:
-		if predicate.call(): return true
-		if host != null and host.simulation_worker.has_failed(): break
+		if predicate.call():
+			record_wait(row,started,true,"predicate")
+			return true
+		if host != null and host.simulation_worker.has_failed():
+			stop_reason = "native_failure"
+			break
 		await process_frame
+	record_wait(row,started,false,stop_reason)
 	return check(false,label)
+
+
+func wait_receipts_valid() -> bool:
+	var cold_admissions := 0
+	for row: Dictionary in wait_observations:
+		if not row.has_all(["operation","watchdog","limit_ms","elapsed_ms","completed",
+				"stop_reason","readiness_before","readiness_after"]): return false
+		if int(row.elapsed_ms) < 0 or bool(row.completed) != (row.stop_reason == "predicate"): return false
+		if row.stop_reason not in ["predicate","native_failure","deadline"]: return false
+		if row.stop_reason == "native_failure" and not bool(row.readiness_after.get("native_failed",false)): return false
+		if row.operation == "ordinary Workbench ready":
+			cold_admissions += 1
+			if row.watchdog != "main_ack_seconds" or int(row.limit_ms) != main_ack_limit_ms: return false
+		elif row.watchdog != "fixed_fixture_30000_ms" or int(row.limit_ms) != 30000:
+			return false
+	return cold_admissions == 1 and main_ack_limit_ms > 0
 
 
 func ready() -> bool:
@@ -375,7 +434,7 @@ func mounted() -> void:
 	root.size = Vector2i(1440,1000)
 	bench = host.shared_workbench
 	editor = bench.paint_editor
-	if not await until(ready,"ordinary Workbench ready",60000): return
+	if not await until(ready,"ordinary Workbench ready",main_ack_limit_ms,"main_ack_seconds"): return
 	var fresh: Dictionary = Setup.fresh(PackedInt32Array(bench.applied.liquid_policy),Vector2i(512,512))
 	if not check(bench.apply(fresh),"blank native 512 World admitted"): return
 	if not await until(ready,"blank native World installed"): return
@@ -906,12 +965,21 @@ func follow_moving_actor() -> void:
 
 
 func run() -> void:
+	execution_watchdogs = Watchdogs.identity()
+	var policy_admitted: bool = bool(execution_watchdogs.get("ok",false)) \
+		and float(execution_watchdogs.get("watchdogs",{}).get("main_ack_seconds",0.0)) \
+			== 600.0*float(execution_watchdogs.get("scale",0.0)) \
+		and not str(execution_watchdogs.get("sha256","")).is_empty()
+	if policy_admitted:
+		main_ack_limit_ms = ceili(float(execution_watchdogs.watchdogs.main_ack_seconds)*1000.0)
+	check(policy_admitted,"cold Main acknowledgement uses the admitted execution policy")
 	transforms()
-	await mounted()
+	if policy_admitted: await mounted()
 	# A script error in an awaited helper must not leave a successful-looking
 	# footer after only the early camera algebra/paint assertions executed.
 	check(root_stretch_receipts.size() == 6,"all root-stretch and stationary-hover phases completed")
 	check(moving_follow_receipts.size() == 12,"all genuine moving-Follow observations completed")
+	check(wait_receipts_valid(),"wait receipts retain the admitted cold bound and unchanged later bounds")
 	if rotating_follow_enabled:
 		check(fast_rotation_samples >= 3,"Follow observed at least three fast completed Rapier rotations")
 		check(verified_rotating_overlay_samples >= 3,"Follow verified at least three rapidly rotating overlays")
@@ -920,7 +988,8 @@ func run() -> void:
 		await process_frame
 		await process_frame
 	var source_hashes: Dictionary = {}
-	for path: String in ["res://tests/test_native_pixel_camera.gd","res://scripts/main.gd",
+	for path: String in ["res://tests/test_native_pixel_camera.gd",
+			"res://tests/support/ci_execution_policy.gd","res://tests/support/ci_execution_policy.json","res://scripts/main.gd",
 			"res://scripts/pixel_camera_transform.gd","res://scripts/shared_workbench.gd",
 			"res://scripts/workbench_paint_editor_controller.gd","res://scripts/workbench_paint_editor_overlay.gd",
 			"res://shaders/material_palette.gdshader"]:
@@ -936,7 +1005,8 @@ func run() -> void:
 		"source_hashes":source_hashes,"native_runtime_sha256":FileAccess.get_sha256(native_path),
 		"native_receipts":native_receipts,"moving_follow_receipts":moving_follow_receipts,
 		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt,
-		"geometry_receipts":geometry_receipts,"pointer_boundary_receipts":pointer_boundary_receipts}
+		"geometry_receipts":geometry_receipts,"pointer_boundary_receipts":pointer_boundary_receipts,
+		"wait_observations":wait_observations,"execution_watchdogs":execution_watchdogs}
 	if rotating_follow_enabled:
 		result["rotating_follow"] = {"initial_speed_radians_per_second":ROTATING_FOLLOW_INITIAL_SPEED,
 			"threshold_radians_per_second":ROTATING_FOLLOW_MIN_SPEED,"fast_steps":fast_rotation_samples,

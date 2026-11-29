@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -126,7 +127,81 @@ def verify_preferences_restart(writer, reader, output):
            and "--wb-preferences-sha256=" + saved["sha256"] in reader["process"]["argv"], "Preference restart arguments differ")
 
 
-def summary(location, case):
+def verify_native_camera_waits(result, source):
+    """Require genuine mounted coverage and policy-bound cold admission."""
+    policy_path = Path(source) / "godot/tests/support/ci_execution_policy.json"
+    source_policy = json.loads(policy_path.read_bytes())
+    policy = result.get("execution_watchdogs", {})
+    scale = policy.get("scale")
+    c.need(type(scale) in (int, float) and math.isfinite(scale) and scale >= 1,
+           "Native camera watchdog scale is invalid")
+    keys = ("main_ack_seconds", "graphical_case_seconds", "godot_import_seconds",
+            "operation_seconds", "complex_fixture_seconds", "hosted_job_minutes",
+            "diagnostic_capture_seconds", "terminate_grace_seconds")
+    expected = {key: source_policy["watchdogs"][key] * scale for key in keys}
+    c.need(source_policy["watchdogs"]["main_ack_seconds"] == 600
+           and policy.get("ok") is True and policy.get("schema_version") == 1
+           and policy.get("path") == "res://tests/support/ci_execution_policy.json"
+           and policy.get("sha256") == c.digest(policy_path)
+           and policy.get("watchdogs") == expected, "Native camera execution policy differs from source")
+    hashes = result.get("source_hashes", {})
+    for name in ("ci_execution_policy.gd", "ci_execution_policy.json"):
+        c.need(hashes.get("res://tests/support/" + name) == c.digest(Path(source) / "godot/tests/support" / name),
+               "Native camera executed watchdog input differs from source")
+    waits = result.get("wait_observations")
+    c.need(isinstance(waits, list) and bool(waits), "Native camera wait observations are missing")
+    cold = []
+    for row in waits:
+        c.need(isinstance(row, dict) and row.get("completed") is True and row.get("stop_reason") == "predicate",
+               "Native camera wait did not complete its actual predicate")
+        c.need(type(row.get("elapsed_ms")) is int and type(row.get("limit_ms")) is int
+               and 0 <= row["elapsed_ms"] <= row["limit_ms"], "Native camera wait elapsed/bound is invalid")
+        for boundary in ("readiness_before", "readiness_after"):
+            state = row.get(boundary)
+            c.need(isinstance(state, dict) and state.get("host_valid") is True
+                   and state.get("native_failed") is False and state.get("snapshot_failed") is False
+                   and state.get("owner_refusal") == "", "Native camera wait contains a native failure/refusal")
+        if row.get("operation") == "ordinary Workbench ready":
+            cold.append(row)
+            c.need(row.get("watchdog") == "main_ack_seconds"
+                   and row["limit_ms"] == math.ceil(expected["main_ack_seconds"] * 1000),
+                   "Cold native camera admission used another watchdog")
+        else:
+            c.need(row.get("watchdog") == "fixed_fixture_30000_ms" and row["limit_ms"] == 30000,
+                   "Native camera later operation bound changed")
+    c.need(len(cold) == 1 and waits[0] is cold[0], "Native camera must record one initial cold admission")
+    state = cold[0]["readiness_after"]
+    c.need(state.get("applied") is True and all(state.get(key) is False for key in
+               ("workbench_busy", "editor_busy", "pending_apply", "paint_busy")),
+           "Cold native camera receipt does not witness unchanged readiness")
+    stretch, follow = result.get("root_stretch_receipts", []), result.get("moving_follow_receipts", [])
+    c.need(isinstance(stretch, list) and len(stretch) == 6 and all(isinstance(row, dict) for row in stretch)
+           and all(type(row.get("sample_count")) is int and row["sample_count"] > 0
+                   and isinstance(row.get("root_scale"), list) and len(row["root_scale"]) == 2 for row in stretch[:3])
+           and all(isinstance(row.get("cursor"), list) and len(row["cursor"]) == 2
+                   and row["cursor"] == row.get("expected_cursor") and row.get("hover_window")
+                   and row.get("ambient_gui_input_disabled") is True for row in stretch[3:]),
+           "Native camera root-stretch/stationary-hover population is incomplete")
+    c.need(isinstance(follow, list) and len(follow) == 12 and all(isinstance(row, dict) and type(row.get("physics_step")) is int
+               and row["physics_step"] > 0 and row.get("source") not in (None, "", "hidden")
+               and all(isinstance(row.get(key), list) and len(row[key]) == 2
+                       for key in ("position", "camera_origin", "presented_origin", "terrain_origin", "selected"))
+               for row in follow)
+           and all(follow[i]["physics_step"] < follow[i+1]["physics_step"] for i in range(11)),
+           "Native camera moving-Follow population is incomplete or repeats steps")
+    native, geometry = result.get("native_receipts", []), result.get("geometry_receipts", [])
+    c.need(isinstance(native, list) and len(native) == 6 and all(isinstance(row, dict) and row.get("backend") == "CyberNativeCellWorld"
+               and re.fullmatch(r"[0-9a-f]{64}", str(row.get("materials_sha256", ""))) for row in native),
+           "Native camera independent material readback is incomplete")
+    c.need(isinstance(geometry, list) and bool(geometry) and all(isinstance(row, dict) and row.get("graphical") is True
+               and type(row.get("draws_waited")) is int and row["draws_waited"] > 0 for row in geometry)
+           and isinstance(result.get("mounted_bounds_receipt"), dict)
+           and all(key in result["mounted_bounds_receipt"] for key in
+                   ("content", "physical_basis", "physical_origin", "sample", "inverse_sample")),
+           "Native camera mounted graphical evidence is incomplete")
+
+
+def summary(location, case, source=c.ROOT):
     name, script, marker, receipt = case
     text = (location / "process.log").read_text(encoding="utf-8", errors="replace")
     c.need("SCRIPT ERROR:" not in text and "Parse Error:" not in text
@@ -150,6 +225,10 @@ def summary(location, case):
            "Incomplete/refused case " + name)
     c.need(result.get("headless") is not True and result.get("display_server") != "headless"
            and result.get("graphical") is not False, "Graphical population ran headlessly")
+    if name == "native-pixel-camera":
+        c.need(json.loads((location / "native-pixel-camera.json").read_bytes()) == result,
+               "Native camera persisted receipt differs from its process footer")
+        verify_native_camera_waits(result, source)
     return result
 
 
@@ -214,7 +293,7 @@ def run(args):
                "script_sha256": c.digest(source / "godot/tests" / script), "process": process, "passed": False}
         try:
             c.need(process["exit_code"] == 0 and not process["timed_out"], "Process failed or exceeded its registered 900s bound")
-            row["summary"] = summary(location, case)
+            row["summary"] = summary(location, case, source)
             row["passed"] = True
             if name == "canvas-save-load":
                 row["restart_input"] = preserve_restart_input(output, profile, CANVAS_SAVE, name + "/saved-start.json")
@@ -254,7 +333,7 @@ def verify(source, engine, output):
         c.need(row["script_sha256"] == c.digest(source / row["script"]), "Executed case source differs")
         c.need(row["process"]["exit_code"] == 0 and not row["process"]["timed_out"], "Unsuccessful original process")
         c.need(row["process"]["log_sha256"] == c.digest(output / name / "process.log"), "Changed original log")
-        c.need(row["summary"] == summary(output / name, case), "Original summary replay differs")
+        c.need(row["summary"] == summary(output / name, case, source), "Original summary replay differs")
         argv = row["process"]["argv"]
         c.need("--headless" not in argv and "res://tests/" + script in argv and "--rendering-driver" in argv,
                "Wrong graphical command")

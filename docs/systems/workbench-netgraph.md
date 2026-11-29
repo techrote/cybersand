@@ -108,7 +108,8 @@ Enabled observation does bounded scalar work per callback and records its wall
 interval into a 512-entry timestamp/value ring. Native/cached owner observation
 runs at most five times per second. Percentiles refresh at most once per second;
 text formatting, graph preparation and drawing refresh independently at most
-twice per second. A visible `obs<=5Hz view<=2Hz` disclosure describes ceilings,
+twice per second; Micro's two-line display uses a fixed one-second interval.
+A visible `obs<=5Hz view<=2Hz` disclosure describes the detailed-mode ceilings,
 not an assumed achieved cadence. Actual timestamps, freshness, callback tails
 and gaps remain in the diagnostic snapshot. No overload-dependent filtering
 removes slow observations.
@@ -122,6 +123,13 @@ are explicitly unavailable and percentiles are not recomputed. Its visible
 intervals observed while Micro was selected. Compact uses `core`, retaining
 its displayed percentiles and all core observations without reading expanded
 queue, resource and subsystem fields. Expanded/Laboratory use `full`.
+
+Micro discloses `basic obs<=5Hz ui<=1Hz`. It normally presents once per scheduled
+second; a long callback stall can leave the displayed text older than one second.
+The actual displayed sample timestamp remains available. Ordinary Workbench state/busy
+controls update independently. Existing explicit mode, freeze/unfreeze, reset
+and capture actions refresh immediately. There is no load-dependent slowdown,
+automatic health-state redraw or discarded callback/sample history.
 
 No profile changes the 200,000-microsecond observation ceiling, actual 96-entry
 history, rate/state semantics or native activity. Changing profiles never
@@ -140,14 +148,26 @@ adds 8,192 bytes. Dictionaries, shaped text, graph buffers and Godot resources
 are additional bounded storage. Histories retain all 96 observations (about
 19.2 seconds at the ceiling), including actual slow refresh gaps. Micro avoids
 copying/drawing graph geometry while the observation service retains its ring.
-TextLine values and graph geometry are prepared outside `_draw`; unchanged
-text keeps its cached shape. History copies use preallocated local packed
+TextLine values, actual shaping and cached ascents are prepared outside `_draw`,
+inside the already measured presentation region; unchanged text keeps its cached
+shape. Lazy font glyph rasterization or atlas upload may still occur during
+drawing. The retained rare Windows first-chart-label-region stalls have not
+been attributed exclusively to shaping, upload, CPU execution or GPU waiting.
+History copies use preallocated local packed
 arrays instead of repeated dictionary lookup and growing append operations.
 
-Each graph caches at most 190 endpoint vectors and submits one bounded multiline
-command. Unavailable samples break adjacent pairs. There are at most three
-line-command submissions per refresh, with one-pixel width and antialiasing
-disabled. This counts application API submissions, not GPU draw calls.
+Each graph now prepares at most 95 flat-ended, one-local-pixel quads: four
+vertices and six indices for each valid adjacent sample pair. It uses the exact
+positive-width, non-antialiased line corners in the pinned
+[Godot 4.7 renderer](https://github.com/godotengine/godot/blob/5b4e0cb0f/servers/rendering/renderer_canvas_cull.cpp).
+Unavailable samples break adjacent pairs, and canvas/UI scaling preserves the
+same thickness and clipping. The index pattern is bounded and reused. Each
+chart submits one indexed triangle-array command, so at most three retained
+chart-geometry commands replace up to 285 individual positive-width line
+commands. This is an engine command bound, not a GPU draw-call count. Scheduled quad
+preparation and submission remain inside the existing measured regions at the
+unchanged two-Hz presentation ceiling. No new rendering RID, native code,
+offscreen viewport or authoritative-owner operation is introduced.
 
 The disabled Control schedules no process callback. The overlay reads only
 accepted snapshot values, Main-owned cached scalar/array lengths, engine FPS

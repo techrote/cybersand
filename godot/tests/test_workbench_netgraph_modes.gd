@@ -120,7 +120,7 @@ func run() -> void:
 		overlay.set_presentation_mode(mode)
 		overlay.set_process(false)
 		var view: Dictionary = overlay.diagnostic_snapshot()
-		check(view.mode == mode and view.observation_ceiling_hz == 5 and view.presentation_ceiling_hz == 2,
+		check(view.mode == mode and view.observation_ceiling_hz == 5 and view.presentation_ceiling_hz == (1 if mode == "micro" else 2),
 			"mode exposes its independent observation/presentation ceilings: " + mode)
 		for line: String in view.lines:
 			check(overlay._font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, Overlay.FONT_SIZE).x <= 302.0,
@@ -129,6 +129,25 @@ func run() -> void:
 		await capture(overlay, "netgraph-mode-" + mode + ".png")
 	overlay.set_presentation_mode("micro")
 	overlay.set_process(false)
+	# Negative explicit timestamps are the production "use current time"
+	# sentinel. Ensure this fast fixture has a positive earlier sample epoch.
+	while Time.get_ticks_usec() < 1200000:
+		await process_frame
+	var periodic_now: int = Time.get_ticks_usec()
+	overlay.model.reset(periodic_now - 1000000)
+	overlay.sample_now(periodic_now - 1000000, false, false)
+	var presentations_before: int = overlay.diagnostic_snapshot().presentation_calls
+	var samples_before: int = overlay.diagnostic_snapshot().sampling_calls
+	overlay._last_present_usec = periodic_now - 600000
+	overlay._process(0.0)
+	check(overlay.diagnostic_snapshot().presentation_calls == presentations_before
+		and overlay.diagnostic_snapshot().sampling_calls > samples_before,
+		"Micro keeps actual scheduled observation while its fixed1Hz display is not yet due")
+	overlay._last_present_usec = Time.get_ticks_usec() - 1000000
+	overlay._process(0.0)
+	check(overlay.diagnostic_snapshot().presentation_calls == presentations_before + 1
+		and overlay.diagnostic_snapshot().lines[-1].contains("ui<=1Hz"),
+		"Micro presents at its disclosed1Hz interval without changing observation cadence")
 	var state_now: int = Time.get_ticks_usec() + 4000000
 	snapshot.published_usec = state_now
 	snapshot.last_native_tick_completed_usec = state_now - 1000
@@ -197,6 +216,7 @@ func run() -> void:
 	overlay.set_ui_scale(1.5)
 	check(overlay.scale == Vector2(1.5, 1.5) and overlay.position.x + overlay.size.x * 1.5 <= host.world_view.size.x,
 		"independent UI scaling keeps the visible overlay inside the canvas")
+	await capture(overlay, "netgraph-mode-laboratory-ui150.png")
 	overlay.set_ui_scale(NAN)
 	check(overlay.scale == Vector2(1.5, 1.5), "nonfinite saved scaling is refused")
 	overlay.set_ui_scale(1.0)

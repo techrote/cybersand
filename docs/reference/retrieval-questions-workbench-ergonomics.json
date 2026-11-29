@@ -1,7 +1,7 @@
 {
   "version": 1,
   "reviewed": "2026-11-29",
-  "scope": "Additive authored development questions for WB-ERGONOMICS-NETGRAPH-001; not held-out evidence. The frozen evaluation remains unchanged.",
+  "scope": "Additive authored development questions for WB-ERGONOMICS-NETGRAPH-001/002; not held-out evidence. The frozen evaluation remains unchanged.",
   "questions": [
     {
       "id": "WBERGO-01",
@@ -55,14 +55,14 @@
     {
       "id": "WBERGO-05",
       "query": "What do ENG FRAME NAT TICK PUB AGE and unavailable RSS NATIVE GPU mean in the tiny Workbench netgraph?",
-      "canonical": ["operations/workbench-ergonomics-evaluation.md"],
+      "canonical": ["systems/workbench-netgraph.md", "operations/workbench-ergonomics-evaluation.md"],
       "facts": [
         "ENG is engine FPS and FRAME is process wall interval; neither measures physical display cadence.",
         "NAT reports completed native semantic steps per second. PUB counts material-publication sequence advances and AGE is the age of those bytes, not GPU/display completion.",
         "Godot static allocation is distinct from process RSS/native heap. Reliable process/native/GPU values are unavailable and visibly marked --.",
         "F12 toggles the default-OFF observer, Shift+F12 expands it; bounded history and modest refresh avoid unbounded retention or per-frame logging."
       ],
-      "sources": ["operations/workbench-ergonomics-evaluation.md"],
+      "sources": ["systems/workbench-netgraph.md", "operations/workbench-ergonomics-evaluation.md"],
       "revision_sensitive": true
     },
     {
@@ -70,11 +70,37 @@
       "query": "Is the optional Workbench blueprint grid on by default or saved into material collision and Strata worlds?",
       "canonical": ["operations/workbench-ergonomics-evaluation.md", "systems/strata-workbench.md"],
       "facts": [
-        "Blueprint is an optional session-only preference OFF by default, available through Workspace or Tools and settings.",
+        "Blueprint is optional and OFF by default, available through Workspace or Tools and settings. An explicit interface-preference Save can persist it separately from authored World data.",
         "It uses the accepted Empty-cell presentation seam without extra native Worlds, material/collision/occupancy changes, history or authored save fields.",
         "Authored Strata scenery takes precedence, and the grid preference resumes on the ordinary canvas. Physical readability remains an owner evaluation choice."
       ],
       "sources": ["operations/workbench-ergonomics-evaluation.md", "systems/strata-workbench.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-07",
+      "query": "Does the one-Hz Micro Netgraph display discard slow frame intervals or reduce native observation sampling?",
+      "canonical": ["systems/workbench-netgraph.md"],
+      "facts": [
+        "Micro uses a fixed display ceiling of one Hz and can show text up to one second behind its live observations. Other enabled modes have a two-Hz display ceiling.",
+        "Every callback interval remains recorded; native observations retain the five-Hz ceiling and real 96-entry history. No load-dependent filtering removes adverse intervals.",
+        "The five modes share no native ownership. Compact keeps its 0.25-ms observer budget and all enabled modes keep five-percent paired median-frame and native-throughput targets; these are budgets, not performance claims.",
+        "Chart-bearing modes submit bounded indexed quad batches preserving scaled line thickness and invalid-sample gaps. Engine command reduction alone does not establish Windows or GPU performance."
+      ],
+      "sources": ["systems/workbench-netgraph.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-08",
+      "query": "How do the six Workbench workspace presets, command palette and camera bookmarks preserve native World authority?",
+      "canonical": ["systems/workbench-interaction-and-observation.md", "operations/workbench-ergonomics-evaluation.md"],
+      "facts": [
+        "Classic, Creative, Engineering, Architecture, Play and Diagnostics present the existing control objects and callbacks, with a visible restore route.",
+        "Ctrl+K searches a bounded action catalogue that rechecks source, World generation, modality and availability before dispatching the original guarded operation.",
+        "Previous views and five camera bookmarks are session/current-World state; deliberate manual navigation selects Free and does not edit native cells.",
+        "Explicitly saved versioned interface settings are validated and recoverable, and remain separate from authored World saves."
+      ],
+      "sources": ["systems/workbench-interaction-and-observation.md", "operations/workbench-ergonomics-evaluation.md"],
       "revision_sensitive": true
     }
   ]
