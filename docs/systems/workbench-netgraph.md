@@ -107,6 +107,15 @@ uses four balanced pairs per workload and reports descriptive uncertainty;
 an interval crossing a target is inconclusive. These are budgets, not claimed
 measurement results.
 
+The prospective v2 campaign gives both OFF and ON arms a fixed 60-second
+warmup before each 12-second measured window. ON must actually start and end
+with all 96 history entries; the original monotonic sample timestamps prove
+their refresh spacing, freshness and complete population. A timer alone does
+not qualify a partially filled history. OFF must retain an empty ring and zero
+observer work. These bounded witnesses are copied outside the measured window.
+Earlier v1 campaigns used a 3-second warmup and partially filled histories;
+their original results remain separate and do not establish full-history cost.
+
 Any future process/native memory or GPU observation must supply a bounded,
 portable, independently timestamped copied value through an existing owner.
 Do not add a main-thread native scan, per-frame OS process query or synchronous

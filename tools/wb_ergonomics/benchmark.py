@@ -21,12 +21,14 @@ import time
 
 import common
 
-SCHEMA = "wb-netgraph-campaign-v1"
+SCHEMA = "wb-netgraph-campaign-v2"
 SCRIPT = "godot/tests/measure_workbench_netgraph.gd"
 WORKLOADS = ("ordinary", "actors")
 PAIRS = 4
 DURATION = 12.0
-WARMUP = 3.0
+WARMUP = 60.0
+HISTORY_ENTRIES = 96
+HISTORY_REFRESH_USEC = 200000
 OBSERVER_MS_BUDGET = 0.25
 PAIRED_PERCENT_TARGET = 5.0
 SOURCE_SUFFIXES = {".gd", ".tscn", ".tres", ".godot", ".gdshader", ".json", ".cfg", ".gdextension", ".svg", ".png"}
@@ -165,8 +167,55 @@ def _verify_lifecycle(data, registered):
             common.need(state.get("netgraph", {}).get("state") == "PAUSE", "Overlay did not report the acknowledged pause")
 
 
+def _verify_full_history(data, registered):
+    """Replay the original full-ring witness; never infer readiness from a timer."""
+    started = finite(data.get("warmup_started_monotonic_usec"), "warmup start")
+    first = finite(data.get("measurement_started_monotonic_usec"), "measurement start")
+    last = finite(data.get("measurement_ended_monotonic_usec"), "measurement end")
+    warmup = finite(data.get("warmup_elapsed_seconds"), "actual warmup")
+    common.need(0 <= started < first < last and WARMUP <= warmup <= WARMUP + 60.0,
+                "Actual warmup did not meet its registered bound")
+    common.need(abs((first - started) / 1e6 - warmup) < 0.000002
+                and abs((last - first) / 1e6 - finite(data.get("elapsed_seconds"), "elapsed seconds")) < 0.000002,
+                "Warmup/measurement clock witness does not replay")
+    for label, boundary in (("start", first), ("end", last)):
+        observer = data.get("observer_" + label, {})
+        times = data.get("observer_history_" + label + "_usec")
+        expected = HISTORY_ENTRIES if registered["overlay"] else 0
+        common.need(isinstance(times, list) and len(times) == expected
+                    and observer.get("history_size") == expected
+                    and observer.get("history_capacity") == HISTORY_ENTRIES,
+                    "Original observer history was not complete/disabled as registered")
+        common.need(all(type(value) is int and 0 <= value <= boundary for value in times),
+                    "History contains missing, noninteger or future timestamps")
+        common.need(all(b - a >= HISTORY_REFRESH_USEC for a, b in zip(times, times[1:])),
+                    "History does not represent actual bounded refresh intervals")
+        if times:
+            common.need(boundary - times[-1] <= 2e6, "Full history is stale at its measured boundary")
+    before, after = data["observer_start"], data["observer_end"]
+    if registered["overlay"]:
+        first_count, last_count = before.get("sampling_calls"), after.get("sampling_calls")
+        common.need(type(first_count) is int and type(last_count) is int
+                    and HISTORY_ENTRIES <= first_count < last_count,
+                    "Full history has no matching original sampling-call witness")
+        common.need(before.get("sample_count") == first_count and after.get("sample_count") == last_count,
+                    "Model and observer sampling counters do not agree")
+        added = last_count - first_count
+        retained = max(0, HISTORY_ENTRIES - added)
+        initial, final = data["observer_history_start_usec"], data["observer_history_end_usec"]
+        common.need(sum(value > first for value in final) == min(added, HISTORY_ENTRIES)
+                    and final[:retained] == (initial[-retained:] if retained else []),
+                    "Retained history/sample-call continuity does not replay")
+    else:
+        keys = ("processing_cpu_usec", "sampling_cpu_usec", "draw_submission_cpu_usec",
+                "processing_calls", "sampling_calls", "draw_calls", "sample_count", "frame_observations")
+        common.need(all(type(state.get(key)) is int and state[key] == 0
+                        for state in (before, after) for key in keys),
+                    "Disabled observer has nonzero original work counters")
+
+
 def _arm_metrics(data, receipt, registered):
-    common.need(data.get("schema") == "wb-netgraph-matched-window-v1", "Wrong measurement schema")
+    common.need(data.get("schema") == "wb-netgraph-matched-window-v2", "Wrong measurement schema")
     common.need(data.get("failures") == [] and int(data.get("checks", 0)) >= 14, "Workload behavior checks did not pass")
     common.need(data.get("engine") == common.VERSION, "Measurement engine differs from pinned version")
     for key in ("workload", "overlay", "separated", "blueprint"):
@@ -192,6 +241,7 @@ def _arm_metrics(data, receipt, registered):
                 "Registered ordinary/mixed-actor workload population differs")
     _verify_lifecycle(data, registered)
     observer_start, observer_end = data.get("observer_start", {}), data.get("observer_end", {})
+    _verify_full_history(data, registered)
     deltas = {}
     for key in ("processing_cpu_usec", "sampling_cpu_usec", "draw_submission_cpu_usec", "processing_calls", "sampling_calls", "draw_calls"):
         deltas[key] = finite(observer_end.get(key), key) - finite(observer_start.get(key), key)
@@ -199,8 +249,8 @@ def _arm_metrics(data, receipt, registered):
     if registered["overlay"]:
         common.need(deltas["processing_calls"] > 0 and deltas["sampling_calls"] > 0 and deltas["draw_calls"] > 0,
                     "Enabled observer did not process/sample/draw")
-        common.need(observer_end.get("history_size", 10000) <= observer_end.get("history_capacity", 0) == 96,
-                    "Observer exceeded fixed history capacity")
+        common.need(observer_end.get("history_size") == observer_end.get("history_capacity") == HISTORY_ENTRIES,
+                    "Observer lost the registered full history")
     else:
         common.need(all(value == 0 for value in deltas.values()), "Disabled observer performed measured work")
     blueprint_statistics = data.get("blueprint_statistics", {})
@@ -248,6 +298,9 @@ def verify(directory):
     common.need(not (smoke and blueprint_pilot), "Pilot and development smoke are distinct campaigns")
     common.need(registration.get("schedule") == schedule(smoke, blueprint_pilot), "Registered schedule differs from fixed balanced schedule")
     common.need(registration.get("measurement_seconds") == (4.0 if smoke else DURATION), "Registered duration differs")
+    common.need(registration.get("warmup_seconds") == WARMUP
+                and registration.get("required_on_history_entries") == HISTORY_ENTRIES,
+                "Registered full-history warmup policy differs")
     common.need(registration.get("pairs_per_workload") == (0 if smoke else (1 if blueprint_pilot else PAIRS)), "Registered pair count differs")
     common.need(registration.get("engine", {}).get("version") == common.VERSION, "Unpinned registered engine")
     common.need(smoke or registration.get("source_inputs", {}).get("matches_committed_inputs") is True,
@@ -433,7 +486,7 @@ def run(args):
         "host": {"platform": common.platform(), "os": host_platform.platform(), "machine": host_platform.machine(),
                  "logical_cpus": os.cpu_count()}, "schedule": schedule(args.smoke, args.blueprint_pilot),
         "pairs_per_workload": 0 if args.smoke else (1 if args.blueprint_pilot else PAIRS), "measurement_seconds": 4.0 if args.smoke else DURATION,
-        "warmup_seconds": WARMUP, "native_worker_request": 2,
+        "warmup_seconds": WARMUP, "required_on_history_entries": HISTORY_ENTRIES, "native_worker_request": 2,
         "budgets": {"observer_cpu_mean_ms_per_frame": OBSERVER_MS_BUDGET, "paired_median_frame_time_overhead_percent": PAIRED_PERCENT_TARGET,
                     "paired_median_native_throughput_loss_percent": PAIRED_PERCENT_TARGET,
                     "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"},
@@ -482,7 +535,7 @@ def main():
     launch.add_argument("--godot", type=Path, required=True)
     launch.add_argument("--output", type=Path, required=True)
     mode = launch.add_mutually_exclusive_group()
-    mode.add_argument("--smoke", action="store_true", help="two short ON/control arms; explicitly not matched performance qualification")
+    mode.add_argument("--smoke", action="store_true", help="two ON/control arms with short measured windows and the full-history warmup; not matched performance qualification")
     mode.add_argument("--blueprint-pilot", action="store_true", help="separate one-pair blueprint OFF/ON pilot with netgraph OFF; descriptive only")
     for command in ("verify", "reduce"):
         entry = commands.add_parser(command)

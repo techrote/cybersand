@@ -13,7 +13,7 @@ var checks: int = 0
 var failures: Array[String] = []
 var result: Dictionary = {}
 const NATIVE_WORKERS: int = 2
-const WARMUP_SECONDS: float = 3.0
+const WARMUP_SECONDS: float = 60.0
 
 func _initialize() -> void:
 	for argument: String in OS.get_cmdline_user_args():
@@ -109,9 +109,13 @@ func _run() -> void:
 	if not check(host.paused and ui.toggle_pause() and not host.paused, "ordinary Play control resumes the admitted workload"):
 		await finish()
 		return
-	var warmup_end: int = Time.get_ticks_usec() + int(WARMUP_SECONDS * 1000000.0)
+	var warmup_started: int = Time.get_ticks_usec()
+	var warmup_end: int = warmup_started + int(WARMUP_SECONDS * 1000000.0)
 	while Time.get_ticks_usec() < warmup_end: await process_frame
 	var observer_start: Dictionary = ui.netgraph.diagnostic_snapshot()
+	# Observe the actual ring outside the measured interval. A fixed wait alone
+	# does not prove that a slow graphical host has filled the 96-entry history.
+	var history_start: PackedInt64Array = ui.netgraph.model.history().times_usec
 	var first: int = Time.get_ticks_usec()
 	var first_unix: float = Time.get_unix_time_from_system()
 	var previous: int = first
@@ -144,13 +148,14 @@ func _run() -> void:
 	var tick_end: int = host.latest_snapshot.tick_index
 	var serial_end: int = host.latest_snapshot.render_snapshot_serial
 	var observer_end: Dictionary = ui.netgraph.diagnostic_snapshot()
+	var history_end: PackedInt64Array = ui.netgraph.model.history().times_usec
 	var body_count: int = host.physical_actor_session.bridge._bodies.size() if host.physical_actor_session != null else 0
 	var actual_window: Vector2i = root.size
 	var engine_info: Dictionary = Engine.get_version_info()
 	var engine_identity: String = "%d.%d" % [engine_info.major, engine_info.minor]
 	if int(engine_info.patch) > 0: engine_identity += ".%d" % engine_info.patch
 	engine_identity += ".%s.%s.%s" % [engine_info.status, engine_info.build, str(engine_info.hash).left(9)]
-	result = {"schema":"wb-netgraph-matched-window-v1", "source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+	result = {"schema":"wb-netgraph-matched-window-v2", "source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"engine":engine_identity, "engine_description":engine_info.string, "platform":OS.get_name(), "display":DisplayServer.get_name(),
 		"renderer":RenderingServer.get_current_rendering_driver_name(), "adapter":RenderingServer.get_video_adapter_name(),
 		"overlay":enabled, "workload":workload, "separated":separated, "blueprint":blueprint_enabled,
@@ -166,6 +171,10 @@ func _run() -> void:
 			"material_target_hz":host.render_snapshot_hz,"warmup_seconds":WARMUP_SECONDS,
 			"requested_measurement_seconds":duration},
 		"measurement_started_unix_seconds":first_unix, "measurement_ended_unix_seconds":ended_unix,
+		"warmup_started_monotonic_usec":warmup_started,
+		"measurement_started_monotonic_usec":first,"measurement_ended_monotonic_usec":ended,
+		"warmup_elapsed_seconds":float(first - warmup_started) / 1000000.0,
+		"observer_history_start_usec":Array(history_start),"observer_history_end_usec":Array(history_end),
 		"elapsed_seconds":float(ended - first) / 1000000.0, "frame_intervals_ms":Array(frames),
 		"world_generation_start":generation_start,"world_generation_end":host.latest_snapshot.physics_world_generation,
 		"native_tick_start":tick_start, "native_tick_end":tick_end,
@@ -174,14 +183,20 @@ func _run() -> void:
 		"observations":observations, "single_injected_stall_ms":80 if injected else 0,
 		"scope":"Main callback wall intervals and observed completed native ticks; software hosted graphics, not physical display cadence"}
 	check(not host.simulation_worker.has_failed(), "native owner remains healthy")
+	check(first - warmup_started >= int(WARMUP_SECONDS * 1000000.0), "both arms receive the registered complete warmup")
 	check(generation_start == host.latest_snapshot.physics_world_generation, "measured window retains one native World generation")
 	if blueprint_enabled:
 		check(bool(result.blueprint_statistics.get("effective", false)), "blueprint is actually drawing in the pilot")
 	check(frames.size() > 5 and tick_end > tick_start, "render callbacks and semantic native steps both advance")
 	if enabled:
+		check(observer_start.history_size == 96 and observer_start.history_capacity == 96 and history_start.size() == 96,
+			"measured ON window begins with the complete actual 96-entry history")
+		check(history_start.size() == 96 and history_start[-1] - history_start[0] >= 95 * 200000,
+			"full history spans actual refresh time rather than synthetic prefill")
 		check(observer_end.sampling_calls > observer_start.sampling_calls and observer_end.draw_calls > observer_start.draw_calls,
 			"integrated overlay samples and draws during native play")
-		check(observer_end.history_size <= observer_end.history_capacity, "history remains bounded")
+		check(observer_end.history_size == 96 and observer_end.history_capacity == 96 and history_end.size() == 96,
+			"measured ON window ends with the complete bounded history")
 		check(ui.netgraph.model.latest.native_steps_per_second >= 0.0, "native rate is observable from actual accepted snapshot")
 		check(ui.netgraph.model.latest.actors == ui.applied.actors.size() and ui.netgraph.model.latest.bodies == body_count,
 			"actual actor/body counts match owned session")
