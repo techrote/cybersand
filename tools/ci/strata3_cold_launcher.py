@@ -286,7 +286,16 @@ def lifetime_reader(metrics):
     return Reader()
 
 
-def kill_owned_tree(process,reader):
+def admitted_lifetime_rows(reader, tree):
+    """Return only held identities actually admitted by the sampled process tree."""
+    if reader is None or tree is None:
+        return []
+    identities = set(tree.latest)
+    return [row for row in reader.final_rows()
+            if (row.get('pid'), row.get('start_id')) in identities]
+
+
+def kill_owned_tree(process,reader,tree=None):
     """Only clean up this launch, never unrelated processes or a reused PID."""
     if process.poll() is None:
         subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,timeout=20,check=False)
@@ -296,7 +305,7 @@ def kill_owned_tree(process,reader):
     from ctypes import wintypes as W
     reader.kernel.TerminateProcess.argtypes=[W.HANDLE,W.UINT]
     reader.kernel.TerminateProcess.restype=W.BOOL
-    for row in reader.final_rows():
+    for row in admitted_lifetime_rows(reader, tree):
         if row['exited']: continue
         handle=reader.kernel.OpenProcess(0x1000|0x0001,False,row['pid'])
         if not handle: continue
@@ -321,11 +330,12 @@ def persistent_readiness(text):
     return {'value':value,'line_sha256':hashlib.sha256(lines[0].encode('utf-8')).hexdigest()}
 
 
-def close_persistent_window(folder,reader,ready,observed_unix):
+def close_persistent_window(folder,reader,tree,ready,observed_unix):
     """Post normal WM_CLOSE only to the live, held packaged engine's window."""
     from ctypes import wintypes as W
     engine=normalized(ntpath.join(str(folder),GUI))
-    live=[row for row in reader.final_rows() if not row['exited'] and normalized(row['image_path'])==engine]
+    live=[row for row in admitted_lifetime_rows(reader, tree)
+          if not row['exited'] and normalized(row['image_path'])==engine]
     require(len(live)<=1,'Ambiguous live packaged Godot engine')
     if not live: return None
     target=live[0]
@@ -355,7 +365,8 @@ def close_persistent_window(folder,reader,ready,observed_unix):
     hwnd=windows[0]
     # Re-read the held process and HWND owner immediately before the only
     # mutating UI operation. An exited/reused/unowned target is never closed.
-    current=[row for row in reader.final_rows() if row['pid']==target['pid'] and row['start_id']==target['start_id']]
+    current=[row for row in admitted_lifetime_rows(reader, tree)
+             if row['pid']==target['pid'] and row['start_id']==target['start_id']]
     require(len(current)==1 and not current[0]['exited'] and normalized(current[0]['image_path'])==engine,
             'Persistent engine exited before normal window close')
     owner=W.DWORD()
@@ -395,19 +406,19 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
                 tree.sample()
                 if process.poll() is not None: break
                 if time.monotonic()-began>=180:
-                    timed_out=True;kill_owned_tree(process,reader);break
+                    timed_out=True;kill_owned_tree(process,reader,tree);break
                 if persistent and close_record is None:
                     ready=persistent_readiness((output/'process.log').read_text(encoding='utf-8',errors='replace'))
                     if ready is not None:
                         if ready_observed is None: ready_observed=time.time()
-                        close_record=close_persistent_window(folder,reader,ready,ready_observed)
+                        close_record=close_persistent_window(folder,reader,tree,ready,ready_observed)
                 time.sleep(min(metrics.SAMPLE_SECONDS,max(0.001,180-(time.monotonic()-began))))
             process.wait(timeout=10)
             tree.sample()
     except BaseException as error:
         failure=type(error).__name__+': '+str(error)
         if process is not None:
-            try: kill_owned_tree(process,reader)
+            try: kill_owned_tree(process,reader,tree)
             except BaseException as cleanup: cleanup_errors.append(type(cleanup).__name__+': '+str(cleanup))
     finally:
         duration=time.monotonic()-began
@@ -416,7 +427,7 @@ def execute_launcher(folder,output,metrics,*,persistent=False):
             if tree is not None: resources=tree.receipt()
         except BaseException as error: cleanup_errors.append('Resource receipt: '+str(error))
         try:
-            if reader is not None: rows=reader.final_rows()
+            if reader is not None: rows=admitted_lifetime_rows(reader,tree)
         except BaseException as error: cleanup_errors.append('Process lifetimes: '+str(error))
         finally:
             if reader is not None:

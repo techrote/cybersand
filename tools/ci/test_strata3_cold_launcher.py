@@ -212,12 +212,29 @@ class ColdControls(unittest.TestCase):
                  mock.patch.object(cold.subprocess,'Popen',return_value=process),\
                  mock.patch.object(cold,'kill_owned_tree',side_effect=RuntimeError('cleanup failed')) as cleanup:
                 self.reject(lambda:cold.execute_launcher(folder,folder/'evidence',metrics))
-                cleanup.assert_called_once_with(process,reader);reader.close.assert_called_once()
+                cleanup.assert_called_once_with(process,reader,None);reader.close.assert_called_once()
             receipt=json.loads((folder/'evidence/process.json').read_text())
             self.assertIn('tree constructor failed',receipt['failure'])
             self.assertEqual(receipt['cleanup_errors'],['RuntimeError: cleanup failed'])
             self.assertTrue((folder/'evidence/resources.json').is_file())
 
+
+    def test_rejected_pid_reuse_handle_is_not_owned_or_cleaned_up(self):
+        admitted={'pid':6296,'parent_pid':2032,'start_id':2000,'image_path':'git.exe',
+                  'exited':True,'exit_code':0,'creation_filetime_100ns':2000,
+                  'exit_filetime_100ns':2100,'lifetime_seconds':0.00001,'final_cpu_seconds':0.01}
+        # This mirrors the retained sequence-14 refusal: the system process was
+        # older than the later git.exe whose numeric PID appeared as its parent.
+        rejected={'pid':6356,'parent_pid':6296,'start_id':1000,'image_path':r'C:\\Windows\\System32\\winlogon.exe',
+                  'exited':False,'exit_code':259,'creation_filetime_100ns':1000,
+                  'exit_filetime_100ns':None,'lifetime_seconds':None,'final_cpu_seconds':0.125}
+        reader=mock.Mock();reader.final_rows.return_value=[admitted,rejected];reader.kernel=mock.Mock()
+        tree=types.SimpleNamespace(latest={(admitted['pid'],admitted['start_id']):dict(admitted)})
+        self.assertEqual(cold.admitted_lifetime_rows(reader,tree),[admitted])
+        self.assertEqual(cold.admitted_lifetime_rows(reader,None),[])
+        process=mock.Mock();process.poll.return_value=0
+        cold.kill_owned_tree(process,reader,tree)
+        reader.kernel.OpenProcess.assert_not_called()
 
     def test_dynamic_package_load_enters_required_source_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:

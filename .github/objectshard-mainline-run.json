@@ -1,6 +1,6 @@
 {
   "schema": "objectshard-mainline-campaign-v1",
-  "request_sequence": 15,
+  "request_sequence": 16,
   "phase": "delivery",
   "runtime_run": null,
   "runtime_attempt": null,
