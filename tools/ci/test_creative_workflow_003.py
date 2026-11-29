@@ -136,7 +136,7 @@ class ProcessReceiptTests(unittest.TestCase):
             for case in value["cases"]:
                 folder = root / case["name"]
                 folder.mkdir()
-                (folder / "process.log").write_text(PROCESS, encoding="utf-8")
+                (folder / "process.log").write_bytes(PROCESS.encode("utf-8"))
             value["cases"][0]["result"]["checks"] = 99
             summary = root / "summary.json"
             summary.write_text(json.dumps(value), encoding="utf-8")
