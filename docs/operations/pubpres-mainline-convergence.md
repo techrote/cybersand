@@ -125,6 +125,16 @@ material history or publication is cached. The original three preset packet
 hashes, mutation controls, invalid inputs, concurrent callers and weak-reference
 lifetime control are checked by the 20-assertion focused regression.
 
+**Current on branch `perf/workbench-native-admission-phases`:** the worker,
+host and native prepared candidate report diagnostic phase timings in the
+`terrain_packet` and `physical_adopted` spawn rows (never receipt or hash inputs).
+The retained-World native facts are captured only when a construction refusal
+needs them. Prepared Workbench terrain installs with the existing lock-step
+budget (128 chunks / 4 ms). On the physical owner machine the Mixed2048
+Place/Reset/Restore halt fell from about 0.93–1.05 s to 0.76–0.80 s. Refusal
+receipts stayed byte-identical. About 0.8 s remains, against the 250 ms objective.
+See the [dated evidence](../audits/2026-11-29-workbench-native-admission-phases.md).
+
 The [spawn witness](../../tools/pubpres_mainline/README.md) runs actual production
 Place/Reset/Restore, a real bounded keyboard pulse, coherent draw observation and
 real Rapier completion in Wave512 and Mixed2048. Recording-on and recording-off
