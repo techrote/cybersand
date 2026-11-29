@@ -185,3 +185,8 @@ policy from P coherent material-history presentation while retaining both reques
 selectors. See the [original six-arm replay and refusal evidence](../../docs/audits/pubpres-delivery-recovery-20261128/measurement-physical-owner-reader.md).
 The three primary comparisons are unchanged; FreeMass2048 is a separately selected
 optional secondary confirmation.
+
+The [9e8 optional FreeMass2048 raw review](../../docs/audits/pubpres-delivery-recovery-20261128/optional-freemass-9e8-raw-review.md)
+records a complete eligible six-arm confirmation with both registered directions
+not established. It remains separate from the original three primary comparisons
+and from later-source qualification.

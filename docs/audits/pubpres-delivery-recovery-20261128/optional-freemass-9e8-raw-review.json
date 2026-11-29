@@ -1,0 +1,1671 @@
+{
+  "schema": "pubpres-optional-freemass-raw-review-v1",
+  "run": 46206200786,
+  "attempt": 1,
+  "driver": "8ead192de3796e0c7cc91bcf7460a11e7ece7166",
+  "candidate": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+  "artifact": 15288323724,
+  "artifact_sha256": "71ce5c9aa221ecc251e7d695031b80f8b133e053c6268482ef5af3150590dd3c",
+  "summary_sha256": "24bc2b28d4ddda688a95d460c022da9999baed4fcdee8a0db1fc8d8e8613a28b",
+  "raw_checks": [
+    {
+      "arm": "0-M",
+      "custody": {
+        "role": "M",
+        "application_commit": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+        "application_tree": "ffbb3cdaf14c8971381df56317c2059f38954798",
+        "native_sha256": "e0a15be09681502c33b5a3282bae7db6e6e5bec7be39d3d74a64f96f060207b6",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "dc3fe0757b3d1c95e64544fa1689dfb45e7e2c59e745c097ab6d64f755bf0270",
+        "trace_sha256": "f2f4fb9eae6c2980fadd42a7e9e6f66497f7f7720a6f0ea0438520d4632834cb"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "M",
+        "genuine_physical_steps": 144,
+        "physical_step_start": 1,
+        "physical_step_end": 144,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 144,
+        "same_semantic_tick_physical_advances": 0,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 0,
+          "legacy-render-owner": 144
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 144
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 144,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    },
+    {
+      "arm": "1-P",
+      "custody": {
+        "role": "P",
+        "application_commit": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+        "application_tree": "ff8466056bf6cb736436a59181bbcb1245aced91",
+        "native_sha256": "619818a83a2c3f4514c70d095871bc1b450eb6c89f6376c88c6bc80e278d4e8c",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "ef505d68d8d9b2c69a6bc282bbbb3fb316fa1caa9f8a330f24ead1e832b2552b",
+        "trace_sha256": "3cac46f94641a598710218f9cd5a98d45aa349a308bb18c01ffc857eda5a1f96"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "P",
+        "genuine_physical_steps": 144,
+        "physical_step_start": 1,
+        "physical_step_end": 144,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 140,
+        "same_semantic_tick_physical_advances": 4,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 144,
+          "legacy-render-owner": 0
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 142,
+          "held_service": 2
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 144,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    },
+    {
+      "arm": "2-C",
+      "custody": {
+        "role": "C",
+        "application_commit": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+        "application_tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+        "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "5d0b0ae54255193ad9d1f3fdec5cee70f7ce8d1fc0a5890f5012f7b35ee73e5a",
+        "trace_sha256": "c529176ab0f3fd508a3f23d319b28614812d9af2f5c2721733c82bc564309fa0"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "C",
+        "genuine_physical_steps": 147,
+        "physical_step_start": 1,
+        "physical_step_end": 147,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 141,
+        "same_semantic_tick_physical_advances": 6,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 147,
+          "legacy-render-owner": 0
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 145,
+          "held_service": 2
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 147,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    },
+    {
+      "arm": "3-C",
+      "custody": {
+        "role": "C",
+        "application_commit": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+        "application_tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+        "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "6e508627f650c2fceb3d83d4d8332dc7e72b5e883ee0e7d05c1c313d3a543103",
+        "trace_sha256": "f94de1adc4e660add6c8a0d447d8ee608d76b5fd42eeae7a01028e4b10b7f0e8"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "C",
+        "genuine_physical_steps": 145,
+        "physical_step_start": 1,
+        "physical_step_end": 145,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 144,
+        "same_semantic_tick_physical_advances": 1,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 145,
+          "legacy-render-owner": 0
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 145
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 145,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    },
+    {
+      "arm": "4-P",
+      "custody": {
+        "role": "P",
+        "application_commit": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+        "application_tree": "ff8466056bf6cb736436a59181bbcb1245aced91",
+        "native_sha256": "619818a83a2c3f4514c70d095871bc1b450eb6c89f6376c88c6bc80e278d4e8c",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "abbb5849af82ffb8559e7601ec15c8741b0c1baec7942ce548c5b626f22975da",
+        "trace_sha256": "435fa1963f52151481cd8186fe82eca67000c3842a14b43c2cb0749ffb8bf1a5"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "P",
+        "genuine_physical_steps": 144,
+        "physical_step_start": 1,
+        "physical_step_end": 144,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 144,
+        "same_semantic_tick_physical_advances": 0,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 144,
+          "legacy-render-owner": 0
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 144
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 144,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    },
+    {
+      "arm": "5-M",
+      "custody": {
+        "role": "M",
+        "application_commit": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+        "application_tree": "ffbb3cdaf14c8971381df56317c2059f38954798",
+        "native_sha256": "e0a15be09681502c33b5a3282bae7db6e6e5bec7be39d3d74a64f96f060207b6",
+        "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "receipt_sha256": "6493e09598623e62a25e4078de951eb93b41464c2223a645ea13f9dc75a11ee8",
+        "trace_sha256": "4d7880eee7913741d9900e4b291591e5071617fd5f7549509dc54185b66b5180"
+      },
+      "coverage": {
+        "schema": "pubpres-measurement-observer-v2",
+        "source_role": "M",
+        "genuine_physical_steps": 144,
+        "physical_step_start": 1,
+        "physical_step_end": 144,
+        "semantic_native_tick_start": 1,
+        "semantic_native_tick_end": 144,
+        "same_semantic_tick_physical_advances": 0,
+        "material_publication_rows": {
+          "present": 0,
+          "absent": 0,
+          "legacy-render-owner": 144
+        },
+        "execution_provenance_rows": {
+          "physics_callback": 144
+        },
+        "input_segments": 11,
+        "steps_with_exact_consumed_command": 144,
+        "qualification": "observer evidence admitted only; not a matched performance cohort or physical acceptance"
+      },
+      "cpu_complete": true,
+      "statistics_exactly_reconstructed": true,
+      "process_exit": 0
+    }
+  ],
+  "cohort": {
+    "physical_outcome_parity": {
+      "arms": [
+        {
+          "arm": "M",
+          "index": 0,
+          "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 1011,
+            "attempted": 1011,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "P",
+          "index": 1,
+          "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 647,
+            "attempted": 647,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "C",
+          "index": 2,
+          "source": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 626,
+            "attempted": 626,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "C",
+          "index": 3,
+          "source": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 662,
+            "attempted": 662,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "P",
+          "index": 4,
+          "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 672,
+            "attempted": 672,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "M",
+          "index": 5,
+          "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+          "water_law": "freemass_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "b5c4b7a55f66406cbd99e71db72f6569124c06f51bdf5a8460593d1280674a46",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 1002,
+            "attempted": 1002,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        }
+      ],
+      "pairs": [
+        {
+          "left_index": 0,
+          "right_index": 1,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 2,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 3,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 5,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 2,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 3,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 4,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 3,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 3,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 3,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 4,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        }
+      ],
+      "same_source_pair_count": 3,
+      "same_source_pairs_equal": true,
+      "disposition": "Same-source equal-step body and admitted-move outcomes agree; cross-source outcomes are disclosed, not assumed.",
+      "scope": "Different-source speed deltas are whole-source comparisons. Identical initial workload alone does not establish identical physical outcomes. Repeated input admission counts remain explicit and can differ with cadence."
+    },
+    "all_equal_step_pairs_match": true,
+    "comparative_timing_window": "first_144_steps",
+    "registered_direction": {
+      "M": {
+        "window": "first_144_steps",
+        "reference_role": "M",
+        "all_candidate_rates_higher": true,
+        "all_candidate_gap_quantiles_lower": {
+          "p95": true,
+          "p99": true
+        },
+        "all_candidate_max_gaps_within_worst_reference": false,
+        "all_candidate_severe_counts_within_worst_reference": {
+          "100": true,
+          "250": true,
+          "500": true,
+          "1000": true
+        },
+        "repeatable_direction": false,
+        "disposition": "NOT_ESTABLISHED",
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "sampling_point_equivalence_verified": true,
+        "physical_outcome_attribution_qualified": true,
+        "attribution_scope": "First 144 genuine physical steps; exact body/input outcomes across all fifteen pairs and matching recorded sampling points are both required."
+      },
+      "P": {
+        "window": "first_144_steps",
+        "reference_role": "P",
+        "all_candidate_rates_higher": false,
+        "all_candidate_gap_quantiles_lower": {
+          "p95": false,
+          "p99": false
+        },
+        "all_candidate_max_gaps_within_worst_reference": false,
+        "all_candidate_severe_counts_within_worst_reference": {
+          "100": true,
+          "250": true,
+          "500": false,
+          "1000": true
+        },
+        "repeatable_direction": false,
+        "disposition": "NOT_ESTABLISHED",
+        "physical_completion_clock": "source_completed_step_usec",
+        "sampling_point_equivalence_verified": true,
+        "physical_outcome_attribution_qualified": true,
+        "attribution_scope": "First 144 genuine physical steps; exact body/input outcomes across all fifteen pairs and matching recorded sampling points are both required."
+      }
+    },
+    "physical_targets": [
+      {
+        "role": "M",
+        "index": 0,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "p95_ms": 618.6095,
+        "maximum_including_censored_boundaries_ms": 899.709,
+        "p95_deficit_ms": 518.6095,
+        "maximum_deficit_ms": 649.709
+      },
+      {
+        "role": "P",
+        "index": 1,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 333.2267,
+        "maximum_including_censored_boundaries_ms": 611.979,
+        "p95_deficit_ms": 233.2267,
+        "maximum_deficit_ms": 361.97900000000004
+      },
+      {
+        "role": "C",
+        "index": 2,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 352.04549999999995,
+        "maximum_including_censored_boundaries_ms": 925.667,
+        "p95_deficit_ms": 252.04549999999995,
+        "maximum_deficit_ms": 675.667
+      },
+      {
+        "role": "C",
+        "index": 3,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 330.6842,
+        "maximum_including_censored_boundaries_ms": 967.796,
+        "p95_deficit_ms": 230.68419999999998,
+        "maximum_deficit_ms": 717.796
+      },
+      {
+        "role": "P",
+        "index": 4,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 333.2051,
+        "maximum_including_censored_boundaries_ms": 614.519,
+        "p95_deficit_ms": 233.20510000000002,
+        "maximum_deficit_ms": 364.519
+      },
+      {
+        "role": "M",
+        "index": 5,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "p95_ms": 663.5385000000002,
+        "maximum_including_censored_boundaries_ms": 965.579,
+        "p95_deficit_ms": 563.5385000000002,
+        "maximum_deficit_ms": 715.579
+      }
+    ],
+    "comparative_timing_qualified": true,
+    "scope": "First-144 comparison only. Whole-capture rates/tails/targets are descriptive; raw direction remains descriptive if any of fifteen equal-step body/input outcomes differs. No physical monitor acceptance."
+  },
+  "raw_files": {
+    "campaign.json": "679115ec211375a07fd4cc90a25e33e65a6d0c236c1525b64e940208213e6a2b",
+    "freemass_2048_follow\\0-M\\analysis.json": "20a45acb34a961f4c2c62dfa58d0b9ce60de8d8ae9624363e02332198246d6e2",
+    "freemass_2048_follow\\0-M\\arm.json": "cbece59edc265c29cd8156482932b950eb9837d05ff133a2cbfc1fe00b0f8a56",
+    "freemass_2048_follow\\0-M\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\0-M\\process-cpu.json": "9b3a0637248de52c2c019544968e0e008c7834c357065da4e09e18fba04902b6",
+    "freemass_2048_follow\\0-M\\process-memory.json": "5c8fd73c24ff02e7a7081236d40f73dc2082a4d9ab16c277988070888d9841dd",
+    "freemass_2048_follow\\0-M\\process.json": "f0221e2bebb4f54c8e1f68605f93664f94fe4706afc1c972eef9849f2f741ec5",
+    "freemass_2048_follow\\0-M\\receipt-after.png": "17d3942e27e167ee3ced278f5c187d3fd24f00651b47261cd83aaca769ad8dfc",
+    "freemass_2048_follow\\0-M\\receipt-before.png": "ab8b29cb39c51ed55fc7c5573d3a972dcd9894f5a2edbe16de6e5cb9885d1aed",
+    "freemass_2048_follow\\0-M\\receipt-causal-events.jsonl": "535c8b854549dc0e36bcb9bbb0bf411ca881c839505a4f8ad44e662deb08a7d6",
+    "freemass_2048_follow\\0-M\\receipt-events.jsonl": "f2f4fb9eae6c2980fadd42a7e9e6f66497f7f7720a6f0ea0438520d4632834cb",
+    "freemass_2048_follow\\0-M\\receipt.json": "dc3fe0757b3d1c95e64544fa1689dfb45e7e2c59e745c097ab6d64f755bf0270",
+    "freemass_2048_follow\\0-M\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\0-M\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df",
+    "freemass_2048_follow\\1-P\\analysis.json": "f00103948cab184277eb0719e316cc89f994711adbbfb26d8b126a8953418223",
+    "freemass_2048_follow\\1-P\\arm.json": "05877d06e6f798753a1335c5f0d9ba8e59359f8aef7915ecaf4626b9e31157ef",
+    "freemass_2048_follow\\1-P\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\1-P\\process-cpu.json": "319391e782ffc11d4d573dcd4555a319b949ff6e010685cdc10745a2b24a37fa",
+    "freemass_2048_follow\\1-P\\process-memory.json": "d2f085946c52ab9f50cb2e6d0ec0304357ca0926f48f109345971710b856d08f",
+    "freemass_2048_follow\\1-P\\process.json": "329e72f70f53a576250db54fc763ff90c887375286ff9e49ab891e680ab93299",
+    "freemass_2048_follow\\1-P\\receipt-after.png": "adf1623510f15e0fc065794a87a0322c11fcbc78f575040a34e696fd3e3e43d7",
+    "freemass_2048_follow\\1-P\\receipt-before.png": "ea8d3055af09e334541f3e1623b4624df9b5dc51c73d1a1dfd71e48420f72f94",
+    "freemass_2048_follow\\1-P\\receipt-causal-events.jsonl": "6452c266d74d4a0419e3ceca8502a460fde9c76dc8c0dee16ec0229f2724569c",
+    "freemass_2048_follow\\1-P\\receipt-events.jsonl": "3cac46f94641a598710218f9cd5a98d45aa349a308bb18c01ffc857eda5a1f96",
+    "freemass_2048_follow\\1-P\\receipt.json": "ef505d68d8d9b2c69a6bc282bbbb3fb316fa1caa9f8a330f24ead1e832b2552b",
+    "freemass_2048_follow\\1-P\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\1-P\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df",
+    "freemass_2048_follow\\2-C\\analysis.json": "c509c1a434d137b4dcd2936fa105bb60275c82668943ab5d221e572bf630b4d4",
+    "freemass_2048_follow\\2-C\\arm.json": "6f008be8176f3baf92f3a95f1a630e533efe862cd0253d66d0dace36d9dc013a",
+    "freemass_2048_follow\\2-C\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\2-C\\process-cpu.json": "ff880af6745c2bc234f07bdebb0fa026c5c69a730fe41da53f697091b4fdb77c",
+    "freemass_2048_follow\\2-C\\process-memory.json": "8df4aba11a960daed94a6bfa101733e0952e412229481231997072968cbe9006",
+    "freemass_2048_follow\\2-C\\process.json": "ca14bfb7ea683d7b70fb953ff445a45ba3a7deef5633d2c75dfff5428fdd3f6b",
+    "freemass_2048_follow\\2-C\\receipt-after.png": "f53b64c4aa4497a72719b0b6b32f247cf70bcd379e22198843873823f5112546",
+    "freemass_2048_follow\\2-C\\receipt-before.png": "17e112984362df9be845fae969f183e91fe99c9daf2e3ddc7ad13c4b286a9d4c",
+    "freemass_2048_follow\\2-C\\receipt-causal-events.jsonl": "87dfb9ede759108f94f18b53dce57b455b14313a1d74abe121e9917785afd16b",
+    "freemass_2048_follow\\2-C\\receipt-events.jsonl": "c529176ab0f3fd508a3f23d319b28614812d9af2f5c2721733c82bc564309fa0",
+    "freemass_2048_follow\\2-C\\receipt.json": "5d0b0ae54255193ad9d1f3fdec5cee70f7ce8d1fc0a5890f5012f7b35ee73e5a",
+    "freemass_2048_follow\\2-C\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\2-C\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df",
+    "freemass_2048_follow\\3-C\\analysis.json": "b826c2d67a2720fd02a6228c74ce4af35bbd7a701c82123c50cbf7ac76778987",
+    "freemass_2048_follow\\3-C\\arm.json": "6e7983944c594adb52a17ba35f67f1d3aa88233d0f0207a929ef247f8f1e381e",
+    "freemass_2048_follow\\3-C\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\3-C\\process-cpu.json": "b82dcb00b4679fc21685950ea6f80bbae2dc3a385f25b8ba251771523fecfa8e",
+    "freemass_2048_follow\\3-C\\process-memory.json": "c55ca4f24585ed3a70f0576dac0531b2e01108c8996ccc0d3c069e26318335c3",
+    "freemass_2048_follow\\3-C\\process.json": "9027996e5627e990df8f525a384361b81db27acf16f7c652c6804951101ce16b",
+    "freemass_2048_follow\\3-C\\receipt-after.png": "05eda94552f6abf967d66dcec7710da57635569f58004d56d9470e4be20b8804",
+    "freemass_2048_follow\\3-C\\receipt-before.png": "84d2a6f06af1b0a2ceee7edcdd2180370131e6883c39e3d67203ac20dbad5fef",
+    "freemass_2048_follow\\3-C\\receipt-causal-events.jsonl": "958dd07052c71c765a0d40a5a1d5f2a54ee1dfbfcf5ca9791b34c4b8a79cd95c",
+    "freemass_2048_follow\\3-C\\receipt-events.jsonl": "f94de1adc4e660add6c8a0d447d8ee608d76b5fd42eeae7a01028e4b10b7f0e8",
+    "freemass_2048_follow\\3-C\\receipt.json": "6e508627f650c2fceb3d83d4d8332dc7e72b5e883ee0e7d05c1c313d3a543103",
+    "freemass_2048_follow\\3-C\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\3-C\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df",
+    "freemass_2048_follow\\4-P\\analysis.json": "86b7c851f528dc9ba81c14058a95e5bc1e6584a078deeeda47b3c8dc7413b22b",
+    "freemass_2048_follow\\4-P\\arm.json": "d9f14b4b4d9900253045bd13b35d7d4df6a581a34ae606088957e78a8c6a0753",
+    "freemass_2048_follow\\4-P\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\4-P\\process-cpu.json": "66cd0e957d8233e5fdc84bf1b6d6e09c5545c5cc1e6d6d231cbbe638990ffc59",
+    "freemass_2048_follow\\4-P\\process-memory.json": "79d5a8f0495cee44bb8cd1ddf333709886fd38203b4ea23e75b77ab565ef3849",
+    "freemass_2048_follow\\4-P\\process.json": "dd8658536865b43ef76e61c6b478d204fbdeea52588e4471697b48113839a403",
+    "freemass_2048_follow\\4-P\\receipt-after.png": "86ea7a80fd78760133f6a5de94232b676c5a396639199eb37ad20f2f7ed1a5d3",
+    "freemass_2048_follow\\4-P\\receipt-before.png": "acbec1fafc707e8161d2c6cadd1b8417de81f2478668126332fe7c97fa4ccb45",
+    "freemass_2048_follow\\4-P\\receipt-causal-events.jsonl": "c9313ef772fe0c430eefd0bc5e7257f8bc75e85b796690e281c1645124dd8825",
+    "freemass_2048_follow\\4-P\\receipt-events.jsonl": "435fa1963f52151481cd8186fe82eca67000c3842a14b43c2cb0749ffb8bf1a5",
+    "freemass_2048_follow\\4-P\\receipt.json": "abbb5849af82ffb8559e7601ec15c8741b0c1baec7942ce548c5b626f22975da",
+    "freemass_2048_follow\\4-P\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\4-P\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df",
+    "freemass_2048_follow\\5-M\\analysis.json": "aaf10d938c5750278a4eef3ede5b631f71f14e78d8cff732588409c872e3b9d6",
+    "freemass_2048_follow\\5-M\\arm.json": "3ebd413cc283c283c4ff8427de42653ef1e7420a74cb33a4919371baa9694746",
+    "freemass_2048_follow\\5-M\\godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+    "freemass_2048_follow\\5-M\\process-cpu.json": "2248c5c6dc314554defaa4cee988c85597815034ace031451bec54a555e93f31",
+    "freemass_2048_follow\\5-M\\process-memory.json": "a185b12f81aac0f4209ab216835039a4057200a8730cc77f116367110f327884",
+    "freemass_2048_follow\\5-M\\process.json": "fb686599248ae8a75e2afd5cbfaa060f7645d4566fd9516389125bace4992655",
+    "freemass_2048_follow\\5-M\\receipt-after.png": "fc35be3363bcb4da32c57f190a651a583204615bc871c0b318fb0ef1c16fe6e4",
+    "freemass_2048_follow\\5-M\\receipt-before.png": "002adc5c7c64c833a7b35863e494cd849af30655abe77c1b5ad2ce17a4368394",
+    "freemass_2048_follow\\5-M\\receipt-causal-events.jsonl": "9a2a21a2e0ef0fc262e7fd130af6900ca1a92cf16e21475d295e3b1e05e5112e",
+    "freemass_2048_follow\\5-M\\receipt-events.jsonl": "4d7880eee7913741d9900e4b291591e5071617fd5f7549509dc54185b66b5180",
+    "freemass_2048_follow\\5-M\\receipt.json": "6493e09598623e62a25e4078de951eb93b41464c2223a645ea13f9dc75a11ee8",
+    "freemass_2048_follow\\5-M\\stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "freemass_2048_follow\\5-M\\stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+  },
+  "scope": "Separately selected optional secondary FreeMass2048 confirmation only; original three primary cases are separate.",
+  "measurements": [
+    {
+      "index": 0,
+      "role": "M",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 154046645,
+          "end_usec": 202799507,
+          "duration_seconds": 48.752862,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 2.9536727505351377,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 899.709,
+            "p50": 315.396,
+            "p95": 618.6095,
+            "p99": 890.16002
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 118,
+              "chains": 26,
+              "longest_chain": 15
+            },
+            "250": {
+              "count": 116,
+              "chains": 28,
+              "longest_chain": 15
+            },
+            "500": {
+              "count": 32,
+              "chains": 29,
+              "longest_chain": 2
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 369.73,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 48.777048,
+        "completed_native_ticks": 145,
+        "completed_rapier_steps": 144,
+        "completed_rapier_simulation_seconds": 2.400000000000005,
+        "physical_simulation_seconds_per_wall_second": 0.04920346963186466,
+        "native_ticks_per_second": 2.9727096235918173,
+        "rapier_steps_per_second": 2.9522081779118734,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "physical_gap_ms": {
+          "count": 143,
+          "max": 899.709,
+          "p50": 315.396,
+          "p95": 618.6095,
+          "p99": 890.16002
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 118,
+            "chains": 26,
+            "longest_chain": 15
+          },
+          "250": {
+            "count": 116,
+            "chains": 28,
+            "longest_chain": 15
+          },
+          "500": {
+            "count": 32,
+            "chains": 29,
+            "longest_chain": 2
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 156,
+          "max": 908.032,
+          "p50": 314.3965,
+          "p95": 601.7135000000001,
+          "p99": 894.6645499999998
+        },
+        "material_age_at_main_end_ms": {
+          "count": 157,
+          "max": 2355.265,
+          "p50": 492.029,
+          "p95": 890.9745999999999,
+          "p99": 2341.80532
+        }
+      },
+      "command_counts": {
+        "accepted": 1011,
+        "attempted": 1011,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 741,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 3144,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 99605,
+        "external_sampler_max_read_usec": 22213,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403858594246544",
+        "first_sample_elapsed_ms": 0.0,
+        "last_sample_elapsed_ms": 205483.9999999999,
+        "observed_interval_seconds": 205.48399999999992,
+        "observed_user_seconds": 636.78125,
+        "observed_kernel_seconds": 2.65625,
+        "mean_cpu_core_equivalents": 3.111860290825564,
+        "last_cumulative_user_seconds": 636.78125,
+        "last_cumulative_kernel_seconds": 2.65625,
+        "maximum_sample_gap_ms": 437.9999999998836
+      },
+      "memory": {
+        "godot_static_peak_bytes": 333765599,
+        "reported_video_final_bytes": 63781659.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    },
+    {
+      "index": 1,
+      "role": "P",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 121174409,
+          "end_usec": 148854734,
+          "duration_seconds": 27.680325,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.202251057384623,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 611.981,
+            "p50": 242.554,
+            "p95": 333.20930000000004,
+            "p99": 466.47674000000256
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 90,
+              "chains": 46,
+              "longest_chain": 8
+            },
+            "250": {
+              "count": 71,
+              "chains": 43,
+              "longest_chain": 8
+            },
+            "500": {
+              "count": 2,
+              "chains": 2,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 83.585,
+          "physical_no_step_suffix_ms": 0.0
+        },
+        "source_completed_step_usec": {
+          "physical_completion_clock": "source_completed_step_usec",
+          "start_usec": 121174409,
+          "end_usec": 148854656,
+          "duration_seconds": 27.680247,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.2022657167762985,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 611.979,
+            "p50": 242.539,
+            "p95": 333.2267,
+            "p99": 466.47700000000253
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 90,
+              "chains": 46,
+              "longest_chain": 8
+            },
+            "250": {
+              "count": 71,
+              "chains": 43,
+              "longest_chain": 8
+            },
+            "500": {
+              "count": 2,
+              "chains": 2,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 83.497,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 27.680833,
+        "completed_native_ticks": 140,
+        "completed_rapier_steps": 144,
+        "completed_rapier_simulation_seconds": 2.400000000000005,
+        "physical_simulation_seconds_per_wall_second": 0.0867025930903165,
+        "native_ticks_per_second": 5.057651263601786,
+        "rapier_steps_per_second": 5.202155585418979,
+        "physical_completion_clock": "source_completed_step_usec",
+        "physical_gap_ms": {
+          "count": 143,
+          "max": 611.979,
+          "p50": 242.539,
+          "p95": 333.2267,
+          "p99": 466.47700000000253
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 90,
+            "chains": 46,
+            "longest_chain": 8
+          },
+          "250": {
+            "count": 71,
+            "chains": 43,
+            "longest_chain": 8
+          },
+          "500": {
+            "count": 2,
+            "chains": 2,
+            "longest_chain": 1
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 83,
+          "max": 636.588,
+          "p50": 333.75,
+          "p95": 591.2900000000001,
+          "p99": 609.7223400000003
+        },
+        "material_age_at_main_end_ms": {
+          "count": 84,
+          "max": 2064.465,
+          "p50": 295.358,
+          "p95": 619.91625,
+          "p99": 2050.8280999999997
+        }
+      },
+      "command_counts": {
+        "accepted": 647,
+        "attempted": 647,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 515,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 7280,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 226334,
+        "external_sampler_max_read_usec": 173096,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403860673144898",
+        "first_sample_elapsed_ms": 0.0,
+        "last_sample_elapsed_ms": 151609.9999999999,
+        "observed_interval_seconds": 151.6099999999999,
+        "observed_user_seconds": 412.578125,
+        "observed_kernel_seconds": 1.828125,
+        "mean_cpu_core_equivalents": 2.7333701602796667,
+        "last_cumulative_user_seconds": 412.578125,
+        "last_cumulative_kernel_seconds": 1.828125,
+        "maximum_sample_gap_ms": 500.0
+      },
+      "memory": {
+        "godot_static_peak_bytes": 343198954,
+        "reported_video_final_bytes": 57460059.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    },
+    {
+      "index": 2,
+      "role": "C",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 114584956,
+          "end_usec": 142114579,
+          "duration_seconds": 27.529623,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.230729094982521,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 925.667,
+            "p50": 197.048,
+            "p95": 353.7442000000001,
+            "p99": 595.3343600000001
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 81,
+              "chains": 50,
+              "longest_chain": 7
+            },
+            "250": {
+              "count": 68,
+              "chains": 50,
+              "longest_chain": 5
+            },
+            "500": {
+              "count": 6,
+              "chains": 5,
+              "longest_chain": 2
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 83.449,
+          "physical_no_step_suffix_ms": 0.0
+        },
+        "source_completed_step_usec": {
+          "physical_completion_clock": "source_completed_step_usec",
+          "start_usec": 114584956,
+          "end_usec": 142114545,
+          "duration_seconds": 27.529589,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.230735555114898,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 925.667,
+            "p50": 197.054,
+            "p95": 353.75100000000003,
+            "p99": 595.33504
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 81,
+              "chains": 50,
+              "longest_chain": 7
+            },
+            "250": {
+              "count": 68,
+              "chains": 50,
+              "longest_chain": 5
+            },
+            "500": {
+              "count": 6,
+              "chains": 5,
+              "longest_chain": 2
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 83.41,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 27.566495,
+        "completed_native_ticks": 142,
+        "completed_rapier_steps": 147,
+        "completed_rapier_simulation_seconds": 2.450000000000005,
+        "physical_simulation_seconds_per_wall_second": 0.08887600690621006,
+        "native_ticks_per_second": 5.151180808441552,
+        "rapier_steps_per_second": 5.332560414372592,
+        "physical_completion_clock": "source_completed_step_usec",
+        "physical_gap_ms": {
+          "count": 146,
+          "max": 925.667,
+          "p50": 186.7255,
+          "p95": 352.04549999999995,
+          "p99": 595.2619000000001
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 81,
+            "chains": 50,
+            "longest_chain": 7
+          },
+          "250": {
+            "count": 68,
+            "chains": 50,
+            "longest_chain": 5
+          },
+          "500": {
+            "count": 6,
+            "chains": 5,
+            "longest_chain": 2
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 83,
+          "max": 883.626,
+          "p50": 332.961,
+          "p95": 603.3927000000001,
+          "p99": 686.8383000000016
+        },
+        "material_age_at_main_end_ms": {
+          "count": 84,
+          "max": 1946.685,
+          "p50": 294.87149999999997,
+          "p95": 829.5430999999986,
+          "p99": 1932.21893
+        }
+      },
+      "command_counts": {
+        "accepted": 626,
+        "attempted": 626,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 492,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 6568,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 52418,
+        "external_sampler_max_read_usec": 3684,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403862213083207",
+        "first_sample_elapsed_ms": 15.000000000100044,
+        "last_sample_elapsed_ms": 144827.99999999997,
+        "observed_interval_seconds": 144.81299999999987,
+        "observed_user_seconds": 402.828125,
+        "observed_kernel_seconds": 1.703125,
+        "mean_cpu_core_equivalents": 2.7934733069544886,
+        "last_cumulative_user_seconds": 402.828125,
+        "last_cumulative_kernel_seconds": 1.703125,
+        "maximum_sample_gap_ms": 484.99999999989814
+      },
+      "memory": {
+        "godot_static_peak_bytes": 357086727,
+        "reported_video_final_bytes": 57463203.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    },
+    {
+      "index": 3,
+      "role": "C",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 118135800,
+          "end_usec": 146446872,
+          "duration_seconds": 28.311072,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.086349255867104,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 603.894,
+            "p50": 256.611,
+            "p95": 330.7547,
+            "p99": 481.1833600000003
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 87,
+              "chains": 48,
+              "longest_chain": 12
+            },
+            "250": {
+              "count": 72,
+              "chains": 46,
+              "longest_chain": 8
+            },
+            "500": {
+              "count": 1,
+              "chains": 1,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 967.83,
+          "physical_no_step_suffix_ms": 0.0
+        },
+        "source_completed_step_usec": {
+          "physical_completion_clock": "source_completed_step_usec",
+          "start_usec": 118135800,
+          "end_usec": 146446835,
+          "duration_seconds": 28.311035,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.086355903272346,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 603.895,
+            "p50": 256.604,
+            "p95": 330.7528,
+            "p99": 481.18936000000025
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 87,
+              "chains": 48,
+              "longest_chain": 12
+            },
+            "250": {
+              "count": 72,
+              "chains": 46,
+              "longest_chain": 8
+            },
+            "500": {
+              "count": 1,
+              "chains": 1,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 967.796,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 28.504896,
+        "completed_native_ticks": 145,
+        "completed_rapier_steps": 145,
+        "completed_rapier_simulation_seconds": 2.416666666666672,
+        "physical_simulation_seconds_per_wall_second": 0.08478075719576987,
+        "native_ticks_per_second": 5.086845431746181,
+        "rapier_steps_per_second": 5.086845431746181,
+        "physical_completion_clock": "source_completed_step_usec",
+        "physical_gap_ms": {
+          "count": 144,
+          "max": 603.895,
+          "p50": 250.37,
+          "p95": 330.6842,
+          "p99": 480.96693999999985
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 87,
+            "chains": 48,
+            "longest_chain": 12
+          },
+          "250": {
+            "count": 72,
+            "chains": 46,
+            "longest_chain": 8
+          },
+          "500": {
+            "count": 1,
+            "chains": 1,
+            "longest_chain": 1
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 85,
+          "max": 880.818,
+          "p50": 332.705,
+          "p95": 547.8507999999993,
+          "p99": 663.0681599999991
+        },
+        "material_age_at_main_end_ms": {
+          "count": 86,
+          "max": 2046.161,
+          "p50": 298.779,
+          "p95": 625.8725000000001,
+          "p99": 2039.5505500000002
+        }
+      },
+      "command_counts": {
+        "accepted": 662,
+        "attempted": 662,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 508,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 5612,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 64152,
+        "external_sampler_max_read_usec": 7456,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403863685758359",
+        "first_sample_elapsed_ms": 0.0,
+        "last_sample_elapsed_ms": 149141.0000000001,
+        "observed_interval_seconds": 149.14100000000008,
+        "observed_user_seconds": 408.109375,
+        "observed_kernel_seconds": 1.953125,
+        "mean_cpu_core_equivalents": 2.749495443908783,
+        "last_cumulative_user_seconds": 408.109375,
+        "last_cumulative_kernel_seconds": 1.953125,
+        "maximum_sample_gap_ms": 469.0000000000582
+      },
+      "memory": {
+        "godot_static_peak_bytes": 357762103,
+        "reported_video_final_bytes": 57463203.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    },
+    {
+      "index": 4,
+      "role": "P",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 114899695,
+          "end_usec": 143342187,
+          "duration_seconds": 28.442492,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.062847517017848,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 614.521,
+            "p50": 268.523,
+            "p95": 333.18530000000004,
+            "p99": 581.9490400000003
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 89,
+              "chains": 48,
+              "longest_chain": 8
+            },
+            "250": {
+              "count": 74,
+              "chains": 48,
+              "longest_chain": 5
+            },
+            "500": {
+              "count": 3,
+              "chains": 3,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 85.779,
+          "physical_no_step_suffix_ms": 0.0
+        },
+        "source_completed_step_usec": {
+          "physical_completion_clock": "source_completed_step_usec",
+          "start_usec": 114899695,
+          "end_usec": 143342108,
+          "duration_seconds": 28.442413,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 5.062861579290056,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 614.519,
+            "p50": 268.523,
+            "p95": 333.2051,
+            "p99": 581.9521200000003
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 89,
+              "chains": 48,
+              "longest_chain": 8
+            },
+            "250": {
+              "count": 74,
+              "chains": 48,
+              "longest_chain": 5
+            },
+            "500": {
+              "count": 3,
+              "chains": 3,
+              "longest_chain": 1
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 85.678,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 28.610179,
+        "completed_native_ticks": 145,
+        "completed_rapier_steps": 144,
+        "completed_rapier_simulation_seconds": 2.400000000000005,
+        "physical_simulation_seconds_per_wall_second": 0.08388622804492082,
+        "native_ticks_per_second": 5.068126277713956,
+        "rapier_steps_per_second": 5.03317368269524,
+        "physical_completion_clock": "source_completed_step_usec",
+        "physical_gap_ms": {
+          "count": 143,
+          "max": 614.519,
+          "p50": 268.523,
+          "p95": 333.2051,
+          "p99": 581.9521200000003
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 89,
+            "chains": 48,
+            "longest_chain": 8
+          },
+          "250": {
+            "count": 74,
+            "chains": 48,
+            "longest_chain": 5
+          },
+          "500": {
+            "count": 3,
+            "chains": 3,
+            "longest_chain": 1
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 85,
+          "max": 611.109,
+          "p50": 336.365,
+          "p95": 559.5605999999997,
+          "p99": 609.471
+        },
+        "material_age_at_main_end_ms": {
+          "count": 86,
+          "max": 2039.76,
+          "p50": 293.152,
+          "p95": 634.0677499999999,
+          "p99": 2025.2182
+        }
+      },
+      "command_counts": {
+        "accepted": 672,
+        "attempted": 672,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 493,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 3616,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 54505,
+        "external_sampler_max_read_usec": 4023,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403865200218494",
+        "first_sample_elapsed_ms": 15.999999999849024,
+        "last_sample_elapsed_ms": 146062.99999999988,
+        "observed_interval_seconds": 146.04700000000003,
+        "observed_user_seconds": 409.3125,
+        "observed_kernel_seconds": 1.625,
+        "mean_cpu_core_equivalents": 2.8137346196772266,
+        "last_cumulative_user_seconds": 409.3125,
+        "last_cumulative_kernel_seconds": 1.625,
+        "maximum_sample_gap_ms": 500.0
+      },
+      "memory": {
+        "godot_static_peak_bytes": 343408330,
+        "reported_video_final_bytes": 57460059.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    },
+    {
+      "index": 5,
+      "role": "M",
+      "first_144_clock_views": {
+        "post_complete_hook_entry_upper_bound": {
+          "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+          "start_usec": 154345385,
+          "end_usec": 205606266,
+          "duration_seconds": 51.260881,
+          "completed_rapier_steps": 144,
+          "rapier_steps_per_second": 2.8091596787031423,
+          "physical_gap_ms": {
+            "count": 143,
+            "max": 915.64,
+            "p50": 317.363,
+            "p95": 663.5385000000002,
+            "p99": 914.03416
+          },
+          "physical_severe_gaps_ms": {
+            "100": {
+              "count": 117,
+              "chains": 26,
+              "longest_chain": 15
+            },
+            "250": {
+              "count": 111,
+              "chains": 31,
+              "longest_chain": 12
+            },
+            "500": {
+              "count": 40,
+              "chains": 37,
+              "longest_chain": 2
+            },
+            "1000": {
+              "count": 0,
+              "chains": 0,
+              "longest_chain": 0
+            }
+          },
+          "physical_no_step_prefix_ms": 965.579,
+          "physical_no_step_suffix_ms": 0.0
+        }
+      },
+      "whole_capture": {
+        "duration_seconds": 51.331558,
+        "completed_native_ticks": 145,
+        "completed_rapier_steps": 144,
+        "completed_rapier_simulation_seconds": 2.400000000000005,
+        "physical_simulation_seconds_per_wall_second": 0.04675486374288512,
+        "native_ticks_per_second": 2.824773017799304,
+        "rapier_steps_per_second": 2.8052918245731018,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "physical_gap_ms": {
+          "count": 143,
+          "max": 915.64,
+          "p50": 317.363,
+          "p95": 663.5385000000002,
+          "p99": 914.03416
+        },
+        "physical_severe_gaps_ms": {
+          "100": {
+            "count": 117,
+            "chains": 26,
+            "longest_chain": 15
+          },
+          "250": {
+            "count": 111,
+            "chains": 31,
+            "longest_chain": 12
+          },
+          "500": {
+            "count": 40,
+            "chains": 37,
+            "longest_chain": 2
+          },
+          "1000": {
+            "count": 0,
+            "chains": 0,
+            "longest_chain": 0
+          }
+        },
+        "post_draw_callback_gap_ms": {
+          "count": 165,
+          "max": 935.157,
+          "p50": 314.613,
+          "p95": 813.6574000000028,
+          "p99": 896.6300800000004
+        },
+        "material_age_at_main_end_ms": {
+          "count": 166,
+          "max": 2269.27,
+          "p50": 453.18399999999997,
+          "p95": 904.0632499999999,
+          "p99": 2249.92305
+        }
+      },
+      "command_counts": {
+        "accepted": 1002,
+        "attempted": 1002,
+        "rejected": 0
+      },
+      "cpu": {
+        "schema": "pubpres-final-process-cpu-summary-v1",
+        "complete": true,
+        "problems": [],
+        "samples": 750,
+        "sample_errors": 0,
+        "dropped": 0,
+        "expected_pid": 7588,
+        "sampler_sha256": "a1e56c7b2b5c9012b4be995f58dece8adf336fac1122d327577aa2578d67fe59",
+        "external_sampler_wall_usec": 659479,
+        "external_sampler_max_read_usec": 576832,
+        "scope": "Actual owned Godot process CPU accounting, all its threads. Includes scene setup and capture inside the sampled process lifetime. Samples are not aligned to Godot capture clocks. The unobserved launch/exit tail is excluded from interval deltas; last cumulative counters are lower bounds on lifetime CPU. Read time for successful and failed queries is external sampler wall cost, not Godot CPU; elapsed_ms marks query request, not an instantaneous kernel accounting timestamp. No GPU busy-time or hardware utilization claim.",
+        "creation_identity": "windows-filetime:134403866683430880",
+        "first_sample_elapsed_ms": 14.99999999987267,
+        "last_sample_elapsed_ms": 208592.99999999985,
+        "observed_interval_seconds": 208.57799999999997,
+        "observed_user_seconds": 644.0,
+        "observed_kernel_seconds": 2.46875,
+        "mean_cpu_core_equivalents": 3.099410052833952,
+        "last_cumulative_user_seconds": 644.0,
+        "last_cumulative_kernel_seconds": 2.46875,
+        "maximum_sample_gap_ms": 860.000000000131
+      },
+      "memory": {
+        "godot_static_peak_bytes": 331541372,
+        "reported_video_final_bytes": 63781659.0
+      },
+      "observation_limits": [
+        "Native completion common clock is existing post-tick result-capture entry; exact legacy completion timestamp is unavailable.",
+        "frame_post_draw is callback delivery, not hardware GPU completion or scanout.",
+        "Final gameplay state endpoints may have different tick counts; only first-144-step trajectories have equal physical-step endpoints.",
+        "Current GPU bytes are compared with source CPU bytes. Both-plane history parity is a separate retained transition oracle.",
+        "This fixed actor-input test does not replace human contact, painting, camera movement, authoring, save/reopen or physical Windows/NVIDIA acceptance.",
+        "Every actual command attempt and admission is recorded; repeated callbacks preserve historical input refresh, so admitted command counts can differ by source cadence.",
+        "Once-per-step is a separately labelled diagnostic requiring equal-step body and admitted-move parity before use. Six-tick input leases expire by completed physical ticks, not wall time.",
+        "Render owner must match safe/separate in every arm. Next delivered frame_post_draw callback is not an upload-specific draw receipt.",
+        "Reduced-observer calibration disables detailed Main/worker traces and participation sampling; the completed-step/body and command oracle remains. It is not an uninstrumented owner run.",
+        "The historical Wave cohort explicitly requests one round, core reference parameters, no spill and no ballistic transport. Current owner gameplay Wave defaults are a separate workload.",
+        "Same-frame continuation is at most one nonblocking attempt within the latest withheld genuine physics callback's original process frame. It does not create a callback or carry physics time credit.",
+        "V3 observer records genuine callback ownership and continuation attempts. Its reduced observer retains that proof and cannot reuse the v2 observer calibration as an overhead bound.",
+        "Source C primary explicitly enables the experiment. Ordinary application and owner launcher defaults remain OFF. C-only OFF/ON/ON/OFF is the causal control; M/I/C timings alone are whole-source comparisons.",
+        "Separate full-Workbench controls are retired from this prospective Safe-only campaign after the original engine startup/crash failures. Their v2 registration and every negative receipt remain frozen; native-independent renderer probes separately investigate the failure."
+      ],
+      "presentation_observer_enabled": false
+    }
+  ]
+}
