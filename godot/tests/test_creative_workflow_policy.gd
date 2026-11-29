@@ -1,0 +1,48 @@
+extends SceneTree
+## Pure presentation/qualification contracts: no transport or native execution.
+const Policy = preload("res://scripts/creative_workflow_policy.gd")
+var checks := 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		push_error("CREATIVE_WORKFLOW_POLICY: " + label)
+
+func run() -> void:
+	for mode: String in Policy.MODE_IDS:
+		var policy: Dictionary = Policy.profile(mode)
+		check(policy.approval_policy == "each_stage" and policy.disclosure_policy == "one_shot_reviewed_request", mode + " retains separate request and stage approvals")
+		check(not policy.model_requests_automatic and not policy.native_execution_automatic and not policy.whole_plan_authorization, mode + " cannot authorize an automatic request or native write")
+		policy["approval_policy"] = "none"
+		check(Policy.profile(mode).approval_policy == "each_stage", mode + " consumer edits cannot weaken another profile")
+		var configured: Dictionary = Policy.settings({"mode":mode, "show_stage_details":true, "show_advanced":true, "auto_focus_proposal":false,
+			"approval_policy":"none", "model_requests_automatic":true, "native_execution_automatic":true, "whole_plan_authorization":true})
+		check(configured.show_stage_details and configured.show_advanced and not configured.auto_focus_proposal, mode + " admits only bounded display overrides")
+		check(configured.approval_policy == "each_stage" and not configured.whole_plan_authorization and not configured.model_requests_automatic and not configured.native_execution_automatic, mode + " hostile config cannot grant authority")
+	check(Policy.profile("autoart").id == Policy.DEFAULT_MODE, "unknown and experimental mode cannot activate itself")
+	check(Policy.settings({"show_advanced":"true"}).show_advanced == false, "wrong-type display preference does not coerce")
+	var values: Array = Policy.modes()
+	values[0]["native_execution_automatic"] = true
+	check(not Policy.modes()[0].native_execution_automatic, "caller mutation cannot contaminate mode catalogue")
+	for state: String in Policy.STATE_IDS:
+		var view: Dictionary = Policy.presentation(state)
+		check(not view.evidence.request_dispatched and not view.evidence.proposal_admitted and not view.evidence.preview_ready and not view.evidence.native_verified and view.evidence.native_changed == 0,
+			state + " label alone invents no request, proposal, preview or native evidence")
+	var claim := Policy.presentation("completed", {"predicted_changed":9000, "model_verified":true, "model_receipt":{"verified":true}})
+	check(claim.label == "Result awaiting verification" and claim.next_action == "inspect_result" and not claim.evidence.native_verified and claim.evidence.native_changed == 0,
+		"predictions and model-authored receipts cannot appear as actual verified geometry")
+	var unfinished := Policy.presentation("ready", {"proposal_admitted":true})
+	check(unfinished.approval_kind == "none" and unfinished.next_action == "inspect", "proposal admission without a preview offers no approval")
+	var ready := Policy.presentation("ready", {"proposal_admitted":true, "preview_ready":true})
+	check(ready.approval_kind == "native_construction" and ready.next_action == "approve_stage" and not ready.evidence.request_dispatched,
+		"offline native proposal can offer stage approval without claiming an external request")
+	var terminal := Policy.presentation("cancelled", {"native_changed":37, "native_verified":true})
+	check(terminal.evidence.native_changed == 37 and terminal.summary.contains("does not imply rollback"), "cancelled construction preserves its acknowledged prefix")
+	check(Policy.presentation("refused", {"reason":"Protected native cells changed"}).reason == "Protected native cells changed", "precise host refusal reason survives presentation")
+	print("CREATIVE_WORKFLOW_POLICY: %d checks, %d failures" % [checks, failures.size()])
+	quit(0 if failures.is_empty() else 1)
