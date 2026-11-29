@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MISSION = 'OBJECTSHARD-M4-MAINLINE-CONVERGENCE-001'
-ACCEPTED_MAIN = 'ac17b84c269614e161a387eca255b3d8d199de12'
+ACCEPTED_MAIN = '2e8d81dd9510657e537e52a6e9e493e9576bf89c'
 OWNER_REFERENCE = 'ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b'
 QUALIFIED_M4 = 'ba6d8de45bd4d38717d92bdece7153bff115c0f0'
 SCHEMA = 'objectshard-mainline-native-overlay-v1'

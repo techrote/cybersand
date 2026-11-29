@@ -85,6 +85,13 @@ func drain() -> bool:
 		print("M4_INPUT_COMPLETION_WAIT ",JSON.stringify({"action_id":action_id,"port_generation":port_generation,
 			"last_presented_action":f.bench._object_shard_last_presented_action,
 			"current_port_generation":f.bench.object_shard_m4_port.generation,
+			"observed_usec":Time.get_ticks_usec(),"selected_owner":owner,
+			"current_owner":f.runtime().capabilities.duplicate(true),
+			"visible":f.runtime().visible_observation(),
+			"next_transaction":f.runtime().publication.get("next_transaction",-1),
+			"physics_ready":f.runtime().physics_ready(),"coherent":f.coherent(),
+			"latest_edit_presented":f.bench.object_shard_m4_port.latest_edit_presented(f.runtime().publication,f.runtime().capabilities),
+			"latest_edit_delivery":f.bench.object_shard_m4_port._latest_edit_delivery.duplicate(true),
 			"editing":f.bench.object_shard_edit_diagnostics()}))
 	return completed
 

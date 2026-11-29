@@ -1107,6 +1107,7 @@ func _exit_tree() -> void:
 	for control: Control in [_erosion_density,_erosion_seed,_erosion_material_only]:
 		if is_instance_valid(control) and control.get_parent()==null: control.free()
 	object_shard_m4_port.retire("WorkbenchExit")
+	_object_shard_last_presented_action = 0
 	if actor_interaction != null: actor_interaction.cancel("closed")
 	cancel_flatten("Flatten cancelled during shutdown; no baseline was adopted.")
 	if reciprocal_panel != null: reciprocal_panel.cancel("Workbench exited; experimental generation cancelled.")
@@ -1227,6 +1228,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	object_shard_m4_port.retire("WorldReplacement")
 	_cancel_object_shard_pointer("WorldReplacement")
 	_object_shard_diagnostic_identity.clear()
+	_object_shard_last_presented_action = 0
 	_erosion_pass = 0
 	_object_shard_last_transport_hold = ""
 	_object_shard_edit_probe.reset({"port_generation":object_shard_m4_port.generation})
@@ -2417,6 +2419,21 @@ func object_shard_m4_action(pos: Vector2i, action: String,
 
 
 
+func _sync_object_shard_diagnostic_identity() -> void:
+	if host == null or not object_shard_m4_port.enabled: return
+	var capabilities: Dictionary = host.object_shard_m4_runtime.capabilities
+	var identity: Dictionary = {"port_generation":object_shard_m4_port.generation,
+		"world_generation":capabilities.get("world_generation",0),"session":capabilities.get("session",0),
+		"world_incarnation":capabilities.get("world_incarnation",0),"owner_epoch":capabilities.get("owner_epoch",0),
+		"shard_session":capabilities.get("shard_session",0),"transport_generation":capabilities.get("transport_generation",0)}
+	if identity==_object_shard_diagnostic_identity: return
+	# Native attachment can complete before this child's next process callback.
+	# Bind genuine input to its current owner before recording its admission.
+	_object_shard_edit_probe.reset(identity)
+	_object_shard_diagnostic_identity = identity
+	_object_shard_last_transport_hold = ""
+	_object_shard_last_presented_action = 0
+
 func object_shard_edit_diagnostics() -> Dictionary:
 	var value: Dictionary = _object_shard_edit_probe.snapshot()
 	if host != null and host.object_shard_m4_runtime != null:
@@ -2523,6 +2540,7 @@ func object_shard_edit_opportunity() -> bool:
 
 func _pump_object_shard_pointer(pressed: bool = false) -> bool:
 	if _object_shard_pointer_tool not in MOVING_EDIT_TOOLS: return false
+	_sync_object_shard_diagnostic_identity()
 	if (_drag_button == 0 and not _object_shard_slice_committing) or _tool.selected != _object_shard_pointer_source_tool or busy() or applied.is_empty():
 		_cancel_object_shard_pointer("InputNoLongerActive")
 		return false
@@ -2722,6 +2740,7 @@ func _record_object_shard_terrain_erase(cells: Array) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	var event_capture_usec: int = Time.get_ticks_usec()
+	_sync_object_shard_diagnostic_identity()
 	# Capture the user's attempt before eligibility/readiness guards, so a
 	# never-admitted press remains diagnosable with timings recording disabled.
 	var capture_mode: int = _object_shard_input_mode(event)
@@ -2863,16 +2882,7 @@ func update_camera(presentation: Dictionary = {}) -> void:
 func _process(_delta: float) -> void:
 	if host == null: return
 	_update_object_shard_tool_controls()
-	if object_shard_m4_port.enabled:
-		var capabilities: Dictionary = host.object_shard_m4_runtime.capabilities
-		var identity: Dictionary = {"port_generation":object_shard_m4_port.generation,
-			"world_generation":capabilities.get("world_generation",0),"session":capabilities.get("session",0),
-			"world_incarnation":capabilities.get("world_incarnation",0),"owner_epoch":capabilities.get("owner_epoch",0),
-			"shard_session":capabilities.get("shard_session",0),"transport_generation":capabilities.get("transport_generation",0)}
-		if identity!=_object_shard_diagnostic_identity:
-			_object_shard_edit_probe.reset(identity)
-			_object_shard_diagnostic_identity = identity
-			_object_shard_last_transport_hold = ""
+	_sync_object_shard_diagnostic_identity()
 	if object_shard_m4_port.enabled and object_shard_m4_port.pending_count() > 0:
 		var polled: Dictionary = object_shard_m4_port.poll_results(host.simulation_worker)
 		if polled.get("may_have_executed",false) and str(polled.get("outcome",""))!=_object_shard_last_transport_hold:

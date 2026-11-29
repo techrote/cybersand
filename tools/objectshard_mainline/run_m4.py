@@ -30,10 +30,11 @@ COMPOUND = (
     ('test_object_shard_mainline_capacity', 'objectshard-mainline-capacity-v1'),
 )
 
-# Real worker/World/Rapier execution with deliberately controlled Main callback
-# ordering. Keep this headless regression separate from autonomous graphics.
+# Real worker/World/Rapier execution with deliberately controlled callback
+# ordering. Keep these headless regressions separate from autonomous graphics.
 CONTROLLED = (
     ('test_object_shard_mainline_controlled_boundary', 'objectshard-controlled-real-mailbox-boundary-v1'),
+    ('test_object_shard_mainline_input_identity', 'objectshard-mainline-input-identity-v1'),
 )
 
 

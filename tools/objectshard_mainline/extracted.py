@@ -241,7 +241,7 @@ def verify_compound_routes(record):
              if str(case.get('name', '')).startswith('test_object_shard_mainline_')]
     names = [case.get('name') for case in cases]
     require(record.get('render_requested') is True
-            and len(graphical) == 3 and len(controlled) == 1
+            and len(graphical) == 3 and len(controlled) == 2
             and len(names) == len(set(names))
             and set(names) == set(graphical + controlled),
             'Extracted compound/controlled case inventory differs from the registered routes')
@@ -381,7 +381,7 @@ def run(args):
         evaluator.verify(package, pristine=False, execute_tools=True)
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
                       network_isolation='not_enforced_by_this_route',
-                      scope='Actual ordinary and structural shipped CMD launches, full M4, three compound graphical scenarios and the separate headless real-worker boundary regression, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+                      scope='Actual ordinary and structural shipped CMD launches, full M4, three compound graphical scenarios and the separate headless real-worker boundary and input-identity regressions, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
         write_json(output / 'extracted-verification.json', result)
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))

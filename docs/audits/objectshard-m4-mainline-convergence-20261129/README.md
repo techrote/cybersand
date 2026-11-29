@@ -43,6 +43,14 @@ repairs. The original query uses an external exact index copy while retaining
 strict raw-index and complete payload enforcement; failure-only diagnostics preserve original/current index
 bytes and a complete expected-payload census without repairing the installation.
 
+The [input identity boundary review](input-identity-boundary-review.md) records
+the authentic sequence-12 Windows live-publication failure and a real native
+negative control. The bounded Workbench correction synchronizes its diagnostic
+owner before input admission and retires the old completion latch. An identical
+88-check fixture fails on the old observer and passes on the corrected one;
+native material, geometry and publication authorities remain unchanged. Fresh
+resulting-source delivery and independent Windows execution remain required.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.
@@ -57,6 +65,14 @@ The integration preserves both intake histories. The original implementation,
 its evidence and the separate Claude performance investigation remain untouched.
 The owner authorized this focused source integration and hosted qualification
 while unavailable; M5 debris demotion remains in issue #795.
+
+The sequence-13 accepted-main recheck found
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c` after PR #799 merged. Its complete
+three-file test/documentation delta is included exactly, and the accepted-main
+ancestry and fresh M baseline advance together. The original intake and all
+earlier source-qualified results above retain their original identities; the
+[input identity review](input-identity-boundary-review.md) records this bounded
+refresh alongside the separate diagnostic correction.
 
 ## Design choices
 

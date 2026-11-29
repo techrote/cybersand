@@ -40,6 +40,7 @@ class ObjectShardPublicationTests(unittest.TestCase):
                                           "test_object_shard_mainline_actor_publication",
                                           "test_object_shard_mainline_live_publication",
                                           "test_object_shard_mainline_controlled_boundary",
+                                          "test_object_shard_mainline_input_identity",
                                           "test_object_shard_mainline_capacity"})
         for name in aimed:
             self.assertEqual(cases[name].flags[-2:], ("--", "--objectshard-m4-workbench"))
@@ -50,6 +51,10 @@ class ObjectShardPublicationTests(unittest.TestCase):
         self.assertTrue(profile.engine.runner.architecture_context.windows_applicable(overlay))
         for platform in ("linux", "win32"):
             self.assertNotIn("--headless", profile.engine.runner.case_command("godot", overlay, platform))
+        controlled = cases["test_object_shard_mainline_input_identity"]
+        self.assertFalse(controlled.requires_display)
+        for platform in ("linux", "win32"):
+            self.assertIn("--headless", profile.engine.runner.case_command("godot", controlled, platform))
 
     def test_partial_retry_requires_actual_build_and_validation_attempts(self):
         bundle = Path("unused")

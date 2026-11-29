@@ -96,7 +96,8 @@ class M4GateTests(unittest.TestCase):
         original = copy.deepcopy(self.record['cases'])
         for name in ('test_object_shard_m4_live_stress', 'test_object_shard_m4_actor_clock',
                      'test_object_shard_mainline_actor_publication', 'test_object_shard_mainline_live_publication',
-                     'test_object_shard_mainline_capacity', 'test_object_shard_mainline_controlled_boundary'):
+                     'test_object_shard_mainline_capacity', 'test_object_shard_mainline_controlled_boundary',
+                     'test_object_shard_mainline_input_identity'):
             with self.subTest(missing=name):
                 self.record['cases'] = [case for case in original if case['name'] != name]
                 with self.assertRaisesRegex(ValueError, 'inventory'):
@@ -192,7 +193,7 @@ class ExtractedRouteTests(unittest.TestCase):
                     'command': ['unit-engine', *([] if display else ['--headless']),
                                 '--script', 'res://tests/' + name + '.gd']})
 
-    def test_three_graphical_compounds_and_separate_headless_control_are_required(self):
+    def test_three_graphical_compounds_and_separate_headless_controls_are_required(self):
         routes = extracted.verify_compound_routes(self.record)
         self.assertEqual(routes['compound_cases'], [name for name, _ in run_m4.COMPOUND])
         self.assertEqual(routes['controlled_cases'], [name for name, _ in run_m4.CONTROLLED])
@@ -201,8 +202,8 @@ class ExtractedRouteTests(unittest.TestCase):
         original = copy.deepcopy(self.record)
         variants = [dict(original, cases=original['cases'][:index] + original['cases'][index + 1:])
                     for index in range(len(original['cases']))]
-        variants += [dict(original, cases=original['cases'] + [original['cases'][0]]),
-                     dict(original, cases=original['cases'] + [{'name': 'test_object_shard_mainline_foreign'}]),
+        variants += [dict(original, cases=original['cases'] + [case]) for case in original['cases']]
+        variants += [dict(original, cases=original['cases'] + [{'name': 'test_object_shard_mainline_foreign'}]),
                      dict(original, render_requested=False)]
         for record in variants:
             with self.subTest(record=record), self.assertRaisesRegex(ValueError, 'inventory'):

@@ -12,13 +12,18 @@ related-documents: [objectshard-workbench-playtest.md, pubpres-mainline-converge
 
 **OBJECTSHARD-M4-MAINLINE-CONVERGENCE-001 remains Draft/HOLD in
 [PR #797](https://github.com/techrote/cybersand/pull/797).** This dedicated
-integration combines accepted main `ac17b84c269614e161a387eca255b3d8d199de12`
+integration combines accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`
 with the preserved #754 implementation `ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`.
 The [current evidence ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md)
 owns exact application, runtime, campaign and evaluator identities. Earlier
 qualification of application `ba6d8de45bd4d38717d92bdece7153bff115c0f0` remains
 evidence for that predecessor. It does not qualify this union or establish
 physical acceptance of its Windows evaluator.
+
+The original intake was `ac17b84c269614e161a387eca255b3d8d199de12`.
+The subsequent accepted PR #799 adds its exact first-2048 brush regression and
+documentation. That bounded mainline update retains the original native
+production inputs and receives its own fresh source-bound campaign.
 
 ## Integrated ownership
 
@@ -52,6 +57,14 @@ Visible owned material shields obscured terrain; sleeping fragments retain the
 same authenticated edit and geometry-installation path. Pause, release,
 cancellation and accepted scene replacement retire pending interaction through
 the existing control authorities.
+
+Input synchronizes the Workbench's diagnostic owner identity before recording
+an attempt or an active pointer admission. The same identity check runs in the
+ordinary child callback, and owner retirement clears the previous completion
+latch. This keeps actual receipt and presentation history attached to the
+current owner when native attachment completes between callbacks. Native
+admission, installed geometry and coherent publication remain independently
+required; the diagnostic ring does not authorize material edits.
 
 RAMCACHE and Strata retain their accepted implementations. Live structural
 inventory has no durable continuation codec: Persistent Areas refuse structural
