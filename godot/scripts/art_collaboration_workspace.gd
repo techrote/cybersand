@@ -539,9 +539,10 @@ func _build_context() -> void:
 	visual_caption.max_lines_visible = 3
 	visual_caption.hide()
 	body.add_child(visual_caption)
-	# This reader scrolls inside the Context page; image/options must not
-	# collapse its own content surface to a single heading.
-	context_text.custom_minimum_size.y = 160
+	# The Workbench can scale an embedded Art window below 1:1. Retain a
+	# readable disclosure surface beneath the lifecycle rows at ordinary size;
+	# additional explanation and imagery scroll inside this existing page.
+	context_text.custom_minimum_size.y = 256
 	_reader(body, context_text)
 	_pages(body, context_previous, context_page, context_next, _context_change_page)
 	_label(body,"All parts belong to this one disclosure. Review once, then Approve and send once. Native construction always needs its own approval.")

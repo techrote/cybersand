@@ -30,6 +30,7 @@ HEADLESS = (
     "test_creative_workflow_policy", "test_art_authoring_proposal",
     "test_art_owned_transport", "test_art_collaboration_authority",
     "test_art_collaboration_session", "test_art_collaboration_workspace",
+    "test_art_panel_ui",
     "test_art_architecture_workbench", "test_art_workflow_recovery",
     "test_art_workflow_reentrancy",
     "test_architecture_controls",
@@ -43,6 +44,7 @@ HEADLESS = (
 )
 DISPLAYED = (
     "test_art_collaboration_workspace", "test_art_collaboration_session",
+    "test_art_panel_ui",
     "test_art_workflow_recovery",
     "test_architecture_controls",
     "test_architecture_workflow_003", "test_art_architecture_workbench",
