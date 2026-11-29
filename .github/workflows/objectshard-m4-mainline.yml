@@ -892,7 +892,6 @@ jobs:
         python3 tools/objectshard_mainline/production_runtime.py stage --source-sha "$GITHUB_SHA" --linux-bundle build/production-linux --windows-bundle build/production-windows
         git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
         python3 tools/objectshard_mainline/production_runtime.py check-index --source-sha "$GITHUB_SHA"
-        python3 tools/ci/check_repository.py
         git diff --cached --check
         git diff --exit-code
         python3 tools/objectshard_mainline/production_runtime.py check-source --source-sha "$GITHUB_SHA"
@@ -900,6 +899,8 @@ jobs:
         git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
         git commit -m 'Publish source-matched ObjectShard mainline convergence runtimes'
         test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+        python3 tools/ci/check_repository.py
+        git diff --exit-code HEAD --
         git push --force-with-lease="$GITHUB_REF:$GITHUB_SHA" origin "HEAD:$GITHUB_REF"
   publication-linux:
     name: Accepted publication and actor graphical controls on Linux
