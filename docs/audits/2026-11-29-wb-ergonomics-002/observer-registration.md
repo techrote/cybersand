@@ -104,6 +104,36 @@ tails again. A source-supported reduction in canvas commands does not prove
 that a driver/atlas stall is eliminated. Pixel parity and enlarged-scale visual
 checks are required before admitting the altered graph renderer.
 
+## Compact presentation repair after epoch 9
+
+Register the next Compact policy before any successor measurement. Application
+`cbf0a87821aa68844930c201e1e846249c9b11aa` retains its original source-bound
+results. In the Windows 2048-square survey, Compact observer means were
+0.35281–0.35704 ms per callback, above 0.25 ms. Processing cost approximately
+235–237 microseconds per callback, including 59–60 for sampling and 166–167
+for presentation; drawing added 116–122. Actual display rates were
+1.75–1.81 Hz, with callback rates 5.66–5.75 Hz. Scheduled presentation and
+drawing therefore dominate this measured workload. These are elapsed wall
+regions, not CPU execution time or additive independent native stages.
+
+The successor fixes Compact's scheduled display ceiling at **1 Hz**, matching
+Micro's existing presentation policy. Expanded and Laboratory retain **2 Hz**.
+The visible Compact footer and diagnostic snapshot disclose the selected
+ceiling. Every actual callback interval, at-most-5-Hz observation, 96-entry
+sample history and Compact percentile remains unchanged. Explicit mode,
+capture, reset and freeze operations retain their existing immediate semantics.
+There is no automatic health-state redraw exception or load-dependent filtering.
+The tradeoff is a nominal one-second text/graph display interval, with additional
+delay possible when the application itself stalls; direct Workbench status and
+busy controls remain independently live.
+
+Keep all observer budgets, paired 5% targets, 60-second warmups, original
+history witnesses, twelve-second primary windows and balanced schedules
+unchanged. This change targets demonstrated recurring presentation work. It
+does not claim to remove the rare draw-region stalls retained in the normal
+diagnostic and Laboratory arms, or the separate Micro essential-sampling
+failure. Those require their own investigation and final-source disposition.
+
 ## Frozen failure decomposition
 
 The predecessor Windows Compact ordinary arms cost 0.276–0.299 ms per callback.

@@ -10,7 +10,7 @@ signal frozen_changed(value: bool)
 const Model = preload("res://scripts/workbench_netgraph_model.gd")
 const MODES := ["off", "micro", "compact", "expanded", "laboratory"]
 const PRESENT_USEC: int = 500000
-const MICRO_PRESENT_USEC: int = 1000000
+const BASIC_PRESENT_USEC: int = 1000000
 const MARKER_CAPACITY: int = 16
 const WIDTH: float = 314.0
 const INSET: float = 6.0
@@ -251,7 +251,9 @@ func _process(_delta: float) -> void:
 	var started: int = Time.get_ticks_usec()
 	if model.observe_frame(started):
 		sample_now(started, false, false)
-	var interval: int = MICRO_PRESENT_USEC if _selected_mode == "micro" else PRESENT_USEC
+	# Fixed mode policy: observation and raw callback history continue at their
+	# existing rates even when the basic view is between scheduled refreshes.
+	var interval: int = BASIC_PRESENT_USEC if _selected_mode == "micro" or _selected_mode == "compact" else PRESENT_USEC
 	if not frozen and (_last_present_usec < 0 or started - _last_present_usec >= interval):
 		_present_now(started)
 	_processing_calls += 1
@@ -416,7 +418,7 @@ func _build_lines() -> void:
 			_lines.append("MOVE %s JOB %s DEFER %s" % [_integer(data.moved_cells), _integer(data.native_jobs), _integer(data.deferred_blocks)])
 			_lines.append("SLOW>50ms %s/%s PEAK %sms" % [_integer(stats.get("stalls_over_50ms", 0)), _integer(stats.get("count", 0)), _number(stats.get("max_ms", -1), 0)])
 			_lines.append("SNAP %s ACK %s CPU pub %sms" % [_duration_ms(data.snapshot_age_ms), _duration_ms(data.ack_age_ms), _number(data.publication_cpu_ms, 2)])
-		_lines.append("obs<=5Hz view<=2Hz win %.1fs" % float(stats.get("window_seconds", 0.0)) if not frozen else "FROZEN @ %.1fs; observer LIVE" % (float(_frozen_at_usec) / 1000000.0))
+		_lines.append("obs<=5Hz view<=%dHz win %.1fs" % [1 if _selected_mode == "compact" else 2, float(stats.get("window_seconds", 0.0))] if not frozen else "FROZEN @ %.1fs; observer LIVE" % (float(_frozen_at_usec) / 1000000.0))
 	_shape_lines()
 	_prepare_charts()
 
@@ -705,7 +707,7 @@ func diagnostic_snapshot() -> Dictionary:
 	result.frozen_at_usec = _frozen_at_usec
 	result.displayed_sample_usec = _display_data.get("sample_usec", -1)
 	result.observation_age_ms = float(Time.get_ticks_usec() - int(model.latest.get("sample_usec", Time.get_ticks_usec()))) / 1000.0
-	result.presentation_ceiling_hz = 1 if _selected_mode == "micro" else 2
+	result.presentation_ceiling_hz = 1 if _selected_mode == "micro" or _selected_mode == "compact" else 2
 	result.observation_ceiling_hz = 5
 	result.ui_scale = _ui_scale
 	result.processing_calls = _processing_calls

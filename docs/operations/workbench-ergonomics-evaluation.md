@@ -101,11 +101,16 @@ histories continue at the disclosed cadence. An explicit Netgraph snapshot or
 report refresh can collect full detail; Engine Lab's passive capture has its own
 independent observation fields. Frozen displays retain their timestamp and can
 therefore show unavailable detail after switching from Micro to Laboratory.
-Data collection stays at most 5 Hz and every callback interval is retained.
-Micro's minimal text updates at most once per second; the other modes update
-at most twice per second. This fixed Micro display policy can leave its text
-up to one second behind the latest sample. Direct Workbench state and busy
-controls remain live, and explicit mode/freeze/reset actions refresh immediately.
+Data collection stays at most 5 Hz, with every callback entering the bounded
+512-interval history and all 96 native/publication observations retained.
+Micro's text and Compact's text and graphs update at most once per second;
+Expanded and Laboratory update at most twice per second. Compact continues to
+compute its frame percentiles from the actual intervals. This fixed display
+policy can leave Micro and Compact up to one second behind the latest sample,
+or longer during a callback stall. The footer discloses the mode's current
+sampling and display ceilings. Direct Workbench state and busy controls remain
+live, and explicit mode/freeze/reset actions refresh immediately. This bounded
+cadence change does not establish the cause or repair of rare Windows draw stalls.
 
 ### Keyboard and camera reference
 

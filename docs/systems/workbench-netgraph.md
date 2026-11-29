@@ -107,10 +107,11 @@ while the measured throughput decays to zero.
 Enabled observation does bounded scalar work per callback and records its wall
 interval into a 512-entry timestamp/value ring. Native/cached owner observation
 runs at most five times per second. Percentiles refresh at most once per second;
-text formatting, graph preparation and drawing refresh independently at most
-twice per second; Micro's two-line display uses a fixed one-second interval.
-A visible `obs<=5Hz view<=2Hz` disclosure describes the detailed-mode ceilings,
-not an assumed achieved cadence. Actual timestamps, freshness, callback tails
+scheduled text formatting, graph preparation and drawing refresh independently
+at most once per second in Micro and Compact, and twice per second in Expanded and
+Laboratory. Compact discloses `obs<=5Hz view<=1Hz`; Expanded and Laboratory
+disclose `obs<=5Hz view<=2Hz`. These are fixed ceilings, not an assumed achieved
+cadence. Actual timestamps, freshness, callback tails
 and gaps remain in the diagnostic snapshot. No overload-dependent filtering
 removes slow observations.
 
@@ -124,10 +125,14 @@ intervals observed while Micro was selected. Compact uses `core`, retaining
 its displayed percentiles and all core observations without reading expanded
 queue, resource and subsystem fields. Expanded/Laboratory use `full`.
 
-Micro discloses `basic obs<=5Hz ui<=1Hz`. It normally presents once per scheduled
-second; a long callback stall can leave the displayed text older than one second.
-The actual displayed sample timestamp remains available. Ordinary Workbench state/busy
-controls update independently. Existing explicit mode, freeze/unfreeze, reset
+Micro discloses `basic obs<=5Hz ui<=1Hz`. Micro and Compact normally present once
+per scheduled second. Their displayed text, and Compact's graphs, can therefore
+lag the latest collected sample by up to one second; a long callback stall can
+leave them older. The actual displayed sample timestamp remains available.
+The 5 Hz observation ceiling, all actual callback intervals in the bounded
+512-entry ring, all 96 native/publication observations and Compact percentiles
+are retained. Ordinary Workbench state/busy controls update independently.
+Existing explicit mode, freeze/unfreeze, reset
 and capture actions refresh immediately. There is no load-dependent slowdown,
 automatic health-state redraw or discarded callback/sample history.
 
@@ -164,10 +169,10 @@ Unavailable samples break adjacent pairs, and canvas/UI scaling preserves the
 same thickness and clipping. The index pattern is bounded and reused. Each
 chart submits one indexed triangle-array command, so at most three retained
 chart-geometry commands replace up to 285 individual positive-width line
-commands. This is an engine command bound, not a GPU draw-call count. Scheduled quad
-preparation and submission remain inside the existing measured regions at the
-unchanged two-Hz presentation ceiling. No new rendering RID, native code,
-offscreen viewport or authoritative-owner operation is introduced.
+commands. This is an engine command bound, not a GPU draw-call count. Scheduled
+quad preparation and submission remain inside the existing measured regions:
+at most 1 Hz in Compact and 2 Hz in Expanded and Laboratory. No new rendering RID,
+native code, offscreen viewport or authoritative-owner operation is introduced.
 
 The disabled Control schedules no process callback. The overlay reads only
 accepted snapshot values, Main-owned cached scalar/array lengths, engine FPS
@@ -217,10 +222,11 @@ counter/source replacement, unavailable memory/GPU data, fixed storage,
 default-OFF lifetime, input transparency, compact layout and repeated toggles.
 With a graphical renderer it executes the draw callback and can capture the
 actual fixture framebuffer. Optional `--wb-evidence=<directory>` writes a
-summary, two presentation fixture images and four full-history comparison
-images. The full 96-entry cases compare actual pixels with the frozen original
-individual-line renderer, including unavailable gaps, expanded rows and
-fractional-scale clipping. Those fixture captures do not
+summary, two presentation fixture images and seven history comparison images.
+The cases compare actual pixels with the frozen original individual-line renderer,
+including full 96-entry histories, unavailable gaps, isolated samples, short
+histories, clamped zero-length segments, expanded rows and actual 100/125/150%
+scaling. Those fixture captures do not
 claim actual native Workbench or physical NVIDIA execution; the integrated
 mission supplies its own real-workload, Windows and package evidence.
 

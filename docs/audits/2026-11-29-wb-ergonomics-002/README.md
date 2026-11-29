@@ -50,6 +50,17 @@ before the final candidate is frozen.
 | Construction #790 | Deferred conditional wizard | Command discovery can expose a later approved command without replacing native stage approval |
 | Engineering Lab #599 | Existing panel/benchmarks in accepted source | Extend this panel with passive observation; preserve its existing experimental configuration controls |
 
+The pre-epoch-10 live refresh on 29 November retains accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`. ObjectShard #797 is still Draft at
+`ad4f76126597709dc7a6a55d71963f372c8a1576`; #798 remains Draft at
+`d7e4f15521ee0821361d787a7e2ae0dc13a749bf`. Native performance #800 advances
+to Draft `43ec576679ee4374f7dc4139c1cfbc328f494cdd`, including read-only stored-cell
+capture, canonical payload hashing and hard-surface preparation. Its new delta
+adds no further `main.gd` hunk beyond the previously reviewed preparation-budget
+and worker-timing seam. No donor source, native binary or unaccepted feature is
+imported. Their eventual admission still requires an explicit shared-Workbench
+input, transaction and source-provenance reconciliation.
+
 ## Design choices and limits
 
 Classic, ordinary navigation, Netgraph Off and Blueprint Off remain defaults.
@@ -306,3 +317,195 @@ are zero bytes. The eighth arm did not run. Post-exit filesystem observations
 still showed free bytes and inodes, so the storage cause remains unresolved.
 The 19-MiB attempt and earlier import-sidecar preparation failure are retained;
 no missing receipt is reconstructed or incomplete campaign called a pass.
+
+
+## Retained epoch 9 qualification and remaining costs
+
+Application `cbf0a87821aa68844930c201e1e846249c9b11aa`, tree
+`b59a22239dbd94a9037e8b3aba33d476aca35a33`, retains its complete original
+[run](https://github.com/techrote/cybersand/actions/runs/46277630117).
+Hosted Linux passes 25 graphical processes and 4,403 actual checks; hosted
+Windows passes 25 processes and 4,405 actual checks. Each indexed population
+contains 109 files and 63 PNGs. The unchanged source reader and independent
+interaction/presentation reviews authenticate both platforms. Dynamic and
+optional fixture checks explain differing totals; no projected total replaces
+an actual receipt.
+
+The [Linux graphical artifact](https://github.com/techrote/cybersand/actions/runs/46277630117/artifacts/15316313869)
+is 6,907,145 bytes, SHA-256
+`f10461b81fcf5994272e6fda44c781be07d023edf56b8b2435d196f2d7f5efe8`.
+The [Windows graphical artifact](https://github.com/techrote/cybersand/actions/runs/46277630117/artifacts/15318296702)
+is 6,835,305 bytes, SHA-256
+`9969b360a2e131b0ebcfaad55a6ddda434cc870f5396fa7d8be547a3b6126852`.
+Windows camera cold admission took 54,305 ms under the existing 600-second
+policy; all later operation waits retained their 30-second bounds, with a
+1,929-ms maximum. Its six native readbacks, eleven actual-draw cases, six
+stretch/hover phases and twelve distinct moving-Follow samples complete.
+This functional pass is not a cold-start performance pass.
+
+All fourteen actual Windows liquid-popup openings preserve the initial
+selection and deliver the requested popup activation and expected selection
+callbacks. Two same-selection activations correctly emit no redundant
+OptionButton selection callback. Dispatch gaps were 1.640–4.990 ms. Both
+512-square and 2048-square native extents complete.
+Canvas writer PID 1228 and reader 2884 preserve identical closed saved bytes
+and real native readback, including missing/corrupt-input refusals. Preferences
+writer PID 7152 and reader 7384 restore automatically with zero reader-side
+setters. These results resolve the original failed fixture routes for this
+source without reclassifying the older failures.
+
+Independent Windows visual review finds no blocker in the scoped controls,
+Creative/Architecture presentations or diagnostics. At 960 pixels Commands
+wraps to a visible second row. All seven graph/reference comparisons match
+exactly on Windows, including full-overlay pixels at physical 100%, 125% and
+150%; Linux retains its separately disclosed fractional-scale typography
+variation outside graph rows. Source-bound curation authenticates seven
+comparisons using ten original images and the unchanged predecessor fixture.
+Distribution and physical owner acceptance remain separate gates.
+
+### Local failure and completed external baseline
+
+The first local full `cbf0a878` campaign remains failed at 23/25. Its save writer
+was killed with exit -9 after 44.595 seconds, without reaching the original
+900-second process limit or emitting a fixture footer. The separate reader
+correctly refused the missing writer input. Source/runtime continuity, all 108
+indexed files and 63 PNGs verify; the 23 passing cases contain 4,167 checks.
+Cgroup counters were unavailable and kernel-log access was denied, so the
+termination cause remains unclassified. Post-exit free memory is not proof of
+an out-of-memory kill or of sufficient earlier headroom.
+
+After removing only verified reconstructible temporary copies and unindexed
+older shader caches, a separately registered focused follow-up passes the
+unchanged writer's 199 and reader's 37 checks. It preserves original command
+routes, 900-second bounds, distinct processes and closed-file witnesses. It
+does not replace the failed full cohort or establish the earlier kill's cause.
+All 273 original indexed files checked around cleanup remain unchanged.
+
+A new external accepted-main comparison completes all eight registered arms
+and 140 checks, retaining two balanced pairs each for ordinary and actor
+workloads, 60-second warmups and 30-second measured windows. It compares exact
+accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c` with `cbf0a878`, using
+the same external observer, engine, native binaries, initial fixture, worker
+settings and 1920-by-1080 window. Candidate WorldView height is 876 rather than
+874 pixels, a real layout treatment; this is a whole-Workbench comparison,
+not isolated observer acceptance or identical raster geometry.
+
+Ordinary paired frame-p50 changes are -1.648% and +4.850%, with native-throughput
+losses +0.137% and +0.286%. Actor frame-p50 changes are -3.130% and +3.871%,
+with native losses -1.510% and +2.117%. Tails change direction between pairs.
+These are descriptive observations, not an equivalence or superiority claim.
+Independent review authenticates all eight receipts, 32 original outputs and
+exact reduction, with 1,466 accepted-main and 1,490 candidate Git-bound Godot
+paths and twenty retained LFS payloads per application. One accepted-main
+capture still displays Playing despite its owner/native paused acknowledgement;
+that capture-time freshness mismatch is retained without a proven cause.
+Earlier incomplete attempts and their original missing/zero-byte outputs remain
+separate and are not repaired by substituting this newer population.
+
+### Numerical failures remain substantive
+
+The Linux `cbf0a878` primary Compact observer maxima are 0.086979 ms ordinary
+and 0.172388 ms actors, within 0.25 ms; ordinary paired frame-p50 still spans
+-0.828–5.761% and is inconclusive. Linux Expanded actor paired frame-p50 median
+is +6.229% and native-throughput loss median +5.312%, with both intervals
+crossing 5%; actor p99 increases in all four pairs. Its separate two-arm
+Blueprint observation records +4.466% p50, +4.949% p95, +2.980% p99 and
++0.07045% native loss, remaining descriptive only.
+
+Windows Micro ordinary observer means are 0.08898–0.09487 ms, but all four actor
+arms exceed 0.10 ms at 0.13911–0.14825 ms. Actor sampling alone costs
+91.82–96.85 microseconds per callback, with 95.28–100.28 microseconds per
+actual sample. At 4.46–4.69 callbacks per second, scheduled collection occurs
+on nearly every callback; the fixed one-Hz display does not resolve this cost.
+The required response is investigation of essential collection/model work,
+not retrospective threshold relaxation or deletion of adverse observations.
+
+Windows Expanded retains an actor arm at 0.53898 ms, above 0.50 ms. Laboratory
+retains an actor arm at 2.78510 ms, above 0.75 ms, including 234,906 microseconds
+of draw-region time across 21 submissions and 91 callbacks. Its ordinary and
+actor paired p50 intervals cross 5%; p95 worsens in all four pairs for both
+workloads. The Compact breadth survey retains 2048-square means of
+0.35281–0.35704 ms, above 0.25 ms. Active-publication p95 worsens by
+11.93–21.41% and p99 by 3.30–7.55% in its two descriptive pairs. Full original
+campaigns remain bound to their source; successful collection is not blanket
+numerical acceptance.
+
+The new [Windows draw diagnostic](https://github.com/techrote/cybersand/actions/runs/46277630117/artifacts/15317905616)
+replays all ten arms and 563 committed source inputs. Its archive is 816,889
+bytes, SHA-256
+`70576318676063df6f86ee1f35c89a9f75d1284dfa64d0c085aa8e31f60783d1`.
+Within this diagnostic, graph-bearing p95 is approximately 87.4–88.7 ms versus
+Off 87.4–87.5 ms, so the older recurring graph-bearing gap is absent in this
+particular population. This is not a causal cross-host speed claim or a result
+for other modes. Normal arm 02 still records 0.89403-ms observer mean,
+272,217 microseconds of aggregate drawing across 58 submissions and 350
+callbacks, and one 262.056-ms callback interval. It has no per-draw probe
+records, so an individual call/subregion cannot be localized. Instrumented
+arms have maximum draw regions of 374 and 370 microseconds; their lack of a
+rare stall does not prove its cause or elimination. CPU execution, scheduling,
+GPU and display attribution remain unavailable from these elapsed-wall timers.
+
+The bounded next Compact repair and its unchanged acceptance conditions are
+registered in [the observer protocol](observer-registration.md). All preceding
+functional successes, performance failures, inconclusive intervals and absent
+physical hardware evidence remain visible through that successor's evaluation.
+
+### Bounded Micro investigation and deferred repair
+
+A separate local Linux diagnostic captured 96 actual observations from the
+six-actor, 24-body workshop, then paused through the production owner before
+isolated trials. All 652 checks pass, including exact original/instrumented
+model and cached-wrapper latest/history parity, application inputs, engine and
+native payload identities. The original model median was 10 microseconds; the
+instrumented model 11; the cached wrapper 12; live paused collection 3; and an
+explicit deep copy 5. That deep copy is not on the scheduled observation path.
+Within the instrumented model, latest-dictionary construction had a median of
+4 microseconds and unavailable-detail merging 2. These are separate elapsed
+distributions; their medians must not be added to reconstruct a total.
+
+The diagnostic is not a Windows cost attribution or acceptance campaign.
+Collection trials use a paused owner, while model replay uses the preceding
+running observations; captured dictionaries were read at scheduled-count
+transitions rather than intercepted from the original call. It provides no
+credible prediction that removing a two-microsecond local default merge would
+resolve the 40–48-microsecond Windows actor budget deficit. The next candidate
+therefore preserves the model's immutable snapshot and public availability
+contracts. A Windows collector/model subregion probe is a ranked follow-on;
+Micro's failed budget remains failed.
+
+Three earlier diagnostic setup attempts remain original failures: a void
+setter was incorrectly used as a predicate, the existing accessible-memory
+preflight refused execution, and a fixture incorrectly expected six rather
+than 24 physical bodies. None produced stage timings. Preparation and execution
+were separated into fresh processes without relaxing the memory guard. The
+fourth attempt's original receipt SHA-256 is
+`3cffded4927b97117e03310f7b1ffcd4c791f363f19fe9526e98da787f12b37c`.
+
+### Separate Art compatibility failure
+
+The exact-source [Art Workbench campaign](https://github.com/techrote/cybersand/actions/runs/46277635056)
+passes Linux but fails its Windows displayed network and lifecycle groups.
+Both stop at the existing 90-second initial `real native Workbench starts`
+predicate, with three checks and zero group cases executed. The original logs
+do not retain the required boundary state to distinguish delayed admission
+from refusal. They do not establish a network or lifecycle behavior failure,
+nor do the ordinary Workbench's 25 passing cases satisfy these absent cases.
+
+The complete original [Windows artifact](https://github.com/techrote/cybersand/actions/runs/46277635056/artifacts/15317342752)
+is 4,111,840 bytes, SHA-256
+`5eefd17f24db6476b2ae5bb0b77ffe39f7e284dd0fb5559201ffb9a6ec6b0cb2`.
+Its 477 original members and CRCs authenticate. Independent review retains
+the two exact failed group logs, reports, source provenance and execution
+receipts. This separate compatibility gap remains visible pending successor
+execution; no failed attempt is converted into a pass by later results.
+
+The successor adds only initial-startup boundary and elapsed-time witnesses to
+the Art test harness. The initial 90,000-ms predicate, all later waits, original
+readiness logic and Python process watchdogs remain unchanged. Both successful
+and failed admission retain cached owner/paint-state observations; a failure
+writes a checkpoint before teardown. No production Art, native or Workbench
+ownership behavior changes. One local graphical lifecycle group passes its
+92 checks and two original cases in 21.699 seconds, with initial admission at
+7,726 ms under the unchanged 300-second process watchdog. That development
+result verifies the new evidence path; it neither resolves the original Windows
+failure nor qualifies the successor on Windows.

@@ -2,6 +2,107 @@ extends "res://tests/test_workbench_netgraph.gd"
 ## Successor behavioral tests. The frozen graph geometry reference remains in
 ## test_workbench_netgraph.gd; these cases verify the new owner-facing controls.
 
+var cadence_receipts: Array[Dictionary] = []
+
+
+func scheduled_presentation_cases(overlay: Control, snapshot: RefCounted) -> void:
+	# Exercise the production observation scheduler at its exact boundary with
+	# positive monotonic epochs, independently of the visible refresh interval.
+	var schedule_model := Model.new()
+	schedule_model.reset(1000000)
+	schedule_model.sample(1000000, observation(1000000, 0, 0))
+	var early_due: bool = schedule_model.observe_frame(1199999)
+	var boundary_due: bool = schedule_model.observe_frame(1200000)
+	check(not early_due and boundary_due, "observation remains due at 200ms, not at the basic display interval")
+	schedule_model.sample(1200000, observation(1200000, 1, 1))
+	check(schedule_model.history().times_usec == PackedInt64Array([1000000, 1200000])
+		and schedule_model.diagnostics().frame_history_size == 2,
+		"sampling retains both real callback intervals and its separate timestamped history")
+
+	snapshot.published_usec = Time.get_ticks_usec()
+	snapshot.last_native_tick_completed_usec = snapshot.published_usec
+	overlay.set_presentation_mode("compact")
+	overlay.set_process(false)
+	var display_before: Dictionary = overlay.diagnostic_snapshot()
+	var compact_now: int = Time.get_ticks_usec()
+	# run() has already established a positive earlier epoch. Seed one old
+	# observation, then invoke the real scheduled callback between display slots.
+	overlay.model.reset(compact_now - 1000000)
+	overlay.sample_now(compact_now - 1000000, false, false)
+	overlay._last_present_usec = compact_now - 600000
+	snapshot.simulation_failed = true
+	snapshot.last_tick_error = "cadence fixture refusal"
+	var before: Dictionary = overlay.diagnostic_snapshot()
+	overlay._process(0.0)
+	var between: Dictionary = overlay.diagnostic_snapshot()
+	check(between.sampling_calls == before.sampling_calls + 1
+		and between.presentation_calls == before.presentation_calls,
+		"Compact samples between its fixed 1Hz presentations after the former 2Hz boundary")
+	check(between.latest.observation_profile == "core" and between.latest.state == "BLOCK"
+		and between.latest.reason == "cadence fixture refusal"
+		and between.displayed_sample_usec == display_before.displayed_sample_usec
+		and between.lines == display_before.lines,
+		"new adverse Compact observations stay live without an undisclosed extra presentation")
+	check(between.latest.frame_statistics.available and between.latest.frame_statistics.count == 1
+		and between.latest.frame_statistics.max_ms >= 1000.0
+		and between.latest.frame_statistics.stalls_over_50ms == 1
+		and overlay.model.history().times_usec[-1] == between.latest.sample_usec,
+		"Compact keeps the actual adverse interval, percentiles and history while its display waits")
+	overlay._last_present_usec = Time.get_ticks_usec() - 1000000
+	overlay._process(0.0)
+	var presented: Dictionary = overlay.diagnostic_snapshot()
+	check(presented.presentation_calls == before.presentation_calls + 1
+		and presented.displayed_sample_usec == presented.latest.sample_usec
+		and presented.lines[1].contains("BLOCK")
+		and presented.lines[-1].contains("obs<=5Hz view<=1Hz")
+		and presented.observation_ceiling_hz == 5 and presented.presentation_ceiling_hz == 1,
+		"Compact presents the latest adverse observation at its disclosed 1Hz boundary")
+	cadence_receipts.append({"mode":"compact", "scheduled_sample_delta":between.sampling_calls - before.sampling_calls,
+		"between_display_delta":between.presentation_calls - before.presentation_calls,
+		"between_display_elapsed_usec":between.latest.sample_usec - (compact_now - 600000),
+		"live_state":between.latest.state, "retained_display_sample_usec":between.displayed_sample_usec,
+		"live_sample_usec":between.latest.sample_usec, "frame_statistics":between.latest.frame_statistics,
+		"due_display_delta":presented.presentation_calls - before.presentation_calls,
+		"footer":presented.lines[-1], "observation_ceiling_hz":presented.observation_ceiling_hz,
+		"presentation_ceiling_hz":presented.presentation_ceiling_hz})
+	snapshot.simulation_failed = false
+	snapshot.last_tick_error = ""
+	var explicit_before: Dictionary = overlay.diagnostic_snapshot()
+	overlay.sample_now()
+	var explicit_after: Dictionary = overlay.diagnostic_snapshot()
+	check(explicit_after.sampling_calls == explicit_before.sampling_calls + 1
+		and explicit_after.presentation_calls == explicit_before.presentation_calls + 1
+		and explicit_after.latest.observation_profile == "full" and explicit_after.latest.exchange_ms >= 0.0,
+		"explicit Compact refresh remains immediate and gathers full details between scheduled slots")
+
+	for mode: String in ["expanded", "laboratory"]:
+		overlay.set_presentation_mode(mode)
+		overlay.set_process(false)
+		var detailed_now: int = Time.get_ticks_usec()
+		overlay.model.reset(detailed_now - 1000000)
+		overlay.sample_now(detailed_now - 1000000, false, false)
+		overlay._last_present_usec = detailed_now - 600000
+		var detailed_before: Dictionary = overlay.diagnostic_snapshot()
+		overlay._process(0.0)
+		var detailed_after: Dictionary = overlay.diagnostic_snapshot()
+		check(detailed_after.sampling_calls == detailed_before.sampling_calls + 1
+			and detailed_after.presentation_calls == detailed_before.presentation_calls + 1,
+			"detailed scheduled presentation remains due after 500ms: " + mode)
+		check(detailed_after.latest.observation_profile == "full"
+			and detailed_after.latest.detail_status == "observed" and detailed_after.latest.exchange_ms >= 0.0
+			and detailed_after.latest.frame_statistics.available
+			and detailed_after.observation_ceiling_hz == 5 and detailed_after.presentation_ceiling_hz == 2
+			and detailed_after.lines[-1].contains("obs<=5Hz view<=2Hz"),
+			"detailed mode retains full metrics, percentiles and disclosed 2Hz presentation: " + mode)
+		cadence_receipts.append({"mode":mode, "scheduled_sample_delta":detailed_after.sampling_calls - detailed_before.sampling_calls,
+			"due_display_delta":detailed_after.presentation_calls - detailed_before.presentation_calls,
+			"observation_profile":detailed_after.latest.observation_profile,
+			"footer":detailed_after.lines[-1], "observation_ceiling_hz":detailed_after.observation_ceiling_hz,
+			"presentation_ceiling_hz":detailed_after.presentation_ceiling_hz})
+	overlay.set_presentation_mode("micro")
+	overlay.set_process(false)
+
+
 func run() -> void:
 	var metric := Model.new()
 	var now: int = 1000000
@@ -120,7 +221,7 @@ func run() -> void:
 		overlay.set_presentation_mode(mode)
 		overlay.set_process(false)
 		var view: Dictionary = overlay.diagnostic_snapshot()
-		check(view.mode == mode and view.observation_ceiling_hz == 5 and view.presentation_ceiling_hz == (1 if mode == "micro" else 2),
+		check(view.mode == mode and view.observation_ceiling_hz == 5 and view.presentation_ceiling_hz == (1 if mode in ["micro", "compact"] else 2),
 			"mode exposes its independent observation/presentation ceilings: " + mode)
 		for line: String in view.lines:
 			check(overlay._font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, Overlay.FONT_SIZE).x <= 302.0,
@@ -148,6 +249,7 @@ func run() -> void:
 	check(overlay.diagnostic_snapshot().presentation_calls == presentations_before + 1
 		and overlay.diagnostic_snapshot().lines[-1].contains("ui<=1Hz"),
 		"Micro presents at its disclosed1Hz interval without changing observation cadence")
+	scheduled_presentation_cases(overlay, snapshot)
 	var state_now: int = Time.get_ticks_usec() + 4000000
 	snapshot.published_usec = state_now
 	snapshot.last_native_tick_completed_usec = state_now - 1000
@@ -326,6 +428,7 @@ func run() -> void:
 		var file := FileAccess.open(evidence_dir.path_join("netgraph-modes.json"), FileAccess.WRITE)
 		file.store_string(JSON.stringify({"schema":1, "checks":checks, "failures":failures,
 			"engine":Engine.get_version_info().string, "display_server":DisplayServer.get_name(),
+			"cadence_receipts":cadence_receipts,
 			"captures":captures, "scope":"mode/precision/freeze/comparison controls; actual native performance separately qualified"}, "\t") + "\n")
 		file.close()
 	print("WB netgraph modes: %d checks / %d failures" % [checks, failures])

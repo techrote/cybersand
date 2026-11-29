@@ -195,3 +195,57 @@ are unchanged. The final independent A review SHA-256 is
 `4da7c7d8b355a48ae7f4a08bc60bee49aa6d9d2c322138d8c02362a96c6a4887`.
 These are local development results. Fresh Windows graphical, numerical and
 independent extracted-package execution remain required for the successor.
+
+## Compact one-Hz follow-up review
+
+The interaction and presentation specialists independently reviewed the fixed
+Compact display change after the retained `cbf0a878` Windows 2048-square cost
+decomposition. Production script SHA-256 is
+`d0437b4d181b3e524b2e29e3e27ad5a5e76d49470401fc67c3607ef66d552b46`;
+the sole focused test change is SHA-256
+`9d817010ad2c92096d7b8d3afcaaf60775744f927b372147ed9c750e5ab60988`.
+No collection/model/native ownership path changes in this bounded patch.
+
+One actual local graphical run passed 155 checks, retaining all 144 prior mode
+assertions and adding eleven cadence/observation checks. The production
+scheduler collected a new BLOCK state and retained an injected adverse interval
+and percentiles while Compact's display remained between scheduled updates;
+the display updated at the one-second boundary. The exact 200-ms observation
+boundary and explicit full refresh remain intact. Expanded/Laboratory retain
+full detail and two-Hz presentation. The actual Compact image visibly discloses
+`obs<=5Hz view<=1Hz` with unchanged alignment and geometry.
+
+The fixture receipt SHA-256 is
+`0d31e7230f0eba76065fa1c745f1098d0feb74b17572522a01b3f1fed8212aa2`;
+the independent presentation review SHA-256 is
+`8dcd97779daa0fd24f72afbd481656c3e70fe6f8687aedb615d83a9a4402dc3d`.
+Canonical documentation matches the fixed ceilings and explicitly describes
+additional display age under a main-thread stall. These development results
+are separate from `cbf0a878` qualification and do not establish the successor's
+Windows observer, tail or extracted-package acceptance.
+
+## Art startup evidence review
+
+Independent interaction review authenticates the two original `cbf0a878`
+Windows Art failures and their zero executed network/lifecycle cases. Both
+fail only the existing 90-second initial readiness predicate. The original
+Python driver, Art workspace/session, simulation worker and setup sources are
+identical to accepted main; shared Workbench initialization does differ, so
+the evidence does not establish either a product cause or complete exoneration.
+The original failure review SHA-256 is
+`22005cef2781b44f4ba34fcb99fcc4b63410ab68ab32436fd7ee5d3bf0c68174`.
+
+The principal reviewed the bounded test-only repair: two cached boundary
+observations, actual elapsed time, and a failure checkpoint before teardown.
+It adds no native query, edit lease, altered readiness predicate or expanded
+deadline. The telemetry specialist independently read the cached owner
+implementations and confirmed the same boundary, failure-retention and
+unchanged-predicate properties. The source SHA-256 is
+`bd46e028ad757f5df43907bc4dc4705cc4d7308c2b067b3a5460298f7f1ab030`.
+Pinned-engine parsing and one actual local graphical lifecycle group pass;
+the latter completes 92 checks and two original cases with 7,726-ms startup.
+All eleven indexed outputs and source before/after authenticate. The local
+review SHA-256 is
+`3800c33cfb3666737dd23d1fed781b50730e818a1477b09d7837b54e1d28a571`.
+Fresh final-source Windows execution remains required; this local pass does
+not replace or explain the retained failed Windows attempts.
