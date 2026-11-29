@@ -614,6 +614,15 @@ public:
 
     [[nodiscard]] Dictionary get_last_liquid_policy_refusal() const { return last_liquid_policy_refusal_; }
     [[nodiscard]] Dictionary get_last_liquid_preparation_timing() const { return last_liquid_preparation_timing_; }
+    // Qualification evidence: which SHA-256 compression this process runs, and
+    // a digest of caller bytes through it ("x86_sha_extensions" or "portable").
+    [[nodiscard]] static String get_sha256_compression() {
+        return cybersand::Sha256::hardware_accelerated() ? "x86_sha_extensions" : "portable";
+    }
+    [[nodiscard]] static String sha256_hex(const PackedByteArray& bytes, bool portable) {
+        const std::span<const std::uint8_t> view{bytes.ptr(), static_cast<std::size_t>(bytes.size())};
+        return String(cybersand::Sha256::hex(portable ? cybersand::Sha256::portable_of(view) : cybersand::Sha256::of(view)).c_str());
+    }
 
     // The UI receives native-generated request values and actual admission
     // outcomes. GDScript never reconstructs the policy wire layout or infers
@@ -1247,6 +1256,10 @@ protected:
                              &CyberDemoBridge::get_last_liquid_policy_refusal);
         ClassDB::bind_method(D_METHOD("get_last_liquid_preparation_timing"),
                              &CyberDemoBridge::get_last_liquid_preparation_timing);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("get_sha256_compression"),
+                                    &CyberDemoBridge::get_sha256_compression);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("sha256_hex", "bytes", "portable"),
+                                    &CyberDemoBridge::sha256_hex);
         ClassDB::bind_method(D_METHOD("queue_explosion", "world", "x", "y", "radius"), &CyberDemoBridge::queue_explosion);
         ClassDB::bind_method(D_METHOD("get_last_error"), &CyberDemoBridge::get_last_error);
     }

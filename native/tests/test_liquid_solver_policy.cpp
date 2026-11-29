@@ -8,6 +8,7 @@
 #include <array>
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
@@ -272,6 +273,28 @@ void test_liquid_policy_sha256_known_answers() {
     }
     require(Sha256::of(std::span<const std::uint8_t>{static_cast<const std::uint8_t*>(nullptr), 0U}) == Sha256::of({}),
             "SHA-256 null empty message differs from the empty digest");
+    // Qualification record: which compression Sha256::of actually executes in
+    // this process. portable_of always runs the portable compression, so on a
+    // SHA-extension CPU the comparisons below are accelerated-vs-portable; on
+    // other CPUs they qualify only the portable fallback.
+    std::printf("[info] SHA-256 compression: %s\n",
+                Sha256::hardware_accelerated() ? "x86_sha_extensions (dual-path parity)" : "portable (fallback only)");
+    std::vector<std::uint8_t> large(9U * 1024U * 1024U + 37U);
+    for (auto& byte : large) { seed = seed * 1664525U + 1013904223U; byte = static_cast<std::uint8_t>(seed >> 24U); }
+    require(Sha256::of(large) == Sha256::portable_of(large), "SHA-256 9 MiB accelerated digest matches portable");
+    for (int trial = 0; trial < 64; ++trial) {
+        seed = seed * 1664525U + 1013904223U;
+        const auto length = static_cast<std::size_t>(seed % 200000U);
+        const std::span<const std::uint8_t> view{large.data() + trial * 97, length};
+        Sha256 split;
+        for (std::size_t at = 0; at < length;) {
+            seed = seed * 1664525U + 1013904223U;
+            const auto step = std::min<std::size_t>(length - at, 1U + (seed >> 8U) % 4096U);
+            split.update(view.subspan(at, step));
+            at += step;
+        }
+        require(split.finish() == Sha256::portable_of(view), "SHA-256 random split accelerated digest matches portable");
+    }
 }
 
 void test_liquid_policy_identity_matches_source() {
