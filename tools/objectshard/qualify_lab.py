@@ -153,7 +153,7 @@ def qualify(args: argparse.Namespace) -> dict:
         script_inputs = {path: runner.sha256(ROOT / path) for path in lab_sources}
         report["lab_source_inputs"] = script_inputs
         qualifier_sources = [path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "tools/objectshard").glob("*.py"))]
-        qualifier_sources += ["tools/ci/" + name for name in ("run_godot_regressions.py", "execution_policy.py", "native_candidate_identity.py")]
+        qualifier_sources += ["tools/ci/" + name for name in ("run_godot_regressions.py", "execution_policy.py", "native_candidate_identity.py", "readonly_git.py")]
         qualifier_sources += ["godot/tests/support/ci_execution_policy.json"]
         subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", "--", *lab_sources, *qualifier_sources],
                        check=True, timeout=120, stdout=subprocess.DEVNULL)

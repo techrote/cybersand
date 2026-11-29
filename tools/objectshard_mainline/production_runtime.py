@@ -37,6 +37,7 @@ engine.BUILD_EXACT = (engine.BUILD_EXACT - old) | {
     'tools/pubpres_playability_build/dependency_custody.py',
     'tools/pubpres_playability_build/process_owner.py',
     'tools/pubpres_mainline/verify_runtimes.py',
+    'tools/ci/execution_telemetry.py', 'tools/ci/readonly_git.py',
     *(p.relative_to(ROOT).as_posix() for p in (ROOT / 'tools/objectshard_mainline').iterdir()
       if p.is_file() and p.suffix in {'.py', '.ps1', '.json'}),
 }

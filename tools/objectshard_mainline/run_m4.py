@@ -16,13 +16,13 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 from types import SimpleNamespace
 import common
 
 ROOT = common.ROOT
 sys.path.insert(0, str(ROOT / 'tools/objectshard'))
 import qualify_workbench as inherited
+import readonly_git
 
 COMPOUND = (
     ('test_object_shard_mainline_actor_publication', 'objectshard-mainline-actor-publication-v1'),
@@ -60,24 +60,7 @@ def changed_worktree_paths(root: Path, scopes) -> set[str]:
     remain subject to the unchanged evaluator checks. Flags that inhibit the
     refresh changed clean-source decisions in real text/binary controls.
     """
-    name = common.git(root, 'rev-parse', '--git-path', 'index').decode('utf-8').rstrip('\r\n')
-    common.require(name, 'Missing M4 source index path')
-    index = Path(name)
-    if not index.is_absolute():
-        index = root / index
-    common.require(index.is_file() and not index.is_symlink(), 'Missing or linked M4 source index')
-    original = index.read_bytes()
-    with tempfile.TemporaryDirectory(prefix='objectshard-source-index-') as folder:
-        copied = Path(folder) / 'index'
-        common.require(not copied.resolve().is_relative_to(root.resolve()),
-                       'M4 source index copy must be outside the source tree')
-        copied.write_bytes(original)
-        environment = dict(os.environ, GIT_INDEX_FILE=str(copied))
-        raw = subprocess.check_output(
-            ['git', '-C', str(root), 'diff', '--name-only', '-z', 'HEAD', '--', *scopes],
-            env=environment, timeout=300)
-    common.require(index.is_file() and not index.is_symlink() and index.read_bytes() == original,
-                   'Original M4 source index changed during input admission')
+    raw = readonly_git.diff_output(root, '--name-only', '-z', 'HEAD', '--', *scopes, timeout=300)
     return parse_changed_paths(raw)
 
 

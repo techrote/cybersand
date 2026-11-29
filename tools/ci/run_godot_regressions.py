@@ -32,7 +32,8 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py",
+                "tools/ci/readonly_git.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:

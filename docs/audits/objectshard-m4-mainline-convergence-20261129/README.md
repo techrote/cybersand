@@ -51,6 +51,13 @@ owner before input admission and retires the old completion latch. An identical
 native material, geometry and publication authorities remain unchanged. Fresh
 resulting-source delivery and independent Windows execution remain required.
 
+The [shared source-query index review](shared-index-query-review.md) preserves
+the sequence-13 evaluator's second authentic final-index failure, its complete
+byte forensics and two independently reproduced inherited Git writers. One
+shared private-index helper retains native refusal and telemetry patch hashes
+without weakening the strict payload verifier. Sequence 14 requalifies this
+bounded source-custody correction; earlier failures remain unchanged.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.

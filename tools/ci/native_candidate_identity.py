@@ -8,6 +8,10 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+if __package__:
+    from . import readonly_git
+else:
+    import readonly_git
 
 NAME = "candidate-provenance.json"
 REUSE_NAME = "candidate-reuse-provenance.json"
@@ -22,7 +26,8 @@ def source(root):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(root), *args], timeout=60).decode().strip()
     suffixes = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".inc", ".inl", ".tpp"}
-    git("diff", "--exit-code", "HEAD", "--", "native/include", "native/src", "godot/native_extension")
+    readonly_git.diff_output(root, "--exit-code", "HEAD", "--",
+                             "native/include", "native/src", "godot/native_extension", timeout=60)
     tracked = set(git("ls-files", "--", "native/include", "native/src", "godot/native_extension").splitlines())
     inputs = {}
     for directory in ("native/include", "native/src", "godot/native_extension"):
