@@ -428,6 +428,10 @@
     {
       "path": "reviews/windows-extracted-root.json",
       "git_blob": "8cae1f475464da47de23f8eef9a4c0500ee95198"
+    },
+    {
+      "path": "reviews/archival-validation-first-a.json",
+      "git_blob": "14b42c3f02962db61431d594692c5f66291288e2"
     }
   ],
   "coverage_counts": {
@@ -555,6 +559,34 @@
   },
   "archival_validation": {
     "scope": "Exact final archival commit/tree, ancestry and docs-only delta; documentation, M11, source/runtime-pointer provenance, frozen/challenge/focused retrieval and whitespace; no engine or new performance window",
-    "results_authority": "Final PR checks and separate exact-pinned archival validation artifact"
+    "results_authority": "Final PR checks and separate exact-pinned archival validation artifact",
+    "first_attempt": {
+      "run_id": 46307795893,
+      "job_id": 141487051354,
+      "workflow_commit": "33ca8d78344d0c99ab9aa6a75ea992e63486d863",
+      "archival_commit": "7072882092a69fa82a27446ec6275797d9340ed4",
+      "result": "failure",
+      "passed": [
+        "exact source/tree",
+        "application ancestry",
+        "docs-only application delta",
+        "validation one-workflow delta",
+        "provider policy"
+      ],
+      "failure": "git diff --check: one final blank line in decision.md and six historical Markdown hard-break trailing spaces",
+      "later_steps": "documentation, M11, runtime-pointer provenance and retrieval skipped",
+      "review": "reviews/archival-validation-first-a.json",
+      "artifact_id": 15328832337,
+      "artifact_bytes": 1162,
+      "artifact_sha256": "89c8705a3c5dba1b6893cc8000c715d5a24f06ce763040796d87a4f88fdea308"
+    }
+  },
+  "original_public_pr_description": {
+    "record": "qualification/pr-description-before-final.json",
+    "git_blob": "2fd360298e0dbfabb62687942a97395d1f932783",
+    "decoded_body_utf8_bytes": 36362,
+    "decoded_body_sha256": "1211c609ed92554ac45b163efb4d94c9d71b7b11783c6db3d5a008f12ca7988a",
+    "rendered_copy": "qualification/pr-description-before-final.md",
+    "rendered_normalization": "Six trailing-space Markdown hard breaks represented as backslash hard breaks; original bytes preserved in decoded JSON body"
   }
 }

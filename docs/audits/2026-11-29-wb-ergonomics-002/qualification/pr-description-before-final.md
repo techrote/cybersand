@@ -2,7 +2,7 @@
 title: PR796 description before final WB002 archival disposition
 status: Historical
 document-kind: audit
-scope: Exact prior public PR narrative retained as historical evidence; final decision supersedes status and scope wording
+scope: Rendered prior public PR narrative; exact original bytes are retained in the companion JSON record
 canonical-for: []
 last-reviewed: 2026-11-29
 related-documents: [../decision.md]
@@ -10,7 +10,9 @@ related-documents: [../decision.md]
 
 # Retained PR description before final archival publication
 
-The text below preserves the public PR description captured before the final handover. It contains historical and superseded status statements. The [final disposition](../decision.md) governs the current source-specific conclusions, including history populations, fresh distribution and portability limits.
+The text below presents the public PR description captured before the final handover. It contains historical and superseded status statements. The [final disposition](../decision.md) governs the current source-specific conclusions, including history populations, fresh distribution and portability limits.
+
+This rendered copy replaces six trailing-space Markdown hard breaks with equivalent backslash hard breaks for repository whitespace validation. The [encoded original record](pr-description-before-final.json) preserves the exact prior public description, including its original whitespace; its decoded UTF-8 byte count and SHA-256 are recorded there.
 
 ---
 
@@ -35,9 +37,9 @@ The text below preserves the public PR description captured before the final han
 
 **Draft / HOLD. Do not merge, mark ready, enable auto-merge or promote experimental defaults.** This continues the same principal PR and preserves the predecessor record below.
 
-Application: `421376abe3ce60b33368c9822f6b25c3d3765edd`  
-Tree: `4577e81c4f70967a423200d4f50436da92fb6b4d`  
-Accepted main: `2e8d81dd9510657e537e52a6e9e493e9576bf89c`, deliberately reconciled without importing Draft programmes.  
+Application: `421376abe3ce60b33368c9822f6b25c3d3765edd`\
+Tree: `4577e81c4f70967a423200d4f50436da92fb6b4d`\
+Accepted main: `2e8d81dd9510657e537e52a6e9e493e9576bf89c`, deliberately reconciled without importing Draft programmes.\
 Current exact-source campaign: [46286482159](https://github.com/techrote/cybersand/actions/runs/46286482159), **in progress**.
 
 ### Workbench improvements
@@ -103,7 +105,7 @@ This activates the ordinary Workbench requirements in #791 and #792 after the ac
 
 **Draft / HOLD. Do not merge or mark ready before the owner's physical evaluation. Windows observer-budget and tail-cost acceptance also remain unresolved; functional qualification is not a performance pass.**
 
-Current integrated source: `38771d6935d2cd8ba87c9b55582e564a60e2ca98`  
+Current integrated source: `38771d6935d2cd8ba87c9b55582e564a60e2ca98`\
 Dedicated graphical, matched-observation and portable-evaluator run: https://github.com/techrote/cybersand/actions/runs/46225885026
 
 ## Implemented
@@ -237,8 +239,8 @@ The archive's build-time manifest necessarily records independent execution as p
 
 ## Owner route and evidence
 
-[Five-minute route and controls guide](https://github.com/techrote/cybersand/blob/38771d6935d2cd8ba87c9b55582e564a60e2ca98/docs/operations/workbench-ergonomics-evaluation.md)  
-[Before/after screenshots and source provenance](https://github.com/techrote/cybersand/tree/38771d6935d2cd8ba87c9b55582e564a60e2ca98/docs/images/wb-ergonomics)  
+[Five-minute route and controls guide](https://github.com/techrote/cybersand/blob/38771d6935d2cd8ba87c9b55582e564a60e2ca98/docs/operations/workbench-ergonomics-evaluation.md)\
+[Before/after screenshots and source provenance](https://github.com/techrote/cybersand/tree/38771d6935d2cd8ba87c9b55582e564a60e2ca98/docs/images/wb-ergonomics)\
 [Telemetry definitions and limits](https://github.com/techrote/cybersand/blob/38771d6935d2cd8ba87c9b55582e564a60e2ca98/docs/systems/workbench-netgraph.md)
 
 The delivered evaluator provides all five commands above. Physical font/DPI/readability, mouse feel, the provisional grouping and owner-hardware performance remain HOLD. The default compact netgraph's Windows observer budget and repeated ordinary tail cost remain unfinished; expanded rows and maximum active actor-publication stress have no matched performance qualification. No merge or Ready transition is authorized.

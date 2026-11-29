@@ -1,0 +1,128 @@
+{
+  "schema": "wb002-a-original-archival-validation-failure-v1",
+  "disposition": "FAILED original documentation-validation execution; no metadata acceptance is claimed",
+  "run": {
+    "id": 46307795893,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46307795893",
+    "head_sha": "33ca8d78344d0c99ab9aa6a75ea992e63486d863",
+    "head_tree": "c70fd5956e798f3e18d4fdf9b1abe87b7a0f33c8",
+    "branch": "audit/wb002-handover-validation-421376ab",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T20:40:09Z",
+    "updated_at": "2026-11-29T20:40:54Z"
+  },
+  "job": {
+    "id": 141487051354,
+    "name": "Exact archival source, documentation, provenance and retrieval",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "reviewed_sources": {
+    "evaluated_application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "archival_commit": "7072882092a69fa82a27446ec6275797d9340ed4",
+    "archival_tree": "912e8941ac30fcd86b1ad72504d91eebcfea7b88",
+    "workflow_blob": "39804ceab5aac91422661aa3bf0c4926ae1fb5ef",
+    "workflow_sha256": "d4afe75774eb9b80153cf5f7a488ed619424f6d2ed0e11198d5e4a68fb084e8e"
+  },
+  "original_log": {
+    "scope": "Completed GitHub job decoded text encoded as UTF-8, preserving returned framing",
+    "bytes": 294501,
+    "sha256": "d7879c199cb4cf2e8382716c3e6017459902c67dd2da36300e6ec027f2c702be",
+    "retrieval": "GitHub Actions job 141487051354 original completed log; no raw-log blob created by this review"
+  },
+  "successful_boundaries": [
+    "Exact archival HEAD 70728820 and tree 912e8941 were asserted.",
+    "Frozen application 421 ancestry was asserted.",
+    "Validation checkout delta was exactly its one workflow path.",
+    "Archival delta was 81 docs-only paths; the emitted actual source-scope record matches the independently fetched Git comparison exactly.",
+    "Source-scope.json was written before the subsequent failure.",
+    "check_ci_provider_policy.py returned status passed with errors [].",
+    "The validation-only git diff --check completed; the following application-to-archive whitespace check produced the listed documentation diagnostics."
+  ],
+  "failure": {
+    "step": "Verify exact source and documentation-only delta",
+    "command": "git -C workspace/source diff --check 421376abe3ce60b33368c9822f6b25c3d3765edd HEAD",
+    "exit_code": 2,
+    "observed_at_utc": "2026-11-29T20:40:50.0578110Z",
+    "diagnostics": [
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/decision.md",
+        "line": 427,
+        "message": "new blank line at EOF"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 38,
+        "message": "trailing whitespace"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 39,
+        "message": "trailing whitespace"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 40,
+        "message": "trailing whitespace"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 106,
+        "message": "trailing whitespace"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 240,
+        "message": "trailing whitespace"
+      },
+      {
+        "path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/pr-description-before-final.md",
+        "line": 241,
+        "message": "trailing whitespace"
+      }
+    ]
+  },
+  "skipped_gates": [
+    {
+      "name": "Validate current documentation",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Validate retained M11 historical identity",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Validate source and published-runtime pointer provenance",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Evaluate frozen and focused retrieval routes",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "artifact": {
+    "id": 15328832337,
+    "name": "wb002-archival-validation-46307795893-1",
+    "url": "https://github.com/techrote/cybersand/actions/runs/46307795893/artifacts/15328832337",
+    "bytes": 1162,
+    "sha256": "89c8705a3c5dba1b6893cc8000c715d5a24f06ce763040796d87a4f88fdea308",
+    "head_sha": "33ca8d78344d0c99ab9aa6a75ea992e63486d863",
+    "created_at": "2026-11-29T20:40:50Z",
+    "expired": false,
+    "evidence_scope": "The reviewed source writes source-scope.json and the original upload log reports one file. Metadata and uploaded-digest log agree. This review did not separately download or CRC-check this 1,162-byte ZIP."
+  },
+  "limitations": [
+    "Documentation, M11, repository provenance and all retrieval evaluations were skipped after the whitespace failure; none is relabelled passed or failed on its own merits.",
+    "The earlier source/scope review approved the bounded workflow, not its execution outcome.",
+    "This is a documentation-only apparatus/archive failure. No engine, benchmark, application edit, source substitution or job rerun was performed by this reviewer.",
+    "The normal PR documentation run and automatically triggered Art workflow are separate populations."
+  ],
+  "proposed_root_only_repair_scope": "Root proposes trimming the decision EOF and normalizing six archived Markdown hard-break lines while adding a JSON record whose decoded body preserves the exact original public-description bytes. Any new archive and validation workflow require distinct exact identities and fresh metadata validation; the original failed run remains retained."
+}
