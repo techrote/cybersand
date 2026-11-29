@@ -1,0 +1,57 @@
+{
+  "schema": "wb002-final-windows-compact-attempt1-b-closure-v1",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "original_run": 46286482159,
+    "attempt": 1
+  },
+  "original_artifact": {
+    "id": 15322889703,
+    "bytes": 9419269,
+    "sha256": "7abab4a4d957a382fc6c01a0821a296764d1b93da5a1315e16690fab025ee4af"
+  },
+  "report_git_blob": "ed33ebff89e45fdff9b347c9987d0438bafd0309",
+  "relay": {
+    "run": 46294685631,
+    "job": 141445866987,
+    "commit": "66764c2611370e636ba3d340bcad8b6e168f48f4",
+    "tool_blob": "2944686b55798975a21e213631dc58273e597d1c",
+    "evidence_artifact": {
+      "id": 15323820777,
+      "bytes": 54353094,
+      "sha256": "e39db4d708c21b11669417138af9ba45f1d538da1d877486765d5a7cddb3f3ae"
+    },
+    "decoded_log": {
+      "sha256": "56e2d52fd926d9eeaacd4cb0984ad752def1df83936ffe89d0795fa635a9e7e5",
+      "characters": 5806131,
+      "utf8_bytes": 5806137,
+      "records": 1077,
+      "scope": "Exact UTF-8 bytes of connector-decoded complete relay job log, including framing BOMs; not the original zipped log representation."
+    }
+  },
+  "source_inputs_sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1",
+  "source_paths": 560,
+  "native_source_inputs": 119,
+  "verified_arms": 17,
+  "raw_arrays": 51,
+  "independent_discrepancies": [],
+  "observer_budget_ms": 0.25,
+  "observer_failures": {
+    "ordinary": [],
+    "actors": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "paired_ordinary_native_target": "inconclusive_interval_crosses_target",
+  "original_windows_blueprint": "skipped",
+  "repetition_policy": "Attempt 1 only. The separately registered functional/package recovery replication must remain a separate complete cohort, without selecting a preferred attempt or pooling it as a new acceptance population.",
+  "principal_review": {
+    "git_blob": "a3c18bbf7823216cdf7ff319fe585acc089aada9",
+    "sha256": "4aa6566e582781c8329cf6e9d64736eb8503c99f4f644d4bc5eea1eaaea368ca",
+    "scope": "Independent 51 array hashes and 17 arm observer/frame percentiles; initial review-only arm-vs-arm_id lookup refusal preserved."
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "schema": "wb002-source-bound-image-preview-v1",
+  "status": "ARCHIVAL_PREVIEW_ONLY",
+  "final_qualification_admitted": false,
+  "reason": "421 attempt 1 original Windows qualification failed overall: 24 of 25 cases passed; deferred-paint did not reach initial readiness. Passing professional-workspace images do not cure that cohort failure.",
+  "source_scope": "Original Windows graphical files only; no re-execution, regeneration, crop, resize, re-encoding, physical hardware performance or human usability certification.",
+  "relay": {
+    "run_id": 46294685631,
+    "job_id": 141445866987,
+    "head_sha": "66764c2611370e636ba3d340bcad8b6e168f48f4",
+    "utf8_bytes": 5806137,
+    "sha256": "56e2d52fd926d9eeaacd4cb0984ad752def1df83936ffe89d0795fa635a9e7e5",
+    "relay_records": 1077,
+    "framing_bom_lines": 3,
+    "original_log_unchanged": true,
+    "start": [
+      {
+        "artifacts": 4,
+        "kind": "relay_start",
+        "observation_policy": "No engine execution, measurements, retries or source mutation",
+        "reader_sha256": "958fff78d2704d3126f9cc6aa43b520db9e66aff50b6a6d9e9b3c824f6ff5e4a",
+        "request_sha256": "d64e7f57ef5917242e82d4c7e6aa5fcd7dc82c6d15a7ee1a9d9f037bde452653",
+        "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+        "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+      }
+    ],
+    "complete": [
+      {
+        "artifact_count": 4,
+        "errors": [],
+        "inspections": 15,
+        "kind": "relay_complete",
+        "summary_sha256": "9461ea6317ce04c205dfb87dd6ae08c08d5785454a541c2b5b368e3e2fbe605f"
+      }
+    ],
+    "failures": []
+  },
+  "validator": {
+    "blob_sha": "73898694dfe7b6a9365d74ae211319809669dfbf",
+    "bytes": 8359,
+    "sha256": "44870943065548ba9132d54bdb87b6cf2b260852e5c08eaee7aec6f36875bf68",
+    "readback_exact": true,
+    "scope": "Pure in-memory base64/PNG/SHA256/Git-blob-SHA1 and relay reconstruction validation; no filesystem/network authority"
+  },
+  "git_blob_verification": {
+    "method": "SHA-256 of decoded canonical original base64 plus independently computed SHA-1('blob '+byteLength+'\\0'+originalBytes) equals GitHub create_blob result",
+    "binary_reader_limit": "Both GitHub binary blob readers reject non-UTF-8; no binary readback is claimed",
+    "tests": {
+      "checks": [
+        {
+          "bytes": 0,
+          "pass": true
+        },
+        {
+          "bytes": 3,
+          "pass": true
+        },
+        {
+          "bytes": 1000000,
+          "pass": true
+        }
+      ],
+      "text_blob": true,
+      "png_blob": "fad25397d56527fd6f66d6ab41a365df50335941",
+      "source_sha256": "54931a4341b1830b8345365852af34c11987ca44c9da8a4b648bdd829d9407f4"
+    }
+  },
+  "predecessor": {
+    "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+    "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+    "run_id": 46225885026,
+    "artifact_id": 15297422783,
+    "archive_bytes": 5310858,
+    "archive_sha256": "6730024020c5ec0e45708ff8cbe40e60d70ca5073775ba0eee7d16f2a60eb66f",
+    "qualification_sha256": "5b21f319643c592bb989a3e33d5220e2babbfe69ccbe4434fd54800888ba3417",
+    "original_passed": true,
+    "original_cases": 14,
+    "indexed_members": 34
+  },
+  "candidate": {
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "run_id": 46286482159,
+    "run_attempt": 1,
+    "artifact_id": 15321558902,
+    "archive_bytes": 6848004,
+    "archive_sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+    "qualification_sha256": "57a24f6cbd33db03c5972c1fccb123577098e9ba0afe148b0f176258b88a9b4e",
+    "original_passed": false,
+    "original_cases": 25,
+    "original_passed_cases": 24,
+    "failed_cases": [
+      "deferred-paint"
+    ],
+    "professional_case_checks": 202,
+    "professional_case_passed": true,
+    "indexed_members": 109,
+    "package_from_this_attempt": "Not built; downstream package/extraction were skipped"
+  },
+  "common_fixture": {
+    "schema": "wb002-inmemory-common-fixture-verification-v1",
+    "before_source": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+    "after_source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "fixture_sha256": "fcb014dd4924e5a2ac281349fba13227ea548bd9cac302a7032a80cd0526a467",
+    "bytes": 1531,
+    "before_git_blob": "27e062cc250ecd58145465a77554b6acb58a4140",
+    "after_git_blob": "27e062cc250ecd58145465a77554b6acb58a4140",
+    "professional_git_blob": "ec6b160a89aaf30a95bfdb4995201cd681d187a8",
+    "exact_common_fixture": true,
+    "professional_inherits_without_override": true,
+    "cohort_status": "421 Windows overall graphical failed; this verifies only source recipe identity and does not authorize final curation"
+  },
+  "executed_scripts": [
+    {
+      "source": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "path": "godot/tests/test_workbench_workspace_layout.gd",
+      "git_blob": "27e062cc250ecd58145465a77554b6acb58a4140",
+      "sha256": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590",
+      "matches_original_case_receipt": true
+    },
+    {
+      "source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "path": "godot/tests/test_workbench_professional_workspace.gd",
+      "git_blob": "ec6b160a89aaf30a95bfdb4995201cd681d187a8",
+      "sha256": "1a607f1a651df3c50657a611e76e4088f700f9e9295d037c86540150d276c940",
+      "matches_original_case_receipt": true,
+      "inherits_common_fixture_without_override": true
+    }
+  ],
+  "images": [
+    {
+      "id": "predecessor/workspace-layout/workspace-after-1280.png",
+      "file_name": "38771d69-classic-1280x720.png",
+      "git_blob": "fad25397d56527fd6f66d6ab41a365df50335941",
+      "sha256": "4964755d3af1d2e08ef0245a8ce740744a1fe4d22ce0afb3d893d1d564d42e00",
+      "bytes": 106779,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_artifact_id": 15297422783,
+      "original_root": "wb-windows-qualification",
+      "original_member": "workspace-layout/workspace-after-1280.png",
+      "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+      "caption": "Qualified 387 Classic",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "predecessor/workspace-layout/workspace-after-compact.png",
+      "file_name": "38771d69-classic-960x640.png",
+      "git_blob": "a41d179f6601bc56fd77304f5eb277fe3cefa308",
+      "sha256": "5b4890bd85f44bdebaa67a4d92b32fa05ff3d61d839974bf3a861ef507ca52ae",
+      "bytes": 103818,
+      "dimensions": [
+        960,
+        640
+      ],
+      "original_artifact_id": 15297422783,
+      "original_root": "wb-windows-qualification",
+      "original_member": "workspace-layout/workspace-after-compact.png",
+      "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+      "caption": "Qualified 387 Classic",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "predecessor/workspace-layout/workspace-after-normal.png",
+      "file_name": "38771d69-classic-1440x900.png",
+      "git_blob": "d06ef1c8f83e68ae9d62ba3225ed85d973ab72f4",
+      "sha256": "75fdfad8c56d735db3437897a655a233caecca3c7d8eec873404bc88b0b653d9",
+      "bytes": 113565,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "original_artifact_id": 15297422783,
+      "original_root": "wb-windows-qualification",
+      "original_member": "workspace-layout/workspace-after-normal.png",
+      "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+      "caption": "Qualified 387 Classic",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "candidate/professional-workspace/workspace-after-1280.png",
+      "file_name": "421376ab-attempt1-classic-1280x720.png",
+      "git_blob": "6006ffe700773ee72d60c6e7fc3dea81ccb28773",
+      "sha256": "0a0f68e167f11e90447e9b66dcc02148e532d2da8b03aff8661bc8e58730a9c7",
+      "bytes": 107102,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "original_artifact_id": 15321558902,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-after-1280.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 Classic; professional case passed, overall Windows cohort failed (24 of 25 cases passed)",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "candidate/professional-workspace/workspace-after-compact.png",
+      "file_name": "421376ab-attempt1-classic-960x640.png",
+      "git_blob": "56023df60feb8d08aadb3b381d9c52040e4ffdc8",
+      "sha256": "76a9b695bb90d2590ce4c55994e429e9b3afbc99eae9db41a265e93d97d5d3f5",
+      "bytes": 104211,
+      "dimensions": [
+        960,
+        640
+      ],
+      "original_artifact_id": 15321558902,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-after-compact.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 Classic; professional case passed, overall Windows cohort failed (24 of 25 cases passed)",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "candidate/professional-workspace/workspace-professional-creative.png",
+      "file_name": "421376ab-attempt1-creative-1440x900.png",
+      "git_blob": "47092b1025c4a70444cf85c8b96cb582910ae740",
+      "sha256": "4a4d0baf8f623f462680a5b10f4b1fb0344a20510c1a1ab49cb3b87a57bf7ff5",
+      "bytes": 96111,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "original_artifact_id": 15321558902,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-professional-creative.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 Creative; intentional collapsed compact authoring row; partial failed-cohort evidence",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "candidate/professional-workspace/workspace-professional-architecture-960.png",
+      "file_name": "421376ab-attempt1-architecture-960x640.png",
+      "git_blob": "84dcad33254b904c0985871a1fcf46193634b9fe",
+      "sha256": "2045c9fd6536d2dc4e59660b663338bce60951934d599fae012fc6de7e63623e",
+      "bytes": 107669,
+      "dimensions": [
+        960,
+        640
+      ],
+      "original_artifact_id": 15321558902,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-professional-architecture-960.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 Architecture; intentional compact grid/coordinates; partial failed-cohort evidence",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    },
+    {
+      "id": "candidate/professional-workspace/workspace-professional-diagnostics.png",
+      "file_name": "421376ab-attempt1-diagnostics-1440x900.png",
+      "git_blob": "99641db2e49ab3ccbe0a3c62c302bf9dc7af6797",
+      "sha256": "e9d20f8a30133968d352af5ba81c76e1f496e501c3871c08602ae01ad01bed7d",
+      "bytes": 125860,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "original_artifact_id": 15321558902,
+      "original_root": "wb-windows-qualification",
+      "original_member": "professional-workspace/workspace-professional-diagnostics.png",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+      "caption": "421 Diagnostics; intentional Laboratory Netgraph/collapsed shelf; partial failed-cohort evidence",
+      "visually_reviewed": true,
+      "original_bytes_preserved": true,
+      "transformed": false,
+      "git_content_address_verified": true,
+      "binary_git_readback_performed": false
+    }
+  ],
+  "comparisons": [
+    {
+      "before": "38771d69-classic-1280x720.png",
+      "after": "421376ab-attempt1-classic-1280x720.png",
+      "same_window": [
+        1280,
+        720
+      ],
+      "presets": [
+        "Classic",
+        "Classic"
+      ],
+      "observed": "Common arrangement and native canvas geometry remain familiar; Commands adds direct action discovery.",
+      "geometry_from_receipts": {
+        "canvas_before": [
+          1240,
+          494
+        ],
+        "canvas_after": [
+          1240,
+          494
+        ],
+        "toolbar_before": 186,
+        "toolbar_after": 186
+      }
+    },
+    {
+      "before": "38771d69-classic-960x640.png",
+      "after": "421376ab-attempt1-classic-960x640.png",
+      "same_window": [
+        960,
+        640
+      ],
+      "presets": [
+        "Classic",
+        "Classic"
+      ],
+      "observed": "Original authoring controls, Controls restoration, Workspace and Commands remain visible at the constrained window.",
+      "geometry_from_receipts": {
+        "canvas_before": [
+          920,
+          414
+        ],
+        "canvas_after": [
+          920,
+          414
+        ],
+        "toolbar_before": 186,
+        "toolbar_after": 186
+      }
+    },
+    {
+      "before": "38771d69-classic-1440x900.png",
+      "after": "421376ab-attempt1-creative-1440x900.png",
+      "same_window": [
+        1440,
+        900
+      ],
+      "presets": [
+        "Classic",
+        "Creative"
+      ],
+      "intentional_difference": "Creative collapses the shelf and retains the original tool/material/radius controls in a compact authoring row; this is a preset comparison, not a matched Classic geometry claim."
+    },
+    {
+      "before": "38771d69-classic-960x640.png",
+      "after": "421376ab-attempt1-architecture-960x640.png",
+      "same_window": [
+        960,
+        640
+      ],
+      "presets": [
+        "Classic",
+        "Architecture"
+      ],
+      "intentional_difference": "Architecture adds opt-in visual grid/coordinate references and compact control styling; Commands wraps onto a visible second row."
+    },
+    {
+      "before": "38771d69-classic-1440x900.png",
+      "after": "421376ab-attempt1-diagnostics-1440x900.png",
+      "same_window": [
+        1440,
+        900
+      ],
+      "presets": [
+        "Classic",
+        "Diagnostics"
+      ],
+      "intentional_difference": "Diagnostics collapses the shelf and displays the opt-in Laboratory observer; this is visual-state evidence, not performance acceptance."
+    }
+  ],
+  "visual_findings": [
+    "All eight originals were displayed and independently inspected after byte/hash/dimension verification.",
+    "No clipping or blocked recovery control was observed in these eight captures.",
+    "Classic preserves familiar control locations; Creative makes material/tool/radius directly available while collapsed.",
+    "Architecture grid and coordinates remain restrained; visual guides do not imply snapping.",
+    "Diagnostics aligns dense numerical columns and visibly shows PAUSE, zero current native rate, AGE/UPAGE of 30.9 seconds and unavailable RSS/NATIVE/GPU values. This capture does not display a STALE state label.",
+    "Laboratory telemetry is compact and legible in these captures; physical DPI and prolonged readability remain owner evaluation."
+  ],
+  "limitations": [
+    "The candidate images belong to a failed overall Windows cohort and cannot serve as final qualification acceptance.",
+    "The common paused World recipe and camera parameters are source-bound; animated material shader phase and cursor observations can differ between captures.",
+    "The professional receipt overwrites after_normal during later settings/default recovery; those metrics do not describe the earlier normal PNG or Creative capture.",
+    "No Creative canvas-area percentage is inferred from screenshots or overwritten metadata.",
+    "The measured 116-pixel collapse gain belongs to inherited 001 behavior, not a new 002 gain.",
+    "These captures do not certify a multi-hour human workflow, physical display timing, NVIDIA performance or final distribution."
+  ],
+  "supersedes_preview_manifest_git_blob": "23f7b08f27adfb323dc3f8f85392aaac602882d9",
+  "revision_reason": "Caption precision only: distinguish displayed PAUSE plus publication ages from an explicit STALE state label; original images and all evidence identities unchanged."
+}
