@@ -1,4 +1,5 @@
 #include "cybersand/c_api.h"
+#include "cybersand/bit_rows.hpp"
 #include "cybersand/hard_surface_rectangles.hpp"
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
@@ -12,8 +13,10 @@
 #include <atomic>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <exception>
 #include <iostream>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <stdexcept>
@@ -3879,6 +3882,32 @@ static std::vector<std::int32_t> reference_hard_surface_chunks(const std::vector
     return packed;
 }
 
+// copy_hard_surface_bits places every bit through bit_rows::position; this
+// exercises that production arithmetic at and beyond 2^32 without a
+// multi-gigabyte destination.
+void test_hard_surface_bit_positions_beyond_32_bits() {
+    using cybersand::bit_rows::position;
+    const std::int64_t two32 = std::int64_t{1} << 32;
+    const std::int64_t offsets[] = {0, 1, 63, 64, 65, two32 - 65, two32 - 64, two32 - 1, two32, two32 + 1,
+                                    two32 + 63, two32 + 64, two32 + 127, 3 * two32 + 5, (std::int64_t{1} << 37) - 1};
+    std::size_t narrowed_divergences = 0;
+    for (const auto offset : offsets) {
+        const auto at = position(offset);
+        const auto exact = static_cast<std::uint64_t>(offset);
+        require(static_cast<std::uint64_t>(at.word) == exact / 64U && at.bit == exact % 64U,
+                "hard-surface bit position differs from exact 64-bit word/bit");
+        // The original arithmetic narrowed the offset to size_t first.
+        const auto narrowed = static_cast<std::size_t>(offset);
+        if (static_cast<std::uint64_t>(narrowed / 64U) != exact / 64U) ++narrowed_divergences;
+    }
+    if (sizeof(std::size_t) < sizeof(std::uint64_t))
+        require(narrowed_divergences == 7U, "original narrowed bit arithmetic must diverge for every offset >= 2^32 here");
+    else
+        require(narrowed_divergences == 0U, "64-bit hosts cannot observe the narrowing defect");
+    std::printf("[info] bit-row positions: %zu-bit size_t; original narrowed arithmetic wrong for %zu of %zu offsets\n",
+                sizeof(std::size_t) * 8U, narrowed_divergences, std::size(offsets));
+}
+
 void test_hard_surface_bits_boundaries() {
     WorldConfig config{};
     config.worker_threads = 1;
@@ -4582,6 +4611,7 @@ int main(int argc, char** argv) {
         {"Hard-surface collider rectangles match the original builder", test_hard_surface_rectangles_match_reference},
         {"Bulk stored cell lanes match per-cell stored reads", test_copy_stored_cells_matches_per_cell_reads},
         {"Hard-surface bits respect host and coordinate boundaries", test_hard_surface_bits_boundaries},
+        {"Hard-surface bit positions stay exact beyond 2^32", test_hard_surface_bit_positions_beyond_32_bits},
         {"Hard-surface invalidation is independent and tile exact", test_hard_surface_invalidation_tracking},
         {"Hard-surface invalidation matches across worker counts", test_hard_surface_parallel_invalidation_parity},
         {"LCB-002 PressureFlow pocket sealed from open air is atmospheric", test_pressure_seal_from_open_is_atmospheric},

@@ -1,4 +1,5 @@
 #include "cybersand/world.hpp"
+#include "cybersand/bit_rows.hpp"
 #include "cybersand/precision_storage.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
@@ -5607,8 +5608,8 @@ void World::copy_hard_surface_bits(RectI64 region, std::span<std::uint64_t> dest
                 for (std::int64_t offset = 0; offset < run; ++offset) {
                     const auto material = chunk->cells[first.index + static_cast<std::size_t>(offset)].material_value();
                     if (!hard[static_cast<std::uint8_t>(material)]) continue;
-                    const auto bit = static_cast<std::size_t>(processed + offset);
-                    output[bit / 64U] |= std::uint64_t{1} << (bit % 64U);
+                    const auto at = bit_rows::position(processed + offset);
+                    output[at.word] |= std::uint64_t{1} << at.bit;
                 }
             }
             processed += run;
