@@ -3,19 +3,40 @@
   "repository": "techrote/cybersand",
   "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
   "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "purpose": "Read the newly completed unchanged-source Windows attempt2 graphical cohort and its original images. Preserve failed attempt1 separately. Package/extracted qualification remains pending; no new application execution.",
   "artifacts": [
     {
-      "id": 15323824189,
+      "id": 15324685569,
       "run_id": 46286482159,
-      "name": "wb-modes-windows-survey-46286482159-2",
-      "size_in_bytes": 1295653,
-      "sha256": "4d441a6ebcbe012d198cee4b37db9b4896734f289d4d62ebd7e6a07c3910383b",
+      "size_in_bytes": 6785775,
+      "sha256": "d235a38ab32eba1bd55baff1d2d60f4611d041656d36ca9969f9a139cf19c6bb",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
       "inspections": [
         {
-          "kind": "benchmark",
-          "root": "mode-benchmark"
+          "kind": "qualification",
+          "root": "wb-windows-qualification",
+          "files": [
+            "deferred-paint/process.log",
+            "professional-workspace/workspace-layout.json",
+            "professional-workspace/workspace-after-normal.png",
+            "professional-workspace/workspace-after-1280.png",
+            "professional-workspace/workspace-after-compact.png",
+            "professional-workspace/workspace-professional-creative.png",
+            "professional-workspace/workspace-professional-architecture-960.png",
+            "professional-workspace/workspace-professional-diagnostics.png",
+            "netgraph-modes/netgraph-mode-compact.png",
+            "netgraph-modes/netgraph-mode-laboratory-ui150.png",
+            "observation-lab/observation-lab.png"
+          ]
         }
       ]
     }
+  ],
+  "review_conditions": [
+    "Require original full25-case passed status and exact source/index before final image curation.",
+    "Original exported bytes and original attempt1 failures remain separately preserved.",
+    "Actual original image dimensions/hash and production fixture recipe must be checked after export.",
+    "These graphical images do not confer performance, physical GPU or package qualification."
   ]
 }
