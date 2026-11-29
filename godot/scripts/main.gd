@@ -6254,8 +6254,15 @@ func _advance_prepared_physical_candidate() -> void:
 			simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,_pending_physical_candidate.last_error)
 			_prepared_physical_ready_sent = true
 			return
+	# A prepared Workbench owner holds physics frozen until its terrain is
+	# installed, as in lock-step: spend the same bounded larger per-frame
+	# budget rather than idling across several rendered frames.
+	var workbench_owner: bool = str(pending_microscenario_apply.get("definition",{}).get("id","")) \
+		== CyberMicroScenarioContract.WORKBENCH_ID
 	if not _pending_physical_candidate.verify_physics_frame() \
-		or not _pending_physical_candidate.prepare_terrain_budget(HARD_SURFACE_CHUNKS_PER_FRAME,HARD_SURFACE_FRAME_BUDGET_USEC):
+		or not _pending_physical_candidate.prepare_terrain_budget(
+			WORKBENCH_HARD_SURFACE_CHUNKS_PER_FRAME if workbench_owner else HARD_SURFACE_CHUNKS_PER_FRAME,
+			WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC if workbench_owner else HARD_SURFACE_FRAME_BUDGET_USEC):
 		simulation_worker.complete_prepared_physical_liquid(_prepared_physical_identity,false,
 			_pending_physical_candidate.last_error)
 		_prepared_physical_ready_sent = true
