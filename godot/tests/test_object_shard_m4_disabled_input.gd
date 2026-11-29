@@ -8,6 +8,7 @@ var host: Control
 var bench: Control
 var checks: int = 0
 var failures: Array[String] = []
+var evidence: Dictionary = {}
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -31,15 +32,36 @@ func _installed() -> bool:
 		and host.image!=null
 
 func _local(position: Vector2i) -> Vector2:
-	var area: Rect2 = host.view_content_rect()
-	return area.position+(Vector2(position)-host.camera_origin.floor()+Vector2(0.5,0.5)) \
-		*area.size/Vector2(host.current_view_size)
+	var screen: Vector2 = host.presentation_camera_screen_transform()*(Vector2(position)+Vector2(0.5,0.5))
+	return host._world_view_screen_transform().affine_inverse()*screen
+
+func _pointer_mapping(position: Vector2i, local: Vector2) -> bool:
+	# Independently read the uniforms used by the terrain shader. The injector
+	# uses the submitted camera; its oracle does not invert that camera helper.
+	var shader: ShaderMaterial = host.world_shader
+	var origin: Vector2 = shader.get_shader_parameter("world_zero_screen")
+	var units: Vector2 = shader.get_shader_parameter("world_units_per_screen_pixel")
+	var screen: Vector2 = host._world_view_screen_transform()*local
+	var sample: Vector2 = screen.floor()+Vector2(0.5,0.5)
+	var mapped: Vector2i = Vector2i(((sample-origin)*units).floor())
+	var submitted: Vector2i = host.world_cell_from_local_point(local,true)
+	evidence.pointer_mapping = {"requested":position,"event_local":local,"physical_sample":sample,
+		"shader_origin":origin,"shader_units":units,"shader_cell":mapped,"submitted_cell":submitted,
+		"viewport_extent":root.size,"content_rect":host.view_content_rect(),
+		"world_generation":host.last_uploaded_world_generation,"world_revision":host.last_uploaded_revision,
+		"render_serial":host.last_uploaded_render_snapshot_serial,
+		"scope":"actual shader/input sample; headless viewport geometry is not renderer qualification"}
+	return _check(mapped==position and submitted==position,
+		"ordinary injected pointer independently addresses the requested shader cell")
 
 func _cell(position: Vector2i) -> int:
 	if host.image==null or not Rect2i(Vector2i.ZERO,host.image.get_size()).has_point(position): return -1
 	return roundi(host.image.get_pixelv(position).r*255.0)
 
 func _run() -> void:
+	# At Godot's default 64x64 headless size, most World cells have no physical
+	# sample. Use the same representative input geometry as the live-input tests.
+	if DisplayServer.get_name()=="headless": root.size = Vector2i(1920,1080)
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	root.add_child(host)
@@ -59,6 +81,8 @@ func _run() -> void:
 	_check(_cell(Vector2i(256,256))==1,"ordinary target starts as actual Wall material")
 	bench._tool.select(0)
 	bench._brush.value = 4
+	if not _pointer_mapping(Vector2i(256,256),_local(Vector2i(256,256))):
+		await _finish(); return
 	for pressed: bool in [true,false]:
 		var event := InputEventMouseButton.new()
 		event.position = _local(Vector2i(256,256))
@@ -79,6 +103,6 @@ func _finish() -> void:
 		host.queue_free()
 		await process_frame
 		await process_frame
-	print(JSON.stringify({"schema":"objectshard-m4-disabled-input-v1","checks":checks,"failures":failures,
+	print(JSON.stringify({"schema":"objectshard-m4-disabled-input-v1","checks":checks,"failures":failures,"evidence":evidence,
 		"scope":"actual ordinary native Workbench with Structures disabled and injected production canvas input"}))
 	quit(0 if failures.is_empty() else 1)

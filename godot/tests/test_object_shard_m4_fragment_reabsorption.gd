@@ -60,13 +60,32 @@ func _target_for_source(position: Vector2i) -> Dictionary:
 	return {}
 
 func _pointer_local(position: Vector2i) -> Vector2:
-	var area: Rect2 = f.host.view_content_rect()
-	return area.position+(Vector2(position)-Vector2(f.host.camera_origin.floor())+Vector2(0.5,0.5)) \
-		*area.size/Vector2(f.host.current_view_size)
+	var screen: Vector2 = f.host.presentation_camera_screen_transform()*(Vector2(position)+Vector2(0.5,0.5))
+	return f.host._world_view_screen_transform().affine_inverse()*screen
+
+func _pointer_mapping(position: Vector2i, local: Vector2, kind: String) -> bool:
+	# Independent physical-pixel shader witness: do not use the production
+	# camera inverse as the injector's own correctness oracle.
+	var shader: ShaderMaterial = f.host.world_shader
+	var origin: Vector2 = shader.get_shader_parameter("world_zero_screen")
+	var units: Vector2 = shader.get_shader_parameter("world_units_per_screen_pixel")
+	var screen: Vector2 = f.host._world_view_screen_transform()*local
+	var sample: Vector2 = screen.floor()+Vector2(0.5,0.5)
+	var mapped: Vector2i = Vector2i(((sample-origin)*units).floor())
+	var submitted: Vector2i = f.host.world_cell_from_local_point(local,true)
+	if not evidence.has("pointer_mapping"): evidence.pointer_mapping = []
+	evidence.pointer_mapping.append({"kind":kind,"requested":position,"event_local":local,
+		"physical_sample":sample,"shader_origin":origin,"shader_units":units,
+		"shader_cell":mapped,"submitted_cell":submitted,"viewport_extent":root.size,
+		"content_rect":f.host.view_content_rect(),"source":f.runtime().visible_observation(),
+		"scope":"actual shader/input sample; headless viewport geometry is not renderer qualification"})
+	return f.expect(mapped==position and submitted==position,
+		"mounted "+kind+" independently addresses the exact shader cell")
 
 func _pointer_button(position: Vector2i, pressed: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.position = _pointer_local(position)
+	if not _pointer_mapping(position,event.position,"press" if pressed else "release"): return
 	event.button_index = MOUSE_BUTTON_LEFT
 	event.pressed = pressed
 	f.host.world_view.gui_input.emit(event)
@@ -74,6 +93,7 @@ func _pointer_button(position: Vector2i, pressed: bool) -> void:
 func _pointer_move(position: Vector2i) -> void:
 	var event := InputEventMouseMotion.new()
 	event.position = _pointer_local(position)
+	if not _pointer_mapping(position,event.position,"move"): return
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT
 	f.host.world_view.gui_input.emit(event)
 
@@ -116,7 +136,8 @@ func _cut_neck_with_pointer() -> bool:
 			"native_sequence":f.runtime().frame.get("publication_sequence"),"drag_button":f.bench._drag_button,
 			"area":f.host.view_content_rect(),"camera":f.host.camera_origin,"view":f.host.current_view_size,
 			"local_pointer":_pointer_local(first.position),
-			"roundtrip":f.host.view_pixel_from_local_point(_pointer_local(first.position)),
+			"roundtrip":f.host.world_cell_from_local_point(_pointer_local(first.position),true),
+			"viewport_extent":root.size,
 			"selected_tool":f.bench._tool.selected,"signal_connections":f.host.world_view.gui_input.get_connections().size()}))
 		_pointer_button(first.position,false)
 		return false
@@ -198,6 +219,9 @@ func _settled() -> bool:
 	return false
 
 func _run() -> void:
+	# Match the representative physical viewport used by real pointer fixtures;
+	# a 64x64 headless framebuffer cannot address these single-cell neck cuts.
+	if DisplayServer.get_name()=="headless": root.size = Vector2i(1920,1080)
 	f = Fixture.new(self)
 	if not await f.open("tower") or not await _install("fragment"):
 		await _finish(); return

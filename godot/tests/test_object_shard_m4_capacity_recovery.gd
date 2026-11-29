@@ -94,6 +94,16 @@ func _run() -> void:
 	if not await f.open("tower") or not await _install_saturated_start():
 		await _finish()
 		return
+	if not f.expect(f.whole_canvas_coherent() and f.material_count(7)==1089,
+		"the complete 512-by-512 canvas and sixteen carriers contain all 1089 authored Wood cells"):
+		await _finish()
+		return
+	var before_inventory: Dictionary = await f.validate_quantity_ledger()
+	var before_counts: PackedInt64Array = before_inventory.get("total_material_counts",PackedInt64Array())
+	if not f.expect(before_counts.size()>7 and before_counts[7]==1089,
+		"independent raw World and owned inventories confirm the authored Wood baseline"):
+		await _finish()
+		return
 	# Do not identify the carrier by authored storage origin: promotion/geometry
 	# publication may normalize retained storage. The exact displayed bridge-cell
 	# witness is the production ownership identity and remains valid after that
@@ -108,6 +118,15 @@ func _run() -> void:
 		await _finish()
 		return
 	var before_wood: int = f.material_count(7)
+	if not f.expect(f.whole_canvas_coherent() and before_wood==1089,
+		"the latest source-bound census still contains all authored Wood before the edit"):
+		await _finish()
+		return
+	var before_identity: Dictionary = f.runtime().visible_observation().duplicate(true)
+	var before_native_instance: int = int(f.runtime().capabilities.get("native_instance_id",0))
+	evidence.before_edit = {"material_count":before_wood,"image_extent":f.host.image.get_size(),
+		"source":before_identity,"native_instance_id":before_native_instance,"target":target.duplicate(true),
+		"next_transaction":f.runtime().publication.get("next_transaction")}
 	var before_refusals: int = int(f.frame().get("metrics",{}).get("fragment_refusals",0))
 	var before_results: int = f.bench.object_shard_m4_port.results.size()
 	var queued: Dictionary = f.bench.object_shard_m4_action(target.position,"erase",f.runtime().visible_observation(),target)
@@ -117,12 +136,60 @@ func _run() -> void:
 		await _finish()
 		return
 	if not await f.until(func(): return f.bench.object_shard_m4_port.results.size()>before_results \
-			and f.bench.object_shard_m4_port.pending_count()==0 and f.runtime().physics_ready() and f.coherent(),
+			and f.bench.object_shard_m4_port.pending_count()==0 and f.runtime().physics_ready() and f.coherent() \
+			and f.bench.object_shard_m4_port.latest_edit_presented(f.runtime().publication,f.runtime().capabilities),
 		"paused WaitingForPhysicalReceipt condition drains to an installed coherent receipt"):
 		await _finish()
 		return
 	var terminal: Dictionary = f.bench.object_shard_m4_port.results[before_results]
 	f.expect(terminal.get("outcome")=="Applied","capacity-saturated bridge removal has an Applied native receipt")
+	# An authenticated Applied receipt may arrive while Main still retains a
+	# coherent older material publication. Match this transaction and its actual
+	# installed geometry before taking the independent one-cell census.
+	if not await f.pause():
+		await _finish()
+		return
+	var native_receipt: Dictionary = terminal.get("native_receipt",{})
+	var visible: Dictionary = f.runtime().publication
+	var visible_parent: Dictionary = {}
+	for candidate: Dictionary in visible.get("shards",[]):
+		if int(candidate.get("id",0))==parent_id: visible_parent=candidate
+	var installed_parent: Dictionary = f.runtime().bridge.bodies.get(parent_id,{})
+	var transaction: int = int(native_receipt.get("transaction_id",0))
+	f.expect(transaction>0 and int(visible.get("next_transaction",0))>transaction,
+		"displayed publication independently follows the exact acknowledged edit transaction")
+	f.expect(before_native_instance!=0 and native_receipt.get("native_instance_id")==before_native_instance \
+		and f.runtime().capabilities.get("native_instance_id")==before_native_instance,
+		"bridge removal retains its exact native World owner")
+	for key: String in ["world_generation","session","owner_epoch","shard_session","world_incarnation","transport_generation"]:
+		f.expect(before_identity.has(key) and native_receipt.get(key)==before_identity[key] \
+			and visible.get(key)==before_identity[key],"acknowledged and displayed bridge removal preserve "+key)
+	f.expect(native_receipt.get("owner")==parent_id and visible_parent.get("id")==parent_id \
+		and native_receipt.get("generation")==target.get("generation") \
+		and native_receipt.get("body_generation")==target.get("body_generation") \
+		and visible_parent.get("generation")==target.get("generation") \
+		and visible_parent.get("body_generation")==target.get("body_generation") \
+		and installed_parent.get("generation")==target.get("generation") \
+		and installed_parent.get("body_generation")==target.get("body_generation"),
+		"receipt, displayed carrier and installed body retain the exact target lifetime")
+	var acknowledged_geometry: int = int(native_receipt.get("geometry_revision",0))
+	f.expect(acknowledged_geometry>int(target.get("geometry_revision",0)) \
+		and int(native_receipt.get("material_revision",0))>int(target.get("material_revision",0)) \
+		and visible_parent.get("geometry_revision")==acknowledged_geometry \
+		and visible_parent.get("applied_physics_revision")==acknowledged_geometry \
+		and installed_parent.get("geometry_revision")==acknowledged_geometry \
+		and visible_parent.get("material_revision")==native_receipt.get("material_revision"),
+		"exact acknowledged material and collider revisions are installed before the Wood census")
+	var visible_materials: PackedByteArray = visible_parent.get("materials",PackedByteArray())
+	var edited_cell: int = int(target.get("cell",-1))
+	f.expect(edited_cell>=0 and native_receipt.get("cell")==edited_cell \
+		and edited_cell<visible_materials.size() and visible_materials[edited_cell]==0,
+		"the exact witnessed bridge cell is Empty in the acknowledged visible carrier")
+	f.expect(f.whole_canvas_coherent() and f.material_count(7)>=0,
+		"post-edit Wood census observes the complete coherent canvas")
+	evidence.after_edit = {"material_count":f.material_count(7),"image_extent":f.host.image.get_size(),
+		"source":f.runtime().visible_observation(),"next_transaction":visible.get("next_transaction"),
+		"native_receipt":native_receipt.duplicate(true),"installed_geometry_revision":installed_parent.get("geometry_revision")}
 	f.expect(wait_condition_observed,"the saturated paused edit actually entered the physical-receipt wait boundary")
 	f.expect(f.body_count()==16,"no seventeenth rigid body is fabricated while capacity is full")
 	f.expect(f.material_count(7)==before_wood-1,"only the intentionally erased bridge cell leaves Wood inventory")

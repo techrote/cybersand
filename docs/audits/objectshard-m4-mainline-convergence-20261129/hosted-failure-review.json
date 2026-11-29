@@ -1,0 +1,411 @@
+{
+  "schema": "objectshard-mainline-first-hosted-failure-review-v1",
+  "source_commit": "4e87f072a267e5cc9d4a89d9b0ef5f1c1d23250a",
+  "source_tree": "37429a24a98a9335f85741600e6dc727478843c4",
+  "physical_acceptance": "HOLD",
+  "final_hosted_qualification": "required on corrected committed source",
+  "windows_headless": {
+    "schema": "objectshard-mainline-windows-headless-failure-review-v1",
+    "source_commit": "4e87f072a267e5cc9d4a89d9b0ef5f1c1d23250a",
+    "source_tree": "37429a24a98a9335f85741600e6dc727478843c4",
+    "status": "failed",
+    "cases": 81,
+    "failures": [
+      "test_object_shard_m4_disabled_input",
+      "test_object_shard_m4_fragment_reabsorption"
+    ],
+    "failed_cases": [
+      {
+        "name": "test_object_shard_m4_disabled_input",
+        "status": "failed",
+        "returncode": 1,
+        "natural_completion": true,
+        "seconds": 305.242,
+        "skip_messages": [],
+        "diagnostic_error": true,
+        "launch_error": null,
+        "timeout_kind": null,
+        "semantic_error": null,
+        "checks": null,
+        "failures": null,
+        "receipt_keys": [],
+        "error_lines": [
+          "ERROR: M4_DISABLED_INPUT: ordinary right-button eraser applies through production input"
+        ]
+      },
+      {
+        "name": "test_object_shard_m4_fragment_reabsorption",
+        "status": "failed",
+        "returncode": 1,
+        "natural_completion": true,
+        "seconds": 5.762,
+        "skip_messages": [],
+        "diagnostic_error": true,
+        "launch_error": null,
+        "timeout_kind": null,
+        "semantic_error": null,
+        "checks": null,
+        "failures": null,
+        "receipt_keys": [],
+        "error_lines": [
+          "ERROR: M4_WORKBENCH: real mounted pointer press queues exactly one witnessed cell"
+        ]
+      }
+    ],
+    "artifact_id": 15292387573,
+    "archive_sha256": "eacecd3b4a3b0d97c5aa7fbab5acf93db78e444ab23ff46bda731c1dc2ecef0c"
+  },
+  "capacity": {
+    "run": 46216164008,
+    "job": 141201830080,
+    "artifact": 15292657517,
+    "zip_sha256": "30caffded1ff6247e31521c7482f747e8c2e6f1c21257fc31e958f27cf056a74",
+    "checks": 123,
+    "failure": "only the intentionally erased bridge cell leaves Wood inventory",
+    "actual_raw_after": {
+      "wood": 1088,
+      "stored_grid_bytes": 262144,
+      "rendered_rg8_bytes": 524288,
+      "projection_mismatches": [],
+      "publication_sequence": 122
+    },
+    "independent_reproduction": {
+      "before": {
+        "wood": 1089,
+        "sequence": 117,
+        "next_transaction": 17
+      },
+      "after_original_wait": {
+        "wood": 1089,
+        "sequence": 117,
+        "next_transaction": 17,
+        "phase": "Ready",
+        "coherent": true,
+        "physics_ready": true,
+        "pending": 0,
+        "latest_edit_presented": false
+      },
+      "after_actual_later_publication": {
+        "wood": 1088,
+        "sequence": 123,
+        "next_transaction": 18,
+        "latest_edit_presented": true
+      }
+    },
+    "diagnosis": "Original test observed a coherent older publication before the acknowledged edit; no material loss shown. Production already has the transaction presentation fence.",
+    "correction_review": "Strict authored/raw baseline1089, existing presentation fence, independent transaction/owner/lifetime/installed geometry/Emptycell checks and latest paused boundary before unchanged exact one-cell delta."
+  },
+  "pointer_diagnostics": {
+    "native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "original_headless_viewport": [
+      64,
+      64
+    ],
+    "fragment": {
+      "requested": [
+        154,
+        425
+      ],
+      "legacy_roundtrip": [
+        154,
+        425
+      ],
+      "actual_submitted_cell": [
+        156,
+        422
+      ],
+      "exit_code": 1,
+      "original_assertions_unchanged": true
+    },
+    "disabled": {
+      "requested": [
+        256,
+        256
+      ],
+      "legacy_roundtrip": [
+        256,
+        256
+      ],
+      "actual_submitted_cell": [
+        264,
+        248
+      ],
+      "requested_after": 1,
+      "mapped_after": 0,
+      "scope": "Real GUI events erased the mapped cell; original failing wait externally censored at18seconds, no pass credit"
+    },
+    "correction": "Accepted submitted camera event mapping plus1920x1080 headless input geometry; independent shader physical-sample oracle; original GUI/semantic assertions retained; production unchanged"
+  },
+  "corrected_local_controls": [
+    {
+      "name": "test_object_shard_m4_disabled_input",
+      "command": [
+        "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+        "--script",
+        "res://tests/test_object_shard_m4_disabled_input.gd"
+      ],
+      "fixture_sha256": "cdb10f3b50ae0c9004e577d69dd42b0dc25debcb226776b090fce74277c28f0b",
+      "source_scope": "proposed uncommitted fixture adaptation over409a application; source-matched4e87 hosted native, all production GD/native unchanged",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 4.3768688970003495,
+      "log_sha256": "b0cf8c619157bdf36b1cfc8b16527dca797e6f35282d83b336a9eb393e8996b5",
+      "checks": 10,
+      "failures": [],
+      "pointer_evidence": {
+        "content_rect": "[P: (503.0, 0.0), S: (874.0, 874.0)]",
+        "event_local": "(940.8535, 437.8535)",
+        "physical_sample": "(960.5, 627.5)",
+        "render_serial": 3,
+        "requested": "(256, 256)",
+        "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+        "shader_cell": "(256, 256)",
+        "shader_origin": "(523.0, 190.0)",
+        "shader_units": "(0.585812, 0.585812)",
+        "submitted_cell": "(256, 256)",
+        "viewport_extent": "(1920, 1080)",
+        "world_generation": 3,
+        "world_revision": 3
+      }
+    },
+    {
+      "name": "test_object_shard_m4_fragment_reabsorption",
+      "command": [
+        "/workspace/scratch/cec9ff291143/dependencies/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/cec9ff291143/review-qualification/godot-diagnostic",
+        "--script",
+        "res://tests/test_object_shard_m4_fragment_reabsorption.gd",
+        "--",
+        "--objectshard-m4-workbench"
+      ],
+      "fixture_sha256": "9aa1f54ca032bbeea2b269cb7b02a6f6bc5cd61a3df84a125887208b64731666",
+      "source_scope": "proposed uncommitted fixture adaptation over409a application; source-matched4e87 hosted native, all production GD/native unchanged",
+      "status": "passed",
+      "returncode": 0,
+      "seconds": 7.234537875000115,
+      "log_sha256": "e0d7459fdce0080a25d3cfb4338f9053d456b2f79803cadcd5db360f92165e5a",
+      "checks": 145,
+      "failures": [],
+      "pointer_evidence": [
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(770.8994, 708.8896)",
+          "kind": "press",
+          "physical_sample": "(790.5, 919.5)",
+          "requested": "(154, 425)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(154, 425)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 27,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(154, 425)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(770.8994, 710.5557)",
+          "kind": "move",
+          "physical_sample": "(790.5, 921.5)",
+          "requested": "(154, 426)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(154, 426)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 27,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(154, 426)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(770.8994, 710.5557)",
+          "kind": "release",
+          "physical_sample": "(790.5, 921.5)",
+          "requested": "(154, 426)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(154, 426)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 31,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(154, 426)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(747.5752, 700.5596)",
+          "kind": "press",
+          "physical_sample": "(767.5, 911.5)",
+          "requested": "(140, 420)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(140, 420)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 31,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(140, 420)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(747.5752, 700.5596)",
+          "kind": "release",
+          "physical_sample": "(767.5, 911.5)",
+          "requested": "(140, 420)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(140, 420)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 31,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(140, 420)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(747.5752, 700.5596)",
+          "kind": "press",
+          "physical_sample": "(767.5, 911.5)",
+          "requested": "(140, 420)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(140, 420)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 4,
+            "publication_sequence": 32,
+            "render_serial": 6,
+            "session": 2,
+            "shard_session": 2,
+            "transport_generation": 4,
+            "world_generation": 4,
+            "world_incarnation": 2,
+            "world_revision": 7
+          },
+          "submitted_cell": "(140, 420)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(747.5752, 760.5361)",
+          "kind": "press",
+          "physical_sample": "(767.5, 971.5)",
+          "requested": "(140, 456)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(140, 456)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 6,
+            "publication_sequence": 248,
+            "render_serial": 11,
+            "session": 3,
+            "shard_session": 3,
+            "transport_generation": 6,
+            "world_generation": 5,
+            "world_incarnation": 3,
+            "world_revision": 17
+          },
+          "submitted_cell": "(140, 456)",
+          "viewport_extent": "(1920, 1080)"
+        },
+        {
+          "content_rect": "[P: (513.5, 0.0), S: (853.0, 853.0)]",
+          "event_local": "(747.5752, 760.5361)",
+          "kind": "release",
+          "physical_sample": "(767.5, 971.5)",
+          "requested": "(140, 456)",
+          "scope": "actual shader/input sample; headless viewport geometry is not renderer qualification",
+          "shader_cell": "(140, 456)",
+          "shader_origin": "(533.5, 211.0)",
+          "shader_units": "(0.600234, 0.600234)",
+          "source": {
+            "owner_epoch": 6,
+            "publication_sequence": 248,
+            "render_serial": 11,
+            "session": 3,
+            "shard_session": 3,
+            "transport_generation": 6,
+            "world_generation": 5,
+            "world_incarnation": 3,
+            "world_revision": 17
+          },
+          "submitted_cell": "(140, 456)",
+          "viewport_extent": "(1920, 1080)"
+        }
+      ]
+    }
+  ],
+  "raw_evidence_sha256": {
+    "/workspace/scratch/cec9ff291143/review-qualification/hosted-46216164012/objectshard-mainline-m4-windows-headless-46216164012-1.zip": "eacecd3b4a3b0d97c5aa7fbab5acf93db78e444ab23ff46bda731c1dc2ecef0c",
+    "/workspace/scratch/cec9ff291143/review-qualification/hosted-46216164012/test_object_shard_m4_disabled_input-windows-headless.log": "6140a0220a07471ac63ae30ca9defaa1f82e19cdf7bb578df58e480805d19c5a",
+    "/workspace/scratch/cec9ff291143/review-qualification/hosted-46216164012/test_object_shard_m4_fragment_reabsorption-windows-headless.log": "6de17d21a20c96a7b653e35a51053245f5558c543275b6d0735a7a62dd5e2f5a",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/fragment-original-injector.log": "cdd3d1fa11a18b563c9f377cdb26576bcd599cd52081302fe1570c31cd2f7121",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/fragment-original-injector-process.json": "4a7eb1f2d6f584d06e4a7acd92d8842cdbfc9730d0ff531e8dab170e50daa3ac",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/disabled-original-injector.log": "9592baa69c1b3ae267accfd3c0334eec0531776ad3b9606a81f88b5fb89c6f03",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/disabled-original-injector-process.json": "92f0f574c0b646a989e13dcaea1969e9f125b4cd08eeb80d53c1fa24e4e74363",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/corrected-controls.json": "20efb9556d424e300517c7bfc8019db4aa816e23f7cd11695eb2f1b2155d7c5a",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/test_object_shard_m4_disabled_input-corrected.log": "b0cf8c619157bdf36b1cfc8b16527dca797e6f35282d83b336a9eb393e8996b5",
+    "/workspace/scratch/cec9ff291143/review-qualification/pointer-admission-review/test_object_shard_m4_fragment_reabsorption-corrected.log": "e0d7459fdce0080a25d3cfb4338f9053d456b2f79803cadcd5db360f92165e5a",
+    "/workspace/scratch/cec9ff291143/review-workbench/capacity-order-run-01/original-wait-diagnostic.log": "6b1da1a7bfbcdccbdff23bd56c668d155a3934d590bfd48d3dc425d686e20ea7",
+    "/workspace/scratch/cec9ff291143/review-workbench/hosted/46216164008/windows-20/test_object_shard_mainline_capacity.log": "ba8f0a733b89ba0f60ffa66bfefef4964077de33f0c5d88131e67057e4f82d20"
+  },
+  "limits": [
+    "Local proposed-fixture validation is not final committed-source or hosted Windows requalification.",
+    "Headless viewport geometry is not renderer evidence.",
+    "Original Windows/Linux graphical and full regression failures remain retained.",
+    "No timeout or conservation tolerance was relaxed."
+  ]
+}
