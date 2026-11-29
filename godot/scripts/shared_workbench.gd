@@ -426,6 +426,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	netgraph = preload("res://scripts/workbench_netgraph.gd").new()
 	netgraph.mount(self)
+	workspace_layout.mount_netgraph(netgraph)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
@@ -2055,6 +2056,15 @@ func _input(event: InputEvent) -> void:
 		_pan = false
 	if modal_input_blocked():
 		_pan = false
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12 \
+			and not event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
+		var owner := get_viewport().gui_get_focus_owner()
+		if owner is LineEdit or owner is TextEdit: return
+		if is_instance_valid(netgraph):
+			if event.shift_pressed: netgraph.toggle_expanded()
+			else: netgraph.toggle()
+			get_viewport().set_input_as_handled()
 		return
 	if _pan and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_pan = false
