@@ -344,8 +344,12 @@ public:
         } else {
             result.cells_ = std::move(cells);
         }
-        result.payload_hash_ = detail::native_payload_hash(input.mass_bits, result.ambient_temperature_,
-                                                          result.descriptor_.domain, result.cells_);
+        // Without the rule the final cells are exactly the hashed "before"
+        // cells (moved, not changed), so their payload digest is identical.
+        result.payload_hash_ = apply_rule
+            ? detail::native_payload_hash(input.mass_bits, result.ambient_temperature_,
+                                          result.descriptor_.domain, result.cells_)
+            : payload_before;
         result.setup_hash_ = setup::prepared_setup_identity(result.descriptor_, result.payload_hash_);
         if (apply_rule)
             result.receipt_ = Receipt(input.mass_bits, input.setup.seed, before, result.setup_hash_,
