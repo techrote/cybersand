@@ -222,3 +222,33 @@ failures. No evaluator archive had qualified at this checkpoint.
 
 Exact corrective input hashes, retained raw-control paths and independent
 review hashes are recorded in [the machine-readable review](pre-interval-publication-review.json).
+
+## Sequence 7 registration refusal and exact follow-up
+
+Application `4f8a1b4382ca639c7ec1eca62c5ea216d042ad9c`, tree
+`24c21817994705e6def8b9db6c8fe561ad1728ca`, published the reviewed correction.
+Its [source-gate job](https://github.com/techrote/cybersand/actions/runs/46226356129/job/141232317752)
+passed the preceding documentation, source, compatibility and 26 mission helper
+tests, then correctly failed one of the 86 original ObjectShard driver tests.
+`test_ordinary_discovery_admits_only_mounted_workbench_fixtures` keeps a strict
+explicit set of the mounted mainline cases. The runner had correctly gained
+`test_object_shard_mainline_controlled_boundary`, but that test's expected set
+had not. Its sole reported extra entry was the new case. The original artifact
+[15295898748](https://github.com/techrote/cybersand/actions/runs/46226356129/artifacts/15295898748),
+SHA-256 `75ae929ff2c1ecfa31bcaba4098c947dd3278e2243552edf40a7d734b672cac5`,
+retains the failed 86-test log, successful 26-test log and all earlier source
+gate outputs.
+
+The follow-up adds exactly that already-reviewed case to the existing expected
+set. Strict set equality, command suffix checks, direct-port and disabled-input
+opt-out assertions all remain. Native and Godot application/test source bytes
+are unchanged from `4f8a1b4`; only this Python registration expectation, campaign
+request and audit change. The corrected registration test passes locally, as
+do the 26 mission helpers and documentation/retrieval checks. The local original
+suite executes 85 passing tests and explicitly skips its portable PowerShell
+verifier because this workspace has no PowerShell runtime. That original skip
+is retained; the hosted source gate must execute its complete 86-test population.
+Request sequence 8 asks for a fresh delivery campaign
+on the resulting commit. Sequence 7 results and all skipped downstream gates
+remain attached to their original source; no complete software or Windows
+qualification is inferred from the preceding partial campaign.

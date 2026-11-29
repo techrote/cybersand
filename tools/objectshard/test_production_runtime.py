@@ -39,6 +39,7 @@ class ObjectShardPublicationTests(unittest.TestCase):
                                           "test_object_shard_m4_material_only_workbench",
                                           "test_object_shard_mainline_actor_publication",
                                           "test_object_shard_mainline_live_publication",
+                                          "test_object_shard_mainline_controlled_boundary",
                                           "test_object_shard_mainline_capacity"})
         for name in aimed:
             self.assertEqual(cases[name].flags[-2:], ("--", "--objectshard-m4-workbench"))

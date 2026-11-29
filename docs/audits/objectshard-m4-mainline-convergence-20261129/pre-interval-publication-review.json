@@ -533,5 +533,74 @@
       "native_region_samples": 625
     },
     "change": "Only fixture physical submitted point/current-screen inverse/submitted-map preflight; original real mouse events and native census assertions retained"
+  },
+  "registration_followup": {
+    "failed_application": "4f8a1b4382ca639c7ec1eca62c5ea216d042ad9c",
+    "failed_tree": "24c21817994705e6def8b9db6c8fe561ad1728ca",
+    "run": 46226356129,
+    "job": 141232317752,
+    "artifact": 15295898748,
+    "artifact_sha256": "75ae929ff2c1ecfa31bcaba4098c947dd3278e2243552edf40a7d734b672cac5",
+    "original_driver_tests": 86,
+    "original_driver_failures": 1,
+    "mission_helper_tests_passed": 26,
+    "failure": "Strict expected mounted-fixture set omitted the already-registered test_object_shard_mainline_controlled_boundary",
+    "failed_log": {
+      "path": "review-qualification/hosted-46226356129/source-gates/original/objectshard-driver-tests.log",
+      "bytes": 947,
+      "sha256": "14213747a1a87555100675d66e75002647a0983ba82a9a6b95ae052166280053"
+    },
+    "correction": "Add exactly the reviewed case to the existing expected set; strict equality, command suffix and disabled/direct-port opt-out checks remain",
+    "godot_and_native_bytes_changed": false,
+    "next_request_sequence": 8,
+    "local_followup_gates": {
+      "path": "root-source-gates-seq8-precommit/summary.json",
+      "sha256": "01f68348eaad26a72235b910a80e464c19a712fdb6d3a96c12a8567f7084213e",
+      "status": "passed",
+      "commands": [
+        {
+          "name": "original86",
+          "returncode": 0,
+          "sha256": "3ce91a8044d5a7514e562a1b7b0b63edc9f815f135cd694eb5eb14304c6497b6"
+        },
+        {
+          "name": "mission26",
+          "returncode": 0,
+          "sha256": "78c0c1dda55e11d8d910f6a773aca0ccc9dd6916e6f81fd591a5ff15ed278c9e"
+        },
+        {
+          "name": "docs",
+          "returncode": 0,
+          "sha256": "e017e0f2244cbc06c1502b0008f9bc6ceef3f380f65633e8bcb6c42a2121f891"
+        },
+        {
+          "name": "retrieval",
+          "returncode": 0,
+          "sha256": "b9b0012f0b51684c15fb2180e507f9af405d839e3c243721bf79fc14d127b5ee"
+        },
+        {
+          "name": "retrieval-challenges",
+          "returncode": 0,
+          "sha256": "e9f37c8398dfdfa2600c922ff9a51f5776b34fe68a0e0fe70e369e4aa161c4cb"
+        },
+        {
+          "name": "retrieval-mainline",
+          "returncode": 0,
+          "sha256": "c8e3373d7f2207e9453e1e8fe3281507ec978a41025b0805dcfc372045cc4b27"
+        },
+        {
+          "name": "diff-check",
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "original_driver_tests_discovered": 86,
+      "original_driver_tests_executed_pass": 85,
+      "original_driver_tests_skipped": 1,
+      "skip_test": "test_portable_verifier_binds_the_generator_even_after_a_generic_inventory_rehash",
+      "skip_reason": "Requires a PowerShell runtime",
+      "scope": "Successful local commands with the original explicit PowerShell skip retained; hosted complete86 remains required"
+    },
+    "disposition": "Original4f campaign incomplete; fresh resulting-source delivery required. No final Windows or physical acceptance."
   }
 }
