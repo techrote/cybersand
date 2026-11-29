@@ -4,11 +4,53 @@ status: Current
 document-kind: reference
 scope: Dated source and runtime evidence with platform, artifact identity, coverage and missing gates
 canonical-for: [validation-results, platform-evidence, historical-evidence-boundaries]
-last-reviewed: 2026-11-04
+last-reviewed: 2026-11-28
 related-documents: [../operations/testing-validation-and-replay.md, level-saves-and-replay.md, ../audits/m11/README.md, ../operations/development-claims-remediation-programme.md, ../audits/2026-10-25-lcb002-pressure-variants.md]
 ---
 
 # Validation evidence ledger
+
+## Mixed Actor Workshop on the target machine — 2026-11-28
+
+The A621 owner run exhibited severe flashing. During 2,624 running frames the
+resolver dropped 31,808 member appearances for shared presentation budget
+exhaustion. The owner authorized correcting actor visibility and merging after
+the fix passes. [Physical observation and source-bound statistics](https://github.com/techrote/cybersand/blob/ea71c252dc6382b249eb844255806cd995b02b28/docs/audits/pubpres-delivery-recovery-20261128/actor-workshop-owner-incident.md)
+
+## PUBPRES portable delivery recovery — 2026-11-28
+
+Application `a621611baeb6ff442954e402300c6e576b8a010c`, tree
+`b138e9361826ec6f7e0f73196c08021ed2540f9b`, passed all 26 registered core
+gates in [46175797719](https://github.com/techrote/cybersand/actions/runs/46175797719).
+The [actual complete Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46175797719/artifacts/15276792408)
+then passed the separate runner's [full extracted route and LLD audit](https://github.com/techrote/cybersand/actions/runs/46182063990),
+using qualification driver `4f1e2978e7ecc9666f8114cd93772f4f65faf328` and
+byte-bound original application readers. The route includes real Materials Lab
+World compilation/execution and fresh-process reopen, actual native/Rapier/VC
+module observation, collector/verifier and final source/payload integrity.
+
+The [six-path compiler/authoring gate](https://github.com/techrote/cybersand/actions/runs/46174511004)
+separately records real bundled compiler/linker process paths and verified
+outbound-block controls for offline authoring. Native runtime objects retain
+their original build/provenance through exact 123-input equivalence; no identical
+production libraries were rebuilt. Earlier failed extraction and performance
+campaigns retain their failed outcomes. Hosted software rendering and synthetic
+observer controls do not establish physical NVIDIA acceptance or matched M/P/C
+non-regression. The [canonical delivery status](../operations/pubpres-mainline-convergence.md#delivery-recovery-qualification-status)
+records the original A621 download, source identities and qualification gates.
+
+## PUBPRES material deadline implementation screen — 2026-11-24
+
+The default-off material deadline arm has a
+[source and execution checkpoint](../audits/2026-11-24-pubpres-playability-final/material-deadline-implementation.md)
+and compact [raw receipt](../audits/2026-11-24-pubpres-playability-final/material-deadline-local-receipt.json).
+Exact official Godot 4.7 passes 57 native-independent policy checks, 25 actual
+Main owner-identity/cancellation checks without bodies or uploads, and a headless
+script parse of the actual Main/worker GPU-history fixture. Synthetic scheduling
+clocks and copied identities establish those scoped rules only. Actual current/previous GPU
+reads, source-matched platform execution, physical-step timing, sustained
+Workbench interaction and physical NVIDIA acceptance remain unexecuted for this
+arm at that checkpoint. The source is Draft/HOLD and the selector remains off.
 
 ## MAT-AUTH-002 Phase A evidence boundary — 2026-11-04
 

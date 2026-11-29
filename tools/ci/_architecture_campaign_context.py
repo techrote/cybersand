@@ -73,7 +73,23 @@ DEPENDENCIES = {
     "test_batch_lab_workbench": ("test_batch_lab_provider",),
 }
 
-GRAPHICAL_CASES = frozenset({
+WORKBENCH_WATER_GRAPHICAL_CASES = frozenset({
+    "test_workbench_water_composition_native", "test_workbench_retained_water_hold_native",
+    "test_workbench_continuous_actor_pick",
+})
+
+# The stock full-image fixtures read real textures. Each requires a registered
+# publisher depth, including the three-slot recovery challenge.
+FULL_IMAGE_HISTORY_SLOTS = {
+    "test_full_image_ring_main_recovery": 3,
+    "test_full_image_ring_publication": 3,
+    "test_material_deadline_main_history": 2,
+    "test_material_steps_main_history": 2,
+}
+PUBPRES_STOCK_GRAPHICAL_CASES = WORKBENCH_WATER_GRAPHICAL_CASES | frozenset(FULL_IMAGE_HISTORY_SLOTS) | {
+    "test_workbench_presentation_submission", "test_material_staging_reachability",
+}
+GRAPHICAL_CASES = PUBPRES_STOCK_GRAPHICAL_CASES | frozenset({
     "test_architecture_stage_render", "test_native_module_catalogue_render",
     "test_architecture_flagships_render", "test_architecture_gameplay",
     "test_architecture_gameplay_reopen", "test_architecture_collaborative_ui",

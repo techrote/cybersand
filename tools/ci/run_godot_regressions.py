@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import signal
 import subprocess
@@ -31,7 +32,7 @@ DEFAULT_UNKNOWN_WEIGHT_SECONDS = scheduling.UNKNOWN_SECONDS
 # The Lab compiler and Art's local HTTP fixture run outside the Godot process.
 # Retain their exact inputs in addition to the existing Git/runtime identity.
 INPUT_SCOPES = ("tools/material_catalogue", "materials/catalogue", "tools/ci/run_art_local_close.py",
-                "tools/ci/_architecture_campaign_context.py")
+                "tools/ci/_architecture_campaign_context.py", "tools/pubpres_mainline/common.py")
 
 
 def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]:
@@ -87,7 +88,7 @@ CASE_WEIGHTS_SECONDS = {
     # LCB physics contracts: 43 s on the same workstation (dam ladder to t240 at 1/4 workers).
     "test_lcb_physics_contracts": 100.0,
     # LCB-001 pressure reference: 23 s on a 2026-10-24 Windows workstation
-    # (1024² gas fixtures at 1/4 workers, two-limb, dam and default goldens).
+    # (1024Â² gas fixtures at 1/4 workers, two-limb, dam and default goldens).
     "test_lcb_pressure_reference": 45.0,
     "test_interaction_policy": 105.0,
     "profile_scheduler": 40.0,
@@ -384,9 +385,10 @@ def case_command(godot: str, case: Case, platform: str = sys.platform) -> list[s
             command += ["--display-driver", "x11"]
         elif platform == "win32" and case.name in architecture_context.GRAPHICAL_CASES:
             # Existing qualification callers carry their own exact driver in
-            # Case.flags. Only these registered Architecture/Batch cases
-            # need the shared builder to supply ANGLE.
+            # Case.flags. Supply ANGLE for the registered Windows graphics cases.
             command += ["--rendering-driver", "opengl3_angle"]
+        if case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES:
+            command += ["--render-thread", "safe"]
     else:
         command.append("--headless")
     return [*command, "--path", str(ROOT / "godot"), *case.flags]
@@ -762,6 +764,11 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     command = case_command(godot, case)
     if case.name == "test_persistent_areas_ordinary_launcher":
         command.extend(("--", "--workbench"))
+    elif case.name == "test_workbench_presentation_submission":
+        # This suite ships the official engine. The custom atomic-engine campaign
+        # invokes the same fixture with its separate engine admission assertions.
+        evidence = (output_dir / (case.name + "-artifacts")).resolve()
+        command.extend(("--", "--stock-held-limb-placement", "--submission-evidence=" + str(evidence / "receipt.json")))
     elif case.name in PERSISTENT_PROFILE_CASES:
         # Each child starts with a new isolated profile. The dedicated GEN-006
         # campaign also runs the paired fresh-process reopens and crash matrix.
@@ -797,6 +804,35 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
+    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
+            or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
+        # These standalone scripts bypass the evaluator launcher. Admit the
+        # registered owner settings and keep each process's own evidence.
+        selectors = runpy.run_path(str(ROOT / "tools/pubpres_mainline/common.py"))["SELECTORS"]
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        userdata = tempfile.mkdtemp(prefix="userdata-", dir=evidence)
+        process_env.update(selectors)
+        process_env.update({key: userdata for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+        if case.name in architecture_context.FULL_IMAGE_HISTORY_SLOTS:
+            process_env["CYBERSAND_DIAG_FULL_IMAGE_SLOTS"] = str(architecture_context.FULL_IMAGE_HISTORY_SLOTS[case.name])
+        if case.name == "test_workbench_running_workshop":
+            process_env["CYBERSAND_WORKSHOP_VISIBILITY_OUTPUT"] = str(evidence / "workshop.json")
+        elif case.name == "test_workbench_presentation_submission":
+            process_env.update(CYBERSAND_ENGINE_RENDER_LOOKAHEAD="", CYBERSAND_DIAG_WATER_COMPOSITION="0")
+        elif case.name == "test_material_staging_reachability":
+            # Registered positive algorithm; the shared fixture still honors
+            # explicit standalone stage runs with identical pixel assertions.
+            process_env["CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE"] = "target"
+            process_env["CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT"] = str(evidence / "receipt.json")
+        elif case.name in architecture_context.WORKBENCH_WATER_GRAPHICAL_CASES:
+            process_env["CYBERSAND_WATER_COMPOSITION_OUTPUT"] = str(evidence / "receipt.json")
+    if case.name == "test_workbench_sample_idle":
+        # Exercise the experimental worker wait through its real opt-in switch.
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        process_env.update(CYBERSAND_DIAG_WORKBENCH_SAMPLE_IDLE="1",
+                           CYBERSAND_SAMPLE_IDLE_OUTPUT=str(evidence / "receipt.json"))
     if case.name in {"test_strata_owner_preference", "test_strata_optics_configuration"}:
         # The exact preset-count and independent quality assertions require a
         # fresh user profile. The dedicated integration campaign separately

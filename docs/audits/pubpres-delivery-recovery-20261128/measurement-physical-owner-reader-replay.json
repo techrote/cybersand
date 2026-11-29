@@ -1,0 +1,1866 @@
+{
+  "schema": "pubpres-physical-owner-reader-replay-v1",
+  "date": "2026-11-29",
+  "driver_base": "087a023374e150044f44c8291640e198dffa7977",
+  "candidate": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+  "original_run": 46203629872,
+  "attempt": 1,
+  "job": 141161190308,
+  "artifact": 15287236967,
+  "artifact_sha256": "4e0f920d8434c3f4c4c28390f250c65f96948b1af3171e9f03f8cf0d2dd44d9c",
+  "original_hosted_result": "failure; C requested-renderer admission rejected actual physical_owner",
+  "supplemental_replay_only": true,
+  "cohort": {
+    "physical_outcome_parity": {
+      "arms": [
+        {
+          "arm": "M",
+          "index": 0,
+          "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 387,
+            "attempted": 387,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "P",
+          "index": 1,
+          "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 447,
+            "attempted": 447,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "C",
+          "index": 2,
+          "source": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 446,
+            "attempted": 446,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "C",
+          "index": 3,
+          "source": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 478,
+            "attempted": 478,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "P",
+          "index": 4,
+          "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 453,
+            "attempted": 453,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        },
+        {
+          "arm": "M",
+          "index": 5,
+          "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+          "water_law": "wave_flow_v1",
+          "water_profile": "historical_reference_one_round_no_spill_no_ballistic",
+          "body_sha256": "07410910f5d2dc49194bf1bba37d7a34c7846c687d4cfd6c2d848f6ac04a4ffc",
+          "admitted_moves_sha256": "986183b4f06a36a76279b3f6c4d9f196c4fa34d5c4dfaa887e34f52303851726",
+          "command_counts": {
+            "accepted": 363,
+            "attempted": 363,
+            "rejected": 0
+          },
+          "command_mode": "repeated_callback"
+        }
+      ],
+      "pairs": [
+        {
+          "left_index": 0,
+          "right_index": 1,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 2,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 3,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 0,
+          "right_index": 5,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 2,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 3,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 4,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 1,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 3,
+          "same_source": true,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 2,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 3,
+          "right_index": 4,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 3,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        },
+        {
+          "left_index": 4,
+          "right_index": 5,
+          "same_source": false,
+          "bodies_equal": true,
+          "admitted_moves_equal": true
+        }
+      ],
+      "same_source_pair_count": 3,
+      "same_source_pairs_equal": true,
+      "disposition": "Same-source equal-step body and admitted-move outcomes agree; cross-source outcomes are disclosed, not assumed.",
+      "scope": "Different-source speed deltas are whole-source comparisons. Identical initial workload alone does not establish identical physical outcomes. Repeated input admission counts remain explicit and can differ with cadence."
+    },
+    "all_equal_step_pairs_match": true,
+    "comparative_timing_window": "first_144_steps",
+    "registered_direction": {
+      "M": {
+        "window": "first_144_steps",
+        "reference_role": "M",
+        "all_candidate_rates_higher": true,
+        "all_candidate_gap_quantiles_lower": {
+          "p95": true,
+          "p99": true
+        },
+        "all_candidate_max_gaps_within_worst_reference": false,
+        "all_candidate_severe_counts_within_worst_reference": {
+          "100": true,
+          "250": true,
+          "500": true,
+          "1000": true
+        },
+        "repeatable_direction": false,
+        "disposition": "NOT_ESTABLISHED",
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "sampling_point_equivalence_verified": true,
+        "physical_outcome_attribution_qualified": true,
+        "attribution_scope": "First 144 genuine physical steps; exact body/input outcomes across all fifteen pairs and matching recorded sampling points are both required."
+      },
+      "P": {
+        "window": "first_144_steps",
+        "reference_role": "P",
+        "all_candidate_rates_higher": false,
+        "all_candidate_gap_quantiles_lower": {
+          "p95": false,
+          "p99": false
+        },
+        "all_candidate_max_gaps_within_worst_reference": false,
+        "all_candidate_severe_counts_within_worst_reference": {
+          "100": false,
+          "250": false,
+          "500": true,
+          "1000": true
+        },
+        "repeatable_direction": false,
+        "disposition": "NOT_ESTABLISHED",
+        "physical_completion_clock": "source_completed_step_usec",
+        "sampling_point_equivalence_verified": true,
+        "physical_outcome_attribution_qualified": true,
+        "attribution_scope": "First 144 genuine physical steps; exact body/input outcomes across all fifteen pairs and matching recorded sampling points are both required."
+      }
+    },
+    "physical_targets": [
+      {
+        "role": "M",
+        "index": 0,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "p95_ms": 273.7983,
+        "maximum_including_censored_boundaries_ms": 280.976,
+        "p95_deficit_ms": 173.79829999999998,
+        "maximum_deficit_ms": 30.976
+      },
+      {
+        "role": "P",
+        "index": 1,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 143.4005,
+        "maximum_including_censored_boundaries_ms": 344.261,
+        "p95_deficit_ms": 43.400499999999994,
+        "maximum_deficit_ms": 94.26100000000002
+      },
+      {
+        "role": "C",
+        "index": 2,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 146.74595,
+        "maximum_including_censored_boundaries_ms": 342.393,
+        "p95_deficit_ms": 46.74594999999999,
+        "maximum_deficit_ms": 92.39299999999997
+      },
+      {
+        "role": "C",
+        "index": 3,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 143.943,
+        "maximum_including_censored_boundaries_ms": 177.382,
+        "p95_deficit_ms": 43.94300000000001,
+        "maximum_deficit_ms": 0
+      },
+      {
+        "role": "P",
+        "index": 4,
+        "physical_completion_clock": "source_completed_step_usec",
+        "p95_ms": 145.4882,
+        "maximum_including_censored_boundaries_ms": 482.355,
+        "p95_deficit_ms": 45.488200000000006,
+        "maximum_deficit_ms": 232.35500000000002
+      },
+      {
+        "role": "M",
+        "index": 5,
+        "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+        "p95_ms": 272.49309999999997,
+        "maximum_including_censored_boundaries_ms": 277.879,
+        "p95_deficit_ms": 172.49309999999997,
+        "maximum_deficit_ms": 27.87900000000002
+      }
+    ],
+    "comparative_timing_qualified": true,
+    "scope": "First-144 comparison only. Whole-capture rates/tails/targets are descriptive; raw direction remains descriptive if any of fifteen equal-step body/input outcomes differs. No physical monitor acceptance."
+  },
+  "raw_file_hashes": {
+    "0-M": {
+      "arm.json": "d86fc48e92694ec8f2480fd1f1e75acf59d66301a64e35388e7a7e54f8987608",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "3df489c509d40ba04ba42b16ce8031c8f09e0c5899c8fd4ef3d66cd47c811b80",
+      "process-memory.json": "b123c3bd0ee2bd26394eccf24a33618e283c23e7c3f1232a2a6eca6bf994f6d2",
+      "process.json": "77f02276e082b5b196bf969913103c6c565f9c4fd099af751375834ab09776dc",
+      "receipt-after.png": "3026cc092a5d4185e1408b935a71c21fe5c250d9f18f1906b6f3a5c1d17d0723",
+      "receipt-before.png": "91fb5ebc2123cc5b3f615c0c910a13294f226b283d0523ecd11a254142762882",
+      "receipt-causal-events.jsonl": "61e4f6e6c952b528f5db6382e5e223b96f422965bcffb1bf5da142fabdf8d76f",
+      "receipt-events.jsonl": "2b44ae06d1b86a3b06fe55181939b2eea44274c314b44a6878c7f0cfcd11a42f",
+      "receipt.json": "ea7e097b18e04943bedbe50582ddcb360508711df4e62e2c447783572c0cffbe",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    },
+    "1-P": {
+      "arm.json": "361100b06ab13ac947f597b62cc2793875eef879cdb8dd6707b4afb94f587e96",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "d69807cd63b08ac5f5c0b4abb81f5a1600c65cd3086e073c2719c3635e3bb8d9",
+      "process-memory.json": "4cbe96993338da993706b516b2c95e069c4727b5881e42d86dcdf3731282eb20",
+      "process.json": "71cd5028f789db8988c2066fbea2ac0faeb2c33aaacbf71ac809dfd6f18d9126",
+      "receipt-after.png": "3e1a535f9251e11fa76f163b2f1c4b764b7611b6414005157eb9f4914753cd46",
+      "receipt-before.png": "f98942826ea87ae713b5078c0d33776d636d25e25b430d8e8a8b4b1a9c8eab69",
+      "receipt-causal-events.jsonl": "35fcf5b30ec17f1689fbb1a15875715d7a0e1708b85119f5a84f6e8b77f37ebc",
+      "receipt-events.jsonl": "eda82e847fdb227962ca8f583e4a71ac0be0f3bf464b87cf19965e280b4b582b",
+      "receipt.json": "3669085dc91cfc883d7a546146f417c55ed4bd5debe568aa27b47cc1cb6ed817",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    },
+    "2-C": {
+      "arm.json": "d53d48e4197d36ca87bb5e48c13f081095350105c0eacd924370b88ccbc031ad",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "e1743562842d49e9e1faeb3bb8ab369da55e4154c805373a5af4bfab4be0c082",
+      "process-memory.json": "cf2815b12b9774a681f9b3b6acc27d4c13bfeae339bc7bdfede278bbf93045a5",
+      "process.json": "6cd0627f6654e48d063fe9f83d9264c698b61269c3fe59d8e1149868838c41fa",
+      "receipt-after.png": "e551b460808ee3cfa9470dd3aa4a25e687e15047deb7fda3cc1fd9d145dc209f",
+      "receipt-before.png": "03ab7195c7b6fa599c88c27f6dd562ee9d5d1d5cac1568343d01d23b6168922b",
+      "receipt-causal-events.jsonl": "52b5ffff124fd4616b7c08d08f236d407efcec7397aa530dd132f5d809fb5038",
+      "receipt-events.jsonl": "2cc0f8f70be773fdbdee603570643d7fbce56cadc211f2f015705feb866b5c60",
+      "receipt.json": "dafb4c4255ae43e34556d0ef898c5afddd66a50b8545ed1752ac74c9b0ebf930",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    },
+    "3-C": {
+      "arm.json": "dffeb6a2b05f5635c8f93afd114c5ee6cc0c63b33d9d55122342b7d96e6ca406",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "c1d06d1d8dcfa1592eb047f46ee8419a8d02ba20cd6a31a07b5f5c574b6e381c",
+      "process-memory.json": "e508aaa8b11a7e338bbcc6c3bb638753423ebcd43f6c593bc82e93b04cae3500",
+      "process.json": "09b3398cbd29fb1b952e38bff6137546c2ccac6d774d84e4da7726d094f57d5f",
+      "receipt-after.png": "1812a03bfdd4591fbd5c98b3d90fc68e6cad4ec15db17d8364ed5b9ca072e8c9",
+      "receipt-before.png": "065d1a77ae75d3f2d467c3f979507ee8728e8f73fc02af1dd2dd096057f20c7f",
+      "receipt-causal-events.jsonl": "088eb0d01412992006a5053998371f156b5476cfa9b16ca8cb3bf61e03ee8d7d",
+      "receipt-events.jsonl": "dd8383082994f67b944e28fa21650248d8d9e9e96bf07a260ba15fbf229683a7",
+      "receipt.json": "2899a4adfa4273a6ef7329599c30d8bc6e65c8584661deee5467c89ab96ead52",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    },
+    "4-P": {
+      "arm.json": "82147c11530fa463fd656fdb854f6df24c500c9d2a63c1a363cd400fdc70b3e8",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "27ce943b46c34b0ecde090c2727665397aaa4304d50a9a6bb1e5bac80af70414",
+      "process-memory.json": "55d5c349ad0091d157fa19d1b7d4757480cd869ea1eb532137f388a5971d6bef",
+      "process.json": "3f4108664500a17b371e9c3a7b856e49052a28dd0c3f3af8a3df79e019f96bed",
+      "receipt-after.png": "99da6f36ce2aa0fa16cc720988944bfdce13f42500e0e1f77284d9b6f35833d3",
+      "receipt-before.png": "d5401c00a69b657056f4db7d0ac62673a9ecf2b80c234ff3fde03faf759908e2",
+      "receipt-causal-events.jsonl": "8c3907a725f4ed11a66f7774e5effb6b3852fba306f9d9c40b43a4845c7dc0ca",
+      "receipt-events.jsonl": "061dd506f25c1c9b56e83b01ba4e33ea703db135e60d484dc307c0249210d4b5",
+      "receipt.json": "edf8a43fa227c6472f13129adb21f212cbf05f3e2c826a547061c19c40baa558",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    },
+    "5-M": {
+      "arm.json": "6e3a4eebf0845435536199b5c481c4dbb137850a7987d9e53ba92b36f110de78",
+      "godot.log": "53852f1fba346a0abaaca09df4b229844bafd0fad386bf17ab14e99230d5ffe9",
+      "process-cpu.json": "01fc3d2a1167c6098e4ec719ef0b9491c15e15b4c013d50be11500c73358ddcb",
+      "process-memory.json": "ccbe370b5224eaa24f00c9faed5417fe15b89106ba46bd83ce80f4fecf69b9a4",
+      "process.json": "73f422b8c26a9baba7bdc2791b5218ee9da5a7a387fbbf599af57a74dc945fb5",
+      "receipt-after.png": "7e2382b51219ecb2a778e637cc161e2c9ec9c4fc11044cad75d18afbff8dafee",
+      "receipt-before.png": "72b9b6358c0cda7994d8bad7db4f868023bd3ca300850ab29016ebdc183aa9cd",
+      "receipt-causal-events.jsonl": "9e7dbcfb75352266b645fc55ba97f0f504d15414b732dfbe3b5a2db90f3f873c",
+      "receipt-events.jsonl": "b4984ebbda85a2abdf6c36aba804ca34cd1bbbee85a4b962941d7cef1ec1e5d6",
+      "receipt.json": "e238457d29bbcd66af3d80101b2472b7d4a8c2dc91977c14c9dd42cb319cad83",
+      "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout.log": "33d6c2f1389e1c4c5705bc3d4bb39de22ef1840c41d905cada7157bb9764d4df"
+    }
+  },
+  "arms": [
+    {
+      "index": 0,
+      "role": "M",
+      "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "legacy",
+        "effective": null,
+        "source_role": "M"
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "621f25e003f24ff7dfa4a9f1677b21f080aa9ce72424039a13874399bc199afe",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 77754508,
+              "end_usec": 87754508,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 110,
+              "rapier_steps_per_second": 11.0,
+              "physical_gap_ms": {
+                "count": 109,
+                "max": 280.976,
+                "p50": 9.719,
+                "p95": 272.2098,
+                "p99": 278.7036
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 36,
+                  "chains": 35,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 24,
+                  "chains": 24,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.381,
+              "physical_no_step_suffix_ms": 82.475
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 77754508,
+              "end_usec": 90849605,
+              "duration_seconds": 13.095097,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 10.996482118460062,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 280.976,
+                "p50": 9.718,
+                "p95": 273.7983,
+                "p99": 279.58926
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 47,
+                  "chains": 45,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 33,
+                  "chains": 32,
+                  "longest_chain": 2
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.381,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 77754508,
+              "end_usec": 90851090,
+              "duration_seconds": 13.096582,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 10.995235245348749,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 280.976,
+                "p50": 9.718,
+                "p95": 273.7983,
+                "p99": 279.58926
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 47,
+                  "chains": 45,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 33,
+                  "chains": 32,
+                  "longest_chain": 2
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.381,
+              "physical_no_step_suffix_ms": 1.485
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 1,
+      "role": "P",
+      "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "coherent",
+        "effective": "coherent",
+        "source_role": "P"
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "1fbfecf07577dc03c4bcff86b82026fe0b749d995ba8931a121de65a13a5a6b7",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 79308736,
+              "end_usec": 89308736,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 246,
+              "rapier_steps_per_second": 24.6,
+              "physical_gap_ms": {
+                "count": 245,
+                "max": 344.229,
+                "p50": 9.533,
+                "p95": 143.46060000000003,
+                "p99": 165.15148000000002
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 47,
+                  "chains": 44,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.1,
+              "physical_no_step_suffix_ms": 23.705
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 79308736,
+              "end_usec": 85130811,
+              "duration_seconds": 5.822075,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 24.73344984391304,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 337.98,
+                "p50": 9.466,
+                "p95": 142.12550000000002,
+                "p99": 153.27374000000012
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 30,
+                  "chains": 28,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 1,
+                  "chains": 1,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.1,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 79308736,
+              "end_usec": 89438190,
+              "duration_seconds": 10.129454,
+              "completed_rapier_steps": 248,
+              "rapier_steps_per_second": 24.4830570334788,
+              "physical_gap_ms": {
+                "count": 247,
+                "max": 344.229,
+                "p50": 9.533,
+                "p95": 143.4309,
+                "p99": 164.8788199999999
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 48,
+                  "chains": 44,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.1,
+              "physical_no_step_suffix_ms": 2.868
+            }
+          }
+        },
+        "source_completed_step_usec": {
+          "clock": "source_completed_step_usec",
+          "sampling_point": "Main immediately after physical_actor_session.complete_step",
+          "sampling_source_sha256": "1fbfecf07577dc03c4bcff86b82026fe0b749d995ba8931a121de65a13a5a6b7",
+          "sampling_point_verified": true,
+          "scope": "Recorded source clock immediately after complete_step; available on P/C only.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 79308736,
+              "end_usec": 89308736,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 246,
+              "rapier_steps_per_second": 24.6,
+              "physical_gap_ms": {
+                "count": 245,
+                "max": 344.261,
+                "p50": 9.52,
+                "p95": 143.43,
+                "p99": 165.12328000000002
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 47,
+                  "chains": 44,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.032,
+              "physical_no_step_suffix_ms": 23.8
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 79308736,
+              "end_usec": 85130698,
+              "duration_seconds": 5.821962,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 24.733929901981497,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 337.966,
+                "p50": 9.463,
+                "p95": 142.0952,
+                "p99": 153.25576000000012
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 30,
+                  "chains": 28,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 1,
+                  "chains": 1,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.032,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 79308736,
+              "end_usec": 89438190,
+              "duration_seconds": 10.129454,
+              "completed_rapier_steps": 248,
+              "rapier_steps_per_second": 24.4830570334788,
+              "physical_gap_ms": {
+                "count": 247,
+                "max": 344.261,
+                "p50": 9.52,
+                "p95": 143.4005,
+                "p99": 164.85051999999988
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 48,
+                  "chains": 44,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 7.032,
+              "physical_no_step_suffix_ms": 2.941
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "role": "C",
+      "source": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "coherent",
+        "effective": "physical_owner",
+        "source_role": "C",
+        "main_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scope": "Current C actor-frame policy; source material-history Water composition is a different authority. Requests remain separately recorded."
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70661815,
+              "end_usec": 80661815,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 218,
+              "rapier_steps_per_second": 21.8,
+              "physical_gap_ms": {
+                "count": 217,
+                "max": 342.4,
+                "p50": 13.273,
+                "p95": 146.77499999999998,
+                "p99": 171.4802
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 50,
+                  "chains": 46,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.478,
+              "physical_no_step_suffix_ms": 4.233
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70661815,
+              "end_usec": 77721803,
+              "duration_seconds": 7.059988,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 20.396635235074054,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 342.4,
+                "p50": 15.829,
+                "p95": 145.833,
+                "p99": 266.26260000000207
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 33,
+                  "chains": 29,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.478,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70661815,
+              "end_usec": 80668695,
+              "duration_seconds": 10.00688,
+              "completed_rapier_steps": 219,
+              "rapier_steps_per_second": 21.884943159106534,
+              "physical_gap_ms": {
+                "count": 218,
+                "max": 342.4,
+                "p50": 12.896,
+                "p95": 146.75625,
+                "p99": 171.4549
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 50,
+                  "chains": 46,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.478,
+              "physical_no_step_suffix_ms": 1.961
+            }
+          }
+        },
+        "source_completed_step_usec": {
+          "clock": "source_completed_step_usec",
+          "sampling_point": "Main immediately after physical_actor_session.complete_step",
+          "sampling_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "sampling_point_verified": true,
+          "scope": "Recorded source clock immediately after complete_step; available on P/C only.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70661815,
+              "end_usec": 80661815,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 218,
+              "rapier_steps_per_second": 21.8,
+              "physical_gap_ms": {
+                "count": 217,
+                "max": 342.393,
+                "p50": 13.282,
+                "p95": 146.7646,
+                "p99": 171.4856
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 50,
+                  "chains": 46,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.449,
+              "physical_no_step_suffix_ms": 4.281
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70661815,
+              "end_usec": 77721766,
+              "duration_seconds": 7.059951,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 20.39674213036323,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 342.393,
+                "p50": 15.811,
+                "p95": 145.8258,
+                "p99": 266.26734000000204
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 33,
+                  "chains": 29,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.449,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70661815,
+              "end_usec": 80668695,
+              "duration_seconds": 10.00688,
+              "completed_rapier_steps": 219,
+              "rapier_steps_per_second": 21.884943159106534,
+              "physical_gap_ms": {
+                "count": 218,
+                "max": 342.393,
+                "p50": 12.8895,
+                "p95": 146.74595,
+                "p99": 171.46045000000004
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 50,
+                  "chains": 46,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.449,
+              "physical_no_step_suffix_ms": 2.009
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "role": "C",
+      "source": "cc82ceaf38d666233cd24918279dbdbd5e2af4b2",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "coherent",
+        "effective": "physical_owner",
+        "source_role": "C",
+        "main_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+        "scope": "Current C actor-frame policy; source material-history Water composition is a different authority. Requests remain separately recorded."
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70632611,
+              "end_usec": 80632611,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 261,
+              "rapier_steps_per_second": 26.1,
+              "physical_gap_ms": {
+                "count": 260,
+                "max": 177.385,
+                "p50": 9.8565,
+                "p95": 143.4315,
+                "p99": 157.65187000000034
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 51,
+                  "chains": 48,
+                  "longest_chain": 4
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.336,
+              "physical_no_step_suffix_ms": 85.145
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70632611,
+              "end_usec": 76170657,
+              "duration_seconds": 5.538046,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 26.00195086859156,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 165.739,
+                "p50": 10.431,
+                "p95": 142.72910000000002,
+                "p99": 148.29764000000003
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 30,
+                  "chains": 30,
+                  "longest_chain": 1
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.336,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 70632611,
+              "end_usec": 80719528,
+              "duration_seconds": 10.086917,
+              "completed_rapier_steps": 262,
+              "rapier_steps_per_second": 25.974239700792623,
+              "physical_gap_ms": {
+                "count": 261,
+                "max": 177.385,
+                "p50": 9.884,
+                "p95": 143.954,
+                "p99": 165.6844
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 52,
+                  "chains": 49,
+                  "longest_chain": 4
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.336,
+              "physical_no_step_suffix_ms": 6.414
+            }
+          }
+        },
+        "source_completed_step_usec": {
+          "clock": "source_completed_step_usec",
+          "sampling_point": "Main immediately after physical_actor_session.complete_step",
+          "sampling_source_sha256": "32281d50ed7e2b1b7ce55e1974dabd2a4efd773d832ee0712cede59113fd64e1",
+          "sampling_point_verified": true,
+          "scope": "Recorded source clock immediately after complete_step; available on P/C only.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70632611,
+              "end_usec": 80632611,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 261,
+              "rapier_steps_per_second": 26.1,
+              "physical_gap_ms": {
+                "count": 260,
+                "max": 177.382,
+                "p50": 9.866,
+                "p95": 143.4129,
+                "p99": 157.65348000000034
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 51,
+                  "chains": 48,
+                  "longest_chain": 4
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.312,
+              "physical_no_step_suffix_ms": 85.17
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70632611,
+              "end_usec": 76170592,
+              "duration_seconds": 5.537981,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 26.002256056855376,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 165.753,
+                "p50": 10.436,
+                "p95": 142.70790000000002,
+                "p99": 148.29556000000002
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 30,
+                  "chains": 30,
+                  "longest_chain": 1
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.312,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 70632611,
+              "end_usec": 80719528,
+              "duration_seconds": 10.086917,
+              "completed_rapier_steps": 262,
+              "rapier_steps_per_second": 25.974239700792623,
+              "physical_gap_ms": {
+                "count": 261,
+                "max": 177.382,
+                "p50": 9.901,
+                "p95": 143.943,
+                "p99": 165.684
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 52,
+                  "chains": 49,
+                  "longest_chain": 4
+                },
+                "250": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 9.312,
+              "physical_no_step_suffix_ms": 6.449
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "role": "P",
+      "source": "9f2127256a555d177536cbb5fad2be7dcb322c8e",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "coherent",
+        "effective": "coherent",
+        "source_role": "P"
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "1fbfecf07577dc03c4bcff86b82026fe0b749d995ba8931a121de65a13a5a6b7",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 103552751,
+              "end_usec": 113552751,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 234,
+              "rapier_steps_per_second": 23.4,
+              "physical_gap_ms": {
+                "count": 233,
+                "max": 482.354,
+                "p50": 10.775,
+                "p95": 145.48839999999998,
+                "p99": 166.93008
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 48,
+                  "chains": 45,
+                  "longest_chain": 3
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.112,
+              "physical_no_step_suffix_ms": 3.785
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 103552751,
+              "end_usec": 109428871,
+              "duration_seconds": 5.87612,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 24.505966522126844,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 295.555,
+                "p50": 10.904,
+                "p95": 142.26839999999999,
+                "p99": 158.96276000000026
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 29,
+                  "chains": 28,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 1,
+                  "chains": 1,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.112,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 103552751,
+              "end_usec": 113736285,
+              "duration_seconds": 10.183534,
+              "completed_rapier_steps": 240,
+              "rapier_steps_per_second": 23.567457034070884,
+              "physical_gap_ms": {
+                "count": 239,
+                "max": 482.354,
+                "p50": 10.775,
+                "p95": 145.48659999999998,
+                "p99": 166.87872000000002
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 49,
+                  "chains": 46,
+                  "longest_chain": 3
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.112,
+              "physical_no_step_suffix_ms": 0.503
+            }
+          }
+        },
+        "source_completed_step_usec": {
+          "clock": "source_completed_step_usec",
+          "sampling_point": "Main immediately after physical_actor_session.complete_step",
+          "sampling_source_sha256": "1fbfecf07577dc03c4bcff86b82026fe0b749d995ba8931a121de65a13a5a6b7",
+          "sampling_point_verified": true,
+          "scope": "Recorded source clock immediately after complete_step; available on P/C only.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 103552751,
+              "end_usec": 113552751,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 234,
+              "rapier_steps_per_second": 23.4,
+              "physical_gap_ms": {
+                "count": 233,
+                "max": 482.355,
+                "p50": 10.797,
+                "p95": 145.49179999999998,
+                "p99": 166.91256
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 48,
+                  "chains": 45,
+                  "longest_chain": 3
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.021,
+              "physical_no_step_suffix_ms": 3.873
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 103552751,
+              "end_usec": 109428758,
+              "duration_seconds": 5.876007,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 24.506437790152393,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 295.574,
+                "p50": 10.933,
+                "p95": 142.22660000000002,
+                "p99": 158.94330000000025
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 29,
+                  "chains": 28,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 1,
+                  "chains": 1,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.021,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "source_completed_step_usec",
+              "start_usec": 103552751,
+              "end_usec": 113736285,
+              "duration_seconds": 10.183534,
+              "completed_rapier_steps": 240,
+              "rapier_steps_per_second": 23.567457034070884,
+              "physical_gap_ms": {
+                "count": 239,
+                "max": 482.355,
+                "p50": 10.797,
+                "p95": 145.4882,
+                "p99": 166.86054000000001
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 49,
+                  "chains": 46,
+                  "longest_chain": 3
+                },
+                "250": {
+                  "count": 2,
+                  "chains": 2,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 8.021,
+              "physical_no_step_suffix_ms": 0.569
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "role": "M",
+      "source": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+      "cpu_complete": true,
+      "presentation_contract": {
+        "requested": "legacy",
+        "effective": null,
+        "source_role": "M"
+      },
+      "comparison_clocks": {
+        "post_complete_hook_entry_upper_bound": {
+          "clock": "post_complete_hook_entry_upper_bound",
+          "sampling_point": "ObservedMain._record_completed_playable_course_step entry",
+          "sampling_source_sha256": "69dc33164cee5cdca6ed245c7a65f04778e01c19095a2760466a3a23153f6f2f",
+          "sampling_point_verified": true,
+          "completion_call_site_verified": true,
+          "completion_call_source_sha256": "621f25e003f24ff7dfa4a9f1677b21f080aa9ce72424039a13874399bc199afe",
+          "scope": "Same recorded hook entry on every source; an upper bound on solver completion, including source completion-to-hook work. No GPU/scanout clock.",
+          "windows": {
+            "first_10s": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 127253055,
+              "end_usec": 137253055,
+              "duration_seconds": 10.0,
+              "completed_rapier_steps": 117,
+              "rapier_steps_per_second": 11.7,
+              "physical_gap_ms": {
+                "count": 116,
+                "max": 277.424,
+                "p50": 11.6365,
+                "p95": 270.31675,
+                "p99": 276.7655
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 36,
+                  "chains": 34,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 14,
+                  "chains": 14,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.87,
+              "physical_no_step_suffix_ms": 255.585
+            },
+            "first_144_steps": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 127253055,
+              "end_usec": 139592392,
+              "duration_seconds": 12.339337,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 11.669994911395968,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 277.879,
+                "p50": 11.533,
+                "p95": 272.49309999999997,
+                "p99": 277.25138
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 45,
+                  "chains": 43,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 20,
+                  "chains": 20,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.87,
+              "physical_no_step_suffix_ms": 0.0
+            },
+            "whole_capture": {
+              "physical_completion_clock": "post_complete_hook_entry_upper_bound",
+              "start_usec": 127253055,
+              "end_usec": 139593279,
+              "duration_seconds": 12.340224,
+              "completed_rapier_steps": 144,
+              "rapier_steps_per_second": 11.669156086631816,
+              "physical_gap_ms": {
+                "count": 143,
+                "max": 277.879,
+                "p50": 11.533,
+                "p95": 272.49309999999997,
+                "p99": 277.25138
+              },
+              "physical_severe_gaps_ms": {
+                "100": {
+                  "count": 45,
+                  "chains": 43,
+                  "longest_chain": 2
+                },
+                "250": {
+                  "count": 20,
+                  "chains": 20,
+                  "longest_chain": 1
+                },
+                "500": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                },
+                "1000": {
+                  "count": 0,
+                  "chains": 0,
+                  "longest_chain": 0
+                }
+              },
+              "physical_no_step_prefix_ms": 14.87,
+              "physical_no_step_suffix_ms": 0.887
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "arm": "1-P",
+      "mutation": "effective",
+      "refused": true,
+      "reason": "Renderer isolation changed physical policy or actual rendezvous render owner"
+    },
+    {
+      "arm": "1-P",
+      "mutation": "requested",
+      "refused": true,
+      "reason": "Requested source-bound presentation policy differs"
+    },
+    {
+      "arm": "1-P",
+      "mutation": "foreign_source",
+      "refused": true,
+      "reason": "Foreign registered renderer source role"
+    },
+    {
+      "arm": "1-P",
+      "mutation": "render_owner",
+      "refused": true,
+      "reason": "Renderer isolation changed physical policy or actual rendezvous render owner"
+    },
+    {
+      "arm": "2-C",
+      "mutation": "effective",
+      "refused": true,
+      "reason": "Source-bound physical-owner renderer policy or actual render owner differs"
+    },
+    {
+      "arm": "2-C",
+      "mutation": "requested",
+      "refused": true,
+      "reason": "Requested source-bound presentation policy differs"
+    },
+    {
+      "arm": "2-C",
+      "mutation": "foreign_source",
+      "refused": true,
+      "reason": "Foreign registered renderer source role"
+    },
+    {
+      "arm": "2-C",
+      "mutation": "render_owner",
+      "refused": true,
+      "reason": "Source-bound physical-owner renderer policy or actual render owner differs"
+    },
+    {
+      "arm": "3-C",
+      "mutation": "effective",
+      "refused": true,
+      "reason": "Source-bound physical-owner renderer policy or actual render owner differs"
+    },
+    {
+      "arm": "3-C",
+      "mutation": "requested",
+      "refused": true,
+      "reason": "Requested source-bound presentation policy differs"
+    },
+    {
+      "arm": "3-C",
+      "mutation": "foreign_source",
+      "refused": true,
+      "reason": "Foreign registered renderer source role"
+    },
+    {
+      "arm": "3-C",
+      "mutation": "render_owner",
+      "refused": true,
+      "reason": "Source-bound physical-owner renderer policy or actual render owner differs"
+    },
+    {
+      "arm": "4-P",
+      "mutation": "effective",
+      "refused": true,
+      "reason": "Renderer isolation changed physical policy or actual rendezvous render owner"
+    },
+    {
+      "arm": "4-P",
+      "mutation": "requested",
+      "refused": true,
+      "reason": "Requested source-bound presentation policy differs"
+    },
+    {
+      "arm": "4-P",
+      "mutation": "foreign_source",
+      "refused": true,
+      "reason": "Foreign registered renderer source role"
+    },
+    {
+      "arm": "4-P",
+      "mutation": "render_owner",
+      "refused": true,
+      "reason": "Renderer isolation changed physical policy or actual rendezvous render owner"
+    }
+  ]
+}

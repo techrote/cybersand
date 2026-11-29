@@ -6,6 +6,7 @@ var rescue_report := {}
 var strict_exit_case := false
 var first_area_case := false
 var during_ahead_case := false
+var delay_main_failure_publication := false
 
 
 func _initialize() -> void:
@@ -18,6 +19,7 @@ func _initialize() -> void:
 	strict_exit_case = "--recoverable-strict-exit" in OS.get_cmdline_user_args()
 	first_area_case = "--recoverable-first-area" in OS.get_cmdline_user_args()
 	during_ahead_case = "--recoverable-during-ahead" in OS.get_cmdline_user_args()
+	delay_main_failure_publication = "--recoverable-delay-main-publication" in OS.get_cmdline_user_args()
 	super._initialize()
 
 
@@ -66,6 +68,8 @@ func exercise_write() -> void:
 			"strict active edit is visibly unsaved without resetting candidate durability"): return
 	var before: Dictionary = await native_residents()
 	var failed_advancement := {}
+	var failure_publication := {}
+	var failure_owner := {}
 	if during_ahead_case:
 		var before_clock: Dictionary = controller.clock.duplicate(true)
 		if not check(controller.request_ahead(1),"actual capacity-limited native Simulate Ahead admitted"): return
@@ -92,10 +96,41 @@ func exercise_write() -> void:
 			"completed":completed,"after_cleanup":controller.status()}
 	else:
 		if not check(bench.toggle_pause(),"actual capacity-limited native area enters play"): return
-		if not await until(func() -> bool:return worker.has_failed() and not controller.active_ready,
-			"actual native failure produces the visible persistent quarantine",15000): return
-	check(host.latest_snapshot.last_tick_error.contains("active scheduling-core capacity exhausted"),
+		if delay_main_failure_publication:
+			host.set_process(false)
+			if not await until(func() -> bool:return worker.has_failed() and not controller.active_ready,
+				"native failure is quarantined while Main publication is deliberately delayed",15000):
+				host.set_process(true)
+				return
+			check(host.latest_snapshot != null and not host.latest_snapshot.simulation_failed,
+				"delayed Main publication retains the prior healthy snapshot until its own callback runs")
+			host.set_process(true)
+	var expected_world_generation := int(before.get("owner_fence",{}).get("world_generation",-1))
+	if not await until(func() -> bool:
+		var published: CyberSimulationSnapshot = host.latest_snapshot
+		return worker.has_failed() and not controller.active_ready and published != null \
+			and published.simulation_failed \
+			and int(published.render_world_generation)==expected_world_generation,
+		"Main publishes the failed snapshot for the quarantined native World",15000): return
+	var failed_snapshot: CyberSimulationSnapshot = host.latest_snapshot
+	check(failed_snapshot.simulation_failed,
+		"Main has consumed the native failure snapshot before recovery actions")
+	check(int(failed_snapshot.render_world_generation)==expected_world_generation,
+		"published failure belongs to the active owner's current World generation")
+	check(failed_snapshot.last_tick_error.contains("active scheduling-core capacity exhausted"),
 		"failure is the intended real native capacity fault")
+	failure_publication = {"serial":failed_snapshot.serial,"tick_index":failed_snapshot.tick_index,
+		"failed_tick_index":failed_snapshot.failed_tick_index,"render_world_generation":failed_snapshot.render_world_generation,
+		"simulation_failed":failed_snapshot.simulation_failed,"last_tick_error":failed_snapshot.last_tick_error}
+	failure_owner = await native_residents()
+	if failure_owner.is_empty(): return
+	check(failure_owner.active.get("failed",false) \
+		and int(failure_owner.active.get("handle",-1))==int(before.active.get("handle",0)) \
+		and failure_owner.active.get("identity",{})==before.active.get("identity",{}) \
+		and str(failure_owner.active.get("identity",{}).get("area_id",""))==controller.active_area \
+		and int(failure_owner.get("owner_fence",{}).get("world_generation",-1)) \
+			==int(failed_snapshot.render_world_generation),
+		"failure snapshot, native error and retained active owner join on the same area, handle and World generation")
 	check(not controller.request_save() and not controller.request_exit("launcher"),
 		"ordinary Save all and implicit exit refuse the failed unsaved owner")
 	check(is_instance_valid(host) and current_scene==host,"failed ordinary exit retains the actual scene and dirty native owner")
@@ -131,6 +166,7 @@ func exercise_write() -> void:
 	check(int(controller._cache.status().essential_publication_reserved_bytes)==0,
 		"recovery publication releases its bounded immutable working headroom")
 	rescue_report = {"state":controller.status(),"evidence":controller.evidence(),"native_before":before,"native_after":after,
+		"failure_publication":failure_publication,"failed_owner":failure_owner,
 		"strict_exit_case":strict_exit_case,"during_ahead_case":during_ahead_case,
 		"failed_advancement":failed_advancement,"lost_ack_recovered":true}
 	var expected := {"session_id":controller.manifest.session_id,"clock":controller.manifest.clock.duplicate(true),"areas":{}}

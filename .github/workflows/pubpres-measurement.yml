@@ -1,0 +1,146 @@
+name: PUBPRES sealed mainline measurement
+
+on:
+  push:
+    branches:
+      - codex/pubpres-measurement
+    paths:
+      - .github/pubpres-measurement-request.json
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pubpres-measurement-${{ github.run_id }}-${{ github.run_attempt }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '3'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  GIT_CONFIG_KEY_2: core.longpaths
+  GIT_CONFIG_VALUE_2: 'true'
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+
+jobs:
+  measured-cohort:
+    name: Source-bound Windows M-P-C comparison
+    if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/codex/pubpres-measurement'
+    runs-on: windows-2022
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Admit sealed request and exact source-attempt producer jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python tools/pubpres_mainline/measurement_inputs.py preflight --intent .github/pubpres-measurement-request.json
+          if ($LASTEXITCODE -ne 0) { throw 'Sealed intent, branch, or exact producer job was refused' }
+          "Source intent: $(Get-FileHash -Algorithm SHA256 .github/pubpres-measurement-request.json | ForEach-Object Hash)" | Add-Content $env:GITHUB_STEP_SUMMARY
+      - name: Configure authenticated Git LFS for exact detached source checkouts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh auth setup-git --hostname github.com
+          if ($LASTEXITCODE -ne 0) { throw 'Could not configure short-lived GitHub authentication for LFS' }
+          git lfs version
+          if ($LASTEXITCODE -ne 0) { throw 'Git LFS is unavailable on the Windows runner' }
+      - name: Acquire exact official Godot 4.7 GUI engine
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $engineRoot = Join-Path $env:RUNNER_TEMP 'pubpres-measurement-engine'
+          $engineReceipt = python tools/pubpres_mainline/measurement_inputs.py engine --output $engineRoot | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned official Godot acquisition failed' }
+          "GODOT_EXE=$($engineReceipt.engine)" | Add-Content $env:GITHUB_ENV
+          "Godot GUI SHA-256: $($engineReceipt.engine_sha256)" | Add-Content $env:GITHUB_STEP_SUMMARY
+          "Godot archive SHA-512: $($engineReceipt.archive_sha512)" | Add-Content $env:GITHUB_STEP_SUMMARY
+      - name: Prepare detached applications, validate retained controls, and seal exact paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $intent = Get-Content -LiteralPath .github/pubpres-measurement-request.json -Raw | ConvertFrom-Json
+          $workspace = Join-Path $env:RUNNER_TEMP 'pubpres-mainline-measurement-workspace'
+          $preparedOutput = python tools/pubpres_mainline/measurement_inputs.py prepare `
+            --repository $env:GITHUB_WORKSPACE `
+            --workspace $workspace `
+            --candidate-commit $intent.candidate_commit `
+            --engine $env:GODOT_EXE `
+            --intent .github/pubpres-measurement-request.json
+          if ($LASTEXITCODE -ne 0) { throw 'Detached M/P/C acquisition or source-bound raw controls failed' }
+          $prepared = $preparedOutput | ConvertFrom-Json
+          $caseArgs = @()
+          foreach ($case in $intent.cases) { $caseArgs += @('--case', [string]$case) }
+          $sealedOutput = python tools/pubpres_mainline/measurement_inputs.py seal `
+            --prepared $prepared.path @caseArgs
+          if ($LASTEXITCODE -ne 0) { throw 'Exact-path measurement request seal failed' }
+          $sealed = $sealedOutput | ConvertFrom-Json
+          "MEASUREMENT_WORKSPACE=$workspace" | Add-Content $env:GITHUB_ENV
+          "MEASUREMENT_REQUEST=$($sealed.path)" | Add-Content $env:GITHUB_ENV
+          "Prepared source intent SHA-256: $((Get-FileHash -Algorithm SHA256 .github/pubpres-measurement-request.json).Hash)" | Add-Content $env:GITHUB_STEP_SUMMARY
+          "Runner-local sealed request SHA-256: $($sealed.sha256)" | Add-Content $env:GITHUB_STEP_SUMMARY
+          "Detached M/P/C, original CC82 controls, runtime identities, raw readers, and exact engine validated before the comparison starts." | Add-Content $env:GITHUB_STEP_SUMMARY
+      - name: Run each sealed registered M-P-C comparison case
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $request = Get-Content -LiteralPath $env:MEASUREMENT_REQUEST -Raw | ConvertFrom-Json
+          $sourceRoot = Join-Path $env:MEASUREMENT_WORKSPACE 'checkouts/C'
+          $mainRoot = Join-Path $env:MEASUREMENT_WORKSPACE 'checkouts/M'
+          $ownerRoot = Join-Path $env:MEASUREMENT_WORKSPACE 'checkouts/P'
+          $runtimeRoot = Join-Path $env:MEASUREMENT_WORKSPACE 'runtimes'
+          $frozen = $request.candidate_controls.frozen.summary_path
+          $water = $request.candidate_controls.water.summary_path
+          $outputRoot = Join-Path $env:RUNNER_TEMP 'pubpres-mainline-measurement-output'
+          $caseArgs = @()
+          foreach ($case in $request.cases) { $caseArgs += @('--case', [string]$case) }
+          python tools/pubpres_mainline/run_performance.py `
+            --main-source $mainRoot `
+            --owner-source $ownerRoot `
+            --source $sourceRoot `
+            --candidate-commit $request.candidate_commit `
+            --main-runtime (Join-Path $runtimeRoot 'M') `
+            --owner-runtime (Join-Path $runtimeRoot 'P') `
+            --runtime (Join-Path $runtimeRoot 'C') `
+            --engine $env:GODOT_EXE `
+            --rapier-runtime (Join-Path $sourceRoot 'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll') `
+            --frozen-correctness $frozen `
+            --water-correctness $water `
+            --acquisition $env:MEASUREMENT_REQUEST `
+            --output $outputRoot @caseArgs
+          if ($LASTEXITCODE -ne 0) { throw 'Sealed M-P-C cases failed; preserving all observed and adverse arm evidence' }
+      - name: Preserve sealed inputs and every observed comparison result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pubpres-mainline-measurement-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pubpres-mainline-measurement-output/
+            !${{ runner.temp }}/pubpres-mainline-measurement-output/template-M/project/
+            !${{ runner.temp }}/pubpres-mainline-measurement-output/template-P/project/
+            !${{ runner.temp }}/pubpres-mainline-measurement-output/template-C/project/
+            ${{ runner.temp }}/pubpres-mainline-measurement-workspace/PREPARED-INPUTS.json
+            ${{ runner.temp }}/pubpres-mainline-measurement-workspace/SEALED-REQUEST.json
+            ${{ runner.temp }}/pubpres-measurement-engine/ENGINE-IDENTITY.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90

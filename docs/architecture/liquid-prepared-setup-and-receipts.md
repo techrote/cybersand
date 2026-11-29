@@ -400,6 +400,14 @@ facts `godot_library_path_current_file_v1`, `api_reported_library_path`,
 `unverified`. The caller supplies no path or digest. This is an evidence-boundary
 operation, never a simulation-tick or native-pool operation.
 
+The PUBPRES native-only publication records its source and build-input hashes in
+`source_inputs` and `native_input_binding`. When their identities agree, the
+host reports `not_declared_native_only` for script observations and returns an
+empty list. A publication with a `build_inputs` map can instead provide bounded
+current-file observations for the scripts it lists. A missing or malformed
+promised map retains an explicit refusal status. File observations leave the
+executed-script binding unverified.
+
 `liquid_host_evidence.gd` collects a separately versioned
 `qualified_liquid_host_observation`: copied native canonical bytes/digest and
 frozen qualifications, actual path/file and extension-config observations,

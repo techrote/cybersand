@@ -305,3 +305,8 @@ sandbox's host `/proc` may not match its visible PIDs; that environment is an
 explicit unsupported ownership observation, not permission to weaken cleanup.
 Full original Native and Windows/Linux Godot CI, source-matched independent
 review, guarded merge and post-merge evidence remain required for acceptance.
+
+The [2026-11-29 stock submission reader correction](../audits/2026-11-29-stock-submission-shard-reader.md)
+retains full source-derived command equality for the official-engine held-limb
+fixture, including its exact target-OS/shard receipt path. Original failed
+aggregate evidence and the supplemental complete Windows replay remain distinct.
