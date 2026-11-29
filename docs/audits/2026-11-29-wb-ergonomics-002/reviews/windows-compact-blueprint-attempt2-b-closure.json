@@ -1,0 +1,91 @@
+{
+  "schema": "wb002-final-windows-producer-attempt2-b-closure-v1",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "original_run": 46286482159,
+  "original_job": 141445515679,
+  "attempt": 2,
+  "original_artifact": {
+    "id": 15326105655,
+    "bytes": 11030795,
+    "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+    "original_job": 141445515679,
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "originals_authenticated_by": "Principal independently downloaded/extracted the exact original small artifact, verifying all200 ZIP paths, byte bound and CRC; Specialist B independently checked every one of the84 numerical campaign files, original receipt chain and before/after immutability."
+  },
+  "relay": {
+    "run": 46300949580,
+    "job": 141465487643,
+    "commit": "e2cd56847a015159f5af1d6ea520943cc4290b7c",
+    "tool_blob": "995ea3f8512d24991619e1ecc07b26e029c13a5a",
+    "carrier_artifact": {
+      "id": 15326460119,
+      "bytes": 22182430,
+      "sha256": "7462bbc70cd6e413bc9d1c9c20d60f8816980e17ea3c1002c86eb5b4ca93d373"
+    },
+    "status": "success",
+    "scope": "The unchanged reviewed hosted relay ran the exact committed421 numerical readers. Its decoded-log connector returned Transport closed in root/B lanes, so this local B analysis does not claim to have independently read that log or locally executed the absent checkout reader. It replays the authenticated original measurements and receipts directly."
+  },
+  "outputs": [
+    {
+      "name": "markdown",
+      "git_blob": "b0871ed8135ae8f086ae4e31967ba211f0e8de94",
+      "bytes": 12989,
+      "sha256": "42fcc134f1133968153d0c3c32310fd3c6837f4a9d6acd5d46a5e31f95e21e02",
+      "readback_exact": true
+    },
+    {
+      "name": "json",
+      "git_blob": "a7877baaaa1db7168d0bcfc9de4cd00a6a154174",
+      "bytes": 205278,
+      "sha256": "c6ae2d0fefab6b94daea2a1526069ca3a9a02cfc96515a9cb4d8056de22079e7",
+      "readback_exact": true
+    },
+    {
+      "name": "review_python",
+      "git_blob": "7e16a2a8ef1504bed0a7426d3851236ffeb77416",
+      "bytes": 11186,
+      "sha256": "069dbd61ea5311bfd5bc6ae1b72eb76ec00846dcbdf8facf1229269af8c6741b",
+      "readback_exact": true
+    }
+  ],
+  "independent_checks": {
+    "compact_arms": 17,
+    "blueprint_arms": 2,
+    "canonical_arrays": 57,
+    "original_numerical_files": 84,
+    "errors": [],
+    "all_original_files_unchanged": true,
+    "all_original_processes_exit_zero_without_timeout": true,
+    "registered_owner_history96": true,
+    "callback_ring_512_capacity_not_guaranteed_population": true,
+    "local_committed_reader_execution": false,
+    "local_engine_execution": false,
+    "new_measurement": false
+  },
+  "cross_review": {
+    "specialist_a": {
+      "git_blob": "d4e34a99ad1c434a07b1c82858d320a3bc72c6f1",
+      "sha256": "e2934586333ea79aa916e271a7c0455947d7a514fcaa6a9b6bf55cc14374cc89",
+      "scope": "Independent19-arm/57-array raw reductions and all paired bootstrap fields; corrected only an initial review-helper status discriminator for the descriptive Blueprint population, leaving originals unchanged."
+    },
+    "specialist_a_history": {
+      "git_blob": "41f78385e5f0509104b954002715a1ec01922a2e",
+      "sha256": "07146f595d38d32b8e1b46a1ac0825d2590ec2fa3de2ab2351c9fb871d7f575b"
+    },
+    "principal": {
+      "recorded_review_sha256": "070e77df1330c648429822b69b1eeb85d6b42edebc00252eb9677e846b426002",
+      "scope": "Independent repeated arithmetic review; retained the initial stricter helper refusal that incorrectly demanded512 raw callback entries at both boundaries, then reported actual populations against the unchanged registered96 owner gate."
+    }
+  },
+  "preserved_findings": {
+    "primary_compact_budget_failure": "actors-pair4-on:2.5371648351648353ms/callback",
+    "separate_cadence_control": "1.0500496894409939ms/callback; cumulative158250us draw; not a paired primary arm",
+    "tails": "All ordinary p95/p99 and actor p99 pairs adverse; inconclusive ordinary p50 and actor p50/native intervals",
+    "blueprint": "One fixed-order pair; p50+1.610033%,p95+65.228143%,p99+15.222298%,native loss-0.262285%; descriptive only",
+    "history": "Exact original and repeated Compact populations included in report; prior owner96 gate unchanged, partial callback-ring saturation disclosed",
+    "prior": "Original attempt1 retains all four recurring actor-budget failures, original graphical admission failure and skipped Blueprint/distribution; no pooling or favorable selection"
+  },
+  "disposition": "REPAIR / Draft / HOLD"
+}

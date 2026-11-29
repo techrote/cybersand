@@ -1,0 +1,33 @@
+{
+  "schema": "wb002-finite-windows-replication-dispatch-v1",
+  "registration_commit": "38a5e54aeb25095979da938da0b5e248a7cf1007",
+  "registration_path": "docs/audits/2026-11-29-wb-ergonomics-002/qualification/windows-replication-registration.json",
+  "registered_blob": "0b01c8b86c22d2adb13ab35a0d705cfa21dacc54",
+  "registration_sha256": "d21ffc2d8bb6e43e48c7ae12e4f6dcec7753d31d0959131c5a8e389c7e2c68d2",
+  "source": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "run_id": 46286482159,
+  "original_attempt": 1,
+  "failed_jobs": [
+    141420385860,
+    141420385894
+  ],
+  "skipped_dependency": 141444962547,
+  "dispatch_requested_at_utc": "2026-11-29 18:19:26 UTC",
+  "successful_dispatches_before": 0,
+  "state": "requested",
+  "result": {
+    "success": true
+  },
+  "actual_second_attempt": {
+    "run_id": 46286482159,
+    "run_attempt": 2,
+    "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "started_at": "2026-11-29T18:19:27Z",
+    "main_job": 141445515679,
+    "survey_job": 141445516070,
+    "reused_success_records_are_not_new_measurements": true
+  },
+  "outcome": "Pending; this dispatch record does not assert graphical, numerical or distribution success."
+}

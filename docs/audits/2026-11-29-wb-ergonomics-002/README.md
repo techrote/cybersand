@@ -1,5 +1,20 @@
 # Workbench ergonomics and Netgraph 002 — bounded continuation
 
+## Final source and disposition
+
+**REPAIR / Draft / HOLD.** The evaluated application is `421376abe3ce60b33368c9822f6b25c3d3765edd`, tree `4577e81c4f70967a423200d4f50436da92fb6b4d`, epoch 10. Accepted main remains `2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
+
+The [engineering disposition](decision.md) is the final integrated handover. It links the [complete original-image gallery](images/gallery.md), [numerical disposition](numerical-disposition.md), [artifact/review index](evidence-index.json) and [owner evaluation guide](../../operations/workbench-ergonomics-evaluation.md). The sections below preserve development chronology, superseded candidates and negative findings; they do not replace the final source-specific disposition.
+
+- Linux graphical execution passes 25/25 cases and 4,414 checks. The sole complete Windows repeat passes 25/25 and 4,416; the original 24/25 startup failure remains.
+- Actual independent Windows download/extraction passes all seven shipped commands and a fresh 25/25, 4,416-check graphical cohort. The worker re-verifies all 25,910 original payload files, including the source index, after use.
+- [Exact-source evaluator](https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15325528873); [original fresh extracted receipts](https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15326982704). The immutable manifest is not rewritten after qualification.
+- Both complete Windows Compact campaigns retain failures and adverse tails. The original actor means are 0.26350–0.29702 ms/callback against 0.25ms; the separate repeat retains a 2.53716 ms primary failure and a 1.05005 ms cadence-control observation. No pooling or threshold change.
+- Full 96 owner histories meet the registered gate; 512 is callback-ring capacity, with actual populations explicitly recorded. Continuous full-buffer use, final application/main and workspace-preset comparisons, and physical Windows/NVIDIA behavior remain unqualified.
+- The hosted editor import invokes an admitted host Java keytool. The [pinned runtime source note](host-keytool-source.md) identifies a plausible initialization path without attributing actual arguments or purpose. Clean-host dependency isolation remains unproved.
+
+No merge, auto-merge, Ready transition or unapproved default activation is authorized. Later archival commits change documentation, screenshots and review records only; application `421376ab` remains the source of its measurements and evaluator.
+
 Owner-activated 29 November 2026. Principal PR #796 stays Draft/HOLD. No merge,
 Ready transition, auto-merge or experimental default promotion is authorized.
 

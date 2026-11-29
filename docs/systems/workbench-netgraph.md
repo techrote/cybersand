@@ -15,8 +15,10 @@ The optional [overlay](../../godot/scripts/workbench_netgraph.gd) and
 the compact diagnostics portion of issues
 [#791](https://github.com/techrote/cybersand/issues/791) and
 [#792](https://github.com/techrote/cybersand/issues/792). The mission remains
-Draft/HOLD for integrated qualification and physical owner evaluation. Source
-behavior described here is not a Windows/NVIDIA performance claim.
+Draft/HOLD. The exact421 [engineering disposition](../audits/2026-11-29-wb-ergonomics-002/decision.md)
+recommends **REPAIR**, preserving Windows observer-budget failures, adverse tails,
+inconclusive effects and actual history populations. Source behavior described
+here is not a Windows/NVIDIA performance claim.
 
 ## Controls and presentation
 

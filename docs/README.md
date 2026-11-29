@@ -19,6 +19,10 @@ The [002 interaction and observation contract](systems/workbench-interaction-and
 adds guarded command discovery, current-World camera bookmarks, recoverable workspace
 presets and passive Engine Lab capture. The [continuation ledger](audits/2026-11-29-wb-ergonomics-002/README.md)
 retains the predecessor's Windows performance failures and the new source-specific gates.
+The exact421 [engineering disposition](audits/2026-11-29-wb-ergonomics-002/decision.md)
+links the current evaluator, complete screenshot gallery, separate original/repeated
+campaigns and remaining limits. **REPAIR / Draft / HOLD:** graphical and distribution
+success do not erase observer failures or adverse tails.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 

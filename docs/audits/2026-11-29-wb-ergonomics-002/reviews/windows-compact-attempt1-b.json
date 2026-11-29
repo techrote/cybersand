@@ -1,0 +1,1328 @@
+{
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "attempt": 1,
+  "artifact_id": 15322889703,
+  "original_run": 46286482159,
+  "relay_run": 46294685631,
+  "relay_job": 141445866987,
+  "arrays": 51,
+  "arms": [
+    {
+      "arm_id": "ordinary-pair1-off",
+      "metrics": {
+        "frame_count": 86,
+        "frame_p50_ms": 144.1035,
+        "frame_p95_ms": 161.063,
+        "frame_p99_ms": 249.24045,
+        "frame_max_ms": 251.011,
+        "native_steps_per_second": 55.04900929940355,
+        "material_publications_per_second": 33.34302812137786,
+        "engine_process_callbacks_per_second": 7.097773312966575,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 86,
+        "callbacks_per_second": 7.097773312966575,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.116476,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair1-on",
+      "metrics": {
+        "frame_count": 86,
+        "frame_p50_ms": 139.5675,
+        "frame_p95_ms": 270.74525,
+        "frame_p99_ms": 279.1769,
+        "frame_max_ms": 279.896,
+        "native_steps_per_second": 52.280059952242,
+        "material_publications_per_second": 34.381631783878895,
+        "engine_process_callbacks_per_second": 7.159371267345242,
+        "observer_cpu_mean_ms_per_frame": 0.18047674418604653
+      },
+      "decomposition": {
+        "callbacks": 86,
+        "callbacks_per_second": 7.159371267345242,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9157335341953216,
+          "total_usec": 4233,
+          "usec_per_call": 384.8181818181818,
+          "usec_per_callback": 49.22093023255814
+        },
+        "elapsed_seconds": 12.012228,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9157335341953216,
+          "total_usec": 5928,
+          "usec_per_call": 538.9090909090909,
+          "usec_per_callback": 68.93023255813954
+        },
+        "processing": {
+          "calls": 86,
+          "calls_per_second": 7.159371267345242,
+          "total_usec": 11288,
+          "usec_per_call": 131.25581395348837,
+          "usec_per_callback": 131.25581395348837
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 4233,
+          "frame_observations": 86,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 5928,
+          "processing_calls": 86,
+          "processing_cpu_usec": 11288,
+          "sample_count": 42,
+          "sampling_calls": 42,
+          "sampling_cpu_usec": 4544
+        },
+        "sampling": {
+          "calls": 42,
+          "calls_per_second": 3.4964371305639554,
+          "total_usec": 4544,
+          "usec_per_call": 108.19047619047619,
+          "usec_per_callback": 52.83720930232558
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair1-on",
+      "metrics": {
+        "frame_count": 53,
+        "frame_p50_ms": 227.751,
+        "frame_p95_ms": 247.423,
+        "frame_p99_ms": 418.4126399999999,
+        "frame_max_ms": 431.474,
+        "native_steps_per_second": 9.736091182405001,
+        "material_publications_per_second": 7.489300909542309,
+        "engine_process_callbacks_per_second": 4.410366091174915,
+        "observer_cpu_mean_ms_per_frame": 0.2970188679245283
+      },
+      "decomposition": {
+        "callbacks": 53,
+        "callbacks_per_second": 4.410366091174915,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9153590000551711,
+          "total_usec": 3125,
+          "usec_per_call": 284.09090909090907,
+          "usec_per_callback": 58.9622641509434
+        },
+        "elapsed_seconds": 12.017143,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9153590000551711,
+          "total_usec": 6178,
+          "usec_per_call": 561.6363636363636,
+          "usec_per_callback": 116.56603773584905
+        },
+        "processing": {
+          "calls": 53,
+          "calls_per_second": 4.410366091174915,
+          "total_usec": 12617,
+          "usec_per_call": 238.0566037735849,
+          "usec_per_callback": 238.0566037735849
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 3125,
+          "frame_observations": 53,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 6178,
+          "processing_calls": 53,
+          "processing_cpu_usec": 12617,
+          "sample_count": 52,
+          "sampling_calls": 52,
+          "sampling_cpu_usec": 5790
+        },
+        "sampling": {
+          "calls": 52,
+          "calls_per_second": 4.327151636624445,
+          "total_usec": 5790,
+          "usec_per_call": 111.34615384615384,
+          "usec_per_callback": 109.24528301886792
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair1-off",
+      "metrics": {
+        "frame_count": 54,
+        "frame_p50_ms": 225.193,
+        "frame_p95_ms": 289.9619000000002,
+        "frame_p99_ms": 420.17341999999996,
+        "frame_max_ms": 431.508,
+        "native_steps_per_second": 9.367265073305834,
+        "material_publications_per_second": 7.641716244012654,
+        "engine_process_callbacks_per_second": 4.437125561039606,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 54,
+        "callbacks_per_second": 4.437125561039606,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.170041,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair2-on",
+      "metrics": {
+        "frame_count": 85,
+        "frame_p50_ms": 144.884,
+        "frame_p95_ms": 268.44579999999996,
+        "frame_p99_ms": 275.12744,
+        "frame_max_ms": 280.826,
+        "native_steps_per_second": 53.40527227429742,
+        "material_publications_per_second": 35.796413149799974,
+        "engine_process_callbacks_per_second": 7.027009509775976,
+        "observer_cpu_mean_ms_per_frame": 0.1928705882352941
+      },
+      "decomposition": {
+        "callbacks": 85,
+        "callbacks_per_second": 7.027009509775976,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9093777012651263,
+          "total_usec": 4187,
+          "usec_per_call": 380.6363636363636,
+          "usec_per_callback": 49.258823529411764
+        },
+        "elapsed_seconds": 12.096184,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9093777012651263,
+          "total_usec": 6383,
+          "usec_per_call": 580.2727272727273,
+          "usec_per_callback": 75.09411764705882
+        },
+        "processing": {
+          "calls": 85,
+          "calls_per_second": 7.027009509775976,
+          "total_usec": 12207,
+          "usec_per_call": 143.61176470588236,
+          "usec_per_callback": 143.61176470588236
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 4187,
+          "frame_observations": 85,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 6383,
+          "processing_calls": 85,
+          "processing_cpu_usec": 12207,
+          "sample_count": 42,
+          "sampling_calls": 42,
+          "sampling_cpu_usec": 5001
+        },
+        "sampling": {
+          "calls": 42,
+          "calls_per_second": 3.4721694048304825,
+          "total_usec": 5001,
+          "usec_per_call": 119.07142857142857,
+          "usec_per_callback": 58.83529411764706
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair2-off",
+      "metrics": {
+        "frame_count": 87,
+        "frame_p50_ms": 143.043,
+        "frame_p95_ms": 159.732,
+        "frame_p99_ms": 184.44044000000005,
+        "frame_max_ms": 247.131,
+        "native_steps_per_second": 52.919332167950415,
+        "material_publications_per_second": 34.23219299614293,
+        "engine_process_callbacks_per_second": 7.19372171658076,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 87,
+        "callbacks_per_second": 7.19372171658076,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.093879,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair2-off",
+      "metrics": {
+        "frame_count": 54,
+        "frame_p50_ms": 226.7705,
+        "frame_p95_ms": 380.7387,
+        "frame_p99_ms": 390.4497,
+        "frame_max_ms": 391.197,
+        "native_steps_per_second": 9.578204762035694,
+        "material_publications_per_second": 8.091931609306018,
+        "engine_process_callbacks_per_second": 4.458819458189031,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 54,
+        "callbacks_per_second": 4.458819458189031,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.110829,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair2-on",
+      "metrics": {
+        "frame_count": 54,
+        "frame_p50_ms": 226.05599999999998,
+        "frame_p95_ms": 286.73965000000015,
+        "frame_p99_ms": 398.8327,
+        "frame_max_ms": 412.459,
+        "native_steps_per_second": 9.438108373284573,
+        "material_publications_per_second": 7.632557206221437,
+        "engine_process_callbacks_per_second": 4.43180741006406,
+        "observer_cpu_mean_ms_per_frame": 0.2902962962962963
+      },
+      "decomposition": {
+        "callbacks": 54,
+        "callbacks_per_second": 4.43180741006406,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9027755835315678,
+          "total_usec": 3358,
+          "usec_per_call": 305.27272727272725,
+          "usec_per_callback": 62.18518518518518
+        },
+        "elapsed_seconds": 12.184645,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9027755835315678,
+          "total_usec": 5756,
+          "usec_per_call": 523.2727272727273,
+          "usec_per_callback": 106.5925925925926
+        },
+        "processing": {
+          "calls": 54,
+          "calls_per_second": 4.43180741006406,
+          "total_usec": 12318,
+          "usec_per_call": 228.11111111111111,
+          "usec_per_callback": 228.11111111111111
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 3358,
+          "frame_observations": 54,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 5756,
+          "processing_calls": 54,
+          "processing_cpu_usec": 12318,
+          "sample_count": 54,
+          "sampling_calls": 54,
+          "sampling_cpu_usec": 5965
+        },
+        "sampling": {
+          "calls": 54,
+          "calls_per_second": 4.43180741006406,
+          "total_usec": 5965,
+          "usec_per_call": 110.46296296296296,
+          "usec_per_callback": 110.46296296296296
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair3-off",
+      "metrics": {
+        "frame_count": 87,
+        "frame_p50_ms": 143.536,
+        "frame_p95_ms": 166.3307,
+        "frame_p99_ms": 244.91994000000003,
+        "frame_max_ms": 248.507,
+        "native_steps_per_second": 51.06481308292098,
+        "material_publications_per_second": 33.60180569151689,
+        "engine_process_callbacks_per_second": 7.200386933896475,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 87,
+        "callbacks_per_second": 7.200386933896475,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.082684,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair3-on",
+      "metrics": {
+        "frame_count": 86,
+        "frame_p50_ms": 143.66500000000002,
+        "frame_p95_ms": 264.66925000000003,
+        "frame_p99_ms": 276.44250000000005,
+        "frame_max_ms": 284.849,
+        "native_steps_per_second": 52.556923382467275,
+        "material_publications_per_second": 33.70949588196164,
+        "engine_process_callbacks_per_second": 7.140435088297292,
+        "observer_cpu_mean_ms_per_frame": 0.17487209302325582
+      },
+      "decomposition": {
+        "callbacks": 86,
+        "callbacks_per_second": 7.140435088297292,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9133114647822118,
+          "total_usec": 3980,
+          "usec_per_call": 361.8181818181818,
+          "usec_per_callback": 46.27906976744186
+        },
+        "elapsed_seconds": 12.044084,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9133114647822118,
+          "total_usec": 5419,
+          "usec_per_call": 492.6363636363636,
+          "usec_per_callback": 63.01162790697674
+        },
+        "processing": {
+          "calls": 86,
+          "calls_per_second": 7.140435088297292,
+          "total_usec": 11059,
+          "usec_per_call": 128.59302325581396,
+          "usec_per_callback": 128.59302325581396
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 3980,
+          "frame_observations": 86,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 5419,
+          "processing_calls": 86,
+          "processing_cpu_usec": 11059,
+          "sample_count": 41,
+          "sampling_calls": 41,
+          "sampling_cpu_usec": 4787
+        },
+        "sampling": {
+          "calls": 41,
+          "calls_per_second": 3.404160914188244,
+          "total_usec": 4787,
+          "usec_per_call": 116.7560975609756,
+          "usec_per_callback": 55.66279069767442
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair3-on",
+      "metrics": {
+        "frame_count": 54,
+        "frame_p50_ms": 224.4105,
+        "frame_p95_ms": 243.9925,
+        "frame_p99_ms": 405.9782299999996,
+        "frame_max_ms": 583.321,
+        "native_steps_per_second": 9.757543893368249,
+        "material_publications_per_second": 8.117620549945014,
+        "engine_process_callbacks_per_second": 4.427793027242735,
+        "observer_cpu_mean_ms_per_frame": 0.29533333333333334
+      },
+      "decomposition": {
+        "callbacks": 54,
+        "callbacks_per_second": 4.427793027242735,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9019578388827794,
+          "total_usec": 3324,
+          "usec_per_call": 302.1818181818182,
+          "usec_per_callback": 61.55555555555556
+        },
+        "elapsed_seconds": 12.195692,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9019578388827794,
+          "total_usec": 6296,
+          "usec_per_call": 572.3636363636364,
+          "usec_per_callback": 116.5925925925926
+        },
+        "processing": {
+          "calls": 54,
+          "calls_per_second": 4.427793027242735,
+          "total_usec": 12624,
+          "usec_per_call": 233.77777777777777,
+          "usec_per_callback": 233.77777777777777
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 3324,
+          "frame_observations": 54,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 6296,
+          "processing_calls": 54,
+          "processing_cpu_usec": 12624,
+          "sample_count": 53,
+          "sampling_calls": 53,
+          "sampling_cpu_usec": 5684
+        },
+        "sampling": {
+          "calls": 53,
+          "calls_per_second": 4.345796860071573,
+          "total_usec": 5684,
+          "usec_per_call": 107.24528301886792,
+          "usec_per_callback": 105.25925925925925
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair3-off",
+      "metrics": {
+        "frame_count": 55,
+        "frame_p50_ms": 224.647,
+        "frame_p95_ms": 238.28429999999997,
+        "frame_p99_ms": 290.52492000000007,
+        "frame_max_ms": 345.228,
+        "native_steps_per_second": 9.479259750593258,
+        "material_publications_per_second": 4.121417282866634,
+        "engine_process_callbacks_per_second": 4.533559011153297,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 55,
+        "callbacks_per_second": 4.533559011153297,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.131749,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair4-on",
+      "metrics": {
+        "frame_count": 86,
+        "frame_p50_ms": 143.97050000000002,
+        "frame_p95_ms": 264.7925,
+        "frame_p99_ms": 280.26525,
+        "frame_max_ms": 281.451,
+        "native_steps_per_second": 54.13991245750266,
+        "material_publications_per_second": 34.573267220181634,
+        "engine_process_callbacks_per_second": 7.130218179701728,
+        "observer_cpu_mean_ms_per_frame": 0.19427906976744183
+      },
+      "decomposition": {
+        "callbacks": 86,
+        "callbacks_per_second": 7.130218179701728,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9120046508920815,
+          "total_usec": 4457,
+          "usec_per_call": 405.1818181818182,
+          "usec_per_callback": 51.825581395348834
+        },
+        "elapsed_seconds": 12.061342,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9120046508920815,
+          "total_usec": 6438,
+          "usec_per_call": 585.2727272727273,
+          "usec_per_callback": 74.86046511627907
+        },
+        "processing": {
+          "calls": 86,
+          "calls_per_second": 7.130218179701728,
+          "total_usec": 12251,
+          "usec_per_call": 142.45348837209303,
+          "usec_per_callback": 142.45348837209303
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 4457,
+          "frame_observations": 86,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 6438,
+          "processing_calls": 86,
+          "processing_cpu_usec": 12251,
+          "sample_count": 42,
+          "sampling_calls": 42,
+          "sampling_cpu_usec": 4917
+        },
+        "sampling": {
+          "calls": 42,
+          "calls_per_second": 3.482199576133402,
+          "total_usec": 4917,
+          "usec_per_call": 117.07142857142857,
+          "usec_per_callback": 57.174418604651166
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "ordinary-pair4-off",
+      "metrics": {
+        "frame_count": 86,
+        "frame_p50_ms": 144.02100000000002,
+        "frame_p95_ms": 219.20325,
+        "frame_p99_ms": 254.23915000000008,
+        "frame_max_ms": 267.874,
+        "native_steps_per_second": 54.020785306213625,
+        "material_publications_per_second": 36.84366924110422,
+        "engine_process_callbacks_per_second": 7.136386384538206,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 86,
+        "callbacks_per_second": 7.136386384538206,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.050917,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair4-off",
+      "metrics": {
+        "frame_count": 58,
+        "frame_p50_ms": 219.63400000000001,
+        "frame_p95_ms": 242.2749,
+        "frame_p99_ms": 389.16679,
+        "frame_max_ms": 414.277,
+        "native_steps_per_second": 8.456840146837019,
+        "material_publications_per_second": 1.477894394592877,
+        "engine_process_callbacks_per_second": 4.762104160354826,
+        "observer_cpu_mean_ms_per_frame": 0
+      },
+      "decomposition": {
+        "callbacks": 58,
+        "callbacks_per_second": 4.762104160354826,
+        "draw": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "elapsed_seconds": 12.17949,
+        "presentation": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "processing": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 0,
+          "draw_submission_cpu_usec": 0,
+          "frame_observations": 0,
+          "presentation_calls": 0,
+          "presentation_cpu_usec": 0,
+          "processing_calls": 0,
+          "processing_cpu_usec": 0,
+          "sample_count": 0,
+          "sampling_calls": 0,
+          "sampling_cpu_usec": 0
+        },
+        "sampling": {
+          "calls": 0,
+          "calls_per_second": 0,
+          "total_usec": 0,
+          "usec_per_call": null,
+          "usec_per_callback": 0
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "actors-pair4-on",
+      "metrics": {
+        "frame_count": 54,
+        "frame_p50_ms": 223.0615,
+        "frame_p95_ms": 397.83875,
+        "frame_p99_ms": 407.66363,
+        "frame_max_ms": 412.29,
+        "native_steps_per_second": 8.778732543159066,
+        "material_publications_per_second": 6.625458523138917,
+        "engine_process_callbacks_per_second": 4.472184503118769,
+        "observer_cpu_mean_ms_per_frame": 0.2635
+      },
+      "decomposition": {
+        "callbacks": 54,
+        "callbacks_per_second": 4.472184503118769,
+        "draw": {
+          "calls": 10,
+          "calls_per_second": 0.8281823153923646,
+          "total_usec": 2700,
+          "usec_per_call": 270,
+          "usec_per_callback": 50
+        },
+        "elapsed_seconds": 12.074636,
+        "presentation": {
+          "calls": 10,
+          "calls_per_second": 0.8281823153923646,
+          "total_usec": 5323,
+          "usec_per_call": 532.3,
+          "usec_per_callback": 98.57407407407408
+        },
+        "processing": {
+          "calls": 54,
+          "calls_per_second": 4.472184503118769,
+          "total_usec": 11529,
+          "usec_per_call": 213.5,
+          "usec_per_callback": 213.5
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 10,
+          "draw_submission_cpu_usec": 2700,
+          "frame_observations": 54,
+          "presentation_calls": 10,
+          "presentation_cpu_usec": 5323,
+          "processing_calls": 54,
+          "processing_cpu_usec": 11529,
+          "sample_count": 52,
+          "sampling_calls": 52,
+          "sampling_cpu_usec": 5654
+        },
+        "sampling": {
+          "calls": 52,
+          "calls_per_second": 4.306548040040296,
+          "total_usec": 5654,
+          "usec_per_call": 108.73076923076923,
+          "usec_per_callback": 104.70370370370371
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    },
+    {
+      "arm_id": "separated-native2hz-on",
+      "metrics": {
+        "frame_count": 113,
+        "frame_p50_ms": 102.713,
+        "frame_p95_ms": 262.1584000000004,
+        "frame_p99_ms": 316.0632,
+        "frame_max_ms": 318.647,
+        "native_steps_per_second": 1.997336219262244,
+        "material_publications_per_second": 1.997336219262244,
+        "engine_process_callbacks_per_second": 9.404124699026397,
+        "observer_cpu_mean_ms_per_frame": 0.1334424778761062
+      },
+      "decomposition": {
+        "callbacks": 113,
+        "callbacks_per_second": 9.404124699026397,
+        "draw": {
+          "calls": 11,
+          "calls_per_second": 0.9154457671618618,
+          "total_usec": 4022,
+          "usec_per_call": 365.6363636363636,
+          "usec_per_callback": 35.5929203539823
+        },
+        "elapsed_seconds": 12.016004,
+        "presentation": {
+          "calls": 11,
+          "calls_per_second": 0.9154457671618618,
+          "total_usec": 5766,
+          "usec_per_call": 524.1818181818181,
+          "usec_per_callback": 51.02654867256637
+        },
+        "processing": {
+          "calls": 113,
+          "calls_per_second": 9.404124699026397,
+          "total_usec": 11057,
+          "usec_per_call": 97.84955752212389,
+          "usec_per_callback": 97.84955752212389
+        },
+        "raw_counter_deltas": {
+          "draw_calls": 11,
+          "draw_submission_cpu_usec": 4022,
+          "frame_observations": 113,
+          "presentation_calls": 11,
+          "presentation_cpu_usec": 5766,
+          "processing_calls": 113,
+          "processing_cpu_usec": 11057,
+          "sample_count": 39,
+          "sampling_calls": 39,
+          "sampling_cpu_usec": 4336
+        },
+        "sampling": {
+          "calls": 39,
+          "calls_per_second": 3.245671356301146,
+          "total_usec": 4336,
+          "usec_per_call": 111.17948717948718,
+          "usec_per_callback": 38.3716814159292
+        },
+        "scope": "Elapsed wall regions; sampling/presentation are inside processing, so do not add them again; CPU consumption and GPU attribution unavailable"
+      }
+    }
+  ],
+  "errors": [],
+  "table": [
+    {
+      "workload": "ordinary",
+      "observer": {
+        "count": 4,
+        "max": 0.19427906976744183,
+        "median": 0.18667366621067033,
+        "min": 0.17487209302325582
+      },
+      "budget": 0.25,
+      "failed_observer_arms": [],
+      "effects": {
+        "frame_p50_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -3.1477375636261407,
+            1.2870255797207797
+          ],
+          "max": 1.2870255797207797,
+          "median": 0.027404296484806467,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -3.1477375636261407,
+          "values": [
+            -3.1477375636261407,
+            1.2870255797207797,
+            0.08987292386579693,
+            -0.03506433089618399
+          ]
+        },
+        "frame_p95_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            20.797707150783594,
+            68.09897369352367
+          ],
+          "max": 68.09897369352367,
+          "median": 63.59121723027169,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": 20.797707150783594,
+          "values": [
+            68.09897369352367,
+            68.06012571056516,
+            59.12230874997822,
+            20.797707150783594
+          ]
+        },
+        "frame_p99_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            10.236857698745405,
+            49.16871809674706
+          ],
+          "max": 49.16871809674706,
+          "median": 12.440814421121615,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": 10.236857698745405,
+          "values": [
+            12.01107203906908,
+            49.16871809674706,
+            12.87055680317415,
+            10.236857698745405
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -2.921993070107498,
+            5.029971260884347
+          ],
+          "max": 5.029971260884347,
+          "median": -0.5693933558643005,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -2.921993070107498,
+          "values": [
+            5.029971260884347,
+            -0.9182657574074549,
+            -2.921993070107498,
+            -0.22052095432114616
+          ]
+        }
+      },
+      "targets": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "inconclusive_interval_crosses_target",
+        "observer_cpu": "within_budget"
+      },
+      "consistent_tails": {
+        "frame_p95_overhead_percent": true,
+        "frame_p99_overhead_percent": true
+      },
+      "worst_off": 267.874,
+      "worst_on": 284.849
+    },
+    {
+      "workload": "actors",
+      "observer": {
+        "count": 4,
+        "max": 0.2970188679245283,
+        "median": 0.2928148148148148,
+        "min": 0.2635
+      },
+      "budget": 0.25,
+      "failed_observer_arms": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "effects": {
+        "frame_p50_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -0.31507625550942775,
+            1.5605507344035985
+          ],
+          "max": 1.5605507344035985,
+          "median": 0.5153191243783606,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -0.31507625550942775,
+          "values": [
+            1.1359145266504722,
+            -0.31507625550942775,
+            -0.10527627789375105,
+            1.5605507344035985
+          ]
+        },
+        "frame_p95_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -24.688598768656778,
+            64.20964367336444
+          ],
+          "max": 64.20964367336444,
+          "median": -6.137485906387763,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -24.688598768656778,
+          "values": [
+            -14.67051360885694,
+            -24.688598768656778,
+            2.395541796081413,
+            64.20964367336444
+          ]
+        },
+        "frame_p99_overhead_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -0.4190603013394023,
+            39.739554871919246
+          ],
+          "max": 39.739554871919246,
+          "median": 3.449972667842016,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -0.4190603013394023,
+          "values": [
+            -0.4190603013394023,
+            2.1470115100613363,
+            39.739554871919246,
+            4.752933825622696
+          ]
+        },
+        "native_throughput_loss_percent": {
+          "count": 4,
+          "descriptive_bootstrap95": [
+            -3.9373937452696017,
+            1.4626581100710023
+          ],
+          "max": 1.4626581100710023,
+          "median": -3.3710061533742564,
+          "method": "exhaustive paired n-of-n percentile bootstrap of median; 4 pairs, descriptive only",
+          "min": -3.9373937452696017,
+          "values": [
+            -3.9373937452696017,
+            1.4626581100710023,
+            -2.935715974631603,
+            -3.8062963321169097
+          ]
+        }
+      },
+      "targets": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "above_budget"
+      },
+      "consistent_tails": {
+        "frame_p95_overhead_percent": false,
+        "frame_p99_overhead_percent": false
+      },
+      "worst_off": 431.508,
+      "worst_on": 583.321
+    }
+  ],
+  "relay_binding": {
+    "archive_bytes": 9419269,
+    "archive_sha256": "7abab4a4d957a382fc6c01a0821a296764d1b93da5a1315e16690fab025ee4af",
+    "artifact_id": 15322889703,
+    "declared_total_expanded_bytes": 13002984,
+    "expanded_bytes": 13002984,
+    "extraction_scope": "complete original ZIP extraction",
+    "index_sha256": "7011d4c1a9524e80d59da15bdcd8c3e71769e506ed5e9a41ae4722b87d4b5dcd",
+    "kind": "artifact",
+    "members": 186,
+    "run_id": 46286482159,
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "zip_members": 186
+  },
+  "campaign_binding": {
+    "artifact_id": 15322889703,
+    "budgets": {
+      "observer_cpu_mean_ms_per_frame": 0.25,
+      "paired_median_frame_time_overhead_percent": 5,
+      "paired_median_native_throughput_loss_percent": 5,
+      "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+    },
+    "diagnostic_only": false,
+    "errors": [],
+    "kind": "campaign",
+    "original_status": "pass",
+    "original_summary_sha256": "1ba9410df3ded884f4509bf691804abfe0ec9b0a5621b7fa8e77b3517a86edca",
+    "planned": 17,
+    "recorded": 17,
+    "registration_sha256": "732b27fd66bd30b60ab9b7daca8d23db7bff1dcb23f8c00f51ab2f1f61bd778b",
+    "root": "wb-windows-benchmark",
+    "runtime_closure": {
+      "engine": {
+        "bytes": 178485256,
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "version": "4.7.stable.official.5b4e0cb0f"
+      },
+      "native_source_inputs": 119,
+      "runtime": {
+        "godot/addons/cybersand_native/runtime-provenance.json": {
+          "artifact": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+          "bytes": 6901760,
+          "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+          "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+          "unchanged_source_inputs": 115
+        },
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json": {
+          "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+          "bytes": 9987072,
+          "manifest_sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+          "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+          "unchanged_source_inputs": 4
+        }
+      },
+      "scope": "Git source/provenance/LFS identities and original retained digests; no fresh engine/native payload download or execution"
+    },
+    "source": {
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+    },
+    "source_closure": {
+      "paths": 560,
+      "scope": "Exact committed Git bytes and complete registered path population",
+      "sha256": "351a8f7a65f22246fe667e0ed80bbf4fe3c1c3f70840f8ae836787acc0f428a1"
+    },
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "scope": "Independent JavaScript replay of original exact arrays and boundaries relayed by GitHub-hosted source-bound original/Python readers; no new measurement or local execution.",
+  "schema": "wb002-final-windows-compact-attempt1-b-v1",
+  "relay_commit": "66764c2611370e636ba3d340bcad8b6e168f48f4",
+  "relay_tool_blob": "2944686b55798975a21e213631dc58273e597d1c",
+  "decoded_log": {
+    "sha256": "56e2d52fd926d9eeaacd4cb0984ad752def1df83936ffe89d0795fa635a9e7e5",
+    "characters": 5806131,
+    "utf8_bytes": 5806137,
+    "records": 1077,
+    "scope": "Exact UTF-8 bytes of connector-decoded complete relay job log, including framing BOMs; not the original zipped log representation."
+  },
+  "relay_evidence_artifact": {
+    "id": 15323820777,
+    "bytes": 54353094,
+    "sha256": "e39db4d708c21b11669417138af9ba45f1d538da1d877486765d5a7cddb3f3ae"
+  },
+  "cross_review": {
+    "specialist_a": "Independently checked all 51 original numeric-token canonical array SHA256 values and all 17 arm quantiles/raw counter reductions; no discrepancies.",
+    "principal": {
+      "git_blob": "a3c18bbf7823216cdf7ff319fe585acc089aada9",
+      "sha256": "4aa6566e582781c8329cf6e9d64736eb8503c99f4f644d4bc5eea1eaaea368ca",
+      "scope": "Independent 51 array hashes and 17 arm observer/frame percentiles; initial review-only arm-vs-arm_id lookup refusal preserved."
+    },
+    "specialist_c": "Independently hashed the exact complete decoded relay log."
+  },
+  "disposition": {
+    "technical": "REPAIR; retain Draft/HOLD. All four actor observer means exceed the unchanged 0.25 ms target; ordinary throughput remains inconclusive and ordinary tails are adverse in every pair.",
+    "scope": "Attempt 1 only. The separately registered functional/package recovery replication must remain a separate complete cohort, without selecting a preferred attempt or pooling it as a new acceptance population.",
+    "blueprint": "Original Windows Blueprint was skipped after the graphical failure; no original attempt-1 Blueprint numerical result exists.",
+    "distribution": "Original package staging/build/upload and dependent extracted execution were skipped after the original 24/25 graphical cohort failure.",
+    "causal_limit": "Observer timers measure elapsed wall regions. This Compact cohort has recurring actor processing and draw cost, without the large cumulative draw outlier observed in the separate Micro actor cohort. No CPU-consumption, GPU-cause or cross-source causal claim is made.",
+    "source_runtime_limit": "The hosted relay bound all 560 committed application inputs, 119 native inputs, original provenance/LFS identities and pinned engine digests. It did not freshly download/execute engine or native binaries; original producer acquisition/execution remains the runtime evidence."
+  }
+}

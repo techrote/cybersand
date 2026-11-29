@@ -1,5 +1,23 @@
 # Independent presentation and instrumentation cross-review
 
+## Final integrated review closure
+
+The evaluated application is `421376abe3ce60b33368c9822f6b25c3d3765edd`, tree `4577e81c4f70967a423200d4f50436da92fb6b4d`. The [final disposition](decision.md) remains **REPAIR / Draft / HOLD**. The sections below retain development-time reviews, including superseded presentation-rate designs; the current source contract and final original artifacts govern present behavior.
+
+| Review scope | Independent records and result |
+| --- | --- |
+| Interaction, camera and source authority | [Final integrated-draft review by A](reviews/decision-draft-a.json); precise Free/Follow/Overview/Focus semantics, native picking and guarded actions retained. |
+| Telemetry and numerical conclusions | [Final integrated-draft review by B](reviews/decision-draft-b.json), [complete numerical index](numerical-disposition.md), and separate original/repeated Compact raw reductions. Failures and uncertainty remain. |
+| Actual history population | [A's committed-reader/history review](reviews/windows-compact-attempt2-history-a.json) and [principal arithmetic replay](reviews/windows-compact-attempt2-root.json); full 96 owner histories are distinct from 512 callback capacity. |
+| Visual presentation | [Complete original gallery](images/gallery.md), [producer/1920 review by C](reviews/windows-producer-c.json), [independent A review](reviews/windows-producer-a.json), and principal original-image checks. |
+| Fresh extracted distribution | [Final C review](reviews/windows-extracted-c.json), [independent A replay](reviews/windows-extracted-a.json), and [principal receipt-chain review](reviews/windows-extracted-root.json). Actual seven commands, 25 fresh cases/4,416 checks and complete worker payload verification pass. |
+| Live integration seams | [Final A seam refresh](reviews/final-seams-a.json); newer Draft sources stay separate, including the shared Windows helper API change. |
+| Host tool observation | [Pinned official runtime source note](host-keytool-source.md); actual host keytool invocation retained, clean-host isolation unqualified. |
+
+Review corrections changed documentation or bounded review apparatus only: camera mode naming, scheduled versus explicit observation semantics, the scope of Netgraph Off, actual callback-ring populations, exact Windows integer process identities and small-archive inventory description. Original application, qualification protocol, budgets, failed observations and payload bytes were not rewritten.
+
+The fresh Windows records retain three process-sampler availability diagnostics. All sixty held identities match admitted resource identities, with no mismatch, timeout or cleanup intervention. No claim of exhaustive descendant enumeration or operation on a clean host without optional SDK tools is made. The original producer manifest remains immutable; separate fresh receipts provide completion.
+
 Review date: 29 November 2026. Specialist C reviewed Specialist B's telemetry
 implementation and its subsequent corrections; Specialist A separately reviewed
 C's workspace/settings implementation. The principal owns the final integrated

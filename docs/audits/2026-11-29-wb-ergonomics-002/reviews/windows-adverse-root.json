@@ -1,0 +1,41 @@
+{
+  "schema": "wb002-remote-root-adverse-review-v1",
+  "application": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "relay_commit": "f3f7673b2920deb54a30c07a7dc805d60a47458e",
+  "relay_run": 46292017910,
+  "relay_job": 141437513391,
+  "decoded_log_bytes": 793599,
+  "decoded_log_sha256": "20aae6f4e7912a623101d9556692de222f122e37e961061ba842b0d816bc3219",
+  "witnesses": [
+    {
+      "artifact": 15321866899,
+      "arm": "actors-pair4-on",
+      "callback_count": 71,
+      "processing_usec": 5568,
+      "cumulative_draw_region_usec": 330430,
+      "observer_mean_ms": 4.732366197183099,
+      "max_callback_ms": 498.335,
+      "original_frame_array_sha256": "d2180791516ac1ce8cc158af4d86e22b7760c339774174ea57e87249c3c86c29",
+      "interpretation": "Cumulative draw totals do not identify a per-draw or CPU/GPU cause."
+    },
+    {
+      "artifact": 15322001136,
+      "arm": "ordinary-pair4-on",
+      "callback_count": 83,
+      "processing_usec": 40684,
+      "cumulative_draw_region_usec": 15950,
+      "observer_mean_ms": 0.6823373493975904,
+      "max_callback_ms": 293.29,
+      "original_frame_array_sha256": "c946e4ccbdf6f148c846f71d102cc39ac9ae4ca20f10b9e59380bfbd58cc8a0f",
+      "interpretation": "Cumulative draw totals do not identify a per-draw or CPU/GPU cause."
+    }
+  ],
+  "laboratory_actor_native_loss_percent": [
+    7.827614337819943,
+    10.540932723939934,
+    10.583498338351916,
+    3.9872825558440517
+  ],
+  "scope": "Root independent arithmetic from exact relayed original float tokens and raw counter boundaries. Original source readers and source manifests were separately replayed; this is not a new measurement or complete graphical qualification."
+}

@@ -18,15 +18,31 @@ owns the successor architecture and limits. **Draft/HOLD remains in force.** Fam
 discrete camera zoom, and disabled Netgraph/Blueprint remain the fresh-profile
 defaults. The original Windows observer-budget and ordinary-frame-tail failures
 are retained; successful interaction tests do not erase those performance results.
-The new application and its uploaded evaluator require their own source-bound
-Linux, Windows and independently extracted Windows results.
+The evaluated application is `421376abe3ce60b33368c9822f6b25c3d3765edd`,
+tree `4577e81c4f70967a423200d4f50436da92fb6b4d`. Its dated
+[engineering disposition](../audits/2026-11-29-wb-ergonomics-002/decision.md)
+records both complete Windows Compact cohorts, the retained startup failure,
+actual history populations, current graphical and distribution receipts, and
+remaining physical/sustained-use limits. **The recommendation is REPAIR.**
+Graphical or package success does not satisfy the failed observer targets.
 
 | Source/evidence role | Identity and disposition |
 | --- | --- |
 | Frozen predecessor application | `38771d6935d2cd8ba87c9b55582e564a60e2ca98` |
 | Predecessor campaign | [Run 46225885026](https://github.com/techrote/cybersand/actions/runs/46225885026): graphical and independently extracted Windows execution passed; Windows Compact observer regions exceeded 0.25 ms/frame and adverse ordinary-frame tails remain retained findings |
-| Current 002 candidate | Exact application and final campaign are recorded in the [002 mission ledger](../audits/2026-11-29-wb-ergonomics-002/README.md); predecessor passes do not qualify it |
+| Current 002 application | `421376abe3ce60b33368c9822f6b25c3d3765edd`; [final disposition](../audits/2026-11-29-wb-ergonomics-002/decision.md) and [original campaign](https://github.com/techrote/cybersand/actions/runs/46286482159); REPAIR / Draft / HOLD |
 | Package to evaluate | `WB-ERGONOMICS-EVALUATOR.json` must identify mission `WB-ERGONOMICS-NETGRAPH-002` and the same candidate source SHA as its delivery record |
+
+The [exact421 Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46286482159/artifacts/15325528873) is the current package. Its inner ZIP SHA-256 is
+`507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746`.
+The [distribution record](../audits/2026-11-29-wb-ergonomics-002/decision.md#portable-windows-distribution)
+binds the uploaded outer artifact, inner ZIP, immutable manifest and separate
+fresh-execution receipt. The construction-time manifest is not rewritten after
+execution. Actual independent Windows execution passed seven shipped commands
+and a fresh 25-case/4,416-check graphical cohort with post-use original-payload
+verification. The hosted editor import also invoked a runner Java keytool; this
+retained observation leaves clean-host dependency isolation unqualified. The
+disposition distinguishes hosted execution from physical owner acceptance.
 
 The manifest and uploaded archive checksum establish the delivered identity.
 The unchanged native/runtime provenance retains its original build identity;
@@ -212,8 +228,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Post-run evaluator integrity check failed' }
 
 The full Compact campaign runs seventeen fresh processes: four balanced Off/On
 pairs for each primary workload and one separated-cadence control. Each enabled
-arm warms for at least 60 seconds and must expose its actual full history before
-the 12-second observation. Allow roughly 30–60 minutes depending on the machine.
+arm warms for at least 60 seconds and must expose its full 96-entry owner history
+before the 12-second observation. The callback ring has capacity 512; retain its
+actual start/end population. Some hosted actor arms begin below that capacity,
+so this campaign does not guarantee a fully saturated callback ring throughout
+every window. Allow roughly 30–60 minutes depending on the machine.
 Use a new output directory for every attempt. Retain failed attempts alongside
 successful ones. `summary.md` is a quick index; `summary.json` contains individual
 budget outcomes, paired uncertainty and tails, and each arm retains its raw

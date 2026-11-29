@@ -1,0 +1,99 @@
+{
+  "schema": "wb002-producer-package-independent-review-a-v1",
+  "reviewed_at_utc": "2026-11-29",
+  "reviewer": "Specialist A",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "original_artifact": {
+    "id": 15326105655,
+    "bytes": 11030795,
+    "sha256": "bb795f355f4ce956b91fbdc7c9d91b4bba9ca488fcc2591b8a53ee191da4b157",
+    "members": 200,
+    "expanded_bytes": 17420268
+  },
+  "result": "PASS for original small-evidence, manifest, command-template and screenshot custody; independent extracted execution remains pending",
+  "crosscheck": {
+    "schema": "wb002-a-producer-manifest-crosscheck-v1",
+    "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+    "inner_archive": {
+      "archive_bytes": 1490358806,
+      "archive_sha256": "507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746",
+      "expanded_bytes": 2520795202,
+      "independent_extracted_execution": "pending",
+      "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+      "physical_owner_evaluated": false,
+      "schema": "wb-ergonomics-windows-evaluator-v1",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+    },
+    "manifest_bytes": 4404753,
+    "manifest_sha256": "02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225",
+    "receipt_sha256": "78207532ab2761cc8e6688b1f8e74aa63d7522a23d45f738e358cf293669504d",
+    "file_count": 25910,
+    "source_index_sha256": "e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183",
+    "source_files": 7568,
+    "all_expected_helpers_match": {
+      "source/tools/wb_ergonomics/extracted.py": "895c8c32656c5d5a28ea76ea5bf04b3cbb20c045495cfa87db4cb597705d0a1d",
+      "source/tools/wb_ergonomics/evaluator.py": "552ac24f5c2ccf48526aa2c93c1bc4928466449dce90c27fa337a997d94605c2",
+      "source/tools/wb_ergonomics/common.py": "351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193",
+      "source/tools/wb_ergonomics/launcher.py": "b3c629082efdea0e6b7a99e103c68ed28ae526525a6fad1681c2c20d0e7cf19c",
+      "source/tools/ci/ramcache_strata_lab_package.py": "9be6ede7f93c3a54d89b003a6590a17ef2dc6548ec043cc59b4a33f6b9fdfad8",
+      "source/tools/ci/strata_process_metrics.py": "347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9",
+      "source/tools/ci/strata3_cold_launcher.py": "7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897",
+      "source/tools/pubpres_playability_windows/package_windows.py": "6e6886d137c72d037775c5e118e9ee00b0b9820fba5500978cf9b25d5ecdfd59",
+      "source/tools/package_wave_flow_candidate.py": "0c7786bcf9b365ff3d3c71494fc0c1502eabbc8c54fbfb0c5ed3b701358cfb56",
+      "source/tools/wb_ergonomics/qualification.py": "9dfc17d6ce0d070168d673541f71f54b42ba727b19832f64a1ead317ad032ace"
+    },
+    "commands_reconstructed_from_committed_template": {
+      "Verify Evaluator.cmd": "0ae961054c40ec3bd46f35d1241920271be489e49d8ef3c28b1317e6c77785f6",
+      "Open Workbench.cmd": "f6ddc3cdb338edc71f08c871ebd5c5ff7a5c520f0c8154ac36b98baac4275ce3",
+      "Open Water 512.cmd": "de540d7fe88af958092640db566a2f0851ba1184524960c6e8988e566c9efa6d",
+      "Open Actor Workshop.cmd": "ceb3ca4fb422ddd4d6ea7633c30ca8c56c6728e9e1f208a6dd4a19490912694a",
+      "Open Persistent Areas.cmd": "8f8fcd57b5e46cd78140b559ba8fe47e3ea439cfa323a45b1f1eb4f9183477ae",
+      "Open Diagnostics.cmd": "df121bee9a03a7cc02113571875b5555a05c326b2f16ef101a780d4faf22d2ca",
+      "Open Blueprint Inspection.cmd": "aeee68381c4b6acfb0098dbdfca93c46973ab456ec151583c1b794d300130f67"
+    },
+    "copied_numerical_members_verified": 72,
+    "source_graphical_cases": 25,
+    "source_graphical_checks": 4416,
+    "source_graphical_index_count": 109,
+    "image1920": {
+      "sha256": "a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0",
+      "bytes": 124568,
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    "scope": "Manifest and original small-evidence cross-check; no local full owner ZIP/payload hashing and no extracted-execution conclusion."
+  },
+  "independent_script": {
+    "sha256": "47debf31a038fc9b1f76ef80f49ae9a63fa6c17450d45fc4d8fecaec9bc90f21",
+    "text": "import json,pathlib,hashlib,re,struct\nP=pathlib.Path('/workspace/scratch/a3c140785e6e/evidence/remote-receipts/producer-15326105655')\ndef h(p):return hashlib.sha256(p.read_bytes()).hexdigest()\nmp=P/'wb-delivery/evaluator/WB-ERGONOMICS-EVALUATOR.json';rp=P/'wb-delivery/archive/CyberSand-WB-Ergonomics-Windows-421376abe3ce.zip.json'\nm=json.loads(mp.read_bytes());r=json.loads(rp.read_bytes());files=m['files_sha256']\nexpected={\"source/tools/wb_ergonomics/extracted.py\":\"895c8c32656c5d5a28ea76ea5bf04b3cbb20c045495cfa87db4cb597705d0a1d\",\"source/tools/wb_ergonomics/evaluator.py\":\"552ac24f5c2ccf48526aa2c93c1bc4928466449dce90c27fa337a997d94605c2\",\"source/tools/wb_ergonomics/common.py\":\"351e6d946cf4c51b2f9d9894fa11ab4ebb3ef51a7c2e739182d780f9cefb6193\",\"source/tools/wb_ergonomics/launcher.py\":\"b3c629082efdea0e6b7a99e103c68ed28ae526525a6fad1681c2c20d0e7cf19c\",\"source/tools/ci/ramcache_strata_lab_package.py\":\"9be6ede7f93c3a54d89b003a6590a17ef2dc6548ec043cc59b4a33f6b9fdfad8\",\"source/tools/ci/strata_process_metrics.py\":\"347763198ccb5f27f198cef9ae02e02cd4a7205a05c58dc4d9277a94775e2fb9\",\"source/tools/ci/strata3_cold_launcher.py\":\"7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897\",\"source/tools/pubpres_playability_windows/package_windows.py\":\"6e6886d137c72d037775c5e118e9ee00b0b9820fba5500978cf9b25d5ecdfd59\",\"source/tools/package_wave_flow_candidate.py\":\"0c7786bcf9b365ff3d3c71494fc0c1502eabbc8c54fbfb0c5ed3b701358cfb56\",\"source/tools/wb_ergonomics/qualification.py\":\"9dfc17d6ce0d070168d673541f71f54b42ba727b19832f64a1ead317ad032ace\"}\nassert h(mp)==r['manifest_sha256']=='02ba3f71f565b654759afec926dfff70444af77b104760a89e4c47b16eede225'\nassert r['archive_sha256']=='507f81079af3e273c731b8879d881e25d386fb342252a92a51fbc41e313cb746' and r['archive_bytes']==1490358806\nassert m['source_commit']==r['source_commit']=='421376abe3ce60b33368c9822f6b25c3d3765edd'\nassert m['source_tree']==r['source_tree']=='4577e81c4f70967a423200d4f50436da92fb6b4d'\nassert m['accepted_main']=='2e8d81dd9510657e537e52a6e9e493e9576bf89c'\nassert m['physical_owner_evaluated'] is False and m['merge_authorized'] is False\nassert len(files)==m['file_count']==25910 and len({x.casefold() for x in files})==len(files)\nassert r['expanded_bytes']==m['expanded_bytes']==2520795202\nfor path,sha in files.items():\n q=pathlib.PurePosixPath(path)\n assert not q.is_absolute() and q.as_posix()==path and all(x not in ('','.','..') for x in path.split('/')) and '\\\\' not in path and re.fullmatch('[0-9a-f]{64}',sha)\nfor path,sha in expected.items():assert files[path]==sha,(path,files[path],sha)\nassert files['source/.git/index']=='e85dc428442af8508f013c9ddbd31e28143e4d8299bf5485b458934aa6edc183'\nfor path in ['source/.git/HEAD','source/.git/refs/heads/portable-source','Godot_v4.7-stable_win64.exe','Godot_v4.7-stable_win64_console.exe']:assert path in files\nqpath=P/'wb-windows-qualification/qualification.json';q=json.loads(qpath.read_bytes())\nassert h(qpath)==m['source_qualification_sha256']==files['qualification/source-windows.json']=='266b88e6f3cdba771cf64ec1972e35cb6f8a25401261a42327df6b3b4f698c81'\nassert q['passed'] and len(q['cases'])==25\nfor name,sha in q['files_sha256'].items():assert h(qpath.parent/name)==sha\nfor case in q['cases']:assert files['source/'+case['script']]==case['script_sha256']\nbp=P/'wb-windows-benchmark';reg=json.loads((bp/'registration.json').read_bytes());camp=json.loads((bp/'campaign.json').read_bytes())\nassert m['matched_observation_registration_sha256']==h(bp/'registration.json')=='9c7ec5c25424daf5d1b06fa994d90af5d5573ad83eff2e728289dcfa2d6cd706'\ncopied=[]\nfor n in ['registration.json','campaign.json','summary.json','summary.md']:\n assert files['qualification/netgraph-matched/'+n]==h(bp/n);copied.append(n)\nfor row in camp['arms']:\n ar=bp/row['id'];receipt=json.loads((ar/'receipt.json').read_bytes())\n for n in ['receipt.json',*receipt['files']]:\n  name=row['id']+'/'+n;assert files['qualification/netgraph-matched/'+name]==h(bp/name);copied.append(name)\ncommands=[('Verify Evaluator.cmd',None,True),('Open Workbench.cmd','ordinary',False),('Open Water 512.cmd','water512',False),('Open Actor Workshop.cmd','workshop',False),('Open Persistent Areas.cmd','persistent',False),('Open Diagnostics.cmd','diagnostics',False),('Open Blueprint Inspection.cmd','blueprint',False)]\nhashes={}\nfor name,scene,verify in commands:\n extra='' if scene is None else ' --scene '+scene\n raw=('@echo off\\r\\nsetlocal\\r\\n'+'set \"PYTHONHOME=\"\\r\\nset \"PYTHONPATH=\"\\r\\nset \"PYTHONNOUSERSITE=1\"\\r\\n'+'set \"PATH=%~dp0dependencies\\\\python;%~dp0dependencies\\\\git\\\\cmd;'+'%~dp0dependencies\\\\git\\\\ucrt64\\\\bin;%~dp0dependencies\\\\git\\\\mingw64\\\\bin;'+'%~dp0dependencies\\\\cxx\\\\bin;%SystemRoot%\\\\System32;%SystemRoot%\"\\r\\n'+'set \"CYBERSAND_LAB_CXX=%~dp0dependencies\\\\cxx\\\\bin\\\\g++.exe\"\\r\\n'+'\"%~dp0dependencies\\\\python\\\\python.exe\" \"%~dp0source\\\\tools\\\\wb_ergonomics\\\\launcher.py\" '+('verify' if verify else 'open')+' --package \"%~dp0.\"'+extra+' %*\\r\\n'+'set \"result=%errorlevel%\"\\r\\n'+'if not \"%result%\"==\"0\" if /i not \"%~1\"==\"--hosted-smoke\" pause\\r\\n'+'exit /b %result%\\r\\n').encode('ascii')\n sha=hashlib.sha256(raw).hexdigest();assert files[name]==sha,(name,sha,files[name]);hashes[name]=sha\nimg=P/'wb-windows-qualification/professional-workspace/workspace-professional-architecture-1920.png'\nraw=img.read_bytes();assert h(img)=='a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0' and len(raw)==124568 and struct.unpack('>II',raw[16:24])==(1920,1080)\nprint(json.dumps({'schema':'wb002-a-producer-manifest-crosscheck-v1','source_commit':m['source_commit'],'source_tree':m['source_tree'],'inner_archive':r,'manifest_bytes':mp.stat().st_size,'manifest_sha256':h(mp),'receipt_sha256':h(rp),'file_count':len(files),'source_index_sha256':files['source/.git/index'],'source_files':len(m['source_repository']['original_files']),'all_expected_helpers_match':expected,'commands_reconstructed_from_committed_template':hashes,'copied_numerical_members_verified':len(copied),'source_graphical_cases':len(q['cases']),'source_graphical_checks':sum(c['summary']['checks'] for c in q['cases']),'source_graphical_index_count':len(q['files_sha256']),'image1920':{'sha256':h(img),'bytes':len(raw),'dimensions':[1920,1080]},'scope':'Manifest and original small-evidence cross-check; no local full owner ZIP/payload hashing and no extracted-execution conclusion.'},separators=(',',':')))\n"
+  },
+  "image_visual_review": {
+    "original_member": "wb-windows-qualification/professional-workspace/workspace-professional-architecture-1920.png",
+    "original_sha256": "a42367a3543a30ea631d108f309185b9bc86e01035b6dc82dca58e4e5d2b6dd0",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "image_actually_viewed": true,
+    "observations": [
+      "All primary commands through Commands are visible in one top row at 1920 x 1080.",
+      "The selected Architecture presentation retains visible tab groups, direct painting controls and authored-start controls.",
+      "Native-coordinate grid labels and the three actor labels remain legible at the captured scale; the World fixture is not obstructed by a telemetry panel.",
+      "The visible state is Paused with Free camera, Sand selected and Netgraph disabled.",
+      "No clipping or overlapping control text was identified in this capture."
+    ],
+    "limits": "One original screenshot is static visual evidence, not a physical-DPI, accessibility, interaction-duration or performance certification."
+  },
+  "limits": [
+    "No local application, engine, benchmark or test was executed for this review.",
+    "The large owner ZIP and its entire 25,910-file payload were not downloaded or rehashed locally.",
+    "The original producer manifest records independent extracted execution as pending; the separate final Windows worker must establish that gate.",
+    "The producer source qualification is the original 25-case, 4,416-check population. Its packaging-time replay is not a second population.",
+    "No local committed-source reader invocation is claimed; source helper identities were compared to previously fetched exact committed bytes."
+  ]
+}

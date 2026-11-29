@@ -1,0 +1,127 @@
+{
+  "schema": "wb002-final-numerical-disposition-index-b-v1",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "disposition": "REPAIR / Draft / HOLD",
+  "scope": "Reconciliation of already sealed results only. No new numerical calculation, measurement, archive acquisition, source change or test. Counts identify distinct measured arms; they are not a pooled sample or an equivalence claim.",
+  "distinct_measured_arm_inventory": {
+    "primary_campaigns_including_separate_cadence_controls": {
+      "arms": 153,
+      "cohorts": [
+        {
+          "name": "Original Linux four modes",
+          "arms": 68
+        },
+        {
+          "name": "Original Windows four modes",
+          "arms": 68
+        },
+        {
+          "name": "Sole repeated Windows Compact",
+          "arms": 17
+        }
+      ],
+      "scope": "Nine distinct 17-arm campaigns; retain all four-pair populations and their separate cadence controls."
+    },
+    "surveys": {
+      "arms": 24,
+      "cohorts": [
+        {
+          "name": "Linux original",
+          "arms": 12
+        },
+        {
+          "name": "Windows sole registered repeat",
+          "arms": 12
+        }
+      ],
+      "scope": "Two balanced pairs per each of three workloads, per platform; descriptive only. Original failed Windows survey contributes zero measurement windows."
+    },
+    "blueprint": {
+      "arms": 4,
+      "cohorts": [
+        {
+          "name": "Linux original",
+          "arms": 2
+        },
+        {
+          "name": "Windows registered main-job repeat",
+          "arms": 2
+        }
+      ],
+      "scope": "Two separate one-pair fixed-order pilots; descriptive only."
+    },
+    "draw_diagnostic": {
+      "arms": 10,
+      "scope": "Windows forward/reverse diagnostic variants; not acceptance arms."
+    },
+    "total_distinct_measured_arms": 191
+  },
+  "reports": {
+    "original_windows_compact": {
+      "path": "reviews/windows-compact-attempt1-b.md",
+      "git_blob": "1afd303769543b2439148afecc425962654feb24",
+      "json_blob": "ed33ebff89e45fdff9b347c9987d0438bafd0309",
+      "original_artifact_id": 15322889703
+    },
+    "repeated_windows_compact_and_blueprint": {
+      "path": "reviews/windows-compact-blueprint-attempt2-b.md",
+      "git_blob": "b0871ed8135ae8f086ae4e31967ba211f0e8de94",
+      "json_blob": "a7877baaaa1db7168d0bcfc9de4cd00a6a154174",
+      "closure_blob": "4c341a4a9cad399556d3b37dcddbb5f1b71eeb5a",
+      "original_artifact_id": 15326105655
+    },
+    "original_windows_extra_modes": {
+      "path": "reviews/windows-extra-modes-b.md",
+      "git_blob": "3179d93ada54d541016791e7b311c416c0c78bd0",
+      "json_blob": "60384f6477f6370dea039614ee2cd33b6ee359e8",
+      "original_artifact_ids": [
+        15321866899,
+        15322001136,
+        15321622190
+      ]
+    },
+    "repeated_windows_survey": {
+      "git_blob": "4481b2c87ff37e93c8064cc24472fe8fef63506d",
+      "json_blob": "87d1e7ebb2c4a38217b71e59daae6fe7052a34a4",
+      "original_artifact_id": 15323824189
+    },
+    "linux_draw_historical_review_scope": {
+      "path": "reviews/linux-draw-prior-review-inventory.md",
+      "git_blob": "0ff78320d8ee4902ecae6c6346ed5b0245e5eb7c",
+      "json_blob": "198863ee9739c9ab9d8552f5d238cb92a11be8b8",
+      "original_artifact_ids": [
+        15321517243,
+        15321545778,
+        15320792457,
+        15321520987,
+        15321395943,
+        15320864451
+      ]
+    }
+  },
+  "preserved_outcomes": [
+    "Original Windows primary modes retain nine observer-budget failures among their 32 paired enabled arms. Their four cadence controls remain separate.",
+    "Original Windows Compact has four recurring actor-budget failures; repeated Compact has one primary actor failure at 2.537164835 ms/callback plus a separate 1.050049689 ms cadence-control observation. The two populations are not pooled or selected against one another.",
+    "Original and repeated ordinary Compact p95/p99 effects are adverse in every pair. Repeated actor p99 also worsens in every pair. Other mode and survey tails remain explicitly retained.",
+    "Windows large2048 and active-publication surveys retain adverse p95/p99 effects in both pairs. The separate Windows Blueprint pilot retains p95 +65.2281% and p99 +15.2223% observations without one-pair acceptance inference.",
+    "Detailed adverse draw localization is confined to its measured region; cumulative draw in Micro and Compact acceptance arms has no per-draw trace and no proven single-event or CPU/GPU/font cause."
+  ],
+  "coverage_limits": [
+    "Full 96 genuine owner histories satisfy the unchanged registered gate. 512 is callback capacity, not guaranteed population. Original actor rings and other Windows rings remained below capacity; repeated actor rings reach 512 only during measurement.",
+    "The registered 20-minute continuous/full-capacity lifecycle protocol was refused before engine execution; no long-duration memory, lifecycle or several-hour usability result exists.",
+    "There is no final421-versus-accepted-main matched campaign. The retained two-pair main comparison belongs to preceding source cbf0a878 and cannot be relabeled.",
+    "Classic-versus-alternative-preset performance comparisons and measured rapid-paint/replacement/persistent-travel/Strata/multiple-panel distributions are absent; their functional routes are a separate evidence class.",
+    "Hosted software-renderer results are not physical Windows/NVIDIA or TITAN RTX measurements. Owner hardware evaluation remains outstanding."
+  ],
+  "retained_nonwindows": {
+    "failed_windows_survey_artifact": 15320520902,
+    "valid_windows": 0,
+    "reason": "Initial readiness not admitted before workload, warmup or measurement; later repeat does not establish the original cause."
+  },
+  "scope_boundaries": {
+    "means": "Elapsed wall processing plus draw submission divided by actual measured callbacks; nested sampling/presentation are not added again; legacy JSON CPU/frame field is not OS CPU or monitor cadence.",
+    "uncertainty": "Four-pair bootstrap intervals crossing 5% remain inconclusive. Surveys and Blueprint are descriptive. An observer mean within budget does not settle frame tails or native progression.",
+    "custody": "Post-outage sealed Windows reports retain original artifact and review bindings. Linux/draw historical review hashes are distinguished from current byte recovery. Functional qualification, numerical acceptance and independent distribution execution remain separate gates."
+  }
+}

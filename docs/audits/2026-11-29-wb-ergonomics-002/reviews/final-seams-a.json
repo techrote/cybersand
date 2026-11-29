@@ -1,0 +1,280 @@
+{
+  "schema": "wb002-a-final-integration-seam-refresh-v1",
+  "observed_at_utc": "2026-11-29T20:00:53Z",
+  "application": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "previous_review": {
+    "git_blob": "5fae6582c9268f199a8b7dd306cf30fa578b2333",
+    "observed_at_utc": "2026-11-29T19:06:18Z"
+  },
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "programmes": [
+    {
+      "pr": 797,
+      "head": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "pr": 798,
+      "head": "d7e4f15521ee0821361d787a7e2ae0dc13a749bf",
+      "base": "ac17b84c269614e161a387eca255b3d8d199de12",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "pr": 800,
+      "head": "3ddb53cc7d9868450967289b59efb127d2c2ab13",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    }
+  ],
+  "deltas": [
+    {
+      "pr": 797,
+      "previous_head": "f4b37fa1ecf44ee1f5b95670ba12083f3b69291f",
+      "head": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+      "ahead_commits": 2,
+      "behind_commits": 0,
+      "compare_url": "https://github.com/techrote/cybersand/compare/f4b37fa1ecf44ee1f5b95670ba12083f3b69291f...7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+      "files": [
+        {
+          "path": ".github/objectshard-mainline-run.json",
+          "git_blob": "ce2002038f2dcbfe680ce2f3525ba12627b9c605",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": ".github/workflows/objectshard-m4-mainline.yml",
+          "git_blob": "0c5f636354ac9876b9c4c2be06886144a71d49ff",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0
+        },
+        {
+          "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/README.md",
+          "git_blob": "8027f4814ecfd75f6d920a63b1b58cab4cbff4f2",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0
+        },
+        {
+          "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/process-lifetime-ownership-review.md",
+          "git_blob": "5b30c90c5820667f3223cf379f37aec338242597",
+          "status": "added",
+          "additions": 140,
+          "deletions": 0
+        },
+        {
+          "path": "tools/ci/strata3_cold_launcher.py",
+          "git_blob": "f3b4f5454b639350c24cd9f5989c5771a8c76045",
+          "status": "modified",
+          "additions": 74,
+          "deletions": 15
+        },
+        {
+          "path": "tools/ci/test_ramcache_strata_qualification.py",
+          "git_blob": "251e6dc99ecd676dd7df5696251b505d84b1e83c",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3
+        },
+        {
+          "path": "tools/ci/test_strata3_cold_launcher.py",
+          "git_blob": "a131df4bd0a5be601e1609160bc19a03c90e82ce",
+          "status": "modified",
+          "additions": 176,
+          "deletions": 1
+        },
+        {
+          "path": "tools/objectshard_mainline/test_readonly_source.py",
+          "git_blob": "58f44b2b6e17697199864624bd9c67b297d573f3",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0
+        }
+      ],
+      "direct_overlap_with_wb002_94_changed_paths": [],
+      "subtrees": [
+        {
+          "tree": "2acead9d6ff07028951bd96de2868c7df3de2d90",
+          "entries": [
+            {
+              "path": "godot",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "066c740ab02ededa26a4431ff10f65477c7183ca"
+            },
+            {
+              "path": "native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b7c176ec4bd598fe0b0c948b58d42143af1e9bff"
+            },
+            {
+              "path": "third_party",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+            }
+          ]
+        },
+        {
+          "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+          "entries": [
+            {
+              "path": "godot",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "066c740ab02ededa26a4431ff10f65477c7183ca"
+            },
+            {
+              "path": "native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b7c176ec4bd598fe0b0c948b58d42143af1e9bff"
+            },
+            {
+              "path": "third_party",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pr": 800,
+      "previous_head": "f52153cef93a50a35ba68aaed86b0c6e2a08214d",
+      "head": "3ddb53cc7d9868450967289b59efb127d2c2ab13",
+      "ahead_commits": 3,
+      "behind_commits": 0,
+      "compare_url": "https://github.com/techrote/cybersand/compare/f52153cef93a50a35ba68aaed86b0c6e2a08214d...3ddb53cc7d9868450967289b59efb127d2c2ab13",
+      "files": [
+        {
+          "path": "docs/audits/2026-11-29-workbench-native-admission-phases.md",
+          "git_blob": "b6ecf6648512f7196c57547943a0cd7bdccff195",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 4
+        },
+        {
+          "path": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
+          "git_blob": "ecdc4d3edb0c948c1ee2bd4a540f3555241c7148",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0
+        },
+        {
+          "path": "native/include/cybersand/world.hpp",
+          "git_blob": "9d6989c09e1c9010d805ddfb6b298cfbb6bf0fc2",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1
+        },
+        {
+          "path": "native/src/world.cpp",
+          "git_blob": "12d4d22d9f2b6489aa077800f69c7537e3d5b4b0",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 11
+        },
+        {
+          "path": "native/tests/test_world.cpp",
+          "git_blob": "57cc87318eda03d73c8a71047b024d715b127fa7",
+          "status": "modified",
+          "additions": 71,
+          "deletions": 0
+        },
+        {
+          "path": "tools/material_catalogue/compatibility.py",
+          "git_blob": "eb12cbcea474ab13246ba3e06349fa4c582c07e2",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0
+        }
+      ],
+      "direct_overlap_with_wb002_94_changed_paths": [],
+      "subtrees": [
+        {
+          "tree": "571473d8d29615405f503e4873114986b765fd86",
+          "entries": [
+            {
+              "path": "godot",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "97f30a3eb3a497d7bc1f4b64a93e37ccbbd39b60"
+            },
+            {
+              "path": "native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ad61f08a30a156381cf1cacef7a2531a3322b82a"
+            },
+            {
+              "path": "third_party",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+            }
+          ]
+        },
+        {
+          "tree": "db971b80c33fa00cae28e32236b90608422976ff",
+          "entries": [
+            {
+              "path": "godot",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "97f30a3eb3a497d7bc1f4b64a93e37ccbbd39b60"
+            },
+            {
+              "path": "native",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ab7861116a20cb182745c7fdfd6de0c7558a9c1d"
+            },
+            {
+              "path": "third_party",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "objectshard_797": [
+      "The latest two commits change delivery/custody tooling and tests; Godot, native and third-party subtree identities are unchanged.",
+      "The changed tools/ci/strata3_cold_launcher.py is a shared dependency of frozen WB002 extracted.py even though that helper is not among WB002's 94 files changed from accepted main.",
+      "The previous #797 helper bytes are exactly identical to frozen 421: SHA-256 7b25c2756252e74e21d3ea3a981b671c5623daeb6b6ceeb16b1508cf1bc3a897.",
+      "New sample_lifetimes(tree,reader) calls the unchanged generic ProcessTree sampler and then retires held query identities not in tree.latest. New admitted_lifetime_rows(reader,tree) filters export/close/cleanup to admitted identities; a bounded rejection record is distinct.",
+      "The close_persistent_window signature changes from (folder,reader,ready,observed_unix) to (folder,reader,tree,ready,observed_unix). kill_owned_tree adds optional tree and uses the retained root process handle instead of numeric taskkill traversal.",
+      "Frozen WB002 extracted.execute_command uses tree.sample(), reader.final_rows(), the old four-argument persistent-close call and two-argument cleanup call. A future helper integration must deliberately update these call sites and their ownership tests; importing only the new helper would break persistent close.",
+      "The other programme reports a rejected older PID-reuse query remaining in held lifetime output. That is not evidence of the same occurrence in this WB002 run. The concrete current-receipt follow-up is to compare exact (pid,start_id) held identities against original resources.process_identities, retaining mismatches independently of the unchanged original verifier.",
+      "No helper, programme source, deadline or qualification result is imported or substituted."
+    ],
+    "performance_800": [
+      "The three new commits change the native hard-surface bit-copy implementation/header/test plus transition/coverage documentation and the explicit protected-source allowlist.",
+      "World::copy_hard_surface_bits now validates last-included coordinates, host-representable word count and height, and destination capacity before writing; offset-bounded traversal avoids an overflowing exclusive endpoint.",
+      "The method signature and bit ordering remain unchanged in the reviewed hunk. Its stronger refusal semantics and future native payload provenance require separate programme admission.",
+      "The Godot and third-party subtree identities are unchanged, so the prior main.gd physical-admission token/diagnostic seam has no additional control or transaction hunk in this new delta.",
+      "The branch's reported native test/physical/CI results were not re-executed or independently qualified by this metadata and hunk review."
+    ],
+    "collaborative_798": "Head remains d7e4f15521ee0821361d787a7e2ae0dc13a749bf, Draft/open/unmerged, based on ac17b84c269614e161a387eca255b3d8d199de12. Existing overlap disposition remains unchanged.",
+    "accepted_main": "Accepted main remains 2e8d81dd9510657e537e52a6e9e493e9576bf89c; no accepted-main reconciliation is newly required."
+  },
+  "disposition": "Keep all programmes separate and Draft/HOLD. No new application control regression is inferred; the shared process-ownership API is a concrete future integration seam and an additional current-receipt readback question.",
+  "no_import_merge_application_edit_ref_change_engine_test_or_retry": true
+}

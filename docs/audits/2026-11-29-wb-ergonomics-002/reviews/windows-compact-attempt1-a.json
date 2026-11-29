@@ -1,0 +1,269 @@
+{
+  "schema": "wb002-independent-compact-original-review-v1",
+  "source": {
+    "commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+    "tree": "4577e81c4f70967a423200d4f50436da92fb6b4d"
+  },
+  "original": {
+    "run_id": 46286482159,
+    "attempt": 1,
+    "artifact_id": 15322889703,
+    "archive_sha256": "7abab4a4d957a382fc6c01a0821a296764d1b93da5a1315e16690fab025ee4af",
+    "archive_bytes": 9419269,
+    "summary_sha256": "1ba9410df3ded884f4509bf691804abfe0ec9b0a5621b7fa8e77b3517a86edca"
+  },
+  "relay": {
+    "run_id": 46294685631,
+    "job_id": 141445866987,
+    "reader_sha256": "958fff78d2704d3126f9cc6aa43b520db9e66aff50b6a6d9e9b3c824f6ff5e4a"
+  },
+  "custody": {
+    "canonical_arrays_verified": 51,
+    "complete_arms": 17,
+    "raw_number_tokens_preserved": true,
+    "all_metric_and_bootstrap_discrepancies": 0,
+    "all_absolute_off_counters_zero": true,
+    "all_enabled_history_boundary_samples96": true,
+    "all_warmups_ge60_seconds": true,
+    "all_windows_ge12_seconds": true,
+    "all_generations_unchanged": true,
+    "source_path_population": 560,
+    "native_source_inputs": 119
+  },
+  "budget": {
+    "observer_cpu_mean_ms_per_frame": 0.25,
+    "paired_median_frame_time_overhead_percent": 5,
+    "paired_median_native_throughput_loss_percent": 5,
+    "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"
+  },
+  "workloads": [
+    {
+      "workload": "ordinary",
+      "pairs": [
+        {
+          "pair": 1,
+          "observer": 0.1804767441860465,
+          "p50": -3.1477375636261407,
+          "p95": 68.09897369352367,
+          "p99": 12.01107203906908,
+          "native": 5.029971260884347
+        },
+        {
+          "pair": 2,
+          "observer": 0.19287058823529413,
+          "p50": 1.2870255797207797,
+          "p95": 68.06012571056516,
+          "p99": 49.16871809674706,
+          "native": -0.9182657574074549
+        },
+        {
+          "pair": 3,
+          "observer": 0.17487209302325582,
+          "p50": 0.08987292386579693,
+          "p95": 59.12230874997822,
+          "p99": 12.87055680317415,
+          "native": -2.921993070107498
+        },
+        {
+          "pair": 4,
+          "observer": 0.19427906976744186,
+          "p50": -0.03506433089618399,
+          "p95": 20.797707150783594,
+          "p99": 10.236857698745405,
+          "native": -0.22052095432114616
+        }
+      ],
+      "reduced": {
+        "p50": {
+          "values": [
+            -3.1477375636261407,
+            1.2870255797207797,
+            0.08987292386579693,
+            -0.03506433089618399
+          ],
+          "min": -3.1477375636261407,
+          "max": 1.2870255797207797,
+          "median": 0.027404296484806467,
+          "bootstrap95": [
+            -3.1477375636261407,
+            1.2870255797207797
+          ]
+        },
+        "p95": {
+          "values": [
+            68.09897369352367,
+            68.06012571056516,
+            59.12230874997822,
+            20.797707150783594
+          ],
+          "min": 20.797707150783594,
+          "max": 68.09897369352367,
+          "median": 63.59121723027169,
+          "bootstrap95": [
+            20.797707150783594,
+            68.09897369352367
+          ]
+        },
+        "p99": {
+          "values": [
+            12.01107203906908,
+            49.16871809674706,
+            12.87055680317415,
+            10.236857698745405
+          ],
+          "min": 10.236857698745405,
+          "max": 49.16871809674706,
+          "median": 12.440814421121615,
+          "bootstrap95": [
+            10.236857698745405,
+            49.16871809674706
+          ]
+        },
+        "native": {
+          "values": [
+            5.029971260884347,
+            -0.9182657574074549,
+            -2.921993070107498,
+            -0.22052095432114616
+          ],
+          "min": -2.921993070107498,
+          "max": 5.029971260884347,
+          "median": -0.5693933558643005,
+          "bootstrap95": [
+            -2.921993070107498,
+            5.029971260884347
+          ]
+        }
+      },
+      "observer_min": 0.17487209302325582,
+      "observer_max": 0.19427906976744186,
+      "observer_above_budget": [],
+      "targets": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "inconclusive_interval_crosses_target",
+        "observer_cpu": "within_budget"
+      }
+    },
+    {
+      "workload": "actors",
+      "pairs": [
+        {
+          "pair": 1,
+          "observer": 0.2970188679245283,
+          "p50": 1.1359145266504722,
+          "p95": -14.670513608856695,
+          "p99": -0.4190603013394023,
+          "native": -3.9373937452696017
+        },
+        {
+          "pair": 2,
+          "observer": 0.29029629629629633,
+          "p50": -0.31507625550942775,
+          "p95": -24.688598768656977,
+          "p99": 2.1470115100613363,
+          "native": 1.4626581100710023
+        },
+        {
+          "pair": 3,
+          "observer": 0.29533333333333334,
+          "p50": -0.10527627789375105,
+          "p95": 2.395541796081413,
+          "p99": 39.739554871919246,
+          "native": -2.935715974631603
+        },
+        {
+          "pair": 4,
+          "observer": 0.2635,
+          "p50": 1.5605507344035985,
+          "p95": 64.20964367336444,
+          "p99": 4.752933825622696,
+          "native": -3.8062963321169097
+        }
+      ],
+      "reduced": {
+        "p50": {
+          "values": [
+            1.1359145266504722,
+            -0.31507625550942775,
+            -0.10527627789375105,
+            1.5605507344035985
+          ],
+          "min": -0.31507625550942775,
+          "max": 1.5605507344035985,
+          "median": 0.5153191243783606,
+          "bootstrap95": [
+            -0.31507625550942775,
+            1.5605507344035985
+          ]
+        },
+        "p95": {
+          "values": [
+            -14.670513608856695,
+            -24.688598768656977,
+            2.395541796081413,
+            64.20964367336444
+          ],
+          "min": -24.688598768656977,
+          "max": 64.20964367336444,
+          "median": -6.13748590638764,
+          "bootstrap95": [
+            -24.688598768656977,
+            64.20964367336444
+          ]
+        },
+        "p99": {
+          "values": [
+            -0.4190603013394023,
+            2.1470115100613363,
+            39.739554871919246,
+            4.752933825622696
+          ],
+          "min": -0.4190603013394023,
+          "max": 39.739554871919246,
+          "median": 3.449972667842016,
+          "bootstrap95": [
+            -0.4190603013394023,
+            39.739554871919246
+          ]
+        },
+        "native": {
+          "values": [
+            -3.9373937452696017,
+            1.4626581100710023,
+            -2.935715974631603,
+            -3.8062963321169097
+          ],
+          "min": -3.9373937452696017,
+          "max": 1.4626581100710023,
+          "median": -3.3710061533742564,
+          "bootstrap95": [
+            -3.9373937452696017,
+            1.4626581100710023
+          ]
+        }
+      },
+      "observer_min": 0.2635,
+      "observer_max": 0.2970188679245283,
+      "observer_above_budget": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "targets": {
+        "frame_p50": "within_sample_diagnostic_target",
+        "native_throughput": "within_sample_diagnostic_target",
+        "observer_cpu": "above_budget"
+      }
+    }
+  ],
+  "interpretation": [
+    "All four ordinary observer means meet0.25ms, while all four actor means exceed it.",
+    "Ordinary native-loss descriptive interval crosses5%; p50 within-sample status does not override this uncertainty.",
+    "Every ordinary p95 and p99 paired effect is adverse; actor tail signs are mixed.",
+    "Actor processing accounts for213.5–238.0566us/callback and drawing for50–62.1852us/callback. Sampling and presentation are nested within processing and must not be added twice.",
+    "Elapsed wall regions are not operating-system CPU or GPU utilization, and no per-draw causal claim is possible from cumulative acceptance counters.",
+    "These are hosted ANGLE/Microsoft Basic Render Driver results, not owner GPU qualification or statistical equivalence.",
+    "Attempt1 retained intact. No combination, best-of-two selection, or pooling with the prospective attempt2 cohort."
+  ]
+}
