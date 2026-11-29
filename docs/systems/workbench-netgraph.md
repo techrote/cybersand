@@ -85,6 +85,12 @@ storage. At the normal refresh cadence, the miniature graphs cover about
 19.2 seconds. Their horizontal placement uses timestamps, including slow refresh
 gaps, and their scales expand to preserve spikes.
 
+Each history chart submits adjacent finite endpoint pairs in one bounded
+multiline command. Unavailable samples break the pairs. At capacity this uses
+at most 190 endpoints per chart and three line-command submissions across the
+three charts, with unchanged one-pixel width and antialiasing disabled. This
+counts application API submissions; it does not measure GPU draw calls.
+
 The disabled Control schedules no process callback. The overlay reads only
 accepted snapshot values, Main-owned cached scalar/array lengths, engine FPS
 and optional Godot allocation count. It calls no SimulationWorker method,
@@ -130,6 +136,9 @@ counter/source replacement, unavailable memory/GPU data, fixed storage,
 default-OFF lifetime, input transparency, compact layout and repeated toggles.
 With a graphical renderer it executes the draw callback and can capture the
 actual fixture framebuffer. Optional `--wb-evidence=<directory>` writes a
-summary and two clearly named fixture images. Those fixture captures do not
+summary, two presentation fixture images and four full-history comparison
+images. The full 96-entry cases compare actual pixels with the frozen original
+individual-line renderer, including unavailable gaps, expanded rows and
+fractional-scale clipping. Those fixture captures do not
 claim actual native Workbench or physical NVIDIA execution; the integrated
 mission supplies its own real-workload, Windows and package evidence.
