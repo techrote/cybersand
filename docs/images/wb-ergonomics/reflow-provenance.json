@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "source_commit": "fa6a4749dd542230af41a40552386dcd88fa0466",
+  "source_tree": "9fca596cae9dc6a866a84945d832381fe891bd76",
+  "scope": "Actual production Workbench window reflow, no root content-scale test override; Linux X11 llvmpipe stock Godot4.7 safe rendering; not physical Windows acceptance or a performance measurement",
+  "fixture_receipt_sha256": "ada4efdfbf6e1f2ddb5d8457660a38c6861c1b40cbf7d1a44de4d6ac97399bba",
+  "checks": 93,
+  "failures": 0,
+  "godot": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "source_files_sha256": {
+    "godot/scripts/workbench_workspace_layout.gd": "07a641f79340ddda069e630d95055e8fcb1455edf380fa61a48f19a64d15a851",
+    "godot/tests/test_workbench_workspace_layout.gd": "0d2c36891a27d6f2e1071e3c134a2bc238c9a7330dc86e121ea0d269dc22b590",
+    "godot/tools/capture_workbench_ergonomics.gd": "2f562873feb78fb71e6269b719f327795bec873ccf27a3a73adfa5db8d096c59"
+  },
+  "metrics": {
+    "after_1280": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1240.0,
+        495.0
+      ],
+      "content_scale_size": [
+        0,
+        0
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 185.0,
+      "viewport_size": [
+        1280.0,
+        720.0
+      ],
+      "window": [
+        1280,
+        720
+      ]
+    },
+    "after_collapsed": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1400.0,
+        791.0
+      ],
+      "content_scale_size": [
+        0,
+        0
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 69.0,
+      "viewport_size": [
+        1440.0,
+        900.0
+      ],
+      "window": [
+        1440,
+        900
+      ]
+    },
+    "after_compact": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        920.0,
+        415.0
+      ],
+      "content_scale_size": [
+        0,
+        0
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 185.0,
+      "viewport_size": [
+        960.0,
+        640.0
+      ],
+      "window": [
+        960,
+        640
+      ]
+    },
+    "after_normal": {
+      "actors": 3,
+      "camera_origin": [
+        16.0,
+        160.0
+      ],
+      "camera_size": [
+        480,
+        270
+      ],
+      "canvas_size": [
+        1400.0,
+        675.0
+      ],
+      "content_scale_size": [
+        0,
+        0
+      ],
+      "native_generation": 3,
+      "native_tick": 0,
+      "toolbar_height": 185.0,
+      "viewport_size": [
+        1440.0,
+        900.0
+      ],
+      "window": [
+        1440,
+        900
+      ]
+    },
+    "blueprint": {
+      "additional_native_worlds": 0,
+      "additional_play_uploads": 0,
+      "effective": true,
+      "enabled": true,
+      "last_error": "",
+      "line_count": 24,
+      "maximum_lines": 256,
+      "saved_world_fields": 0,
+      "suspended_for_strata": false
+    },
+    "combined_netgraph": {
+      "draw_calls": 58,
+      "draw_submission_cpu_usec": 20494,
+      "enabled": true,
+      "expanded": false,
+      "frame_observations": 198,
+      "history_capacity": 96,
+      "history_payload_bytes": 5376,
+      "history_size": 49,
+      "latest": {
+        "actors": 3,
+        "backend": "native-phased",
+        "blocked_is_explicit": false,
+        "bodies": 8,
+        "coalesced_snapshots": 845,
+        "copy_ms": 0.007,
+        "engine_fps": 30.0,
+        "exchange_ms": 0.0,
+        "frame_mean_ms": 41.1718,
+        "frame_peak_ms": 49.271,
+        "frame_scope": "main_process_callback_wall_intervals_not_display_cadence",
+        "gate_holds": 0,
+        "godot_static_bytes": -1,
+        "gpu_ms": -1,
+        "history_size": 49,
+        "material_age_ms": 16729.513,
+        "material_publications_per_second": 0.0,
+        "native_heap_bytes": -1,
+        "native_steps_per_second": 0.0,
+        "native_tick_age_ms": -1.0,
+        "native_tick_ms": -1.0,
+        "pending_patch_bytes": 0,
+        "pending_patches": 0,
+        "process_rss_bytes": -1,
+        "publication_scope": "native_material_sequence_advances_not_gpu_or_display_completions",
+        "rate_window_ms": 873.371,
+        "reason": "",
+        "rejected_materials": 0,
+        "sample_usec": 22667344,
+        "snapshot_age_ms": 9.903,
+        "state": "PAUSE",
+        "upload_age_ms": 16649.643,
+        "upload_cpu_ms": 0.164,
+        "world_generation": 3
+      },
+      "lines": [
+        "ENG  30.0fps  FRAME 41.2/49.3ms",
+        "NAT   0.0/s  TICK    --ms  PAUSE",
+        "PUB   0.0Hz AGE  16.7s A3 B8"
+      ],
+      "processing_calls": 198,
+      "processing_cpu_usec": 7741,
+      "rate_window_usec": 1000000,
+      "refresh_usec": 200000,
+      "sample_count": 49,
+      "sampling_calls": 49,
+      "sampling_cpu_usec": 7178,
+      "scope": "CPU_side_elapsed_wall_regions_not_OS_CPU_consumption_excludes_GPU_compositing_and_system_overhead"
+    }
+  },
+  "images": [
+    {
+      "file": "reflow-fa6a4749-netgraph-1280-linux.png",
+      "sha256": "43f4b2f6be80ce2d11844821e91af3fb5c4934bf381ffaca5a92dcc22237efc9",
+      "original_name": "workspace-after-netgraph-1280.png"
+    },
+    {
+      "file": "reflow-fa6a4749-blueprint-netgraph-960-linux.png",
+      "sha256": "476090e9ebbf69d70d725f9a7b78d0eab41cd2d7d1c63da4aca36423b60c11fb",
+      "original_name": "workspace-after-blueprint-netgraph-compact-window.png"
+    }
+  ]
+}

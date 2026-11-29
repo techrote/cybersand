@@ -787,6 +787,17 @@ and tool-window state. A gesture active during a layout change is cancelled
 through its existing owner. Hidden Details stops its optional participation
 sampling.
 
+The active ordinary or persistent Workbench also owns **window reflow**. Its
+controls use the actual window dimensions instead of shrinking the project's
+1920 × 1080 canvas into a smaller window. The adapter changes only
+`Window.content_scale_size`; scale mode and the existing UI/DPI factor are
+preserved. Briefly overlapping old/new Workbench layouts share the original
+scale value. The last layout to exit restores it only while its token and
+applied size still match; a newer external size wins. Launcher and unrelated
+features therefore keep their previous presentation settings. The production
+layout and ordinary-launcher fixtures assert this policy without setting an
+unscaled test window themselves.
+
 **Stop / Cancel** routes to the existing active tool owners. It does not interrupt
 an admitted native slice or promise rollback; existing completion and partial
 progress rules remain authoritative. Tool windows retain their own detailed

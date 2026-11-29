@@ -97,6 +97,40 @@ their normal text-editing behavior. Focus loss cancels active canvas gestures;
 opening a nonmodal tool does not grant permission to paint or move actors through
 its controls. Camera-only movement does not acquire native edit ownership.
 
+### Window reflow correction
+
+Ordinary and persistent Workbench controls now retain their size when a window
+becomes smaller; rows wrap and the bounded shelf scrolls. The earlier application
+shrunk its 1920 × 1080 canvas into a 1280 × 720 window, making an 11-pixel netgraph
+font approximately 7 pixels tall. The first layout fixture had explicitly
+disabled that scaling, so its passing logical-size captures did not qualify the
+shipped compact-window behavior.
+
+The Workbench now owns that presentation setting for its lifetime and the test
+uses the actual production path. It preserves the existing UI/DPI factor and
+restores the previous canvas size on scene exit. Overlapping replacement
+Workbench scenes retain reflow until the last owner exits; newer external
+presentation settings take precedence. Other features keep their prior scaling.
+This choice keeps ordinary controls and dense diagnostics readable while
+allowing the same existing tabs and scrolling to handle smaller windows.
+
+Fresh source-bound Linux captures at application
+`fa6a4749dd542230af41a40552386dcd88fa0466` use ordinary Main startup with no
+fixture scaling override. The combined capture passes 93 assertions, including
+1280/960 reflow, guarded modals/exit, both overlapping-owner exit orders and
+external-policy precedence. The actual feature-launcher regression passes
+106 assertions through native paint, erase, progression and confirmed exit.
+The separate real persistent-profile startup, compact resize and durable-exit
+check passes 11 assertions without changing its lifecycle implementation.
+These are local graphical results; the final delivered source has separate
+Windows qualification.
+
+![Production 1280 pixel Workbench window with full-size compact netgraph](../images/wb-ergonomics/reflow-fa6a4749-netgraph-1280-linux.png)
+
+[Production 960-pixel window with collapsed controls, optional grid and netgraph](../images/wb-ergonomics/reflow-fa6a4749-blueprint-netgraph-960-linux.png)
+and the [reflow capture provenance](../images/wb-ergonomics/reflow-provenance.json)
+retain the corresponding evidence. Both optional displays still start OFF.
+
 ## Read the dense netgraph
 
 The [netgraph contract](../systems/workbench-netgraph.md) owns exact observation
@@ -142,6 +176,10 @@ These are actual Linux X11 framebuffers from stock Godot 4.7, safe rendering,
 OpenGL compatibility and Mesa llvmpipe. The fixture is a paused 512 × 512 native
 World with sand, water, thin structural slots and three physical actors. Both
 normal/compact comparisons use camera origin (16, 160) and view 480 × 270.
+This original gallery used an explicitly unscaled fixture on both sources. It
+establishes the logical control grouping and canvas geometry. The subsequent
+[window reflow correction](#window-reflow-correction) removes the fixture
+override and qualifies actual production resizing separately.
 
 | Actual framebuffer geometry | Accepted main | Integrated candidate | Canvas height gained |
 | --- | ---: | ---: | ---: |

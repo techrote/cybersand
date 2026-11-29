@@ -22,6 +22,7 @@
       "facts": [
         "Controls or Ctrl+F1 toggles the shelf; the keyboard-focusable restore, simulation/camera controls, Stop/Cancel, Netgraph, Workspace and status remain available.",
         "Paint and save, Actors and sources, and Tools and settings are explicit groups; compact windows use a bounded scrolling shelf.",
+        "Active ordinary and persistent Workbench controls reflow to actual window dimensions while retaining UI/DPI factor. The last presentation owner restores the prior canvas size; newer external settings win.",
         "Presentation changes preserve the requested camera and values; active gestures cancel through their existing owners."
       ],
       "sources": ["operations/workbench-ergonomics-evaluation.md", "systems/player-control-playground.md"],
