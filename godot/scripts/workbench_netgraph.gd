@@ -269,6 +269,10 @@ func _draw_chart(area: Rect2, label: String, values: PackedFloat64Array, color: 
 	var last: int = times[times.size() - 1] if not times.is_empty() else 0
 	var window: float = float(Model.CAPACITY * Model.REFRESH_USEC)
 	var previous := Vector2.INF
+	# Endpoint pairs preserve every existing disconnected segment, including
+	# unavailable gaps, while avoiding one CanvasItem submission per segment.
+	# The 96-entry history bounds this temporary array to 190 points.
+	var segments := PackedVector2Array()
 	for index: int in range(values.size()):
 		if values[index] < 0.0 or not is_finite(values[index]):
 			previous = Vector2.INF
@@ -276,8 +280,11 @@ func _draw_chart(area: Rect2, label: String, values: PackedFloat64Array, color: 
 		var x: float = area.end.x - clampf(float(last - times[index]) / window, 0.0, 1.0) * area.size.x
 		var point := Vector2(x, area.end.y - 1.0 - clampf(values[index] / peak, 0.0, 1.0) * (area.size.y - 11.0))
 		if previous.is_finite():
-			draw_line(previous, point, color, 1.0, false)
+			segments.append(previous)
+			segments.append(point)
 		previous = point
+	if not segments.is_empty():
+		draw_multiline(segments, color, 1.0, false)
 	_font.draw_string(get_canvas_item(), area.position + Vector2(2.0, 9.0), "%s %.0f" % [label, peak],
 		HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 4.0, 9, DIM)
 

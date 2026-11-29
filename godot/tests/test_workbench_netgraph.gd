@@ -32,10 +32,41 @@ class FakeWorkbench extends Control:
 	var applied: Dictionary = {"actors":[{}, {}]}
 	var step_pending: bool = false
 
+# Frozen pre-batching renderer. Comparing actual framebuffers against its
+# separate line primitives checks raster coverage, gaps and clipping without
+# using the candidate's endpoint-pair construction as its own oracle.
+class SegmentReference extends "res://scripts/workbench_netgraph.gd":
+	var segment_counts: Dictionary = {}
+
+	func _draw_chart(area: Rect2, label: String, values: PackedFloat64Array, color: Color, floor_scale: float) -> void:
+		draw_rect(area, Color(0.08, 0.11, 0.13, 0.55))
+		var peak: float = floor_scale
+		for value: float in values:
+			peak = maxf(peak, value)
+		var times: PackedInt64Array = _history.get("times_usec", PackedInt64Array())
+		var last: int = times[times.size() - 1] if not times.is_empty() else 0
+		var window: float = float(Model.CAPACITY * Model.REFRESH_USEC)
+		var previous := Vector2.INF
+		var segments: int = 0
+		for index: int in range(values.size()):
+			if values[index] < 0.0 or not is_finite(values[index]):
+				previous = Vector2.INF
+				continue
+			var x: float = area.end.x - clampf(float(last - times[index]) / window, 0.0, 1.0) * area.size.x
+			var point := Vector2(x, area.end.y - 1.0 - clampf(values[index] / peak, 0.0, 1.0) * (area.size.y - 11.0))
+			if previous.is_finite():
+				draw_line(previous, point, color, 1.0, false)
+				segments += 1
+			previous = point
+		segment_counts[label] = segments
+		_font.draw_string(get_canvas_item(), area.position + Vector2(2.0, 9.0), "%s %.0f" % [label, peak],
+			HORIZONTAL_ALIGNMENT_LEFT, area.size.x - 4.0, 9, DIM)
+
 var failures: int = 0
 var checks: int = 0
 var evidence_dir: String = ""
 var captures: Array[String] = []
+var graphical_history_receipts: Array[Dictionary] = []
 
 
 func check(value: bool, label: String) -> void:
@@ -250,9 +281,148 @@ func overlay_cases() -> void:
 	await process_frame
 
 
+func prime_history(overlay: Control, gaps: bool, isolated: bool) -> void:
+	# Fill and wrap the actual model ring before injecting unavailable graph
+	# samples. The observer is stopped so real time cannot replace this fixture.
+	var now: int = 1000000
+	var ticks: int = 0
+	var publications: int = 0
+	overlay.model.reset(now)
+	for index: int in range(Model.CAPACITY + 17):
+		now += 160000 + (index % 7) * 10000
+		ticks += 24 if index % 19 == 0 else 2
+		publications += 20 if index % 23 == 0 else 1
+		overlay.model.observe_frame(now)
+		overlay.model.sample(now, observation(now, ticks, publications))
+	overlay._history = overlay.model.history()
+	for key: String in ["frame_peak_ms", "native_steps_per_second", "material_publications_per_second"]:
+		var values: PackedFloat64Array = overlay._history[key]
+		if isolated:
+			values.fill(-1.0)
+			values[37] = 25.0
+			values[60] = NAN
+			values[74] = INF
+		elif gaps:
+			for index: int in range(30, 46):
+				values[index] = -1.0
+			for index: int in range(56, 63):
+				values[index] = NAN
+		overlay._history[key] = values
+	overlay._build_lines()
+	overlay.queue_redraw()
+
+
+func chart_area(overlay: Control, index: int) -> Rect2:
+	var width: float = (overlay.size.x - 16.0) / 3.0
+	return Rect2(6.0 + float(index) * (width + 2.0), 6.0 + float(overlay._lines.size()) * Overlay.LINE_HEIGHT, width, 27.0)
+
+
+func graph_color(pixel: Color, expected: Color) -> bool:
+	return absf(pixel.r - expected.r) < 0.03 and absf(pixel.g - expected.g) < 0.03 and absf(pixel.b - expected.b) < 0.03
+
+
+func graph_pixels(frame: Image, area: Rect2, color: Color, factor: float, column: int = -1) -> int:
+	# Exclude the legend: count only the actual colored trace below its label.
+	var first := Vector2i((area.position + Vector2(0, 10)) * factor)
+	var end := Vector2i((area.end * factor).ceil()).min(frame.get_size())
+	var count: int = 0
+	for y: int in range(first.y, end.y):
+		for x: int in range(first.x if column < 0 else column, end.x if column < 0 else column + 1):
+			if graph_color(frame.get_pixel(x, y), color):
+				count += 1
+	return count
+
+
+func full_history_graphics() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var prior_scale_size: Vector2i = root.content_scale_size
+	var prior_factor: float = root.content_scale_factor
+	var prior_size: Vector2i = root.size
+	root.content_scale_size = Vector2i.ZERO
+	root.size = Vector2i(1000, 600)
+	var host := FakeHost.new()
+	var wb := FakeWorkbench.new()
+	wb.host = host
+	root.add_child(host)
+	host.add_child(wb)
+	host.add_child(host.world_view)
+	host.world_view.size = Vector2(900, 480)
+	var overlay := Overlay.new()
+	var reference := SegmentReference.new()
+	overlay.mount(wb)
+	reference.mount(wb)
+	for target: Control in [overlay, reference]:
+		target.set_enabled(true)
+		target.set_process(false)
+	for caption: Dictionary in [{"text":"Batched endpoint pairs", "x":20}, {"text":"Frozen individual-segment reference", "x":400}]:
+		var label := Label.new()
+		label.text = caption.text
+		label.position = Vector2(caption.x, 12)
+		host.add_child(label)
+	for fixture: Dictionary in [
+			{"name":"compact-full96", "expanded":false, "gaps":false, "isolated":false, "scale":1.0, "canvas_width":900},
+			{"name":"expanded-full96-gaps", "expanded":true, "gaps":true, "isolated":false, "scale":1.0, "canvas_width":900},
+			{"name":"scaled-compact-full96-gaps", "expanded":false, "gaps":true, "isolated":false, "scale":1.25, "canvas_width":260},
+			{"name":"expanded-full96-isolated", "expanded":true, "gaps":false, "isolated":true, "scale":1.0, "canvas_width":900}]:
+		root.content_scale_factor = fixture.scale
+		host.world_view.size.x = fixture.canvas_width
+		overlay.set_expanded(fixture.expanded)
+		reference.set_expanded(fixture.expanded)
+		overlay._place()
+		reference._place()
+		overlay.position = Vector2(20, 40)
+		reference.position = Vector2(400, 40)
+		prime_history(overlay, fixture.gaps, fixture.isolated)
+		reference.model = overlay.model
+		reference._history = overlay._history.duplicate(true)
+		# Expanded diagnostic self-timing text must be identical for this
+		# framebuffer comparison; the ordinary counters themselves are untouched.
+		reference._lines = overlay._lines.duplicate()
+		reference.queue_redraw()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		await capture(overlay, "netgraph-" + fixture.name + ".png")
+		var frame: Image = root.get_texture().get_image()
+		var transform: Transform2D = root.get_final_transform() * overlay.get_global_transform_with_canvas()
+		var reference_transform: Transform2D = root.get_final_transform() * reference.get_global_transform_with_canvas()
+		var factor: float = transform.x.x
+		var dimensions := Vector2i((overlay.size * factor).ceil())
+		var image: Image = frame.get_region(Rect2i(Vector2i((transform * Vector2.ZERO).round()), dimensions))
+		var expected: Image = frame.get_region(Rect2i(Vector2i((reference_transform * Vector2.ZERO).round()), dimensions))
+		check(overlay.model.diagnostics().history_size == 96 and overlay._history.times_usec.size() == 96,
+			"actual wrapped model renders all 96 entries: " + fixture.name)
+		check(image.get_size() == dimensions and image.get_data() == expected.get_data(),
+			"actual batched framebuffer equals frozen segment renderer: " + fixture.name)
+		var counts: Array[int] = []
+		for index: int in range(3):
+			var area: Rect2 = chart_area(overlay, index)
+			var color: Color = [Overlay.FRAME_COLOR, Overlay.NATIVE_COLOR, Overlay.PUBLICATION_COLOR][index]
+			var count: int = graph_pixels(image, area, color, factor)
+			counts.append(count)
+			check(count == 0 if fixture.isolated else count > 10,
+				"actual trace coverage respects isolated/finite samples: " + fixture.name + " chart " + str(index))
+			if fixture.gaps:
+				var times: PackedInt64Array = overlay._history.times_usec
+				var x: float = area.end.x - float(times[-1] - times[37]) / float(Model.CAPACITY * Model.REFRESH_USEC) * area.size.x
+				check(graph_pixels(image, area, color, factor, int(x * factor)) == 0,
+					"unavailable interval remains visibly disconnected: " + fixture.name + " chart " + str(index))
+		graphical_history_receipts.append({"case":fixture.name, "history_size":96,
+			"ui_scale":factor, "pixels":[dimensions.x, dimensions.y],
+			"framebuffer_equal":image.get_data() == expected.get_data(), "colored_trace_pixels":counts,
+			"reference_segments":reference.segment_counts.duplicate(),
+			"scope":"actual graphical framebuffer versus frozen individual-line renderer; not a performance measurement"})
+	host.queue_free()
+	await process_frame
+	root.content_scale_factor = prior_factor
+	root.content_scale_size = prior_scale_size
+	root.size = prior_size
+
+
 func run() -> void:
 	model_cases()
 	await overlay_cases()
+	await full_history_graphics()
 	if not evidence_dir.is_empty():
 		DirAccess.make_dir_recursive_absolute(evidence_dir)
 		var file := FileAccess.open(evidence_dir.path_join("netgraph-controls.json"), FileAccess.WRITE)
@@ -260,6 +430,7 @@ func run() -> void:
 			file.store_string(JSON.stringify({"schema":1, "checks":checks, "failures":failures,
 				"engine":Engine.get_version_info().string, "platform":OS.get_name(),
 				"display_server":DisplayServer.get_name(), "captures":captures,
+				"graphical_history_receipts":graphical_history_receipts,
 				"scope":"deterministic metric controls and mounted graphical presentation fixture; full native Workbench qualification is separate"}, "\t") + "\n")
 			file.close()
 		else:
