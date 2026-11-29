@@ -148,6 +148,10 @@ func camera_modes() -> void:
 	event_key(KEY_ESCAPE)
 	check(not ui._pan,"Escape cancels camera drag without toggling Pause")
 	event_mouse(root,point,MOUSE_BUTTON_MIDDLE,false)
+	event_mouse(root,point,MOUSE_BUTTON_MIDDLE,true)
+	origin = host.camera_origin
+	event_motion(root,point-Vector2(20,20),Vector2(-20,-20),0)
+	check(not ui._pan and host.camera_origin==origin,"motion with no held middle button retires a missed release without moving camera")
 
 func native_busy_navigation() -> void:
 	reset_view()

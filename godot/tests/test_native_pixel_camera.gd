@@ -407,9 +407,12 @@ func mounted() -> void:
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_MIDDLE
 	press.pressed = true
+	press.button_mask = MOUSE_BUTTON_MASK_MIDDLE
 	press.position = area.get_center()
 	bench._world_input(press)
 	var drag := InputEventMouseMotion.new()
+	# Mirror a real held middle drag; a zero mask means the button was released.
+	drag.button_mask = MOUSE_BUTTON_MASK_MIDDLE
 	drag.position = press.position
 	drag.relative = Vector2(1.0/screen.x.length(),0)
 	bench._world_input(drag)
@@ -421,6 +424,7 @@ func mounted() -> void:
 	check(near((host.presentation_camera_origin()-shown_pre_pan)*pixels_per_cell,Vector2(-1,0),0.002),
 		"one physical drag pixel moves displayed world by one physical pixel")
 	press.pressed = false
+	press.button_mask = 0
 	bench._world_input(press)
 	bench._set_view(Vector2(-100,-100),Vector2i(240,135))
 	check(host.camera_origin == Vector2.ZERO,"negative camera clamps to World origin")
