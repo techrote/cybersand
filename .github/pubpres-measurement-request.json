@@ -1,18 +1,18 @@
 {
   "schema": "pubpres-mainline-measurement-intent-v1",
   "phase": "measure",
-  "candidate_commit": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+  "candidate_commit": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
   "candidate_controls": {
     "mode": "exact-source-controls",
     "frozen": {
       "kind": "candidate-frozen",
-      "run_id": 46203374223,
+      "run_id": 46206996960,
       "attempt": 1,
-      "artifact_id": 15286837892,
-      "name": "pubpres-mainline-qualified-windows-frozen-46203374223-1",
-      "size_in_bytes": 18444519,
-      "digest": "sha256:6f2fb791605f1c8234b8a537ce02e52a069e1bc7b10c87ef43ce668d829899f2",
-      "head_sha": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+      "artifact_id": 15288109133,
+      "name": "pubpres-mainline-qualified-windows-frozen-46206996960-1",
+      "size_in_bytes": 18445141,
+      "digest": "sha256:2a784e122923508396805af70c7d45b9b98ecf9a3955bf76dca5b46fe8515ba4",
+      "head_sha": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
       "head_branch": "codex/pubpres-playability-final-001-20261124",
       "focus": "frozen",
       "producer_job": "qualification-windows-frozen",
@@ -22,13 +22,13 @@
     },
     "water": {
       "kind": "candidate-water",
-      "run_id": 46203374223,
+      "run_id": 46206996960,
       "attempt": 1,
-      "artifact_id": 15287117485,
-      "name": "pubpres-mainline-qualified-windows-water-46203374223-1",
-      "size_in_bytes": 18132878,
-      "digest": "sha256:e5da4a6f2b41a5164cab964c586f7959f64c8d1b318ef7fea02b487047d9e264",
-      "head_sha": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+      "artifact_id": 15288771899,
+      "name": "pubpres-mainline-qualified-windows-water-46206996960-1",
+      "size_in_bytes": 18138948,
+      "digest": "sha256:b7aee96e7dcbe5160c34b7c5bac947099ac9677ee89e1c61e54843e0c1abbca6",
+      "head_sha": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
       "head_branch": "codex/pubpres-playability-final-001-20261124",
       "focus": "water",
       "producer_job": "qualification-windows-water",
@@ -38,7 +38,9 @@
     }
   },
   "cases": [
-    "freemass_2048_follow"
+    "wave_512_follow",
+    "wave_1024_follow_4",
+    "wave_gameplay_2048_follow"
   ],
   "evidence": {
     "runtime": {
@@ -67,5 +69,5 @@
     }
   },
   "physical_acceptance": "HOLD",
-  "request_sha256": "db36771bca3b22106fa6692b812eba24eb8e443a6bdc4e3d4ceaf816b3c1661b"
+  "request_sha256": "abc01de5f2f4039c9f37c7a6399954a36ae3598725376bd80b6c8713e0dd2b5b"
 }
