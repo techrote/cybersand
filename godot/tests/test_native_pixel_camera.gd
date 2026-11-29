@@ -23,6 +23,7 @@ var editor: Control
 var native_receipts: Array[Dictionary] = []
 var moving_follow_receipts: Array[Dictionary] = []
 var root_stretch_receipts: Array[Dictionary] = []
+var geometry_receipts: Array[Dictionary] = []
 var mounted_bounds_receipt: Dictionary = {}
 var moving_follow_invalid := false
 var rotating_follow_enabled: bool = OS.get_environment("CYBERSAND_TEST_ROTATING_FOLLOW") == "1"
@@ -243,11 +244,54 @@ func local(cell: Vector2i) -> Vector2:
 		host.current_view_size,host.view_content_rect())
 
 
+func presented_geometry_current() -> bool:
+	var frame: Dictionary = host.workbench_presentation_frame
+	return frame.has_all(["camera_requested","view_size","content_rect","screen_transform"]) \
+		and frame.camera_requested == host.camera_origin and frame.view_size == host.current_view_size \
+		and frame.content_rect == host.view_content_rect() \
+		and frame.screen_transform.is_equal_approx(renderer_screen_transform())
+
+
+func await_presented_geometry(label: String) -> bool:
+	# Setup changes can queue both Container layout and a new presentation.
+	# A process_frame resumes before those nodes run. Wait for a real rendered
+	# frame whose submitted geometry matches the coordinates this fixture will
+	# generate; never combine an old presented camera with a newer live rect.
+	var deadline := Time.get_ticks_msec()+10000
+	var graphical: bool = DisplayServer.get_name() != "headless"
+	var draws: Array[int] = [0]
+	var observe_draw := func() -> void: draws[0] += 1
+	if graphical: RenderingServer.frame_post_draw.connect(observe_draw)
+	var inspected_draw := 0
+	var coherent := false
+	while Time.get_ticks_msec() < deadline:
+		# A withheld render still lets this process-frame deadline progress.
+		# Inspect each actual draw at most once; a stale draw cannot qualify
+		# geometry that the renderer has not subsequently submitted.
+		await process_frame
+		if graphical and draws[0] == inspected_draw: continue
+		inspected_draw = draws[0]
+		if presented_geometry_current():
+			var frame: Dictionary = host.workbench_presentation_frame
+			geometry_receipts.append({"case":label,"draws_waited":draws[0],"graphical":graphical,
+				"window":[root.size.x,root.size.y],"root_scale_size":[root.content_scale_size.x,root.content_scale_size.y],
+				"requested_camera":str(host.camera_origin),"submitted_camera_request":str(frame.camera_requested),
+				"current_view":str(host.current_view_size),"submitted_view":str(frame.view_size),
+				"current_content":str(host.view_content_rect()),"submitted_content":str(frame.content_rect),
+				"current_screen":str(renderer_screen_transform()),"submitted_screen":str(frame.screen_transform)})
+			coherent = true
+			break
+		if host.simulation_worker.has_failed(): break
+	if graphical: RenderingServer.frame_post_draw.disconnect(observe_draw)
+	return check(coherent,label+" receives coherent presented camera and layout within its bound")
+
+
 func gesture(tool: String, first: Vector2i, last: Vector2i, material_id: int = 58,
 		button: int = MOUSE_BUTTON_LEFT) -> void:
 	editor.select_tool(tool)
 	editor.select_material(material_id)
 	bench._tool.select(0)
+	if not await await_presented_geometry(tool+" target setup"): return
 	var press := InputEventMouseButton.new()
 	press.button_index = button
 	press.pressed = true
@@ -299,7 +343,7 @@ func mounted() -> void:
 	host.camera_follow_enabled = false
 	bench._zoom = 1
 	bench._set_view(Vector2(24.75,20.5),Vector2i(480,270))
-	await process_frame
+	if not await await_presented_geometry("initial mounted camera"): return
 	var area: Rect2 = host.view_content_rect()
 	var anchor_local: Vector2 = area.position + area.size*Vector2(0.73,0.31)
 	var anchor_before: Vector2 = Camera.local_to_world(anchor_local,host.camera_origin,host.current_view_size,area)
@@ -337,7 +381,12 @@ func mounted() -> void:
 	await mounted_sample_bounds()
 
 	bench._set_view(Vector2(24.75,20.75),Vector2i(240,135))
-	await process_frame
+	check(not presented_geometry_current(),"geometry fence rejects an unsubmitted camera request")
+	if not await await_presented_geometry("restored fractional camera"): return
+	var ready_size: Vector2 = host.world_view.size
+	host.world_view.size = ready_size-Vector2(7,5)
+	check(not presented_geometry_current(),"geometry fence rejects live layout changed after the last submitted frame")
+	host.world_view.size = ready_size
 	check(not host.presentation_camera_origin().is_equal_approx(host.presentation_camera_origin().floor()),
 		"mounted camera retains a fractional presented origin")
 	# Test the actual physical pixel addressed by the mouse, including the
@@ -558,8 +607,7 @@ func mounted_sample_bounds() -> void:
 	host.world_view.position = saved_position
 	host.world_view.size = saved_size
 	root.size = saved_window
-	await process_frame
-	await process_frame
+	await await_presented_geometry("restored native-window layout after inverse-clipping probe")
 
 
 func root_canvas_stretch() -> void:
@@ -841,12 +889,14 @@ func run() -> void:
 		"cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so")
 	var result := {"schema":"native-pixel-camera-v1","checks":checks,"failures":failures,
 		"platform":OS.get_name(),"engine":Engine.get_version_info(),
+		"display_server":DisplayServer.get_name(),"headless":DisplayServer.get_name()=="headless",
 		"engine_sha256":FileAccess.get_sha256(OS.get_executable_path()),
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"transform_sha256":FileAccess.get_sha256("res://scripts/pixel_camera_transform.gd"),
 		"source_hashes":source_hashes,"native_runtime_sha256":FileAccess.get_sha256(native_path),
 		"native_receipts":native_receipts,"moving_follow_receipts":moving_follow_receipts,
-		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt}
+		"root_stretch_receipts":root_stretch_receipts,"mounted_bounds_receipt":mounted_bounds_receipt,
+		"geometry_receipts":geometry_receipts}
 	if rotating_follow_enabled:
 		result["rotating_follow"] = {"initial_speed_radians_per_second":ROTATING_FOLLOW_INITIAL_SPEED,
 			"threshold_radians_per_second":ROTATING_FOLLOW_MIN_SPEED,"fast_steps":fast_rotation_samples,
