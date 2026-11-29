@@ -192,6 +192,7 @@ func run() -> void:
 func finish() -> void:
 	print("ART_WORKFLOW_RECOVERY_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"http_requests":http_requests,
 		"model_calls":0,"ordinary_completions":ordinary_completions,"final_material_sha256":final_material_hash,
+		"final_material_scope":"Relay Nine region at verified completion, before separate history/conflict/drift controls",
 		"frames":captured_frames,"display":DisplayServer.get_name(),"evidence_kind":"actual native Workbench, one explicitly authorized deterministic loopback response"}))
 	if main!=null: main.queue_free(); await process_frame
 	quit(0 if failures.is_empty() else 1)

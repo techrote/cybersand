@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "frozen_date": "2026-11-29",
+  "purpose": "Additive workflow 003 owner routes and authority boundaries; no change to frozen historical questions.",
+  "questions": [
+    {
+      "id": "CREATIVE-WORKFLOW-001",
+      "query": "What changes between Rapid prototype, Guided, Structured collaborative and Advanced Art and Architecture workflows?",
+      "canonical": ["systems/creative-workflow-modes.md"],
+      "facts": ["Modes change navigation and disclosure of detail over the same native owners.", "All initial modes retain one-shot request disclosure and explicit per-stage native approval.", "Guided is the initial mode; live AutoArt and whole-plan authorization are not enabled."],
+      "sources": ["../godot/scripts/creative_workflow_policy.gd"]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-002",
+      "query": "Can I inspect another model context or correct an invalid Art proposal locally without losing my reusable geometry?",
+      "canonical": ["operations/art-architecture-workflow-003-evaluation.md", "systems/art-native-context-proposals.md"],
+      "facts": ["Next-request disclosure is distinct from the proposal-bound capture.", "An invalid revision preserves the earlier valid proposal; local correction must recompile and obtain fresh preview and native approval.", "Real source, material, ownership, region and protection changes still refuse."],
+      "sources": ["../godot/scripts/art_collaboration_session.gd", "../godot/scripts/art_collaboration_workspace.gd"]
+    },
+    {
+      "id": "CREATIVE-WORKFLOW-003",
+      "query": "How do I find a foundation template, snap a pier and verify native Architecture construction?",
+      "canonical": ["operations/art-architecture-workflow-003-evaluation.md"],
+      "facts": ["Add curated templates on the routine Modules page; set the allowed region and destination, then propose, inspect and separately approve.", "Connector candidates use inspected native targets; declarations do not prove installed contact.", "Actual native results, Undo/Redo and choosing the next part remain visible; the gallery specimen has adjacent material without an invented compatible connector."],
+      "sources": ["../godot/scripts/batch_lab/architecture_stage_panel.gd", "../godot/tests/test_architecture_workflow_003.gd"]
+    }
+  ]
+}

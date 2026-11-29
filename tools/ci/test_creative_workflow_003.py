@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Adversarial receipt and package tests; these do not execute a native World."""
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools/ci"))
+import run_creative_workflow_003 as runner
+import package_creative_workflow_003 as package
+
+SOURCE = "a" * 40
+TREE = "b" * 40
+NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+PROCESS = "FIXTURE_CONTRACT: 1 checks, 0 failures\n"
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def proof(graphical: bool = False) -> dict:
+    return {
+        "schema": runner.SCHEMA,
+        "status": "passed",
+        "source": {"commit": SOURCE, "tree": TREE, "clean": True},
+        "graphical": graphical,
+        "platform": "windows",
+        "runtime": {"version": runner.VERSION, "engine_sha256": "c" * 64,
+                    "payloads": {NATIVE: "d" * 64, RAPIER: "e" * 64}},
+        "cases": [{"name": name, "status": "passed", "exit_code": 0,
+                   "timed_out": False, "log_sha256": digest(PROCESS.encode()),
+                   "result": runner.parse_result(PROCESS)}
+                  for name in (runner.DISPLAYED if graphical else runner.HEADLESS)],
+    }
+
+
+def write_package(root: Path) -> dict:
+    """Minimal bytes for inventory tests; explicitly no real executable payload."""
+    values = {
+        "qualification/headless.json": json.dumps(proof()).encode(),
+        "qualification/displayed.json": json.dumps(proof(True)).encode(),
+        "Open Workbench.cmd": b"@echo Unit fixture, not an executable evaluator\r\n",
+    }
+    for name, data in values.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    identity = {"schema": "art-workbench-final-evaluator-v1", "programme": package.PROGRAMME,
+                "source_commit": SOURCE, "source_tree": TREE,
+                "files_sha256": {name: digest(data) for name, data in values.items()}}
+    (root / package.retained.MANIFEST).write_text(json.dumps(identity), encoding="utf-8")
+    return identity
+
+
+class ProcessReceiptTests(unittest.TestCase):
+    def test_parse_both_existing_result_shapes(self) -> None:
+        self.assertEqual(runner.parse_result(PROCESS)["checks"], 1)
+        self.assertEqual(runner.parse_result('ACTUAL_RESULT {"checks":12,"failures":[],"model_calls":0}\n')["checks"], 12)
+
+    def test_original_failures_and_absent_assertions_are_not_success(self) -> None:
+        negatives = ["", "FIXTURE_CONTRACT: 0 checks, 0 failures\n",
+                     "FIXTURE_CONTRACT: 8 checks, 1 failures\n",
+                     PROCESS + "SCRIPT ERROR: delayed teardown error\n",
+                     "RESULT {\"checks\":4,\"failures\":[\"stale source accepted\"]}\n",
+                     "RESULT {\"checks\":true,\"failures\":0}\n",
+                     "RESULT {\"checks\":4,\"failures\":0,\"model_calls\":1}\n"]
+        for text in negatives:
+            with self.subTest(log=text):
+                with self.assertRaises(ValueError):
+                    runner.parse_result(text)
+
+    def test_exact_windows_source_and_both_campaigns(self) -> None:
+        for graphical in (False, True):
+            value = proof(graphical)
+            self.assertIs(runner.validate_summary(value, SOURCE, TREE, graphical), value)
+            for field, changed in (("commit", "f" * 40), ("tree", "f" * 40), ("clean", False)):
+                altered = deepcopy(value)
+                altered["source"][field] = changed
+                with self.subTest(graphical=graphical, field=field):
+                    with self.assertRaises(ValueError):
+                        runner.validate_summary(altered, SOURCE, TREE, graphical)
+            for field, changed in (("platform", "linux"), ("graphical", not graphical), ("status", "running")):
+                altered = deepcopy(value)
+                altered[field] = changed
+                with self.subTest(graphical=graphical, field=field):
+                    with self.assertRaises(ValueError):
+                        runner.validate_summary(altered, SOURCE, TREE, graphical)
+
+    def test_missing_duplicate_reordered_and_failed_cases_refuse(self) -> None:
+        value = proof()
+        negatives = [value["cases"][:-1], value["cases"] + [value["cases"][0]], list(reversed(value["cases"]))]
+        for rows in negatives:
+            altered = deepcopy(value)
+            altered["cases"] = rows
+            with self.assertRaises(ValueError):
+                runner.validate_summary(altered, SOURCE, TREE, False)
+        for field, changed in (("status", "running"), ("exit_code", 1), ("timed_out", True), ("log_sha256", "missing")):
+            altered = deepcopy(value)
+            altered["cases"][0][field] = changed
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    runner.validate_summary(altered, SOURCE, TREE, False)
+
+    def test_runtime_proof_cannot_omit_or_retarget_dependencies(self) -> None:
+        for payloads in ({}, {NATIVE: "d" * 64}, {NATIVE: "d" * 64, RAPIER: "e" * 64, "../outside": "f" * 64},
+                         {NATIVE: "not-a-hash", RAPIER: "e" * 64}):
+            altered = proof()
+            altered["runtime"]["payloads"] = payloads
+            with self.subTest(payloads=payloads):
+                with self.assertRaises(ValueError):
+                    runner.validate_summary(altered, SOURCE, TREE, False)
+        for field, changed in (("version", "4.7.2.stable.official"), ("engine_sha256", "unknown")):
+            altered = proof()
+            altered["runtime"][field] = changed
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    runner.validate_summary(altered, SOURCE, TREE, False)
+
+    def test_dirty_source_cannot_qualify_package(self) -> None:
+        with patch.object(runner, "git", side_effect=[" M godot/scripts/art_collaboration_session.gd"]):
+            with self.assertRaises(ValueError):
+                runner.source_identity(False, False)
+        with patch.object(runner, "git", side_effect=[" M godot/scripts/art_collaboration_session.gd", SOURCE, TREE]):
+            self.assertFalse(runner.source_identity(False, True)["clean"])
+        with patch.object(runner, "git", side_effect=["?? evidence/process.log\n?? godot/tests/new.gd.uid", SOURCE, TREE]):
+            self.assertTrue(runner.source_identity(False, False)["clean"])
+
+    def test_modified_assertion_summary_cannot_reuse_original_log_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            value = proof()
+            for case in value["cases"]:
+                folder = root / case["name"]
+                folder.mkdir()
+                (folder / "process.log").write_text(PROCESS, encoding="utf-8")
+            value["cases"][0]["result"]["checks"] = 99
+            summary = root / "summary.json"
+            summary.write_text(json.dumps(value), encoding="utf-8")
+            args = argparse.Namespace(headless=summary, displayed=root / "unused.json", engine=root / "not-run.exe")
+            with patch.object(package.retained, "git", side_effect=[SOURCE, TREE]), patch.object(package.retained, "build") as build:
+                with self.assertRaisesRegex(ValueError, "Original log differs"):
+                    package.build(args)
+                build.assert_not_called()
+
+
+class PackageInventoryTests(unittest.TestCase):
+    def test_inventory_tamper_refuses(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write_package(root)
+            self.assertEqual(package.verify(root)["source_commit"], SOURCE)
+            (root / "Open Workbench.cmd").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Packaged file changed"):
+                package.verify(root)
+
+    def test_escape_paths_refuse_before_retained_reader(self) -> None:
+        for path in ("../outside", "/outside", "C:/outside", "sub\\outside"):
+            with self.subTest(path=path), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                identity = write_package(root)
+                identity["files_sha256"][path] = "c" * 64
+                (root / package.retained.MANIFEST).write_text(json.dumps(identity), encoding="utf-8")
+                with patch.object(package.retained, "verify") as retained_verify:
+                    with self.assertRaises(ValueError):
+                        package.verify(root)
+                    retained_verify.assert_not_called()
+
+    def test_symlink_escape_refuses_before_read(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "package"
+            root.mkdir()
+            identity = write_package(root)
+            outside = Path(temp) / "outside"
+            outside.write_bytes(b"outside")
+            try:
+                (root / "linked").symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("Host cannot create a symlink; textual path attacks are tested separately")
+            identity["files_sha256"]["linked"] = digest(b"outside")
+            (root / package.retained.MANIFEST).write_text(json.dumps(identity), encoding="utf-8")
+            with patch.object(package.retained, "verify") as retained_verify:
+                with self.assertRaisesRegex(ValueError, "escapes package"):
+                    package.verify(root)
+                retained_verify.assert_not_called()
+
+    def test_unhashed_qualification_file_refuses(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            identity = write_package(root)
+            del identity["files_sha256"]["qualification/headless.json"]
+            (root / package.retained.MANIFEST).write_text(json.dumps(identity), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                package.verify(root)
+
+    def test_zip_excludes_generated_profiles_and_diagnostics(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "Fixture Package"
+            root.mkdir()
+            identity = write_package(root)
+            for name in ("profile/provider-settings.json", "diagnostics/private-traffic.jsonl", "godot/.godot/cache"):
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("PRIVATE UNIT TEST SENTINEL", encoding="utf-8")
+            archive = package.archive(root)
+            with zipfile.ZipFile(archive) as opened:
+                expected = {root.name + "/" + name for name in [*identity["files_sha256"], package.retained.MANIFEST]}
+                self.assertEqual(set(opened.namelist()), expected)
+                self.assertNotIn(b"PRIVATE UNIT TEST SENTINEL", b"".join(opened.read(name) for name in opened.namelist()))
+            self.assertEqual(archive.with_suffix(".zip.sha256").read_text().split()[0], digest(archive.read_bytes()))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

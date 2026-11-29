@@ -10,6 +10,20 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Art and Architecture workflow 003 — 2026-11-29
+
+**Current implementation candidate / Draft/HOLD:** owner-activated #789 starts
+from accepted main `ac17b84c269614e161a387eca255b3d8d199de12`, after the #780
+Art/Architecture integration and #784 evaluator completion. The
+[owner route](../operations/art-architecture-workflow-003-evaluation.md) and
+[shared presentation contract](../systems/creative-workflow-modes.md) cover
+separate request/proposal captures, local proposal recovery, explicit disclosure,
+routine module/snap discovery and native result/next-action presentation.
+Rapid, Guided, Structured and Advanced preserve per-stage native approval.
+No live AutoArt, whole-plan grant, #790 wizard, generic camera/toolbar change or
+ObjectShard work is activated. Exact-source platform evidence belongs to the
+successor PR; genuine-model and physical-owner acceptance remain pending.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
