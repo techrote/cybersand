@@ -607,6 +607,15 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
     "issue": 717, "pr": 800},)
 
+
+# WB800-03: bound hard-surface bit copies by host size and representable coordinates.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "95d0409161d854aa11d6f1620645ae702ba379d1c76a72563f1a0f70239fc71c",
+    "to_lf_sha256": "ff834290732d8c83dafd35a35dc3b865e43e820ad377834bb9a740b8a1892972",
+    "source_commit": "0b374c087e3b59d6dcba0d0ad901bc5a7c43b6ff",
+    "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
