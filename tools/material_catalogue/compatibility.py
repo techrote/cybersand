@@ -589,6 +589,15 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "issue": 717, "pr": 767},)
 
 
+
+# Read-only bulk stored-lane copy for construction-time payload capture.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "bb3a7c70b26c8a844aee528e15a63028cc044623cd5e3d370595c6312d3acbab",
+    "source_commit": "7ec79993450f405ed47ed4f81d9350ac11a54658",
+    "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
