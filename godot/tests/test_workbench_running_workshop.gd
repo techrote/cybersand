@@ -13,8 +13,9 @@ const MAX_EXAMPLES := 24
 # origin. A later process/draw observer can already be one or more steps ahead.
 class ObservedHost extends "res://scripts/main.gd":
 	var physical_oracle := {}
-	func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: Dictionary = {}) -> void:
-		super._capture_workbench_actor_frame(snapshot, initial)
+	func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: Dictionary = {},
+			completed_structural_interval: bool = false) -> void:
+		super._capture_workbench_actor_frame(snapshot, initial, completed_structural_interval)
 		if physical_actor_session == null or snapshot == null or not rapier_bridge is WorkbenchBridge: return
 		var poses := {}
 		for rid: RID in rapier_bridge._body_rids:

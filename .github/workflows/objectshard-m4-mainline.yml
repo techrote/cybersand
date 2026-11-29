@@ -1,0 +1,887 @@
+# Explicit owner-authorized qualification while this one integration PR remains Draft/HOLD.
+name: ObjectShard M4 accepted-main convergence and Windows delivery
+'on':
+  push:
+    branches:
+    - integration/objectshard-m4-convergence-20261129
+    paths:
+    - .github/objectshard-mainline-run.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: objectshard-mainline-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  PYTHONUTF8: '1'
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PUBPRES_MAIN: ac17b84c269614e161a387eca255b3d8d199de12
+  PUBPRES_OWNER: ba6d8de45bd4d38717d92bdece7153bff115c0f0
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+jobs:
+  admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      phase: ${{ steps.request.outputs.phase }}
+      runtime_run: ${{ steps.request.outputs.runtime_run }}
+      runtime_attempt: ${{ steps.request.outputs.runtime_attempt }}
+      runtime_source: ${{ steps.request.outputs.runtime_source }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+        lfs: false
+    - name: Admit exact integration source and fixed owner boundaries
+      id: request
+      run: |
+        python3 tools/ci/check_ci_provider_policy.py
+        python3 -m unittest discover -s tools/objectshard_mainline -p 'test_*.py'
+        python3 tools/objectshard_mainline/campaign_request.py
+  runtimes:
+    needs: admission
+    if: needs.admission.outputs.phase == 'build' || needs.admission.outputs.phase == 'delivery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        platform:
+        - linux
+        - windows
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Stage three independent source roles and one pinned dependency
+      run: |
+        set -euo pipefail
+        git worktree add --detach "$RUNNER_TEMP/pubpres-main" "$PUBPRES_MAIN"
+        git worktree add --detach "$RUNNER_TEMP/pubpres-owner" "$PUBPRES_OWNER"
+        python3 -m venv "$RUNNER_TEMP/pubpres-scons"
+        "$RUNNER_TEMP/pubpres-scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
+        git init "$RUNNER_TEMP/pubpres-godot-cpp"
+        git -C "$RUNNER_TEMP/pubpres-godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+        git -C "$RUNNER_TEMP/pubpres-godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
+        git -C "$RUNNER_TEMP/pubpres-godot-cpp" checkout --detach FETCH_HEAD
+    - name: Acquire exact Windows cross compiler
+      if: matrix.platform == 'windows'
+      run: |
+        set -euo pipefail
+        curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+        echo "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+        mkdir "$RUNNER_TEMP/pubpres-llvm-mingw"
+        tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/pubpres-llvm-mingw" --strip-components=1
+        ln -s llvm-ar "$RUNNER_TEMP/pubpres-llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+    - name: Build independent accepted-main, owner-evaluated and integrated native runtimes
+      env:
+        PLATFORM: ${{ matrix.platform }}
+        GODOT_CPP_ROOT: ${{ runner.temp }}/pubpres-godot-cpp
+        SCONS_PYTHON: ${{ runner.temp }}/pubpres-scons/bin/python
+        SCONS_JOBS: '2'
+        CYBERSAND_REAL_CXX: /usr/bin/g++-13
+        LINUX_CXX: /usr/bin/g++-13
+        LLVM_MINGW_ROOT: ${{ runner.temp }}/pubpres-llvm-mingw
+        WINDOWS_CXX: ${{ runner.temp }}/pubpres-llvm-mingw/bin/x86_64-w64-mingw32-g++
+        PUBPRES_GODOT_CPP_BUILD_LOG: build/mainline-runtimes/godot-cpp.log
+      run: |
+        set -euo pipefail
+        mkdir -p build/mainline-runtimes
+        timeout 2400 bash tools/build_pinned_godot_cpp.sh "$PLATFORM" > build/mainline-runtimes/godot-cpp.log 2>&1
+        status=0
+        python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$RUNNER_TEMP/pubpres-main" --source-sha "$PUBPRES_MAIN" --output-dir build/mainline-runtimes/M || status=1
+        python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$RUNNER_TEMP/pubpres-owner" --source-sha "$PUBPRES_OWNER" --output-dir build/mainline-runtimes/P || status=1
+        python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$PWD" --source-sha "$GITHUB_SHA" --output-dir build/mainline-runtimes/C || status=1
+        if [[ "$status" != '0' ]]; then exit "$status"; fi
+        python3 tools/pubpres_mainline/verify_runtimes.py --runtime-root build/mainline-runtimes --accepted-main "$RUNNER_TEMP/pubpres-main" --owner-reference "$RUNNER_TEMP/pubpres-owner" --candidate "$PWD" --platform "$PLATFORM"
+    - name: Record source-matched native publication bundle
+      if: needs.admission.outputs.phase == 'delivery'
+      env:
+        PLATFORM: ${{ matrix.platform }}
+      run: |
+        set -euo pipefail
+        python3 tools/objectshard_mainline/production_runtime.py check-source --source-sha "$GITHUB_SHA"
+        python3 - <<'PY'
+        import json, os
+        from pathlib import Path
+        root=Path('build/mainline-runtimes/C')
+        r=json.loads((root/'PUBPRES-RUNTIME.json').read_bytes())
+        (root/'toolchain.txt').write_text(r['compiler_version']+'\nGodot-cpp '+r['godot_cpp_commit']+'\n',encoding='utf-8')
+        with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as out:
+            out.write('CANDIDATE_RUNTIME='+str(root/r['runtime_file'])+'\n')
+        PY
+        runtime_name=libcybersand_native.linux.x86_64.so
+        if [[ "$PLATFORM" == windows ]]; then runtime_name=cybersand_native.windows.x86_64.dll; fi
+        python3 tools/objectshard_mainline/production_runtime.py record --platform "$PLATFORM" --source-sha "$GITHUB_SHA" --runtime "build/mainline-runtimes/C/$runtime_name" --toolchain build/mainline-runtimes/C/toolchain.txt --bundle build/mainline-runtimes/production
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-runtimes-${{ matrix.platform }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/mainline-runtimes/
+        retention-days: 90
+        if-no-files-found: warn
+  native:
+    needs: admission
+    if: needs.admission.outputs.phase == 'build' || needs.admission.outputs.phase == 'delivery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        kind:
+        - normal
+        - sanitizers
+        - ownership
+    env:
+      CXX: g++-13
+      CC: gcc-13
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+    - name: Execute native material, Water, lifetime, continuation and ownership gates
+      env:
+        NATIVE_KIND: ${{ matrix.kind }}
+      run: |
+        set -euo pipefail
+        mkdir -p build/mainline-native
+        git rev-parse HEAD > build/mainline-native/source.txt
+        if [[ "$NATIVE_KIND" == 'normal' ]]; then
+          timeout 5400 make test wave-flow-test wave-spill-test wave-body-boundary-test wave-empty-derived-test material-baseline-test persistent-area-test persistent-area-residency-test worker-pool-test > build/mainline-native/normal.log 2>&1
+        elif [[ "$NATIVE_KIND" == 'sanitizers' ]]; then
+          timeout 5400 env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 make sanitize wave-flow-sanitize wave-body-boundary-sanitize wave-empty-derived-sanitize persistent-area-sanitize persistent-area-residency-sanitize worker-pool-sanitize > build/mainline-native/sanitizers.log 2>&1
+        else
+          timeout 1800 make worker-pool-thread-sanitize > build/mainline-native/thread-sanitizer.log 2>&1
+        fi
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-native-${{ matrix.kind }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: build/mainline-native/
+        retention-days: 90
+        if-no-files-found: warn
+  structural-native:
+    if: needs.admission.outputs.phase == 'build' || needs.admission.outputs.phase == 'delivery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: workspace/source
+    steps:
+    - name: Pinned read-only companion documentation
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+        path: workspace
+        persist-credentials: false
+    - name: Exact source and authenticated compatibility history
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: workspace/source
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Exact native source, ASan UBSan and ordinary World
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p evidence
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check > evidence/material-compatibility-gate.json
+        timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compiler.py --check > evidence/material-catalogue-check.json
+        python3 tools/objectshard/run_native_tests.py --output evidence/native --compiler g++-13 --sanitize --suite all --suite world --jobs 2 --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
+        python3 tools/objectshard/run_benchmarks.py --output evidence/retained-lab-native-budgets --compiler g++-13 --jobs 2 --ticks 1200 --repetitions 3 --qualify --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
+        python3 -m unittest discover -s tools/objectshard -p 'test_*.py' -v > evidence/qualification-contracts.log 2>&1
+        timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py' -v > evidence/material-compatibility.log 2>&1
+        timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/check_native_parity.py --output build/objectshard-m4-material-parity.json
+        cp build/objectshard-m4-material-parity.json evidence/material-native-parity.json
+        python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.log 2>&1
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-structural-native-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: workspace/source/evidence/
+        retention-days: 60
+    needs: admission
+  source-gates:
+    needs:
+    - admission
+    if: needs.admission.outputs.phase != 'hold'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: workspace/source
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+        path: workspace
+        persist-credentials: false
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        path: workspace/source
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Check documentation, palette/compiler identity and current source contracts
+      env:
+        CXX: g++-13
+        CC: gcc-13
+      run: |
+        set -euo pipefail
+        mkdir -p build/mainline-source
+        git rev-parse HEAD > build/mainline-source/source.txt
+        python3 tools/ci/check_docs.py > build/mainline-source/docs.json
+        python3 tools/ci/check_m11_consistency.py > build/mainline-source/m11.json
+        python3 tools/ci/check_ci_provider_policy.py > build/mainline-source/provider.json
+        python3 tools/material_catalogue/compatibility.py --check > build/mainline-source/compatibility.json
+        python3 tools/material_catalogue/compiler.py --check > build/mainline-source/compiler.json
+        python3 tools/material_catalogue/check_native_parity.py --output build/mainline-source/native-parity.json > build/mainline-source/native-parity.log 2>&1
+        python3 tools/docs/retrieval_eval.py --output build/mainline-source/retrieval.json > build/mainline-source/retrieval.log
+        python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/mainline-source/retrieval-challenges.json > build/mainline-source/retrieval-challenges.log
+        python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-pubpres-mainline.json --output build/mainline-source/retrieval-mainline.json > build/mainline-source/retrieval-mainline.log
+        # Combined source is qualified with explicit native overlays here. The
+        # unchanged source-sensitive repository gate runs after guarded publication
+        # stages the newly built runtimes, never against either predecessor binary.
+        python3 -m unittest discover -s tools/pubpres_mainline -p 'test_*.py' > build/mainline-source/driver-tests.log 2>&1
+        python3 -m unittest discover -s tools/ci -p 'test_portable_compiler_utf8.py' > build/mainline-source/compiler-metadata-tests.log 2>&1
+        python3 -m unittest discover -s tools/ci -p 'test_portable_lld.py' > build/mainline-source/linker-custody-tests.log 2>&1
+        python3 -m unittest discover -s tools/material_catalogue -p 'test_portable_linker.py' > build/mainline-source/linker-selection-tests.log 2>&1
+        python3 tools/ci/test_ramcache_strata_lab_package.py DependencyReceiptTests -v > build/mainline-source/compiler-package-integration-tests.log 2>&1
+        python3 -m unittest discover -s tools/ci -p 'test_portable_authoring_environment.py' > build/mainline-source/compiler-environment-tests.log 2>&1
+        git diff --check HEAD
+        python3 -m unittest discover -s tools/objectshard_mainline -p 'test_*.py' > build/mainline-source/objectshard-mainline-tests.log 2>&1
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-source-gates-${{ github.run_id }}-${{ github.run_attempt }}
+        path: workspace/source/build/mainline-source/
+        retention-days: 90
+        if-no-files-found: warn
+  features-linux:
+    name: features-linux-${{ matrix.mode }}
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        mode:
+        - ramcache
+        - strata
+        - shared
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      CXX: g++-13
+      CC: gcc-13
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-linux-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$RUNNER_TEMP/mainline-graphics"
+    - name: Execute complete accepted feature population
+      env:
+        MODE: ${{ matrix.mode }}
+      run: |
+        xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 tools/objectshard_mainline/qualification.py run --source "$PWD" --runtime runtimes/C --project "$PWD/godot" --engine "$GODOT_EXE" --mode "$MODE" --output "$RUNNER_TEMP/mainline-feature"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-feature-linux-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-feature/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  m4-linux:
+    name: M4 linux ${{ matrix.lane }}
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane:
+        - headless
+        - graphical
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-linux-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$RUNNER_TEMP/mainline-graphics"
+    - name: Execute unchanged M4 cases and integrated compounds
+      env:
+        LANE: ${{ matrix.lane }}
+      run: |
+        set -euo pipefail
+        if [[ "$LANE" == headless ]]; then
+          python3 tools/objectshard_mainline/run_m4.py --runtime runtimes/C --godot "$GODOT_EXE" --regressions --profile --output "$RUNNER_TEMP/m4-qualified"
+        else
+          xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' python3 tools/objectshard_mainline/run_m4.py --runtime runtimes/C --godot "$GODOT_EXE" --profile --render --output "$RUNNER_TEMP/m4-qualified"
+        fi
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-m4-linux-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |-
+          ${{ runner.temp }}/m4-qualified/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        retention-days: 90
+        if-no-files-found: warn
+        include-hidden-files: true
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+  production-linux:
+    name: Validate linux source-matched runtime
+    needs:
+    - admission
+    - runtimes
+    if: needs.admission.outputs.phase == 'delivery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-linux-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$RUNNER_TEMP/mainline-graphics"
+    - name: Execute exact native owner publication gates
+      run: |
+        python tools/objectshard_mainline/production_runtime.py test --platform linux --source-sha "$GITHUB_SHA" --godot-archive "$GODOT_ARCHIVE" --bundle runtimes/production
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      id: validated
+      with:
+        name: objectshard-mainline-production-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes/production/
+        retention-days: 90
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: failure()
+      with:
+        name: objectshard-mainline-production-linux-failed-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes/production/
+        retention-days: 90
+        if-no-files-found: warn
+    outputs:
+      artifact_id: ${{ steps.validated.outputs.artifact-id }}
+  features-windows:
+    name: features-windows-${{ matrix.mode }}
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: windows-2022
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        mode:
+        - ramcache
+        - strata
+        - shared
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CYBERSAND_LAB_CXX: C:\mingw64\bin\g++.exe
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-windows-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$env:RUNNER_TEMP/mainline-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
+    - name: Execute complete accepted feature population
+      env:
+        MODE: ${{ matrix.mode }}
+      run: |
+        python tools/objectshard_mainline/qualification.py run --source "$PWD" --runtime runtimes/C --project "$PWD/godot" --engine $env:GODOT_CONSOLE --mode $env:MODE --output "$env:RUNNER_TEMP/mainline-feature"
+        if ($LASTEXITCODE -ne 0) { throw 'Resulting-source Windows feature qualification failed' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-feature-windows-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-feature/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  m4-windows:
+    name: M4 windows ${{ matrix.lane }}
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: windows-2022
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane:
+        - headless
+        - graphical
+        - presentation
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-windows-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$env:RUNNER_TEMP/mainline-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
+    - name: Execute unchanged M4 cases and integrated compounds
+      env:
+        LANE: ${{ matrix.lane }}
+      run: |
+        $extra = @('--profile')
+        if ($env:LANE -eq 'headless') { $extra += '--regressions' }
+        elseif ($env:LANE -eq 'graphical') { $extra += '--render' }
+        else { $extra = @('--presentation') }
+        python tools/objectshard_mainline/run_m4.py --runtime runtimes/C --godot $env:GODOT_CONSOLE --output "$env:RUNNER_TEMP/m4-qualified" @extra
+        if ($LASTEXITCODE -ne 0) { throw 'Source-bound M4 execution failed' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-m4-windows-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |-
+          ${{ runner.temp }}/m4-qualified/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        retention-days: 90
+        if-no-files-found: warn
+        include-hidden-files: true
+    defaults:
+      run:
+        shell: pwsh
+  production-windows:
+    name: Validate windows source-matched runtime
+    needs:
+    - admission
+    - runtimes
+    if: needs.admission.outputs.phase == 'delivery'
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-windows-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$env:RUNNER_TEMP/mainline-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
+    - name: Execute exact native owner publication gates
+      run: |
+        python tools/objectshard_mainline/production_runtime.py test --platform windows --source-sha $env:GITHUB_SHA --godot-archive $env:GODOT_ARCHIVE --bundle runtimes/production
+        if ($LASTEXITCODE -ne 0) { throw 'Actual target runtime validation failed' }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      id: validated
+      with:
+        name: objectshard-mainline-production-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes/production/
+        retention-days: 90
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: failure()
+      with:
+        name: objectshard-mainline-production-windows-failed-${{ github.run_id }}-${{ github.run_attempt }}
+        path: runtimes/production/
+        retention-days: 90
+        if-no-files-found: warn
+    outputs:
+      artifact_id: ${{ steps.validated.outputs.artifact-id }}
+    defaults:
+      run:
+        shell: pwsh
+  package-windows:
+    name: Complete portable structural Workbench evaluator
+    needs:
+    - admission
+    - runtimes
+    - native
+    - structural-native
+    - source-gates
+    - m4-linux
+    - m4-windows
+    - features-linux
+    - features-windows
+    if: needs.admission.outputs.phase == 'delivery'
+    runs-on: windows-2022
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      JAVA_HOME: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+    outputs:
+      inner_sha256: ${{ steps.package.outputs.inner_sha256 }}
+      inner_bytes: ${{ steps.package.outputs.inner_bytes }}
+      manifest_sha256: ${{ steps.package.outputs.manifest_sha256 }}
+      artifact_id: ${{ steps.archive.outputs.artifact-id }}
+      artifact_digest: ${{ steps.archive.outputs.artifact-digest }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+        lfs: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-windows-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: ${{ runner.temp }}/mainline-package-runtimes
+    - name: Download all three original current-source Windows feature records
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        pattern: objectshard-mainline-feature-windows-*-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mainline-package-features
+        merge-multiple: false
+    - name: Download original current-source Windows structural receipts
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-mainline-m4-windows-headless-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mainline-package-m4
+    - name: Admit final source, published runtime bytes and exact engine
+      run: |
+        python tools/objectshard_mainline/campaign_request.py
+        if ($LASTEXITCODE -ne 0) { throw 'Final sealed delivery request refused' }
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/package-runtime-acquisition.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Source-exact published runtime/dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime "$env:RUNNER_TEMP/mainline-package-runtimes/C" --output "$env:RUNNER_TEMP/mainline-package-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
+        python -m unittest discover -s tools/objectshard_mainline -p 'test_*.py' -v
+        if ($LASTEXITCODE -ne 0) { throw 'Portable delivery integrity/refusal controls failed' }
+    - name: Acquire pinned offline GNU-compatible linker input
+      run: |
+        $env:CYBERSAND_PORTABLE_LLD_ARCHIVE = Join-Path $env:RUNNER_TEMP 'pubpres-llvm-mingw-20260826-ucrt-x86_64.zip'
+        "CYBERSAND_PORTABLE_LLD_ARCHIVE=$env:CYBERSAND_PORTABLE_LLD_ARCHIVE" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_ENV
+        curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 300 --silent --show-error --output $env:CYBERSAND_PORTABLE_LLD_ARCHIVE https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-x86_64.zip
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned linker archive acquisition failed' }
+        $archive = Get-Item -LiteralPath $env:CYBERSAND_PORTABLE_LLD_ARCHIVE
+        $digest = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($archive.Length -ne 190721391 -or $digest -ne 'ae601f4e0f72bbdf441ad2df8bb16f037e2e9251559ea6b37b4057aef39c06c3') { throw 'Pinned linker archive identity differs' }
+    - name: Stage accepted licensed portable dependency inputs
+      run: |
+        $notices = Join-Path $env:RUNNER_TEMP 'mainline-package-notices'
+        New-Item -ItemType Directory -Path $notices | Out-Null
+        foreach ($name in @('LICENSE.txt','COPYRIGHT.txt')) {
+          curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output (Join-Path $notices $name) "https://raw.githubusercontent.com/godotengine/godot/5b4e0cb0f/$name"
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned Godot licence/notice acquisition failed' }
+        }
+        $runtimeLicense = Join-Path $notices 'Microsoft-Visual-C-Runtime-LICENSE.docx'
+        $developerLicense = Join-Path $notices 'Microsoft-Visual-Studio-2022-LICENSE.docx'
+        curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output $runtimeLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx'
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned Microsoft runtime licence acquisition failed' }
+        curl.exe --fail --location --retry 3 --connect-timeout 30 --max-time 180 --output $developerLicense 'https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx'
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned Microsoft redistribution licence acquisition failed' }
+        & tools/ci/stage_windows_vc_runtime.ps1 -Output "$env:RUNNER_TEMP/mainline-package-vc" -License $runtimeLicense -DeveloperLicense $developerLicense
+        if ($LASTEXITCODE -ne 0) { throw 'Signed licensed Visual Studio release runtime staging failed' }
+    - name: Replay source-bound original feature receipts and build the complete evaluator
+      id: package
+      run: |
+        @'
+        import json, os, pathlib, sys
+        root = pathlib.Path.cwd().resolve()
+        sys.path.insert(0, str(root / 'tools/objectshard_mainline'))
+        import common, qualification, package
+        temporary = pathlib.Path(os.environ['RUNNER_TEMP'])
+        runtime = temporary / 'mainline-package-runtimes/C'
+        package.build_identity(root, runtime)
+        common.install_runtime(root, runtime, root / 'godot', 'windows')
+        gates = {}
+        for mode in ('ramcache', 'strata', 'shared'):
+            folder = temporary / 'mainline-package-features' / ('objectshard-mainline-feature-windows-' + mode + '-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+            matches = list(folder.rglob(qualification.MANIFEST))
+            common.require(len(matches) == 1, 'Missing or ambiguous original current-source feature record: ' + mode)
+            record = qualification.verify(root, runtime, root / 'godot', matches[0].parent, 'windows')
+            common.require(record['mode'] == mode and record['source']['source_commit'] == os.environ['GITHUB_SHA'], 'Foreign feature source/mode')
+            gates[mode] = str(matches[0].parent)
+        common.write_json(temporary / 'mainline-package-gates.json', gates)
+        '@ | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Independent original same-source Windows feature replay refused' }
+        $gates = Get-Content -Raw "$env:RUNNER_TEMP/mainline-package-gates.json" | ConvertFrom-Json
+        $archive = "$env:RUNNER_TEMP/mainline-delivery/archive/CyberSand-ObjectShard-Mainline-Windows-$($env:GITHUB_SHA.Substring(0,12)).zip"
+        python tools/objectshard_mainline/package.py build --source "$PWD" --runtime "$env:RUNNER_TEMP/mainline-package-runtimes/C" --project "$PWD/godot" --godot-zip $env:GODOT_ARCHIVE --vc-runtime "$env:RUNNER_TEMP/mainline-package-vc" --notices "$env:RUNNER_TEMP/mainline-package-notices" --output "$env:RUNNER_TEMP/mainline-delivery/evaluator" --archive $archive --qualification $gates.ramcache --qualification $gates.strata --qualification $gates.shared --m4-qualification "$env:RUNNER_TEMP/mainline-package-m4/m4-qualified"
+        if ($LASTEXITCODE -ne 0) { throw 'Complete source-exact portable evaluator build refused' }
+        $receipt = Get-Content -Raw ($archive + '.json') | ConvertFrom-Json
+        if ($receipt.source_commit -ne $env:GITHUB_SHA -or $receipt.archive_sha256 -notmatch '^[a-f0-9]{64}$' -or $receipt.archive_bytes -le 0) { throw 'Final inner archive identity differs' }
+        "inner_sha256=$($receipt.archive_sha256)" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_OUTPUT
+        "inner_bytes=$($receipt.archive_bytes)" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_OUTPUT
+        "manifest_sha256=$($receipt.manifest_sha256)" | Out-File -Append -Encoding utf8 -FilePath $env:GITHUB_OUTPUT
+    - name: Publish source-exact evaluator archive for separate independent extraction
+      id: archive
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: objectshard-mainline-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mainline-delivery/archive/
+        if-no-files-found: error
+        compression-level: 0
+        retention-days: 90
+    - name: Preserve package custody evidence even after refusal
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: objectshard-mainline-package-custody-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-package-gates.json
+          ${{ runner.temp }}/package-runtime-acquisition.json
+          ${{ runner.temp }}/mainline-package-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/mainline-delivery/evaluator/OBJECTSHARD-MAINLINE-EVALUATOR.json
+          ${{ runner.temp }}/mainline-delivery/archive/*.json
+        if-no-files-found: warn
+        retention-days: 90
+  extracted-windows:
+    name: Independent extracted Windows application and authoring
+    needs:
+    - admission
+    - package-windows
+    if: needs.admission.outputs.phase == 'delivery'
+    runs-on: windows-2022
+    timeout-minutes: 160
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      JAVA_HOME: ''
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPECTED_INNER_SHA256: ${{ needs.package-windows.outputs.inner_sha256 }}
+      EXPECTED_INNER_BYTES: ${{ needs.package-windows.outputs.inner_bytes }}
+      EXPECTED_MANIFEST_SHA256: ${{ needs.package-windows.outputs.manifest_sha256 }}
+      EXPECTED_ARTIFACT_ID: ${{ needs.package-windows.outputs.artifact_id }}
+      EXPECTED_ARTIFACT_DIGEST: ${{ needs.package-windows.outputs.artifact_digest }}
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+        fetch-depth: 0
+        lfs: false
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Independently authenticate current-run evaluator artifact metadata
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if ($env:EXPECTED_ARTIFACT_ID -notmatch '^[0-9]+$' -or $env:EXPECTED_ARTIFACT_DIGEST -notmatch '^[a-f0-9]{64}$') { throw 'Missing exact uploaded artifact identity' }
+        $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+        $artifact = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/techrote/cybersand/actions/artifacts/$env:EXPECTED_ARTIFACT_ID"
+        $expectedName = "objectshard-mainline-windows-evaluator-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+        if ($artifact.name -ne $expectedName -or $artifact.expired -or $artifact.digest -ne "sha256:$env:EXPECTED_ARTIFACT_DIGEST" -or $artifact.workflow_run.id -ne [long]$env:GITHUB_RUN_ID -or $artifact.workflow_run.head_sha -ne $env:GITHUB_SHA) { throw 'Independent live artifact metadata identifies a different source/run/archive' }
+        $artifact | ConvertTo-Json -Depth 20 | Set-Content -Encoding utf8 "$env:RUNNER_TEMP/evaluator-download-admission.json"
+    - name: Independently download the actual owner archive
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: objectshard-mainline-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/mainline-independent-archive
+    - name: Verify independent inner archive identity
+      run: |
+        @'
+        import hashlib, json, os, pathlib, zipfile
+        root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'mainline-independent-archive'
+        archives = list(root.glob('*.zip'))
+        assert len(archives) == 1, 'Missing or ambiguous delivered inner ZIP'
+        archive = archives[0]
+        with archive.open('rb') as stream: actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        assert actual == os.environ['EXPECTED_INNER_SHA256'] and archive.stat().st_size == int(os.environ['EXPECTED_INNER_BYTES']), 'Independent inner ZIP hash/size differs'
+        with zipfile.ZipFile(archive) as bundle:
+            raw = bundle.read('OBJECTSHARD-MAINLINE-EVALUATOR.json')
+            assert hashlib.sha256(raw).hexdigest() == os.environ['EXPECTED_MANIFEST_SHA256'], 'Independent package manifest differs'
+            record = json.loads(raw)
+            assert record['source_commit'] == os.environ['GITHUB_SHA'] and record['physical_owner_evaluated'] is False and record['merge_authorized'] is False
+        with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+            output.write('INDEPENDENT_INNER_ARCHIVE=' + str(archive) + '\n')
+        '@ | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Independent exact delivered archive integrity failed' }
+    - name: Execute the independently admitted shipped package
+      run: "python tools/objectshard_mainline/extracted.py --archive $env:INDEPENDENT_INNER_ARCHIVE --sha256 $env:EXPECTED_INNER_SHA256\
+        \ --installation \"$env:RUNNER_TEMP/Owner (ObjectShard) \u03A9/nested/CyberSand Workbench\" --output \"$env:RUNNER_TEMP/mainline-extracted\"\
+        \nif ($LASTEXITCODE -ne 0) { throw 'Actual shipped CMD, portable source/tools, authored persistence or extracted feature\
+        \ qualification failed' }\n"
+    - name: Verify the real extracted Materials Lab linker commands
+      run: "python tools/objectshard_mainline/extracted_linker_audit.py --installation \"$env:RUNNER_TEMP/Owner (ObjectShard)\
+        \ \u03A9/nested/CyberSand Workbench\" --output \"$env:RUNNER_TEMP/mainline-extracted\"\nif ($LASTEXITCODE -ne 0) {\
+        \ throw 'Actual extracted LLD receipt audit failed' }\n"
+    - name: Preserve independent extracted original evidence, including refusals
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: objectshard-mainline-extracted-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: "${{ runner.temp }}/mainline-extracted/\n${{ runner.temp }}/evaluator-download-admission.json\n${{ runner.temp\
+          \ }}/Owner (ObjectShard) \u03A9/nested/CyberSand Workbench/diagnostics/\n"
+        include-hidden-files: true
+        if-no-files-found: warn
+        retention-days: 90
+  publish-runtime:
+    name: Guarded four-path integration runtime publication
+    if: needs.admission.outputs.phase == 'delivery'
+    needs:
+    - admission
+    - native
+    - structural-native
+    - source-gates
+    - m4-linux
+    - m4-windows
+    - features-linux
+    - features-windows
+    - production-linux
+    - production-windows
+    - extracted-windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: write
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        ref: ${{ github.sha }}
+        lfs: false
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.production-linux.outputs.artifact_id }}
+        merge-multiple: true
+        path: build/production-linux
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        artifact-ids: ${{ needs.production-windows.outputs.artifact_id }}
+        merge-multiple: true
+        path: build/production-windows
+    - name: Revalidate both build and target execution receipts and publish four paths
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 tools/objectshard_mainline/production_runtime.py check-source --source-sha "$GITHUB_SHA"
+        git lfs install --local
+        python3 tools/objectshard_mainline/production_runtime.py stage --source-sha "$GITHUB_SHA" --linux-bundle build/production-linux --windows-bundle build/production-windows
+        git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
+        python3 tools/objectshard_mainline/production_runtime.py check-index --source-sha "$GITHUB_SHA"
+        python3 tools/ci/check_repository.py
+        git diff --cached --check
+        git diff --exit-code
+        python3 tools/objectshard_mainline/production_runtime.py check-source --source-sha "$GITHUB_SHA"
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git commit -m 'Publish source-matched ObjectShard mainline convergence runtimes'
+        test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+        git push --force-with-lease="$GITHUB_REF:$GITHUB_SHA" origin "HEAD:$GITHUB_REF"

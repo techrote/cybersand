@@ -100,6 +100,11 @@ func _refuse(text: String) -> bool:
 
 
 func _host_admits_strata() -> bool:
+	# Every entry point, including Load's direct CYSSTRAT document route,
+	# must preserve the ordinary material-owning structural World. Layered
+	# presentation has no admitted structural inventory continuation codec.
+	if is_instance_valid(wb) and wb.object_shard_m4_port.enabled:
+		return _refuse("Strata Theatre cannot share an active ObjectShard structural owner. Restore or load an ordinary Workbench start first.")
 	# Persistent profiles serialize one continued Play World and an exact
 	# authoring envelope. Decorative Worlds and CYSSTRAT settings have no
 	# admitted continuation codec there, even while layered presentation is off.

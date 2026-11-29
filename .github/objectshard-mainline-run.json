@@ -1,0 +1,8 @@
+{
+  "schema": "objectshard-mainline-campaign-v1",
+  "request_sequence": 1,
+  "phase": "hold",
+  "runtime_run": null,
+  "runtime_attempt": null,
+  "runtime_source": null
+}
