@@ -40,6 +40,7 @@ MAX_EXPANDED = 128 * 1024 * 1024
 MAX_MEMBER = 16 * 1024 * 1024
 MAX_LOG_BYTES = 64 * 1024 * 1024
 MAX_ARTIFACTS = 24
+ARTIFACT_FILES = frozenset({"wb-download-admission.json"})
 VERSION = "4.7.stable.official.5b4e0cb0f"
 ENGINES = {
     "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75": 144186224,
@@ -265,6 +266,7 @@ def api(endpoint, token, limit=2 * 1024 * 1024):
 
 def artifact_identity(entry):
     if entry["id"] == PREDECESSOR["id"]:
+        need("artifact_files" not in entry, "Predecessor top-level receipt export is not permitted")
         need(all(entry.get(key) == value for key, value in PREDECESSOR.items()),
              "Predecessor inventory does not match its fixed approved artifact/source")
         need(entry.get("inspections") and all(item.get("kind") == "inventory"
@@ -275,6 +277,11 @@ def artifact_identity(entry):
         return {key: PREDECESSOR[key] for key in ("source_commit", "source_tree")}
     need(entry.get("source_commit", APPLICATION) == APPLICATION
          and entry.get("source_tree", TREE) == TREE, "Only the fixed application may enter current readers")
+    top_files = entry.get("artifact_files", [])
+    need(isinstance(top_files, list) and len(top_files) <= len(ARTIFACT_FILES)
+         and len(set(top_files)) == len(top_files)
+         and all(name in ARTIFACT_FILES for name in top_files),
+         "Only the literal current-source download-admission receipt may be exported at artifact root")
     return {"source_commit": APPLICATION, "source_tree": TREE}
 
 
@@ -344,7 +351,7 @@ def acquire(entry, folder, token):
             seen.add(name.casefold())
             directory[name] = {"bytes": member.file_size, "compressed_bytes": member.compress_size,
                                "crc32": member.CRC, "directory": member.is_dir()}
-            selected = not inventory_only or any(name.startswith(root + "/")
+            selected = not inventory_only or name in entry.get("artifact_files", []) or any(name.startswith(root + "/")
                 and "/" not in name[len(root) + 1:] for root in inventory_roots)
             if not selected:
                 continue
@@ -843,6 +850,10 @@ def main():
         folder.mkdir()
         try:
             unpack, index = acquire(entry, folder, token)
+            for name in entry.get("artifact_files", []):
+                need(name in index, "Requested original top-level artifact receipt is absent")
+                emit_file(unpack / name, {"artifact_id": entry["id"], "member": name,
+                          "artifact_root_file": True, **artifact_identity(entry)})
             inspections = entry.get("inspections")
             need(isinstance(inspections, list) and 0 < len(inspections) <= 16, "Invalid inspection population")
             for number, inspection in enumerate(inspections):
