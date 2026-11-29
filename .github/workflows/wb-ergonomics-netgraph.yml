@@ -61,7 +61,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri libxi6 libxrandr2 libxcursor1 libxinerama1 libasound2t64
       - name: Execute the complete graphical regression population
+        id: qualification
         run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/qualification.py run --engine "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-qualification"
+      - name: Publish failed Linux graphical receipts before matched timing
+        if: always() && steps.qualification.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-linux-graphical-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wb-linux-acquisition.json
+            ${{ runner.temp }}/wb-linux-engine/ENGINE.json
+            ${{ runner.temp }}/wb-linux-qualification/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: error
+          retention-days: 90
       - name: Execute four balanced matched pairs per workload and separate cadence control
         if: always() && steps.prepare.outcome == 'success'
         run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/benchmark.py run --source "$GITHUB_WORKSPACE" --godot "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-benchmark"
@@ -113,6 +127,19 @@ jobs:
         run: |
           python tools/wb_ergonomics/qualification.py run --engine $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-qualification"
           if ($LASTEXITCODE -ne 0) { throw 'Windows graphical qualification failed' }
+      - name: Publish failed Windows graphical receipts before matched timing
+        if: always() && steps.qualification.outcome == 'failure'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-ergonomics-windows-graphical-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/wb-windows-acquisition.json
+            ${{ runner.temp }}/wb-windows-engine/ENGINE.json
+            ${{ runner.temp }}/wb-windows-qualification/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: error
+          retention-days: 90
       - name: Execute four balanced matched pairs per workload and separate cadence control
         if: always() && steps.prepare.outcome == 'success'
         run: |
