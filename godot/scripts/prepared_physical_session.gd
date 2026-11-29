@@ -137,12 +137,19 @@ func verify_physics_frame() -> bool:
 # Diagnostic-only: bounded integer worker admission marks on the same process
 # clock, copied from the publication. No readiness, identity or receipt uses them.
 var _worker_marks: Dictionary = {}
+var _commit_marks: Dictionary = {}
 
 func observe_worker_admission(marks: Dictionary) -> void:
 	_worker_marks = {}
 	for key: Variant in marks:
-		if _worker_marks.size() < 24 and key is String and str(key).ends_with("_usec") and marks[key] is int:
+		if _worker_marks.size() < 48 and key is String and str(key).ends_with("_usec") and marks[key] is int:
 			_worker_marks[key] = marks[key]
+
+func observe_worker_commit(marks: Dictionary) -> void:
+	_commit_marks = {}
+	for key: Variant in marks:
+		if _commit_marks.size() < 48 and key is String and str(key).ends_with("_usec") and marks[key] is int:
+			_commit_marks[key] = marks[key]
 
 func install_terrain(chunks: PackedInt32Array) -> bool:
 	var started := Time.get_ticks_usec() if diagnostic_observer.is_valid() else 0
@@ -183,7 +190,9 @@ func adopt() -> void:
 	_adopted = true
 	for body: RigidBody2D in bodies(): body.freeze = false
 	if session != null: session.adopt_retained_motion()
-	_diagnostic("physical_adopted",_diagnostic_started_usec,{"frozen_physics_frames":_verified_physics_frames})
+	var details: Dictionary = {"frozen_physics_frames":_verified_physics_frames}
+	details.merge(_commit_marks)
+	_diagnostic("physical_adopted",_diagnostic_started_usec,details)
 
 func close() -> void:
 	_close_prepared_owner()

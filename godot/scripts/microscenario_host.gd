@@ -172,6 +172,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 				checked.transport.packed, PackedInt32Array(candidate.water_semantics),
 				PackedInt32Array(candidate.partial_water_fills), request, options)
 			admission_marks["host_native_prepared_usec"] = Time.get_ticks_usec()
+			if bridge.has_method(&"get_last_liquid_preparation_timing"):
+				var native_timing: Dictionary = bridge.get_last_liquid_preparation_timing()
+				for key: Variant in native_timing:
+					if key is String and native_timing[key] is int and admission_marks.size() < 40:
+						admission_marks["native_" + str(key) + ("" if str(key).ends_with("_usec") else "_usec")] = native_timing[key]
 		if token == 0:
 			last_liquid_policy_refusal = bridge.get_last_liquid_policy_refusal()
 			last_error = str(bridge.get_last_error())

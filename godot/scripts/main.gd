@@ -6269,6 +6269,8 @@ func _adopt_prepared_physical_candidate() -> void:
 	# Retire the old owner only after native and worker state accepted this graph.
 	var accepted: RefCounted = _pending_physical_candidate
 	_pending_physical_candidate = null
+	if accepted.has_method(&"observe_worker_commit"):
+		accepted.observe_worker_commit(simulation_worker.prepared_physical_commit_marks())
 	_close_physical_actors()
 	_close_prepared_reference_bodies()
 	for body: RigidBody2D in [test_rigid_body_1,test_rigid_body_2,test_rigid_body_3]:

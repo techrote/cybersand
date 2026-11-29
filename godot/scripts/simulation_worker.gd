@@ -478,6 +478,10 @@ var _prepared_liquid_owner_error: String = ""
 var _lab_request_usec: int = 0
 var _admission_marks: Dictionary = {}
 var _admission_host: CyberMicroScenarioHost
+# The same diagnostic-only marks for the commit turn after Main reports ready.
+var _prepared_ready_usec: int = 0
+var _commit_marks: Dictionary = {}
+var _commit_marks_published: Dictionary = {}
 var _default_liquid_identity: Dictionary = {}
 var _default_liquid_published_record: Dictionary = {} # Mutex-owned immutable slot.
 # Private dependency seams exercise declared precommit actor/equipment failures.
@@ -611,6 +615,12 @@ func acknowledge_prepared_liquid_configuration(serial: int) -> void:
 		_prepared_physical_frame_hold = {}
 	_mutex.unlock()
 
+func prepared_physical_commit_marks() -> Dictionary:
+	_mutex.lock()
+	var copied: Dictionary = _commit_marks_published.duplicate()
+	_mutex.unlock()
+	return copied
+
 func prepared_physical_liquid_values() -> Dictionary:
 	_mutex.lock()
 	var copied: Dictionary = _prepared_physical_publication.duplicate(true)
@@ -622,7 +632,9 @@ func complete_prepared_physical_liquid(identity: Dictionary, ready: bool, reason
 	var current: bool = not _prepared_physical_publication.is_empty() and _prepared_physical_ready.is_empty()
 	for key: String in ["token","serial","epoch","instance_id","initial_body_state_sha256"]:
 		current = current and identity.get(key) == _prepared_physical_publication.get(key)
-	if current: _prepared_physical_ready = {"ready":ready,"reason":reason}
+	if current:
+		_prepared_physical_ready = {"ready":ready,"reason":reason}
+		_prepared_ready_usec = Time.get_ticks_usec()
 	_mutex.unlock()
 	return current
 
@@ -652,6 +664,7 @@ func _advance_prepared_physical_liquid() -> Dictionary:
 		return {}
 	var command: Dictionary = _pending_physical_liquid.command.duplicate(true)
 	command["_prepared_physical_commit"] = true
+	_commit_marks = {"main_ready_usec":_prepared_ready_usec,"worker_ready_seen_usec":Time.get_ticks_usec()}
 	return command
 
 func _prepared_liquid_continuation_token(command: Dictionary) -> int:
@@ -744,7 +757,9 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		current = current and _persistent_lease and not _persistent_candidate.is_empty() \
 			and token == int(_persistent_candidate.get("token",0)) \
 			and _persistent_operation_id == str(persistent_setup.get("persistent_operation_id",""))
+	if completing: _commit_marks["worker_commit_started_usec"] = Time.get_ticks_usec()
 	var committed: bool = bridge.commit_liquid_world(_world, token) if current else false
+	if completing: _commit_marks["worker_committed_usec"] = Time.get_ticks_usec()
 	if committed:
 		_persistent_mode = not str(persistent_setup.get("persistent_operation_id","")).is_empty()
 		_scheduler_thread_capacity_hint = int(_world.get_worker_threads())
@@ -3792,6 +3807,11 @@ func _worker_loop() -> void:
 			continue
 		if not local_lab.is_empty(): _admission_marks["worker_apply_started_usec"] = Time.get_ticks_usec()
 		var lab_applied := _apply_lab(local_lab)
+		if local_lab.get("_prepared_physical_commit",false) and _commit_marks.has("worker_ready_seen_usec"):
+			_commit_marks["worker_apply_finished_usec"] = Time.get_ticks_usec()
+			if _admission_host != null:
+				for key: String in _admission_host.admission_marks:
+					_commit_marks["commit_" + key] = _admission_host.admission_marks[key]
 		if not persistent_command.is_empty():
 			var commit_token := _persistent_commit_token
 			_persistent_commit_token = 0
@@ -4389,6 +4409,9 @@ func _publish_snapshot(
 	if _simulation_failed:
 		_publish_failure_snapshot()
 		return
+	var commit_publication: bool = _commit_marks.has("worker_apply_finished_usec") \
+		and not _commit_marks.has("worker_snapshot_published_usec")
+	if commit_publication: _commit_marks["worker_snapshot_started_usec"] = Time.get_ticks_usec()
 	# Reserve exactly one identity for both publications from this owner turn.
 	# The physical bridge's duplicate fence must never see competing sequences.
 	_snapshot_serial += 1
@@ -4805,6 +4828,9 @@ func _publish_snapshot(
 			snapshot.physics_handoff_usec = snapshot.worker_handoff_usec
 			_trace_workbench_handoff_locked(snapshot,trace_generation,"combined")
 	_published_snapshot = snapshot
+	if commit_publication:
+		_commit_marks["worker_snapshot_published_usec"] = Time.get_ticks_usec()
+		_commit_marks_published = _commit_marks.duplicate()
 	_mutex.unlock()
 
 	if workbench_physics: _notify_workbench_completion(rigid_body_epoch)

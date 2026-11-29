@@ -25,6 +25,9 @@ class CyberDemoBridge final : public RefCounted {
     GDCLASS(CyberDemoBridge, RefCounted)
     String error_;
     Dictionary last_liquid_policy_refusal_;
+    // Diagnostic-only phase durations of the latest prepared candidate. Never
+    // a receipt, hash, refusal or admission input.
+    Dictionary last_liquid_preparation_timing_;
 
     static PackedInt32Array policy_request_values(const cybersand::LiquidSolverPolicy& policy,
         std::span<const cybersand::LiquidSolverAssignment> assignments,
@@ -610,6 +613,7 @@ public:
     }
 
     [[nodiscard]] Dictionary get_last_liquid_policy_refusal() const { return last_liquid_policy_refusal_; }
+    [[nodiscard]] Dictionary get_last_liquid_preparation_timing() const { return last_liquid_preparation_timing_; }
 
     // The UI receives native-generated request values and actual admission
     // outcomes. GDScript never reconstructs the policy wire layout or infers
@@ -1237,6 +1241,8 @@ protected:
                              &CyberDemoBridge::validate_liquid_policy);
         ClassDB::bind_method(D_METHOD("get_last_liquid_policy_refusal"),
                              &CyberDemoBridge::get_last_liquid_policy_refusal);
+        ClassDB::bind_method(D_METHOD("get_last_liquid_preparation_timing"),
+                             &CyberDemoBridge::get_last_liquid_preparation_timing);
         ClassDB::bind_method(D_METHOD("queue_explosion", "world", "x", "y", "radius"), &CyberDemoBridge::queue_explosion);
         ClassDB::bind_method(D_METHOD("get_last_error"), &CyberDemoBridge::get_last_error);
     }
