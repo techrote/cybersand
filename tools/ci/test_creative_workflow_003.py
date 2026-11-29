@@ -7,6 +7,7 @@ from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -128,15 +129,6 @@ class ProcessReceiptTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     runner.validate_summary(altered, SOURCE, TREE, False)
 
-    def test_dirty_source_cannot_qualify_package(self) -> None:
-        with patch.object(runner, "git", side_effect=[" M godot/scripts/art_collaboration_session.gd"]):
-            with self.assertRaises(ValueError):
-                runner.source_identity(False, False)
-        with patch.object(runner, "git", side_effect=[" M godot/scripts/art_collaboration_session.gd", SOURCE, TREE]):
-            self.assertFalse(runner.source_identity(False, True)["clean"])
-        with patch.object(runner, "git", side_effect=["?? evidence/process.log\n?? godot/tests/new.gd.uid", SOURCE, TREE]):
-            self.assertTrue(runner.source_identity(False, False)["clean"])
-
     def test_modified_assertion_summary_cannot_reuse_original_log_hash(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -153,6 +145,61 @@ class ProcessReceiptTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Original log differs"):
                     package.build(args)
                 build.assert_not_called()
+
+
+class SourceIdentityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name) / "Source identity fixture"
+        self.root.mkdir()
+        self.git("init", "--quiet")
+        self.git("config", "core.autocrlf", "false")
+        self.write("godot/scripts/tracked.gd", "extends RefCounted\n")
+        self.write("evidence/tracked.txt", "committed evidence\n")
+        self.git("add", ".")
+        self.git("-c", "user.name=Qualification fixture", "-c", "user.email=fixture@invalid",
+                 "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Fixture source")
+        root_patch = patch.object(runner, "ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+
+    def git(self, *args: str) -> str:
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True, timeout=30)
+
+    def write(self, name: str, text: str) -> None:
+        target = self.root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
+    def test_spaced_untracked_evidence_remains_clean(self) -> None:
+        # Exercise actual Git quoting, including the ordinary Godot profile name.
+        self.write("evidence/workflow/profile/Cyber Sand Reference Sandbox/logs/godot.log", "native log\n")
+        self.write("godot/tests/generated fixture.gd.uid", "uid://fixture\n")
+        readable = self.git("status", "--porcelain=v1", "--untracked-files=all")
+        self.assertIn('?? "evidence/', readable)
+        identity = runner.source_identity(False, False)
+        self.assertTrue(identity["clean"])
+        self.assertEqual(identity["changed_paths"], [])
+        self.assertEqual(identity["commit"], self.git("rev-parse", "HEAD").strip())
+        self.assertEqual(identity["tree"], self.git("rev-parse", "HEAD^{tree}").strip())
+
+    def test_tracked_edits_and_untracked_source_still_refuse(self) -> None:
+        for name in ("godot/scripts/tracked.gd", "evidence/tracked.txt",
+                     "godot/scripts/new source.gd", "evidence-other/generated log.txt"):
+            with self.subTest(path=name):
+                target = self.root / name
+                original = target.read_bytes() if target.exists() else None
+                self.write(name, "changed qualification input\n")
+                with self.assertRaisesRegex(ValueError, "Commit qualification inputs first"):
+                    runner.source_identity(False, False)
+                allowed = runner.source_identity(False, True)
+                self.assertFalse(allowed["clean"])
+                self.assertTrue(any(row[3:] == name for row in allowed["changed_paths"]))
+                if original is None:
+                    target.unlink()
+                else:
+                    target.write_bytes(original)
 
 
 class PackageInventoryTests(unittest.TestCase):

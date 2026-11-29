@@ -71,7 +71,12 @@ def source_identity(package: bool, allow_dirty: bool) -> dict:
                 "clean": True, "inventory_sha256": digest(ROOT / "candidate-manifest.json"),
                 "kind": "extracted-package"}
     from strata_generated_imports import is_generated_strata_import
-    rows = git("status", "--porcelain=v1", "--untracked-files=all").splitlines()
+    # NUL records retain literal filenames. Git's human-readable quoting of
+    # profile directories containing spaces must not resemble a source edit.
+    rows = subprocess.check_output(
+        ["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"],
+        cwd=ROOT, text=True, timeout=120).split("\0")
+    rows = [row for row in rows if row]
     rejected = [row for row in rows if not (
         row.startswith("?? evidence/") or
         row.startswith("?? godot/") and row.endswith((".gd.uid", ".gdshader.uid")) or
