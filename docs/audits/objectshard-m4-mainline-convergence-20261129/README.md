@@ -29,6 +29,13 @@ It preserves the original reader refusal, authentic receipt replay and actual
 pre-upload package-admission preflight; independent Windows execution remains
 required after this release-tool correction.
 
+The [paused actor receipt review](paused-actor-receipt-review.md) preserves an
+authentic six-member graphical pose-comparison failure. A real pending-Pause
+control distinguishes the old applied physical interval from the already captured
+newer interval at the same suspended actor tick. The fixture now awaits the exact
+completed physical receipt before its unchanged RID and material oracles; fresh
+hosted graphical and packaged qualification remains required.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.

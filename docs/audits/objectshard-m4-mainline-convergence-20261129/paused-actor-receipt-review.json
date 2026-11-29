@@ -1,0 +1,88 @@
+{
+  "schema": "objectshard-paused-actor-receipt-corrective-source-review-v1",
+  "reviewed_utc": "2026-11-29T06:21:31.413115+00:00",
+  "base_source": "bc3f21498d35bc1d8f0afa04ed235955102014bf",
+  "request_sequence": 11,
+  "phase": "delivery",
+  "runtime_reuse": false,
+  "production_native_and_godot_changes": false,
+  "fixture_path": "godot/tests/test_object_shard_mainline_actor_publication.gd",
+  "fixture_sha256": "090a9bb4705363742f11081d3e764cdc6cd8b11e43972fcbae140d151cb3b6fc",
+  "status": "Fixture correction independently reviewed; following hosted delivery pending",
+  "original_failure": {
+    "application": "6e864373d2fd714dcc801749795374e3e962572c",
+    "run": 46228766363,
+    "artifact_id": 15298531312,
+    "archive_sha256": "eb24b49d707b505522b533870fab8ab5deede82e17283c60c0a17df2dc6a09e6",
+    "total_cases": 70,
+    "passed_cases": 69,
+    "failed_cases": 1,
+    "actor_checks": 180,
+    "actor_failed_pose_assertions": 6,
+    "actor_log_sha256": "9a92678fce285e8172d2fa73d4dd73fafed4537b3e35c9389b048e3821664b72",
+    "timeout": false,
+    "replaced_by_new_success": false
+  },
+  "causal_execution": {
+    "checks": 74,
+    "failures": 0,
+    "old_actor_step": 66,
+    "new_actor_step": 66,
+    "old_manual_steps": 268,
+    "new_manual_steps": 272,
+    "old_m4_intervals": 72,
+    "new_m4_intervals": 73,
+    "old_m4_steps": 288,
+    "new_m4_steps": 292,
+    "old_completion_usec": 17939308,
+    "new_completion_usec": 18058126,
+    "old_applied_rid_mismatches": 6,
+    "current_captured_rid_mismatches": 0,
+    "next_normal_applied_rid_mismatches": 0,
+    "physical_and_semantic_counters_frozen_during_next_application": true,
+    "scope": "Actual native/worker/Rapier and naturally applied stock-overlay geometry under headless; no rendered or Windows qualification"
+  },
+  "correction": {
+    "scalar_completion_identity_fields": 12,
+    "original_assertion_sites_preserved": 20,
+    "pose_equality_used_for_admission": false,
+    "checks": 216,
+    "failures": 0,
+    "elapsed_seconds": 11.55,
+    "raw_material_counts": {
+      "Sand": 39,
+      "Wood": 2184,
+      "Brick": 2232
+    },
+    "display_qualification_pending": true
+  },
+  "reviews": [
+    {
+      "path": "root-paused-actor-original-triage.json",
+      "sha256": "2577d6d5b7ad873169f68318b25789e0d2243cc6436dcefef9bb16585b1e928e"
+    },
+    {
+      "path": "root-paused-actor-causal-replay.json",
+      "sha256": "96d435f3f5a5ab14f82f84e2d98d368945c090afb7f3c942f63587a138224855"
+    },
+    {
+      "path": "review-workbench/paused-actor-receipt-review/causal-review.json",
+      "sha256": "1d361f5c0bfafe06201daf27edcc7e58130913faf5dc1b3551009532a46db1bc"
+    },
+    {
+      "path": "review-qualification/paused-actor-receipt-review/independent-readback.json",
+      "sha256": "161e58f656e2f30b19873ab21d14fa975a0179f8766cf9fc6bb4d343f3ac8492"
+    },
+    {
+      "path": "review-qualification/paused-actor-receipt-review/candidate-review.json",
+      "sha256": "9ebdcedca8daa967edf28cef7c9cd96c24a213856c4d98e8dbe9fcc90689849b"
+    },
+    {
+      "path": "review-native-flight-lineage/PAUSED-RECEIPT-PEER-REVIEW.json",
+      "sha256": "15003956ad0ed3e6670e883d5897facd369c8ef406bb64fa79d2ff58bbbd3c54"
+    }
+  ],
+  "physical_owner_acceptance": false,
+  "merge_authorized": false,
+  "default_activation_authorized": false
+}

@@ -160,9 +160,13 @@ func _run() -> void:
 		await _finish(); return
 	if not await f.pause(): await _finish(); return
 	observing = false
-	if DisplayServer.get_name()!="headless":
-		await f.until(func(): return f.host.workbench_presentation_frame.get("physical_frame",{}).get("step",-1) \
-			==f.host.physical_actor_session.tick,"actual submitted actor frame catches the drained physical interval")
+	# A final admitted interval can drain after Pause without advancing the
+	# suspended actor semantic tick. Await its exact completed receipt, not an
+	# older submitted frame with the same tick. Headless observes the naturally
+	# applied geometry here; only a graphical run supplies rendered evidence.
+	evidence.paused_actor_boundary_before_apply = _paused_actor_boundary()
+	await f.until(_paused_actor_submission_ready,"actual submitted actor frame catches the drained physical interval")
+	evidence.paused_actor_boundary_after_apply = _paused_actor_boundary()
 	_observe_paused_oracle()
 	f.expect(samples>5 and actor_steps.size()>2,"several actual completed actor frames were observed during collapse")
 	f.expect(invalid_actor_frames==0,"no observed actor frame disappears or borrows structural material authority / "+str(examples))
@@ -194,17 +198,46 @@ func _run() -> void:
 				"actual rendered combined actor and structural view retained")
 	await _finish()
 
+func _paused_actor_identity(receipt: Dictionary) -> Dictionary:
+	var identity: Dictionary = {}
+	for key: String in ["owner","bridge","session","epoch","world_generation","step","completed_usec",
+		"manual_steps","m4_steps","m4_intervals","m4_owner","m4_replacements"]:
+		identity[key] = receipt.get(key,-1)
+	return identity
+
+func _paused_actor_boundary() -> Dictionary:
+	return {"observed_usec":Time.get_ticks_usec(),"actor_tick":f.host.physical_actor_session.tick,
+		"manual_steps":f.host.rapier_bridge.manual_step_count(),"m4_steps":f.runtime().physical_steps,
+		"m4_intervals":f.runtime().physical_intervals,"completed_usec":f.host._workbench_completed_step_usec,
+		"applied":_paused_actor_identity(f.host.workbench_presentation_frame.get("physical_frame",{})),
+		"captured":_paused_actor_identity(f.host._workbench_actor_frame)}
+
+func _paused_actor_submission_ready() -> bool:
+	var receipt: Dictionary = f.host.workbench_presentation_frame.get("physical_frame",{})
+	var captured: Dictionary = f.host._workbench_actor_frame
+	return f.host.paused and f.runtime().physics_ready() and not captured.is_empty() \
+		and f.host.workbench_physical_frame_owned(receipt) \
+		and _paused_actor_identity(receipt)==_paused_actor_identity(captured) \
+		and int(receipt.get("step",-1))==f.host.physical_actor_session.tick \
+		and int(receipt.get("completed_usec",-1))==f.host._workbench_completed_step_usec \
+		and int(receipt.get("manual_steps",-1))==f.host.rapier_bridge.manual_step_count() \
+		and int(receipt.get("m4_steps",-1))==f.runtime().physical_steps \
+		and int(receipt.get("m4_intervals",-1))==f.runtime().physical_intervals
+
 func _observe_paused_oracle() -> void:
 	var resolved: Dictionary = f.host.workbench_presentation_frame if DisplayServer.get_name()!="headless" \
 		else f.host._resolve_workbench_presentation_frame(f.host.workbench_display_frame())
 	var receipt: Dictionary = resolved.get("physical_frame",{})
 	f.expect(resolved.get("valid",false) and f.host.workbench_physical_frame_owned(receipt),
 		"paused actor presentation belongs to the actual completed owner")
+	var actual_readbacks: Array[Dictionary] = []
 	for slot: int in range(f.host.rapier_bridge._members.size()):
 		var rid: RID = f.host.rapier_bridge._body_rids[slot]
 		var actual: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var member: Dictionary = f.host.rapier_bridge._members[slot]
 		var row: Dictionary = receipt.get("instances",{}).get(member.instance_id,{})
+		actual_readbacks.append({"instance_id":member.instance_id,"generation":member.generation,"rid":rid.get_id(),
+			"transform":[actual.x.x,actual.x.y,actual.y.x,actual.y.y,actual.origin.x,actual.origin.y]})
 		f.expect(row.get("rid")==rid.get_id() and row.get("generation")==member.generation \
 			and row.get("pose") is Transform2D and Transform2D(row.pose).is_equal_approx(actual),
 			"accepted paused actor pose equals independent real Rapier RID readback")
@@ -214,6 +247,7 @@ func _observe_paused_oracle() -> void:
 			var hit: Dictionary = f.bench.presented_part_at(position,0.0)
 			f.expect(not hit.is_empty(),"a rendered actor part remains pickable beside detached structural material")
 	evidence.paused_actor_receipt = receipt
+	evidence.paused_actor_rid_readbacks = actual_readbacks
 	evidence.actor_observation_scope = "actual submitted frame and picking" if DisplayServer.get_name()!="headless" else "resolved geometry only; renderer and picking not observed"
 
 func _finish() -> void:
