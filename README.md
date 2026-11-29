@@ -49,6 +49,14 @@ These are complementary design goals, not six separate application modes or a cl
 
 Individual systems have different levels of integration and qualification. See the status section and linked subsystem contracts for exact scope. In particular, not every feature is available in every host or compatible with every other feature.
 
+### Material palette preview
+
+<p align="center">
+  <img width="598" alt="CyberSand material palette preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />
+</p>
+
+*An existing visual reference for CyberSand's material palette; see the Materials Lab and current material definitions for the authoritative catalogue.*
+
 ## Worlds to explore
 
 The existing showcases and test environments are both creative specimens and laboratories for the engine.
