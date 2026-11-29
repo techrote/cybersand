@@ -72,5 +72,55 @@ func _initialize() -> void:
 	var empty := mixed2048()
 	empty.edits = []
 	check(Setup.rectangles(empty) == {"runs":[]},"blank start yields no runs")
+	# Fields outside extent and stamps (liquid policy, normalization, rule
+	# radius, response, actors) never change compiled runs: a hit is exact.
+	var base := mixed2048()
+	var installed_runs: Dictionary = Setup.rectangles(base)
+	var policy := base.duplicate(true)
+	policy.liquid_policy = [9,9,9];policy.normalize = not bool(base.get("normalize",false))
+	policy.rule_radius = 3;policy.response = "LA";policy.actors = [{"model":"runner"}]
+	check(Setup.rectangles(policy) == installed_runs and Setup.last_rectangles_memo_hit == 1
+		and installed_runs == Setup.compile_rectangles(policy),"non-terrain field changes reuse exact runs")
+	# Restore after paint: the installed start's stamps change, so it recompiles.
+	var painted := base.duplicate(true)
+	painted.edits.append([900,1200,24,CyberCellWorld.SAND])
+	var after_paint: Dictionary = Setup.rectangles(painted)
+	check(Setup.last_rectangles_memo_hit == 0 and after_paint == Setup.compile_rectangles(painted)
+		and after_paint != installed_runs,"Restore after an authored edit recompiles the edited start")
+	# Equal numeric stamp values compile identically, so a hit stays exact.
+	var floats := base.duplicate(true)
+	floats.edits[0] = [0.0,2032.0,2048.0,16.0,58.0]
+	check(Setup.rectangles(floats) == Setup.compile_rectangles(floats),"numeric-type variants return exact runs")
+	# A 512 persistent-area start and a scene replacement are different keys.
+	var area := Setup.fresh([0],Vector2i(512,512))
+	area.edits = [[0,496,512,16,58],[40,40,24,3]]
+	check(Setup.rectangles(area) == Setup.compile_rectangles(area) and Setup.last_rectangles_memo_hit == 0,
+		"persistent-area-sized start compiles under its own key")
+	check(Setup.rectangles(base) == installed_runs and Setup.last_rectangles_memo_hit == 0,
+		"returning to the previous scene recompiles (one-entry memo)")
+	# Failures are never memoized: an over-budget start errors every time.
+	var over := Setup.fresh([0],Vector2i(2048,2048))
+	over.edits = []
+	for row: int in range(0,2048,2): over.edits.append([0,row,2048,1,58])
+	for column: int in range(0,2048,64): over.edits.append([column,0,32,2048,3])
+	var first_error: Dictionary = Setup.rectangles(over)
+	var memo_after_error: Dictionary = Setup._rectangles_memo.duplicate(true)
+	check((first_error.has("error") or first_error == Setup.compile_rectangles(over))
+		and (not first_error.has("error") or (Setup.rectangles(over).has("error") and Setup._rectangles_memo == memo_after_error)),
+		"failed compilations are not memoized")
+	# The memo retains exactly one entry with private copies, however many starts.
+	for index: int in range(12):
+		var other_start := mixed2048()
+		other_start.edits.append([100+index,100,8,8,58])
+		Setup.rectangles(other_start)
+	check(Setup._rectangles_memo.size() == 3 and Setup._rectangles_memo.edits.size() == mixed2048().edits.size()+1,
+		"memo stays one bounded entry across repeated distinct starts")
+	var last := mixed2048();last.edits.append([111,100,8,8,58])
+	var last_runs: Dictionary = Setup.rectangles(last)
+	var retained: Array = (Setup._rectangles_memo.edits as Array).duplicate(true)
+	last.edits[0][4] = 3
+	check(Setup._rectangles_memo.edits == retained and not is_same(Setup._rectangles_memo.edits,last.edits)
+		and Setup.rectangles(last) == Setup.compile_rectangles(last) and Setup.rectangles(last) != last_runs,
+		"memo keeps a private deep copy; a caller's later in-place edit recompiles")
 	print("WORKBENCH_RECTANGLES_MEMO checks=%d failures=%d cold_us=%d warm_us=%d" % [checks,failures,cold,warm])
 	quit(1 if failures else 0)
