@@ -1,0 +1,318 @@
+{
+  "run_id": 46206996960,
+  "attempt": 1,
+  "independent_job": 141182227243,
+  "completed_at": "2026-11-29T01:44:02Z",
+  "source": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+  "tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+  "native_publication": {
+    "commit": "427c0ea3b6326f3ebda71fbbff7e40564757de2b",
+    "current_production_pointers_retained": true,
+    "exact_four_path_result_verified": true,
+    "mainline_merge_authorized": false,
+    "original_build_source": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "parent": "a9905b850f775603e0ac7af7c886947926b9b531",
+    "physical_owner_acceptance": "HOLD",
+    "platforms": {
+      "linux": {
+        "manifest_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+        "native_bytes": 5633848,
+        "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+      },
+      "windows": {
+        "manifest_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "native_bytes": 6901760,
+        "native_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+      }
+    },
+    "qualified_source": "ff7a9e87b5d37fde66d4d932c9fa84cc0b3a4dae",
+    "schema": "pubpres-mainline-delivery-publication-v1",
+    "tree": "7bb3a0eabf3b2a7ad74b3dd15d1539eca410fe77",
+    "workflow_attempt": 1,
+    "workflow_run": 46143827387
+  },
+  "artifacts": {
+    "evaluator": {
+      "id": 15290075045,
+      "name": "pubpres-mainline-windows-evaluator-46206996960-1",
+      "size_in_bytes": 1481281611,
+      "digest": "sha256:ac079c2a59f94c2e752a8b7abee0414b0b0aae57148ebbc22fe11cf386aa5e3f"
+    },
+    "manifest": {
+      "id": 15289517154,
+      "name": "pubpres-mainline-package-custody-46206996960-1",
+      "size_in_bytes": 1343128,
+      "digest": "sha256:d7d457e460faabeca25bceb6a49fd1fa5d239b9e99e47545d25d79751a13c16e"
+    },
+    "original_extraction": {
+      "id": 15290451609,
+      "name": "pubpres-mainline-extracted-windows-46206996960-1",
+      "size_in_bytes": 53581505,
+      "digest": "sha256:fdcc1d99a24e46e914ab154da413db67c8fe0c974b4a1776e9175ad829c1809d"
+    }
+  },
+  "inner_zip": {
+    "bytes": 1481280337,
+    "sha256": "931576815676c267b4ff5afbc2e655c4b451f2addb6f93cf403f140a6d4d85ed"
+  },
+  "manifest_sha256": "6c10926cf5b105d9cf0314c4795452c25ade5b28adb8921349130dd755207e6e",
+  "raw_evidence_members": 1268,
+  "build_custody_members": 7,
+  "original_git_paths": 7491,
+  "payload_files": 25712,
+  "expanded_bytes": 2513315119,
+  "independent_raw_observations": {
+    "status": "passed",
+    "source_commit": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+    "source_tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+    "extracted_verification_sha256": "f7eddf03a948df0d88d76ee26b69914406a5f0a881afffacd106a2159ba07da4",
+    "linker_audit_sha256": "f2d8780bb158dcb78020385b1f4bc34ebc4af9c987bc72a144cd571f1f6979b7",
+    "extracted_modes": {
+      "ramcache": {
+        "qualification_sha256": "84ef0c619fbce32da6f1bd553227a8bc480df80d13583a36bbcaaa95947c6b94",
+        "integration_sha256": "4a8e8f1a755b3314fb5a0081d5c0e067c53491822109061b33fdc42e79dc8bce",
+        "case_count": 12,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "test_persistent_area_cache",
+          "test_persistent_area_clock",
+          "test_persistent_area_writeback",
+          "test_persistent_area_metadata_bounds",
+          "test_persistent_area_native_bridge",
+          "test_persistent_area_residency_native",
+          "ramcache-write",
+          "ramcache-reopen",
+          "cache-off-write",
+          "cache-off-reopen",
+          "exit-fault"
+        ],
+        "raw_file_hashes_recomputed": 358
+      },
+      "strata": {
+        "qualification_sha256": "c9638f1e4a3339faa99fd5ed40a8518058ab2f9f31b42836862ab13a039c1505",
+        "integration_sha256": "2891f296e09fe3dae60e151d42b365c1cab1916975a0c09e2bbc4f6b4f07868a",
+        "case_count": 10,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "optical-smoke",
+          "test_strata2_mounted_failures",
+          "test_strata2_workflow",
+          "test_strata2_actor_route",
+          "optical-motion",
+          "boundaries-write",
+          "boundaries-reopen",
+          "preference-install",
+          "preference-reopen"
+        ],
+        "raw_file_hashes_recomputed": 749
+      },
+      "lab": {
+        "qualification_sha256": "75f9d09d589d22496b7b8392aa345c0123f9beb8cbe56b5fc45accef5c9fab19",
+        "integration_sha256": "9a83ba15daff30543960062351f4c0e3bc61ec5b620c8e10f92fca1740d58a24",
+        "case_count": 3,
+        "all_cases_exit_zero": true,
+        "exact_case_labels": [
+          "import",
+          "material-lab-author",
+          "material-lab-reopen"
+        ],
+        "raw_file_hashes_recomputed": 64
+      }
+    },
+    "launches": {
+      "cold-launch": {
+        "process_sha256": "311723823a16ef27ec86140ecb6a34fb6060eb0c4d521c8540c5ccf50a6b7774",
+        "log_sha256": "a7c6c867b623f540660f15c69df616c98f4378c99ad0230f5ef2373fcf20374d",
+        "owned_process_count": 24,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 64.32799999999997,
+        "normal_close": false
+      },
+      "persistent-shortcut-first": {
+        "process_sha256": "efbc1e2a8bb75738b2442b0a0259334b2919fd660b102da3a9491a7fd9655505",
+        "log_sha256": "25f41f8b39b597808ee542a6b34428da7d5877f9d9fc4477acdc7d251af9401d",
+        "owned_process_count": 26,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 30.812000000000012,
+        "normal_close": true
+      },
+      "persistent-shortcut-reopen": {
+        "process_sha256": "a5460236fbb54a7853e688d218fa0dc162a9305415d3c7b0c113002a92077894",
+        "log_sha256": "4942600be4b8bf8d3fcee5414cf3459f3ea0fddb68c8744df206a21b3e90e65b",
+        "owned_process_count": 26,
+        "all_owned_exits_zero": true,
+        "wall_seconds": 28.735000000000014,
+        "normal_close": true
+      }
+    },
+    "persistent_reopen": {
+      "same_session": true,
+      "first_revision": 4,
+      "reopen_revision": 7,
+      "manifest_sha256s": [
+        "61ebed8fe127c2bd48653d698793c9425150b2a3dbf8c02238d28b56d638679d",
+        "373f1ac98f53a16ba5b1fb4ae94058f4eacf57fe01791f83b8ac425b53caf595"
+      ]
+    },
+    "workshop": {
+      "expected_actors": 6,
+      "expected_members": 24,
+      "checks": 18,
+      "all_named_controls_passed": true,
+      "running": {
+        "actor_disappearances": 0,
+        "budget_disappearances": 0,
+        "budget_omissions": 0,
+        "complete_frames": 150,
+        "completed_draws": 149,
+        "draw_gaps": 0,
+        "final_step": 376,
+        "first_complete_usec": 33693890,
+        "first_step": 0,
+        "incomplete_after_first_complete": 0,
+        "invalid_frames": 0,
+        "invalid_parts": 0,
+        "last_complete_usec": 47621213,
+        "last_draw_serial": 183,
+        "member_disappearances": 0,
+        "member_omissions": 0,
+        "missing_reasons": {},
+        "observations": 150,
+        "wrong_authority": 0
+      },
+      "phase_observations": {
+        "paused": 19,
+        "repaused": 19,
+        "restored": 22,
+        "running": 150
+      },
+      "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+      "receipt_sha256": "5ad6a0d556e31268dcfd6a2c78ecad264298a960b9ed6f3e7788e3d56d3f8f5e"
+    },
+    "lab": {
+      "reference_executable_sha256": "b6eea4407718352f7eeb119085abcb75b8040672ac56b3e2a57ec838d3a253e5",
+      "candidate_executable_sha256": "6d5353a154997a78053a201ad38590fe3e2d236789462123c37eb9e5f2d55580",
+      "both_compiler_invocations_select_lld": true,
+      "source_snapshot_files": 116,
+      "source_snapshot_digest": "6e0fa460a96307abd9b451504e8ccf0c82a0c4191ffdc670ee2b17a9de44363d",
+      "source_snapshot_sidecar_sha256": "facb9057785d933711449abd724ef360a6fa3d00e731b03c4c9802fb8c615c32",
+      "lld_version": "LLD 23.1.0",
+      "lld_files_checked": 14,
+      "licensed_files_checked": 6,
+      "process_level_lld_child_observed": false
+    },
+    "module_probe": {
+      "receipt_sha256": "bdd44efd5ace8421052281a65d4ac98455ee46c758567bd24d8f8607fc033c0e",
+      "executable_verified": true,
+      "module_hashes": {
+        "vcruntime140.dll": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "cybersand_native.windows.x86_64.dll": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+        "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "controlled_probe_termination": true,
+      "ordinary_teardown_acceptance": false,
+      "all_required_observed_module_paths_equal_packaged_paths": true
+    },
+    "collector": {
+      "archive_sha256": "dad76b8daf9f0c895bd6a831da0beefa9261a25b889b6063f111a5319a326616",
+      "files": 15,
+      "uploads_performed": false
+    },
+    "verifier": {
+      "command": "\"C:\\Windows\\system32\\cmd.exe\" /d /s /c \"\"D:\\a\\_temp\\Owner (PUBPRES) \u03a9\\nested\\CyberSand Workbench\\Verify Evaluator.cmd\" \"",
+      "exit_code": 0,
+      "log_sha256": "5e3a2a82c18637c6f7b4a08d0dd4e3a7c9fd160f905e053aed99396fff6d8b36"
+    },
+    "adverse_scope": [
+      "Hosted Windows Server software ANGLE rendering, not physical NVIDIA acceptance.",
+      "The dedicated module-inspection probe intentionally terminates only its owned process and does not qualify ordinary shutdown.",
+      "Raw GNU compiler argv selects -fuse-ld=lld; process-level ld.lld child observation is not asserted.",
+      "Network isolation was not enforced.",
+      "Actual startup selected the foreground physical-owner overlay: Water composition was requested but material-dependent actor composition read back disabled, matching its source-defined overlay route.",
+      "This extracted pass does not rewrite the separately retained ordinary-suite post-exit failures or establish a fix for them.",
+      "Package payload inventory verification after execution is recorded by the exact-source verifier and independently downloaded package custody remains owned by root."
+    ]
+  },
+  "schema": "pubpres-independent-extracted-delivery-audit-v1",
+  "audit_observed_utc": "2026-11-29T01:45:01.548060+00:00",
+  "status": "passed",
+  "audit_scope": "Read-only original raw evidence replay against final a57e; no second evaluator payload download, new app launch or principal change.",
+  "replay": {
+    "command": [
+      "python",
+      "C:\\Users\\_\\AppData\\Local\\Temp\\pubpres-independent-delivery-replay.py",
+      "46206996960",
+      "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+      "C:\\pubpres-recovery-validation\\9e-independent-delivery-audit"
+    ],
+    "exit_code": 0,
+    "timeout_seconds": 900,
+    "original_result_sha256": "5366b3f9e4223f8ea47374c1c9af236a8e3a6acd1a706eb186583297ab1f9ded",
+    "audit_script_sha256": "e96102ad2acec763b9735a039efda07d8f0215cff33dd6b4e52bc88562fdda80",
+    "driver_sha256": "70821f150f7fcf27922e874b1a1aefd4488ad9f6b6125781a5eeacee6e1258c0",
+    "console_sha256": "eabd243f163988934558c6e0ff2e91088c6f5bedfb64f86026202bbf6ff9b973",
+    "frozen_source_verified_before_replay": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925"
+  },
+  "independent_archive_checks": {
+    "downloaded_only_artifacts": [
+      15289517154,
+      15290451609
+    ],
+    "both_downloaded_artifact_sizes_and_sha256_match_api": true,
+    "both_zip_member_crc_checks_passed": true,
+    "unsafe_member_paths_refused": true,
+    "manifest_hash_equals_original_archive_sidecar": true,
+    "all_original_git_blob_entries_match_exact_source": true,
+    "original_runner_archive_hash_and_bytes_equal_sidecar": true,
+    "evaluator_artifact_metadata_only_locally": true,
+    "full_payload_files_not_rehashed_by_this_reviewer": true
+  },
+  "reader_source_sha256": {
+    "tools/pubpres_mainline/qualification.py": "a5634b51006a77527c7f92784d2cd68dbd42b4b6d34f60f6698c4e8c8d12d623",
+    "tools/pubpres_mainline/workshop_visibility.py": "42b55812a47a701273479db293ab0e0fc3e6486ec642105a184e0f9d6a5a9150",
+    "tools/pubpres_mainline/extracted.py": "a2af128537219806e222a2dd49eea16db9e247f6f1545b0ea56350848c5a7539",
+    "tools/pubpres_mainline/extracted_linker_audit.py": "2e5c68e6b132c0824fd6f67af7577d3030946dc0250fa8de23ab216ba8bd406c"
+  },
+  "additional_observations": {
+    "launcher_process_total": 76,
+    "workshop_running_observation_span_usec": 13927323,
+    "workshop_complete_running_observations": 150,
+    "workshop_independent_process_receipt_available": false,
+    "workshop_process_exit_scope": "The original source-bound extracted runner requires exit0 before writing passed verification; raw Workshop log/footer+receipt were joined independently. No standalone Workshop process.json was emitted.",
+    "actual_path_exercises": [
+      "spaces",
+      "parentheses",
+      "Unicode",
+      "nested installation"
+    ],
+    "actual_installation": "D:\\a\\_temp\\Owner (PUBPRES) \u03a9\\nested\\CyberSand Workbench",
+    "lab_reference_and_candidate_are_comparison_binaries_not_production_runtime": true,
+    "tool_versions": {
+      "compiler": "GNU g++14.2.0 portable UTF8-prepared",
+      "linker": "LLD23.1.0",
+      "python": "3.12.10",
+      "git": "2.56.1.windows.1"
+    },
+    "native_publication_HOLD_flags": "Original publication metadata retained verbatim; passing this audit does not itself authorize physical owner acceptance or merge.",
+    "workshop_observation_scope": "Complete submitted geometry population for6actors/24members at frame_post_draw; this does not independently establish unobscured pixel visibility.",
+    "source_scope": "Onlya57e/tree3148 and its actual archive are audited."
+  },
+  "documentation_change_map": "Evidence-only addition. No ownership/interface/invariant/configuration/capacity/ADR/roadmap/build/test/user-control implementation changed. Original failed ordinary-suite records retained.",
+  "validation": {
+    "check_docs": "passed",
+    "check_repository": "passed; all LFS payloads left unmaterialized in this read-only checkout",
+    "check_m11_consistency": "passed historical integrity; no current-runtime reattestation",
+    "git_diff_check": "passed",
+    "retrieval_evaluation": {
+      "questions": 33,
+      "top1": 19,
+      "top5": 31,
+      "existing_misses": [
+        "Q19",
+        "Q32"
+      ]
+    }
+  }
+}
