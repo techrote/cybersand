@@ -1,0 +1,502 @@
+{
+  "source": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+  "tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+  "run": 46203374223,
+  "evidence_scope": "Windows Server hosted Basic Render Driver / ANGLE. Separate jobs/hardware allocations. Single-source measurements are descriptive. The spawn comparison used its own counterbalanced P/C/C/P controls.",
+  "sustained": {
+    "wave512": {
+      "artifact": 15286699550,
+      "summary_sha256": "889a6f3540c0fd575448f116f1fec34e1b85f71d564fe2012862d72611f944f5",
+      "actions": 79,
+      "all_actions_accepted": true,
+      "duration_seconds": 300.055037,
+      "completed_physical_steps": 8941,
+      "observed_completions": 3755,
+      "missed_between_observations": 5185,
+      "whole_playing_gap_ms": {
+        "count": 341,
+        "max": 119.498,
+        "p50": 24.103,
+        "p95": 67.214,
+        "p99": 76.20280000000001
+      },
+      "last_minute_playing_gap_ms": {
+        "count": 58,
+        "max": 63.464,
+        "p50": 23.567500000000003,
+        "p95": 60.69525,
+        "p99": 62.85923
+      },
+      "playing_gap_counts_above_ms": {
+        "100": 1,
+        "250": 0,
+        "500": 0,
+        "1000": 0
+      },
+      "frame_gap_ms": {
+        "count": 4117,
+        "max": 230.055,
+        "p50": 75.802,
+        "p95": 116.47059999999998,
+        "p99": 128.03872000000004
+      },
+      "peak_rss_bytes": 798593024,
+      "startup_sha256": "7dc91c1718ebf31df44000cb9e64900beda3df9658937bb7d493b736ef9e3e3a",
+      "session_sha256": "518bae6ad21331fef6b9c0ab8b393be165112cbf1641ab444a63f5e9501c8dfe",
+      "steps_per_wall_second_including_pause": 29.79786671603183,
+      "simulated_seconds_per_wall_second_including_pause": 0.4966311119338639,
+      "scope": "The interval distribution uses exact adjacent timestamps visible to the observer. The original observer skips intermediate completions and excludes the deliberate pause from playing-gap percentiles."
+    },
+    "mixed2048": {
+      "artifact": 15287119122,
+      "summary_sha256": "039236959e6cf0a26d77aaaf8316cf7c24c6b38e656e58542b65d2acb26541f4",
+      "actions": 79,
+      "all_actions_accepted": true,
+      "duration_seconds": 300.114687,
+      "completed_physical_steps": 4692,
+      "observed_completions": 2424,
+      "missed_between_observations": 2268,
+      "whole_playing_gap_ms": {
+        "count": 602,
+        "max": 250.551,
+        "p50": 66.76750000000001,
+        "p95": 129.12465000000003,
+        "p99": 137.10917
+      },
+      "last_minute_playing_gap_ms": {
+        "count": 103,
+        "max": 111.801,
+        "p50": 39.062,
+        "p95": 100.79,
+        "p99": 105.00074000000001
+      },
+      "playing_gap_counts_above_ms": {
+        "100": 92,
+        "250": 1,
+        "500": 0,
+        "1000": 0
+      },
+      "frame_gap_ms": {
+        "count": 2745,
+        "max": 293.925,
+        "p50": 112.005,
+        "p95": 170.40720000000005,
+        "p99": 198.66167999999996
+      },
+      "peak_rss_bytes": 997814272,
+      "startup_sha256": "d06f02e366672f3c3c2b6501b3748eee97a2ea933a13f460bdb986aacccebb5e",
+      "session_sha256": "475c614e66bd5ee6435a0a7c70d03143cea5a7f667af3435599648eb1d30d4d9",
+      "steps_per_wall_second_including_pause": 15.6340232692444,
+      "simulated_seconds_per_wall_second_including_pause": 0.2605670544874067,
+      "scope": "The interval distribution uses exact adjacent timestamps visible to the observer. The original observer skips intermediate completions and excludes the deliberate pause from playing-gap percentiles."
+    }
+  },
+  "fire_and_contact": {
+    "schema": "pubpres-owner-fire-physical-observations-v1",
+    "application": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+    "tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+    "artifact": 15287204410,
+    "run": 46203374223,
+    "platform": "Windows hosted ANGLE; original 90-second Fire-on patrol and separate prescribed contact course",
+    "cases": {
+      "wave512": {
+        "hashes": {
+          "flight.json": "6f6430a268f39555060fa4adeb1debc06f3f3e0bdd1faf129a38961ff6e99cef",
+          "segment-0.jsonl": "3f1ce606c92d81c8aaebf8e534048b5176897167d3c1e824604e9ed60d9c154a",
+          "fire-contact.json": "7851733e06172d16330d896a60a9e2dc6da9a046eed28cdd723af700cb800a77"
+        },
+        "patrol": {
+          "elapsed_usec": 90011551,
+          "steps": 1904,
+          "steps_per_second": 21.153,
+          "sim_seconds_per_second": 0.3525,
+          "native_tick_delta_across_step_samples": 1377,
+          "draws_with_visible_pilot": 510,
+          "physical_intervals_ending_in_patrol": {
+            "n": 1904,
+            "p50_ms": 14.367,
+            "p95_ms": 154.059,
+            "p99_ms": 164.603,
+            "max_ms": 180.958,
+            "100": {
+              "above": 467,
+              "longest_consecutive": 2
+            },
+            "250": {
+              "above": 0,
+              "longest_consecutive": 0
+            },
+            "500": {
+              "above": 0,
+              "longest_consecutive": 0
+            },
+            "1000": {
+              "above": 0,
+              "longest_consecutive": 0
+            }
+          },
+          "draw_intervals_entirely_in_patrol": {
+            "n": 509,
+            "p50_ms": 176.009,
+            "p95_ms": 192.023,
+            "p99_ms": 193.346,
+            "max_ms": 271.621,
+            "100": {
+              "above": 508,
+              "longest_consecutive": 273
+            },
+            "250": {
+              "above": 1,
+              "longest_consecutive": 1
+            },
+            "500": {
+              "above": 0,
+              "longest_consecutive": 0
+            },
+            "1000": {
+              "above": 0,
+              "longest_consecutive": 0
+            }
+          }
+        },
+        "contact": {
+          "draws": 63,
+          "missing": {
+            "dry": 0,
+            "wall": 0,
+            "water": 0
+          },
+          "timing": {
+            "catchups": 0,
+            "max_draw_jump_cells": 8.0745267868042,
+            "max_excess_jump_cells": 1.22056484222412,
+            "max_lag_cells": 1.22296047210693,
+            "max_step_lag": 2,
+            "repeat_while_moving": 0,
+            "stale_moving_draws": 0,
+            "worst_frozen_travel_cells": 0.0,
+            "worst_frozen_usec": 0
+          },
+          "repeated_accepted_step": []
+        }
+      },
+      "mixed2048": {
+        "hashes": {
+          "flight.json": "3c412117e137cfd50fc622932b8025e2874967d5f062189d2fed7a56ef2a195f",
+          "segment-0.jsonl": "5005f6b11c07b20714d73a2bdd1c63821a583a8b126222737a552ff62ddf27a8",
+          "fire-contact.json": "1a6820410be7f2c173b1646f5ee9df54416e2d61c9e0c92e1bafef793a3970c1"
+        },
+        "patrol": {
+          "elapsed_usec": 90165717,
+          "steps": 870,
+          "steps_per_second": 9.649,
+          "sim_seconds_per_second": 0.1608,
+          "native_tick_delta_across_step_samples": 798,
+          "draws_with_visible_pilot": 423,
+          "physical_intervals_ending_in_patrol": {
+            "n": 870,
+            "p50_ms": 87.862,
+            "p95_ms": 200.399,
+            "p99_ms": 226.752,
+            "max_ms": 374.92,
+            "100": {
+              "above": 415,
+              "longest_consecutive": 13
+            },
+            "250": {
+              "above": 3,
+              "longest_consecutive": 1
+            },
+            "500": {
+              "above": 0,
+              "longest_consecutive": 0
+            },
+            "1000": {
+              "above": 0,
+              "longest_consecutive": 0
+            }
+          },
+          "draw_intervals_entirely_in_patrol": {
+            "n": 422,
+            "p50_ms": 214.004,
+            "p95_ms": 270.606,
+            "p99_ms": 344.143,
+            "max_ms": 565.414,
+            "100": {
+              "above": 409,
+              "longest_consecutive": 88
+            },
+            "250": {
+              "above": 42,
+              "longest_consecutive": 2
+            },
+            "500": {
+              "above": 1,
+              "longest_consecutive": 1
+            },
+            "1000": {
+              "above": 0,
+              "longest_consecutive": 0
+            }
+          }
+        },
+        "contact": {
+          "draws": 114,
+          "missing": {
+            "dry": 0,
+            "wall": 0,
+            "water": 0
+          },
+          "timing": {
+            "catchups": 0,
+            "max_draw_jump_cells": 5.20064115524292,
+            "max_excess_jump_cells": 2.61779141426086,
+            "max_lag_cells": 2.61781001091003,
+            "max_step_lag": 2,
+            "repeat_while_moving": 3,
+            "stale_moving_draws": 0,
+            "worst_frozen_travel_cells": 0.67948180437088,
+            "worst_frozen_usec": 178313
+          },
+          "repeated_accepted_step": [
+            {
+              "physical_step": 9,
+              "shown_step": 8,
+              "previous_shown_step": 8,
+              "elapsed_usec": 96694,
+              "body_travel_cells": 0.172205
+            },
+            {
+              "physical_step": 43,
+              "shown_step": 42,
+              "previous_shown_step": 42,
+              "elapsed_usec": 178313,
+              "body_travel_cells": 0.679482
+            },
+            {
+              "physical_step": 93,
+              "shown_step": 92,
+              "previous_shown_step": 92,
+              "elapsed_usec": 38306,
+              "body_travel_cells": 0.555915
+            }
+          ]
+        }
+      }
+    },
+    "scope": "Each completed Rapier interval ends inside the original timed patrol. Renderer gaps use strictly internal delivered draw callbacks. Contact repeats compare the displayed completed pose with the live body sampled after the draw. The trace does not establish ordering within each inter-callback interval or display scanout. These single-source observations do not establish comparative non-regression."
+  },
+  "spawn": {
+    "run": 46203374223,
+    "artifact": 15286933605,
+    "job": 141160514220,
+    "manifest_sha256": "ccf13b8040c20087c0d11edd732cbe27cfaa3b0e1fe6d6fb4da3fe476f5a9630",
+    "summary_sha256": "eb915c37983ddbacb18624b869734e05127c1b8b9ac6ffd1e59d4732a842f1a0",
+    "matched_payload_files": 577,
+    "processes": 12,
+    "replayed_comparisons": 12,
+    "early_physical_gap_repetitions": 24,
+    "recording_on_gap_p95_over_100ms": 16,
+    "recording_on_max_including_censored_over_250ms": 24,
+    "worst_completed_gap_usec": 5826825,
+    "worst_unfinished_suffix_lower_bound_usec": 227537,
+    "rows": [
+      {
+        "scene": "wave512",
+        "case": "first-air-fire-off",
+        "request_latency_usec": [
+          132695.0,
+          11872.5
+        ],
+        "owner_admission_observed_usec": [
+          2667529.5,
+          923348.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          2589365.0,
+          861081.0
+        ]
+      },
+      {
+        "scene": "wave512",
+        "case": "warm-air-fire-off",
+        "request_latency_usec": [
+          174982.0,
+          12909.0
+        ],
+        "owner_admission_observed_usec": [
+          3142875.5,
+          886416.5
+        ],
+        "first_coherent_draw_observed_usec": [
+          3062824.0,
+          805393.5
+        ]
+      },
+      {
+        "scene": "wave512",
+        "case": "warm-air-fire-on",
+        "request_latency_usec": [
+          174113.0,
+          13056.5
+        ],
+        "owner_admission_observed_usec": [
+          3136773.0,
+          850880.5
+        ],
+        "first_coherent_draw_observed_usec": [
+          3053626.5,
+          806647.5
+        ]
+      },
+      {
+        "scene": "wave512",
+        "case": "near-material-fire-on",
+        "request_latency_usec": [
+          192656.0,
+          17822.5
+        ],
+        "owner_admission_observed_usec": [
+          2977815.5,
+          1317655.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          2863181.0,
+          1172839.5
+        ]
+      },
+      {
+        "scene": "wave512",
+        "case": "scene-replacement",
+        "request_latency_usec": [
+          220957.0,
+          53010.0
+        ],
+        "owner_admission_observed_usec": [
+          2819779.0,
+          1114750.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          2754270.5,
+          1049325.0
+        ]
+      },
+      {
+        "scene": "wave512",
+        "case": "post-replacement-spawn",
+        "request_latency_usec": [
+          177276.0,
+          21735.5
+        ],
+        "owner_admission_observed_usec": [
+          2777430.5,
+          905078.5
+        ],
+        "first_coherent_draw_observed_usec": [
+          2731576.5,
+          821332.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "first-air-fire-off",
+        "request_latency_usec": [
+          149499.5,
+          19894.5
+        ],
+        "owner_admission_observed_usec": [
+          5380642.5,
+          4071142.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          5210691.5,
+          3880881.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "warm-air-fire-off",
+        "request_latency_usec": [
+          188612.5,
+          22357.0
+        ],
+        "owner_admission_observed_usec": [
+          5860269.5,
+          3813248.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          5694585.0,
+          3733715.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "warm-air-fire-on",
+        "request_latency_usec": [
+          192445.5,
+          22738.5
+        ],
+        "owner_admission_observed_usec": [
+          6109868.0,
+          3993035.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          6049173.0,
+          3822095.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "near-material-fire-on",
+        "request_latency_usec": [
+          211308.0,
+          25968.5
+        ],
+        "owner_admission_observed_usec": [
+          6803277.0,
+          5009261.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          7004004.5,
+          4763500.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "scene-replacement",
+        "request_latency_usec": [
+          483350.0,
+          376991.5
+        ],
+        "owner_admission_observed_usec": [
+          6388678.0,
+          5129855.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          6365591.0,
+          5091428.0
+        ]
+      },
+      {
+        "scene": "mixed2048",
+        "case": "post-replacement-spawn",
+        "request_latency_usec": [
+          201974.5,
+          31324.0
+        ],
+        "owner_admission_observed_usec": [
+          5669259.5,
+          3963532.0
+        ],
+        "first_coherent_draw_observed_usec": [
+          5694710.0,
+          3850515.5
+        ]
+      }
+    ],
+    "metric_order": [
+      "P recording off median of two",
+      "C recording off median of two"
+    ]
+  }
+}
