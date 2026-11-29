@@ -42,17 +42,17 @@ starts the native worker's optional participation sampling.
 | NAT /s | Deltas of accepted `latest_snapshot.tick_index` divided by the actual observation window | Completed native semantic ticks per wall second, only for the `native-phased` backend. Independent of ENG and material publications. |
 | TICK ms | `latest_snapshot.simulation_time_ms`, only with a matching native completion/world identity | Wall duration of the last completed native tick. Pausing retains the last duration; it is not time advanced in the simulated world. |
 | PUB Hz | Deltas of `render_snapshot_serial` in the matching World divided by actual wall time | Native material publication sequence advances, including advances coalesced between observations. Not a count of GPU completions, displayed frames or scanout. |
-| AGE ms | Now minus matching `render_generated_usec` | Age of the material bytes in the published snapshot. It is not necessarily the age of the uploaded or displayed image. |
+| AGE | Now minus matching `render_generated_usec` | Age of the material bytes in the published snapshot, displayed in ms, seconds or minutes. It is not necessarily the age of the uploaded or displayed image. |
 | A / B | Applied actor array length / Main-owned physical bridge body array length | Actor instances and physical parts are separate counts. No per-body state or native query is performed. |
 | CPU xchg / copy / up ms | Cached `render_exchange_time_ms`, `snapshot_copy_time_ms`, `upload_time_ms` | Existing worker render exchange, snapshot preparation and CPU upload regions. The first two overlap and must not be summed as independent stages. They are last observations, not rolling cost averages or GPU readback/upload timers. |
 | HOLD | `render_publication_gate_holds` | Cumulative material-publication ACK gate holds. A hold does not imply the native simulation itself is blocked. |
 | PATCH count / KiB | `render_pending_patch_count` / `render_pending_patch_bytes` | Retained pending payload, not queue depth or dropped work. |
 | COAL | `worker_publication_counter.coalesced` | Owner snapshots superseded before Main consumed them; not lost semantic ticks, rejected material packets or a network loss metric. |
 | REJECT | `rejected_render_snapshot_count` | Rejected material payloads, separately counted from coalesced owner snapshots. |
-| UPAGE ms | Now minus the cached accepted CPU upload's completion timestamp | Age since CPU upload acceptance, not GPU or display completion. |
+| UPAGE | Now minus the cached accepted CPU upload's completion timestamp | Age since CPU upload acceptance, displayed in ms, seconds or minutes; not GPU or display completion. |
 | GODOT MiB | `OS.get_static_memory_usage()` | Godot-tracked static allocations. This is not process RSS, total heap usage, the native World heap or GPU memory. Read only for expanded diagnostics. |
 | RSS / NATIVE / GPU | Unavailable | Ordinary Workbench has no sufficiently cheap, portable, source-qualified observation for process RSS, complete native heap or GPU timing. Expanded rows show `--`; no substitute is invented. |
-| collect / draw µs | Observer-local monotonic CPU intervals | Latest model/format/history refresh and draw-command submission costs. Excludes GPU composition, graphics driver work outside the measured region and effects on other threads. |
+| collect / draw µs | Observer-local monotonic CPU-side elapsed wall intervals | Latest model/format/history refresh and draw-command submission costs. Not OS CPU consumption. Excludes GPU composition, graphics driver work outside the measured region and effects on other threads. |
 
 The one-second rate window uses actual timestamps, not the configured refresh
 period. It warms up from the available positive span. A gap longer than one
@@ -94,14 +94,18 @@ lease, acknowledge publication, retain snapshots in its history, log per frame,
 send analytics or write world files.
 
 `diagnostic_snapshot()` returns the latest values, ring bounds and observer CPU
-counters for matched OFF/ON experiments. `processing_cpu_usec` includes
+counters of CPU-side elapsed wall time for matched OFF/ON experiments, not OS
+CPU consumption. `processing_cpu_usec` includes
 scheduled collection; `sampling_cpu_usec` is its separately observed subset
 plus explicit refresh calls and must not be added again. Draw submission time
 is separate. Whole-process wall time, frame distributions, semantic throughput
 and externally sampled RSS remain necessary to measure the complete effect.
-The prospective budget is below 1% of CPU wall time for the observer's own
-regions and no repeatable degradation beyond run-to-run uncertainty in matched
-native workloads. This is a budget, not a claimed measurement result.
+The prospective budget is below 0.25 ms of observer CPU-side elapsed wall time
+per measured frame. The matched diagnostic targets are at most 5% median frame
+interval overhead and 5% median native-throughput loss. The registered runner
+uses four balanced pairs per workload and reports descriptive uncertainty;
+an interval crossing a target is inconclusive. These are budgets, not claimed
+measurement results.
 
 Any future process/native memory or GPU observation must supply a bounded,
 portable, independently timestamped copied value through an existing owner.

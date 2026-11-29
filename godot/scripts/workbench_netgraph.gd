@@ -212,17 +212,28 @@ static func _integer(value: Variant) -> String:
 	return str(int(value)) if int(value) >= 0 else "--"
 
 
+static func _duration_ms(value: Variant) -> String:
+	var duration: float = float(value)
+	if not is_finite(duration) or duration < 0.0:
+		return "--"
+	if duration >= 60000.0:
+		return "%.1fm" % (duration / 60000.0)
+	if duration >= 1000.0:
+		return "%.1fs" % (duration / 1000.0)
+	return "%.0fms" % duration
+
+
 func _build_lines() -> void:
 	var data: Dictionary = model.latest
 	_lines = PackedStringArray([
 		"ENG %5sfps  FRAME %s/%sms" % [_number(data.engine_fps), _number(data.frame_mean_ms), _number(data.frame_peak_ms)],
 		"NAT %5s/s  TICK %5sms  %s" % [_number(data.native_steps_per_second), _number(data.native_tick_ms), data.state],
-		"PUB %5sHz AGE %5sms A%s B%s" % [_number(data.material_publications_per_second), _number(data.material_age_ms, 0), _integer(data.actors), _integer(data.bodies)]
+		"PUB %5sHz AGE %6s A%s B%s" % [_number(data.material_publications_per_second), _duration_ms(data.material_age_ms), _integer(data.actors), _integer(data.bodies)]
 	])
 	if expanded:
 		_lines.append("CPU xchg %s copy %s up %sms" % [_number(data.exchange_ms, 2), _number(data.copy_ms, 2), _number(data.upload_cpu_ms, 2)])
 		_lines.append("HOLD %s PATCH %s/%sKiB" % [_integer(data.gate_holds), _integer(data.pending_patches), _number(float(data.pending_patch_bytes) / 1024.0)])
-		_lines.append("COAL %s REJECT %s UPAGE %sms" % [_integer(data.coalesced_snapshots), _integer(data.rejected_materials), _number(data.upload_age_ms, 0)])
+		_lines.append("COAL %s REJECT %s UPAGE %s" % [_integer(data.coalesced_snapshots), _integer(data.rejected_materials), _duration_ms(data.upload_age_ms)])
 		_lines.append("GODOT %sMiB  RSS -- NATIVE --" % [_number(float(data.godot_static_bytes) / 1048576.0)])
 		_lines.append("GPU --  collect %dus draw %dus" % [_latest_sampling_usec, _latest_draw_usec])
 
@@ -281,6 +292,6 @@ func diagnostic_snapshot() -> Dictionary:
 	result.sampling_cpu_usec = _sampling_usec
 	result.draw_calls = _draw_calls
 	result.draw_submission_cpu_usec = _draw_usec
-	result.scope = "observer_CPU_regions_only_excludes_GPU_compositing_and_system_overhead"
+	result.scope = "CPU_side_elapsed_wall_regions_not_OS_CPU_consumption_excludes_GPU_compositing_and_system_overhead"
 	result.lines = _lines.duplicate()
 	return result

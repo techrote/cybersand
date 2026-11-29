@@ -275,6 +275,22 @@ def verify(directory):
     common.need(campaign.get("engine_after_sha256") in (None, registration["engine"]["sha256"]), "Engine bytes changed during the campaign")
     if campaign.get("engine_after_sha256") is None:
         errors.append("Final engine continuity check is absent")
+    # The standalone verifier checks pairing as well as individual process
+    # validity, so package verification cannot admit unlike workload pairs.
+    if not smoke:
+        by_id = {row["id"]: row for row in results}
+        comparisons = [("blueprint-pilot-off", "blueprint-pilot-on", "Blueprint pilot")] if blueprint_pilot else [
+            (f"{workload}-pair{pair}-off", f"{workload}-pair{pair}-on", f"{workload} pair {pair}")
+            for workload in WORKLOADS for pair in range(1, PAIRS + 1)]
+        for off_id, on_id, label in comparisons:
+            off, on = by_id.get(off_id, {}), by_id.get(on_id, {})
+            if off.get("status") == "pass" and on.get("status") == "pass":
+                off_identity, on_identity = dict(off["matching_identity"]), dict(on["matching_identity"])
+                if blueprint_pilot:
+                    off_identity.pop("blueprint")
+                    on_identity.pop("blueprint")
+                if off_identity != on_identity:
+                    errors.append(label + ": OFF/ON workload/settings identity differs")
     return {"schema": SCHEMA, "registration": registration, "registration_sha256": registration_hash,
             "arms": results, "errors": errors, "functional_status": "pass" if not errors else "failed_or_incomplete"}
 
@@ -294,7 +310,6 @@ def reduce(directory):
                 if off.get("status") != "pass" or on.get("status") != "pass":
                     continue
                 if off["matching_identity"] != on["matching_identity"]:
-                    verified["errors"].append(f"{workload} pair {pair}: OFF/ON workload/settings identity differs")
                     continue
                 a, b = off["metrics"], on["metrics"]
                 pairs.append({"pair": pair,
@@ -323,7 +338,7 @@ def reduce(directory):
         off_identity.pop("blueprint")
         on_identity.pop("blueprint")
         if off_identity != on_identity:
-            verified["errors"].append("Blueprint pilot OFF/ON workload/settings identity differs")
+            blueprint_result = {"status": "unqualified_mismatched_pair"}
         else:
             a, b = off["metrics"], on["metrics"]
             blueprint_result = {"status": "single_pair_descriptive_only", "off": a, "on": b,
@@ -361,7 +376,7 @@ def reduce(directory):
               "is separate from the whole-process peak, which also includes startup and teardown.", ""]
     if result["errors"]:
         lines += ["## Retained failures", ""] + ["- " + error for error in result["errors"]] + [""]
-    if blueprint_result:
+    if blueprint_result.get("status") == "single_pair_descriptive_only":
         lines += ["## Blueprint pilot", "", "One separate OFF/ON pair, with netgraph OFF; descriptive only. "
                   f"Frame p50 effect {blueprint_result['frame_p50_overhead_percent']:+.2f}%; "
                   f"native throughput loss {blueprint_result['native_throughput_loss_percent']:+.2f}%. "

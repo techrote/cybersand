@@ -63,6 +63,10 @@ func _init() -> void:
 
 
 func model_cases() -> void:
+	check(Overlay._duration_ms(13500.0) == "13.5s", "long publication age uses readable seconds")
+	check(Overlay._duration_ms(90000.0) == "1.5m", "prolonged pause age uses compact minutes")
+	check(Overlay._duration_ms(123.0) == "123ms", "short publication age retains milliseconds")
+	check(Overlay._duration_ms(-1.0) == "--" and Overlay._duration_ms(NAN) == "--", "unknown age remains visibly unavailable")
 	var model := Model.new()
 	var start: int = 1000000
 	model.reset(start)
