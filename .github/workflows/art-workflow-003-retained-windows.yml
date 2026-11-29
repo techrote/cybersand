@@ -18,6 +18,12 @@ concurrency:
 # Original run 46216928046 retained its cancelled Windows attempt and all partial
 # receipts. This fresh job runs the complete original displayed collaborative
 # matrix without repeating that job's preceding Workbench campaign.
+# The first completion request, run 46220156254, ended in startup_failure with
+# zero jobs during the reported Actions degradation. Its annotation request ID
+# is F092:177B:E94F579:161DD3D0:6B0B9ABC. The subsequent rerun-failed-jobs call
+# returned HTTP 403: "This workflow run cannot be retried". Both are preserved.
+# This provenance-only comment requests one fresh ordinary push-triggered run;
+# every parsed workflow value and the immutable application pin remain unchanged.
 jobs:
   windows-displayed:
     name: Windows original nine-case displayed matrix at 872b0e5e
