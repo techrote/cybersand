@@ -76,5 +76,34 @@ class ExtractionBoundaries(unittest.TestCase):
             self.assertNotIn(key, environment)
 
 
+    def test_fresh_source_bootstrap_is_allowed_but_imports_and_user_state_are_not(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            manifest = {"files_sha256": {}}
+            for name in observer.evaluator.engine_package.BOOTSTRAP:
+                path = folder / "source" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("committed bootstrap\n", encoding="utf-8")
+                manifest["files_sha256"]["source/" + name] = c.digest(path)
+            observer.fresh_runtime_state(folder, manifest)
+            imported = folder / "source/godot/.godot/imported"
+            imported.mkdir()
+            with self.assertRaisesRegex(ValueError, "only the three"):
+                observer.fresh_runtime_state(folder, manifest)
+            imported.rmdir()
+            user = folder / "userdata"
+            user.mkdir()
+            with self.assertRaisesRegex(ValueError, "prior user state"):
+                observer.fresh_runtime_state(folder, manifest)
+            user.rmdir()
+            bootstrap = folder / "source/godot/.godot/extension_list.cfg"
+            bootstrap.write_text("changed runtime input\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "authenticated source"):
+                observer.fresh_runtime_state(folder, manifest)
+            bootstrap.unlink()
+            with self.assertRaisesRegex(ValueError, "only the three"):
+                observer.fresh_runtime_state(folder, manifest)
+
+
 if __name__ == "__main__":
     unittest.main()

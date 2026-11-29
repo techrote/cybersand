@@ -70,6 +70,22 @@ def command_environment(folder, profile, identity):
     return c.environment(folder / "source", profile, source_identity=identity, base_environment=environment)
 
 
+def fresh_runtime_state(folder, manifest):
+    # The source deliberately commits three portable Godot bootstrap files.
+    # They are source inputs, not evidence of an earlier editor/application run.
+    source = folder / "source"
+    cache = source / "godot/.godot"
+    expected = evaluator.engine_package.BOOTSTRAP
+    present = {path.relative_to(source).as_posix(): path for path in cache.rglob("*")}
+    c.need(cache.is_dir() and not cache.is_symlink() and set(present) == expected,
+           "Fresh extraction must contain only the three committed Godot bootstrap files")
+    for name, path in present.items():
+        c.need(path.is_file() and not path.is_symlink()
+               and c.digest(path) == manifest["files_sha256"].get("source/" + name),
+               "Fresh committed bootstrap differs from the authenticated source")
+    c.need(not (folder / "userdata").exists(), "Fresh extraction contains prior user state")
+
+
 def readiness(text, manifest, scene):
     lines = complete_lines(text, "WB_ERGONOMICS_READY ")
     c.need(len(lines) <= 1, "Duplicate Workbench startup marker")
@@ -328,8 +344,7 @@ def run(args):
         if os.environ.get("GITHUB_SHA"):
             c.need(manifest["source_commit"] == os.environ["GITHUB_SHA"], "Package source differs from requested CI SHA")
         c.need(evaluator.verify(folder, pristine=True, execute_tools=False) == manifest, "Pristine payload differs")
-        c.need(not (folder / "source/godot/.godot").exists() and not (folder / "userdata").exists(),
-               "Fresh extraction contains prior runtime state")
+        fresh_runtime_state(folder, manifest)
         shutil.copyfile(folder / evaluator.MANIFEST, output / evaluator.MANIFEST)
         environment = command_environment(folder, output / "profiles/commands", record)
         for label, filename, scene in COMMANDS:
