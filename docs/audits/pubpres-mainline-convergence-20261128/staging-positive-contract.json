@@ -1,0 +1,269 @@
+{
+  "schema": "pubpres-staging-positive-contract-v1",
+  "observed_utc": "2026-11-29",
+  "base_source": "9e8bfa3de9775b3e06da92a18a21582d2fd1b984",
+  "base_tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+  "changed_source": {
+    "godot/tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+  },
+  "hosted_original": {
+    "run": 46203380354,
+    "job": 141162150171,
+    "artifact": 15287278039,
+    "tested_commit": "c6aa0d87b59479749646d136ad62843728261ff9",
+    "tested_tree": "5a6988aafa031348cc988314e16f960aaf1c08d5",
+    "artifact_api_sha256": "1fc8010e2c3b22f04fadd23f0a51a57595fa877516dad5ad4f5913c183161011",
+    "timings_sha256": "61d6eb60dfc516763d67bcfd6589235c6269e95721eb08eb4480f75c4af23d86",
+    "receipt_sha256": "208af52807d13d310e3fd2d59e72602e83bb3425a3a837ac9032c5293b167aaf",
+    "log_sha256": "86dbf9edff131c55d5b913c94d952f2fce0eb4eccb7bb65f7ae720a4111aa404",
+    "result": "natural exit1;8 assertions; first current-history pixel comparisons failed, previous histories passed",
+    "acquisition_scope": "Original JSON and log ZIP entries through bounded byte ranges; whole archive hash not recomputed."
+  },
+  "environment": {
+    "os": "WSL Ubuntu24.04 Linux x86_64",
+    "display": "private xvfb-run X11",
+    "renderer": "Compatibility OpenGL llvmpipe LLVM20.1.2 Mesa25.2.8",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "LP_NUM_THREADS": 2,
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "full_project_native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "full_project_rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "cause": "Standard suite admitted the historical staged-retirement experimental negative as the positive allocation fixture. Existing registered target retirement supplies its established dependency using the same1x1 sink. This is an observed first-read ordering sensitivity; internal driver completion is unobserved.",
+  "change": "Fixture explicitly selects target, asserts35 actual owners select target, restores caller environment and records selected mode. Every original independent pixel/resource/submission assertion remains. No production renderer/default or engine change.",
+  "controls": [
+    {
+      "name": "original-stage-negative",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; cp /mnt/c/Users/_/AppData/Local/Temp/pubpres-staging-fix-20261129/original-test.gd /home/i/pubpres-staging-20261129/tests/test_material_staging_reachability.gd; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/original-stage-negative.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 1,
+      "seconds": 13.257,
+      "checks": 3237,
+      "failures": [
+        "queued-history/eager/R8/2 burst completion exact current GPU bytes",
+        "queued-history/reachable/R8/2 burst completion exact current GPU bytes",
+        "queued-history/eager/R8/3 burst completion exact current GPU bytes",
+        "queued-history/reachable/R8/3 burst completion exact current GPU bytes",
+        "queued-history/eager/R16/2 burst completion exact current GPU bytes",
+        "queued-history/reachable/R16/2 burst completion exact current GPU bytes"
+      ],
+      "receipt_sha256": "2f25d39e67c12c2ba7314063db745e25bda63d2eb72f47d86955b95d21cdd3f8",
+      "log_sha256": "262dd46ce2161cda2216cd28cfcf5c9980b5619e1235441c3013ed51ddc25c1c",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "a1efcb382325ff8630249b401abf67202400b7485178397670d0093882912f94"
+      },
+      "full_project": false
+    },
+    {
+      "name": "forced-stage-selector-negative",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; sed -i 's/retirement_source = \"target\" if OS.get_environment(\"CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE\") == \"target\" else \"stage\"/retirement_source = \"stage\"/' /home/i/pubpres-staging-20261129/scripts/blit_material_publisher.gd; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/forced-stage-selector-negative.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 1,
+      "seconds": 11.384,
+      "checks": 3272,
+      "failures": [
+        "padded-small/eager/R8/1 uses registered target retirement",
+        "padded-small/reachable/R8/1 uses registered target retirement",
+        "padded-small/eager/R8/2 uses registered target retirement",
+        "padded-small/reachable/R8/2 uses registered target retirement",
+        "padded-small/eager/R8/3 uses registered target retirement",
+        "padded-small/reachable/R8/3 uses registered target retirement",
+        "padded-small/eager/R16/1 uses registered target retirement",
+        "padded-small/reachable/R16/1 uses registered target retirement",
+        "padded-small/eager/R16/2 uses registered target retirement",
+        "padded-small/reachable/R16/2 uses registered target retirement",
+        "padded-small/eager/R16/3 uses registered target retirement",
+        "padded-small/reachable/R16/3 uses registered target retirement",
+        "padded-large/eager/R16/3 uses registered target retirement",
+        "padded-large/reachable/R16/3 uses registered target retirement",
+        "admitted-rectangle/eager/R16/3 uses registered target retirement",
+        "admitted-rectangle/reachable/R16/3 uses registered target retirement",
+        "square-no-saving/eager/R16/3 uses registered target retirement",
+        "square-no-saving/reachable/R16/3 uses registered target retirement",
+        "landscape-no-saving/eager/R16/3 uses registered target retirement",
+        "landscape-no-saving/reachable/R16/3 uses registered target retirement",
+        "maximum-height/eager/R16/3 uses registered target retirement",
+        "maximum-height/reachable/R16/3 uses registered target retirement",
+        "padded-small/eager/R8/1 uses registered target retirement",
+        "queued-history/eager/R8/1 uses registered target retirement",
+        "queued-history/reachable/R8/1 uses registered target retirement",
+        "queued-history/eager/R8/2 uses registered target retirement",
+        "queued-history/reachable/R8/2 uses registered target retirement",
+        "queued-history/reachable/R8/2 burst completion exact current GPU bytes",
+        "queued policies preserve submissions and both complete GPU histories",
+        "queued-history/eager/R8/3 uses registered target retirement",
+        "queued-history/reachable/R8/3 uses registered target retirement",
+        "queued-history/eager/R16/1 uses registered target retirement",
+        "queued-history/reachable/R16/1 uses registered target retirement",
+        "queued-history/eager/R16/2 uses registered target retirement",
+        "queued-history/reachable/R16/2 uses registered target retirement",
+        "queued-history/reachable/R16/2 burst completion exact current GPU bytes",
+        "queued policies preserve submissions and both complete GPU histories",
+        "queued-history/eager/R16/3 uses registered target retirement",
+        "queued-history/reachable/R16/3 uses registered target retirement"
+      ],
+      "receipt_sha256": "33844e86c63d8da4de56e5dfbb253a40d28fca4ca3a23b359a7fa7b13d5929ba",
+      "log_sha256": "5f8efe6aaf6bd09ed57d98760e1b696e7ded42c59699d03a05edd394e5eb9567",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "379ce98c8b8bfbebfc5376becf7c55cb596f6ffc169277d310eddec8484e3756",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": false
+    },
+    {
+      "name": "target-safe-1",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/target-safe-1.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 13.371,
+      "checks": 3272,
+      "failures": [],
+      "receipt_sha256": "c58c1f992e0fb3c4bcd841273fc2beef7fba92e306d802c082e8806637c5b96b",
+      "log_sha256": "833c5a99e6c949d64f5c5b252b08e0960267c282bb13c81d1ea8cc2f24b10523",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": false
+    },
+    {
+      "name": "target-safe-2",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/target-safe-2.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 11.287,
+      "checks": 3272,
+      "failures": [],
+      "receipt_sha256": "046bfc94e7bf214a523c56964e09d4314c6fb23adaa5569abaf06a3f8effd7b7",
+      "log_sha256": "833c5a99e6c949d64f5c5b252b08e0960267c282bb13c81d1ea8cc2f24b10523",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": false
+    },
+    {
+      "name": "target-separate-1",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=separate CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/target-separate-1.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread separate --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 10.607,
+      "checks": 3284,
+      "failures": [],
+      "receipt_sha256": "5f4fdbcc54155b6e16d89298b6dbdc40989d46706f0bd121633e1990c69e9327",
+      "log_sha256": "89dfce6c732d2b33679cb2add578b6f451f2ef78ae6d75487e9c7fda01de3760",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": false
+    },
+    {
+      "name": "target-separate-2",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=separate CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/target-separate-2.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread separate --path /home/i/pubpres-staging-20261129 --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 11.199,
+      "checks": 3284,
+      "failures": [],
+      "receipt_sha256": "eff7dd96369ce4a37aac71d16c28ed01ea777f0dc5638b173e00d7a353f017e1",
+      "log_sha256": "89dfce6c732d2b33679cb2add578b6f451f2ef78ae6d75487e9c7fda01de3760",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": false
+    },
+    {
+      "name": "target-safe-full-project",
+      "command": [
+        "wsl",
+        "-e",
+        "bash",
+        "-lc",
+        "cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/scripts/blit_material_publisher.gd /home/i/pubpres-staging-20261129/scripts/; cp /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot/tests/test_material_staging_reachability.gd /home/i/pubpres-staging-20261129/tests/; CYBERSAND_SOURCE_REVISION=9e8bfa3de9775b3e06da92a18a21582d2fd1b984 CYBERSAND_MATERIAL_QUEUE_THREAD=safe CYBERSAND_MATERIAL_STAGING_REACHABILITY_OUTPUT=/home/i/pubpres-staging-20261129/evidence/target-safe-full-project.json LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a taskset -c 0,1 /home/i/cybersand-play-auto004-tools/Godot_v4.7-stable_linux.x86_64 --rendering-method gl_compatibility --audio-driver Dummy --display-driver x11 --render-thread safe --path /mnt/c/pubpres-recovery-validation/staging-reachability-linux/godot --script res://tests/test_material_staging_reachability.gd"
+      ],
+      "timeout_seconds": 240,
+      "exit": 0,
+      "seconds": 11.187,
+      "checks": 3272,
+      "failures": [],
+      "receipt_sha256": "23f4f26b8e21e5279aa5d4c40c6c258f6e3f2d50e16e6f6fe4d211d9e3a4d426",
+      "log_sha256": "17e70ed54a8e8dac1d267e7dcc5df290983e5b564fc8f326eff3bb0539a4f3bd",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "source_files": {
+        "res://scripts/blit_material_publisher.gd": "bf5937fe8d1d96272b001fc9d99720780a31db4bcfc0ebf33da59b3381f112fe",
+        "res://tests/test_material_staging_reachability.gd": "80bb4727581f3bb8b2f31c8685a7f610e6a8366536680518d5477a515c496a17"
+      },
+      "full_project": true
+    }
+  ],
+  "limits": [
+    "Minimal controls use only exact publisher, shader and existing fixture, without native or Rapier. One final positive uses actual full project and exact extensions.",
+    "No force-sync, readback or await is added before queue release/source mutation.",
+    "Original-stage and deliberately forced-stage controls are retained failures, not accepted via retries.",
+    "Windows, physical NVIDIA and final corrected-head hosted suite were not run in this lane.",
+    "Raw receipts/logs retained privately; this tracked receipt records their SHA256 identities."
+  ],
+  "documentation_change_map": {
+    "canonical_configuration_and_test_contract": "docs/operations/pubpres-playability-evaluation.md",
+    "ownership_lifetimes_interfaces_invariants_capacities_ADR_roadmap_controls": "Unaffected production contracts: only existing positive fixture selects the already registered experimental algorithm; no new queue, resource, fence, default or capacity.",
+    "historical_evidence": "docs/audits/2026-11-22-pubpres-completion/renderer-review.md unchanged; original run46203380354 failure retained.",
+    "runtime_provenance": "Existing LFS native/Rapier bytes unchanged; fixture itself has no native steps."
+  },
+  "validation": {
+    "check_docs": "passed",
+    "check_repository": "passed; Linux extensions materialized, other platform LFS pointers retained",
+    "check_m11_consistency": "passed historical integrity; no compare-working-tree reattestation",
+    "retrieval_evaluation": "completed exit0; existing Q19/Q32 absent from top5, preserved as retrieval limitations",
+    "git_diff_check": "passed",
+    "full_project_import": "headless editor --import natural exit0; no logs/import products committed"
+  }
+}

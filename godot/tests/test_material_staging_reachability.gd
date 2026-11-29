@@ -9,6 +9,7 @@ const Publisher = preload("res://scripts/blit_material_publisher.gd")
 const POLICY_ENV := "CYBERSAND_DIAG_MATERIAL_POOL_POLICY"
 const SLOTS_ENV := "CYBERSAND_DIAG_MATERIAL_STAGING_SLOTS"
 const COPY_ENV := "CYBERSAND_DIAG_MATERIAL_COPY_MODE"
+const RETIREMENT_ENV := "CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE"
 const FIXTURES: Array[Dictionary] = [
 	{"name":"padded-small","extent":Vector2i(317,259),"ordinary":[1,4,16,64],
 		"reachable":[1,4,16],"history":[],"reachable_history":[],"full_alias":0,
@@ -171,6 +172,7 @@ func _case(fixture: Dictionary, channels: int, slots: int, requested: String) ->
 	var owner: Publisher = Publisher.create_pair(source,preceding)
 	check(owner != null,label+" owner initializes")
 	if owner == null: return {}
+	check(owner.retirement_source == "target",label+" uses registered target retirement")
 	var resources: Array[int] = owner.resource_identity()
 	var pair: Array[RID] = [owner.current.get_rid(),owner.previous.get_rid()]
 	var initial: Dictionary = owner.last_update.duplicate()
@@ -247,6 +249,7 @@ func _queued_history_case(channels: int, slots: int, policy: String) -> Dictiona
 	var owner: Publisher = Publisher.create_pair(source,source)
 	check(owner != null,label+" owner initializes")
 	if owner == null: return {}
+	check(owner.retirement_source == "target",label+" uses registered target retirement")
 	check(owner.columns*owner.rows == 216 and _keys(owner._history_staging) == [1,4],
 		label+" reaches both actual dedicated history classes")
 	var resources: Array[int] = owner.resource_identity()
@@ -327,7 +330,12 @@ func _run() -> void:
 	var prior_policy: String = OS.get_environment(POLICY_ENV)
 	var prior_slots: String = OS.get_environment(SLOTS_ENV)
 	var prior_copy: String = OS.get_environment(COPY_ENV)
+	var prior_retirement: String = OS.get_environment(RETIREMENT_ENV)
 	OS.set_environment(COPY_ENV,"runs")
+	# The registered positive algorithm samples the just-written history into
+	# the existing 1x1 sink. Staged retirement retains its documented negative
+	# first-read result; it is not the positive allocation comparison.
+	OS.set_environment(RETIREMENT_ENV,"target")
 	separate = not RenderingServer.is_on_render_thread()
 	var requested_thread: String = OS.get_environment("CYBERSAND_MATERIAL_QUEUE_THREAD")
 	check(requested_thread in ["safe","separate"] and separate == (requested_thread == "separate"),
@@ -364,7 +372,9 @@ func _run() -> void:
 	OS.set_environment(POLICY_ENV,prior_policy)
 	OS.set_environment(SLOTS_ENV,prior_slots)
 	OS.set_environment(COPY_ENV,prior_copy)
+	OS.set_environment(RETIREMENT_ENV,prior_retirement)
 	var report := {"schema":"material-staging-reachability-v1","checks":checks,"failures":failures,
+		"retirement_source":"target",
 		"source_sha":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"source_files":{"res://scripts/blit_material_publisher.gd":FileAccess.get_sha256("res://scripts/blit_material_publisher.gd"),
 			"res://tests/test_material_staging_reachability.gd":FileAccess.get_sha256("res://tests/test_material_staging_reachability.gd")},
