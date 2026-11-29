@@ -1,9 +1,11 @@
 """Adverse controls for mandatory Linux source and original-artifact coverage."""
 
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import tempfile
 import unittest
+from unittest.mock import patch
+import copy
 
 import execution_policy
 import run_godot_regressions as runner
@@ -91,6 +93,40 @@ class LinuxCoverageTests(unittest.TestCase):
 
     def verify(self):
         return subject.verify(self.root, **self.options)
+
+    def test_stock_submission_exact_linux_receipt_command_and_watchdog(self):
+        name = "test_workbench_presentation_submission"
+        case = runner.Case(name, ("--script", "res://tests/" + name + ".gd"), 1200, 1, True)
+        options = {**self.options, "cases": [case], "shard_count": 1}
+        report = json.loads(self.reports[0].read_text())
+        report["identity"]["shard_index"] = 0; report["identity"]["shard_count"] = 1
+        report["assigned_cases"] = [name]
+        report["results"] = report["results"][:2]
+        with tempfile.TemporaryDirectory() as temporary, patch.object(runner, "ROOT", PurePosixPath("/source")):
+            root = Path(temporary)
+            for index, item in enumerate([runner.Case("import", ("--editor", "--quit"), 1200, 1), case]):
+                row = report["results"][index]; log = root / (item.name + ".log")
+                log.write_text("controlled assertions passed\n")
+                row.update(name=item.name, requires_display=item.requires_display,
+                    timeout_seconds=item.timeout, log=log.name, log_sha256=subject.digest(log),
+                    command=runner.case_command("/controlled/Godot", item, "linux"))
+            row["command"].extend(["--", "--stock-held-limb-placement",
+                "--submission-evidence=/source/build/godot-regressions/shard-0/" + name + "-artifacts/receipt.json"])
+            path = root / "timings.json"; path.write_text(json.dumps(report))
+            self.assertEqual(subject.verify(root, **options)["case_count"], 1)
+            original = copy.deepcopy(report)
+            for mutation in ("missing", "mode", "foreign_root", "shard", "filename", "extra", "timeout"):
+                report = copy.deepcopy(original); row = report["results"][1]
+                if mutation == "missing": del row["command"][-3:]
+                if mutation == "mode": row["command"][-2] = "--atomic-held-limb-placement"
+                if mutation == "foreign_root": row["command"][-1] = row["command"][-1].replace("/source/", "/foreign/")
+                if mutation == "shard": row["command"][-1] = row["command"][-1].replace("shard-0", "shard-1")
+                if mutation == "filename": row["command"][-1] = row["command"][-1].replace("receipt.json", "other.json")
+                if mutation == "extra": row["command"].append("--headless")
+                if mutation == "timeout": row["timeout_seconds"] += 1
+                path.write_text(json.dumps(report))
+                with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "command|watchdog"):
+                    subject.verify(root, **options)
 
     def test_art_negative_diagnostics_are_rechecked_from_original_logs(self):
         with tempfile.TemporaryDirectory() as temporary:

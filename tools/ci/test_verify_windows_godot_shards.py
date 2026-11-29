@@ -167,6 +167,35 @@ class WindowsCoverageTests(unittest.TestCase):
                 with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "command or watchdog"):
                     subject.verify(root, SOURCE, "123", "1", 2, expected=expected)
 
+    def test_stock_submission_requires_exact_source_shard_receipt_command(self):
+        expected, manifest = fixture_contract()
+        name = "test_workbench_presentation_submission"
+        expected["plans"][0][0] = case(name, display=True)
+        expected["applicable_cases"][0] = name
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            make_fixture(root, expected, manifest)
+            path = root / "shard-0/windows-execution.json"
+            report = json.loads(path.read_text())
+            row = report["results"][1]
+            row["command"].extend(["--", "--stock-held-limb-placement",
+                "--submission-evidence=C:\\source\\build\\godot-regressions\\windows-0\\" + name + "-artifacts\\receipt.json"])
+            path.write_text(json.dumps(report))
+            self.assertEqual(subject.verify(root, SOURCE, "123", "1", 2, expected=expected)["status"], "passed")
+            original = copy.deepcopy(report)
+            for mutation in ("missing", "mode", "foreign_root", "shard", "filename", "extra", "timeout"):
+                report = copy.deepcopy(original); row = report["results"][1]
+                if mutation == "missing": del row["command"][-3:]
+                if mutation == "mode": row["command"][-2] = "--atomic-held-limb-placement"
+                if mutation == "foreign_root": row["command"][-1] = row["command"][-1].replace("C:\\source", "C:\\foreign")
+                if mutation == "shard": row["command"][-1] = row["command"][-1].replace("windows-0", "windows-1")
+                if mutation == "filename": row["command"][-1] = row["command"][-1].replace("receipt.json", "other.json")
+                if mutation == "extra": row["command"].append("--headless")
+                if mutation == "timeout": row["timeout_seconds"] += 1
+                path.write_text(json.dumps(report))
+                with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "command or watchdog"):
+                    subject.verify(root, SOURCE, "123", "1", 2, expected=expected)
+
     def test_coordinated_omission_cannot_redefine_source_inventory(self):
         def omit(report):
             report["applicable_cases"].remove("gamma")
