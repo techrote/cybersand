@@ -1,259 +1,153 @@
-
 # CyberSand
 
-The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
+**An extensible pixel-based world engine and integrated environment for creating, simulating, inhabiting and exploring artificial worlds.**
 
-<img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />
+CyberSand is a paint-and-play creative medium, a simulation laboratory, and an emerging game-authoring environment. It combines native material physics, physically embodied actors, procedural construction, layered visual composition and machine-assisted authoring in a single interactive Workbench.
 
-Desktop opens the [combined feature launcher](docs/operations/physical-actor-programme.md): showcase maps, the Deepworks exhibition, actor/material sandboxes, sampled and physical Thunderbowl, Strata Theatre depth studies, generation authoring and the retained barrel/Ripper Blacksite comparison. F2 returns to the launcher and closes the current session.
+Originally developed as a C++ cellular-physics extension for Godot, CyberSand is growing into a domain-specific world engine in its own right. Godot supplies the application host, graphics and interface infrastructure; CyberSand supplies the World model, simulation, authoring systems and increasingly its own integrated development environment.
 
-CyberSand is a C++20 cellular simulation engine hosted by Godot, with a material
-lab and bounded Rapier2D/cellular coupling proof. The longer-term product intent
-is a reusable foundation for cyberpunk RPG and exploration games.
+![Blacksite Nine — interconnected industrial districts in one CyberSand World](docs/images/blacksite-nine/blacksite-nine.png)
 
-F5 selects from **46 articulated Rapier actors** in the sandbox, Blacksite and all
-four showcase districts, with keyboard, scripted-demo or external-policy control.
-Applying restores the selected map and starts paused; R retains the actor.
-WASD moves, mouse aims, Q/E trims, Z/X reels and Space/Shift/C invoke the selected
-rig's abilities. M uses its tool, N releases a held item and U reattaches a nearby
-item. Sampled rigs and the original physical hull trials remain reference choices.
+## Create in the World you inhabit
 
-New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
+CyberSand is not designed around a single game genre or a prescribed end-user objective. A World might become a playable level, a living artwork, a hydraulic experiment, a destructible industrial landscape, a mechanical contraption, an artificial-life habitat or the foundation of an entirely new interactive experience.
 
-## Player playground
+The project takes inspiration from the immediacy of Minecraft Creative Mode, the in-world authoring of LittleBigPlanet, the accessible compositional tools of GameMaker and Macromedia Flash, and the material-level emergence of falling-sand simulations such as Noita. These are design inspirations, not claims of feature parity or comparative benchmark superiority.
 
-Choose **Player playground** in the launcher or pass **`--player-playground`**
-for seven human movement presets: a loose-jointed stunt buggy, trials bike,
-momentum acrobat, arcade lander, real Sand cloud, real Water blob and jetpack
-barrel. The shared course has a ramp, low tunnel, air slalom, landing decks and
-material sieve. **1–7** selects, **Tab** cycles, **R** restarts, **P** pauses and
-**F** switches overview/follow. A standard gamepad can supply movement and actions.
+The ambition is to make creation itself part of play: build something, put it into motion, inhabit it, inspect its behaviour and change it without leaving the environment.
 
-The acrobat chains slides, rolls, bullet jumps, double jumps, jump cancels and a
-finite airglide. The material presets steer native cells through a bounded local
-field; normal material simulation continues. The five mechanical presets also
-appear in **F5 → SetP**. See the [player control guide](docs/systems/player-control-playground.md)
-for every preset's controls, gamepad mapping, focus/reset behavior and current
-qualification. `--player=acrobat` selects a preset at launch. These are experimental
-controls; headless regressions do not establish target-PC human feel acceptance.
+## The Workbench
 
-**Manual PLAY continuation, 31 October 2026:** the owner now prioritizes
-qualification and integration of Claude's #326 shader improvement and replaces
-historical short CI deadlines with generous shared watchdogs. The
-[execution and performance contract](docs/operations/ci-execution-and-performance.md)
-separates correctness, complete execution and advisory timing history. Accepted
-main `adaaa37` has complete original post-merge gates; the active successors
-require their own source-matched review and full Windows/Linux and Native gates.
-Physical displays, controller devices and human feel remain unqualified. The
-[development handover](docs/operations/cybersand-codex-development-handover.md)
-and [#305 ledger](https://github.com/techrote/cybersand/issues/305) record active
-ownership. Scheduswarm remains paused.
+The Shared Workbench is CyberSand's principal creative and technical interface. It brings World editing, simulation controls, inspection, authoring and exploration together rather than requiring a separate conventional engine editor for everyday creation.
 
-## Deepworks — the exhibition below
+The interface is evolving towards an **Integrated Self Development Game Environment (ISDGE)**: a GUI-first environment with a low barrier to entry and progressively deeper access to the underlying systems.
 
-Choose **Deepworks** in the launcher or pass **`--deepworks`** to open a
-**1024 × 1024 total map** of sixteen themed districts. Thirty-two native
-exhibits pair foreground apparatus with independent rear reactions: grain
-classifiers, charged Metal rails, salt thawing, corrosion, glass furnaces,
-thermite, lime casting, timber burning, purification and living crypts. All four
-material planes cover the full map, with local atmosphere, distant machinery
-and the complete 51-material building catalogue worked into the architecture.
+| Depth of interaction | Intended experience |
+| --- | --- |
+| Play and explore | Enter a World, pilot an actor, observe and interact. |
+| Create | Paint materials, place components, generate and arrange environments. |
+| Configure | Inspect properties, adjust physical parameters and assign controllers. |
+| Compose | Combine reusable parts, behaviours, signals and systems. |
+| Extend | Author materials, generators, controllers and future logic modules. |
+| Engineer | Inspect contracts, data, diagnostics and lower-level implementation. |
 
-The exhibition starts paused. Choose a district, inspect either setup and press
-**P** to run. **R** restores the entire exhibition while keeping the current
-camera, then **P** replays the specimens. Pan, zoom, switch depth modes, hide
-layers or paint the foreground and rear worlds. **T** takes a guided camera
-tour; reactions keep running in every district, so reset before replaying a
-late exhibit. This is a free-camera material viewer. See the
-[Deepworks guide](docs/operations/deepworks-exhibition.md) for all districts,
-controls, source schedules and reproducible captures.
+These are complementary design goals, not six separate application modes or a claim that every layer is complete. The aim is quick, direct GUI access to common tasks, with deeper controls and representations available as the creator needs them.
 
-![Deepworks rendered from its four full-size material planes](docs/images/deepworks/deepworks-atlas.png)
+## Capabilities
 
-## Blacksite Nine
+| System | What CyberSand provides |
+| --- | --- |
+| **Material physics** | Native cellular simulation, ballistic material motion, intermaterial reactions, liquid and pressure behaviour, configurable Water laws and experimental physical models. [Water Lab](docs/operations/workbench-water-lab.md) |
+| **Physical actors** | Articulated Rapier2D rigs, joints, real physical locomotion, actor tools and equipment, keyboard/scripted/external-policy control hooks and interactive actor composition. [Actor programme](docs/operations/physical-actor-programme.md) · [Actor rigs](docs/systems/physical-actor-rigs.md) |
+| **World authoring** | Native material painting and editing, selection, authored starts, history and Save/Restore workflows in the ordinary Workbench. [Authoring contract](docs/architecture/shared-workbench-authoring-data.md) |
+| **Procedural generation** | Gentek generators, reusable procedural recipes, generation inspection, semantic layers and architectural construction experiments. [Generation Workbench](docs/systems/generation-workbench-2.md) |
+| **Collaborative intelligence** | Natural-language-assisted creative workflows, structured proposals and bounded native authoring, alongside experimental actor decision-model and external-policy integrations. More advanced workflows remain under development. [Documentation index](docs/README.md) |
+| **Materials Lab** | Material authoring, configurable simulation experiments and supported native compilation through portable desktop tooling. [Materials Lab guide](docs/operations/materials-lab-authoring.md) |
+| **Strata Theatre** | Layered native composition, reusable environment elements, atmospheric presentation and optional optical depth profiles. [Strata authoring](docs/systems/strata-authoring.md) · [Optics Lab](docs/systems/strata-optics.md) |
+| **Persistent areas / RAMCACHE** | Opt-in retained authored areas, bounded native catch-up, residency management and durable travel/recovery within the admitted World domain. [Persistent-area guide](docs/operations/persistent-area-ramcache-evaluation.md) |
+| **Inspection and experimentation** | Material and actor test scenes, native observations, performance recording and engineering diagnostics; richer interactive telemetry is under active development. [Validation evidence](docs/reference/validation-evidence.md) |
 
-Press **Shift+F11** or click **Blacksite Nine** to open a continuous 3 × 3
-industrial complex. A fortified research laboratory sits between two ruined
-wastelands, above six dense underground districts: worker warrens, containment
-galleries, condensate machinery, crushing works, an instrument vault and a flooded
-pump terminus. All nine share one native world, with twelve connected passages.
+Individual systems have different levels of integration and qualification. See the status section and linked subsystem contracts for exact scope. In particular, not every feature is available in every host or compatible with every other feature.
 
-Use the **3×3 tile map** to inspect a district, **Whole complex** for the atlas,
-or **F** to follow the player through the narrow routes. The scene starts paused;
-**P** runs it, **A/D** move, and holding **Space** rises through shafts. Camera
-changes preserve the entire complex and its edits; **R** restores all nine
-districts together. It is also available in the Web demo menu. See the
-[Blacksite Nine guide](docs/operations/blacksite-nine-demo.md) for the route,
-controls, construction and reproducible captures.
+## Worlds to explore
 
-![Blacksite Nine rendered in CyberSand](docs/images/blacksite-nine/blacksite-nine.png)
+The existing showcases and test environments are both creative specimens and laboratories for the engine.
 
-## Neon Reliquary and the city below
+| Environment | Explore |
+| --- | --- |
+| **Blacksite Nine** | A continuous industrial complex of nine interconnected districts, from fortified laboratories to flooded underground machinery. [Guide](docs/operations/blacksite-nine-demo.md) |
+| **Neon Reliquary and the city below** | A machine cathedral, dense homes, technological sewers and a drowned industrial landscape. [Guide](docs/operations/neon-reliquary-demo.md) |
+| **Deepworks** | A layered exhibition of material reactions, architectural specimens and physical experiments across sixteen districts. [Guide](docs/operations/deepworks-exhibition.md) |
+| **Player Playground** | Mechanical and material-based locomotion experiments, including stunt vehicles, acrobatics, flight and steerable native materials. [Guide](docs/systems/player-control-playground.md) |
+| **Thunderbowl** | Actor-controller, manoeuvre and experimental policy test environments. [Guide](docs/systems/thunderbowl-control-reference.md) |
+| **Semantic Depth** | Procedurally generated places with related Play, rear, atmosphere and far projections. [Guide](docs/operations/semantic-depth-authoring.md) |
 
-Press **F11** or click **Neon Reliquary** in the desktop sandbox to open an
-elaborate machine cathedral: a suspended cyan engine, stained glass, stacked
-service buildings, cable runs and a flooded nave. It is also available in the Web
-demo menu. From there, use **Below** to descend through **Middle Cyberberbia**,
-**Sewertech Alley**, and **Industrial Underswamp**: stacked homes and a garden
-bridge, a dense technological sewer ravine, then drowned and overgrown machinery.
-Each tile opens in its original paused layout with five camera views. Press
-**F8** for a clean view and **P** to animate the materials.
-See the [four-tile scene guide](docs/operations/neon-reliquary-demo.md) for controls,
-construction details and reproducible captures.
+![Neon Reliquary — an elaborate machine cathedral rendered in CyberSand](docs/images/neon-reliquary/overview.png)
 
-![Neon Reliquary rendered in CyberSand](docs/images/neon-reliquary/overview.png)
+![Deepworks — layered material and architectural exhibition](docs/images/deepworks/deepworks-atlas.png)
 
-## World Art viewer and capture
+## Design principles
 
-The [unified World Art pipeline](docs/tools/art-pipeline-unification.md) provides
-one standalone Godot 4.7 viewer and unattended capture path for fifteen original
-collections and 120 reusable features. Open the
-[portable Windows evaluator](docs/tools/world-art-evaluation.md) for its bundled
-runtime, interactive viewer and offline gallery, or use the
-[one-checkout launch instructions](docs/tools/world-art-preview.md).
-Large/asymmetric art dimensions are independent of native playable World limits.
-This integration remains Draft/HOLD pending explicit owner acceptance.
+- **Runtime-native creation.** Editing, exploring, testing and playing belong in the same environment.
+- **Physical emergence.** Materials and physical objects participate in World behaviour instead of serving only as visual representations.
+- **Progressive depth.** Make the easy things immediate, while retaining access to detailed parameters, behaviours and engineering controls.
+- **Modular composition.** Develop reusable materials, objects, actors, generators and behaviours that can support many kinds of Worlds.
+- **Collaborative intelligence.** Treat machine intelligence as a creative instrument and potential inhabitant, with inspectable proposals, explicit authority and bounded interactions.
+- **Open-ended purpose.** Build a flexible world system rather than hardwiring the rules of a particular game.
+- **Convincing behaviour.** Balance physical fidelity, aesthetic character, responsiveness and creative usefulness; keep deliberate approximations explicit.
+- **Trustworthy development.** Preserve authoritative simulation ownership, reproducible evidence, safe authoring and persistence, and the distinction between automated qualification and human playfeel.
 
-## Reciprocal Workbench evaluation
+See the [owner authoring intent](docs/decisions/2026-11-14-owner-authoring-intent.md) and [product priorities](docs/reference/product-intent-and-priorities.md) for established decisions. The principles above describe product direction; they do not grant implementation or merge authority.
 
-The consolidated **SWARM-004/005/006** evaluator provides existing Gentek
-compositions, reciprocal negotiation, final/provisional inspection and native
-Apply in the ordinary Shared Workbench. Both independent controls and recovery
-remain default OFF. The single [qualified portable Windows artifact](https://github.com/techrote/cybersand/actions/runs/45445188802/artifacts/14949325922)
-contains the complete evaluator: extract its sealed Windows ZIP and open
-**Open Workbench.cmd**. No compilation or assembly of predecessor packages is
-required.
-
-Use the [owner acceptance guide](docs/operations/swarm456-owner-acceptance.md)
-with a copy of a populated authored map. Check a saved composition in a fresh
-process before ordinary edits, then separately verify the edited authored map
-survives Save/Reopen. Private maps remain local. The
-[consolidated qualification record](docs/operations/swarm456-unified-mainline.md)
-owns exact source/runtime identities and the remaining ordinary and physical
-acceptance gates. The candidate remains **Draft/HOLD**; hosted qualification does
-not establish physical Windows 11/NVIDIA appearance, sound or owner preference.
-
-## Development
-
-**Current source, reviewed 2026-09-08:** this checkout preserves the acquired
-`web-demo-m11` history plus existing local work, checkpointed before the RAG
-rewrite as `126175c`. Inspect current HEAD/status; historical M11 `BUILD_ID` and
-Web export base fields are different identities. See
-[source checkpoint](docs/operations/source-checkpoint-and-recovery.md).
-
-Start with [AGENTS.md](AGENTS.md), the [handover](docs/operations/cybersand-codex-development-handover.md)
-and [focused documentation](docs/README.md). Use the
-[roadmap](docs/reference/status-and-roadmap.md) before foundational physics work:
-failed ticks now quarantine the affected world, and phased interest re-entry
-resumes retained activity. Their separate acceptance and remaining gaps are recorded.
-The accepted main LCB-001 checkpoint's [native setup and receipt contract](docs/architecture/liquid-prepared-setup-and-receipts.md)
-and [final acceptance evidence](docs/audits/2026-10-25-lcb001-shared-contract-acceptance.md)
-record whole-cell Water, explicit normalization, exact accounting and physical
-hash/CYPS2 with source-matched Windows/Linux acceptance. Full application-host
-constructors, typed host evidence, UX and Web remain #202 work.
-For current MicroScenarios/intermaterial-interaction sequencing, do **not**
-infer order from GitHub issue numbers; use the
-[canonical programme graph](docs/operations/microscenarios-programme.md).
-
-[Current validation and retained M11 integrity](docs/operations/current-and-historical-validation.md)
-explain the independent source/runtime and historical checks.
-
-The [PUBPRES-PLAYABILITY-001 evaluation](docs/operations/pubpres-playability-evaluation.md)
-routes the opt-in staging change, matched progression measurements and new
-Windows evaluator. Draft/HOLD; graphical and physical NVIDIA acceptance remain pending.
-
-The [PUBPRES physical playability successor](docs/operations/pubpres-playability-final-001.md)
-continues frozen #757 with occupied-mask bounds, an explicit three-slot publication
-experiment and source-exact physical comparisons. Qualification is in progress;
-the recovered negative controls and physical NVIDIA acceptance remain separate.
-
-The active Windows workspace is `C:/kybersand`; from there:
+## Architecture
 
 ```text
-dev.cmd doctor
-dev.cmd native-test
-dev.cmd godot-test
-dev.cmd web
-0Preview.cmd
+                 CyberSand Workbench / ISDGE
+     Paint · Explore · Configure · Generate · Inspect · Collaborate
+                              |
+                       CyberSand systems
+     Worlds · Materials · Actors · Authoring · Persistence · Presentation
+                              |
+                  Native simulation and runtime bridges
+              C++20 · GDExtension · Rapier2D integration
+                              |
+                     Godot 4.7 application host
+               Graphics · UI · Input · Platform services
 ```
 
-A source-only checkout also has a repository-contained Windows desktop path:
-`launch-desktop.cmd`. It validates the pinned Godot/runtime inputs, prints the
-checkout/runtime identity and launches `godot/project.godot` without rebuilding
-the retained DLL; see the build guide for overrides and identity-only use.
+The native C++ engine owns material simulation; the desktop application coordinates native World operations, Rapier physical bodies, presentation and interactive authoring. The Godot host remains a substantial engine dependency, rather than a replacement for CyberSand's domain-specific systems.
 
-[Build instructions](docs/operations/local-build-and-validation.md) distinguish
-native DLL compilation, tests, Web exports and browser execution. Godot uses the
-exact 4.7 pin. Desktop has an asynchronous simulation owner; Web ticks are
-synchronous even with internal pthreads. Rapier objects stay on the main thread.
-The GDScript fallback has different material semantics.
+Desktop and historical Web paths have different execution and compatibility boundaries. Do not assume equivalent performance or material semantics from a fallback runtime.
 
-The desktop sandbox includes 46 experimental
-[articulated actors](docs/systems/physical-actor-rigs.md) in eight sets: the original **SetA**
-Runner/Skimmer/Crawler controls, **SetB** ground machines, **SetF** flight and
- descent, **SetY** contact/rope/impulse traversal, **SetU** salvage-tool movers and
-**SetV** fictional interface personas, plus twelve **SetX** machines including
-multirotors, a suspended payload, a rocket blade and a concertina crawler, and
-the five human movement presets in **SetP**.
-Actual collider parts, joints and copied transforms define their appearance and
-motion. Bounded gyro assistance and controlled joint play serve plausible game
-behaviour; finite gyro momentum accounting is not required. Open **F5** to choose a rig and a keyboard,
-scripted-demo or external-policy pilot, adjust power and compare the other rigs
-in its set, up to eight actors. All physical producers share the version-2 leased
-input/observation boundary and deterministic local feedback examples. Neural
-inference is a future consumer. The [sampled rig](docs/systems/actor-rigs.md) and
-[SetA contracts](docs/systems/actor-control-prototypes.md) retain their original
-motor and policy compatibility details.
+## Development direction
 
-The internal [4LY free-flight family](docs/systems/physical-free-flight.md)
-adds a single-chassis training plant with two desired-velocity outputs and
-bounded physical assistance. Trainer has initial conformance tuning; Hauler,
-Drifter and Dart are uncalibrated placeholders. Their ordinary-game selection
-and measured handling differences are follow-up work, so the F5 roster remains
-46 actors.
+CyberSand is under active development. The current focus is making its existing systems work together reliably, improving interactive performance and making increasingly sophisticated creation accessible through the Workbench.
 
-The [32-item usable catalogue](docs/systems/actor-usables.md) supplies material
-tools, ballistic payloads and processors for the physical roster. Actors carry a
-jointed chassis with bounded aim, recoil, release and nearby pickup. Processors
-are placed as physical world objects with explicit blocked-output results. Every
-rig has a default loadout and equipment policy; SetP starts with an empty mount.
-Keyboard, scripts
-and future policies share the same observed-identity action path. The
-[ACT-005 checkpoint](docs/audits/2026-10-19-act005-physical-usables.md) records
-integration progress and acceptance separately from the source feature list.
+**Mainline reference, 29 November 2026:** [RAMCACHE #745](https://github.com/techrote/cybersand/pull/745), [Strata Theatre #785](https://github.com/techrote/cybersand/pull/785), and [PUBPRES / stable actor presentation #767](https://github.com/techrote/cybersand/pull/767) are integrated. RAMCACHE remains opt-in; enhanced Strata profiles remain optional, and persistent-area Strata composition is not admitted.
 
-The standalone [Thunderbowl control reference](docs/systems/thunderbowl-control-reference.md)
-adds a native battle/training test area, runnable controller scripts and eight
-versioned JSON schemas. Compare assisted controls, direct actuator profiles,
-oracle teams, independent and coordinating swarms, an untrained NCA-inspired
-controller and an external smart-link adapter. The first arena uses explicit
-virtual tag combat, with at most eight rigs and bounded local observations.
-Run its separate scene or headless examples using the reference commands.
+The following are active development or research directions, not claims of shipped functionality:
 
-The separate [physical Thunderbowl v2](docs/systems/thunderbowl-control-reference.md#physical-thunderbowl-v2)
-uses the same articulated rigs and producer contract as F5, with its own native
-material world, Rapier space and bounded local observations. It is a manoeuvre
-and usable test lab; virtual tag rewards, metal profiles, swarm experiments and
-the sampled arena's model-link examples retain their version-1 scope.
+| Direction | Scope |
+| --- | --- |
+| Structural composition and destruction | [ObjectShard M4 convergence](https://github.com/techrote/cybersand/pull/797): coherent pieces, live structural editing and physical integration. |
+| Workbench usability and performance | [Ergonomics and Netgraph](https://github.com/techrote/cybersand/pull/796), [performance work](https://github.com/techrote/cybersand/pull/800): navigation, presentation, instrumentation and interactive responsiveness. |
+| Collaborative construction | [Art Workflow 003](https://github.com/techrote/cybersand/pull/798), [construction workflow](https://github.com/techrote/cybersand/issues/790): proposal recovery, guided authoring and reusable construction. |
+| Behaviour and game authoring | [Logic Workshop metastudy](https://github.com/techrote/cybersand/issues/801): research into accessible, modular programming of World behaviours. Future scenario, interface and complete-experience authoring remain open design directions. |
+| Emergent generation and inhabitants | Experimental reciprocal Gentek construction, agent behaviour and autonomous environment interaction; see the [documentation index](docs/README.md). |
 
-[Dated validation](docs/reference/validation-evidence.md) records what actually
-ran and which artifacts/platforms it covers. CYSD1 restores levels, not exact
-replay continuation. Review [license status](LICENSE_STATUS.md) and
-[third-party notices](THIRD_PARTY_NOTICES.md) before distribution.
+See the [live pull requests](https://github.com/techrote/cybersand/pulls), [issues](https://github.com/techrote/cybersand/issues) and [foundational roadmap](docs/reference/status-and-roadmap.md) for current disposition. Draft/HOLD candidates require their own acceptance; a historical evaluator or successful CI run is not a blanket qualification of current main.
 
-## Semantic depth examples
+## Run CyberSand
 
-The Semantic depth launcher entry / `--semantic-depth` opens two generated places: refinery service galleries and a flooded cavern. A single semantic hierarchy owns matching play, rear, atmosphere and frozen far projections, finite native-material fixtures and play-only actor placements. See the [authoring and controls guide](docs/operations/semantic-depth-authoring.md), [native contract](docs/systems/procedural-semantic-planes.md) and [dated validation ledger](docs/audits/2026-10-21-gen005-semantic-planes.md).
+### Windows desktop
 
-## Generation Workbench 2
+For an integrated portable evaluator, start with the [merged Workbench delivery record (#767)](https://github.com/techrote/cybersand/pull/767). Its independently extracted package includes the pinned runtime and portable authoring dependencies. Follow that package's guide, extract the complete inner archive into a writable folder, and run **Open Workbench.cmd**. Artifacts are source-specific and may expire; check the PR and workflow for availability and newer delivery records.
 
-The opt-in generation workbench adds a native **Why is this here?** inspector,
-actual generation stages, typed graph and semantic hierarchy editing, four-plane
-views and bounded seed/recipe comparison. Invalid changes preserve the accepted
-preview; undo/redo restores recipe content with fresh request identities. See the
-[workbench contract](docs/systems/generation-workbench-2.md) and
-[procedural qualification guide](docs/operations/procedural-qualification.md).
-The 61,845-byte qualification recipe generates four regions and eight galleries
-across a 1024 × 1024 map. Retained captures, native reaction observations and the
-candid Deepworks comparison are linked from the guide. Final acceptance is tracked in
-[PR #198](https://github.com/techrote/cybersand/pull/198).
+For a source checkout, the repository-contained Windows entry point is:
+
+```bat
+launch-desktop.cmd
+```
+
+It validates the pinned engine/runtime inputs before opening the Godot project. Read the [local build and validation guide](docs/operations/local-build-and-validation.md) for setup, native compilation, dependency/LFS materialization, Linux and Web routes and validation. Do not mix runtime binaries with unmatched source.
+
+From the feature launcher, choose a showcase or Shared Workbench. Use the in-application controls and the relevant guide; shortcuts and supported controls vary by host and feature.
+
+## Developer and research documentation
+
+- [Documentation index](docs/README.md) — subsystem guides, experiments and authority boundaries.
+- [AGENTS.md](AGENTS.md) — development, source custody and CI rules.
+- [Development handover](docs/operations/cybersand-codex-development-handover.md) — onboarding and checkpoint protocol.
+- [Local build and validation](docs/operations/local-build-and-validation.md) — pinned tools, runtimes and platform distinctions.
+- [Product intent](docs/reference/product-intent-and-priorities.md) · [Status and roadmap](docs/reference/status-and-roadmap.md) — direction and outstanding decisions.
+- [Validation evidence](docs/reference/validation-evidence.md) — dated, source-specific results and limitations.
+
+The repository contains extensive historical research, experiments, qualification evidence and retained negative results. Historical records are not current implementation instructions. Source, current contracts, owner decisions and exact qualification evidence serve different roles.
+
+## Licensing
+
+CyberSand is currently a private development project. No public license has been selected for its original code, assets or documentation. See [licensing status](LICENSE_STATUS.md) and [third-party notices](THIRD_PARTY_NOTICES.md) before any distribution.
+
+---
+
+CyberSand aims to shorten the distance between imagining a World and making it work — without limiting what that World can become.
