@@ -632,10 +632,30 @@ static func physical_definitions(setup: Dictionary) -> Array:
 			"workbench_control":control,"usable_index":int(control.usable_index)})
 	return result
 
+# One-entry memo of the last successful compilation. Restore re-submits the
+# installed start unchanged; recompiling a 2048-row start costs a ~215 ms
+# Main-thread frame on the physical owner machine. The key is the exact extent
+# and a private deep copy of the stamps compared with strict Array equality, so
+# any in-place edit or changed value recompiles. Callers receive a fresh copy.
+# Main-thread use only, like every other caller of this compiler.
+static var _rectangles_memo: Dictionary = {}
+
+static func rectangles(setup: Dictionary) -> Dictionary:
+	var size := extent_of(setup)
+	if not _rectangles_memo.is_empty() and _rectangles_memo.extent == size \
+			and setup.edits is Array and _rectangles_memo.edits == setup.edits:
+		return {"runs":(_rectangles_memo.runs as Array).duplicate()}
+	var result := compile_rectangles(setup)
+	if result.has("runs") and setup.edits is Array:
+		_rectangles_memo = {"extent":size,"edits":(setup.edits as Array).duplicate(true),
+			"runs":(result.runs as Array).duplicate()}
+	return result
+
 # Discs use the same integer circle and clipped extent as native paint_disc.
 # Coalesce each affected row; repeated edits over the same area do not consume
 # a rectangle for every historical stamp. Empty spans vanish from a blank recipe.
-static func rectangles(setup: Dictionary) -> Dictionary:
+# Uncached compiler; also the regression oracle for the memo above.
+static func compile_rectangles(setup: Dictionary) -> Dictionary:
 	var size := extent_of(setup)
 	var rows := {}
 	for stamp: Array in setup.edits:
