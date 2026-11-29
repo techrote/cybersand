@@ -1,0 +1,77 @@
+name: Read frozen WB002 qualification evidence
+
+on:
+  push:
+    branches: [audit/wb002-evidence-421376ab]
+    paths:
+      - '.github/wb002-evidence-relay.json'
+      - '.github/workflows/wb002-evidence-relay.yml'
+      - 'tools/wb_ergonomics/read_archived_evidence.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wb002-evidence-relay-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_OPTIONAL_LOCKS: '0'
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  read-frozen-evidence:
+    name: Authenticate and replay uploaded evidence without application execution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out the isolated relay
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: relay
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - name: Check out the immutable application reader
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '421376abe3ce60b33368c9822f6b25c3d3765edd'
+          path: application
+          persist-credentials: false
+          fetch-depth: 0
+          lfs: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate isolated reader scope and CI routing
+        shell: bash
+        run: |
+          python3 relay/tools/ci/check_ci_provider_policy.py --root relay
+          python3 -m py_compile relay/tools/wb_ergonomics/read_archived_evidence.py
+          test "$(git -C application rev-parse HEAD)" = 421376abe3ce60b33368c9822f6b25c3d3765edd
+          test "$(git -C application rev-parse 'HEAD^{tree}')" = 4577e81c4f70967a423200d4f50436da92fb6b4d
+          git -C relay diff --check 421376abe3ce60b33368c9822f6b25c3d3765edd HEAD
+          python3 - <<'PY'
+          import subprocess
+          allowed = {'.github/workflows/wb002-evidence-relay.yml', '.github/wb002-evidence-relay.json', 'tools/wb_ergonomics/read_archived_evidence.py'}
+          changed = set(subprocess.check_output(['git', '-C', 'relay', 'diff', '--name-only', '421376abe3ce60b33368c9822f6b25c3d3765edd', 'HEAD'], text=True).splitlines())
+          assert changed <= allowed, sorted(changed - allowed)
+          print('WB002_RELAY_SOURCE_SCOPE ' + ', '.join(sorted(changed)))
+          PY
+      - name: Authenticate original artifacts and replay their frozen readers
+        shell: bash
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: |
+          python3 relay/tools/wb_ergonomics/read_archived_evidence.py --source application --request relay/.github/wb002-evidence-relay.json --output "$RUNNER_TEMP/wb002-relay"
+      - name: Preserve read-only evidence, including refusal and partial coverage
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb002-frozen-evidence-relay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wb002-relay/
+          if-no-files-found: error
+          retention-days: 90
