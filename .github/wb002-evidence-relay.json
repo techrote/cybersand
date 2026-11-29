@@ -5,42 +5,6 @@
   "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
   "artifacts": [
     {
-      "id": 15322001136,
-      "run_id": 46286482159,
-      "size_in_bytes": 2656334,
-      "sha256": "aa9071d508cf83a9223bca11b39808650e8c4f6cf89435ef08de445b9794dc5e",
-      "inspections": [
-        {
-          "kind": "benchmark",
-          "root": "mode-benchmark"
-        }
-      ]
-    },
-    {
-      "id": 15321866899,
-      "run_id": 46286482159,
-      "size_in_bytes": 2477086,
-      "sha256": "9b35ccf54a7bb12511b61e81ca36f8e2b3597bb9885a83b46101855925618650",
-      "inspections": [
-        {
-          "kind": "benchmark",
-          "root": "mode-benchmark"
-        }
-      ]
-    },
-    {
-      "id": 15321622190,
-      "run_id": 46286482159,
-      "size_in_bytes": 2724841,
-      "sha256": "f6148021ce955d463a8628434527bdfdc79550554bb1704fb730fe050e1eee14",
-      "inspections": [
-        {
-          "kind": "benchmark",
-          "root": "mode-benchmark"
-        }
-      ]
-    },
-    {
       "id": 15321558902,
       "run_id": 46286482159,
       "size_in_bytes": 6848004,
@@ -49,18 +13,6 @@
         {
           "kind": "qualification",
           "root": "wb-windows-qualification"
-        }
-      ]
-    },
-    {
-      "id": 15320520902,
-      "run_id": 46286482159,
-      "size_in_bytes": 38669,
-      "sha256": "24a8b4536ab6741cdd5f34158e8856533caa11c5752e571bd9fc3f0ef19e52cc",
-      "inspections": [
-        {
-          "kind": "benchmark",
-          "root": "mode-benchmark"
         }
       ]
     }

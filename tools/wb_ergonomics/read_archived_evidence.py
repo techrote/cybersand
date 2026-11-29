@@ -652,6 +652,11 @@ def replay_qualification(root, output, identity):
     need(len(record["cases"]) <= len(module.CASES), "Unexpected extra graphical case")
     actual_index = module.files(root)
     need(actual_index == record["files_sha256"], "Original complete graphical payload index differs")
+    emit_file(root / "qualification.json", {**identity, "member": "qualification.json"})
+    emit("graphical_original_status", **identity, original_passed=record["passed"],
+         planned=len(module.CASES), recorded=len(record["cases"]),
+         failed_cases=[row["name"] for row in record["cases"] if not row["passed"]],
+         qualification_sha256=digest(root / "qualification.json"))
     results = []
     for row, case in zip(record["cases"], module.CASES):
         name, script, marker, receipt = case
@@ -679,7 +684,14 @@ def replay_qualification(root, output, identity):
                   "summary_replay_error": error, "script_sha256": row["script_sha256"],
                   "process_log_sha256": row["process"]["log_sha256"]}
         results.append(result)
-        emit("graphical_case", **identity, result=result)
+        compact = {key: value for key, value in result.items() if key != "original_summary"}
+        stored_summary = row.get("summary")
+        compact["original_summary_canonical_sha256"] = sha(canonical(stored_summary))
+        if isinstance(stored_summary, dict):
+            compact["checks"] = stored_summary.get("checks")
+            failures = stored_summary.get("failures")
+            compact["failure_count"] = len(failures) if isinstance(failures, list) else failures
+        emit("graphical_case", **identity, result=compact)
         if not row["passed"]:
             for path in sorted((root / name).rglob("*")):
                 if path.is_file() and path.suffix in (".json", ".log") and "profiles" not in path.parts:
@@ -705,7 +717,6 @@ def replay_qualification(root, output, identity):
                        "An original failed or incomplete cohort remains failed; no curation acceptance."}
     save(output / "graphical-replay.json", result)
     emit("graphical_cohort", **identity, result={key: value for key, value in result.items() if key != "results"})
-    emit_file(root / "qualification.json", {**identity, "member": "qualification.json"})
     return result
 
 
