@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "captured_utc_date": "2026-11-29",
+  "scope": "Actual source-labelled Linux framebuffer composition; not a performance comparison or physical Windows acceptance",
+  "fixture": "Paused 512x512 native material World, sand/water/thin struts and three physical actors; camera origin 16,160 view 480x270 for normal/compact comparisons",
+  "renderer": "Godot 4.7 stock safe thread, Compatibility OpenGL3, X11 Xvfb, Mesa 25.0.7 llvmpipe LLVM19.1.7",
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "runtime_files": {
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "capture_scripts": {
+    "godot/tests/test_workbench_workspace_layout.gd": "f45e54f28eb583d3c751d047726a685b38d13553937582a482b8f9bd0483e7fd",
+    "godot/tools/capture_workbench_ergonomics.gd": "bc819efd4a3667bd7586a2345f8eacfc5c3f53384d5d54d5c4039b22ef55730c"
+  },
+  "capture_script_custody": "External lane scripts ran against target --path; res:// resolves target source. Before used base with --wb-before; after used subclass. Both source scripts are committed with this evidence.",
+  "capture_timing_utc": {
+    "application_543a5f8a_commit": "2026-11-29T02:27:48Z",
+    "after_process_log_created": "2026-11-29T02:28:00.522283618Z",
+    "after_first_framebuffer_saved": "2026-11-29T02:28:08.394770514Z",
+    "after_final_log_write": "2026-11-29T02:28:33.088840316Z",
+    "next_packaging_only_commit": "2026-11-29T02:29:16Z"
+  },
+  "captures": {
+    "before": {
+      "application_commit": "ac17b84c269614e161a387eca255b3d8d199de12",
+      "source_tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+      "application_changes_from_commit": [],
+      "receipt_sha256": "2944f4ba5b40a61b07bb1715e5e05df2b52e71bc7d38c9a834f64a36054c2983",
+      "checks": 6,
+      "failures": 0,
+      "display": "X11",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "metrics": {
+        "before_compact": {
+          "actors": 3,
+          "camera_origin": [
+            16.0,
+            160.0
+          ],
+          "camera_size": [
+            480,
+            270
+          ],
+          "canvas_size": [
+            920.0,
+            299.0
+          ],
+          "native_generation": 3,
+          "native_tick": 0,
+          "toolbar_height": 301.0,
+          "window": [
+            960,
+            640
+          ]
+        },
+        "before_normal": {
+          "actors": 3,
+          "camera_origin": [
+            16.0,
+            160.0
+          ],
+          "camera_size": [
+            480,
+            270
+          ],
+          "canvas_size": [
+            1400.0,
+            645.0
+          ],
+          "native_generation": 3,
+          "native_tick": 0,
+          "toolbar_height": 215.0,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      },
+      "images": [
+        {
+          "file": "before-ac17b84c-normal-linux.png",
+          "sha256": "023d97765f68e89950ed53a08651c4b3dd45a38123e3093f2279528c0d6693c4",
+          "bytes": 134917,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "before-ac17b84c-compact-linux.png",
+          "sha256": "ac980e80c7d5956d6e18032b81ce62297f61343929b27d29c15b7dd6607f7a01",
+          "bytes": 124303,
+          "width": 960,
+          "height": 640
+        }
+      ],
+      "application_file_sha256": {
+        "godot/scripts/shared_workbench.gd": "96922ccfd22e9a3d9c293cbf334f3358fb278b7197d4bd6d8732fd6044d63d18",
+        "godot/scripts/depth/workbench_strata_presentation.gd": "e2ff24a17ad153a9df371104f81d6fa5216197ffa53a6db611d005794f0f971b",
+        "godot/scripts/feature_navigation.gd": "f4cc2418691bb20eea5f4ded3c55a55ef7514fb6355cb807febbb26750534b07"
+      }
+    },
+    "after": {
+      "application_commit": "543a5f8ae904a4b9de829a2110871791015c8938",
+      "source_tree": "3428299c8d77b859d5e3e3cc8c74796f6f496731",
+      "application_changes_from_commit": [],
+      "receipt_sha256": "89832a53d665dd30e035a3c2e81c95a1ed9d9374ca4785786a7aa714cc7611c1",
+      "checks": 77,
+      "failures": 0,
+      "display": "X11",
+      "godot": {
+        "build": "official",
+        "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+        "hex": 263936,
+        "major": 4,
+        "minor": 7,
+        "patch": 0,
+        "status": "stable",
+        "string": "4.7-stable (official)",
+        "timestamp": 0
+      },
+      "metrics": {
+        "after_collapsed": {
+          "actors": 3,
+          "camera_origin": [
+            16.0,
+            160.0
+          ],
+          "camera_size": [
+            480,
+            270
+          ],
+          "canvas_size": [
+            1400.0,
+            791.0
+          ],
+          "native_generation": 3,
+          "native_tick": 0,
+          "toolbar_height": 69.0,
+          "window": [
+            1440,
+            900
+          ]
+        },
+        "after_compact": {
+          "actors": 3,
+          "camera_origin": [
+            16.0,
+            160.0
+          ],
+          "camera_size": [
+            480,
+            270
+          ],
+          "canvas_size": [
+            920.0,
+            415.0
+          ],
+          "native_generation": 3,
+          "native_tick": 0,
+          "toolbar_height": 185.0,
+          "window": [
+            960,
+            640
+          ]
+        },
+        "after_normal": {
+          "actors": 3,
+          "camera_origin": [
+            16.0,
+            160.0
+          ],
+          "camera_size": [
+            480,
+            270
+          ],
+          "canvas_size": [
+            1400.0,
+            675.0
+          ],
+          "native_generation": 3,
+          "native_tick": 0,
+          "toolbar_height": 185.0,
+          "window": [
+            1440,
+            900
+          ]
+        },
+        "blueprint": {
+          "additional_native_worlds": 0,
+          "additional_play_uploads": 0,
+          "effective": true,
+          "enabled": true,
+          "last_error": "",
+          "line_count": 24,
+          "maximum_lines": 256,
+          "saved_world_fields": 0,
+          "suspended_for_strata": false
+        },
+        "combined_netgraph": {
+          "draw_calls": 45,
+          "draw_submission_cpu_usec": 10666,
+          "enabled": true,
+          "expanded": false,
+          "frame_observations": 166,
+          "history_capacity": 96,
+          "history_payload_bytes": 5376,
+          "history_size": 40,
+          "latest": {
+            "actors": 3,
+            "backend": "native-phased",
+            "blocked_is_explicit": false,
+            "bodies": 8,
+            "coalesced_snapshots": 697,
+            "copy_ms": 0.003,
+            "engine_fps": 26.0,
+            "exchange_ms": 0.0,
+            "frame_mean_ms": 40.6536,
+            "frame_peak_ms": 90.369,
+            "frame_scope": "main_process_callback_wall_intervals_not_display_cadence",
+            "gate_holds": 0,
+            "godot_static_bytes": -1,
+            "gpu_ms": -1,
+            "history_size": 40,
+            "material_age_ms": 13461.118,
+            "material_publications_per_second": 0.0,
+            "native_heap_bytes": -1,
+            "native_steps_per_second": 0.0,
+            "native_tick_age_ms": -1.0,
+            "native_tick_ms": -1.0,
+            "pending_patch_bytes": 0,
+            "pending_patches": 0,
+            "process_rss_bytes": -1,
+            "publication_scope": "native_material_sequence_advances_not_gpu_or_display_completions",
+            "rate_window_ms": 849.105,
+            "reason": "",
+            "rejected_materials": 0,
+            "sample_usec": 19007088,
+            "snapshot_age_ms": 9.593,
+            "state": "PAUSE",
+            "upload_age_ms": 13389.31,
+            "upload_cpu_ms": 0.071,
+            "world_generation": 3
+          },
+          "lines": [
+            "ENG  26.0fps  FRAME 40.7/90.4ms",
+            "NAT   0.0/s  TICK    --ms  PAUSE",
+            "PUB   0.0Hz AGE 13.5kms A3 B8"
+          ],
+          "processing_calls": 166,
+          "processing_cpu_usec": 5722,
+          "rate_window_usec": 1000000,
+          "refresh_usec": 200000,
+          "sample_count": 40,
+          "sampling_calls": 40,
+          "sampling_cpu_usec": 5688,
+          "scope": "observer_CPU_regions_only_excludes_GPU_compositing_and_system_overhead"
+        }
+      },
+      "images": [
+        {
+          "file": "after-543a5f8a-normal-linux.png",
+          "sha256": "e95e24938c7f897c69f1667d95542b1fe9778db6a8a8f1a3a0e66f942119f365",
+          "bytes": 113495,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-compact-linux.png",
+          "sha256": "bc603e4e97dd65f54d99d986ee904c1e8e5efe9f3c1e88716a92e8bafd101768",
+          "bytes": 103571,
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "after-543a5f8a-netgraph-linux.png",
+          "sha256": "4e615d5482fb3714f8820e59f84f8ad3f2e32d75c19ffbcf936ec47b3699cf98",
+          "bytes": 122561,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-netgraph-expanded-linux.png",
+          "sha256": "cd9e4fa36ab1b36e04444617a19b2608af47fdb6a00ab50b004610cb286c9a55",
+          "bytes": 135159,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-netgraph-compact-window-linux.png",
+          "sha256": "caecb87206bce3972711851df21482d2e1ef9dacca3e121658e0c7d6dd3541b9",
+          "bytes": 89009,
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "after-543a5f8a-blueprint-netgraph-compact-window-linux.png",
+          "sha256": "7c79b7d1d499cbff73b8776c82d42fe28bfe769c06b25d9684f06fe68ee409de",
+          "bytes": 90316,
+          "width": 960,
+          "height": 640
+        },
+        {
+          "file": "after-543a5f8a-collapsed-linux.png",
+          "sha256": "4964ac5d2e97bf492bf9721ecd92a7d44af9635dcf750d229791b05fe03c53fb",
+          "bytes": 90989,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-tools-linux.png",
+          "sha256": "3377c21e1970404d4b879a72eab509b7be58e9cc192dad458fe222371036c6c0",
+          "bytes": 113729,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-blueprint-zoom0-linux.png",
+          "sha256": "b3970580496a63657a1676d229f6bf289e06b7f1beb9009c3b20eda98def4c43",
+          "bytes": 57814,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-blueprint-zoom1-linux.png",
+          "sha256": "8448b86a058fe1abb0f0550d4a1383b317c34c33249b933d56d7a92e18b7b549",
+          "bytes": 114554,
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "file": "after-543a5f8a-blueprint-zoom2-linux.png",
+          "sha256": "150516ac14412feefb0d596880b73c28215e9dcdbce3734260a88cd67910521b",
+          "bytes": 111398,
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "application_file_sha256": {
+        "godot/scripts/shared_workbench.gd": "357da9d974fe655504cc9dc7bec7f95b33fd2245905dcf441798a94d097fe6a1",
+        "godot/scripts/workbench_workspace_layout.gd": "69cfcd29239f578ea216e5bbf1ebd93b3be8344b172500f6cb0af2a7d0a6840d",
+        "godot/scripts/workbench_input_policy.gd": "423d81f3a6336c1593aac059eac6c6a3f9e9f3d00483e38949016767d083860b",
+        "godot/scripts/workbench_netgraph.gd": "6adce3011b3e6204651aface9e8759464417c478d636d0c2f4c7784aa886f7ff",
+        "godot/scripts/workbench_netgraph_model.gd": "a1678341521fe301e21a2e32c7af66d68951bce031dab6c8eb802109c4ad136d",
+        "godot/scripts/depth/workbench_blueprint_backdrop.gd": "30c22c2add13a0df35b8b412131267efd470bb5668977bad10b5029041dba641",
+        "godot/scripts/depth/workbench_strata_presentation.gd": "0ea4fda6907b02f8ace104dd207f27279da8597dd279a9247df26d0127537cbf",
+        "godot/scripts/feature_navigation.gd": "ab4a7293f7f07a272ab11d6cb9bf3d976b39f70882ca51e3d1aa3081ce12e20c"
+      }
+    }
+  }
+}

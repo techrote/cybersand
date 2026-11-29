@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-29",
+  "scope": "Additive authored development questions for WB-ERGONOMICS-NETGRAPH-001; not held-out evidence. The frozen evaluation remains unchanged.",
+  "questions": [
+    {
+      "id": "WBERGO-01",
+      "query": "How do I evaluate the Workbench ergonomics and netgraph Windows package in five minutes?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md"],
+      "facts": [
+        "Extract the complete source-matched Windows evaluator and choose Open Workbench, Open Water 512 or Open Actor Workshop; Verify Evaluator checks the manifest.",
+        "The five-minute route covers collapse/resize, numeric entry, exposed-canvas navigation, F12 telemetry, optional Blueprint and guarded F2.",
+        "PR 796 remains Draft/HOLD for the owner's physical evaluation; source and hosted graphics receipts do not prove physical acceptance."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-02",
+      "query": "What stays visible when Workbench controls collapse and how do I restore them?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md", "systems/player-control-playground.md"],
+      "facts": [
+        "Controls or Ctrl+F1 toggles the shelf; the keyboard-focusable restore, simulation/camera controls, Stop/Cancel, Netgraph, Workspace and status remain available.",
+        "Paint and save, Actors and sources, and Tools and settings are explicit groups; compact windows use a bounded scrolling shelf.",
+        "Presentation changes preserve the requested camera and values; active gestures cancel through their existing owners."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md", "systems/player-control-playground.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-03",
+      "query": "Can I pan and cursor-zoom exposed Workbench canvas while Art or Architecture is open, and what protects covered UI?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md"],
+      "facts": [
+        "Middle drag and wheel over exposed canvas allow deliberate camera-only navigation without acquiring native edit ownership.",
+        "Window content, chrome and modal disclosures retain input ownership; no paint or actor movement is forwarded through them.",
+        "Wheel uses the cursor anchor subject to legal bounds, toolbar zoom uses the view centre, and Focus/Follow are explicit."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-04",
+      "query": "Does Workbench F2 immediately discard the current scene or automatically save it?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md", "systems/player-control-playground.md"],
+      "facts": [
+        "The visible Menu F2 button is removed. F2 and Workspace Feature launcher request a confirmation initially focused on Stay.",
+        "Pending native/authoring work blocks exit; current scene and ownership are rechecked after confirmation.",
+        "Return without saving is explicit, no automatic save is promised, and Save start does not capture evolved simulation. Persistent areas retain their separate durable exit path."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md", "systems/player-control-playground.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-05",
+      "query": "What do ENG FRAME NAT TICK PUB AGE and unavailable RSS NATIVE GPU mean in the tiny Workbench netgraph?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md"],
+      "facts": [
+        "ENG is engine FPS and FRAME is process wall interval; neither measures physical display cadence.",
+        "NAT reports completed native semantic steps per second. PUB counts material-publication sequence advances and AGE is the age of those bytes, not GPU/display completion.",
+        "Godot static allocation is distinct from process RSS/native heap. Reliable process/native/GPU values are unavailable and visibly marked --.",
+        "F12 toggles the default-OFF observer, Shift+F12 expands it; bounded history and modest refresh avoid unbounded retention or per-frame logging."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WBERGO-06",
+      "query": "Is the optional Workbench blueprint grid on by default or saved into material collision and Strata worlds?",
+      "canonical": ["operations/workbench-ergonomics-evaluation.md", "systems/strata-workbench.md"],
+      "facts": [
+        "Blueprint is an optional session-only preference OFF by default, available through Workspace or Tools and settings.",
+        "It uses the accepted Empty-cell presentation seam without extra native Worlds, material/collision/occupancy changes, history or authored save fields.",
+        "Authored Strata scenery takes precedence, and the grid preference resumes on the ordinary canvas. Physical readability remains an owner evaluation choice."
+      ],
+      "sources": ["operations/workbench-ergonomics-evaluation.md", "systems/strata-workbench.md"],
+      "revision_sensitive": true
+    }
+  ]
+}

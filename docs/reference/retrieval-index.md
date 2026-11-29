@@ -4,11 +4,23 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-21
+last-reviewed: 2026-11-29
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
 # Retrieval question index
+
+## Workbench ergonomics, camera navigation and dense telemetry
+
+For WB-ERGONOMICS-NETGRAPH-001's five-minute Windows route, numeric focus,
+exposed-canvas navigation, collapsible controls, safe F2, optional blueprint and
+ENG versus NAT interpretation, read the
+[owner evaluation guide](../operations/workbench-ergonomics-evaluation.md).
+The [netgraph observation contract](../systems/workbench-netgraph.md) owns metric
+sources, sample/reset semantics, bounds and overhead qualification.
+[Focused questions](retrieval-questions-workbench-ergonomics.json) preserve the
+frozen retrieval set. Netgraph and Blueprint are OFF by default; source-qualified
+graphical evidence does not grant physical owner acceptance. Draft/HOLD remains.
 
 ## PUBPRES mainline convergence and ordinary Workbench
 

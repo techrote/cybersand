@@ -5,7 +5,7 @@ The owner-accepted RAMCACHE and Strata Theatre integration is documented in the 
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />
 
-Desktop opens the [combined feature launcher](docs/operations/physical-actor-programme.md): showcase maps, the Deepworks exhibition, actor/material sandboxes, sampled and physical Thunderbowl, Strata Theatre depth studies, generation authoring and the retained barrel/Ripper Blacksite comparison. F2 returns to the launcher and closes the current session.
+Desktop opens the [combined feature launcher](docs/operations/physical-actor-programme.md): showcase maps, the Deepworks exhibition, actor/material sandboxes, sampled and physical Thunderbowl, Strata Theatre depth studies, generation authoring and the retained barrel/Ripper Blacksite comparison. F2 requests return to the launcher; ordinary Workbench now asks for explicit confirmation before closing unsaved work, while persistent areas retain their durable-exit rules. The [Workbench ergonomics owner guide](docs/operations/workbench-ergonomics-evaluation.md) covers the collapsible controls, camera refinements and optional compact netgraph/blueprint. This candidate remains Draft/HOLD for physical evaluation.
 
 CyberSand is a C++20 cellular simulation engine hosted by Godot, with a material
 lab and bounded Rapier2D/cellular coupling proof. The longer-term product intent
