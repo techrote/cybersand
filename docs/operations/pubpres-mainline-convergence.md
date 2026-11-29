@@ -131,8 +131,10 @@ host and native prepared candidate report diagnostic phase timings in the
 The retained-World native facts are captured only when a construction refusal
 needs them. Prepared Workbench terrain installs with the existing lock-step
 budget (128 chunks / 4 ms). On the physical owner machine the Mixed2048
-Place/Reset/Restore halt fell from about 0.93–1.05 s to 0.76–0.80 s. Refusal
-receipts stayed byte-identical. About 0.8 s remains, against the 250 ms objective.
+Place/Reset/Restore halt fell from about 0.93–1.05 s to 0.76–0.80 s. Construction
+SHA-256 then moved to x86 SHA extensions with bulk payload bytes, and two redundant
+whole-World hashes were removed. The halt fell to about 0.63–0.72 s with every digest
+and refusal receipt byte-identical. About 0.65 s remains, against the 250 ms objective.
 See the [dated evidence](../audits/2026-11-29-workbench-native-admission-phases.md).
 
 The [spawn witness](../../tools/pubpres_mainline/README.md) runs actual production

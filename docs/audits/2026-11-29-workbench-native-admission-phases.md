@@ -139,14 +139,77 @@ Regressions on C (headless, 0 failures): `test_liquid_physical_transaction` (93)
 `make build/tests` (Linux g++) passed 192 tests, including construction-refusal and
 run-receipt suites.
 
+## Follow-up: redundant and slow construction hashing
+
+An offline decomposition (WSL g++ `-O3`, prepared 2048² World, 1.52 M non-empty cells)
+split one `capture_native_facts` into: cell gather 45 ms, SHA-256 final-cell payload
+digest 122 ms, and whole-World FNV-1a `physical_state_hash` 48 ms. The portable SHA-256
+ran at about 270 MB/s because it copied one byte at a time and made six tiny updates per
+cell. Each preparation computed that payload digest four times. The builder's facts
+capture was used only for its payload binding, and it also paid a discarded physical
+hash. All three changes keep every digest byte-identical:
+
+| Commit | Change | Identity evidence |
+|---|---|---|
+| `66cb175d4` | `Sha256` compresses whole blocks from caller bytes and uses x86 SHA extensions when CPUID reports them. Portable compression otherwise, and always on Web/MSVC. The payload digest stages its exact 22-byte per-cell little-endian field bytes in bounded batches. | FIPS known answers; every length 0..1100 under seven split patterns against `Sha256::portable_of`; 1.52 M-cell payload equals the per-field reference |
+| `a4b728fc3` | `receipt::capture_native_payload` (same preconditions, gather and digest) replaces the builder's full facts capture. `capture_native_facts` uses it. | Same function computes the facts payload |
+| `8d1a34369` | Without `water-normalize-v1` the setup reuses its already-computed payload digest for the unchanged final cells. | Cells are moved, not modified |
+
+Offline: payload digest 122 → 28–31 ms; raw SHA-256 130 → 19–25 ms on 34.9 MB;
+builder 666 → 276 ms. Native `make build/tests` passed 192 (Linux g++) after each change.
+
+The physical repeats use the same machine, witness and local-build method as above. Each
+pair's B is the preceding head with its own local DLL: `85d9a5d5c` (`0eb19ae8…`), then
+`66cb175d4` (`d0404283…`). The final C is `8d1a34369` (`0f818f99…`). All 32 processes
+passed with complete recorders.
+
+| Mixed2048, median of 6 cases (ms) | P1 | S1 | S2 | P2 | → | Q1 | T1 | T2 | Q2 |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| Change under test | before SHA | SHA | SHA | before SHA | | before payload/setup | payload/setup | payload/setup | before payload/setup |
+| Native prepare total | 433 | 350 | 355 | 433 | | 381 | 329 | 335 | 381 |
+| · builder (setup) | 220 (59) | 156 (8) | 158 | 219 | | 167 (10) | 112 (5) | 118 | 168 |
+| · builder capture | 104 | 87 | 87 | 105 | | 90 | 30 | — | — |
+| Owner admission, recording on | 743 | 682 | 696 | 757 | | 746 | 706 | 720 | 716 |
+| Owner admission, recording off | 839 | 670 | 675 | 777 | | 705 | 628 | 653 | 702 |
+| Draw-gap p95, on | 18.2 | 18.2 | 18.4 | 18.3 | | 19.0 | 19.3 | 19.4 | 18.9 |
+
+Wave512 native preparation fell 70 → 49 ms (SHA) and 50 → 40–44 ms (payload/setup).
+
+In the second pair, the scene-replacement case's synchronous Main request was 295/305 ms
+in T1/T2 against 234/251 ms in Q1/Q2 with recording on (off: 256/244 against 237/244).
+All of the difference is in `workbench_request_assembly`, the pure-GDScript
+`Setup.rectangles` compile (the stall the separate Restore memo removes). It makes no
+native call, and Q and T run identical GDScript. It is recorded as unexplained Main-side
+variance, not attributed to these changes.
+
+Focused Godot suites on the final DLL, all with 0 failures:
+`test_liquid_prepared_host` (72), `test_liquid_level_preparation` (493),
+`test_liquid_physical_preparation` (32), `test_liquid_physical_transaction` (93),
+`test_explore001_generated_workbench` (77; Godot and native generated-grid SHA-256
+agree), `test_workbench_material_baseline` (102), `test_liquid_default_demo_preparation`
+(167) and `test_liquid_sampled_preparation` (71).
+
+A faster non-cryptographic hash (for example MurmurHash3) was considered and rejected
+for these fingerprints. They are integrity checks, installed-World identity, policy
+admission and receipt evidence shared with Godot, Python tools and retained reference
+vectors. Replacing them would be a versioned identity transition, and collision
+resistance matters for authored inputs. After these changes SHA-256 costs about 10–20 ms
+per Mixed2048 preparation, so the remaining gain would be small.
+
 ## Residuals and unresolved findings
 
-- Mixed2048 still halts physics for about 0.78–0.80 s per spawn, against the 250 ms
-  maximum objective. Remaining native admission is about 454 ms. Two whole-World captures
-  remain (builder ~104 ms, candidate ~105 ms), plus normalization 47 ms, cell install
-  48 ms and the retained hash 57 ms. Removing a second capture means sharing facts across
-  a candidate whose region, obstacles and cores change after the builder. That is not a
-  narrow change and is left for a separate design.
+- Across all changes, Mixed2048 owner admission is now about 0.63–0.72 s per spawn
+  (from 0.93–1.05 s), against the 250 ms maximum objective. Remaining native admission is
+  about 330 ms:
+  - candidate facts capture ~95–105 ms, mostly its `physical_state_hash`
+  - retained-World `physical_state_hash` ~58 ms
+  - cell install ~50–56 ms
+  - builder payload capture ~30 ms
+  - input and owner sample ~45 ms
+
+  `physical_state_hash` is a byte-serial FNV-1a in protected `world_pressure.inc`. Its
+  value is identity, so it cannot be accelerated without an identity transition. It still
+  runs three times per spawn: candidate capture, retained guard and commit guard.
 - **Commit turn (unresolved).** Its ~123 ms is waiting on its own work, not on another
   thread: pickup takes 0.4–2 ms. The time is native commit (73 ms, of which 57 ms is the
   retained-World `physical_state_hash` that guards "World changed after preparation"),
