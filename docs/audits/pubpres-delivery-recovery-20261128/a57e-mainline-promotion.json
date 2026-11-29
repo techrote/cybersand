@@ -1,0 +1,251 @@
+{
+  "source": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+  "tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+  "base": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+  "merge_preview": "a74d473971380fad77f2bf4f52c85c62ae1e6d3a",
+  "required_workflows": {
+    "PUBPRES mainline convergence and source-exact qualification": 46206996960,
+    "Native C++ validation": 46207001477,
+    "GDExtension build and current Godot regression": 46209210752,
+    "Documentation and provenance": 46207001487,
+    "Issue 49 Water apparatus v2": 46207001307,
+    "Palette shader actual backend qualification": 46207001420,
+    "Wave Flow native qualification": 46207001445,
+    "Art Workbench collaborative qualification": 46207001421
+  },
+  "core": {
+    "admission": 141171865953,
+    "source-gates": 141171999652,
+    "qualification-linux-frozen": 141171999750,
+    "qualification-linux-water": 141171999770,
+    "qualification-linux-members": 141171999777,
+    "qualification-linux-held-placement": 141171999795,
+    "qualification-linux-mainline": 141171999768,
+    "qualification-linux-native-owner": 141171999751,
+    "qualification-linux-selected-water": 141171999783,
+    "qualification-linux-selected-members": 141171999727,
+    "qualification-linux-selected-held-placement": 141171999774,
+    "qualification-windows-frozen": 141171999820,
+    "qualification-windows-water": 141171999753,
+    "qualification-windows-members": 141171999853,
+    "qualification-windows-held-placement": 141171999926,
+    "qualification-windows-mainline": 141171999886,
+    "qualification-windows-native-owner": 141171999861,
+    "qualification-windows-selected-water": 141171999836,
+    "qualification-windows-selected-members": 141172000053,
+    "qualification-windows-selected-held-placement": 141171999891,
+    "features-linux-shared": 141171999688,
+    "features-linux-ramcache": 141171999680,
+    "features-linux-strata": 141171999716,
+    "features-windows-shared": 141171999703,
+    "features-windows-ramcache": 141171999724,
+    "features-windows-strata": 141171999692
+  },
+  "delivery_and_play": {
+    "Complete source-exact Windows evaluator": 141179241073,
+    "Independent extracted Windows application and authoring": 141182227243,
+    "Windows original five-minute owner session (mixed2048)": 141179241109,
+    "Windows original five-minute owner session (wave512)": 141179241107,
+    "Windows original 90-second Fire-on owner patrols": 141179241072,
+    "Windows owner-reference and candidate spawn comparison": 141171999735
+  },
+  "skipped_jobs": {
+    "publish-qualified-runtime": 141172001400,
+    "runtimes": 141172001582,
+    "original-local-evidence": 141172001671,
+    "native": 141172001689
+  },
+  "all_workflow_conclusions": [
+    {
+      "name": "GDExtension build and current Godot regression",
+      "id": 46209210752,
+      "event": "workflow_dispatch",
+      "conclusion": "success"
+    },
+    {
+      "name": "Material capability source-matched native runtime publication",
+      "id": 46207001438,
+      "event": "pull_request",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "MAT-AUTH + Workbench source-matched native runtime publication",
+      "id": 46207001432,
+      "event": "pull_request",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "GEN-008 Flatten + accepted MAT-AUTH/Workbench source-matched native runtime publication",
+      "id": 46207001570,
+      "event": "pull_request",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Native",
+      "id": 46207001412,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Native source-scope advisory (report only)",
+      "id": 46207001574,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Architectural Generator A+B source qualification",
+      "id": 46207001589,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Wave Flow native qualification",
+      "id": 46207001445,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Documentation and provenance",
+      "id": 46207001487,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "World-art integrated unattended capture qualification",
+      "id": 46207001376,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "GENTEK-2048-001 exact-source 2048-square Workbench",
+      "id": 46207001602,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Palette shader actual backend qualification",
+      "id": 46207001420,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "World-art integrated preview real GUI qualification",
+      "id": 46207001436,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Native C++ validation",
+      "id": 46207001477,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Issue 49 Water apparatus v2",
+      "id": 46207001307,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "Art Workbench collaborative qualification",
+      "id": 46207001421,
+      "event": "pull_request",
+      "conclusion": "success"
+    },
+    {
+      "name": "GDExtension build and current Godot regression",
+      "id": 46207001733,
+      "event": "pull_request",
+      "conclusion": "failure"
+    },
+    {
+      "name": "PUBPRES mainline convergence and source-exact qualification",
+      "id": 46206996960,
+      "event": "push",
+      "conclusion": "success"
+    }
+  ],
+  "windows_download": {
+    "id": 15290075045,
+    "name": "pubpres-mainline-windows-evaluator-46206996960-1",
+    "size_in_bytes": 1481281611,
+    "digest": "sha256:ac079c2a59f94c2e752a8b7abee0414b0b0aae57148ebbc22fe11cf386aa5e3f"
+  },
+  "inner_zip": {
+    "bytes": 1481280337,
+    "sha256": "931576815676c267b4ff5afbc2e655c4b451f2addb6f93cf403f140a6d4d85ed"
+  },
+  "package_manifest": "6c10926cf5b105d9cf0314c4795452c25ade5b28adb8921349130dd755207e6e",
+  "merged_at": "2026-11-29T01:45:03Z",
+  "merge_commit": "ac17b84c269614e161a387eca255b3d8d199de12",
+  "merge_tree": "3148aa4c04de81dfc383781abdcf7bedbf22e0ac",
+  "parents": [
+    "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+    "a57e0c6cfbcba149b37792c2bc4e36eab6bda925"
+  ],
+  "main_at_verification": "ac17b84c269614e161a387eca255b3d8d199de12",
+  "release_raw_evidence": "https://github.com/techrote/cybersand/actions/runs/46206996960/artifacts/15290451609",
+  "independent_replay": "https://github.com/techrote/cybersand/blob/3aa667271a6e4b562d9e4421ada6e2293e8ed297/docs/audits/pubpres-mainline-convergence-20261128/final-independent-extracted-audit.json",
+  "preserved_original_brush_job": 141173696793,
+  "brush_retest": {
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/46209210752/job/141181238367",
+    "job_conclusion": "success",
+    "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46209210752/artifacts/15289553021",
+    "artifact_github_sha256": "e237d89a2b8b766f4509dfc4334e91acc8fa3538d5893b00a794ce44121358f1",
+    "raw_log_sha256": "d58b4be88c33d937b567ee81b4204b03341dc9b5413c804c6b06137855acf595",
+    "timings_sha256": "7487a522ba7935ed7df4ccb6fe48a7711054f3d8cdc01ba482ea0ee675eb2a22",
+    "case_checks": 152,
+    "case_failures": [],
+    "cases": [
+      {
+        "side": 512,
+        "edge": "left"
+      },
+      {
+        "side": 2048,
+        "edge": "bottom"
+      }
+    ],
+    "natural_completion": true,
+    "fixture_assertion_scope": "Unchanged fixture requires exact live preflight target, real Input.parse_input_event/GUI press dragging+anchor at intended cell, native completion and exact full sampled-region equality to the brush disc with surrounding cells unchanged, for three paints per extent. Both512 and2048 cases completed. Hosted log contains aggregate assertions, not per-press coordinate telemetry.",
+    "brush_targets": {
+      "512": [
+        [
+          64,
+          60
+        ],
+        [
+          12,
+          96
+        ],
+        [
+          12,
+          112
+        ]
+      ],
+      "2048": [
+        [
+          64,
+          60
+        ],
+        [
+          2024,
+          2035
+        ],
+        [
+          1984,
+          2035
+        ]
+      ]
+    }
+  },
+  "human_playthrough": "outstanding",
+  "physical_target_automated": "pilot present on 359/359 rendered frames",
+  "companion": {
+    "pull": 754,
+    "state": "open",
+    "draft": true,
+    "head": "ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b"
+  },
+  "performance_handoff": "claude-performance-handoff.md"
+}
