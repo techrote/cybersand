@@ -1,0 +1,80 @@
+{
+  "schema": "wb002-a-four-image-visual-addendum-v1",
+  "status": "NO_NEW_VISUAL_BLOCKER_WITHIN_FOUR_STATIC_IMAGES",
+  "observed_at_utc": "2026-11-29T19:09:02.624Z",
+  "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+  "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
+  "original_artifact_id": 15324685569,
+  "original_run_id": 46286482159,
+  "original_run_attempt": 2,
+  "custody_review": {
+    "git_blob": "aae621c300bcee4cc75cdce179491b55abdc5977",
+    "bytes": 7376,
+    "sha256": "473fbb093a5781bac05fda791ae00e44a2ac59f5e3108b9739b1b08c9c11f315",
+    "readback_exact": true,
+    "ref_mutated": false
+  },
+  "images": [
+    {
+      "member": "professional-workspace/workspace-professional-creative.png",
+      "bytes": 96149,
+      "sha256": "9083e5f0271c1d1c1db3f9fe7213467dc7821cd6e345617633c5d44f87d96905",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "git_blob": "5a3555f6221ff7bf37b4b33a68d94c23fced3abb",
+      "sha256_index_and_git_address_match": true,
+      "observation": "The compact top rows retain original Play/Pause, Step, camera, Focus, Stop/Cancel and Commands controls. The collapsed Creative workspace exposes cursor, material and radius immediately. The native fixture remains visible with restrained actor labels. The legacy status text wraps; no new canvas-area percentage is inferred.",
+      "actually_displayed_and_visually_inspected_by_A": true
+    },
+    {
+      "member": "professional-workspace/workspace-professional-architecture-960.png",
+      "bytes": 107717,
+      "sha256": "923887972bfb2689814f87a982a43ccdf09e22283c7f1a7ab43e7bb46af9e3a2",
+      "dimensions": [
+        960,
+        640
+      ],
+      "git_blob": "766fe1ddacc5022d05a76af89e5f9e5ac654ae43",
+      "sha256_index_and_git_address_match": true,
+      "observation": "At 960×640 the Commands control occupies a visible second row. The expanded Paint & save group, Save start, Load start and cancellation controls remain visible. Coordinate/grid marks are restrained against the dark canvas. The image by itself proves neither snapping nor pointer-native correspondence; those remain source-bound fixture assertions.",
+      "actually_displayed_and_visually_inspected_by_A": true
+    },
+    {
+      "member": "professional-workspace/workspace-professional-diagnostics.png",
+      "bytes": 126162,
+      "sha256": "5245b4d3436c9a25055993ba32da7bf73d3f7eba31b232569d84b0927130752e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "git_blob": "6a95ade10545f27d34cb6f036a8cb9067243d6e2",
+      "sha256_index_and_git_address_match": true,
+      "observation": "The dense lower-right overlay has aligned monospace rows and a bounded chart. It visibly reports PAUSE and age 20.7 s, with unavailable RSS/native/GPU fields. Small text and its canvas overlap are an explicit diagnostics presentation tradeoff, not a physical readability or observer-cost pass.",
+      "actually_displayed_and_visually_inspected_by_A": true
+    },
+    {
+      "member": "observation-lab/observation-lab.png",
+      "bytes": 116829,
+      "sha256": "1e9c7c99eb545b6afcdda6c1bab44d209f83bcae32dcec9eff45e51d04e8b584",
+      "dimensions": [
+        900,
+        728
+      ],
+      "git_blob": "beb31112dc8f36d679059814f40070016f9dae68",
+      "sha256_index_and_git_address_match": true,
+      "observation": "The panel visibly separates passive observation from live display/render settings and states that the windows are descriptive. The result is clearly Cancelled with 3 intervals, 2 input events and a 0.33 s window. Scroll access is present; this image does not represent the earlier completed 10 s observation.",
+      "actually_displayed_and_visually_inspected_by_A": true
+    }
+  ],
+  "method": "Each original authenticated PNG was displayed individually from its ordered relay base64 chunks with no resizing, cropping, enhancement, recompression or synthetic reconstruction of the file.",
+  "predecessor_comparison_scope": "Predecessor 960 and the earlier attempt-1 Architecture 960 image were visually reviewed earlier; this addendum is a current attempt-2 four-image inspection. Source, camera, native and restart proof remains in the separate 812f69af review.",
+  "limits": [
+    "The earlier two-image rendering call was truncated and is not counted; this addendum records only the four later successful individual image displays.",
+    "The other five current images retain C's visual review and A's independent custody proof; no new A visual review of those five is claimed.",
+    "A static image cannot certify several-hour usability, dynamic focus or pointer behavior, operating-system DPI, monitor contrast, physical NVIDIA performance or observer budgets.",
+    "The screenshot observations do not explain or replace the original first-attempt readiness failure, adverse timing or unexecuted continuous-lifecycle soak."
+  ],
+  "no_source_or_ref_mutation": true
+}
