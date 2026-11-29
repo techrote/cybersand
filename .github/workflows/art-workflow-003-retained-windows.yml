@@ -1,0 +1,142 @@
+name: Creative workflow 003 retained Windows completion
+
+on:
+  push:
+    branches: ['art/workflow-003-20261129']
+    paths: ['.github/workflows/art-workflow-003-retained-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: art-workflow-003-retained-windows-${{ github.run_id }}
+  cancel-in-progress: false
+
+# This orchestration head qualifies only the immutable application source below.
+# Original run 46216928046 retained its cancelled Windows attempt and all partial
+# receipts. This fresh job runs the complete original displayed collaborative
+# matrix without repeating that job's preceding Workbench campaign.
+jobs:
+  windows-displayed:
+    name: Windows original nine-case displayed matrix at 872b0e5e
+    runs-on: windows-2022
+    # All original process watchdogs total 110 minutes (8 x 600 + 1800 seconds).
+    # Preserve them in full, with 70 minutes for setup, import and evidence.
+    timeout-minutes: 180
+    env:
+      APPLICATION_SOURCE: '872b0e5e4c4f84abc6385048ad9412a26a8eccab'
+      APPLICATION_TREE: 'd723d3fe6af22f902d4f244a949aa7a0715129f7'
+      CYBERSAND_CI_WATCHDOG_SCALE: '1'
+    steps:
+      - name: Preserve committed line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - name: Checkout immutable qualified application
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 872b0e5e4c4f84abc6385048ad9412a26a8eccab
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Record and require exact application source and tree
+        shell: pwsh
+        env:
+          ORCHESTRATION_SHA: ${{ github.workflow_sha }}
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $source = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot identify application source' }
+          $tree = (git rev-parse 'HEAD^{tree}').Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot identify application tree' }
+          @{
+            application_source = $source
+            application_tree = $tree
+            expected_application_source = $env:APPLICATION_SOURCE
+            expected_application_tree = $env:APPLICATION_TREE
+            orchestration_source = $env:ORCHESTRATION_SHA
+            run_id = $env:GITHUB_RUN_ID
+            run_attempt = $env:GITHUB_RUN_ATTEMPT
+            original_run = '46216928046'
+            original_windows_job = '141203464354'
+            scope = 'All nine original displayed collaborative cases; no application-head equivalence claim.'
+          } | ConvertTo-Json | Out-File -Encoding utf8 evidence/application-identity.json
+          if ($source -ne $env:APPLICATION_SOURCE -or $tree -ne $env:APPLICATION_TREE) {
+            throw 'Immutable application checkout differs from the declared qualification source'
+          }
+
+      - name: Materialize and authenticate retained Windows runtime inputs
+        shell: pwsh
+        run: |
+          git lfs install --local
+          if ($LASTEXITCODE -ne 0) { throw 'Git LFS setup failed' }
+          git lfs pull --include='godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Source-matched runtime acquisition failed' }
+          $records = @()
+          foreach ($path in @(
+            'godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll',
+            'godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll',
+            'godot/tools/gentek_reciprocal.exe'
+          )) {
+            $pointer = (git show "$($env:APPLICATION_SOURCE):$path") -join "`n"
+            if ($LASTEXITCODE -ne 0) { throw "Cannot read committed LFS identity: $path" }
+            $oid = [regex]::Match($pointer, 'oid sha256:([0-9a-f]{64})').Groups[1].Value
+            $sizeText = [regex]::Match($pointer, '(?m)^size ([0-9]+)$').Groups[1].Value
+            if (-not $oid -or -not $sizeText) { throw "Missing committed LFS identity: $path" }
+            $actual = (Get-FileHash $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $size = (Get-Item $path).Length
+            if ($actual -ne $oid -or $size -ne [long]$sizeText) { throw "Runtime differs from committed LFS identity: $path" }
+            $records += @{ path = $path; sha256 = $actual; bytes = $size }
+          }
+          $records | ConvertTo-Json | Out-File -Encoding utf8 evidence/runtime-lfs-identity.json
+
+      - name: Authenticate exact official Godot 4.7 Windows archive
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'art-retained-godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned engine download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          $actual = (Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Pinned engine archive checksum mismatch' }
+          $directory = Join-Path $env:RUNNER_TEMP 'art-retained-godot-win47'
+          Expand-Archive $zip $directory
+          $engine = Join-Path $directory 'Godot_v4.7-stable_win64_console.exe'
+          $version = (& $engine --version).Trim()
+          if ($LASTEXITCODE -ne 0 -or $version -ne '4.7.stable.official.5b4e0cb0f') { throw 'Pinned engine version mismatch' }
+          @{
+            version = $version
+            archive_sha512 = $actual
+            engine_sha256 = (Get-FileHash $engine -Algorithm SHA256).Hash.ToLowerInvariant()
+          } | ConvertTo-Json | Out-File -Encoding utf8 evidence/engine-identity.json
+          "GODOT_EXE=$engine" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Import immutable application with a fresh profile
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          $env:APPDATA = Join-Path $env:RUNNER_TEMP 'art-retained-import-profile'
+          New-Item -ItemType Directory -Force $env:APPDATA | Out-Null
+          & $env:GODOT_EXE --headless --path godot --editor --import *> evidence/import.log
+          if ($LASTEXITCODE -ne 0) { throw 'Application import failed' }
+          if ((Get-Content evidence/import.log -Raw) -match 'SCRIPT ERROR:|Parse Error:') { throw 'Application import emitted a script error' }
+
+      - name: Run unchanged complete original displayed collaborative suite
+        shell: pwsh
+        run: |
+          python tools/ci/run_art_collaborative_gates.py --godot $env:GODOT_EXE --project godot --output evidence/art-collaborative-displayed --graphical
+          if ($LASTEXITCODE -ne 0) { throw 'Original displayed collaborative qualification did not pass' }
+
+      - name: Retain all original receipts, process logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: art-workflow-003-retained-windows-872b0e5e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
