@@ -5,14 +5,215 @@
   "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
   "artifacts": [
     {
+      "id": 15297422783,
+      "run_id": 46225885026,
+      "name": "wb-ergonomics-windows-evidence-46225885026-1",
+      "size_in_bytes": 5310858,
+      "sha256": "6730024020c5ec0e45708ff8cbe40e60d70ca5073775ba0eee7d16f2a60eb66f",
+      "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+      "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+      "inspections": [
+        {
+          "kind": "inventory",
+          "root": "wb-windows-qualification",
+          "index": "qualification.json",
+          "index_field": "files_sha256",
+          "files": [
+            "qualification.json",
+            "workspace-layout/workspace-layout.json",
+            "workspace-layout/workspace-after-1280.png",
+            "workspace-layout/workspace-after-compact.png",
+            "workspace-layout/workspace-after-normal.png"
+          ]
+        }
+      ]
+    },
+    {
       "id": 15321558902,
       "run_id": 46286482159,
+      "name": "wb-ergonomics-windows-graphical-failure-46286482159-1",
       "size_in_bytes": 6848004,
       "sha256": "137c5ca1b41a8666a1e59f84bf8f9e7e526fc68bbdc7e1b01675009edc856b3b",
+      "source_commit": "421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "source_tree": "4577e81c4f70967a423200d4f50436da92fb6b4d",
       "inspections": [
         {
           "kind": "qualification",
-          "root": "wb-windows-qualification"
+          "root": "wb-windows-qualification",
+          "files": [
+            "professional-workspace/workspace-layout.json",
+            "professional-workspace/workspace-after-1280.png",
+            "professional-workspace/workspace-after-compact.png",
+            "professional-workspace/workspace-professional-creative.png",
+            "professional-workspace/workspace-professional-architecture-960.png",
+            "professional-workspace/workspace-professional-diagnostics.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15321931473,
+      "inspections": [
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-headless-network"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-headless-preparation"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-headless-request-preparation"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-headless-lifecycle"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-headless-conversation-apply"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-process-exit"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-request-exit"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-displayed-network"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-displayed-preparation"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-displayed-request-preparation"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-displayed-lifecycle"
+        },
+        {
+          "files": [
+            "hashes.json",
+            "report.json",
+            "provenance.json",
+            "execution.json",
+            "godot.log"
+          ],
+          "index": "hashes.json",
+          "kind": "inventory",
+          "root": "art-final-displayed-conversation-apply"
+        }
+      ],
+      "name": "art-workbench-windows-evidence-421376abe3ce60b33368c9822f6b25c3d3765edd",
+      "run_id": 46286486589,
+      "sha256": "1253512c8e72575c93eb5b0d63dcb0e8908db86459d49e0d06b76127c192e52c",
+      "size_in_bytes": 12857327
+    },
+    {
+      "id": 15322889703,
+      "run_id": 46286482159,
+      "name": "wb-ergonomics-windows-evidence-46286482159-1",
+      "size_in_bytes": 9419269,
+      "sha256": "7abab4a4d957a382fc6c01a0821a296764d1b93da5a1315e16690fab025ee4af",
+      "inspections": [
+        {
+          "kind": "benchmark",
+          "root": "wb-windows-benchmark"
         }
       ]
     }

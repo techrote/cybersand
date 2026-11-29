@@ -29,6 +29,12 @@ SCHEMA = "wb002-evidence-relay-request-v1"
 REPOSITORY = "techrote/cybersand"
 APPLICATION = "421376abe3ce60b33368c9822f6b25c3d3765edd"
 TREE = "4577e81c4f70967a423200d4f50436da92fb6b4d"
+PREDECESSOR = {
+    "id": 15297422783, "run_id": 46225885026, "size_in_bytes": 5310858,
+    "sha256": "6730024020c5ec0e45708ff8cbe40e60d70ca5073775ba0eee7d16f2a60eb66f",
+    "source_commit": "38771d6935d2cd8ba87c9b55582e564a60e2ca98",
+    "source_tree": "2e06833912d18fd864440bfeec15ce6b5c5fd8cf",
+}
 MAX_ARCHIVE = 32 * 1024 * 1024
 MAX_EXPANDED = 128 * 1024 * 1024
 MAX_MEMBER = 16 * 1024 * 1024
@@ -96,8 +102,7 @@ def emit_file(path, identity):
     need(len(data) <= MAX_MEMBER, "Requested log export exceeds member bound")
     encoded = base64.b64encode(data).decode("ascii")
     count = max(1, math.ceil(len(encoded) / 6000))
-    emit("file", **identity, source_commit=APPLICATION, source_tree=TREE,
-         bytes=len(data), sha256=sha(data), encoding="base64",
+    emit("file", **identity, bytes=len(data), sha256=sha(data), encoding="base64",
          chunks=count)
     for index in range(count):
         emit("file_chunk", **identity, index=index, count=count,
@@ -258,8 +263,24 @@ def api(endpoint, token, limit=2 * 1024 * 1024):
     return json.loads(data)
 
 
+def artifact_identity(entry):
+    if entry["id"] == PREDECESSOR["id"]:
+        need(all(entry.get(key) == value for key, value in PREDECESSOR.items()),
+             "Predecessor inventory does not match its fixed approved artifact/source")
+        need(entry.get("inspections") and all(item.get("kind") == "inventory"
+             and item.get("root") == "wb-windows-qualification"
+             and item.get("index") == "qualification.json"
+             and item.get("index_field") == "files_sha256"
+             for item in entry["inspections"]), "Predecessor is permitted only as original image/index inventory")
+        return {key: PREDECESSOR[key] for key in ("source_commit", "source_tree")}
+    need(entry.get("source_commit", APPLICATION) == APPLICATION
+         and entry.get("source_tree", TREE) == TREE, "Only the fixed application may enter current readers")
+    return {"source_commit": APPLICATION, "source_tree": TREE}
+
+
 def acquire(entry, folder, token):
     artifact_id = entry["id"]
+    actual_source = artifact_identity(entry)
     need(type(artifact_id) is int and artifact_id > 0, "Invalid artifact ID")
     metadata = api("/actions/artifacts/" + str(artifact_id), token)
     save(folder / "github-metadata.json", metadata)
@@ -268,7 +289,7 @@ def acquire(entry, folder, token):
          and metadata.get("digest") == "sha256:" + entry["sha256"]
          and metadata.get("expired") is False, "Artifact metadata differs from the approved request")
     run = metadata.get("workflow_run", {})
-    need(run.get("id") == entry["run_id"] and run.get("head_sha") == APPLICATION,
+    need(run.get("id") == entry["run_id"] and run.get("head_sha") == actual_source["source_commit"],
          "Artifact is from a different workflow/source")
     if "name" in entry:
         need(metadata["name"] == entry["name"], "Artifact name differs")
@@ -306,7 +327,8 @@ def acquire(entry, folder, token):
     index = {}
     directory = {}
     seen = set()
-    inventory_only = all(item.get("kind") == "inventory" for item in entry["inspections"])
+    inventory_only = (artifact_id != PREDECESSOR["id"]
+                      and all(item.get("kind") == "inventory" for item in entry["inspections"]))
     inventory_roots = [relative(item["root"]) for item in entry["inspections"]] if inventory_only else []
     expanded_limit = 1024 * 1024 * 1024 if inventory_only else MAX_EXPANDED
     with zipfile.ZipFile(archive) as handle:
@@ -340,7 +362,7 @@ def acquire(entry, folder, token):
     save(folder / "original-index.json", index)
     save(folder / "zip-directory.json", directory)
     emit("artifact", artifact_id=artifact_id, run_id=entry["run_id"],
-         source_commit=APPLICATION, archive_bytes=total, archive_sha256=entry["sha256"],
+         **actual_source, archive_bytes=total, archive_sha256=entry["sha256"],
          members=len(index), expanded_bytes=sum(row["bytes"] for row in index.values()),
          index_sha256=sha(canonical(index)), zip_members=len(directory),
          declared_total_expanded_bytes=sum(row["bytes"] for row in directory.values()),
@@ -727,7 +749,22 @@ def inventory(root, output, identity, inspection):
     index = None
     if index_name:
         index_name = relative(index_name)
-        index = read_json(root / index_name)
+        original_index = read_json(root / index_name)
+        field = inspection.get("index_field")
+        if field is not None:
+            need(field == "files_sha256" and index_name == "qualification.json",
+                 "Unsupported nested original index")
+            need(original_index.get("source_commit") == identity["source_commit"]
+                 and original_index.get("source_tree") == identity["source_tree"],
+                 "Original indexed qualification belongs to a different source")
+            if identity["artifact_id"] == PREDECESSOR["id"]:
+                need(original_index.get("passed") is True
+                     and original_index.get("population") == [row["name"] for row in original_index["cases"]]
+                     and all(row.get("passed") is True for row in original_index["cases"]),
+                     "Predecessor image provenance is not its complete originally passed cohort")
+            index = original_index[field]
+        else:
+            index = original_index
         need(isinstance(index, dict) and 0 < len(index) <= 10000, "Invalid original file index")
         for name, expected in index.items():
             path = root / relative(name)
@@ -735,6 +772,14 @@ def inventory(root, output, identity, inspection):
                  and path.is_file() and digest(path) == expected, "Indexed original member differs")
         # Art's committed driver deliberately indexes regular top-level files,
         # excluding hashes.json; profile subtrees are outside that receipt.
+        if field == "files_sha256":
+            actual = {path.relative_to(root).as_posix() for path in root.rglob("*")
+                      if path.is_file() and path.name != "qualification.json" and "profiles" not in path.parts}
+            need(set(index) == actual, "Original complete qualification index population differs")
+            emit("indexed_qualification_identity", **identity, original_passed=original_index["passed"],
+                 original_case_count=len(original_index["cases"]), indexed_members=len(index),
+                 qualification_sha256=digest(root / index_name),
+                 scope="Original source-bound index and recorded cohort status; no current-reader or engine requalification")
         if index_name == "hashes.json":
             actual = {path.name for path in root.iterdir() if path.is_file() and path.name != index_name}
             need(set(index) == actual, "Art top-level original index population differs")
@@ -806,7 +851,7 @@ def main():
                 need(root.is_dir(), "Requested original evidence root is absent")
                 output = folder / ("inspection-" + str(number + 1))
                 output.mkdir()
-                identity = {"artifact_id": entry["id"], "root": relative_root}
+                identity = {"artifact_id": entry["id"], "root": relative_root, **artifact_identity(entry)}
                 kind = inspection["kind"]
                 if kind in ("benchmark", "draw"):
                     result = replay_campaign(root, output, identity, draw=kind == "draw")
