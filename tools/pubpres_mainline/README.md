@@ -179,3 +179,9 @@ from 96–101 ms to 27–31 ms and admission from 683–686 ms to 224–254 ms. 
 arms completed all real input and physical checks. The remaining handoff delay
 and the initial cold compile are explicit; this is not physical Windows owner
 acceptance, and broader integrated/graphical comparisons remain required.
+
+The measurement reader distinguishes the source-bound C `physical_owner` actor-frame
+policy from P coherent material-history presentation while retaining both requested
+selectors. See the [original six-arm replay and refusal evidence](../../docs/audits/pubpres-delivery-recovery-20261128/measurement-physical-owner-reader.md).
+The three primary comparisons are unchanged; FreeMass2048 is a separately selected
+optional secondary confirmation.

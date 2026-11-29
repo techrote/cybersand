@@ -13,6 +13,10 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
+import tempfile
+from contextlib import contextmanager
+from requested_capture import validate_requested_renderer as frozen_requested_renderer
 from results import (SNAPSHOT_CAPABILITIES, WAVE_CORE_PARAMETERS, canonical,
     check_framebuffer, check_material_status, check_water_ledger, digest,
     distribution, expected_material, gameplay_parameters, integer, need,
@@ -20,6 +24,93 @@ from results import (SNAPSHOT_CAPABILITIES, WAVE_CORE_PARAMETERS, canonical,
 
 
 from measurement_observer import adapt_trace
+
+
+def bound_main_source(data, project=None):
+    """Read actual project bytes or exact committed bytes, never infer a policy from its label."""
+    identity=data.get("source_identity",{})
+    if project is not None:
+        raw=(Path(project)/"scripts/main.gd").read_bytes()
+    else:
+        try:
+            raw=subprocess.check_output(["git","-C",str(ROOT),"show",identity["source_sha"]+":godot/scripts/main.gd"],stderr=subprocess.PIPE)
+        except (KeyError,subprocess.CalledProcessError) as error:
+            raise ValueError("Source-bound Main resource is unavailable") from error
+    need(hashlib.sha256(raw).hexdigest()==identity.get("files",{}).get("res://scripts/main.gd"),
+         "Observed Main resource differs from source-bound presentation contract")
+    return raw
+
+
+def effective_presentation_contract(data, source_role, project=None):
+    need(source_role in ("P","C"),"Modern presentation contract requires explicit P/C role")
+    registration=json.loads((ROOT/"tools/pubpres_mainline/performance-registration.json").read_bytes())
+    if source_role=="P":
+        need(data["source_identity"]["source_sha"]==registration["owner_reference"],"Foreign P presentation source")
+        return {"requested":"coherent","effective":"coherent","source_role":"P"}
+    need(data["source_identity"]["source_sha"] not in (registration["owner_reference"],registration["accepted_main"]),
+         "Historical source cannot claim current C physical-owner contract")
+    raw=bound_main_source(data,project)
+    source=raw.decode("utf8").replace("\r\n","\n")
+    def body(name):
+        marker="func "+name+"("
+        need(source.count(marker)==1,"Unrecognised source presentation contract: "+name)
+        return source.split(marker,1)[1].split("\nfunc ",1)[0]
+    authority=body("workbench_actor_authority")
+    resolver=body("_resolve_workbench_actor_poses")
+    water=body("_workbench_water_composition_enabled")
+    need(authority.strip().endswith('return "physical_owner"')
+         and 'return "material_history"' in authority
+         and 'resolved.policy = "physical_owner"' in resolver
+         and 'resolved.actor_authority = "completed_physics"' in resolver
+         and 'workbench_actor_authority() == "material_history"' in water,
+         "C source does not implement the recognised physical-owner presentation contract")
+    return {"requested":"coherent","effective":"physical_owner","source_role":"C",
+            "main_sha256":hashlib.sha256(raw).hexdigest(),
+            "scope":"Current C actor-frame policy; source material-history Water composition is a different authority. Requests remain separately recorded."}
+
+
+def validate_requested_measurement_renderer(data, case, campaign, source, nonce, engine_sha256, thread, *, expected_driver, source_role, project=None):
+    need(data.get("source_identity",{}).get("source_sha")==source
+         and campaign.get("measurement_sources",{}).get(source_role)==source,"Foreign registered renderer source role")
+    contract=effective_presentation_contract(data,source_role,project)
+    for phase in ("selectors_before","selectors_after"):
+        need(data[phase]["requested"].get("CYBERSAND_DIAG_PRESENTATION")==contract["requested"],
+             "Requested source-bound presentation policy differs")
+    if source_role=="P":
+        frozen_requested_renderer(data,case,campaign,source,nonce,engine_sha256,thread,expected_driver=expected_driver)
+        return contract
+    need(thread in ("safe","separate"),"Unregistered render owner")
+    need(data.get("case_nonce")==nonce and data["source_identity"]["engine_sha256"]==engine_sha256,"Captured executable/nonce differs")
+    expected={"renderer":expected_driver,"render_thread":{"requested":thread,"runtime":thread},
+        "camera":case["camera"],"workers":case["workers"],"water_law":case["water_law"],
+        "water_profile":case.get("water_profile",campaign["measurement"]["water_profile"]),
+        "water_variant":case.get("water_variant","reference"),"input_mode":case.get("input_mode","tape"),
+        "command_mode":"repeated_callback","observer_mode":"full"}
+    need(data["fixture"]["name"]==case["fixture"],"Requested renderer fixture differs")
+    need(all(data.get(key)==value for key,value in expected.items()),"Requested measurement renderer population differs")
+    for phase in ("selectors_before","selectors_after"):
+        status=data[phase]
+        need(status["requested"].get("CYBERSAND_DIAG_PRESENTATION")==contract["requested"]
+             and status["physics"]=="early" and status["presentation"]==contract["effective"]
+             and status["cadence"]=="repaired" and status["rendezvous"]["mode"]=="off"
+             and status["rendezvous"]["separate_render_thread"] is (thread=="separate"),
+             "Source-bound physical-owner renderer policy or actual render owner differs")
+    return contract
+
+
+@contextmanager
+def sampling_paths(data, project):
+    if project is not None:
+        yield Path(project)/HOOK_RESOURCE.removeprefix("res://"),Path(project)/"scripts/main.gd"
+    else:
+        with tempfile.TemporaryDirectory(prefix="pubpres-source-sampling-") as directory:
+            main=Path(directory)/"main.gd";main.write_bytes(bound_main_source(data))
+            yield ROOT/"tools/pubpres003/pubpres_causal_gameplay.gd",main
+
+
+def receipt_clock_measurements(data,events,project):
+    with sampling_paths(data,project) as (hook,main):
+        return clock_measurements(data,events,hook_path=hook,main_path=main)
 
 
 def validate_measurement_trace(data, campaign, events):
@@ -237,6 +328,7 @@ def reduce_receipt(path, campaign, project=None, engine=None, *, source_role, ex
     need(data.get("snapshot_capabilities")=={k:letter!="M" for k in SNAPSHOT_CAPABILITIES},"Snapshot capabilities differ from frozen source protocol")
     arm = campaign["arms"][letter]
     material_expected = expected_material(data, arm)
+    presentation_contract = effective_presentation_contract(data,source_role,project) if letter!="M" else {"requested":"legacy","effective":None,"source_role":"M"}
     for selectors in (data["selectors_before"], data["selectors_after"]):
         for key, field in (("CYBERSAND_MATERIAL_PUBLICATION", "material"), ("CYBERSAND_DIAG_PHYSICS_PUBLICATION", "physics"), ("CYBERSAND_DIAG_PRESENTATION", "presentation"), ("CYBERSAND_DIAG_MATERIAL_TIMING", "timing")):
             need(selectors["requested"][key] == arm[field], f"Requested selector differs: {key}")
@@ -244,7 +336,7 @@ def reduce_receipt(path, campaign, project=None, engine=None, *, source_role, ex
             need(all(selectors[k] is None for k in ("material", "physics", "presentation")), "Accepted main acquired integrated diagnostic behavior")
         else:
             check_material_status(selectors["material"], arm, material_expected)
-            need(selectors["physics"] == arm["physics"] and selectors["presentation"] == arm["presentation"] and selectors["material_timing"] not in (None, "legacy_requested") and selectors["cadence"] == arm["cadence"] and selectors["rendezvous"]["mode"] == "off", "Requested integration treatment did not reach runtime")
+            need(selectors["physics"] == arm["physics"] and selectors["presentation"] == presentation_contract["effective"] and selectors["material_timing"] not in (None, "legacy_requested") and selectors["cadence"] == arm["cadence"] and selectors["rendezvous"]["mode"] == "off", "Requested integration treatment did not reach runtime")
         expected_pool = arm.get("material_pool_policy")
         need(selectors["requested"].get("CYBERSAND_DIAG_MATERIAL_POOL_POLICY","") == (expected_pool or ""), "Requested staging pool experiment differs")
         if expected_pool is not None:
@@ -340,9 +432,8 @@ def reduce_receipt(path, campaign, project=None, engine=None, *, source_role, ex
         "windows": {"first_10s": window(events, data, data["capture_start_usec"] + 10000000), "first_144_steps": window(events, data, steps[143]["measurement_execution"]["completed_usec"]), "whole_capture": window(events, data, data["capture_end_usec"])},
         "actual_worker_participation": participation,
         "measurement_coverage":coverage,
-        "comparison_clock_measurements":clock_measurements(data,events,
-            hook_path=Path(project)/HOOK_RESOURCE.removeprefix("res://") if project else ROOT/"tools/pubpres003/pubpres_causal_gameplay.gd",
-            main_path=Path(project)/"scripts/main.gd" if project else None),
+        "presentation_contract":presentation_contract,
+        "comparison_clock_measurements":receipt_clock_measurements(data,events,project),
         "memory": {"godot_static_peak_bytes": data["static_memory_peak_bytes"], "reported_video_final_bytes": data["video_memory_bytes"]},
         "water_quantity_before": before["wave_flow"].get("water_quantity"), "water_quantity_after": after["wave_flow"].get("water_quantity"),
         "water_ledger_before": before["water_ledger"], "water_ledger_after": after["water_ledger"], "water_by_native_tick": quantities,
