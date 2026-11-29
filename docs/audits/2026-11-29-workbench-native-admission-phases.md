@@ -366,10 +366,25 @@ locally, so WASM itself remains a qualification gap. The 32-bit run covers the s
   but failed packaging on stale runtime provenance. That failure is the expected gate,
   and was not bypassed. `check_repository.py` and the Godot/provenance gates need a
   source-matched runtime publication before any merge.
-- **Separate hardening item.** `World::copy_hard_surface_bits` converts its width-derived
-  word count to `size_t` with the same pattern WB800-R01 fixed in `copy_stored_cells`.
-  Current callers pass only bounded Workbench extents, so it is recorded for a separate
-  protected-file change, not this pass.
+- **Hard-surface bit-copy boundaries (resolved, WB800-03).** `World::copy_hard_surface_bits`
+  now validates host-representable word count and height, destination capacity and
+  last-included coordinates before writing, and traverses by offset. The pre-fix 32-bit
+  divide-by-zero and the 64-bit signed `end_x` overflow were both reproduced; see the
+  [transition record](2026-11-29-world-hard-surface-bits-transition.md).
+- **CI discovery.** `test_native_sha256_paths` and the extended
+  `test_liquid_physical_transaction` are found by `run_godot_regressions.discover_cases()`
+  (glob `godot/tests/test_*.gd`, 566 cases). Both are Windows-applicable, so hosted Linux
+  and Windows regression shards include them without explicit listing. Draft PRs suppress
+  those expensive gates until Ready. A separately curated PUBPRES or owner qualification
+  campaign selects its own cases and would need to name them explicitly.
+- **Diagnostic coverage gaps.** The diagnostic regressions drive ordinary
+  `scenario_reset` showcase definitions only. They do not directly alternate tower,
+  water and Workbench hosts, and do not run the persistent resident-host path. They call
+  `_apply_lab` through a test helper that bypasses the worker loop, so the latch that
+  clears `_admission_host`, `worker_apply_finished_at_usec` and the snapshot-publication
+  hand-off are not exercised in a Godot regression. The latter are covered only by the
+  physical spawn witness rows. The tower and water host fix is established by
+  inspection and those existing paths' own tests, not by a diagnostic assertion.
 - **Measurement method.** Physical timings used local llvm-mingw DLLs (not CI custody)
   through a scratch custody wrapper. The witness records draw callbacks, not scanout, and
   these are bounded witnesses, not five-minute owner acceptance.
