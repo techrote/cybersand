@@ -4,14 +4,15 @@ status: Current
 document-kind: contract
 scope: Draft collaborative Art value schema, bounded native context, no-write preview, source policy, knowledge and deterministic fixture evidence
 canonical-for: [art-native-context-proposals]
-last-reviewed: 2026-11-25
+last-reviewed: 2026-11-29
 related-documents: [workbench-art-providers.md, workbench-direct-art-batches.md, ../operations/art-workbench-final-evaluation.md]
 ---
 
 # Art native context and typed proposals
 
-This contract describes the ART-WORKBENCH-COLLABORATIVE-002 successor candidate.
-It remains Draft/HOLD. Source behavior and executable contracts below do not
+This contract describes the collaborative native authority and the
+ART-WORKBENCH-WORKFLOW-003 presentation/recovery successor to #780. The successor
+remains Draft/HOLD. Source behavior and executable contracts below do not
 establish physical owner acceptance or genuine model creativity. The mission
 ledger owns actual application, platform and package qualification identities.
 
@@ -64,7 +65,9 @@ conversation restoration.
 `include_native_summary=false` removes histogram, occupancy and native samples
 from the transmitted envelope. The host still needs its private native capture
 to validate a proposal. `include_knowledge=false` omits all knowledge cards.
-Both choices are visible and included in the policy identity.
+Both choices are visible and included in the request policy identity. An admitted
+proposal retains the values used at compilation. Changing only those disclosure
+choices for a subsequent request does not alter its native construction policy.
 
 The occupancy grid describes stored materials. It makes no assertion about
 load-bearing physics, actor intentions, reachable routes, equipment operation
@@ -156,10 +159,24 @@ stages only. Unknown, cyclic or forward dependencies refuse. Native modules,
 articulated machines and Architecture-specific stages are explicitly unavailable
 through this isolated schema; their owning qualified authority is required.
 
-Outstanding `unresolved` questions keep a proposal visible but prevent preview
-from becoming execution-ready. An owner clarification must produce a revised
-proposal. Assumptions and questions are each bounded to 16 strings of 512
-characters.
+Outstanding `unresolved` questions keep a proposal visible and prevent native
+approval. The zero-write preview can separately report `geometry_ok=true`,
+`decision_required=true`, `status=needs_decision`: this means its raster has no
+native policy conflict, not that the questions have been answered. The owner may
+edit/revalidate the typed proposal locally, request a revision, or explicitly
+accept the listed questions as assumptions. The last action creates a new
+proposal revision, preserves the exact question strings and previous revision,
+records an owner-disposition event and repeats compilation/preview. It creates
+no native fact or construction approval. It is unavailable for hard conflicts,
+stale captures or construction already in progress. Combined assumptions still
+must fit 16 strings of 512 characters; over-capacity consolidation is an explicit
+local edit. The model cannot clear owner constraints by describing a conflict as
+uncertainty.
+
+Local JSON correction is bounded to 131,072 UTF-8 bytes, reuses the existing
+compiler and preserves the last admitted proposal on parse/admission failure.
+Compiler diagnostics identify the stage and operation/material for recoverable
+geometry errors. Correction never dispatches a provider request.
 
 ## Compilation, revision and zero-write preview
 
@@ -177,6 +194,21 @@ raster against a private copied material plane. `configure(compiled,context)`
 binds the exact compiled source. Each `poll()` advances at most one ordinary
 4,096-cell chunk; the existing raster also yields over sparse misses. Cancel
 retires the preview without native mutation.
+
+The session retains three distinct values: next-request `context`, immutable
+`proposal_context`/`proposal_policy`, and `execution_context` advanced only by
+acknowledged native stage readback. Reinspecting context cannot replace the
+proposal capture. Preview still checks the exact original context/source/policy
+digests; it does not relax its identity predicate. Live construction checks all
+owner region, palette, protection, destructive, source and brief constraints,
+using the proposal's two original disclosure flags. Those flags alone may differ
+for a future request. The next stage must match the expected post-stage material
+hash before execution. Real native drift, changed owner constraints, a skipped
+dependency or interrupted stage still stops continuation.
+
+Capture mismatch diagnostics expose safe boolean differences for context,
+source, policy and missing capture. Session refusal audit events include reason
+codes and proposal identity, without private capture arrays or credentials.
 
 The preview checks actual emitted points, not only bounding rectangles.
 It refuses any requested cell outside scope, in a protected rectangle,
@@ -201,6 +233,23 @@ The collaborative host requires fresh explicit approval and exact native
 source validation before a stage. It submits through the existing Art batch
 executor, which preserves native chunk ownership, source protection,
 acknowledged before/after receipts and the shared PAINT history.
+
+Rapid prototype, Guided, Structured collaborative and Advanced are bounded
+presentation profiles from `creative_workflow_policy.gd`. All require reviewed
+one-shot request disclosure, including loopback fixtures, and separate approval
+of every native stage. Rapid emphasizes the next stage with optional full-plan
+detail; Guided shows the whole proposal; Structured shows stage details and
+conversation intents; Advanced exposes specialist controls. No profile enables
+whole-plan execution, automatic inference or a second construction engine.
+
+The explicit Context review displays endpoint/model, region, native observations,
+knowledge, current-session content, optional imagery and omissions. Pagination
+is one disclosure. Automatic refresh after a reply or native receipt prepares
+future context but does not mark it reviewed. Review context opens that disclosure;
+the subsequent Approve and send click consumes its one-shot identity. Busy
+admission, repeated clicks, changed destination/source and cancelled preparation
+remain fenced at eventual dispatch. Stage/revision inspection is preserved across
+status publication, and historical revisions remain read-only.
 
 Each stage is a separate operation. There is no multi-stage atomicity,
 automatic rollback or indefinite model loop. Manual drawing stays available.

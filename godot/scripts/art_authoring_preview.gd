@@ -30,7 +30,12 @@ func configure(compiled: Dictionary, context: Dictionary) -> bool:
 			or not context.has("_capture") or compiled.get("context_digest") != context.get("digest") \
 			or compiled.get("source") != context.get("source") \
 			or compiled.get("policy_digest") != context.get("policy_digest"):
-		result = {"ok":false,"status":"refused","error":"Preview requires the exact captured source and owner constraints.","zero_native_writes":true}
+		result = {"ok":false,"status":"refused","error":"Preview requires the exact captured source and owner constraints.","zero_native_writes":true,
+			"reason_code":"captured_identity_mismatch","identity_differences":{
+				"context":compiled.get("context_digest") != context.get("digest"),
+				"source":compiled.get("source") != context.get("source"),
+				"policy":compiled.get("policy_digest") != context.get("policy_digest"),
+				"capture_missing":not context.has("_capture")}}
 		return false
 	var capture: Dictionary = context._capture
 	if not capture.get("materials") is PackedInt32Array or not capture.get("region") is Rect2i:
@@ -125,7 +130,7 @@ func poll() -> Dictionary:
 			if _conflict_count > 0:
 				_finish("refused","Proposal has "+str(_conflict_count)+" requested cells conflicting with owner/native policy. Revise it before approval.")
 			elif not _compiled.proposal.get("unresolved",[]).is_empty():
-				_finish("refused","Resolve the proposal's outstanding questions before native approval.")
+				_finish("needs_decision","Geometry has no native conflicts. Review the outstanding questions: correct the proposal, or explicitly accept harmless uncertainty as assumptions. Native approval remains separate.")
 			else:
 				_finish("ready","")
 		else: _begin_stage()
@@ -145,6 +150,8 @@ func cancel() -> void:
 func _finish(status: String, error: String) -> void:
 	active = false
 	result = {"ok":status == "ready","status":status,"error":error,
+		"geometry_ok":status in ["ready","needs_decision"] and _conflict_count == 0,
+		"decision_required":status == "needs_decision",
 		"proposal_digest":_compiled.get("proposal_digest",""),"context_digest":_compiled.get("context_digest",""),
 		"policy_digest":_compiled.get("policy_digest",""),"source":_compiled.get("source",{}).duplicate(),
 		"stages":_stages.duplicate(true),"requested":_requested,"predicted_changed":_changed,

@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD collaborative Art, source-specific evaluator and physical owner acceptance
 canonical-for: [art-workbench-collaborative-evaluation]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-11-29
 related-documents: [art-workbench-final-evaluation.md, ../systems/workbench-art-providers.md, ../systems/workbench-direct-art-batches.md, ../systems/art-native-context-proposals.md]
 ---
 
@@ -14,6 +14,40 @@ ART-WORKBENCH-COLLABORATIVE-002 extends the ordinary Art workspace with discussi
 reviewable proposals, a session creative brief, bounded World context and explicit
 native stage approval. It remains **Draft/HOLD**. Native construction and history
 remain owned by CyberSand's existing authoring system.
+
+The **ART-WORKBENCH-WORKFLOW-003** successor in issue #789 adds the controls below
+on the accepted #780 integration. It is a separate Draft/HOLD candidate; use its
+own source-matched evaluator and qualification receipt for these controls. Earlier
+package identities in this guide retain their original scope.
+
+## First use in the workflow successor
+
+Choose **Guided**, pause the World, choose a bounded focus and apply the brief.
+Write the desired construction, then click **Review context**. Check the endpoint,
+model, selected region, included native observations, optional imagery and
+omissions. **Approve and send** authorizes exactly one request. Cancel sends
+nothing before dispatch; Stop after dispatch cancels the owned request and retains
+the admitted proposal and any acknowledged native prefix.
+
+A returned construction proposal opens **Proposal** and lights **View proposal**.
+Conversation prose alone is not an admitted proposal. Read the whole-plan summary
+and zero-write preview; **Inspect individual stages** opens optional detail.
+**Approve next stage** writes only that stage. Actual native material readback
+then offers the next approval automatically. After stage 1, do not refresh the
+original preview or send another model request just to continue. Completion says
+**Native result verified**; **Undo** and **Redo** use the ordinary native history.
+
+| Workflow | Initial presentation | Approval contract |
+| --- | --- | --- |
+| Rapid prototype | Construction intent, concise next-stage summary; full proposal remains available | Reviewed request and separate approval of every stage |
+| Guided (default) | Whole proposal/preview; optional individual-stage inspection | Same |
+| Structured collaborative | Discuss/Propose/Develop/Review selector and visible stages | Same |
+| Advanced | Conversation intents, stage details and specialist Skip/disclosure controls | Same |
+
+The profiles change navigation and detail. None automatically sends requests,
+approves future stages, spends credits or turns a model judgment into native
+evidence. Whole-plan authorization and live creator/judge operation are not
+implemented by this successor.
 
 The predecessor's physical Windows/NVIDIA no-listener report remains an owner
 acceptance item. Passing the deterministic demonstrations does not establish a
@@ -63,8 +97,8 @@ brief and its pinned constraints. **Review** asks about observed completed work
 and possible improvements. A review response does not automatically approve a
 new construction.
 
-Write in the shared prompt and press the mode's Send button. Each collaborative
-Send is one explicit request. Preparing a request, waiting for a response,
+Write in the shared prompt and use **Review context → Approve and send**. Each
+collaborative send is one explicit request. Preparing a request, waiting for a response,
 preparing its result and executing an approved stage have visible states. Stop
 is explicit cancellation; ordinary Art X continues to mean Hide.
 
@@ -126,9 +160,12 @@ reference, execution approval or past audit is silently restored.
 ## Inspect what will be sent
 
 The Context page separates native material observations, approved knowledge,
-session decisions and optional rendered images. **Inspect next context** captures
+session decisions and optional rendered images. **Review context** captures
 the bounded information and describes included data, omissions, source identity
-and provenance. It does not call a model.
+and provenance. It does not call a model. The endpoint and model are shown in the
+disclosure. **Part 1/N** is pagination of that single disclosure, not N approvals.
+Native cells is initially enabled for construction; disabling it is visible and
+omits material details from transmission while retaining private native preview.
 
 An image preview shows only the explicitly selected canvas capture. Rendered
 appearance is distinct from authoritative native material data. The application
@@ -139,6 +176,12 @@ authorization applies to the next explicit request and is invalidated when the
 admitted context changes. A configured local/custom endpoint is not evidence of
 image support or model availability. Capabilities describe what the adapter can
 send and identify unverified model-specific features.
+
+Automatic preparation of future context after a reply or verified stage does not
+count as review. The next request first opens Context and only a later explicit
+Approve and send can dispatch it. Context reinspection changes future disclosure
+without discarding an otherwise fresh admitted proposal. A real World, region,
+palette, protection or brief change still requires revision.
 
 Retrieved documentation is bounded reference material. It cannot grant
 permission to execute commands or override the owner's brief. Omitted knowledge
@@ -151,9 +194,25 @@ materials, host-computed scope and warnings. Select a stage for its details.
 Preview predictions are labelled as predictions. Actual changed-cell counts
 appear only in confirmed native receipts.
 
-**Refresh preview** performs no native write. **Approve next stage** authorizes
+Cyan indicates additions, amber replacements and red removals. The current
+approval stage is identified separately from the selected inspection stage.
+Status updates preserve that selection, its scroll/page and the inspected
+historical revision. Disabled approval shows its current reason.
+
+An invalid response offers **Edit / revalidate locally**. Correct the bounded
+typed JSON and revalidate without paying for another request; failed correction
+retains the prior valid proposal. Errors identify the offending stage, operation
+or material where available. A conflict-free preview with model questions offers
+an explicit **Accept listed questions as assumptions** action. Use it only for
+uncertainty you choose to retain as an assumption: it preserves the wording and
+creates a new previewed revision, not a claim of verified traversal, stability or
+appearance. Native conflicts remain hard blockers and cannot be dismissed this
+way. Local correction and assumption acceptance still need fresh stage approval.
+
+**Refresh preview** performs no native write and is available before stage 1 on
+its proposal-bound capture. **Approve next stage** authorizes
 the current applicable stage. It does not approve every later stage. **Revise**
-switches the shared prompt to Develop without sending it automatically. **Skip**
+switches the shared prompt to Develop without sending it automatically. Advanced **Skip**
 retires the residual proposal and preview. It does not carry later stages
 forward or treat a skipped dependency as completed. Continuing the remaining
 idea requires fresh planning, validation and approval. Already acknowledged

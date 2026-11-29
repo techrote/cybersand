@@ -11,6 +11,10 @@ signal context_refresh_requested(options: Dictionary)
 signal conversation_requested
 signal example_requested(example_id: String)
 signal selection_requested(kind: String)
+signal proposal_correction_submitted(text: String)
+signal questions_resolved
+signal workflow_mode_changed(mode: String)
+signal history_requested(kind: String)
 
 const PAGE_CHARACTERS := 4096
 const MAX_PROMPT_CHARACTERS := 4096
@@ -23,6 +27,7 @@ const SEARCH_BUDGET_USEC := 2000
 const MODES := ["discuss", "propose", "develop", "review"]
 const MODE_LABELS := ["Discuss", "Propose", "Develop", "Review"]
 const BoundedEdit = preload("res://scripts/art_conversation_text_edit.gd")
+const Workflow = preload("res://scripts/creative_workflow_policy.gd")
 
 var mode := OptionButton.new()
 var request_state := Label.new()
@@ -77,6 +82,30 @@ var image_context := CheckBox.new()
 var image_scope := OptionButton.new()
 var authorize := CheckBox.new()
 var examples := OptionButton.new()
+var workflow_picker := OptionButton.new()
+var workflow_label := Label.new()
+var proposal_navigation := Button.new()
+var review_button := Button.new()
+var context_cancel := Button.new()
+var approval_reason := Label.new()
+var stage_toggle := CheckButton.new()
+var full_plan_toggle := CheckButton.new()
+var questions_label := Label.new()
+var resolve_button := Button.new()
+var correction_button := Button.new()
+var recovery_label := Label.new()
+var correction_dialog := ConfirmationDialog.new()
+var correction_edit := BoundedEdit.new()
+var undo_button := Button.new()
+var redo_button := Button.new()
+var _workflow_mode := Workflow.DEFAULT_MODE
+var _disclosure_ready := false
+var _proposal_generation := -1
+var _displayed_digest := ""
+var _selected_stage_id := ""
+var _inspected_revision_id := ""
+var _recovery_text := ""
+var _displayed_value: Dictionary = {}
 
 var _ready_done := false
 var _busy := false
@@ -111,6 +140,11 @@ func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var header := HBoxContainer.new()
+	for item: Dictionary in Workflow.modes(): workflow_picker.add_item(str(item.label))
+	workflow_picker.fit_to_longest_item = false
+	workflow_picker.custom_minimum_size.x = 120
+	workflow_picker.item_selected.connect(func(index: int) -> void: set_workflow_mode(Workflow.MODE_IDS[index]))
+	header.add_child(workflow_picker)
 	for label: String in MODE_LABELS: mode.add_item(label)
 	mode.item_selected.connect(_mode_changed)
 	header.add_child(mode)
@@ -119,6 +153,16 @@ func _ready() -> void:
 	provider_status.text = "Uses Art's configured provider"
 	header.add_child(provider_status)
 	add_child(header)
+	var progress := HBoxContainer.new()
+	workflow_label.text = "Ready to begin"
+	workflow_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	workflow_label.clip_text = true
+	progress.add_child(workflow_label)
+	proposal_navigation.text = "View proposal"
+	proposal_navigation.disabled = true
+	proposal_navigation.pressed.connect(func() -> void: tabs.current_tab = 2)
+	progress.add_child(proposal_navigation)
+	add_child(progress)
 	request_state.text = "Idle · no request sent"
 	request_state.max_lines_visible = 2
 	request_state.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -167,9 +211,62 @@ func _ready() -> void:
 	add_child(notice)
 	_ready_done = true
 	set_brief(_brief)
-	_mode_changed(0)
+	set_workflow_mode(Workflow.DEFAULT_MODE)
+	_build_correction_dialog()
 	resized.connect(_sync_compact_layout)
 	_sync_compact_layout()
+
+func set_workflow_mode(value: String) -> void:
+	var profile := Workflow.profile(value)
+	_workflow_mode = str(profile.id)
+	workflow_picker.select(Workflow.MODE_IDS.find(_workflow_mode))
+	workflow_picker.tooltip_text = str(profile.description)
+	stage_toggle.button_pressed = bool(profile.show_stage_details)
+	full_plan_toggle.visible = _workflow_mode == "rapid"
+	full_plan_toggle.set_pressed_no_signal(_workflow_mode != "rapid")
+	stages.visible = stage_toggle.button_pressed
+	skip_button.visible = bool(profile.show_advanced)
+	authorize.visible = bool(profile.show_advanced)
+	mode.visible = _workflow_mode in ["structured","advanced"]
+	mode.select(MODES.find(str(profile.request_mode)))
+	_mode_changed(mode.selected)
+	if not _proposal.is_empty(): _show_proposal(_displayed_value if not _displayed_value.is_empty() else _proposal)
+	workflow_mode_changed.emit(_workflow_mode)
+
+func _build_correction_dialog() -> void:
+	correction_dialog.title = "Local proposal correction · no model request"
+	correction_dialog.ok_button_text = "Revalidate locally"
+	correction_dialog.size = Vector2i(720,520)
+	correction_dialog.min_size = Vector2i(420,300)
+	var box := VBoxContainer.new()
+	correction_dialog.add_child(box)
+	_label(box,"Edit the typed proposal. Revalidation preserves all native bounds, palette, protection and source checks. The earlier admitted proposal remains available if this edit fails.")
+	correction_edit.custom_minimum_size = Vector2(400,300)
+	correction_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	correction_edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	_bound_edit(correction_edit,131072)
+	box.add_child(correction_edit)
+	correction_dialog.confirmed.connect(func() -> void: proposal_correction_submitted.emit(correction_edit.text))
+	add_child(correction_dialog)
+
+func _open_correction() -> void:
+	if _busy or revision_history.selected > 0: return
+	correction_edit.text = _recovery_text if not _recovery_text.is_empty() else _proposal_json
+	correction_dialog.popup_centered_clamped(Vector2i(720,520),0.9)
+
+func set_recovery(text: String, reason: String) -> void:
+	_recovery_text = text if text.to_utf8_buffer().size() <= 131072 else ""
+	recovery_label.text = reason+"\nCorrect locally with no HTTP; failed edits preserve the earlier proposal." if not reason.is_empty() else ""
+	recovery_label.visible = not reason.is_empty()
+	if not reason.is_empty(): tabs.current_tab = 2
+
+func show_conversation() -> void:
+	tabs.current_tab = 0
+
+func cancel_disclosure() -> void:
+	authorize.button_pressed = false
+	_disclosure_ready = false
+	_sync_send_caption()
 
 func _sync_compact_layout() -> void:
 	# At the ordinary Art minimum, keep a usable scrolling page between the
@@ -177,6 +274,9 @@ func _sync_compact_layout() -> void:
 	var visible_lines := 1 if size.y < 400.0 else 2
 	for label: Label in [request_state, notice]:
 		if label.max_lines_visible != visible_lines: label.max_lines_visible = visible_lines
+	approval_reason.max_lines_visible = visible_lines
+	approval_reason.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	prompt.custom_minimum_size.y = 32 if size.y < 400.0 else 48
 
 func _tab(title_text: String) -> VBoxContainer:
 	var box := VBoxContainer.new()
@@ -338,13 +438,36 @@ func _build_proposal() -> void:
 	revision_history.clip_text = true
 	revision_history.item_selected.connect(_show_revision)
 	body.add_child(revision_history)
+	full_plan_toggle.text = "Show complete proposal and preview"
+	full_plan_toggle.toggled.connect(func(_enabled: bool) -> void:
+		_selected_stage_id = ""
+		if not _displayed_value.is_empty(): _show_proposal(_displayed_value))
+	body.add_child(full_plan_toggle)
+	stage_toggle.text = "Inspect individual stages"
+	stage_toggle.toggled.connect(func(enabled: bool) -> void: stages.visible = enabled)
+	body.add_child(stage_toggle)
 	stages.custom_minimum_size.y = 40
 	stages.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	stages.item_selected.connect(_show_stage)
 	body.add_child(stages)
+	recovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	recovery_label.hide()
+	body.add_child(recovery_label)
+	questions_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	questions_label.hide()
+	body.add_child(questions_label)
+	resolve_button.text = "Accept listed questions as assumptions"
+	resolve_button.tooltip_text = "Explicit owner decision only. No native fact or construction approval is created; the revised proposal must pass preview again."
+	resolve_button.pressed.connect(func() -> void:
+		if not _busy and bool(_proposal.get("can_resolve",false)) and revision_history.selected == 0: questions_resolved.emit())
+	resolve_button.hide()
+	body.add_child(resolve_button)
 	proposal_summary.custom_minimum_size.y = 96
 	_reader(body, proposal_summary)
 	_pages(body, proposal_previous, proposal_page, proposal_next, _proposal_change_page)
+	approval_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	approval_reason.max_lines_visible = 2
+	box.add_child(approval_reason)
 	var row := HBoxContainer.new()
 	preview_button.text = "Refresh preview"
 	preview_button.pressed.connect(func() -> void: preview_requested.emit())
@@ -371,6 +494,18 @@ func _build_proposal() -> void:
 		if not _proposal_json.is_empty(): DisplayServer.clipboard_set(_proposal_json))
 	row.add_child(proposal_copy)
 	box.add_child(row)
+	var recovery_actions := HFlowContainer.new()
+	correction_button.text = "Edit / revalidate locally"
+	correction_button.pressed.connect(_open_correction)
+	recovery_actions.add_child(correction_button)
+	undo_button.text = "Undo"
+	undo_button.pressed.connect(func() -> void: if not _busy: history_requested.emit("undo"))
+	recovery_actions.add_child(undo_button)
+	redo_button.text = "Redo"
+	redo_button.pressed.connect(func() -> void: if not _busy: history_requested.emit("redo"))
+	recovery_actions.add_child(redo_button)
+	# Secondary recovery tools scroll with detail, leaving native approval pinned.
+	body.add_child(recovery_actions)
 
 func _build_context() -> void:
 	var box := _tab("Context")
@@ -409,11 +544,21 @@ func _build_context() -> void:
 	context_text.custom_minimum_size.y = 160
 	_reader(body, context_text)
 	_pages(body, context_previous, context_page, context_next, _context_change_page)
+	_label(body,"All parts belong to this one disclosure. Review once, then Approve and send once. Native construction always needs its own approval.")
 	authorize.text = "I reviewed this context and allow it to be sent"
 	authorize.tooltip_text = "Applies to the next explicit Send only. Native observations and rendered appearance are identified separately."
 	box.add_child(authorize)
 	var row := HBoxContainer.new()
-	_button(row, "Inspect next context", func() -> void: context_refresh_requested.emit(context_options()))
+	review_button.text = "Review context again"
+	review_button.pressed.connect(_review_context)
+	row.add_child(review_button)
+	context_cancel.text = "Cancel request"
+	context_cancel.pressed.connect(func() -> void:
+		cancel_disclosure()
+		_set_notice("Context review cancelled. The admitted proposal and acknowledged native results remain available.")
+		if not _busy: tabs.current_tab = 2 if not _proposal.is_empty() else 0
+		cancel_requested.emit())
+	row.add_child(context_cancel)
 	_button(row, "Copy context", func() -> void:
 		if not _context_json.is_empty(): DisplayServer.clipboard_set(_context_json))
 	box.add_child(row)
@@ -435,13 +580,22 @@ func _bound_edit(edit: Variant, limit: int) -> void:
 			edit.set_meta("accepted_text", edit.text))
 
 func _mode_changed(index: int) -> void:
-	var captions := ["Send discussion", "Request proposal", "Develop proposal", "Review result"]
-	send_button.text = captions[clampi(index, 0, 3)]
+	_sync_send_caption()
 	match MODES[clampi(index, 0, 3)]:
 		"discuss": prompt.placeholder_text = "Ask about the admitted World context or discuss an idea…"
 		"propose": prompt.placeholder_text = "Describe a construction. The proposal will need your review…"
 		"develop": prompt.placeholder_text = "Refine the current proposal: taller, simpler, a different material…"
 		"review": prompt.placeholder_text = "Review completed native work and suggest the next improvement…"
+
+func _sync_send_caption() -> void:
+	send_button.text = "Approve and send" if _disclosure_ready else "Review context"
+	send_button.tooltip_text = "One explicitly authorized "+MODES[clampi(mode.selected,0,3)]+" request. Native construction is separately approved." if _disclosure_ready else "Prepare and inspect the exact context; this action sends no HTTP."
+
+func _review_context() -> void:
+	if _busy: return
+	cancel_disclosure()
+	tabs.current_tab = 3
+	context_refresh_requested.emit(context_options())
 
 func _send() -> void:
 	if _busy: return
@@ -455,7 +609,14 @@ func _send() -> void:
 		_set_notice("Apply or cancel the creative brief edits before sending.")
 		tabs.current_tab = 1
 		return
+	if not _disclosure_ready and not authorize.button_pressed:
+		_review_context()
+		return
 	var options := context_options()
+	# This button is itself the one-shot owner authorization after the review.
+	options.external_authorized = true
+	_disclosure_ready = false
+	_sync_send_caption()
 	request_submitted.emit(MODES[mode.selected], prompt.text, _brief.duplicate(true), options)
 	authorize.button_pressed = false
 
@@ -468,7 +629,9 @@ func context_options() -> Dictionary:
 
 func _invalidate_disclosure() -> void:
 	authorize.button_pressed = false
-	_set_notice("Context selection changed. Inspect it before authorizing external transmission.")
+	_disclosure_ready = false
+	_sync_send_caption()
+	if tabs.current_tab == 3: _set_notice("Next-request disclosure changed. Review it before sending. The admitted proposal keeps its own capture.")
 
 func set_provider_capabilities(value: Dictionary) -> void:
 	var label := str(value.get("label", "Art provider"))
@@ -486,6 +649,19 @@ func set_request_state(value: Variant, busy: bool = false) -> void:
 	approve_button.disabled = _busy or not _can_approve or revision_history.selected > 0
 	skip_button.disabled = _busy or not _can_skip or revision_history.selected > 0
 	examples.disabled = _busy
+	review_button.disabled = _busy
+	correction_button.disabled = _busy or (_proposal_json.is_empty() and _recovery_text.is_empty()) or revision_history.selected > 0
+	undo_button.disabled = _busy
+	redo_button.disabled = _busy
+	if state.get("workflow") is Dictionary:
+		var workflow: Dictionary = state.workflow
+		var sent := int(state.get("model_request_count",0))
+		workflow_label.text = str(workflow.get("label","Ready to begin"))+" · %d request%s sent" % [sent,"" if sent==1 else "s"]
+		workflow_label.tooltip_text = str(workflow.get("summary",""))
+		var evidence_text := str(workflow.get("evidence_text",""))
+		if sent>0 and not bool(workflow.get("evidence",{}).get("request_dispatched",false)):
+			evidence_text = evidence_text.replace("Request: not dispatched","Next request: not dispatched")
+		_set_notice(evidence_text)
 
 func set_brief(value: Dictionary) -> void:
 	_brief = value.duplicate(true)
@@ -591,8 +767,17 @@ func set_context_inspection(value: Dictionary) -> void:
 		_context = {}
 	_context_page_index = 0
 	_render_page(_context_full_text, _context_page_index, context_text, context_page, context_previous, context_next)
+	# Preparing future context after admission/readback is not owner review.
+	_disclosure_ready = bool(value.get("review_requested",false)) and not _context.is_empty() and not str(_context.get("digest","")).is_empty()
+	_sync_send_caption()
+	if _disclosure_ready: tabs.current_tab = 3
+	context_page.tooltip_text = "Pagination of one disclosure, not separate requests or approvals."
 
 func set_proposal(value: Dictionary, lineage: Array = []) -> void:
+	var previous_digest := str(_proposal.get("proposal_digest",JSON.stringify(_proposal.get("proposal",{})).sha256_text()))
+	var historical_key := ""
+	if revision_history.selected > 0 and revision_history.selected <= _revision_values.size():
+		historical_key = _revision_key(_revision_values[revision_history.selected-1])
 	_proposal = value.duplicate(true)
 	_proposal_json = JSON.stringify(value.get("proposal", value), "\t")
 	if _proposal_json.length() > MAX_PROPOSAL_CHARACTERS:
@@ -609,13 +794,43 @@ func set_proposal(value: Dictionary, lineage: Array = []) -> void:
 	_revision_values = lineage.slice(maxi(0, lineage.size() - 64)).duplicate(true)
 	revision_history.clear()
 	revision_history.add_item("Current proposal")
+	var retained_revision := 0
 	for item: Dictionary in _revision_values:
 		revision_history.add_item(str(item.get("label", item.get("id", "Earlier revision"))).left(128))
-	_show_proposal(value)
+		if not historical_key.is_empty() and _revision_key(item) == historical_key:
+			retained_revision = revision_history.item_count-1
+	revision_history.select(retained_revision)
+	_show_proposal(value if retained_revision == 0 else _revision_values[retained_revision-1].get("snapshot",_revision_values[retained_revision-1]))
+	proposal_navigation.disabled = false
+	proposal_navigation.text = "View proposal"
+	proposal_navigation.tooltip_text = "%d admitted stages and zero-write preview; conversation alone is not construction." % value.get("stages",[]).size()
+	preview_button.disabled = _busy or not bool(value.get("can_refresh",true)) or retained_revision > 0
+	preview_button.tooltip_text = "Refresh the original zero-write preview." if not preview_button.disabled else "After verified construction, approve the next stage directly. Refresh applies only before stage 1 on its original source."
+	resolve_button.visible = not value.get("proposal",{}).get("unresolved",[]).is_empty()
+	resolve_button.disabled = _busy or not bool(value.get("can_resolve",false)) or retained_revision > 0
+	questions_label.visible = resolve_button.visible
+	questions_label.text = "Owner decisions / uncertainty (not native facts)\n"+_readable(value.get("proposal",{}).get("unresolved",[]))
+	approval_reason.text = "Earlier revisions are read-only. Return to Current proposal for construction." if retained_revision > 0 else str(value.get("approval_reason",""))
+	if approval_reason.text.is_empty() and _can_approve:
+		approval_reason.text = "Next: approve stage %d/%d. This writes native materials incrementally; Stop and Undo remain available." % [int(value.get("current_stage",0))+1,value.get("stages",[]).size()]
+	var current_digest := str(value.get("proposal_digest",JSON.stringify(value.get("proposal",{})).sha256_text()))
+	if previous_digest != current_digest and bool(Workflow.profile(_workflow_mode).auto_focus_proposal): tabs.current_tab = 2
 	set_request_state({"message": request_state.text, "busy": _busy})
+
+func _revision_key(item: Dictionary) -> String:
+	var snapshot: Dictionary = item.get("snapshot",item)
+	return str(snapshot.get("proposal_digest",JSON.stringify(snapshot.get("proposal",snapshot)).sha256_text()))
 
 func _show_proposal(value: Dictionary) -> void:
 	var actual: Dictionary = value.get("proposal", value)
+	var digest := str(value.get("proposal_digest",JSON.stringify(actual).sha256_text()))
+	var same_revision := digest == _displayed_digest
+	var old_page := _proposal_page_index if same_revision else 0
+	var old_scroll := proposal_summary.scroll_vertical if same_revision else 0.0
+	var list_scroll := stages.get_v_scroll_bar().value if same_revision else 0.0
+	var selected_id := _selected_stage_id if same_revision else ""
+	_displayed_digest = digest
+	_displayed_value = value.duplicate(true)
 	# Copy follows the displayed revision and contains its reusable typed payload.
 	# Host budgets, preview estimates and receipts remain inspection data.
 	_proposal_json = JSON.stringify(actual, "\t")
@@ -625,9 +840,21 @@ func _show_proposal(value: Dictionary) -> void:
 	proposal_title.tooltip_text = str(actual.get("title", "Authoring proposal"))
 	stages.clear()
 	var list: Array = value.get("stages", actual.get("stages", []))
+	var retained_stage := -1
 	for stage: Dictionary in list:
-		stages.add_item("%s · %s" % [str(stage.get("id", "")), str(stage.get("title", "Stage")).left(100)])
-		stages.set_item_metadata(stages.item_count - 1, stage)
+		var state := str(value.get("stage_status",{}).get(str(stage.get("id","")),"proposed"))
+		var next := " · NEXT" if stages.item_count == int(value.get("current_stage",-1)) else ""
+		stages.add_item("%s · %s · %s%s" % [str(stage.get("id", "")), str(stage.get("title", "Stage")).left(100),state,next])
+		var detail := stage.duplicate(true)
+		for prediction: Dictionary in value.get("preview",{}).get("stages",[]):
+			if str(prediction.get("id","")) == str(stage.get("id","")):
+				for key: String in ["requested","predicted_changed","predicted_unchanged","conflicts","introduced","removed"]:
+					if prediction.has(key): detail[key] = prediction[key]
+		for receipt: Dictionary in value.get("native_results",[]):
+			if str(receipt.get("stage","")) == str(stage.get("id","")): detail.native_result = receipt.duplicate(true)
+		stages.set_item_metadata(stages.item_count - 1, detail)
+		if str(stage.get("id","")) == selected_id: retained_stage = stages.item_count-1
+	stages.get_v_scroll_bar().value = list_scroll
 	_proposal_text = str(actual.get("summary", "Review the proposed native changes."))
 	_proposal_text += "\n\n%d finite stage%s · %s" % [list.size(), "" if list.size() == 1 else "s", str(value.get("status", "awaiting review"))]
 	_proposal_text += "\n\nHost-computed scope\n" + _readable(value.get("budget", {}))
@@ -637,28 +864,52 @@ func _show_proposal(value: Dictionary) -> void:
 		_proposal_text += "\n\nReview before approval\n" + _readable(value.get("warnings", []))
 	if not str(value.get("error", "")).is_empty():
 		_proposal_text += "\n\nRefused\n" + str(value.error)
-	_proposal_text += "\n\nPreview estimates are not completed work. Each stage needs fresh approval; confirmed native receipts report what actually changed."
+	_proposal_text += "\n\nPreview legend: cyan additions · amber replacements · red removals. Estimates are not completed work. Every stage needs separate approval and verified native readback."
 	if value.has("preview"): _proposal_text += "\n\nNative preview\n" + _readable(value.preview)
-	_proposal_page_index = 0
-	_render_page(_proposal_text, 0, proposal_summary, proposal_page, proposal_previous, proposal_next)
+	if not value.get("native_results",[]).is_empty(): _proposal_text += "\n\nActual native results (not predictions)\n"+_readable(value.native_results)
+	if _workflow_mode == "rapid" and not full_plan_toggle.button_pressed and selected_id.is_empty():
+		var current := int(value.get("current_stage",0))
+		_proposal_text = str(actual.get("summary",""))+"\n\n%d stages · %d expanded operations · %d candidate cells\n" % [list.size(),int(value.get("budget",{}).get("operations",0)),int(value.get("budget",{}).get("candidate_cells",0))]
+		if current < list.size():
+			var next_stage: Dictionary = list[current]
+			_proposal_text += "NEXT · stage %d/%d · %s\n" % [current+1,list.size(),str(next_stage.get("title",next_stage.get("id","")))]
+			var predictions: Array = value.get("preview",{}).get("stages",[])
+			if current < predictions.size(): _proposal_text += "Predicted: %d requested · %d changed cells.\n" % [int(predictions[current].get("requested",0)),int(predictions[current].get("predicted_changed",0))]
+		else: _proposal_text += "All stages completed; see native result and Undo/Redo.\n"
+		_proposal_text += "No construction is automatic. Approve each stage separately; actual material readback verifies it before continuation.\nCyan additions · amber replacements · red removals.\nEnable complete proposal or Inspect stages for detail."
+	if not same_revision and bool(Workflow.profile(_workflow_mode).show_stage_details) and not list.is_empty():
+		retained_stage = clampi(int(value.get("current_stage",0)),0,list.size()-1)
+	if retained_stage >= 0:
+		stages.select(retained_stage)
+		_show_stage(retained_stage)
+	else: _selected_stage_id = ""
+	_proposal_page_index = clampi(old_page,0,maxi(0,ceili(float(_proposal_text.length())/PAGE_CHARACTERS)-1))
+	_render_page(_proposal_text, _proposal_page_index, proposal_summary, proposal_page, proposal_previous, proposal_next)
+	proposal_summary.scroll_vertical = old_scroll
 
 func _show_revision(index: int) -> void:
+	_selected_stage_id = ""
 	if index <= 0:
 		_show_proposal(_proposal)
 		approve_button.disabled = _busy or not _can_approve
 		skip_button.disabled = _busy or not _can_skip
+		approval_reason.text = str(_proposal.get("approval_reason",""))
 		return
 	var item: Dictionary = _revision_values[index - 1]
 	_show_proposal(item.get("snapshot", item))
 	approve_button.disabled = true
 	skip_button.disabled = true
+	approval_reason.text = "Earlier revisions are read-only. Return to Current proposal for construction."
 	_set_notice("Viewing an earlier proposal. Historical revisions do not carry execution approval.")
 
 func _show_stage(index: int) -> void:
 	if index < 0 or index >= stages.item_count: return
 	var stage: Dictionary = stages.get_item_metadata(index)
+	_selected_stage_id = str(stage.get("id",""))
 	_proposal_text = str(stage.get("title", "Construction stage")) + "\n"
 	_proposal_text += "Stage " + str(stage.get("id", "")) + "\n"
+	_proposal_text += "State: "+str(_displayed_value.get("stage_status",{}).get(_selected_stage_id,"proposed"))+"\n"
+	_proposal_text += "Inspecting stage %d; native approval targets stage %d. Selection does not change execution order.\n" % [index+1,int(_displayed_value.get("current_stage",0))+1]
 	if not stage.get("depends_on", []).is_empty():
 		_proposal_text += "After: " + _readable(stage.depends_on) + "\n"
 	_proposal_text += "\nHost budget\n" + _readable(stage.get("budget", {}))
@@ -671,6 +922,8 @@ func _show_stage(index: int) -> void:
 			_proposal_text += "\n• " + str(operation.get("shape", "operation")).capitalize() + " · material " + str(operation.get("material", "?"))
 		if geometry.size() > 16: _proposal_text += "\nAdditional operations remain in the complete copied proposal."
 	_proposal_text += "\n\nThese are proposed changes. Only the native owner can confirm completion."
+	if stage.has("native_result"):
+		_proposal_text += "\n\nActual native result / readback\n"+_readable(stage.native_result)
 	_proposal_page_index = 0
 	_render_page(_proposal_text, 0, proposal_summary, proposal_page, proposal_previous, proposal_next)
 

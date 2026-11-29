@@ -53,6 +53,8 @@ func run() -> void:
 	window.popup_centered()
 	for i: int in 3: await process_frame
 	check(requests.is_empty() and approvals == 0, "opening collaboration is inert")
+	check(view._workflow_mode == "guided" and view.mode.selected == 1, "Guided opens with construction intent and separate approvals")
+	view.set_workflow_mode("structured")
 	check(view.mode.item_count == 4, "four conversational intents share one prompt")
 	check(view.tabs.get_tab_count() == 4, "one workspace has conversation, brief, proposal and context")
 	check(view.stop_button.disabled, "idle Stop is disabled")
@@ -85,7 +87,7 @@ func run() -> void:
 	check(view.prompt.intercept_paste.call("x".repeat(5000),0,false,false),
 		"large prompt paste is refused before widget shaping")
 	check(view.prompt.text == "Suggest a repair.", "refused paste keeps complete earlier prompt")
-	view.set_context_inspection({"digest":"fixture-context-a","inspector":{"included":["native 128x128"],
+	view.set_context_inspection({"digest":"fixture-context-a","review_requested":true,"inspector":{"included":["native 128x128"],
 		"omitted":["image"],"provenance":"actual native material capture","bytes":1234}})
 	view.authorize.button_pressed = true
 	view.send_button.pressed.emit()
@@ -93,6 +95,7 @@ func run() -> void:
 	check(requests[0].context.external_authorized, "request captures explicit disclosure authorization")
 	check(requests[0].context.inspected_digest == "fixture-context-a", "authorization binds inspected digest")
 	check(not view.authorize.button_pressed, "authorization is consumed after Send")
+	check(view.send_button.text == "Review context", "consumed disclosure returns to an explicit review action")
 	check(approvals == 0, "discussion does not request native approval")
 	check(accepted == briefs[0], "rendering and sending do not mutate accepted brief")
 
@@ -126,7 +129,7 @@ func run() -> void:
 	check(copied_cells == [17.0,31.0,58.0], "complete context copy retains exact native cell coordinates and material values")
 	check(view._context_full_text.contains("Copy context") and not view._context_full_text.contains("complete-admitted-context"), "bounded readable summary accurately discloses omitted nested detail")
 	var full_context := "native-context ".repeat(1000)
-	view.set_context_inspection({"digest":"fixture-context-b","inspector":{"detail":full_context}})
+	view.set_context_inspection({"digest":"fixture-context-b","review_requested":true,"inspector":{"detail":full_context}})
 	check(view.context_text.text.length() <= 4096, "context view shapes at most 4096 characters")
 	var first_context: String = view.context_text.text
 	view.context_next.pressed.emit()
@@ -153,15 +156,21 @@ func run() -> void:
 	check(JSON.parse_string(view._proposal_json) == earlier.proposal, "Copy follows the displayed historical revision")
 	view.set_request_state({"message":"Idle","busy":false})
 	check(view.approve_button.disabled, "historical revision remains unapprovable after status refresh")
+	view.set_proposal(proposal,[{"label":"Revision 1","snapshot":earlier}])
+	check(view.revision_history.selected == 1 and view.proposal_title.text == "Earlier room proposal", "proposal publication preserves the inspected historical revision")
 	view.approve_button.pressed.emit()
 	check(approvals == 0, "historical approval handler is fenced")
 	view.revision_history.select(0)
 	view.revision_history.item_selected.emit(0)
 	check(JSON.parse_string(view._proposal_json) == proposal.proposal, "returning to current revision restores its typed Copy payload")
+	view.stages.select(1)
+	view.stages.item_selected.emit(1)
+	view.set_proposal(proposal,[{"label":"Revision 1","snapshot":earlier}])
+	check(view.stages.get_selected_items() == PackedInt32Array([1]) and view._selected_stage_id == "detail", "status publication preserves selected stage and its detail")
 	view.approve_button.pressed.emit()
 	check(approvals == 1, "current stage approval is explicit")
 	view.revise_button.pressed.emit()
-	check(view.mode.selected == 2 and view.send_button.text == "Develop proposal", "Revise uses same conversational prompt")
+	check(view.mode.selected == 2 and view.send_button.text == "Approve and send", "Revise uses same prompt and explicit reviewed send action")
 	check(requests.size() == 1, "Revise never automatically dispatches")
 	view.set_receipt({"status":"partial","changed":4096,"reason":"Human Stop"})
 	check(view.notice.text.contains("partial") and view.notice.text.contains("4096"), "partial receipt reports observed prefix")
