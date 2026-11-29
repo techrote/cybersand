@@ -598,6 +598,15 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
     "issue": 717, "pr": 800},)
 
+
+# Review correction: refuse host-unrepresentable stored-cell extents before writing.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "bb3a7c70b26c8a844aee528e15a63028cc044623cd5e3d370595c6312d3acbab",
+    "to_lf_sha256": "95d0409161d854aa11d6f1620645ae702ba379d1c76a72563f1a0f70239fc71c",
+    "source_commit": "26c67d21e078c996cb8b025b42cbab5459d9b62b",
+    "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",

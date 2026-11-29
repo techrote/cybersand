@@ -28,3 +28,18 @@ non-ambient temperatures. Its single consumer is
 `receipt::capture_native_payload`, whose digest equals the per-field
 reference on a 1.52 M-cell 2048² World. Evidence:
 [native admission phases](2026-11-29-workbench-native-admission-phases.md).
+
+## Review correction (WB800-R01)
+
+Source `26c67d21e078c996cb8b025b42cbab5459d9b62b` hardens only `World::copy_stored_cells`. Both positive extents
+are checked as exact `size_t` values, and their product is checked against the
+destination before any write, so 32-bit/WebAssembly hosts cannot truncate a
+width or divide by zero. Rows are indexed in `size_t`.
+
+- From LF SHA-256: `bb3a7c70b26c8a844aee528e15a63028cc044623cd5e3d370595c6312d3acbab`.
+- To LF SHA-256: `95d0409161d854aa11d6f1620645ae702ba379d1c76a72563f1a0f70239fc71c`.
+
+No other World behavior changes. The native test adds negative,
+coordinate-overflow, unrepresentable-extent, overflowing-product, undersized,
+exact-size and empty-region cases, each with a sentinel no-partial-write check.
+It passed in the normal and AddressSanitizer/UBSan builds.
