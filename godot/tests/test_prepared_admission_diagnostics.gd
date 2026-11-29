@@ -16,7 +16,8 @@ var assertions: int = 0
 var failures: int = 0
 var desktop: Control
 
-# Forces one native-ready commit to refuse inside the actual commit guard.
+# Refuses one ready commit in the worker's commit callback before it calls
+# commit_liquid_world: refusal lifecycle, not native guard execution.
 class RefusingWorker extends "res://scripts/simulation_worker.gd":
 	var refuse_commit_token: int = 0
 	func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_revision: int,

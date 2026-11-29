@@ -16,8 +16,10 @@ namespace prepared_liquid_detail {
 // Laps are sequential and disjoint: each phase runs from the end of the
 // previous lap's bookkeeping to this lap's first clock read, so Dictionary
 // writes are never charged to a phase. That bookkeeping is measured and
-// reported as instrumentation_overhead_duration_nsec; total_duration_usec
-// spans construction to destruction and includes it. Values written with
+// reported as instrumentation_overhead_duration_nsec. total_duration_usec runs
+// from `started` (after constructor bookkeeping) to the destructor's first
+// clock read, so it includes lap/put bookkeeping but not the constructor's or
+// the destructor's final writes. Values written with
 // put() describe nested sub-phases or counts and are named so.
 struct PhaseClock {
     using Clock = std::chrono::steady_clock;
