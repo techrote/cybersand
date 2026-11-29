@@ -21,6 +21,11 @@ GUIDE = "docs/operations/art-architecture-workflow-003-evaluation.md"
 EXTRA = (
     GUIDE, "docs/systems/creative-workflow-modes.md",
     "tools/package_creative_workflow_003.py", "tools/ci/run_creative_workflow_003.py",
+    # Retained verifier imports must resolve from the extracted installation,
+    # including the build-time validators imported by its shared package code.
+    "tools/ci/native_candidate_identity.py", "tools/ci/check_docs.py",
+    "tools/ci/check_swarm_runtime.py", "tools/ci/execution_policy.py",
+    "tools/docs/retrieval_policy.py", "tools/docs/engineering_history.py",
     "docs/systems/art-native-context-proposals.md",
     "docs/systems/architecture-staged-construction.md",
 )

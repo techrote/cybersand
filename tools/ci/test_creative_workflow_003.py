@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import ast
 from copy import deepcopy
 import hashlib
+import inspect
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -203,6 +206,39 @@ class SourceIdentityTests(unittest.TestCase):
 
 
 class PackageInventoryTests(unittest.TestCase):
+    def test_shipped_tools_import_without_checkout_dependencies(self) -> None:
+        # Use the retained builder's actual export declaration, rather than a
+        # second hand-maintained list that could conceal a missing shipped file.
+        declaration = next(node for node in ast.walk(ast.parse(inspect.getsource(package.retained.build)))
+                           if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == "inputs"
+                                   for target in node.targets))
+        exported = [getattr(package.retained, item.id) if isinstance(item, ast.Name)
+                    else ast.literal_eval(item) for item in declaration.value.elts]
+        exported.extend(package.EXTRA)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "Standalone evaluator tools"
+            root.mkdir()
+            for name in exported:
+                if not name.startswith("tools/"):
+                    continue
+                source = ROOT / name
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
+            command = [sys.executable, "-E", "-s", str(root / "tools/package_creative_workflow_003.py"), "--help"]
+            completed = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE,
+                                       stderr=subprocess.STDOUT, timeout=30)
+            self.assertEqual(completed.returncode, 0, completed.stdout)
+            self.assertIn("{build,verify,zip,smoke}", completed.stdout)
+            # A real missing dependency must fail; the checkout cannot supply it
+            # through the current directory, PYTHONPATH or the parent's imports.
+            (root / "tools/ci/native_candidate_identity.py").unlink()
+            missing = subprocess.run(command, cwd=root, text=True, stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, timeout=30)
+            self.assertNotEqual(missing.returncode, 0, missing.stdout)
+            self.assertIn("native_candidate_identity", missing.stdout)
+
     def test_inventory_tamper_refuses(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

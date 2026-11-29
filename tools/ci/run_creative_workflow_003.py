@@ -28,6 +28,7 @@ WINDOWS_RUNTIME_PATHS = frozenset((
 ))
 HEADLESS = (
     "test_creative_workflow_policy", "test_art_authoring_proposal",
+    "test_art_creative_cohort",
     "test_art_owned_transport", "test_art_collaboration_authority",
     "test_art_collaboration_session", "test_art_collaboration_workspace",
     "test_art_panel_ui",
