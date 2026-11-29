@@ -13,6 +13,7 @@ import sys
 import zipfile
 import common
 import package as evaluator
+import payload_failure
 import qualification
 import workshop_visibility
 
@@ -381,11 +382,24 @@ def run(args):
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
                       network_isolation='not_enforced_by_this_route',
                       scope='Actual ordinary and structural shipped CMD launches, full M4, three compound graphical scenarios and the separate headless real-worker boundary regression, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+        write_json(output / 'extracted-verification.json', result)
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))
+        try:
+            result['failure_payload_evidence'] = payload_failure.capture(
+                package, args.archive.resolve(), manifest, output / 'payload-failure')
+        except BaseException as diagnostic_error:
+            result['failure_payload_evidence'] = {
+                'status': 'unavailable_or_partial',
+                'error': type(diagnostic_error).__name__ + ': ' + str(diagnostic_error)}
+        try:
+            write_json(output / 'extracted-verification.json', result)
+        except BaseException as receipt_error:
+            # A diagnostic write failure must not replace the actual process,
+            # reader, payload-integrity or cancellation exception being raised.
+            error.add_note('Could not preserve extracted failure receipt: '
+                           + type(receipt_error).__name__ + ': ' + str(receipt_error))
         raise
-    finally:
-        write_json(output / 'extracted-verification.json', result)
     return result
 
 

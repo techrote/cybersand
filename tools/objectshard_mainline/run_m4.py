@@ -14,7 +14,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from types import SimpleNamespace
 import common
 
@@ -33,6 +35,49 @@ COMPOUND = (
 CONTROLLED = (
     ('test_object_shard_mainline_controlled_boundary', 'objectshard-controlled-real-mailbox-boundary-v1'),
 )
+
+
+def parse_changed_paths(raw: bytes) -> set[str]:
+    """Parse the original name-only query's unquoted NUL-delimited paths."""
+    if not raw:
+        return set()
+    common.require(raw.endswith(b'\0'), 'Unterminated M4 source diff record')
+    changed = set()
+    for row in raw[:-1].split(b'\0'):
+        common.require(row, 'Empty M4 source diff path')
+        name = row.decode('utf-8')
+        common.require(name not in changed, 'Duplicate M4 source diff path: ' + name)
+        changed.add(name)
+    return changed
+
+
+def changed_worktree_paths(root: Path, scopes) -> set[str]:
+    """Run the original source query with an isolated, byte-identical index.
+
+    Git may refresh cached metadata during diff. Only the external temporary
+    copy may change; the actual index and every other original payload file
+    remain subject to the unchanged evaluator checks. Flags that inhibit the
+    refresh changed clean-source decisions in real text/binary controls.
+    """
+    name = common.git(root, 'rev-parse', '--git-path', 'index').decode('utf-8').rstrip('\r\n')
+    common.require(name, 'Missing M4 source index path')
+    index = Path(name)
+    if not index.is_absolute():
+        index = root / index
+    common.require(index.is_file() and not index.is_symlink(), 'Missing or linked M4 source index')
+    original = index.read_bytes()
+    with tempfile.TemporaryDirectory(prefix='objectshard-source-index-') as folder:
+        copied = Path(folder) / 'index'
+        common.require(not copied.resolve().is_relative_to(root.resolve()),
+                       'M4 source index copy must be outside the source tree')
+        copied.write_bytes(original)
+        environment = dict(os.environ, GIT_INDEX_FILE=str(copied))
+        raw = subprocess.check_output(
+            ['git', '-C', str(root), 'diff', '--name-only', '-z', 'HEAD', '--', *scopes],
+            env=environment, timeout=300)
+    common.require(index.is_file() and not index.is_symlink() and index.read_bytes() == original,
+                   'Original M4 source index changed during input admission')
+    return parse_changed_paths(raw)
 
 
 @contextlib.contextmanager
@@ -96,7 +141,7 @@ def bind(runtime: Path):
         paths = common.git(ROOT, 'ls-files', '-z', '--', *scopes).decode().split('\0')
         selected = sorted(p for p in paths if p and '/bin/' not in p and '/.godot/' not in p
                           and Path(p).suffix in ('.gd', '.tscn', '.godot', '.py', '.json', '.gdextension', '.gdshader'))
-        changed = set(common.git(ROOT, 'diff', '--name-only', '-z', 'HEAD', '--', *scopes).decode().split('\0'))
+        changed = changed_worktree_paths(ROOT, scopes)
         unexpected = set(selected).intersection(changed) - {manifest_name}
         common.require(not unexpected, 'Uncommitted M4 execution inputs: ' + ', '.join(sorted(unexpected)))
         confirm()

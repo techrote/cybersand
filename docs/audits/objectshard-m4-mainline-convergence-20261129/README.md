@@ -36,6 +36,13 @@ newer interval at the same suspended actor tick. The fixture now awaits the exac
 completed physical receipt before its unchanged RID and material oracles; fresh
 hosted graphical and packaged qualification remains required.
 
+The [extracted index integrity review](extracted-index-integrity-review.md)
+records the sequence-11 evaluator's authentic final payload failure, the
+independently reproduced source-query side effect and rejected flag-only
+repairs. The original query uses an external exact index copy while retaining
+strict raw-index and complete payload enforcement; failure-only diagnostics preserve original/current index
+bytes and a complete expected-payload census without repairing the installation.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.
