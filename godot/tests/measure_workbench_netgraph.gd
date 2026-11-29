@@ -37,6 +37,7 @@ func until(predicate: Callable, limit: int = 90000) -> bool:
 	while Time.get_ticks_msec() < deadline:
 		if predicate.call(): return true
 		if is_instance_valid(host) and host.latest_snapshot != null and host.latest_snapshot.simulation_failed: return false
+		if is_instance_valid(host) and not host._workbench_frame_error.is_empty(): return false
 		await process_frame
 	return false
 
@@ -105,8 +106,9 @@ func _run() -> void:
 	check(not separated or not bool(pacing.sample_wake), "separation control disables early sample wake")
 	check(host.latest_snapshot.backend_name == "native-phased", "actual native backend installed")
 	check(host.latest_snapshot.native_worker_request == NATIVE_WORKERS, "fixed native worker request installed")
-	host.paused = false
-	host.update_worker_frame_state()
+	if not check(host.paused and ui.toggle_pause() and not host.paused, "ordinary Play control resumes the admitted workload"):
+		await finish()
+		return
 	var warmup_end: int = Time.get_ticks_usec() + int(WARMUP_SECONDS * 1000000.0)
 	while Time.get_ticks_usec() < warmup_end: await process_frame
 	var observer_start: Dictionary = ui.netgraph.diagnostic_snapshot()
@@ -194,23 +196,62 @@ func _run() -> void:
 		for row: Dictionary in observations:
 			peak = maxf(peak, float(row.netgraph.get("frame_peak_ms", 0.0)))
 		check(peak >= 75.0, "real injected stall appears in netgraph frame peak")
-	host.paused = true
-	host.update_worker_frame_state()
-	check(await until(func() -> bool: return host.latest_snapshot.paused, 10000), "native owner acknowledges pause")
-	if enabled:
+	result.lifecycle_before_pause = lifecycle()
+	check(not host.paused and ui.toggle_pause() and host.paused, "ordinary Pause control suspends the installed owners")
+	var pause_serial: int = host.simulation_worker.workbench_pause_request_serial()
+	check(pause_serial > int(result.lifecycle_before_pause.pause_request_serial), "Pause publishes a new owner acknowledgement request")
+	# A paused native snapshot can predate the UI pause while Play waits for a
+	# body sample. The existing acknowledgement serial fences this exact command.
+	var pause_settled: bool = await until(func() -> bool:
+		return host.paused and host.latest_snapshot.paused \
+			and host.latest_snapshot.physics_world_generation == generation_start \
+			and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial", -1)) >= pause_serial \
+			and (host.physical_actor_session == null or host.physical_actor_session._suspended), 10000)
+	check(pause_settled, "native and physical owners acknowledge this Pause command")
+	result.lifecycle_paused = lifecycle()
+	if enabled and pause_settled:
 		ui.netgraph.sample_now()
+		result.lifecycle_paused = lifecycle()
 		check(ui.netgraph.model.latest.state == "PAUSE", "actual pause state is reported")
 		var paused_tick: int = host.latest_snapshot.tick_index
+		var paused_actor_step: int = host.physical_actor_session.tick if host.physical_actor_session != null else -1
 		check(ui.step_once(), "ordinary single step admitted")
-		check(await until(func() -> bool: return host.latest_snapshot.tick_index > paused_tick and not ui.step_pending, 10000),
-			"ordinary single step completes while overlay is on")
+		var requested_step: int = ui.step_serial
+		check(await until(func() -> bool:
+			return host.latest_snapshot.tick_index > paused_tick and not ui.step_pending and not ui.step_requested \
+				and host.paused and host.latest_snapshot.paused \
+				and host.latest_snapshot.physics_world_generation == generation_start \
+				and not host.simulation_worker.has_failed() \
+				and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial", -1)) >= pause_serial \
+				and (host.physical_actor_session == null or host.physical_actor_session._suspended) \
+				and int(host.tower_context.get("workbench_step_serial", -1)) == requested_step \
+				and host._workbench_frame_error.is_empty() \
+				and str(host.tower_context.get("workbench_refusal", "")).is_empty(), 10000),
+			"the requested ordinary single-step serial is acknowledged without refusal")
+		check(host.latest_snapshot.tick_index == paused_tick + 1, "single step advances exactly one native semantic tick")
+		if paused_actor_step >= 0:
+			check(host.physical_actor_session.tick == paused_actor_step + 1, "single step advances exactly one physical actor owner step")
 		ui.netgraph.sample_now()
+		result.lifecycle_after_step = lifecycle()
 		check(ui.netgraph.model.latest.state == "PAUSE", "single-step returns to pause")
 	if not output.is_empty():
 		DirAccess.make_dir_recursive_absolute(output)
 		await RenderingServer.frame_post_draw
 		check(root.get_texture().get_image().save_png(output.path_join("workload.png")) == OK, "actual workload framebuffer captured")
 	await finish()
+
+func lifecycle() -> Dictionary:
+	return {"host_paused":host.paused, "snapshot_paused":host.latest_snapshot.paused,
+		"tick":host.latest_snapshot.tick_index, "native_failed":host.simulation_worker.has_failed(),
+		"world_generation":host.latest_snapshot.physics_world_generation, "physical_epoch":host._physical_epoch,
+		"pause_request_serial":host.simulation_worker.workbench_pause_request_serial(),
+		"pause_acknowledged_serial":host.latest_snapshot.lab_context.get("workbench_pause_ack_serial", -1),
+		"physical_actor_step":host.physical_actor_session.tick if host.physical_actor_session != null else -1,
+		"physical_suspended":host.physical_actor_session._suspended if host.physical_actor_session != null else true,
+		"step_requested":ui.step_requested, "step_pending":ui.step_pending, "step_serial":ui.step_serial,
+		"acknowledged_step_serial":host.tower_context.get("workbench_step_serial", -1),
+		"frame_error":host._workbench_frame_error, "refusal":host.tower_context.get("workbench_refusal", ""),
+		"netgraph":ui.netgraph.model.latest.duplicate()}
 
 func finish() -> void:
 	result.checks = checks

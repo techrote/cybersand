@@ -134,6 +134,37 @@ def _target(interval):
     return "inconclusive_interval_crosses_target"
 
 
+def _verify_lifecycle(data, registered):
+    """Replay actual owner acknowledgements, never a stale paused boolean."""
+    before, paused = data.get("lifecycle_before_pause", {}), data.get("lifecycle_paused", {})
+    request = finite(paused.get("pause_request_serial"), "pause_request_serial")
+    common.need(before.get("host_paused") is False and request > finite(before.get("pause_request_serial"), "prior pause request"),
+                "Pause did not pass through a new ordinary owner command")
+    states = [paused]
+    if registered["overlay"]:
+        stepped = data.get("lifecycle_after_step", {})
+        states.append(stepped)
+        common.need(stepped.get("tick") == paused.get("tick", -1) + 1,
+                    "Single step did not advance exactly one native semantic tick")
+        common.need(stepped.get("step_serial") == stepped.get("acknowledged_step_serial") == paused.get("step_serial", -1) + 1,
+                    "The requested single-step serial was not acknowledged")
+        expected_actor_step = paused.get("physical_actor_step", -1) + (1 if registered["workload"] == "actors" else 0)
+        common.need(stepped.get("physical_actor_step") == expected_actor_step,
+                    "Single step did not preserve the physical actor owner boundary")
+    for state in states:
+        common.need(state.get("host_paused") is True and state.get("snapshot_paused") is True
+                    and state.get("physical_suspended") is True and state.get("native_failed") is False
+                    and state.get("step_pending") is False and state.get("step_requested") is False,
+                    "A post-measurement owner was not healthy and paused")
+        common.need(state.get("pause_request_serial") == request and state.get("pause_acknowledged_serial", -1) >= request
+                    and state.get("world_generation") == data["world_generation_end"]
+                    and state.get("physical_epoch") == before.get("physical_epoch"),
+                    "Pause/step acknowledgement lost this owner generation")
+        common.need(state.get("frame_error") == "" and state.get("refusal") == "", "Pause/step owner refusal was hidden")
+        if registered["overlay"]:
+            common.need(state.get("netgraph", {}).get("state") == "PAUSE", "Overlay did not report the acknowledged pause")
+
+
 def _arm_metrics(data, receipt, registered):
     common.need(data.get("schema") == "wb-netgraph-matched-window-v1", "Wrong measurement schema")
     common.need(data.get("failures") == [] and int(data.get("checks", 0)) >= 14, "Workload behavior checks did not pass")
@@ -159,6 +190,7 @@ def _arm_metrics(data, receipt, registered):
     actors, bodies = int(data.get("actors", -1)), int(data.get("bodies", -1))
     common.need((actors == 0 and bodies == 0) if registered["workload"] == "ordinary" else (actors == 6 and bodies >= 6),
                 "Registered ordinary/mixed-actor workload population differs")
+    _verify_lifecycle(data, registered)
     observer_start, observer_end = data.get("observer_start", {}), data.get("observer_end", {})
     deltas = {}
     for key in ("processing_cpu_usec", "sampling_cpu_usec", "draw_submission_cpu_usec", "processing_calls", "sampling_calls", "draw_calls"):
