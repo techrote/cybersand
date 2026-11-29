@@ -340,7 +340,7 @@ def run(args):
     record = {"schema": SCHEMA, "mission": c.MISSION, **c.identity(), "completed": False, "failures": [],
               "archive_sha256": args.sha256, "manifest_sha256": args.manifest_sha256,
               "extraction": str(folder), "population": [row[0] for row in COMMANDS], "commands": [],
-              "scope": "Independent new Windows extraction, unchanged shipped commands, new full graphical suite and fresh per-case profiles",
+              "scope": "Independent new Windows extraction, unchanged shipped commands, new full graphical suite and fresh isolated profiles with explicit writer/reader pairs",
               "physical_owner_evaluated": False, "merge_authorized": False,
               "portable_materials_compile": "Tool payload and version execution authenticated; new native compilation is outside this ergonomics population"}
     c.write_json(output / "extracted.json", record)

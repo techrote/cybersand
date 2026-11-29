@@ -113,6 +113,28 @@ not an assumed achieved cadence. Actual timestamps, freshness, callback tails
 and gaps remain in the diagnostic snapshot. No overload-dependent filtering
 removes slow observations.
 
+Scheduled collection has three explicit detail profiles. Micro uses `micro`:
+engine/native/publication clocks, native health/state, actor/body counts and
+real interval/history storage remain current, while unused detailed fields
+are explicitly unavailable and percentiles are not recomputed. Its visible
+`basic` label identifies this presentation. Every callback still enters the
+512-entry interval ring, so a later percentile calculation includes adverse
+intervals observed while Micro was selected. Compact uses `core`, retaining
+its displayed percentiles and all core observations without reading expanded
+queue, resource and subsystem fields. Expanded/Laboratory use `full`.
+
+No profile changes the 200,000-microsecond observation ceiling, actual 96-entry
+history, rate/state semantics or native activity. Changing profiles never
+retains a formerly available detailed value as current: exported values carry
+`observation_profile`/`detail_status`, and omitted fields use the existing
+unavailable sentinels. `diagnostic_snapshot()` is a pure copied/cached view;
+it neither samples owners nor appends a history entry. Explicit `sample_now`,
+A/B capture and export request complete details outside scheduled work.
+Switching to a detailed presentation resamples before displaying its rows.
+A frozen Micro-to-detailed transition retains its original timestamp and
+displays unavailable omitted values; it cannot silently invent detailed data.
+Restored saved modes follow the same observation-profile rules.
+
 Nine fixed 96-element 64-bit arrays occupy 6,912 raw bytes; the callback ring
 adds 8,192 bytes. Dictionaries, shaped text, graph buffers and Godot resources
 are additional bounded storage. Histories retain all 96 observations (about
@@ -201,6 +223,12 @@ Each fresh directory retains original failures; the verifier rejects mode or
 prospective-budget substitution. p95/p99 paired effects and >50-ms stall counts
 are reported even when median targets pass. `--smoke` remains provisional
 development execution and cannot establish matched acceptance.
+
+The opt-in [Windows draw probe](../audits/2026-11-29-wb-ergonomics-002/windows-draw-probe.md)
+is a separately registered diagnostic fixture, with no preference or normal UI
+entry point. Its subregion timers and draw ablations default disabled and retain
+the existing full elapsed-wall accounting. Its results never qualify a mode's
+acceptance targets.
 
 `benchmark.py run --survey --mode compact` separately evaluates a paused blank
 512² World, a 2048² World with a bounded active Water region and floor, and a

@@ -52,7 +52,7 @@ inferred from fast scripted dispatch.
 | Representative workflow | Baseline source route / friction | Candidate route and disposition | Evidence class |
 |---|---|---|---|
 | Start blank World | From Paint tab: select Tools & settings, click New blank (2 clicks, 1 tab transition). Native replacement remains asynchronous. | Same guarded replacement route retained. No duplicate new-World implementation in Commands. | Source audit; ordinary canvas replacement qualification retained. |
-| Load existing composition | Select Paint & save if elsewhere, enter authored name, Load start; format-specific loaders preserve their owners. | Load start discoverable through Commands; same current name and original callback. | Source audit; save/load native suite remains required. |
+| Load existing composition | Select Paint & save if elsewhere, enter authored name, Load start; format-specific loaders preserve their owners. | Load start discoverable through Commands; same current name and original callback. | Source audit; successor 37-check graphical reader reopens the writer's actual saved composition in a separate process. |
 | Paint and erase | Existing B/E tool keys, drag; paused versus running restrictions belong to paint controller. | Existing keys preserved; corresponding searchable tool choices; Creative keeps material/radius visible with shelf folded. | Existing paint suites plus presentation qualification. |
 | Select/configure material | Main material selector or Tools & settings → Materials Lab. From Paint, Lab needs 2 clicks / 1 tab transition. | Ctrl+K, type `materials lab`, Enter opens the same Lab: 15 key presses when counting 13 query characters, zero shelf transitions and zero pointer clicks. | Actual pushed Ctrl+K, text and Enter; graphical run opened native Materials Lab. This trades keyboard input for pointer/tab travel, not fewer total actions. |
 | Selection and precise construction | Select tool, draw region, manually zoom/pan to useful framing. Required gesture count varies with view. | Shift+Home frames full region with margin in one chord. Native selection and cell mapping are unchanged. | Actual input dispatch; enclosure checked against selected native rectangle. |
@@ -61,8 +61,8 @@ inferred from fast scripted dispatch.
 | Pause, resume, step | P / period and persistent buttons; text/modal/modified key ownership was incomplete. | Same operations and callbacks; modified fallback keys no longer reach them. | Source guard plus pushed modified-key native invariants. |
 | Apply native tool | Tool-specific staged controls and completion receipts. | Palette opens existing owner; it never performs a second native Apply or silently approves a proposal. | Source callback/owner audit; unchanged tool suites. |
 | Art / Architecture transitions | Tools & settings tab and individual windows. | Both owners discoverable by text; exposed canvas navigation beside their windows retained. | Actual graphical pan/wheel routes in both embedded windows. |
-| Save, restore, reopen | Ctrl+S commits focused numeric edits, then saves authored start; Restore/Load is a separate operation. | Original Save callback shared by control and Commands. Native busy/save guards remain. | Source audit and unchanged save/load/partial-failure suites. |
-| Persistent-area navigation | Destination button (1 click); durable-exit/retry/recovery routes belong to persistent controller. | Workspace presentation changes share the ordinary control identities. No new travel/exit shortcut bypasses durability. | Source audit plus persistent ordinary-launcher and reflow tests. |
+| Save, restore, reopen | Ctrl+S commits focused numeric edits, then saves authored start; Restore/Load is a separate operation. | Original Save callback shared by control and Commands. Native busy/save guards remain. Explicit interface Save and automatic startup restoration remain separate from authored World saves. | Existing save/load/partial-failure suites retained; successor development witnesses add 37-check second-process canvas reopen and 35-check preference writer / 33-check automatic startup reader. |
+| Persistent-area navigation | Destination button (1 click); durable-exit/retry/recovery routes belong to persistent controller. | Workspace presentation changes share the ordinary control identities. No new travel/exit shortcut bypasses durability. | Initial launcher/reflow evidence retained; successor graphical development adds 296-check real travel/refusal with cache off and 172-check RAMCACHE/Strata boundary qualification. |
 | Performance investigation | F12/Shift+F12 and Engine Lab; extensive log/profiler work outside app. | Five telemetry levels; existing Engine Lab gains explicit passive windows, markers, freeze/reset, comparison and exports. | Telemetry and observation-lab lane evidence; not interaction certification. |
 | Cancel/refused operation recovery | Escape/Cancel/Stop use existing owners and may wait for an admitted native slice. | Commands Escape closes discovery only; unavailable commands explain refusal; Stop remains accessible in every layout. | Real palette Escape, nested protected modal and original native-read/gesture cancellation tests. |
 | Several windows, resize, DPI | #796 fixed much of the earlier nonmodal navigation failure. | Preserved across Art, Architecture, Configuration and native Materials Lab, 1280×720 resizing and explicit 1.25 interface scale. | Actual graphical event dispatch; physical Windows/NVIDIA and preferred density remain owner tests. |
@@ -119,6 +119,32 @@ source-bound suite uses an explicit Dummy driver. Original logs/receipts are
 retained in the mission work area until final evidence packaging. The integrated
 qualification population must execute this successor fixture independently on
 Linux, Windows source and the freshly extracted Windows distribution.
+
+### Successor restart and persistent-operation witnesses
+
+The first 20-case coverage review found three specific gaps: the save/load
+fixture did not execute its separate-process reopen route, preference reload
+was exercised within one process, and ordinary-launcher/reflow tests did not
+demonstrate actual persistent-area travel. Those earlier observations remain
+valid within their original scope. The following bounded additions close these
+coverage gaps without changing native source, transaction admission or ownership.
+They are graphical development evidence; final platform and extracted-package
+population results remain in the source-bound mission decision packet.
+
+| Successor witness | Development result | Actual operation and custody |
+|---|---|---|
+| [`test_workbench_canvas_reopen.gd`](../../../godot/tests/test_workbench_canvas_reopen.gd) | 37 checks, 0 failures | A distinct reader process uses the writer's controlled profile and closed-file SHA-256, mounts the real Main/Workbench route and loads the saved 2048² authored composition. It inspects the restored material/actor state, completes the requested native tick, and proves missing/corrupt named-load refusals preserve the installed state. Separate missing-profile and wrong-hash probes refuse before Main mounts. Closed saved bytes remain unchanged. |
+| [`test_workbench_preferences_restart.gd`](../../../godot/tests/test_workbench_preferences_restart.gd) | Writer 35 checks and reader 33 checks, 0 failures | The writer uses the actual Workspace Save menu. A distinct process restores the validated file automatically during Main startup, before any preference setter; the reader invokes zero setters. The paired receipt binds process IDs, the shared profile and unchanged closed-file hash, and verifies actual layout/navigation controls plus native/camera invariants. |
+| [`test_persistent_areas_workbench.gd`](../../../godot/tests/test_persistent_areas_workbench.gd), write mode with cache off | 296 checks, 0 failures | Real destination-button travel exercises B/C/A transitions, native progression and edits, cancellation, protected Art/Architecture operations, invalid-destination refusal, save failure/retry, lost-acknowledgement recovery and durable exit. The isolated persistent profile and original owner routes are retained. |
+| [`test_ramcache_strata_boundaries.gd`](../../../godot/tests/test_ramcache_strata_boundaries.gd), write mode with RAMCACHE | 172 checks, 0 failures | Unsupported Strata boundary operations allocate no candidate World and preserve the current native generation/revision/tick, pause state and authored manifest. The fixture then exercises the existing RAMCACHE travel/edit/save owner. |
+
+The real preference Save route also exposed duplicate parent-menu IDs: generated
+submenu and separator IDs collided with existing actions. The presentation lane
+assigned unique parent submenu/separator IDs and added actual menu regression
+coverage while retaining action IDs and callbacks. Its original failed restart
+attempt is preserved. This is a presentation-identity correction, not a new save
+or native-state implementation. Process-restart and travel counts demonstrate
+the specified scripted operations, not human task-time or long-duration usability.
 
 ## Cross-review and remaining human questions
 

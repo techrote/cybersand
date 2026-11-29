@@ -9,6 +9,7 @@ var panel: Control
 var checks := 0
 var failures: Array[String] = []
 var cases: Array = []
+var wait_observations: Array[Dictionary] = []
 
 func _initialize() -> void: run.call_deferred()
 
@@ -19,13 +20,17 @@ func require(ok: bool, why: String) -> bool:
 		push_error("WORKBENCH_EDGE "+why+" / "+panel.message+" / "+host.microscenario_error)
 	return ok
 
-func until(predicate: Callable, why: String) -> bool:
-	var deadline := Time.get_ticks_msec()+Watchdogs.milliseconds("diagnostic_capture_seconds")
+func until(predicate: Callable, why: String, watchdog: String = "diagnostic_capture_seconds") -> bool:
+	var started := Time.get_ticks_msec()
+	var deadline := started + Watchdogs.milliseconds(watchdog)
 	while Time.get_ticks_msec()<deadline:
-		if predicate.call(): return true
+		if predicate.call():
+			wait_observations.append({"operation":why,"watchdog":watchdog,"elapsed_ms":Time.get_ticks_msec()-started,"completed":true})
+			return true
 		if host.simulation_worker.has_failed(): break
 		if not host.microscenario_error.is_empty() and host.pending_microscenario_apply.is_empty(): break
 		await process_frame
+	wait_observations.append({"operation":why,"watchdog":watchdog,"elapsed_ms":Time.get_ticks_msec()-started,"completed":false})
 	return require(false,why)
 
 func click_at(viewport: Viewport, position: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
@@ -52,23 +57,47 @@ func click_at(viewport: Viewport, position: Vector2, button: MouseButton = MOUSE
 		await process_frame
 
 func click(button: Button) -> void:
+	if not require(is_instance_valid(button), "requested production control exists"): return
+	# The ordinary Workbench now groups these same controls into tabs. Reveal
+	# the owning page through its actual tab bar before aiming at the control;
+	# a hidden control's old rectangle can overlap an unrelated visible button.
+	var required_tabs: Array[Dictionary] = []
+	var child: Node = button
+	var parent: Node = child.get_parent()
+	while parent != null:
+		if parent is TabContainer:
+			required_tabs.push_front({"tabs": parent, "index": parent.get_tab_idx_from_control(child)})
+		child = parent
+		parent = parent.get_parent()
+	for entry: Dictionary in required_tabs:
+		var tabs: TabContainer = entry.tabs
+		if tabs.current_tab == entry.index: continue
+		var bar: TabBar = tabs.get_tab_bar()
+		var target: Vector2 = bar.get_global_transform_with_canvas() * bar.get_tab_rect(entry.index).get_center()
+		if bar.get_window() != root: target += Vector2(bar.get_window().position)
+		await click_at(root, target)
+		if not require(tabs.current_tab == entry.index, "actual pointer reveals the control group for " + button.text): return
 	# A Water Lab page scrolls: bring the control into view before clicking it.
 	var ancestor := button.get_parent()
 	while ancestor != null and not ancestor is ScrollContainer: ancestor = ancestor.get_parent()
 	if ancestor != null:
 		ancestor.ensure_control_visible(button)
 		await process_frame
+	await process_frame
+	if not require(button.is_visible_in_tree(), "production control is visible before pointer delivery: " + button.text): return
 	var point := button.get_global_rect().get_center()
 	var window := button.get_window()
+	var pressed := [button is OptionButton]
+	var observe := func() -> void: pressed[0] = true
+	if not button is OptionButton: button.pressed.connect(observe, CONNECT_ONE_SHOT)
 	# Embedded windows (the Water Lab) receive real pointer events through the
 	# root viewport; a direct push to the child Window does not reach its controls.
 	if window != root:
-		var pressed := [button is OptionButton]
-		if not button is OptionButton: button.pressed.connect(func() -> void: pressed[0] = true,CONNECT_ONE_SHOT)
 		await click_at(root,point+Vector2(window.position))
-		require(pressed[0],"real pointer event reaches "+button.text+" / "+str(panel.message))
-		return
-	await click_at(button.get_viewport(),point)
+	else:
+		await click_at(button.get_viewport(),point)
+	if button.pressed.is_connected(observe): button.pressed.disconnect(observe)
+	require(pressed[0],"real pointer event reaches "+button.text+" / "+str(panel.message))
 
 # Input.parse_input_event takes window pixels. Aim at the submitted terrain
 # cell even when the toolbar has already moved the live WorldView control.
@@ -227,7 +256,9 @@ func uploaded_after(old_generation: int) -> bool:
 func edge_case(side: int, negative: bool) -> void:
 	panel._extent[0].value=side; panel._extent[1].value=side
 	await click(button_named("New blank"))
-	if not await until(func() -> bool: return host.pending_microscenario_apply.is_empty() and panel.applied.extent==[side,side],"fresh extent"): return
+	# World replacement needs the existing native-owner acknowledgement allowance,
+	# not the short diagnostic-sample allowance. Elapsed waits remain in evidence.
+	if not await until(func() -> bool: return host.pending_microscenario_apply.is_empty() and panel.applied.extent==[side,side],"fresh extent","main_ack_seconds"): return
 	if panel._details.visible: await click(button_named("Details"))
 	panel._brush.value=12
 	# Every complete brush disc fits in the authored extent. Positive halo
@@ -343,7 +374,7 @@ func run() -> void:
 	host.workbench_water_options = {"workbench_wave_flow":false}
 	root.add_child(host)
 	panel=host.shared_workbench
-	if await until(func()->bool: return not panel.applied.is_empty(),"blank workbench"):
+	if await until(func()->bool: return not panel.applied.is_empty(),"blank workbench","main_ack_seconds"):
 		var sidecars: String = panel._inventory_report({"water_before":0,"water_after":0,"clipped_thermal_cells":9,
 			"clipped_gas_labels":3,"discarded_gas_amount":400,"clipped_gas_amount":400,
 			"discarded_inertial_cells":5,"clipped_inertial_cells":3,"clipped_pressure_flow_cells":1},false)
@@ -354,5 +385,6 @@ func run() -> void:
 	host.queue_free()
 	await process_frame
 	await process_frame
-	print("WORKBENCH_EDGE ",JSON.stringify({"checks":checks,"failures":failures,"cases":cases}))
+	print("WORKBENCH_EDGE ",JSON.stringify({"checks":checks,"failures":failures,"cases":cases,
+		"wait_observations":wait_observations,"execution_watchdogs":Watchdogs.identity()}))
 	quit(int(not failures.is_empty()))

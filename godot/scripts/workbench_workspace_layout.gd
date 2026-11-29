@@ -20,6 +20,10 @@ const MENU_SCALE := 120
 const MENU_GRID := 130
 const MENU_NETGRAPH := 140
 const MENU_PAN := 150
+# Parent submenus and separators have explicit identities too. PopupMenu's
+# implicit row-number IDs would collide with the retained root action IDs.
+const MENU_SUBMENU := 200
+const MENU_SEPARATOR := 300
 const WINDOW_REFLOW_META := "cybersand_workbench_window_reflow"
 var wb: Control
 var quick_actions: HFlowContainer
@@ -95,10 +99,10 @@ func mount(workbench: Control) -> void:
 		"Search actions and shortcuts · Ctrl+K")
 	var popup: PopupMenu = workspace_menu.get_popup()
 	_add_preference_menus(popup)
-	popup.add_separator()
+	popup.add_separator("", MENU_SEPARATOR + 1)
 	popup.add_check_item("Blueprint backdrop (optional)", MENU_BLUEPRINT)
 	popup.add_check_item("Expanded netgraph [Shift+F12]", MENU_NETGRAPH_DETAILS)
-	popup.add_separator()
+	popup.add_separator("", MENU_SEPARATOR + 2)
 	popup.add_item("Feature launcher… [F2]", MENU_LAUNCHER)
 	popup.id_pressed.connect(_workspace_action)
 	shelf = ScrollContainer.new()
@@ -478,7 +482,7 @@ func _submenu(parent: PopupMenu, label: String, key: String) -> PopupMenu:
 	var submenu := PopupMenu.new()
 	submenu.name = key
 	parent.add_child(submenu)
-	parent.add_submenu_item(label, key)
+	parent.add_submenu_item(label, key, MENU_SUBMENU + _menus.size())
 	submenu.id_pressed.connect(_workspace_action)
 	_menus[key] = submenu
 	return submenu
@@ -503,7 +507,7 @@ func _add_preference_menus(popup: PopupMenu) -> void:
 	menu.add_check_item("Fine zoom increments", MENU_FINE_ZOOM)
 	menu.add_separator()
 	for index: int in 3: menu.add_radio_check_item("Pan sensitivity · %s×" % [0.5, 1.0, 2.0][index], MENU_PAN + index)
-	popup.add_separator()
+	popup.add_separator("", MENU_SEPARATOR)
 	popup.add_item("Save interface preferences", MENU_SAVE_PREFERENCES)
 	popup.add_item("Reload saved interface preferences", MENU_RELOAD_PREFERENCES)
 	popup.add_item("Restore default interface", MENU_RESTORE_DEFAULTS)

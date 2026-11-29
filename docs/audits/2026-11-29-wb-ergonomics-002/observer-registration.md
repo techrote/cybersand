@@ -47,6 +47,26 @@ four-pair acceptance targets.
 No mode budget may be relaxed in response to its measured result. If a mode
 fails, retain its result and repair or explicitly HOLD that mode.
 
+## Evidence-driven detail-work repair
+
+Epoch 7 application `d641c62184bc6bc06285b4282bcfbc40a826f32c` retains all
+observations. Every Windows Micro primary arm exceeded its prospective
+0.10-ms budget: ordinary 0.1580–0.1708 ms/callback and actors 0.2100–0.2366.
+Actor sampling alone cost 0.1318–0.1488 ms/callback. These failures justify
+removing detailed work which that presentation cannot show; they do not justify
+changing the observation cadence, thresholds or original evidence.
+
+The repair gives scheduled Micro/core/full observations explicit availability
+profiles. Micro retains every callback interval and real 96-entry native and
+publication history, while skipping unused percentile recomputation and
+expanded-only collection/validation. Compact retains its shown percentiles
+and core values; Expanded/Laboratory retain full detail. Unobserved fields
+become unavailable, never stale values relabelled current. Pure diagnostic
+snapshots remain pure; explicit full captures and detailed mode transitions
+can refresh complete data outside scheduled measurement. All original budgets,
+60-second warmup, actual full-history witnesses and four balanced pairs remain
+unchanged. The next source-matched campaigns evaluate the repaired source.
+
 ## Frozen failure decomposition
 
 The predecessor Windows Compact ordinary arms cost 0.276–0.299 ms per callback.

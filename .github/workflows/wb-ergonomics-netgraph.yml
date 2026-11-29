@@ -63,11 +63,11 @@ jobs:
       - name: Execute the complete graphical regression population
         id: qualification
         run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/qualification.py run --engine "$GODOT_EXE" --output "$RUNNER_TEMP/wb-linux-qualification"
-      - name: Publish failed Linux graphical receipts before matched timing
-        if: always() && steps.qualification.outcome == 'failure'
+      - name: Publish original Linux graphical receipts before matched timing
+        if: always() && (steps.qualification.outcome == 'failure' || steps.qualification.outcome == 'success')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: wb-ergonomics-linux-graphical-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          name: wb-ergonomics-linux-graphical-${{ steps.qualification.outcome }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/wb-linux-acquisition.json
             ${{ runner.temp }}/wb-linux-engine/ENGINE.json
@@ -102,6 +102,7 @@ jobs:
     needs: admission
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         mode: [micro, expanded, laboratory, survey]
     runs-on: ubuntu-24.04
@@ -147,6 +148,7 @@ jobs:
     needs: admission
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         mode: [micro, expanded, laboratory, survey]
     runs-on: windows-2022
@@ -187,6 +189,45 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  windows-draw-diagnostics:
+    name: Windows observer draw-region diagnostics
+    needs: admission
+    runs-on: windows-2022
+    timeout-minutes: 65
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Prepare exact Windows diagnostic inputs
+        shell: pwsh
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/draw-probe-acquisition.json" --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Draw diagnostic runtime acquisition failed' }
+          python tools/wb_ergonomics/setup_engine.py --output "$env:RUNNER_TEMP/draw-probe-engine"
+          if ($LASTEXITCODE -ne 0) { throw 'Draw diagnostic engine acquisition failed' }
+      - name: Observe the registered forward and reverse diagnostic variants
+        shell: pwsh
+        run: |
+          python tools/wb_ergonomics/draw_probe.py run --source "$env:GITHUB_WORKSPACE" --godot $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-draw-probe"
+          if ($LASTEXITCODE -ne 0) { throw 'Draw diagnostic campaign was incomplete' }
+      - name: Preserve all original diagnostic observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-draw-diagnostics-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/draw-probe-acquisition.json
+            ${{ runner.temp }}/draw-probe-engine/ENGINE.json
+            ${{ runner.temp }}/wb-windows-draw-probe/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
+
   windows:
     name: Windows graphical interaction, matched observation and evaluator
     needs: admission
@@ -217,11 +258,11 @@ jobs:
         run: |
           python tools/wb_ergonomics/qualification.py run --engine $env:GODOT_EXE --output "$env:RUNNER_TEMP/wb-windows-qualification"
           if ($LASTEXITCODE -ne 0) { throw 'Windows graphical qualification failed' }
-      - name: Publish failed Windows graphical receipts before matched timing
-        if: always() && steps.qualification.outcome == 'failure'
+      - name: Publish original Windows graphical receipts before matched timing
+        if: always() && (steps.qualification.outcome == 'failure' || steps.qualification.outcome == 'success')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: wb-ergonomics-windows-graphical-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          name: wb-ergonomics-windows-graphical-${{ steps.qualification.outcome }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/wb-windows-acquisition.json
             ${{ runner.temp }}/wb-windows-engine/ENGINE.json

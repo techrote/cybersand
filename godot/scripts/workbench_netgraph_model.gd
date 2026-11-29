@@ -9,6 +9,16 @@ const STALE_USEC: int = 2000000
 const FRAME_CAPACITY: int = 512
 const FRAME_WINDOW_USEC: int = 10000000
 const STATISTICS_USEC: int = 1000000
+const UNAVAILABLE_DETAILS := {
+	"world_width":-1, "world_height":-1, "active_blocks":-1, "eligible_blocks":-1, "deferred_blocks":-1,
+	"moved_cells":-1, "native_jobs":-1, "worker_capacity":-1, "worker_overruns":-1,
+	"publication_cpu_ms":-1.0, "terrain_cpu_ms":-1.0, "ack_age_ms":-1.0,
+	"upload_age_ms":-1.0, "exchange_ms":-1.0, "copy_ms":-1.0, "upload_cpu_ms":-1.0,
+	"pending_patches":-1, "pending_patch_bytes":-1, "gate_holds":-1, "coalesced_snapshots":-1,
+	"rejected_materials":-1, "godot_static_bytes":-1, "process_rss_bytes":-1, "native_heap_bytes":-1, "gpu_ms":-1.0}
+const UNAVAILABLE_STATISTICS := {"available":false, "reason":"not_computed_in_micro; actual callback intervals remain buffered",
+	"count":0, "p50_ms":-1.0, "p95_ms":-1.0, "p99_ms":-1.0, "max_ms":-1.0,
+	"stalls_over_50ms":-1, "window_seconds":0.0, "sample_usec":-1}
 
 var _times := PackedInt64Array()
 var _ticks := PackedInt64Array()
@@ -124,6 +134,9 @@ static func _age_ms(now_usec: int, timestamp: Variant) -> float:
 
 
 func sample(now_usec: int, observation: Dictionary) -> Dictionary:
+	var profile: String = str(observation.get("observation_profile", "full"))
+	if profile not in ["micro", "core", "full"]:
+		profile = "full"
 	var generation: int = _counter(observation.get("world_generation", -1))
 	var native_available: bool = bool(observation.get("native_available", false)) and generation >= 0
 	var tick: int = _counter(observation.get("tick_index", -1)) if native_available else -1
@@ -203,25 +216,14 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		_publications[slot] = -1
 	_native_rates[slot] = native_rate
 	_publication_rates[slot] = publication_rate
-	if _last_statistics_usec < 0 or now_usec - _last_statistics_usec >= STATISTICS_USEC:
+	if profile != "micro" and (_last_statistics_usec < 0 or now_usec - _last_statistics_usec >= STATISTICS_USEC):
 		_refresh_frame_statistics(now_usec)
 	latest = {
 		"world_generation":generation, "sample_usec":now_usec,
 		"physics_steps_per_second":physics_rate, "engine_draws_per_second":draw_rate,
 		"physical_step_count":_physics_steps[slot], "engine_drawn_frames":_drawn_frames[slot],
-		"frame_statistics":frame_statistics,
-		"world_width":_counter(observation.get("world_width", -1)),
-		"world_height":_counter(observation.get("world_height", -1)),
-		"active_blocks":_counter(observation.get("active_blocks", -1)),
-		"eligible_blocks":_counter(observation.get("eligible_blocks", -1)),
-		"deferred_blocks":_counter(observation.get("deferred_blocks", -1)),
-		"moved_cells":_counter(observation.get("moved_cells", -1)),
-		"native_jobs":_counter(observation.get("native_jobs", -1)),
-		"worker_capacity":_counter(observation.get("worker_capacity", -1)),
-		"worker_overruns":_counter(observation.get("worker_overruns", -1)),
-		"publication_cpu_ms":_nonnegative_number(observation.get("publication_cpu_ms", -1)),
-		"terrain_cpu_ms":_nonnegative_number(observation.get("terrain_cpu_ms", -1)),
-		"ack_age_ms":_age_ms(now_usec, observation.get("ack_observed_usec", -1)),
+		"frame_statistics":UNAVAILABLE_STATISTICS if profile == "micro" else frame_statistics,
+		"observation_profile":profile, "detail_status":"observed" if profile == "full" else ("unavailable_in_micro" if profile == "micro" else "unavailable_in_core"),
 		"state":state, "reason":str(observation.get("reason", "")),
 		"engine_fps":_nonnegative_number(observation.get("engine_fps", -1)),
 		"frame_mean_ms":_frame_means[slot], "frame_peak_ms":recent_peak,
@@ -229,24 +231,34 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		"native_tick_age_ms":native_age, "snapshot_age_ms":snapshot_age,
 		"material_publications_per_second":publication_rate,
 		"material_age_ms":_age_ms(now_usec, observation.get("material_generated_usec", -1)),
-		"upload_age_ms":_age_ms(now_usec, observation.get("upload_completed_usec", -1)),
-		"exchange_ms":_nonnegative_number(observation.get("exchange_ms", -1)),
-		"copy_ms":_nonnegative_number(observation.get("copy_ms", -1)),
-		"upload_cpu_ms":_nonnegative_number(observation.get("upload_cpu_ms", -1)),
-		"pending_patches":_counter(observation.get("pending_patches", -1)),
-		"pending_patch_bytes":_counter(observation.get("pending_patch_bytes", -1)),
-		"gate_holds":_counter(observation.get("gate_holds", -1)),
-		"coalesced_snapshots":_counter(observation.get("coalesced_snapshots", -1)),
-		"rejected_materials":_counter(observation.get("rejected_materials", -1)),
 		"actors":_counter(observation.get("actors", -1)), "bodies":_counter(observation.get("bodies", -1)),
-		"godot_static_bytes":_counter(observation.get("godot_static_bytes", -1)),
-		"process_rss_bytes":-1, "native_heap_bytes":-1, "gpu_ms":-1,
 		"rate_window_ms":float(span) / 1000.0, "history_size":_count,
 		"backend":str(observation.get("backend", "unknown")),
 		"blocked_is_explicit":bool(observation.get("blocked", false)),
 		"frame_scope":"main_process_callback_wall_intervals_not_display_cadence",
 		"publication_scope":"native_material_sequence_advances_not_gpu_or_display_completions"
 	}
+	if profile == "full":
+		latest.merge({
+			"world_width":_counter(observation.get("world_width", -1)), "world_height":_counter(observation.get("world_height", -1)),
+			"active_blocks":_counter(observation.get("active_blocks", -1)), "eligible_blocks":_counter(observation.get("eligible_blocks", -1)),
+			"deferred_blocks":_counter(observation.get("deferred_blocks", -1)), "moved_cells":_counter(observation.get("moved_cells", -1)),
+			"native_jobs":_counter(observation.get("native_jobs", -1)), "worker_capacity":_counter(observation.get("worker_capacity", -1)),
+			"worker_overruns":_counter(observation.get("worker_overruns", -1)),
+			"publication_cpu_ms":_nonnegative_number(observation.get("publication_cpu_ms", -1)),
+			"terrain_cpu_ms":_nonnegative_number(observation.get("terrain_cpu_ms", -1)),
+			"ack_age_ms":_age_ms(now_usec, observation.get("ack_observed_usec", -1)),
+			"upload_age_ms":_age_ms(now_usec, observation.get("upload_completed_usec", -1)),
+			"exchange_ms":_nonnegative_number(observation.get("exchange_ms", -1)), "copy_ms":_nonnegative_number(observation.get("copy_ms", -1)),
+			"upload_cpu_ms":_nonnegative_number(observation.get("upload_cpu_ms", -1)),
+			"pending_patches":_counter(observation.get("pending_patches", -1)), "pending_patch_bytes":_counter(observation.get("pending_patch_bytes", -1)),
+			"gate_holds":_counter(observation.get("gate_holds", -1)), "coalesced_snapshots":_counter(observation.get("coalesced_snapshots", -1)),
+			"rejected_materials":_counter(observation.get("rejected_materials", -1)), "godot_static_bytes":_counter(observation.get("godot_static_bytes", -1)),
+			"process_rss_bytes":-1, "native_heap_bytes":-1, "gpu_ms":-1.0})
+	else:
+		# A bulk constant copy retires old detailed values without repeated
+		# observation, validation or formatting of fields this mode cannot show.
+		latest.merge(UNAVAILABLE_DETAILS)
 	_bucket_frames = 0
 	_bucket_frame_usec = 0
 	_bucket_peak_usec = 0
@@ -259,7 +271,7 @@ func _reset_frame_statistics() -> void:
 	_frame_next = 0
 	_frame_count = 0
 	_last_statistics_usec = -1
-	frame_statistics = {"count":0, "p50_ms":-1.0, "p95_ms":-1.0, "p99_ms":-1.0,
+	frame_statistics = {"available":false, "count":0, "p50_ms":-1.0, "p95_ms":-1.0, "p99_ms":-1.0,
 		"max_ms":-1.0, "stalls_over_50ms":0, "window_seconds":0.0, "sample_usec":-1}
 
 
@@ -280,7 +292,7 @@ func _refresh_frame_statistics(now_usec: int) -> void:
 		count += 1
 	values.resize(count)
 	values.sort()
-	frame_statistics = {"count":count, "p50_ms":_percentile(values, 0.5),
+	frame_statistics = {"available":count > 0, "count":count, "p50_ms":_percentile(values, 0.5),
 		"p95_ms":_percentile(values, 0.95), "p99_ms":_percentile(values, 0.99),
 		"max_ms":values[-1] if count > 0 else -1.0, "stalls_over_50ms":stalls,
 		"window_seconds":float(now_usec - first) / 1000000.0, "sample_usec":now_usec}

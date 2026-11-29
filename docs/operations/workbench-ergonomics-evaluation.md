@@ -93,10 +93,21 @@ ownership. **Open Diagnostics.cmd** and **Open Blueprint Inspection.cmd** start
 an ordinary Workbench with the respective explicit presentation; the normal
 launcher retains its familiar defaults unless the owner saved preferences.
 
+Scheduled Micro observation collects essential rates and state; Compact adds
+its displayed frame statistics. Expanded and Laboratory collect detailed cached
+subsystem values. Omitted fields are explicitly unavailable, not retained as
+apparently current values from another mode. Real frame/native/publication
+histories continue at the disclosed cadence. An explicit Netgraph snapshot or
+report refresh can collect full detail; Engine Lab's passive capture has its own
+independent observation fields. Frozen displays retain their timestamp and can
+therefore show unavailable detail after switching from Micro to Laboratory.
+
 ### Keyboard and camera reference
 
 | Action | Control |
 | --- | --- |
+| Pause / resume; single acknowledged step | P; period (`.`) |
+| Save authored start | Ctrl+S; the existing save owner commits the active numeric field first |
 | Search commands | Commands button / Ctrl+K |
 | Collapse or restore shelf | Controls / Ctrl+F1 |
 | Pan / cursor-anchored zoom | Middle drag / mouse wheel over exposed canvas |
@@ -104,9 +115,28 @@ launcher retains its familiar defaults unless the owner saved preferences.
 | Fit World / selection | Home / Shift+Home |
 | Previous view | Alt+Left |
 | Store / recall camera bookmark 1–5 | Ctrl+Alt+1–5 / Alt+1–5 |
+| Cycle camera mode | F |
 | Netgraph / details | F12 / Shift+F12 |
 | Stop an active gesture or ask tool owners to stop | Stop / Cancel |
 | Exit to launcher | F2, then deliberate confirmation |
+
+Additional keys follow the active tool and its existing availability guards:
+
+| Context | Controls |
+| --- | --- |
+| Paused Paint workspace | B Brush, E Eraser, L Line, R Rectangle, O Outline, S Select, G Fill, V Paste; `[` / `]` adjust brush radius |
+| Paused Paint selection/history | Ctrl+C copy, Ctrl+V choose Paste, Ctrl+Z undo, Ctrl+Y or Ctrl+Shift+Z redo |
+| Active actor placement preview | Arrow keys nudge; Q/E rotate; Shift uses the configured fine step and one-degree rotation; Enter commits; Escape cancels |
+| Actor selection without GUI focus | Tab / Shift+Tab cycle actors; otherwise Tab keeps ordinary GUI focus traversal |
+| Pilot fleet selection | Unmodified 1–8 choose available fleet models through the existing guarded pilot owner |
+| First connected controller | Start toggles pause when the Workbench is available and no text field or protected modal owns input |
+
+Escape first belongs to the active palette, modal, pan or tool cancellation.
+If no such owner consumes it, the existing Workbench fallback toggles pause.
+Paint tool shortcuts take priority over the older burst/reset/equipment letters
+in their active paused context. Text entry retains its normal keys; protected
+modals and native-operation guards retain ownership. The on-screen active tool
+and command availability are the authority when a shortcut is unavailable.
 
 Bookmarks are session-local and retire with their World. Manual pan, zoom and
 restored views leave Follow mode so an actor update cannot override the chosen
@@ -139,6 +169,61 @@ The delivery includes source-bound qualification, matched diagnostic tools and
 raw negative results. Use their registered budgets and full warmup; do not use
 an instantaneous FPS number or a short in-app live capture to approve observer
 cost. Physical owner acceptance remains a separate gate.
+
+For a reproducible hardware observation, open **Open Workbench.cmd** once, wait
+for its World and exit normally. This initializes the generated resource/import
+caches through the shipped launcher. Then close all CyberSand windows and open
+PowerShell in the extracted package folder. Run the verification command first.
+The following uses the shipped Python, Git and pinned engine; it creates fresh
+test Worlds in isolated profiles and leaves the owner's current World and
+saved preferences untouched. Running it is an explicit request to execute the
+registered test fixtures, not a passive capture of an open composition.
+
+```powershell
+& '.\Verify Evaluator.cmd'
+if ($LASTEXITCODE -ne 0) { throw 'Evaluator integrity check failed' }
+$wbPackage = (Get-Location).Path
+$wbSource = Join-Path $wbPackage 'source'
+$wbPython = Join-Path $wbPackage 'dependencies\python\python.exe'
+$wbGodot = Join-Path $wbPackage 'Godot_v4.7-stable_win64_console.exe'
+$wbOutput = Join-Path $wbPackage ('diagnostics\physical-compact-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$env:PATH = "$wbPackage\dependencies\git\cmd;$wbPackage\dependencies\git\ucrt64\bin;$env:PATH"
+$env:PYTHONHOME = ''
+$env:PYTHONPATH = ''
+$env:PYTHONNOUSERSITE = '1'
+$env:GIT_OPTIONAL_LOCKS = '0'
+& $wbPython "$wbSource\tools\wb_ergonomics\benchmark.py" run --source $wbSource --godot $wbGodot --output $wbOutput --mode compact
+if ($LASTEXITCODE -ne 0) { throw 'Campaign incomplete; retain its original evidence' }
+& $wbPython "$wbSource\tools\wb_ergonomics\benchmark.py" verify $wbOutput
+if ($LASTEXITCODE -ne 0) { throw 'Evidence readback failed; retain the original directory' }
+& '.\Verify Evaluator.cmd'
+if ($LASTEXITCODE -ne 0) { throw 'Post-run evaluator integrity check failed' }
+```
+
+The full Compact campaign runs seventeen fresh processes: four balanced Off/On
+pairs for each primary workload and one separated-cadence control. Each enabled
+arm warms for at least 60 seconds and must expose its actual full history before
+the 12-second observation. Allow roughly 30–60 minutes depending on the machine.
+Use a new output directory for every attempt. Retain failed attempts alongside
+successful ones. `summary.md` is a quick index; `summary.json` contains individual
+budget outcomes, paired uncertainty and tails, and each arm retains its raw
+measurement, original log, screenshot and receipt. A zero exit code establishes
+complete valid evidence, not that every numerical performance target passed.
+
+Repeat with `--mode micro`, `expanded` or `laboratory` and a distinct output
+directory. `--survey --mode compact` is a descriptive breadth survey;
+`--blueprint-pilot` is a separately labelled one-pair Blueprint observation.
+Neither substitutes for the primary campaign. The driver fixes Compatibility
+rendering through ANGLE, two requested native workers, a 60-fps cap and the
+registered example fixtures. Record the actual `adapter` in each measurement
+and the OS, driver and display/DPI configuration. Do not label a Microsoft Basic
+Render Driver result as NVIDIA hardware performance. Keep display/input feel
+observations separate from these engine-callback timing distributions.
+
+For a targeted draw investigation, the same Python and source paths support
+`draw_probe.py run --source $wbSource --godot $wbGodot --output NEW_DIRECTORY`.
+Its ten visibly labelled variants include deliberate text/graph omissions;
+all results are diagnostic only and cannot qualify a production mode.
 
 ## Retained 001 controls and evidence
 

@@ -23,6 +23,16 @@ func exercise_layout() -> void:
 	await pointer(layout.workspace_menu)
 	var menu: PopupMenu = layout.workspace_menu.get_popup()
 	check(menu.visible, "actual Workspace click opens its menu")
+	var ids: Dictionary = {}
+	for index: int in menu.item_count: ids[menu.get_item_id(index)] = true
+	check(ids.size() == menu.item_count, "every root menu item has a unique action, submenu or separator identity")
+	var root_actions := {layout.MENU_BLUEPRINT: "Blueprint backdrop (optional)",
+		layout.MENU_NETGRAPH_DETAILS: "Expanded netgraph [Shift+F12]", layout.MENU_LAUNCHER: "Feature launcher… [F2]",
+		layout.MENU_SAVE_PREFERENCES: "Save interface preferences", layout.MENU_RELOAD_PREFERENCES: "Reload saved interface preferences",
+		layout.MENU_RESTORE_DEFAULTS: "Restore default interface"}
+	for id: int in root_actions:
+		check(menu.get_item_text(menu.get_item_index(id)) == root_actions[id],
+			"retained root action resolves to its own visible command: " + root_actions[id])
 	menu.set_focused_item(0)
 	await key(KEY_RIGHT)
 	var preset_menu: PopupMenu = menu.get_node("Presets")
@@ -43,8 +53,29 @@ func exercise_layout() -> void:
 		check(layout.collapse_button.is_visible_in_tree() and layout.stop_button.is_visible_in_tree(), "escape controls retained: " + preset)
 		check(host.camera_origin == camera and host.current_view_size == view, "camera unchanged by presentation: " + preset)
 		check(bench._tool.get_instance_id() == tool_id and bench._material.get_instance_id() == material_id, "same controls retained: " + preset)
+		check(menu.is_item_checked(menu.get_item_index(layout.MENU_BLUEPRINT)) == layout.blueprint.enabled,
+			"actual Blueprint menu checkmark matches the presentation: " + preset)
+		check(menu.is_item_checked(menu.get_item_index(layout.MENU_NETGRAPH_DETAILS)) == bench.netgraph.expanded,
+			"actual Expanded netgraph menu checkmark matches the observer: " + preset)
 		if preset == "Diagnostics": await frames(80)
 		if preset in ["Architecture", "Diagnostics"]: await capture("professional-" + preset.to_lower())
+	layout.apply_preset("Architecture")
+	await frames(5)
+	for expected_value: bool in [false, true]:
+		await pointer(layout.workspace_menu)
+		menu.set_focused_item(menu.get_item_index(layout.MENU_BLUEPRINT))
+		await key(KEY_ENTER)
+		check(not menu.visible and layout.blueprint.enabled == expected_value \
+			and menu.is_item_checked(menu.get_item_index(layout.MENU_BLUEPRINT)) == expected_value,
+			"actual Blueprint menu activation and checkmark agree: " + str(expected_value))
+	for activation: int in 2:
+		var expected_value: bool = not bench.netgraph.expanded
+		await pointer(layout.workspace_menu)
+		menu.set_focused_item(menu.get_item_index(layout.MENU_NETGRAPH_DETAILS))
+		await key(KEY_ENTER)
+		check(not menu.visible and bench.netgraph.expanded == expected_value \
+			and menu.is_item_checked(menu.get_item_index(layout.MENU_NETGRAPH_DETAILS)) == expected_value,
+			"actual Expanded netgraph menu activation and checkmark agree: " + str(expected_value))
 	layout.apply_preset("Architecture")
 	await frames(5)
 	check(layout.blueprint.coordinates and layout.blueprint.boundaries, "Architecture opts into coordinate and boundary references")

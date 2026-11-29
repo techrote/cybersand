@@ -20,6 +20,11 @@ const DIM: Color = Color(0.58, 0.67, 0.71)
 const FRAME_COLOR: Color = Color(0.48, 0.79, 0.95)
 const NATIVE_COLOR: Color = Color(0.55, 0.89, 0.66)
 const PUBLICATION_COLOR: Color = Color(0.95, 0.76, 0.43)
+const DRAW_PROBE_CAPACITY: int = 128
+const DRAW_PROBE_FIELDS := ["started_usec", "elapsed_usec", "panel_usec", "fallback_shape_usec", "text_usec",
+	"frame_panel_usec", "frame_geometry_usec", "frame_label_usec", "native_panel_usec", "native_geometry_usec", "native_label_usec",
+	"publication_panel_usec", "publication_geometry_usec", "publication_label_usec", "process_frame",
+	"fallback_shape_calls", "body_text_calls", "chart_geometry_calls"]
 
 var enabled: bool = false
 var expanded: bool = false
@@ -37,7 +42,7 @@ var _markers: Array[Dictionary] = []
 var _capture_a: Dictionary = {}
 var _capture_b: Dictionary = {}
 var _frozen_at_usec: int = -1
-var model: RefCounted = Model.new()
+var model: Model = Model.new()
 var _workbench: Variant = null
 var _font := SystemFont.new()
 var _history: Dictionary = {}
@@ -51,6 +56,42 @@ var _draw_calls: int = 0
 var _latest_sampling_usec: int = 0
 var _latest_draw_usec: int = 0
 var _corner: int = 3 # 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right.
+var _draw_probe_enabled: bool = false
+var _draw_probe_variant: String = "normal"
+var _draw_probe_records := PackedInt64Array()
+var _draw_probe_next: int = 0
+var _draw_probe_count: int = 0
+var _draw_probe_total: int = 0
+var _draw_probe_slot: int = 0
+var _draw_probe_chart: int = 0
+
+
+func configure_draw_probe(variant: String) -> bool:
+	# Explicit diagnostic API only: no menu, preference, environment selector or
+	# production mode invokes this path. Ablations never qualify acceptance.
+	if variant not in ["off", "normal", "instrumented", "text_only", "graph_only"]:
+		return false
+	_draw_probe_variant = variant
+	_draw_probe_enabled = variant in ["instrumented", "text_only", "graph_only"]
+	_draw_probe_records.resize(DRAW_PROBE_CAPACITY * DRAW_PROBE_FIELDS.size() if _draw_probe_enabled else 0)
+	_draw_probe_records.fill(0)
+	_draw_probe_next = 0
+	_draw_probe_count = 0
+	_draw_probe_total = 0
+	return true
+
+
+func draw_probe_snapshot() -> Dictionary:
+	# The only allocation/copy is an explicitly requested diagnostic export.
+	var rows: Array = []
+	for index: int in range(_draw_probe_count):
+		var slot: int = posmod(_draw_probe_next - _draw_probe_count + index, DRAW_PROBE_CAPACITY) * DRAW_PROBE_FIELDS.size()
+		rows.append(Array(_draw_probe_records.slice(slot, slot + DRAW_PROBE_FIELDS.size())))
+	return {"schema":"wb-draw-regions-v1", "diagnostic_variant":_draw_probe_variant,
+		"instrumented":_draw_probe_enabled, "capacity":DRAW_PROBE_CAPACITY, "count":_draw_probe_count,
+		"total_records":_draw_probe_total, "overwritten_records":maxi(0, _draw_probe_total - DRAW_PROBE_CAPACITY),
+		"payload_bytes":_draw_probe_records.size() * 8, "fields":DRAW_PROBE_FIELDS.duplicate(), "records":rows,
+		"scope":"opt-in elapsed wall regions; last 128 draws; not OS CPU consumption or GPU/display timing; diagnostic ablations are not acceptance"}
 
 
 func _init() -> void:
@@ -95,7 +136,7 @@ func set_enabled(value: bool) -> void:
 	_history.clear()
 	_lines.clear()
 	_last_present_usec = -1
-	_display_data.clear()
+	_display_data = {}
 	_shaped_lines.clear()
 	_shaped_strings.clear()
 	_chart_cache.clear()
@@ -141,7 +182,7 @@ func set_presentation_mode(value: String) -> void:
 	if changed and was_enabled:
 		_place()
 		if not frozen:
-			_present_now()
+			sample_now()
 		else:
 			_build_lines()
 			queue_redraw()
@@ -205,30 +246,27 @@ func _process(_delta: float) -> void:
 		return
 	var started: int = Time.get_ticks_usec()
 	if model.observe_frame(started):
-		sample_now(started, false)
+		sample_now(started, false, false)
 	if not frozen and (_last_present_usec < 0 or started - _last_present_usec >= PRESENT_USEC):
 		_present_now(started)
 	_processing_calls += 1
 	_processing_usec += Time.get_ticks_usec() - started
 
 
-func _observation() -> Dictionary:
+func _observation(profile: String = "full") -> Dictionary:
 	var result := {"engine_fps":Engine.get_frames_per_second(),
-		"godot_static_bytes":OS.get_static_memory_usage() if expanded else -1,
+		"observation_profile":profile,
+		"godot_static_bytes":OS.get_static_memory_usage() if profile == "full" else -1,
 		"engine_drawn_frames":Engine.get_frames_drawn()}
 	if not is_instance_valid(_workbench) or not is_instance_valid(_workbench.host):
 		return result
 	var host: Variant = _workbench.host
-	var snapshot: Variant = host.latest_snapshot
+	var snapshot: CyberSimulationSnapshot = host.latest_snapshot
 	var preparing: bool = not host.pending_microscenario_apply.is_empty() or _workbench.applied.is_empty()
 	result.ready = not preparing and snapshot != null
 	result.paused = host.paused
 	result.step_pending = _workbench.step_pending
 	result.actors = _workbench.applied.get("actors", []).size()
-	var extent: Variant = host.get("world_extent")
-	if extent is Vector2i:
-		result.world_width = extent.x
-		result.world_height = extent.y
 	result.bodies = 0
 	if host.physical_actor_session != null:
 		# Main owns this already-bounded array. Do not query PhysicsServer or
@@ -247,6 +285,23 @@ func _observation() -> Dictionary:
 	result.world_generation = snapshot.physics_world_generation
 	result.native_available = snapshot.backend_name == "native-phased"
 	result.backend = snapshot.backend_name
+	result.tick_index = snapshot.tick_index
+	result.snapshot_published_usec = snapshot.published_usec
+	if snapshot.last_native_tick_world_generation == snapshot.physics_world_generation:
+		result.native_completed_usec = snapshot.last_native_tick_completed_usec
+		result.native_tick_ms = snapshot.simulation_time_ms
+	if snapshot.render_world_generation == snapshot.physics_world_generation:
+		result.material_serial = snapshot.render_snapshot_serial
+		result.material_generated_usec = snapshot.render_generated_usec
+	result.blocked = bool(result.blocked) or snapshot.simulation_failed
+	if snapshot.simulation_failed:
+		result.reason = snapshot.last_tick_error
+	if profile != "full":
+		return result
+	var extent: Variant = host.get("world_extent")
+	if extent is Vector2i:
+		result.world_width = extent.x
+		result.world_height = extent.y
 	result.active_blocks = snapshot.active_blocks_last_tick
 	result.eligible_blocks = snapshot.eligible_blocks_last_tick
 	result.deferred_blocks = snapshot.deferred_blocks_last_tick
@@ -257,14 +312,7 @@ func _observation() -> Dictionary:
 	result.publication_cpu_ms = snapshot.snapshot_publication_time_ms
 	result.terrain_cpu_ms = snapshot.hard_surface_packet_time_ms
 	result.ack_observed_usec = snapshot.render_ack_observed_usec
-	result.tick_index = snapshot.tick_index
-	result.snapshot_published_usec = snapshot.published_usec
-	if snapshot.last_native_tick_world_generation == snapshot.physics_world_generation:
-		result.native_completed_usec = snapshot.last_native_tick_completed_usec
-		result.native_tick_ms = snapshot.simulation_time_ms
 	if snapshot.render_world_generation == snapshot.physics_world_generation:
-		result.material_serial = snapshot.render_snapshot_serial
-		result.material_generated_usec = snapshot.render_generated_usec
 		result.exchange_ms = snapshot.render_exchange_time_ms
 		result.copy_ms = snapshot.snapshot_copy_time_ms
 		result.pending_patches = snapshot.render_pending_patch_count
@@ -274,36 +322,38 @@ func _observation() -> Dictionary:
 	if upload.get("world_generation", -1) == snapshot.physics_world_generation:
 		result.upload_completed_usec = upload.get("completed_usec", -1)
 		result.upload_cpu_ms = host.upload_time_ms
-	result.blocked = bool(result.blocked) or snapshot.simulation_failed
-	if snapshot.simulation_failed:
-		result.reason = snapshot.last_tick_error
 	result.coalesced_snapshots = host.worker_publication_counter.coalesced
 	result.rejected_materials = host.rejected_render_snapshot_count
 	return result
 
 
-func sample_now(now_usec: int = -1, present: bool = true) -> Dictionary:
+func sample_now(now_usec: int = -1, present: bool = true, full_details: bool = true) -> Dictionary:
 	# Explicit callers may refresh a visible snapshot. OFF does no collection,
 	# even if a diagnostic consumer accidentally requests a sample.
 	if not enabled:
-		return model.latest
+		return model.latest.duplicate(true)
 	var started: int = Time.get_ticks_usec()
 	if now_usec < 0:
 		now_usec = started
-	model.sample(now_usec, _observation())
+	var profile: String = "full" if full_details or expanded else ("micro" if _selected_mode == "micro" else "core")
+	model.sample(now_usec, _observation(profile))
 	if present and not frozen:
 		_present_now(now_usec)
 	_latest_sampling_usec = Time.get_ticks_usec() - started
 	_sampling_usec += _latest_sampling_usec
 	_sampling_calls += 1
-	return model.latest
+	return model.latest.duplicate(true) if full_details else model.latest
 
 
 func _present_now(now_usec: int = -1) -> void:
 	if model.latest.is_empty():
 		return
 	var started: int = Time.get_ticks_usec()
-	_display_data = model.latest.duplicate(true)
+	# Model publishes a new dictionary for every sample and never mutates its
+	# statistics dictionary in place. Retaining that internal snapshot is safe;
+	# Explicit full refresh returns and exported snapshots remain deep copies;
+	# the scheduled internal path ignores its return value.
+	_display_data = model.latest
 	_history = model.history() if _selected_mode != "micro" else {}
 	_build_lines()
 	queue_redraw()
@@ -342,7 +392,7 @@ func _build_lines() -> void:
 	if _selected_mode == "micro":
 		_lines = PackedStringArray([
 			"%sfps  N%s/s  %s" % [_number(data.engine_fps, 0), _number(data.native_steps_per_second), data.state],
-			"obs<=5Hz view<=2Hz" if not frozen else "FROZEN @ %.1fs" % (float(_frozen_at_usec) / 1000000.0)])
+			"basic obs<=5Hz ui<=2Hz" if not frozen else "FROZEN @ %.1fs" % (float(_frozen_at_usec) / 1000000.0)])
 	else:
 		_lines = PackedStringArray([
 			"ENG %5sfps  FRAME %s/%sms" % [_number(data.engine_fps), _number(data.frame_mean_ms), _number(data.frame_peak_ms)],
@@ -371,7 +421,11 @@ func _shape_lines(force: bool = false) -> void:
 	_shaped_strings.resize(_lines.size())
 	for index: int in range(_lines.size()):
 		if force or _shaped_lines[index] == null or _shaped_strings[index] != _lines[index]:
-			var shaped := TextLine.new()
+			var shaped: TextLine = _shaped_lines[index]
+			if shaped == null:
+				shaped = TextLine.new()
+			else:
+				shaped.clear()
 			shaped.width = maxf(0.0, size.x - 12.0)
 			shaped.add_string(_lines[index], _font, FONT_SIZE)
 			_shaped_lines[index] = shaped
@@ -379,8 +433,8 @@ func _shape_lines(force: bool = false) -> void:
 
 
 func _prepare_charts() -> void:
-	_chart_cache.clear()
 	if _selected_mode == "micro" or _history.is_empty():
+		_chart_cache.clear()
 		return
 	var chart_y: float = 6.0 + float(_lines.size()) * LINE_HEIGHT
 	var width: float = (size.x - 16.0) / 3.0
@@ -412,47 +466,98 @@ func _prepare_charts() -> void:
 				count += 2
 			previous = point
 		segments.resize(count)
-		var label := TextLine.new()
-		label.width = maxf(0.0, area.size.x - 4.0)
-		label.add_string("%s %.0f" % [labels[chart], peak], _font, 9)
-		_chart_cache[labels[chart]] = {"segments":segments, "label":label, "area":area}
+		var cached: Dictionary = _chart_cache.get(labels[chart], {})
+		var label: TextLine = cached.get("label")
+		var label_text: String = "%s %.0f" % [labels[chart], peak]
+		var label_width: float = maxf(0.0, area.size.x - 4.0)
+		if label == null or cached.get("label_text", "") != label_text or not is_equal_approx(float(cached.get("label_width", -1.0)), label_width):
+			if label == null:
+				label = TextLine.new()
+			else:
+				label.clear()
+			label.width = label_width
+			label.add_string(label_text, _font, 9)
+		_chart_cache[labels[chart]] = {"segments":segments, "label":label, "area":area,
+			"label_text":label_text, "label_width":label_width}
 
 
 func _draw() -> void:
 	if not enabled or _lines.is_empty():
 		return
 	var started: int = Time.get_ticks_usec()
+	var stage_started: int = started
+	if _draw_probe_enabled:
+		_draw_probe_slot = _draw_probe_next * DRAW_PROBE_FIELDS.size()
+		for field: int in range(DRAW_PROBE_FIELDS.size()):
+			_draw_probe_records[_draw_probe_slot + field] = 0
+		_draw_probe_records[_draw_probe_slot] = started
+		_draw_probe_records[_draw_probe_slot + 14] = Engine.get_process_frames()
+		stage_started = Time.get_ticks_usec()
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.025, 0.045, 0.055, 0.83))
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.3, 0.42, 0.48, 0.45), false)
+	if _draw_probe_enabled:
+		var after_panel: int = Time.get_ticks_usec()
+		_draw_probe_records[_draw_probe_slot + 2] = after_panel - stage_started
+		stage_started = after_panel
 	if _shaped_strings != _lines:
+		if _draw_probe_enabled: _draw_probe_records[_draw_probe_slot + 15] = 1
 		_shape_lines()
-	for index: int in range(_lines.size()):
-		var color: Color = TEXT
-		if index == 1 and _selected_mode != "micro":
-			color = NATIVE_COLOR if str(_display_data.get("state", model.latest.get("state", ""))) == "RUN" else PUBLICATION_COLOR
-		var line: TextLine = _shaped_lines[index]
-		line.draw(get_canvas_item(), Vector2(6.0, 12.0 + float(index) * LINE_HEIGHT - line.get_line_ascent()), color)
-	if _selected_mode != "micro":
+	if _draw_probe_enabled:
+		var after_fallback: int = Time.get_ticks_usec()
+		_draw_probe_records[_draw_probe_slot + 3] = after_fallback - stage_started
+		stage_started = after_fallback
+	if not _draw_probe_enabled or _draw_probe_variant != "graph_only":
+		if _draw_probe_enabled: _draw_probe_records[_draw_probe_slot + 16] = _lines.size()
+		for index: int in range(_lines.size()):
+			var color: Color = TEXT
+			if index == 1 and _selected_mode != "micro":
+				color = NATIVE_COLOR if str(_display_data.get("state", model.latest.get("state", ""))) == "RUN" else PUBLICATION_COLOR
+			var line: TextLine = _shaped_lines[index]
+			line.draw(get_canvas_item(), Vector2(6.0, 12.0 + float(index) * LINE_HEIGHT - line.get_line_ascent()), color)
+	if _draw_probe_enabled:
+		_draw_probe_records[_draw_probe_slot + 4] = Time.get_ticks_usec() - stage_started
+	if _selected_mode != "micro" and (not _draw_probe_enabled or _draw_probe_variant != "text_only"):
 		var chart_y: float = 6.0 + float(_lines.size()) * LINE_HEIGHT
 		var chart_width: float = (size.x - 16.0) / 3.0
+		if _draw_probe_enabled: _draw_probe_chart = 0
 		_draw_chart(Rect2(6.0, chart_y, chart_width, 27.0), "F ms", _history.get("frame_peak_ms", PackedFloat64Array()), FRAME_COLOR, 16.667)
+		if _draw_probe_enabled: _draw_probe_chart = 1
 		_draw_chart(Rect2(8.0 + chart_width, chart_y, chart_width, 27.0), "N /s", _history.get("native_steps_per_second", PackedFloat64Array()), NATIVE_COLOR, 60.0)
+		if _draw_probe_enabled: _draw_probe_chart = 2
 		_draw_chart(Rect2(10.0 + chart_width * 2.0, chart_y, chart_width, 27.0), "P Hz", _history.get("material_publications_per_second", PackedFloat64Array()), PUBLICATION_COLOR, 30.0)
+	if _draw_probe_enabled:
+		_draw_probe_next = (_draw_probe_next + 1) % DRAW_PROBE_CAPACITY
+		_draw_probe_count = mini(_draw_probe_count + 1, DRAW_PROBE_CAPACITY)
+		_draw_probe_total += 1
 	_latest_draw_usec = Time.get_ticks_usec() - started
+	if _draw_probe_enabled:
+		_draw_probe_records[_draw_probe_slot + 1] = _latest_draw_usec
 	_draw_usec += _latest_draw_usec
 	_draw_calls += 1
 
 
 func _draw_chart(area: Rect2, label: String, _values: PackedFloat64Array, color: Color, _floor_scale: float) -> void:
+	var stage_started: int = Time.get_ticks_usec() if _draw_probe_enabled else 0
 	draw_rect(area, Color(0.08, 0.11, 0.13, 0.55))
+	if _draw_probe_enabled:
+		var after_panel: int = Time.get_ticks_usec()
+		_draw_probe_records[_draw_probe_slot + 5 + _draw_probe_chart * 3] = after_panel - stage_started
+		stage_started = after_panel
 	if not _chart_cache.has(label):
 		return
 	var chart: Dictionary = _chart_cache[label]
 	var segments: PackedVector2Array = chart.segments
 	if not segments.is_empty():
 		draw_multiline(segments, color, 1.0, false)
+		if _draw_probe_enabled: _draw_probe_records[_draw_probe_slot + 17] += 1
+	if _draw_probe_enabled:
+		var after_geometry: int = Time.get_ticks_usec()
+		_draw_probe_records[_draw_probe_slot + 6 + _draw_probe_chart * 3] = after_geometry - stage_started
+		stage_started = after_geometry
 	var shaped: TextLine = chart.label
 	shaped.draw(get_canvas_item(), area.position + Vector2(2.0, 9.0 - shaped.get_line_ascent()), DIM)
+	if _draw_probe_enabled:
+		_draw_probe_records[_draw_probe_slot + 7 + _draw_probe_chart * 3] = Time.get_ticks_usec() - stage_started
 
 
 func reset_observations() -> void:
@@ -497,6 +602,8 @@ func bookmark(label: String = "") -> Dictionary:
 
 
 func capture_snapshot(label: String = "") -> Dictionary:
+	if enabled:
+		sample_now(-1, false, true)
 	var captured := {"label":label.strip_edges().left(120), "captured_usec":Time.get_ticks_usec(),
 		"mode":presentation_mode(), "metrics":model.latest.duplicate(true), "history":model.history()}
 	if _capture_a.is_empty():
@@ -523,6 +630,8 @@ func compare_snapshot() -> Dictionary:
 
 
 func diagnostic_report() -> Dictionary:
+	if enabled:
+		sample_now(-1, false, true)
 	var version: Dictionary = Engine.get_version_info()
 	return {"schema":"workbench-observer-report-v2", "source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"engine":version.string, "platform":OS.get_name(), "display":DisplayServer.get_name(),
