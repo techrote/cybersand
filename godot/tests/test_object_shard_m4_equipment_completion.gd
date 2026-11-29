@@ -245,6 +245,10 @@ func _run() -> void:
 		"the delayed genuine request applies exactly on the next completed native interval")
 	f.expect(_copied_equipment().get("projectiles",[]).size()==2,
 		"two source-bound requests create exactly two actual native payloads across two intervals")
+	var main_equipment: Dictionary = f.bench.actor_observation(1).equipment
+	f.expect(int(main_equipment.get("accepted_uses",-1))==1 and not main_equipment.get("pending",true) \
+		and main_equipment.get("last_receipt",{}).get("request_id","")==request_id,
+		"the ordinary native equipment receipt retires Main's matching request exactly once before another input edge")
 	evidence.cutoff = {"delayed_command":delayed_command,"later_delivery":later_delivery,
 		"receipt":later_applied,"completion_receipt":f.runtime().last_receipt.duplicate(true),
 		"transport":f.host.transport_records.duplicate(true),

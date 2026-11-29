@@ -4,11 +4,23 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## ObjectShard accepted-main convergence — 2026-11-29
+
+The [dedicated M4 convergence](objectshard-mainline-convergence.md) combines
+accepted main `ac17b84c269614e161a387eca255b3d8d199de12` and original M4 #754
+`ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`. Preserve accepted PUBPRES publication,
+physical Actor Compose, RAMCACHE, Strata, SWARM and Art/Architecture paths.
+The [new evidence ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md)
+owns this integration's exact qualification and portable Windows identities.
+The original M4 implementation/evidence and the owner's separate performance
+branch remain preserved. Keep Draft/HOLD: no merge, default enablement, M5 debris
+demotion or physical acceptance is implied.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
@@ -63,11 +75,12 @@ remains unresolved. Do not claim zero inactive-edit overhead or TITAN RTX
 performance from hosted results. Source, local, hosted, package and physical
 owner claims remain distinct. Saved starts remain construction recipes.
 
-Merge preparation now reconciles ObjectShard M4 against accepted main
+The earlier 28 November merge preparation reconciled ObjectShard M4 against accepted main
 `50e3bcb839211eac2abe1e065750cbcba4d36f8c`, including accepted RAMCACHE,
 Strata Theatre and portable-evaluator work. Shared Workbench semantics are
-explicitly combined rather than selected wholesale. PUBPRES remains excluded
-from the integration candidate. Combined-source qualification, guarded native
+explicitly combined rather than selected wholesale. PUBPRES was excluded
+from that predecessor; the 29 November mission above integrates accepted PUBPRES.
+Combined-source qualification, guarded native
 publication when required and a fresh extracted Windows evaluator remain merge
 gates; M5 debris demotion remains a separate successor. Preserve failed
 campaigns and every source-bound evidence identity.

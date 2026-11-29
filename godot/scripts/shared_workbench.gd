@@ -540,7 +540,7 @@ func ensure_strata() -> Node:
 
 func open_strata() -> void:
 	if object_shard_m4_port.enabled:
-		refuse("Strata Theatre cannot share an active ObjectShard structural owner. Restore or load an ordinary Workbench start first.")
+		refuse("Strata Theatre cannot share an active ObjectShard structural owner. Open a fresh ordinary Workbench with Structures off first.")
 		return
 	if host.has_method(&"persistent_operation_allowed"):
 		var reason: String = host.call(&"persistent_operation_allowed", "strata", {})

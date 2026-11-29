@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-11-29",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
     "operations/ramcache-strata-integration.md",
@@ -10,6 +10,7 @@
     "operations/objectshard-m3-preflight-playtest.md",
     "research/objectshard-m4-workbench.md",
     "operations/objectshard-workbench-playtest.md",
+    "operations/objectshard-mainline-convergence.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
     "operations/swarm005-workbench-playtest.md",

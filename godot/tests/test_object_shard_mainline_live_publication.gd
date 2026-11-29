@@ -13,16 +13,32 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _sleeping() -> bool:
-	for shard: Dictionary in f.frame().get("shards",[]):
-		if shard.get("has_body",false) and shard.get("sleeping",false): return true
-	return false
+	return not _sleeping_target().is_empty()
 
 func _target() -> Dictionary:
 	return f.moving_target(7) if f.coherent() else {}
 
+func _sleeping_target() -> Dictionary:
+	var target: Dictionary = _target()
+	if target.is_empty() or not f.runtime().bridge.bodies.has(int(target.owner)): return {}
+	var body: Dictionary = f.runtime().bridge.bodies[int(target.owner)]
+	return target if bool(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING)) else {}
+
 func _last_native() -> Dictionary:
 	var results: Array = f.bench.object_shard_m4_port.results
 	return {} if results.is_empty() else results.back().get("native_receipt",{}).duplicate(true)
+
+func _capture() -> void:
+	if DisplayServer.get_name()=="headless": return
+	await RenderingServer.frame_post_draw
+	var output: String = OS.get_environment("CYBERSAND_TEST_ARTIFACT_DIR")
+	if output.is_empty(): return
+	DirAccess.make_dir_recursive_absolute(output)
+	var path: String = output.path_join("live-sleeping-cuts.png")
+	var frame: Image = root.get_texture().get_image()
+	f.expect(frame.save_png(path)==OK,"actual renderer framebuffer after repeated sleeping-body cuts retained")
+	evidence.framebuffer = {"sha256":FileAccess.get_sha256(path),"size":frame.get_size(),
+		"scope":"actual rendered Workbench capture; no physical monitor acceptance"}
 
 func _run() -> void:
 	input = InputFixture.new(self)
@@ -68,20 +84,27 @@ func _run() -> void:
 	var erased: int = 0
 	var cuts: Array[Dictionary] = []
 	for repeat: int in range(3):
-		target = _target()
-		if not f.expect(not target.is_empty(),"fresh current visible target for repeated sleeping-fragment cut"):
+		if repeat>0:
+			if not f.play() or not await f.until(_sleeping,"edited target body naturally returns to sleep") \
+				or not await f.pause(): await _finish(); return
+		target = _sleeping_target()
+		if not f.expect(not target.is_empty(),"fresh visible cut target is the same actually sleeping Rapier body"):
 			await _finish(); return
 		if not await input.tap(Vector2(target.position),MOUSE_BUTTON_RIGHT):
 			await _finish(); return
 		var receipt: Dictionary = _last_native()
-		f.expect(receipt.get("domain")=="body" and int(receipt.get("removed_cells",0))>0 \
+		f.expect(int(receipt.get("owner",-1))==int(target.owner) and int(receipt.get("removed_cells",0))>0 \
 			and int(receipt.get("geometry_rebuilds",-1))==1,
 			"each repeated owned cut has one real material debit and collider reconstruction")
+		var body: Dictionary = f.runtime().bridge.bodies.get(int(target.owner),{})
+		var sleeping_after: bool = not body.is_empty() and bool(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING))
+		f.expect(not body.is_empty() and not sleeping_after,"changed sleeping-body geometry wakes the exact surviving Rapier body")
 		erased += int(receipt.get("removed_cells",0))
-		cuts.append(receipt)
+		cuts.append({"target":target,"sleeping_before":true,"sleeping_after":sleeping_after,"native_receipt":receipt})
 		if not await f.pause(): await _finish(); return
 	f.expect(f.material_count(7)==initial_wood-erased,"independent visible inventory equals exact acknowledged body debits")
 	evidence.repeated_cuts = cuts
+	await _capture()
 	f.bench._tool.select(0)
 	f.bench._brush.value = 2
 	f.expect(f.bench.paint(Vector2i(340,100),CyberCellWorld.SAND),"ordinary Sand painting stays available beside edited owned material")
@@ -120,9 +143,15 @@ func _run() -> void:
 		await _finish(); return
 	input.select_tool(0,1)
 	if not f.play(): await _finish(); return
+	var before_retirement: int = input.admitted_count()
 	input.press(Vector2(target.position),MOUSE_BUTTON_RIGHT)
 	input.move(Vector2(target.position)+Vector2(8,0))
+	if not await f.until(func(): return input.admitted_count()>before_retirement \
+		and f.bench.object_shard_m4_port.pending_count()>0,
+		"replacement captures an admitted native edit still awaiting its acknowledged completion"):
+		input.release(true); await _finish(); return
 	evidence.retirement_edit_state = f.bench.object_shard_edit_diagnostics()
+	evidence.retirement_native_state = f.diagnostics()
 	if not f.expect(f.bench.restore_start(),"ordinary replacement cancels pending pointer intent and retires structural ownership") \
 		or not await f.until(f.installed,"replacement native authored World installs"):
 		input.release(true); await _finish(); return

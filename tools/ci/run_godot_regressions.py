@@ -835,7 +835,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     process_env["CYBERSAND_TEST_ARTIFACT_DIR"] = str(
         (output_dir / (case.name + "-artifacts")).resolve()
     )
-    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition"}
+    if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition",
+                     "test_object_shard_mainline_actor_publication", "test_object_shard_mainline_live_publication",
+                     "test_object_shard_mainline_capacity"}
             or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
         # registered owner settings and keep each process's own evidence.

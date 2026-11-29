@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-29",
+  "scope": "Additive authored development questions for ObjectShard accepted-main convergence; not held-out evidence. Original M4 and PUBPRES question sets remain unchanged.",
+  "questions": [
+    {
+      "id": "OBJECTSHARDMAIN-01",
+      "query": "How does ObjectShard M4 accepted-main convergence distinguish physical Actor Compose members from structural material bodies?",
+      "canonical": ["operations/objectshard-mainline-convergence.md"],
+      "facts": [
+        "Ordinary actors use immutable completed physical-owner pose receipts while structural pixels require matching acknowledged native material and installed geometry.",
+        "Both use the accepted submitted physical-pixel camera, one native World owner and Main's existing Rapier space; structural capacity remains 16 bodies."
+      ],
+      "sources": ["operations/objectshard-mainline-convergence.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "OBJECTSHARDMAIN-02",
+      "query": "Can a PUBPRES early physics or coupling-only response consume ObjectShard M4's final native tick or equipment receipt?",
+      "canonical": ["operations/objectshard-mainline-convergence.md"],
+      "facts": [
+        "The pinned final M4 sample authorizes one native tick after real segmented Rapier motion and native acknowledgments; coupling-only responses cannot consume that permission.",
+        "Early packets retain no material identity. M4 consumes same-World and same-epoch ordinary equipment feedback separately through the existing exact request-token validator before its next controls."
+      ],
+      "sources": ["operations/objectshard-mainline-convergence.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "OBJECTSHARDMAIN-03",
+      "query": "Can the accepted-main ObjectShard integration load layered Strata or persist moving fragments through RAMCACHE Save and reopen?",
+      "canonical": ["operations/objectshard-mainline-convergence.md"],
+      "facts": [
+        "Persistent Areas refuse live structural ownership and layered Strata refuses enabled Structures through both its visible controls and direct document loading.",
+        "Restore retains structural mode; a fresh ordinary Workbench with Structures off is needed for Strata. Saved starts reconstruct authoring, not moving or sleeping body inventory and velocities."
+      ],
+      "sources": ["operations/objectshard-mainline-convergence.md"],
+      "revision_sensitive": true
+    },
+    {
+      "id": "OBJECTSHARDMAIN-04",
+      "query": "Does ObjectShard accepted-main convergence permit a merge, default activation, M5 debris demotion or TITAN RTX physical acceptance after hosted Windows qualification?",
+      "canonical": ["operations/objectshard-mainline-convergence.md"],
+      "facts": [
+        "The integration remains Draft/HOLD; hosted, downloaded-evaluator and physical-owner acceptance are separate claims tied to exact source and archive.",
+        "Hosted performance does not predict TITAN RTX performance. No merge or default activation is authorized and M5 debris demotion remains separate issue 795."
+      ],
+      "sources": ["operations/objectshard-mainline-convergence.md"],
+      "revision_sensitive": true
+    }
+  ]
+}

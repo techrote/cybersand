@@ -3968,6 +3968,16 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 		if physical_actor_session != null:
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
+			if object_shard_m4_runtime.owns_terrain() and latest_snapshot != null and latest_snapshot != snapshot \
+					and not latest_snapshot.simulation_failed \
+					and latest_snapshot.rigid_body_epoch == snapshot.rigid_body_epoch \
+					and latest_snapshot.physics_world_generation == snapshot.physics_world_generation:
+				# PUBPRES's early GCR packet deliberately carries no equipment
+				# result. The ordinary immutable publication retains those native
+				# receipts. Retire only their matching equipment tokens before the
+				# next structural interval consumes controls; no material packet
+				# becomes a physics pose, and repeated receipt delivery is inert.
+				physical_actor_session.accept_equipment_feedback(latest_snapshot.physical_usables)
 		return
 	rapier_bridge.apply_cellular_results(
 		snapshot.serial,

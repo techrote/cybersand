@@ -198,7 +198,7 @@ jobs:
         test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
         timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check > evidence/material-compatibility-gate.json
         timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compiler.py --check > evidence/material-catalogue-check.json
-        python3 tools/objectshard/run_native_tests.py --output evidence/native --compiler g++-13 --sanitize --suite all --suite world --jobs 2 --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
+        python3 tools/objectshard/run_native_tests.py --output evidence/native --compiler g++-13 --sanitize --verify-empty-derived --suite all --suite world --jobs 2 --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
         python3 tools/objectshard/run_benchmarks.py --output evidence/retained-lab-native-budgets --compiler g++-13 --jobs 2 --ticks 1200 --repetitions 3 --qualify --timeout "$(python3 tools/ci/execution_policy.py seconds native_case_seconds)" --build-timeout "$(python3 tools/ci/execution_policy.py seconds native_compile_seconds)"
         python3 -m unittest discover -s tools/objectshard -p 'test_*.py' -v > evidence/qualification-contracts.log 2>&1
         timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py' -v > evidence/material-compatibility.log 2>&1
@@ -260,6 +260,7 @@ jobs:
         python3 -m unittest discover -s tools/ci -p 'test_portable_authoring_environment.py' > build/mainline-source/compiler-environment-tests.log 2>&1
         git diff --check HEAD
         python3 -m unittest discover -s tools/objectshard_mainline -p 'test_*.py' > build/mainline-source/objectshard-mainline-tests.log 2>&1
+        python3 -m unittest discover -s tools/objectshard -p 'test_*.py' > build/mainline-source/objectshard-driver-tests.log 2>&1
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()
       with:
@@ -618,6 +619,9 @@ jobs:
     - m4-windows
     - features-linux
     - features-windows
+    - publication-linux
+    - publication-windows
+    - performance-linux
     if: needs.admission.outputs.phase == 'delivery'
     runs-on: windows-2022
     timeout-minutes: 75
@@ -757,7 +761,7 @@ jobs:
     - package-windows
     if: needs.admission.outputs.phase == 'delivery'
     runs-on: windows-2022
-    timeout-minutes: 160
+    timeout-minutes: 240
     defaults:
       run:
         shell: pwsh
@@ -847,6 +851,9 @@ jobs:
     - production-linux
     - production-windows
     - extracted-windows
+    - publication-linux
+    - publication-windows
+    - performance-linux
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -885,3 +892,153 @@ jobs:
         git commit -m 'Publish source-matched ObjectShard mainline convergence runtimes'
         test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
         git push --force-with-lease="$GITHUB_REF:$GITHUB_SHA" origin "HEAD:$GITHUB_REF"
+  publication-linux:
+    name: Accepted publication and actor graphical controls on Linux
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      CXX: g++-13
+      CC: gcc-13
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-linux-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$RUNNER_TEMP/mainline-graphics"
+    - name: Replay accepted publication, physical actor and foreground graphical controls
+      run: |
+        xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 tools/objectshard_mainline/run_publication.py --source "$PWD" --runtime "$BOUND_RUNTIME" --engine "$GODOT_EXE" --output "$RUNNER_TEMP/mainline-publication"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-publication-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-publication/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  publication-windows:
+    name: Accepted publication and actor graphical controls on Windows
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: windows-2022
+    timeout-minutes: 110
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CYBERSAND_LAB_CXX: C:\mingw64\bin\g++.exe
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-windows-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned dependency acquisition failed' }
+        python tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$env:RUNNER_TEMP/mainline-graphics"
+        if ($LASTEXITCODE -ne 0) { throw 'Pinned source/build/engine admission failed' }
+    - name: Replay accepted publication, physical actor and foreground graphical controls
+      run: |
+        python tools/objectshard_mainline/run_publication.py --source "$PWD" --runtime $env:BOUND_RUNTIME --engine $env:GODOT_EXE --output "$env:RUNNER_TEMP/mainline-publication"
+        if ($LASTEXITCODE -ne 0) { throw "Accepted publication/actor assertion failed" }
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-publication-windows-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-publication/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn
+  performance-linux:
+    name: Source-matched M4 and accepted-main representative performance
+    needs:
+    - admission
+    - runtimes
+    if: always() && needs.admission.result == 'success' && (needs.admission.outputs.phase == 'qualify' || (needs.admission.outputs.phase
+      == 'delivery' && needs.runtimes.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+      CXX: g++-13
+      CC: gcc-13
+    steps:
+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: ${{ needs.admission.outputs.runtime_run }}
+        name: objectshard-mainline-runtimes-linux-${{ needs.admission.outputs.runtime_run }}-${{ needs.admission.outputs.runtime_attempt
+          }}
+        path: runtimes
+    - name: Materialize exact dependencies and admit original build
+      run: |
+        set -euo pipefail
+        python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/runtime-acquisition.json" --allowance-seconds 600
+        chmod +x godot/tools/gentek_reciprocal
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0
+        python3 tools/pubpres_mainline/setup_graphics.py --request-file .github/objectshard-mainline-run.json --runtime runtimes/C --output "$RUNNER_TEMP/mainline-graphics"
+    - name: Run isolated interleaved source-matched performance populations
+      run: |
+        set -euo pipefail
+        git worktree add --detach "$RUNNER_TEMP/perf-M" "$PUBPRES_MAIN"
+        git worktree add --detach "$RUNNER_TEMP/perf-P" "$PUBPRES_OWNER"
+        git worktree add --detach "$RUNNER_TEMP/perf-C" "$GITHUB_SHA"
+        xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 tools/objectshard_mainline/performance.py --main "$RUNNER_TEMP/perf-M" --predecessor "$RUNNER_TEMP/perf-P" --candidate "$RUNNER_TEMP/perf-C" --runtime-root runtimes --godot "$GODOT_EXE" --godot-archive "$GODOT_ARCHIVE" --rapier "$PWD/godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --output "$RUNNER_TEMP/mainline-performance" --seconds 6 --replicates 2 --render-ordinary
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: objectshard-mainline-performance-linux-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/mainline-performance/
+          ${{ runner.temp }}/mainline-graphics/GRAPHICS-SETUP.json
+          ${{ runner.temp }}/runtime-acquisition.json
+        include-hidden-files: true
+        retention-days: 90
+        if-no-files-found: warn

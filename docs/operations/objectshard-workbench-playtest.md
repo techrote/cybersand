@@ -4,11 +4,16 @@ status: Current
 document-kind: guide
 scope: Opt-in ObjectShard M4 candidate controls, authored-save scope and physical Windows evaluation
 canonical-for: [objectshard-m4-workbench-playtest]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [objectshard-m3-preflight-playtest.md, ../research/objectshard-001.md, ../audits/2026-11-24-objectshard-m4-source-recovery.md]
 ---
 
 # Destructible structures in the ordinary Workbench
+
+For the dedicated accepted-main integration, use the
+[convergence guide](objectshard-mainline-convergence.md) and its own evidence and
+portable Windows delivery. The controls below remain applicable; manifests,
+renderer choices and qualification results belong to the particular archive.
 
 This guide describes **OBJECTSHARD-M4-LIVE-EDIT-001**, the opt-in live structural
 editing candidate on PR #754. Use the complete Windows evaluator linked from

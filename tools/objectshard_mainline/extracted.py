@@ -1,6 +1,7 @@
 """Independent actual extracted Windows execution; no source-gate result reuse."""
 from __future__ import annotations
 import argparse
+import importlib.util
 import json
 import math
 import ntpath
@@ -23,8 +24,19 @@ require, digest, write_json = common.require, common.digest, common.write_json
 SCHEMA = 'objectshard-mainline-extracted-evaluator-v1'
 
 
-def launcher_observation(location, package, manifest, *, persistent=False):
+def structural_observer():
+    """Use the same held-handle observer with an explicitly different CMD."""
+    spec = importlib.util.spec_from_file_location('_objectshard_structural_cmd_observer', Path(cold.__file__))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.LAUNCHER = 'Open Structural Tower.cmd'
+    module.ARGS = '--hosted-smoke --recording on --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle'
+    return module
+
+
+def launcher_observation(location, package, manifest, *, persistent=False, structural=False, observer=cold):
     """Read the unchanged query-only observer with this launcher's explicit tree."""
+    cold = observer
     process = json.loads((location / 'process.json').read_bytes())
     for name, key in (('process.log', 'log_sha256'), ('resources.json', 'resources_sha256'), ('lifetimes.json', 'lifetimes_sha256')):
         require(digest(location / name) == process.get(key), 'Changed original Win32 observation: ' + name)
@@ -81,8 +93,40 @@ def launcher_observation(location, package, manifest, *, persistent=False):
     resources = json.loads((location / 'resources.json').read_bytes())
     cold.validate_resources(resources, process, rows)
     log = (location / 'process.log').read_text(encoding='utf-8')
-    result = accepted.validate_launcher_log(log, manifest['source_commit'], persistent=persistent)
-    if persistent:
+    result = {} if structural else accepted.validate_launcher_log(log, manifest['source_commit'], persistent=persistent)
+    if structural:
+        require(not cold.ERRORS.search(log), 'Structural startup contains an engine/script error')
+        headers = [line for line in log.splitlines() if line.startswith('Godot Engine v')]
+        require(headers == ['Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org'] * 2,
+                'Structural CMD did not run the exact importer and application')
+        devices = [line for line in log.splitlines() if line.startswith('OpenGL API ')]
+        require(len(devices) == 1 and ' - Compatibility - Using Device: ' in devices[0],
+                'Structural CMD lacks its actual graphical backend')
+        markers = [line.removeprefix('OBJECTSHARD_MAINLINE_OWNER_READY ') for line in log.splitlines()
+                   if line.startswith('OBJECTSHARD_MAINLINE_OWNER_READY ')]
+        require(len(markers) == 1, 'Missing unique actual structural startup observer')
+        ready = json.loads(markers[0])
+        require(ready.get('schema') == 'objectshard-mainline-owner-start-v1' and ready.get('ready') is True
+                and ready.get('source_commit') == manifest['source_commit'] and ready.get('scene') == 'tower'
+                and ready.get('engine_sha256') == manifest['engine']['gui']['sha256']
+                and ready.get('native_sha256') == manifest['runtime']['cybersand_runtime']['sha256']
+                and ready.get('rapier_sha256') == manifest['runtime']['rapier_runtime']['sha256']
+                and ready.get('main_sha256') == manifest['files_sha256']['source/godot/scripts/main.gd']
+                and ready.get('observer_sha256') == manifest['files_sha256']['source/tools/objectshard_mainline/owner_start.gd']
+                and ready.get('project_sha256') == manifest['files_sha256']['source/godot/project.godot']
+                and ready.get('process_id') == engines[1]['pid'] and ready.get('platform') == 'Windows'
+                and ready.get('paused') is True and ready.get('structural_enabled') is True
+                and ready.get('actor_authority') == 'physical_owner' and ready.get('display_server') != 'headless'
+                and ready.get('render_thread_inline') is True and ready.get('physical_acceptance') == 'HOLD'
+                and cold.integer(ready.get('world_generation'), 1) and cold.integer(ready.get('material_revision'))
+                and cold.integer(ready.get('render_serial'), 1)
+                and common.HEX64.fullmatch(str(ready.get('authored_setup_sha256', ''))),
+                'Actual structural startup differs from source/runtime/paused authored admission')
+        publication = ready.get('material_publication', {})
+        require(publication.get('backend') == 'full' and publication.get('full_image_slots') == 2,
+                'Structural shortcut changed accepted two-slot full publication')
+        result.update(structural_startup=ready, rendering_backend=devices[0])
+    elif persistent:
         close = process.get('persistent_close', {})
         ready = cold.persistent_readiness(log)
         engine = engines[1]
@@ -232,6 +276,30 @@ def run(args):
         source = package / 'source'
         python = package / 'dependencies/python/python.exe'
         runtime = package / 'provenance/windows'
+        structural = structural_observer()
+        structural.execute_launcher(package, output / 'structural-shortcut', qualification.inherited.metrics)
+        result['structural_shortcut'] = launcher_observation(output / 'structural-shortcut', package, manifest,
+                                                           structural=True, observer=structural)
+        write_json(output / 'structural-shortcut-verification.json', result['structural_shortcut'])
+        # Re-execute the original M4 populations and all three compound fixtures
+        # against the actual extracted Git source, native bytes and shipped
+        # engine. The package's pre-upload gate is not used as a test result.
+        m4_output = output / 'objectshard'
+        m4_command = [str(python), '-B', str(source / 'tools/objectshard_mainline/run_m4.py'),
+                      '--runtime', str(runtime), '--godot', str(package / cold.CONSOLE),
+                      '--profile', '--render', '--output', str(m4_output)]
+        with (output / 'objectshard-runner.log').open('wb') as log:
+            m4_process = subprocess.run(m4_command, cwd=source, env=env, stdout=log,
+                                        stderr=subprocess.STDOUT, timeout=10800)
+        require(m4_process.returncode == 0, 'Actual extracted native/graphical structural campaign failed')
+        m4_receipt = evaluator.verify_m4_gate(m4_output, source, runtime)
+        compounds = [case for case in m4_receipt['cases'] if case['name'].startswith('test_object_shard_mainline_')]
+        require(len(compounds) == 3 and all(case.get('requires_display') is True for case in compounds),
+                'Extracted compound scenarios were not genuinely graphical')
+        result['objectshard'] = {'record_sha256': digest(m4_output / 'qualification.json'),
+                                'command': m4_command, 'cases': len(m4_receipt['cases']),
+                                'compound_cases': [case['name'] for case in compounds],
+                                'scope': 'Fresh execution of shipped runtime and source; no source-result reuse.'}
         result['running_workshop'] = verify_workshop(package, output, manifest, env)
         result['extracted_modes'] = {}
         for mode in ('ramcache', 'strata', 'shared', 'lab'):
@@ -288,7 +356,7 @@ def run(args):
         evaluator.verify(package, pristine=False, execute_tools=True)
         result.update(status='passed', payload_after_execution='all original payload and committed source bytes verified',
                       network_isolation='not_enforced_by_this_route',
-                      scope='Actual shipped launch, native/physical initialization, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
+                      scope='Actual ordinary and structural shipped CMD launches, full M4 and three compound graphical scenarios, durable area reopening, running Workshop member and picking checks, extracted RAMCACHE/Strata/shared/Lab execution, portable native authoring, DLL resolution and local diagnostic export. Hosted graphics; no physical NVIDIA acceptance.')
     except BaseException as error:
         result.update(status='failed', error=type(error).__name__ + ': ' + str(error))
         raise

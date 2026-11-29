@@ -20,6 +20,8 @@ activation or physical owner acceptance is claimed.**
 - Previously qualified M4 application: `ba6d8de45bd4d38717d92bdece7153bff115c0f0`.
 - Original M4 evidence HEAD: `7dc6d53b5e92157e5bfa2e0f52042bbcc2fc0390`.
 - Integration branch: `integration/objectshard-m4-convergence-20261129`.
+- Dedicated [Draft/HOLD PR #797](https://github.com/techrote/cybersand/pull/797).
+- Published two-parent source merge: `ba1c448aeb9cc0a9b67c988adb1821b3eec78ac7` (tree `8ced98bf20d0f18836296174aeff80885a80824c`).
 
 The integration preserves both intake histories. The original implementation,
 its evidence and the separate Claude performance investigation remain untouched.
@@ -73,3 +75,11 @@ repeated cuts after natural sleep, foreground terrain protection, actors beside
 falling fragments, camera/brush alignment, full capacity/refusal/recovery and
 scene cancellation. Authored Save start reconstructs recipes; it does not save
 live detached damage, poses, inventory or combustion continuation.
+
+## Retained initial hosted failures
+
+The initial HOLD [campaign 46215288599](https://github.com/techrote/cybersand/actions/runs/46215288599) stopped before admission: hosted unittest discovery found zero new helper tests and exited 5. No native, graphical or package result was promoted. The new adversarial admission tests address that missing population; later campaigns remain separately identified.
+
+The corresponding [documentation run 46215307346](https://github.com/techrote/cybersand/actions/runs/46215307346) passed provider, actionlint, documentation and several existing custody gates, then correctly refused the unregistered integrated material consumer. The [reviewed transition record](material-transition.md) binds both source changes to the published merge; the frozen compatibility lock remains untouched. Subsequent execution must recheck the full gate.
+
+A local graphical setup attempt was blocked before Godot: this workspace denies display socket creation and has no usable display server. This is not a rendered application pass. The hosted Xvfb/software and Windows graphical populations provide the required actual witnesses.

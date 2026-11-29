@@ -116,6 +116,11 @@ This integration remains Draft/HOLD pending explicit owner acceptance.
 
 ## Destructible Workbench structures — Draft/HOLD candidate
 
+The [accepted-main convergence](docs/operations/objectshard-mainline-convergence.md)
+integrates M4 with accepted PUBPRES, physical Actor Compose, RAMCACHE and Strata
+boundaries on a dedicated Draft/HOLD branch. Its source-specific evidence and
+Windows evaluator are separate from the preserved #754 delivery.
+
 The opt-in [ordinary Workbench candidate](docs/operations/objectshard-workbench-playtest.md)
 adds a Structures panel, nine authored demonstration starts and unified erasing
 through terrain, collapse and sleeping fragments. Bounded native batches support

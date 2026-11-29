@@ -140,6 +140,8 @@ def parse_arguments() -> argparse.Namespace:
                         help="Concurrent compiler processes, 1–16 (default: at most 2).")
     parser.add_argument("--sanitize", action="store_true",
                         help="Enable AddressSanitizer and UndefinedBehaviorSanitizer; requires compiler support.")
+    parser.add_argument("--verify-empty-derived", action="store_true",
+                        help="Execute accepted-main Wave derived-Empty invariants in every native object.")
     parser.add_argument("--timeout", type=float, default=180,
                         help="Timeout in seconds for each test executable (default: 180).")
     parser.add_argument("--build-timeout", type=float, default=420,
@@ -183,6 +185,8 @@ def main() -> int:
     flags = ["-std=c++20", "-O1", "-g", "-pthread", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
     if args.sanitize:
         flags.extend(["-fsanitize=address,undefined", "-fno-omit-frame-pointer"])
+    if args.verify_empty_derived:
+        flags.append("-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED")
     # The established Makefile World test target does not promote warnings to
     # errors. Preserve that policy for its unchanged test translation units
     # (which contain existing range-loop-copy warnings), while keeping every

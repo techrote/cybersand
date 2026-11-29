@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import zipfile
@@ -106,7 +107,7 @@ def verify_m4_gate(folder: Path, source: Path, runtime: Path) -> dict:
     """Re-read successful process receipts and their original log bytes."""
     record = json.loads((folder / 'qualification.json').read_bytes())
     identity = common.source_identity(source)
-    native, _ = common.runtime_record(source, runtime, 'windows')
+    native, checked = common.runtime_record(source, runtime, 'windows')
     require(record.get('schema') == 'objectshard-m4-workbench-qualification-v1'
             and record.get('status') == 'passed' and record.get('failures') == []
             and record.get('source_commit') == identity['source_commit']
@@ -115,23 +116,59 @@ def verify_m4_gate(folder: Path, source: Path, runtime: Path) -> dict:
             and record['runtime'].get('native_sha256') == native['runtime_sha256']
             and record.get('native_source_inputs') == native['source_inputs_sha256'],
             'M4 qualification is incomplete or belongs to another source/runtime')
+    admission = record.get('mainline_admission', {})
+    require(admission.get('schema') == 'objectshard-mainline-m4-native-admission-v1'
+            and all(admission.get('source', {}).get(key) == value for key, value in identity.items())
+            and admission.get('original_build_source') == native['source_commit']
+            and admission.get('original_build_receipt_sha256') == digest(runtime / 'PUBPRES-RUNTIME.json')
+            and admission.get('native_input_binding') == checked['application_binding']
+            and admission.get('selectors') == common.SELECTORS
+            and admission.get('physical_acceptance') == 'HOLD',
+            'Missing or foreign complete-native-build admission for M4 execution')
     cases = record.get('cases', [])
     names = [case.get('name') for case in cases]
-    required = {'test_object_shard_m4_workbench_completion', 'test_object_shard_m4_capacity_recovery',
-                'test_object_shard_m4_live_input', 'test_object_shard_m4_live_tools',
-                'test_object_shard_m4_live_stress', 'test_object_shard_m4_actor_clock',
-                'm4_fresh_authored_reopen'}
+    # The mission wrapper only adds cases to the complete original assertion
+    # inventory. The original graphical route explicitly qualifies long_burn
+    # in its headless partner, so retain exactly that existing exception.
+    import run_m4
+    required = {name for name, _ in (*run_m4.inherited.FOCUSED, *run_m4.COMPOUND)
+                if not (record.get('render_requested') is True and name.endswith('long_burn'))}
+    required.update(('m4_workbench_import', 'm4_fresh_authored_reopen',
+                     'test_object_shard_m4_optional_diagnostics_cli'))
+    schemas = dict((*run_m4.inherited.FOCUSED, *run_m4.COMPOUND))
+    schemas.update(m4_fresh_authored_reopen='objectshard-m4-fresh-authored-reopen-v1',
+                   test_object_shard_m4_optional_diagnostics_cli='objectshard-m4-optional-diagnostics-v1')
     require(len(names) == len(set(names)) and required <= set(names), 'Incomplete M4 case inventory')
+    scripts = record.get('executed_script_inputs', {})
+    required_scripts = {'godot/tests/' + name + '.gd' for name in required if name.startswith('test_')
+                        and name != 'test_object_shard_m4_optional_diagnostics_cli'}
+    required_scripts.update(('godot/tests/fixtures/object_shard_m4_authored_reopen.gd',
+                             'tools/objectshard/qualify_workbench.py', 'tools/objectshard_mainline/run_m4.py',
+                             'tools/objectshard_mainline/common.py'))
+    require(isinstance(scripts, dict) and required_scripts <= set(scripts),
+            'M4 execution lacks its complete required script custody')
+    for name, wanted in scripts.items():
+        path = source / safe(name)
+        require(common.HEX64.fullmatch(str(wanted)) and path.is_file() and not path.is_symlink()
+                and digest(path) == wanted, 'Changed M4 executed source: ' + name)
     for case in cases:
         log = folder / safe(case['log'])
         require(case.get('status') == 'passed' and case.get('returncode') == 0
                 and case.get('natural_completion') is True and not case.get('skip_messages')
                 and case.get('diagnostic_error') in (None, False, '')
+                and all(case.get(key) is None for key in ('launch_error', 'capture_error', 'timeout_diagnostic_error'))
                 and digest(log) == case.get('log_sha256'), 'Changed or unsuccessful M4 case: ' + case['name'])
+        raw = log.read_text(encoding='utf-8', errors='strict')
+        require(not run_m4.inherited.runner.case_diagnostic_error(case['name'], raw, 0)
+                and not any(re.search(r'\bskipped\b|^\s*SKIP\b', line, re.IGNORECASE) for line in raw.splitlines()),
+                'Original M4 process output contains a failure or skip: ' + case['name'])
+        if case['name'] in schemas:
+            require(case.get('receipt', {}).get('schema') == schemas[case['name']],
+                    'Missing actual semantic completion: ' + case['name'])
         if 'receipt' in case:
             wanted = case['receipt']
             found = []
-            for line in log.read_text(encoding='utf-8', errors='replace').splitlines():
+            for line in raw.splitlines():
                 try:
                     value = json.loads(line)
                 except json.JSONDecodeError:
@@ -162,7 +199,9 @@ shortcuts. These are authored starts, not saved live simulation checkpoints.
 
 ## Short owner route
 
-1. Cut tower supports with Eraser, then Play. Watch falling and settling bodies.
+1. Click Play once to start Structures. Cut the tower supports with Eraser while
+   running, or pause after starting to place a precise cut. Watch falling and
+   settling bodies after resuming.
 2. Continue dragging through terrain and falling material. Release, change tool,
    move the camera and pause; no old stroke should restart by itself.
 3. Cut settled fragments repeatedly. Geometry, visible material and picking

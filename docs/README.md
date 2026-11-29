@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -765,6 +765,13 @@ and routed to their real physics owner instead of being hidden in interaction ru
 
 
 ## ObjectShard ordinary Workbench candidate and retained laboratories
+
+The current [accepted-main convergence](operations/objectshard-mainline-convergence.md)
+joins M4 with accepted PUBPRES and physical Actor Compose while retaining
+RAMCACHE/Strata ownership boundaries. Its [evidence ledger](audits/objectshard-m4-mainline-convergence-20261129/README.md)
+records the separate source, runtime, campaign and Windows delivery. Keep the
+integration Draft/HOLD; physical owner acceptance and default activation remain
+separate.
 
 The [M4 ordinary Workbench contract](research/objectshard-m4-workbench.md) owns
 the Draft/HOLD same-World integration, Main-space physics, occupancy composition,

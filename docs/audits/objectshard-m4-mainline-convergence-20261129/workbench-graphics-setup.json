@@ -1,0 +1,42 @@
+{
+  "schema": "objectshard-mainline-local-graphics-setup-v1",
+  "status": "blocked",
+  "date": "2026-11-29",
+  "display_available": false,
+  "xvfb_available": false,
+  "xorg_available": "/usr/lib/xorg/Xorg",
+  "dummy_driver_available": true,
+  "software_mesa_available": true,
+  "xorg_exit_code": 1,
+  "failure": "Xorg cannot establish listening sockets; independent socket.socket(AF_UNIX, SOCK_STREAM) probe raises PermissionError [Errno 1] Operation not permitted before bind",
+  "apt_get_update_exit_code": 100,
+  "apt_get_update_failure": "Unable to read /etc/apt/apt.conf.d/80-applied-apt-retries; /var/lib/apt/lists/partial missing",
+  "engine_started_for_graphics": false,
+  "graphical_tests_executed": false,
+  "requested_cases": [
+    "test_object_shard_m4_edit_preview_render",
+    "test_object_shard_m4_live_input",
+    "test_object_shard_mainline_actor_publication",
+    "test_object_shard_mainline_live_publication",
+    "test_object_shard_mainline_capacity"
+  ],
+  "scope": "Local execution environment setup failure; no native, rendered, Windows or physical acceptance is inferred",
+  "files": [
+    {
+      "path": "xorg.conf",
+      "sha256": "224727211fe7eb4b5ed0be06e602f95ada98a5e3221ef2d0f28469120ef4af90",
+      "bytes": 692
+    },
+    {
+      "path": "xorg-process.log",
+      "sha256": "87908eab68e5a1d445d2a6b9de887ad8cd36c40efe5fcd57a7f630438eadbf75",
+      "bytes": 815
+    },
+    {
+      "path": "xorg.log",
+      "sha256": "5eb5af49932fc4ded43cd727e5cd1fe504412faa3dac701b6421028c1e666560",
+      "bytes": 971
+    }
+  ],
+  "raw_evidence_location": "/workspace/scratch/cec9ff291143/review-workbench/graphics"
+}

@@ -12,6 +12,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -26,6 +27,20 @@ COMPOUND = (
     ('test_object_shard_mainline_live_publication', 'objectshard-mainline-live-publication-v1'),
     ('test_object_shard_mainline_capacity', 'objectshard-mainline-capacity-v1'),
 )
+
+
+@contextlib.contextmanager
+def selected_execution_environment():
+    """Give every original child the explicit accepted controls, then restore."""
+    previous = dict(os.environ)
+    selected = common.selected_environment(previous)
+    os.environ.clear()
+    os.environ.update(selected)
+    try:
+        yield selected
+    finally:
+        os.environ.clear()
+        os.environ.update(previous)
 
 
 @contextlib.contextmanager
@@ -46,6 +61,7 @@ def bind(runtime: Path):
             'path': manifest_name, 'sha256': common.digest(ROOT / manifest_name),
             'committed_sha256': hashlib.sha256(original_manifest).hexdigest()},
         'assertion_population': 'original tools/objectshard/qualify_workbench.py; unchanged',
+        'selectors': dict(common.SELECTORS),
         'physical_acceptance': 'HOLD',
     }
 
@@ -68,7 +84,9 @@ def bind(runtime: Path):
         return {**overlay, 'original_build_receipt': admission}
 
     def committed_inputs():
-        scopes = ('godot', 'tools/objectshard', 'tools/objectshard_mainline', 'tools/ci', 'materials/catalogue')
+        scopes = ('godot', 'tools/objectshard', 'tools/objectshard_mainline', 'tools/ci', 'materials/catalogue',
+                  'tools/pubpres_mainline', 'tools/pubpres_playability_build', 'tools/pubpres_playability_review',
+                  'tools/pubpres_final_recovery', 'tools/pubpres_final', 'tools/pubpres_playability', 'tools/pubpres003')
         paths = common.git(ROOT, 'ls-files', '-z', '--', *scopes).decode().split('\0')
         selected = sorted(p for p in paths if p and '/bin/' not in p and '/.godot/' not in p
                           and Path(p).suffix in ('.gd', '.tscn', '.godot', '.py', '.json', '.gdextension', '.gdshader'))
@@ -86,8 +104,9 @@ def bind(runtime: Path):
     inherited.FOCUSED = (*inherited.FOCUSED, *COMPOUND)
     inherited.ADDITIONAL_GRAPHICAL_CASES = frozenset(name for name, _ in COMPOUND)
     try:
-        yield admission
-        confirm()
+        with selected_execution_environment():
+            yield admission
+            confirm()
     finally:
         (inherited.verify_linux_receipt, inherited.native.verify, inherited.committed_inputs,
          inherited.FOCUSED, inherited.ADDITIONAL_GRAPHICAL_CASES) = saved

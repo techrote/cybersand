@@ -4,11 +4,17 @@ status: Current
 document-kind: contract
 scope: Draft/HOLD same-World destructible architecture, main-space Rapier, composed occupancy, moving edits and scoped lifecycle; qualification is source-bound and physical owner acceptance is separate
 canonical-for: [objectshard-m4-workbench-integration, objectshard-m4-owner-protocol, objectshard-m4-performance-evidence]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [objectshard-001.md, objectshard-m3-preflight.md, ../operations/objectshard-workbench-playtest.md, ../audits/2026-11-24-objectshard-m4-source-recovery.md, ../audits/2026-11-24-objectshard-m4-world-transition.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
 # ObjectShard M4 ordinary Workbench integration
+
+The [29 November accepted-main convergence](../operations/objectshard-mainline-convergence.md)
+integrates this contract with accepted PUBPRES and physical Actor Compose on a
+separate Draft/HOLD branch. Its source-specific qualification is recorded in the
+[new ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md).
+The predecessor records below retain their exact original application scope.
 
 **Qualified live structural editing evaluator; PR #754 remains Draft/HOLD.** This contract
 describes the opt-in ordinary Workbench implementation, including the bounded

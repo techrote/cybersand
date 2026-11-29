@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -35,6 +35,12 @@ the general frozen evaluation set and earlier mission questions remain unchanged
 | Can persistent profiles contain Strata layers, and which native runtime does the integrated application use? | [Ownership boundaries and native identity](../operations/ramcache-strata-integration.md#source-and-ownership-boundaries) |
 
 ## ObjectShard M4 ordinary Workbench — Draft/HOLD
+
+The [accepted-main convergence](../operations/objectshard-mainline-convergence.md)
+owns compatibility with accepted PUBPRES physical actors and two-slot material
+publication, structural editing camera identity, and RAMCACHE/Strata refusal
+boundaries. Its [additive questions](retrieval-questions-objectshard-mainline.json)
+keep integration qualification separate from original M4 and PUBPRES evidence.
 
 | Question | Canonical route |
 | --- | --- |

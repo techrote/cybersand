@@ -36,7 +36,10 @@ class ObjectShardPublicationTests(unittest.TestCase):
                    if any(helper in path.read_text(encoding="utf-8") for helper in
                           ("object_shard_m4_workbench_fixture.gd", "object_shard_m4_live_input_fixture.gd"))}
         self.assertEqual(aimed, mounted | {"test_object_shard_m4_workbench_scene_refusal",
-                                          "test_object_shard_m4_material_only_workbench"})
+                                          "test_object_shard_m4_material_only_workbench",
+                                          "test_object_shard_mainline_actor_publication",
+                                          "test_object_shard_mainline_live_publication",
+                                          "test_object_shard_mainline_capacity"})
         for name in aimed:
             self.assertEqual(cases[name].flags[-2:], ("--", "--objectshard-m4-workbench"))
         self.assertNotIn("--objectshard-m4-workbench", cases["test_object_shard_m4_workbench_port"].flags)

@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-11-29
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -13,6 +13,17 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
+
+## ObjectShard M4 accepted-main convergence — 2026-11-29
+
+The [current dedicated integration](../operations/objectshard-mainline-convergence.md)
+joins accepted main `ac17b84c269614e161a387eca255b3d8d199de12` with preserved
+M4 #754 `ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`. Accepted PUBPRES publication
+and physical Actor Compose remain authoritative alongside structural material
+ownership. RAMCACHE and layered Strata keep explicit structural-owner refusal
+boundaries. The [integration ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md)
+records fresh source-specific qualification. Draft/HOLD, physical Windows
+acceptance and M5's separate successor scope remain unchanged.
 
 ## ObjectShard M4 live structural editing — 2026-11-28
 
@@ -39,10 +50,10 @@ moving-tower medians are 4.60%/6.45% lower in this short Linux campaign; the
 [performance finding](../audits/objectshard-m4-live-edit-20261128/performance-results.md)
 remains unresolved. The owner has positively evaluated this frozen live-edit archive; that observation is recorded separately from acceptance of the reconciled source.
 
-Accepted RAMCACHE, Strata Theatre and portable-package work are now the
+Accepted RAMCACHE, Strata Theatre and portable-package work were that
 reconciliation baseline. Shared Workbench ownership boundaries are combined
 explicitly, including refusal of simultaneous layered-Strata and active
-ObjectShard structural ownership. PUBPRES remains independently owned.
+ObjectShard structural ownership. The 29 November successor above adds accepted PUBPRES.
 Combined-source qualification and Windows delivery remain required before
 merger. Impact, repair, welding, stress/fatigue, M5 debris demotion and live
 body saves remain outside this mission. No Ready or default promotion is
