@@ -1,10 +1,10 @@
 {
   "schema": "wb-ergonomics-run-v1",
-  "mission": "WB-ERGONOMICS-NETGRAPH-001",
-  "accepted_main": "ac17b84c269614e161a387eca255b3d8d199de12",
+  "mission": "WB-ERGONOMICS-NETGRAPH-002",
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
   "pull_request": 796,
   "phase": "qualify-and-package",
-  "run_epoch": 6,
+  "run_epoch": 7,
   "physical_owner_evaluation": "HOLD",
   "native_changes": false
 }

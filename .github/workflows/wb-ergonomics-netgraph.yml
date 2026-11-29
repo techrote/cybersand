@@ -97,6 +97,96 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  linux-mode-observations:
+    name: linux ${{ matrix.mode }} matched observer campaign
+    needs: admission
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [micro, expanded, laboratory, survey]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Prepare exact Linux inputs
+        shell: bash
+        run: |
+          python3 tools/ci/materialize_lfs.py --expected-source "$GITHUB_SHA" --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so --include godot/tools/gentek_reciprocal --output "$RUNNER_TEMP/mode-acquisition.json" --allowance-seconds 600
+          chmod +x godot/tools/gentek_reciprocal
+          python3 tools/wb_ergonomics/setup_engine.py --output "$RUNNER_TEMP/mode-engine"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri libxi6 libxrandr2 libxcursor1 libxinerama1 libasound2t64
+      - name: Observe Linux mode in four balanced pairs per workload
+        shell: bash
+        env: {WB_MODE: '${{ matrix.mode }}'}
+        run: |
+          if [ "$WB_MODE" = survey ]; then wb_mode_args=(--survey --mode compact); else wb_mode_args=(--mode "$WB_MODE"); fi
+          xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/wb_ergonomics/benchmark.py run --source "$GITHUB_WORKSPACE" --godot "$GODOT_EXE" --output "$RUNNER_TEMP/mode-benchmark" "${wb_mode_args[@]}"
+      - name: Preserve complete mode evidence including negative observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-modes-linux-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mode-acquisition.json
+            ${{ runner.temp }}/mode-engine/ENGINE.json
+            ${{ runner.temp }}/mode-benchmark/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
+
+  windows-mode-observations:
+    name: windows ${{ matrix.mode }} matched observer campaign
+    needs: admission
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [micro, expanded, laboratory, survey]
+    runs-on: windows-2022
+    timeout-minutes: 65
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false, fetch-depth: 0, lfs: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.12'}
+      - name: Prepare exact Windows inputs
+        shell: pwsh
+        run: |
+          python tools/ci/materialize_lfs.py --expected-source $env:GITHUB_SHA --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll --include godot/tools/gentek_reciprocal.exe --output "$env:RUNNER_TEMP/mode-acquisition.json" --allowance-seconds 600
+          if ($LASTEXITCODE -ne 0) { throw 'Mode runtime acquisition failed' }
+          python tools/wb_ergonomics/setup_engine.py --output "$env:RUNNER_TEMP/mode-engine"
+          if ($LASTEXITCODE -ne 0) { throw 'Mode pinned engine acquisition failed' }
+      - name: Observe Windows mode in four balanced pairs per workload
+        shell: pwsh
+        env: {WB_MODE: '${{ matrix.mode }}'}
+        run: |
+          $wbModeArgs = if ($env:WB_MODE -eq 'survey') { @('--survey','--mode','compact') } else { @('--mode',$env:WB_MODE) }
+          python tools/wb_ergonomics/benchmark.py run --source "$PWD" --godot $env:GODOT_EXE --output "$env:RUNNER_TEMP/mode-benchmark" @wbModeArgs
+          if ($LASTEXITCODE -ne 0) { throw 'Mode matched campaign failed' }
+      - name: Preserve complete mode evidence including negative observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wb-modes-windows-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mode-acquisition.json
+            ${{ runner.temp }}/mode-engine/ENGINE.json
+            ${{ runner.temp }}/mode-benchmark/
+            !${{ runner.temp }}/**/profiles/**
+            !${{ runner.temp }}/**/profile/**
+          if-no-files-found: warn
+          retention-days: 90
+
   windows:
     name: Windows graphical interaction, matched observation and evaluator
     needs: admission

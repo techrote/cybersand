@@ -6,10 +6,21 @@ const CAPACITY: int = 96
 const REFRESH_USEC: int = 200000
 const RATE_WINDOW_USEC: int = 1000000
 const STALE_USEC: int = 2000000
+const FRAME_CAPACITY: int = 512
+const FRAME_WINDOW_USEC: int = 10000000
+const STATISTICS_USEC: int = 1000000
 
 var _times := PackedInt64Array()
 var _ticks := PackedInt64Array()
 var _publications := PackedInt64Array()
+var _physics_steps := PackedInt64Array()
+var _drawn_frames := PackedInt64Array()
+var _frame_times := PackedInt64Array()
+var _frame_intervals := PackedFloat64Array()
+var _frame_next: int = 0
+var _frame_count: int = 0
+var _last_statistics_usec: int = -1
+var frame_statistics: Dictionary = {}
 var _frame_peaks := PackedFloat64Array()
 var _frame_means := PackedFloat64Array()
 var _native_rates := PackedFloat64Array()
@@ -34,6 +45,10 @@ func _init() -> void:
 	_times.resize(CAPACITY)
 	_ticks.resize(CAPACITY)
 	_publications.resize(CAPACITY)
+	_physics_steps.resize(CAPACITY)
+	_drawn_frames.resize(CAPACITY)
+	_frame_times.resize(FRAME_CAPACITY)
+	_frame_intervals.resize(FRAME_CAPACITY)
 	_frame_peaks.resize(CAPACITY)
 	_frame_means.resize(CAPACITY)
 	_native_rates.resize(CAPACITY)
@@ -53,7 +68,10 @@ func reset(now_usec: int = -1) -> void:
 	_bucket_peak_usec = 0
 	frame_observations = 0
 	sample_count = 0
+	if _last_statistics_usec < 0 or now_usec - _last_statistics_usec >= STATISTICS_USEC:
+		_refresh_frame_statistics(now_usec)
 	latest = {}
+	_reset_frame_statistics()
 
 
 func _clear_history() -> void:
@@ -62,6 +80,8 @@ func _clear_history() -> void:
 	_times.fill(-1)
 	_ticks.fill(-1)
 	_publications.fill(-1)
+	_physics_steps.fill(-1)
+	_drawn_frames.fill(-1)
 	_frame_peaks.fill(-1.0)
 	_frame_means.fill(-1.0)
 	_native_rates.fill(-1.0)
@@ -77,6 +97,10 @@ func observe_frame(now_usec: int) -> bool:
 		_bucket_frame_usec += elapsed
 		_bucket_peak_usec = maxi(_bucket_peak_usec, elapsed)
 		frame_observations += 1
+		_frame_times[_frame_next] = now_usec
+		_frame_intervals[_frame_next] = float(elapsed) / 1000.0
+		_frame_next = (_frame_next + 1) % FRAME_CAPACITY
+		_frame_count = mini(_frame_count + 1, FRAME_CAPACITY)
 	elif _last_frame_usec > now_usec:
 		reset(now_usec)
 	_last_frame_usec = now_usec
@@ -110,6 +134,7 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		# No rates, stale timings or graph joins across source replacement or
 		# counter rollback. The normal first sample is deliberately unknown.
 		_clear_history()
+		_reset_frame_statistics()
 		_world = generation
 		_previous_tick = -1
 		_previous_publication = -1
@@ -121,6 +146,8 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 	_times[slot] = now_usec
 	_ticks[slot] = tick
 	_publications[slot] = publication
+	_physics_steps[slot] = _counter(observation.get("physical_step_count", -1))
+	_drawn_frames[slot] = _counter(observation.get("engine_drawn_frames", -1))
 	_frame_means[slot] = float(_bucket_frame_usec) / float(_bucket_frames) / 1000.0 if _bucket_frames > 0 else -1.0
 	_frame_peaks[slot] = float(_bucket_peak_usec) / 1000.0 if _bucket_frames > 0 else -1.0
 	_next = (_next + 1) % CAPACITY
@@ -138,6 +165,12 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		native_rate = float(tick - _ticks[first]) * 1000000.0 / float(span)
 	if span > 0 and publication >= 0 and _publications[first] >= 0 and publication >= _publications[first]:
 		publication_rate = float(publication - _publications[first]) * 1000000.0 / float(span)
+	var physics_rate: float = -1.0
+	var draw_rate: float = -1.0
+	if span > 0 and _physics_steps[first] >= 0 and _physics_steps[slot] >= _physics_steps[first]:
+		physics_rate = float(_physics_steps[slot] - _physics_steps[first]) * 1000000.0 / float(span)
+	if span > 0 and _drawn_frames[first] >= 0 and _drawn_frames[slot] >= _drawn_frames[first]:
+		draw_rate = float(_drawn_frames[slot] - _drawn_frames[first]) * 1000000.0 / float(span)
 	var recent_peak: float = _frame_peaks[slot]
 	for offset: int in range(_count):
 		var previous: int = posmod(slot - offset, CAPACITY)
@@ -170,8 +203,25 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 		_publications[slot] = -1
 	_native_rates[slot] = native_rate
 	_publication_rates[slot] = publication_rate
+	if _last_statistics_usec < 0 or now_usec - _last_statistics_usec >= STATISTICS_USEC:
+		_refresh_frame_statistics(now_usec)
 	latest = {
 		"world_generation":generation, "sample_usec":now_usec,
+		"physics_steps_per_second":physics_rate, "engine_draws_per_second":draw_rate,
+		"physical_step_count":_physics_steps[slot], "engine_drawn_frames":_drawn_frames[slot],
+		"frame_statistics":frame_statistics,
+		"world_width":_counter(observation.get("world_width", -1)),
+		"world_height":_counter(observation.get("world_height", -1)),
+		"active_blocks":_counter(observation.get("active_blocks", -1)),
+		"eligible_blocks":_counter(observation.get("eligible_blocks", -1)),
+		"deferred_blocks":_counter(observation.get("deferred_blocks", -1)),
+		"moved_cells":_counter(observation.get("moved_cells", -1)),
+		"native_jobs":_counter(observation.get("native_jobs", -1)),
+		"worker_capacity":_counter(observation.get("worker_capacity", -1)),
+		"worker_overruns":_counter(observation.get("worker_overruns", -1)),
+		"publication_cpu_ms":_nonnegative_number(observation.get("publication_cpu_ms", -1)),
+		"terrain_cpu_ms":_nonnegative_number(observation.get("terrain_cpu_ms", -1)),
+		"ack_age_ms":_age_ms(now_usec, observation.get("ack_observed_usec", -1)),
 		"state":state, "reason":str(observation.get("reason", "")),
 		"engine_fps":_nonnegative_number(observation.get("engine_fps", -1)),
 		"frame_mean_ms":_frame_means[slot], "frame_peak_ms":recent_peak,
@@ -205,22 +255,73 @@ func sample(now_usec: int, observation: Dictionary) -> Dictionary:
 	return latest
 
 
+func _reset_frame_statistics() -> void:
+	_frame_next = 0
+	_frame_count = 0
+	_last_statistics_usec = -1
+	frame_statistics = {"count":0, "p50_ms":-1.0, "p95_ms":-1.0, "p99_ms":-1.0,
+		"max_ms":-1.0, "stalls_over_50ms":0, "window_seconds":0.0, "sample_usec":-1}
+
+
+func _refresh_frame_statistics(now_usec: int) -> void:
+	var values := PackedFloat64Array()
+	values.resize(_frame_count)
+	var count: int = 0
+	var first: int = now_usec
+	var stalls: int = 0
+	for offset: int in range(_frame_count):
+		var index: int = posmod(_frame_next - _frame_count + offset, FRAME_CAPACITY)
+		if now_usec - _frame_times[index] > FRAME_WINDOW_USEC:
+			continue
+		values[count] = _frame_intervals[index]
+		first = mini(first, _frame_times[index] - int(_frame_intervals[index] * 1000.0))
+		if _frame_intervals[index] > 50.0:
+			stalls += 1
+		count += 1
+	values.resize(count)
+	values.sort()
+	frame_statistics = {"count":count, "p50_ms":_percentile(values, 0.5),
+		"p95_ms":_percentile(values, 0.95), "p99_ms":_percentile(values, 0.99),
+		"max_ms":values[-1] if count > 0 else -1.0, "stalls_over_50ms":stalls,
+		"window_seconds":float(now_usec - first) / 1000000.0, "sample_usec":now_usec}
+	_last_statistics_usec = now_usec
+
+
+static func _percentile(ordered: PackedFloat64Array, fraction: float) -> float:
+	if ordered.is_empty():
+		return -1.0
+	var position: float = float(ordered.size() - 1) * fraction
+	var low: int = int(floor(position))
+	var high: int = int(ceil(position))
+	return lerpf(ordered[low], ordered[high], position - float(low))
+
+
 func history() -> Dictionary:
-	# Only the modest UI refresh calls this. Never retain a growing Array of
-	# snapshot objects or native/material payloads.
-	var result := {"times_usec":PackedInt64Array(), "frame_peak_ms":PackedFloat64Array(),
-		"native_steps_per_second":PackedFloat64Array(), "material_publications_per_second":PackedFloat64Array()}
+	# Preallocated local arrays avoid four dictionary lookups and growing-array
+	# appends per sample. Copies occur at presentation rate, not callback rate.
+	var times := PackedInt64Array()
+	var frames := PackedFloat64Array()
+	var native := PackedFloat64Array()
+	var publications := PackedFloat64Array()
+	times.resize(_count)
+	frames.resize(_count)
+	native.resize(_count)
+	publications.resize(_count)
 	for offset: int in range(_count):
 		var index: int = posmod(_next - _count + offset, CAPACITY)
-		result.times_usec.append(_times[index])
-		result.frame_peak_ms.append(_frame_peaks[index])
-		result.native_steps_per_second.append(_native_rates[index])
-		result.material_publications_per_second.append(_publication_rates[index])
-	return result
+		times[offset] = _times[index]
+		frames[offset] = _frame_peaks[index]
+		native[offset] = _native_rates[index]
+		publications[offset] = _publication_rates[index]
+	return {"times_usec":times, "frame_peak_ms":frames, "native_steps_per_second":native,
+		"material_publications_per_second":publications}
 
 
 func diagnostics() -> Dictionary:
-	return {"latest":latest.duplicate(), "history_size":_count, "history_capacity":CAPACITY,
+	return {"latest":latest.duplicate(true), "history_size":_count, "history_capacity":CAPACITY,
 		"frame_observations":frame_observations, "sample_count":sample_count,
 		"refresh_usec":REFRESH_USEC, "rate_window_usec":RATE_WINDOW_USEC,
-		"history_payload_bytes":CAPACITY * 8 * 7}
+		"history_payload_bytes":CAPACITY * 8 * 9,
+		"frame_history_capacity":FRAME_CAPACITY, "frame_history_size":_frame_count,
+		"frame_history_payload_bytes":FRAME_CAPACITY * 16,
+		"statistics_refresh_usec":STATISTICS_USEC}

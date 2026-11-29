@@ -10,6 +10,15 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## Workbench ergonomics and Netgraph 002 — 29 November 2026
+
+Continue existing Draft/HOLD #796 using the [source and qualification ledger](../audits/2026-11-29-wb-ergonomics-002/README.md),
+[interaction/observation contract](../systems/workbench-interaction-and-observation.md),
+and [owner guide](workbench-ergonomics-evaluation.md). Accepted main `2e8d81dd` is
+reconciled without unaccepted feature donors. Preserve `38771d69` as predecessor,
+including its failed Windows observer budget and adverse tails. The same branch
+and request-scoped workflow now qualify 002; do not merge or promote defaults.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

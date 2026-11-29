@@ -3,6 +3,7 @@ extends Window
 # ENGINE-LAB-001: second-layer Workbench controls; no modal warnings.
 # Only the explicitly saved native worker request persists between launches.
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
+const ObservationCapture = preload("res://scripts/workbench_observation_capture.gd")
 const WORKER_PATH: String = "user://cybersand-engine-lab-workers.json"
 const BENCH_SECONDS: float = 10.0
 
@@ -20,6 +21,17 @@ var _default_fps: int = 0
 var _default_vsync: int = 1
 var _default_rapier_hz: int = 60
 var _publication_status: Label
+var _observation = ObservationCapture.new()
+var _observation_status: Label
+var _observation_output: TextEdit
+var _observation_last: Dictionary = {}
+var _observation_previous: Dictionary = {}
+var _observation_mode: OptionButton
+var _observation_last_input_id: int = -1
+var _observation_runtime: Dictionary = {}
+var _observation_environment: Dictionary = {}
+var _observation_work_usec: int = 0
+var _observation_callbacks: int = 0
 
 # Short field labels must retain a horizontal minimum width. The original
 # HFlowContainer let the label shrink to one glyph and then expanded its
@@ -108,6 +120,10 @@ func mount(controller: Control,wb: Control) -> void:
 	handle_input_locally = true
 	hide()
 	close_requested.connect(hide)
+	close_requested.connect(func() -> void:
+		if _observation.active: finish_observation("cancelled_window_closed"))
+	set_process(false)
+	set_process_input(false)
 	_default_fps = Engine.max_fps
 	_default_vsync = DisplayServer.window_get_vsync_mode()
 	_default_rapier_hz = Engine.physics_ticks_per_second
@@ -131,6 +147,7 @@ func mount(controller: Control,wb: Control) -> void:
 	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controls.custom_minimum_size.x = 650
 	scroll.add_child(controls)
+	_build_observation_controls(controls)
 
 	_section(controls,"DISPLAY / RENDER")
 	_spin(controls,"fps","Frame-rate cap (0 = uncapped)",0,240,Engine.max_fps,
@@ -299,6 +316,8 @@ func open() -> void:
 	if not WindowPolicy.open(self):
 		workbench.refuse("Engine Lab needs a 740×520 client plus borders inside the game window. Enlarge the window to open it.")
 		return
+	if is_instance_valid(workbench.netgraph):
+		_observation_mode.select(maxi(0,["off","micro","compact","expanded","laboratory"].find(workbench.netgraph.presentation_mode())))
 	_refresh()
 
 func _sample() -> Dictionary:
@@ -310,7 +329,8 @@ func _sample() -> Dictionary:
 		"render_uploaded_serial":host.last_uploaded_render_snapshot_serial,
 		"guard":host.workbench_presentation_totals.duplicate(true),
 		"fps_now":Engine.get_frames_per_second(),
-		"frame_time_ms":host.frame_time_ms}
+		"frame_time_ms":host.frame_time_ms,
+		"camera_origin":[host.camera_origin.x,host.camera_origin.y]}
 
 func configuration() -> Dictionary:
 	var pacing: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
@@ -325,7 +345,7 @@ func configuration() -> Dictionary:
 		"native_workers_next_launch":int((_widgets["workers"] as SpinBox).value)}
 
 func start_benchmark(scripted: bool) -> void:
-	if _capturing: return
+	if _capturing or _observation.active: return
 	if workbench.applied.is_empty() or host.paused:
 		_status.text = "Start Play before capturing an active session."
 		return
@@ -393,7 +413,7 @@ func launch_test_it() -> void:
 
 
 func start_pose_trace(scripted: bool) -> void:
-	if _capturing: return
+	if _capturing or _observation.active: return
 	if workbench.applied.is_empty() or host.paused:
 		_status.text = "Start Play before tracing the Workbench presentation."
 		return
@@ -442,7 +462,7 @@ func _refresh_publication() -> void:
 		(" | "+explanation) if not explanation.is_empty() else ""]
 
 func _refresh() -> void:
-	if host == null or _status == null or _capturing: return
+	if not visible or host == null or _status == null or _capturing or _observation.active: return
 	_refresh_publication()
 	var state: Dictionary = _sample()
 	var pace: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
@@ -458,3 +478,180 @@ func _refresh() -> void:
 			"%.1f ms" % (float(material_age)/1000.0) if material_age>=0 else "unknown",
 			float(timing.get("blend_duration_usec",0))/1000.0,
 			"%.1f ms" % (float(upload_interval)/1000.0) if upload_interval>0 else "unknown"]
+
+
+func _build_observation_controls(parent: Control) -> void:
+	_section(parent,"PASSIVE PERFORMANCE OBSERVATION")
+	_note(parent,"Observe this World without changing settings or injecting input. Leave controls untouched for ten seconds; inputs and source/configuration changes are disclosed. Live windows are descriptive, not matched-start benchmarks.")
+	var modes := _row(parent)
+	var mode_caption := _label(modes,"Netgraph detail")
+	mode_caption.custom_minimum_size.x = 120
+	_observation_mode = OptionButton.new()
+	for label: String in ["Off", "Micro", "Compact", "Expanded", "Laboratory"]:
+		_observation_mode.add_item(label)
+	_observation_mode.item_selected.connect(func(index: int) -> void:
+		if is_instance_valid(workbench.netgraph):
+			workbench.netgraph.set_presentation_mode(["off","micro","compact","expanded","laboratory"][index]))
+	modes.add_child(_observation_mode)
+	var actions := _row(parent)
+	_button(actions,"Observe current World · 10 s",start_observation)
+	_button(actions,"Cancel capture",func() -> void: finish_observation("cancelled_by_user"))
+	_button(actions,"Mark event",func() -> void:
+		if _observation.active:
+			_observation.mark(Time.get_ticks_usec(),"Owner marker"))
+	var inspect := _row(parent)
+	_button(inspect,"Freeze / resume graph",func() -> void:
+		if is_instance_valid(workbench.netgraph): workbench.netgraph.set_frozen(not workbench.netgraph.frozen))
+	_button(inspect,"Reset graph history",func() -> void:
+		if is_instance_valid(workbench.netgraph): workbench.netgraph.reset_observations())
+	_button(inspect,"Compare last two",compare_observations)
+	_button(inspect,"Export last capture",export_observation)
+	_observation_status = _note(parent,"No observation captured. Netgraph starts Off.")
+	_observation_output = TextEdit.new()
+	_observation_output.editable = false
+	_observation_output.custom_minimum_size.y = 100
+	_observation_output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(_observation_output)
+
+
+func _observation_identity() -> Dictionary:
+	var snapshot: Variant = host.latest_snapshot
+	# Only Main-owned cached scalars and the owner's visible requests are read.
+	# Do not acquire SimulationWorker's mutex or call a native/GPU query here.
+	var settings := {"fps_cap":Engine.max_fps,"rapier_callback_hz":Engine.physics_ticks_per_second,
+		"vsync_request":(_widgets.vsync as OptionButton).selected,
+		"pixel_target_ui_request":(_widgets.pixel as SpinBox).value,
+		"sample_wake_ui_request":(_widgets.sample_wake as CheckButton).button_pressed,
+		"render_target_hz":host.render_snapshot_hz,"ack_delay_frames":host.engine_lab_ack_delay_frames,
+		"wait_native_sample":host.engine_lab_wait_native_sample,
+		"material_publication_request":host._material_publication_mode,
+		"scope":"Main cached values and labelled UI requests; no worker configuration query during capture."}
+	var layout: Node = workbench.workspace_layout
+	return {"environment":_observation_environment,
+		"world_generation":int(snapshot.physics_world_generation) if snapshot != null else -1,
+		"world_size":[host.world_extent.x,host.world_extent.y],
+		"window_size":[host.get_window().size.x,host.get_window().size.y],
+		"content_scale_factor":host.get_window().content_scale_factor,
+		"view_size":[host.current_view_size.x,host.current_view_size.y],
+		"camera_mode":workbench._camera.selected,
+		"workspace":{"preset":layout.preset,"density":layout.density,"text_scale":layout.text_scale,
+			"collapsed":layout.collapsed,"tab":layout.tabs.current_tab},
+		"blueprint":{"enabled":layout.blueprint.enabled,"spacing":layout.blueprint.grid_spacing,
+			"coordinates":layout.blueprint.coordinates,"boundaries":layout.blueprint.boundaries},
+		"paused":host.paused, "actors":workbench.applied.get("actors",[]).size(),
+		"settings":settings, "runtime_provenance":_observation_runtime,
+		"netgraph_mode":workbench.netgraph.presentation_mode() if is_instance_valid(workbench.netgraph) else "off",
+		"netgraph_frozen":workbench.netgraph.frozen if is_instance_valid(workbench.netgraph) else false}
+
+
+func start_observation() -> void:
+	if _observation.active or _capturing: return
+	if workbench.applied.is_empty() or host.latest_snapshot == null:
+		_observation_status.text = "Install a ready World before observation."
+		return
+	_observation_runtime.clear()
+	_observation_environment = {"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"engine":Engine.get_version_info().string,"os":OS.get_name(),
+		"adapter":RenderingServer.get_video_adapter_name(),"render_method":RenderingServer.get_current_rendering_method()}
+	for path: String in ["res://addons/cybersand_native/runtime-provenance.json", "res://addons/cybersand_native/runtime-provenance.linux.json"]:
+		if FileAccess.file_exists(path):
+			var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if manifest is Dictionary:
+				_observation_runtime[path.get_file()] = {"manifest_sha256":FileAccess.get_sha256(path),
+					"declared_artifact_sha256":manifest.get("sha256"),
+					"scope":"Manifest identity; in-app capture does not rehash the loaded native library."}
+	if not _observation.begin(Time.get_ticks_usec(),_observation_identity(),_sample()):
+		_observation_status.text = "Observation could not start; the current source is unavailable."
+		return
+	_observation_status.text = "Recording for ten seconds. World and settings remain under your control."
+	_observation_last_input_id = -1
+	_observation_work_usec = 0
+	_observation_callbacks = 0
+	set_process(true)
+	set_process_input(true)
+
+
+func _process(_delta: float) -> void:
+	if not _observation.active: return
+	var began := Time.get_ticks_usec()
+	_observation_callbacks += 1
+	if not _observation.identity_matches(_observation_identity()):
+		finish_observation("invalid_source_or_configuration_changed")
+	elif _observation.observe(Time.get_ticks_usec()):
+		finish_observation()
+	_observation_work_usec += Time.get_ticks_usec() - began
+
+
+func _input(event: InputEvent) -> void:
+	observe_input(event)
+
+
+func observe_input(event: InputEvent) -> void:
+	if not _observation.active: return
+	if event.get_instance_id() == _observation_last_input_id: return
+	_observation_last_input_id = event.get_instance_id()
+	if event is InputEventKey and event.pressed and not event.echo:
+		_observation.input_events += 1
+	elif event is InputEventMouseButton and event.pressed:
+		_observation.input_events += 1
+	elif event is InputEventMouseMotion and event.relative.length_squared() > 0.0:
+		_observation.input_events += 1
+	elif event is InputEventJoypadButton and event.pressed:
+		_observation.input_events += 1
+	elif event is InputEventJoypadMotion:
+		_observation.input_events += 1
+
+
+func finish_observation(reason: String = "completed") -> void:
+	if not _observation.active: return
+	_observation_previous = _observation_last
+	_observation_last = _observation.finish(Time.get_ticks_usec(),_observation_identity(),_sample(),reason)
+	_observation_last["collector_elapsed_usec"] = _observation_work_usec
+	_observation_last["collector_callbacks"] = _observation_callbacks
+	_observation_last["collector_scope"] = "CPU-side elapsed callback region before completion; excludes final statistics/export and does not measure GPU time. Passive capture has its own disclosed observer cost."
+	_observation_last["input_scope"] = "Keyboard, pointer and controller notifications delivered to the main Workbench or Engine Lab viewports; not OS-wide or every other native tool window."
+	set_process(false)
+	set_process_input(false)
+	var states := {"completed":"Complete", "cancelled_by_user":"Cancelled", "cancelled_window_closed":"Cancelled on close",
+		"invalid_source_or_configuration_changed":"Invalid: source or configuration changed", "invalid_counter_reset":"Invalid: counters reset",
+		"incomplete_capacity":"Incomplete: sample capacity reached", "incomplete_window":"Incomplete observation window"}
+	_observation_status.text = "%s · %d intervals · %d input events · %d dropped" % [
+		str(states.get(_observation_last.status,_observation_last.status)),int(_observation_last.frame_distribution.count),
+		int(_observation_last.input_events_observed),int(_observation_last.dropped_intervals)]
+	var distribution: Dictionary = _observation_last.frame_distribution
+	var rates: Dictionary = _observation_last.rates_per_second
+	_observation_output.text = "Callback intervals (ms)   p50 %s   p95 %s   p99 %s   peak %s\n" % [
+		_observation_number(distribution.p50_ms),_observation_number(distribution.p95_ms),
+		_observation_number(distribution.p99_ms),_observation_number(distribution.max_ms)]
+	_observation_output.text += "Completed per second     native %s   Rapier %s   uploads %s\n" % [
+		_observation_number(rates.native_ticks),_observation_number(rates.rapier_steps),_observation_number(rates.render_uploaded_serial)]
+	_observation_output.text += "Window %.2f s · Main and Lab input observations only\n" % float(_observation_last.elapsed_seconds)
+	_observation_output.text += "Live World observation; full raw intervals and identities are available in Export."
+
+
+func _observation_number(value: Variant) -> String:
+	return "%.2f" % float(value) if value is float or value is int else "—"
+
+
+func compare_observations() -> void:
+	_observation_output.text = JSON.stringify(ObservationCapture.compare(_observation_previous,_observation_last),"  ")
+
+
+func export_observation() -> void:
+	if _observation_last.is_empty():
+		_observation_status.text = "Capture an observation before exporting."
+		return
+	var path := "user://workbench-observation-%d.json" % Time.get_ticks_usec()
+	var file := FileAccess.open(path,FileAccess.WRITE)
+	if file == null:
+		_observation_status.text = "Cannot open the diagnostic export. Capture retained in this session."
+		return
+	var text := JSON.stringify(_observation_last,"  ") + "\n"
+	file.store_string(text)
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if error != OK or FileAccess.get_file_as_string(path) != text:
+		_observation_status.text = "Diagnostic export verification failed. Capture retained in this session."
+		return
+	_observation_status.text = "Exported " + ProjectSettings.globalize_path(path)

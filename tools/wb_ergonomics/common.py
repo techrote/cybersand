@@ -14,8 +14,8 @@ import threading
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-MISSION = "WB-ERGONOMICS-NETGRAPH-001"
-BASE = "ac17b84c269614e161a387eca255b3d8d199de12"
+MISSION = "WB-ERGONOMICS-NETGRAPH-002"
+BASE = "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
 BRANCH = "feat/wb-ergonomics-netgraph-001"
 VERSION = "4.7.stable.official.5b4e0cb0f"
 NATIVE = {

@@ -31,7 +31,8 @@ MAX_FILES = 100000
 MAX_EXPANDED = 4 * 1024**3
 MAX_MEMBER = 1024**3
 COMMANDS = {"Open Workbench.cmd": "ordinary", "Open Water 512.cmd": "water512",
-            "Open Actor Workshop.cmd": "workshop", "Open Persistent Areas.cmd": "persistent"}
+            "Open Actor Workshop.cmd": "workshop", "Open Persistent Areas.cmd": "persistent",
+            "Open Diagnostics.cmd": "diagnostics", "Open Blueprint Inspection.cmd": "blueprint"}
 
 
 def safe(name):
@@ -170,10 +171,11 @@ def build(args):
     (folder / "READ-ME.md").write_text(owner_guide(source, guide), encoding="utf-8")
     shots = folder / "Screenshots"
     shots.mkdir()
-    for location in (source / "docs/images/wb-ergonomics", args.qualification / "workspace-layout", args.qualification / "netgraph"):
+    for location in (source / "docs/images/wb-ergonomics", args.qualification / "workspace-layout", args.qualification / "professional-workspace", args.qualification / "netgraph-modes", args.qualification / "netgraph"):
         if location.is_dir():
             for path in location.glob("*.png"):
-                target = shots / path.name
+                prefix = "professional-" if location.name == "professional-workspace" else ""
+                target = shots / (prefix + path.name)
                 c.need(not target.exists(), "Duplicate screenshot name")
                 shutil.copyfile(path, target)
     c.write_json(folder / "qualification/source-windows.json", gate)

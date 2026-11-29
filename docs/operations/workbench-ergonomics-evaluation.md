@@ -2,13 +2,149 @@
 title: Workbench ergonomics and netgraph owner evaluation
 status: Current
 document-kind: runbook
-scope: Implemented WB-ERGONOMICS-NETGRAPH-001 candidate controls, five-minute Windows route and source-labelled visual evidence; physical acceptance remains pending
+scope: WB-ERGONOMICS-NETGRAPH-002 workspace, camera, command and observation controls; source-matched Windows evaluation and retained predecessor evidence
 canonical-for: [workbench-ergonomics-owner-evaluation]
 last-reviewed: 2026-11-29
 related-documents: [../systems/player-control-playground.md, ../systems/strata-workbench.md, pubpres-mainline-convergence.md, ../reference/retrieval-questions-workbench-ergonomics.json]
 ---
 
-# Workbench ergonomics and compact netgraph
+# Workbench ergonomics and instrumentation
+
+## WB-ERGONOMICS-NETGRAPH-002 candidate
+
+[PR #796](https://github.com/techrote/cybersand/pull/796) continues the retained
+001 application. The [interaction and observation contract](../systems/workbench-interaction-and-observation.md)
+owns the successor architecture and limits. **Draft/HOLD remains in force.** Familiar Classic controls,
+discrete camera zoom, and disabled Netgraph/Blueprint remain the fresh-profile
+defaults. The original Windows observer-budget and ordinary-frame-tail failures
+are retained; successful interaction tests do not erase those performance results.
+The new application and its uploaded evaluator require their own source-bound
+Linux, Windows and independently extracted Windows results.
+
+| Source/evidence role | Identity and disposition |
+| --- | --- |
+| Frozen predecessor application | `38771d6935d2cd8ba87c9b55582e564a60e2ca98` |
+| Predecessor campaign | [Run 46225885026](https://github.com/techrote/cybersand/actions/runs/46225885026): graphical and independently extracted Windows execution passed; Windows Compact observer regions exceeded 0.25 ms/frame and adverse ordinary-frame tails remain retained findings |
+| Current 002 candidate | Exact application and final campaign are recorded in the [002 mission ledger](../audits/2026-11-29-wb-ergonomics-002/README.md); predecessor passes do not qualify it |
+| Package to evaluate | `WB-ERGONOMICS-EVALUATOR.json` must identify mission `WB-ERGONOMICS-NETGRAPH-002` and the same candidate source SHA as its delivery record |
+
+The manifest and uploaded archive checksum establish the delivered identity.
+The unchanged native/runtime provenance retains its original build identity;
+the new application source and fresh extraction receipts have separate identities.
+
+### Quick owner route
+
+Extract the entire source-matched ZIP, run **Verify Evaluator.cmd**, then open
+**Open Workbench.cmd** or **Open Actor Workshop.cmd**. The pinned engine, native
+binaries and offline authoring tools are inside the package. Retain the manifest
+source SHA when reporting observations.
+
+| Shipped command | Purpose |
+| --- | --- |
+| Verify Evaluator.cmd | Verify source, engine, native binaries, offline dependencies and immutable payload |
+| Open Workbench.cmd | Ordinary painting and authoring Workbench |
+| Open Water 512.cmd | Representative material simulation World |
+| Open Actor Workshop.cmd | Representative physical actor World |
+| Open Persistent Areas.cmd | Existing persistent-area route and its durable exit owner |
+| Open Diagnostics.cmd | Ordinary World with explicit Laboratory presentation |
+| Open Blueprint Inspection.cmd | Ordinary World with explicit Architecture/Blueprint presentation |
+
+1. Choose **Creative** from the Workspace preset menu. Tool, material and brush
+   stay directly accessible above a collapsed shelf. Paint, erase, zoom at the
+   cursor and middle-drag. **Controls** or **Ctrl+F1** restores the full shelf.
+2. Open **Commands** or press **Ctrl+K**, type `Fit World`, `Fit Selection`,
+   `Engine Lab`, `Save start` or a workspace name, then press Enter. Unavailable
+   commands explain why. Escape closes the palette; typing in a normal field
+   keeps that field's usual keys.
+3. Try **Architecture**, which enables optional grid, coordinate and boundary
+   references. Choose a minimum grid spacing under **Blueprint guides**. The
+   adaptive spacing and native-cell references are visual aids: **there is no
+   snapping and no silent quantisation of edits**. Existing Strata scenery
+   retains its backdrop priority.
+4. Choose Netgraph **Off / Micro / Compact / Expanded / Laboratory** under
+   Workspace. **F12** toggles observation and **Shift+F12** toggles details.
+   In Engine Lab, **Observe current World · 10 s** records a passive window with
+   explicit source/configuration identity, percentile summaries and input counts.
+   Leave the controls untouched to obtain a quiet observation. **Cancel capture**
+   retains an incomplete record; **Export last capture** writes a local JSON
+   report and displays its path. Observations do not reset, pause or configure
+   the World. Comparing two live windows is descriptive, not a matched-start
+   benchmark or a physical-display measurement.
+5. Choose **Control density** and **Interface text size**. Text scales of
+   100%, 115%, 130% and 150% change the interface independently of World zoom
+   and the operating-system DPI policy. Use **Save interface preferences** only
+   when you want the arrangement on future launches. **Restore default interface**
+   always recovers familiar controls; save that choice if it should persist.
+
+### Workspace presets
+
+| Preset | Immediate presentation |
+| --- | --- |
+| Classic | Familiar expanded Paint & save controls; optional observers off |
+| Creative | Compact authoring row remains visible; secondary shelf collapsed |
+| Engineering | Compact Tools & settings shelf and Compact Netgraph |
+| Architecture | Compact Paint & save controls with coordinate-aware Blueprint |
+| Play | Unobstructed canvas with restore, camera, simulation and Stop controls |
+| Diagnostics | Collapsed shelf and Laboratory Netgraph |
+
+These reuse the same controls and callbacks. Choosing a preset never opens a
+new World, changes native pacing, changes material policy or acquires authoring
+ownership. **Open Diagnostics.cmd** and **Open Blueprint Inspection.cmd** start
+an ordinary Workbench with the respective explicit presentation; the normal
+launcher retains its familiar defaults unless the owner saved preferences.
+
+### Keyboard and camera reference
+
+| Action | Control |
+| --- | --- |
+| Search commands | Commands button / Ctrl+K |
+| Collapse or restore shelf | Controls / Ctrl+F1 |
+| Pan / cursor-anchored zoom | Middle drag / mouse wheel over exposed canvas |
+| Fine zoom | Shift+wheel, or Camera preferences → Fine zoom increments |
+| Fit World / selection | Home / Shift+Home |
+| Previous view | Alt+Left |
+| Store / recall camera bookmark 1–5 | Ctrl+Alt+1–5 / Alt+1–5 |
+| Netgraph / details | F12 / Shift+F12 |
+| Stop an active gesture or ask tool owners to stop | Stop / Cancel |
+| Exit to launcher | F2, then deliberate confirmation |
+
+Bookmarks are session-local and retire with their World. Manual pan, zoom and
+restored views leave Follow mode so an actor update cannot override the chosen
+camera. Camera settings and saved interface preferences remain separate from
+Save start and all authored World data.
+
+### Settings and recovery
+
+Only **Save interface preferences** writes `workbench-interface-v1.json` beneath
+Godot's user-data folder (the portable evaluator uses its own `userdata/`). The
+versioned, bounded schema validates every supported field and navigation range.
+The new file is closed and read back before installation; the prior file is
+retained as `.previous`. Unknown future versions, malformed files and unsupported
+values are rejected without silently rewriting them. **Reload saved interface
+preferences** is explicit; **Restore default interface** recovers the current
+session. No control change implicitly saves settings.
+
+### Physical Windows assessment
+
+Use the same package and example World for before/after comparisons. Record
+window size, DPI/text scale, renderer, selected preset, telemetry mode and whether
+Blueprint is enabled. Repeat with the observer Off and enabled while painting,
+panning and running actors. In a paused World, semantic progression should stay
+zero even when the engine keeps drawing. In a running World, watch native and
+physics progression independently of callback cadence. Record p95/p99 stalls as
+well as medians. Hosted software-rendered CI cannot establish TITAN RTX latency,
+monitor cadence, physical readability or input feel.
+
+The delivery includes source-bound qualification, matched diagnostic tools and
+raw negative results. Use their registered budgets and full warmup; do not use
+an instantaneous FPS number or a short in-app live capture to approve observer
+cost. Physical owner acceptance remains a separate gate.
+
+## Retained 001 controls and evidence
+
+The sections below retain the predecessor's controls, source identities and
+measured geometry. They describe their original source; they do not qualify the
+002 candidate or overwrite its separate performance and distribution gates.
 
 This evaluator implements the ordinary Workbench requirements in
 [#791](https://github.com/techrote/cybersand/issues/791) and

@@ -6,12 +6,15 @@ var ui: Control
 var output: String = ""
 var workload: String = "ordinary"
 var enabled: bool = false
+var presentation_mode: String = "compact"
 var separated: bool = false
 var blueprint_enabled: bool = false
 var duration: float = 12.0
 var checks: int = 0
 var failures: Array[String] = []
 var result: Dictionary = {}
+var source_rearms: Array[int] = []
+var source_last_request_usec: int = -1
 const NATIVE_WORKERS: int = 2
 const WARMUP_SECONDS: float = 60.0
 
@@ -20,6 +23,7 @@ func _initialize() -> void:
 		if argument.begins_with("--wb-evidence="): output = argument.trim_prefix("--wb-evidence=")
 		elif argument.begins_with("--wb-workload="): workload = argument.trim_prefix("--wb-workload=")
 		elif argument == "--wb-overlay=on": enabled = true
+		elif argument.begins_with("--wb-mode="): presentation_mode = argument.trim_prefix("--wb-mode=")
 		elif argument == "--wb-separated": separated = true
 		elif argument == "--wb-blueprint=on": blueprint_enabled = true
 		elif argument.begins_with("--wb-duration="): duration = clampf(argument.trim_prefix("--wb-duration=").to_float(), 4.0, 60.0)
@@ -48,11 +52,31 @@ func ready() -> bool:
 		and host.last_uploaded_world_generation == host.latest_snapshot.physics_world_generation \
 		and (host.physical_actor_session == null or host._physical_terrain_ready)
 
+func source_receipt() -> Dictionary:
+	return host.latest_snapshot.lab_context.get("workbench_source", {}) if host.latest_snapshot != null else {}
+
+func service_registered_source() -> void:
+	if workload != "active_publication": return
+	var receipt: Dictionary = source_receipt()
+	var now: int = Time.get_ticks_usec()
+	if not bool(receipt.get("armed", false)) or bool(receipt.get("stream_enabled", false)):
+		return
+	# The existing source is intentionally capped at 600 native ticks. Re-arm
+	# only through its ordinary control, and disclose every finite request.
+	if source_last_request_usec >= 0 and now - source_last_request_usec < 1000000:
+		return
+	if source_rearms.size() >= 64:
+		check(false, "registered source rearm capacity exceeded")
+		return
+	source_last_request_usec = now
+	if check(ui.stream(true), "existing capped source accepts a registered rearm"):
+		source_rearms.append(now)
+
 func _run() -> void:
 	if not check(DisplayServer.get_name() != "headless", "measurement requires actual graphical renderer"):
 		await finish()
 		return
-	if not check(workload in ["ordinary", "actors"], "registered workload"):
+	if not check(workload in ["ordinary", "actors", "paused_small", "large2048", "active_publication"], "registered workload"):
 		await finish()
 		return
 	Engine.max_fps = 60
@@ -73,7 +97,14 @@ func _run() -> void:
 		return
 	var policy := PackedInt32Array(ui.applied.liquid_policy)
 	var setup := Setup.water_evaluation(policy) if workload == "ordinary" else Setup.mixed_actor_workshop(policy)
-	if workload == "ordinary":
+	if workload in ["paused_small", "large2048", "active_publication"]:
+		setup = Setup.fresh(policy, Vector2i(2048, 2048) if workload == "large2048" else Vector2i(512, 512))
+		if workload == "large2048":
+			setup.edits = [[64,64,512,512,Setup.WATER], [0,2000,2048,8,Setup.WALL]]
+		elif workload == "active_publication":
+			setup.edits = [[0,504,512,8,Setup.WALL]]
+			setup.source = [254,24,Setup.SAND]
+	if workload != "actors":
 		setup.actors = []
 		setup.selected = 0
 		setup.next_id = 1
@@ -93,7 +124,11 @@ func _run() -> void:
 		await finish()
 		return
 	ui.netgraph.set_expanded(false)
-	ui.netgraph.set_enabled(enabled)
+	if enabled:
+		ui.netgraph.set_presentation_mode(presentation_mode)
+	else:
+		ui.netgraph.set_enabled(false)
+	check(ui.netgraph.presentation_mode() == (presentation_mode if enabled else "off"), "registered presentation mode installed")
 	# Frame-rate cap, native clock and camera are identical for each pair.
 	# Only the explicit separation control changes the already accepted UI clock.
 	if separated:
@@ -106,16 +141,27 @@ func _run() -> void:
 	check(not separated or not bool(pacing.sample_wake), "separation control disables early sample wake")
 	check(host.latest_snapshot.backend_name == "native-phased", "actual native backend installed")
 	check(host.latest_snapshot.native_worker_request == NATIVE_WORKERS, "fixed native worker request installed")
-	if not check(host.paused and ui.toggle_pause() and not host.paused, "ordinary Play control resumes the admitted workload"):
-		await finish()
-		return
+	if workload != "paused_small":
+		if not check(host.paused and ui.toggle_pause() and not host.paused, "ordinary Play control resumes the admitted workload"):
+			await finish()
+			return
+	else:
+		check(host.paused, "paused survey retains the ordinary paused start")
+	if workload == "active_publication":
+		if not check(await until(func() -> bool: return bool(source_receipt().get("armed", false))), "copied owner receipt confirms configured source"):
+			await finish()
+			return
+		service_registered_source()
 	var warmup_started: int = Time.get_ticks_usec()
 	var warmup_end: int = warmup_started + int(WARMUP_SECONDS * 1000000.0)
-	while Time.get_ticks_usec() < warmup_end: await process_frame
+	while Time.get_ticks_usec() < warmup_end:
+		await process_frame
+		service_registered_source()
 	var observer_start: Dictionary = ui.netgraph.diagnostic_snapshot()
 	# Observe the actual ring outside the measured interval. A fixed wait alone
 	# does not prove that a slow graphical host has filled the 96-entry history.
 	var history_start: PackedInt64Array = ui.netgraph.model.history().times_usec
+	var source_start: Dictionary = source_receipt().duplicate(true)
 	var first: int = Time.get_ticks_usec()
 	var first_unix: float = Time.get_unix_time_from_system()
 	var previous: int = first
@@ -129,6 +175,7 @@ func _run() -> void:
 	while float(Time.get_ticks_usec() - first) / 1000000.0 < duration and frames.size() < 20000:
 		await process_frame
 		var now: int = Time.get_ticks_usec()
+		service_registered_source()
 		frames.append(float(now - previous) / 1000.0)
 		previous = now
 		if now - last_observation >= 200000:
@@ -158,7 +205,7 @@ func _run() -> void:
 	result = {"schema":"wb-netgraph-matched-window-v2", "source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"engine":engine_identity, "engine_description":engine_info.string, "platform":OS.get_name(), "display":DisplayServer.get_name(),
 		"renderer":RenderingServer.get_current_rendering_driver_name(), "adapter":RenderingServer.get_video_adapter_name(),
-		"overlay":enabled, "workload":workload, "separated":separated, "blueprint":blueprint_enabled,
+		"overlay":enabled, "presentation_mode":presentation_mode if enabled else "off", "workload":workload, "separated":separated, "blueprint":blueprint_enabled,
 		"blueprint_statistics":blueprint.statistics() if is_instance_valid(blueprint) else {},
 		"setup_sha256":JSON.stringify(setup).sha256_text(), "extent":[host.world_extent.x, host.world_extent.y],
 		"camera_origin":[host.camera_origin.x, host.camera_origin.y], "camera_size":[host.current_view_size.x, host.current_view_size.y],
@@ -169,7 +216,8 @@ func _run() -> void:
 			"physics_ticks_per_second":Engine.physics_ticks_per_second,
 			"rapier_waits_for_native_sample":host.engine_lab_wait_native_sample,
 			"material_target_hz":host.render_snapshot_hz,"warmup_seconds":WARMUP_SECONDS,
-			"requested_measurement_seconds":duration},
+			"requested_measurement_seconds":duration, "measurement_paused":workload == "paused_small",
+			"continuous_source":workload == "active_publication"},
 		"measurement_started_unix_seconds":first_unix, "measurement_ended_unix_seconds":ended_unix,
 		"warmup_started_monotonic_usec":warmup_started,
 		"measurement_started_monotonic_usec":first,"measurement_ended_monotonic_usec":ended,
@@ -179,6 +227,8 @@ func _run() -> void:
 		"world_generation_start":generation_start,"world_generation_end":host.latest_snapshot.physics_world_generation,
 		"native_tick_start":tick_start, "native_tick_end":tick_end,
 		"material_serial_start":serial_start, "material_serial_end":serial_end,
+		"source_start":source_start, "source_end":source_receipt().duplicate(true),
+		"source_rearms_usec":source_rearms, "source_rearm_scope":"existing 600-native-tick cap preserved; explicit receipt-driven requests in both arms",
 		"godot_static_bytes":OS.get_static_memory_usage(), "observer_start":observer_start, "observer_end":observer_end,
 		"observations":observations, "single_injected_stall_ms":80 if injected else 0,
 		"scope":"Main callback wall intervals and observed completed native ticks; software hosted graphics, not physical display cadence"}
@@ -187,7 +237,12 @@ func _run() -> void:
 	check(generation_start == host.latest_snapshot.physics_world_generation, "measured window retains one native World generation")
 	if blueprint_enabled:
 		check(bool(result.blueprint_statistics.get("effective", false)), "blueprint is actually drawing in the pilot")
-	check(frames.size() > 5 and tick_end > tick_start, "render callbacks and semantic native steps both advance")
+	check(frames.size() > 5 and (tick_end == tick_start if workload == "paused_small" else tick_end > tick_start),
+		"render callbacks advance and native progression matches the registered active/paused workload")
+	if workload == "active_publication":
+		check(serial_end > serial_start, "continuous source produces actual material publications during measurement")
+		check(int(result.source_end.get("inserted",0)) > int(source_start.get("inserted",0)),
+			"copied owner receipts prove actual source insertion during measurement")
 	if enabled:
 		check(observer_start.history_size == 96 and observer_start.history_capacity == 96 and history_start.size() == 96,
 			"measured ON window begins with the complete actual 96-entry history")
@@ -211,6 +266,12 @@ func _run() -> void:
 		for row: Dictionary in observations:
 			peak = maxf(peak, float(row.netgraph.get("frame_peak_ms", 0.0)))
 		check(peak >= 75.0, "real injected stall appears in netgraph frame peak")
+	if workload == "paused_small":
+		# Outside the measured paused window, exercise the ordinary Resume and
+		# Pause lifecycle so an old pause boolean cannot satisfy command custody.
+		check(ui.toggle_pause() and not host.paused, "paused survey resumes only after measurement")
+		check(await until(func() -> bool: return host.latest_snapshot.tick_index > tick_end, 10000),
+			"post-measurement Resume completes an actual native tick")
 	result.lifecycle_before_pause = lifecycle()
 	check(not host.paused and ui.toggle_pause() and host.paused, "ordinary Pause control suspends the installed owners")
 	var pause_serial: int = host.simulation_worker.workbench_pause_request_serial()

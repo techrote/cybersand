@@ -34,7 +34,9 @@ COMMANDS = (("verify", "Verify Evaluator.cmd", None),
             ("ordinary", "Open Workbench.cmd", "ordinary"),
             ("water512", "Open Water 512.cmd", "water512"),
             ("workshop", "Open Actor Workshop.cmd", "workshop"),
-            ("persistent", "Open Persistent Areas.cmd", "persistent"))
+            ("persistent", "Open Persistent Areas.cmd", "persistent"),
+            ("diagnostics", "Open Diagnostics.cmd", "diagnostics"),
+            ("blueprint", "Open Blueprint Inspection.cmd", "blueprint"))
 ERRORS = re.compile(r"SCRIPT ERROR:|Parse Error:|Failed to load script|Traceback \(most recent call last\)")
 TOOL_SELECTORS = ("CYBERSAND_LAB_", "CYBERSAND_MATERIALS_LAB_", "CYBERSAND_PORTABLE_")
 
@@ -113,6 +115,12 @@ def readiness(text, manifest, scene):
         c.need(extent == [512, 512], "Water launcher did not admit the 512-square workload")
     if scene == "workshop":
         c.need(value["actors"] > 0, "Actor workshop has no admitted actors")
+    if scene == "diagnostics":
+        c.need(value.get("workspace_preset") == "Diagnostics" and value.get("netgraph_mode") == "laboratory"
+               and value.get("blueprint_enabled") is False, "Diagnostic launcher did not activate its declared presentation")
+    if scene == "blueprint":
+        c.need(value.get("workspace_preset") == "Architecture" and value.get("netgraph_mode") == "off"
+               and value.get("blueprint_enabled") is True, "Blueprint launcher did not activate its declared presentation")
     return value
 
 
@@ -391,7 +399,7 @@ def run(args):
         c.write_json(output / "extracted.json", record)
         print("WB_EXTRACTED_FAILED " + record["failures"][-1], flush=True)
         return 1
-    print("WB_EXTRACTED_VERIFIED five shipped commands and " + str(len(qualification.CASES)) + " new graphical processes", flush=True)
+    print("WB_EXTRACTED_VERIFIED " + str(len(COMMANDS)) + " shipped commands and " + str(len(qualification.CASES)) + " new graphical processes", flush=True)
     return 0
 
 

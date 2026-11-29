@@ -24,12 +24,15 @@ import common
 SCHEMA = "wb-netgraph-campaign-v2"
 SCRIPT = "godot/tests/measure_workbench_netgraph.gd"
 WORKLOADS = ("ordinary", "actors")
+SURVEY_WORKLOADS = ("paused_small", "large2048", "active_publication")
+SURVEY_PAIRS = 2
 PAIRS = 4
 DURATION = 12.0
 WARMUP = 60.0
 HISTORY_ENTRIES = 96
 HISTORY_REFRESH_USEC = 200000
 OBSERVER_MS_BUDGET = 0.25
+MODE_BUDGETS = {"micro": 0.10, "compact": 0.25, "expanded": 0.50, "laboratory": 0.75}
 PAIRED_PERCENT_TARGET = 5.0
 SOURCE_SUFFIXES = {".gd", ".tscn", ".tres", ".godot", ".gdshader", ".json", ".cfg", ".gdextension", ".svg", ".png"}
 BINARY_SUFFIXES = {".png"}
@@ -82,7 +85,22 @@ def source_inputs(source):
             "matches_committed_inputs": not changed, "local_delta_paths": changed}
 
 
-def schedule(smoke=False, blueprint_pilot=False):
+def schedule(smoke=False, blueprint_pilot=False, mode=None, survey=False):
+    if survey:
+        common.need(not smoke and not blueprint_pilot and mode in (None, "compact"), "Survey is a separate Compact campaign")
+        result = []
+        for pair in range(SURVEY_PAIRS):
+            for workload_index, workload in enumerate(SURVEY_WORKLOADS):
+                order = (False, True) if (pair + workload_index) % 2 == 0 else (True, False)
+                for enabled in order:
+                    result.append({"id": f"{workload}-pair{pair + 1}-{'on' if enabled else 'off'}",
+                        "workload": workload, "pair": pair + 1, "overlay": enabled, "separated": False, "blueprint": False,
+                        "presentation_mode": "compact" if enabled else "off"})
+        return result
+    if mode is not None:
+        common.need(mode in MODE_BUDGETS, "Unknown observer presentation mode")
+        return [{**arm, "presentation_mode": mode if arm["overlay"] else "off"}
+                for arm in schedule(smoke, blueprint_pilot)]
     if blueprint_pilot:
         return [{"id": "blueprint-pilot-off", "workload": "ordinary", "pair": 1, "overlay": False, "separated": False, "blueprint": False},
                 {"id": "blueprint-pilot-on", "workload": "ordinary", "pair": 1, "overlay": False, "separated": False, "blueprint": True}]
@@ -116,14 +134,14 @@ def describe(values):
     return {"count": len(values), "median": statistics.median(values), "min": min(values), "max": max(values)}
 
 
-def paired_description(values):
-    common.need(len(values) == PAIRS, "Exactly four registered paired observations are required")
+def paired_description(values, count=PAIRS):
+    common.need(len(values) == count and count in (PAIRS, SURVEY_PAIRS), "Registered paired observation count differs")
     # Exhaustive n-of-n empirical bootstrap: 4**4 = 256 ordered resamples.
     # This is a small descriptive interval, not a confirmatory equivalence test.
     resampled = [statistics.median(sample) for sample in itertools.product(values, repeat=len(values))]
     result = describe(values)
     result.update(values=values, descriptive_bootstrap95=[percentile(resampled, 2.5), percentile(resampled, 97.5)],
-                  method="exhaustive paired n-of-n percentile bootstrap of median; four pairs, descriptive only")
+                  method=f"exhaustive paired n-of-n percentile bootstrap of median; {count} pairs, descriptive only")
     return result
 
 
@@ -218,7 +236,7 @@ def _arm_metrics(data, receipt, registered):
     common.need(data.get("schema") == "wb-netgraph-matched-window-v2", "Wrong measurement schema")
     common.need(data.get("failures") == [] and int(data.get("checks", 0)) >= 14, "Workload behavior checks did not pass")
     common.need(data.get("engine") == common.VERSION, "Measurement engine differs from pinned version")
-    for key in ("workload", "overlay", "separated", "blueprint"):
+    for key in ("workload", "overlay", "separated", "blueprint") + (("presentation_mode",) if "presentation_mode" in registered else ()):
         common.need(data.get(key) == registered[key], "Measurement arm changed " + key)
     common.need(data.get("display") not in (None, "", "headless") and data.get("renderer") and data.get("adapter"),
                 "Actual graphical renderer identity is required")
@@ -235,9 +253,26 @@ def _arm_metrics(data, receipt, registered):
     common.need(data.get("world_generation_start") == data.get("world_generation_end"), "World changed inside measurement")
     ticks = finite(data.get("native_tick_end"), "native_tick_end") - finite(data.get("native_tick_start"), "native_tick_start")
     publications = finite(data.get("material_serial_end"), "material_serial_end") - finite(data.get("material_serial_start"), "material_serial_start")
-    common.need(ticks > 0 and publications >= 0, "Native/material counters did not advance monotonically")
+    common.need((ticks == 0 if registered["workload"] == "paused_small" else ticks > 0) and publications >= 0,
+                "Native/material counters differ from registered active/paused progression")
+    if registered["workload"] in SURVEY_WORKLOADS:
+        expected_extent = [2048, 2048] if registered["workload"] == "large2048" else [512, 512]
+        common.need(data.get("extent") == expected_extent and settings.get("measurement_paused") == (registered["workload"] == "paused_small"),
+                    "Survey extent/pause contract differs")
+        if registered["workload"] == "active_publication":
+            common.need(publications > 0 and settings.get("continuous_source") is True, "Survey did not produce actual continuing material publications")
+            before_source, after_source = data.get("source_start", {}), data.get("source_end", {})
+            common.need(before_source.get("armed") is True and after_source.get("armed") is True
+                        and after_source.get("inserted", 0) > before_source.get("inserted", 0)
+                        and before_source.get("max_stream_ticks") == after_source.get("max_stream_ticks") == 600,
+                        "Source insertion/capped owner receipt did not advance")
+            rearms = data.get("source_rearms_usec", [])
+            common.need(isinstance(rearms, list) and 0 < len(rearms) <= 64
+                        and all(type(stamp) is int and stamp <= data["measurement_ended_monotonic_usec"] for stamp in rearms)
+                        and all(b - a >= 1000000 for a, b in zip(rearms, rearms[1:])),
+                        "Source rearm witness is missing or unbounded")
     actors, bodies = int(data.get("actors", -1)), int(data.get("bodies", -1))
-    common.need((actors == 0 and bodies == 0) if registered["workload"] == "ordinary" else (actors == 6 and bodies >= 6),
+    common.need((actors == 0 and bodies == 0) if registered["workload"] != "actors" else (actors == 6 and bodies >= 6),
                 "Registered ordinary/mixed-actor workload population differs")
     _verify_lifecycle(data, registered)
     observer_start, observer_end = data.get("observer_start", {}), data.get("observer_end", {})
@@ -279,7 +314,7 @@ def _arm_metrics(data, receipt, registered):
     observer_ms = (deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"]) / 1000.0 / len(frames)
     return {"frame_count": len(frames), "engine_process_callbacks_per_second": len(frames) / seconds,
             "frame_p50_ms": percentile(frames, 50), "frame_p95_ms": percentile(frames, 95), "frame_p99_ms": percentile(frames, 99),
-            "frame_max_ms": max(frames), "native_steps_per_second": ticks / seconds,
+            "frame_max_ms": max(frames), "stalls_over_50ms": sum(value > 50.0 for value in frames), "native_steps_per_second": ticks / seconds,
             "material_publications_per_second": publications / seconds,
             "process_rss_measurement_median_bytes": statistics.median(measurement_rss),
             "process_rss_measurement_max_bytes": max(measurement_rss), "process_rss_measurement_samples": len(measurement_rss),
@@ -289,19 +324,38 @@ def _arm_metrics(data, receipt, registered):
             "observer_cpu_percent_wall": (deltas["processing_cpu_usec"] + deltas["draw_submission_cpu_usec"]) / (seconds * 10000.0)}
 
 
+def _verify_mode_registration(registration):
+    # Legacy v2 receipts predate presentation modes and retain their original
+    # immutable scope. New registrations bind the exact mode and all budgets.
+    if "presentation_mode" not in registration:
+        return
+    selected = registration["presentation_mode"]
+    common.need(selected in MODE_BUDGETS, "Unknown registered presentation mode")
+    budgets = registration.get("budgets", {})
+    common.need(budgets.get("observer_cpu_mean_ms_per_frame") == MODE_BUDGETS[selected],
+                "Registered mode budget differs from prospective policy")
+    common.need(budgets.get("paired_median_frame_time_overhead_percent") == PAIRED_PERCENT_TARGET
+                and budgets.get("paired_median_native_throughput_loss_percent") == PAIRED_PERCENT_TARGET,
+                "Registered paired targets differ from the unchanged prospective policy")
+
+
 def verify(directory):
     directory = Path(directory).resolve()
     registration = read_json(directory / "registration.json")
     common.need(registration.get("schema") == SCHEMA, "Wrong campaign registration schema")
     smoke = bool(registration.get("development_smoke", False))
     blueprint_pilot = bool(registration.get("blueprint_pilot", False))
+    survey = bool(registration.get("breadth_survey", False))
+    workloads = SURVEY_WORKLOADS if survey else WORKLOADS
+    pair_count = SURVEY_PAIRS if survey else PAIRS
     common.need(not (smoke and blueprint_pilot), "Pilot and development smoke are distinct campaigns")
-    common.need(registration.get("schedule") == schedule(smoke, blueprint_pilot), "Registered schedule differs from fixed balanced schedule")
+    common.need(registration.get("schedule") == schedule(smoke, blueprint_pilot, registration.get("presentation_mode"), survey), "Registered schedule differs from fixed balanced schedule")
+    _verify_mode_registration(registration)
     common.need(registration.get("measurement_seconds") == (4.0 if smoke else DURATION), "Registered duration differs")
     common.need(registration.get("warmup_seconds") == WARMUP
                 and registration.get("required_on_history_entries") == HISTORY_ENTRIES,
                 "Registered full-history warmup policy differs")
-    common.need(registration.get("pairs_per_workload") == (0 if smoke else (1 if blueprint_pilot else PAIRS)), "Registered pair count differs")
+    common.need(registration.get("pairs_per_workload") == (0 if smoke else (1 if blueprint_pilot else pair_count)), "Registered pair count differs")
     common.need(registration.get("engine", {}).get("version") == common.VERSION, "Unpinned registered engine")
     common.need(smoke or registration.get("source_inputs", {}).get("matches_committed_inputs") is True,
                 "Full campaign did not execute committed source inputs")
@@ -366,7 +420,7 @@ def verify(directory):
         by_id = {row["id"]: row for row in results}
         comparisons = [("blueprint-pilot-off", "blueprint-pilot-on", "Blueprint pilot")] if blueprint_pilot else [
             (f"{workload}-pair{pair}-off", f"{workload}-pair{pair}-on", f"{workload} pair {pair}")
-            for workload in WORKLOADS for pair in range(1, PAIRS + 1)]
+            for workload in workloads for pair in range(1, pair_count + 1)]
         for off_id, on_id, label in comparisons:
             off, on = by_id.get(off_id, {}), by_id.get(on_id, {})
             if off.get("status") == "pass" and on.get("status") == "pass":
@@ -385,11 +439,14 @@ def reduce(directory):
     verified = verify(directory)
     registration = verified["registration"]
     workloads = {}
+    survey = bool(registration.get("breadth_survey", False))
+    workload_names = SURVEY_WORKLOADS if survey else WORKLOADS
+    pair_count = SURVEY_PAIRS if survey else PAIRS
     if not registration["development_smoke"] and not registration["blueprint_pilot"]:
         by_id = {row["id"]: row for row in verified["arms"]}
-        for workload in WORKLOADS:
+        for workload in workload_names:
             pairs = []
-            for pair in range(1, PAIRS + 1):
+            for pair in range(1, pair_count + 1):
                 off = by_id.get(f"{workload}-pair{pair}-off", {})
                 on = by_id.get(f"{workload}-pair{pair}-on", {})
                 if off.get("status") != "pass" or on.get("status") != "pass":
@@ -400,19 +457,22 @@ def reduce(directory):
                 pairs.append({"pair": pair,
                               "frame_p50_overhead_percent": 100.0 * (b["frame_p50_ms"] / a["frame_p50_ms"] - 1.0),
                               "frame_p95_overhead_percent": 100.0 * (b["frame_p95_ms"] / a["frame_p95_ms"] - 1.0),
-                              "native_throughput_loss_percent": 100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]),
+                              "frame_p99_overhead_percent": 100.0 * (b["frame_p99_ms"] / a["frame_p99_ms"] - 1.0),
+                              "native_throughput_loss_percent": (100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]) if a["native_steps_per_second"] > 0 else None),
                               "rss_median_delta_mib": (b["process_rss_measurement_median_bytes"] - a["process_rss_measurement_median_bytes"]) / 1048576.0,
                               "off": a, "on": b})
             entry = {"pairs": pairs, "paired_count": len(pairs)}
-            if len(pairs) == PAIRS:
-                for metric in ("frame_p50_overhead_percent", "frame_p95_overhead_percent", "native_throughput_loss_percent", "rss_median_delta_mib"):
-                    entry[metric] = paired_description([row[metric] for row in pairs])
+            if len(pairs) == pair_count:
+                for metric in ("frame_p50_overhead_percent", "frame_p95_overhead_percent", "frame_p99_overhead_percent", "native_throughput_loss_percent", "rss_median_delta_mib"):
+                    entry[metric] = paired_description([row[metric] for row in pairs], pair_count) if all(row[metric] is not None for row in pairs) else None
                 observer = [row["on"]["observer_cpu_mean_ms_per_frame"] for row in pairs]
                 entry["observer_cpu_mean_ms_per_frame"] = describe(observer)
                 entry["targets"] = {
-                    "observer_cpu": "within_budget" if max(observer) < OBSERVER_MS_BUDGET else "above_budget",
+                    "observer_cpu": "within_budget" if max(observer) <= registration["budgets"]["observer_cpu_mean_ms_per_frame"] else "above_budget",
                     "frame_p50": _target(entry["frame_p50_overhead_percent"]["descriptive_bootstrap95"]),
-                    "native_throughput": _target(entry["native_throughput_loss_percent"]["descriptive_bootstrap95"])}
+                    "native_throughput": _target(entry["native_throughput_loss_percent"]["descriptive_bootstrap95"]) if entry["native_throughput_loss_percent"] else "not_applicable_paused_control"}
+                if survey:
+                    entry["targets"]["acceptance"] = "not_qualified_two_pair_descriptive_survey"
             else:
                 entry["targets"] = {"status": "not_qualified_incomplete_pairs"}
             workloads[workload] = entry
@@ -429,29 +489,32 @@ def reduce(directory):
             blueprint_result = {"status": "single_pair_descriptive_only", "off": a, "on": b,
                 "frame_p50_overhead_percent": 100.0 * (b["frame_p50_ms"] / a["frame_p50_ms"] - 1.0),
                 "frame_p95_overhead_percent": 100.0 * (b["frame_p95_ms"] / a["frame_p95_ms"] - 1.0),
-                "native_throughput_loss_percent": 100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]),
+                              "frame_p99_overhead_percent": 100.0 * (b["frame_p99_ms"] / a["frame_p99_ms"] - 1.0),
+                "native_throughput_loss_percent": (100.0 * (1.0 - b["native_steps_per_second"] / a["native_steps_per_second"]) if a["native_steps_per_second"] > 0 else None),
                 "rss_median_delta_mib": (b["process_rss_measurement_median_bytes"] - a["process_rss_measurement_median_bytes"]) / 1048576.0,
                 "uncertainty": "One fixed-order OFF/ON pair; no replication or inferred direction, confidence interval, equivalence or target pass"}
     status = "development_smoke_only" if registration["development_smoke"] and not verified["errors"] else (
         "blueprint_pilot_descriptive_only" if registration["blueprint_pilot"] and not verified["errors"] else (
-        "functional_campaign_complete" if not verified["errors"] else "failed_or_incomplete"))
+        ("breadth_survey_descriptive_only" if survey else "functional_campaign_complete") if not verified["errors"] else "failed_or_incomplete"))
     result = {"schema": SCHEMA, "status": status, "registration_sha256": verified["registration_sha256"],
-              "source": registration["source"], "source_inputs_sha256": registration["source_inputs"]["sha256"],
+              "source": registration["source"], "presentation_mode": registration.get("presentation_mode", "compact"), "source_inputs_sha256": registration["source_inputs"]["sha256"],
               "engine": registration["engine"], "runtime": registration["runtime"], "errors": verified["errors"],
               "workloads": workloads, "blueprint_pilot": blueprint_result, "arms": verified["arms"], "budgets": registration["budgets"],
               "scope": "Matched graphical host observations; not monitor scanout, owner NVIDIA acceptance, or statistical equivalence",
               "observer_timing_scope": "CPU-side elapsed wall time; not OS CPU consumption. Processing includes scheduled sampling; do not add sampling twice.",
-              "uncertainty": "Four balanced pairs per workload; paired ranges and exhaustive descriptive percentile bootstrap. An interval crossing a target is inconclusive."}
+              "uncertainty": f"{pair_count} balanced pairs per workload; paired ranges and exhaustive descriptive percentile bootstrap. An interval crossing a target is inconclusive. Two-pair surveys do not qualify acceptance."}
     common.write_json(directory / "summary.json", result)
     lines = ["# Workbench netgraph matched measurement", "", f"Status: **{status}**", "",
              f"Source `{registration['source']['source_commit']}`; tree `{registration['source']['source_tree']}`.", "",
              "These are graphical host measurements. Engine/process cadence is not physical display cadence. "
-             "Observer CPU regions exclude GPU work. Four paired processes provide descriptive uncertainty only.", "",
+             f"Observer CPU regions exclude GPU work. {pair_count} paired processes provide descriptive uncertainty only.", "",
              "| Workload | Pairs | Median frame p50 effect | Native throughput loss | Observer CPU ms/frame |",
              "| --- | ---: | ---: | ---: | ---: |"]
     for name, value in workloads.items():
         def effect(key):
             data = value.get(key)
+            if data is None and name == "paused_small" and key == "native_throughput_loss_percent":
+                return "N/A (paused control)"
             return "unqualified" if not data else f"{data['median']:+.2f}% [{data['descriptive_bootstrap95'][0]:+.2f}, {data['descriptive_bootstrap95'][1]:+.2f}]"
         cpu = value.get("observer_cpu_mean_ms_per_frame", {}).get("median")
         cpu_text = "unqualified" if cpu is None else f"{cpu:.4f}"
@@ -481,13 +544,13 @@ def run(args):
     common.need(args.smoke or inputs["matches_committed_inputs"], "Commit the measured source before a full campaign; --smoke explicitly permits local development inputs")
     source_identity = common.identity(source)
     registration = {"schema": SCHEMA, "mission": common.MISSION, "registered_unix_seconds": time.time(),
-        "development_smoke": args.smoke, "blueprint_pilot": args.blueprint_pilot, "source": source_identity, "source_inputs": inputs,
+        "development_smoke": args.smoke, "blueprint_pilot": args.blueprint_pilot, "presentation_mode": args.mode, "breadth_survey": args.survey, "source": source_identity, "source_inputs": inputs,
         "runtime": common.runtime(source), "engine": {"version": version, "sha256": common.digest(engine), "bytes": engine.stat().st_size},
         "host": {"platform": common.platform(), "os": host_platform.platform(), "machine": host_platform.machine(),
-                 "logical_cpus": os.cpu_count()}, "schedule": schedule(args.smoke, args.blueprint_pilot),
-        "pairs_per_workload": 0 if args.smoke else (1 if args.blueprint_pilot else PAIRS), "measurement_seconds": 4.0 if args.smoke else DURATION,
+                 "logical_cpus": os.cpu_count()}, "schedule": schedule(args.smoke, args.blueprint_pilot, args.mode, args.survey),
+        "pairs_per_workload": 0 if args.smoke else (1 if args.blueprint_pilot else (SURVEY_PAIRS if args.survey else PAIRS)), "measurement_seconds": 4.0 if args.smoke else DURATION,
         "warmup_seconds": WARMUP, "required_on_history_entries": HISTORY_ENTRIES, "native_worker_request": 2,
-        "budgets": {"observer_cpu_mean_ms_per_frame": OBSERVER_MS_BUDGET, "paired_median_frame_time_overhead_percent": PAIRED_PERCENT_TARGET,
+        "budgets": {"observer_cpu_mean_ms_per_frame": MODE_BUDGETS[args.mode], "paired_median_frame_time_overhead_percent": PAIRED_PERCENT_TARGET,
                     "paired_median_native_throughput_loss_percent": PAIRED_PERCENT_TARGET,
                     "uncertainty_rule": "Descriptive95 interval crossing target is inconclusive; no physical-owner or equivalence claim"},
         "failure_policy": "Stop after the first failed original arm; retain its process/data/log evidence; never overwrite or silently retry"}
@@ -502,7 +565,8 @@ def run(args):
         argv = common.engine_flags(engine, source) + ["--script", "res://tests/measure_workbench_netgraph.gd", "--",
             "--wb-evidence=" + str(folder), "--wb-workload=" + arm["workload"],
             "--wb-overlay=" + ("on" if arm["overlay"] else "off"), "--wb-duration=" + str(registration["measurement_seconds"]),
-            "--wb-blueprint=" + ("on" if arm["blueprint"] else "off")]
+            "--wb-blueprint=" + ("on" if arm["blueprint"] else "off"),
+            "--wb-mode=" + args.mode]
         if arm["separated"]:
             argv.append("--wb-separated")
         print(json.dumps({"starting": arm["id"], "ordinal": len(campaign["arms"]) + 1, "registered_arms": len(registration["schedule"])}), flush=True)
@@ -534,8 +598,10 @@ def main():
     launch.add_argument("--source", type=Path, default=common.ROOT)
     launch.add_argument("--godot", type=Path, required=True)
     launch.add_argument("--output", type=Path, required=True)
+    launch.add_argument("--mode", choices=tuple(MODE_BUDGETS), default="compact", help="registered observer mode; each full campaign retains four balanced pairs per workload")
     mode = launch.add_mutually_exclusive_group()
     mode.add_argument("--smoke", action="store_true", help="two ON/control arms with short measured windows and the full-history warmup; not matched performance qualification")
+    mode.add_argument("--survey", action="store_true", help="separate two-balanced-pair Compact breadth survey: paused512, active2048, continuing material publication; descriptive only")
     mode.add_argument("--blueprint-pilot", action="store_true", help="separate one-pair blueprint OFF/ON pilot with netgraph OFF; descriptive only")
     for command in ("verify", "reduce"):
         entry = commands.add_parser(command)

@@ -218,6 +218,8 @@ PAINT overlays and their Undo/Redo preserve Empty over that baseline. Successful
 Flatten retires previous history and advances an authoring-generation fence even
 when the paused native generation/revision/tick stay unchanged. It does not Save.
 
+The liquid-edge regression verifies both delivered button coordinates against the presented terrain and reads the completed brush disc from native storage after the canvas reflows. [First 2048² brush verification](../audits/2026-11-29-workbench-first-2048-brush.md)
+
 ## Exact-source native and desktop qualification — 11 November 2026
 
 The following are the **new PAINT source-matched** execution results, not the

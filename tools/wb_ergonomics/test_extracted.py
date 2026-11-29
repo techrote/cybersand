@@ -49,6 +49,18 @@ class ExtractionBoundaries(unittest.TestCase):
         with self.assertRaises(ValueError):
             observer.readiness(self.log(data), self.manifest, "workshop")
 
+    def test_workspace_launcher_requires_its_actual_mode(self):
+        for scene, preset, mode, blueprint in (("diagnostics", "Diagnostics", "laboratory", False),
+                                                ("blueprint", "Architecture", "off", True)):
+            data = dict(self.ready, scene=scene, workspace_preset=preset, netgraph_mode=mode,
+                        blueprint_enabled=blueprint)
+            self.assertEqual(observer.readiness(self.log(data), self.manifest, scene), data)
+            for key, wrong in (("workspace_preset", "Classic"), ("netgraph_mode", "micro"),
+                               ("blueprint_enabled", not blueprint)):
+                changed = dict(data, **{key: wrong})
+                with self.subTest(scene=scene, key=key), self.assertRaises(ValueError):
+                    observer.readiness(self.log(changed), self.manifest, scene)
+
     def test_shipped_cmd_quoting_and_persistent_normal_route(self):
         cmd = observer.command_line(r"C:\Windows\System32\cmd.exe", r"D:\Fresh Owner Evaluator",
                                     "Open Workbench.cmd", "ordinary")

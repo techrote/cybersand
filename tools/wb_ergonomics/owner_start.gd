@@ -12,7 +12,7 @@ var ready_frames: int = 0
 
 func _initialize() -> void:
 	scene = OS.get_environment("CYBERSAND_WB_SCENE")
-	if scene not in ["ordinary", "water512", "workshop"]:
+	if scene not in ["ordinary", "water512", "workshop", "diagnostics", "blueprint"]:
 		push_error("Unknown ergonomics owner scene")
 		quit(2)
 		return
@@ -50,7 +50,7 @@ func _poll() -> void:
 		ready_frames = 0
 		return
 	var ui: Control = host.shared_workbench
-	if scene != "ordinary" and not admitted:
+	if scene in ["water512", "workshop"] and not admitted:
 		admitted = true
 		generation = host.latest_snapshot.physics_world_generation
 		var policy := PackedInt32Array(ui.applied.liquid_policy)
@@ -65,8 +65,13 @@ func _poll() -> void:
 	if ready_frames < 3:
 		return
 	process_frame.disconnect(_poll)
-	if scene != "ordinary":
+	if scene in ["water512", "workshop"]:
 		ui.set_camera(2)
+	if scene in ["diagnostics", "blueprint"]:
+		if not ui.workspace_layout.apply_preset("Diagnostics" if scene == "diagnostics" else "Architecture"):
+			push_error("Owner workspace preset was refused")
+			quit(7)
+			return
 	var data := {"schema":"wb-ergonomics-owner-ready-v1", "ready":true, "scene":scene,
 		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"engine":Engine.get_version_info().string, "engine_sha256":FileAccess.get_sha256(OS.get_executable_path()),
@@ -76,6 +81,8 @@ func _poll() -> void:
 		"adapter":RenderingServer.get_video_adapter_name(), "extent":[host.world_extent.x, host.world_extent.y],
 		"actors":ui.applied.get("actors", []).size(), "world_generation":host.last_uploaded_world_generation,
 		"native_tick":host.latest_snapshot.tick_index, "native_owner_healthy":not host.simulation_worker.has_failed(),
+		"workspace_preset":ui.workspace_layout.preset,
+		"netgraph_mode":ui.netgraph.presentation_mode(), "blueprint_enabled":ui.workspace_layout.blueprint.enabled,
 		"netgraph_available":ui.get("netgraph") != null, "scope":"Ordinary integrated startup; physical owner evaluation pending"}
 	if not receipt.is_empty():
 		DirAccess.make_dir_recursive_absolute(receipt.get_base_dir())

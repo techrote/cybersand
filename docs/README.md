@@ -15,6 +15,10 @@ new controls and source-labelled screenshots](operations/workbench-ergonomics-ev
 cover guarded launcher access, numeric focus, camera navigation, the collapsible
 toolbar and optional compact telemetry/grid. Netgraph and Blueprint start OFF;
 automated/source-qualified execution remains separate from physical owner acceptance.
+The [002 interaction and observation contract](systems/workbench-interaction-and-observation.md)
+adds guarded command discovery, current-World camera bookmarks, recoverable workspace
+presets and passive Engine Lab capture. The [continuation ledger](audits/2026-11-29-wb-ergonomics-002/README.md)
+retains the predecessor's Windows performance failures and the new source-specific gates.
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 

@@ -1,5 +1,5 @@
 ---
-title: Workbench compact performance netgraph
+title: Workbench performance observer and diagnostic modes
 status: Current
 document-kind: contract
 scope: Optional presentation-only Workbench observations, bounded histories, unavailable metrics and measurement limits
@@ -8,7 +8,7 @@ last-reviewed: 2026-11-29
 related-documents: [../architecture/rendering-and-gameplay-bridges.md, ../architecture/simulation-tick-and-threading.md, ../operations/pubpres-mainline-convergence.md]
 ---
 
-# Workbench compact performance netgraph
+# Workbench performance observer and diagnostic modes
 
 The optional [overlay](../../godot/scripts/workbench_netgraph.gd) and
 [observation model](../../godot/scripts/workbench_netgraph_model.gd) implement
@@ -21,17 +21,39 @@ behavior described here is not a Windows/NVIDIA performance claim.
 ## Controls and presentation
 
 The ordinary Workbench supplies a Netgraph toggle and F12 shortcut; Shift+F12
-switches the extra diagnostic rows. The overlay defaults off. It is independent
-of the collapsible toolbar, camera zoom and native world save/load data.
-The default 314 × 79 logical-pixel display has three monospace rows and three
-miniature histories. Expanded diagnostics use 314 × 144. The canvas-relative
-bottom-right position has a six-pixel inset; `set_corner(0..3)` supports the four
-corners. A smaller canvas clips the display within its own bounds.
+switches compact/expanded details. Workspace → Netgraph level selects five
+modes. The observer defaults **Off**. Selecting an explicit workspace preset
+may select a mode; saving interface preferences is a separate user action.
+None of these settings belongs to authored World data.
 
+| Mode | Unscaled footprint | Contents | Prospective observer region budget |
+| --- | --- | --- | --- |
+| Off | Hidden | No scheduled process, collection, presentation or drawing | Zero unnecessary observer work |
+| Micro | 314 × 34 | Engine/native rate, state, sampling ceiling/frozen disclosure | <= 0.10 ms/callback |
+| Compact | 314 × 105 | Independent clocks, callback p50/p95/p99, counts and three histories | <= 0.25 ms/callback, unchanged |
+| Expanded | 314 × 170 | Compact plus engine-draw/physical completions, cached CPU publication stages, payload/ACK observations and Godot allocations | <= 0.50 ms/callback |
+| Laboratory | 314 × 222 | Expanded plus World/block/move/job counts, stall population, snapshot age and publication CPU region | <= 0.75 ms/callback |
+
+These are prospective budgets, not performance claims. All enabled modes retain
+the existing <=5% paired median frame overhead and <=5% native-throughput loss
+targets. The [prospective registration](../audits/2026-11-29-wb-ergonomics-002/observer-registration.md)
+was written before successor measurements, retaining the failed predecessor.
+
+Canvas-relative placement has a six-pixel inset. `set_corner(0..3)` supports
+four corners; independent UI scaling supports 100–150% without changing World
+zoom or native picking. Smaller canvases clip the observer within their bounds.
 The Control has no input handler, mouse capture or focusable children. Its
-monospace font uses the host's Consolas, DejaVu Sans Mono or Liberation Mono,
-with Godot's system fallback. It neither changes presentation backends nor
-starts the native worker's optional participation sampling.
+monospace system font uses Consolas, DejaVu Sans Mono or Liberation Mono with
+Godot fallback. It never selects a renderer or starts native worker sampling.
+
+The existing Engineering Lab hosts passive diagnostic controls. Freeze freezes
+the **displayed** snapshot and labels its timestamp; live observations continue
+so a hidden adverse interval cannot disappear. Mode changes recompose frozen
+values while preserving the freeze. Reset explicitly clears the observation
+window, markers and A/B captures. Up to sixteen session markers are retained.
+Two captured snapshots compare only when both belong to the same available
+World identity. Their differences are descriptive, not a controlled benchmark.
+Explicit export writes a bounded JSON diagnostic report, separate from saves.
 
 ## Metric definitions
 
@@ -39,6 +61,9 @@ starts the native worker's optional participation sampling.
 | --- | --- | --- |
 | ENG fps | `Engine.get_frames_per_second()` | Godot engine cadence. It does not measure monitor scanout or physical display cadence. |
 | FRAME mean / peak ms | Monotonic wall time between this Control's process callbacks | Mean of the most recent refresh bucket and peak across the most recent one-second sample window. An interval includes stalls; it is not GPU execution time. |
+| p50 / p95 / p99 | Linear-interpolated percentiles of up to 512 actual callback intervals ending within the recent ten seconds | Statistics refresh at most once per second; the actual sample count and observed span are retained. Very long straddling intervals stay visible; no capped engine delta or FPS inversion is substituted. |
+| DRAW /s | Deltas of `Engine.get_frames_drawn()` over the actual observation window | Godot draw counter cadence; not a GPU fence, physical display or monitor scanout measurement. |
+| PHY /s | Deltas of the Main-owned `physical_actor_session.tick` | Completed physical owner steps over the actual observation window. No PhysicsServer query or body enumeration. |
 | NAT /s | Deltas of accepted `latest_snapshot.tick_index` divided by the actual observation window | Completed native semantic ticks per wall second, only for the `native-phased` backend. Independent of ENG and material publications. |
 | TICK ms | `latest_snapshot.simulation_time_ms`, only with a matching native completion/world identity | Wall duration of the last completed native tick. Pausing retains the last duration; it is not time advanced in the simulated world. |
 | PUB Hz | Deltas of `render_snapshot_serial` in the matching World divided by actual wall time | Native material publication sequence advances, including advances coalesced between observations. Not a count of GPU completions, displayed frames or scanout. |
@@ -52,7 +77,11 @@ starts the native worker's optional participation sampling.
 | UPAGE | Now minus the cached accepted CPU upload's completion timestamp | Age since CPU upload acceptance, displayed in ms, seconds or minutes; not GPU or display completion. |
 | GODOT MiB | `OS.get_static_memory_usage()` | Godot-tracked static allocations. This is not process RSS, total heap usage, the native World heap or GPU memory. Read only for expanded diagnostics. |
 | RSS / NATIVE / GPU | Unavailable | Ordinary Workbench has no sufficiently cheap, portable, source-qualified observation for process RSS, complete native heap or GPU timing. Expanded rows show `--`; no substitute is invented. |
-| collect / draw µs | Observer-local monotonic CPU-side elapsed wall intervals | Latest model/format/history refresh and draw-command submission costs. Not OS CPU consumption. Excludes GPU composition, graphics driver work outside the measured region and effects on other threads. |
+| WORLD / BLOCK / MOVE / JOB / DEFER | Main-owned World extent and accepted snapshot counts | Native block/movement/job/deferred counts are last completed-tick observations, not scans or current heap geometry. |
+| SLOW >50 ms / PEAK | The bounded callback distribution | Count of observed intervals strictly greater than 50 ms plus maximum; this is a disclosed diagnostic threshold, not a frame acceptance target. |
+| ACK age | Now minus `render_ack_observed_usec` | Age since the cached acknowledgement observation, not edit latency or proof that current material bytes were displayed. |
+| CPU pub / terrain | `snapshot_publication_time_ms` / `hard_surface_packet_time_ms` | Cached CPU wall regions from the accepted owner publication. Stages can overlap; they are not an additive breakdown or GPU work. |
+| Observer counters (report) | Observer-local monotonic CPU-side elapsed wall intervals | Cumulative processing, collection, presentation preparation and draw-command submission counters. Collection/presentation are already inside scheduled processing and must not be added twice. Not OS CPU consumption or GPU/system time. |
 
 The one-second rate window uses actual timestamps, not the configured refresh
 period. It warms up from the available positive span. A gap longer than one
@@ -75,21 +104,28 @@ while the measured throughput decays to zero.
 
 ## Bounds, ownership and overhead
 
-Enabled observation does constant scalar work per process callback, collecting
-wall intervals without allocating per-frame records. Formatting, history copy
-and redraw requests are scheduled at most five times per second. Explicit user
-toggles/details changes may cause an immediate refresh. Seven fixed 96-element
-64-bit arrays occupy 5,376 bytes of raw ring payload; ancillary dictionaries,
-strings, font caches and Godot's drawing structures are additional bounded
-storage. At the normal refresh cadence, the miniature graphs cover about
-19.2 seconds. Their horizontal placement uses timestamps, including slow refresh
-gaps, and their scales expand to preserve spikes.
+Enabled observation does bounded scalar work per callback and records its wall
+interval into a 512-entry timestamp/value ring. Native/cached owner observation
+runs at most five times per second. Percentiles refresh at most once per second;
+text formatting, graph preparation and drawing refresh independently at most
+twice per second. A visible `obs<=5Hz view<=2Hz` disclosure describes ceilings,
+not an assumed achieved cadence. Actual timestamps, freshness, callback tails
+and gaps remain in the diagnostic snapshot. No overload-dependent filtering
+removes slow observations.
 
-Each history chart submits adjacent finite endpoint pairs in one bounded
-multiline command. Unavailable samples break the pairs. At capacity this uses
-at most 190 endpoints per chart and three line-command submissions across the
-three charts, with unchanged one-pixel width and antialiasing disabled. This
-counts application API submissions; it does not measure GPU draw calls.
+Nine fixed 96-element 64-bit arrays occupy 6,912 raw bytes; the callback ring
+adds 8,192 bytes. Dictionaries, shaped text, graph buffers and Godot resources
+are additional bounded storage. Histories retain all 96 observations (about
+19.2 seconds at the ceiling), including actual slow refresh gaps. Micro avoids
+copying/drawing graph geometry while the observation service retains its ring.
+TextLine values and graph geometry are prepared outside `_draw`; unchanged
+text keeps its cached shape. History copies use preallocated local packed
+arrays instead of repeated dictionary lookup and growing append operations.
+
+Each graph caches at most 190 endpoint vectors and submits one bounded multiline
+command. Unavailable samples break adjacent pairs. There are at most three
+line-command submissions per refresh, with one-pixel width and antialiasing
+disabled. This counts application API submissions, not GPU draw calls.
 
 The disabled Control schedules no process callback. The overlay reads only
 accepted snapshot values, Main-owned cached scalar/array lengths, engine FPS
@@ -99,21 +135,24 @@ does not allocate another World, request a render refresh, acquire an edit
 lease, acknowledge publication, retain snapshots in its history, log per frame,
 send analytics or write world files.
 
-`diagnostic_snapshot()` returns the latest values, ring bounds and observer CPU
+`diagnostic_snapshot()` returns copied latest values, ring bounds, observation
+freshness, actual displayed timestamp, mode and observer CPU
 counters of CPU-side elapsed wall time for matched OFF/ON experiments, not OS
 CPU consumption. `processing_cpu_usec` includes
 scheduled collection; `sampling_cpu_usec` is its separately observed subset
-plus explicit refresh calls and must not be added again. Draw submission time
+plus explicit refresh calls and must not be added again. The
+`presentation_cpu_usec` region is also already inside scheduled processing
+(and inside explicit sample refresh when requested). Draw submission time
 is separate. Whole-process wall time, frame distributions, semantic throughput
 and externally sampled RSS remain necessary to measure the complete effect.
-The prospective budget is below 0.25 ms of observer CPU-side elapsed wall time
-per measured frame. The matched diagnostic targets are at most 5% median frame
+The retained Compact budget is <=0.25 ms of observer CPU-side elapsed wall time
+per measured callback. Other mode budgets are registered above. The matched diagnostic targets are at most 5% median frame
 interval overhead and 5% median native-throughput loss. The registered runner
 uses four balanced pairs per workload and reports descriptive uncertainty;
 an interval crossing a target is inconclusive. These are budgets, not claimed
 measurement results.
 
-The prospective v2 campaign gives both OFF and ON arms a fixed 60-second
+The source-bound campaign gives both OFF and ON arms a fixed 60-second
 warmup before each 12-second measured window. ON must actually start and end
 with all 96 history entries; the original monotonic sample timestamps prove
 their refresh spacing, freshness and complete population. A timer alone does
@@ -142,3 +181,31 @@ individual-line renderer, including unavailable gaps, expanded rows and
 fractional-scale clipping. Those fixture captures do not
 claim actual native Workbench or physical NVIDIA execution; the integrated
 mission supplies its own real-workload, Windows and package evidence.
+
+## Successor qualification and evidence boundaries
+
+[`test_workbench_netgraph_modes.gd`](../../godot/tests/test_workbench_netgraph_modes.gd)
+checks known percentile populations and retained stalls, fixed callback storage,
+independent physical/draw counters, all modes, accidental sampling while Off,
+scaling, freeze/live continuation, frozen mode changes, bounded markers,
+World-identity comparison refusal and explicit verified diagnostic export.
+The graph oracle keeps exact pixel equality against independent individual-line
+geometry, including gaps and fractional scaling. Whole-frame equality is also
+reported; added text and fractional font-edge rasterization are separately
+scoped rather than weakening graph pixel or native-cell correspondence checks.
+
+`benchmark.py run --mode micro|compact|expanded|laboratory` creates a new
+source-bound campaign for that exact mode. Each full campaign keeps four
+balanced pairs per workload, unchanged 60-second warmup and full actual histories.
+Each fresh directory retains original failures; the verifier rejects mode or
+prospective-budget substitution. p95/p99 paired effects and >50-ms stall counts
+are reported even when median targets pass. `--smoke` remains provisional
+development execution and cannot establish matched acceptance.
+
+`benchmark.py run --survey --mode compact` separately evaluates a paused blank
+512² World, a 2048² World with a bounded active Water region and floor, and a
+512² World with a periodically rearmed native Sand source preserving its 600-tick cap. The last arm requires observed
+material publication advancement during measurement. Two balanced pairs per
+workload are descriptive breadth evidence, not full four-pair acceptance.
+Paused throughput remains not applicable; it is never reported as a zero-loss
+pass. Resume/Pause/Step lifecycle checks occur after the measured paused window.
