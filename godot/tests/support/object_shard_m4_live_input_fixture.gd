@@ -176,6 +176,10 @@ func release_during_physical_transaction() -> Dictionary:
 	# Both branches require actual unfinished production work, never just Play.
 	var witness: Dictionary = {}
 	var observed: bool = await f.until(func():
+		# until() evaluates its predicate again after the first successful read.
+		# Keep that actual witness and dispatch the release in the same callback:
+		# the worker may finish the captured transaction before a second read.
+		if not witness.is_empty(): return true
 		var state: Dictionary = f.diagnostics()
 		var fence: Dictionary = state.get("worker_profile",{}).get("motion_fence",{})
 		var segment_pending: bool = f.runtime()._interval_active and int(state.get("pending_serial",0))>0
@@ -189,10 +193,15 @@ func release_during_physical_transaction() -> Dictionary:
 			"pending_serial":state.get("pending_serial"),"pending_kind":state.get("pending_kind"),
 			"motion_lease":state.get("motion_lease"),"native_tick":state.get("native_tick"),
 			"physical_intervals":state.get("physical_intervals"),"world_generation":state.get("world_generation"),
-			"native_instance_id":state.get("native_instance_id"),"motion_fence":fence.duplicate(true)})
+			"native_instance_id":state.get("native_instance_id"),"motion_fence":fence.duplicate(true),
+			"observed_usec":Time.get_ticks_usec()})
+		witness.release_usec = Time.get_ticks_usec()
+		var events_before: int = events
+		release()
+		witness.release_event_count = events-events_before
 		return true,
 		"slice release is captured during an actual unfinished physical/semantic transaction")
 	if not observed: return {}
-	witness.release_usec = Time.get_ticks_usec()
-	release()
+	if not f.expect(int(witness.get("release_event_count",0))==1,
+		"captured pending work dispatches exactly one actual pointer release"): return {}
 	return witness

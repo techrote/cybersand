@@ -13,6 +13,11 @@ related-documents: [../../research/objectshard-m4-workbench.md, ../../operations
 **Draft/HOLD. Engineering and qualification in progress. No merge, default
 activation or physical owner acceptance is claimed.**
 
+The subsequent [completed-material boundary review](pre-interval-publication-review.md)
+records the authentic remaining `3b2808d` publication race, its independent
+real-worker negative control, the narrow pre-interval correction and preserved
+graphical/fixture failures. Earlier results below retain their original scope.
+
 ## Frozen intake and source ownership
 
 - Accepted main: `ac17b84c269614e161a387eca255b3d8d199de12`.

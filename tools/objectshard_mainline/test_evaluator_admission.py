@@ -34,7 +34,7 @@ class M4GateTests(unittest.TestCase):
                        'source_inputs_sha256': {'native/src/world.cpp': 'e' * 64}}
         common.write_json(self.runtime / 'PUBPRES-RUNTIME.json', self.native)
         self.binding = {'kind': 'exact_native_inputs'}
-        schemas = dict((*run_m4.inherited.FOCUSED, *run_m4.COMPOUND))
+        schemas = dict((*run_m4.inherited.FOCUSED, *run_m4.COMPOUND, *run_m4.CONTROLLED))
         schemas.update(m4_fresh_authored_reopen='objectshard-m4-fresh-authored-reopen-v1',
                        test_object_shard_m4_optional_diagnostics_cli='objectshard-m4-optional-diagnostics-v1')
         self.record = {'schema': 'objectshard-m4-workbench-qualification-v1', 'status': 'passed',
@@ -96,7 +96,7 @@ class M4GateTests(unittest.TestCase):
         original = copy.deepcopy(self.record['cases'])
         for name in ('test_object_shard_m4_live_stress', 'test_object_shard_m4_actor_clock',
                      'test_object_shard_mainline_actor_publication', 'test_object_shard_mainline_live_publication',
-                     'test_object_shard_mainline_capacity'):
+                     'test_object_shard_mainline_capacity', 'test_object_shard_mainline_controlled_boundary'):
             with self.subTest(missing=name):
                 self.record['cases'] = [case for case in original if case['name'] != name]
                 with self.assertRaisesRegex(ValueError, 'inventory'):

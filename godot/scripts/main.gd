@@ -2625,6 +2625,25 @@ func _physics_process(_delta: float) -> void:
 	if object_shard_m4_runtime.enabled: object_shard_m4_runtime.poll(self)
 	if object_shard_m4_runtime.enabled and (not object_shard_m4_runtime.materials_ready() \
 		or (object_shard_m4_runtime.owns_terrain() and not object_shard_m4_runtime.physics_ready())): return
+	if object_shard_m4_runtime.owns_terrain():
+		# A completed owner frame can arrive before its ordinary publication.
+		# Give that packet the accepted policy's opportunity before admitting
+		# another interval; waiting for an actual upload would deadlock holds.
+		consume_worker_snapshot()
+		if not object_shard_m4_runtime.owns_terrain() or not object_shard_m4_runtime.physics_ready() \
+			or simulation_worker.has_failed() or _actor_reset_receipt != 0 \
+			or _pending_physical_candidate != null or not pending_microscenario_apply.is_empty(): return
+		if latest_snapshot == null: return
+		var completed_m4_frame: Dictionary = object_shard_m4_runtime.frame
+		var published_m4_frame: Dictionary = latest_snapshot.lab_context.get("object_shard_m4",{})
+		if latest_snapshot.physics_world_generation != int(completed_m4_frame.get("world_generation",-1)) \
+			or latest_snapshot.simulation_world_revision != int(completed_m4_frame.get("world_revision",-1)) \
+			or latest_snapshot.tick_index != int(completed_m4_frame.get("tick",-1)) \
+			or published_m4_frame.get("session") != completed_m4_frame.get("session") \
+			or published_m4_frame.get("world_incarnation") != completed_m4_frame.get("world_incarnation"): return
+		_offer_material_snapshot(latest_snapshot)
+		_drain_material_deadline()
+		_drain_material_steps()
 	if shared_workbench != null and not _workbench_frame_error.is_empty(): return
 	if _workbench_native_rendezvous_enabled:
 		_workbench_native_rendezvous.begin_callback(Engine.get_process_frames(),

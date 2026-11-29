@@ -138,11 +138,11 @@ def verify_m4_gate(folder: Path, source: Path, runtime: Path) -> dict:
     # inventory. The original graphical route explicitly qualifies long_burn
     # in its headless partner, so retain exactly that existing exception.
     import run_m4
-    required = {name for name, _ in (*run_m4.inherited.FOCUSED, *run_m4.COMPOUND)
+    required = {name for name, _ in (*run_m4.inherited.FOCUSED, *run_m4.COMPOUND, *run_m4.CONTROLLED)
                 if not (record.get('render_requested') is True and name.endswith('long_burn'))}
     required.update(('m4_workbench_import', 'm4_fresh_authored_reopen',
                      'test_object_shard_m4_optional_diagnostics_cli'))
-    schemas = dict((*run_m4.inherited.FOCUSED, *run_m4.COMPOUND))
+    schemas = dict((*run_m4.inherited.FOCUSED, *run_m4.COMPOUND, *run_m4.CONTROLLED))
     schemas.update(m4_fresh_authored_reopen='objectshard-m4-fresh-authored-reopen-v1',
                    test_object_shard_m4_optional_diagnostics_cli='objectshard-m4-optional-diagnostics-v1')
     require(len(names) == len(set(names)) and required <= set(names), 'Incomplete M4 case inventory')

@@ -28,6 +28,12 @@ COMPOUND = (
     ('test_object_shard_mainline_capacity', 'objectshard-mainline-capacity-v1'),
 )
 
+# Real worker/World/Rapier execution with deliberately controlled Main callback
+# ordering. Keep this headless regression separate from autonomous graphics.
+CONTROLLED = (
+    ('test_object_shard_mainline_controlled_boundary', 'objectshard-controlled-real-mailbox-boundary-v1'),
+)
+
 
 @contextlib.contextmanager
 def selected_execution_environment():
@@ -101,7 +107,7 @@ def bind(runtime: Path):
     inherited.verify_linux_receipt = linux_receipt
     inherited.native.verify = windows_candidate
     inherited.committed_inputs = committed_inputs
-    inherited.FOCUSED = (*inherited.FOCUSED, *COMPOUND)
+    inherited.FOCUSED = (*inherited.FOCUSED, *COMPOUND, *CONTROLLED)
     inherited.ADDITIONAL_GRAPHICAL_CASES = frozenset(name for name, _ in COMPOUND)
     try:
         with selected_execution_environment():

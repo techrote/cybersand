@@ -253,6 +253,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
 # A bare Workbench and the direct adapter, port and worker tests retain their
 # normal defaults, including an unbound M4 port where the fixture requires it.
 OBJECTSHARD_WORKBENCH_CASES = frozenset({
+    "test_object_shard_mainline_controlled_boundary",
     "test_object_shard_mainline_actor_publication",
     "test_object_shard_mainline_live_publication",
     "test_object_shard_mainline_capacity",
@@ -837,7 +838,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     )
     if (case.name in {"test_workbench_running_workshop", "test_workbench_water_composition",
                      "test_object_shard_mainline_actor_publication", "test_object_shard_mainline_live_publication",
-                     "test_object_shard_mainline_capacity"}
+                     "test_object_shard_mainline_capacity", "test_object_shard_mainline_controlled_boundary"}
             or case.name in architecture_context.PUBPRES_STOCK_GRAPHICAL_CASES):
         # These standalone scripts bypass the evaluator launcher. Admit the
         # registered owner settings and keep each process's own evidence.

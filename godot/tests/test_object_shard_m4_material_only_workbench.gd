@@ -56,11 +56,16 @@ func _run() -> void:
 		await _finish(); return
 	_check(host.physical_actor_session == null,"no actor session was invented")
 	_check(bench.toggle_pause(),"ordinary Play accepted")
+	if not await _until(func(): return host.object_shard_m4_runtime.owns_terrain(),"actorless native material ownership attached"):
+		await _finish(); return
+	# Ready can exist only between callbacks while Play immediately renews the
+	# next native/physical interval. Pause drains actual admitted work before
+	# asserting the same coherent boundary, without depending on sample timing.
+	_check(bench.toggle_pause(),"ordinary Pause accepted")
 	if not await _until(_ready,"material-only native owner and Main Rapier bound"):
 		await _finish(); return
 	_check(host.rigid_bodies.is_empty(),"no reference actor substitutes for material bodies")
 	_check(host.object_shard_m4_runtime.bridge.space == host.rapier_bridge.shared_space(),"material bodies use ordinary Main space")
-	_check(bench.toggle_pause(),"ordinary Pause accepted")
 	await _until(_ready,"already admitted interval drained")
 	bench._brush.value = 3
 	for cut: Rect2i in Scenes.manifest("tower").cut_rects:
@@ -71,6 +76,9 @@ func _run() -> void:
 			_check(bench.paint(Vector2i(cut.position.x+cut.size.x/2,y),0),"ordinary brush cuts the complete lower support stem")
 			await process_frame
 	_check(bench.toggle_pause(),"Resume after support cut")
+	if not await _until(func(): return host.object_shard_m4_runtime.bridge.bodies.size()>0,"actual native material body detached without actors"):
+		await _finish(); return
+	_check(bench.toggle_pause(),"Pause after actual actorless detachment")
 	if not await _until(func(): return host.object_shard_m4_runtime.bridge.bodies.size()>0 and _ready(),"coherent native inventory detached without actors"):
 		await _finish(); return
 	var before_controls: int = host.object_shard_m4_runtime.controls_completed
@@ -79,6 +87,7 @@ func _run() -> void:
 	var before_suppressed: int = host.object_shard_m4_runtime.redundant_readiness_receipts_suppressed
 	var before_snapshots: int = host.simulation_worker.object_shard_owner_profile().snapshot_calls
 	var native_tick: int = int(host.object_shard_m4_runtime.frame.tick)
+	_check(bench.toggle_pause(),"Resume the drained actorless motion window")
 	if not await _until(func(): return int(host.object_shard_m4_runtime.frame.tick)>=native_tick+30,"30 native chemistry ticks accompany real material motion"):
 		await _finish(); return
 	_check(host.object_shard_m4_runtime.native_pose_acknowledgements>30,"real material poses acknowledged by native owner")
@@ -99,6 +108,10 @@ func _run() -> void:
 	_check(bench.restore_start(),"whole-World authored restore admitted")
 	await _until(_installed,"fresh actorless authored start installed")
 	_check(bench.toggle_pause(),"restored ordinary Play accepted")
+	if not await _until(func(): return host.object_shard_m4_runtime.owns_terrain() \
+		and int(host.object_shard_m4_runtime.diagnostics().world_generation)>generation,"restored actorless ownership attaches to the fresh generation"):
+		await _finish(); return
+	_check(bench.toggle_pause(),"Pause after fresh actorless ownership attaches")
 	await _until(func(): return _ready() and int(host.object_shard_m4_runtime.diagnostics().world_generation)>generation,"fresh material-only owner replaces prior generation")
 	await _finish()
 
