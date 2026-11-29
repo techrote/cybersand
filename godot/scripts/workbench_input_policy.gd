@@ -70,7 +70,14 @@ func _node_added(node: Node) -> void:
 	# opened during one input callback. Numeric controls wait until construction
 	# finishes so rebuilt parameter forms receive their final LineEdit.
 	if node is Window: _bind_node(node)
-	else: _bind_node.call_deferred(node)
+	else: _bind_node_id.call_deferred(node.get_instance_id())
+
+func _bind_node_id(id: int) -> void:
+	# Dynamic forms may remove a field before this idle turn. Resolve the ID
+	# before entering the typed binding function; a freed queued Object cannot
+	# be converted to Node even when the callee starts with is_instance_valid.
+	var node: Object = instance_from_id(id)
+	if is_instance_valid(node) and node is Node: _bind_node(node)
 
 func _bind_subtree(node: Node) -> void:
 	_bind_node(node)
