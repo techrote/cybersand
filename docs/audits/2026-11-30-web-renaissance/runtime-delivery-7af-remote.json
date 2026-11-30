@@ -142,11 +142,13 @@
         ]
       },
       "selected_rapier_input_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
-      "native_wasm_sha256": null,
+      "native_wasm_sha256": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375",
       "application_inputs_sha256": null,
       "compiled_source_commit": null,
       "has_local_changes": null,
-      "diagnostics": []
+      "diagnostics": [],
+      "native_wasm_bytes": 5127242,
+      "native_build_log_record": "2026-11-30T14:11:22.4119555Z BUILT libcybersand_native.web.nothreads.wasm 5127242 8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375"
     },
     {
       "profile": "threaded",
@@ -278,11 +280,13 @@
         ]
       },
       "selected_rapier_input_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
-      "native_wasm_sha256": null,
+      "native_wasm_sha256": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
       "application_inputs_sha256": null,
       "compiled_source_commit": null,
       "has_local_changes": null,
-      "diagnostics": []
+      "diagnostics": [],
+      "native_wasm_bytes": 5132520,
+      "native_build_log_record": "2026-11-30T14:10:20.7271570Z BUILT libcybersand_native.web.threads.wasm 5132520 f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4"
     }
   ],
   "native_authority_parity": {
@@ -305,7 +309,6 @@
   },
   "unobserved_fields": {
     "application_inputs_sha256": "Not printed in retrieved build or parity logs; available in packaged build-info.json and full source manifest, which were not extracted here.",
-    "native_wasm_sha256": "Not printed in retrieved logs. Do not copy an older build hash into this checkpoint's observed identity.",
     "compiled_source_commit": "Not printed individually in retrieved logs; normal builder ran from exact checked-out source and its source guard was tested, but the per-module build record was not independently extracted.",
     "has_local_changes": "Not printed in retrieved logs; do not substitute an assumed clean flag for the artifact's actual manifest."
   },
@@ -314,6 +317,7 @@
     "All30 build/packaging contract tests passed on each build job.",
     "No SCRIPT ERROR, Parse Error, or line beginning ERROR: was found in either complete decoded build job log.",
     "The compatibility job separately passed61 original native profile archive checks; the threaded job intentionally skips that duplicate native test.",
-    "These package identities belong only to7af9430f925d0c099c788f2d65ba1b9cc2b56705. They do not identify the later recovered generator-preview correction."
+    "These package identities belong only to7af9430f925d0c099c788f2d65ba1b9cc2b56705. They do not identify the later recovered generator-preview correction.",
+    "Native module hashes are directly observed in BUILT filename/size/SHA256 log records, not inferred from older builds. An earlier keyword-only search missed these records; this ledger corrects that under-reporting."
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "schema": "cybersand-web-delivery-request-v1",
+  "run_id": 46441415924,
+  "expected_source": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+  "wait_seconds": 0,
+  "scope": "Immediate read-only exact-source snapshot for final artifact custody and retained failed-route diagnosis; partial results explicit; Draft/HOLD."
+}
