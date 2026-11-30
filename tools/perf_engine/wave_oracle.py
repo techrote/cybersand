@@ -32,6 +32,8 @@ CASES = [
     ("adversary1024_wakemax", "game_adversary", 1024, 300, ["--bodies", "3", "--drip"], {"ENGINE_BENCH_WAKE_PEAK": "65535"}),
     ("adversary1024_substeps1", "game_adversary", 1024, 300, ["--bodies", "3"], {"ENGINE_BENCH_SUBSTEPS": "1"}),
     ("adversary1024_substeps8", "game_adversary", 1024, 200, ["--bodies", "3", "--move-bodies"], {"ENGINE_BENCH_SUBSTEPS": "8"}),
+    ("mixed2048_relocate_mask", "game_mixed", 2048, 260, ["--bodies", "5", "--relocate"], {}),
+    ("adversary1024_relocate_moving", "game_adversary", 1024, 300, ["--bodies", "3", "--relocate", "--move-bodies", "--drip"], {}),
     ("wave512_dam", "wave_dam", 512, 400, [], {}),
     ("wave512_dam_bodies", "wave_dam", 512, 400, ["--bodies", "2", "--move-bodies"], {}),
     ("waterwall1024_bodies", "waterwall", 1024, 300, ["--bodies", "3"], {}),
@@ -49,13 +51,20 @@ def run(exe, case, workers, tag, tmp):
                           capture_output=True, text=True, env=e, timeout=3600)
     hashes = []
     if os.path.exists(trace):
-        hashes = [line.split()[1] for line in open(trace) if line.strip()]
+        # Every channel after the tick index is compared (physical hash first).
+        hashes = [" ".join(line.split()[1:]) for line in open(trace) if line.strip()]
     return proc.returncode, hashes, proc.stderr[-400:]
+
+
+CHANNELS = ["physical", "state", "projection_pressure_variant", "projection_quiescent", "water_quantity",
+            "body_forces", "render_dirty", "activity"]
 
 
 def first_divergence(a, b):
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
+            diff = [CHANNELS[k] if k < len(CHANNELS) else str(k) for k, (u, v) in enumerate(zip(x.split(), y.split())) if u != v]
+            print(f"  divergence at tick {i + 1}: {diff}", file=sys.stderr)
             return i + 1
     return None if len(a) == len(b) else min(len(a), len(b)) + 1
 
@@ -94,7 +103,7 @@ def main():
             failed += not ok
             row = {"case": name, "build": tag, "workers": workers, "ticks": len(hashes), "exit": rc,
                    "baseline_exit": base_rc, "first_divergent_tick": div, "parity": ok,
-                   "final_hash": hashes[-1] if hashes else None}
+                   "final_hash": hashes[-1].split()[0] if hashes else None, "channels": len(hashes[-1].split()) if hashes else 0}
             if not ok:
                 row["stderr_tail"] = err
             rows.append(row)

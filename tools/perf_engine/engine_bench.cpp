@@ -11,6 +11,7 @@
 //   --hash            print physical_state_hash at the end (parity checks)
 //   --hash-trace f    write "tick physical_state_hash" after every tick (warm-up included) to f
 //   --move-bodies     shift every body one cell right per tick (moving-mask adversary)
+//   --relocate        every 50 ticks (at 25) re-configure the mask region shifted by 16k cells and restamp
 //   --drip            owner edit before every 7th tick: a 6x6 Water blob high in a dry column
 //   --region x0 y0 x1 y1  set_simulation_region (selected-core clipping / paused faces)
 //   env ENGINE_BENCH_SLEEP_AFTER / _WAKE_PEAK / _SUBSTEPS override Wave tunables
@@ -18,6 +19,7 @@
 // Prints one JSON line: tick-duration distribution, TickStats counters, World
 // shape and memory. Workloads build state through the public World API only.
 #include "cybersand/world.hpp"
+#include "cybersand/liquid_comparison.hpp"
 #include "cybersand/liquid_solver_policy.hpp"
 #include "cybersand/material_rules.hpp"
 
@@ -312,7 +314,7 @@ int main(int argc, char** argv) {
     const int warmup = std::atoi(argv[4]), ticks = std::atoi(argv[5]);
     bool fine = false, hash = false, serial = false, diag = false, spikes = false, task_barrier = false;
     int gap_us = 0, bodies = 0;
-    bool move_bodies = false, drip = false;
+    bool move_bodies = false, drip = false, relocate = false;
     const char* profile = nullptr;
     const char* hash_trace = nullptr;
     long long region[4] = {0, 0, 0, 0};
@@ -330,6 +332,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--hash-trace") && i + 1 < argc) hash_trace = argv[++i];
         else if (!std::strcmp(argv[i], "--move-bodies")) move_bodies = true;
         else if (!std::strcmp(argv[i], "--drip")) drip = true;
+        else if (!std::strcmp(argv[i], "--relocate")) relocate = true;
         else if (!std::strcmp(argv[i], "--region") && i + 4 < argc) {
             for (auto& r : region) r = std::atoll(argv[++i]);
             use_region = true;
@@ -369,6 +372,17 @@ int main(int argc, char** argv) {
                 for (std::int64_t y = 140; y < 146; ++y)
                     for (std::int64_t xx = x; xx < x + 6; ++xx) world->set(xx, y, Material::Water);
             }
+            if (relocate && bodies > 0 && tick_index % 50 == 25) {
+                const auto k = (tick_index / 50) % 4;
+                world->configure_transient_obstacles({16 * k, 0, side - 64, side}, true);
+                for (int b = 0; b < bodies; ++b) {
+                    const auto cx = side / 8 + (side * 6 / 8) * b / std::max(1, bodies - 1) - 40 + 30 * static_cast<long long>(k);
+                    const auto cy = side / 10 + (side / 2) * b / std::max(1, bodies - 1);
+                    for (std::int64_t y = cy; y < cy + 16; ++y)
+                        for (std::int64_t x = cx; x < cx + 16; ++x)
+                            (void)world->set_transient_obstacle(x, y, static_cast<std::uint16_t>(b + 1));
+                }
+            }
             if (!move_bodies || bodies <= 0) return;
             for (int b = 0; b < bodies; ++b) {
                 const auto cx = side / 8 + (side * 6 / 8) * b / std::max(1, bodies - 1) + tick_index;
@@ -380,13 +394,49 @@ int main(int argc, char** argv) {
                 }
             }
         };
-        const auto after_tick = [&]() {
+        // Channels: physical hash | state_hash | both liquid comparison projections |
+        // Water quantity | body contact/impulse digest | render dirty-chunk digest |
+        // activity (active chunks/blocks, scheduled cores, moved, visited).
+        const auto fnv = [](std::uint64_t h, std::uint64_t v) {
+            for (int i = 0; i < 8; ++i) { h ^= (v >> (8 * i)) & 0xffU; h *= 1099511628211ULL; }
+            return h;
+        };
+        const auto projection = [&](LiquidStateProjection which) -> std::uint64_t {
+            try { return world->liquid_comparison_hash(which); } catch (...) { return 0xdeadULL; }
+        };
+        const auto after_tick = [&](const TickStats& st) {
             ++tick_index;
-            if (trace) std::fprintf(trace, "%lld %016llx\n", tick_index,
-                                    static_cast<unsigned long long>(world->physical_state_hash()));
+            if (!trace) return;
+            std::uint64_t bodies_digest = 14695981039346656037ULL;
+            for (std::uint16_t b = 1; b <= 16; ++b) {
+                bodies_digest = fnv(bodies_digest, world->transient_contact_count(b));
+                bodies_digest = fnv(bodies_digest, static_cast<std::uint64_t>(world->transient_contact_impulse_x(b)));
+                bodies_digest = fnv(bodies_digest, static_cast<std::uint64_t>(world->transient_contact_impulse_y(b)));
+                bodies_digest = fnv(bodies_digest, static_cast<std::uint64_t>(world->transient_ballistic_impulse_x(b)));
+                bodies_digest = fnv(bodies_digest, static_cast<std::uint64_t>(world->transient_ballistic_impulse_y(b)));
+            }
+            std::uint64_t dirty_digest = 14695981039346656037ULL;
+            for (const auto& d : world->take_dirty_chunks()) {
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.chunk.x));
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.chunk.y));
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.local_rect.x));
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.local_rect.y));
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.local_rect.width));
+                dirty_digest = fnv(dirty_digest, static_cast<std::uint64_t>(d.local_rect.height));
+            }
+            std::fprintf(trace, "%lld %016llx %016llx %016llx %016llx %llu %016llx %016llx %llu/%llu/%llu/%llu/%llu\n", tick_index,
+                static_cast<unsigned long long>(world->physical_state_hash()),
+                static_cast<unsigned long long>(world->state_hash()),
+                static_cast<unsigned long long>(projection(LiquidStateProjection::PressureVariantEquivalenceV1)),
+                static_cast<unsigned long long>(projection(LiquidStateProjection::QuiescentPhysicalContentV1)),
+                static_cast<unsigned long long>(world->water_quantity({0, 0, side, side})),
+                static_cast<unsigned long long>(bodies_digest), static_cast<unsigned long long>(dirty_digest),
+                static_cast<unsigned long long>(st.active_chunks_after), static_cast<unsigned long long>(st.active_blocks_after),
+                static_cast<unsigned long long>(st.scheduled_cores), static_cast<unsigned long long>(st.moved_cells),
+                static_cast<unsigned long long>(st.visited_cells));
         };
         const auto t1 = Clock::now();
-        for (int i = 0; i < warmup; ++i) { move(); (void)world->tick(); after_tick(); }
+        for (int i = 0; i < warmup; ++i) { move(); after_tick(world->tick()); }
         const auto t2 = Clock::now();
         const auto wave0 = world->wave_flow_diagnostics();
         if (profile) profile_start();
@@ -399,8 +449,8 @@ int main(int argc, char** argv) {
             const auto a = Clock::now();
             const auto stats = world->tick();
             const auto b = Clock::now();
-            after_tick();
             durations.push_back(std::chrono::duration<double, std::milli>(b - a).count());
+            after_tick(stats);
             visited += static_cast<double>(stats.visited_cells);
             moved += static_cast<double>(stats.moved_cells);
             cores += static_cast<double>(stats.scheduled_cores);
