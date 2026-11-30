@@ -39,6 +39,19 @@ $(BUILD_DIR)/tests: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADE
 $(BUILD_DIR)/benchmark: $(SIMULATION_SOURCES) $(CORE_HEADERS) $(BENCH_SOURCES) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) $(SIMULATION_SOURCES) $(BENCH_SOURCES) -o $@
 
+# Explicit bounded lifecycle apparatus; source identity must be supplied by the
+# caller for a source-pinned campaign. No benchmark runs as a side effect of build.
+WORLD_LIFECYCLE_SOURCE ?= unspecified
+WORLD_LIFECYCLE_LIBS ?=
+ifeq ($(OS),Windows_NT)
+WORLD_LIFECYCLE_LIBS += -lpsapi
+endif
+.PHONY: world-lifecycle-benchmark
+$(BUILD_DIR)/world_lifecycle: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/bench/world_lifecycle.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread -DCYBERSAND_BENCH_SOURCE=\"$(WORLD_LIFECYCLE_SOURCE)\" $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/bench/world_lifecycle.cpp $(WORLD_LIFECYCLE_LIBS) -o $@
+
+world-lifecycle-benchmark: $(BUILD_DIR)/world_lifecycle
+
 # Match the runtime's -O3 build without cross-translation-unit LTO. The test-only
 # literal oracle remains independent from the production chunk-run function.
 $(BUILD_DIR)/render_copy_benchmark: $(CORE_SOURCES) $(CORE_HEADERS) native/bench/render_copy.cpp native/tests/render_copy_reference.hpp | $(BUILD_DIR)
@@ -181,12 +194,16 @@ wave-body-boundary-thread-sanitize: $(BUILD_DIR)/test_wave_body_boundary_tsan
 .PHONY: material-baseline-test material-baseline-sanitize
 
 # GEN-006 opt-in full-area continuation; no default native law changes.
-.PHONY: persistent-area-test persistent-area-sanitize
+RESIDENT_VERIFY_FLAGS := -DCYBERSAND_VERIFY_ACTIVITY_SUMMARIES -DCYBERSAND_VERIFY_RESIDENT_ORDER
+.PHONY: persistent-area-test persistent-area-sanitize persistent-area-thread-sanitize
 $(BUILD_DIR)/test_persistent_area_continuation: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
 
 $(BUILD_DIR)/test_persistent_area_continuation_sanitized: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
+
+$(BUILD_DIR)/test_persistent_area_continuation_tsan: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_continuation.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_continuation.cpp -o $@
 
 persistent-area-test: $(BUILD_DIR)/test_persistent_area_continuation
 	./$(BUILD_DIR)/test_persistent_area_continuation
@@ -194,18 +211,27 @@ persistent-area-test: $(BUILD_DIR)/test_persistent_area_continuation
 persistent-area-sanitize: $(BUILD_DIR)/test_persistent_area_continuation_sanitized
 	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_continuation_sanitized
 
-.PHONY: persistent-area-residency-test persistent-area-residency-sanitize
+persistent-area-thread-sanitize: $(BUILD_DIR)/test_persistent_area_continuation_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_continuation_tsan
+
+.PHONY: persistent-area-residency-test persistent-area-residency-sanitize persistent-area-residency-thread-sanitize
 $(BUILD_DIR)/test_persistent_area_residency_lifetime: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
 
 $(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
+
+$(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan: $(SIMULATION_SOURCES) native/src/render_snapshot.cpp $(CORE_HEADERS) native/tests/test_persistent_area_residency_lifetime.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(RESIDENT_VERIFY_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $(SIMULATION_SOURCES) native/src/render_snapshot.cpp native/tests/test_persistent_area_residency_lifetime.cpp -o $@
 
 persistent-area-residency-test: $(BUILD_DIR)/test_persistent_area_residency_lifetime
 	./$(BUILD_DIR)/test_persistent_area_residency_lifetime
 
 persistent-area-residency-sanitize: $(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized
 	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_residency_lifetime_sanitized
+
+persistent-area-residency-thread-sanitize: $(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_persistent_area_residency_lifetime_tsan
 
 # MAT-AUDITION-LIVE-001: scene-local profile transactions and actual consumers.
 .PHONY: material-audition-test material-audition-sanitize material-audition-thread-sanitize
@@ -658,3 +684,8 @@ worker-poll-sanitize: $(BUILD_DIR)/test_worker_poll_wait_sanitized $(BUILD_DIR)/
 worker-poll-thread-sanitize: $(BUILD_DIR)/test_worker_poll_wait_tsan $(BUILD_DIR)/test_worker_poll_wait_win32_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_win32_tsan
+# Focused derived-state optimization regressions (standalone main functions).
+include native/tests/simulation_optimizations.mk
+
+$(BUILD_DIR)/worker_poll_wait_benchmark: native/bench/worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror -pthread $< -o $@

@@ -1,0 +1,244 @@
+name: Production convergence exactness and performance
+on:
+  push:
+    branches: [integration/production-convergence-closeout-001]
+    paths: ['.github/production-convergence-run.json']
+permissions:
+  contents: read
+concurrency:
+  group: production-convergence-${{ github.run_id }}
+  cancel-in-progress: false
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  BASELINE: 2e8d81dd9510657e537e52a6e9e493e9576bf89c
+  ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1
+  UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+  TSAN_OPTIONS: halt_on_error=1
+jobs:
+  admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Authenticate source, request and protected history
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$BASELINE" HEAD
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          request=json.loads(Path('.github/production-convergence-run.json').read_text())
+          assert set(request)=={'schema','sequence','baseline'}
+          assert request['schema']=='production-convergence-qualification-v1'
+          assert type(request['sequence']) is int and request['sequence']>0
+          assert request['baseline']==os.environ['BASELINE']
+          PY
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 tools/material_catalogue/compatibility.py --check
+          python3 -m unittest discover -s tools/simulation_qualification -p 'test_*.py'
+  focused-native:
+    needs: admission
+    runs-on: ubuntu-24.04
+    # One hour compilation + 24 bounded ten-minute cases + capture headroom.
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        mode: [normal, verify, asan, tsan, fallback]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Build exact core once for all focused cases
+        env: {MODE: '${{ matrix.mode }}'}
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --mode "$MODE" --out build/convergence/bin --targets test_wave_flow test_wave_spill test_wave_body_boundary test_wave_empty_derived test_epoch_wrap test_wave_mask_extremes test_persistent_area_continuation test_persistent_area_residency_lifetime test_stage3b_sparse_activity_deadline > build/convergence/build.log 2>&1
+      - name: Execute all focused cases including separate persistent-area gates
+        run: python3 tools/simulation_qualification/run_suite.py build/convergence/bin --out build/convergence/results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/build.log
+            build/convergence/bin/build.json
+            build/convergence/results/
+          if-no-files-found: error
+          retention-days: 90
+  differential:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        population: [wave, wide]
+      max-parallel: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Build independent accepted baseline and candidate controls
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence
+          git worktree add --detach "$RUNNER_TEMP/convergence-baseline" "$BASELINE"
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --source-root "$RUNNER_TEMP/convergence-baseline" --out build/convergence/baseline --mode release --targets engine_bench test_epoch_wrap test_wave_mask_extremes > build/convergence/baseline-build.log 2>&1
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --out build/convergence/candidate --mode release --targets engine_bench test_epoch_wrap test_wave_mask_extremes > build/convergence/candidate-build.log 2>&1
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --out build/convergence/verify --mode verify --targets engine_bench test_epoch_wrap test_wave_mask_extremes > build/convergence/verify-build.log 2>&1
+      - name: Compare every tick across all eight channels
+        env: {POPULATION: '${{ matrix.population }}'}
+        run: |
+          set -euo pipefail
+          python3 tools/simulation_qualification/differential.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --verify build/convergence/verify/engine_bench --jobs 1 --set "$POPULATION" --out build/convergence/oracle.jsonl --trace-dir build/convergence/traces | tee build/convergence/oracle.log
+      - name: Compare coordinate extremes and epoch wraps against accepted baseline
+        if: matrix.population == 'wave'
+        run: python3 tools/simulation_qualification/boundaries.py build/convergence/baseline build/convergence/candidate build/convergence/verify --out build/convergence/boundaries.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-oracle-${{ matrix.population }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/*-build.log
+            build/convergence/*/build.json
+            build/convergence/oracle.jsonl
+            build/convergence/oracle.log
+            build/convergence/traces/
+            build/convergence/boundaries.jsonl
+            build/convergence/boundaries/
+          if-no-files-found: error
+          retention-days: 90
+  performance:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Build matched release harnesses
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence
+          git worktree add --detach "$RUNNER_TEMP/convergence-baseline" "$BASELINE"
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --source-root "$RUNNER_TEMP/convergence-baseline" --out build/convergence/baseline --mode release --targets engine_bench world_lifecycle > build/convergence/baseline-build.log 2>&1
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --out build/convergence/candidate --mode release --targets engine_bench world_lifecycle > build/convergence/candidate-build.log 2>&1
+      - name: Run alternating native timing and equal-tick memory measurements
+        run: python3 tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --plan all --max-side 8192 --reps 3 --out build/convergence/performance.jsonl
+      - name: Run Linux lifecycle and retained memory comparison
+        if: always()
+        run: python3 tools/simulation_qualification/lifecycle.py build/convergence/baseline/world_lifecycle build/convergence/candidate/world_lifecycle --max-side 8192 --reps 3 --out build/convergence/lifecycle.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-performance-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/*-build.log
+            build/convergence/*/build.json
+            build/convergence/performance.jsonl
+            build/convergence/lifecycle.jsonl
+          if-no-files-found: error
+          retention-days: 90
+  windows-poll:
+    needs: admission
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Compile actual Windows timer tests and overhead probe
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          if errorlevel 1 exit /b %errorlevel%
+          mkdir build\convergence
+          cl /nologo /std:c++20 /O2 /EHsc /W4 native\tests\test_worker_poll_wait.cpp /Fe:build\convergence\worker_poll_test.exe
+          if errorlevel 1 exit /b %errorlevel%
+          cl /nologo /std:c++20 /O2 /EHsc /W4 native\bench\worker_poll_wait.cpp /Fe:build\convergence\worker_poll_probe.exe
+          if errorlevel 1 exit /b %errorlevel%
+      - name: Execute handle churn and active and idle CPU measurements
+        shell: pwsh
+        run: |
+          & build/convergence/worker_poll_test.exe | Tee-Object build/convergence/poll-test.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & build/convergence/worker_poll_probe.exe churn 2000 | Tee-Object build/convergence/poll-churn.jsonl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($repeat in 0..2) {
+            foreach ($usec in 100,250) {
+              foreach ($work in 0,1000) {
+                $arms = if ($repeat % 2) { @('precise','sleep') } else { @('sleep','precise') }
+                foreach ($arm in $arms) {
+                  & build/convergence/worker_poll_probe.exe $arm $usec 5 $work | Tee-Object -Append build/convergence/poll-cpu.jsonl
+                  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                }
+              }
+            }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-windows-poll-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/convergence/
+          if-no-files-found: error
+          retention-days: 90
+  windows-native-build:
+    needs: admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Prepare pinned Windows compiler
+        env:
+          LLVM_MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
+          LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+        run: |
+          set -euo pipefail
+          timeout 600 curl --fail --location --retry 3 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" "$LLVM_MINGW_URL"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+      - name: Build exact Windows native baseline and candidate
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence
+          git worktree add --detach "$RUNNER_TEMP/convergence-baseline" "$BASELINE"
+          timeout 2400 python3 tools/simulation_qualification/build.py --target-platform windows --cxx "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" --source-root "$RUNNER_TEMP/convergence-baseline" --out build/convergence/baseline --mode release --targets world_lifecycle engine_bench > build/convergence/baseline-build.log 2>&1
+          timeout 2400 python3 tools/simulation_qualification/build.py --target-platform windows --cxx "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" --out build/convergence/candidate --mode release --targets world_lifecycle engine_bench > build/convergence/candidate-build.log 2>&1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-native-windows-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/*-build.log
+            build/convergence/*/build.json
+            build/convergence/*/*.exe
+          if-no-files-found: error
+          retention-days: 90
+  windows-native-execution:
+    needs: windows-native-build
+    runs-on: windows-2022
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: convergence-native-windows-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/convergence
+      - name: Execute bounded Windows destruction and memory campaign
+        run: python tools/simulation_qualification/lifecycle.py build/convergence/baseline/world_lifecycle.exe build/convergence/candidate/world_lifecycle.exe --max-side 16384 --reps 3 --out build/convergence/lifecycle.jsonl
+      - name: Execute native Mixed2048 actor campaign on Windows
+        if: always()
+        run: python tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench.exe build/convergence/candidate/engine_bench.exe --plan actors --reps 3 --out build/convergence/actors.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-performance-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/*/build.json
+            build/convergence/*.jsonl
+          if-no-files-found: error
+          retention-days: 90

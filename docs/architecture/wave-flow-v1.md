@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current Wave Flow law, player defaults, bulk strip-parallel execution, admission, state and memory
 canonical-for: [wave-flow-v1]
-last-reviewed: 2026-11-24
+last-reviewed: 2026-11-30
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, inertial-cellular-v1.md, simulation-tick-and-threading.md, rigid-body-and-cellular-coupling.md, ../audits/2026-11-15-wave-mt-001-wave-flow.md, ../audits/2026-11-15-wave-mt-001-completion.md]
 ---
 
@@ -202,6 +202,54 @@ are a numerical capacity contract, not a high-pressure physical model.
   column scratch grows on the owner thread when a taller solved column is first
   encountered; this is observed allocation, not an allocation-free tick claim.
   Steady-state reuse and actual allocated bytes are reported separately.
+
+### Derived inert-column execution
+
+The production candidate also keeps a non-authoritative certificate per column.
+It says that a complete included column has neither Water nor Oil, its head and
+solid/empty metadata are current, and no transient body occupies it. A second
+certificate value distinguishes entirely Empty columns. The configured obstacle
+allocation may still cover such a column: capacity alone does not require a body
+lookup or a full column solve. The existing authoritative `dry`, clean and empty
+bookkeeping is reproduced exactly when a certified column is skipped.
+
+The exclusive owner rebuilds exact occupied row bounds for each mask column.
+Bounds are mask-local unsigned offsets, so they never require a global endpoint
+beyond the signed coordinate range. The column pass clips the first occupied row
+and its extent to its bounded strip. Missing column-bound storage uses the full
+occupied rectangle. Only Wave Worlds allocate the two 64-bit values per mask
+column, during mask configuration; the owner rebuild allocates nothing per tick.
+
+A leading run of certified inert chunks can skip per-row settling, support,
+head and depth reconstruction. Two boundary rows remain available for head state
+and Oil look-behind. If bottom-up overfill reaches that prefix, the original rows
+are loaded and settled in full. This fallback retains extreme uint16 volumes;
+it never changes the column topology or material law.
+
+The flux pass can clear a fully included dry half in contiguous row spans.
+Its derived zero-flux flag is valid only until the following apply barrier.
+Apply skips a row only if its incoming boundary transfer is also zero. Selected
+boundaries, retained paused flux and uncertain certificates use the original
+paths. Owner/material wakes retire the certificates together with `dry`, and
+positive Wave writes clear the affected column certificate.
+
+Neither the column certificates, mask bounds nor the zero-flux flags participate
+in physical/state hashes or persistence. Storage diagnostics include the extra
+column bytes and mask bounds. `CYBERSAND_WAVE_VERIFY_NOWET` executes the original
+column/face/apply work and checks each proposed skip independently, even with
+`NDEBUG`. `CYBERSAND_WAVE_FORCE_RECTANGULAR_MASK` is a diagnostic build selection
+that deliberately omits column-bound storage to exercise the conservative body
+fallback; it adds no runtime setting. Neither verification option is used in
+normal application builds.
+
+The permanent `test_wave_mask_extremes` witness covers masks and occupied cells
+at both signed limits. `test_wave_empty_derived` adds an overfill case that must
+rise into a previously inert prefix and supports 1, 4 and 12 workers. Their
+per-tick records are designed for accepted-baseline comparison; merely emitting
+those records is not a differential pass. The focused `simulation-optimizations-*`
+Makefile targets also exercise the 8-bit epoch clear with dense and sparse
+directories, small-directory and no-directory fallbacks, and three wraps.
+Production candidate qualification and owner acceptance remain separate gates.
 
 ### Selected region, edits and masks
 
