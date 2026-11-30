@@ -1,0 +1,54 @@
+{
+  "schema": "objectshard-original-receipt-observer-request-v1",
+  "ready_for_execution": false,
+  "application_source": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "observer_parent_sha": "18915270fbc9288f5596ce7a373cb56ad71e8b82",
+  "lsan_observer_sha": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+  "lsan_run_id": 46327180098,
+  "publisher_job_id": 141543389801,
+  "artifacts": {
+    "proof": {
+      "id": 15335229911,
+      "name": "objectshard-mainline-extracted-windows-46302121611-1",
+      "bytes": 111981177,
+      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+    },
+    "custody": {
+      "id": 15329777795,
+      "name": "objectshard-mainline-package-custody-46302121611-1",
+      "bytes": 1456158,
+      "sha256": "59da1e9689a4aa22ef6397915a7b7b50c6815135bb72f7bc99bc3b50992bdc8f"
+    },
+    "runtime": {
+      "id": 15326488185,
+      "name": "objectshard-mainline-runtimes-windows-46302121611-1",
+      "bytes": 10943615,
+      "sha256": "2a1688b36ae618a9c741395d374abb7f593af8f914b52c6c341345bdaed9a44d"
+    }
+  },
+  "manifest_sha256": "cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c",
+  "inner_archive": {
+    "bytes": 1506959596,
+    "sha256": "3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c"
+  },
+  "authority": "Preparation only: root must approve this source and request before publication. Restore the original read-only receipt scopes with exact Windows-generated override bytes admitted by the unchanged manifest hash. Preserve failed0973 and diagnostic18915270 outcomes and ancestry. No application, native, compiler or Windows observer execution.",
+  "observer_source_sha256": {
+    ".github/workflows/objectshard-original-receipt-observer.yml": "9abedcd375497fc3514a69e78a89bf400e957d67b0afcd182aad714104688835",
+    ".github/workflows/objectshard-original-receipts/observer.py": "792fb826add76437db0399e7d627f2d22124032a822a50b771497f96fae675a0"
+  },
+  "preserved_observer_lineage": [
+    {
+      "commit": "0973a8103a671cdf716884f6b88fa296a1a740be",
+      "parent": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+      "run_id": 46329468674,
+      "conclusion": "failure"
+    },
+    {
+      "commit": "18915270fbc9288f5596ce7a373cb56ad71e8b82",
+      "parent": "0973a8103a671cdf716884f6b88fa296a1a740be",
+      "run_id": 46332243293,
+      "conclusion": "success"
+    }
+  ]
+}

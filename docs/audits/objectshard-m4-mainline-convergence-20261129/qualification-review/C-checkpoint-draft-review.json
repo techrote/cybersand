@@ -1,0 +1,42 @@
+{
+  "schema": "objectshard-checkpoint-C-bounded-documentation-review-v1",
+  "status": "approved_with_two_narrow_performance_wording_corrections",
+  "candidate": {
+    "tree": "6933bfc75da99e4778254f8af04c70752d188f0e",
+    "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-checkpoint-20261130.md",
+    "blob": "9e0697b42e9acaf6851f7e5f3ddcb879c7a94d50",
+    "bytes": 27951,
+    "sha256": "546130701e4666d82cadbcac36d0920950d6692530dd2294e09c809d045f4e69"
+  },
+  "reviewed_scope": [
+    "Exact7c application/tree, dedicated/fresh proof, evaluator inner/outer/manifest and scoped native identities.",
+    "Actual103-file transport with101 selected originals, ten inventories/eighty-eight raw files, exact original report/selection and full aggregate.",
+    "Fresh actor123/manual497/interval124/steps496, twelve scalar fields, seven RID/generation fences, serialized-pose rounding limitation, input action1→reset0→action2 and raw46 debit at paused clocks2/8/2.",
+    "All three capacity states and donor2/new17 generation2; authentic empty parcels and no nonempty-Water claim.",
+    "Original eleven semantic-reader scopes,44 declared feature entries,71 routes; old post-run installation unavailable and complete evaluator rehash not claimed.",
+    "Historical0973 exact-byte refusal, diagnostic189, unexecutedV6/eight-count error, large-log refusals and bounded transport success remain distinct.",
+    "Draft/HOLD/no merge/no default activation/no physical owner acceptance and concurrent evidence-only source authority remain explicit."
+  ],
+  "corrections": [
+    {
+      "section": "Performance observed on hosted runners",
+      "original": "Ordinary rendered accepted-main versus current averaged 7.5951 versus 7.4310 native ticks/s, a descriptive -2.16% difference.",
+      "recommended": "Ordinary rendered Play replicates for accepted main versus current averaged 7.5951 versus 7.4310 native ticks/s, a descriptive -2.16% difference.",
+      "reason": "These rates describe the two Play replicates per cohort. The eight ordinary matched arms also include paused samples; the quoted rates are not an average across all eight arms. The existing short-replicate/overlap/non-causal qualification remains appropriate."
+    },
+    {
+      "section": "Performance observed on hosted runners",
+      "original": "Paused samples had zero native/physics/snapshot progress while drawing continued.",
+      "recommended": "The retained paused profile windows recorded zero native ticks, actual Rapier steps and M4 owner snapshot calls while drawing continued.",
+      "reason": "The recorded snapshot field is object_shard_owner_profile().snapshot_calls. It does not count every ordinary mailbox publication. The adjacent no-zero-CPU-or-worker-sleep inference should remain."
+    }
+  ],
+  "no_other_C_correction_identified": true,
+  "evidence": {
+    "final_C_tree": "9d0a26e17630aa65589b599eff5cbcdcebaafcbf",
+    "final_C_report_blob": "914e6fcf3e42722d3e35e1ce62775b02d96aa947",
+    "final_C_report_sha256": "5bebf09c4a27cec3fe1ba3803cfea9cb792f366cb70b8def723b6d7bd9eac4a5",
+    "independent_native_profile_scope": "Existing A source/profile review identifies the M4 owner snapshot-call counter; no new native or performance execution was performed."
+  },
+  "limits": "Bounded read of the exact27951-byte candidate against already admitted originals and source-specific reviews. C did not modify documentation/application source, run CI or rerun any workload. Separate A/B ownership/native/source-review claims remain attributed; no fresh exhaustive all-source/performance replay is claimed by this documentation peer."
+}

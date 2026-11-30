@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "supplemental-lsan-cloud-v3-source-review-record",
+  "preparation": "New cloud-authored v3 contingency; not reconstructed or relabeled v2.",
+  "application_sha": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "original_review": {
+    "tree": "3cadcdf51b168fd28560750c289aa83957417eae",
+    "verifier_blob": "77234fd42b885f6b92dc2e882f34f47a7c64f1e1",
+    "verifier_sha256": "3477b64ad7a5616160c62b26f3ba01dfdb01f1b548c6416db584daab0f8670ed"
+  },
+  "approved_revision": {
+    "tree": "29b25171a81be8d9da56115b9ad3e93b58ae9dbd",
+    "verifier_blob": "267071c8fe1f0f0e18e912e64787aaad99d4df32",
+    "verifier_sha256": "e0debfac5236ad8028a7e3f62fdac51db3b045c8320325784a82467442050e1c",
+    "prepare_only_request_blob": "ab1aee7a2c7a24827c76cbfec9041fbc2d017224",
+    "prepare_only_request_sha256": "0270245d4453969fe2854e9d1a21101dd84c856d5e0b088066e4e7c9b82c2df7",
+    "workflow_blob": "d388cc433da14b02a648d47f653c91231485e15c",
+    "workflow_sha256": "bcd66991c4c811d1b48b1f51b9bd32fa86ca59fe16f2d91511d421784de85752"
+  },
+  "corrections": [
+    "Checked fflush(stdout) preserves the exact genuine control marker before nonzero LSan termination.",
+    "Output hashes bind a fixed fstat byte limit; unreaped output is explicitly sampled_when_unreaped.",
+    "The named process-double observer check requires timeout/TERM/KILL errors, finalized invoked_censored receipt, incomplete cleanup, sampled output boundaries and later-target refusal."
+  ],
+  "retained_contracts": [
+    "Original application/tree/artifact/member/source/binary/count pins unchanged; six structural targets plus separate World.",
+    "Original successful delivery, fresh Windows and four-path publisher precede the sole-child three-path observer.",
+    "Exact original compiler/version/flags, instrumentation, no disabling hooks and actual control/target loader-library equality.",
+    "Real clean/free and73-byte leaked allocation controls; only these are compiled.",
+    "Unchanged3600-second per-case and7200-second aggregate watchdogs; full case allowance required before each launch.",
+    "Every invocation outcome preserved; after failure/censor later targets explicitly not_run."
+  ],
+  "compiler_link_source_check": {
+    "path": "tools/objectshard/run_native_tests.py",
+    "git_blob": "2cfc5d91a91624bd4d8690fc62433b749360e273",
+    "full_version_stripped": true,
+    "world_compile_flags_remove_only_werror": true,
+    "world_compile_selection": true,
+    "all_suite_links_full_flags": true,
+    "check_scope": "Exact committed driver construction; original archived inputs are pinned for future hosted admission, not freshly re-read from the unavailable filesystem."
+  },
+  "source_review": {
+    "root": "complete-source revision2 approved",
+    "qualification": "complete-source revision2 independently approved; no further source correction",
+    "scope": "source review preceded execution and alone supplied no native coverage"
+  },
+  "published_request": {
+    "blob": "282f2c85a235e80d1bee52f038486460ab9f744f",
+    "bytes": 5607,
+    "sha256": "d8a800bbba6e777b1f1796580c46325b3eb3b98c10eaee67cc5cfc6184d7ec5c",
+    "authorized_changes": "Only state, publisher_commit and publisher_tree were filled by root."
+  },
+  "preserved_refusals": [
+    {
+      "kind": "manual compressed source transfer",
+      "status": "unadmitted",
+      "reason": "Known part3 corruption; no exact-source transport claim; superseded by direct Git blob readback."
+    },
+    {
+      "kind": "first v3 JavaScript source assembly",
+      "status": "syntax refusal before execution",
+      "reason": "GitHub expression inside a JavaScript template."
+    },
+    {
+      "stage": "JavaScript source-data assembly",
+      "error": "SyntaxError: missing ) after argument list",
+      "effect": "The cell did not execute; no source strings, Git objects, application, process or filesystem changed.",
+      "cause": "Backslash at the end of a JavaScript raw template escaped its delimiter."
+    },
+    {
+      "kind": "review tree contents API",
+      "status": "404 reader setup refusal",
+      "reason": "Content API required commit ref. Supported tree/blob API subsequently admitted exact source bytes."
+    },
+    {
+      "status": "aborted_before_dispatch",
+      "effect": "No result files or Git objects were created by the aborted source-data assembly cell."
+    }
+  ],
+  "earlier_v2": {
+    "status": "preserved, not replaced by a byte-equivalence claim",
+    "request_sha256": "fc8647ebfb618ec3bef69c868610e8f92a52c3051200c3bbaf165a55a7289326",
+    "verifier_sha256": "2b606ba2956faff628979a4b0987cb2ed1ac5045d4c95785a46227211cd336e2"
+  },
+  "citation_sources": [
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-review.md",
+      "blob": "d5038d70a6c7172891ea0dcf26f8587acb1660bc",
+      "scope": "historical native integration review"
+    },
+    {
+      "path": "docs/operations/objectshard-mainline-convergence.md",
+      "blob": "d853e86295e1f0239a5fe32884873285b127ef66",
+      "scope": "current7c ownership and mode boundaries"
+    },
+    {
+      "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/pre-interval-publication-review.md",
+      "blob": "60482d1fe28f6967cd7a0ef51a3116e76d5422dc",
+      "scope": "historical causal publication-boundary review"
+    }
+  ],
+  "result_scope": "Actual outcomes are separate in actual-outcome.json and untouched original provider records. This static record adds no new execution."
+}

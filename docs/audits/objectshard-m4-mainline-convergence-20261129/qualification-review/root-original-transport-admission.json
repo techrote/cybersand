@@ -1,0 +1,180 @@
+{
+  "schema": "objectshard-root-independent-original-transport-admission-v1",
+  "status": "complete_original_transport_reconstructed_and_hashed_not_new_application_execution",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "transport_commit": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+  "transport_run": 46337130023,
+  "transport_attempt": 1,
+  "prepare_job": 141579943234,
+  "prepare_original_log": {
+    "bytes": 155436,
+    "sha256": "ea4b7e62926be023a7775b0ebb4912274ba02e179a85699e89ddb41a515198a5"
+  },
+  "manifest": {
+    "bytes": 89793,
+    "sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3"
+  },
+  "segments": [
+    {
+      "number": 0,
+      "segment": 0,
+      "job": 141580111115,
+      "logBytes": 403137,
+      "logSha256": "dc8576dbbd27f41cdc22b7d409640302db45581cb416d91e001787ea0d6811ca",
+      "encodedBytes": 262144,
+      "encodedSha256": "e670a11fb74b566db4865efe9ca82f51c919babde567b48ca168dc8d15a0a22c",
+      "complete": true
+    },
+    {
+      "number": 1,
+      "segment": 1,
+      "job": 141580111134,
+      "logBytes": 403185,
+      "logSha256": "2684de8ed7fee997e3c11081be40fc3630b7d840f53da29ef6e00544f7831299",
+      "encodedBytes": 262144,
+      "encodedSha256": "92a30d6a2663378655b3f409f4f0deb9104b546b6e7a70a140a5e66810b44d3e",
+      "complete": true
+    },
+    {
+      "number": 2,
+      "segment": 2,
+      "job": 141580111213,
+      "logBytes": 403187,
+      "logSha256": "d478a662c355c143d0ea744e76662462ac4191bce2543826267bbc3e4e4d8d1b",
+      "encodedBytes": 262144,
+      "encodedSha256": "28d8253548f021e75f5cf84239af531d0905ec66d1264b388254746196e8e91c",
+      "complete": true
+    },
+    {
+      "number": 3,
+      "segment": 3,
+      "job": 141580111169,
+      "logBytes": 403201,
+      "logSha256": "58cd8d9c70172e9165d9359e34da0a10e86354f30fc1bfa1bb2f195e98a9ab42",
+      "encodedBytes": 262144,
+      "encodedSha256": "75f0596f9509ccf42b07a646decfe5c3807bf72574df022af7dd1d028a6f751b",
+      "complete": true
+    },
+    {
+      "number": 4,
+      "segment": 4,
+      "job": 141580111119,
+      "logBytes": 403273,
+      "logSha256": "38855073ed0b9f1d1858873da8f94d3d06140864b1a568b80c8e31b55b63c608",
+      "encodedBytes": 262144,
+      "encodedSha256": "f820f2b37a1b749e8b3dd1b9425a11eb1ab0b9cb59be701d127a109ddbb77722",
+      "complete": true
+    },
+    {
+      "number": 5,
+      "segment": 5,
+      "job": 141580111257,
+      "logBytes": 403273,
+      "logSha256": "ca3101bbb09cd780e430c23bee0e04009a1b822f083d423ac2b8f9c7bec3bbb9",
+      "encodedBytes": 262144,
+      "encodedSha256": "91d521aea0a8a6227bbee497ce1f28a52a9b3ed527877faf957985fbf97736c6",
+      "complete": true
+    },
+    {
+      "number": 6,
+      "segment": 6,
+      "job": 141580111196,
+      "logBytes": 403279,
+      "logSha256": "bdfd52d74b276f7381a0506bfe2ee0e1c21de7341015489f4dab2012b73592e1",
+      "encodedBytes": 262144,
+      "encodedSha256": "21ec72d69fd36f452cfa17529860f6be5efabb7c842fb5388e5545f33499b120",
+      "complete": true
+    },
+    {
+      "number": 7,
+      "segment": 7,
+      "job": 141580111181,
+      "logBytes": 403275,
+      "logSha256": "0d16ed2483e1ac8581887ea301d10148e2fdedc72f7348294762b899a51cd701",
+      "encodedBytes": 262144,
+      "encodedSha256": "8ec8b27613cb35040018952480baf8305a7f3dcf15b454317db9e31b13f361f9",
+      "complete": true
+    },
+    {
+      "number": 8,
+      "segment": 8,
+      "job": 141580111208,
+      "logBytes": 403273,
+      "logSha256": "b44ccac5a0761df56356d182805dba08949564a26258f0625b281d374aab52ef",
+      "encodedBytes": 262144,
+      "encodedSha256": "aed2f665710819e8ed439828056dcdf9961311ba13e8b46494f1b772d79131d1",
+      "complete": true
+    },
+    {
+      "number": 9,
+      "segment": 9,
+      "job": 141580111199,
+      "logBytes": 403273,
+      "logSha256": "9f3804973713981dce73b376f6fa533abc16bb341c8eec8a558533da2dbf8c9d",
+      "encodedBytes": 262144,
+      "encodedSha256": "bb6267a3fd22d62ca1e740eb8479096448114a71a8ec81b768cf22e70ba664c5",
+      "complete": true
+    },
+    {
+      "number": 10,
+      "segment": 10,
+      "job": 141580111161,
+      "logBytes": 403367,
+      "logSha256": "1d78504c19972f597fde6270a1e08b65baf40ff87110962e8d841e067195e547",
+      "encodedBytes": 262144,
+      "encodedSha256": "923ccccbef1fe0dc941ae028817c95d40534eda69296ccdae87d7d65cc807c93",
+      "complete": true
+    },
+    {
+      "number": 11,
+      "segment": 11,
+      "job": 141580111190,
+      "logBytes": 344287,
+      "logSha256": "1569b6b5f26fc98b758bd347a36ff5159d801c269a2275e8f1beab0abcb44453",
+      "encodedBytes": 221491,
+      "encodedSha256": "55209012477f8fdb8a4d4783d6cb356009bcc40ea441551fd1ab2a3b6fa6afda",
+      "complete": true
+    }
+  ],
+  "originals": {
+    "files": 103,
+    "bytes": 9008998,
+    "selectedFiles": 101,
+    "selectedBytes": 8935259,
+    "selectedSha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+    "reportSha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd",
+    "unsafeIntegerLexemes": 18
+  },
+  "checks": [
+    "All anchored frame, chunk, offset, complete records and identities",
+    "All encoded and decoded lengths and SHA256",
+    "Every original ZIP CRC, including ten zero-byte files",
+    "Complete101-member original selection and aggregate digest",
+    "Original observer report and selection bytes, all eleven recorded passing scopes",
+    "Seven original PNGs individually displayed and reviewed after admission"
+  ],
+  "codec_data_controls": {
+    "positiveRoundtrips": 8,
+    "negativeMalformedRefusals": 7,
+    "status": "local_cloud_helper_controls_only_not_original_evidence",
+    "originalBytesAdmitted": 0,
+    "codecs": [
+      "raw",
+      "zero-run32le"
+    ],
+    "decodedHashRequired": true,
+    "precedingPreparationError": "An initial cloud helper cell was rejected before execution for a JavaScript strict-mode octal string escape; hex literals corrected it. No original data or hosted source was involved."
+  },
+  "prior_diagnostic_parser_and_transport_controls": {
+    "connectorJobEndpointRefused": true,
+    "jobInventoryVerifiedThroughRun": true,
+    "initialParserRejectedObjectKeyOrder": true,
+    "parserCorrection": "Exact recursive key/value comparison disregards only JSON object insertion order; no evidence predicate changed.",
+    "authenticBytesAdmitted": true
+  },
+  "limits": [
+    "No application/native/compiler/semantic-reader execution by transport or root data decoding.",
+    "Raw byte material/identity semantic reduction independently performed by C, with B original text and A module peers.",
+    "The original45bf whole-job log was not recovered; its original report/selection and selected proof files were recovered through bounded transport."
+  ]
+}

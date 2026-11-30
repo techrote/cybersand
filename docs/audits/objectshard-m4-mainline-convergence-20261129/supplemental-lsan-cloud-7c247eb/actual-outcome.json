@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "kind": "supplemental-retained-native-lsan-original-provider-log-review",
+  "status": "passed_as_reported_by_exact_source_bound_observer",
+  "application": {
+    "sha": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "native_source_rebuilt": false
+  },
+  "observer": {
+    "sha": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+    "tree": "72ea78dbca45e361e387ea964d847442cef8d5e0",
+    "publisher": "3c62b816b41e9591209ae2b19338832f46955ab4",
+    "files": {
+      ".github/workflows/objectshard-retained-lsan-v3.yml": {
+        "bytes": 5409,
+        "sha256": "bcd66991c4c811d1b48b1f51b9bd32fa86ca59fe16f2d91511d421784de85752"
+      },
+      ".github/workflows/objectshard-retained-lsan-v3/request.json": {
+        "bytes": 5607,
+        "sha256": "d8a800bbba6e777b1f1796580c46325b3eb3b98c10eaee67cc5cfc6184d7ec5c"
+      },
+      ".github/workflows/objectshard-retained-lsan-v3/verify.py": {
+        "bytes": 55699,
+        "sha256": "e0debfac5236ad8028a7e3f62fdac51db3b045c8320325784a82467442050e1c"
+      }
+    },
+    "run_id": 46327180098,
+    "job_id": 141548572470,
+    "attempt": 1,
+    "provider_conclusion": "success"
+  },
+  "original_artifact": {
+    "id": 15326858341,
+    "bytes": 139903084,
+    "sha256": "26582a80ab0fe7d07fcd3f3ce7f6be3feb25394623a6de075d8776ebf180e038",
+    "members": 336,
+    "source_inputs": 134,
+    "prior_structural_lsan": false
+  },
+  "evidence_artifact": {
+    "id": 15336233969,
+    "name": "objectshard-retained-lsan-v3-8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0-46327180098-1",
+    "bytes": 3121444,
+    "sha256": "91aed44f47c04913a5ab09e78935bd8c7c1ef24c7ddb57c6d68024f3aa11d922",
+    "expired": false
+  },
+  "decoded_original_log": {
+    "sha256": "7a2d283c9cf85282f3ca24ba70ad304d240222cf12c6e5f89768eb82af9c657f",
+    "utf8_bytes": 170177,
+    "kind": "complete decoded provider job log re-encoded as UTF-8 without normalization"
+  },
+  "original_terminal_json": {
+    "sha256": "06240fbd4f7e735936b7283bdf061b7f7f039824557f9c444bf32c37c9b5a7e2",
+    "utf8_bytes": 23702,
+    "kind": "exact one-line JSON without provider timestamp or trailing newline"
+  },
+  "controls": {
+    "clean": {
+      "status": "passed",
+      "requested_bytes": 73,
+      "expected_full_stdout": "LSAN_CONTROL mode=clean bytes=73\n",
+      "full_stdout_hash_matches": true,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 0.019522862999998836,
+      "timeout_seconds": 300,
+      "stdout_sha256": "35664d79f9e950d1a4d22d1a6755eafef2862dfa657fb9efe3871e895ace0be0",
+      "stderr_sha256": "bbdc45c6118ea75f23b6a427ffe80cfdfac573a7207e1c18eaf07f64f68e4cec"
+    },
+    "leak": {
+      "status": "passed",
+      "requested_bytes": 73,
+      "expected_full_stdout": "LSAN_CONTROL mode=leak bytes=73\n",
+      "full_stdout_hash_matches": true,
+      "invoked": true,
+      "returncode": 23,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 0.11693403499999988,
+      "timeout_seconds": 300,
+      "stdout_sha256": "95473a255816bfe052ee08b0e51a171f48f1eedb43ea17f4015358a1af580c70",
+      "stderr_sha256": "caca0f8703bd3e986cd7881eabe85514e648b8811fbcbc9e349d28b5b4afb354"
+    }
+  },
+  "targets": [
+    {
+      "name": "storage",
+      "binary_sha256": "27f3071bdc8e1a17de3c3fb4b0277afa00e666a3230cbae5a55bdc65e3f12602",
+      "binary_bytes": 3437936,
+      "status": "passed",
+      "count": 13672,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 0.11618483799999524,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "6d0f2e8a0c47fd5b71aa605f506094e5e86f1d59d6cff54198a8e976f1fc74b8",
+      "stderr_sha256": "d0b5b4cf46b82d4cf78ea5b6d824b5e5d10259c94a1c4c9c8230c89eff075e5f"
+    },
+    {
+      "name": "contact",
+      "binary_sha256": "767b905085d4010406b562d8a7679234f3786ef3f03bf4d6cf8d6e7111a4303d",
+      "binary_bytes": 3260472,
+      "status": "passed",
+      "count": 81255,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 0.06676197799999528,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7",
+      "stderr_sha256": "f180b53be7d058503ac31b59d6b7a79a98f109125a1066f64882963761e8123b"
+    },
+    {
+      "name": "coordinator",
+      "binary_sha256": "9b88feee1d9f3408b7a6a2e74313ced6c87c336207930ece0edf7189647c11e4",
+      "binary_bytes": 74371552,
+      "status": "passed",
+      "count": 9989,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 22.173363231000003,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "823312a819afd0a2f790a00a687be1bd97f736e8c2e3bd1e7f0b690d259d1603",
+      "stderr_sha256": "6e934d92b2f2359109b6d97b38094a1e9f4acaaaa372369a5f8a86c6befa40d6"
+    },
+    {
+      "name": "admission",
+      "binary_sha256": "a0991abc474dec963828b4d599d7159e07d3cfd8d5bd4865f49c0e933e15226a",
+      "binary_bytes": 69142376,
+      "status": "passed",
+      "count": 28092,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 2.071525201,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb",
+      "stderr_sha256": "a5bfb06bc4a391a34d35ef9928ee25fa95ddfea6fd22906dd067f7780d62f63b"
+    },
+    {
+      "name": "external_fire",
+      "binary_sha256": "6b583643cc12ece95a1a2b6254ffc05f1c4aab91117733065532f9666d94c18f",
+      "binary_bytes": 68521424,
+      "status": "passed",
+      "count": 3689,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 1.2204590939999918,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "153d38884d50f76a4fe7adfb7c83d85245b591fa3a7936be4e0b5fbf6167139c",
+      "stderr_sha256": "dcc3fe3c70cd405190587ca5caf243e8f2c4137be9051abc1d21aa2446be837b"
+    },
+    {
+      "name": "chemistry",
+      "binary_sha256": "ed1e1608a0e2955d012715da502f8ed318a99d539f9d673752aaff51dcc163c9",
+      "binary_bytes": 55089632,
+      "status": "passed",
+      "count": 4472,
+      "count_unit": "checks",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 1.8709000359999948,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "06a8fc85daa6e3943d6b22f779c2e62bb84c745dcc8e0eeb0dd708fff3233bda",
+      "stderr_sha256": "84d6fd0b15b067467ce747c73293e2bfb8ce3c6843d44bc1723998cc241bbdc9"
+    },
+    {
+      "name": "world",
+      "binary_sha256": "95a88e84335608452f8086c7292449f1ef1605da17a8ffbee31a7c90d781b3d0",
+      "binary_bytes": 139681008,
+      "status": "passed",
+      "count": 192,
+      "count_unit": "test_cases",
+      "failures": 0,
+      "invoked": true,
+      "returncode": 0,
+      "state": "completed",
+      "timed_out": false,
+      "cleanup_complete": true,
+      "cleanup_attempted": false,
+      "signals": [],
+      "errors": [],
+      "elapsed_seconds": 618.939940845,
+      "timeout_seconds": 3600,
+      "stdout_sha256": "f7f2ba0f2bfa995d7f98338aeed5f45d721ddd4c7f8a07ddbbb433ae001a0998",
+      "stderr_sha256": "01ac07c7b8707facd74e023f45a2b84681371b7f4b7e03b0139ae033b655e3ea"
+    }
+  ],
+  "structural_suites": 6,
+  "structural_checks": 141169,
+  "ordinary_world_cases": 192,
+  "target_elapsed_seconds": 647.184032999,
+  "target_budget": {
+    "aggregate_seconds": 7200,
+    "full_allowance_required_before_each_launch": true,
+    "per_case_seconds": 3600
+  },
+  "compiler": {
+    "path": "/usr/bin/g++-13",
+    "realpath": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+    "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "compiler_flags": [
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED"
+  ],
+  "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "runtime_options": {
+    "ASAN_OPTIONS": "detect_leaks=1:strict_string_checks=1:halt_on_error=1:exitcode=23",
+    "LSAN_OPTIONS": "exitcode=23:report_objects=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LD_DEBUG": "libs"
+  },
+  "sanitizer_libraries": {
+    "libasan.so.8": {
+      "bytes": 10924208,
+      "realpath": "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0",
+      "sha256": "8d5845bdf056b5db4cfb9fff40ad5eeea8f6da05a8ca6f5935a7d1c138ed2558"
+    },
+    "libubsan.so.1": {
+      "bytes": 3423712,
+      "realpath": "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0",
+      "sha256": "f4a999fcf8392a200e9d93fb066ddb9e89daab8cd94a62137f4506472240a2e8"
+    }
+  },
+  "actual_library_equality": {
+    "required_for": "both genuine controls and seven retained targets",
+    "mechanism": "ELF imports, compiler-runtime hashes, each real root PID's LD_DEBUG calling-init paths and final library hashes",
+    "completed_observer_asserts_pass": true,
+    "independent_raw_member_readback": false
+  },
+  "source_index_preserved_sha256": "c3ba2757f85298ef7592b1bddcbf0f9afd6fbc34ddd116ed73a4e4fca5e04cdb",
+  "observer_only_self_check": {
+    "provider_step": "success",
+    "receipt_sha256": "88397ffdf4d9b273f38718511ee81018270fe6e219dfa45dbc5158b1435a7609",
+    "scope": "process doubles; no native/compiler/real-signal credit"
+  },
+  "errors": [],
+  "independent_peer": {
+    "agent": "qualification",
+    "scope": "complete source and independently fetched original decoded log/count/control review",
+    "report_bytes": 4901,
+    "report_sha256": "2c26ce9108824713b2c9edf1b18b3111ca67f90728d4e1e5132fdf20edc5a82c"
+  },
+  "limits": [
+    "The log and terminal JSON were independently read. Original artifact stdout/stderr/loader and source-admission members have not been independently unpacked during the executor outage.",
+    "The executed source-bound verifier required the real negative control's exact73-byte/one-allocation LSan report, clean/free control, all target counts, exact retained binary/source hashes and actual loader equality.",
+    "Original producer-host sanitizer libraries were not captured; equality concerns this observer host's actual controls and retained target processes.",
+    "This supplement does not relabel the original detect_leaks=0 campaign or alter the earlier failed local AD4 LSan outcome.",
+    "Only the genuine standalone control was compiled; no application/native target rebuild.",
+    "No Godot, Rapier, Windows, rendered, owner-hardware or matched-performance qualification follows from these sanitizer durations.",
+    "Unsafe integer timestamp lexemes are preserved in the untouched original JSON; no rounded timestamp comparison was used."
+  ]
+}

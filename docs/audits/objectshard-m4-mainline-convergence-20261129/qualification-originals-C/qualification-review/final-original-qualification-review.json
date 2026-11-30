@@ -1,0 +1,362 @@
+{
+  "schema": "objectshard-fresh-original-qualification-C-independent-final-v1",
+  "status": "completed_original_byte_raw_and_identity_review",
+  "application": {
+    "commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "dedicated_run_id": 46302121611,
+    "attempt": 1,
+    "fresh_job_id": 141496888884,
+    "original_proof": {
+      "id": 15335229911,
+      "name": "objectshard-mainline-extracted-windows-46302121611-1",
+      "bytes": 111981177,
+      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+    },
+    "scoped_windows_native_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2"
+  },
+  "original_semantic_observer": {
+    "commit": "45bf21a220f4aeb3de8fb0d43ddec5214220118a",
+    "run_id": 46332659266,
+    "job_id": 141565813842,
+    "artifact": {
+      "id": 15339055645,
+      "name": "objectshard-acceptance-receipt-observer-46332659266-1",
+      "bytes": 124752548,
+      "sha256": "214a3d9104f2ef372a39138da88535941ae3e512f4225e8536a3fe5e9ce06833"
+    },
+    "report_sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd",
+    "selection_sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1",
+    "status": "narrow_original_receipt_replay_passed",
+    "recorded_passed_scopes": 11,
+    "recorded_m4_cases": 71,
+    "recorded_m4_routes": {
+      "display": 38,
+      "headless": 33
+    },
+    "recorded_feature_entries": {
+      "lab": 3,
+      "ramcache": 12,
+      "strata": 10,
+      "shared": 19
+    },
+    "scope": "Original hosted unmodified readers, not a new application run or a C re-execution of every semantic reader. Final post-run payload success is bound to the original Windows record; the old installed Windows tree is not available for reinspection."
+  },
+  "transport": {
+    "commit": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "tree": "67470853ca5e461f33072434adb7cb9360b5f75f",
+    "parent": "f66bd850410eee1458d9af746b82f3245108603e",
+    "run_id": 46337130023,
+    "attempt": 1,
+    "complete_provider_population": 13,
+    "prepare_job_id": 141579943234,
+    "segment_jobs": [
+      {
+        "number": 0,
+        "id": 141580111115
+      },
+      {
+        "number": 1,
+        "id": 141580111134
+      },
+      {
+        "number": 2,
+        "id": 141580111213
+      },
+      {
+        "number": 3,
+        "id": 141580111169
+      },
+      {
+        "number": 4,
+        "id": 141580111119
+      },
+      {
+        "number": 5,
+        "id": 141580111257
+      },
+      {
+        "number": 6,
+        "id": 141580111196
+      },
+      {
+        "number": 7,
+        "id": 141580111181
+      },
+      {
+        "number": 8,
+        "id": 141580111208
+      },
+      {
+        "number": 9,
+        "id": 141580111199
+      },
+      {
+        "number": 10,
+        "id": 141580111161
+      },
+      {
+        "number": 11,
+        "id": 141580111190
+      }
+    ],
+    "all_terminal_success": true,
+    "manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+    "prepared_artifact": {
+      "id": 15340591767,
+      "bytes": 669856,
+      "sha256": "33241558c07497f3e1364edab57d0052a4bc383ad48d67acc2bbfcea9498707f"
+    },
+    "decoded": {
+      "status": "passed",
+      "source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "run_id": 46337130023,
+      "job_count": 13,
+      "segment_count": 12,
+      "manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+      "all_original_files": 103,
+      "all_original_bytes": 9008998,
+      "all_original_concatenated_sha256": "10dab28d5ace3be4a86cebcbfc6bbe629ce99b8f31ac68583e4ea7623de958c4",
+      "selected_original_files": 101,
+      "selected_original_bytes": 8935259,
+      "selected_original_concatenated_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+      "all_file_size_sha256_crc_pass": true,
+      "empty_originals": 10,
+      "original_report_sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd",
+      "original_selection_sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1",
+      "original_report_exact_integer_lexemes": 18,
+      "scope": "Complete selected original-byte admission via authenticated bounded provider logs; independent semantic/raw/RID/PNG/module review follows. No application/native/compiler or semantic reader re-execution by this transport."
+    },
+    "scope": "C independently retrieved all13 bounded original job logs, admitted every frame/chunk/offset/hash/footer, decoded103 complete files and recomputed every original length/SHA256/ZIP CRC plus global concatenations. Root separately repeated complete transport. C did not download the whole outer ZIP; its original whole-byte admission was performed by the pinned successful transport source."
+  },
+  "actual_raw_and_identity_conclusions": {
+    "complete_selected_originals": 101,
+    "selected_original_bytes": 8935259,
+    "selected_original_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+    "inventory_count": 10,
+    "raw_files": 88,
+    "actor": {
+      "original_checks": 225,
+      "exact_scalar_fields": 12,
+      "already_current_before": true,
+      "actor_step": 123,
+      "manual_steps": 497,
+      "m4_intervals": 124,
+      "m4_steps": 496,
+      "direct_RID_count": 7,
+      "raw_sand": 39,
+      "raw_Wood": 2184,
+      "raw_material43": 2232
+    },
+    "actor_pose_limit": "Exact identity/fence comparison is lossless. Serialized Transform2D text is rounded: the numeric RID values are consistent with it, not reconstructed binary-equal poses. Maximum observed translation rounding difference0.00004355468803396434.",
+    "three_ordinary_paints": {
+      "each_added": 13,
+      "visible_counts": [
+        13,
+        26,
+        39
+      ],
+      "each_actual_airborne_after": 13,
+      "observed_admission_to_coherent_usec": [
+        989568,
+        213063,
+        182404
+      ],
+      "scope": "Actual original queue/drain/content observation spans, not isolated native transaction latency or physical frame latency; native/upload advance independently and retained ACK cursor may lag."
+    },
+    "capacity": {
+      "original_checks": 339,
+      "owned_counts_at_three_inspections": [
+        16,
+        16,
+        16
+      ],
+      "Wood_totals": [
+        1089,
+        1088,
+        1088
+      ],
+      "single_changed_owner_cell": 85,
+      "actual_donor_reabsorbed": 2,
+      "intermediate_body_count": 15,
+      "actual_recovered_fragment": 17,
+      "recovered_generation": 2,
+      "donor_Wood_to_world": 64
+    },
+    "input": {
+      "original_checks": 88,
+      "identity_keys": 7,
+      "prior_action": 1,
+      "retired_latch": 0,
+      "current_action": 2,
+      "current_native_transaction": 1,
+      "five_events_once": true,
+      "exact_native_and_raw_changed_cells": 46,
+      "change": "Wall1→Empty0",
+      "paused_native_tick": 2,
+      "paused_physical_steps": 8,
+      "paused_physical_intervals": 2,
+      "no_port_ID_alias_claim": true
+    },
+    "parcel_scope": "All ten genuine retained parcel arrays are zero-byte, and all Water quantities close at zero. This selected population does not demonstrate nonempty ballistic Water transport. The unavailable live bounded_maximum_parcels is not reconstructed.",
+    "all256_material_censuses_and_RG8_material_projection_pass": true
+  },
+  "original_text_handoff_to_B": {
+    "tree": "2137c34a8b55f7977c6ce7365b3fb6b42fa015c9",
+    "files": [
+      {
+        "path": "original-proof/objectshard/test_object_shard_mainline_actor_publication.log",
+        "blob": "be74d456ba4154c5b20fd5575e6b481cbd4c4d69",
+        "bytes": 77489,
+        "sha256": "8bcb66c9d02326a8c1668266675833e204725daa9d5db37c905ce595218894c4",
+        "exact_readback": true
+      },
+      {
+        "path": "original-proof/objectshard/test_object_shard_mainline_input_identity-artifacts/receipt.json",
+        "blob": "2fdcebfbc3fa25a26cb49efdc45d006d822402de",
+        "bytes": 102192,
+        "sha256": "a6c31554c4b465d3a34d4d9186e79c2a3f654406279f7053a8ec2f6d9a0b2158",
+        "exact_readback": true
+      }
+    ],
+    "scope": "Exact unchanged original actor log and input receipt, separate bounded independent peer"
+  },
+  "module_handoff_to_A": {
+    "tree": "94543e8f2e6111468eacd05610fa04c9ab1d8643",
+    "blob": "b1f748763f0df12d1e8a61a45f1194e836056b77",
+    "path": "original-proof/runtime-modules.json",
+    "bytes": 21209,
+    "sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562",
+    "original_path": "mainline-extracted/runtime-modules.json",
+    "transport_manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+    "original_proof": {
+      "id": 15335229911,
+      "bytes": 111981177,
+      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+    },
+    "exact_readback": true
+  },
+  "selected_images": {
+    "files": [
+      {
+        "path": "mainline-extracted/objectshard/m4_workbench_tower_overview_render-artifacts/tower-overview.png",
+        "bytes": 87121,
+        "sha256": "41198dff3bceb99366305f54f4646e1ae2317b1ef1b2071392de5f6729c360ff",
+        "zip_crc32": 2555060940
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-editing_yard.png",
+        "bytes": 93174,
+        "sha256": "5c9ea25c08b10a9871ed5f6f17a6d286bb647ef77d3081be442c782a08c7fadd",
+        "zip_crc32": 3814172708
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-perforated.png",
+        "bytes": 93681,
+        "sha256": "a021b436b8bed30fa30b03625283c55795bdf70d85f76de2ed574e2e9bdb8b54",
+        "zip_crc32": 306729057
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-weathered.png",
+        "bytes": 84931,
+        "sha256": "fe9daa5c9397d2d90c27422f03b326f20d44df749a441546fab921220a6a1df8",
+        "zip_crc32": 1041218381
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/actor-collapse.png",
+        "bytes": 88217,
+        "sha256": "89cb92a998ce11824b8c101f43c4c17e14b7c48e9a0c51da0e038c36bbc20695",
+        "zip_crc32": 1611298756
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/capacity-sixteen-and-actor.png",
+        "bytes": 78911,
+        "sha256": "1305a63dd375754032a8ea48a797637a083e7a08e1e3b0ed40609a78ba2cf094",
+        "zip_crc32": 2568712701
+      },
+      {
+        "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/live-sleeping-cuts.png",
+        "bytes": 74824,
+        "sha256": "43692e5b89b7913a74bb2e7e015230ad4b0691a4ab539cc90402f235ec6748f9",
+        "zip_crc32": 3832305906
+      }
+    ],
+    "C_scope": "Original bytes admitted; no C visual-view claim. Root separately views each of the seven actual decoded originals."
+  },
+  "provenance_limits": [
+    "No C application/native/compiler workload, Windows API call, collector creation, semantic reader rerun or source/ref/CI mutation occurred. Unreferenced review data objects only were created with root authorization.",
+    "Original Windows fresh execution and linker outcomes, runtime publisher, native LSan execution, existing scoped/full-GDE/native runs and this artifact-only transport remain distinct.",
+    "The existing failed0973 observer stopped at exact override byte mismatch. The successful189 diagnostic recovered that unchanged report. V6 was unexecuted; its inherited eight-inventory assumption was an error. The ten-state correction is explicit.",
+    "Three previous full45bf log transport failures admitted no decoded bytes. Their unavailability is preserved; no cause or connector capacity limit is asserted.",
+    "An early plain-JSON scope preview rounded unsafe report integers; it is explicitly non-authoritative for identities. The exact raw bytes remain unchanged and authoritative readers preserve18 report,15 actor and31 input unsafe integer lexemes.",
+    "The V1 checkout-scope wording correction and subsequent sparse-onlyV2 source review are preserved. A later C data-reader refinement replaces an unnecessary whole-object inequality with exact common-field and native-instance checks; original successful first reader remains retained.",
+    "This report does not claim independent rehash of the complete1.507GB evaluator payload, recovery of the old post-run Windows filesystem, a physical-device performance result or owner acceptance. Existing Draft/HOLD/no merge/no default enable instructions remain."
+  ],
+  "component_files": [
+    {
+      "path": "qualification-review/complete-original-byte-transport-admission.json",
+      "bytes": 1131,
+      "sha256": "4e95b85c7507349df949a4f4817a5e86e0a072dcc11acf156d4f524d704bf6cb"
+    },
+    {
+      "path": "qualification-review/ten-original-inventories.json",
+      "bytes": 26382,
+      "sha256": "b85faab736623e49714e9d83ec9ed4d2a7e468aa2acf7d12ebb0cddc77f3f102"
+    },
+    {
+      "path": "qualification-review/paused-actor-and-input-identity.json",
+      "bytes": 10904,
+      "sha256": "96e26d2144caf154774add0ee67e5c2c13350b3678aa0de587a8e7afa5de8849"
+    },
+    {
+      "path": "qualification-review/capacity-three-state-originals.json",
+      "bytes": 763,
+      "sha256": "1bb5b6f2e393976f72eff442b6c751d071a8c37fd4ee2f22b2753a77f997d429"
+    },
+    {
+      "path": "qualification-review/original-decoded-file-identities.json",
+      "bytes": 33950,
+      "sha256": "1dbd429dcb3a6bd60e87e202248078eb4aa631e0c9836939dc0ef561055925ad"
+    },
+    {
+      "path": "qualification-review/original-frame-identities.json",
+      "bytes": 23989,
+      "sha256": "e3aa0d45518beefe6f8f5bff7af23211d16eb2e6a12073d009574b84bc4e0a17"
+    },
+    {
+      "path": "qualification-review/transport-reader-data-controls.json",
+      "bytes": 10518,
+      "sha256": "125b289c85956b15aa7078883dc370218f790c6e1df7787b3d3a883e09709e04"
+    },
+    {
+      "path": "qualification-review/original-parser-scope-note.json",
+      "bytes": 347,
+      "sha256": "549bfe7f8f4b18cca9c06db9b3578cf2b35bb7d65838dff3017d684bcd332637"
+    },
+    {
+      "path": "qualification-review/input-reader-refinement.json",
+      "bytes": 321,
+      "sha256": "4d24a66bf70481f22a0d752b4eec10e6fa952614129bab772984d178935eaace"
+    },
+    {
+      "path": "original-records/transport-manifest.json",
+      "bytes": 89793,
+      "sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3"
+    },
+    {
+      "path": "original-records/observer-report.json",
+      "bytes": 37614,
+      "sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd"
+    },
+    {
+      "path": "original-records/original-relay-selection.json",
+      "bytes": 36125,
+      "sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1"
+    },
+    {
+      "path": "qualification-review/original-data-readers.js",
+      "bytes": 37099,
+      "sha256": "19d45661154166258e93cb4c47f5a635e0397a7a9fdc883915b9a1f447a4f206"
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "mission": "CYBERSAND — OBJECTSHARD-M4-MAINLINE-CONVERGENCE-001",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "publisher": "3c62b816b41e9591209ae2b19338832f46955ab4",
+  "publisher_tree": "de3e44be9625d2e4c9499ce6a802bd4f13409c4d",
+  "native_observer": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+  "native_observer_run": 46327180098,
+  "disposition": {
+    "draft": true,
+    "hold": true,
+    "merge": false,
+    "physical_acceptance": false,
+    "default_structures": false,
+    "m5": false
+  },
+  "delivery": {
+    "run": 46302121611,
+    "attempt": 1,
+    "head": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "success_jobs": 27,
+    "fresh_job": 141496888884,
+    "publisher_job": 141543389801,
+    "fresh_complete": "2026-11-29T23:51:27Z",
+    "proof_artifact": 15335229911,
+    "proof_bytes": 111981177,
+    "proof_sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f",
+    "fresh_proof_root_byte_admission": "Complete original111981177-byte archive locally recovered/rehash verified; selected101members independently authenticated through bounded transport and reviewed. No retrospective old Windows filesystem rehash.",
+    "software_status": "qualified_at_exact_7c_application; original selected proofs independently admitted"
+  },
+  "evaluator": {
+    "artifact": 15329478878,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46302121611/artifacts/15329478878",
+    "outer_bytes": 1506960902,
+    "outer_sha256": "357f6514d8bab840d143f686b27ee3e116b8a5422a10b5a3e24fe4cd480949a4",
+    "inner_name": "CyberSand-ObjectShard-Mainline-Windows-7c247eb927c4.zip",
+    "inner_bytes": 1506959596,
+    "inner_sha256": "3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c",
+    "manifest_sha256": "cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c",
+    "expires": "2027-02-27T19:39:35Z",
+    "extra_copy": {
+      "status": "refused_by_transfer_size_limit",
+      "limit_bytes": 536870912,
+      "artifact_bytes": 1506960902,
+      "primary_github_artifact_still_available": true
+    }
+  },
+  "evidence": {
+    "native": {
+      "run": 46302121583,
+      "families": 6,
+      "world_registry_cases": 192,
+      "scientific_outputs_verified": 326
+    },
+    "full_gde": {
+      "run": 46302121741,
+      "linux_cases": 633,
+      "linux_processes": 673,
+      "windows_cases": 598,
+      "windows_processes": 636,
+      "successful_jobs": 85,
+      "declared_skipped_jobs": 2,
+      "semantic_readers": 30
+    },
+    "m4": {
+      "headless_each_os": 83,
+      "mixed_each_os": 71,
+      "mixed_graphical_each_os": 38,
+      "mixed_explicit_headless_each_os": 33
+    },
+    "world_accounting": {
+      "checkpoints": 177,
+      "fields": 8,
+      "workers": [
+        1,
+        4
+      ],
+      "normal_and_sanitized": true,
+      "ownership_pool_checks": 509
+    },
+    "structural": {
+      "suites": 6,
+      "assertions": 141169,
+      "asan_ubsan": true,
+      "inherited_lsan": false,
+      "lsan_supplement": {
+        "status": "passed_actual_hosted_observer",
+        "source": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+        "run": 46327180098,
+        "job": 141548572470,
+        "structural_suites": 6,
+        "structural_checks": 141169,
+        "world_cases": 192,
+        "clean_exit": 0,
+        "deliberate_leak_bytes": 73,
+        "leak_exit": 23,
+        "all_target_exit_codes": 0,
+        "all_target_timeouts": false,
+        "artifact": 15336233969,
+        "artifact_bytes": 3121444,
+        "artifact_sha256": "91aed44f47c04913a5ab09e78935bd8c7c1ef24c7ddb57c6d68024f3aa11d922",
+        "independent_C_review": "passed_static_source_and_original_terminal_log_lossless_readback; individual uploaded members not independently unpacked"
+      }
+    },
+    "package_units": {
+      "cold": 30,
+      "ramcache": 34,
+      "skips": 0
+    },
+    "docs_run": 46302131260,
+    "legacy_run": 46302131170,
+    "archives_recovered": {
+      "fresh_windows": {
+        "bytes": 111981177,
+        "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f",
+        "zip_entries": 4017,
+        "full_hash_verified": true,
+        "saved": true
+      },
+      "lsan": {
+        "bytes": 3121444,
+        "sha256": "91aed44f47c04913a5ab09e78935bd8c7c1ef24c7ddb57c6d68024f3aa11d922",
+        "zip_entries": 777,
+        "full_hash_verified": true,
+        "saved": true
+      },
+      "new_semantic_replay": false
+    }
+  },
+  "performance": {
+    "matched_headless": {
+      "unit": "native ticks/s",
+      "replicates": 2,
+      "seconds_per_arm": 6,
+      "rows": [
+        {
+          "case": "Structures disabled",
+          "P_off": 59.7892,
+          "C_off": 58.7024,
+          "P_on": 59.7852,
+          "C_on": 58.9511
+        },
+        {
+          "case": "Empty",
+          "P_off": 59.7952,
+          "C_off": 60.0319,
+          "P_on": 59.9738,
+          "C_on": 59.593
+        },
+        {
+          "case": "Tower",
+          "P_off": 58.6396,
+          "C_off": 59.7811,
+          "P_on": 59.5967,
+          "C_on": 59.8916
+        },
+        {
+          "case": "Eight-body stress",
+          "P_off": 29.7077,
+          "C_off": 29.8796,
+          "P_on": 29.9886,
+          "C_on": 29.9535
+        },
+        {
+          "case": "Sleeping",
+          "P_off": 59.7789,
+          "C_off": 59.8779,
+          "P_on": 59.9502,
+          "C_on": 59.9467
+        }
+      ],
+      "P": "ba6d8de45bd4d38717d92bdece7153bff115c0f0",
+      "C": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+      "off_on": "diagnostic recording"
+    },
+    "ordinary_rendered": {
+      "ratio": 0.9784054113226989,
+      "unit": "native ticks/s",
+      "platform": "Linux X11 llvmpipe",
+      "replicates": 2,
+      "seconds_per_arm": 6,
+      "statistic": "median of two Play replicates per cohort; not all eight Play/paused arms",
+      "M_median": 7.595061466828167,
+      "C_median": 7.431049238473193
+    },
+    "headless_latency": {
+      "transactions": 12,
+      "unit": "ms",
+      "diagnostic_input_to_admission": [
+        0.382,
+        0.4775,
+        74.202
+      ],
+      "protocol_input_to_admission": [
+        0.259,
+        0.3305,
+        72.164
+      ],
+      "admission_to_receipt": [
+        8.911,
+        19.711,
+        29.957
+      ],
+      "admission_to_coherent": [
+        8.942,
+        28.7005,
+        93.759
+      ],
+      "ordering": "minimum, median, maximum",
+      "actual_rapier_install_microseconds": 319,
+      "actual_rapier_install_n": 1
+    },
+    "limitations": [
+      "Rates are short observed cohorts; many headless rates are capped.",
+      "Eight-body stress has three to eight awake bodies; sleeping case is one body and zero awake, with different geometry.",
+      "No extrapolation to owner TITAN RTX.",
+      "Windows 21 rendering-profile numeric CPU/RSS samples unavailable.",
+      "Coherence is not screen or monitor latency; timing intervals overlap."
+    ]
+  },
+  "pending": [
+    "Actual owner physical acceptance of the frozen evaluator; explicit acceptance before merge or default enablement"
+  ],
+  "original_refusal_diagnostic": {
+    "source": "18915270fbc9288f5596ce7a373cb56ad71e8b82",
+    "run": 46332243293,
+    "job": 141564495912,
+    "status": "success_original_refusal_bytes_authenticated_only",
+    "artifact": 15338870303,
+    "artifact_bytes": 9051,
+    "artifact_sha256": "f886ffa540b0c0b95005a2eea8923906c4cd7a8940910ed941fb8bf27b5508aa",
+    "original_failure_source": "0973a8103a671cdf716884f6b88fa296a1a740be",
+    "original_failure_run": 46329468674,
+    "original_report_sha256": "561224a57b6924f8076380ccc93ed61fb2fc7617696524444ebcf76d48dcf4a2",
+    "error": "ValueError: Overlay is not the exact shipped payload: godot/override.cfg",
+    "root_and_C_original_log_match": true,
+    "source_supported_candidate": "Closed by actual original successful report: exact 84-byte Windows CRLF override admitted against sealed manifest, SHA256 07b911faf0b25dcd962de5597bd1065118b603418efaa14565901c203572c218. Original failed observer unchanged.",
+    "application_execution": false
+  },
+  "concurrent_original_receipt_observer": {
+    "source": "45bf21a220f4aeb3de8fb0d43ddec5214220118a",
+    "tree": "0b83721ba4040c21722b8969c74ea436f436deec",
+    "parent": "18915270fbc9288f5596ce7a373cb56ad71e8b82",
+    "run": 46332659266,
+    "job": 141565813842,
+    "status": "actual_provider_success_and_original_report_authenticated",
+    "driver_sha256": "5b85f428e8da069d50975498d4da31ad907e1dcf0177079655fd9859896242f4",
+    "changed_paths": 3,
+    "app_unchanged": true,
+    "correct_inventory_count": 10,
+    "original_log_bytes_admitted": 0,
+    "original_transport_status": "Three full-log transport failures preserved; original report and all101selected original proof members admitted by complete13-job bounded transport. Large original log itself still not admitted.",
+    "control_review_claims_in_commit_message": "not independently credited"
+  },
+  "post_publication_art": {
+    "run": 46333991859,
+    "source": "f66bd850410eee1458d9af746b82f3245108603e",
+    "jobs": 4,
+    "status": "all_completed_success",
+    "scope": "Actual provider terminal population; no additional per-case assertions inferred",
+    "applicationInputsUnchanged": true
+  },
+  "original_byte_transport": {
+    "source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "tree": "67470853ca5e461f33072434adb7cb9360b5f75f",
+    "parent": "f66bd850410eee1458d9af746b82f3245108603e",
+    "status": "13_of_13_success_complete_original_bytes_independently_reconstructed_by_root_and_C",
+    "driver_sha256": "db3ac75b833adbb71aed106aea7ccaff772291bbaf3b7b2b2ace6fce118bf1f6",
+    "workflow_sha256": "55b4cc3d251b86680a9e5dfb10f7fb5ad93e5e4262fdc6d5a7513f1afb372f2a",
+    "request_sha256": "e0c6b95ca60925b54a9ac1dade6bffcd41dc0495f40a74bb69d39ab5f210c447",
+    "originalBytesAdmitted": 9008998,
+    "run": 46337130023,
+    "attempt": 1,
+    "original_files": 103,
+    "selected_files": 101,
+    "selected_bytes": 8935259,
+    "selected_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+    "manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+    "packet_artifact": 15340591767,
+    "packet_bytes": 669856,
+    "packet_sha256": "33241558c07497f3e1364edab57d0052a4bc383ad48d67acc2bbfcea9498707f",
+    "new_application_execution": false,
+    "root_visual_images": 7
+  },
+  "independent_current_originals": {
+    "C": {
+      "tree": "9d0a26e17630aa65589b599eff5cbcdcebaafcbf",
+      "report_sha256": "5bebf09c4a27cec3fe1ba3803cfea9cb792f366cb70b8def723b6d7bd9eac4a5",
+      "raw_inventories": 10,
+      "raw_files": 88,
+      "all_parcel_arrays_empty": true,
+      "scalars": 12,
+      "rids": 7,
+      "actual_identity_debit": 46
+    },
+    "A": {
+      "module_report_blob": "b4f01ef53ab5f2092ac51729b455ed511965f1af",
+      "module_report_sha256": "61b83414aaeafa3c62cc3180c95af6a779c81e276f9022e46d5b43d495c4b84d",
+      "module_pid": 7304,
+      "loaded_modules": 63,
+      "required_package_images": 4,
+      "cleanup_exit_code": null
+    },
+    "root": {
+      "visual_images": 7,
+      "all_original_transport_files": 103
+    },
+    "B": {
+      "tree": "610ad5e8618793290574c4aac58c4a6d733149f0",
+      "report_sha256": "ced015711c63918d090ae92a9090babef044b2e96f5042075860650004a912d3",
+      "actor_checks": 225,
+      "input_checks": 88,
+      "scalars": 12,
+      "rids": 7,
+      "raw_census_repeated": false
+    }
+  },
+  "latest_owner_performance_branch_observation": {
+    "pr": 800,
+    "head": "87fe0b7aa5d79bf5ed9c74c05d07816faf578bf1",
+    "ref": "perf/workbench-native-admission-phases",
+    "changed_or_imported_by_this_mission": false
+  },
+  "post_publication_art_transport_head": {
+    "run": 46337135734,
+    "source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "jobs": 4,
+    "status": "all_completed_success",
+    "last_job": 141580294495,
+    "last_job_completed_at": "2026-11-30T02:19:54Z",
+    "application_inputs_unchanged": true,
+    "scope": "Actual provider terminal population; no additional per-case count inferred"
+  },
+  "final_documentation": {
+    "reviewed_report_sha256": "1e5e030ca4f61ddd026f1ef67bb0c1a78595083ab07d7115da840a3aac024bea",
+    "reviewed_report_bytes": 29099,
+    "base_commit": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "scope": "The containing checkpoint commit is documentation-only; exact application and native runtime identities remain unchanged."
+  }
+}

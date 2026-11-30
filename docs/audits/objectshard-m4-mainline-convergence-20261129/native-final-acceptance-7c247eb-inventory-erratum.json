@@ -1,0 +1,71 @@
+{
+  "schema": "objectshard-native-checklist-population-erratum-v1",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "status": "source-only correction; original current Windows module and raw inventory bytes remain unadmitted",
+  "supersedes_analysis": [
+    "The prior description of eight inventory records as a valid deliberate narrowing was incorrect.",
+    "The sealed checklist's pending inventory count of eight reflects a faulty observer cardinality assumption, not the complete original fixture population."
+  ],
+  "sealed_checklist": {
+    "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/native-final-acceptance-7c247eb.md",
+    "blob": "48faad8746f1cf04a6241e00daf8b61573955b07",
+    "sha256": "5c597d16485f6c06f8c2aea8f3a7a05bfb14e5346582e47cd77f3bb4e3d123c0",
+    "bytes": 10418,
+    "unchanged": true
+  },
+  "independently_read_sources": {
+    "old_observer": {
+      "path": ".github/workflows/objectshard-original-receipts/observer.py",
+      "blob": "350f3822653d430590411da58c88df6e5d49c143",
+      "sha256": "1f5343ed666b00fd7b3d6240682691e0e48e3d65f8b1deb90ee55d703f8bff24",
+      "bytes": 56007,
+      "condition": "prepare_relay requires len(witnesses) == 1 for actor, live and capacity, then len(inventories) == 8",
+      "lines": [
+        447,
+        448,
+        449,
+        450,
+        451,
+        462
+      ]
+    },
+    "capacity_base": {
+      "path": "godot/tests/test_object_shard_m4_capacity_recovery.gd",
+      "blob": "2a977dc5f5da2de1019c0f3b1f8867db99b190a2",
+      "validate_quantity_ledger_lines": [
+        101,
+        213,
+        265
+      ],
+      "states": [
+        "authored baseline",
+        "saturated deferred split",
+        "recovered reabsorption"
+      ]
+    },
+    "capacity_wrapper": {
+      "path": "godot/tests/test_object_shard_mainline_capacity.gd",
+      "blob": "f02c4738c41aadd5b9476451640fccbf478cc9af",
+      "export": "evidence.inventory_witnesses = f.inventory_witnesses"
+    }
+  },
+  "corrected_complete_population": {
+    "actor": 1,
+    "live_publication": 1,
+    "capacity": 3,
+    "creative": 3,
+    "input_identity": 2,
+    "total": 10
+  },
+  "execution_boundary": {
+    "original_0973": "Failed earlier at godot/override.cfg byte admission; it did not execute the faulty inventory cardinality check.",
+    "held_v6": "Not executed.",
+    "current_external_reader": "Provider success reported; no decoded original log or module/raw/image bytes admitted by this reviewer.",
+    "consequence": "The old gate would refuse the complete three-state capacity list. It did not silently select one state. All ten records must be admitted against the source-defined populations."
+  },
+  "mutation_scope": {
+    "new_application_run": false,
+    "source_or_runtime_change": false,
+    "commit_or_ref_change": false
+  }
+}

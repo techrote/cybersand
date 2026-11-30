@@ -1,0 +1,173 @@
+{
+  "schema": "objectshard-current-native-module-independent-review-v1",
+  "status": "passed",
+  "review_method": "Cloud-only exact-original-byte and committed-source readback; no application, native binary, semantic reader or module probe executed by this reviewer.",
+  "application": {
+    "commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594"
+  },
+  "original": {
+    "member": "mainline-extracted/runtime-modules.json",
+    "bytes": 21209,
+    "sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562",
+    "zip_crc32_reported_and_verified_by_c": 821770295,
+    "utf8_bom_preserved": true,
+    "unchanged_review_blob": "b1f748763f0df12d1e8a61a45f1194e836056b77",
+    "unchanged_review_tree": "94543e8f2e6111468eacd05610fa04c9ab1d8643"
+  },
+  "custody": {
+    "fresh_proof": {
+      "artifact_id": 15335229911,
+      "bytes": 111981177,
+      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+    },
+    "successful_receipt_observer_artifact": {
+      "artifact_id": 15339055645,
+      "bytes": 124752548,
+      "sha256": "214a3d9104f2ef372a39138da88535941ae3e512f4225e8536a3fe5e9ce06833"
+    },
+    "original_selection": {
+      "member": "records/original-relay-selection.json",
+      "bytes": 36125,
+      "sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1"
+    },
+    "original_successful_report": {
+      "bytes": 37614,
+      "sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd"
+    },
+    "artifact_only_transport": {
+      "commit": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "run_id": 46337130023,
+      "attempt": 1,
+      "manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+      "file_index": 102,
+      "encoded_offset": 3083866,
+      "encoding": "raw-v1",
+      "complete_files": 103,
+      "complete_bytes": 9008998,
+      "frames": 12
+    },
+    "admission_attribution": "C and root admitted all transport files, frame/aggregate identities and original archive/member bindings. A independently rehashed and parsed this exact BOM-bearing original module file, not the whole proof archive."
+  },
+  "source_basis": {
+    "module_observer": {
+      "path": "tools/ci/check_windows_package_modules.ps1",
+      "blob": "e00741d03c15f7124dc5ded6648cd7a6eeecc629"
+    },
+    "package_manifest_sha256": "cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c",
+    "preoutage_package_peer_sha256": "760b785f8f6187119c3a50735f2dfe5472232720162a694fd2a50eb1c555a8fa",
+    "preoutage_six_runtime_peer_sha256": "d8f266b8132f3fece502faed05278aa29ba0921290b78424a022bb838c4a6342",
+    "published_windows_provenance_blob": "8f9a2ca47251a4b0274c2df382d8b29836cfe32a",
+    "full_gde_windows_binary_is_separate": "edd8ab89f7eb5acacf3c0871556e4a3c1331754118a191c90a8496144245a97d"
+  },
+  "actual": {
+    "status": "passed: exact original module receipt independently bound to current package pins",
+    "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "pid": 7304,
+    "original_json_has_creation_time": false,
+    "started_utc": "2026-11-29T23:49:51.3360127Z",
+    "finished_utc": "2026-11-29T23:49:54.9354139Z",
+    "whole_probe_elapsed_seconds": 3.602,
+    "startup_loop_deadline_seconds": 60,
+    "actual_module_inventory_count": 63,
+    "package_local_inventory_count": 4,
+    "package_local_inventory_names": [
+      "Godot_v4.7-stable_win64.exe",
+      "cybersand_native.windows.x86_64.dll",
+      "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "VCRUNTIME140.dll"
+    ],
+    "enumeration_error_count": 0,
+    "required_files": [
+      {
+        "relative_path": "Godot_v4.7-stable_win64.exe",
+        "sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+        "expected_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+        "observed_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+        "inventory_occurrences": 1,
+        "status": "verified",
+        "comparison": "Windows case-insensitive path equality; three identical file SHA-256 values"
+      },
+      {
+        "relative_path": "vcruntime140.dll",
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "expected_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\vcruntime140.dll",
+        "observed_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\VCRUNTIME140.dll",
+        "inventory_occurrences": 1,
+        "status": "verified",
+        "comparison": "Windows case-insensitive path equality; three identical file SHA-256 values"
+      },
+      {
+        "relative_path": "source/godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+        "expected_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "observed_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\cybersand_native\\bin\\cybersand_native.windows.x86_64.dll",
+        "inventory_occurrences": 1,
+        "status": "verified",
+        "comparison": "Windows case-insensitive path equality; three identical file SHA-256 values"
+      },
+      {
+        "relative_path": "source/godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "expected_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "observed_path": "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot\\addons\\godot-rapier2d\\bin\\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "inventory_occurrences": 1,
+        "status": "verified",
+        "comparison": "Windows case-insensitive path equality; three identical file SHA-256 values"
+      }
+    ],
+    "arguments": [
+      "--audio-driver",
+      "Dummy",
+      "--rendering-method",
+      "gl_compatibility",
+      "--rendering-driver",
+      "opengl3_angle",
+      "--path",
+      "D:\\a\\_temp\\Owner (ObjectShard) Ω\\nested\\CyberSand Workbench\\source\\godot",
+      "--",
+      "--workbench"
+    ],
+    "cleanup": {
+      "terminated_owned_process": true,
+      "exit_code": null,
+      "environment_restored": true,
+      "error": null
+    },
+    "scope": "Actual copied-installation direct GUI PID required-file path/hash observation, not a fresh execution by this reviewer.",
+    "limitations": [
+      "The original cleanup exit_code is null. Preserve unavailable exit-code scope; do not replace it with zero or infer a natural exit.",
+      "The source intentionally kills its held direct probe after successful module observation. That cleanup is distinct from cold/persistent launchers.",
+      "This receipt has no Win32 creation-time identity or process-resource sample population.",
+      "Whole-probe elapsed time is not the startup-loop elapsed time, native throughput, frame cadence or pure import/CPU time.",
+      "Checks authenticate recorded filesystem hashes at actual loader-reported paths, not a fresh hash of in-memory pages.",
+      "Only the GUI executable and three required DLLs are constrained to package paths; other Windows system modules remain legitimate.",
+      "Original complete proof archive and transport were admitted by C/root; A independently rehashed and read this exact selected receipt, without downloading the whole evaluator."
+    ]
+  },
+  "checks": [
+    "Exact original UTF-8 byte size and SHA-256 match, including leading BOM; only parsing removes the BOM.",
+    "Schema, source commit/tree, success, direct PID, no primary/cleanup error and exact original arguments match the committed source contract.",
+    "Each required image has matching expected, packaged and observed SHA-256 values equal to the previously admitted package pin.",
+    "Each observed required path matches its expected copied-package path under the source's case-insensitive Windows rule.",
+    "Each of the four required images occurs exactly once in the original 63-entry module inventory; the only four package-local entries are those four images.",
+    "Probe cleanup records intentional owned-process termination and environment restoration. The original null exit code is preserved."
+  ],
+  "interpretation": {
+    "closed": "Independent original-byte module receipt admission now confirms the recorded actual copied-installation direct GUI probe loaded the scoped native 43867 DLL, source-matched Rapier and VC dependency at their admitted package paths.",
+    "previous_pending_checklist": "This report supersedes only the earlier checklist's pending module-receipt admission; it does not rewrite that dated checklist.",
+    "inventory_population": "Complete ten-inventory source population and original raw-byte accounting remain separately reviewed by C; this report does not claim an additional A inventory replay.",
+    "process_resources": "Four-launcher CPU/WorkingSet and creation-time lifetime populations are not in this module receipt and are not inferred.",
+    "residual_cleanup_note": "The separately sealed admitted-final-read exceptional cleanup limitation remains unchanged; this direct module probe uses its own source-owned cleanup path.",
+    "historical_failures": "The earlier failed observer and its transport/cardinality defects remain retained; this original evidence read does not relabel them or attribute older application failures."
+  },
+  "forbidden_inferences": [
+    "Natural process exit 0 from cleanup.exit_code=null",
+    "CPU, WorkingSet, RSS, GPU memory or process-tree peak from module inventory",
+    "A creation-time identity absent from this JSON",
+    "Unrestricted or physical NVIDIA performance from a 3.602-second module probe",
+    "In-memory page identity from filesystem file hashes",
+    "Application/native rerun or repair by the artifact-only transport"
+  ]
+}

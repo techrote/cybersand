@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_source_review_of_failed_observer_report_diagnostic",
+  "status": "source_approved_not_executed",
+  "review_tree": "81b3b669aae96688e4cdf3544b1d7ec506ef37e1",
+  "required_parent": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "files": [
+    {
+      "name": "workflow",
+      "blob": "4098737276102d23866566ce0473e1baf7e0bc2f",
+      "bytes": 2097,
+      "sha256": "073cf7ba0151e9ac413c4af1295233454212e76c8b52b8a0d1b22ec66a8562e8",
+      "exact": true,
+      "ascii": true,
+      "lfOnly": true
+    },
+    {
+      "name": "driver",
+      "blob": "9ca655aa61b837a13d49c14971bd1703d9477d60",
+      "bytes": 16181,
+      "sha256": "ba1b68350419131e64a4068eeb293cc30140b0761dd15507ebbba5096c63a4c1",
+      "exact": true,
+      "ascii": true,
+      "lfOnly": true
+    },
+    {
+      "name": "request",
+      "blob": "1e480cd2c40a532abf616a864b98c44d428b80ea",
+      "bytes": 1007,
+      "sha256": "7845f5f6753f604b3a96842d5f4bf489b7c8f73a3d3952e70029038e0268ba81",
+      "exact": true,
+      "ascii": true,
+      "lfOnly": true
+    }
+  ],
+  "original_failed_observer": {
+    "source": "0973a8103a671cdf716884f6b88fa296a1a740be",
+    "run_id": 46329468674,
+    "job_id": 141555696007,
+    "artifact": {
+      "id": 15337557066,
+      "name": "objectshard-original-receipt-observer-46329468674-1",
+      "bytes": 124740958,
+      "sha256": "8402772d7740b7e18b0e2fcb6e81893ab37665364bfd130fa51685a031713607"
+    },
+    "member": "records/observer-report.json"
+  },
+  "independent_live_provider_preflight": {
+    "run": true,
+    "job": true,
+    "artifact": true
+  },
+  "source_findings": [
+    "One observer checkout only; no application checkout, imports, pure semantic readers, Windows APIs, compiler or native workload.",
+    "The complete 289-line diagnostic driver was read independently. subprocess is used only for bounded Git source queries.",
+    "Exact direct failed parent, three-path changed set, committed LF source blob equality, executing path, push/repository/ref/HEAD, workflow/driver hashes and ready guard precede admission.",
+    "Original failed run and complete job inventory, artifact name/size/digest/source/run/branch and expiration are strict; the same predicates were independently matched to current provider originals.",
+    "Whole artifact transfer is bounded to its exact byte count and SHA256. No bearer token is forwarded to the signed destination or printed.",
+    "The only opened ZIP member is unique under case folding and exactly records/observer-report.json, canonical and regular, nonencrypted/nonsymlink, positive and at most512KiB. The complete read requires its declared length and ZIP CRC.",
+    "The original report is decoded as strict UTF8 JSON object for framing only; optional status/source/scopes/error fields are not admission gates.",
+    "The whole unchanged original report is retained. Source/index/HEAD and whole archive are rechecked before a finalized diagnostic report and begin/chunk/complete records.",
+    "Relay chunks are3072decoded bytes with offsets/counts/hashes; complete footer repeats artifact/member/hash/size/CRC and the durable diagnostic report hash. Consumers must still require natural exit0 and complete transport."
+  ],
+  "authorization_limit": "Root may change only ready_for_execution and authority text, then publish the same three-file child. This review does not execute the diagnostic or authorize a semantic repair.",
+  "preserved_scopes": [
+    "Original0973 observer remains FAILED, exact cause still unknown until its original report is admitted.",
+    "Original7c Windows execution/linker/publisher and8178 LSan successes remain unchanged.",
+    "No fresh raw inventory, module, scalar/RID or image bytes have yet been admitted."
+  ],
+  "reader_history": [
+    {
+      "event": "The generic github_fetch connector refused the direct artifact metadata endpoint before retrieval.",
+      "scope": "Connector-only read refusal, preserved separately; dedicated workflow-artifacts inventory then returned the exact original row. Not a hosted diagnostic or application failure."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "independent_original_decoded_log_and_source_review",
+  "status": "passed_with_original_artifact_readback_outstanding",
+  "source": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "observer": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
+  "publisher": "3c62b816b41e9591209ae2b19338832f46955ab4",
+  "run": 46327180098,
+  "attempt": 1,
+  "job": 141548572470,
+  "originals": {
+    "log": {
+      "utf8_bytes": 170177,
+      "sha256": "7a2d283c9cf85282f3ca24ba70ad304d240222cf12c6e5f89768eb82af9c657f"
+    },
+    "terminal": {
+      "utf8_bytes": 23702,
+      "sha256": "06240fbd4f7e735936b7283bdf061b7f7f039824557f9c444bf32c37c9b5a7e2"
+    }
+  },
+  "integer_lexemes_preserved": 38,
+  "source_files": {
+    ".github/workflows/objectshard-retained-lsan-v3.yml": {
+      "bytes": 5409,
+      "sha256": "bcd66991c4c811d1b48b1f51b9bd32fa86ca59fe16f2d91511d421784de85752"
+    },
+    ".github/workflows/objectshard-retained-lsan-v3/request.json": {
+      "bytes": 5607,
+      "sha256": "d8a800bbba6e777b1f1796580c46325b3eb3b98c10eaee67cc5cfc6184d7ec5c"
+    },
+    ".github/workflows/objectshard-retained-lsan-v3/verify.py": {
+      "bytes": 55699,
+      "sha256": "e0debfac5236ad8028a7e3f62fdac51db3b045c8320325784a82467442050e1c"
+    }
+  },
+  "compiler": {
+    "path": "/usr/bin/g++-13",
+    "realpath": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+    "version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+  },
+  "actual_hosted_controls": {
+    "clean": {
+      "exit": 0,
+      "seconds": 0.019522862999998836
+    },
+    "genuine_73_byte_leak": {
+      "exit": 23,
+      "seconds": 0.11693403499999988
+    },
+    "basis": "Original terminal reports passed only after the reviewed verifier checked raw clean/leak markers, exact leak report and PID-prefixed actual loader records."
+  },
+  "runtime_library_identity_reported": {
+    "libasan.so.8": {
+      "bytes": 10924208,
+      "realpath": "/usr/lib/x86_64-linux-gnu/libasan.so.8.0.0",
+      "sha256": "8d5845bdf056b5db4cfb9fff40ad5eeea8f6da05a8ca6f5935a7d1c138ed2558"
+    },
+    "libubsan.so.1": {
+      "bytes": 3423712,
+      "realpath": "/usr/lib/x86_64-linux-gnu/libubsan.so.1.0.0",
+      "sha256": "f4a999fcf8392a200e9d93fb066ddb9e89daab8cd94a62137f4506472240a2e8"
+    }
+  },
+  "targets": [
+    {
+      "name": "storage",
+      "checks": 13672,
+      "unit": "checks",
+      "elapsed_seconds": 0.11618483799999524,
+      "process_id": 2703,
+      "returncode": 0
+    },
+    {
+      "name": "contact",
+      "checks": 81255,
+      "unit": "checks",
+      "elapsed_seconds": 0.06676197799999528,
+      "process_id": 2705,
+      "returncode": 0
+    },
+    {
+      "name": "coordinator",
+      "checks": 9989,
+      "unit": "checks",
+      "elapsed_seconds": 22.173363231000003,
+      "process_id": 2707,
+      "returncode": 0
+    },
+    {
+      "name": "admission",
+      "checks": 28092,
+      "unit": "checks",
+      "elapsed_seconds": 2.071525201,
+      "process_id": 2723,
+      "returncode": 0
+    },
+    {
+      "name": "external_fire",
+      "checks": 3689,
+      "unit": "checks",
+      "elapsed_seconds": 1.2204590939999918,
+      "process_id": 2726,
+      "returncode": 0
+    },
+    {
+      "name": "chemistry",
+      "checks": 4472,
+      "unit": "checks",
+      "elapsed_seconds": 1.8709000359999948,
+      "process_id": 2729,
+      "returncode": 0
+    },
+    {
+      "name": "world",
+      "checks": 192,
+      "unit": "test_cases",
+      "elapsed_seconds": 618.939940845,
+      "process_id": 2733,
+      "returncode": 0
+    }
+  ],
+  "structural_checks": 141169,
+  "world_cases": 192,
+  "target_elapsed_seconds": 647.184032999,
+  "source_index_after_sha256": "c3ba2757f85298ef7592b1bddcbf0f9afd6fbc34ddd116ed73a4e4fca5e04cdb",
+  "archive_advertised": {
+    "id": 15336233969,
+    "bytes": 3121444,
+    "sha256": "91aed44f47c04913a5ab09e78935bd8c7c1ef24c7ddb57c6d68024f3aa11d922",
+    "uploaded_files": 777
+  },
+  "scope": [
+    "Exact original uploaded native executables were used under the reviewed hosted verifier; no native source rebuild was reported.",
+    "Seven natural exits0, zero errors/signals/timeouts, full original counts; actual controls clean0/leak23.",
+    "Loaded-library equality is required by the reviewed verifier and reflected in its passed terminal; individual loader log bytes and artifact members have not been independently unpacked during outage.",
+    "This closes a supplemental native LeakSanitizer observation; original hosted structural detect_leaks=0 outcomes remain unchanged.",
+    "No Godot, Windows, renderer, owner-hardware or application-rerun qualification is claimed."
+  ],
+  "issues": []
+}

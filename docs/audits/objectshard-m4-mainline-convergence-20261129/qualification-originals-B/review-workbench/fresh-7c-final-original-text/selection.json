@@ -1,0 +1,45 @@
+{
+  "schema": "objectshard-append-only-peer-selection-v1",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "created_utc": "2026-11-30 02:11:56 UTC",
+  "scope": "Current fresh original-text peer and preserved complete transport provider metadata; not a new application qualification",
+  "files": [
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/original-text-peer.json",
+      "bytes": 16658,
+      "sha256": "ced015711c63918d090ae92a9090babef044b2e96f5042075860650004a912d3"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/original-text-reader.js",
+      "bytes": 17000,
+      "sha256": "27796f1bae3598258245601a75dc6b5701a27fceeaf3e3e548e11d42a1a6ef32"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/reader-controls-and-safety-refusal.json",
+      "bytes": 3077,
+      "sha256": "2a6caf844d62f0b1ca9b758758a688359198bc3c96a354706658c9b89f046776"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/source-inputs.json",
+      "bytes": 1256,
+      "sha256": "850fb456d71a2b3dc15dc02cf39773f7e9d5f10d34baf35da4d9c7975e3665e9"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/transport-provider-closure.json",
+      "bytes": 12790,
+      "sha256": "09624b396bf40cdd24f3da000299dd2a0f5108afb97ad5fd9d10384170e5db3b"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/originals/actor-publication.log",
+      "blob": "be74d456ba4154c5b20fd5575e6b481cbd4c4d69",
+      "bytes": 77489,
+      "sha256": "8bcb66c9d02326a8c1668266675833e204725daa9d5db37c905ce595218894c4"
+    },
+    {
+      "path": "review-workbench/fresh-7c-final-original-text/originals/input-identity-receipt.json",
+      "blob": "2fdcebfbc3fa25a26cb49efdc45d006d822402de",
+      "bytes": 102192,
+      "sha256": "a6c31554c4b465d3a34d4d9186e79c2a3f654406279f7053a8ec2f6d9a0b2158"
+    }
+  ]
+}

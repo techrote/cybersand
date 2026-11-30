@@ -1,0 +1,526 @@
+{
+  "schema": "objectshard-fresh-paused-and-input-independent-reduction-v2",
+  "status": "passed",
+  "source": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "actor": {
+    "checks": 225,
+    "scalar_field_count": 12,
+    "scalar_fields": [
+      "owner",
+      "session",
+      "epoch",
+      "bridge",
+      "m4_owner",
+      "m4_replacements",
+      "world_generation",
+      "step",
+      "manual_steps",
+      "m4_intervals",
+      "m4_steps",
+      "completed_usec"
+    ],
+    "captured_and_applied_already_equal_before": true,
+    "identity": {
+      "owner": 554268894631,
+      "session": 2,
+      "epoch": 2,
+      "bridge": {
+        "$exact_integer": "-9223371482351000162"
+      },
+      "m4_owner": {
+        "$exact_integer": "-9223371944093546938"
+      },
+      "m4_replacements": 2,
+      "world_generation": 4,
+      "step": 123,
+      "manual_steps": 497,
+      "m4_intervals": 124,
+      "m4_steps": 496,
+      "completed_usec": 127134172
+    },
+    "observed_span_usec": 2046,
+    "unchanged_sampled_clocks": [
+      "actor_tick",
+      "manual_steps",
+      "m4_intervals",
+      "m4_steps",
+      "completed_usec"
+    ],
+    "rid_count": 7,
+    "rid_checks": [
+      {
+        "instance_id": 1,
+        "rid": 20020,
+        "generation": 2,
+        "maximum_basis_difference": 3.14695422498623e-11,
+        "maximum_translation_difference": 0
+      },
+      {
+        "instance_id": 2,
+        "rid": 20025,
+        "generation": 2,
+        "maximum_basis_difference": 4.4581222502504403e-7,
+        "maximum_translation_difference": 0.00004184570303777946
+      },
+      {
+        "instance_id": 3,
+        "rid": 20029,
+        "generation": 2,
+        "maximum_basis_difference": 1.64866447008305e-7,
+        "maximum_translation_difference": 0.000018457031046636985
+      },
+      {
+        "instance_id": 4,
+        "rid": 20033,
+        "generation": 2,
+        "maximum_basis_difference": 1.0260272029910533e-7,
+        "maximum_translation_difference": 0.000021582031024536263
+      },
+      {
+        "instance_id": 5,
+        "rid": 20037,
+        "generation": 2,
+        "maximum_basis_difference": 4.0521240196600417e-7,
+        "maximum_translation_difference": 0.00003789062498071871
+      },
+      {
+        "instance_id": 6,
+        "rid": 20041,
+        "generation": 2,
+        "maximum_basis_difference": 4.204807280139278e-7,
+        "maximum_translation_difference": 0.000038769531045090844
+      },
+      {
+        "instance_id": 7,
+        "rid": 20045,
+        "generation": 2,
+        "maximum_basis_difference": 4.043884279658627e-7,
+        "maximum_translation_difference": 0.00004355468803396434
+      }
+    ],
+    "pose_scope": "Exact IDs/generations/fences and consistency of the serialized rounded pose with numeric direct-RID readback. The engine's original Transform2D approximate-equality assertions remain separate; text does not reconstruct binary equality.",
+    "material_edits": [
+      {
+        "visible_sand_cells": 13,
+        "added": 13,
+        "airborne_after": 13,
+        "native_revision": 55,
+        "upload_revision": 55,
+        "render_serial": 54,
+        "ack_serial": 53,
+        "admission_to_coherent_observation_usec": 989568
+      },
+      {
+        "visible_sand_cells": 26,
+        "added": 13,
+        "airborne_after": 13,
+        "native_revision": 58,
+        "upload_revision": 58,
+        "render_serial": 56,
+        "ack_serial": 54,
+        "admission_to_coherent_observation_usec": 213063
+      },
+      {
+        "visible_sand_cells": 39,
+        "added": 13,
+        "airborne_after": 13,
+        "native_revision": 61,
+        "upload_revision": 61,
+        "render_serial": 58,
+        "ack_serial": 56,
+        "admission_to_coherent_observation_usec": 182404
+      }
+    ]
+  },
+  "input": {
+    "checks": 88,
+    "keys": [
+      "port_generation",
+      "session",
+      "owner_epoch",
+      "shard_session",
+      "transport_generation",
+      "world_generation",
+      "world_incarnation"
+    ],
+    "current_identity": {
+      "owner_epoch": 6,
+      "port_generation": 5,
+      "session": 3,
+      "shard_session": 3,
+      "transport_generation": 6,
+      "world_generation": 5,
+      "world_incarnation": 3
+    },
+    "previous_action": 1,
+    "retirement_latch": 0,
+    "current_action": 2,
+    "transaction_id": 1,
+    "event_history": [
+      {
+        "kind": "attempt",
+        "sequence": 1,
+        "epoch": 12,
+        "time_usec": 8108295,
+        "action_id": null
+      },
+      {
+        "kind": "admitted",
+        "sequence": 2,
+        "epoch": 12,
+        "time_usec": 8108985,
+        "action_id": 2
+      },
+      {
+        "kind": "cancel",
+        "sequence": 3,
+        "epoch": 12,
+        "time_usec": 8109540,
+        "action_id": null
+      },
+      {
+        "kind": "receipt",
+        "sequence": 4,
+        "epoch": 12,
+        "time_usec": 8114533,
+        "action_id": 2
+      },
+      {
+        "kind": "presented",
+        "sequence": 5,
+        "epoch": 12,
+        "time_usec": 8114641,
+        "action_id": 2
+      }
+    ],
+    "paused_clocks": {
+      "native_tick": 2,
+      "physical_steps": 8,
+      "physical_intervals": 2
+    },
+    "changed_cells": 46,
+    "changed_coordinates": [
+      {
+        "x": 164,
+        "y": 452,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 453,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 453,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 453,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 453,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 454,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 454,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 454,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 454,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 455,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 455,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 455,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 455,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 456,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 456,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 456,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 456,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 457,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 457,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 457,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 457,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 458,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 458,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 458,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 458,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 459,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 459,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 459,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 459,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 460,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 460,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 460,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 460,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 461,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 461,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 461,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 461,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 462,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 462,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 462,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 462,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 162,
+        "y": 463,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 163,
+        "y": 463,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 463,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 165,
+        "y": 463,
+        "before": 1,
+        "after": 0
+      },
+      {
+        "x": 164,
+        "y": 464,
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "publication": {
+      "next_transaction": 2,
+      "owner_epoch": 6,
+      "publication_sequence": 7,
+      "render_serial": 7,
+      "session": 3,
+      "shard_session": 3,
+      "tick": 2,
+      "transport_generation": 6,
+      "world_generation": 5,
+      "world_incarnation": 3,
+      "world_revision": 7
+    },
+    "raw_before_source": {
+      "native_instance_id": {
+        "$exact_integer": "-9223371944378759594"
+      },
+      "next_transaction": 1,
+      "owner_epoch": 6,
+      "publication_sequence": 6,
+      "session": 3,
+      "shard_session": 3,
+      "tick": 2,
+      "transport_generation": 6,
+      "world_generation": 5,
+      "world_incarnation": 3,
+      "world_revision": 6
+    },
+    "raw_after_source": {
+      "native_instance_id": {
+        "$exact_integer": "-9223371944378759594"
+      },
+      "next_transaction": 2,
+      "owner_epoch": 6,
+      "publication_sequence": 7,
+      "session": 3,
+      "shard_session": 3,
+      "tick": 2,
+      "transport_generation": 6,
+      "world_generation": 5,
+      "world_incarnation": 3,
+      "world_revision": 7
+    },
+    "complete_history_preserved": true,
+    "scope": "Genuine prior completion and replacement lifetime, stale pre-press diagnostics synchronized by actual input, exact admitted action2 native receipt and presented publication. Monotonic port action IDs1→2; no ID-alias claim."
+  }
+}

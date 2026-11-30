@@ -1,0 +1,929 @@
+[
+  {
+    "file_number": 0,
+    "path": "records/observer-report.json",
+    "bytes": 37614,
+    "sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd",
+    "zip_crc32": 2637918851,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 1,
+    "path": "records/original-relay-selection.json",
+    "bytes": 36125,
+    "sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1",
+    "zip_crc32": 1799348023,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 2,
+    "path": "mainline-extracted/objectshard/m4_workbench_tower_overview_render-artifacts/tower-overview.png",
+    "bytes": 87121,
+    "sha256": "41198dff3bceb99366305f54f4646e1ae2317b1ef1b2071392de5f6729c360ff",
+    "zip_crc32": 2555060940,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 3,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-editing_yard.png",
+    "bytes": 93174,
+    "sha256": "5c9ea25c08b10a9871ed5f6f17a6d286bb647ef77d3081be442c782a08c7fadd",
+    "zip_crc32": 3814172708,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 4,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-perforated.png",
+    "bytes": 93681,
+    "sha256": "a021b436b8bed30fa30b03625283c55795bdf70d85f76de2ed574e2e9bdb8b54",
+    "zip_crc32": 306729057,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 5,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/construction-weathered.png",
+    "bytes": 84931,
+    "sha256": "fe9daa5c9397d2d90c27422f03b326f20d44df749a441546fab921220a6a1df8",
+    "zip_crc32": 1041218381,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 6,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-owner-1-materials.bin",
+    "bytes": 9800,
+    "sha256": "4a95e84ed736cd1d15d159726f826145949687da310cd1b58c706c5fabc0b9c1",
+    "zip_crc32": 4243669335,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 7,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 8,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "21128494a8a6784dc71d6742b17f8a518ab313791fa274e1420fa7a60d7616cf",
+    "zip_crc32": 3797874940,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 9,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-000-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "e2f18686731b10eb6a467df9bac9f7f355d97093f76876cee399ee6abd72c4c2",
+    "zip_crc32": 2481134325,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 10,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-owner-1-materials.bin",
+    "bytes": 9800,
+    "sha256": "1d22e1f8e018707a01f61951bfdf3b6e616501fc47ed85c035e70063405a4983",
+    "zip_crc32": 53280436,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 11,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 12,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "21128494a8a6784dc71d6742b17f8a518ab313791fa274e1420fa7a60d7616cf",
+    "zip_crc32": 3797874940,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 13,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-001-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "e2f18686731b10eb6a467df9bac9f7f355d97093f76876cee399ee6abd72c4c2",
+    "zip_crc32": 2481134325,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 14,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-owner-1-materials.bin",
+    "bytes": 7056,
+    "sha256": "60a1db2c477625addc1cda92dc000c2222c98d9c1a8658c4d258c2c309dfe9b3",
+    "zip_crc32": 2745000565,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 15,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 16,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "13a3b119b841c54718f81300f7668005a0a3847700651d77d7dae69ad41c7a59",
+    "zip_crc32": 3264612921,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 17,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions-artifacts/inventory-002-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "6bacee36fcb9cdcac9632b788cb1aaba416f287458d56ed7dde3f929004a747d",
+    "zip_crc32": 3279175150,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 18,
+    "path": "mainline-extracted/objectshard/test_object_shard_m4_creative_constructions.log",
+    "bytes": 81105,
+    "sha256": "375a4e1972dd8aaeb380ff6b13bbfd3799c66805b4668dc4e81a9037ccf3638f",
+    "zip_crc32": 3146037014,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 19,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/actor-collapse.png",
+    "bytes": 88217,
+    "sha256": "89cb92a998ce11824b8c101f43c4c17e14b7c48e9a0c51da0e038c36bbc20695",
+    "zip_crc32": 1611298756,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 20,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-1-materials.bin",
+    "bytes": 12446,
+    "sha256": "c1ced8a4759927329db38d6408ffd1922b696e461b654c9447db6f157afcd3a9",
+    "zip_crc32": 2360853743,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 21,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-2-materials.bin",
+    "bytes": 9,
+    "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628",
+    "zip_crc32": 1245236825,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 22,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-3-materials.bin",
+    "bytes": 9,
+    "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628",
+    "zip_crc32": 1245236825,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 23,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-4-materials.bin",
+    "bytes": 9,
+    "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628",
+    "zip_crc32": 1245236825,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 24,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-5-materials.bin",
+    "bytes": 9,
+    "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628",
+    "zip_crc32": 1245236825,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 25,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-owner-6-materials.bin",
+    "bytes": 9,
+    "sha256": "d1011b41944fcb0b06e88406ea65a8acfbe7dbb3e0b2f842798b4ba8d2169628",
+    "zip_crc32": 1245236825,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 26,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 27,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "338587f45612f9a7abbeae2789eead901a6c04532c8882a8d859fc5cb86dfe68",
+    "zip_crc32": 1069567542,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 28,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication-artifacts/inventory-000-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "475dac64af73e7ef86f5927cd26fc8b0e03c889c6372427ca83c3419d78060fa",
+    "zip_crc32": 1092794106,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 29,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_actor_publication.log",
+    "bytes": 77489,
+    "sha256": "8bcb66c9d02326a8c1668266675833e204725daa9d5db37c905ce595218894c4",
+    "zip_crc32": 3648527458,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 30,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/capacity-sixteen-and-actor.png",
+    "bytes": 78911,
+    "sha256": "1305a63dd375754032a8ea48a797637a083e7a08e1e3b0ed40609a78ba2cf094",
+    "zip_crc32": 2568712701,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 31,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-1-materials.bin",
+    "bytes": 190,
+    "sha256": "17a6df1725fc1d1bd885a9b7b88b445ec87a163eef7b2804662d0c723f931cb4",
+    "zip_crc32": 557974535,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 32,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-10-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 33,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-11-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 34,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-12-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 35,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-13-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 36,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-14-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 37,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-15-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 38,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-16-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 39,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-2-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 40,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-3-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 41,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-4-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 42,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-5-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 43,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-6-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 44,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-7-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 45,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-8-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 46,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-owner-9-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 47,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 48,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "aa0849730b744b88f589f7d213df876398f2f065d8ab1fa80f7d320cf427054c",
+    "zip_crc32": 2316389944,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 49,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-000-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "a97567dde2492fb907401b9af357e0358a351b2c3691670413f63e66a35afbe1",
+    "zip_crc32": 3666870525,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 50,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-1-materials.bin",
+    "bytes": 190,
+    "sha256": "1b63480c19530b634ee750412990472f682aaefc67430137535b63e5a5fb86d9",
+    "zip_crc32": 1440018143,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 51,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-10-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 52,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-11-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 53,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-12-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 54,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-13-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 55,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-14-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 56,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-15-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 57,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-16-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 58,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-2-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 59,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-3-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 60,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-4-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 61,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-5-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 62,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-6-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 63,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-7-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 64,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-8-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 65,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-owner-9-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 66,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 67,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "aa0849730b744b88f589f7d213df876398f2f065d8ab1fa80f7d320cf427054c",
+    "zip_crc32": 2316389944,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 68,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-001-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "a97567dde2492fb907401b9af357e0358a351b2c3691670413f63e66a35afbe1",
+    "zip_crc32": 3666870525,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 69,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-1-materials.bin",
+    "bytes": 190,
+    "sha256": "d89ac2e329f77a15b2d0cd00e5ee07a138166fe33f1d3a734a135ef6cf715095",
+    "zip_crc32": 2358153750,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 70,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-10-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 71,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-11-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 72,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-12-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 73,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-13-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 74,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-14-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 75,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-15-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 76,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-16-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 77,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-17-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 78,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-3-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 79,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-4-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 80,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-5-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 81,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-6-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 82,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-7-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 83,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-8-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 84,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-owner-9-materials.bin",
+    "bytes": 100,
+    "sha256": "ae1beedc4cb741970e9ec044112c9251d818643efc5cc63c0fa6dcb43efadfe1",
+    "zip_crc32": 1619595174,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 85,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 86,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "7a6c28cbabbfb558bbbea41a374b2ec5603c62922d918422432240edde8870c1",
+    "zip_crc32": 1961485186,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 87,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity-artifacts/inventory-002-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "e708c304f9517d55b6efc62d556dd57b0d5c3c0422554fe1838994b15a26c354",
+    "zip_crc32": 3154751325,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 88,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_capacity.log",
+    "bytes": 83539,
+    "sha256": "581db25b4381fd591c615dfa15e685a1493f698d3162f384ee5fea803031fc82",
+    "zip_crc32": 1372191136,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 89,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 90,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "f810897a7b9ee41e9e58ff59cd85eb284c6aeaae29d7a3c58ded2b6f0465b3eb",
+    "zip_crc32": 460411094,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 91,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-000-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "792404fcced23fcdc99b99e3cc1368ef29a86ce42db02cac8fb512424255a9c3",
+    "zip_crc32": 4103046007,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 92,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 93,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "96d407675c54793a739bb3f99e50e074eda011a889d6389779bfba2fb911d834",
+    "zip_crc32": 1322739762,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 94,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/inventory-001-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "e939e2cb84f497f703552a130b88bfb0cfc27991593e08607a40ca5c397dfb4e",
+    "zip_crc32": 2822045374,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 95,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_input_identity-artifacts/receipt.json",
+    "bytes": 102192,
+    "sha256": "a6c31554c4b465d3a34d4d9186e79c2a3f654406279f7053a8ec2f6d9a0b2158",
+    "zip_crc32": 1433358921,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 96,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-owner-1-materials.bin",
+    "bytes": 750,
+    "sha256": "fd61fc9ca1788964796c3b7ca92551c98a1cc4450a056cb7f00092436a76d013",
+    "zip_crc32": 2837785121,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 97,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-parcels-float64.bin",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_crc32": 0,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 98,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-rendered-rg8.bin",
+    "bytes": 524288,
+    "sha256": "c1286f3cc59c24cdd6d73a7f3759f69739bd6fe2242e3a2e7b4fc05a279170a7",
+    "zip_crc32": 2462169980,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 99,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/inventory-000-stored-materials.bin",
+    "bytes": 262144,
+    "sha256": "ec2fc205013a54202332976c3ca83b72fa6d48f9af7d7d1d8b76f022d039d368",
+    "zip_crc32": 1433868788,
+    "codec": "zero-run32le-v1",
+    "valid": true
+  },
+  {
+    "file_number": 100,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication-artifacts/live-sleeping-cuts.png",
+    "bytes": 74824,
+    "sha256": "43692e5b89b7913a74bb2e7e015230ad4b0691a4ab539cc90402f235ec6748f9",
+    "zip_crc32": 3832305906,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 101,
+    "path": "mainline-extracted/objectshard/test_object_shard_mainline_live_publication.log",
+    "bytes": 59579,
+    "sha256": "c697ff8da3ddb3270bf3b6abf53223813fe4b643424a358a9c90ad4387ae4fb5",
+    "zip_crc32": 4252224804,
+    "codec": "raw-v1",
+    "valid": true
+  },
+  {
+    "file_number": 102,
+    "path": "mainline-extracted/runtime-modules.json",
+    "bytes": 21209,
+    "sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562",
+    "zip_crc32": 821770295,
+    "codec": "raw-v1",
+    "valid": true
+  }
+]

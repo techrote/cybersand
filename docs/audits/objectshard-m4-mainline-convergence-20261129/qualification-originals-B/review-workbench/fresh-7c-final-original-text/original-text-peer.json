@@ -1,0 +1,380 @@
+{
+  "schema": "objectshard-fresh-original-text-peer-v1",
+  "reviewed_utc": "2026-11-30 02:11:56 UTC",
+  "reviewer": "B /root/workbench",
+  "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+  "observation_heads": {
+    "receipt_observer": "45bf21a220f4aeb3de8fb0d43ddec5214220118a",
+    "byte_transport": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+  },
+  "status": "passed_bounded_original_text_and_source_review",
+  "original_proof": {
+    "artifact_id": 15335229911,
+    "bytes": 111981177,
+    "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f",
+    "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "dedicated_run_id": 46302121611,
+    "actual_windows_job_id": 141496888884
+  },
+  "input_custody": {
+    "peer_handoff_tree": "2137c34a8b55f7977c6ce7365b3fb6b42fa015c9",
+    "originals": [
+      {
+        "path": "originals/actor-publication.log",
+        "blob": "be74d456ba4154c5b20fd5575e6b481cbd4c4d69",
+        "bytes": 77489,
+        "sha256": "8bcb66c9d02326a8c1668266675833e204725daa9d5db37c905ce595218894c4"
+      },
+      {
+        "path": "originals/input-identity-receipt.json",
+        "blob": "2fdcebfbc3fa25a26cb49efdc45d006d822402de",
+        "bytes": 102192,
+        "sha256": "a6c31554c4b465d3a34d4d9186e79c2a3f654406279f7053a8ec2f6d9a0b2158"
+      }
+    ],
+    "independent_b_full_blob_hashes": true,
+    "source_inputs_file": "source-inputs.json"
+  },
+  "provider_scope": {
+    "run_id": 46337130023,
+    "attempt": 1,
+    "source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "terminal_jobs": 13,
+    "successful_jobs": 13,
+    "complete_artifacts": 14,
+    "closure_file": "transport-provider-closure.json",
+    "closure_bytes": 12790,
+    "closure_sha256": "09624b396bf40cdd24f3da000299dd2a0f5108afb97ad5fd9d10384170e5db3b",
+    "b_log_acquisitions": 0,
+    "new_application_execution": false
+  },
+  "independent_layer": {
+    "b": "Full unchanged actor log and identity receipt hash/readback, lossless integer identities, source contract, original assertion census and bounded text reduction.",
+    "c_root": "Complete 103-file encoded/original transport, ten raw binary inventories, and raw coordinate census are separate independently sealed peer work.",
+    "c_raw_review": {
+      "tree": "9d0a26e17630aa65589b599eff5cbcdcebaafcbf",
+      "blob": "914e6fcf3e42722d3e35e1ce62775b02d96aa947",
+      "bytes": 15285,
+      "sha256": "5bebf09c4a27cec3fe1ba3803cfea9cb792f366cb70b8def723b6d7bd9eac4a5"
+    }
+  },
+  "conclusions": {
+    "status": "passed_bounded_original_text_review",
+    "actor": {
+      "original_assertions": 225,
+      "original_failures": 0,
+      "scope": "actual ordinary actor/structure/native publication integration; renderer callbacks are not physical monitor acceptance",
+      "paused": {
+        "already_current_before": true,
+        "exact_scalar_count": 12,
+        "exact_identity": {
+          "owner": "554268894631",
+          "bridge": "-9223371482351000162",
+          "session": "2",
+          "epoch": "2",
+          "world_generation": "4",
+          "step": "123",
+          "completed_usec": "127134172",
+          "manual_steps": "497",
+          "m4_steps": "496",
+          "m4_intervals": "124",
+          "m4_owner": "-9223371944093546938",
+          "m4_replacements": "2"
+        },
+        "observed_gap_usec": 2046,
+        "actor_manual_m4_counters_and_completion_unchanged": true,
+        "native_world_tick_between_these_two_boundary_samples": "not separately sampled"
+      },
+      "seven_parts": [
+        {
+          "instance_id": 1,
+          "generation": 2,
+          "rid": 20020,
+          "slot": 0,
+          "max_basis_printing_difference": 3.14695422498623e-11,
+          "max_origin_printing_difference": 0
+        },
+        {
+          "instance_id": 2,
+          "generation": 2,
+          "rid": 20025,
+          "slot": 1,
+          "max_basis_printing_difference": 4.4581222502504403e-7,
+          "max_origin_printing_difference": 0.00004184570303777946
+        },
+        {
+          "instance_id": 3,
+          "generation": 2,
+          "rid": 20029,
+          "slot": 2,
+          "max_basis_printing_difference": 1.64866447008305e-7,
+          "max_origin_printing_difference": 0.000018457031046636985
+        },
+        {
+          "instance_id": 4,
+          "generation": 2,
+          "rid": 20033,
+          "slot": 3,
+          "max_basis_printing_difference": 1.0260272029910533e-7,
+          "max_origin_printing_difference": 0.000021582031024536263
+        },
+        {
+          "instance_id": 5,
+          "generation": 2,
+          "rid": 20037,
+          "slot": 4,
+          "max_basis_printing_difference": 4.0521240196600417e-7,
+          "max_origin_printing_difference": 0.00003789062498071871
+        },
+        {
+          "instance_id": 6,
+          "generation": 2,
+          "rid": 20041,
+          "slot": 5,
+          "max_basis_printing_difference": 4.204807280139278e-7,
+          "max_origin_printing_difference": 0.000038769531045090844
+        },
+        {
+          "instance_id": 7,
+          "generation": 2,
+          "rid": 20045,
+          "slot": 6,
+          "max_basis_printing_difference": 4.043884279658627e-7,
+          "max_origin_printing_difference": 0.00004355468803396434
+        }
+      ],
+      "original_engine_pose_assertions_passed": 7,
+      "original_rendered_pick_assertions_passed": 7,
+      "pose_limit": "Exact RID/generation/integer identities; rounded pose strings agree with direct numeric arrays within their printed precision. The original engine is_equal_approx oracle passed; this is not binary-identical live transform recovery.",
+      "observation_summary": {
+        "distinct_completed_steps": 59,
+        "distinct_material_publications": 50,
+        "examples": [],
+        "invalid_frames": 0,
+        "samples": 59
+      },
+      "display_coherence": {
+        "between_callback_observations": 117,
+        "draw_observations": 117,
+        "examples": [],
+        "foreign_draw_callbacks": 0,
+        "incoherent_observations": 0,
+        "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+      },
+      "material_publication": {
+        "backend": "full",
+        "slots": 2,
+        "edits": [
+          {
+            "point": "(456, 80)",
+            "visible_sand_cells": 13,
+            "airborne_cells": 13,
+            "native_revision_before": 53,
+            "native_revision_after": 55,
+            "uploaded_revision_before": 53,
+            "uploaded_revision_after": 55,
+            "uploaded_serial": 54,
+            "acknowledged_serial": 53,
+            "observed_span_usec": 989568
+          },
+          {
+            "point": "(468, 64)",
+            "visible_sand_cells": 26,
+            "airborne_cells": 13,
+            "native_revision_before": 55,
+            "native_revision_after": 58,
+            "uploaded_revision_before": 55,
+            "uploaded_revision_after": 58,
+            "uploaded_serial": 56,
+            "acknowledged_serial": 54,
+            "observed_span_usec": 213063
+          },
+          {
+            "point": "(480, 48)",
+            "visible_sand_cells": 39,
+            "airborne_cells": 13,
+            "native_revision_before": 58,
+            "native_revision_after": 61,
+            "uploaded_revision_before": 58,
+            "uploaded_revision_after": 61,
+            "uploaded_serial": 58,
+            "acknowledged_serial": 56,
+            "observed_span_usec": 182404
+          }
+        ],
+        "reported_raw_sand": 39,
+        "reported_total_sand": 39,
+        "reported_total_wood": 2184,
+        "reported_total_brick": 2232,
+        "native_structural_owners": 6,
+        "limit": "Observed queue-to-coherent-publication wall spans, not native service/GPU/monitor latency. Independent native and upload advances are required; asynchronous render ACK is not required equal to the installed serial."
+      }
+    },
+    "input_identity": {
+      "original_assertions": 88,
+      "original_failures": 0,
+      "scope": "controlled headless real GUI/native-owner replacement and diagnostic completion lineage; separate from autonomous graphical qualification",
+      "input_route": "Real InputEventMouseButton objects emitted to the connected production world_view.gui_input signal; controlled headless geometry, not OS input dispatch or graphical acceptance",
+      "prior_action": 1,
+      "retired_latch": 0,
+      "new_action": 2,
+      "old_port_generation": 4,
+      "new_port_generation": 5,
+      "stale_before": {
+        "current": {
+          "owner_epoch": 6,
+          "port_generation": 5,
+          "session": 3,
+          "shard_session": 3,
+          "transport_generation": 6,
+          "world_generation": 5,
+          "world_incarnation": 3
+        },
+        "diagnostic": {
+          "owner_epoch": 4,
+          "port_generation": 5,
+          "session": 2,
+          "shard_session": 2,
+          "transport_generation": 4,
+          "world_generation": 4,
+          "world_incarnation": 2
+        },
+        "bench_processing": false
+      },
+      "current_after_press": {
+        "owner_epoch": 6,
+        "port_generation": 5,
+        "session": 3,
+        "shard_session": 3,
+        "transport_generation": 6,
+        "world_generation": 5,
+        "world_incarnation": 3
+      },
+      "diagnostic_epoch_before": 11,
+      "diagnostic_epoch_after": 12,
+      "chronology": [
+        {
+          "kind": "attempt",
+          "sequence": 1,
+          "epoch": 12,
+          "time_usec": 8108295,
+          "action_id": null,
+          "status": "input_not_yet_admitted"
+        },
+        {
+          "kind": "admitted",
+          "sequence": 2,
+          "epoch": 12,
+          "time_usec": 8108985,
+          "action_id": 2,
+          "status": "admitted_awaiting_receipt"
+        },
+        {
+          "kind": "cancel",
+          "sequence": 3,
+          "epoch": 12,
+          "time_usec": 8109540,
+          "action_id": null,
+          "status": "future_admission_cancelled"
+        },
+        {
+          "kind": "receipt",
+          "sequence": 4,
+          "epoch": 12,
+          "time_usec": 8114533,
+          "action_id": 2,
+          "status": "applied_awaiting_publication"
+        },
+        {
+          "kind": "presented",
+          "sequence": 5,
+          "epoch": 12,
+          "time_usec": 8114641,
+          "action_id": 2,
+          "status": "applied_publication_installed"
+        }
+      ],
+      "release_scope": "PointerReleased cancels future admission while the already admitted transaction remains pending; it does not cancel or fabricate its native result.",
+      "current_result": {
+        "action_id": 2,
+        "port_generation": 5,
+        "transaction_id": 1,
+        "outcome": "Applied",
+        "domain": "terrain",
+        "changed_cells": 46,
+        "removed_cells": 46,
+        "geometry_rebuilds": 0,
+        "publication_next_transaction": 2,
+        "world_generation": 5,
+        "world_revision": 7,
+        "render_serial": 7,
+        "exact_authored_brush_wall_coordinates": 46
+      },
+      "unchanged_paused_clocks": {
+        "native_tick": 2,
+        "physical_steps": 8,
+        "physical_intervals": 2
+      },
+      "reported_inventory_debit": {
+        "wall_before": 27408,
+        "wall_after": 27362,
+        "wood_before": 576,
+        "wood_after": 576,
+        "empty_increase": 46,
+        "owners": 0,
+        "parcels": 0,
+        "before_raw": {
+          "bytes": 262144,
+          "path": "D:\\a\\_temp\\mainline-extracted\\objectshard\\test_object_shard_mainline_input_identity-artifacts/inventory-000-stored-materials.bin",
+          "retained": true,
+          "sha256": "792404fcced23fcdc99b99e3cc1368ef29a86ce42db02cac8fb512424255a9c3"
+        },
+        "after_raw": {
+          "bytes": 262144,
+          "path": "D:\\a\\_temp\\mainline-extracted\\objectshard\\test_object_shard_mainline_input_identity-artifacts/inventory-001-stored-materials.bin",
+          "retained": true,
+          "sha256": "e939e2cb84f497f703552a130b88bfb0cfc27991593e08607a40ca5c397dfb4e"
+        },
+        "before_rendered": {
+          "bytes": 524288,
+          "path": "D:\\a\\_temp\\mainline-extracted\\objectshard\\test_object_shard_mainline_input_identity-artifacts/inventory-000-rendered-rg8.bin",
+          "retained": true,
+          "sha256": "f810897a7b9ee41e9e58ff59cd85eb284c6aeaae29d7a3c58ded2b6f0465b3eb"
+        },
+        "after_rendered": {
+          "bytes": 524288,
+          "path": "D:\\a\\_temp\\mainline-extracted\\objectshard\\test_object_shard_mainline_input_identity-artifacts/inventory-001-rendered-rg8.bin",
+          "retained": true,
+          "sha256": "96d407675c54793a739bb3f99e50e074eda011a889d6389779bfba2fb911d834"
+        }
+      },
+      "raw_scope": "B checked the original receipt identities, material arithmetic and exact 46 native coordinate list against the source-authored footprint. C/root separately decoded and counted the raw binary planes; B does not claim to have repeated that raw-byte census.",
+      "display_observations": {
+        "between_callback_observations": 63,
+        "draw_observations": 0,
+        "examples": [],
+        "foreign_draw_callbacks": 0,
+        "incoherent_observations": 0,
+        "scope": "actual uploaded World and displayed native shard publication identity at every observed callback; frame_post_draw is renderer submission, not physical monitor presentation"
+      }
+    }
+  },
+  "source_review": {
+    "paused_gate": "The source waits for all twelve current completion identity fields plus actual actor/manual/M4 counters and completion timestamp before retaining the unchanged direct Rapier RID and picking oracles. This original already met the gate before the wait; it is not an observed stale-to-current transition.",
+    "publication": "The three original Sand mutations independently advance native revisions and coherent installed uploads, retain exact 13/26/39 visible totals, and leave 13 airborne cells at each first observation. A later snapshot/ACK may occupy another pipeline phase; it is not required to have the same serial as the installed image.",
+    "input_sync": "shared_workbench synchronizes the same seven lifetime keys before _world_input attempt recording, before pointer pumping, and in _process before native-result consumption. Actual owner retirement and Workbench exit clear the completion latch. Input readiness/camera/native-owner/publication gates remain in place.",
+    "execution_order": "The fixture withholds only the child Workbench process during genuine replacement attachment, emits real mouse events through its production canvas signal, then resumes the child. No owner identity, admitted event, native ACK or presentation result is manufactured.",
+    "retained_old_results": "The final receipt still contains the old action 1/port 4 result. The current completion is specifically action 2/port 5 with a new owner lifetime and transaction 1; old retained rows cannot satisfy it."
+  },
+  "limits": [
+    "No additional application, native, compiler, CI or semantic-reader workload was run for this B peer; pure JavaScript decoded and reduced the unchanged text.",
+    "B did not repeat the raw binary census or independently view the fresh PNGs in this bounded task; C/root own those separate original-byte/image reviews.",
+    "Printed actor poses are rounded. Exact integer RID/generation identities and decimal serialization consistency are established; the original engine's is_equal_approx assertions passed, not a binary-identical recovery of live transforms.",
+    "The paused actor before/after fields do not separately sample native World tick. Only recorded actor/manual/M4 counters and completion timestamp are described as unchanged there.",
+    "The input identity case is a controlled headless real GUI-signal/native-worker witness; its zero draw observations are not graphical or physical monitor acceptance.",
+    "Queue-to-coherent observation spans are wall observations, not a native execution benchmark, GPU completion time or hardware acceptance.",
+    "No retrospective access to the original Windows post-run tree, current launcher CPU/WorkingSet population, default enablement, merge, physical owner acceptance or M5 is claimed.",
+    "The original failed observer, its diagnostic, all historical application/qualification failures and the superseded eight-inventory observer assumption remain preserved."
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "schema": "objectshard-bounded-byte-transport-provider-closure-v1",
+  "observed_at": "2026-11-30 01:51:56 UTC",
+  "run": {
+    "id": 46337130023,
+    "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+    "head_branch": "integration/objectshard-m4-convergence-20261129",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-11-30T01:50:42Z"
+  },
+  "jobs": [
+    {
+      "id": 141579943234,
+      "name": "prepare",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:49:19Z",
+      "completed_at": "2026-11-30T01:49:49Z"
+    },
+    {
+      "id": 141580111115,
+      "name": "relay (0)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:49:52Z",
+      "completed_at": "2026-11-30T01:50:00Z"
+    },
+    {
+      "id": 141580111119,
+      "name": "relay (4)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:02Z",
+      "completed_at": "2026-11-30T01:50:18Z"
+    },
+    {
+      "id": 141580111134,
+      "name": "relay (1)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:49:52Z",
+      "completed_at": "2026-11-30T01:50:02Z"
+    },
+    {
+      "id": 141580111161,
+      "name": "relay (10)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:21Z",
+      "completed_at": "2026-11-30T01:50:42Z"
+    },
+    {
+      "id": 141580111169,
+      "name": "relay (3)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:49:52Z",
+      "completed_at": "2026-11-30T01:50:05Z"
+    },
+    {
+      "id": 141580111181,
+      "name": "relay (7)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:07Z",
+      "completed_at": "2026-11-30T01:50:17Z"
+    },
+    {
+      "id": 141580111190,
+      "name": "relay (11)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:22Z",
+      "completed_at": "2026-11-30T01:50:32Z"
+    },
+    {
+      "id": 141580111196,
+      "name": "relay (6)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:05Z",
+      "completed_at": "2026-11-30T01:50:17Z"
+    },
+    {
+      "id": 141580111199,
+      "name": "relay (9)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:20Z",
+      "completed_at": "2026-11-30T01:50:32Z"
+    },
+    {
+      "id": 141580111208,
+      "name": "relay (8)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:13Z",
+      "completed_at": "2026-11-30T01:50:29Z"
+    },
+    {
+      "id": 141580111213,
+      "name": "relay (2)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:49:52Z",
+      "completed_at": "2026-11-30T01:50:01Z"
+    },
+    {
+      "id": 141580111257,
+      "name": "relay (5)",
+      "run_id": 46337130023,
+      "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T01:50:04Z",
+      "completed_at": "2026-11-30T01:50:10Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15341175248,
+      "name": "objectshard-original-byte-transport-segment-3-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:a436233bd2afd92cd7fe80a6617abcb7e75007d583ce311d5e499c5e5556b5b3",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:01Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15341075796,
+      "name": "objectshard-original-byte-transport-segment-4-46337130023-1",
+      "size_in_bytes": 12817,
+      "digest": "sha256:a43cb0b1dc3b7bdc4e2bfb6f8d397682cc57555565b421ae6cdebbc8f53cd97e",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:17Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15341070537,
+      "name": "objectshard-original-byte-transport-segment-0-46337130023-1",
+      "size_in_bytes": 12812,
+      "digest": "sha256:3e8def97a31652664ce5b063ec83bbb3bcfccdbc02520cd6e42dcc0ec6831960",
+      "expired": false,
+      "created_at": "2026-11-30T01:49:58Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15341065656,
+      "name": "objectshard-original-byte-transport-segment-9-46337130023-1",
+      "size_in_bytes": 12817,
+      "digest": "sha256:d8c72c2c7ddfe16555cf920fa23133bbe59b2ade3a29cf612597cb3118179b6f",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:29Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15341020544,
+      "name": "objectshard-original-byte-transport-segment-10-46337130023-1",
+      "size_in_bytes": 12814,
+      "digest": "sha256:426d385b3a1e72d663f2e1a69b09e06e9e9fc755b30d62ce2c42795a688e6931",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:39Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340911252,
+      "name": "objectshard-original-byte-transport-segment-5-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:9419b899f27d2f6fdd9566e81c2cc001c8b59295ea81f857e08c24344d7a987a",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:09Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340696112,
+      "name": "objectshard-original-byte-transport-segment-2-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:d317037ec67dc947b4a5bbe7f45ccd25194ff748e53afb4daa943a4d33541bcd",
+      "expired": false,
+      "created_at": "2026-11-30T01:49:59Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340591767,
+      "name": "objectshard-original-byte-transport-46337130023-1",
+      "size_in_bytes": 669856,
+      "digest": "sha256:33241558c07497f3e1364edab57d0052a4bc383ad48d67acc2bbfcea9498707f",
+      "expired": false,
+      "created_at": "2026-11-30T01:49:44Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340551356,
+      "name": "objectshard-original-byte-transport-segment-11-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:2fa5dd63a2fb0c76d0f89d16d8e86f43de30542b5df27b993becc8fcd1845feb",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:30Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340237066,
+      "name": "objectshard-original-byte-transport-segment-8-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:02e232a30d64c856829a9b0c518abed74e9f2ed5609cd1f706b8016ae818c9a2",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:27Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340157965,
+      "name": "objectshard-original-byte-transport-preparation-46337130023-1",
+      "size_in_bytes": 30035,
+      "digest": "sha256:43acc05051dc49ba8e121f20e71a98ee24ee5bddd0794a48b3b1826136b40dde",
+      "expired": false,
+      "created_at": "2026-11-30T01:49:46Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340077843,
+      "name": "objectshard-original-byte-transport-segment-6-46337130023-1",
+      "size_in_bytes": 12814,
+      "digest": "sha256:07a9d3d8551f5d932803299b63e8dfea72571acc53369253a4ee65960a468ff5",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:14Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15340013104,
+      "name": "objectshard-original-byte-transport-segment-7-46337130023-1",
+      "size_in_bytes": 12816,
+      "digest": "sha256:e9b70300ecd0f3aa3cb2dfac7aae3bd2e2222e42adbab80f61e1474f387b11e2",
+      "expired": false,
+      "created_at": "2026-11-30T01:50:14Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    },
+    {
+      "id": 15339979249,
+      "name": "objectshard-original-byte-transport-segment-1-46337130023-1",
+      "size_in_bytes": 12813,
+      "digest": "sha256:d7bfe010584095aef7331a4d1204d1e4b0647cf589f85906ffab16cd2d0e0eb8",
+      "expired": false,
+      "created_at": "2026-11-30T01:49:59Z",
+      "workflow_run": {
+        "id": 46337130023,
+        "repository_id": 1350077435,
+        "head_repository_id": 1350077435,
+        "head_branch": "integration/objectshard-m4-convergence-20261129",
+        "head_sha": "98c9686dab677db6197d63ce1e766f3fce3479c7"
+      }
+    }
+  ],
+  "scope": "Provider/source identity only. No terminal log acquisition or original-byte decoding by B; C and root own independent transport admission.",
+  "source_request_sha256": "e0c6b95ca60925b54a9ac1dade6bffcd41dc0495f40a74bb69d39ab5f210c447"
+}
