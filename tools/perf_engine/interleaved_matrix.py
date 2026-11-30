@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Interleaved A/B(/C...) engine_bench matrix (PERF-ENGINE-001D).
+
+Usage: interleaved_matrix.py --exe name=path [--exe name=path ...] --plan <plan> --reps N --out file.jsonl
+Plans (fixed in this file so the measurement configuration is recorded):
+  reactive   reactive/thermal fixtures at 1024 and 2048, warm 60, 150 ticks
+  small      512 / 1024 workloads at workers 1,2,3,4,6,8,12
+  scale      sparse/dense/actor scenes at 2048, 3072, 4096 (harness only)
+  actors     game_mixed 2048 with 0,1,2,5,10 bodies, cold and settled
+Each (case, rep) runs every exe back to back, rotating the order per rep, so
+drifting machine state affects all arms alike. One JSON line per run.
+"""
+import argparse, json, subprocess
+
+PLANS = {
+    "reactive": [(w, side, 6, 60, 150, []) for side in (1024, 2048) for w in
+                 ("react_acid", "react_lava_water", "react_combustion", "react_layered", "react_compound", "game_react_compound")],
+    "small": [(w, side, k, 100, 200, []) for side in (512, 1024) for w in ("sand_rain", "water_dam", "wave_dam", "game_mixed", "react_combustion")
+              for k in (1, 2, 3, 4, 6, 8, 12)],
+    "scale": [(w, side, 6, 60, 120, extra) for side in (2048, 3072, 4096) for (w, extra) in
+              (("settled", []), ("game_mixed", []), ("game_mixed", ["--bodies", "5"]), ("sand_rain", []), ("react_combustion", []))],
+    "actors": [("game_mixed", 2048, 6, warm, 120, ["--bodies", str(b)] if b else []) for warm in (0, 250) for b in (0, 1, 2, 5, 10)],
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exe", action="append", required=True)
+    ap.add_argument("--plan", required=True, choices=sorted(PLANS))
+    ap.add_argument("--reps", type=int, default=2)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    exes = [e.split("=", 1) for e in a.exe]
+    with open(a.out, "w") as out:
+        for case in PLANS[a.plan]:
+            w, side, workers, warm, ticks, extra = case
+            if a.only and a.only not in w:
+                continue
+            for rep in range(a.reps):
+                order = exes[rep % len(exes):] + exes[:rep % len(exes)]
+                for name, path in order:
+                    cmd = [path, w, str(side), str(workers), str(warm), str(ticks), *extra, "--diag"]
+                    p = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
+                    row = {"variant": name, "rep": rep, "cmd": " ".join(cmd[1:]), "exit": p.returncode}
+                    for line in p.stdout.splitlines():
+                        if line.startswith("{"):
+                            row.update(json.loads(line))
+                    for line in p.stderr.splitlines():
+                        if line.startswith("wave_ms_per_tick"):
+                            row["wave"] = line
+                        if "failed" in line:
+                            row["error"] = line.strip()[:200]
+                    out.write(json.dumps(row) + "\n")
+                    out.flush()
+                    print(name, w, side, workers, warm, " ".join(extra), row.get("tick_p50_ms"), row.get("error", ""), flush=True)
+
+
+if __name__ == "__main__":
+    main()

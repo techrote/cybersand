@@ -14,7 +14,7 @@
 //   --relocate        every 50 ticks (at 25) re-configure the mask region shifted by 16k cells and restamp
 //   --drip            owner edit before every 7th tick: a 6x6 Water blob high in a dry column
 //   --region x0 y0 x1 y1  set_simulation_region (selected-core clipping / paused faces)
-//   env ENGINE_BENCH_SLEEP_AFTER / _WAKE_PEAK / _SUBSTEPS override Wave tunables
+//   env ENGINE_BENCH_SLEEP_AFTER / _WAKE_PEAK / _SUBSTEPS override Wave tunables; ENGINE_BENCH_PJT parallel_job_threshold
 //   --profile <file>  Linux only: SIGPROF/ucontext PC sampling at 1 kHz of CPU time
 // Prints one JSON line: tick-duration distribution, TickStats counters, World
 // shape and memory. Workloads build state through the public World API only.
@@ -367,6 +367,7 @@ WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t
     if (const char* v = std::getenv("ENGINE_BENCH_SLEEP_AFTER")) c.wave_flow.sleep_after = std::atoi(v);
     if (const char* v = std::getenv("ENGINE_BENCH_WAKE_PEAK")) c.wave_flow.wake_peak = std::atoi(v);
     if (const char* v = std::getenv("ENGINE_BENCH_SUBSTEPS")) c.wave_flow.substeps = std::atoi(v);
+    if (const char* v = std::getenv("ENGINE_BENCH_PJT")) c.parallel_job_threshold = static_cast<std::uint32_t>(std::atoi(v));
     if (name == "brine_inertial") {
         c.liquid_solver_policy = policy(false, true);
         c.maximum_rule_radius = InertialParameters::kExecutionRadius;
