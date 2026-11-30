@@ -67,6 +67,48 @@ func qualify_dynamic_coupling(options: Dictionary) -> void:
 	expect(not prepare(ordinary,sample(2,4.0)),"ordinary Workbench mass immutability retained")
 	expect(not prepare(ordinary,sample(2,2.0,0.0,0.08)),"ordinary Workbench friction immutability retained")
 
+func qualify_equipment_replay(options: Dictionary) -> void:
+	var target: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	expect(target.diagnostic_reset(options),"replay target constructed")
+	expect(target.diagnostic_fill_rect(Vector2i(24,20),Vector2i(16,1),2),"replay source seeded")
+	var facade := Terrain.new()
+	facade.configure(target,Vector2i(256,128))
+	var request := {"kind":"collect","origin":Vector2i(31,20),"radius":12,
+		"max_cells":4,"bucket_id":1,"request_id":1}
+	var first := facade.apply_requests([request])
+	expect(first.size()==1 and int(first[0].get("collected",0))==4,
+		"equipment identity admitted once")
+	var native_serial := int(facade.telemetry().last_request_id)
+	var custody: PackedInt32Array = facade.cargo_state().parcels.duplicate()
+	var replay := facade.apply_requests([request])
+	expect(replay.size()==1 and str(replay[0].get("reason",""))=="stale_equipment_request",
+		"equipment replay rejected before native command allocation")
+	expect(int(facade.telemetry().last_request_id)==native_serial and facade.cargo_state().parcels==custody,
+		"replay cannot change native sequence or exact cargo")
+	expect(count_material(target,2)==12,"replayed collection leaves source cells untouched")
+	request["request_id"] = 2
+	var next := facade.apply_requests([request])
+	expect(int(next[0].get("collected",0))==4,"next equipment request remains live")
+	request["request_id"] = 1
+	request["bucket_id"] = 2
+	var other := facade.apply_requests([request])
+	expect(int(other[0].get("collected",0))==4,"independent custody owner has independent local sequence")
+	expect(count_material(target,2)+facade.cargo_state().parcels.size()/5==16,
+		"multiple local sequences preserve total custody")
+	request["request_id"] = 3.5
+	var invalid := facade.apply_requests([request])
+	expect(str(invalid[0].get("reason",""))=="invalid_equipment_identity",
+		"noninteger equipment identity cannot bypass replay protection")
+	var fresh: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	expect(fresh.diagnostic_reset(options),"fresh replay owner constructed")
+	expect(fresh.diagnostic_fill_rect(Vector2i(24,20),Vector2i(16,1),2),"fresh replay source seeded")
+	facade.configure(fresh,Vector2i(256,128))
+	request["request_id"] = 1
+	request["bucket_id"] = 1
+	var fresh_receipt := facade.apply_requests([request])
+	expect(int(fresh_receipt[0].get("collected",0))==4,
+		"new configured world admits new equipment lifetime")
+
 func _run() -> void:
 	if not ClassDB.class_exists("CyberNativeCellWorld"):
 		expect(false,"source-matched native class available")
@@ -130,6 +172,7 @@ func _run() -> void:
 	var source_crop: Dictionary = world.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
 	expect(restored_crop.cells==source_crop.cells,"complete compact canvas identity preserved")
 	qualify_dynamic_coupling(options)
+	qualify_equipment_replay(options)
 	# Actual allocation and probing at both principal canvas shapes.
 	# This is a native storage witness, not a traversal/performance pass.
 	expect(not world.diagnostic_reset({"extent":Vector2i(8192,1024),"telemetry":false}),

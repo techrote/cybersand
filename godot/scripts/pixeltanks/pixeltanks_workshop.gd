@@ -11,6 +11,8 @@ var _worlds: OptionButton
 var _canvases: OptionButton
 var _architecture: OptionButton
 var _materials: OptionButton
+var _object_kind: OptionButton
+var _placing: String = ""
 var _experiment: OptionButton
 var _status: Label
 var _controls: Label
@@ -123,6 +125,13 @@ func _build_ui() -> void:
 		_painting = not _painting
 		runtime.clear_actions())
 	_materials = _picker(tools,["Sand","Concrete","Stone","Water","Ice","Raw clay","Erase"])
+	_object_kind = _picker(tools,["Cargo crate · mass 2","Heavy crate · mass 6","Girder · mass 8"])
+	_button(tools,"Place object",func() -> void:
+		runtime.set_paused(true)
+		_rearm = true
+		_painting = false
+		_placing = ["crate","heavy_crate","girder"][_object_kind.selected]
+		_message = "Click clear canvas space to place "+_placing+". Esc cancels; P resumes.")
 	_button(tools,"Overlays",func() -> void:
 		if runtime.active(): runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
 	_experiment = _picker(tools,Experiments.labels())
@@ -179,6 +188,7 @@ func _build_ui() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func _open(custom: bool = false) -> void:
+	_placing = ""
 	_experiment_tick = -1
 	_rearm = true
 	var model: String = Definitions.ids()[_vehicles.selected]
@@ -382,6 +392,14 @@ func _canvas_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom = maxi(0,_zoom-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = mini(2,_zoom+1)
+	if not _placing.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		if content.has_point(event.position):
+			var position: Vector2 = Vector2(runtime.view.position)+(event.position-content.position)/content.size*Vector2(runtime.view.size)
+			if runtime.spawn_object(_placing,position):
+				_message = "Placed "+_placing+". It is a physical object available to the winch and crane; P resumes."
+				_placing = ""
+			else: _message = runtime.last_error
+		return
 	if not _painting: return
 	var local: Vector2 = _canvas.get_local_mouse_position()
 	if not content.has_point(local): return
@@ -427,6 +445,7 @@ func _input(event: InputEvent) -> void:
 		KEY_PERIOD: _single_step()
 		KEY_TAB: _toggle_equipment()
 		KEY_ESCAPE:
+			_placing = ""
 			_experiment_tick = -1
 			runtime.set_paused(true)
 			_rearm = true

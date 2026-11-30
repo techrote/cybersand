@@ -4,6 +4,7 @@ const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definit
 const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
 const ArticulatedVehicle = preload("res://scripts/pixeltanks/pixeltanks_articulated_vehicle.gd")
 const Equipment = preload("res://scripts/pixeltanks/pixeltanks_equipment.gd")
+const Objects = preload("res://scripts/pixeltanks/pixeltanks_objects.gd")
 const Terrain = preload("res://scripts/pixeltanks/pixeltanks_terrain.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
 const Bridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
@@ -22,6 +23,7 @@ class PartOwner extends RefCounted:
 var world: Object
 var vehicle: Node2D
 var equipment: Node2D
+var objects: Node2D
 var terrain: RefCounted
 var bridge: RefCounted
 var viewport: SubViewport
@@ -99,6 +101,9 @@ func configure(value: Dictionary) -> bool:
 	viewport = next_viewport
 	vehicle = next_vehicle
 	equipment = next_equipment
+	objects = Objects.new()
+	viewport.add_child(objects)
+	objects.configure(float(definition.gravity))
 	terrain = Terrain.new()
 	terrain.configure(world,extent)
 	config = value.duplicate(true)
@@ -136,8 +141,10 @@ func _rebuild_body_map() -> bool:
 	if bridge != null: bridge.shutdown()
 	_bodies = vehicle.bodies()
 	_bodies.append_array(equipment.bodies())
+	if is_instance_valid(objects): _bodies.append_array(objects.bodies())
 	_sizes = vehicle.body_sizes()
 	_sizes.append_array(equipment.body_sizes())
+	if is_instance_valid(objects): _sizes.append_array(objects.body_sizes())
 	var own_bodies: Array[RigidBody2D] = vehicle.assembly_bodies()
 	own_bodies.append_array(equipment.bodies())
 	equipment.exclude_assembly_bodies(own_bodies)
@@ -151,10 +158,13 @@ func _rebuild_body_map() -> bool:
 	var owners: Array = []
 	var owner_definitions: Array = []
 	var chassis_parts: int = vehicle.bodies().size()
+	var machinery_parts: int = chassis_parts+equipment.bodies().size()
 	for i: int in range(_bodies.size()):
 		var part := PartOwner.new()
 		part.body = _bodies[i]
-		part.rectangles = vehicle.collision_rects(i) if i < chassis_parts else equipment.collision_rects(i-chassis_parts)
+		if i<chassis_parts: part.rectangles = vehicle.collision_rects(i)
+		elif i<machinery_parts: part.rectangles = equipment.collision_rects(i-chassis_parts)
+		else: part.rectangles = objects.collision_rects(i-machinery_parts)
 		owners.append(part)
 		owner_definitions.append({"instance_id":i+1,"workbench_options":{"budget":20.0,"response":"LA-SELECTIVE"}})
 	if bridge.configure_instances(owner_definitions,owners,1) != OK:
@@ -238,6 +248,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not _sync_terrain(): return observation()
 	bridge.step()
 	vehicle.complete_step()
+	if is_instance_valid(objects): objects.refresh()
 	tick += 1
 	_run_steps += 1
 	for body: RigidBody2D in _bodies:
@@ -292,6 +303,7 @@ func observation() -> Dictionary:
 	return {"tick":tick,"native_tick":int(world.get_tick_index()) if world != null else 0,
 		"paused":paused,"failed":failed,"last_error":last_error,"position":position,"velocity":velocity,
 		"vehicle":vehicle_view,"equipment":equipment_view,"body_count":_bodies.size(),
+		"loose_object_count":objects.count() if is_instance_valid(objects) else 0,
 		"collider_count":bridge.hard_surface_shape_count() if bridge != null else 0,
 		"native_ms":float(world.get_simulation_time_ms()) if world != null else 0.0,
 		"physics_ms":bridge.last_step_time_ms() if bridge != null else 0.0,
@@ -300,7 +312,7 @@ func observation() -> Dictionary:
 		"semantic_steps_per_second":_run_steps*1000000.0/maxi(1,Time.get_ticks_usec()-_run_started_usec),
 		"material":terrain.telemetry() if terrain != null else {},
 		"history_count":history.size(),"memory_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),
-		"schedule":"actuation-mask-tools-native-response-colliders-rapier/v1"}
+		"schedule":"sample-controls-preview-mask-tools-final-sample-native-colliders-rapier/v2"}
 
 func set_view(requested: Rect2i) -> void:
 	var extent: Vector2i = config.get("extent",Vector2i(512,512))
@@ -342,6 +354,34 @@ func paint(point: Vector2i, material: int, radius: int = 5) -> bool:
 	refresh_render(true)
 	return true
 
+func spawn_object(kind: String, position: Vector2) -> bool:
+	if not active() or failed or not position.is_finite() or not is_instance_valid(objects):
+		return _refuse("No active mechanical world.")
+	var definition: Dictionary = Objects.definition(kind,float(config.definition.gravity))
+	if definition.is_empty() or objects.count()>=Objects.LIMIT:
+		return _refuse("Unknown object or sixteen-object limit reached.")
+	var size_value: Vector2 = definition.body_size
+	var rect := Rect2i(Vector2i((position-size_value*0.5-Vector2.ONE).floor()),Vector2i((size_value+Vector2(2,2)).ceil()))
+	if not Rect2i(Vector2i.ZERO,config.extent).encloses(rect):
+		return _refuse("Place the complete object inside the canvas.")
+	var sample: Dictionary = world.mechanical_terrain_snapshot(rect.position,rect.size)
+	var cells: PackedByteArray = sample.get("cells",PackedByteArray())
+	if not bool(sample.get("ok",false)) or cells.count(0)!=cells.size():
+		return _refuse("Choose an empty space above the terrain.")
+	var shape := RectangleShape2D.new()
+	shape.size = size_value+Vector2(1,1)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0,position)
+	query.collision_mask = 1
+	if not PhysicsServer2D.space_get_direct_state(viewport.world_2d.space).intersect_shape(query,1).is_empty():
+		return _refuse("Object placement overlaps a mechanical body.")
+	if not objects.add_object(kind,position): return _refuse("Object construction refused.")
+	if not _rebuild_body_map() or not _sync_terrain(): return false
+	objects.refresh()
+	last_error = ""
+	return true
+
 func capture_state() -> Dictionary:
 	if not active() or failed or not paused: return {"ok":false,"reason":"Pause before saving."}
 	clear_actions()
@@ -352,7 +392,7 @@ func capture_state() -> Dictionary:
 		"extent":config.extent,"environment":config.environment,
 		"definition":config.definition.duplicate(true),"native":native_bytes,
 		"cargo":world.mechanical_cargo_state(),"vehicle":vehicle.capture_state(),
-		"equipment":equipment.export_state(),"tick":tick,"view":view,
+		"equipment":equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
 		"constraints":"live recovery tethers released; articulated constraints reconstructed",
 		"replay":"native continuation and mechanical poses; Rapier solver caches are not serialized"}
 
@@ -399,6 +439,9 @@ func restore_state(state: Dictionary) -> bool:
 				stored_mass = float(bank.get("carried_mass",-1.0))
 		admitted = bool(cargo.get("ok",false)) and stored_count == int(bucket.get("bucket_cells",-2)) \
 			and is_equal_approx(stored_mass,float(bucket.get("bucket_mass",-2.0)))
+	if admitted:
+		stage = "loose physical objects"
+		admitted = candidate.objects.restore_state(state.get("objects",{"schema":1,"next_id":1,"entries":[]}))
 	if admitted: admitted = candidate._rebuild_body_map()
 	if not admitted:
 		candidate.close()
@@ -419,6 +462,7 @@ func restore_state(state: Dictionary) -> bool:
 	viewport = candidate.viewport
 	vehicle = candidate.vehicle
 	equipment = candidate.equipment
+	objects = candidate.objects
 	terrain = candidate.terrain
 	bridge = candidate.bridge
 	config = candidate.config
@@ -444,6 +488,7 @@ func restore_state(state: Dictionary) -> bool:
 	candidate.viewport = null
 	candidate.vehicle = null
 	candidate.equipment = null
+	candidate.objects = null
 	candidate.terrain = null
 	candidate.bridge = null
 	candidate._bodies = []
@@ -456,6 +501,7 @@ func close() -> void:
 	clear_actions()
 	if bridge != null: bridge.shutdown()
 	if is_instance_valid(equipment): equipment.shutdown()
+	if is_instance_valid(objects): objects.close()
 	if is_instance_valid(vehicle): vehicle.shutdown()
 	if is_instance_valid(viewport): viewport.free()
 	if is_instance_valid(_adopted_container): _adopted_container.free()
@@ -463,6 +509,7 @@ func close() -> void:
 	world = null
 	vehicle = null
 	equipment = null
+	objects = null
 	terrain = null
 	bridge = null
 	viewport = null

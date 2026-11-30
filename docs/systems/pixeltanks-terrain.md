@@ -60,7 +60,12 @@ A request has kind, origin, optional direction, radius, reach, max_cells,
 bucket_id and a strictly increasing request_id. The Godot facade allocates
 native request IDs and returns the equipment-local identity separately as
 equipment_request_id. Duplicate or older native IDs are refused without
-repeating material transfer.
+repeating material transfer. Equipment-local IDs are also checked before the
+facade allocates a native ID: each of the eight bucket owners admits only
+strictly increasing positive integer IDs for its current equipment lifetime.
+Replaying a collected request cannot transfer a second set of cells. A new
+configured World resets this local guard; future equipment replacement within
+the same World must introduce an explicit generation or custody handoff.
 
 | Bound | Value |
 | --- | ---: |
@@ -269,3 +274,52 @@ pins source, commands, job, limits and the
 Its archive SHA-256 is
 `40de0d5ca4917accaa98399a4719e13f92afd4ad8e15e8e30680f0e32a4c763e`.
 GDExtension integration and physical owner qualification are separate gates.
+
+## Excavation and actual Water drainage
+
+Source
+[33b6d0c1d258f8e25c596798307b26d3b095d6d0](https://github.com/techrote/cybersand/commit/33b6d0c1d258f8e25c596798307b26d3b095d6d0)
+passed 4,192 native assertions in both release and ASan/UBSan builds in
+[job 142240401015](https://github.com/techrote/cybersand/actions/runs/46529800396/job/142240401015).
+Its paired reservoir witness starts from identical native physical state.
+One copy retains a supported Sand gate; the other collects its ten actual
+Sand cells through the same mechanical cargo API.
+
+After 240 ticks in each World, the closed reservoir has zero downstream Water,
+while the excavated reservoir has 3,472 fixed-point Water quantity units
+downstream. Both still contain exactly 1,070,490 Water quantity units. All ten
+collected Sand cells can subsequently be released elsewhere, with exact total
+sediment custody. These are native quantity units, not liters or a calibrated
+flow-rate measurement.
+
+The [original artifact](https://github.com/techrote/cybersand/actions/runs/46529800396/artifacts/15431076451)
+has archive SHA-256
+`8dd021ccf01ac6d924a3d4f97952291586ec395de44df3bab9f7d1cbf3b38695`.
+This fixture qualifies actual terrain editing changing actual Water flow. The
+integrated excavator reach, operator controls and final Windows package remain
+separate qualification gates.
+
+## Population and matched surfaces
+
+[The population witness](../../godot/tests/pixeltanks/test_population.gd)
+constructs the actual runtime vehicle, powered equipment, native terrain and
+COM-aware bridge components. It compares one and four Terraformers in an
+identical bounded cellular scene, with the same eight-command global tool
+budget. It records native, material, Rapier and complete-step timing
+distributions, conserved grains, actual native displacement, body/collider/joint
+counts and lifecycle teardown. Rendering and process RSS are explicitly outside
+this fixture.
+
+Its single-Scout surface comparison uses actual Wall (material 1), Sand (2),
+Ice (9) and Raw Clay (103), with equal top elevation. Raw Clay currently uses an
+immobile native solid rule; this does not implement cohesive soil or mud.
+Workshop worlds predominantly use Reinforced Concrete (58) as the authored hard
+structure material. Both Wall and Reinforced Concrete receive the current hard
+support response, despite their different native density descriptors.
+
+The population fixture disables the optional track-rut facade because its phase
+currently advances per caller. Powered blades and native moving-body
+reconciliation still modify real cells. This isolates an honest shared-world
+material workload without claiming a qualified fleet scheduler. Authored
+fixture code is not an executed performance result; exact-source logs must be
+retained before reporting comparisons.

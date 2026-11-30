@@ -126,6 +126,27 @@ func _run() -> void:
 		runtime.close()
 		runtime.free()
 		await process_frame
+	runtime = make_runtime("atlas","sampled","suspension")
+	if runtime.active():
+		advance(runtime,180)
+		var before_objects: int = runtime.observation().body_count
+		expect(runtime.spawn_object("heavy_crate",Vector2(130,250)),"existing Workbench rig creates independent native-coupled cargo")
+		expect(runtime.observation().body_count==before_objects+1,"cargo adds exactly one physical/native owner")
+		expect(not runtime.spawn_object("crate",Vector2(130,250)),"overlapping loose objects refused")
+		if runtime.objects.count()==1:
+			var cargo_body: RigidBody2D = runtime.objects.bodies()[0]
+			expect(is_equal_approx(cargo_body.mass,6.0),"heavy crate has actual authored inertial mass")
+			advance(runtime,120)
+			var cargo_pose: Transform2D = PhysicsServer2D.body_get_state(cargo_body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+			expect(cargo_pose.origin.y>255.0 and cargo_pose.origin.y<375.0,"cargo falls onto native support without scripted transforms")
+			runtime.set_paused(true)
+			expect(bool(Persistence.save(runtime,path).get("ok",false)) and bool(Persistence.restore(runtime,path).get("ok",false)),"independent objects survive continuation")
+			expect(runtime.objects.count()==1 and runtime.observation().body_count==before_objects+1,"continuation reconstructs each independent object exactly once")
+			advance(runtime,60)
+		rows.append({"case":"independent_objects","state":runtime.observation()})
+	runtime.close()
+	runtime.free()
+	await process_frame
 	runtime = make_runtime("scout","suspended_wheels")
 	if runtime.active():
 		advance(runtime,240,{"drive":0.6})

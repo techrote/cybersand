@@ -10,6 +10,9 @@ var _sequence := 0
 var _history: Array[Dictionary] = []
 var _totals := {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
 var _rut_phase := 0
+# One monotonic local sequence for each bounded equipment custody owner.
+# A new facade/world resets these; attachment replacement needs a generation.
+var _equipment_sequences: Dictionary = {}
 
 func configure(world: Object, world_extent: Vector2i) -> void:
 	native_world = world
@@ -17,6 +20,7 @@ func configure(world: Object, world_extent: Vector2i) -> void:
 	_history.clear()
 	_totals = {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
 	_rut_phase = 0
+	_equipment_sequences.clear()
 	_sequence = 0
 	if is_instance_valid(native_world) and native_world.has_method("mechanical_cargo_state"):
 		var state: Dictionary = native_world.mechanical_cargo_state()
@@ -46,6 +50,22 @@ func apply_requests(requests: Array) -> Array[Dictionary]:
 	for index: int in range(mini(requests.size(),8)):
 		if requests[index] is Dictionary:
 			var request: Dictionary = requests[index]
+			# The native command uses a global sequence shared with track ruts.
+			# Check the equipment-local identity before allocating that sequence;
+			# rejecting a duplicate receipt after mutation is too late.
+			if request.has("request_id"):
+				var local_id: Variant = request["request_id"]
+				var bucket: Variant = request.get("bucket_id",0)
+				var reason := ""
+				if not local_id is int or int(local_id) <= 0 or not bucket is int or int(bucket) < 0 or int(bucket) >= 8:
+					reason = "invalid_equipment_identity"
+				elif int(local_id) <= int(_equipment_sequences.get(int(bucket),0)):
+					reason = "stale_equipment_request"
+				if not reason.is_empty():
+					receipts.append({"ok":false,"reason":reason,"equipment_request_id":local_id,
+						"bucket_id":bucket,"moved":0,"collected":0,"released":0})
+					continue
+				_equipment_sequences[int(bucket)] = int(local_id)
 			var receipt := command(request)
 			if request.has("request_id"):
 				receipt["equipment_request_id"] = request["request_id"]
