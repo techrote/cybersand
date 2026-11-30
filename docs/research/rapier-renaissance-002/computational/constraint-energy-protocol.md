@@ -2,8 +2,8 @@
 title: RR002 articulated quality and energy protocol
 status: Current
 document-kind: reference
-scope: Controlled next-stage constraint experiment; apparatus is experimental and does not change application defaults
-related-documents: [README.md, measured-results.md]
+scope: Executed controlled constraint experiment; apparatus is experimental and does not change application defaults
+related-documents: [README.md, measured-results.md, advanced-results.md]
 last-reviewed: 2026-11-30
 ---
 
@@ -14,6 +14,8 @@ that increases with chain length. They do not establish whether the error comes
 with excessive energy loss, whether smaller dt is better value than more solver
 iterations, or how an unequal payload changes the response. This protocol tests
 those questions with the same accepted binary and explicitly identified settings.
+The principal, inner-PGS and topology campaigns have now executed; their results
+and independent hydromechanical review are in [advanced-results.md](advanced-results.md).
 
 ## Physical setup
 
@@ -123,3 +125,29 @@ The profile fixes physical duration; its `steps` values intentionally override
 the general `--steps` default. A process has a 90-second wall timeout. Failed
 imports, unmet mass-property oracles, missing joint types and nonfinite state are
 retained as failures, not interpreted as quality measurements.
+
+## Follow-up controls
+
+The `energy-pgs` profile holds 60 Hz outer stepping while comparing inner PGS
+iterations 1/2/4 with four outer iterations, and eight outer/one inner as a
+reference. Equal-mass and mass-16-tip chains distinguish payload dependence.
+Freefall at four outer iterations and one/four inner PGS iterations tests whether
+the inner setting changes unconstrained integration. The project setting is
+recorded and read back; no application default changes.
+
+The `constraint-topology` profile holds 128 bodies, 128 shape attachments, 128
+pins, one static anchor and all initial poses/masses constant. It changes only
+which predecessor is used at component boundaries: 64 two-link chains, 16
+eight-link chains or one 128-link chain. A component starts at a fixed world
+anchor at its existing left edge. The normalization uses each body's link index
+within its own component. The component count is authored graph structure,
+excluding the immovable static node; it is not an internal Rapier island metric.
+These different mechanical systems expose a missing workload dimension rather
+than optimize one mechanically equivalent problem. Their differing natural
+periods limit comparisons of energy at a single final time.
+
+```text
+python tools/rapier_renaissance_002/computational/run_server_probe.py --godot PINNED_GODOT --runtime-repo CHECKOUT --profile energy-pgs --output energy-pgs.json
+python tools/rapier_renaissance_002/computational/run_server_probe.py --godot PINNED_GODOT --runtime-repo CHECKOUT --profile constraint-topology --output topology.json
+python tools/rapier_renaissance_002/computational/analyse_energy.py energy-pgs.json --output energy-pgs-analysis.json
+```

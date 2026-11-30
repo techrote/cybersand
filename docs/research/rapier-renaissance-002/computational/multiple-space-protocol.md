@@ -3,7 +3,7 @@ title: RR002 multiple physics-space resource protocol
 status: Current
 document-kind: reference
 scope: Resident pool resources and sequential world execution; no production partitioning redesign
-related-documents: [README.md, measured-results.md, wrapper-mutation-source-review.md]
+related-documents: [README.md, measured-results.md, advanced-results.md, wrapper-mutation-source-review.md]
 last-reviewed: 2026-11-30
 ---
 
@@ -30,6 +30,14 @@ disabled, and initial velocity `(12,0)`. One shared Godot shape resource is
 attached once to each body; actual installed shape counts are read back. Each
 space receives 20 warm-up and 120 measured manual steps at 1/60 second. Calls
 are deliberately sequential on the sole caller.
+
+This first `spaces` profile changes total body count together with world count.
+The follow-up `space-layouts` profile holds **eight total bodies** at the same
+initial world positions and velocities, partitioned evenly across one, two, four
+or eight worlds. It tests the same independent free-body problem with different
+world ownership. Exact final-state equality across layouts is checked by the
+reducer. The distinction prevents the initial profile from being mistaken for a
+fixed-body-count comparison.
 
 The experiment tests:
 
@@ -80,6 +88,7 @@ cores, and idle resident thread counts cannot demonstrate SMT oversubscription.
 
 ```text
 python tools/rapier_renaissance_002/computational/run_server_probe.py --godot PINNED_GODOT --runtime-repo CHECKOUT --profile spaces --output spaces.json
+python tools/rapier_renaissance_002/computational/run_server_probe.py --godot PINNED_GODOT --runtime-repo CHECKOUT --profile space-layouts --output space-layouts.json
 ```
 
 Three shuffled fresh-process repetitions are the default. Each process has a
@@ -88,3 +97,24 @@ verified and remain unchanged. The disposable project uses private application
 data/config directories, so this apparatus does not read or alter an owner's
 saved application profile. Source, configuration, raw samples and runtime hashes
 are retained as for the other server profiles.
+
+## Linux allocator diagnostic
+
+The `allocator-spaces` profile repeats eight worlds/eight bodies with default
+child allocator configuration and `MALLOC_ARENA_MAX=2`. It is explicitly limited
+to Linux/glibc and records the experimental environment. Runtime bytes and body
+states remain controlled. The experiment asks whether a large VmSize increase
+is sensitive to allocator reservation; it does not prescribe an application
+environment change or treat VmSize as resident RAM. Thread counts, immediate and
+quiescent teardown, RSS and final states remain separate observations.
+
+```text
+python tools/rapier_renaissance_002/computational/run_server_probe.py --godot PINNED_GODOT --runtime-repo CHECKOUT --profile allocator-spaces --output allocator-spaces.json
+python tools/rapier_renaissance_002/computational/analyse_spaces.py spaces.json space-layouts.json --output spaces-analysis.json
+```
+
+The retained allocator batch overlapped a brief sibling Python geometry process;
+the [advanced report](advanced-results.md) therefore makes no allocator timing
+improvement claim. Virtual reservations changed strongly while all six final
+states remained equal and thread counts returned to baseline. This is a
+resource-attribution control, not a long-running leak qualification.
