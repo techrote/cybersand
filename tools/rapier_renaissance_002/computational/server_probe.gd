@@ -430,6 +430,7 @@ func _run() -> void:
 	var report: Dictionary = {"schema":"rr002-physics-server-v3", "config":config, "godot":Engine.get_version_info().string,
 		"platform":OS.get_name(), "logical_processors":OS.get_processor_count(), "threads_before_space":threads(),
 		"thread_names_before_space":thread_names(), "rayon_num_threads_environment":OS.get_environment("RAYON_NUM_THREADS"),
+		"allocator_environment":{"MALLOC_ARENA_MAX":OS.get_environment("MALLOC_ARENA_MAX"),"GLIBC_TUNABLES":OS.get_environment("GLIBC_TUNABLES")},
 		"settings":settings(), "scope":"Isolated selected runtime. No native cell World, Workbench transaction, renderer or owner feel."}
 	if config.has("solver_iterations") and int(report.settings.get("physics/rapier/solver/num_iterations",-1)) != int(config.solver_iterations):
 		failures.append("requested_solver_setting_not_observed")

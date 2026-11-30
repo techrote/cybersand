@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import platform
 from pathlib import Path
 import random
 import shutil
@@ -70,6 +71,11 @@ def cases(profile):
                  "links_per_chain":links,"warmup":120,"steps":300,"fixed_dt":1/60,
                  "joints_enabled":True,"solver_iterations":4,"internal_pgs_iterations":1,
                  "tip_mass":1,"observe_energy":True,"can_sleep":False} for links in [2,8,128]]
+    if profile == "allocator-spaces":
+        return [{"id":"eight-spaces-default-allocator" if limit is None else "eight-spaces-glibc-arena2",
+                 "scenario":"multiple-spaces","spaces":8,"bodies":8,"warmup":20,"steps":120,
+                 "glibc_arena_limit":limit,"variant_scope":"Linux allocator resource diagnostic; same accepted runtime bytes"}
+                for limit in [None,2]]
     return [{"id":"empty", "scenario":"empty", "bodies":0},
             {"id":"free32", "scenario":"free", "bodies":32}, {"id":"free128", "scenario":"free", "bodies":128},
             {"id":"free512", "scenario":"free", "bodies":512}, {"id":"sleep128", "scenario":"sleeping", "bodies":128},
@@ -83,7 +89,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--runtime-repo", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces","space-layouts","energy-pgs","constraint-topology"], default="baseline")
+    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces","space-layouts","energy-pgs","constraint-topology","allocator-spaces"], default="baseline")
     parser.add_argument("--repetitions", type=int, default=3, choices=range(1,6))
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rayon-env", type=int)
@@ -93,6 +99,8 @@ def main():
     parser.add_argument("--candidate-label", default="")
     args = parser.parse_args()
     if args.output.exists(): parser.error("Output already exists; use a new evidence filename")
+    if args.profile=="allocator-spaces" and (platform.system()!="Linux" or platform.libc_ver()[0]!="glibc"):
+        parser.error("Allocator-space control is explicitly Linux/glibc only")
     if not 1 <= args.steps <= 3600: parser.error("--steps must be within 1..3600")
     registered = cases(args.profile)
     if args.selected_cases:
@@ -115,6 +123,7 @@ def main():
     elif not args.candidate_label: parser.error("Experimental candidate requires --candidate-label and its own provenance")
     data = {"schema":"rr002-server-experiment-v3", "evidence_class":"measured-isolated-"+args.runtime_role,
             "started_utc":dt.datetime.now(dt.timezone.utc).isoformat(), "host_before":host(),
+            "libc":platform.libc_ver(),
             "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
             "runtime_repo_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=args.runtime_repo,text=True).strip(),
             "apparatus_sha256":{p.name:sha(p) for p in [HERE/"server_probe.gd",Path(__file__),HERE/"run_worker_pool.py"]},
@@ -154,7 +163,9 @@ def main():
                 environment.update(XDG_DATA_HOME=str(project/"private-data"),XDG_CONFIG_HOME=str(project/"private-config"),
                                    APPDATA=str(project/"private-roaming"),LOCALAPPDATA=str(project/"private-local"))
                 if args.rayon_env is not None: environment["RAYON_NUM_THREADS"] = str(args.rayon_env)
+                if config.get("glibc_arena_limit") is not None: environment["MALLOC_ARENA_MAX"] = str(config["glibc_arena_limit"])
                 row = {"case":case["id"],"repeat":repeat,"command":command,"config":config}
+                row["allocator_environment"] = {key:environment.get(key,"") for key in ["MALLOC_ARENA_MAX","GLIBC_TUNABLES"]}
                 try:
                     completed = subprocess.run(command,text=True,capture_output=True,timeout=90,env=environment)
                     row.update(returncode=completed.returncode,stdout=completed.stdout,stderr=completed.stderr)
