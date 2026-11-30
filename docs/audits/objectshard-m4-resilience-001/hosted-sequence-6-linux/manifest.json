@@ -1,0 +1,33 @@
+{
+  "acceptance": "Focused Linux qualification only. Windows/extracted-evaluator evidence is separately reviewed. Full integrated admission and owner acceptance are not granted.",
+  "application": {
+    "source_commit": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+    "source_tree": "9373bf00f95d266bcfef26c29d1ca1ab19a60dc6"
+  },
+  "control_log": {
+    "gzip_mtime": 0,
+    "gzip_sha256": "7cc91ed593e37d1ee54076a299ecd4eb46de0694ba2fd9234a448752ce19fb47",
+    "raw_sha256": "939453c0536aec48a45377683c68024c36525cbd00bf6a1c1c4ac941971ec104"
+  },
+  "files_sha256": {
+    "frozen-inputs.json": "d25212f9b5b317c665e55ba8f3a5094d22e2e9ce743d4b1958014139be77e06e",
+    "independent-review.json": "6be2a186a25e6156503ac80b04d4ab50f5102bc0a4049a3c9b286b95381e4ddd",
+    "independent-review.log.gz": "7cc91ed593e37d1ee54076a299ecd4eb46de0694ba2fd9234a448752ce19fb47",
+    "original-provider-artifact.zip": "02687f61ba94f07f2482e77744a2a79077b47e9c755171b742c8fc9c31b2579d",
+    "provider-artifact.json": "c6a815c780e6f59b22d36fa174b2cd75fd5c41f2a7fa7bfd83acdeabd92b0134",
+    "provider-runtime.json": "fc881aceb74560962fcb210bd57381c1153504246b3cc35cf570056a609bf4a7",
+    "retained-runtime-receipt.json": "d39ff4df4e07651301a9ac063edca8191f0dd46b97f56b0b3ac4f697d23a9a04",
+    "review.py": "59338b51d0ebf01fcc2d98dd3c4f017337e917f7cea1ad4499447b9a2c9c285b"
+  },
+  "original_build": {
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+  },
+  "provider_artifact": 15363994096,
+  "provider_run": 46393473924,
+  "replay_command": "python -B review.py --repo PATH_TO_REPOSITORY --archive original-provider-artifact.zip --provider provider-artifact.json --runtime PATH_TO_RETAINED_RUNTIME_DIRECTORY --frozen-inputs frozen-inputs.json --output replay.json",
+  "reviewer": "specialist A",
+  "runtime_artifact": 15364642950,
+  "schema": "objectshard-resilience-sequence6-linux-durable-evidence-v1",
+  "scope": "Independent original provider ZIP, complete immutable source inventory, actual runtime bytes, original logs/semantic receipts, all 135 unchanged original/current build-input hashes, all raw file hashes, raw grid/carrier/parcel/presentation replay, and actual native group/departure ACK/clock evidence. Native grid quantum and off-canvas state scan are the original bounded native observations, not a reconstructed checkpoint. The 97-check protocol case is value-only; the 710-check bridge case has genuine Rapier motion with fixture-native refusal values; the coupled and other native cases are distinct actual joins. No extra physics run, Windows claim, full admission or owner acceptance."
+}

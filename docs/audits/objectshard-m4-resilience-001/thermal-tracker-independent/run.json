@@ -1,0 +1,33 @@
+{
+  "schema": "objectshard-m4-thermal-tracker-independent-run-v1",
+  "scope": "Exact static test helper value controls; no Main scene, native World or Rapier interval created. Matching discovery identity is synthetic; x/y endpoints come from retained source6 physical observations.",
+  "argv": [
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/6a8f33b896e6/cybersand-motion/godot",
+    "--script",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/probe_thermal_tracker.gd",
+    "--",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/captured-endpoints.json"
+  ],
+  "status": "passed",
+  "exit_code": 0,
+  "wall_seconds": 0.7665793800006213,
+  "inputs_before": {
+    "/workspace/scratch/6a8f33b896e6/cybersand-motion/godot/tests/test_object_shard_m4_resilience.gd": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+    "/workspace/scratch/6a8f33b896e6/cybersand-thermal-test/godot/tests/test_object_shard_m4_resilience.gd": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/probe_thermal_tracker.gd": "81427d4a7944e8afa15c48cfca948b2b4e03d58d01e9eef40ec9e3e59fa282f4",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/captured-endpoints.json": "875ca8c67a723c481c763ec5fb9122ea4878d916ab37083c8361bbd64e61b548"
+  },
+  "inputs_after": {
+    "/workspace/scratch/6a8f33b896e6/cybersand-motion/godot/tests/test_object_shard_m4_resilience.gd": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+    "/workspace/scratch/6a8f33b896e6/cybersand-thermal-test/godot/tests/test_object_shard_m4_resilience.gd": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/probe_thermal_tracker.gd": "81427d4a7944e8afa15c48cfca948b2b4e03d58d01e9eef40ec9e3e59fa282f4",
+    "/workspace/scratch/6a8f33b896e6/motion-evidence/thermal-tracker-independent/captured-endpoints.json": "875ca8c67a723c481c763ec5fb9122ea4878d916ab37083c8361bbd64e61b548"
+  },
+  "log_sha256": "b9d9b9c94bd01a2a9b3a9f46fbfa6b565d16ba610476c773f693cafb455ff000",
+  "prior_attempt": "author-parse-error-probe.log is a harness parse typo, not an implementation/physical failure."
+}

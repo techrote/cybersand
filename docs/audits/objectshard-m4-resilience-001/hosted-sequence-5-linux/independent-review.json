@@ -1,0 +1,591 @@
+{
+  "all_raw_files_hash_verified": 181,
+  "archive_bytes": 2355962,
+  "archive_sha256": "5a50bbcac79c2440549f52dc5c78a65203a6f7f5fb711a347be6e9af3195f17c",
+  "assertions_total": 33532,
+  "cases": [
+    {
+      "checks": 710,
+      "log_sha256": "b2fea3d4278acb2821c2cb690180270ea0b20c1f2a2ec1d7336d317a067255bf",
+      "name": "test_object_shard_m4_constraint_bridge",
+      "raw_file_count": 0,
+      "wall_seconds": 7.8915180540000165
+    },
+    {
+      "checks": 97,
+      "log_sha256": "1324f5a493c04c3aac9c0bfa28f81cc94755efd3d678f7c6ac27c10e8efb7a85",
+      "name": "test_object_shard_m4_motion_recovery",
+      "raw_file_count": 0,
+      "wall_seconds": 1.5737927080000418
+    },
+    {
+      "checks": 110,
+      "log_sha256": "376226e6f75c2789a2978eeeb51a035b5010eeca15b89905d4dd8113bcb71b6d",
+      "name": "test_object_shard_m4_completed_sample",
+      "raw_file_count": 4,
+      "wall_seconds": 33.694961680000006
+    },
+    {
+      "checks": 12805,
+      "log_sha256": "9280bd677fe0f77d278a1599b941483cd08dfcc070539304931710ebe3d20484",
+      "name": "test_object_shard_m4_resilience_fire",
+      "raw_file_count": 0,
+      "wall_seconds": 8.838934531000064
+    },
+    {
+      "checks": 4716,
+      "log_sha256": "f664d71e66a15dacd56000f57d77184ec3629027d8eb8213088853ae9c137f02",
+      "name": "test_object_shard_m4_resilience",
+      "raw_file_count": 141,
+      "wall_seconds": 177.626599554
+    },
+    {
+      "checks": 340,
+      "log_sha256": "8df8fd22324f43e495d1c0866165198e81cf77f67fcaddec7295aae198c79519",
+      "name": "test_object_shard_m4_coupled_recovery",
+      "raw_file_count": 36,
+      "wall_seconds": 70.92784293099999
+    },
+    {
+      "checks": 8471,
+      "log_sha256": "5c39677dadfd34ac6c6cf2d81817243b15cc556e2833d1a6d16634cf591cf09d",
+      "name": "test_object_shard_m4_small_fragment_chain",
+      "raw_file_count": 0,
+      "wall_seconds": 6.781956838000042
+    },
+    {
+      "checks": 6223,
+      "log_sha256": "baf5916f5d36d79828dec39d1f23a3e3daa7d20eb341e319fc8c737c200e9c31",
+      "name": "test_object_shard_m4_sparse_parent_motion",
+      "raw_file_count": 0,
+      "wall_seconds": 4.678700058000004
+    },
+    {
+      "checks": 49,
+      "log_sha256": "143ce787bcc0d6e3c46ac466b8b13a5ed498db0ba4ddf0dc04a94d5cda62d5a5",
+      "name": "test_object_shard_m4_same_world_physical_chain",
+      "raw_file_count": 0,
+      "wall_seconds": 0.7718124079999598
+    },
+    {
+      "checks": 11,
+      "log_sha256": "d71cc713ce2be3f4f2db4bf3df972345d43ad8df7d3c440aa5566928cd17d8c4",
+      "name": "test_object_shard_m4_disabled_input",
+      "raw_file_count": 0,
+      "wall_seconds": 6.285246631000064
+    }
+  ],
+  "coupled": [
+    {
+      "ACKs_through_pause": 854,
+      "attempt": 0,
+      "departing_pairs": 5,
+      "departure_events": 1,
+      "events": [
+        {
+          "departing_pairs": 5,
+          "guard_wall_usec": 3501,
+          "main_step_serial": 522,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 33
+        },
+        {
+          "departing_pairs": 0,
+          "guard_wall_usec": 2572,
+          "main_step_serial": 530,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 42
+        }
+      ],
+      "native_ticks_through_pause": 202,
+      "retained_group_events": 2,
+      "running_actor_ticks": 201,
+      "running_window_ACKs": 850
+    },
+    {
+      "ACKs_through_pause": 854,
+      "attempt": 1,
+      "departing_pairs": 5,
+      "departure_events": 1,
+      "events": [
+        {
+          "departing_pairs": 5,
+          "guard_wall_usec": 3494,
+          "main_step_serial": 1458,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 887
+        },
+        {
+          "departing_pairs": 0,
+          "guard_wall_usec": 2485,
+          "main_step_serial": 1466,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 896
+        }
+      ],
+      "native_ticks_through_pause": 202,
+      "retained_group_events": 2,
+      "running_actor_ticks": 201,
+      "running_window_ACKs": 848
+    },
+    {
+      "ACKs_through_pause": 854,
+      "attempt": 2,
+      "departing_pairs": 5,
+      "departure_events": 1,
+      "events": [
+        {
+          "departing_pairs": 5,
+          "guard_wall_usec": 3462,
+          "main_step_serial": 2394,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 1741
+        },
+        {
+          "departing_pairs": 0,
+          "guard_wall_usec": 2571,
+          "main_step_serial": 2402,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "pair_queries": 424,
+          "sequence": 1750
+        }
+      ],
+      "native_ticks_through_pause": 202,
+      "retained_group_events": 2,
+      "running_actor_ticks": 201,
+      "running_window_ACKs": 848
+    }
+  ],
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "frozen_files_sha256": {
+    "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+    "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+    "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65",
+    "godot/tests/test_object_shard_m4_coupled_recovery.gd": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+    "tools/objectshard_resilience/evaluator_update.py": "0745594abee162f56ca605379f386fadaf0ed81cd274338fdd5191baca66e1fd",
+    "tools/objectshard_resilience/package.py": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8"
+  },
+  "independent_replay_checks": {
+    "archive": 1,
+    "archive_paths": 213,
+    "clocks": 6,
+    "contact_history": 12,
+    "coupled": 10,
+    "coupled_events": 18,
+    "departure": 18,
+    "frozen_inputs": 8,
+    "guard": 6,
+    "native_inputs": 127,
+    "ordinary_resilience": 8,
+    "original_logs": 11,
+    "owner_inventory": 223,
+    "parcel_census": 25,
+    "parcel_values": 1303,
+    "physical_readback": 48,
+    "presentation": 50,
+    "provider": 2,
+    "raw_bytes": 181,
+    "raw_material_census": 25,
+    "raw_namespace": 182,
+    "raw_receipt_bindings": 174,
+    "record": 1,
+    "resident_census": 25,
+    "retained": 5,
+    "retained_build_inputs": 135,
+    "runtime": 8,
+    "scope": 1,
+    "script_inputs": 16,
+    "selection": 1,
+    "semantic_receipts": 10,
+    "source": 3,
+    "source_inventory": 9064,
+    "water_owners": 50
+  },
+  "independent_replay_checks_total": 11970,
+  "live_edit_timing": {
+    "actual_pointer_events": 7,
+    "input_timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+    "input_to_publication_usec": 1133083,
+    "paused_verification_usec": 292275,
+    "removed_wood": 60,
+    "resume_to_first_pointer_usec": 665,
+    "structural_removed": 60,
+    "structural_transactions": [
+      {
+        "geometry_revision": 2,
+        "removed": 1,
+        "source_pose_serial": 12267,
+        "source_position": "(174, 232)",
+        "transaction": 3
+      },
+      {
+        "geometry_revision": 3,
+        "removed": 30,
+        "source_pose_serial": 12283,
+        "source_position": "(175, 233)",
+        "transaction": 5
+      },
+      {
+        "geometry_revision": 4,
+        "removed": 27,
+        "source_pose_serial": 12283,
+        "source_position": "(221, 264)",
+        "transaction": 7
+      },
+      {
+        "geometry_revision": 5,
+        "removed": 1,
+        "source_pose_serial": 12283,
+        "source_position": "(178, 233)",
+        "transaction": 8
+      },
+      {
+        "geometry_revision": 6,
+        "removed": 1,
+        "source_pose_serial": 12283,
+        "source_position": "(179, 233)",
+        "transaction": 9
+      }
+    ],
+    "terrain_removed": 61,
+    "terrain_transactions": 2,
+    "waiting_callbacks": {
+      "WaitingForPhysicalReceipt": 6
+    }
+  },
+  "native_inputs_independently_rechecked": 127,
+  "ordinary_paint_editing": {
+    "actual_interval_at_input": {
+      "admitted": true,
+      "motion_lease": 2702,
+      "native_tick": 35,
+      "pending_serial": 15369,
+      "phase": "RealRapierInterval",
+      "physical_steps": 10809,
+      "physics_ready": false,
+      "started_usec": 175850981
+    },
+    "after_generation": 13,
+    "before_generation": 12,
+    "latency_is_advisory": true,
+    "paint_to_paused_receipt_usec": 157267,
+    "pending": 0,
+    "physical_receipt_wait_observed": true
+  },
+  "ordinary_resilience": [
+    {
+      "ACKs": 345,
+      "kind": "water",
+      "ticks": 181
+    },
+    {
+      "ACKs": 353,
+      "kind": "mixed",
+      "ticks": 183
+    },
+    {
+      "ACKs": 108,
+      "kind": "exhausted",
+      "ticks": 27
+    },
+    {
+      "ACKs": 300,
+      "kind": "exhausted_multiple",
+      "ticks": 25
+    },
+    {
+      "ACKs": 345,
+      "kind": "water",
+      "ticks": 181
+    },
+    {
+      "ACKs": 0,
+      "kind": "lava",
+      "ticks": 622
+    },
+    {
+      "ACKs": 0,
+      "kind": "combined",
+      "ticks": 624
+    },
+    {
+      "ACKs": 0,
+      "kind": "combined",
+      "ticks": 623
+    }
+  ],
+  "original_build_source": {
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+  },
+  "provider_artifact": 15364591877,
+  "provider_job": 141755848396,
+  "provider_run": 46391722977,
+  "raw_inventory_replay": [
+    {
+      "case": "test_object_shard_m4_completed_sample",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "2ca8f905c99d10ffc105e2c1c50c1d21a36f2427420f686491ad27607fe02adf",
+      "tick": 30,
+      "water_quantity": 0,
+      "wood_cells": 2184
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 5250,
+      "raw_grid_sha256": "5dd9b60e3eca6471bce266cda3b6eb262082853e20906b8bab522f4949dff5b9",
+      "tick": 206,
+      "water_quantity": 10444800,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 25,
+      "water_quantity": 10444800,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 13362,
+      "raw_grid_sha256": "0483e3cd014afd768a45d8e174643bb303b1b496f76aa5c4ac0bd7d73fa5754e",
+      "tick": 208,
+      "water_quantity": 7311360,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "daf87433b296d479eb567803ef60df7d392dc3c0a45cd5dc53445d36c3345b67",
+      "tick": 25,
+      "water_quantity": 7311360,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "8f3c93dfe29f8e39a8f1a6d845a7b220d0521f8b16ae4ec39624afbb1a6a142e",
+      "tick": 55,
+      "water_quantity": 51222615,
+      "wood_cells": 9
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 276,
+      "raw_grid_sha256": "98a259802afb34e5c637213ee3e73abedebab7d833009d094763feea6be72f79",
+      "tick": 28,
+      "water_quantity": 51222615,
+      "wood_cells": 9
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 50,
+      "raw_grid_sha256": "af0d606aae5ff1744dd58a4610148b30249bb4ca307a1e2506b74c1c2b66bd0a",
+      "tick": 54,
+      "water_quantity": 51218025,
+      "wood_cells": 27
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 757,
+      "raw_grid_sha256": "05b6d1092c9ca8fad08d7338c514df4a3ea14494bb7c0859875cf59451e01a5f",
+      "tick": 29,
+      "water_quantity": 51218025,
+      "wood_cells": 27
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 5250,
+      "raw_grid_sha256": "5dd9b60e3eca6471bce266cda3b6eb262082853e20906b8bab522f4949dff5b9",
+      "tick": 206,
+      "water_quantity": 10444800,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 25,
+      "water_quantity": 10444800,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "3ef7f772d3fe5f5d0d9f05a9e88a725bc1c12dab910509590dbbdbad77384568",
+      "tick": 646,
+      "water_quantity": 0,
+      "wood_cells": 42
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "e26de4a456dd4f6cd96174c495732906213d71182d934ec0f96dd32cf0818f86",
+      "tick": 24,
+      "water_quantity": 0,
+      "wood_cells": 96
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "bddd531ad585c8e7c1bf556a791d6253a1626975f526c30c978c3e632d922786",
+      "tick": 649,
+      "water_quantity": 2098313,
+      "wood_cells": 42
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "21eb84ad08b6ba2064a6bdef32fb89f07c6a93a3f6e31950afd65c4ad19f3176",
+      "tick": 25,
+      "water_quantity": 2093040,
+      "wood_cells": 96
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "a07ba417eb70646438262a98b51596908ecd87569e78b52930d19c1824ee632a",
+      "tick": 647,
+      "water_quantity": 2098313,
+      "wood_cells": 42
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "3073778972f6663133afd40196d54dc6358c7c8a7cc715bf771cbc49ff781770",
+      "tick": 24,
+      "water_quantity": 2093040,
+      "wood_cells": 96
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "2c49823398ec35c9a25464e4930f7ade5930dd27c4207d9aee923011b6c819bd",
+      "tick": 32,
+      "water_quantity": 10429245,
+      "wood_cells": 1574
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 25,
+      "water_quantity": 10444800,
+      "wood_cells": 1634
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 25931,
+      "raw_grid_sha256": "fbab9e862f84ec904bd4306fbe271a0fb3624f6f929be983552664c6d23feb05",
+      "tick": 231,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 29,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 25931,
+      "raw_grid_sha256": "fbab9e862f84ec904bd4306fbe271a0fb3624f6f929be983552664c6d23feb05",
+      "tick": 231,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 29,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 25931,
+      "raw_grid_sha256": "fbab9e862f84ec904bd4306fbe271a0fb3624f6f929be983552664c6d23feb05",
+      "tick": 231,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    },
+    {
+      "case": "test_object_shard_m4_coupled_recovery",
+      "parcel_quantity": 0,
+      "raw_grid_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+      "tick": 29,
+      "water_quantity": 10444800,
+      "wood_cells": 1586
+    }
+  ],
+  "reader_sha256": "5fe546b7f97163e55983fb4c7cfe9b8df71bfa733dfe36317ec5c31a444e4acd",
+  "record_sha256": "d3c44eab21a71f4518a1b894386181cf6886b88df34837dfc7658d7b9b1c0870",
+  "rendered": true,
+  "retained_build_inputs_independently_rechecked": 135,
+  "retained_runtime_receipt_sha256": "d4700171d68a576e06e9939d193785d0949e0e73eb99c38623d94a278b7f097e",
+  "runtime": {
+    "cybersand_runtime": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+      "size": 6246952
+    },
+    "rapier_runtime": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416
+    },
+    "runtime_build_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "runtime_provenance": {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha256": "e037530b5fb28fd669f6055a709178d033b2d56ddfc1499f5670af954d8d6d90"
+    },
+    "runtime_source_commit": "604fb0df48da7bd8923b9d7fef8beeeff34d586b"
+  },
+  "schema": "objectshard-resilience-linux-independent-artifact-review-v2",
+  "scope": "Independent original provider ZIP, complete immutable source inventory, actual runtime bytes, original logs/semantic receipts, all 135 unchanged original/current build-input hashes, all raw file hashes, raw grid/carrier/parcel/presentation replay, and actual native group/departure ACK/clock evidence. Native grid quantum and off-canvas state scan are the original bounded native observations, not a reconstructed checkpoint. The 97-check protocol case is value-only; the 710-check bridge case has genuine Rapier motion with fixture-native refusal values; the coupled and other native cases are distinct actual joins. No extra physics run, Windows claim, full admission or owner acceptance.",
+  "source": {
+    "source_commit": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+    "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a"
+  },
+  "source_inventory_count": 9064,
+  "source_inventory_sha256": "52861e8dac3b29b1dcc27f0918c0da851203fdd65b503bb45e5974b8072d1287",
+  "status": "passed",
+  "unique_raw_inventory_reports_replayed": 25,
+  "wall_seconds": 325.9282077020001
+}

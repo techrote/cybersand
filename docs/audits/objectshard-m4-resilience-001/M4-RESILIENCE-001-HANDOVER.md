@@ -16,12 +16,17 @@ The actual three-world coupled recovery, material accounting, completed motion
 and raw evidence have been independently reviewed on both platforms. Sequence 4
 then failed Windows packaging while deleting a newly staged Git pack index;
 no complete/update evaluator was produced and extraction did not execute.
-Sequence 5 passed the actual Windows read-only cleanup controls, native sanitizers
-and both exact retained-runtime joins. Its ninth Windows preflight test then
-refused host-translated CRLF Git-reference bytes before physical/package execution.
-The source reader remains strict. Sequence 6 changes only two reference writes to
-explicit ASCII SHA plus LF and retains the exact sequence-4 runtime bytes. Its
-actual Windows preflight, selected physical and delivery checks remain required.
+Sequence 5 passed actual Windows read-only cleanup controls, native sanitizers
+and both exact retained-runtime joins, then refused host-translated CRLF Git
+references in preflight. Sequence 6 corrected those two writes and passed the
+entire actual Windows preflight, native sanitizers, retained runtime joins and
+all ten Linux suites. Its Windows physical campaign then failed a combined-case
+travel observer assertion; nine other suites passed and no packaging occurred.
+The failed counter contradicts retained same-geometry actual fragment movement.
+The test's mixed live-physics/published-native observation seam is now corrected,
+with 20 independent negative/value controls and a 4,681-check actual local run.
+Request sequence 7 carries only that test correction, guide wording and evidence;
+no production simulation change is indicated.
 No corrected hosted evaluator exists at this checkpoint.
 The full admission campaign remains deferred until owner retesting.
 
@@ -118,6 +123,76 @@ its original artifact is being independently replayed and retains its own source
 identity. [Focused sequence-5 accounting](hosted-attempt-5-accounting.json) totals
 651 summed job seconds. Focused expenditure through five attempts is 6,154
 job seconds (102 minutes 34 seconds); automatic PR costs remain separate.
+
+## Sequence 6 physical observer failure
+
+Application `fca186a5ebbaae34889a4cb17e9fc6671e50c33e`, tree
+`9373bf00f95d266bcfef26c29d1ca1ab19a60dc6`, ran in
+[46393473924](https://github.com/techrote/cybersand/actions/runs/46393473924).
+The [native review](hosted-sequence6-native-independent.json) authenticates
+128,752 ASan/UBSan assertions plus 27 custody controls. Both retained-runtime
+jobs passed with original ECC bytes and all 135 complete inputs matched.
+The [Linux review](hosted-sequence-6-linux/independent-review.json) replays all
+ten suites, 33,528 assertions, 180 raw files and 25 complete inventories;
+its original driver took 363.631 seconds. Actual coupled execution produced six
+native-acknowledged groups and three existing-contact departures. Running-window
+recovery ACKs number 2,490; through-Pause ACKs number 2,498. The three Worlds
+advance 200/200/201 native ticks and 200 running actor ticks each, without replay.
+
+Windows actually passed all nine read-only cleanup/Git-anchor/update preflight
+controls, then failed one physical assertion in the first combined thermal/Water
+case: `thermally released small fragments genuinely fall into Water after live
+support erosion`. Nine other suites passed, including the separate three-World
+coupled case. The resilience script reports 4,216 checks and one failure. Its
+seven reached scenarios have empty hold reasons and zero recovery failures;
+the second combined repeat and subsequent live editing did not execute.
+Packaging and independent extraction did not execute, and the result remains
+failed.
+
+The failed derived travel counter is zero, but retained live physical observations
+show one-cell fragment 7, with the same geometry revision, moving from
+`(148.747299194336, 386.456237792969)` to
+`(153.784042358398, 462.000427246094)`: 75.711910 world units of travel.
+The combined World progresses tick 23→646 after support opening at tick 154.
+The [independent material review](hosted-sequence6-windows-material-review.json)
+passes 3,659 custody/accounting checks over all 134 raw buffers and 21 complete
+inventory reports. That evidence does not turn the failed qualification into a pass.
+
+The old test discovers fragments in live Rapier diagnostics, then freezes travel
+anchors from the separately published native frame. A newly installed physical
+ID can be absent there. The exact opening native-frame map was not retained, so
+its contents remain inferred rather than retrospectively invented. The narrow
+fixture correction uses the same actual physical observations for identity,
+anchor and subsequent travel, and retains those numeric observations. It keeps
+the travel threshold, post-opening tick count, real erosion, thermal release,
+material, native acknowledgement and clock assertions. The [independent delayed-publication control](thermal-tracker-independent/review.json)
+passes 20 checks, including stationary, unopened, missing, replaced, wrong-mass,
+wrong-geometry and nonfinite observations. It uses a synthetic missing native ID
+map and the retained physical endpoints; it is not a reconstructed original map.
+
+The [actual local qualification](thermal-motion-observer-local-qualification.json)
+passes 4,681 checks in 99.308 seconds using the exact pinned ECC Linux runtime,
+official Godot/Rapier and the corrected test SHA-256
+`9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74`.
+All eight adverse cases, both combined repeats, live editing and Water admission
+complete with no hold or recovery failure. The two combined cases each retain
+nine identity-bound tracks and observed maximum travel 80.530477/80.593325 world
+units, while retaining the >8 movement and >=120 tick gates. The complete original
+log, all 9,086 before/after inputs and all 133 raw files are archived. A separate
+218-check independent replay verifies identity and retained endpoint travel. This
+is actual headless Linux development execution, not a displayed Windows pass.
+
+Request sequence 7 retains the original ECC runtime pins. Native, production
+Godot scripts/bindings and authored data are byte-identical; only the qualification
+fixture, two guide sentences, scoped request and evidence change. Actual hosted
+physical, package/update and independent extracted execution remain required.
+The guide now says to save diagnostics before opening their folder and allows
+first verification/import before the approximately five-minute physical play pass.
+
+[Sequence-6 focused accounting](hosted-attempt-6-accounting.json) totals 1,194
+job seconds: native 125, retained runtimes 32+30, Linux physical 419 and failed
+Windows physical 588. Focused expenditure through six attempts is 7,348 job
+seconds (122 minutes 28 seconds); automatic PR costs are separate.
 
 ## Original witness custody and source reconciliation
 
@@ -665,7 +740,8 @@ separately in the original [first](hosted-attempt-1-ci-ledger.json),
 | Sequence 2 | 1,615 | 4,840 | 6,455 |
 | Sequence 3 | 1,123 | 5,058 | 6,181 |
 | Sequence 4 | 1,846 | 4,172 | 6,018 |
-| Through sequence 4 | **5,503** | **17,535** | **23,038** |
+| Sequence 5 | 651 | 3,453 | 4,104 |
+| Through sequence 5 | **6,154** | **20,988** | **27,142** |
 
 [Sequence-4 complete provider ledger](hosted-attempt-4-ci-ledger.json) includes
 its automatic Art Windows failure at the separate production-runtime custody
@@ -684,9 +760,9 @@ changed; no historical DLL/SO is substituted.
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Executed and passed on hosted sources | Five focused native sanitizer jobs; sequence-5 strict retained runtime joins and actual Windows read-only cleanup controls; sequence-2 and sequence-4 fresh Linux/Windows runtime builds with independent custody replay; sequence-2 all nine cases on both platforms; sequence-3 Linux all nine; sequence-4 all ten on both platforms with preserved raw evidence. Original identities remain explicit. |
-| Executed and failed on hosted source | First runtime wrappers lacked dependency-log binding; sequence-2 packaging hit an import collision; sequence-3 Windows failed the live-edit oracle; sequence-4 packaging could not delete a staged Git pack index; sequence-5 preflight refused CRLF Git-reference bytes. Failed results remain failed and no evaluator was produced by these attempts. |
-| Not yet executed at this source checkpoint | Sequence-6 canonical Git-reference Windows control and source-bound selected physical receipts; corrected full/update archives; actual shipped updater and independent extracted execution. Sequence-5 Linux completed successfully; its detailed independent replay is retained separately. |
+| Executed and passed on hosted sources | Six focused native sanitizer jobs; sequence-6 all-nine Windows preflight and all-ten Linux suites; sequence-5 strict retained runtime joins and actual Windows read-only cleanup controls; sequence-2 and sequence-4 fresh Linux/Windows runtime builds with independent custody replay; sequence-2 all nine cases on both platforms; sequence-3 Linux all nine; sequence-4 all ten on both platforms with preserved raw evidence. Original identities remain explicit. |
+| Executed and failed on hosted source | First runtime wrappers lacked dependency-log binding; sequence-2 packaging hit an import collision; sequence-3 Windows failed the live-edit oracle; sequence-4 packaging could not delete a staged Git pack index; sequence-5 preflight refused CRLF Git-reference bytes; sequence-6 Windows physical qualification failed the combined thermal travel observer. Failed results remain failed and no evaluator was produced by these attempts. |
+| Not yet executed at this source checkpoint | Sequence-7 source-bound selected physical receipts; corrected full/update archives; actual shipped updater and independent extracted execution. Sequence-5 Linux completed successfully; its detailed independent replay is retained separately. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
 The focused workflow contains

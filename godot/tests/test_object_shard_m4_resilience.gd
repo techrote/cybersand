@@ -52,6 +52,46 @@ func _positions() -> Dictionary:
 			result[int(body.id)] = Vector2(float(body.position_x),float(body.position_y))
 	return result
 
+static func _track_thermal_motion(tracked: Dictionary, thermal: Dictionary,
+		physical_bodies: Array, native_tick: int, opened_tick: int) -> float:
+	# Discovery and travel both use actual Rapier diagnostics. The separately
+	# published native frame may not yet contain a newly installed fragment.
+	var maximum: float = 0.0
+	for previous: Dictionary in tracked.values():
+		maximum=maxf(maximum,float(previous.maximum_travel))
+	if opened_tick<0 or native_tick<opened_tick: return maximum
+	for body: Dictionary in physical_bodies:
+		var id: int = int(body.get("id",0))
+		if id<=0 or not thermal.has(id): continue
+		var identity: Dictionary = thermal[id]
+		if float(body.get("mass",0.0))<=0.0 or float(body.mass)>2.0 \
+			or int(body.get("generation",-1))!=int(identity.get("generation",-2)) \
+			or int(body.get("body_generation",-1))!=int(identity.get("body_generation",-2)) \
+			or int(body.get("geometry_revision",-1))!=int(identity.get("geometry_revision",-2)) \
+			or str(body.get("geometry_digest",""))!=str(identity.get("geometry_digest","missing")):
+			continue
+		var x: float = float(body.get("x",INF))
+		var y: float = float(body.get("y",INF))
+		if not is_finite(x) or not is_finite(y): continue
+		if not tracked.has(id):
+			tracked[id]={"id":id,"generation":int(body.generation),"body_generation":int(body.body_generation),
+				"geometry_revision":int(body.geometry_revision),"geometry_digest":str(body.geometry_digest),
+				"anchor_native_tick":native_tick,"anchor_x":x,"anchor_y":y,
+				"maximum_travel":0.0,"observations":0,"source":"actual_rapier_diagnostics"}
+		var item: Dictionary = tracked[id]
+		if item.generation!=int(body.generation) or item.body_generation!=int(body.body_generation) \
+			or item.geometry_revision!=int(body.geometry_revision) \
+			or item.geometry_digest!=str(body.geometry_digest): continue
+		var dx: float = x-float(item.anchor_x)
+		var dy: float = y-float(item.anchor_y)
+		item.maximum_travel=maxf(float(item.maximum_travel),sqrt(dx*dx+dy*dy))
+		item.last_native_tick=native_tick
+		item.last_x=x
+		item.last_y=y
+		item.observations=int(item.observations)+1
+		maximum=maxf(maximum,float(item.maximum_travel))
+	return maximum
+
 func _clocks() -> Dictionary:
 	return {"rapier_steps":f.host.rapier_bridge.manual_step_count(),
 		"actor_tick":f.host.physical_actor_session.tick,
@@ -130,7 +170,7 @@ func _case(kind: String, ticks: int) -> bool:
 	var native_owner: int = int(before.get("native_instance_id",0))
 	var max_travel: float = 0.0
 	var thermal_fragments: Dictionary = {}
-	var released_positions: Dictionary = {}
+	var thermal_motion: Dictionary = {}
 	var floor_open_tick: int = -1
 	var small_fragment_travel: float = 0.0
 	var samples: Array[Dictionary] = []
@@ -158,7 +198,8 @@ func _case(kind: String, ticks: int) -> bool:
 				and float(body.mass)>0.0 and float(body.mass)<=2.0:
 				if not thermal_fragments.has(int(body.id)):
 					thermal_fragments[int(body.id)]={"native_tick":f.tick(),"id":body.id,
-						"mass":body.mass,"geometry_revision":body.geometry_revision,
+						"mass":body.mass,"generation":body.generation,"body_generation":body.body_generation,
+						"geometry_revision":body.geometry_revision,"geometry_digest":body.geometry_digest,
 						"x":body.x,"y":body.y,"rotation":body.rotation}
 		if kind=="combined" and floor_open_tick<0 and not thermal_fragments.is_empty():
 			f.bench._brush.value = 16
@@ -166,11 +207,8 @@ func _case(kind: String, ticks: int) -> bool:
 				if not f.expect(f.bench.paint(Vector2i(x,392),0),"ordinary live erosion opens support below thermally released fragments"):
 					return false
 			floor_open_tick=f.tick()
-			released_positions=_positions()
-		for id: int in released_positions:
-			var current: Dictionary = _positions()
-			if current.has(id) and thermal_fragments.has(id):
-				small_fragment_travel=maxf(small_fragment_travel,current[id].distance_to(released_positions[id]))
+		small_fragment_travel=_track_thermal_motion(thermal_motion,thermal_fragments,
+			diag.get("physics",{}).get("bodies",[]),f.tick(),floor_open_tick)
 		for id: int in initial_positions:
 			var current: Dictionary = _positions()
 			if current.has(id): max_travel=maxf(max_travel,current[id].distance_to(initial_positions[id]))
@@ -232,7 +270,7 @@ func _case(kind: String, ticks: int) -> bool:
 		"clocks_before":clocks_before,"clocks_after":clocks_after,
 		"clocks_at_pause":clocks_at_pause,
 		"thermal_fragments":thermal_fragments,"floor_open_tick":floor_open_tick,
-		"small_fragment_travel":small_fragment_travel,
+		"small_fragment_travel":small_fragment_travel,"thermal_motion":thermal_motion,
 		"before_inventory":baseline,"after_inventory":final})
 	return f.failures.is_empty()
 

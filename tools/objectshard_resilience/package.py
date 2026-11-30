@@ -164,6 +164,8 @@ fallback archive to a NEW writable folder. Your original sequence-17 evaluator a
 its authored saves remain untouched. All engine/runtime, assets,
 Python, Git and Materials Lab compiler dependencies are included. Keep them together.
 Close each test window before opening the next named launcher.
+Allow the first integrity verification and asset import to finish before the
+approximately five-minute physical play pass below.
 
 1. Run **Verify Evaluator.cmd**. It must report passed for the identity above.
 2. Open **Open Lava Fragmentation.cmd**. Press Play. Lava and Fire act on thin
@@ -182,7 +184,8 @@ Close each test window before opening the next named launcher.
    **Collect Results.cmd** and return that archive with your observations.
 
 The package stores diagnostics and user data only inside its own folder. For a
-saved start use Structures → Open diagnostics folder, parent, workbench, then
+saved start use Structures → Save diagnostics, then Open diagnostics folder,
+parent, workbench, then
 setup-<name>.json. Do not overwrite your earlier saves. Live shard poses, damage,
 velocity and combustion state are not a serialized replay checkpoint.
 

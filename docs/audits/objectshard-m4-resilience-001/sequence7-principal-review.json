@@ -1,0 +1,27 @@
+{
+  "schema": "objectshard-resilience-sequence7-principal-review-v1",
+  "reviewed_at": "2026-11-30T10:19:49.494873+00:00",
+  "source_inputs_sha256": {
+    ".github/objectshard-resilience-run.json": "565601b452547944088e5dc0410cec2902b51af872f574a3232421cbe75ae8a6",
+    ".github/workflows/objectshard-m4-resilience.yml": "e4f03f315c2639755c2ce598e5f6861383bb8378ebdab0bf87ed5e1224f54b56",
+    "godot/tests/test_object_shard_m4_resilience.gd": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+    "tools/objectshard_resilience/package.py": "de0348a5037a1203f6857cf9dcdc488d3164019720bd846ca88d3850e7b9ef79",
+    "tools/objectshard_resilience/evaluator_update.py": "e21311c8f6bcf7e8b61feb50cfaf8770053330287bb56b85be7f667e52e69927"
+  },
+  "review": "One physical observation domain for thermal discovery/anchor/travel; identity and geometry pinned; missing/replaced observations cannot inherit distance. Existing numerical gates and all material/clock/native-acknowledgement assertions retained. Owner guide changes are text only.",
+  "independent_value_controls": 20,
+  "actual_local_headless_linux_checks": 4681,
+  "independent_local_physical_receipt_replay_checks": 218,
+  "unchanged_subtrees_from_original_runtime_source": [
+    "native",
+    "godot/scripts",
+    "godot/native_extension",
+    "godot/data"
+  ],
+  "original_runtime_source": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "qualification_test_changed": true,
+  "full_godot_tree_identical": false,
+  "windows_execution": "pending at successor source; source6 remains failed",
+  "physical_owner_accepted": false,
+  "full_integrated_campaign_executed": false
+}
