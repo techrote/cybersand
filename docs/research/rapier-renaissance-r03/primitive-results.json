@@ -1,0 +1,61 @@
+{
+  "scope": "freestanding WASM primitives only; not actual Godot/Rapier/browser qualification",
+  "node": "v22.16.0",
+  "v8": "12.4.254.21-node.26",
+  "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "source_sha256": "df038fbf6b6901880c3925d7e4c73faf9f2ea37807021b06f6b8245a03f3c019",
+  "profiles": {
+    "plain": {
+      "status": "PASS",
+      "size": 421,
+      "sha256": "84e168214b80e812177f88d249091ef6938b522ddbbed0b204dda8b76af6698d",
+      "step": 3229349563,
+      "expected": 3229349563,
+      "compileInstantiateStepMs": 1.7824280000000385
+    },
+    "simd": {
+      "status": "PASS",
+      "size": 497,
+      "sha256": "b268fc615a2563527b529184b8d2391a555e54db2fe03d14e55d5799bbbd7718",
+      "step": 3229349563,
+      "expected": 3229349563,
+      "compileInstantiateStepMs": 1.0691009999999892,
+      "vector": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "shared": {
+      "status": "PASS",
+      "size": 626,
+      "sha256": "b6f08ac4c8e0db6bd0f2fc75ca0af9c0ea535ee7aeff115a6397f5a1dc3c74a3",
+      "step": 3229349563,
+      "expected": 3229349563,
+      "compileInstantiateStepMs": 0.9089350000000422,
+      "counter": 200000,
+      "workerMs": 83.16697899999997
+    }
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "version": "Chromium 144.0.7559.96",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:44883/plain/",
+    "scope": "No browser script executed; no bypass."
+  },
+  "local_build": {
+    "status": "BLOCKED",
+    "git_error": "Could not resolve host: github.com",
+    "missing": [
+      "cargo",
+      "rustc",
+      "rustup",
+      "emcc",
+      "godot",
+      "godot4",
+      "firefox"
+    ],
+    "actual_rapier_artifacts": "not materialized; LFS pointers only"
+  }
+}
