@@ -70,6 +70,8 @@ func _expect(condition: bool, message: String) -> void:
 
 func _run() -> void:
 	_test_profiles()
+	_test_invalid_profile_scalars()
+	_test_rejected_profile_preserves_queue()
 	_test_gravity_and_terminal_independence()
 	_test_mass_and_granular_sensitivity()
 	_test_traversal_bands()
@@ -117,6 +119,48 @@ func _test_profiles() -> void:
 			"no-water-semantic-hook" in str(liquid_resolved.profile.liquid_response_identity),
 			"liquid profile identity no longer marks the Water semantic boundary"
 		)
+
+
+func _test_invalid_profile_scalars() -> void:
+	var baseline: Dictionary = Profiles.preset(Profiles.PRESET_CURRENT)
+	# JSON numbers arrive as floats; valid whole-pixel heights must retain the
+	# same normalized profile/hash after a save or external value round-trip.
+	var round_trip: Dictionary = Profiles.resolve(JSON.parse_string(JSON.stringify(baseline)))
+	_expect(round_trip.get("ok", false) and round_trip.get("profile", {}).get("hash", "") == baseline.hash,
+		"JSON numeric profiles must retain their resolved identity")
+	for key: String in Profiles.NUMERIC_LIMITS:
+		for invalid_value: Variant in [true, false, "1", "not a number", null, [], {}, NAN, INF, -INF]:
+			var candidate: Dictionary = baseline.duplicate(true)
+			candidate[key] = invalid_value
+			var rejected: Dictionary = Profiles.resolve(candidate)
+			_expect(rejected.get("ok") == false and not str(rejected.get("error", "")).is_empty(),
+				"numeric field %s must refuse malformed scalar %s with an error" % [key, str(invalid_value)])
+	for key: String in ["step_height", "knee_height", "clamber_height"]:
+		for invalid_value: Variant in [true, false, "1", null, [], {}, NAN, INF, -INF, -0.5, 1.5, 32.5]:
+			var candidate: Dictionary = baseline.duplicate(true)
+			candidate[key] = invalid_value
+			var rejected: Dictionary = Profiles.resolve(candidate)
+			_expect(rejected.get("ok") == false and not str(rejected.get("error", "")).is_empty(),
+				"whole-pixel traversal field %s must refuse malformed scalar %s with an error" % [key, str(invalid_value)])
+	var full_height: Dictionary = baseline.duplicate(true)
+	for key: String in ["step_height", "knee_height", "clamber_height"]:
+		full_height[key] = 32.0
+	_expect(Profiles.resolve(full_height).get("ok", false),
+		"exact whole-pixel traversal upper bound remains accepted")
+
+
+func _test_rejected_profile_preserves_queue() -> void:
+	var worker := CyberSimulationWorker.new()
+	_expect(worker.queue_player_environment_profile(Profiles.preset(Profiles.PRESET_EARTH_FEEL)),
+		"valid environment profile must still enter the worker queue")
+	var queued: Dictionary = worker._pending_player_environment_profile.duplicate(true)
+	var revision: int = worker._construction_settings_revision
+	worker._paused = false
+	_expect(not worker.queue_player_environment_profile({"gravity_acceleration": []}),
+		"malformed environment profile must be refused at the worker boundary")
+	_expect(worker._pending_player_environment_profile == queued
+		and worker._construction_settings_revision == revision and not worker._paused,
+		"rejected environment profile must preserve pending tuning, settings revision and pause state")
 
 
 func _test_gravity_and_terminal_independence() -> void:
