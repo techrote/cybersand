@@ -37,3 +37,96 @@ tools and benchmarks that want game-faithful scheduling should set 2, as `engine
 can with `ENGINE_BENCH_PJT=2`.
 - **To adopt anyway:** apply the patch, update the configuration reference, and re-baseline any
   stored receipts made with the default config.
+
+## E. LW1 + LW2 + LW3: exact per-chunk bookkeeping for large sparse Worlds
+
+**Patches,** applied in order: `patch_lw1_finish_tick_skip.py`, `patch_lw2_begin_tick_skip.py`,
+then `patch_lw3_resident_order.py`. LW1 alone is a valid subset, and so is LW1 + LW2.
+
+**Changes:**
+- **LW1:** in `finish_tick`, an inactive chunk skips its block loop.
+- **LW2:** in `begin_tick`, skips a chunk that is inactive, unchanged, outside any region
+  transition, and has no due scheduled wake. It keeps a conservative per-chunk lower bound,
+  `earliest_due`.
+- **LW3:** the three per-resident-chunk owner loops walk a dense `(coord, Chunk*)` vector held
+  in the map's own iteration order, rebuilt whenever membership or buckets may change (insert,
+  reserve, clear).
+
+**Audit of derived-summary writers (001E).** Every site that sets `block.active`,
+`block.changed_this_tick` or `next_interaction_tick` either sets the chunk's `active` flag or
+lowers `earliest_due`:
+- `world.cpp` activation sites: wake paths, `wake_cell_neighborhood`, owner and job-effects
+  merges, region transitions.
+- PressureFlow deferred row wakes: the chunk flag is set at the owner merge before the next
+  `finish_tick`.
+- Wave wakes (`world_wave.inc`).
+- Deserialization (`world_pressure.inc` restore recomputes `active` and forces
+  `earliest_due = 1`).
+
+Paused or out-of-region due blocks keep `earliest_due ≤ tick`, so their chunk is always processed
+(conservative, never skipped). Chunk creation starts with no due wake; eviction and clear
+rebuild the LW3 order.
+
+**Verify modes:** `CYBERSAND_LW1_VERIFY`, `CYBERSAND_LW2_VERIFY` and `CYBERSAND_LW3_VERIFY`
+terminate on any violation: an active block in a skipped chunk, a due or changed block in a
+skipped chunk, or an order mismatch against the map.
+
+**Qualification:**
+- **Differential oracle:** the cumulative build against main matches on 8 channels every tick
+  from construction in all 104 comparisons (47 cases plus worker variants 1–12), with the
+  verify build. Cases include:
+  - Sleep and wake cycles over 800 ticks and `ENGINE_BENCH_SLEEP_AFTER=1`.
+  - Region clipping, reactive scenes, deferred explosions and PressureFlow.
+  - Moving and relocated actor masks, and epoch wraps.
+- **CI native families** with the verify modes on: aggregate tests, ASan/UBSan, TSan and the
+  soliding (activity/discovery) suites, plain and sanitized. Results are in
+  `suites/families-001e.txt`.
+- **Save/restore:** covered by the aggregate and `test_persistent_area_continuation` paths
+  (restore forces a full pass).
+- **Sparse coordinate extremes:** LW changes no coordinate arithmetic; `epoch_wrap_sparse` and
+  `wave_mask_extremes` run under the cumulative build.
+
+**Measured** (cumulative build against main, results-001E §5):
+
+| World | Main p50 | Cumulative p50 |
+|---|---|---|
+| 24576², 1 island | 20.7 ms | 4.6 ms (−78%) |
+| 16384², 1 island | 6.4 ms | 4.2 ms (−34%) |
+
+LW3 alone adds 3–8% over LW1+LW2 at 16384².
+
+## F. LC1: World destruction order
+
+**Patch:** `patch_lc1_destroy_order.py`, which touches only `World::~World` (previously
+`= default`).
+
+**Change:** releases chunks highest address first, then default member destruction. If the
+pointer list cannot be allocated, it falls back to the default order.
+
+**Measured:** Windows destruction falls from 9.5 s to 1.66 s at 24576² with temperature fields,
+and from 1.8 s to 0.4 s at 16384². Linux was already linear.
+
+**Qualification:** destruction has no simulation-visible effect. CI native families pass under
+ASan/UBSan and TSan, and the cumulative oracle passes (Worlds are destroyed at every case end).
+
+## G. PF2: same-chunk lookups in PressureFlow
+
+**Patch:** `patch_pf2_local_lookup.py`.
+- `update_water_pressure`: the source chunk is resolved once, and same-chunk `ref()` and
+  material reads reuse it.
+- `pressure_lateral_gradient`: same-row samples in the source chunk reuse `self`.
+
+Every lookup returns the pointer `find_chunk` would return; `CYBERSAND_PF2_VERIFY` asserts this
+at each use.
+
+**Qualification:** 22/22 oracle comparisons on 10 PressureFlow cases:
+- the open dam at 512–2048;
+- sealed gas rooms with PF_Gas on and off;
+- the reference, cached and cached_dormant variants;
+- moving bodies with drips, and region clipping;
+- worker counts 1 and 6.
+
+Also verify build clean and CI native families with verify on.
+
+**Measured:** no resolved wall-time gain in the clang build (within ±10% noise on 16
+PressureFlow cells, gas on and off; results-001E §5). It is low priority and optional.

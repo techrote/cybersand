@@ -10,6 +10,7 @@ Plans (fixed in this file so the measurement configuration is recorded):
   deferred   react_blast with 0/4/16/64 queued explosions per tick (1024, 2048)
   giga       island 1/4/16 at 8192..24576, bounded core scratch, island-only temperature
   density    island 1..64 at a fixed 16384^2 canvas
+  pf         PressureFlow dam/sealed, gas on/off, reference/cached_dormant
 Each (case, rep) runs every exe back to back, rotating the order per rep, so
 drifting machine state affects all arms alike. One JSON line per run.
 """
@@ -37,6 +38,10 @@ PLANS = {
     # 001E activity density at a fixed 16384^2 canvas: 1..64 identical islands.
     "density": [("island", 16384, 6, 60, 120, [], {"ENGINE_BENCH_ISLANDS": str(k), "ENGINE_BENCH_CORES": "16384", "ENGINE_BENCH_TEMP": "islands"})
                 for k in (1, 4, 16, 36, 64)],
+    # 001E PressureFlow: open dam and sealed gas rooms, PF_Gas on/off, reference and cached_dormant.
+    "pf": [(w, side, 6, 30, 120, [], {"ENGINE_BENCH_PF_GAS": g, "ENGINE_BENCH_PF_VARIANT": v})
+           for (w, side) in (("pf_dam", 512), ("pf_dam", 1024), ("pf_dam", 2048), ("pf_sealed", 1024))
+           for g in ("1", "0") for v in ("0", "2")],
     "actors": [("game_mixed", 2048, 6, warm, 120, ["--bodies", str(b)] if b else []) for warm in (0, 250) for b in (0, 1, 2, 5, 10)],
 }
 

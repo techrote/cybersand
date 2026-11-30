@@ -1,0 +1,17 @@
+# epoch_wrap_sparse (800 ticks, 3 wraps) and wave_mask_extremes (150 ticks): main vs cumulative build with every verify mode (Wave NOWET, EPOCH_CLEAR, LW1-3, PF2), WSL g++ 13.3, 30 Nov 2026
+ews e-main w1 exit 0
+ews cum w1 exit 0
+ews w1 PARITY
+ews e-main w4 exit 0
+ews cum w4 exit 0
+ews w4 PARITY
+ews e-main w12 exit 0
+ews cum w12 exit 0
+ews w12 PARITY
+ews cum asan exit 0
+ews cum tsan exit 0
+wme e-main exit 0
+wme cum exit 0
+wme PARITY
+wme cum asan exit 0
+wme cum tsan exit 0
