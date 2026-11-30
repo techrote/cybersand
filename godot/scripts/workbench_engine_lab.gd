@@ -28,6 +28,7 @@ var _capture_before: Dictionary = {}
 var _capture_settings: Dictionary = {}
 var _capture_scripted := false
 var _capture_clock: Dictionary = {}
+var _capture_owner: Dictionary = {}
 
 func _init() -> void:
 	# A diagnostic's wall deadline continues while simulation is paused or the
@@ -40,15 +41,24 @@ func _ready() -> void:
 func _monotonic_usec() -> int:
 	return Time.get_ticks_usec()
 
+func _capture_owner_identity() -> Dictionary:
+	var snapshot: Variant = host.get("latest_snapshot")
+	var session: Variant = host.get("physical_actor_session")
+	var session_valid: bool = is_instance_valid(session)
+	return {"world_generation":int(snapshot.render_world_generation) if snapshot != null else -1,
+		"actor_session_id":session.get_instance_id() if session_valid else 0,
+		"actor_epoch":int(session.epoch) if session_valid else -1}
+
 func _begin_capture(before: Dictionary, kind: String) -> void:
 	_capture_before = before
+	_capture_owner = _capture_owner_identity()
 	var started: int = int(before.time_usec)
 	_capture_clock = {"schema":"engine-lab-monotonic-clock-v1", "kind":kind,
 		"owner":"Time.get_ticks_usec", "timer":"none", "target_seconds":BENCH_SECONDS,
 		"started_usec":started, "deadline_usec":started + int(BENCH_SECONDS * 1000000.0),
 		"previous_callback_usec":started, "last_callback_usec":started,
 		"callback_count":0, "process_delta_seconds":0.0, "maximum_callback_gap_usec":0,
-		"completed_usec":-1, "completion_reason":""}
+		"completed_usec":-1, "completion_reason":"", "owner_identity":_capture_owner.duplicate()}
 	_capturing = true
 	set_process(true)
 
@@ -73,6 +83,14 @@ func _process(delta: float) -> void:
 	_capture_clock.process_delta_seconds = float(_capture_clock.process_delta_seconds) + maxf(0.0,delta)
 	_capture_clock.maximum_callback_gap_usec = maxi(int(_capture_clock.maximum_callback_gap_usec),
 		now-int(_capture_clock.previous_callback_usec))
+	# A reset/replacement may retain this Lab window while restarting the
+	# counters. Never subtract samples belonging to different native/actor
+	# owners, including a replacement received on the deadline callback.
+	var observed_owner: Dictionary = _capture_owner_identity()
+	if observed_owner != _capture_owner:
+		_capture_clock.observed_owner_identity = observed_owner
+		_retire_capture("owner_changed")
+		return
 	# Godot's process delta may omit excess fixed-physics catch-up time. A
 	# SceneTree timer driven by that delta can take minutes to count ten
 	# seconds under slow rendering. Finish on the first callback whose
@@ -97,17 +115,19 @@ func _release_capture() -> void:
 	if _capture_scripted and is_instance_valid(host): host.engine_lab_set_scripted_input(false)
 	_capture_scripted = false
 
-func _retire_capture() -> void:
+func _retire_capture(reason: String = "session_retired") -> void:
 	if not _capturing: return
 	if _trace_running and is_instance_valid(host):
-		_finish_pose_trace("session_retired",false)
+		_finish_pose_trace(reason,reason != "session_retired")
 		return
-	_complete_capture_clock("session_retired",_monotonic_usec())
+	_complete_capture_clock(reason,_monotonic_usec())
 	_release_capture()
 	_trace_running = false
 	_trace_scripted = false
 	_capture_before = {}
 	_capture_settings = {}
+	if reason == "owner_changed" and is_instance_valid(_status):
+		_status.text = "Capture cancelled: World or actor session changed. Start a new capture for this session."
 
 func _exit_tree() -> void:
 	# F2/session teardown retires the owner. There is no outstanding timer
@@ -440,7 +460,7 @@ func configuration() -> Dictionary:
 	return result
 
 
-func _offer_capture_download(path: String, mime: String) -> void:
+func _offer_capture_download(path: String, mime: String, notice: String = "Capture ready.") -> void:
 	if not OS.has_feature("web") or _capture_download == null: return
 	if path.is_empty() or not FileAccess.file_exists(path):
 		_status.text = "Capture completed, but its downloadable file is unavailable."
@@ -448,7 +468,7 @@ func _offer_capture_download(path: String, mime: String) -> void:
 	_capture_download_path = path
 	_capture_download_mime = mime
 	_capture_download.disabled = false
-	_status.text = "Capture ready. Use Download latest capture to keep the original report."
+	_status.text = notice + " Use Download latest capture to keep the original report."
 
 
 func _download_latest_capture() -> void:
@@ -565,6 +585,11 @@ func finish_pose_trace() -> void:
 
 func _finish_pose_trace(reason: String, present: bool = true) -> void:
 	if not _trace_running: return
+	if reason != "session_retired":
+		var observed_owner: Dictionary = _capture_owner_identity()
+		if observed_owner != _capture_owner:
+			reason = "owner_changed"
+			_capture_clock.observed_owner_identity = observed_owner
 	_trace_running = false
 	_release_capture()
 	_trace_scripted = false
@@ -574,12 +599,16 @@ func _finish_pose_trace(reason: String, present: bool = true) -> void:
 	_capture_before = {}
 	if not present: return
 	_output.text = JSON.stringify(report,"  ")
-	_status.text = ("Pose trace saved: "+str(report.get("path","")) +
+	var description := "Pose trace saved: " if reason == "deadline" else \
+		("Partial pose trace saved (" + ("World or actor session changed" if reason == "owner_changed" else "stopped by owner") + "): ")
+	_status.text = (description+str(report.get("path","")) +
 		" | frames "+str(report.get("frames",0)) +
 		" | dropped "+str(report.get("dropped",0))) \
 		if report.get("status","")=="saved" else "Pose trace failed: "+JSON.stringify(report)
 	if OS.has_feature("web") and report.get("status","") == "saved":
-		_offer_capture_download(str(report.get("path","")),"application/x-ndjson")
+		_offer_capture_download(str(report.get("path","")),"application/x-ndjson",
+			"Pose trace ready." if reason == "deadline" else \
+			("Partial pose trace ready: " + ("World or actor session changed." if reason == "owner_changed" else "stopped by owner.")))
 
 
 func _refresh_publication() -> void:

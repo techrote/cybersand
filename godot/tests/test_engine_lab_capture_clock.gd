@@ -13,10 +13,15 @@ var real_clock_observation: Dictionary = {}
 class WorkbenchStub extends Control:
 	var applied := {"fixture":"capture_clock"}
 
+class ActorSessionStub extends RefCounted:
+	var epoch := 1
+
 class HostStub extends Control:
 	var paused := false
 	var scripted := false
 	var scripted_releases := 0
+	var latest_snapshot := {"render_world_generation":1}
+	var physical_actor_session := ActorSessionStub.new()
 	var workbench_pose_trace := PoseTrace.new()
 	var trace_results: Array[Dictionary] = []
 
@@ -135,6 +140,46 @@ func _real_slow_clock(host: HostStub, workbench: WorkbenchStub) -> void:
 	Engine.max_physics_steps_per_frame = previous_catchup
 	lab.free()
 
+func _owner_change_cases(host: HostStub, workbench: WorkbenchStub) -> void:
+	var lab := ClockLab.new()
+	workbench.add_child(lab)
+	lab.host = host
+	lab.workbench = workbench
+	lab._status = Label.new()
+	lab._output = TextEdit.new()
+	lab.add_child(lab._status)
+	lab.add_child(lab._output)
+	for kind: String in ["world_generation","actor_session_id","actor_epoch"]:
+		lab.start_benchmark(true)
+		var clock: Dictionary = lab.capture_clock_status()
+		match kind:
+			"world_generation": host.latest_snapshot.render_world_generation += 1
+			"actor_session_id": host.physical_actor_session = ActorSessionStub.new()
+			"actor_epoch": host.physical_actor_session.epoch += 1
+		lab.native_ticks = 0
+		lab.rapier_steps = 0
+		_advance(lab,int(clock.deadline_usec))
+		var retired: Dictionary = lab.capture_clock_status()
+		check(not lab._capturing and not host.scripted and lab.reports.is_empty(),
+			"owner fence cancels instead of subtracting mixed counters: "+kind)
+		check(retired.completion_reason == "owner_changed" \
+			and retired.owner_identity[kind] != retired.observed_owner_identity[kind],
+			"cancellation retains both owner identities: "+kind)
+		check("World or actor session changed" in lab._status.text,
+			"owner replacement is explained in the Lab: "+kind)
+	lab.start_pose_trace(true)
+	host.latest_snapshot.render_world_generation += 1
+	# Stop is also an owner boundary: it must notice replacement even when no
+	# Lab process callback has run since the owner action.
+	lab.finish_pose_trace()
+	var partial: Dictionary = _trace_summary(host.trace_results[-1])
+	check(partial.capture_clock.completion_reason == "owner_changed" \
+		and partial.capture_clock.owner_identity.world_generation != partial.capture_clock.observed_owner_identity.world_generation,
+		"manual Stop after replacement preserves an explicitly partial pose receipt")
+	check("Partial pose trace" in lab._status.text and not host.scripted,
+		"partial pose completion stays visible and releases the scripted pilot")
+	lab.free()
+
 func _run() -> void:
 	var host := HostStub.new()
 	var workbench := WorkbenchStub.new()
@@ -231,6 +276,7 @@ func _run() -> void:
 	check(retired.capture_clock.completion_reason == "session_retired",
 		"original retired pose trace discloses early termination")
 	lab.free()
+	_owner_change_cases(host,workbench)
 	await _real_slow_clock(host,workbench)
 	host.free()
 	for path: String in files: DirAccess.remove_absolute(path)
