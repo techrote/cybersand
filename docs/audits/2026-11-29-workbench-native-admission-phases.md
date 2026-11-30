@@ -8,6 +8,30 @@ code. The companion Restore authored-run memo record
 (`docs/audits/2026-11-29-workbench-restore-authored-runs.md` on branch `perf/workbench-restore-authored-runs-cache`) owns the Restore-only Main stall; it is not on this branch, so every
 arm here keeps its 215–240 ms Restore request.
 
+## Current status (30 November 2026, after WB800-06C)
+
+The rest of this record is dated history. These were the owner-observed Mixed2048
+Place/Reset/Restore admissions on the physical machine, by stage:
+
+| Stage | Mixed2048 admission | Source |
+|---|---|---|
+| Start of PR #800 (historical) | 0.93–1.05 s | this record, phase 1 |
+| After lazy capture and terrain budget (historical) | 0.76–0.80 s | this record |
+| After SHA-NI and hash reuse (historical) | 0.63–0.72 s | follow-up section |
+| After bulk read-back and collider bit scans (historical) | 0.57–0.60 s | follow-up section |
+| After the Restore memo (WB800-04, historical) | 0.53–0.67 s | WB800-04 section |
+| WB800-05 head `68f08f808`, re-measured as B in WB800-06C | median 0.55–0.56 s (0.51–0.67) | [WB800-06C](2026-11-30-wb800-06c-physical-qualification.md) |
+| **Current: WB800-06B head `87fe0b7aa`, measured as C** | **median 0.41–0.42 s (0.34–0.52)**; worst frame ≈ 39 ms | [WB800-06C](2026-11-30-wb800-06c-physical-qualification.md) |
+
+Wave512 is now 0.14–0.16 s (median), from 0.19–0.20 s. The 250 ms objective is still
+unmet for Mixed2048. The residual ranking and the delivery recommendation are in the
+WB800-06C record. All measurements use local llvm-mingw DLLs, not CI custody.
+
+*Correction (WB800-06B):* the statement below that no Windows compiler exists on the
+host is outdated. MSVC Build Tools 2022 is installed and reproduced the hosted MSVC
+native qualification. The GDExtension DLLs are still built with llvm-mingw clang, the
+CI compiler.
+
 ## Identities
 
 | Item | Identity |
