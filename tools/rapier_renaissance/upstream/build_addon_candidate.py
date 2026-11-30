@@ -26,10 +26,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "target", "output", "toolchain-bin"):
         p.add_argument("--" + name, required=True, type=Path)
-    p.add_argument("--variant", required=True, choices=("stock", "removal", "placement"))
+    p.add_argument("--variant", required=True, choices=("stock", "removal", "placement", "refresh"))
     p.add_argument("--low-memory", action="store_true")
     a = p.parse_args()
-    definition = LAB / "addon-build-definition-placement.json" if a.variant == "placement" else DEFINITION
+    definition = LAB / ("addon-build-definition-" + a.variant + ".json") if a.variant in ("placement", "refresh") else DEFINITION
     d = json.loads(definition.read_text())
     source = a.source.resolve()
     def git(*args):

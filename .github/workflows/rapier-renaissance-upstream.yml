@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [removal, placement]
+        variant: [placement, refresh]
     steps:
       - name: Check out research apparatus
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -51,7 +51,9 @@ jobs:
         if: matrix.variant != 'stock'
         shell: bash
         run: |
-          if [ '${{ matrix.variant }}' = 'placement' ]; then
+          if [ '${{ matrix.variant }}' = 'refresh' ]; then
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-placement-and-refresh-excluded.patch"
+          elif [ '${{ matrix.variant }}' = 'placement' ]; then
             RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-and-place-excluded-shape.patch"
           else
             RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch"
