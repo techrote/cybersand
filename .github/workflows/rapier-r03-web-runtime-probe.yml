@@ -1,0 +1,147 @@
+name: Rapier R03 candidate-in-evaluator browser probe
+
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r03-platform-architecture
+    paths:
+      - .github/workflows/rapier-r03-web-runtime-probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  chromium-candidate:
+    name: Godot Rapier 0.36.1 / ${{ matrix.profile }} / donor evaluator
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: compat
+            evaluator_artifact: 15380309005
+            candidate_artifact: 15387716695
+            evaluator_dir: CyberSand-Web-compat
+          - profile: threaded
+            evaluator_artifact: 15380427783
+            candidate_artifact: 15387517084
+            evaluator_dir: CyberSand-Web-threaded
+    env:
+      DONOR_SHA: 028f378c4bad681da10eee1bc22a1b1c4dfaa200
+      R03_BUILD_SHA: b73a36b7876813c4e022b7315ed187af5e6e04e0
+      R03_BUILD_RUN: "46437112276"
+      UPSTREAM_SHA: 7bd25b62de20078419f059e6a157df5ded350902
+
+    steps:
+      - name: Check out exact WEB-RENAISSANCE donor harness read-only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.DONOR_SHA }}
+          path: donor
+          persist-credentials: false
+
+      - name: Install pinned Chromium harness dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npm ci --prefix donor/tools/web --ignore-scripts --no-audit --no-fund
+          node donor/tools/web/node_modules/playwright/cli.js install --with-deps chromium
+
+      - name: Download exact donor evaluator and R03 candidate build artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVALUATOR_ARTIFACT: ${{ matrix.evaluator_artifact }}
+          CANDIDATE_ARTIFACT: ${{ matrix.candidate_artifact }}
+        run: |
+          set -euxo pipefail
+          mkdir -p downloads extracted candidate
+          for pair in "evaluator:$EVALUATOR_ARTIFACT" "candidate:$CANDIDATE_ARTIFACT"; do
+            name="${pair%%:*}"
+            id="${pair##*:}"
+            curl --fail --location               -H "Authorization: Bearer $GH_TOKEN"               -H "Accept: application/vnd.github+json"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip"               --output "downloads/$name.zip"
+          done
+          python3 -m zipfile -e downloads/evaluator.zip extracted
+          python3 -m zipfile -e downloads/candidate.zip candidate
+          test -f "extracted/${{ matrix.evaluator_dir }}/godot_rapier.wasm"
+          test -f "candidate/export/godot_rapier.wasm"
+
+      - name: Replace only Rapier side module and reseal research snapshot
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          set -euxo pipefail
+          cp candidate/export/godot_rapier.wasm "extracted/$EVALUATOR_DIR/godot_rapier.wasm"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          directory = Path("extracted") / os.environ["EVALUATOR_DIR"]
+          digest = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          info_path = directory / "build-info.json"
+          info = json.loads(info_path.read_text())
+          info["rapier"] = "0.36.1-r03-candidate"
+          info["rapier_sha256"] = digest(directory / "godot_rapier.wasm")
+          info["rapier_r03"] = {
+              "disposition": "research-only-not-selected",
+              "upstream_commit": os.environ["UPSTREAM_SHA"],
+              "source_build_commit": os.environ["R03_BUILD_SHA"],
+              "source_build_run": os.environ["R03_BUILD_RUN"],
+              "profile": os.environ["PROFILE"],
+              "donor_application_commit": os.environ["DONOR_SHA"],
+              "method": "replace only the separately loaded Rapier side module in an exact sealed WEB-RENAISSANCE evaluator, then reseal the scratch copy",
+          }
+          info_path.write_text(json.dumps(info, indent=2) + "\n")
+          inventory = []
+          for path in sorted(p for p in directory.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+              rel = path.relative_to(directory).as_posix()
+              inventory.append(f"{digest(path)}  {rel}\n")
+          (directory / "SHA256SUMS").write_text("".join(inventory))
+          (Path("candidate-selection.json")).write_text(json.dumps({
+              "profile": os.environ["PROFILE"],
+              "donor_commit": os.environ["DONOR_SHA"],
+              "upstream_commit": os.environ["UPSTREAM_SHA"],
+              "r03_build_commit": os.environ["R03_BUILD_SHA"],
+              "r03_build_run": os.environ["R03_BUILD_RUN"],
+              "rapier_sha256": info["rapier_sha256"],
+              "evaluator_directory": str(directory),
+          }, indent=2) + "\n")
+          PY
+          (cd donor && python3 tools/package_web.py --directory "../extracted/$EVALUATOR_DIR" --output "/tmp/r03-resealed.zip")
+          rm -f /tmp/r03-resealed.zip
+
+      - name: Run isolated actual-browser Rapier and ordinary interaction probe
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          set -euxo pipefail
+          python3 donor/tools/web_browser_smoke.py             --directory "extracted/$EVALUATOR_DIR"             --browser chromium             --output "evidence/isolated-$PROFILE"             --timeout-seconds 600             --observation-note "R03 research candidate: exact WEB-RENAISSANCE donor evaluator with only Godot Rapier side module replaced by source-built upstream 0.36.1 from run $R03_BUILD_RUN; not a production package."
+
+      - name: Run profile-specific hosting control
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          set -euxo pipefail
+          if [ "$PROFILE" = threaded ]; then
+            python3 donor/tools/web_browser_smoke.py               --directory "extracted/$EVALUATOR_DIR"               --browser chromium               --without-isolation --expect-isolation-refusal               --output "evidence/plain-$PROFILE"               --timeout-seconds 120               --observation-note "R03 negative control for threaded candidate without COOP/COEP."
+          else
+            python3 donor/tools/web_browser_smoke.py               --directory "extracted/$EVALUATOR_DIR"               --browser chromium               --without-isolation               --output "evidence/plain-$PROFILE"               --timeout-seconds 600               --observation-note "R03 compatibility candidate plain-host control; exact donor evaluator with only Rapier side module replaced."
+          fi
+
+      - name: Retain research browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r03-browser-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            evidence
+            candidate-selection.json
+          if-no-files-found: warn
