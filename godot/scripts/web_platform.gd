@@ -315,6 +315,12 @@ func _publish_snapshot() -> void:
 					state["actors"] = {"prototypes":snapshot.actor_prototypes,"status":snapshot.actor_prototype_status,
 						"player_representation":snapshot.player_representation,"player_body_id":snapshot.player_body_id,
 						"body_states":snapshot.current_rigid_body_states,"body_publication":snapshot.consumed_rigid_body_publication}
+					if properties.has("physical_actor_session"):
+						var actor_session: Variant = scene.get("physical_actor_session")
+						if is_instance_valid(actor_session):
+							state.actors["physical_tick"] = actor_session.tick
+							state.actors["accepted_commands"] = actor_session.accepted_commands
+							state.actors["rejected_commands"] = actor_session.rejected_commands
 				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
 					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
 				_sample_tick = snapshot.tick_index

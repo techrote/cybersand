@@ -15,12 +15,24 @@ function acknowledgedControlClick(page,deadline,click) {
     await page.waitForFunction(({source,flags})=>window.cybersand.controls?.some(
       item=>!item.disabled&&new RegExp(source,flags).test(item.text)),
       {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),30000)});
-    const frame=await page.evaluate(()=>window.cybersand.process_frames);
     const control=await click(pattern);
+    const frame=await page.evaluate(()=>window.cybersand.process_frames);
     await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,
       {timeout:Math.min(deadline(),30000)});
     return control;
   };
+}
+
+async function observedOption(page,deadline,predicate) {
+  const end=Date.now()+Math.min(deadline(),30000);
+  while(Date.now()<end) {
+    const state=await page.evaluate(()=>window.cybersand);
+    const item=state.controls?.find(value=>value.options&&!value.disabled&&predicate(value));
+    if(item)return {state,item};
+    await page.waitForFunction(frame=>window.cybersand.process_frames>frame,state.process_frames,
+      {timeout:Math.max(1,Math.min(deadline(),end-Date.now()))});
+  }
+  throw new Error('Required enabled option control did not appear in the observed UI');
 }
 
 /** Ordinary Godot UI scenarios. All page evaluation is read-only telemetry.
@@ -61,13 +73,12 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
       throw new Error('Control has no visible input rectangle: '+target.path);
     await page.mouse.click(canvas.x+(left+right)/2*canvas.width/viewport[0],
       canvas.y+(top+bottom)/2*canvas.height/viewport[1]);
-    await page.waitForFunction(before=>window.cybersand.process_frames>before,state.process_frames,limit(30000));
+    const clickedFrame=await page.evaluate(()=>window.cybersand.process_frames);
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,clickedFrame,limit(30000));
   }
 
   async function selectOption(predicate,choice) {
-    const state=await current();
-    const item=state.controls.find(value=>value.options&&!value.disabled&&predicate(value));
-    if(!item)throw new Error('Required visible option control is unavailable');
+    const {item}=await observedOption(page,deadline,predicate);
     const index=typeof choice==='number'?choice:item.options.findIndex(choice);
     if(index<0||index>=item.options.length)throw new Error('Required option is unavailable: '+String(choice));
     if(item.selected===index)return item;
@@ -350,11 +361,13 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
       throw new Error('Control has no visible input rectangle: '+target.path);
     await page.mouse.click(canvas.x+(left+right)/2*canvas.width/viewport[0],
       canvas.y+(top+bottom)/2*canvas.height/viewport[1]);
-    await page.waitForFunction(before=>window.cybersand.process_frames>before,state.process_frames,limit(30000));
+    const clickedFrame=await page.evaluate(()=>window.cybersand.process_frames);
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,clickedFrame,limit(30000));
   }
 
   async function option(item,text) {
-    const state=await current(),latest=state.controls.find(row=>row.path===item.path);
+    const {item:latest}=await observedOption(page,deadline,
+      row=>item?row.path===item.path:row.options.includes(text));
     const index=latest?.options?.indexOf(text)??-1;
     if(index<0)throw new Error('Advanced scenario option is unavailable: '+text);
     if(latest.selected===index)return;
@@ -362,7 +375,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     for(let at=0;at<=index;at++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
-      row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
+      row=>row.path===path&&row.selected===index),{path:latest.path,index},limit(30000));
   }
   async function download(pattern,filename,decode=JSON.parse) {
     const pending=page.waitForEvent('download',limit(30000));
@@ -550,6 +563,18 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   await option(inspector,inspector.options[1]);
   await clickControl(/^Configuration/);await clickControl(/^Controllers$/);
   await waitState(()=>window.cybersand.controls.some(row=>row.options?.[row.selected]==='Procedural NPC / Ambient'));
+  const handoffBefore=await snapshot('advanced-actor-before-live-controller-handoff');
+  const controllerChoice=handoffBefore.controls.find(row=>row.options?.includes('Procedural NPC / Ambient'));
+  check('advanced-actor-passive-handoff-available',controllerChoice.options.includes('Passive / Uncontrolled'));
+  await option(controllerChoice,'Passive / Uncontrolled');
+  await snapshot('advanced-actor-passive-controller-selected');
+  await option(controllerChoice,'Procedural NPC / Ambient');
+  const handoffAfter=await snapshot('advanced-actor-ambient-controller-restored');
+  const bodyIds=state=>state.actors.body_states.filter((_value,index)=>index%11===0);
+  check('advanced-actor-live-controller-handoff-preserves-native-bodies',
+    handoffAfter.native.generation===handoffBefore.native.generation&&
+    JSON.stringify(bodyIds(handoffAfter))===JSON.stringify(bodyIds(handoffBefore)),
+    {generation:handoffAfter.native.generation,bodies:bodyIds(handoffAfter)});
   const ambientBefore=await snapshot('advanced-ambient-policy-before-play');
   const beforeStatus=ambientBefore.controls.find(row=>row.type==='Label'&&/Accepted \d+ \/ refused \d+/.test(row.text));
   const acceptedBefore=Number(beforeStatus?.text.match(/Accepted (\d+)/)?.[1]??0);
@@ -681,15 +706,14 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     scope:'Real GEN-007 preview, installation, pointer painting and simulation in 1024/2048; read-only telemetry'};
 
   async function select(predicate,wanted) {
-    const state=await current(),item=state.controls.find(row=>row.options&&!row.disabled&&predicate(row));
-    if(!item)throw new Error('World envelope option control is unavailable');
+    const {state,item}=await observedOption(page,deadline,predicate);
     const index=item.options.findIndex(wanted);
     if(index<0)throw new Error('World envelope option is unavailable');
     if(item.selected===index)return;
     const canvas=await page.locator('canvas').boundingBox(),[x,y,w,h]=item.rect;
     await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
       canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
-    const frame=state.process_frames;
+    const frame=await page.evaluate(()=>window.cybersand.process_frames);
     await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,limit(30000));
     for(let at=0;at<=index;at++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');

@@ -9,6 +9,7 @@ import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
 import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios} from './modern_feature_scenarios.mjs';
 import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
+import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
 
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
@@ -26,14 +27,14 @@ mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','launcher_feature_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -132,21 +133,36 @@ const clickControl = async (pattern,observedPage=page) => {
   // The first recovery export used the explicit 1280x800 staged viewport.
   // Current exports report the actual logical viewport to survive stretch/DPI.
   let viewport = state.viewport || [1280,800];
+  // Browser wheel units are not Godot scroll pixels. Large fixed wheel steps
+  // can jump a whole page and oscillate across a short target indefinitely.
+  // Start with bounded input, then learn the observed displacement per wheel
+  // unit. This still uses the ordinary wheel path and read-only control bounds.
+  let wheelScaleX=2,wheelScaleY=2;
   for(let attempt=0;attempt<16;attempt++){
     const bounds=control.clip_rect||[0,0,...viewport],cx=control.rect[0]+control.rect[2]/2,cy=control.rect[1]+control.rect[3]/2;
     if(cx>bounds[0]&&cx<bounds[0]+bounds[2]&&cy>bounds[1]&&cy<bounds[1]+bounds[3])break;
     const scroll=intersectRects(control.scroll_rect||bounds,bounds);
     if(scroll[2]<=0||scroll[3]<=0)throw new Error('Control has no visible scroll surface: '+control.text);
-    await observedPage.mouse.move(canvas.x+(scroll[0]+Math.max(1,scroll[2]-4))*canvas.width/viewport[0],
+    await observedPage.mouse.move(canvas.x+(scroll[0]+scroll[2]*.85)*canvas.width/viewport[0],
       canvas.y+(scroll[1]+scroll[3]/2)*canvas.height/viewport[1]);
-    const horizontal=Math.max(40,Math.min(360,scroll[2]*0.7)),vertical=Math.max(40,Math.min(520,scroll[3]*0.7));
-    await observedPage.mouse.wheel(cx<=bounds[0]?-horizontal:cx>=bounds[0]+bounds[2]?horizontal:0,
-      cy<=bounds[1]?-vertical:cy>=bounds[1]+bounds[3]?vertical:0);
-    await observedPage.waitForFunction(frame=>window.cybersand.process_frames>frame,state.process_frames,
+    const delta=(center,start,size,scale)=>center>start&&center<start+size?0:
+      Math.sign(center-(start+size/2))*Math.min(80,Math.max(8,size*.3),
+        Math.max(8,Math.abs(center-(start+size/2))/scale));
+    const dx=delta(cx,bounds[0],bounds[2],wheelScaleX),dy=delta(cy,bounds[1],bounds[3],wheelScaleY);
+    const beforeRect=[...control.rect];
+    await observedPage.mouse.wheel(dx,dy);
+    const inputFrame=await observedPage.evaluate(()=>window.cybersand.process_frames);
+    await observedPage.waitForFunction(frame=>window.cybersand.process_frames>frame,inputFrame,
       {timeout:Math.min(deadline(),15000)});
     state=await observedPage.evaluate(()=>window.cybersand);viewport=state.viewport||[1280,800];
     control=state.controls?.find(item=>pattern.test(item.text)&&!item.disabled);
     if(!control)throw new Error('Control disappeared while scrolling: '+pattern);
+    const movedX=beforeRect[0]-control.rect[0],movedY=beforeRect[1]-control.rect[1];
+    if(dx&&movedX/dx>.05)wheelScaleX=Math.min(100,movedX/dx);
+    if(dy&&movedY/dy>.05)wheelScaleY=Math.min(100,movedY/dy);
+    report.control_scroll_actions||=[];
+    report.control_scroll_actions.push({text:control.text,delta:[dx,dy],before_rect:beforeRect,
+      after_rect:control.rect,clip_rect:control.clip_rect});
   }
   const [x,y,w,h]=intersectRects(control.rect,control.clip_rect||[0,0,...viewport]);
   if(w<=0||h<=0) throw new Error('Control is clipped outside its actual visible viewport: '+control.text);
@@ -263,6 +279,15 @@ try {
     await snapshot('native-world-envelope-completed');
   }
   if(observeOnly){report.status='diagnostic-only';}
+  else if(scenario==='launcher-features') {
+    report.core_interaction={omitted:true,reason:'Separate launcher gameplay campaign; no ordinary Workbench brush/file roundtrip claim'};
+    await runLauncherFeatureScenarios({page,report,output,deadline,
+      clickControl,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    check('launcher-features-no-browser-runtime-exceptions',report.page_errors.length===0,{errors:report.page_errors});
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text));
+    check('launcher-features-no-engine-browser-console-errors',errors.length===0,{errors});
+    report.status='passed';
+  }
   else if(scenario==='goblin') {
     phase='isolated-goblin-campaign';
     report.goblin_bootstrap=await page.evaluate(()=>window.CyberSandGoblinBootstrap);

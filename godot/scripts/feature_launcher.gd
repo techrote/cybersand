@@ -190,7 +190,7 @@ func launch(destination: String) -> void:
 		await RenderingServer.frame_post_draw
 		if not is_inside_tree(): return
 	var had_feature := get_tree().has_meta("cybersand_feature")
-	var previous_feature: Variant = get_tree().get_meta("cybersand_feature",null)
+	var previous_feature: Variant = get_tree().get_meta("cybersand_feature") if had_feature else null
 	get_tree().set_meta("cybersand_feature", destination)
 	var error := get_tree().change_scene_to_file(scene)
 	if error != OK and _launch_status != null:

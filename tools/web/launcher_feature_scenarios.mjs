@@ -156,7 +156,9 @@ export async function runLauncherFeatureScenarios({
     check('launcher-player-real-mechanical-rig', before.launcher_feature.actor.representation === 'articulated-rapier' &&
       before.launcher_feature.selection === 'stuntbuggy' && !before.launcher_feature.failed,
     {feature: before.launcher_feature});
-    await withKeyUntil('d', tick => window.cybersand.launcher_feature.tick > tick + 30, before.launcher_feature.tick);
+    // The buggy's visible control card assigns forward drive to W; D leans
+    // its chassis and is deliberately not substituted for the drive axis.
+    await withKeyUntil('w', tick => window.cybersand.launcher_feature.tick > tick + 30, before.launcher_feature.tick);
     await clickControl(/^Pause\s+·\s+P$/); await wait(() => window.cybersand.launcher_feature.paused);
     const moved = await snapshot('launcher-player-buggy-driven');
     const original = before.launcher_feature.actor.position, actual = moved.launcher_feature.actor.position;
@@ -201,8 +203,13 @@ export async function runLauncherFeatureScenarios({
     const after = await snapshot('launcher-play-session-after-input');
     const displacement = bodyDisplacement(before.actors.body_states, after.actors.body_states);
     check('launcher-play-native-and-articulated-physics-progress', after.native.tick > before.native.tick + 24 &&
+      after.actors.physical_tick > before.actors.physical_tick &&
+      after.actors.accepted_commands > before.actors.accepted_commands &&
+      after.actors.rejected_commands === before.actors.rejected_commands &&
       !after.native.failed && displacement.matched > 0 && displacement.maximum > 0.25,
-    {before_tick: before.native.tick, after_tick: after.native.tick, displacement});
+    {before_tick: before.native.tick, after_tick: after.native.tick, displacement,
+      before_physical: {tick: before.actors.physical_tick, accepted: before.actors.accepted_commands, rejected: before.actors.rejected_commands},
+      after_physical: {tick: after.actors.physical_tick, accepted: after.actors.accepted_commands, rejected: after.actors.rejected_commands}});
     await witness('24-launcher-shared-play-session', after);
     return {scope: 'Ordinary selection/build/resume path, default articulated Acrobat, native material/physical progression and keyboard input; no completed lap claim.'};
   });
@@ -224,8 +231,14 @@ export async function runLauncherFeatureScenarios({
     const after = await snapshot('launcher-actor-after-input');
     const displacement = bodyDisplacement(before.actors.body_states, after.actors.body_states);
     check('launcher-actor-sandbox-real-native-and-rig-progression', after.native.backend === 'native-phased' &&
-      after.native.tick > before.native.tick + 24 && !after.native.failed && displacement.matched > 0 && displacement.maximum > 0.25,
-    {before_tick: before.native.tick, after_tick: after.native.tick, physical_rig_id: after.physical_rig_id, displacement});
+      after.native.tick > before.native.tick + 24 &&
+      after.actors.physical_tick > before.actors.physical_tick &&
+      after.actors.accepted_commands > before.actors.accepted_commands &&
+      after.actors.rejected_commands === before.actors.rejected_commands &&
+      !after.native.failed && displacement.matched > 0 && displacement.maximum > 0.25,
+    {before_tick: before.native.tick, after_tick: after.native.tick, physical_rig_id: after.physical_rig_id, displacement,
+      before_physical: {tick: before.actors.physical_tick, accepted: before.actors.accepted_commands, rejected: before.actors.rejected_commands},
+      after_physical: {tick: after.actors.physical_tick, accepted: after.actors.accepted_commands, rejected: after.actors.rejected_commands}});
     await witness('25-launcher-actor-sandbox', after);
     return {scope: 'Visible articulated actor selection, ordinary map restore, real native/Rapier progression and keyboard input; one catalogue actor exercised.'};
   });
