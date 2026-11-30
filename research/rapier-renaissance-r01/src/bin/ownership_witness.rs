@@ -228,13 +228,15 @@ fn claim_contended(repeats: usize, order: ClaimOrder) {
             done_tx.send(()).unwrap();
         });
         ready_rx.recv_timeout(Duration::from_secs(3)).unwrap();
-        let (value,self_claim)=p.install(|| {
+        let join_slot=slot.clone();
+        let join_count=count.clone();
+        let (value,self_claim)=p.install(move || {
             barrier.wait();
             if order==ClaimOrder::WorkerFirst { worker_claim_rx.recv().unwrap(); }
-            let v=slot.lock().unwrap().take();
+            let v=join_slot.lock().unwrap().take();
             if order==ClaimOrder::JoinerFirst { joiner_claim_tx.send(()).unwrap(); }
             if let Some(v)=v {
-                count.fetch_add(1,Ordering::SeqCst);
+                join_count.fetch_add(1,Ordering::SeqCst);
                 (v,true)
             } else {
                 // This witness intentionally uses a serial, independent owner.
