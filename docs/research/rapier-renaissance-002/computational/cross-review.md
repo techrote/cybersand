@@ -296,13 +296,22 @@ owner-hardware or input-latency claim. The constraint-energy statement retains
 its declared reference-energy denominator and does not equate tighter anchors
 with smaller energy drift.
 
-Two precision improvements were recommended. First, name the prospective cache
-case as **128 bodies with eight proxies each (1,024 total proxies)**, explicitly
-beyond current total-proxy admission, rather than mentioning only 128 bodies.
-Second, distinguish real prepared mechanical spaces from native candidate and
+Two precision improvements were initially recommended. Name the prospective
+cache case as **128 bodies with eight proxies each (1,024 total proxies)**,
+and distinguish real prepared mechanical spaces from native candidate and
 inactive resident Worlds, and mention the actor-free domain of current native
 persistence when discussing future live mechanical checkpoints. The
 [resource ownership review](resource-ownership.md) provides exact source anchors.
 Neither refinement overturns the principal conclusions. Existing controls still
 do not establish worker oversubscription, GPU completion, practical boat feel,
 or a universal rate/latency acceptance threshold.
+
+**Principal correction, 17:30 UTC.** This review initially also claimed that
+1,024 proxies exceeded a 128-proxy hard admission bound. That claim was wrong
+and is withdrawn. The exact accepted capacity file defines default budgets of
+eight logical actors, 64 bodies and 64 proxies, with independently authored
+ceilings of 4,096. The native transient identity ceiling is 4,096 as well.
+Neither packing scaffold performed full authored admission, but neither can be
+called forbidden solely by its count. The revised interpretation preserves raw
+timings and packet-equality results. Source anchors and the explicit correction
+are retained in [advanced results](advanced-results.md).

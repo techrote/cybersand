@@ -2,7 +2,7 @@
   "schema": "rr002-workbench-pack-analysis-v1",
   "input": "workbench-pack-principal-01.json.gz",
   "input_sha256": "02f611559b749dc90fe6b3a898b1ad0d16989e9d94a8827c96ad055cc21a1b1c",
-  "apparatus_sha256": "1d698d32bc7ed4eaef2f91da4fe7135cdcd0c590e4b4125c7525124b774b64e6",
+  "apparatus_sha256": "f6f6ceb4114c4513b6859948ceb9c5e023ee722e2c5b736e4838afe63a283986",
   "method": "Paired calls read identical actual RID state; alternate first caller; aggregate fresh-process summaries without pooling step samples as independent trials",
   "scope": "Copied accepted method and local-property-cache experiment; not whole Workbench/application throughput",
   "source_pass": true,
@@ -1160,7 +1160,7 @@
   "limitations": [
     "Timer quantization matters for very small methods",
     "Only local synchronous reads are cached; no invalidation across calls",
-    "Expanded 128-body/eight-proxy fixture exceeds current Workbench proxy admission and is prospective",
+    "128 bodies with eight proxies each exceeds default 8-actor/64-body/64-proxy budgets, remains within the authored/native 4096 ceilings, and does not execute full Workbench admission",
     "Equivalence is checked outside packing timers but its cache/allocation effects remain in the surrounding process",
     "No owner-machine, rendered or full native-coupling performance claim"
   ]

@@ -116,8 +116,9 @@ The exact sample-packing cache reduces source calls from `8B + 3P` to `8B`, wher
 `B` is body count and `P` proxy count. Full packet/history equality and alternating
 caller order support the many-proxy result. Current mixed Workbench has 24 bodies
 and 24 actor proxies; it is not the 16-body/eight-proxies-per-body or
-128-body/eight-proxies-per-body scaling fixture. The latter also exceeds the
-current proxy admission cap. A large fractional saving in that future fixture
+128-body/eight-proxies-per-body scaling fixture. The latter's 1,024 proxies
+exceed default budgets but are within the accepted 4,096 authored/native ceiling;
+full admission was not exercised by the packing scaffold. A large fractional saving in that prospective fixture
 does not establish a meaningful present frame-rate gain. The broader direct-state
 object substitution was slower in its controlled readback case and remains a
 negative result. [Interface inventory](interface-inventory.md),
