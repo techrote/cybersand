@@ -99,6 +99,10 @@ void bucket_custody() {
     auto result=terrain->apply(*world,bounds,gather);
     require(result.collected==1 && result.remaining==1,"collected to native cargo");
     require(count(*world,Material::Stone)==0 && cargo_count(*terrain,Material::Stone)==1,"single authority while held");
+    const auto physical=world->save_physical_state();
+    require(!physical.empty(),"World quantity ledger remains serializable with cargo outside");
+    auto recovered=World::restore_physical_state(world->config(),physical);
+    require(count(*recovered,Material::Stone)==0,"native save does not duplicate external cargo");
     require(terrain->apply(*world,bounds,gather).collected==0,"same source cannot recollect");
     world->set(80,40,Material::Wall);
     auto release=command(Terrain::Kind::Release,80,40);

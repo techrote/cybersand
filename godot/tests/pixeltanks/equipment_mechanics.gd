@@ -126,10 +126,13 @@ func _run_kind(kind: String) -> void:
 			if kind == "excavator":
 				var bucket: RigidBody2D = apparatus.bodies()[apparatus._bucket_index]
 				var mass_before: float = bucket.mass
-				var receipt: Dictionary = {"request_id": requests[0].request_id, "bucket_id": 1, "remaining": 8}
+				var receipt: Dictionary = {"request_id": int(requests[0].request_id) + 100,
+					"equipment_request_id": requests[0].request_id, "bucket_id": 1, "remaining": 8}
 				_check(apparatus.accept_material_receipt(receipt), "excavator: valid native receipt admitted")
 				_check(bucket.mass > mass_before and is_equal_approx(bucket.mass - mass_before, 8.0 * Equipment.CELL_PAYLOAD_MASS), "excavator: cargo contributes actual mass")
 				_check(not apparatus.accept_material_receipt(receipt), "excavator: duplicate receipt refused")
+				_check(not apparatus.accept_material_receipt({"request_id": 99999, "bucket_id": 1, "remaining": 2}), "excavator: future request receipt refused")
+				_check(not apparatus.accept_material_receipt({"request_id": NAN, "bucket_id": 1, "remaining": 2}), "excavator: nonfinite receipt identity refused")
 		for tick: int in range(120):
 			apparatus.advance({"tool": true, "drive": 0.5}, 1.0 / 60.0)
 			bridge.step()

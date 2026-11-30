@@ -1,0 +1,199 @@
+---
+title: PixelTanks native terrain and cargo
+status: Current
+document-kind: contract
+scope: PIXELTANKS-GENESIS-001 opt-in terrain adapter, material custody, bounded support probes and qualification limits
+canonical-for: [pixeltanks-terrain-coupling]
+last-reviewed: 2026-11-30
+related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../architecture/simulation-tick-and-threading.md, ../reference/level-saves-and-replay.md]
+---
+
+# PixelTanks native terrain and cargo
+
+**Implementation candidate / Draft-HOLD.** This contract describes source in the
+PixelTanks integration branch. Actual native, Godot and Windows qualification
+must be recorded against the exact integrated source; authored tests are not
+execution evidence.
+
+## Ownership and native integration
+
+The PixelTanks Workshop owns one exclusive CyberNativeCellWorld. It calls
+terrain operations between native ticks on the same owner. The ordinary native
+World retains all cells and executes the existing material kernels. Godot owns
+rigid bodies, constraints, controls, display and copied telemetry. No second
+cellular simulator, per-cell rigid body or alternate paint authority is added.
+
+[Native mechanics](../../native/include/cybersand/mechanical_terrain.hpp) implement
+bounded material operations using existing World accessors. The
+[GDExtension adapter](../../godot/native_extension/pixeltanks_terrain_adapter.inc)
+and [Godot facade](../../godot/scripts/pixeltanks/pixeltanks_terrain.gd) expose
+copied requests and receipts.
+
+The current Workshop uses a separate exclusive native World. Its interface can
+later be carried through the ordinary simulation-worker request mailbox, but
+direct calls into an ordinary worker-owned World are not admitted.
+
+## Material response and support
+
+The native probe samples a segment no longer than 192 cells at half-cell
+intervals. It reports the nearest actual hard-surface cell or existing native
+granular_support_at witness. Transient vehicle masks do not become support.
+The hit contains material identity, position, local normal, density and
+displaceability.
+
+Friction and support multipliers are **model parameters**, not measurements or
+material science calibration. Defaults are hard support 1.0, packed granular
+support 0.72, hard friction 0.9 and granular friction 0.62. Ice uses 0.08,
+Wet Asphalt/Wet Cobblestone 0.32, Dust 0.38 and movable Stone 0.78.
+These values are used by the actual suspension/drivetrain; the laboratory does
+not substitute its own mechanics.
+
+The probe reads bounded neighborhoods. It does not scan the whole canvas and
+does not create permanent granular terrain colliders. Moving or removing grains
+changes subsequent support witnesses immediately. This is a bounded
+terramechanical approximation, not a continuum soil model, calibrated ground
+pressure or independent compaction law.
+
+## Conservative material operations
+
+A request has kind, origin, optional direction, radius, reach, max_cells,
+bucket_id and a strictly increasing request_id. The Godot facade allocates
+native request IDs and returns the equipment-local identity separately as
+equipment_request_id. Duplicate or older native IDs are refused without
+repeating material transfer.
+
+| Bound | Value |
+| --- | ---: |
+| Tool radius | 0–12 cells |
+| Straight displacement reach | 1–12 cells |
+| Changes per native command | 1–64 cells |
+| Candidate footprint | At most 625 cells |
+| Native cargo buckets | 8 |
+| Cells per bucket | 512 |
+| Facade batch | At most 8 commands |
+| Recorded receipt history | 240 |
+
+Push selects movable native Powder cells and uses
+World::relocate_stored_cell. That existing path carries state and temperature,
+updates native dirtiness/activity and maintains native sidecars where relevant.
+Sources under body masks are protected. Destinations must be empty and unmasked.
+
+The bounded path may pass through other movable grains. This represents bulk
+redistribution within loose soil; it is not a trajectory of an individually
+resolved grain. Hard terrain, non-powder materials, transient masks, world
+boundaries and diagonal hard-corner cuts stop the path. A leading-first scan
+prevents the same transferred parcel from being pushed twice in one command.
+
+Collection transfers a Powder cell to one native-owned cargo record containing
+material, state A, state B and temperature, then leaves Empty at the original
+position. Release writes that record into a valid empty unmasked cell and
+retires the cargo record. Capacity exhaustion and blocked release retain cargo.
+
+Cargo deliberately excludes Water and every other liquid, gas, agent and hard
+building material. Liquid flux, pressure and inertial sidecars therefore cannot
+be silently lost in cargo. Stored Powder reactions are paused while held; the
+same ordinary material resumes simulation after release. Collection is not a
+chemically active moving bucket volume.
+
+World plus cargo cell counts are conserved by these operations. The native
+World quantity ledger records cargo transfers across its external boundary;
+cargo has separate explicit custody. Thermal/state metadata is preserved.
+No change is called compaction, and no material is deleted to create a rut.
+
+## Ruts and engineering equipment
+
+Blade and bucket commands use the same native operations. A tool offers contact
+points outside protected transient masks; no ordinary material edit is
+authorized to erase a foreign body footprint.
+
+The optional track facade requests a small rearward/upward displacement only
+for a displaceable contact with positive load and nontrivial slip. It acts every
+six native ticks, with at most four commands and one to three cells per contact.
+Effective loading changes this finite displacement budget. Actual grains form
+the resulting depression and berm, and the native simulator can redistribute
+or collapse them later.
+
+This model does not assign a downward chassis teleport, preserve a fictitious
+soil depression texture, or alter global gravity. Support changes feed the same
+runtime suspension probes. Detailed sinkage laws, cohesive soil, effective
+stress, pore pressure and true compaction remain future work.
+
+## Cargo mass, lifecycle and persistence
+
+Receipts include carried_density, the sum of the admitted native material
+densities, plus carried_mass. The latter is a documented conversion to Godot
+model mass: one Sand cell contributes 0.025 mass units. This is not an SI
+measurement. The equipment owner applies it to the bucket assembly.
+
+Native cargo persists independently of transient button state. Switching or
+removing equipment must either retain its bucket ownership or release its
+contents into available space; failed release does not silently discard the
+remaining inventory. A deliberate whole-world reset discards that entire
+experimental world, including its cargo.
+
+Save uses the existing full physical-state codec, with cargo and articulated
+configuration retained separately. Wave Flow is unsupported by that codec on
+accepted main, so evolved PixelTanks checkpoints use Current/FreeMass unless
+a separately qualified codec is integrated.
+
+Loading is staged into a new adapter of the saved extent/configuration:
+import native physical bytes, call mechanical_refresh_coupling, restore
+cargo once, reconstruct mechanical bodies, publish their masks, then adopt the
+new session. A malformed cargo record or failed native import preserves the
+previous live session. Cargo import is single-use and refused after ordinary
+native ticking or mechanical commands.
+
+The physical codec preserves authoritative cells and supported native
+sidecars. Live Rapier body handles, joints and transient obstacle masks are
+reconstructed, not deserialized. This is playable checkpoint restoration, not
+a promise of bit-identical multi-engine trajectory replay.
+
+## Large canvases and cropped observation
+
+Existing diagnostic construction remains limited to 2048 cells on each
+axis unless the explicit mechanical_world=true option is supplied.
+Mechanical construction admits width up to 8192, height up to 2048 and at most
+16,777,216 cells. Existing extent-derived native chunk capacities are retained.
+
+mechanical_terrain_snapshot returns copied material IDs and RGBA pixels for
+a crop no larger than 1024×768. It never computes a full-world state hash.
+Rendering can refresh a camera crop without traversing every offscreen cell.
+This observation path does not suspend offscreen physics.
+
+Existing Workbench construction reserves substantial occupancy/raster storage.
+At 8,388,608 cells the full occupancy reservation alone can cost 64 MiB on a
+64-bit runtime, and the raster-index reservation is 32 MiB, alongside native
+cells and the 16 MiB body-ID mask. These are reservations, not observed peak-RSS
+measurements. Performance and practical traversal require actual integrated
+measurements.
+
+## Reproducible qualification
+
+Native gates:
+
+~~~sh
+make pixeltanks-terrain-test
+make pixeltanks-terrain-sanitize
+~~~
+
+The [native suite](../../native/tests/test_mechanical_terrain.cpp) exercises actual
+World tuple/thermal transport, independent World-plus-cargo conservation, mask
+and hard-wall refusal, diagonal corner blocking, fractional Water protection,
+exact bucket capacity, reconstruction, repeated deformation and 3,600 successful
+semantic ticks.
+
+Godot gate, after building and loading the source-matched extension:
+
+~~~sh
+godot --headless --path godot --script res://tests/pixeltanks/test_terrain.gd
+~~~
+
+The [Godot suite](../../godot/tests/pixeltanks/test_terrain.gd) exercises real
+bindings, material-dependent support, copied crops, native collection/release,
+request deduplication, native physical save/reload, single-use cargo restoration
+and actual principal-canvas allocation/far-edge material readback at 8192×1024
+and 4096×2048.
+
+A successful allocation/crop test is not a large-world traversal, rendering
+performance, machine stability or physical owner acceptance result. Those
+claims require the integrated Workshop and packaged Windows evaluator.

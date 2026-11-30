@@ -44,7 +44,12 @@ func apply_requests(requests: Array) -> Array[Dictionary]:
 	var receipts: Array[Dictionary] = []
 	# A caller cannot convert an unbounded queue into one native-frame workload.
 	for index: int in range(mini(requests.size(),8)):
-		if requests[index] is Dictionary: receipts.append(command(requests[index]))
+		if requests[index] is Dictionary:
+			var request: Dictionary = requests[index]
+			var receipt := command(request)
+			if request.has("request_id"):
+				receipt["equipment_request_id"] = request["request_id"]
+			receipts.append(receipt)
 	return receipts
 
 func push(origin: Vector2i, direction: Vector2i, radius: int = 4, maximum: int = 16) -> Dictionary:

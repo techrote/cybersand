@@ -89,7 +89,8 @@ state preservation belong to the native command and its separate tests.
 
 Native buckets own captured cells. Equipment retains a bucket ID and a copied
 count receipt, never a second authoritative cell inventory. Receipts carry
-request IDs, and duplicate or future receipts are refused. Persistence must
+the preserved equipment_request_id when the host assigns a separate global
+native request_id. Duplicate or future equipment receipts are refused. Persistence must
 reconstruct the matching native cargo before accepting equipment body state.
 
 Collected cargo adds actual bucket mass and geometric inertia using an explicit
