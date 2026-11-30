@@ -37,7 +37,7 @@ static func validate_hydro(value: Variant) -> String:
 
 
 static func controls() -> String:
-	return "D / Right: forward throttle. A / Left: reverse. Release: coast. Shift: gentle throttle. Q/E: propulsor trim (±12°). Reset through Pixelboats or Workbench. Airborne propulsors supply no thrust."
+	return "W / Up / Space: forward thrust. S / Down: reverse. A/D or Left/Right: rotate. Shift: thrust boost (1.5x). Q/E: optional propulsor trim (±12°). Release: coast. Airborne steering torque is allowed; airborne thrust is not."
 
 
 static func definition() -> Dictionary:
@@ -73,8 +73,8 @@ static func definition() -> Dictionary:
 	return {"id":ID,"name":"Inlet Runner","set":&"setBoats","theme":"Pixelboats",
 		"version":1,"representation":"articulated-rapier","experimental":true,
 		"description":"Compact stepped-hull motorboat with distributed flotation, stern propulsion and free pitching. Pilot the actual simulated water.",
-		"color":colour,"channels":["movement","effort","trim","secondary"],
-		"controller_id":"pixelboats/stern-propulsor/v1","equipment_preparation":"none","equipment_managed":true,
+		"color":colour,"channels":["movement","effort","trim","primary","secondary"],
+		"controller_id":"pixelboats/body-axis-torque/v2","equipment_preparation":"none","equipment_managed":true,
 		"hydromechanics":hydro_defaults(),"boat":boat_defaults(),"propulsor_mount":mount,
 		"parts":[{"id":"hull","offset":Vector2.ZERO,"size":bounds.size,"mass":MASS,
 			"inertia":inertia,"angle":0.0,"shape":"rectangle_union","collision_rects":rectangles,

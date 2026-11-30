@@ -285,15 +285,25 @@ jobs:
           python tools/pixelboats/package.py extract --candidate build/candidate-windows --archive build/sealed/CyberSand-Pixelboats-Windows.zip --receipt build/sealed/CyberSand-Pixelboats-Windows.json --output $package --expected-source $env:GITHUB_SHA *> evidence/extraction.log
           if ($LASTEXITCODE -ne 0) { throw 'Independent package extraction refused' }
           'PIXELBOATS_PACKAGE=' + $package | Out-File -Append -FilePath $env:GITHUB_ENV
-          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $package 'tools/pixelboats/launch.ps1') -ExpectedSource $env:GITHUB_SHA -VerifyOnly *> evidence/launcher-verification.log
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $package 'tools/pixelboats/launch.ps1') -ExpectedSource $env:GITHUB_SHA -ExpectedManifestSha256 (Get-Content build/sealed/CyberSand-Pixelboats-Windows.json -Raw | ConvertFrom-Json).manifest_sha256 -VerifyOnly *> evidence/launcher-verification.log
           if ($LASTEXITCODE -ne 0) { throw 'Packaged owner entry could not verify its complete payload' }
+      - name: Exercise actual distributed owner entry twice
+        shell: pwsh
+        run: |
+          $pin = (Get-Content build/sealed/CyberSand-Pixelboats-Windows.json -Raw | ConvertFrom-Json).manifest_sha256
+          foreach ($attempt in 1,2) {
+            & (Join-Path $env:PIXELBOATS_PACKAGE 'Open Pixelboats.cmd') -ExpectedManifestSha256 $pin -SmokeTest *> "evidence/owner-launch-$attempt.log"
+            if ($LASTEXITCODE -ne 0 -or -not (Select-String -Path "evidence/owner-launch-$attempt.log" -SimpleMatch 'PIXELBOATS OWNER LAUNCH COMPLETE: Boat')) { throw "Actual owner launch $attempt failed" }
+          }
       - name: Execute extracted application, input, rendering and save/reopen
         shell: pwsh
         run: |
-          $engine = Join-Path $env:PIXELBOATS_PACKAGE 'Godot_v4.7-stable_win64_console.exe'
-          python tools/pixelboats/qualify.py --godot $engine --candidate build/candidate-windows --package $env:PIXELBOATS_PACKAGE --output evidence/extracted --graphical --regressions
+          $execution = Join-Path $env:RUNNER_TEMP 'Pixelboats Execution'
+          Copy-Item -LiteralPath $env:PIXELBOATS_PACKAGE -Destination $execution -Recurse
+          $engine = Join-Path $execution 'Godot_v4.7-stable_win64_console.exe'
+          python tools/pixelboats/qualify.py --godot $engine --candidate build/candidate-windows --package $execution --output evidence/extracted --graphical --regressions
           if ($LASTEXITCODE -ne 0) { throw 'Independently extracted application failed' }
-          ./tools/ci/check_windows_package_modules.ps1 -Package $env:PIXELBOATS_PACKAGE -Evidence evidence/runtime-modules.json
+          ./tools/ci/check_windows_package_modules.ps1 -Package $execution -Evidence evidence/runtime-modules.json
       - name: Prove owner launcher refuses altered application source
         shell: pwsh
         run: |
@@ -308,6 +318,12 @@ jobs:
           }
           & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $env:PIXELBOATS_PACKAGE 'tools/pixelboats/launch.ps1') -ExpectedSource $env:GITHUB_SHA -VerifyOnly *> evidence/launcher-restored.log
           if ($LASTEXITCODE -ne 0) { throw 'Restored package no longer verifies' }
+      - name: Retain owner-launch diagnostic logs
+        if: always()
+        shell: pwsh
+        run: |
+          $logs = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) ('CyberSand-Pixelboats-'+$env:GITHUB_SHA.Substring(0,12)+'/Logs')
+          if (Test-Path -LiteralPath $logs) { Copy-Item -LiteralPath $logs -Destination evidence/owner-process-logs -Recurse }
       - name: Retain independent extracted execution and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -126,10 +126,11 @@ passengers, artificial gyro, ground motor or automatic velocity clamp.
 
 | Control | Physical effect |
 | --- | --- |
-| D / Right | Slew forward throttle toward full thrust |
-| A / Left | Slew toward reverse thrust; astern maximum is 55% of forward |
+| W / Up / Space | Slew forward body-axis throttle toward full thrust |
+| A/D or Left/Right | Independent bounded anticlockwise/clockwise torque |
+| S / Down | Slew toward reverse thrust; astern maximum is 55% of forward |
 | Release | Slew throttle to zero, then coast through passive water resistance |
-| Shift | Limit commanded throttle to 35% for gentle inputs |
+| Shift | 1.5× thrust boost; no boost of steering torque |
 | Q / E | Trim the stern propulsor through ±12°, producing its real offset moment |
 | Workbench/Pixelboats reset | Restore the prepared authored start through the ordinary owner replacement |
 
@@ -138,6 +139,9 @@ Only actual unmasked Water contributes to that probe. Dry air supplies no
 propulsion. A stale probe expires after two controller advances. Cancelled
 input immediately clears unconsumed force and torque without erasing momentum.
 Forces are installed only for one ordinary Rapier step and then cleared.
+A/D steering adds at most 3,200 model torque units independently of water
+contact. This is an explicit player-actuated pitch assist, not an automatic
+righting force. Neutral steering adds zero torque.
 
 | Prepared setting | Default | Admitted range |
 | --- | --- | --- |

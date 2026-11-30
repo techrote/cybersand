@@ -1,7 +1,7 @@
 {
   "schema": "cybersand-pixelboats-request-v1",
-  "checkpoint": 1,
-  "purpose": "First integrated pilotable Workbench boat, generic hydromechanics and real Water actuator",
+  "checkpoint": 2,
+  "purpose": "DELIVERY-RECOVERY-001: flyer-style torque/thrust controls and sealed-runtime launch lifecycle",
   "disposition": "Draft/HOLD pending physical owner evaluation",
   "owner_accepted": false
 }

@@ -25,9 +25,11 @@ owner, native World, publication and environmental editing paths remain in use.
 The compound silhouette is shared by collision, body-mask and presentation.
 
 Propulsion acts at the stern mount through force and torque. Throttle slews,
-reverse is weaker, gentle throttle is available, and trim changes thrust angle.
-A copied native wetness observation gates the propulsor. The controller does
-not create air thrust, set ordinary velocity or apply self-righting torque.
+reverse is weaker, Shift boosts thrust, and optional trim changes thrust angle.
+W/Space and S command body-axis thrust and A/D command independent bounded pitch
+torque (including airtime as an explicit gameplay assist). A copied native
+wetness observation gates the propulsor. Neutral steering adds no torque; there
+is no air thrust, direct velocity setter or automatic self-righting servo.
 
 ## Generic Water-body response
 

@@ -76,12 +76,24 @@ func static_witnesses() -> void:
 	check(propulsor.configure(Boat.boat_defaults()),"bounded propulsor profile accepted")
 	var air: Dictionary={}
 	for tick: int in 60:
-		air=propulsor.advance({"move":Vector2.RIGHT},0.3,Vector2(-26,4),0.0,DT)
+		air=propulsor.advance({"move":Vector2.UP},0.3,Vector2(-26,4),0.0,DT)
 	check(air.force==Vector2.ZERO and air.torque==0.0,"full commanded throttle supplies no airborne force")
-	var full_power: Dictionary=propulsor.advance({"move":Vector2.RIGHT},0.0,Vector2(-26,4),1.0,DT)
+	var full_power: Dictionary=propulsor.advance({"move":Vector2.UP},0.0,Vector2(-26,4),1.0,DT)
 	check(Vector2(full_power.force).x>200.0 and float(full_power.torque)<0.0,"wet thrust acts at the stern mounting point")
+	var boosted: Dictionary=propulsor.advance({"move":Vector2.UP,"secondary":true},0.0,Vector2(-26,4),1.0,DT)
+	check(is_equal_approx(Vector2(boosted.force).x,Vector2(full_power.force).x*1.5),"Shift boosts thrust")
 	propulsor.cancel()
-	check(propulsor.throttle==0.0,"control cancellation clears future propulsive demand")
+	var left: Dictionary=propulsor.advance({"move":Vector2.LEFT},0.0,Vector2(-26,4),0.0,DT)
+	var right: Dictionary=propulsor.advance({"move":Vector2.RIGHT},0.0,Vector2(-26,4),0.0,DT)
+	check(left.force==Vector2.ZERO and right.force==Vector2.ZERO and float(left.torque)<0.0 and float(right.torque)>0.0,"A/D give opposite airborne torque without propulsion")
+	var neutral: Dictionary=propulsor.advance({"move":Vector2.ZERO},1.5,Vector2(-26,4),0.0,DT)
+	check(neutral.force==Vector2.ZERO and neutral.torque==0.0,"neutral has no upright servo")
+	for tick: int in 60:
+		propulsor.advance({"primary":true},PI*0.5,Vector2(-26,4),1.0,DT)
+	var space: Dictionary=propulsor.advance({"primary":true,"move":Vector2.LEFT},PI*0.5,Vector2(-26,4),1.0,DT)
+	check(absf(Vector2(space.force).x)<0.01 and Vector2(space.force).y>200.0 and float(space.steering_torque)<0.0,"Space thrust follows the rotated hull while A independently steers")
+	propulsor.cancel()
+	check(propulsor.throttle==0.0 and propulsor.trim==0.0,"control cancellation clears future propulsive demand")
 	var dry:=native_response(Vector2(128,70))
 	if dry.is_empty(): return
 	check(dry.wet_area==0.0 and dry.impulse==Vector2.ZERO and dry.torque==0.0 and dry.propulsor_wetness==0.0,"dry body gets no lift, drag, pitch assistance or propulsor authority")
@@ -159,8 +171,8 @@ func start_boat(mass: float = 1.0, position: Vector2 = Vector2(104,86), angle: f
 	return true
 
 
-func step_boat(move: float = 0.0, gentle: bool = false) -> bool:
-	if not session.submit_workbench_action(101,{"move":Vector2(move,0),"secondary":gentle,"effort":1.0},
+func step_boat(move: float = 0.0, boost: bool = false) -> bool:
+	if not session.submit_workbench_action(101,{"move":Vector2(0,-move),"secondary":boost,"effort":1.0},
 			{"q":false,"e":false,"s":false,"boost":false},false):
 		check(false,"human control lease accepted")
 		return false
@@ -184,9 +196,9 @@ func step_boat(move: float = 0.0, gentle: bool = false) -> bool:
 	return true
 
 
-func run_steps(count: int, move: float = 0.0, gentle: bool = false) -> bool:
+func run_steps(count: int, move: float = 0.0, boost: bool = false) -> bool:
 	for tick: int in count:
-		if not step_boat(move,gentle): return false
+		if not step_boat(move,boost): return false
 	return true
 
 
@@ -223,9 +235,9 @@ func physical_witnesses() -> void:
 	if not start_boat() or not run_steps(240): return
 	check(Vector2(session.observation(0).position).distance_to(rest.position)<1.0,"reset repeats the same calm-water initial condition")
 	if not run_steps(120,1.0,true): return
-	var gentle: Dictionary=session.observation(0)
-	check(gentle.velocity.x>1.0 and gentle.velocity.x<forward.velocity.x*0.85,"gentle throttle creates a distinct slower real acceleration")
-	metrics.motion.gentle_velocity=gentle.velocity
+	var boosted_motion: Dictionary=session.observation(0)
+	check(float(boosted_motion.boat.get("boost_multiplier",0.0))==1.5 and boosted_motion.position.x>rest_x+8.0,"boosted thrust reaches the actual wet Rapier hull")
+	metrics.motion.boosted_velocity=boosted_motion.velocity
 	metrics.motion.loaded_velocity=loaded.velocity
 
 

@@ -30,12 +30,18 @@ def build(args) -> None:
     launcher = args.output / "tools/pixelboats/launch.ps1"
     launcher.parent.mkdir(parents=True)
     launcher.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pixelboats/launch.ps1"],cwd=ROOT))
-    for name,mode in (("Open Pixelboats.cmd","Boat"),("Open Shared Workbench.cmd","Workbench")):
+    selector = args.output / "tools/pubpres_mainline/common.py"
+    selector.parent.mkdir(parents=True,exist_ok=True)
+    selector.write_bytes(subprocess.check_output(["git","show","HEAD:tools/pubpres_mainline/common.py"],cwd=ROOT))
+    for name,mode in (("Open Pixelboats.cmd","Boat"),("Open Shared Workbench.cmd","Workbench"),
+                      ("Open Workbench.cmd","Workbench"),("Verify and Open Workbench.cmd","Workbench")):
         (args.output / name).write_text('@echo off\nsetlocal\ncd /d "%~dp0"\n'
             'powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File '
             '"%~dp0tools\\pixelboats\\launch.ps1" '
-            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode}\n'
-            'if errorlevel 1 (echo Launch failed; retain this message for evaluation. & pause)\n',
+            f'-ExpectedSource {candidate["source_commit"]} -Mode {mode} %*\n'
+            'set "RC=%errorlevel%"\n'
+            'if not "%RC%"=="0" (echo Launch failed; retain this message and logs. & if "%CI%"=="" pause)\n'
+            'exit /b %RC%\n',
             encoding="utf-8",newline="\r\n")
     manifest_path = args.output / "candidate-manifest.json"
     manifest = json.loads(manifest_path.read_text())

@@ -98,7 +98,7 @@ func key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(event)
 
 func release_keys() -> void:
-	for code: Key in [KEY_A,KEY_D,KEY_Q,KEY_E,KEY_SHIFT]: key(code,false)
+	for code: Key in [KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_Q,KEY_E,KEY_SHIFT]: key(code,false)
 
 func phase(label: String, ticks: int) -> bool:
 	var native_begin := native_tick()
@@ -177,15 +177,18 @@ func _flotation_and_drive() -> bool:
 	check(Vector2(rest.position).y>280.0 and Vector2(rest.position).y<350.0,"boat floats in the surface region instead of falling to the floor")
 	await capture("01-calm-flotation")
 	var first_x := float(rest.position.x)
-	key(KEY_SHIFT,true)
-	key(KEY_D,true)
-	if not await phase("gentle forward throttle",72): return false
-	var gentle: Dictionary = ui.actor_observation(1).get("boat",{})
-	check(bool(gentle.get("gentle",false)) and float(gentle.get("throttle",99.0))>0.3 \
-		and float(gentle.get("throttle",99.0))<=0.351,"Shift supplies a distinct gentle throttle through ordinary keyboard input")
-	key(KEY_SHIFT,false)
+	key(KEY_W,true)
 	if not await phase("forward throttle",72): return false
-	key(KEY_D,false)
+	var ordinary: Dictionary = ui.actor_observation(1).get("boat",{})
+	check(float(ordinary.get("throttle",0.0))>0.5 and ordinary.get("boost_multiplier")==1.0,"W supplies ordinary body-axis throttle")
+	key(KEY_W,false)
+	key(KEY_SPACE,true)
+	key(KEY_SHIFT,true)
+	if not await phase("boosted forward thrust",72): return false
+	var boosted: Dictionary = ui.actor_observation(1).get("boat",{})
+	check(float(boosted.get("throttle",0.0))>0.5 and boosted.get("boost_multiplier")==1.5,"Space and Shift reach the actual boat controller")
+	key(KEY_SHIFT,false)
+	key(KEY_SPACE,false)
 	var forward: Dictionary = ui.body_state(1)
 	check(float(forward.position.x)>first_x+1.0 and float(forward.linear_velocity.x)>0.5,"keyboard forward throttle accelerates and translates the real hull")
 	if not await phase("neutral coasting",60): return false
@@ -193,9 +196,9 @@ func _flotation_and_drive() -> bool:
 	check(absf(float(ui.actor_observation(1).get("boat",{}).get("throttle",99.0)))<0.01,"neutral releases the physical propulsor")
 	check(float(coast.position.x)>float(forward.position.x),"neutral retains momentum while Water resists the hull")
 	check(absf(float(coast.linear_velocity.x))<absf(float(forward.linear_velocity.x))+1.0,"coasting does not add forward speed")
-	key(KEY_A,true)
-	if not await phase("reverse and braking",120): return false
-	key(KEY_A,false)
+	key(KEY_S,true)
+	if not await phase("reverse and braking",180): return false
+	key(KEY_S,false)
 	check(float(ui.body_state(1).linear_velocity.x)<0.0,"reverse thrust overcomes coast and drives astern")
 	host.test_focus = false
 	if not await phase("focus-loss neutral coasting",18): return false
@@ -214,6 +217,16 @@ func _flotation_and_drive() -> bool:
 	if not await phase("loaded flotation",120): return false
 	check(float(ui.body_state(1).position.y)<370.0,"loaded boat remains bounded in Water")
 	await capture("02-loaded-boat")
+	key(KEY_A,true)
+	if not await phase("independent anticlockwise torque",18): return false
+	var left: Dictionary = ui.actor_observation(1).get("boat",{})
+	check(float(left.get("steering_torque",0.0))<0.0 and absf(float(left.get("throttle",99.0)))<0.01,"A rotates without commanding thrust")
+	key(KEY_A,false)
+	key(KEY_D,true)
+	if not await phase("independent clockwise torque",18): return false
+	var right: Dictionary = ui.actor_observation(1).get("boat",{})
+	check(float(right.get("steering_torque",0.0))>0.0 and absf(float(right.get("throttle",99.0)))<0.01,"D rotates without commanding thrust")
+	key(KEY_D,false)
 	return true
 
 func _waves_edit_and_save() -> bool:

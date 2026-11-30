@@ -17,17 +17,19 @@ do not establish Windows 11 / TITAN RTX playfeel acceptance.
 ## Start and pilot
 
 Extract the complete Windows ZIP to a new folder and open **Open Pixelboats.cmd**.
-The launcher verifies the delivered files and opens the ordinary shared Workbench
-at the authored inlet. No compilation, Python installation or other evaluator
+The launcher verifies the sealed files, prepares a separate short-path runnable
+copy for Godot's mutable imports, and opens the ordinary shared Workbench at the
+authored inlet. The sealed payload stays unchanged for repeat launches. No compilation, Python installation or other evaluator
 package is needed. Let the scenario finish installing, then press **P** to play.
 
 | Control | Action |
 |---|---|
-| D / Right | Forward throttle |
-| A / Left | Reverse / braking thrust |
+| W / Up / Space | Forward body-axis thrust |
+| S / Down | Reverse thrust |
+| A/D or Left/Right | Anticlockwise / clockwise torque |
 | Release movement | Neutral and coasting |
-| Shift with throttle | Gentle throttle |
-| Q / E | Trim the propulsor angle |
+| Shift with throttle | 1.5× thrust boost |
+| Q / E | Optional propulsor trim |
 | P | Pause or resume |
 | Boating panel reset | Restore the selected boat or complete authored start |
 | Existing Workbench painting tools | Edit the Water, ground and obstacles during play |
@@ -51,9 +53,11 @@ the Loaded profile. Check that the change in inertia, draft and response is
 readable, and that a stationary boat does not acquire unexplained energy.
 
 Return to the inlet and approach the breakwater. Compare Coastal and Rough Inlet;
-time the throttle against approaching crests. Try trim under power, a hard
+time the throttle against approaching crests. Try A/D pitch control under power
+and in air, a hard
 landing, bow stuffing, grounding and capsize recovery. The propulsor requires
-water contact, so air time does not grant sustained engine thrust. Reset quickly
+water contact, so airtime does not grant engine thrust. Independent bounded
+steering torque is a gameplay assist available in air. Reset quickly
 after failure and verify that controls return immediately.
 
 Use the current channel to compare neutral drift, powered advance and reverse.

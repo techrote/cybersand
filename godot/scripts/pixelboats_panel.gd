@@ -59,8 +59,8 @@ func mount(workbench: Control) -> void:
 	wb._button(strip,"Pilot / follow boat",pilot_boat)
 	wb._button(strip,"Reset boat",reset_boat)
 	wb._button(strip,"Boating settings…",open)
-	metrics.text = "A/D throttle · Shift gentle · Q/E propulsor trim · P pause · R reset · F camera"
-	metrics.tooltip_text = "Release throttle to coast. Trim steers the propulsor, not a self-righting force. Brush / Eraser remain usable during play."
+	metrics.text = "W/Space thrust · S reverse · A/D rotate · Shift boost · P pause · R reset"
+	metrics.tooltip_text = "Release to coast. A/D apply independent pitch torque even in air; Q/E optionally trim the propulsor. Brush / Eraser remain usable during play."
 	strip.add_child(metrics)
 
 func _caption(parent: Control, text: String, size: int = 14) -> Label:
@@ -272,7 +272,7 @@ func installed() -> void:
 		_launch_scene = ""
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
-		wb.message = "%s ready · P to play. D/A throttle, Shift gentle, Q/E propulsor trim. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		wb.message = "%s ready · P to play. W/Space thrust, S reverse, A/D rotate, Shift boost. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
 		print("PIXELBOATS_SCENE_READY ",JSON.stringify({"scene":_installed_scene,"boat":_first_boat(),
 			"world_generation":int(wb.host.last_uploaded_world_generation),"paused":wb.host.paused}))
 
@@ -427,6 +427,6 @@ func refresh(context: Dictionary) -> void:
 	var velocity: Vector2 = state.get("linear_velocity",Vector2.ZERO)
 	var angle := float(state.get("rotation",0.0))
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
-		"Paused" if wb.host.paused else "D/A throttle · Shift gentle · Q/E trim",
+		"Paused" if wb.host.paused else "W/Space thrust · S reverse · A/D rotate · Shift boost",
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
 	metrics.tooltip_text = _status+"\nNative tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
