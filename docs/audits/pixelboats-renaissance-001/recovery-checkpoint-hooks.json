@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "note": "Apply guarded replacements to C's recovered header/cpp. Exactly one occurrence of each old string is required.",
+  "replacements": [
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "old": "    void water_driver_before_tick();",
+      "replacement": "    void water_driver_before_tick();\n    [[nodiscard]] Dictionary capture_pixelboats_checkpoint() const;"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "old": "        bool continuation = false, continuation_dirty = false;",
+      "replacement": "        bool continuation = false, continuation_dirty = false;\n        bool pixelboats_checkpoint = false;\n        WaterDriverState checkpoint_driver{};"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.hpp",
+      "old": "    std::unique_ptr<PendingLiquidWorld> pending_liquid_world_;",
+      "replacement": "    static void stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved);\n    std::unique_ptr<PendingLiquidWorld> pending_liquid_world_;"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "old": "    ClassDB::bind_method(D_METHOD(\"get_water_driver\"), &CyberNativeCellWorld::get_water_driver);",
+      "replacement": "    ClassDB::bind_method(D_METHOD(\"get_water_driver\"), &CyberNativeCellWorld::get_water_driver);\n    ClassDB::bind_method(D_METHOD(\"capture_pixelboats_checkpoint\"), &CyberNativeCellWorld::capture_pixelboats_checkpoint);"
+    },
+    {
+      "path": "godot/native_extension/cyber_native_cell_world.cpp",
+      "old": "#include \"water_driver_coupling.inc\"",
+      "replacement": "#include \"water_driver_coupling.inc\"\n#include \"pixelboats_checkpoint.inc\""
+    }
+  ]
+}

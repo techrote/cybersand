@@ -262,6 +262,8 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 	if model != &"":
 		if model not in Boat.IDS: return wb.refuse("Unknown vessel model.")
 		actor.model = str(model)
+		actor.hash = Setup.ActorCatalog.definition_hash(str(model))
+		actor.control = Setup.ActorCatalog.default_control(str(model))
 	actor.options = _profile_options(str(settings.feel),StringName(str(actor.model)))
 	if not _spray_owned:
 		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
@@ -365,7 +367,8 @@ func _profile_options(id: String, model: StringName = Boat.ID) -> Dictionary:
 
 func change_feel(id: String) -> bool:
 	if Config.item(Config.FEELS,id).is_empty(): return wb.refuse("Unknown physical-feel profile.")
-	return _apply_options(_profile_options(id),id)
+	var model := StringName(str(wb.actor(wb.applied,_first_boat()).get("model",Boat.ID)))
+	return _apply_options(_profile_options(id,model),id)
 
 func apply_hull_fields() -> bool:
 	var id := _first_boat()
@@ -374,7 +377,10 @@ func apply_hull_fields() -> bool:
 	options.mass_multiplier = mass.value
 	options.inertia_multiplier = inertia.value
 	options["hydromechanics"] = {"density":float(Boat.hydro_defaults().density)*flotation.value,"drag":drag.value,"slam":slam.value}
-	options["boat"] = {"thrust_multiplier":thrust.value,"throttle_slew":response.value}
+	var rig: Variant = selected_rig()
+	options["boat"] = rig.pixelboat_state().get("parameters",options.get("boat",Boat.boat_defaults())).duplicate(true) if rig != null else options.get("boat",Boat.boat_defaults()).duplicate(true)
+	options.boat.thrust_multiplier = thrust.value
+	options.boat.throttle_slew = response.value
 	return _apply_options(options,str(_settings().feel))
 
 func _apply_options(options: Dictionary, profile_id: String) -> bool:

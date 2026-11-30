@@ -65,7 +65,8 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
 				_members[-1]["hydromechanics"]=hydro.duplicate(true)
 				_members[-1]["hydromechanical_probe"]=Vector2(physical_definition.get("propulsor_mount",Vector2.ZERO)) if part==0 else Vector2.ZERO
-			_hydro_rigs.append(rigs[actor_slot] if part==0 and hydro!=null else null)
+				if part==0 and StringName(str(physical_definition.id)) in BoatProfile.IDS: _members[-1]["dynamic_mass"]=true
+			_hydro_rigs.append(rigs[actor_slot] if hydro!=null else null)
 			_rects.append(rectangles)
 			for rect: Dictionary in rectangles:
 				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
@@ -130,6 +131,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
 	var states := PackedFloat64Array()
+	var geometry := PackedFloat64Array()
 	var bodies: Array[Dictionary] = []
 	var history: Array[Dictionary] = []
 	var display_poses: Array[Transform2D] = []
@@ -139,7 +141,8 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		if direct == null: return {}
 		var pose: Transform2D = direct.transform
 		display_poses.append(pose)
-		var com: Vector2 = pose * direct.center_of_mass_local
+		var local_com: Vector2 = _bodies[slot].center_of_mass if _bodies[slot].center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
+		var com: Vector2 = pose * local_com
 		# Frozen provisional bodies have zero inverse mass. Read the authored
 		# server properties directly, also for a hull with a custom COM.
 		var mass: float = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_MASS)
@@ -150,10 +153,17 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		if not is_finite(mass) or not is_finite(inertia) or not is_finite(gravity) or not is_finite(friction) or mass <= 0 or inertia <= 0: return {}
 		var member: Dictionary = _members[slot].duplicate()
 		member.merge({"gravity":gravity, "external_drive":drives[slot]})
+		if member.has("hydromechanics"):
+			member["hydromechanical_probe"]=Vector2(member.hydromechanical_probe)-local_com
+			member["hydromechanical_com_offset"]=local_com
+			if bool(member.get("dynamic_mass",false)):
+				member["pixelboat_flood"]=_hydro_rigs[slot].pixelboat_flood_settings()
 		bodies.append(member)
-		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
+		history.append({"pose":pose, "com":com, "local_com":local_com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
+			var relative: Vector2=Vector2(rectangle.center)-local_com
+			geometry.append_array(PackedFloat64Array([relative.x,relative.y,rectangle.size.x,rectangle.size.y]))
 			var center: Vector2 = pose * Vector2(rectangle.center)
 			states.append_array(PackedFloat64Array([proxy_id, center.x, center.y, pose.get_rotation(),
 				rectangle.size.x, rectangle.size.y, direct.linear_velocity.x, direct.linear_velocity.y,
@@ -161,7 +171,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 			proxy_id += 1
 	_serial = serial
 	_history[serial % _history.size()] = {"serial":serial, "bodies":history, "step":manual_step_count()}
-	return {"session":_session, "epoch":_epoch, "states":states, "geometry":_geometry.duplicate(), "bodies":bodies, "display_poses":display_poses}
+	return {"session":_session, "epoch":_epoch, "states":states, "geometry":geometry, "bodies":bodies, "display_poses":display_poses}
 
 
 # Copied sample geometry for comparing a published result with the actual
@@ -224,6 +234,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
 		elif row.has("hydromechanics"):
 			return _refuse("hydromechanics")
+		if row.has("flooding") and (not bool(member.get("dynamic_mass",false)) or not row.flooding is Dictionary): return _refuse("flooding")
 		if not row.get("sample") is int or row.sample < 0 or row.sample >= SAMPLE_SERIAL_LIMIT: return _refuse("sample")
 		for key: String in ["impulse","correction","com"]:
 			if not row.get(key) is Vector2 or not Vector2(row[key]).is_finite(): return _refuse("wrench")
@@ -245,17 +256,21 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		if direct == null: return _refuse("retired")
 		var pose: Transform2D = direct.transform
 		if not pose.is_finite(): return _refuse("nonfinite_pose")
+		var current_com: Vector2=_bodies[slot].center_of_mass if _bodies[slot].center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
+		if bool(member.get("dynamic_mass",false)) and (not is_equal_approx(_bodies[slot].mass,float(sample.mass)) or not is_equal_approx(_bodies[slot].inertia,float(sample.inertia)) or current_com!=sample.local_com):
+			actions.append({"id":row.id,"sample":serial,"refusal":"mass_properties_changed"})
+			continue
 		if not _within_sample_geometry(slot, sample.pose, pose):
 			actions.append({"id":row.id, "sample":serial, "refusal":"geometry"})
 			continue
 		var correction: Vector2 = row.correction
 		if correction.length_squared() <= MOTION_EPSILON_SQUARED: correction = Vector2.ZERO
-		var torque: float = float(row.torque) + (row.com - pose * direct.center_of_mass_local - correction).cross(row.impulse)
+		var torque: float = float(row.torque) + (row.com - pose * current_com - correction).cross(row.impulse)
 		var scale: float = 1.0 / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
 			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction,
-			"hydromechanics":row.get("hydromechanics",{}).duplicate(true)})
+			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
 	_last_snapshot = snapshot_serial
@@ -266,7 +281,9 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		_accepted_samples[slot] = action.sample
 		_apply(slot, action)
 		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
-			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics)
+			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics,int(_members[slot].part_index))
+		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.flooding.is_empty():
+			_hydro_rigs[slot].accept_pixelboat_flooding(action.flooding)
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied

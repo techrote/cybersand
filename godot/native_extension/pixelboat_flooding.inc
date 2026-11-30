@@ -170,6 +170,7 @@ Dictionary CyberNativeCellWorld::pixelboat_flood_result(std::size_t id) const {
 }
 Dictionary CyberNativeCellWorld::get_pixelboat_flooding_state() const {
     Dictionary out;out["version"]=1;out["generation"]=static_cast<std::int64_t>(liquid_policy_session_generation_);
+    out["tick"]=world_?static_cast<std::int64_t>(world_->completed_tick_index()):0;
     out["cell_count"]=static_cast<std::int64_t>(cybersand::pixelboat::kCellCount);
     Array owners;std::uint64_t total=0;
     if (workbench_) for (std::size_t id=1;id<workbench_->sample.owners.size();++id) {

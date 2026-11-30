@@ -220,7 +220,7 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 		row.vy = velocity.y
 	var flooding: Dictionary = telemetry.get("flooding",{})
 	_finite_number(row,"water_quantity",flooding.get("quantity"))
-	var hydro: Dictionary = telemetry.get("hydromechanics",{})
+	var hydro: Dictionary = telemetry.get("hydromechanics",telemetry.get("hydro",{}))
 	var impulse: Variant = hydro.get("buoyancy_impulse")
 	var delta: float = float(context.get("physics_delta",0.0))
 	if impulse is Vector2 and impulse.is_finite() and delta > 0:

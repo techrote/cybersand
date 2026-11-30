@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "mission": "PIXELBOATS-RENAISSANCE-001",
+  "checkpoint": 1,
+  "request": "Requalify recovered source on pinned GitHub-hosted Linux and Windows; preserve original failures; Draft/HOLD; no automatic merge",
+  "dimensions": "height x width",
+  "principal": [
+    1024,
+    8192
+  ]
+}

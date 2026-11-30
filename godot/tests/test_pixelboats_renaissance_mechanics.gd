@@ -1,0 +1,230 @@
+extends "res://tests/test_pixelboats_hydromechanics.gd"
+const MassModel=preload("res://scripts/pixelboat_mass.gd")
+const Gear=preload("res://scripts/pixelboat_equipment.gd")
+var chosen_model: StringName=Boat.ID
+var semantic_steps: int=0
+var step_times: Array[int]=[]
+
+func pure_witnesses() -> void:
+	for id: StringName in Boat.IDS:
+		var definition:=Boat.definition(id)
+		check(Rig.validate_definition(definition).is_empty(),"vessel validates: "+str(id))
+		check(definition.parts.size()==5 and definition.joints.size()==8,"bounded real apparatus topology: "+str(id))
+	var left:=MassModel.properties(3.5,700.0,1.2,Vector2(-8,2))
+	var right:=MassModel.properties(3.5,700.0,1.2,Vector2(8,2))
+	check(is_equal_approx(left.mass,right.mass) and left.center_of_mass_local.x<0.0 and right.center_of_mass_local.x>0.0,"trim redistributes actual mass without adding mass")
+	var velocity:=Vector2(20,-7)
+	var angular: float=1.2
+	var rotation: float=0.4
+	var shifted:=MassModel.transition(left,right,velocity,angular,rotation)
+	var momentum: Vector2=float(left.mass)*velocity
+	var angular_momentum: float=float(left.inertia)*angular+Vector2(left.center_of_mass_local).rotated(rotation).cross(momentum)
+	check(Vector2(shifted.linear_momentum).distance_to(momentum)<0.0001 and absf(float(shifted.angular_momentum_about_hull_origin)-angular_momentum)<0.0001,"internal mass motion preserves linear and angular momentum")
+	var flooded:=MassModel.properties(3.5,700.0,1.2,Vector2(-8,2),{"mass":2.0,"center_of_mass_local":Vector2(-7,1),"inertia":12.0})
+	check(is_equal_approx(flooded.mass,left.mass+2.0) and flooded.center_of_mass_local.x<left.center_of_mass_local.x,"asymmetric real Water loading changes mass and COM")
+	var exchanged:=MassModel.transition(left,left,Vector2(20,0),0.0,0.0,20.0,20.0,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO)
+	check(exchanged.linear_velocity.x>=0.0 and exchanged.linear_velocity.x<20.0 and Vector2(exchanged.momentum_residual).length()<0.0001,"large equal ingress and comoving bilge remain dissipative without reversal")
+	var controller:=BoatController.new()
+	check(controller.configure(Boat.boat_defaults()),"default controller configures")
+	var response: Dictionary={}
+	for step: int in 60: response=controller.advance({"boat":{"pump":true}},0.0,Vector2(-26,4),1.0,DT)
+	check(is_equal_approx(response.gravity_multiplier,2.5),"Pump reaches bounded effective gravity")
+	response=controller.advance({"boat":{"pump":true,"unweight":true}},0.0,Vector2(-26,4),1.0,DT)
+	check(response.gravity_multiplier==1.0,"simultaneous weight modifiers cancel immediately")
+	for step: int in 60: response=controller.advance({"boat":{"unweight":true}},0.0,Vector2(-26,4),1.0,DT)
+	check(is_equal_approx(response.gravity_multiplier,0.2),"Unweight reaches bounded effective gravity")
+	controller.cancel()
+	check(controller.gravity_multiplier==1.0 and controller.throttle==0.0,"revocation clears transient demand")
+	response=controller.advance({"move":Vector2.RIGHT,"boat":{"brace":true}},0.0,Vector2(-26,4),0.0,DT,2.0,700.0)
+	check(response.force==Vector2.ZERO and response.steering_torque>0.0 and response.brace_torque<0.0,"independent steering and angular damping remain available in air")
+	var slack:=Gear.tether(Vector2.ZERO,Vector2(4,0),Vector2.ZERO,Vector2.ZERO,10,2,180,28,3500,5000,DT,1)
+	var taut:=Gear.tether(Vector2.ZERO,Vector2(20,0),Vector2.ZERO,Vector2.ZERO,10,2,180,28,3500,5000,DT,1)
+	var broken:=Gear.tether(Vector2.ZERO,Vector2(50,0),Vector2.ZERO,Vector2.ZERO,10,2,180,28,3500,100,DT,1)
+	check(slack.force==Vector2.ZERO and slack.load==0.0,"unilateral tether permits slack")
+	check(Vector2(taut.force).is_finite() and taut.load>0.0 and taut.load<=3500.0,"taut tether gives bounded physical force")
+	check(broken.broken and broken.force==Vector2.ZERO,"deliberate overload breaks rather than locking pose")
+
+func actor(mass: float=1.0,position: Vector2=Vector2(104,86),angle: float=0.0) -> Dictionary:
+	var result:=super.actor(mass,position,angle)
+	result.model=str(chosen_model)
+	result.workbench_control=Registry.default_control(str(chosen_model))
+	result.workbench_control.source="human"
+	return result
+
+func real_step(action: Dictionary={}) -> bool:
+	var start: int=Time.get_ticks_usec()
+	var command: Dictionary={"move":Vector2.ZERO,"effort":1.0,"boat":{}}
+	command.merge(action,true)
+	if not session.submit_workbench_action(101,command,{"q":false,"e":false,"s":false,"boost":false},false):
+		check(false,"actual human boat action admitted"); return false
+	session.advance(DT)
+	var sample:=session.pack_workbench_sample()
+	if not world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,sample.session,sample.epoch,true):
+		check(false,"dynamic native sample accepted at step "+str(session.tick)); return false
+	world.water_driver_before_tick()
+	if not world.simulation_tick(): check(false,"native semantic tick"); return false
+	session.apply_workbench_results(session.tick,world.workbench_coupling_results())
+	if not session.bridge.last_application.accepted: check(false,"copied native result accepted: "+str(session.bridge.last_application)); return false
+	session.bridge.step()
+	session.complete_step()
+	semantic_steps+=1
+	step_times.append(Time.get_ticks_usec()-start)
+	for part: Dictionary in session.observation(0).parts:
+		if not Vector2(part.position).is_finite() or not Vector2(part.velocity).is_finite() or not is_finite(float(part.rotation)):
+			check(false,"all actual equipment body states finite"); return false
+	return true
+
+func steps(count: int,action: Dictionary={}) -> bool:
+	for step: int in count:
+		if not real_step(action): return false
+	return true
+
+func pulse(key: String) -> bool:
+	return real_step({"boat":{key:true}}) and real_step()
+
+func control_witnesses() -> void:
+	if not start_boat() or not steps(240): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var body: RigidBody2D=rig.bodies()[0]
+	var initial_mass: float=body.mass
+	var initial_inertia: float=body.inertia
+	var rest: Dictionary=session.observation(0)
+	check(absf(rest.velocity.y)<25.0 and rest.position.y>70.0 and rest.position.y<120.0,"real equipped workboat reaches floating equilibrium")
+	if not steps(90,{"boat":{"pump":true}}): return
+	var pumped: Dictionary=session.observation(0)
+	check(body.mass==initial_mass and body.inertia==initial_inertia and is_equal_approx(pumped.boat.gravity_multiplier,2.5),"Pump preserves actual inertia and mass")
+	check(pumped.position.y>rest.position.y+1.0,"Pump measurably increases immersion")
+	if not steps(90,{"boat":{"unweight":true}}): return
+	var unweighted: Dictionary=session.observation(0)
+	check(body.mass==initial_mass and is_equal_approx(unweighted.boat.gravity_multiplier,0.2) and unweighted.position.y<pumped.position.y,"Unweight changes force balance and rises without mass change")
+	if not steps(30,{"boat":{"pump":true,"unweight":true}}): return
+	check(session.observation(0).boat.gravity_multiplier==1.0,"combined held modifiers are neutral in actual runtime")
+	rig.cancel()
+	check(rig._boat_controller.gravity_multiplier==1.0,"focus/pause cancellation clears effective gravity")
+	for actual: RigidBody2D in rig.bodies():
+		check(PhysicsServer2D.body_get_constant_force(actual.get_rid())==Vector2.ZERO and PhysicsServer2D.body_get_constant_torque(actual.get_rid())==0.0,"cancellation clears hull and equipment constant forces")
+	metrics.gravity={"rest":rest.position,"pumped":pumped.position,"unweighted":unweighted.position,"mass":initial_mass,"inertia":initial_inertia}
+	if not start_boat() or not steps(180): return
+	if not steps(90,{"move":Vector2.UP}): return
+	check(session.observation(0).velocity.x>2.0,"normal forward thrust moves actual equipped vessel")
+	if not steps(90,{"move":Vector2.DOWN}): return
+	check(session.observation(0).boat.throttle<0.0,"reverse authority is actual force demand")
+	if not steps(20,{"move":Vector2.RIGHT}): return
+	var spin: float=absf(session.observation(0).angular_velocity)
+	if not steps(30,{"boat":{"brace":true}}): return
+	check(absf(session.observation(0).angular_velocity)<spin+0.1,"Brace damps actual angular motion")
+
+func equipment_witnesses() -> void:
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var dry_mass: float=rig.bodies()[0].mass
+	if not pulse("ballast"): return
+	check(rig.bodies()[0].mass>dry_mass,"B adds actual vessel ballast mass")
+	if not steps(100,{"trim":1.0}): return
+	check(rig.bodies()[0].center_of_mass.x>1.0 and rig.bodies()[0].inertia>0.0,"Q/E move actual ballast COM and inertia")
+	var before_mass: float=rig.pixelboat_state().attached_mass
+	if not pulse("drop"): return
+	check(rig.pixelboat_state().payload_count==1 and rig.bodies().size()==5 and rig.physical_joint_count()==6,"first payload remains an independent body after two real joints retire")
+	check(rig.pixelboat_state().attached_mass<before_mass,"released payload mass leaves the attached vessel")
+	if not pulse("drop") or not pulse("drop"): return
+	check(rig.pixelboat_state().payload_count==0 and rig.physical_joint_count()==4,"finite payload inventory cannot duplicate mass")
+	if not pulse("anchor") or not steps(90,{"move":Vector2.UP,"boat":{"pump":true}}): return
+	check(rig.pixelboat_state().anchor_state in ["laboratory","broken"] and is_finite(float(rig.pixelboat_state().anchor_load)),"anchor receives sustained thrust and Pump load")
+	if not real_step({"boat":{"kick":true}}): return
+	check(rig.pixelboat_state().kick_cooldown>0.0 and Vector2(rig.pixelboat_state().last_kick).length()>0.0,"Kick supplies a bounded actual impulse")
+	if not pulse("drogue") or not steps(90,{"move":Vector2.DOWN}): return
+	check(rig.pixelboat_state().drogue_state in ["deployed","broken"] and rig.physical_joint_count()==2,"physical drogue trails under reverse thrust with released stow joints")
+	var saved:=rig.export_pixelboat_state()
+	check(not saved.parameters.has("pump") and not saved.parameters.has("unweight") and saved.equipment.detached_parts.size()==3,"persistence stores apparatus and excludes held modifiers")
+	metrics.equipment=rig.pixelboat_state()
+	if not start_boat() or not steps(120): return
+	rig=session._rigs[0]
+	check(rig.set_pixelboat_parameters({"anchor_mode":"physical"}),"physical anchor mode admitted while stowed")
+	if not pulse("anchor") or not steps(120,{"boat":{"unweight":true}}): return
+	check(rig.pixelboat_state().anchor_state in ["physical","broken"] and rig.physical_joint_count()==6,"physical anchor is a released sinking body on a loaded tether")
+	metrics.physical_anchor=rig.pixelboat_state()
+
+func flooding_witnesses() -> void:
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var dry_mass: float=rig.bodies()[0].mass
+	check(rig.set_pixelboat_parameters({"valve_mask":1,"ingress_per_second":32.0}),"stern flooding valve configured")
+	if not steps(240): return
+	var flooded: Dictionary=rig.pixelboat_state()
+	var water_mass: float=float(flooded.get("water_mass",0.0))
+	check(water_mass>0.0 and rig.bodies()[0].mass>dry_mass and rig.pixelboat_owns_water(),"actual ingressed cellular Water increases actual inertial mass")
+	var receipt: Dictionary=flooded.flooding
+	check(not rig.accept_pixelboat_flooding(receipt),"duplicate flooding receipt cannot add mass twice")
+	check(rig.set_pixelboat_parameters({"valve_mask":0,"bilge":true,"bilge_per_second":64.0}),"valve closure and independent bilge configured")
+	if not steps(240): return
+	var recovered: Dictionary=rig.pixelboat_state()
+	check(float(recovered.water_mass)<water_mass,"bilge expels owned Water and reduces actual vessel mass")
+	metrics.flooding={"before":flooded,"after":recovered}
+
+func compound_witness() -> void:
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var water_driver: Dictionary=world.set_water_driver({"enabled":true,"region":Rect2i(320,80,16,150),
+		"amplitude":30.0,"period_ticks":64,"current":-2.0,"restart":true})
+	if not check(bool(water_driver.get("accepted",false)),"compound rough-water generator accepted"): return
+	check(rig.set_pixelboat_parameters({"ballast":3.0,"trim":0.8,"valve_mask":3,"bilge":true,"ingress_per_second":8.0}),"compound actual loading configured")
+	if not pulse("anchor") or not pulse("drogue"): return
+	var before: int=semantic_steps
+	var initial_joints: int=rig.physical_joint_count()
+	for step: int in 1800:
+		var buttons: Dictionary={"pump":step%240<80,"unweight":step%240>=120 and step%240<200,
+			"brace":step%90<30,"kick":step%100==0,"drop":step==100 or step==500,
+			"ballast":step in [350,700,1050,1400]}
+		var action: Dictionary={"move":Vector2(sin(step*0.02),-sin(step*0.008)),"trim":sin(step*0.004),"boat":buttons}
+		if not real_step(action): return
+		var state: Dictionary=rig.pixelboat_state()
+		if not is_finite(float(state.hull_mass)) or not is_finite(float(state.inertia)) or not is_finite(float(state.anchor_load)) or not is_finite(float(state.drogue_load)):
+			check(false,"compound finite force and mass properties"); return
+	check(semantic_steps-before==1800,"compound stress records 1800 actual semantic steps")
+	check(rig.bodies().size()==5 and rig.physical_joint_count()<=initial_joints,"compound equipment lifecycle remains bounded")
+	metrics.compound={"semantic_steps":semantic_steps-before,"duration_seconds":1800.0*DT,
+		"initial_body_count":5,"final_body_count":rig.bodies().size(),"initial_joints":initial_joints,
+		"final_joints":rig.physical_joint_count(),"final":rig.pixelboat_state()}
+
+func lifecycle_witnesses() -> void:
+	for model: StringName in Boat.IDS:
+		chosen_model=model
+		if not start_boat() or not steps(90): return
+		var rig: CyberPhysicalActorRig=session._rigs[0]
+		check(rig.bodies().size()==5 and rig.physical_joint_count()==8,"fresh vessel reconstructs all apparatus: "+str(model))
+	chosen_model=Boat.ID
+	for cycle: int in 3:
+		if not start_boat() or not steps(90) or not pulse("drop") or not pulse("anchor") or not pulse("drogue"): return
+		check(session._rigs[0].bodies().size()==5,"repeat teardown/recreation retains exact bounded body roster")
+
+func run() -> void:
+	pure_witnesses()
+	if "--pure" in OS.get_cmdline_user_args():
+		print("PIXELBOATS_RENAISSANCE_MECHANICS: %d checks, %d failures, 0 semantic steps" % [checks,failures])
+		quit(1 if failures else 0)
+		return
+	if not check(ClassDB.class_exists("CyberDemoBridge") and ClassDB.class_exists("RapierPhysicsServer2D"),"actual native and Rapier runtime available"):
+		quit(1)
+		return
+	checked=Contract.validate(Contract.parse(FileAccess.get_file_as_string("res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json")).definition)
+	bridge=ClassDB.instantiate(&"CyberDemoBridge")
+	host=Node2D.new()
+	root.add_child(host)
+	if failures==0: control_witnesses()
+	if failures==0: equipment_witnesses()
+	if failures==0: flooding_witnesses()
+	if failures==0: compound_witness()
+	if failures==0: lifecycle_witnesses()
+	if session!=null:
+		session.close()
+		session.free()
+	if host!=null: host.free()
+	if not step_times.is_empty():
+		step_times.sort()
+		metrics.step_timing_us={"count":step_times.size(),"p50":step_times[int(step_times.size()*0.5)],
+			"p95":step_times[mini(step_times.size()-1,int(step_times.size()*0.95))],"maximum":step_times[-1]}
+	metrics.total_semantic_steps=semantic_steps
+	metrics.simulated_seconds=semantic_steps*DT
+	print("PIXELBOATS_RENAISSANCE_METRICS ",JSON.stringify(plain(metrics)))
+	print("PIXELBOATS_RENAISSANCE_MECHANICS: %d checks, %d failures, %d semantic steps" % [checks,failures,semantic_steps])
+	quit(1 if failures else 0)

@@ -19,6 +19,12 @@ class QualificationEvidence(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.path = self.root / "qualification.json"
         text = {
+            "test_pixelboats_canvas_contract": "PIXELBOATS_CANVAS PASS assertions=47\n",
+            "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true\n",
+            "test_pixelboats_renaissance_contracts": "{\"suite\":\"pixelboats_renaissance_contracts\",\"checks\":100,\"failures\":0}\n",
+            "test_pixelboats_flooding": "{\"suite\":\"pixelboats_flooding\",\"checks\":100,\"failures\":0,\"semantic_ticks\":1200}\n",
+            "test_pixelboats_renaissance_mechanics": "PIXELBOATS_RENAISSANCE_MECHANICS: 100 checks, 0 failures, 1800 semantic steps\n",
+            "test_pixelboats_large_world": "PIXELBOATS_LARGE_WORLD_RESULT {\"passed\":true,\"checks\":100,\"failures\":[],\"extent\":[8192,1024],\"semantic_ticks\":4000,\"physical_ticks\":4000,\"furthest_x\":7984,\"far_edge_paint_acknowledged\":true,\"headless\":false}\n",
             "import": "Godot engine import complete\n",
             "test_pixelboats_worker": "PIXELBOATS_WORKER: 23 checks, 0 failures\n",
             "test_pixelboats_water_driver": "PIXELBOATS_WATER_DRIVER: PASS (269 checks, 0 failures)\n",

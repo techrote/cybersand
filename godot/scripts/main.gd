@@ -891,7 +891,8 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		policy: PackedInt32Array, normalize_water: bool, radius: int, response: String,
 		preserve_cells: bool = false, convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
-		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {}) -> bool:
+		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
+		pixelboat_checkpoint: Dictionary = {}) -> bool:
 	if shared_workbench == null: return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
@@ -941,6 +942,11 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		"maximum_rule_radius":radius,"workbench_response":response,"workbench_retain_cells":preserve_cells,
 		"workbench_sample":{"session":_microscenario_request_serial+1,"epoch":_physical_epoch+1,
 			"states":PackedFloat64Array(),"geometry":PackedFloat64Array(),"bodies":[],"emitters":[]}}
+	if not pixelboat_checkpoint.is_empty():
+		if preserve_cells or convert_liquid_inventory or not persistent_options.is_empty():
+			microscenario_error = "Pixelboats checkpoint requires a fresh paused owner."
+			return false
+		settings["workbench_checkpoint"] = pixelboat_checkpoint
 	if not persistent_options.is_empty():
 		settings["persistent_operation_id"] = str(persistent_options.get("operation_id",""))
 		settings["persistent_stage"] = bool(persistent_options.get("stage",false))

@@ -4,6 +4,7 @@ extends SceneTree
 # command path, prepared replacements and painting. Only OS focus is supplied
 # in headless mode; no body state, Water sample or force response is fabricated.
 const Config = preload("res://scripts/pixelboats_config.gd")
+const Boat = preload("res://scripts/pixelboat_profile.gd")
 const Scenes = preload("res://scripts/pixelboats_scenes.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
@@ -98,7 +99,7 @@ func key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(event)
 
 func release_keys() -> void:
-	for code: Key in [KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_Q,KEY_E,KEY_SHIFT]: key(code,false)
+	for code: Key in [KEY_W,KEY_A,KEY_S,KEY_D,KEY_SPACE,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_Q,KEY_E,KEY_SHIFT,KEY_CTRL,KEY_X,KEY_B,KEY_F,KEY_G,KEY_C,KEY_V]: key(code,false)
 
 func phase(label: String, ticks: int) -> bool:
 	var native_begin := native_tick()
@@ -134,11 +135,11 @@ func _static_contracts() -> void:
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var policy: PackedInt32Array = bridge.default_liquid_policy()
 	check(Config.MODEL in Catalog.ids() and Catalog.supports(Config.MODEL,"human"),"boat is an ordinary piloted catalogue model")
-	check(Catalog.proxy_count(Config.MODEL)==6 and Catalog.part_count(Config.MODEL)==1,"compound hull reserves six masks for one rigid body")
+	check(Catalog.proxy_count(Config.MODEL)==10 and Catalog.part_count(Config.MODEL)==5,"compound hull and four physical equipment bodies reserve ten stable masks")
 	for spec: Dictionary in Config.SCENES:
 		var candidate := Scenes.create(str(spec.id),policy)
 		check(Setup.validate(candidate).is_empty(),"authored scene validates: "+str(spec.id))
-		check(candidate.actors[0].model==Config.MODEL and candidate.selected==1,"scene selects its real boat: "+str(spec.id))
+		check(StringName(str(candidate.actors[0].model)) in Boat.IDS and candidate.selected==1,"scene selects its real boat: "+str(spec.id))
 		var recipe := Setup.rectangles(candidate)
 		check(not recipe.has("error") and recipe.runs.size()/5 <= Setup.MAX_RUNS,"bounded material recipe: "+str(spec.id))
 		check(Config.validate(JSON.parse_string(JSON.stringify(candidate.pixelboats))).is_empty(),"saved boating configuration round trip: "+str(spec.id))
@@ -180,13 +181,14 @@ func _flotation_and_drive() -> bool:
 	key(KEY_W,true)
 	if not await phase("forward throttle",72): return false
 	var ordinary: Dictionary = ui.actor_observation(1).get("boat",{})
-	check(float(ordinary.get("throttle",0.0))>0.5 and ordinary.get("boost_multiplier")==1.0,"W supplies ordinary body-axis throttle")
-	key(KEY_W,false)
+	check(float(ordinary.get("throttle",0.0))>0.5 and absf(float(ordinary.get("gravity_multiplier",0.0))-1.0)<0.02,"W supplies ordinary body-axis throttle")
 	key(KEY_SPACE,true)
 	key(KEY_SHIFT,true)
-	if not await phase("boosted forward thrust",72): return false
+	if not await phase("thrust with Unweight and Brace",72): return false
 	var boosted: Dictionary = ui.actor_observation(1).get("boat",{})
-	check(float(boosted.get("throttle",0.0))>0.5 and boosted.get("boost_multiplier")==1.5,"Space and Shift reach the actual boat controller")
+	check(float(boosted.get("throttle",0.0))>0.5 and float(boosted.get("gravity_multiplier",1.0))<0.5 and bool(boosted.get("brace",false)),
+		"Space lowers effective weight and Shift braces while W supplies thrust")
+	key(KEY_W,false)
 	key(KEY_SHIFT,false)
 	key(KEY_SPACE,false)
 	var forward: Dictionary = ui.body_state(1)

@@ -1,0 +1,242 @@
+extends RefCounted
+const Profile=preload("res://scripts/pixelboat_profile.gd")
+const Controller=preload("res://scripts/pixelboat_controller.gd")
+const Mass=preload("res://scripts/pixelboat_mass.gd")
+const Equipment=preload("res://scripts/pixelboat_equipment.gd")
+var rig: Node2D
+var equipment: RefCounted
+var settings: Dictionary={}
+var flood_settings: Dictionary={"version":1,"valve_mask":0,"bilge":false,"ingress_per_second":12.0,"bilge_per_second":18.0}
+var flood: Dictionary={}
+var pending_flood: Dictionary={}
+var mass_properties: Dictionary={}
+var base_mass: float=0.0
+var base_inertia: float=0.0
+var ballast: float=0.0
+var trim: float=0.0
+var applied_ballast: float=0.0
+var applied_trim: float=0.0
+var previous_buttons: Dictionary={}
+var previous_velocity:=Vector2.ZERO
+var acceleration:=Vector2.ZERO
+var last_transition: Dictionary={}
+var diagnostics: Dictionary={}
+var external_drives: Array[bool]=[]
+
+func configure(owner: Node2D,tuning: Dictionary) -> bool:
+	rig=owner
+	settings=Profile.resolved_tuning(tuning)
+	if settings.is_empty(): return false
+	equipment=Equipment.new()
+	equipment.configure(rig,settings)
+	base_mass=rig._parts[0].mass
+	base_inertia=rig._parts[0].inertia
+	mass_properties=Mass.properties(base_mass,base_inertia,0.0,Vector2.ZERO)
+	ballast=clampf(float(settings.ballast),0.0,float(equipment.geometry.ballast_capacity))
+	trim=float(settings.trim)
+	_apply_loading(false)
+	return not mass_properties.is_empty()
+
+func parameters(value: Dictionary) -> bool:
+	var candidate: Dictionary=settings.duplicate(true)
+	var water: Dictionary=flood_settings.duplicate(true)
+	for key: Variant in value:
+		if key in ["valve_mask","bilge","ingress_per_second","bilge_per_second"]: water[key]=value[key]
+		else: candidate[key]=value[key]
+	if not Profile.validate_boat(candidate).is_empty() or not _valid_flood_settings(water): return false
+	if float(candidate.ballast)>float(equipment.geometry.ballast_capacity): return false
+	if candidate.anchor_mode!=settings.anchor_mode and equipment.anchor_state!="stowed": return false
+	settings=candidate
+	flood_settings=water
+	ballast=float(settings.ballast)
+	trim=float(settings.trim)
+	rig._boat_controller.tuning=settings.duplicate(true)
+	equipment.settings=settings.duplicate(true)
+	return true
+
+static func _valid_flood_settings(value: Variant) -> bool:
+	if not value is Dictionary or value.size()!=5 or not value.has_all(["version","valve_mask","bilge","ingress_per_second","bilge_per_second"]): return false
+	return value.version is int and value.version==1 and value.valve_mask is int and value.valve_mask>=0 and value.valve_mask<=3 and value.bilge is bool \
+		and Profile._range(value.ingress_per_second,0.0,32.0) and Profile._range(value.bilge_per_second,0.0,64.0)
+
+func accept_flood(value: Dictionary) -> bool:
+	if not value.get("generation",null) is int or not value.get("revision",null) is int or int(value.revision)<0: return false
+	if not Profile._range(value.get("mass",null),0.0,32.0) or not Profile._range(value.get("inertia",null),0.0,10000.0): return false
+	var center: Variant=value.get("center_of_mass_local",null)
+	if not center is Vector2 or not center.is_finite() or center.length()>64.0: return false
+	var incoming: Variant=value.get("incoming_velocity",Vector2.ZERO)
+	if not incoming is Vector2 or not incoming.is_finite(): return false
+	var previous: Dictionary=pending_flood if not pending_flood.is_empty() else flood
+	if previous.has("generation") and (int(previous.generation)!=int(value.generation) or int(value.revision)<=int(previous.revision)): return false
+	pending_flood=value.duplicate(true)
+	return true
+
+func owns_water() -> bool:
+	return float(flood.get("mass",0.0))>0.0 or float(pending_flood.get("mass",0.0))>0.0
+
+func _ballast_position(value: float) -> Vector2:
+	return Vector2(value*float(equipment.geometry.ballast_travel),float(equipment.geometry.ballast_height))
+
+func _transition(next: Dictionary,added: float,removed: float,incoming: Vector2,source: Vector2,
+		conserve: bool,outgoing_source: Vector2=Vector2.INF) -> void:
+	if next.is_empty():
+		rig.fault="Pixelboat loading exceeded the bounded mass-property contract."
+		return
+	# Unchanged properties do not wake sleeping bodies or reset solver state.
+	if next==mass_properties and added==0.0 and removed==0.0: return
+	var body: RigidBody2D=rig._parts[0]
+	var pose: Transform2D=equipment._pose(0)
+	var velocity: Vector2=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var angular: float=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	var receipt:=Mass.transition(mass_properties,next,velocity,angular,pose.get_rotation(),added,removed,incoming,source,outgoing_source)
+	if conserve and receipt.is_empty():
+		rig.fault="Pixelboat momentum update produced invalid state."
+		return
+	body.center_of_mass_mode=RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM
+	body.mass=float(next.mass)
+	body.inertia=float(next.inertia)
+	body.center_of_mass=Vector2(next.center_of_mass_local)
+	if conserve:
+		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,receipt.linear_velocity)
+		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,receipt.angular_velocity)
+	PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_SLEEPING,false)
+	rig._inertias[0]=float(next.inertia)
+	mass_properties=next
+	last_transition=receipt
+	last_transition["added_mass"]=added
+	last_transition["removed_mass"]=removed
+
+func _apply_loading(conserve: bool=true) -> void:
+	if ballast!=applied_ballast or trim!=applied_trim:
+		var next:=Mass.properties(base_mass,base_inertia,ballast,_ballast_position(trim),flood)
+		var delta_mass: float=ballast-applied_ballast
+		var source:=_ballast_position(trim if delta_mass>=0.0 else applied_trim)
+		var pose: Transform2D=equipment._pose(0)
+		var incoming: Vector2=equipment._velocity(0,pose*source)
+		_transition(next,maxf(0.0,delta_mass),maxf(0.0,-delta_mass),incoming,source,conserve)
+		applied_ballast=ballast
+		applied_trim=trim
+	if not pending_flood.is_empty():
+		var next:=Mass.properties(base_mass,base_inertia,ballast,_ballast_position(trim),pending_flood)
+		var delta_mass: float=float(pending_flood.mass)-float(flood.get("mass",0.0))
+		var added: float=maxf(0.0,delta_mass)
+		var removed: float=maxf(0.0,-delta_mass)
+		# Skipped observations use cumulative transfer counters. Absolute loading
+		# replaces mass, so repeated observations cannot add the same water twice.
+		if flood.is_empty() or flood.has("ingress_total") or flood.has("cumulative_ingress"):
+			var quantum: float=maxf(1.0,float(pending_flood.get("quantity_per_cell",1)))
+			var density: float=float(pending_flood.get("water_density",0.02))
+			var in_count: float=float(pending_flood.get("ingress_total",pending_flood.get("cumulative_ingress",0)))
+			var out_count: float=float(pending_flood.get("discharge_total",pending_flood.get("cumulative_discharge",0)))
+			var old_in: float=float(flood.get("ingress_total",flood.get("cumulative_ingress",0)))
+			var old_out: float=float(flood.get("discharge_total",flood.get("cumulative_discharge",0)))
+			var cumulative_added: float=maxf(0.0,in_count-old_in)*density/quantum
+			var cumulative_removed: float=maxf(0.0,out_count-old_out)*density/quantum
+			if absf(cumulative_added-cumulative_removed-delta_mass)<0.00001:
+				added=cumulative_added
+				removed=cumulative_removed
+		var source: Vector2=pending_flood.center_of_mass_local
+		var outlet: Vector2=flood.get("center_of_mass_local",source)
+		var incoming: Vector2=pending_flood.get("incoming_velocity",Vector2.ZERO)
+		_transition(next,added,removed,incoming,source,conserve,outlet)
+		flood=pending_flood.duplicate(true)
+		pending_flood.clear()
+	rig._total_mass=0.0
+	for part: int in range(rig._parts.size()):
+		if not rig._detached.has(part): rig._total_mass+=rig._parts[part].mass
+
+func cancel() -> void:
+	previous_buttons.clear()
+	external_drives.clear()
+	equipment.cancel()
+
+func advance(action: Dictionary,dt: float) -> void:
+	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
+	if bool(buttons.get("ballast",false)) and not bool(previous_buttons.get("ballast",false)):
+		var capacity: float=equipment.geometry.ballast_capacity
+		var stage: int=(int(round(ballast/capacity*4.0))+1)%5
+		ballast=capacity*float(stage)/4.0
+	if bool(buttons.get("bilge",false)) and not bool(previous_buttons.get("bilge",false)):
+		flood_settings.bilge=not bool(flood_settings.bilge)
+	previous_buttons=buttons.duplicate()
+	trim=clampf(trim+clampf(float(action.get("trim",0.0)),-1.0,1.0)*0.6*dt,-1.0,1.0)
+	settings.ballast=ballast
+	settings.trim=trim
+	_apply_loading()
+	if not rig.fault.is_empty():
+		rig.complete_step()
+		return
+	var body: RigidBody2D=rig._parts[0]
+	var pose: Transform2D=equipment._pose(0)
+	var velocity: Vector2=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var angular: float=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	acceleration=(velocity-previous_velocity)/dt
+	previous_velocity=velocity
+	var wetness: float=float(rig._hydro_observation.get("propulsor_wetness",0.0)) if rig._tick-rig._hydro_received_step<=2 else 0.0
+	var mount: Vector2=Vector2(rig._definition.propulsor_mount)-body.center_of_mass
+	var response: Dictionary=rig._boat_controller.advance(action,pose.get_rotation(),mount,wetness,dt,angular,body.inertia)
+	var gear: Dictionary=equipment.advance(action,dt,float(response.gravity_multiplier))
+	var forces: Array=gear.forces
+	var torques: Array=gear.torques
+	forces[0]+=Vector2(response.force)
+	torques[0]+=float(response.torque)
+	external_drives.clear()
+	for part: int in range(rig._parts.size()):
+		PhysicsServer2D.body_set_constant_force(rig._parts[part].get_rid(),forces[part])
+		PhysicsServer2D.body_set_constant_torque(rig._parts[part].get_rid(),torques[part])
+		external_drives.append(Vector2(forces[part]).length_squared()>0.000001 or absf(float(torques[part]))>0.000001)
+	rig._last_impulse=Vector2(forces[0])*dt+Vector2(equipment.last_kick)
+	rig._last_torque_impulse=float(torques[0])*dt
+	rig._last_energy_used=0.0
+	diagnostics={"attached_mass":gear.attached_mass,"effective_weight":gear.effective_weight,
+		"hull_mass":body.mass,"center_of_mass_local":body.center_of_mass,"center_of_mass":pose*body.center_of_mass,
+		"inertia":body.inertia,"ballast":ballast,"trim":trim,"water_mass":float(flood.get("mass",0.0)),
+		"acceleration":acceleration,"linear_velocity":velocity,"angular_velocity":angular,
+		"position":pose.origin,"attitude":pose.get_rotation(),"gravity_multiplier":response.gravity_multiplier,
+		"parameters":settings.duplicate(true),"flood_settings":flood_settings.duplicate(true),
+		"flooding":flood.duplicate(true),"mass_transition":last_transition.duplicate(true)}
+	diagnostics.merge(equipment.observation(),true)
+	response.merge(diagnostics,true)
+	rig._boat_state=response
+
+func state() -> Dictionary:
+	var result: Dictionary=diagnostics.duplicate(true)
+	result["parameters"]=settings.duplicate(true)
+	result["flood_settings"]=flood_settings.duplicate(true)
+	result["flooding"]=flood.duplicate(true)
+	result["mass_properties"]=mass_properties.duplicate(true)
+	result.merge(equipment.observation(),true)
+	return result
+
+func export_state() -> Dictionary:
+	var water: Dictionary=pending_flood if not pending_flood.is_empty() else flood
+	var center: Vector2=water.get("center_of_mass_local",Vector2.ZERO)
+	return {"version":1,"parameters":settings.duplicate(true),"flood_settings":flood_settings.duplicate(true),
+		"equipment":equipment.export_state(),"flood_loading":{"mass":float(water.get("mass",0.0)),
+			"inertia":float(water.get("inertia",0.0)),"center_of_mass_local":[center.x,center.y]}}
+
+func restore_state(value: Dictionary) -> bool:
+	if value.size()!=5 or not value.has_all(["version","parameters","flood_settings","equipment","flood_loading"]): return false
+	if not value.version is int or value.version!=1 or not value.parameters is Dictionary or not Profile.validate_boat(value.parameters).is_empty(): return false
+	if not _valid_flood_settings(value.flood_settings) or not Equipment.valid_state(value.equipment): return false
+	if not value.flood_loading is Dictionary or value.flood_loading.size()!=3 or not value.flood_loading.has_all(["mass","inertia","center_of_mass_local"]): return false
+	var loading: Dictionary=value.flood_loading
+	if not Profile._range(loading.mass,0.0,32.0) or not Profile._range(loading.inertia,0.0,10000.0): return false
+	if not loading.center_of_mass_local is Array or loading.center_of_mass_local.size()!=2: return false
+	for component: Variant in loading.center_of_mass_local:
+		if not Profile._range(component,-32.0,32.0): return false
+	if not rig._detached.is_empty(): return false
+	var candidate: Dictionary=value.parameters.duplicate(true)
+	var water: Dictionary=value.flood_settings.duplicate(true)
+	water.erase("version")
+	candidate.merge(water,true)
+	# All validation precedes mutation. Restore is for a fresh paused owner;
+	# actual retained transforms and velocities are installed by its session.
+	if not parameters(candidate): return false
+	pending_flood={"mass":float(loading.mass),"inertia":float(loading.inertia),
+		"center_of_mass_local":Vector2(loading.center_of_mass_local[0],loading.center_of_mass_local[1])}
+	_apply_loading(false)
+	if not equipment.restore_state(value.equipment): return false
+	cancel()
+	rig._boat_controller.cancel()
+	return true

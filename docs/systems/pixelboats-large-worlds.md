@@ -1,7 +1,11 @@
 ---
-title: Pixelboats large worlds
-status: Draft / HOLD
-canonical: pixelboats-large-worlds
+title: Pixelboats large worlds and native checkpoints
+status: Current
+document-kind: reference
+scope: Draft finite Workbench admission and exact Pixelboats Wave persistence contracts
+canonical-for: [pixelboats-large-worlds]
+last-reviewed: 2026-11-30
+related-documents: [pixelboats.md, ../operations/pixelboats-evaluation.md]
 ---
 
 # Pixelboats large worlds
@@ -34,3 +38,38 @@ reconstructed source merely because its behavior is intended to match.
 Canvas admission alone does not establish realistic 8192-wide navigation,
 frame rates, physical Windows qualification or save/reopen correctness.
 Those remain explicit gates for the integrated production candidate.
+
+## Exact runtime checkpoint ownership
+
+The simulation worker admits a checkpoint only while paused and after pending
+edits and replacement transactions complete. It reuses the existing bounded
+capture slot, which fences authoring and World replacement until the main
+owner retires the token. Capture runs on the exclusive native owner at a
+completed, non-stepping turn. The asynchronous poll never exposes native
+World storage.
+
+The schema-1 capsule contains CYPS6 bytes and their SHA-256, the native
+physical hash and completed tick, canvas dimensions, exact vessel compartment
+grids and water-driver settings and phase. Its maximum payload is 256 MiB.
+A restore stages all cellular and compartment authority privately, validates
+the saved roster and Water-law configuration, then uses the established
+prepared-World swap. A refused restore leaves the previous World installed.
+
+The main owner separately restores authored setup, vessel configuration and
+Rapier body state at the frozen boundary. Held manoeuvre inputs are neutral
+after reopening. Rigid-body contacts and solver caches are reconstructed;
+the native checkpoint does not claim an exact Rapier engine snapshot.
+Current-law Pixelboats checkpoints are explicitly refused by this Wave
+runtime path until a separately qualified complete continuation exists.
+
+World-preserving construction refuses while any native compartment owns
+water. Bilge the reservoirs before replacing vessel configuration or retuning
+the cellular World. Ordinary painting within the existing owner does not
+discard compartments. Explicit full reset and checkpoint load replace both
+external and internal authority together. The native check is authoritative
+even when the latest main-thread telemetry predates new ingress.
+
+A sparse dirty-patch capacity sized to the reserved finite chunk grid and
+halo replaces the historical 64-patch cap. This avoids forcing a full canvas
+render publication merely because more than 64 physically active chunks
+changed. Full initialization and requested refreshes remain explicit work.

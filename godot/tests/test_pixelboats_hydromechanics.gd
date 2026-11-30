@@ -80,8 +80,8 @@ func static_witnesses() -> void:
 	check(air.force==Vector2.ZERO and air.torque==0.0,"full commanded throttle supplies no airborne force")
 	var full_power: Dictionary=propulsor.advance({"move":Vector2.UP},0.0,Vector2(-26,4),1.0,DT)
 	check(Vector2(full_power.force).x>200.0 and float(full_power.torque)<0.0,"wet thrust acts at the stern mounting point")
-	var boosted: Dictionary=propulsor.advance({"move":Vector2.UP,"secondary":true},0.0,Vector2(-26,4),1.0,DT)
-	check(is_equal_approx(Vector2(boosted.force).x,Vector2(full_power.force).x*1.5),"Shift boosts thrust")
+	var braced: Dictionary=propulsor.advance({"move":Vector2.UP,"boat":{"brace":true}},0.0,Vector2(-26,4),1.0,DT,2.0,700.0)
+	check(braced.force==full_power.force and braced.brace_torque<0.0,"Brace adds angular damping without increasing thrust")
 	propulsor.cancel()
 	var left: Dictionary=propulsor.advance({"move":Vector2.LEFT},0.0,Vector2(-26,4),0.0,DT)
 	var right: Dictionary=propulsor.advance({"move":Vector2.RIGHT},0.0,Vector2(-26,4),0.0,DT)
@@ -89,9 +89,9 @@ func static_witnesses() -> void:
 	var neutral: Dictionary=propulsor.advance({"move":Vector2.ZERO},1.5,Vector2(-26,4),0.0,DT)
 	check(neutral.force==Vector2.ZERO and neutral.torque==0.0,"neutral has no upright servo")
 	for tick: int in 60:
-		propulsor.advance({"primary":true},PI*0.5,Vector2(-26,4),1.0,DT)
-	var space: Dictionary=propulsor.advance({"primary":true,"move":Vector2.LEFT},PI*0.5,Vector2(-26,4),1.0,DT)
-	check(absf(Vector2(space.force).x)<0.01 and Vector2(space.force).y>200.0 and float(space.steering_torque)<0.0,"Space thrust follows the rotated hull while A independently steers")
+		propulsor.advance({"move":Vector2.UP,"boat":{"unweight":true}},PI*0.5,Vector2(-26,4),1.0,DT)
+	var space: Dictionary=propulsor.advance({"boat":{"unweight":true},"move":Vector2(-1,-1)},PI*0.5,Vector2(-26,4),1.0,DT)
+	check(absf(Vector2(space.force).x)<0.01 and Vector2(space.force).y>200.0 and float(space.steering_torque)<0.0 and is_equal_approx(float(space.gravity_multiplier),0.2),"Unweight changes vessel weight while rotated thrust and steering remain independent")
 	propulsor.cancel()
 	check(propulsor.throttle==0.0 and propulsor.trim==0.0,"control cancellation clears future propulsive demand")
 	var dry:=native_response(Vector2(128,70))
@@ -164,15 +164,15 @@ func start_boat(mass: float = 1.0, position: Vector2 = Vector2(104,86), angle: f
 	host.add_child(session)
 	if not check(session.configure([actor(mass,position,angle)],host.get_world_2d().space,11),"ordinary Workbench motorboat session configured / "+session.last_error): return false
 	var sample:=session.pack_workbench_sample()
-	check(sample.bodies.size()==1 and sample.states.size()==6*17,"one physical hull owns six exact native geometry proxies")
+	check(sample.bodies.size()==5 and sample.states.size()==10*17,"hull and four physical equipment bodies own ten native proxies")
 	if not check(prepare(sample),"native prepares the real boat geometry"): return false
 	check(session.bridge.queue_hard_surface_chunk_snapshot(world.get_hard_surface_chunk_rectangles()),"real native terrain queued to Rapier")
 	session.bridge.process_hard_surface_collider_budget(256,0)
 	return true
 
 
-func step_boat(move: float = 0.0, boost: bool = false) -> bool:
-	if not session.submit_workbench_action(101,{"move":Vector2(0,-move),"secondary":boost,"effort":1.0},
+func step_boat(move: float = 0.0, brace: bool = false) -> bool:
+	if not session.submit_workbench_action(101,{"move":Vector2(0,-move),"boat":{"brace":brace},"effort":1.0},
 			{"q":false,"e":false,"s":false,"boost":false},false):
 		check(false,"human control lease accepted")
 		return false
@@ -196,9 +196,9 @@ func step_boat(move: float = 0.0, boost: bool = false) -> bool:
 	return true
 
 
-func run_steps(count: int, move: float = 0.0, boost: bool = false) -> bool:
+func run_steps(count: int, move: float = 0.0, brace: bool = false) -> bool:
 	for tick: int in count:
-		if not step_boat(move,boost): return false
+		if not step_boat(move,brace): return false
 	return true
 
 
@@ -235,9 +235,9 @@ func physical_witnesses() -> void:
 	if not start_boat() or not run_steps(240): return
 	check(Vector2(session.observation(0).position).distance_to(rest.position)<1.0,"reset repeats the same calm-water initial condition")
 	if not run_steps(120,1.0,true): return
-	var boosted_motion: Dictionary=session.observation(0)
-	check(float(boosted_motion.boat.get("boost_multiplier",0.0))==1.5 and boosted_motion.position.x>rest_x+8.0,"boosted thrust reaches the actual wet Rapier hull")
-	metrics.motion.boosted_velocity=boosted_motion.velocity
+	var braced_motion: Dictionary=session.observation(0)
+	check(bool(braced_motion.boat.get("brace",false)) and braced_motion.position.x>rest_x+8.0 and float(braced_motion.boat.brace_torque)*float(braced_motion.boat.angular_velocity)<=0.001,"Brace resists spin while actual wet propulsion remains active")
+	metrics.motion.braced_velocity=braced_motion.velocity
 	metrics.motion.loaded_velocity=loaded.velocity
 
 
@@ -323,7 +323,7 @@ func run() -> void:
 	if not check(ClassDB.class_exists("CyberDemoBridge") and ClassDB.class_exists("RapierPhysicsServer2D"),"source-matched native and Rapier runtime available"):
 		quit(1); return
 	check(Rig.validate_definition(Boat.definition()).is_empty(),"physical boat geometry validates")
-	check(Registry.has_model(str(Boat.ID)) and Registry.proxy_count(str(Boat.ID))==6,"boat is an ordinary shared Workbench catalogue model")
+	check(Registry.has_model(str(Boat.ID)) and Registry.proxy_count(str(Boat.ID))==10,"boat is an ordinary shared Workbench catalogue model")
 	checked=Contract.validate(Contract.parse(FileAccess.get_file_as_string("res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json")).definition)
 	bridge=ClassDB.instantiate(&"CyberDemoBridge")
 	static_witnesses()

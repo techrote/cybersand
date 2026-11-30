@@ -617,6 +617,17 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# PIXELBOATS-RENAISSANCE-001: additive CYPS6 Wave continuation. Numerical
+# kernels, legacy physical hashes and CYPS2..5 writers are retained.
+# This admits exact protected source bytes, not unexecuted runtime claims.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_pressure.inc",
+    "from_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+    "to_lf_sha256": "13b5a2eeaa9ae7ba426efb2d7804512e7e00cc20947dcdb1c1418d1515239707",
+    "source_commit": "efba120ddd86963bd8ca49cb02ab97dea665b5e6",
+    "record": "docs/audits/pixelboats-renaissance-001/wave-checkpoint-source-transition.md",
+    "issue": 816, "pr": 816},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

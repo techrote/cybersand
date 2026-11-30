@@ -2,96 +2,123 @@
 title: Pixelboats owner evaluation
 status: Current
 document-kind: guide
-scope: Draft Pixelboats candidate controls, physical evaluation route and acceptance boundaries
+scope: Draft Renaissance candidate controls, physical evaluation route and acceptance boundaries
 canonical-for: [pixelboats-owner-evaluation]
 last-reviewed: 2026-11-30
-related-documents: [../systems/pixelboats.md, workbench-water-lab.md, workbench-actor-composition.md]
+related-documents: [../systems/pixelboats.md, ../systems/pixelboats-large-worlds.md, ../systems/pixelboats-flooding-lab.md, workbench-water-lab.md, workbench-actor-composition.md]
 ---
 
-# Pixelboats — Inlet Runner
+# Pixelboats Renaissance owner evaluation
 
-**Draft/HOLD pending owner physical evaluation.** This guide describes the
-PIXELBOATS-001 candidate. Source-matched automated runs and a portable package
-do not establish Windows 11 / TITAN RTX playfeel acceptance.
+**Draft/HOLD pending physical owner evaluation.** This guide describes the
+PIXELBOATS-RENAISSANCE-001 integration candidate. Every downloadable candidate must
+identify its exact source commit and retain its original automated qualification
+receipts. Automated Linux or hosted Windows results do not establish Windows 11,
+Ryzen 5 5600X, TITAN RTX, 1920×1080 playfeel acceptance.
 
-## Start and pilot
+## Launch and world selection
 
-Extract the complete Windows ZIP to a new folder and open **Open Pixelboats.cmd**.
-The launcher verifies the sealed files, prepares a separate short-path runnable
-copy for Godot's mutable imports, and opens the ordinary shared Workbench at the
-authored inlet. The sealed payload stays unchanged for repeat launches. No compilation, Python installation or other evaluator
-package is needed. Let the scenario finish installing, then press **P** to play.
+Extract the complete Windows ZIP into a new folder with ordinary Windows
+extraction. Open **Open Pixelboats.cmd**. The launcher verifies the sealed payload,
+prepares a separate runnable copy for Godot's mutable imports and opens Pixelboats
+inside the ordinary shared Workbench. No development commands are required.
 
-| Control | Action |
+Start with the compact Mechanical Basin and Workboat. **World / vessel** exposes
+seven canvas presets, including **1024 high × 8192 wide** as a normal selection.
+Selecting the principal canvas also selects Long Coast. Compact laboratories do
+not initialise the principal world. Press **P** after installation to play.
+
+The supported presets, expressed height × width, are 512×512, legacy 512×768,
+512×2048, 1024×1024, 1024×2048, 1024×4096 and 1024×8192. General canvas authoring
+accepts aligned sides 512–8192 with at most 8,388,608 cells. The selection panel
+states approximate workload and storage implications; these are estimates, not
+measured owner-hardware performance.
+
+## Controls
+
+| Action | Binding |
 |---|---|
-| W / Up / Space | Forward body-axis thrust |
-| S / Down | Reverse thrust |
-| A/D or Left/Right | Anticlockwise / clockwise torque |
-| Release movement | Neutral and coasting |
-| Shift with throttle | 1.5× thrust boost |
-| Q / E | Optional propulsor trim |
-| P | Pause or resume |
-| Boating panel reset | Restore the selected boat or complete authored start |
-| Existing Workbench painting tools | Edit the Water, ground and obstacles during play |
+| Forward / reverse thrust | W / S or Up / Down |
+| Anticlockwise / clockwise pitch torque | A / D or Left / Right |
+| Pump: increase vessel weight while held | Ctrl |
+| Unweight: reduce vessel weight while held | Space |
+| Brace: bounded rotational damping | Shift |
+| Deploy / retrieve anchor | X |
+| Cycle ballast | B |
+| Shift ballast trim | Q / E |
+| Propulsion impulse | F |
+| Release physical payload | G |
+| Deploy / retrieve drogue | C |
+| Toggle bilge pump | V |
+| Physics Lab | F9 or Boating strip |
+| Pause / resume | P |
+| Single physical step | Period or Physics Lab |
+| Reset selected vessel | R or Boating strip |
 
-The **Boating** panel selects the inlet, still-water harbour, wave tank,
-water-entry chamber, opposing-current channel and bow-stuffing basin. It offers
-Harbour, Coastal, Rough Inlet, Opposing Current and Mayhem as provisional authored
-wave settings, plus grouped hull/loading/drag/thrust controls. An applied receipt
-acknowledges live wave changes; a queued setting is not yet the native setting.
+Pump and Unweight together request normal effective weight. They do not change
+inertial mass or cellular gravity. Ballast and internal Water change mass,
+centre of mass and inertia. All rotation is planar pitch. Bilge is separate
+from Ctrl Pump. Workbench authoring shortcuts retain priority; release all held
+controls after a focus or ownership change to rearm the pilot.
 
-Use **Open Shared Workbench.cmd** for the ordinary route. Select **Inlet Runner**
-in the existing actor placement controls, place it above suitable Water, and
-select **Pilot inspected**. The native Water driver is optional; the boat can
-float in compatible ordinary Workbench worlds without the prepared inlet.
+The default laboratory anchor is a unilateral spring/damper tether to a world
+point. Physical mode deploys a real equipment body. Drogue drag depends on its
+wet native observation and relative velocity. There are two payloads; released
+bodies remain in the finite physical roster until the world is reset.
 
-## Suggested physical pass
+## Physical evaluation route
 
-Begin in the still-water harbour. Let the hull settle, gently accelerate, then
-release the controls and observe coasting. Repeat with aggressive throttle and
-the Loaded profile. Check that the change in inertia, draft and response is
-readable, and that a stationary boat does not acquire unexplained energy.
+| Test | Procedure and expected distinction |
+|---|---|
+| A — Core feel | Settle the Workboat in calm Water. Thrust, reverse, pitch and coast. Assess acceleration, contact response, camera and crispness. |
+| B — Weight controls | Hold Ctrl and Space separately and together. Observe immersion and acceleration; attempt Unweight emergence followed by Pump re-entry. |
+| C — Constraints | Deploy at rest and while moving. Apply thrust, Kick, Pump and Unweight; inspect load and controlled breakage in the Lab. |
+| D — Ballast and trim | Cycle B, then Q/E. Compare draft, equilibrium pitch and acceleration with actual mass instrumentation. |
+| E — Equipment | Brace during rotation, Kick with its cooldown, release both payloads, deploy/retrieve the drogue and reverse through tether slack. |
+| F — Flooding | Open one valve, then both. Observe owned cellular quantity, mass and asymmetric COM. Close valves and run bilge recovery. |
+| G — Rough water | Select Wave Lab or a rough Long Coast region. Combine weight controls, thrust, constraints and ballast without hiding difficult combinations. |
+| H — Long Coast | Select 1024×8192 and traverse to the distant harbour. Watch region transitions, route progress, throughput and stalls. |
+| I — Authoring | Paint Water and terrain, including near the far edge. Pilot through the altered environment. |
+| J — Persistence | Evaluate authored save separately from live-voyage checkpoint continuation. Require an exact candidate receipt for the full live restore workflow before accepting it. |
+| K — Physics Lab | Apply bounded parameters, step, run presets, inspect measurements and export a session CSV. Verify correspondence with actual motion. |
 
-Return to the inlet and approach the breakwater. Compare Coastal and Rough Inlet;
-time the throttle against approaching crests. Try A/D pitch control under power
-and in air, a hard
-landing, bow stuffing, grounding and capsize recovery. The propulsor requires
-water contact, so airtime does not grant engine thrust. Independent bounded
-steering torque is a gameplay assist available in air. Reset quickly
-after failure and verify that controls return immediately.
+Long Coast uses ten landmarks, a continuous surface journey, varied depths,
+constructed passages and existing Workbench apparatus. The route strip records
+landmark proximity without regenerating a full-world image. Alternative vessel
+profiles change mass, hull scale, thrust, torque and ballast capacity.
 
-Use the current channel to compare neutral drift, powered advance and reverse.
-Use the impact chamber for entry and pitch response, then paint or erase a bank
-or obstacle while the simulation runs. Check that both the Water and boat keep
-advancing. Save an authored start, close the app and reopen it; saved starts
-contain recipes and settings, not evolved Water momentum or a full replay.
+## Lab and ownership semantics
 
-## Physical model and limits
+Physics Lab parameters are validated before acceptance and take effect at the
+next physical step. The same runtime handles normal play and experiment schedules.
+History is limited to 900 observed samples; exports are explicit per session.
+Unavailable measurements remain unavailable. Render FPS and cellular semantic
+steps per second are separate quantities.
 
-The hull is one Rapier body with a stepped compound silhouette. Native sampled
-displaced-volume buoyancy and wet-surface resistance supply forces and torque.
-The shape, mass, inertia and stern thrust mount are explicit. There is no upright
-servo or ordinary direct-velocity propulsion.
+Flooding transfers real native Water into two finite local compartments.
+External removal precedes local acceptance; bilge discharge is limited by
+available external capacity. Rebuilding actors while retaining a wet vessel's
+world is refused until the water is accounted for. Restore world start explicitly
+resets both inventories. This is not a damage percentage or trapped-air model.
 
-Wave forcing and current modify the retained native Wave Flow flux without
-creating or deleting Water. Existing displaced bulk Water and ballistic parcels
-remain distinct authoritative owners. Wake coupling is a bounded approximation;
-exact two-way momentum conservation and SI ocean calibration are not claimed.
+Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
+additionally preserves Wave state, actuator phase and internal compartment cells.
+The live-voyage UI and complete fresh-process restore require their own end-to-end
+qualification; a native codec test alone is insufficient. Held manoeuvre inputs
+must never be restored as latched actions.
 
-The first hull is a solid displacement hull. Cockpit markings do not imply a
-flooding compartment. Genuine interior water, trapped-air pressure, slosh loading,
-passengers, structural destruction and weapons are deferred. Wave forcing is
-available for Wave Flow; the Current and Inertial comparisons expose their actual
-capabilities and do not substitute a decorative sea.
+## Evidence, diagnostics and acceptance
 
-## Evidence and acceptance
+Retain the exact package commit, qualification JSON, original process logs and
+extraction receipt. Owner logs are under the launcher's reported local application
+data path, in a commit-specific CyberSand-Pixelboats directory. The launcher reports
+verification or dependency failures before opening the application.
 
-The package records its application commit, source tree, native DLL digest,
-retained Rapier identity and Godot version. Hosted tests distinguish completed
-semantic simulation steps from presented frames. Software-rendered hosted
-performance is not the owner's Windows 11 / Ryzen 5 5600X / TITAN RTX result.
+For a defect, record world dimensions, environment, vessel, Lab values, held
+controls, whether the app was paused, reproduction steps and the relevant log.
+Include a short screen recording for mechanical feel, camera or rendering issues.
+Do not interpret headless throughput as a measurement of the TITAN RTX renderer.
 
-Report the selected scene, Water law, wave/feel profile and any changed tuning,
-then describe the physical event and whether reset recovers. A short recording
-of poor handling is particularly useful. Keep the candidate Draft/HOLD until
-the owner has actually evaluated and accepted it.
+The integration PR stays Draft/HOLD. No automatic mainline merge is authorized.
+Material failures in traversal, conservation, persistence, lifecycle or packaging
+block acceptance even when smaller unit tests pass.

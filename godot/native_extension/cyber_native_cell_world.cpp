@@ -129,6 +129,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("inspect_wave_flow_cell", "point"), &CyberNativeCellWorld::inspect_wave_flow_cell);
     ClassDB::bind_method(D_METHOD("set_water_driver", "settings"), &CyberNativeCellWorld::set_water_driver);
     ClassDB::bind_method(D_METHOD("get_water_driver"), &CyberNativeCellWorld::get_water_driver);
+    ClassDB::bind_method(D_METHOD("capture_pixelboats_checkpoint"), &CyberNativeCellWorld::capture_pixelboats_checkpoint);
     ClassDB::bind_method(D_METHOD("water_driver_before_tick"), &CyberNativeCellWorld::water_driver_before_tick);
     ClassDB::bind_method(D_METHOD("get_pixelboat_flooding_state"), &CyberNativeCellWorld::get_pixelboat_flooding_state);
     ClassDB::bind_method(D_METHOD("restore_pixelboat_flooding_state", "saved"), &CyberNativeCellWorld::restore_pixelboat_flooding_state);
@@ -3056,6 +3057,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
 #include "water_driver_coupling.inc"
+#include "pixelboats_checkpoint.inc"
 #include "material_audition_adapter.inc"
 
 }  // namespace godot

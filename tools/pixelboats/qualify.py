@@ -22,7 +22,10 @@ import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
 FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
-           "test_pixelboats_hydromechanics", "test_pixelboats_workbench")
+           "test_pixelboats_hydromechanics", "test_pixelboats_workbench",
+           "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint",
+           "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding",
+           "test_pixelboats_renaissance_mechanics", "test_pixelboats_large_world")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_wave",
                "test_workbench_wave_spill", "test_workbench_water_composition_native",
@@ -43,6 +46,51 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_canvas_contract":
+        found = re.findall(r"^PIXELBOATS_CANVAS PASS assertions=(\d+)$", output, re.M)
+        if len(found) != 1 or int(found[0]) < 40:
+            raise ValueError("Missing complete canvas admission witness")
+        return {"checks": int(found[0]), "failures": 0}
+    if name == "test_pixelboats_checkpoint":
+        found = re.findall(r"^PIXELBOATS_CHECKPOINT PASS checks=(\d+) captured_tick=96 resumed_ticks=96 bytes=(\d+) exact_native_state=true driver_phase_retained=true$", output, re.M)
+        if len(found) != 1 or int(found[0][0]) < 100 or int(found[0][1]) <= 0:
+            raise ValueError("Missing exact native checkpoint continuation witness")
+        return {"checks": int(found[0][0]), "failures": 0, "captured_tick": 96, "resumed_ticks": 96, "bytes": int(found[0][1])}
+    if name == "test_pixelboats_renaissance_mechanics":
+        found = re.findall(r"^PIXELBOATS_RENAISSANCE_MECHANICS: (\d+) checks, (\d+) failures, (\d+) semantic steps$", output, re.M)
+        if len(found) != 1 or int(found[0][0]) <= 0 or int(found[0][1]) != 0 or int(found[0][2]) < 1800:
+            raise ValueError("Missing completed real-runtime mechanical stress witness")
+        return {"checks": int(found[0][0]), "failures": 0, "semantic_steps": int(found[0][2])}
+    if name in ("test_pixelboats_renaissance_contracts", "test_pixelboats_flooding"):
+        suite = name.removeprefix("test_")
+        rows = []
+        for line in output.splitlines():
+            if line.startswith("{"):
+                try:
+                    value = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(value, dict) and value.get("suite") == suite:
+                    rows.append(value)
+        if len(rows) != 1 or type(rows[0].get("checks")) is not int or rows[0]["checks"] <= 0:
+            raise ValueError("Missing completed " + suite + " receipt")
+        failed = rows[0].get("failures")
+        if not ((type(failed) is int and failed == 0) or (type(failed) is list and not failed)):
+            raise ValueError("Failed " + suite + " receipt")
+        if name == "test_pixelboats_flooding" and rows[0].get("semantic_ticks", 0) < 1000:
+            raise ValueError("Flooding receipt lacks completed material-transfer ticks")
+        return rows[0]
+    if name == "test_pixelboats_large_world":
+        prefix = "PIXELBOATS_LARGE_WORLD_RESULT "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1:
+            raise ValueError("Missing principal physical traversal receipt")
+        row = rows[0]
+        if row.get("passed") is not True or row.get("failures") != [] or row.get("extent") != [8192, 1024] \
+                or row.get("semantic_ticks", 0) < 4000 or row.get("physical_ticks", 0) < 4000 \
+                or row.get("furthest_x", 0) < 7984 or row.get("far_edge_paint_acknowledged") is not True:
+            raise ValueError("Principal traversal or live far-edge authoring incomplete")
+        return row
     if name == "test_pixelboats_worker":
         found = re.findall(r"^PIXELBOATS_WORKER: (\d+) checks, (\d+) failures$", output, re.M)
         if len(found) != 1 or int(found[0][0]) < 23 or int(found[0][1]) != 0:
@@ -151,10 +199,10 @@ def main() -> int:
         cases = [runner.Case("import",("--editor","--quit"),execution_policy.watchdog_seconds("godot_import_seconds"),3)]
         for name in requested:
             case = available[name]
-            graphical = args.graphical and name == "test_pixelboats_workbench"
+            graphical = args.graphical and name in ("test_pixelboats_workbench", "test_pixelboats_large_world")
             flags = case.flags
             if graphical and platform == "windows": flags += ("--rendering-driver","opengl3_angle")
-            cases.append(runner.Case(case.name,flags,case.timeout,case.weight,graphical))
+            cases.append(runner.Case(case.name,flags,max(case.timeout, 1200) if name == "test_pixelboats_large_world" else case.timeout,case.weight,graphical))
         for case in cases:
             case_output = (args.output / (case.name + "-data")).resolve()
             case_output.mkdir()

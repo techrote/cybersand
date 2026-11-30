@@ -126,6 +126,7 @@ public:
     [[nodiscard]] Dictionary set_water_driver(const Dictionary& settings);
     [[nodiscard]] Dictionary get_water_driver() const;
     void water_driver_before_tick();
+    [[nodiscard]] Dictionary capture_pixelboats_checkpoint() const;
     // Applied LCB-001 liquid solver policy receipt of the live World. The
     // generation counts committed World replacements; refusals never advance it.
     [[nodiscard]] Dictionary get_liquid_solver_policy() const;
@@ -418,6 +419,8 @@ private:
         String source_checkpoint_sha256;
         std::uint64_t source_checkpoint_tick = 0;
         bool continuation = false, continuation_dirty = false;
+        bool pixelboats_checkpoint = false;
+        WaterDriverState checkpoint_driver{};
         BodyStates initial_bodies{};
         PackedFloat32Array initial_body_input;
         String initial_body_digest, workbench_initial_digest;
@@ -427,6 +430,7 @@ private:
         bool reset_demo_coupling = false;
         bool retained_cadence = false, retained_window = true;
     };
+    static void stage_pixelboats_checkpoint(PendingLiquidWorld& pending,const Dictionary& saved);
     std::unique_ptr<PendingLiquidWorld> pending_liquid_world_;
     // The same exclusive desktop owner owns every inactive native allocation.
     // An active record has no payload; exactly one bundle is installed in this

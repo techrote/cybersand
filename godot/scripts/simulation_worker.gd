@@ -185,6 +185,8 @@ var _world_change_inflight := false
 # only construction/edit admission is fenced. Never expose the mutable World.
 const MATERIAL_CAPTURE_MAX_BYTES := 8388608*2
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
+const PIXELBOATS_CHECKPOINT_MAX_BYTES := 256*1024*1024
+const PIXELBOATS_CHECKPOINT_TIMEOUT_USEC := 60000000
 var _material_capture_sequence := 0
 var _material_capture_request: Dictionary = {}
 var _material_capture_result: Dictionary = {}
@@ -2979,9 +2981,23 @@ func _material_capture_error_locked(request: Dictionary) -> String:
 	if _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty():
 		return "The native canvas is changing."
 	if _workbench_extent != request.extent: return "The native canvas extent changed."
+	if bool(request.get("checkpoint",false)) and (not _paused or not _frame_command_paused):
+		return "Pixelboats checkpoint requires the simulation to remain paused."
 	return ""
 
 func material_capture_request(expected_generation: int, capacity_bytes: int = MATERIAL_CAPTURE_MAX_BYTES) -> Dictionary:
+	return _request_material_capture(expected_generation,capacity_bytes,false)
+
+func pixelboats_checkpoint_request(expected_generation: int) -> Dictionary:
+	return _request_material_capture(expected_generation,PIXELBOATS_CHECKPOINT_MAX_BYTES,true)
+
+func pixelboats_checkpoint_poll(token: int) -> Dictionary:
+	return material_capture_poll(token)
+
+func pixelboats_checkpoint_finish(token: int) -> Dictionary:
+	return material_capture_finish(token,false)
+
+func _request_material_capture(expected_generation: int, capacity_bytes: int, checkpoint: bool) -> Dictionary:
 	_mutex.lock()
 	var reason := ""
 	if _persistent_lease: reason = "The area continuation owner is frozen."
@@ -2994,13 +3010,16 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 	elif _world_change_inflight or _reset_requested or not _lab_request.is_empty() or not _prepared_physical_publication.is_empty():
 		reason = "Wait for the native canvas transaction."
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
-	elif capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES:
+	elif checkpoint and (not _paused or not _frame_command_paused):
+		reason = "Pause and freeze the vessel before saving a Pixelboats checkpoint."
+	elif not checkpoint and (capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES):
 		reason = "Insufficient or unsupported material staging capacity (maximum 16 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,
 			"owner_revision":_lab_request_revision,"authoring_generation":_authoring_generation,
-			"extent":_workbench_extent,"deadline":Time.get_ticks_usec()+MATERIAL_CAPTURE_TIMEOUT_USEC}
+			"extent":_workbench_extent,"checkpoint":checkpoint,
+			"deadline":Time.get_ticks_usec()+(PIXELBOATS_CHECKPOINT_TIMEOUT_USEC if checkpoint else MATERIAL_CAPTURE_TIMEOUT_USEC)}
 	var token := _material_capture_sequence
 	_mutex.unlock()
 	return {"ok":true,"token":token} if reason.is_empty() else {"ok":false,"reason":reason}
@@ -3043,27 +3062,36 @@ func material_capture_finish(token: int, commit: bool = false) -> Dictionary:
 func material_capture_cancel(token: int) -> void:
 	material_capture_finish(token,false)
 
-func _consume_material_capture() -> void:
+func _consume_material_capture(local_paused: bool, native_ticked_this_turn: bool) -> void:
 	_mutex.lock()
 	if _material_capture_request.is_empty() or not _material_capture_result.is_empty():
 		_mutex.unlock()
 		return
 	var request := _material_capture_request.duplicate(false)
+	if bool(request.get("checkpoint",false)) and (not local_paused or native_ticked_this_turn):
+		_mutex.unlock()
+		return
 	_material_capture_inflight = true
 	var error := _material_capture_error_locked(request)
 	_mutex.unlock()
 	var result := {"ok":false,"error":error}
 	if error.is_empty():
-		var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge") if ClassDB.class_exists(&"CyberDemoBridge") else null
-		if bridge == null or not bridge.has_method(&"capture_material_baseline"):
-			result.error = "Native runtime lacks material baseline capture; rebuild the source-matched extension."
+		var boundary_usec := Time.get_ticks_usec()
+		if bool(request.get("checkpoint",false)):
+			if not _world.has_method(&"capture_pixelboats_checkpoint"):
+				result.error = "Native runtime lacks exact Pixelboats capture; rebuild the source-matched extension."
+			else:
+				result = _world.capture_pixelboats_checkpoint()
 		else:
-			var boundary_usec := Time.get_ticks_usec()
-			result = bridge.capture_material_baseline(_world)
-			result.native_boundary_usec = Time.get_ticks_usec()-boundary_usec
-			result.request_token = int(request.token)
-			result.generation = int(request.generation)
-			result.authoring_generation = int(request.authoring_generation)
+			var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge") if ClassDB.class_exists(&"CyberDemoBridge") else null
+			if bridge == null or not bridge.has_method(&"capture_material_baseline"):
+				result.error = "Native runtime lacks material baseline capture; rebuild the source-matched extension."
+			else:
+				result = bridge.capture_material_baseline(_world)
+		result.native_boundary_usec = Time.get_ticks_usec()-boundary_usec
+		result.request_token = int(request.token)
+		result.generation = int(request.generation)
+		result.authoring_generation = int(request.authoring_generation)
 	_mutex.lock()
 	_material_capture_inflight = false
 	# A timeout/cancel/replacement may arrive while the bounded copy runs. Its
@@ -4158,7 +4186,7 @@ func _worker_loop() -> void:
 		if _material_audition.enabled:
 			_material_audition.consume(_world,_world_generation,_material_audition_error_locked())
 		_mutex.unlock()
-		_consume_material_capture()
+		_consume_material_capture(local_paused,native_ticked_this_turn)
 		# A paused snapshot can arise from a stale body sample even during Play.
 		# Acknowledge the UI pause only after this worker turn actually consumed
 		# the corresponding command and did not execute a Step/native tick.

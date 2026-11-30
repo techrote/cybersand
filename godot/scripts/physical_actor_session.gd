@@ -161,6 +161,7 @@ static func valid_definitions(definitions: Array) -> bool:
 		if workbench != value.has("workbench_options"): return false
 		if workbench and value.get("workbench_capacity", Capacity.defaults()) != limits: return false
 		if not workbench and value.has("workbench_capacity"): return false
+		if value.has("pixelboat_state") and (not workbench or model not in Boats.IDS or not value.pixelboat_state is Dictionary): return false
 		if not value.get("position") is Vector2 or not value.position.is_finite(): return false
 		var prepared: Dictionary
 		if workbench:
@@ -273,6 +274,10 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 				var body: RigidBody2D = rig_bodies[part]
 				body.global_transform = Transform2D(float(motion.rotation), motion.position)
 				PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, body.global_transform)
+		if definition.has("pixelboat_state") and not rig.restore_pixelboat_state(definition.pixelboat_state):
+			last_error = "Saved Pixelboats apparatus or mass properties were refused."
+			close()
+			return false
 		if definition.has("retained_motion") or definition.has("retained_parts"):
 			rig.refresh_observation()
 		var item = Equipment.new()
@@ -811,7 +816,7 @@ func pack_workbench_sample() -> Dictionary:
 		var driven: bool = not rig._action.is_empty() and (rig._last_impulse != Vector2.ZERO or rig._last_torque_impulse != 0.0)
 		for part: int in range(rig.bodies().size()):
 			var grabbed: bool = slot == _manipulated_actor and _manipulator != null and _manipulator.grabs_part(slot, part)
-			drives.append(grabbed or (driven and not rig._detached.has(part)))
+			drives.append(grabbed or rig.pixelboat_external_drive(part) or (driven and not rig._detached.has(part)))
 	var packet: Dictionary = bridge.pack_sample(drives)
 	if packet.is_empty(): return packet
 	packet["emitters"] = []

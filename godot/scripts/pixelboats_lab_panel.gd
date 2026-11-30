@@ -103,7 +103,7 @@ func _build() -> void:
 	var body := _tab(tabs,"Vessel")
 	_caption(body,"Weight controls change force; ballast and flooding change inertial mass.",16)
 	_fields(body,VESSEL_FIELDS)
-	_caption(body,"Apply while paused or live. The runtime validates vessel capacity and mass properties before accepting changes. Pump + Unweight together request neutral effective weight.")
+	_caption(body,"Apply while paused or live. Accepted changes take effect at the next physical step. The runtime validates vessel capacity and mass properties. Pump + Unweight together request neutral effective weight.")
 	row = _row(body)
 	_button(row,"Apply vessel parameters",apply_fields)
 	_button(row,"Restore vessel defaults",reset_defaults)
@@ -120,7 +120,7 @@ func _build() -> void:
 	bilge = CheckButton.new()
 	bilge.text = "Bilge pump"
 	row.add_child(bilge)
-	_fields(body,[["ingress_rate","Ingress rate",0,32,0.5,12],["bilge_rate","Bilge rate",0,64,0.5,18]])
+	_fields(body,[["ingress_per_second","Ingress rate",0,32,0.5,12],["bilge_per_second","Bilge rate",0,64,0.5,18]])
 	_caption(body,"Internal compartments receive material after external Water is removed. Bilge water returns only where the world accepts it. V toggles bilge during piloting; Ctrl Pump changes weight.")
 	_button(_row(body),"Apply flooding parameters",apply_fields)
 	body = _tab(tabs,"Experiments")
@@ -191,7 +191,7 @@ func _sync_fields() -> void:
 	var rig: Variant = _rig()
 	if rig == null or not is_instance_valid(window): return
 	var state: Dictionary = rig.pixelboat_state()
-	var values: Dictionary = state.get("settings",{})
+	var values: Dictionary = state.get("parameters",state.get("settings",{}))
 	var flood: Dictionary = state.get("flood_settings",{})
 	for key: String in fields:
 		if values.has(key): fields[key].set_value_no_signal(float(values[key]))
@@ -217,7 +217,7 @@ func reset_defaults() -> void:
 	var rig: Variant = _rig()
 	if rig == null: return
 	var defaults: Dictionary = rig._definition.get("boat",Boat.boat_defaults()).duplicate(true)
-	defaults.merge({"valve_mask":0,"bilge":false,"ingress_rate":12.0,"bilge_rate":18.0},true)
+	defaults.merge({"valve_mask":0,"bilge":false,"ingress_per_second":12.0,"bilge_per_second":18.0},true)
 	_message = "Vessel defaults restored." if rig.set_pixelboat_parameters(defaults) else "Defaults were refused by this runtime."
 	_sync_fields()
 
@@ -314,7 +314,7 @@ func refresh(context: Dictionary) -> void:
 	var lines: Array[String] = []
 	for pair: Array in [["hull_mass","Vessel mass"],["attached_mass","Attached mass"],["inertia","Moment of inertia"],
 			["center_of_mass","World centre of mass"],["effective_weight","Effective weight"],["gravity_multiplier","Weight multiplier"],
-			["velocity","Linear velocity"],["angular_velocity","Angular velocity"],["attitude","Attitude / radians"],
+			["linear_velocity","Linear velocity"],["angular_velocity","Angular velocity"],["attitude","Attitude / radians"],
 			["anchor_load","Anchor load"],["drogue_load","Drogue load"],["payload_count","Remaining payloads"],
 			["water_mass","Internal water mass"],["body_count","Rapier body count"],["joint_count","Joint count"],
 			["contact_count","Reported contacts"],["tick","Completed physical tick"],["native_tick","Native cellular tick"],

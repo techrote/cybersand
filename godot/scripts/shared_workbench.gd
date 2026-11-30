@@ -1054,7 +1054,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		convert_liquid_inventory: bool = false, resume_play: bool = false,
 		generated_packet: Dictionary = {}, material_baseline: Dictionary = {},
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
-		retain_layers: bool = false) -> bool:
+		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {}) -> bool:
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
 	if busy(): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
@@ -1065,6 +1065,10 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		return refuse("Construction history must match the current validated experimental proposal.")
 	if preserve and paint_editor != null and paint_editor.recovery_required():
 		return refuse("Undo the partial paint edit or Restore start before retaining the live World.")
+	if preserve and host.physical_actor_session != null:
+		for rig: Variant in host.physical_actor_session._rigs:
+			if rig != null and rig.has_method("pixelboat_owns_water") and bool(rig.call("pixelboat_owns_water")):
+				return refuse("Bilge all vessel compartments before rebuilding actors while retaining this world. Restore start explicitly resets both the world and its compartments.")
 	if preserve:
 		if applied.is_empty(): return refuse("No installed session to retain.")
 		# A retained request can change ownership/settings, never substitute a
@@ -1115,6 +1119,16 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	# its rectangle limit apply only when constructing an authored start.
 	var definitions_started_usec: int = Time.get_ticks_usec() if observed else 0
 	var definitions := Setup.physical_definitions(candidate)
+	if not checkpoint.is_empty():
+		if preserve or not host.paused: return refuse("Pause before restoring a live voyage into a fresh owner.")
+		if saved_bodies.size() != definitions.size(): return refuse("Voyage actor roster differs from its saved setup.")
+		for definition: Dictionary in definitions:
+			var saved: Dictionary = saved_bodies.get(int(definition.instance_id),{})
+			if str(saved.get("model","")) != str(definition.model) or not saved.get("parts") is Array or saved.parts.is_empty():
+				return refuse("Voyage physical actor identity is incomplete.")
+			definition.position = saved.parts[0].get("position",Vector2.INF)
+			definition.retained_parts = saved.parts.duplicate(true)
+			if saved.has("boat"): definition.pixelboat_state = saved.boat.duplicate(true)
 	if preserve:
 		for a: Dictionary in definitions:
 			if int(a.instance_id) == reset_id: continue
@@ -1156,7 +1170,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			{"retained_cells":preserve,"authored_runs":runs.size()/5},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
-		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch)
+		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint)
 	if not ok: return refuse(host.microscenario_error)
 	_pending_staged_liquid_selection = retained_selection
 	_pending_generated = generated_packet.duplicate(true)
