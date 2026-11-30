@@ -7,6 +7,25 @@ import {PNG} from 'pngjs';
 // edit the working tree while a long browser run is already in flight.
 const scenarioSourceSha256=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
 
+// A global route budget is independent from any one application phase. Retain
+// the time left when each phase actually began, so budget exhaustion during a
+// final preview cannot be reported as a full-duration preview timeout.
+function timedFeaturePhases(report,key,deadline,setPhase) {
+  const began=performance.now();let current=null;
+  report[key]=[];
+  const finish=()=>{
+    if(!current)return;
+    current.elapsed_ms=performance.now()-began-current.started_ms;
+    current.status='completed';current=null;
+  };
+  return {finish,mark:name=>{
+    finish();
+    current={phase:name,started_ms:performance.now()-began,
+      remaining_route_budget_ms:deadline(),status:'started'};
+    report[key].push(current);setPhase?.(name);
+  }};
+}
+
 // UI visibility is sampled by the read-only observer. A popup opened by the
 // previous real click may not have appeared in that snapshot yet. Wait for the
 // requested control and one observed frame after its click, without adding a
@@ -55,7 +74,8 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
   const current = () => page.evaluate(()=>window.cybersand);
-  const phase = name => setPhase?.(name);
+  const phases=timedFeaturePhases(report,'modern_phase_timings',deadline,setPhase);
+  const phase=phases.mark;
   report.modern_features ||= [];
   report.modern_scenario={schema:'cybersand-modern-feature-ui-v1',
     feature_scope:materialOnly?'material-audition-only':'generator-strata-material-audition',
@@ -415,6 +435,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Material Audition',status:'passed',material:capability.material_id,
     property:capability.property,effective_before:capability.effective,effective_after:desired,
     scope:'Existing native World configuration readback plus same-runtime profile download/import and explicit reapplication'});
+  phases.finish();
 }
 
 /** Focused rerun of the identical Material Audition section after an ordinary
@@ -447,9 +468,21 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   await setPaused(false);
   const before=await snapshot('engine-capture-running-native-world');
   await clickControl(/^Engine Lab/);
+  const activationStarted=performance.now();
   await clickControl(/^Measure while I fly$/);
+  await page.waitForFunction(previous=>{
+    const clock=window.cybersand.engine_capture;
+    return clock?.kind==='benchmark'&&clock.started_usec>previous&&
+      (clock.active===true||clock.completion_reason==='deadline');
+  },before.engine_capture?.started_usec??-1,limit(30000));
+  const armed=await snapshot('engine-capture-monotonic-owner-observed');
+  check('engine-capture-owns-ten-wall-seconds',armed.engine_capture.kind==='benchmark'&&
+    armed.engine_capture.owner==='Time.get_ticks_usec'&&armed.engine_capture.timer==='none'&&
+    armed.engine_capture.deadline_usec-armed.engine_capture.started_usec===10000000,
+    armed.engine_capture);
   await waitState(()=>window.cybersand.controls.some(row=>
     row.text==='Download latest capture'&&!row.disabled));
+  const readyElapsedMs=performance.now()-activationStarted;
   await capture('engine-lab-capture-ready');
   const pending=page.waitForEvent('download',limit(30000));
   await clickControl(/^Download latest capture$/);
@@ -462,12 +495,23 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   check('engine-capture-original-report-downloaded',bytes.length>64&&bytes.length<=64*1024*1024&&
     value.schema==='engine-lab-001-actual-clock-v1'&&value.input_mode==='manual',artifact);
   check('engine-capture-measures-completed-native-and-physical-work',
-    value.elapsed_seconds>=8&&value.counts.native_ticks>0&&value.counts.rapier_steps>0&&
+    value.elapsed_seconds>=10&&value.counts.native_ticks>0&&value.counts.rapier_steps>0&&
     value.counts.process_frames>0&&value.native_actual_hz>0&&value.rapier_actual_hz>0&&
     value.after.native_ticks-value.before.native_ticks===value.counts.native_ticks&&
     value.after.rapier_steps-value.before.rapier_steps===value.counts.rapier_steps,
     {elapsed_seconds:value.elapsed_seconds,counts:value.counts,
       scope:'Ten-second diagnostic with the browser UI open; no hardware performance acceptance claim'});
+  const clock=value.capture_clock;
+  check('engine-capture-finishes-on-first-wall-deadline-callback',
+    clock?.schema==='engine-lab-monotonic-clock-v1'&&clock.completion_reason==='deadline'&&
+    clock.started_usec===armed.engine_capture.started_usec&&
+    clock.deadline_usec-clock.started_usec===10000000&&
+    clock.previous_callback_usec<clock.deadline_usec&&clock.last_callback_usec>=clock.deadline_usec&&
+    clock.completed_usec>=clock.last_callback_usec&&clock.first_callback_after_deadline===true&&
+    clock.callback_count>0&&clock.process_delta_seconds>=0&&
+    Math.abs(value.elapsed_seconds-(clock.completed_usec-clock.started_usec)/1e6)<1e-6,
+    {clock,ready_observed_after_activation_ms:readyElapsedMs,
+      scope:'Completion latency includes the first available callback; process delta is recorded independently'});
   const identity=value.settings.web_capture_identity,build=report.build_info;
   check('engine-capture-preserves-declared-source-and-native-identities',
     identity?.status==='manifest-declared'&&identity.profile===build.profile&&
@@ -498,6 +542,8 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   const current=()=>page.evaluate(()=>window.cybersand);
+  const phases=timedFeaturePhases(report,'advanced_phase_timings',deadline,setPhase);
+  const phase=phases.mark;
   report.modern_features ||= [];
   report.advanced_scenario={schema:'cybersand-advanced-feature-ui-v1',
     sha256:scenarioSourceSha256,
@@ -555,7 +601,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   }
 
   async function runWaveFlowSection() {
-    setPhase?.('advanced-wave-flow-water');
+    phase('advanced-wave-flow-water');
     const beforeWaveGeneration=(await current()).native.generation;
     await clickControl(/^New blank$/);
     await page.waitForFunction(before=>window.cybersand.workbench.ready&&
@@ -659,10 +705,11 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
       scope:'Same paused World before and after ordinary Overview; visible Water pixels plus retained native authority'};
     await page.keyboard.press('F2');
     await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
+    phases.finish();
     return;
   }
 
-  setPhase?.('advanced-gentek-composition');
+  phase('advanced-gentek-composition');
   await setPaused(true);await clickControl(/^New from generator/);
   await waitState(()=>window.cybersand.controls.some(row=>row.text==='Architectural Generator…'&&!row.disabled));
   await option((await current()).controls.find(row=>row.options?.includes('512 × 512')),'512 × 512');
@@ -707,7 +754,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     modules:['arcade','megatruss_station','rib_vault'],
     scope:'Three actual catalogue selections, explicit shares, portable project, native preview and source-qualified 512 installation followed by simulation; remaining catalogue entries are not individually browser-qualified'});
 
-  setPhase?.('advanced-native-architecture');
+  phase('advanced-native-architecture');
   const oldGeneration=(await current()).native.generation;
   await clickControl(/^New blank$/);
   await page.waitForFunction(before=>window.cybersand.workbench.ready&&
@@ -763,7 +810,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   // The existing Configuration status already reads accepted actor commands.
   // Use that visible UI and published physical bodies; do not issue hidden
   // observation leases or invoke a controller through browser evaluation.
-  setPhase?.('advanced-ambient-inhabitants');
+  phase('advanced-ambient-inhabitants');
   await clickControl(/^Configuration/);
   await waitState(()=>window.cybersand.controls.some(row=>row.type==='Tab'&&row.text==='Actors'));
   await clickControl(/^Actors$/);
@@ -826,7 +873,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     scope:'Ordinary Oil/Water garden loading, three physical actors, explicit Ambient controller selection readback, accepted policy commands and actual Rapier progression; specific material preference behavior remains covered by separate native controls',
     controller_status:status?.text,maximum_body_displacement:displacement});
 
-  setPhase?.('advanced-local-art-native-authoring');
+  phase('advanced-local-art-native-authoring');
   const priorArtGeneration=(await current()).native.generation;
   await clickControl(/^New blank$/);
   await page.waitForFunction(before=>window.cybersand.workbench.ready&&
@@ -865,11 +912,14 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   check('advanced-art-offline-native-examples-available',examples?.options.includes('Repair the relay hall'));
   // This action menu deliberately resets its selection after dispatch; its
   // acknowledgement is the actual proposal preview, not a retained menu index.
+  phase('advanced-art-offline-context-and-preview');
   await clickItem(examples);
   for(let index=0;index<=examples.options.indexOf('Repair the relay hall');index++)
     await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await waitState(()=>window.cybersand.controls.some(row=>row.type==='Label'&&row.text.startsWith('Preview ready:')));
+  await snapshot('advanced-art-initial-offline-preview-ready');
+  phase('advanced-art-explicit-preview-refresh');
   await clickControl(/^Proposal$/);await clickControl(/^Refresh preview$/);
   await waitState(()=>window.cybersand.controls.some(row=>row.text==='Approve next stage'&&!row.disabled));
   const artPreview=await snapshot('advanced-art-offline-zero-write-preview');
@@ -877,6 +927,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     artPreview.native.generation===beforeProposal.native.generation&&
     artPreview.native.simulation_revision===beforeProposal.native.simulation_revision);
   await capture('22-art-native-proposal-preview');
+  phase('advanced-art-approved-stage-and-readback');
   await clickControl(/^Approve next stage$/);
   await page.waitForFunction(revision=>window.cybersand.native.simulation_revision>revision&&
     window.cybersand.controls.some(row=>row.type==='Label'&&
@@ -887,6 +938,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     artVerified.native.generation===artBefore.native.generation&&!artVerified.native.failed);
   await capture('23-art-native-stage-verified');
 
+  phase('advanced-art-original-traffic-download');
   await clickControl(/^Traffic…$/);await clickControl(/^Save full JSONL…$/);
   await waitState(()=>window.cybersand.controls.some(row=>row.text==='Download prepared JSONL'&&!row.disabled));
   const traffic=await download(/^Download prepared JSONL$/,'advanced-art-original-traffic.jsonl',
@@ -908,6 +960,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     direct:directReceipt,verified:verifiedReceipt});
   await page.keyboard.press('F2');
   await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
+  phases.finish();
 }
 
 /** Optional expensive qualification for ordinary large Workbench worlds.

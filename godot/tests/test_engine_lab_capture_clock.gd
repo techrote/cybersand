@@ -8,6 +8,7 @@ const PoseTrace = preload("res://scripts/workbench_pose_trace.gd")
 var checks := 0
 var failures: Array[String] = []
 var files: Array[String] = []
+var real_clock_observation: Dictionary = {}
 
 class WorkbenchStub extends Control:
 	var applied := {"fixture":"capture_clock"}
@@ -55,6 +56,17 @@ class ClockLab extends Lab:
 	func _write_benchmark(report: Dictionary) -> void:
 		reports.append(report.duplicate(true))
 
+class LiveClockLab extends ClockLab:
+	func _monotonic_usec() -> int:
+		return Time.get_ticks_usec()
+
+	func _sample() -> Dictionary:
+		var result: Dictionary = super._sample()
+		result.time_usec = Time.get_ticks_usec()
+		result.process_frames = Engine.get_process_frames()
+		result.physics_frames = Engine.get_physics_frames()
+		return result
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -86,6 +98,42 @@ func _trace_summary(report: Dictionary) -> Dictionary:
 	check(summary.type == "summary" and summary.capture_clock == expected,
 		"original pose footer retains exact capture clock metadata")
 	return summary
+
+func _real_slow_clock(host: HostStub, workbench: WorkbenchStub) -> void:
+	var lab := LiveClockLab.new()
+	workbench.add_child(lab)
+	lab.host = host
+	lab.workbench = workbench
+	lab._status = Label.new()
+	lab._output = TextEdit.new()
+	lab.add_child(lab._status)
+	lab.add_child(lab._output)
+	var previous_fps: int = Engine.max_fps
+	var previous_catchup: int = Engine.max_physics_steps_per_frame
+	Engine.max_fps = 2
+	Engine.max_physics_steps_per_frame = 1
+	# Retain the predecessor's actual timer as a counterfactual. It never owns
+	# work or calls an application method; only its remaining time is observed.
+	var legacy_timer := create_timer(10.0)
+	lab.start_benchmark(false)
+	var timeout_usec := Time.get_ticks_usec()+18000000
+	while lab.reports.is_empty() and Time.get_ticks_usec() < timeout_usec:
+		await process_frame
+	check(lab.reports.size() == 1,"actual two-FPS Godot loop completes ten-wall-second capture")
+	if not lab.reports.is_empty():
+		var report: Dictionary = lab.reports[0]
+		real_clock_observation = {"capture_clock":report.capture_clock,
+			"elapsed_seconds":report.elapsed_seconds,"legacy_timer_seconds_left":legacy_timer.time_left,
+			"process_frames":report.counts.process_frames,
+			"scope":"actual Godot loop at 2 FPS / one physics catch-up; copied World counters"}
+		check(report.capture_clock.first_callback_after_deadline and report.elapsed_seconds >= 10.0,
+			"real engine receipt identifies the first callback after the monotonic deadline")
+		check(report.capture_clock.process_delta_seconds < report.elapsed_seconds/2.0 \
+			and legacy_timer.time_left > 5.0,"real capped-delta timer remains unfinished when wall-owned capture completes")
+	legacy_timer.time_left = 0.0
+	Engine.max_fps = previous_fps
+	Engine.max_physics_steps_per_frame = previous_catchup
+	lab.free()
 
 func _run() -> void:
 	var host := HostStub.new()
@@ -183,8 +231,10 @@ func _run() -> void:
 	check(retired.capture_clock.completion_reason == "session_retired",
 		"original retired pose trace discloses early termination")
 	lab.free()
+	await _real_slow_clock(host,workbench)
 	host.free()
 	for path: String in files: DirAccess.remove_absolute(path)
 	print("ENGINE_LAB_CAPTURE_CLOCK_RESULT ",JSON.stringify({"checks":checks,"failures":failures,
-		"scope":"actual Lab and pose writer; controlled monotonic timestamps/counters; no browser or native-throughput claim"}))
+		"real_clock_observation":real_clock_observation,
+		"scope":"actual Lab, pose writer and slow Godot loop; copied World counters; no browser or native-throughput claim"}))
 	quit(int(not failures.is_empty()))
