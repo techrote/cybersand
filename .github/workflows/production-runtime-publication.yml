@@ -376,13 +376,27 @@ jobs:
     if: github.repository == 'techrote/cybersand' && github.ref == 'refs/heads/integration/production-convergence-closeout-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: workspace/source
     permissions:
       contents: write
     steps:
+      # Match the immutable companion context used by documentation.yml.
+      # The candidate remains a separate child checkout with its exact lease.
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+          persist-credentials: false
+          lfs: false
+
       - name: Check out the exact built source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
+          path: workspace/source
           fetch-depth: 0
           lfs: false
 
@@ -394,18 +408,20 @@ jobs:
           python3 tools/ci/test_production_evaluator.py
           python3 tools/ci/production_runtime_publication.py check-source --source-sha "$GITHUB_SHA"
           git lfs install --local
+          test "$(git -C .. rev-parse HEAD)" = '6a58311982941b75f46e22109a0829e5acb83c7e'
+          python3 tools/ci/check_docs.py
 
       - name: Restore passed Linux runtime and evidence
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: production-convergence-runtime-linux-${{ github.run_id }}-${{ needs.linux.outputs.artifact_attempt }}
-          path: build/production-convergence-linux
+          path: workspace/source/build/production-convergence-linux
 
       - name: Restore passed Windows runtime and evidence
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: production-convergence-runtime-windows-${{ github.run_id }}-${{ needs.windows-execution.outputs.artifact_attempt }}
-          path: build/production-convergence-windows
+          path: workspace/source/build/production-convergence-windows
 
       - name: Verify complete matching provenance and stage only the four runtime paths
         run: |

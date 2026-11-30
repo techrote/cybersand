@@ -44,6 +44,35 @@ GDExtension or Godot application execution is claimed from those attempts.
 The environment subsequently became unavailable; hosted builds continue the
 actual application qualification.
 
+## Hosted helper sanitizers
+
+The ordinary durable workflow completed all helper gates at source
+2bf2edad62f8d2eca96be9c54e81bdfb619f848c in
+[run 46535817465](https://github.com/techrote/cybersand/actions/runs/46535817465).
+The retained logs show GCC 13 compilation and the actual portable helper plus
+the separately compiled Win32 API failure controls. Each mode completed
+`WORKER_POLL_PLATFORM checks=3 failures=0 lifetimes=2000` and
+`WORKER_POLL_WIN32_CONTRACT checks=23 failures=0`.
+
+| Mode | Successful job | Retained artifact |
+| --- | --- | --- |
+| Normal | [142261360833](https://github.com/techrote/cybersand/actions/runs/46535817465/job/142261360833) | [15435006426](https://github.com/techrote/cybersand/actions/runs/46535817465/artifacts/15435006426) |
+| ASan/UBSan | [142261360800](https://github.com/techrote/cybersand/actions/runs/46535817465/job/142261360800) | [15435147570](https://github.com/techrote/cybersand/actions/runs/46535817465/artifacts/15435147570) |
+| TSan | [142261360882](https://github.com/techrote/cybersand/actions/runs/46535817465/job/142261360882) | [15435331833](https://github.com/techrote/cybersand/actions/runs/46535817465/artifacts/15435331833) |
+
+ASan/UBSan used `-fsanitize=address,undefined`, inherited
+`ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:strict_string_checks=1`, and
+`UBSAN_OPTIONS=halt_on_error=1`. TSan used `-fsanitize=thread` and
+`TSAN_OPTIONS=halt_on_error=1`. These successful hosted executions close the
+local LeakSanitizer apparatus gap for the helper binaries; the local tracing
+limitation remains accurately recorded above.
+
+The retained ZIP SHA-256 values are:
+
+- Normal: `6f670f5b3ac282cf3130c63b4c47531dad578152fdf9886c09a63ba445e9f848`.
+- ASan/UBSan: `7cd9cc0bc97e546c6176cc139af84c750d8d7b96315f0fd933d4e2ab55065fd1`.
+- TSan: `c320c1a566bb3722259442a729dce735e33cdaf30bda0a40dbd6332463b249f6`.
+
 ## Hosted Windows helper
 
 Source: c6c0335bd793d0b14a6966daa10e769eab670e3e.

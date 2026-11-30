@@ -1,7 +1,7 @@
 # Production convergence runtime custody
 
 The production commander has reviewed the combined source qualification and
-committed request sequence 1 for integration/production-convergence-closeout-001.
+committed request sequence 2 for integration/production-convergence-closeout-001.
 This arms the source-bound publisher; completion still depends on fresh builds,
 target-OS execution, extracted-package qualification and the atomic publication
 lease. Publication remains a Draft/HOLD delivery action and does not authorize
@@ -36,7 +36,7 @@ and prevents builds or publication. The request path is
 tools/ci/production_runtime_publish_request.json; its exact fixed fields are
 declared in engine.REQUEST_VALUE, plus a positive integer request_sequence.
 An altered, uncommitted, foreign-programme or otherwise nonconforming request is
-rejected before any build. Request sequence 1 is committed with this record.
+rejected before any build. Request sequence 2 is committed with this record.
 The branch is held at that exact source while publication is running.
 
 ## Target-OS qualification
@@ -160,3 +160,28 @@ artifact digests and memory qualifications. Graphical physical comparison,
 graphical memory attribution and owner acceptance remain explicitly outstanding.
 An existing Art workflow timeout while using the previous repository runtime is
 under separate causal review; the fresh source-built full application suite passed.
+
+## Corrected companion-workspace admission
+
+The first armed [run 46535816898](https://github.com/techrote/cybersand/actions/runs/46535816898)
+at `2bf2edad62f8d2eca96be9c54e81bdfb619f848c` passed both fresh builds,
+all thirteen target-OS cases per platform, and all five extracted Windows
+package cases. Its final publish job refused the root-only checkout: six
+expected-fact sources intentionally resolve into the companion workspace.
+Protected-source checks passed, and no branch push occurred. That first
+evaluator remains passed but unpublished. The [original failure record](runtime-publication-attempt-001-failure.json)
+retains the exact errors and artifact identities.
+
+Request sequence 2 mirrors `.github/workflows/documentation.yml`: immutable
+companion revision `6a58311982941b75f46e22109a0829e5acb83c7e` at `workspace`,
+the exact candidate at `workspace/source`, and runtime artifacts beneath the
+child checkout. The publisher verifies the companion HEAD and performs the
+unchanged documentation check before staging. The final repository/protected
+checks, four-path allowlist, single-parent check and atomic source lease are
+unchanged. No expected-fact fixture is rewritten or fabricated. Fresh builds,
+target-OS execution and package qualification must pass again at this corrected
+source before publication.
+
+The [permanent derived-state CI record](../2026-11-30-production-convergence/simulation-derived-state-ci.json)
+confirms all 105 case executions across five modes and 171 retained evidence
+digests independently verified, plus corresponding polling helper checks.
