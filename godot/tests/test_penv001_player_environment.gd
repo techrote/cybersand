@@ -72,6 +72,7 @@ func _run() -> void:
 	_test_profiles()
 	_test_invalid_profile_scalars()
 	_test_rejected_profile_preserves_queue()
+	_test_panel_commits_typed_fields()
 	_test_gravity_and_terminal_independence()
 	_test_mass_and_granular_sensitivity()
 	_test_traversal_bands()
@@ -161,6 +162,29 @@ func _test_rejected_profile_preserves_queue() -> void:
 	_expect(worker._pending_player_environment_profile == queued
 		and worker._construction_settings_revision == revision and not worker._paused,
 		"rejected environment profile must preserve pending tuning, settings revision and pause state")
+
+
+func _test_panel_commits_typed_fields() -> void:
+	var panel = load("res://scripts/player_environment_panel.gd").new()
+	root.add_child(panel)
+	panel.configure(Profiles, Profiles.preset(Profiles.PRESET_CURRENT))
+	var requested: Array[Dictionary] = []
+	panel.apply_requested.connect(func(profile: Dictionary) -> void: requested.append(profile.duplicate(true)))
+	panel._on_apply()
+	_expect(requested.size() == 1 and requested[0].hash == Profiles.preset(Profiles.PRESET_CURRENT).hash,
+		"Apply without pending edits must retain the exact selected preset")
+	requested.clear()
+	var gravity: SpinBox = panel._fields["gravity_acceleration"]
+	gravity.get_line_edit().grab_focus()
+	gravity.get_line_edit().text = "247"
+	gravity.get_line_edit().text_changed.emit("247")
+	_expect(gravity.value == 92.0, "typed gravity must still be pending before Apply")
+	panel._on_apply()
+	_expect(requested.size() == 1 and float(requested[0].gravity_acceleration) == 247.0,
+		"Apply must commit visible numeric text before queueing the environment profile")
+	_expect(requested.size() == 1 and requested[0].id == "custom" and requested[0].label == "Custom",
+		"committing a typed field must select Custom before assigning profile identity")
+	panel.free()
 
 
 func _test_gravity_and_terminal_independence() -> void:

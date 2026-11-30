@@ -115,8 +115,9 @@ stamina, arbitrary collision-shape climbing or a generic Rapier-body semantic.
 ## Desktop visibility and recording provenance
 
 The desktop exposes a compact **Player / Environment Tuning** panel with the
-active profile ID/hash and core values. Applying any accepted edit performs the
-fresh reset described above.
+active profile ID/hash and core values. Apply commits the visible numeric text
+before reading the profile, and changed fields select the Custom identity.
+Applying any accepted edit performs the fresh reset described above.
 
 REC-001 recording binds the full resolved player/environment profile to the exact
 render generation represented by each retained material frame. It appears in
