@@ -1,0 +1,435 @@
+class_name CyberPixelFlyersFlightModel
+extends RefCounted
+
+# Planar, bounded flight forces in authored mass * cell / second^2.
+# The owner applies returned forces to the real Rapier body; this helper never
+# owns a body, changes transforms, writes velocity or accesses native cells.
+# Surface offsets in the result are WORLD vectors relative to BODY ORIGIN.
+# total_torque is about the actual COM; control_torque excludes offset torque.
+const VERSION: int = 1
+const MAX_SURFACES: int = 16
+const MODELS: Array[String] = ["thrust", "lumped", "surfaces"]
+const ASSISTANCE: Array[String] = ["manual", "attitude", "velocity", "hover", "altitude"]
+const CONTROL_KEYS: Array[String] = ["thrust", "torque", "pump", "unweight", "brace", "boost", "airbrake", "flaps", "glide", "trim", "assistance", "target_velocity", "target_altitude", "powered"]
+const SURFACE_KEYS: Array[String] = ["id", "offset", "area", "incidence", "lift_slope", "camber", "drag_coefficient", "induced_drag", "stall_angle"]
+const LIMITS: Dictionary = {
+	"gravity": [0.0, 500.0], "max_thrust": [0.0, 1000000.0], "reverse_ratio": [0.0, 1.0],
+	"torque": [0.0, 1000000.0], "max_acceleration": [1.0, 2400.0], "max_angular_acceleration": [0.1, 160.0],
+	"thrust_response_seconds": [0.001, 5.0], "angular_damping": [0.0, 20.0],
+	"body_drag_area": [0.0, 4096.0], "body_drag_coefficient": [0.0, 8.0],
+	"aero_scale": [0.0, 0.1], "wing_area": [0.0, 4096.0], "lift_slope": [0.0, 12.0],
+	"camber": [-2.0, 2.0], "drag_coefficient": [0.0, 8.0], "induced_drag": [0.0, 4.0],
+	"stall_angle": [0.05, 1.2], "stall_transition": [0.01, 1.2], "post_stall_drag": [0.0, 8.0],
+	"pump_multiplier": [1.0, 4.0], "unweight_multiplier": [0.0, 1.0],
+	"brace_damping": [0.0, 40.0], "boost_multiplier": [1.0, 5.0], "boost_duration": [0.02, 4.0],
+	"boost_cooldown": [0.02, 30.0], "airbrake_drag": [0.0, 8.0], "flap_lift": [-1.0, 2.0],
+	"flap_drag": [0.0, 4.0], "trim_angle": [0.0, 0.35],
+	"assist_strength": [0.0, 100.0], "assist_damping": [0.0, 40.0],
+	"assist_velocity_response": [0.05, 5.0], "assist_altitude_response": [0.1, 10.0],
+	"assist_turn_rate": [0.0, 6.0]}
+
+var last_error: String = ""
+var _profile: Dictionary = {}
+var _thrust_level: float = 0.0
+var _boost_remaining: float = 0.0
+var _boost_cooldown: float = 0.0
+var _boost_held: bool = false
+var _assist_mode: String = "manual"
+var _assist_angle: float = 0.0
+var _assist_altitude: float = 0.0
+
+
+static func default_profile(model: String = "thrust") -> Dictionary:
+	return {"version": VERSION, "model": model, "gravity": 156.0,
+		"thrust_axis": [0.0, -1.0] if model == "thrust" else [1.0, 0.0],
+		"thrust_offset": [0.0, 0.0], "max_thrust": 640.0, "reverse_ratio": 0.25,
+		"torque": 600.0, "max_acceleration": 900.0, "max_angular_acceleration": 60.0,
+		"thrust_response_seconds": 0.07, "angular_damping": 0.3,
+		"body_drag_area": 8.0, "body_drag_coefficient": 0.20, "aero_scale": 0.002,
+		"wing_area": 32.0, "wing_offset": [0.0, 0.0], "lift_slope": 4.5, "camber": 0.18,
+		"drag_coefficient": 0.035, "induced_drag": 0.08,
+		"stall_angle": 0.29, "stall_transition": 0.22, "post_stall_drag": 1.6,
+		"pump_multiplier": 2.0, "unweight_multiplier": 0.2, "brace_damping": 5.0,
+		"boost_multiplier": 2.0, "boost_duration": 0.35, "boost_cooldown": 1.3,
+		"airbrake_drag": 1.2, "flap_lift": 0.35, "flap_drag": 0.12, "trim_angle": 0.12,
+		"assistance": "manual", "assist_strength": 14.0, "assist_damping": 7.0,
+		"assist_velocity_response": 0.6, "assist_altitude_response": 1.5, "assist_turn_rate": 1.5,
+		"surfaces": [
+			{"id": "main_wing", "offset": [0.0, 0.0], "area": 28.0, "incidence": 0.03,
+				"lift_slope": 4.5, "camber": 0.18, "drag_coefficient": 0.035, "induced_drag": 0.08, "stall_angle": 0.29},
+			{"id": "tail", "offset": [-8.0, 0.0], "area": 5.0, "incidence": 0.08,
+				"lift_slope": 3.2, "camber": 0.0, "drag_coefficient": 0.025, "induced_drag": 0.06, "stall_angle": 0.34}]}
+
+
+func configure(candidate: Dictionary) -> bool:
+	var value: Dictionary = default_profile(str(candidate.get("model", "thrust")))
+	value.merge(candidate, true)
+	last_error = validate(value)
+	if not last_error.is_empty():
+		return false
+	_profile = value.duplicate(true)
+	reset()
+	return true
+
+
+func configuration() -> Dictionary:
+	return _profile.duplicate(true)
+
+
+func reset() -> void:
+	_thrust_level = 0.0
+	_boost_remaining = 0.0
+	_boost_cooldown = 0.0
+	_boost_held = false
+	_assist_mode = "manual"
+	_assist_angle = 0.0
+	_assist_altitude = 0.0
+
+
+func cancel() -> void:
+	# Pause/focus/menu/destruction calls this; no held control survives cancel.
+	reset()
+
+
+static func validate(value: Dictionary) -> String:
+	var defaults: Dictionary = default_profile()
+	for key: Variant in value:
+		if not key is String or not defaults.has(key):
+			return "unknown flight field: " + str(key)
+	for key: Variant in defaults:
+		if not value.has(key):
+			return "missing flight field: " + str(key)
+	if not _number(value.version) or float(value.version) != VERSION or value.model not in MODELS:
+		return "flight version/model"
+	for key: String in LIMITS:
+		if not _number(value[key]) or float(value[key]) < float(LIMITS[key][0]) or float(value[key]) > float(LIMITS[key][1]):
+			return "flight range: " + key
+	for key: String in ["thrust_axis", "thrust_offset", "wing_offset"]:
+		if not _pair(value[key], 256.0):
+			return "flight vector: " + key
+	if _vector(value.thrust_axis).length() < 0.01:
+		return "flight thrust axis is zero"
+	if value.assistance not in ASSISTANCE:
+		return "flight assistance"
+	if not value.surfaces is Array or value.surfaces.size() > MAX_SURFACES or (value.model == "surfaces" and value.surfaces.is_empty()):
+		return "flight surface capacity"
+	var ids: Dictionary = {}
+	for surface: Variant in value.surfaces:
+		if not surface is Dictionary or surface.size() != SURFACE_KEYS.size():
+			return "surface fields"
+		for key: String in SURFACE_KEYS:
+			if not surface.has(key):
+				return "missing surface field: " + key
+		if not surface.id is String or surface.id.is_empty() or surface.id.length() > 64 or ids.has(surface.id):
+			return "surface identity"
+		ids[surface.id] = true
+		if not _pair(surface.offset, 256.0) or not _number(surface.area) or float(surface.area) <= 0.0 or float(surface.area) > 4096.0:
+			return "surface geometry"
+		if not _number(surface.incidence) or absf(float(surface.incidence)) > 0.7:
+			return "surface incidence"
+		for key: String in ["lift_slope", "camber", "drag_coefficient", "induced_drag", "stall_angle"]:
+			if not _number(surface[key]) or float(surface[key]) < float(LIMITS[key][0]) or float(surface[key]) > float(LIMITS[key][1]):
+				return "surface range: " + key
+	return ""
+
+
+func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
+		dt: float, material: Dictionary = {}) -> Dictionary:
+	var start_usec: int = Time.get_ticks_usec()
+	var invalid: String = _validate_step(motion, controls, atmosphere, dt, material)
+	if not invalid.is_empty():
+		reset()
+		return _empty(invalid, start_usec)
+	var velocity: Vector2 = motion.velocity
+	var angle: float = wrapf(float(motion.angle), -PI, PI)
+	var angular_velocity: float = float(motion.angular_velocity)
+	var mass: float = float(motion.mass)
+	var inertia: float = float(motion.inertia)
+	var com: Vector2 = Vector2(motion.get("center_of_mass", Vector2.ZERO)).rotated(angle)
+	var density: float = float(atmosphere.density)
+	var wind: Vector2 = atmosphere.wind
+	var relative: Vector2 = velocity - wind
+	# Clamp only the *sample* magnitude before quadratic math, not body velocity.
+	# Physical overspeed remains observable; explicit force caps handle it.
+	var sampled_relative: Vector2 = _limited(relative, 10000.0)
+	var force_entries: Array = []
+	var surface_receipts: Array = []
+	var net_force := Vector2.ZERO
+	var offset_torque: float = 0.0
+	var lift_force := Vector2.ZERO
+	var drag_force := Vector2.ZERO
+	var propulsion_fraction: float = float(material.get("propulsion_fraction", material.get("propulsion_availability", 1.0)))
+	var powered: bool = bool(controls.get("powered", true)) and not bool(controls.get("glide", false)) and propulsion_fraction > 0.0
+	var demand: float = float(controls.get("thrust", 0.0)) if powered else 0.0
+	if demand < 0.0:
+		demand *= float(_profile.reverse_ratio)
+	var response: float = 1.0 - exp(-dt / float(_profile.thrust_response_seconds))
+	_thrust_level = lerpf(_thrust_level, demand, response)
+	if not powered:
+		_thrust_level = 0.0
+	_boost_remaining = maxf(0.0, _boost_remaining - dt)
+	_boost_cooldown = maxf(0.0, _boost_cooldown - dt)
+	var boost_held: bool = bool(controls.get("boost", false))
+	if boost_held and not _boost_held and _boost_cooldown <= 0.0 and powered:
+		_boost_remaining = float(_profile.boost_duration)
+		_boost_cooldown = float(_profile.boost_cooldown) + _boost_remaining
+	_boost_held = boost_held
+	var boost_factor: float = float(_profile.boost_multiplier) if _boost_remaining > 0.0 and powered else 1.0
+	var thrust: Vector2 = _vector(_profile.thrust_axis).normalized().rotated(angle) \
+		* float(_profile.max_thrust) * _thrust_level * boost_factor * propulsion_fraction
+	var thrust_offset: Vector2 = _vector(_profile.thrust_offset).rotated(angle)
+	force_entries.append({"force": thrust, "offset": thrust_offset, "kind": "thrust", "id": "propulsion"})
+	var gravity_multiplier: float = 1.0
+	var pump: bool = bool(controls.get("pump", false))
+	var unweight: bool = bool(controls.get("unweight", false))
+	if pump and not unweight:
+		gravity_multiplier = float(_profile.pump_multiplier)
+	elif unweight and not pump:
+		gravity_multiplier = float(_profile.unweight_multiplier)
+	# Both held => neutral effective gravity (ordinary multiplier 1), not zero g.
+	# Base gravity remains owned by Rapier; only the difference is an added force.
+	var weight: Vector2 = Vector2.DOWN * mass * float(_profile.gravity) * gravity_multiplier
+	var gravity_adjustment: Vector2 = Vector2.DOWN * mass * float(_profile.gravity) * (gravity_multiplier - 1.0)
+	force_entries.append({"force": gravity_adjustment, "offset": com, "kind": "gravity_modifier", "id": "effective_weight"})
+	var airbrake: float = 1.0 if bool(controls.get("airbrake", false)) else 0.0
+	var flaps: float = 1.0 if bool(controls.get("flaps", false)) else 0.0
+	var trim: float = float(controls.get("trim", 0.0))
+	var surface_data: Array = []
+	if _profile.model == "lumped":
+		surface_data = [{"id": "main_wing", "offset": _profile.wing_offset, "area": _profile.wing_area,
+			"incidence": 0.0, "lift_slope": _profile.lift_slope, "camber": _profile.camber,
+			"drag_coefficient": _profile.drag_coefficient, "induced_drag": _profile.induced_drag,
+			"stall_angle": _profile.stall_angle}]
+	elif _profile.model == "surfaces":
+		surface_data = _profile.surfaces
+	var material_surfaces: Dictionary = {}
+	for entry: Dictionary in material.get("aerodynamic_surfaces", []):
+		material_surfaces[str(entry.id)] = entry
+	var total_area: float = maxf(0.01, float(_profile.body_drag_area))
+	for surface: Dictionary in surface_data:
+		total_area += float(surface.area)
+	for surface: Dictionary in surface_data:
+		var id: String = str(surface.id)
+		var fraction: float = float(material.get("surface_availability", {}).get(id, 1.0))
+		var local_offset: Vector2 = _vector(surface.offset)
+		if material_surfaces.has(id):
+			fraction = float(material_surfaces[id].area_fraction)
+			local_offset = material_surfaces[id].center
+		var offset: Vector2 = local_offset.rotated(angle)
+		var lever: Vector2 = offset - com
+		var rotational_velocity := Vector2(-lever.y, lever.x) * angular_velocity
+		var local_relative: Vector2 = _limited(sampled_relative + rotational_velocity, 10000.0)
+		var speed: float = _length(local_relative)
+		var area: float = float(surface.area) * fraction
+		var incidence: float = float(surface.incidence) + trim * float(_profile.trim_angle)
+		var alpha: float = wrapf(local_relative.angle() - angle - incidence, -PI, PI) if speed > 0.000001 else 0.0
+		var coefficients: Dictionary = aerodynamic_coefficients(alpha, surface, flaps, airbrake)
+		var dynamic_pressure: float = 0.5 * density * speed * speed * float(_profile.aero_scale)
+		var direction: Vector2 = local_relative / speed if speed > 0.000001 else Vector2.ZERO
+		var lift: Vector2 = Vector2(direction.y, -direction.x) * dynamic_pressure * area * float(coefficients.lift)
+		var raw_drag: float = dynamic_pressure * area * float(coefficients.drag)
+		# Share a no-overshoot linear drag budget by authored area. A force can
+		# transfer wind energy but cannot reverse relative flow in one dt alone.
+		var drag_limit: float = 0.8 * mass * speed / dt * float(surface.area) / total_area
+		var drag: Vector2 = -direction * minf(raw_drag, drag_limit)
+		lift_force += lift
+		drag_force += drag
+		force_entries.append({"force": lift, "offset": offset, "kind": "lift", "id": id})
+		force_entries.append({"force": drag, "offset": offset, "kind": "drag", "id": id})
+		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "center": local_offset,
+			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
+			"lift_coefficient": coefficients.lift, "drag_coefficient": coefficients.drag,
+			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset})
+	var airspeed: float = _length(sampled_relative)
+	var body_drag_coefficient: float = float(_profile.body_drag_coefficient) + airbrake * float(_profile.airbrake_drag)
+	var body_drag_magnitude: float = 0.5 * density * airspeed * airspeed * float(_profile.aero_scale) \
+		* float(_profile.body_drag_area) * body_drag_coefficient
+	var body_drag_limit: float = 0.8 * mass * airspeed / dt * float(_profile.body_drag_area) / total_area
+	var body_drag: Vector2 = -sampled_relative / airspeed * minf(body_drag_magnitude, body_drag_limit) if airspeed > 0.000001 else Vector2.ZERO
+	drag_force += body_drag
+	force_entries.append({"force": body_drag, "offset": com, "kind": "body_drag", "id": "fuselage"})
+	var steering: float = float(controls.get("torque", 0.0))
+	var commanded_torque: float = steering * float(_profile.torque)
+	var damping: float = float(_profile.angular_damping) + (float(_profile.brace_damping) if bool(controls.get("brace", false)) else 0.0)
+	var damping_torque: float = -angular_velocity * inertia * minf(damping, 0.8 / dt)
+	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered)
+	force_entries.append({"force": assist.force, "offset": com, "kind": "assistance", "id": "assistance"})
+	var requested_control_torque: float = commanded_torque + damping_torque + float(assist.torque)
+	for entry: Dictionary in force_entries:
+		net_force += Vector2(entry.force)
+		offset_torque += (Vector2(entry.offset) - com).cross(Vector2(entry.force))
+	# Effective weight is exact and excluded from propulsion/aero saturation.
+	net_force -= gravity_adjustment
+	var force_limit: float = mass * float(_profile.max_acceleration)
+	var torque_limit: float = inertia * float(_profile.max_angular_acceleration)
+	# One scale preserves every force's line of action and lift/drag ratio.
+	# Base gravity is outside this flight-force cap and remains backend-owned.
+	var scale: float = minf(1.0, force_limit / maxf(0.000001, _length(net_force)))
+	scale = minf(scale, torque_limit / maxf(0.000001, absf(offset_torque)))
+	net_force = net_force * scale + gravity_adjustment
+	offset_torque *= scale
+	lift_force *= scale
+	drag_force *= scale
+	thrust *= scale
+	for entry: Dictionary in force_entries:
+		if entry.kind != "gravity_modifier":
+			entry.force = Vector2(entry.force) * scale
+	for surface: Dictionary in surface_receipts:
+		surface.lift = Vector2(surface.lift) * scale
+		surface.drag = Vector2(surface.drag) * scale
+	var total_torque: float = clampf(offset_torque + requested_control_torque, -torque_limit, torque_limit)
+	var control_torque: float = total_torque - offset_torque
+	return {"valid": true, "reason": "", "model": _profile.model, "forces": force_entries,
+		"total_force": net_force, "total_torque": total_torque, "control_torque": control_torque,
+		"aerodynamic_torque": _aerodynamic_torque(force_entries, com), "offset_torque": offset_torque,
+		"steering_torque": commanded_torque, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
+		"torque_limited": not is_equal_approx(control_torque, requested_control_torque), "force_scale": scale,
+		"lift": lift_force, "drag": drag_force, "thrust": thrust, "effective_weight": weight,
+		"gravity_modifier": gravity_adjustment, "gravity_multiplier": gravity_multiplier,
+		"relative_velocity": relative, "airspeed": _length(relative), "density": density, "wind": wind,
+		"surfaces": surface_receipts, "throttle": _thrust_level, "powered": powered,
+		"boost_active": _boost_remaining > 0.0 and powered, "boost_remaining": _boost_remaining,
+		"boost_cooldown": _boost_cooldown, "assistance": _assist_mode, "assistance_force": Vector2(assist.force) * scale,
+		"center_of_mass_world_offset": com, "mass": mass, "inertia": inertia,
+		"airbrake": airbrake > 0.0, "flaps": flaps > 0.0, "trim": trim,
+		"aerodynamic_usec": Time.get_ticks_usec() - start_usec}
+
+
+func aerodynamic_coefficients(alpha: float, surface: Dictionary, flaps: float = 0.0, airbrake: float = 0.0) -> Dictionary:
+	# Linear attached-flow witness, smoothly blended into a bounded flat-plate
+	# approximation. Symmetric side-view wing; no roll/yaw/bank or 3-D vortices.
+	var stall_angle: float = float(surface.stall_angle)
+	var attached: float = clampf(float(surface.lift_slope) * alpha + float(surface.camber) + flaps * float(_profile.flap_lift), -1.8, 1.8)
+	var blend: float = smoothstep(stall_angle, stall_angle + float(_profile.stall_transition), absf(alpha))
+	var separated: float = sin(2.0 * alpha) * 1.1
+	var lift: float = lerpf(attached, separated, blend)
+	var drag: float = float(surface.drag_coefficient) + float(surface.induced_drag) * lift * lift \
+		+ blend * float(_profile.post_stall_drag) * pow(sin(alpha), 2.0) \
+		+ flaps * float(_profile.flap_drag) + airbrake * float(_profile.airbrake_drag)
+	return {"lift": lift, "drag": maxf(0.0, drag), "stalled": absf(alpha) > stall_angle, "stall_blend": blend}
+
+
+func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: float, powered: bool) -> Dictionary:
+	var mode: String = str(controls.get("assistance", _profile.assistance))
+	var angle: float = float(motion.angle)
+	var position: Vector2 = motion.position
+	if mode != _assist_mode:
+		_assist_angle = angle
+		_assist_altitude = -position.y
+	_assist_mode = mode
+	if mode == "manual" or not powered:
+		return {"force": Vector2.ZERO, "torque": 0.0}
+	_assist_angle = wrapf(_assist_angle + float(controls.get("torque", 0.0)) * float(_profile.assist_turn_rate) * dt, -PI, PI)
+	var angular_error: float = wrapf(_assist_angle - angle, -PI, PI)
+	var torque: float = float(motion.inertia) * (angular_error * float(_profile.assist_strength)
+		- float(motion.angular_velocity) * float(_profile.assist_damping))
+	var force := Vector2.ZERO
+	if mode in ["velocity", "hover", "altitude"]:
+		var target: Vector2 = Vector2(controls.get("target_velocity", Vector2.ZERO)) if mode == "velocity" else Vector2.ZERO
+		if mode == "altitude":
+			var target_altitude: float = float(controls.get("target_altitude", _assist_altitude))
+			target.y = clampf((-target_altitude - position.y) / float(_profile.assist_altitude_response), -80.0, 80.0)
+			target.x = Vector2(motion.velocity).x
+		force = (target - Vector2(motion.velocity)) * float(motion.mass) / float(_profile.assist_velocity_response) - weight
+		# Assistance is an explicitly measured game force. It shares the final
+		# envelope with manual propulsion, and never writes velocity/position.
+		force = _limited(force, float(_profile.max_thrust))
+	return {"force": force, "torque": torque}
+
+
+func _validate_step(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary, dt: float, material: Dictionary) -> String:
+	if _profile.is_empty():
+		return "unconfigured flight model"
+	if not is_finite(dt) or dt < 1.0 / 600.0 or dt > 1.0 / 20.0:
+		return "flight step outside 1/600..1/20 seconds"
+	for key: String in ["position", "velocity"]:
+		if not motion.get(key) is Vector2 or not Vector2(motion[key]).is_finite():
+			return "invalid motion " + key
+	for key: String in ["angle", "angular_velocity", "mass", "inertia"]:
+		if not _number(motion.get(key)):
+			return "invalid motion " + key
+	if float(motion.mass) <= 0.0 or float(motion.mass) > 100000.0 or float(motion.inertia) <= 0.0 or float(motion.inertia) > 100000000.0:
+		return "invalid dynamic mass properties"
+	if absf(float(motion.angle)) > 1000000.0:
+		return "angle outside finite sampling envelope"
+	if absf(float(motion.angular_velocity)) > 1000000.0:
+		return "angular velocity outside finite sampling envelope"
+	if motion.has("center_of_mass") and (not motion.center_of_mass is Vector2 or not motion.center_of_mass.is_finite() or motion.center_of_mass.length() > 512.0):
+		return "invalid center of mass"
+	if not bool(atmosphere.get("valid", true)) or not _number(atmosphere.get("density")) or float(atmosphere.density) < 0.0 or float(atmosphere.density) > 4.0 \
+		or not atmosphere.get("wind") is Vector2 or not Vector2(atmosphere.wind).is_finite() or Vector2(atmosphere.wind).length() > 321.0:
+		return "invalid atmosphere"
+	for key: Variant in controls:
+		if key not in CONTROL_KEYS:
+			return "unknown flight control: " + str(key)
+	for key: String in ["thrust", "torque", "trim"]:
+		if controls.has(key) and (not _number(controls[key]) or absf(float(controls[key])) > 1.0):
+			return "invalid control " + key
+	for key: String in ["pump", "unweight", "brace", "boost", "airbrake", "flaps", "glide", "powered"]:
+		if controls.has(key) and not controls[key] is bool:
+			return "invalid held control " + key
+	if controls.has("assistance") and controls.assistance not in ASSISTANCE:
+		return "invalid assistance mode"
+	if controls.has("target_velocity") and (not controls.target_velocity is Vector2 or not controls.target_velocity.is_finite() or controls.target_velocity.length() > 2000.0):
+		return "invalid target velocity"
+	if controls.has("target_altitude") and (not _number(controls.target_altitude) or absf(float(controls.target_altitude)) > 100000.0):
+		return "invalid target altitude"
+	var fraction: Variant = material.get("propulsion_fraction", material.get("propulsion_availability", 1.0))
+	if not _number(fraction) or float(fraction) < 0.0 or float(fraction) > 1.0:
+		return "invalid material propulsion fraction"
+	var surfaces: Variant = material.get("aerodynamic_surfaces", [])
+	if not surfaces is Array or surfaces.size() > MAX_SURFACES:
+		return "material aerodynamic surface capacity"
+	var ids: Dictionary = {}
+	for surface: Variant in surfaces:
+		if not surface is Dictionary or not surface.get("id") is String or ids.has(surface.id):
+			return "material aerodynamic identity"
+		ids[surface.id] = true
+		if not _number(surface.get("area_fraction")) or float(surface.area_fraction) < 0.0 or float(surface.area_fraction) > 1.0 \
+			or not surface.get("center") is Vector2 or not surface.center.is_finite() or surface.center.length() > 512.0:
+			return "material aerodynamic geometry"
+	var availability: Variant = material.get("surface_availability", {})
+	if not availability is Dictionary or availability.size() > MAX_SURFACES:
+		return "invalid surface availability"
+	for key: Variant in availability:
+		if not key is String or not _number(availability[key]) or float(availability[key]) < 0.0 or float(availability[key]) > 1.0:
+			return "invalid surface availability fraction"
+	return ""
+
+
+func _empty(reason: String, start_usec: int) -> Dictionary:
+	return {"valid": false, "reason": reason, "model": str(_profile.get("model", "unconfigured")),
+		"forces": [], "total_force": Vector2.ZERO, "total_torque": 0.0, "control_torque": 0.0,
+		"lift": Vector2.ZERO, "drag": Vector2.ZERO, "thrust": Vector2.ZERO, "effective_weight": Vector2.ZERO,
+		"gravity_modifier": Vector2.ZERO, "gravity_multiplier": 1.0, "surfaces": [],
+		"powered": false, "boost_active": false, "aerodynamic_usec": Time.get_ticks_usec() - start_usec}
+
+
+static func _aerodynamic_torque(entries: Array, com: Vector2) -> float:
+	var result: float = 0.0
+	for entry: Dictionary in entries:
+		if entry.kind in ["lift", "drag", "body_drag"]:
+			result += (Vector2(entry.offset) - com).cross(Vector2(entry.force))
+	return result
+
+
+static func _number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value))
+
+
+static func _pair(value: Variant, maximum: float) -> bool:
+	return value is Array and value.size() == 2 and _number(value[0]) and _number(value[1]) \
+		and absf(float(value[0])) <= maximum and absf(float(value[1])) <= maximum
+
+
+static func _vector(value: Array) -> Vector2:
+	return Vector2(float(value[0]), float(value[1]))
+
+
+static func _length(value: Vector2) -> float:
+	return sqrt(float(value.x) * float(value.x) + float(value.y) * float(value.y))
+
+
+static func _limited(value: Vector2, maximum: float) -> Vector2:
+	var magnitude: float = _length(value)
+	return value * (maximum / magnitude) if magnitude > maximum else value

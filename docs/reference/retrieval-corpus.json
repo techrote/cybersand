@@ -201,7 +201,9 @@
     "operations/strata-workbench-evaluation.md",
     "systems/strata-optics.md",
     "operations/strata-optical-composition.md",
-    "operations/strata-optics-evaluation.md"
+    "operations/strata-optics-evaluation.md",
+    "operations/pixelflyers-programme.md",
+    "systems/pixelflyers.md"
   ],
   "navigation": [
     "README.md",
