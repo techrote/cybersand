@@ -6,6 +6,8 @@ on:
       - research/rapier-renaissance-r02-state-semantics
     paths:
       - '.github/workflows/rapier-r02-windows.yml'
+      - 'godot/tools/rapier_renaissance/**'
+      - 'tools/rapier_renaissance/**'
   workflow_dispatch:
 
 permissions:

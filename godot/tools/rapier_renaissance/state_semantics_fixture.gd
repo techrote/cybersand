@@ -112,6 +112,14 @@ func _build_scene() -> void:
 	_viewport.world_2d = World2D.new()
 	_viewport.size = Vector2i(320, 240)
 	root.add_child(_viewport)
+	# Own the space before any body enters it. Waiting a process frame before
+	# deactivation allowed one platform-dependent automatic physics step to occur
+	# before the fixture's manual-step clock, invalidating cross-platform traces.
+	_space = _viewport.world_2d.space
+	if not _space.is_valid():
+		_fail("invalid World2D space during construction")
+		return
+	PhysicsServer2D.space_set_active(_space, false)
 
 	var floor := StaticBody2D.new()
 	floor.name = "Floor"
@@ -156,9 +164,6 @@ func _build_scene() -> void:
 		_add_pin_joint("Joint00", _bodies[0], _bodies[1], Vector2(156.0, 136.0))
 		_add_pin_joint("Joint01", _bodies[1], _bodies[2], Vector2(194.0, 160.0))
 		await process_frame
-
-	_space = _viewport.world_2d.space
-	PhysicsServer2D.space_set_active(_space, false)
 
 	var manager_obj: Object = ClassDB.instantiate(&"StateManager2D")
 	_state_manager = manager_obj as Node
