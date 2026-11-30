@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 canonical-for: [rr002-computational-architecture]
 scope: Applied scheduling, resource allocation and PhysicsServer research; Draft/HOLD and no production qualification
-related-documents: [wrapper-mutation-source-review.md]
+related-documents: [measured-results.md, wrapper-mutation-source-review.md, cross-review.md]
 last-reviewed: 2026-11-30
 ---
 
@@ -21,7 +21,11 @@ separates actual source facts, isolated measurements and proposed experiments.
 | Record | Purpose |
 |---|---|
 | This dossier | Execution ownership, real worker controls, instrumentation boundaries and reproduction |
+| [Measured results](measured-results.md) | 165 retained runs, negative controls, causal interpretation and limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
+| [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
+| [Evidence manifest](evidence/manifest.json) and [analysis](evidence/analysis.json) | Hashes, raw compressed records and run-level summaries |
+| [Source publication map](evidence/source-publication-map.json) | Local/repository commit correspondence with identical complete Git trees |
 | `run_server_probe.py` / `server_probe.gd` | Accepted-runtime body, sleeping, geometry, query, lifecycle and joint controls |
 | `run_worker_pool.py` / `worker_pool_probe.cpp` | Exact native pool primitive with synthetic tasks and serial result oracle |
 
@@ -155,7 +159,7 @@ threshold. Neither synthetic task is a real World workload.
 | Native owner step time | Broader owner turn | Pure kernel cost or a subtractable pair without matching identities |
 | Bridge `last_step_time_ms` / trace solver timer | Static `space_step` call, wrapper and underlying engine entry/work/completion | Pure solver time; excludes following batch/readback/flush |
 | Flush time | Explicit query/callback flush | All Godot-facing interface costs |
-| Active-body count | Backend active batch | Registered bodies, contacts or CPU utilization |
+| Active-body count | Wrapper active batch, including the admission-specific discrepancy in the measured report | Registered bodies, independently observed Rapier awake state, contacts or CPU utilization |
 | Observed native workers | Maximum useful participants in a dispatch; inline path can report 1 | Per-worker time share or proof that a pool existed |
 | Physics callback rate | Scheduling opportunities | Completed mechanical steps; callbacks can be held |
 | Render/process rate | Callbacks/submissions according to metric | GPU completion, display scanout or semantic simulation progress |

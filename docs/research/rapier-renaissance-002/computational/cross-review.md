@@ -1,0 +1,87 @@
+---
+title: RR002 computational cross-review record
+status: Current
+document-kind: reference
+scope: Independent review of other research lanes and the application qualification framework
+related-documents: [README.md, measured-results.md, wrapper-mutation-source-review.md, ../backend-requirements.md, ../application-protocol.md]
+last-reviewed: 2026-11-30
+---
+
+# Computational cross-review
+
+Review distinguishes a demonstrated result, an interpretation that needs narrower
+scope, and an apparatus robustness risk. A risk in an observer is not evidence
+that a previously successful run exercised it. Reviewer: computational investigator.
+
+## Structural mutation
+
+The [source review](wrapper-mutation-source-review.md) independently traces the
+accepted addon's repeated shape/filter/index bookkeeping and derives the work
+count for a full replacement. The structural investigator independently checked
+the same source and supplied timed install stages and reverse-index removal
+controls. These are convergent causal evidence, not proof that the derived scan
+accounts for every microsecond.
+
+Retained shape RIDs do not establish retained contact manifolds. The install-only
+gain at 64 shapes disappeared after including eight subsequent bridge steps;
+the dossier must preserve that negative result. Body occupancy, mass properties,
+wake policy and post-edit mechanical stability remain necessary controls.
+Terrain normally remains present during ObjectShard fragment retirement, so the
+computational empty-space transition is a separate lifecycle workload.
+
+## Hydromechanical observation
+
+The donor-adapter gauge-wall result was checked independently against its exact
+quadrature. A 24-by-12 body represented by 72 midpoint nodes, with wet fraction
+varying linearly from one exterior gauge to a dry gauge, yields wet area 144,
+vertical impulse -7.488 and torque +27.456. These match the hydromechanical lane's
+native response. Moving the same-volume wall one cell farther away restores wet
+area 288 without a native tick or Rapier step. Pose, mask, quantity and source
+identity controls matter more here than scheduling explanations.
+
+The evidence locates this observation before the physics backend. It does not
+qualify an alternative wetness sampler around real cavities/barriers. A generic
+delayed-response model also must not assume ordinary Workbench under-support
+from slow wall throughput: ordinary Workbench fences material and mechanical
+progress to the prepared sample. Independent/asynchronous modes have separate
+contracts. The principal application observer now records actual accepted sample
+ages; sample ordinal age remains different from wall age.
+
+## Application observer and backend requirements, 15:10 UTC review
+
+The principal investigator's requirements correctly separate authored Save from
+full live persistence; controlled stepping from cross-platform bitwise equality;
+actual joint admission from successful API submission; and a 60 Hz arithmetic
+budget from an owner acceptance threshold. No broader persistence or determinism
+promise should be inferred from these reduced fixtures.
+
+The following refinements were sent to the principal investigator and accepted
+for tightening before the next formal application campaign:
+
+| Area | Review concern | Required qualification |
+|---|---|---|
+| Response association | `last_application` can retain an earlier record when an application method exits before refreshing it | Record the observed native snapshot serial/epoch and compare the application snapshot before counting its body ages as current applications |
+| Publication timer | Correct post-publication pairing can still be overwritten by a later same-tick no-op call unless guarded | Write the timer once for the intended completed-step row; retain scope/step association |
+| Pause acknowledgement | Any newer paused publication can be weaker than the requested Step receipt | Match the new Workbench step serial and relevant owner identity, then verify one semantic tick and one actual manual Rapier step |
+| Sleeping workload | Wrapper active batch and reported sleeping flags can diverge at admission | Retain both counts and their definitions; do not call either CPU utilization |
+| Post-mutation work | A fixed observation window does not prove settling | Report the explicit window and actual settling outcome or unresolved motion |
+| Teardown | Asynchronous cleanup needs time but an unbounded wait can conceal failure | Use a stated quiescence interval, bounded timeout and thread/resource trend |
+| Rendering | CPU callbacks/upload and GPU completion are different measurements | State which is observed; headless data do not measure GPU presentation |
+
+These are **instrumentation robustness risks and requirement clarifications**,
+not demonstrated defects in the successful application runs reviewed. In
+particular, the earlier initial Pause failure was an apparatus bypass of the
+public suspension transaction; it was corrected by using public Pause and must
+not be reported as a production lifecycle defect.
+
+The observer's explicit maximum-render-FPS setting is also part of fixture
+identity. An approximately 30 Hz completion rate under a 60 Hz callback cap could
+reflect phase alignment and sample fences. The principal investigator is adding
+0/60/120 cap and process-CPU controls. Until then it is not a default application
+capacity result. Native sample start/completion timestamps are populated outside
+the adjacent optional-independent-coupling block; an earlier indentation reading
+that restricted those clocks to that mode was corrected against the source.
+
+Documentation links in the research root need three parent traversals to reach
+repository `godot` or `tools`; the specialist subdirectory needs four. This is a
+navigability correction, unrelated to experimental validity.
