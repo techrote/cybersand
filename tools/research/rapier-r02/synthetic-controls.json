@@ -1,0 +1,18 @@
+{
+  "schema": "r02-reducer-synthetic-v1",
+  "classification": "executed pure JS comparison core in research environment; engine fixture unexecuted",
+  "pass": 11,
+  "controls": [
+    "identical complete trace",
+    "numerical and first-bit divergence",
+    "sleep divergence",
+    "native divergence independent",
+    "missing row rejected",
+    "clock gap rejected",
+    "forged body bits rejected",
+    "unmatched checkpoint rejected",
+    "empty hash rejected",
+    "failed run rejected",
+    "version/platform difference disclosed, not a failure"
+  ]
+}
