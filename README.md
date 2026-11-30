@@ -20,6 +20,12 @@ item. Sampled rigs and the original physical hull trials remain reference choice
 
 New sandbox and Shared Workbench sessions start with Wave Flow, waterfall spill and ballistic release. Open **Water Lab** to tune the flat-ground surge or select an earlier Water law. [Water controls](docs/operations/workbench-water-lab.md)
 
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](docs/operations/material-renaissance-002/mission.md) · [Owner gallery tour](docs/operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](docs/operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
 ## Material Renaissance — Draft/HOLD
 
 [MATERIAL-RENAISSANCE-001](docs/systems/material-renaissance.md) adds 29 candidate

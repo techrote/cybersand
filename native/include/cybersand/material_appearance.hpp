@@ -182,6 +182,12 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // bloomboing
         VisualStateSource::StateA, // lanternsnail
         VisualStateSource::StateA, // coilviper
+        VisualStateSource::Zero,   // crystal-solution: local facets are presentation only
+        VisualStateSource::StateA, // wick-fibre: one held Oil cell
+        VisualStateSource::StateB, // reactive-foam: cure age
+        VisualStateSource::StateA, // edge-weaver: remaining construction budget
+        VisualStateSource::StateB, // memory-mesh: custom excitation/latch projection below
+        VisualStateSource::StateA, // nutrient-vein: travelling resource packet
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -189,6 +195,10 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     const WaterExperimentPolicy& water_policy = WaterExperimentPolicy{}) noexcept {
     const auto index = static_cast<std::size_t>(material);
     if (index >= kVisualStateSources.size()) return 0;
+    // The laboratory mesh has three visible states: unlatched, remembered and
+    // firing. This projection is never written back into authoritative state.
+    if (material == Material::MemoryMesh)
+        return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
             return material == Material::Water

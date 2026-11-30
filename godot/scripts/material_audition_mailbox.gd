@@ -5,7 +5,7 @@ extends RefCounted
 # worker between completed ticks. Cancellation and native commit share that
 # same finite critical section.
 const MAX_RECEIPTS := 16
-const MAX_MATERIALS := 161
+const MAX_MATERIALS := 167
 const MAX_REACTIONS := 56
 var enabled := false
 var session_id := "%d-%d" % [get_instance_id(),Time.get_ticks_usec()]

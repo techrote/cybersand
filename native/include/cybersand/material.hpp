@@ -176,6 +176,13 @@ enum class Material : std::uint8_t {
     Bloomboing = 158,
     Lanternsnail = 159,
     Coilviper = 160,
+    // MATERIAL-RENAISSANCE-002: experimental laboratory, append-only identities.
+    CrystalSolution = 161,
+    WickFibre = 162,
+    ReactiveFoam = 163,
+    EdgeWeaver = 164,
+    MemoryMesh = 165,
+    NutrientVein = 166,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -219,6 +226,8 @@ enum class RuleKernel : std::uint8_t {
     LivingPlant,
     LivingSpore,
     LivingCritter,
+    ArtisticMatter,
+    LivingLaboratory,
 };
 
 // Density exchange is directional and opt-in. A falling material may displace
@@ -261,7 +270,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 167> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -594,6 +603,18 @@ inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions{{
      RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"coilviper", MaterialState::Agent, 620, {153, 131, 242, 255}, true, true, true,
      RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"crystal-solution", MaterialState::Liquid, 1350, {112, 203, 225, 238}, true, true, true,
+     RuleKernel::ArtisticMatter, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 200},
+    {"wick-fibre", MaterialState::Solid, 240, {209, 177, 111, 255}, false, true, true,
+     RuleKernel::ArtisticMatter, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"reactive-foam", MaterialState::Solid, 80, {178, 228, 211, 235}, false, true, true,
+     RuleKernel::ArtisticMatter, 48, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"edge-weaver", MaterialState::Agent, 1100, {240, 170, 95, 255}, true, true, true,
+     RuleKernel::LivingLaboratory, 96, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"memory-mesh", MaterialState::Solid, 2400, {134, 111, 189, 255}, false, true, true,
+     RuleKernel::LivingLaboratory, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"nutrient-vein", MaterialState::Solid, 540, {69, 144, 103, 255}, false, true, true,
+     RuleKernel::LivingLaboratory, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -606,7 +627,7 @@ inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::Coilviper;
+inline constexpr Material kLastMaterial = Material::NutrientVein;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

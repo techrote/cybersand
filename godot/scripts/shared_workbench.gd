@@ -402,6 +402,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 		if material_id == 139: _material.add_separator("Programmable matter")
 		if material_id == 150: _material.add_separator("Living flora")
 		if material_id == 157: _material.add_separator("Living critters")
+		if material_id == 161: _material.add_separator("Experimental laboratory")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
 		var play_help: String = MaterialHelp.for_material(material_id)
 		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
@@ -1369,6 +1370,9 @@ func installed(candidate: Dictionary) -> void:
 		_name.text = "materials-" + _pending_material_demo
 		_camera.select(2)
 		set_camera(2)
+		if scene.has("selected_material") and paint_editor != null:
+			_brush.value = int(scene.get("brush",2))
+			paint_editor.select_material(int(scene.selected_material))
 		message = "%s · %s" % [str(scene.get("label","Material audition")),str(scene.get("help",""))]
 		_pending_material_demo = ""
 	if not _pending_ambient_example.is_empty():

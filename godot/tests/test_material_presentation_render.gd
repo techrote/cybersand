@@ -306,11 +306,26 @@ func _run() -> void:
 
 	await _check_fidelity_pass_two(full)
 	await _check_renaissance_animation()
+	await _check_laboratory_memory()
 	await _check_spatial_ambient()
 
 	if failures == 0:
 		print("MATERIAL_PRESENTATION_RENDER: actual pixels passed (time override, still scenery, anchoring, crossfade endpoints, conditions, all %d ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)" % (CyberCellWorld.LAST_MATERIAL + 1))
 	quit(failures)
+
+
+func _check_laboratory_memory() -> void:
+	var full := Rect2i(Vector2i.ZERO,SIDE)
+	var renders: Array[Image] = []
+	for state: int in [0,128,255]:
+		var swatch := _blank()
+		_block(swatch,full,CyberCellWorld.MEMORY_MESH,state)
+		var early := await _render(swatch,swatch,1.0)
+		var later := await _render(swatch,swatch,17.0)
+		_expect(_difference(early,later,full) <= TOLERANCE,"Memory Mesh invents motion without a native state change: "+str(state))
+		renders.append(early)
+	_expect(_difference(renders[0],renders[1],full) > 0.08,"Recorded Memory Mesh is not visibly distinct from clear mesh")
+	_expect(_difference(renders[1],renders[2],full) > 0.08,"Real Memory Mesh excitation is not visibly distinct from recorded history")
 
 
 func _same_raw(reference: Image, bounded: Image, label: String) -> void:

@@ -1,0 +1,224 @@
+---
+title: Material Renaissance 002 artistic laboratory
+status: Current
+document-kind: evidence
+scope: Implemented artistic experiments, native observations, authored gallery recipes and explicit limitations
+canonical-for: [material-renaissance-002-artistic-experiments]
+last-reviewed: 2026-11-30
+related-documents: [../material-renaissance/owner-evaluation.md, ../../systems/material-renaissance.md]
+---
+
+# Artistic Material Laboratory
+
+**Draft/HOLD.** This is a successor laboratory over the protected #813 source,
+not an acceptance claim for the predecessor or these experiments. The three
+new identities use one native `ArtisticMatter` kernel and ordinary Workbench
+authored starts. They are production **candidates**, subject to integrated
+qualification and owner evaluation. The complete #813 implementation remains
+in the branch ancestry; its original qualification and failed performance row
+are unchanged evidence.
+
+## Implemented experiments and disposition
+
+| Experiment | Implementation and recipe | Observation | Disposition |
+|---|---|---|---|
+| Faceted precipitation | Crystal Solution, ID 161, flows using the existing yielding-liquid helper. A neighbouring Quartz Crystal seeds a one-cell conversion, biased toward continuation of its local facet. | A single seed produced 940 crystal cells from a closed 1,140-cell bath in 768 native ticks; the remaining 200 cells were solution. Without a seed the closed bath stayed liquid. | **CANDIDATE** — distinctive, finite, legible construction fronts; not a physical concentration model. |
+| Capillary fibre | Wick Fibre, ID 162, absorbs one adjacent Oil cell into its existing state register and transfers that unit to a dry fibre immediately above or diagonally above. | A single Oil unit climbed a 30-cell fibre, rested at its terminal, and resumed after another dry tip was painted. The visible Oil count plus pore inventory stayed exactly one. | **CANDIDATE** — useful porous transport; held inventory is not yet reflected in density/body mass. |
+| Foaming resin | Reactive Foam, ID 163, splits finite expansion credit between local daughters, then cures into existing Aerogel. Water contact accelerates cure without consuming Water. | One initial cell with 48 credits produced 42 cells, below its bound of 49. All foam cured; a confined pocket also cured. | **CANDIDATE** — useful expansion/cure/sorption composition; no fluid pressure or buoyancy law is claimed. |
+| Eight-heading precipitation | A separately compiled native variant changed the four crystal facet directions to all eight Moore directions. All other local rules, inputs and fixture clocks were retained. | It passed the same native assertions, but filled the bath faster and reduced the recognisable fingers to dense stippling. The observation is an artistic judgement supported by retained state frames, not a correctness failure. | **REJECT** for this crystal material. Diagonal growth could be reconsidered for a separate frost or snow study. |
+| Three interactive compositions | Crystal garden, Capillary orchard and Foam foundry are ordinary 512² authored rectangle recipes. | Native replays show crystal fronts, conserved Oil packets, severed/dry controls, finite foam structures and a multi-stage sorption/cure chain. | **GALLERY** — playable authored experiments; their visual quality and feel still require the owner's actual Workbench evaluation. |
+
+The kernel is
+[`material_renaissance002_artistic.inc`](../../../native/src/material_renaissance002_artistic.inc).
+The independent native assertions and small state-frame gallery are in
+[`material_renaissance002_artistic_tests.cpp`](../../../native/tests/material_renaissance002_artistic_tests.cpp).
+The shared enum, descriptors, capability masks, palette, rendering and Workbench
+loader remain principal-owned integration surfaces.
+
+## State and local rules
+
+| Material | Existing state registers | Work and containment |
+|---|---|---|
+| Crystal Solution | No new inventory field. Newly deposited Quartz carries facet heading 1–4 in its otherwise inactive `state_b`; painted Quartz has heading zero and can nucleate in any direction. | Radius-one neighbourhood only. Each conversion replaces exactly one source cell. Pending seeded contacts remain awake; a blocked bath without a seed can sleep. Lava, Fire, Spark or Molten Glass contact inhibits precipitation. |
+| Wick Fibre | `state_a` is zero for dry or one for one held Oil cell-equivalent; `state_b` is unused. | Absorption removes one visible Oil cell before filling the pore. Transfer fills a dry target and clears the source. No lateral-only circulation, global route, population pass or path memory exists. Filled terminals and dry isolated fibres rest. |
+| Reactive Foam | `state_a` is remaining expansion credit; default 48. `state_b` is cure age; default zero. | A daughter costs one credit, shares the remaining credit and inherits the parent's current age. Credit plus foam/Aerogel cell count cannot increase in the isolated fixture. Zero-credit foam cures immediately; all other foam cures by age 96. Water-adjacent age advances four units per visit, rather than one. |
+
+All reads and writes stay within radius one. Every mutation uses the current
+World helpers, masks, write epochs and dirty/wake semantics. All random choices
+use the existing deterministic coordinate streams, with artistic streams
+850–852. There are no global scans, per-cell objects, new storage fields,
+worker-owned Godot calls or alternative simulation owner.
+
+Wick heating makes the stored condition physical: a dry fibre becomes Ash,
+while an Oil-filled fibre becomes finite Fire. The substrate is consumed. This
+is not an endless lamp, an unburnable wick or a closed fuel-mass model.
+Reactive Foam heated by an existing hot material becomes Ash and stops expanding.
+
+## Playable gallery
+
+The presets are in
+[`godot/data/material_renaissance002/artistic/`](../../../godot/data/material_renaissance002/artistic/).
+They use only ordinary `[x,y,width,height,material]` edits; none injects material
+after launch, scripts an effect or creates a second simulation clock.
+
+**Crystal garden** has one seeded bath, a several-seed bath and an unseeded
+control. Add Quartz to the control, pour more solution, erase a channel or build
+your own nucleation geometry in the lower tray. The lower comparison pockets
+also demonstrate an inherited interaction: Lava can melt the Quartz seed to
+Molten Glass. This is separate from the new solution's heat inhibition.
+
+**Capillary orchard** has two finite Oil reservoirs and a dry control. One
+trunk is severed, so Oil reaches its lower branches and cannot cross the gap.
+Paint the missing rising fibre connection; then extend a terminal or ignite
+a wet tip. The colour condition follows actual pore inventory. The third tree
+remains dry until Oil is supplied. Horizontal-only pipes intentionally do not
+pump.
+
+**Foam foundry** combines free expansion, confined dry/wet curing, a finite Oil
+fall through foam-grown sorbent, and construction samples with narrow seams.
+The useful causal chain is:
+
+`Reactive Foam → Aerogel → Oil uptake → Resin → Cured Resin`
+
+Each stage comes from an ordinary material kernel. The new experiment makes
+the existing sorbent/cure pair into a constructible porous structure. Painting
+a small foam patch into a narrow construction slit can leave a cured filler;
+this does not establish structural load, fracture or ObjectShard qualification.
+
+## What the visual auditions taught us
+
+The selected crystal rule makes rectilinear fingers, corridors and eventually
+an interlocking mineral texture. Four propagation headings give a much clearer
+front than the tested eight-heading variant. This is closer to a stylised
+cubic mineral or fabricated lattice than organic dendrites. That difference
+is part of the retained design, rather than a claim of biological realism.
+
+The eight-heading comparison used the same three seeds in a 11,544-cell closed
+bath. At tick 192 the selected version had 847 crystals and the variant 1,967;
+at tick 768 the counts were 6,410 and 8,733. Both obeyed finite feedstock and
+worker/continuation controls. The variant is rejected for the appearance of its
+front, not because a slower or faster simulation is inherently preferable.
+
+The [rejected source patch](../../../fixtures/material_renaissance002/artistic/crystal-eight-heading-rejected.patch)
+reproduces the exact local rule change. The following image shows actual native
+cell-state frames at identical tick counts. It is a diagnostic palette render,
+not a screenshot of the Workbench shader or a generated illustration.
+
+![Four-heading and eight-heading native crystal fronts](../../../fixtures/material_renaissance002/artistic/crystal-heading-comparison.png)
+
+Oil packets make the fibre's function readable at larger-than-cell scale: an
+orange/wet front reaches forks, stops at a break, and resumes when the path is
+repaired. The supplied native PPM observation uses an explicit diagnostic wet
+colour; actual Workbench shader appearance must be judged separately.
+
+The first foam/Oil scene put foam directly inside an Oil pool. It demonstrated
+uptake but offered almost no space for expansion, leaving a weak thin amber
+line. The revised layout drops a finite Oil volume through already expanded
+porous clusters. The failed scene arrangement is retained in the local audition
+record; it was a composition problem, not a reason to inflate the catalogue.
+
+## Native qualification and execution limits
+
+The selected implementation passed ten focused native groups, 2,067
+non-image assertions, plus eight successful state-frame writes when the gallery
+option was used (2,075 total). The groups exercise:
+
+- Append-only IDs, the invalid slot, executable descriptors and radius one.
+- Seed dependence, one-for-one solution/crystal accounting and macroscopic growth.
+- Heat inhibition, blocked dormancy and wake after adding a seed.
+- Finite Oil transport, terminal dormancy, wake after extending a fibre and the level-path refusal.
+- Wet/dry fire products and hidden Oil under body masks.
+- Monotone foam expansion potential, finite cure and settled Aerogel dormancy.
+- Wet-cure Water accounting and the foam/Aerogel/Oil/Resin/Cured Resin chain.
+- Masked sources, region pause/reentry and exact fractional Water controls in three orientations.
+- Exact one/four-worker trajectory parity for 192 ticks across negative coordinates and core seams, with four workers actually observed, then 128 ticks of restored continuation.
+- The actual Crystal Solution lateral-viscosity consumer: 96, 47 and zero moves across 96 identical one-tick bays at viscosity 0, 128 and 255; one/four-worker results agree. Wick and Foam correctly refuse that capability.
+
+The first local invocation stopped on a test-fixture mistake: asking
+`set_cell_state` to set an already dry fibre to the same zero state returns
+false because no write occurs. The fixture now writes only the wet variant.
+The original failed log is retained. No kernel behavior or acceptance threshold
+was weakened to fix that assertion.
+
+The standalone O2 observations are preliminary local evidence from the shared
+mission source. They do not replace the principal's final source-bound native,
+graphical, performance or Windows matrix. Per-scene cost observations and
+source identities are recorded in the [artistic evidence JSON](artistic-lab-evidence.json).
+The final local O2 run used an immutable snapshot of 91 native source/header/test
+files; its manifest digest is
+`c8ab859a72f4942babe3acb9c832226675943cf0661e4b6809e7e6c7c0322a8a`.
+The snapshot matched the shared native files at the post-run check. Its inherited
+Git HEAD was still the predecessor; the manifest binds the actual uncommitted
+successor input bytes without claiming the predecessor executable was tested.
+Windows, the extracted evaluator,
+physical TITAN RTX appearance and human feel are separate qualifications.
+
+An earlier nine-group ASan/UBSan execution passed 2,057 assertions with leak
+detection disabled because LeakSanitizer aborts under this host's ptrace
+restriction. Two attempts to compile the final immutable snapshot with combined
+sanitizers were terminated by the host before execution, first with O1/debug
+symbols and then with O0/no debug symbols. Both failures are retained. The final
+ten-group sanitizer gate remains for isolated hosted qualification; the earlier
+pass is not substituted for it. Local leak checking remains unqualified.
+
+For a direct Linux source replay, from the repository root:
+
+```sh
+mkdir -p /tmp/mr002-artistic-replay
+g++ -std=c++20 -O2 -pthread -Inative/include \
+  native/src/world.cpp native/src/material_rules.cpp \
+  native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+  native/tests/material_renaissance002_artistic_tests.cpp \
+  -o /tmp/mr002-artistic-replay/contracts
+/tmp/mr002-artistic-replay/contracts --gallery /tmp/mr002-artistic-replay/frames
+```
+
+The state frames are optional diagnostic PPMs; the owner-facing gallery is the
+ordinary Workbench. The per-scene time traces exclude initial authoring and
+frame serialization, but include the whole native World tick and worker
+dispatch. They are costs of those mixed recipes on this shared Linux host,
+not isolated kernel costs or a throughput comparison to accepted main. They
+do not clear the registered performance gate.
+
+For the retained current-layout interval from tick 96 to tick 192:
+
+| Authored scene | Mean native time per tick | Visited cells over 96 ticks | Material observation |
+|---|---:|---:|---|
+| Crystal garden | 2.289 ms | 3,191,313 | 3,098 Quartz cells by tick 192; the unseeded bath remains a control. |
+| Capillary orchard | 1.908 ms | 1,324,432 | 249 held Oil units by tick 192; every unit was removed from the finite visible reservoir. |
+| Foam foundry | 1.598 ms | 934,230 | 1,455 Resin cells by tick 192, all 1,455 cured by tick 384. |
+
+These are arithmetic means of one changing-scene interval, not repeated-sample
+medians. The JSON retains the complete earlier and later intervals and the
+superseded foam composition so these examples cannot be mistaken for selected
+registered benchmark passes.
+
+## Practical limits and next investigations
+
+Crystal conversion conserves the number of feedstock cells. It does not model
+dissolved concentration, solvent quantity, chemical stoichiometry, physical mass
+or thermal fracture. Quartz density remains its existing descriptor value.
+The four-heading facet marker is an interaction convention local to this new
+solution; it does not grant Quartz an autonomous update kernel.
+
+Wick inventory lives in a compact state register. The ordinary material ledger
+reports visible Oil and fibre cells, so an Oil-only cell count is not the full
+inventory after sorption. Dynamic density, rigid-body mass and cross-material
+chemical delivery are not implemented. There is no equilibrium capillary head,
+pressure solve or saturation-gradient law; the rise follows authored upward
+connectivity. These are the main gaps before promoting
+it beyond a candidate. A useful next investigation is a bounded release port
+with explicit inventory accounting; an unrestricted horizontal pumping rule
+would lose the present extinction/rest argument.
+
+Reactive Foam is a finite precharged construction material. It does not provide
+gas pressure, volume-conserving foam, an elastic contact model, floating debris
+or a fluid surface. Its cured product inherits the existing Aerogel behavior.
+The expansion budget makes it suitable for authored filling and destructive
+material experiments without requiring a global material population scan.
+
+The most productive primitive from this lane is **visible, finite state carried
+by existing cells**: facet history, pore occupancy and cure age each turn a
+simple local rule into a readable larger structure. Further material work
+should preserve those observable causal relationships and the owner-facing
+controls before adding more identities.

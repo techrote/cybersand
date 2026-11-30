@@ -12,6 +12,12 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
+## Material Renaissance 002 — experimental successor
+
+[Mission and dispositions](operations/material-renaissance-002/mission.md) · [Owner gallery tour](operations/material-renaissance-002/owner-evaluation.md) · [Performance investigation](operations/material-renaissance-002/performance-closure.md).
+
+The separate Draft/HOLD successor preserves #813 and adds six candidate primitives at IDs 161–166: seeded crystals, capillary Oil transport, finite foam, boundary construction, persistent signal memory and paid nutrient delivery. Six ordinary editable gallery starts expose their interactions. Catalogue schema 3 has 167 allocated slots and isolated synthetic fixture 167. All experiments remain explicitly provisional; the original performance failure and physical owner acceptance remain separate gates. The predecessor section below retains its #813 scope.
+
 ## Material Renaissance — 2026-11-30 Draft/HOLD
 
 The [integrated material contract](systems/material-renaissance.md) owns the

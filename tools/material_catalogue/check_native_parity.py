@@ -222,7 +222,7 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
     authored = read_json(source.read_text(encoding="utf-8"), str(source))
     if not isinstance(authored, dict) or "native" not in authored:
         raise ParityError(f"{source}#/: expected an authored object with /native")
-    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": 1, "scope": "current-shadow"},
+    compare({"schema_id": "cybersand.material-catalogue.shadow", "schema_version": 3, "scope": "current-shadow"},
             {key: value for key, value in authored.items() if key != "native"}, str(source))
     if not candidate.is_file():
         raise ParityError(f"{candidate}: missing shadow header; run the compiler explicitly")
@@ -338,7 +338,7 @@ def _report_output(path: Path, root: Path, *, source: Path | None = None,
                 Path("tools/material_catalogue/check_native_parity.py"),
                 Path("tools/material_catalogue/compatibility.py"),
                 Path("tools/material_catalogue/compiler.py"),
-                *map(Path, compatibility.SOURCE_ROLES),
+                *map(Path, compatibility.LABORATORY_SOURCE_ROLES),
                 *map(Path, compatibility.NATIVE_CAPABILITY_INPUTS),
             ))
             protected.update((repository / CANDIDATE).with_name(name).resolve() for name in (

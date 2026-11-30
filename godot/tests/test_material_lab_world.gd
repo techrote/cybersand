@@ -102,7 +102,7 @@ func exercise_receipt_admission(view: Variant, valid: Dictionary) -> void:
 
 func exercise_recipe_controls(view: Variant, valid: Dictionary) -> void:
 	var original: Dictionary = view.scenario()
-	for entry: Array in [["seed",true],["seed",0.5],["seed",-1],["seed",2147483648],["ticks",0],["ticks",601],["workers",2],["first",10],["second",161]]:
+	for entry: Array in [["seed",true],["seed",0.5],["seed",-1],["seed",2147483648],["ticks",0],["ticks",601],["workers",2],["first",10],["second",167]]:
 		var invalid: Dictionary = original.duplicate(true)
 		invalid[entry[0]] = entry[1]
 		expect(not view.set_scenario(invalid),"Recipe refuses invalid " + str(entry))
@@ -141,7 +141,7 @@ func run() -> void:
 		var view = load("res://scripts/material_lab_world_panel.gd").new()
 		root.add_child(view)
 		view.set_materials([{"id":2,"name":"Sand","valid":true},{"id":3,"name":"Water","valid":true},{"id":4,"name":"Smoke","valid":true}])
-		var preset: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://../materials/catalogue/fixtures/lab-low-density-sand-world-v1.json"))
+		var preset: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://../materials/catalogue/fixtures/renaissance-002/lab-low-density-sand-world-v1.json"))
 		var retained: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://../docs/audits/materials-lab-v1/world-ui-receipt.json"))
 		view.set_candidate(preset.candidate)
 		expect(view.set_scenario(retained.scenario),"Retained native recipe loads into controls")
@@ -174,7 +174,7 @@ func run() -> void:
 	expect(view._run_button.disabled,"An absent candidate cannot start a World test")
 	press("New powder (definition test only)")
 	await wait_job()
-	expect(view._run_button.disabled and view._summary.text.contains("161"),"Synthetic161 remains descriptor-test-only")
+	expect(view._run_button.disabled and view._summary.text.contains("167"),"Synthetic167 remains descriptor-test-only")
 	panel.select_material(2)
 	expect(panel._list.get_selected_items().size() == 1 and int(panel._list.get_item_metadata(panel._list.get_selected_items()[0])) == 2,"Programmatic material selection synchronizes the native browser highlight")
 	press("Copy selected material")

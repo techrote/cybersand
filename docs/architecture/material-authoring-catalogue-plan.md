@@ -10,6 +10,8 @@ related-documents: [../systems/materials-and-rule-kernels.md, ../systems/interma
 
 # Canonical material catalogue and interaction authoring — adopted Planned baseline
 
+**Material Renaissance 002:** the [experimental successor](../operations/material-renaissance-002/catalogue-closure.md) uses schema 3, 167 allocated slots through 166 and isolated synthetic 167. The following #813 and original design statements retain their exact predecessor scopes.
+
 **30 November successor note:** [Material Renaissance](../systems/material-renaissance.md)
 implements an explicitly scoped Draft/HOLD append-only catalogue: schema2,
 161 allocated slots through160, invalid10 unchanged, isolated synthetic161.

@@ -82,7 +82,7 @@ class WorldCandidateAdmissionTests(unittest.TestCase):
     def test_scenario_bounds_types_and_candidate_presence(self):
         candidate = lab.create_candidate(2)
         base = world.admit(candidate)[2]
-        cases = [(key, value) for key in ("first", "second") for value in (10, 161, -1, True, "2")]
+        cases = [(key, value) for key in ("first", "second") for value in (10, 167, -1, True, "2")]
         cases += [("ticks", value) for value in (0, 601, True, 2.0)]
         cases += [("seed", value) for value in (-1, 0x80000000, False)]
         cases += [("workers", value) for value in (0, 2, 3, 5, True)]
@@ -292,11 +292,11 @@ class NativeWorldCandidateTests(unittest.TestCase):
             self.assertEqual(native["worker_1"]["physical_state_hash"], native["worker_4"]["physical_state_hash"])
             self.assertEqual(native["final"]["physical_state_hash"], native["restored"]["physical_state_hash"])
             self.assertEqual(native["final"]["material_cells"][10], 0)
-            self.assertEqual(sum(native["final"]["material_cells"][161:]), 0)
+            self.assertEqual(sum(native["final"]["material_cells"][167:]), 0)
             grid = native["final"]["grid"]
             self.assertEqual(sum(row[0] for row in grid["runs"]), 132 * 184)
-            self.assertTrue(all(len(row) == 5 and 0 <= row[1] < 161 and row[1] != 10 for row in grid["runs"]))
-            self.assertEqual(len(native["palette_rgba"]), 161)
+            self.assertTrue(all(len(row) == 5 and 0 <= row[1] < 167 and row[1] != 10 for row in grid["runs"]))
+            self.assertEqual(len(native["palette_rgba"]), 167)
         return receipt
 
     def test_unchanged_tables_match_untouched_world(self):

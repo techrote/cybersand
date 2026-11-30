@@ -17,8 +17,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 VECTORS = ROOT / "docs/reference/liquid-run-receipt-vectors.json"
 NATIVE = ROOT / "native/tests/liquid_run_receipt_vectors.inc"
-CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vectors.json"
-CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
+RENAISSANCE_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vectors.json"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance002-vectors.json"
+RENAISSANCE_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -68,8 +70,8 @@ HISTORICAL_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-vectors.json': 
 
 # Explicit append-only successor inputs; this independent encoder does not parse
 # the native descriptors to discover them. Transport schema v1 remains 81 entries.
-CURRENT_LIQUIDS = LIQUIDS + ((135, 2), (142, 2), (144, 2), (149, 2))
-CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-11-30',
+RENAISSANCE_LIQUIDS = LIQUIDS + ((135, 2), (142, 2), (144, 2), (149, 2))
+RENAISSANCE_PHYSICAL_FACTS = {'captured_date': '2026-11-30',
  'platform': 'Linux x86_64',
  'compiler': 'GCC 14.2.0 (Debian 14.2.0-19), -O1 C++20',
  'binary_sha256': 'aec2d24512b3f06f24a5f705b93d3a853533a66d6f5ad10d34cce0515054b9f3',
@@ -89,6 +91,37 @@ CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-11-30',
             'pressure': 11846805113611583107,
             'normalized': 7776153657418781720}}
 
+
+# The #813 successor is now a second frozen generation; preserve its measured facts.
+RENAISSANCE_IDENTITY = {'catalogue_digest': 'e841ef5cf527d3069711b6931473833451502383dc2524c036b49022ecb263d6',
+ 'capability_matrix_digest': '9b2ad93f8963b43e788004c6161db8795f624d9eba56bca75d93e75f0ddca9f6',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': 'a4b6a985894d54806cf4354eadbb410dfe8c2abbe7188d961d3764e93f7c00f5',
+                             'native/include/cybersand/interaction_rules.hpp': 'aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5'},
+ 'matrix_file_sha256': '77fa9b7ae98176d73da11a2ee0d699ff0172be43fd3a2a601adff32853fba4b4'}
+RENAISSANCE_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-renaissance-vectors.json': '4674cdfe1b0edd8739d3296655816a1c1e3235699f88ff378299c67d67285ef4',
+ 'native/tests/liquid_run_receipt_renaissance_vectors.inc': '5cd8a6fbb09a9e1b642dfe795959267aa44048b90138d30ca9518803455c1980'}
+CURRENT_LIQUIDS = RENAISSANCE_LIQUIDS + ((161, 2),)
+CURRENT_PHYSICAL_FACTS = {'binary_sha256': '967c37753f398c88d1b841f1164bee0ca50e4a966da44fb1535d743dbbfc709e',
+ 'capture_facts_sha256': 'a9b6342d061d35cf7b6044daf956fc71d4c0a7f2b74b3a65ad7358a51cb4f38c',
+ 'captured_date': '2026-11-30',
+ 'compiler': 'GCC 14.2.0 (Debian 14.2.0-19), -O1 C++20',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'hash_version': 2,
+ 'hashes': {'empty': 9384576763624273445,
+            'selected': 15618307262190297306,
+            'pressure': 8973545096021508751,
+            'normalized': 10402616346237542173},
+ 'native_input_manifest_sha256': '969c6c9a084e5396e1c955f0c685a935edd7ad8396fbfdf91a1bc2d409b3220e',
+ 'platform': 'Linux x86_64',
+ 'qualification': 'Four freshly measured native physical hashes only, with '
+                  'explicit cell/a/b/temperature, quantity, transport and '
+                  'liquid-count assertions. Linux source capture, not Windows '
+                  'or published-runtime proof. Native receipt bytes do not '
+                  'supply Python encoding expectations.',
+ 'source_base': 'b9f3e0f579a63b286a9cbf77968578debb0988c0',
+ 'source_status': 'MATERIAL-RENAISSANCE-002 working-source capture; exact '
+                  'inputs authenticated by native_input_manifest_sha256'}
 
 def p(fmt, *values):
     return struct.pack("<" + fmt, *values)
@@ -305,8 +338,8 @@ def render(identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
     return json.dumps(document, indent=1) + "\n", native_text
 
 
-def render_current(identity):
-    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+def render_renaissance(identity):
+    document_text, pairs = render(identity, RENAISSANCE_LIQUIDS, RENAISSANCE_PHYSICAL_FACTS)
     document = json.loads(document_text)
     document["schema"] = 2  # Oracle envelope only; native receipt encoding stays v1.
     document["generation"] = "MATERIAL-RENAISSANCE-001"
@@ -324,6 +357,31 @@ def render_current(identity):
     return json.dumps(document, indent=1) + "\n", native_text
 
 
+def render_current(identity):
+    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+    document = json.loads(document_text)
+    document["schema"] = 3  # Oracle envelope only; native receipt encoding stays v1.
+    document["generation"] = "MATERIAL-RENAISSANCE-002"
+    document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
+    document["renaissance_artifact_sha256"] = RENAISSANCE_ARTIFACT_SHA256
+    native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
+    native_text += "// Current-source oracle: docs/reference/liquid-run-receipt-renaissance002-vectors.json\n"
+    native_text += "static constexpr std::pair<std::string_view,std::string_view> kLaboratoryReceiptVectors[]{\n"
+    native_text += "\n".join(pairs.splitlines()[2:]) + "\n};\n"
+    native_text += "// Historical source request is a refusal control, not a current default.\n"
+    native_text += "static constexpr std::int32_t kHistoricalReceiptDefaultRequest[]{\n"
+    request = policy_request(HISTORICAL_IDENTITY)
+    for start in range(0, len(request), 8):
+        native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
+    native_text += "};\n"
+    native_text += "static constexpr std::int32_t kRenaissanceReceiptDefaultRequest[]{\n"
+    request = policy_request(RENAISSANCE_IDENTITY, liquids=RENAISSANCE_LIQUIDS)
+    for start in range(0, len(request), 8):
+        native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
+    native_text += "};\n"
+    return json.dumps(document, indent=1) + "\n", native_text
+
+
 def historical_errors():
     errors = []
     for relative, digest in HISTORICAL_ARTIFACT_SHA256.items():
@@ -333,6 +391,13 @@ def historical_errors():
     for path, expected in zip((VECTORS, NATIVE), render(HISTORICAL_IDENTITY)):
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             errors.append(f"historical independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in RENAISSANCE_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen #813 receipt artifact changed: {relative}")
+    for path, expected in zip((RENAISSANCE_VECTORS, RENAISSANCE_NATIVE), render_renaissance(RENAISSANCE_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"#813 independent encoding differs: {path.relative_to(ROOT)}")
     return errors
 
 

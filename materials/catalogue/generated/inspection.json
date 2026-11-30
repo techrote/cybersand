@@ -244,7 +244,9 @@
       "RenaissanceExotic",
       "LivingPlant",
       "LivingSpore",
-      "LivingCritter"
+      "LivingCritter",
+      "ArtisticMatter",
+      "LivingLaboratory"
     ],
     "VisualStateSource": [
       "Zero",
@@ -252,8 +254,8 @@
       "StateB"
     ]
   },
-  "generator_sha256": "6abf04fdb0db4a28afbb07eff5188b71d1ac686650c1cb8354078e564ce5994a",
-  "generator_version": 2,
+  "generator_sha256": "e6c32670a45182f65af2e2a6bef5ef897f9331f74061cf34a524128b255d4862",
+  "generator_version": 3,
   "material_keys": [
     {
       "id": 0,
@@ -898,6 +900,30 @@
     {
       "id": 160,
       "key": "cybersand.material.coilviper"
+    },
+    {
+      "id": 161,
+      "key": "cybersand.material.crystal-solution"
+    },
+    {
+      "id": 162,
+      "key": "cybersand.material.wick-fibre"
+    },
+    {
+      "id": 163,
+      "key": "cybersand.material.reactive-foam"
+    },
+    {
+      "id": 164,
+      "key": "cybersand.material.edge-weaver"
+    },
+    {
+      "id": 165,
+      "key": "cybersand.material.memory-mesh"
+    },
+    {
+      "id": 166,
+      "key": "cybersand.material.nutrient-vein"
     }
   ],
   "native": {
@@ -1552,23 +1578,23 @@
       },
       {
         "id": 162,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 163,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 164,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 165,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 166,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 167,
@@ -3378,58 +3404,58 @@
         "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 161,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": false,
-        "hard_surface": false,
+        "granular_support": true,
+        "hard_surface": true,
         "id": 162,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 163,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 164,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": false,
-        "hard_surface": false,
+        "granular_support": true,
+        "hard_surface": true,
         "id": 165,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": false,
-        "hard_surface": false,
+        "granular_support": true,
+        "hard_surface": true,
         "id": 166,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
         "current_rule": false,
@@ -4241,7 +4267,7 @@
           "target": 4
         }
       ],
-      "allocated_slots": 161,
+      "allocated_slots": 167,
       "reserved_ids": [
         10
       ]
@@ -9506,12 +9532,151 @@
         "state": 5,
         "valid": true,
         "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": true,
+        "current_rule_available": true,
+        "density": 1350,
+        "density_motion": 1,
+        "id": 161,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 31,
+        "lateral_flow": 2,
+        "maximum_write_radius": 1,
+        "movable": true,
+        "name": "crystal-solution",
+        "rgba": [
+          112,
+          203,
+          225,
+          238
+        ],
+        "state": 3,
+        "valid": true,
+        "viscosity_index": 200
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 240,
+        "density_motion": 0,
+        "id": 162,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 31,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "wick-fibre",
+        "rgba": [
+          209,
+          177,
+          111,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 80,
+        "density_motion": 0,
+        "id": 163,
+        "initial_state_a": 48,
+        "initial_state_b": 0,
+        "kernel": 31,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "reactive-foam",
+        "rgba": [
+          178,
+          228,
+          211,
+          235
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1100,
+        "density_motion": 0,
+        "id": 164,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "kernel": 32,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": true,
+        "name": "edge-weaver",
+        "rgba": [
+          240,
+          170,
+          95,
+          255
+        ],
+        "state": 5,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2400,
+        "density_motion": 0,
+        "id": 165,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 32,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "memory-mesh",
+        "rgba": [
+          134,
+          111,
+          189,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 540,
+        "density_motion": 0,
+        "id": 166,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 32,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "nutrient-vein",
+        "rgba": [
+          69,
+          144,
+          103,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
       }
     ]
   },
-  "normalized_source_sha256": "f98c1c32aa3fa117dc81b4e688e576c47ecf9ae58b2677c3be13f9d97f196c12",
+  "normalized_source_sha256": "ec1c0f6103cc613b76e7b14b9a36aa057f539558c8f3d66826c47c97e27373c0",
   "production_consumer": null,
   "projection_contract": {
+    "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
     "other_state_a": "native uint8 truncation",
     "state_b": "native state_b byte",
     "unknown_id": 0,
@@ -9520,6 +9685,6 @@
   "schema_id": "cybersand.material-catalogue.inspection",
   "schema_version": 1,
   "scope": "current-shadow",
-  "source_schema_version": 2,
+  "source_schema_version": 3,
   "validation_boundary": "Strict schema, bounds, references and local consistency are checked here; native source parity independently detects semantic metadata changes. Nothing applies these candidates to a World."
 }

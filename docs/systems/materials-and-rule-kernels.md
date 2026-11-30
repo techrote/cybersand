@@ -25,10 +25,7 @@ Test executions are scoped in the [evidence ledger](../reference/validation-evid
 `Material`, `MaterialDefinition`, `RuleKernel`, and constexpr descriptor lookup.
 IDs 0–19 preserve the attributed Sandspiel numbering; 10 is invalid and
 `Gas` aliases `Smoke` at 4. On the [Material Renaissance Draft/HOLD candidate](material-renaissance.md),
-project IDs continue through 160 (`kLastMaterial` = Coilviper). The building
-range remains 81–131. There are 161 allocated slots: excluding Empty and
-invalid 10 leaves 159 paintable materials, plus Empty as the eraser.
-Accepted identities 0–131 are preserved; the 29 additions are append-only. UI slots are not serialized IDs.
+the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. There are 167 allocated slots: excluding Empty and invalid 10 leaves 165 paintable materials, plus Empty as the eraser. All additions remain Draft/HOLD. UI slots are not serialized IDs.
 Descriptor and pair-rule edits also change the LCB liquid-policy identity; see the
 [regeneration sequence](../architecture/liquid-solver-family-policy.md#regenerating-identity-after-a-material-or-rule-edit).
 

@@ -1,10 +1,10 @@
 {
   "schema_id": "cybersand.material-catalogue.shadow",
-  "schema_version": 2,
+  "schema_version": 3,
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 161,
+      "allocated_slots": 167,
       "reserved_ids": [
         10
       ],
@@ -3719,6 +3719,144 @@
         "viscosity_index": 0,
         "valid": true,
         "current_rule_available": true
+      },
+      {
+        "id": 161,
+        "name": "crystal-solution",
+        "state": 3,
+        "density": 1350,
+        "rgba": [
+          112,
+          203,
+          225,
+          238
+        ],
+        "movable": true,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 31,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 2,
+        "viscosity_index": 200
+      },
+      {
+        "id": 162,
+        "name": "wick-fibre",
+        "state": 1,
+        "density": 240,
+        "rgba": [
+          209,
+          177,
+          111,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 31,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 163,
+        "name": "reactive-foam",
+        "state": 1,
+        "density": 80,
+        "rgba": [
+          178,
+          228,
+          211,
+          235
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 31,
+        "initial_state_a": 48,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 164,
+        "name": "edge-weaver",
+        "state": 5,
+        "density": 1100,
+        "rgba": [
+          240,
+          170,
+          95,
+          255
+        ],
+        "movable": true,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 32,
+        "initial_state_a": 96,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 165,
+        "name": "memory-mesh",
+        "state": 1,
+        "density": 2400,
+        "rgba": [
+          134,
+          111,
+          189,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 32,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 166,
+        "name": "nutrient-vein",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          69,
+          144,
+          103,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 32,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
       }
     ],
     "capabilities": [
@@ -5173,8 +5311,8 @@
       },
       {
         "id": 161,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5182,17 +5320,17 @@
       },
       {
         "id": 162,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
-        "granular_support": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 163,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5200,8 +5338,8 @@
       },
       {
         "id": 164,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
         "granular_support": false,
         "free_leveling_liquid": false,
@@ -5209,19 +5347,19 @@
       },
       {
         "id": 165,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
-        "granular_support": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 166,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
-        "granular_support": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
@@ -6678,23 +6816,23 @@
       },
       {
         "id": 162,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 163,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 164,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 165,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 166,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 167,

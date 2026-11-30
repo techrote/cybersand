@@ -1146,6 +1146,33 @@ vec4 apply_living_material_finish(vec4 colour, int id, vec2 pixel, float conditi
 	return colour;
 }
 
+// Laboratory-only finish, using the existing native RG8 state projection.
+vec4 apply_laboratory_finish(vec4 colour, int id, vec2 pixel, float condition) {
+	float grain = cheap_hash(pixel + vec2(37.0, 91.0));
+	if (id == 161) {
+		float facet = 0.5 + 0.5 * sin((pixel.x + pixel.y) * 0.31 + presentation_time() * 0.6);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 0.92, 1.0), facet * 0.10);
+	} else if (id == 162) {
+		float fibre = mod(pixel.x + floor(pixel.y / 7.0), 3.0);
+		colour.rgb *= mix(0.84, 1.08, step(1.0, fibre));
+	} else if (id == 163) {
+		float bubbles = cheap_hash(floor(pixel / 2.0));
+		colour.rgb *= 0.85 + 0.23 * bubbles;
+	} else if (id == 164) {
+		colour.rgb = mix(colour.rgb, vec3(1.0, 0.86, 0.48), 0.22 + grain * 0.12);
+	} else if (id == 165) {
+		// 0 = clear, 128 = remembered, 255 = a real native excitation.
+		float remembered = step(0.25, condition) * (1.0 - step(0.8, condition));
+		float firing = step(0.8, condition);
+		colour.rgb = mix(colour.rgb, vec3(0.95, 0.55, 0.19), remembered * 0.82);
+		colour.rgb = mix(colour.rgb, vec3(0.65, 1.0, 0.98), firing * 0.85);
+	} else if (id == 166) {
+		float packet = clamp(condition * 255.0 / 96.0, 0.0, 1.0);
+		colour.rgb = mix(colour.rgb, vec3(0.85, 0.91, 0.32), packet * 0.65);
+	}
+	return colour;
+}
+
 vec4 apply_material_flair(
 	vec4 colour,
 	int material_id,
@@ -1153,6 +1180,9 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+	if (material_id >= 161 && material_id <= 166) {
+		colour = apply_laboratory_finish(colour, material_id, pixel, condition);
+	} else
 	if (material_id >= 132 && material_id <= 149) {
 		colour = apply_exotic_material_finish(colour, material_id, pixel, condition);
 	} else

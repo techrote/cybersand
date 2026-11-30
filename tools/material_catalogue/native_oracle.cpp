@@ -266,6 +266,9 @@ unsigned viscosity(unsigned id, unsigned requested) {
     return std::max(1U, (requested * (256U - row.viscosity_index) + 255U) / 256U);
 }
 unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned water_bits) {
+    // Independent expected encoding for the only dual-channel visual state:
+    // active pulse = 255, persistent latch = 128, unlatched = 0.
+    if (id == 165U) return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
     const auto source = id < c::kVisualStateSources.size() ? c::kVisualStateSources[id] : 0U;
     if (source == 2U) return state_b;
     if (source == 0U) return 0;
@@ -278,9 +281,9 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
                              std::to_string(a) + "," + std::to_string(b) + "," + std::to_string(roll));
 }
 void run_parity(std::ostream& out) {
-    if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != 1U)
-        throw std::runtime_error("parity: candidate must remain schema-1 current-shadow metadata");
-    if (c::kMaterialDefinitions.size() != 132U || c::kPairInteractionRules.size() != 56U ||
+    if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != 3U)
+        throw std::runtime_error("parity: candidate must remain schema-3 current-shadow metadata");
+    if (c::kMaterialDefinitions.size() != 167U || c::kPairInteractionRules.size() != 56U ||
         c::kCapabilities.size() != 256U || c::kVisualStateSources.size() != 256U)
         throw std::runtime_error("parity: candidate dimensions differ from retained oracle");
     for (std::size_t i = 0; i < c::kPairInteractionRules.size(); ++i)
@@ -296,7 +299,7 @@ void run_parity(std::ostream& out) {
         const auto& row = descriptor(id);
         const auto& native_row = n::MaterialRules::descriptor(mat);
         // Covers the out-of-range descriptor fallback, independently of JSON
-        // serialization of the allocated 132 rows.
+        // serialization of the allocated 167 rows.
         if (native_row.name != row.name || static_cast<unsigned>(native_row.state) != row.state ||
             native_row.density != row.density || native_row.rgba != row.rgba || native_row.movable != row.movable ||
             native_row.valid != row.valid || native_row.current_rule_available != row.current_rule_available ||
@@ -348,6 +351,9 @@ void run_parity(std::ostream& out) {
         for (unsigned state_b = 0; state_b < 256U; ++state_b) {
             if (projection(id, 65535U, state_b, 8U) != n::project_visual_state(mat, 65535U, state_b)) mismatch("visual projection B", id, state_b);
             ++projection_checks;
+            if (id == 165U && projection(id, 0U, state_b, 8U) != n::project_visual_state(mat, 0U, state_b))
+                mismatch("memory visual latch projection", id, state_b);
+            if (id == 165U) ++projection_checks;
         }
         for (unsigned target = 0; target < 256U; ++target) {
             const auto target_mat = static_cast<n::Material>(target);

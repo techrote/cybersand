@@ -80,7 +80,7 @@ struct MaterialAuditionResult {
     const auto kernel = material_definition(material).kernel;
     return kernel == RuleKernel::YieldingLiquid || kernel == RuleKernel::Cement ||
            kernel == RuleKernel::MoltenGlass ||
-           (kernel == RuleKernel::RenaissanceExotic &&
+           ((kernel == RuleKernel::RenaissanceExotic || kernel == RuleKernel::ArtisticMatter) &&
             material_definition(material).lateral_flow == LateralFlowMode::CellularYield);
 }
 

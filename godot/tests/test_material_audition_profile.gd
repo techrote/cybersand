@@ -45,8 +45,8 @@ func run() -> void:
 	var unsupported := Profiles.defaults("water-viscosity")
 	unsupported.materials = [{"material_id":3,"viscosity":10}]
 	expect(not Profiles.validate_profile(unsupported,state).ok,"metadata-only Water viscosity is not exposed as live")
-	unsupported.materials = [{"material_id":161,"density":1000}]
-	expect(not Profiles.validate_profile(unsupported,state).ok,"isolated material161 cannot enter a current-scene profile")
+	unsupported.materials = [{"material_id":167,"density":1000}]
+	expect(not Profiles.validate_profile(unsupported,state).ok,"isolated material167 cannot enter a current-scene profile")
 	var fuel_cap: Dictionary = state.capabilities[0].duplicate(true)
 	fuel_cap.material_id = 132
 	fuel_cap.declared = 16

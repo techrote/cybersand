@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the bounded native hard/granular capability consumer.
 
-The schema-1 compiler remains the single validator of authored material data.
+The versioned compiler remains the single validator of authored material data.
 This separate #353-B route owns only two explicit capability masks; descriptors,
 IDs, reaction tables, visual state and policy identities remain existing owners.
 An isolated synthetic header is never published into the source tree.
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "materials/catalogue/catalogue.json"
 OUTPUT = ROOT / "native/include/cybersand/material_capabilities.hpp"
 FIELDS = ("hard_surface", "granular_support")
-GENERATOR_VERSION = 2
+GENERATOR_VERSION = 3
 
 
 def render(catalogue: dict) -> bytes:

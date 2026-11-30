@@ -2,7 +2,7 @@
   "schema": "lcb-liquid-capability-matrix-v1",
   "status": "LCB-000 Gate C classifications with source-qualified execution. Descriptor fields are parsed source facts; family statuses, variants and kernel_specialization text remain reviewed design classifications. Current defaults execute unchanged; executable_today and executable_variants identify qualified opt-in candidates.",
   "sources": {
-    "native/include/cybersand/material.hpp": "a4b6a985894d54806cf4354eadbb410dfe8c2abbe7188d961d3764e93f7c00f5",
+    "native/include/cybersand/material.hpp": "58f073bc0d4c654c7e9945002534720086090f0ac48f4cb7cfa6473ffe873fd4",
     "native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5"
   },
   "families": {
@@ -57,7 +57,7 @@
     "proposed_alternate": "documented substitute candidate; NOT selectable (refused as not_selectable) until its owner qualifies it",
     "rejected": "construction must refuse this mapping before replacing any session"
   },
-  "material_descriptor_count": 161,
+  "material_descriptor_count": 167,
   "liquid_rows": [
     {
       "material_id": 3,
@@ -1228,11 +1228,82 @@
           "note": "not proposed for v1; kernel specialization or chemistry not qualified by #212"
         }
       }
+    },
+    {
+      "material_id": 161,
+      "enum": "CrystalSolution",
+      "name": "crystal-solution",
+      "density": 1350,
+      "kernel": "ArtisticMatter",
+      "lateral_flow": "CellularYield",
+      "viscosity_index": 200,
+      "density_motion": "Down",
+      "accepts_density_exchange": true,
+      "kernel_specialization": "ArtisticMatter kernel",
+      "provenance": {
+        "source_facts": [
+          "material_id",
+          "enum",
+          "name",
+          "density",
+          "kernel",
+          "lateral_flow",
+          "viscosity_index",
+          "density_motion",
+          "accepts_density_exchange",
+          "pair_reactions_as_reactant",
+          "pair_reactions_producing"
+        ],
+        "reviewed_design": [
+          "kernel_specialization",
+          "families"
+        ]
+      },
+      "mercury_viscosity_diagnostic_override": false,
+      "pair_reactions_as_reactant": [],
+      "pair_reactions_producing": [],
+      "current_default_family": "cellular_yield_v1",
+      "families": {
+        "freemass_v1": {
+          "status": "rejected",
+          "executable_today": false,
+          "selectable": false,
+          "variants": [],
+          "classification": "reviewed design classification (default rejection)",
+          "note": "FreeMass is the Water kernel's fractional solver; #15 selected no FreeMass conversion for other liquids"
+        },
+        "cellular_yield_v1": {
+          "status": "current_default",
+          "executable_today": true,
+          "selectable": true,
+          "variants": [
+            "reference"
+          ],
+          "classification": "source fact (LateralFlowMode)",
+          "note": "unchanged production behavior; protected control"
+        },
+        "pressure_flow_v1": {
+          "status": "rejected",
+          "executable_today": false,
+          "selectable": false,
+          "variants": [],
+          "classification": "reviewed design classification (default rejection)",
+          "note": "pressure_flow_v1 v1 scope is Water only (corrected 7ef2aac candidate)"
+        },
+        "inertial_cellular_v1": {
+          "status": "rejected",
+          "executable_today": false,
+          "selectable": false,
+          "variants": [],
+          "classification": "reviewed design classification (default rejection)",
+          "note": "not proposed for v1; kernel specialization or chemistry not qualified by #212"
+        }
+      }
     }
   ],
   "non_liquid_policy": {
     "status": "rejected",
     "note": "family assignment applies to liquid descriptors only; any assignment for these materials is refused",
-    "count": 145
+    "count": 150
   }
 }
