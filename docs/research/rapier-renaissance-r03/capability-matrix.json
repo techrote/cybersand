@@ -1,0 +1,214 @@
+{
+  "schema": "cybersand-rapier-r03-capability-matrix/v1",
+  "disposition": "research-draft-hold",
+  "generated_from_evidence_date": "2026-11-30",
+  "baseline_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "candidate_upstream": {
+    "repository": "appsinacup/godot-rapier-physics",
+    "version": "0.36.1",
+    "commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "godot": "4.7.stable.official.5b4e0cb0f"
+  },
+  "profiles": [
+    {
+      "id": "accepted-windows-x86_64",
+      "target": "windows-x86_64",
+      "status": "accepted-existing",
+      "rapier_parallel": true,
+      "reliability_patch": "cooperative-deferred-bvh-join",
+      "editor_export_split": false,
+      "source_provenance": "CyberSand source-built selected DLL",
+      "qualification": "historical exact-artifact Windows stress qualification",
+      "r03_candidate_runtime_qualification": "not performed on Windows desktop",
+      "notes": [
+        "Retain immutable rollback artifact until a later migration is explicitly accepted."
+      ]
+    },
+    {
+      "id": "accepted-linux-x86_64",
+      "target": "linux-x86_64",
+      "status": "accepted-existing",
+      "rapier_parallel": true,
+      "reliability_patch": "cooperative-deferred-bvh-join",
+      "editor_export_split": false,
+      "source_provenance": "CyberSand source-built selected SO",
+      "qualification": "historical exact-artifact Linux stress qualification",
+      "notes": [
+        "R03 uses this exact selected SO as the accepted control for the isolated RID comparison."
+      ]
+    },
+    {
+      "id": "candidate-windows-x86_64",
+      "target": "x86_64-pc-windows-msvc",
+      "status": "research-candidate-only",
+      "features_export": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom"
+      ],
+      "features_editor": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom",
+        "register-docs"
+      ],
+      "rapier_parallel": true,
+      "enhanced_determinism": true,
+      "editor_export_split": true,
+      "source_build": {
+        "run": 46441341895,
+        "artifact": 15390831591,
+        "result": "pass"
+      },
+      "runtime_qualification": "not performed on Windows desktop",
+      "owner_acceptance": "required before any selection"
+    },
+    {
+      "id": "candidate-linux-x86_64",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "research-candidate-only",
+      "features_export": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom"
+      ],
+      "features_editor": [
+        "serde-serialize",
+        "parallel",
+        "single-dim2",
+        "api-custom",
+        "register-docs"
+      ],
+      "rapier_parallel": true,
+      "enhanced_determinism": true,
+      "editor_export_split": true,
+      "source_build": {
+        "run": 46441341895,
+        "artifact": 15391410012,
+        "result": "pass"
+      },
+      "isolated_rid_comparison": {
+        "run": 46442184863,
+        "artifact": 15389592877,
+        "result": "pass",
+        "accepted_candidate_sample_count": 61,
+        "exact_recorded_trace_match": true,
+        "max_recorded_numeric_delta": 0,
+        "endurance_ticks_each": 36000,
+        "reset_cycles_each": 100
+      },
+      "qualification_limit": "bounded same-host fixture; not general deterministic-equivalence or migration admission"
+    },
+    {
+      "id": "candidate-web-compat",
+      "target": "wasm32-unknown-emscripten",
+      "status": "research-candidate-only",
+      "features_export": [
+        "serde-serialize",
+        "single-dim2",
+        "experimental-wasm-nothreads",
+        "api-custom"
+      ],
+      "features_editor": [
+        "serde-serialize",
+        "single-dim2",
+        "experimental-wasm-nothreads",
+        "api-custom",
+        "register-docs"
+      ],
+      "rapier_parallel": false,
+      "shared_memory": false,
+      "pthreads": false,
+      "cross_origin_isolation_required_by_observed_candidate": false,
+      "editor_export_split": true,
+      "source_build": {
+        "emscripten": "4.0.20",
+        "rust": "nightly-2025-12-12",
+        "final_locked_run": 46443518791,
+        "artifact": 15391097358,
+        "result": "pass",
+        "export_wasm_sha256": "8457f5c15c82f6adb3e109605eb3c978b7f20deb590fca911c209876a9b42e25"
+      },
+      "runtime": {
+        "linux_chromium": {
+          "run": 46443146217,
+          "result": "pass-isolated-and-plain-host"
+        },
+        "windows_firefox": {
+          "run": 46443146217,
+          "artifact": 15389842675,
+          "result": "pass-isolated-and-plain-host"
+        }
+      },
+      "qualification_limit": "scratch substitution into frozen WEB-RENAISSANCE evaluator; not a production package or owner acceptance"
+    },
+    {
+      "id": "candidate-web-threaded",
+      "target": "wasm32-unknown-emscripten",
+      "status": "research-candidate-only",
+      "features_export": [
+        "serde-serialize",
+        "single-dim2",
+        "experimental-wasm",
+        "api-custom"
+      ],
+      "features_editor": [
+        "serde-serialize",
+        "single-dim2",
+        "experimental-wasm",
+        "api-custom",
+        "register-docs"
+      ],
+      "rapier_parallel": false,
+      "shared_memory": true,
+      "pthreads": true,
+      "cross_origin_isolation_required_by_observed_candidate": true,
+      "editor_export_split": true,
+      "source_build": {
+        "emscripten": "4.0.20",
+        "rust": "nightly-2025-12-12",
+        "final_locked_run": 46443518791,
+        "artifact": 15391337004,
+        "result": "pass",
+        "export_wasm_sha256": "eaed0071a6067b3689e22c55f45507de3fe97e08b5c5509fee45d58cf087365b"
+      },
+      "runtime": {
+        "linux_chromium": {
+          "run": 46443146217,
+          "artifact": 15391191500,
+          "result": "pass-isolated; expected-refusal-plain-host"
+        },
+        "windows_firefox": {
+          "run": 46443146217,
+          "artifact": 15390322622,
+          "result": "pass-isolated-22-of-22; 32-workers-observed; expected-refusal-plain-host-3-of-3"
+        }
+      },
+      "qualification_limit": "scratch substitution into frozen WEB-RENAISSANCE evaluator; not a production package or owner acceptance"
+    },
+    {
+      "id": "future-web-parallel",
+      "target": "wasm32-unknown-emscripten",
+      "status": "not-admitted",
+      "rapier_parallel": "unproven",
+      "reason": "Upstream Web profiles intentionally omit parallel; enabling it is a distinct experiment with Rayon/liveness/shared-memory implications."
+    },
+    {
+      "id": "future-soft-body",
+      "target": "all",
+      "status": "not-available-through-current-godot-rapier-wrapper",
+      "rapier_core_support": "present upstream in Rapier 0.36",
+      "godot_rapier_wrapper_observation": "3D soft_body_create returns Rid::Invalid at candidate commit",
+      "qualification": "not run"
+    }
+  ],
+  "conclusions": [
+    "One common physics source lineage is technically realistic across Windows, Linux, threaded Web and non-threaded Web.",
+    "The sustainable unit is one source/lock/patch lineage plus explicit per-target feature profiles, not one identical binary or feature set.",
+    "Web must not inherit the desktop parallelism reliability patch automatically because both qualified Web profiles omit Rapier parallel.",
+    "Accepted artifacts remain selected until a separate migration mission and owner acceptance."
+  ]
+}
