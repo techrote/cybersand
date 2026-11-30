@@ -220,3 +220,39 @@ seconds 0–3 after admission; settled is seconds 6–12.
   small sample.
 - **Recording overhead:** the trace diagnostic and recording are on in every arm; their
   overhead is equal across arms but not removed.
+
+## 6. Further stacking candidates (continued programme)
+
+**PressureFlow 2048, settled: 67 ms per tick.**
+- **Profile:** `update_water_pressure` 27%, `compute_pressure_heads` 11%,
+  `pressure_lateral_gradient` 7%, `resolve_gas_topology` 6% (partly serial on the owner thread),
+  plus generic `find_chunk` / `address` / `stored_material` about 22% in the g++ profile.
+- **Callers:** these were attributed with the new frame-pointer caller mode of the profiler
+  (`engine_bench --profile` now records one caller; `symbolize_profile.py --callers`). The
+  generic lookups are mostly `update_water_pressure`'s per-cell neighbour reads.
+- **PF1 (rejected, no measurable effect)** (`patches/rejected_patch_pf1_chunk_cursor.py`):
+  - **Idea:** a per-cell centre-chunk cursor.
+  - **Exactness:** parity holds on all 8 channels in 5 PF cases (512–2048, moving bodies,
+    drips, 1/6/12 workers).
+  - **Timing:** 1024 settled, 6 interleaved repeats: base 19.97 ± 0.88 ms, PF1
+    20.40 ± 1.26 ms. Clang already inlines the dense-directory lookup, so the g++ profile
+    overstated it.
+  - **Next:** PF needs structural work, either row-wise neighbour access in
+    `update_water_pressure` or parallel gas topology. That is not attempted here.
+
+**EP1: parallel epoch-wrap clear** (`patches/patch_epoch_ep1_parallel_clear.py`).
+- **Change:** the 8-bit epoch wrap clears every resident cell every 256 ticks. EP1 splits the
+  dense chunk directory into 16 pool tasks, and clears out-of-window chunks serially.
+- **Exactness:** physical-hash and channel parity across two wraps (600 ticks of Mixed2048 with
+  5 bodies, 560 ticks of Mixed1024 with drips, 540 ticks of sand rain).
+- **Wrap tick:** settled 2048, 3 runs per arm:
+
+  | | Base | EP1 |
+  |---|---|---|
+  | Wrap tick | 5.4–8.5 ms | 4.0–4.8 ms |
+  | Excess over the median tick | 3.8–6.8 ms | 2.3–3.0 ms |
+
+  That is about a 50% smaller hitch every 256 ticks.
+- **Owner's 10-bit epoch idea:** it would make the wrap four times rarer, but it changes cell
+  identity bits and the physical hash, so it needs an identity transition. EP1 shrinks the hitch
+  without that.

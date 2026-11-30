@@ -81,17 +81,25 @@ Memory memory() {
 constexpr std::size_t kSamples = std::size_t{1} << 22;
 std::uintptr_t* g_pc = nullptr;
 std::uint32_t* g_tid = nullptr;
+std::uintptr_t* g_caller = nullptr;
 std::atomic<std::size_t> g_next{0};
 void on_prof(int, siginfo_t*, void* raw) {
     auto* uc = static_cast<ucontext_t*>(raw);
     const auto at = g_next.fetch_add(1, std::memory_order_relaxed);
     if (at >= kSamples) return;
     g_pc[at] = static_cast<std::uintptr_t>(uc->uc_mcontext.gregs[REG_RIP]);
+    // One caller level from the frame-pointer chain (built with -fno-omit-frame-pointer):
+    // only dereference a frame pointer that lies just above the stack pointer.
+    const auto sp = static_cast<std::uintptr_t>(uc->uc_mcontext.gregs[REG_RSP]);
+    const auto bp = static_cast<std::uintptr_t>(uc->uc_mcontext.gregs[REG_RBP]);
+    g_caller[at] = (bp >= sp && bp - sp < (std::uintptr_t{1} << 20) && (bp & 7U) == 0U)
+        ? *reinterpret_cast<const std::uintptr_t*>(bp + 8) : 0U;
     g_tid[at] = static_cast<std::uint32_t>(syscall(SYS_gettid));
 }
 void profile_start() {
     g_pc = new std::uintptr_t[kSamples];
     g_tid = new std::uint32_t[kSamples];
+    g_caller = new std::uintptr_t[kSamples];
     struct sigaction sa {};
     sa.sa_sigaction = on_prof;
     sa.sa_flags = SA_SIGINFO | SA_RESTART;
@@ -106,7 +114,8 @@ void profile_stop(const char* path) {
     const auto n = std::min(g_next.load(), kSamples);
     if (FILE* f = std::fopen(path, "w")) {
         for (std::size_t i = 0; i < n; ++i)
-            std::fprintf(f, "%u %lx\n", g_tid[i], static_cast<unsigned long>(g_pc[i]));
+            std::fprintf(f, "%u %lx %lx\n", g_tid[i], static_cast<unsigned long>(g_pc[i]),
+                         static_cast<unsigned long>(g_caller[i]));
         std::fclose(f);
     }
 }
