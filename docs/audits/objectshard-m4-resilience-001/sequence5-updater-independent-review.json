@@ -1,0 +1,26 @@
+{
+  "code_review": {
+    "allowed_retry": "PermissionError for unlink/remove on a regular read-only file inside the disposable private staging tree, once per path",
+    "fail_closed": "outside tree, root/directory, links/junctions, writable-file denial, nonpermission error, and repeated failure propagate",
+    "original_archive_mutated": false,
+    "result": "no blocker",
+    "windows_execution": "required explicitly by --require-windows before hosted physical and packaging stages"
+  },
+  "inputs_sha256": {
+    ".github/workflows/objectshard-m4-resilience.yml": "e4f03f315c2639755c2ce598e5f6861383bb8378ebdab0bf87ed5e1224f54b56",
+    "tools/objectshard_resilience/evaluator_update.py": "0745594abee162f56ca605379f386fadaf0ed81cd274338fdd5191baca66e1fd",
+    "tools/objectshard_resilience/test_evaluator_update.py": "7a7f954b98acc188f7fb4859ea7f8c4fc24a5ee0119c31efc65b4b97bbbcbfe8"
+  },
+  "log_sha256": "2eff18b40a44c9dc47e5fd83b7c71ceed30fed15c3cfa89ab87b62cc68044732",
+  "production_native_or_godot_change": false,
+  "retained_log": {
+    "decoded_log_sha256": "2eff18b40a44c9dc47e5fd83b7c71ceed30fed15c3cfa89ab87b62cc68044732",
+    "gzip_sha256": "46c66b2df8bfe9bbc16e3a2df09b1027b344e4a8d036b6b3b27ced8233364392",
+    "path": "logs/sequence5-updater-independent-controls.log.gz"
+  },
+  "returncode": 0,
+  "schema": "objectshard-resilience-readonly-cleanup-independent-review-v1",
+  "scope": "Linux execution of nine focused update/source-custody tests including controlled retry negatives; actual Windows read-only unlink branch explicitly pending hosted --require-windows test",
+  "status": "passed",
+  "wall_seconds": 0.652162735001184
+}

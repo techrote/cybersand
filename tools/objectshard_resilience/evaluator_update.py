@@ -16,6 +16,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -46,6 +47,35 @@ def sha(path):
 
 def raw_sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def _retry_private_readonly(root, retried, function, target, error):
+    """Retry one owned regular file once; do not suppress other I/O failures."""
+    path = Path(target).absolute()
+    if (not isinstance(error, PermissionError) or function not in (os.unlink, os.remove)
+            or not path.is_relative_to(root) or path == root or path in retried):
+        raise error
+    mode = path.lstat().st_mode
+    if (not stat.S_ISREG(mode) or mode & stat.S_IWUSR or path.is_symlink()
+            or getattr(path, 'is_junction', lambda: False)()):
+        raise error
+    retried.add(path)
+    os.chmod(path, mode | stat.S_IWUSR)
+    function(target)
+
+
+def remove_private_tree(path):
+    """Remove only a disposable staging tree, including Windows Git packs."""
+    root = Path(path).absolute()
+    require(root.is_dir() and not root.is_symlink()
+            and not getattr(root, 'is_junction', lambda: False)(), 'Invalid private staging tree')
+    retried = set()
+    def retry(function, target, error):
+        _retry_private_readonly(root, retried, function, target, error)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(root, onexc=retry)
+    else:
+        shutil.rmtree(root, onerror=lambda function, target, info: retry(function, target, info[1]))
 
 
 def safe(name):
@@ -244,7 +274,7 @@ def materialize(folder, base_archive, output, *, run_verifier=True):
         return result
     finally:
         if temporary.exists():
-            shutil.rmtree(temporary)
+            remove_private_tree(temporary)
 
 
 def unpack(archive, output, expected_sha256):
@@ -283,9 +313,9 @@ def stage_reusable_source(source, source_commit, destination, lab):
         lab.git(source, 'bundle', 'create', str(bundle), 'HEAD', '^' + BASE_SOURCE)
         bundle_sha = sha(bundle)
         bundle_bytes = bundle.stat().st_size
-        shutil.rmtree(destination)
+        remove_private_tree(destination)
         repository = lab.stage_source(source, source_commit, destination)
-        shutil.rmtree(destination / '.git/objects')
+        remove_private_tree(destination / '.git/objects')
         shutil.copytree(objects, destination / '.git/objects')
         # Git bundle verifies prerequisite connectivity against live refs.
         # During this private staging operation HEAD must first anchor the

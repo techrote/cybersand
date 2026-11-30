@@ -10,15 +10,76 @@ owns the recovery and delivery policy. Final hosted results and evaluator
 identities will be recorded here after actual execution; the development
 results below do not claim Windows delivery or owner acceptance.
 
-**Current engineering checkpoint:** both corrective lanes and all ten selected
-development cases have passed at the explicitly captured component identities.
-The fixed ordinary Workbench scene now completes three fresh Worlds with genuine
-native-acknowledged coupled recovery and certified departure from actual solver
-contact. Its independent review recounts the retained raw material bytes.
-The next publication requests fresh pinned Linux/Windows builds and actual
-Windows delivery qualification. No corrected hosted Windows archive exists at
-this checkpoint. The changed native API forbids reusing the historical binaries
-below. The full admission campaign remains deferred until owner retesting.
+**Current engineering checkpoint:** both corrective lanes have passed fresh
+hosted native qualification and all ten selected cases on Linux and Windows.
+The actual three-world coupled recovery, material accounting, completed motion
+and raw evidence have been independently reviewed on both platforms. Sequence 4
+then failed Windows packaging while deleting a newly staged Git pack index;
+no complete/update evaluator was produced and extraction did not execute.
+The narrowly reviewed cleanup repair is tooling-only. Sequence 5 retains only
+the exact fresh sequence-4 runtimes under the complete-input custody contract,
+adds an actual Windows read-only-file control, and must execute its own focused
+and delivery checks. No corrected hosted evaluator exists at this checkpoint.
+The full admission campaign remains deferred until owner retesting.
+
+## Latest hosted qualification and delivery boundary
+
+Sequence 4 ran application `ecc9ed6f2aef8e171b1d36ddcad678080f9470db`, tree
+`2f21941900c9d7b2af7020949005ebf201fb4c45`, in
+[run 46385873527](https://github.com/techrote/cybersand/actions/runs/46385873527).
+The [native review](hosted-attempt-4-native-independent.json) authenticates
+**128,752 ASan/UBSan checks and 24 custody controls**, all five original
+executables/logs and 102 frozen inputs. The
+[fresh runtime review](hosted-attempt-4-runtime-independent.json) binds both
+original successful builds and all 127 native inputs plus build/dependency
+custody. These are original fresh builds, not the earlier historical binaries.
+
+| Platform | Fresh runtime SHA-256 | Bytes |
+|---|---|---:|
+| Linux | `6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11` | 6,246,952 |
+| Windows | `b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7` | 7,416,832 |
+
+The [independent Linux review](hosted-sequence-4-linux/independent-review.json)
+replays **33,528 checks, zero failures**, all ten original receipts, all 180
+raw evidence files and the complete 9,018-file committed-source projection.
+The coupled case passes 340 checks with six native-acknowledged group constraints
+and three existing-contact departures. Its 2,512 running-window recovery ACKs
+are distinct from 2,522 through Pause drain. Group guard time is 2.749–3.964 ms
+with 424 charged pairs per event; these are hosted observations.
+
+The [independent Windows review](hosted-sequence4-windows-independent.json)
+authenticates **33,534 checks, zero failures**, all ten original receipts and
+all 182 raw files in 392.125 seconds of driver execution. It observes six group
+ACKs and three existing-contact departures, 2,522 running-window recoveries
+and 2,538 through Pause drain. The three fresh Worlds progress ticks 28→229,
+29→230 and 29→231 with no hold. Ordinary live editing includes four structural
+and two terrain transactions; the separate Water input/drain takes 220.111 ms,
+observes `WaitingForPhysicalReceipt` and ends with no pending request. Hosted
+ANGLE execution does not establish owner-hardware latency or acceptance.
+
+Packaging subsequently raises `PermissionError: [WinError 5] Access is denied`
+while deleting the newly staged Git pack index before replacing its object
+database. The failed log did not export the file attribute, so the read-only Git
+pack diagnosis is strongly supported rather than an observed attribute dump.
+The repair changes only disposable staging cleanup: one retry is allowed for
+`PermissionError` from unlink/remove of a contained regular read-only file,
+after making that file owner-writable. Other errors and repeated failures
+propagate. The original archive/evaluator is never a cleanup target. The new
+Windows-only required control observes actual unlink denial before exercising
+cleanup and the real tiny Git-bundle staging route; local Linux controls do
+not grant that pending Windows execution credit.
+The [independent cleanup review](sequence5-updater-independent-review.json)
+passes nine focused controls, and the [principal integrated run](sequence5-principal-controls.json)
+passes all **27 controls** plus workflow syntax/provider/scheduling policies.
+Complete native and Godot trees and native build inputs remain unchanged.
+
+[Sequence-4 provider accounting](hosted-attempt-4-accounting.json) totals
+**1,846 summed focused job seconds**: native 154, Linux
+build 435, Windows build 252, Linux physical 378 and Windows physical/failed
+packaging 627; extraction is skipped. Focused expenditure through four attempts
+is **5,503 job seconds (91 min 43 s)**. Automatic PR costs remain separately
+recorded, including the unperformed cancellation described in
+[the access limitation](hosted-attempt-4-cancellation-limitation.json).
 
 ## Original witness custody and source reconciliation
 
@@ -580,9 +641,9 @@ changed; no historical DLL/SO is substituted.
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Executed and passed on historical hosted sources | Three focused native sanitizer jobs; sequence-2 Linux/Windows runtime builds and independent custody replay; sequence-2 all nine physical cases on both platforms; sequence-3 Linux all nine and both retained runtime joins. Historical identities are recorded above. |
-| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. Sequence-2 packaging hit the module-name collision after physical assertions passed. Sequence-3 Windows failed the live-edit oracle; packaging/extraction did not execute. |
-| Not yet executed at this source checkpoint | Fresh pinned coupled-API runtimes; all ten hosted physical cases; corrected full/update archives; actual shipped updater and independent extracted execution at the combined candidate. |
+| Executed and passed on hosted sources | Four focused native sanitizer jobs; sequence-2 and sequence-4 fresh Linux/Windows runtime builds with independent custody replay; sequence-2 all nine cases on both platforms; sequence-3 Linux all nine; sequence-4 all ten on both platforms with preserved raw evidence. Original identities remain explicit. |
+| Executed and failed on hosted source | First runtime wrappers lacked dependency-log binding; sequence-2 packaging hit an import collision; sequence-3 Windows failed the live-edit oracle; sequence-4 packaging could not delete a staged Git pack index. Failed results remain failed and no evaluator was produced by these attempts. |
+| Not yet executed at this source checkpoint | Sequence-5 actual Windows read-only cleanup control, strict retained-runtime joins and fresh selected physical receipts; corrected full/update archives; actual shipped updater and independent extracted execution. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
 The focused workflow contains

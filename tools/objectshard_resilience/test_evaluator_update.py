@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 from contextlib import ExitStack
+import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -135,6 +138,51 @@ class SiblingUpdate(unittest.TestCase):
             update.unpack(self.archive, output, self.receipt['archive_sha256'])
 
 
+class StagedTreeCleanup(unittest.TestCase):
+    def test_actual_readonly_pack_is_removed_without_touching_original(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value)
+            original = root / 'original.idx'; original.write_bytes(b'keep original')
+            staged = root / 'private'; pack = staged / '.git/objects/pack/pack-fixture.idx'
+            pack.parent.mkdir(parents=True); pack.write_bytes(b'disposable staged pack')
+            pack.chmod(stat.S_IREAD)
+            self.assertFalse(pack.stat().st_mode & stat.S_IWUSR)
+            if os.name == 'nt':
+                # This is the actual Windows failure, not a simulated exception.
+                with self.assertRaises(PermissionError): pack.unlink()
+            update.remove_private_tree(staged)
+            self.assertFalse(staged.exists())
+            self.assertEqual(original.read_bytes(), b'keep original')
+
+    def test_nonpermission_outside_directory_and_writable_failures_propagate(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); staged = root / 'private'; staged.mkdir()
+            outside = root / 'original.idx'; outside.write_bytes(b'keep')
+            writable = staged / 'locked.idx'; writable.write_bytes(b'keep')
+            error = PermissionError('fixture denial')
+            for function, target, failure in [(os.unlink, outside, error), (os.rmdir, staged, error),
+                    (os.unlink, writable, error), (os.unlink, writable, OSError('fixture I/O failure'))]:
+                with self.subTest(target=target, error=type(failure).__name__), \
+                        patch.object(update.os, 'chmod') as chmod, self.assertRaises(type(failure)):
+                    try: update._retry_private_readonly(staged, set(), function, target, failure)
+                    finally: chmod.assert_not_called()
+            self.assertEqual(outside.read_bytes(), b'keep')
+            self.assertEqual(writable.read_bytes(), b'keep')
+
+    def test_failed_readonly_retry_is_once_and_never_swallowed(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); target = root / 'pack.idx'; target.write_bytes(b'keep')
+            target.chmod(stat.S_IREAD); retried = set()
+            error = PermissionError('fixture still locked')
+            with patch.object(update.os, 'unlink', side_effect=error) as unlink:
+                for _ in range(2):
+                    with self.assertRaises(PermissionError):
+                        update._retry_private_readonly(root, retried, unlink, target, error)
+                self.assertEqual(unlink.call_count, 1)
+            self.assertEqual(target.read_bytes(), b'keep')
+            self.assertEqual(retried, {target})
+
+
 class SuccessorHistory(unittest.TestCase):
     def test_standard_bundle_keeps_base_objects_and_complete_new_ancestry(self):
         with tempfile.TemporaryDirectory() as value:
@@ -166,4 +214,9 @@ class SuccessorHistory(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--require-windows', action='store_true')
+    args, remaining = parser.parse_known_args()
+    if args.require_windows and os.name != 'nt':
+        raise RuntimeError('The actual read-only Git-pack control requires Windows')
+    unittest.main(argv=[sys.argv[0], *remaining])

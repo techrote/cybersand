@@ -1,0 +1,13 @@
+{
+  "schema": "objectshard-m4-resilience-ci-cancellation-limitation-v1",
+  "application": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "focused_run_id": 46385873527,
+  "automatic_art_run_id": 46385886553,
+  "observed_at": "2026-11-30T09:00:21Z",
+  "intended_action": "Cancel automatically triggered Art packaging workflow because its unchanged production-runtime package custody requirement is deferred and the historical production DLL cannot satisfy the current native inputs. No cancellation was claimed as qualification.",
+  "connector_observation": "Available GitHub capabilities include read, rerun-failed and rerun-one-job operations but no workflow cancellation.",
+  "browser_observation": "Connected local browser unavailable. Permitted cloud fallback opened the exact Art run and showed a signed-out GitHub public run page with no cancellation controls. No sign-in, credential request or account change was attempted.",
+  "action_performed": false,
+  "workflow_or_protection_modified": false,
+  "disposition": "Continue the focused evaluator mission and account actual automatic Art job durations. Cancellation remains unperformed; no user intervention is required to continue the focused mission."
+}
