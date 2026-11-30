@@ -1,6 +1,8 @@
 # RAPIER-RENAISSANCE-R02 — State semantics and migration research
 
 Status: **Research / Draft / HOLD; partial experimental closure.** 30 November 2026.
+> **Runtime evidence addendum — 30 November 2026:** the earlier no-runtime limitation below is superseded by the source-bound Linux campaign in [runtime-evidence-linux-2026-11-30.md](runtime-evidence-linux-2026-11-30.md). Run `46441444800` at R02 source `d652e9c296d2358d4a6b458dca6b59ca28fd09b1` executed the selected patched Godot Rapier 0.35.2 runtime and an isolated source-built v0.36.1 candidate, same-build StateManager continuation, v0.36 worker-count arms and cross-version import attempts. Draft/HOLD remains; Windows and real CyberSand native/Water/ObjectShard combined continuation remain outstanding.
+
 Application baseline: 2e8d81dd9510657e537e52a6e9e493e9576bf89c, tree 9a4b712956c51bed0d918cc4e8acac57206ab904. ObjectShard is a separately inspected, unmerged candidate: PR #797, eac25f8f8994ec4d2f52a35862a5ca18b6f1f275. Do not substitute that tree for main. No production save schema, runtime, dependency, default, CI policy or other branch is changed. Independent of RENAISSANCE-001/002.
 
 ## 1. Decision summary
@@ -9,7 +11,7 @@ The existing durable application contracts are mostly insulated from Rapier's pr
 
 Use a two-stage backend qualification: preserve the old format/read/refusal contracts, then qualify reconstructed mechanical behaviour and coupling with the same input and step schedule. Keep opaque engine snapshots as an explicitly experimental, exact-build-scoped optional facility, not a new required dependency of existing formats. Future durable mechanical continuation should be canonical application-owned state plus separately versioned optional engine acceleration state; exact continuation is a separate capability, never inferred from successful reconstruction.
 
-Evidence classifications: S = inspected source/contract, H = retained historical execution (not rerun), P = proposed or prepared fixture, N = not executed/unverified, R = explicitly refused. No current engine execution in this environment: no Godot or Rust toolchain, no direct GitHub network access, repository accessed through GitHub connector. New Godot fixture is uncompiled and unexecuted; reducer synthetic controls are not physical results. Do not claim qualification from this branch.
+Evidence classifications: S = inspected source/contract, H = retained historical execution (not rerun), E = newly executed R02 runtime evidence, P = proposed or prepared fixture, N = not executed/unverified, R = explicitly refused. The Linux StateManager campaign is E evidence and is separately source/runtime bound in the runtime evidence report. Windows and combined native/Rapier application continuation remain N unless separately executed.
 
 ## 2. Source and ownership atlas
 

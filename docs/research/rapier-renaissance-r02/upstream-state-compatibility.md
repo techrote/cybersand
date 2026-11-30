@@ -2,6 +2,8 @@
 
 ## Physics state semantics, persistence, determinism and migration research
 
+> **Runtime evidence addendum — 30 November 2026:** the earlier no-runtime limitation below is superseded by the source-bound Linux campaign in [runtime-evidence-linux-2026-11-30.md](runtime-evidence-linux-2026-11-30.md). Run `46441444800` at R02 source `d652e9c296d2358d4a6b458dca6b59ca28fd09b1` executed the selected patched Godot Rapier 0.35.2 runtime and an isolated source-built v0.36.1 candidate, same-build StateManager continuation, v0.36 worker-count arms and cross-version import attempts. Draft/HOLD remains; Windows and real CyberSand native/Water/ObjectShard combined continuation remain outstanding.
+
 **Branch:** research/rapier-renaissance-r02-state-semantics  
 **Intake main:** 2e8d81dd9510657e537e52a6e9e493e9576bf89c  
 **Research date:** 30 November 2026  
@@ -60,7 +62,7 @@ These are source-level findings made against the exact intake commit and exact u
 
 ### 1.3 New runtime experiments
 
-**Not executed in this chat.** The available execution environment does not contain Godot or Rust. A reusable opt-in apparatus is added under godot/tools/rapier_renaissance and tools/rapier_renaissance so the exact experiments can be run on source-matched Windows/Linux builds without altering production persistence.
+**Executed on source-bound Linux GitHub Actions.** Run `46441444800` at R02 source `d652e9c296d2358d4a6b458dca6b59ca28fd09b1` exercised current patched Godot Rapier 0.35.2 and isolated source-built Godot Rapier 0.36.1. Detailed results, runtime hashes and limitations are in [runtime-evidence-linux-2026-11-30.md](runtime-evidence-linux-2026-11-30.md). This does not qualify Windows, Web, the full CyberSand native/Rapier host, Water or ObjectShard continuation.
 
 No result in this document is presented as newly measured unless explicitly labelled historical executed evidence.
 
@@ -1051,9 +1053,9 @@ Coupled native Water and ObjectShard are registered in the matrix as separate so
 
 ## 31. Experimental result ledger
 
-### 31.1 Newly executed by R02 in this chat
+### 31.1 Newly executed by R02
 
-None. No Godot/Rust runtime was available.
+A source-bound Linux campaign now exists. See [runtime-evidence-linux-2026-11-30.md](runtime-evidence-linux-2026-11-30.md) for current/candidate StateManager, worker-count, projection and cross-version results. Historical results below remain separately classified.
 
 ### 31.2 Recovered executed evidence
 

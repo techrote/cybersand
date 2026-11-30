@@ -1,0 +1,71 @@
+{
+  "schema": "cybersand-rapier-r02-linux-runtime-summary-v1",
+  "disposition": "Research / Draft / HOLD",
+  "source_commit": "d652e9c296d2358d4a6b458dca6b59ca28fd09b1",
+  "source_tree": "3571c93296e1b53a47714cffbe096a49f7835f75",
+  "workflow_run": 46441444800,
+  "artifact_id": 15389404250,
+  "artifact_sha256": "67be1cff00f8b60a51c0f1265230aae60d3e6796f7fe990cbba580c6b84b3f9b",
+  "godot": "4.7.stable.official.5b4e0cb0f",
+  "current": {
+    "godot_rapier": "0.35.2",
+    "rapier2d": "0.35.1",
+    "runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "same_build_state_manager_exact": true
+  },
+  "candidate": {
+    "godot_rapier": "0.36.1",
+    "upstream_commit": "7bd25b62de20078419f059e6a157df5ded350902",
+    "runtime_sha256": "0a4337157a2574adf21a609023bce86b93b5a558213d1dfb006e70b6bbbaace8",
+    "same_build_state_manager_exact": true,
+    "worker_1_2_4_default_body_and_snapshot_identity": true
+  },
+  "geometry_json_base64_exported": false,
+  "cross_version_uninterrupted": {
+    "exact": [
+      "rest",
+      "moving",
+      "dense",
+      "geometry"
+    ],
+    "articulated": {
+      "exact": false,
+      "max_x_delta": 0.0013732910149997224,
+      "max_y_delta": 0.00015258789099448222,
+      "max_basis_delta": 0.000010579824446965702,
+      "velocities_and_sleep_equal": true
+    }
+  },
+  "cross_version_import": {
+    "current_to_candidate": {
+      "emitted": 13,
+      "accepted": 0,
+      "refused": 13
+    },
+    "candidate_to_current": {
+      "emitted": 13,
+      "accepted": [
+        "moving Json",
+        "moving GodotBase64"
+      ],
+      "refused": 11,
+      "first_30_steps_exact": true
+    },
+    "bincode": "all emitted cases refused both directions"
+  },
+  "projection_candidate": {
+    "moving_basis_max": 4.172325139828459e-7,
+    "rest_vy_max": 97.2611465454102,
+    "dense_vx_max": 0.9852130711078639,
+    "geometry_vy_max": 83.8441009521484,
+    "articulated_vy_max": 0.644034505
+  },
+  "unresolved": [
+    "Windows",
+    "separation-ray restore",
+    "real CyberSand native/Rapier/Water checkpoint",
+    "ObjectShard live continuation",
+    "geometry JSON/Base64 export",
+    "soft bodies if adopted"
+  ]
+}
