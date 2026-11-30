@@ -22,7 +22,7 @@ import tempfile
 import time
 import zipfile
 
-from fixture_geometry import PARTITIONS, fixture, oracle
+from fixture_geometry import PARTITIONS, fixture, oracle, erosion_sequence
 from variant_bridges import generate
 
 VARIANTS = ["unchanged_control", "full_replace_wake", "exact_diff_wake", "full_replace_restore_sleep",
@@ -89,13 +89,51 @@ def summarize(trace):
             "rapier_step_usec": distribution([row[1] for row in timing]),
             "query_flush_usec": distribution([row[2] for row in timing]),
             "bridge_step_outer_usec": distribution([row[3] for row in timing])}
+        if "world_anchor_error" in rows[0]:
+            result[phase]["world_anchor_error"] = distribution([row["world_anchor_error"] for row in rows])
+            result[phase]["joint_type_values"] = sorted({row["joint_type"] for row in rows})
+        if trace.get("fixture",{}).get("motion") == "slide" and phase == "post_mutation":
+            launched = trace["mutation"]["after"]
+            result[phase]["horizontal_com_travel"] = rows[-1]["world_com_x"]-launched["world_com_x"]
+            result[phase]["launched_com_velocity"] = [launched["vx"],launched["vy"]]
+    return result
+
+
+def summarize_sequence(trace):
+    """Keep per-edit transitions separate; edits inside one process are correlated."""
+    result = {"ok":trace.get("ok",False),"errors":trace.get("errors",[]),
+              "finished_steps":trace.get("finished_steps",0),"reservation_usec":trace.get("reservation_usec"),
+              "shutdown_usec":trace.get("shutdown_usec"),"edits":[]}
+    for record in trace.get("mutation_records",[]):
+        tick=record["tick"]
+        post=[row for row in trace.get("timings",[]) if tick<=row[0]<tick+8]
+        out=dict(record)
+        out["transition8_usec"]=record["install_usec"]+sum(row[3] for row in post)
+        out["transition_step_count"]=len(post)
+        out["first_rapier_step_usec"]=post[0][1] if post else None
+        result["edits"].append(out)
+    result["edit_install_usec"]=distribution([r["install_usec"] for r in result["edits"]])
+    result["edit_transition8_usec"]=distribution([r["transition8_usec"] for r in result["edits"]])
+    result["max_velocity_continuity_error"]=max((r["velocity_continuity_error"] for r in result["edits"]),default=None)
+    rows=[r for r in trace.get("samples",[]) if r["phase"]=="post_mutation"]
+    result["post_max_floor_penetration"]=max((r["floor_penetration"] for r in rows),default=None)
+    result["last_sample"]=rows[-1] if rows else None
+    result["neighbor_last_samples"]=trace.get("neighbor_last_samples",[])
     return result
 
 
 def capsule(local, generated, target):
-    files = {str(p.relative_to(local)): p.read_bytes() for p in local.rglob("*") if p.is_file()
-             and "__pycache__" not in p.parts and p.suffix in [".py", ".gd", ".cpp", ".hpp", ".json", ".gdextension", ".md"]}
-    files["generated/variant_bridge.gd"] = generated.encode()
+    # Owner results commonly live in ./results below the extracted package.
+    # Never absorb earlier outputs into the next source identity or recursively
+    # grow capsules. Only source files and explicitly frozen source trees enter.
+    paths=[p for p in local.iterdir() if p.is_file() and p.suffix in [".py",".gd",".cpp",".hpp"]]
+    for name in ["frozen","frozen_main"]:
+        root=local/name
+        if root.exists():paths.extend(p for p in root.rglob("*") if p.is_file() and p.name!=".gitattributes")
+    files = {str(p.relative_to(local)):p.read_bytes() for p in paths}
+    if isinstance(generated,dict):
+        for name,value in generated.items():files[name]=value.encode() if isinstance(value,str) else value
+    else:files["generated/variant_bridge.gd"] = generated.encode()
     manifest = {name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(files.items())}
     digest = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
     path = target / ("apparatus-" + digest[:20] + ".zip")
@@ -124,8 +162,11 @@ def main():
     p.add_argument("--repetitions", type=int, default=3)
     p.add_argument("--settle-steps", type=int, default=600)
     p.add_argument("--after-steps", type=int, default=240)
-    p.add_argument("--motion", choices=["rest","free_spin"], default="rest")
+    p.add_argument("--motion", choices=["rest","free_spin","pinned","slide"], default="rest")
     p.add_argument("--family", choices=["partitioned_solid","canonical_perforated"], default="partitioned_solid")
+    p.add_argument("--sequence-edits",type=int,default=0,help="0 selects the single-edit control; otherwise8..32 top-edge edits")
+    p.add_argument("--between-edit-steps",type=int,default=12)
+    p.add_argument("--neighbor-bodies",type=int,choices=[0,1,2],default=0,help="additional source-bridge bodies resting on the subject")
     p.add_argument("--timeout", type=int, default=90)
     p.add_argument("--keep-stage", type=Path)
     args = p.parse_args()
@@ -136,6 +177,10 @@ def main():
         p.error("experiment exceeds bounded repetitions, steps or timeout")
     if args.family == "canonical_perforated" and any(n not in [64,256,512] for n in args.counts):
         p.error("canonical perforated family defines64,256,512 shapes")
+    if args.sequence_edits and (not 8<=args.sequence_edits<=32 or args.family!="canonical_perforated" or args.motion!="rest"):
+        p.error("repeated erosion requires8..32 edits of canonical_perforated in rest mode")
+    if not 8<=args.between_edit_steps<=120:p.error("between-edit-steps must be8..120")
+    if args.neighbor_bodies and args.motion not in ["rest"]:p.error("loaded contacts are a rest-mode fixture")
     if platform.system() not in ["Linux","Windows"]:
         p.error("frozen accepted artifacts support Linux/Windows x86_64 in this instrument")
     local = Path(__file__).resolve().parent
@@ -170,7 +215,7 @@ def main():
     generated = generate((frozen / "godot/scripts/object_shard_physics_bridge.gd").read_text())
     source_capsule = capsule(local, generated, args.output.parent)
     records = []
-    payload = {"schema":"cybersand.rr002.structural.physics.v2",
+    payload = {"schema":"cybersand.rr002.structural.physics.sequence.v1" if args.sequence_edits else "cybersand.rr002.structural.physics.v2",
         "started_utc":dt.datetime.now(dt.timezone.utc).isoformat(), "finished_utc":None, "complete":False,
         "evidence_class":"measured_isolated_structural_apparatus", "runtime_classification":runtime_classification,
         "outage_reconstruction":True,
@@ -184,6 +229,7 @@ def main():
                 "renderer":"headless","rapier_worker_control":"accepted defaults; no pool override"},
         "method":{"counts":args.counts,"variants":args.variants,"repetitions":args.repetitions,
                   "settle_steps":args.settle_steps,"after_steps":args.after_steps,"motion":args.motion,"family":args.family,
+                  "sequence_edits":args.sequence_edits,"between_edit_steps":args.between_edit_steps,"neighbor_bodies":args.neighbor_bodies,
                   "source_parameters":"gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
                   "step_timing":"real Rapier call and query flush measured by frozen bridge; sample readback excluded",
                   "limitations":["Isolated physics only; excludes native/cellular/main/presentation costs.",
@@ -191,7 +237,7 @@ def main():
                       "Retained RIDs do not prove retained contact manifolds.",
                       "Restore-sleep is a deliberately negative historical-policy arm.",
                       "Reverse/delta/detached arms are research variants, not production qualification.",
-                      "Detached mutation recreates physics body ownership/contact state and has no joints in this fixture.",
+                      "Detached mutation recreates physics body ownership/contact state; pinned mode measures actual anchor error.",
                       "Hosted runtime measurements are not owner-hardware results."]},
         "results":records,"ok":False}
     atomic_json(args.output, payload)
@@ -237,7 +283,20 @@ renderer/rendering_method="gl_compatibility"
                             "original_oracle":oracle(before,*dimensions),"changed_oracle":oracle(after,*dimensions),"erased_cell":[0,0],
                             "physical_dimensions":dimensions,"family":args.family,"dt":1/60,"native_cellular_owner":False,
                             "mass_policy":"unit occupied pixel; exact disjoint union; explicit COM/inertia",
+                            "runtime_identity":{"godot_version":version,"rapier_sha256":library_sha,
+                                "bridge_source":manifest["bridge"],"baseline_source":manifest["baseline"],
+                                "classification":runtime_classification},
                             "apparatus_manifest_sha256":source_capsule["content_manifest_sha256"]}
+                        spec["neighbor_bodies"]=args.neighbor_bodies
+                        if args.neighbor_bodies:
+                            neighbor=[[0,0,dimensions[0],8]]
+                            spec["neighbor_rectangles"]=neighbor
+                            spec["neighbor_oracle"]=oracle(neighbor,dimensions[0],8)
+                        if args.sequence_edits:
+                            changes=erosion_sequence(count,args.family,args.sequence_edits)
+                            spec["mutations"]=[dict(change,tick=args.settle_steps+at*args.between_edit_steps,revision=at+2)
+                                               for at,change in enumerate(changes)]
+                            spec["total_steps"]=args.settle_steps+args.sequence_edits*args.between_edit_steps+args.after_steps
                         inp, out = stage / "input.json", stage / "output.json"
                         inp.write_text(json.dumps(spec))
                         out.unlink(missing_ok=True)
@@ -258,7 +317,7 @@ renderer/rendering_method="gl_compatibility"
                         records.append({"id":identity,"repeat":repeat,"initial_shapes":count,"variant":variant,
                             "returncode":code,"timeout":timeout,"elapsed_seconds":time.monotonic()-started,
                             "trace_file":str(archive.relative_to(args.output.parent)),"trace_sha256":sha(archive),
-                            "summary":summarize(trace),"stderr":stderr[-4000:]})
+                            "summary":summarize_sequence(trace) if args.sequence_edits else summarize(trace),"stderr":stderr[-4000:]})
                         atomic_json(args.output,payload)
                         print(json.dumps({"id":identity,"ok":trace.get("ok",False),"returncode":code}),flush=True)
         if args.keep_stage:

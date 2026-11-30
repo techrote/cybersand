@@ -6,6 +6,10 @@ const Bridge = preload("res://scripts/object_shard_physics_bridge.gd")
 const VariantBridge = preload("res://research/variant_bridge.gd")
 const FLOOR_Y: float = 128.0
 var _errors: Array[String] = []
+var _joint: RID = RID()
+var _anchor_body: RID = RID()
+var _local_anchor := Vector2.ZERO
+var _world_anchor := Vector2.ZERO
 
 func _init() -> void:
 	call_deferred("_run")
@@ -48,8 +52,8 @@ func _publication(rectangles: Array, revision: int, expected: Dictionary) -> Dic
 		"origin_x": 64.0, "origin_y": 64.0, "width": int(expected.bounds[0]), "height": int(expected.bounds[1]),
 		"vx": 0.0, "vy": 0.0, "angular_velocity": 0.0}
 
-func _sample(bridge: Variant, rectangles: Array, tick: int, phase: String) -> Dictionary:
-	var rid: RID = bridge.bodies[1].rid
+func _sample(bridge: Variant, rectangles: Array, tick: int, phase: String, body_id: int = 1) -> Dictionary:
+	var rid: RID = bridge.bodies[body_id].rid
 	var pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
 	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 	var omega: float = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
@@ -63,7 +67,7 @@ func _sample(bridge: Variant, rectangles: Array, tick: int, phase: String) -> Di
 			Vector2(raw[0],raw[1]+raw[3]), Vector2(raw[0]+raw[2],raw[1]+raw[3])]:
 			lowest = maxf(lowest, (pose * corner).y)
 	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(rid)
-	return {"tick": tick, "phase": phase, "x": pose.origin.x, "y": pose.origin.y,
+	var result: Dictionary = {"tick": tick, "phase": phase, "x": pose.origin.x, "y": pose.origin.y,
 		"rotation": pose.get_rotation(), "vx": velocity.x, "vy": velocity.y, "omega": omega,
 		"sleeping": bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING)),
 		"floor_penetration": maxf(0.0, lowest-FLOOR_Y), "floor_gap": FLOOR_Y-lowest,
@@ -75,6 +79,13 @@ func _sample(bridge: Variant, rectangles: Array, tick: int, phase: String) -> Di
 		"world_com_x": world_com.x, "world_com_y": world_com.y,
 		"kinetic_energy": 0.5*mass*float(velocity.length_squared()) + 0.5*inertia*omega*omega,
 		"angular_momentum_world_origin": inertia*omega + mass*(world_com.x*velocity.y-world_com.y*velocity.x)}
+	if _joint.is_valid() and body_id == 1:
+		var actual_anchor: Vector2 = pose * _local_anchor
+		result["joint_type"] = PhysicsServer2D.joint_get_type(_joint)
+		result["world_anchor_error"] = actual_anchor.distance_to(_world_anchor)
+		result["actual_anchor_x"] = actual_anchor.x
+		result["actual_anchor_y"] = actual_anchor.y
+	return result
 
 func _contact_features(bridge: Variant, tick: int) -> Dictionary:
 	var rid: RID = bridge.bodies[1].rid
@@ -139,22 +150,63 @@ func _run() -> void:
 		PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 0.0)
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(5.0,-2.0))
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.25)
+	if input.motion == "pinned":
+		# Both real bodies must already belong to the same space.  An empty body_b
+		# RID does not create a working pin on the accepted addon.
+		_local_anchor = Vector2(float(input.physical_dimensions[0])*.5, 0.0)
+		var initial_pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		_world_anchor = initial_pose * _local_anchor
+		_anchor_body = PhysicsServer2D.body_create()
+		PhysicsServer2D.body_set_mode(_anchor_body, PhysicsServer2D.BODY_MODE_STATIC)
+		PhysicsServer2D.body_set_space(_anchor_body, bridge.space)
+		PhysicsServer2D.body_set_state(_anchor_body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0,_world_anchor))
+		_joint = PhysicsServer2D.joint_create()
+		PhysicsServer2D.joint_make_pin(_joint,_world_anchor,rid,_anchor_body)
+		PhysicsServer2D.joint_disable_collisions_between_bodies(_joint,true)
+		_require(PhysicsServer2D.joint_get_type(_joint) == PhysicsServer2D.JOINT_TYPE_PIN, "pin installed with actual static anchor")
+	var neighbor_count: int = int(input.get("neighbor_bodies",0))
+	for neighbor_index: int in range(neighbor_count):
+		var neighbor: Dictionary = _publication(input.neighbor_rectangles,1,input.neighbor_oracle)
+		neighbor.id = neighbor_index+2
+		neighbor.origin_y = 64.0-8.5*float(neighbor_index+1)
+		result = bridge.reserve_body(neighbor)
+		_require(result.get("ok",false),"neighbor reservation: "+str(result))
+		result = bridge.activate(neighbor)
+		_require(result.get("ok",false),"neighbor activation: "+str(result))
 	var samples: Array = []
 	var timings: Array = []
 	var contact_observations: Array = []
 	var mutation: Dictionary = {}
+	var mutation_records: Array = []
 	var settle_steps: int = int(input.settle_steps)
 	var after_steps: int = int(input.after_steps)
+	var total_steps: int = int(input.get("total_steps",settle_steps+after_steps))
+	var scheduled: Dictionary = {}
+	if input.has("mutations"):
+		for change: Dictionary in input.mutations:
+			scheduled[int(change.tick)] = change
+	else:
+		scheduled[settle_steps] = {"rectangles":input.after,"oracle":input.changed_oracle,"revision":2,"erased_cell":[0,0]}
+	var contact_ticks: Dictionary = {}
+	for at: int in scheduled:
+		for offset: int in range(-1,8):
+			contact_ticks[at+offset] = true
 	var rectangles: Array = input.before
-	for tick: int in range(settle_steps+after_steps):
-		if tick == settle_steps:
+	for tick: int in range(total_steps):
+		if scheduled.has(tick):
+			var change: Dictionary = scheduled[tick]
+			if input.motion == "slide":
+				# Controlled external launch after resting; every arm receives the
+				# same COM velocity, no angular impulse, and explicit activation.
+				PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2(40.0,0.0))
+				PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING,false)
 			var before_sample: Dictionary = _sample(bridge, rectangles, tick, "before_mutation")
 			var pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
 			var velocity: Vector2 = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 			var omega: float = float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
 			var prior_com: Vector2 = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 			var old_shapes: Array = bridge.bodies[1].shapes.duplicate()
-			var next: Dictionary = publication if variant == "unchanged_control" else _publication(input.after, 2, input.changed_oracle)
+			var next: Dictionary = publication if variant == "unchanged_control" else _publication(change.rectangles, int(change.revision), change.oracle)
 			var begin: int = Time.get_ticks_usec()
 			result = bridge.install_geometry(next)
 			var install_usec: int = Time.get_ticks_usec()-begin
@@ -167,7 +219,7 @@ func _run() -> void:
 				# Deliberate negative historical-policy control; source wakes instead.
 				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, before_sample.sleeping)
 			if variant != "unchanged_control":
-				rectangles = input.after
+				rectangles = change.rectangles
 			var new_com: Vector2 = PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 			var shift: Vector2 = pose.basis_xform(new_com-prior_com)
 			var expected_velocity: Vector2 = velocity + Vector2(-shift.y,shift.x)*omega
@@ -176,13 +228,20 @@ func _run() -> void:
 			for old: RID in old_shapes:
 				if old in bridge.bodies[1].shapes:
 					retained += 1
-			mutation = {"install_usec": install_usec, "retained_rids": retained, "before": before_sample,
+			mutation = {"tick":tick,"requested_revision":int(change.revision),"requested_erased_cell":change.erased_cell,
+				"actual_shape_count":PhysicsServer2D.body_get_shape_count(rid),
+				"install_usec": install_usec, "retained_rids": retained, "before": before_sample,
 				"after": _sample(bridge, rectangles, tick, "after_mutation"),
 				"velocity_continuity_error": actual_velocity.distance_to(expected_velocity),
 				"geometry_receipt_ok": result.get("ok", false),
 				"source_wake_policy_overridden": variant == "full_replace_restore_sleep"}
 			if not mode.is_empty():
 				mutation["stage_usec"] = bridge.research_stages.duplicate()
+			var neighbor_samples: Array = []
+			for neighbor_index: int in range(neighbor_count):
+				neighbor_samples.append(_sample(bridge,input.neighbor_rectangles,tick,"neighbor_after_mutation",neighbor_index+2))
+			mutation["neighbor_samples"] = neighbor_samples
+			mutation_records.append(mutation.duplicate(true))
 		var before_step: int = int(bridge.timings.rapier_step_usec)
 		var before_flush: int = int(bridge.timings.rapier_flush_usec)
 		var begin: int = Time.get_ticks_usec()
@@ -194,14 +253,23 @@ func _run() -> void:
 			int(bridge.timings.rapier_flush_usec)-before_flush,outer_usec])
 		if tick >= maxi(0,settle_steps-120):
 			samples.append(_sample(bridge,rectangles,tick,"settled_control" if tick < settle_steps else "post_mutation"))
-		if tick == settle_steps-1 or (tick >= settle_steps and tick < settle_steps+8) or tick == settle_steps+after_steps-1:
+		if contact_ticks.has(tick) or tick == total_steps-1:
 			contact_observations.append(_contact_features(bridge,tick))
-	var output: Dictionary = {"schema": "cybersand.rr002.structural.physics.trace.v2",
+	var output: Dictionary = {"schema": "cybersand.rr002.structural.physics.sequence.trace.v1" if input.has("mutations") else "cybersand.rr002.structural.physics.trace.v2",
 		"engine_version": Engine.get_version_info(), "fixture": input, "reservation_usec": reservation_usec,
 		"mutation": mutation, "samples": samples, "timings": timings,"contact_observations":contact_observations,
+		"mutation_records":mutation_records,
 		"timing_columns": ["tick","rapier_step_usec","query_flush_usec","bridge_step_outer_usec"],
 		"errors": _errors, "finished_steps": bridge.steps, "diagnostics": bridge.diagnostics(),
-		"ok": _errors.is_empty() and bridge.steps == settle_steps+after_steps}
+		"ok": _errors.is_empty() and bridge.steps == total_steps and mutation_records.size() == scheduled.size()}
+	var neighbor_last: Array = []
+	for neighbor_index: int in range(neighbor_count):
+		neighbor_last.append(_sample(bridge,input.neighbor_rectangles,total_steps,"neighbor_final",neighbor_index+2))
+	output["neighbor_last_samples"] = neighbor_last
+	if _joint.is_valid():
+		output["pin_fixture"] = {"local_anchor":[_local_anchor.x,_local_anchor.y],
+			"fixed_world_anchor":[_world_anchor.x,_world_anchor.y],"anchor_has_shape":false,
+			"interpretation":"Joint type alone cannot establish that the backend constraint survived; use trajectory anchor error."}
 	var physics_settings: Dictionary = {}
 	for property: Dictionary in ProjectSettings.get_property_list():
 		var key: String = str(property.name)
@@ -211,6 +279,9 @@ func _run() -> void:
 	output["processor_name"] = OS.get_processor_name()
 	output["processor_count"] = OS.get_processor_count()
 	var shutdown_begin: int = Time.get_ticks_usec()
+	if _joint.is_valid():
+		PhysicsServer2D.free_rid(_joint)
+		PhysicsServer2D.free_rid(_anchor_body)
 	bridge.shutdown()
 	output["shutdown_usec"] = Time.get_ticks_usec()-shutdown_begin
 	var file: FileAccess = FileAccess.open(args[1],FileAccess.WRITE)

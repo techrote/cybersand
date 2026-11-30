@@ -1,0 +1,421 @@
+{
+  "schema": "cybersand.rr002.structural.hydro-independent-review.v1",
+  "evidence_class": "independent_reduction_of_retained_dynamic_evidence",
+  "input_sha256": "2549324d8caadf50375a09af0e19620cb0331369b4b9d73eb4d1840337dac1dc",
+  "source_file": "adapter-results.jsonl.gz",
+  "reviewer_source_sha256": "cf88556a876a6c2f7111b531bdbe0d95a2d2829271cdd2936b39663558b76fa3",
+  "results": [
+    {
+      "fixture": "frozen_float_single",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.14561869303385,
+      "tail_rms_y": 0.004242839642315202,
+      "max_impulse_velocity_residual": 2.1117074888721277e-07,
+      "max_torque_omega_residual": 3.050327011631853e-23,
+      "independently_inferred_mass_median": 3.5000007604185397,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0,
+      "independent_midpoint_root": {
+        "root_y": 97.14583333333334,
+        "local_wet_area_slope": 48.00000001523585,
+        "undamped_local_period": 0.960541149572809
+      }
+    },
+    {
+      "fixture": "oracle_float_single",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.2903040568034,
+      "tail_rms_y": 0.005310535019780432,
+      "max_impulse_velocity_residual": 2.1117074977539119e-07,
+      "max_torque_omega_residual": 6.499277048177588e-26,
+      "independently_inferred_mass_median": 3.5000015910137767,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 9.251087327299956e-07,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_float_horizontal_1_11",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 96.893714650472,
+      "tail_rms_y": 0.004906990266730346,
+      "max_impulse_velocity_residual": 2.1117074844312356e-07,
+      "max_torque_omega_residual": 1.6070938383046669e-24,
+      "independently_inferred_mass_median": 3.5000217379651843,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0,
+      "independent_midpoint_root": {
+        "root_y": 96.8939393939394,
+        "local_wet_area_slope": 44.00000001396619,
+        "undamped_local_period": 1.0032525105997556
+      }
+    },
+    {
+      "fixture": "oracle_float_horizontal_1_11",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.29030990600586,
+      "tail_rms_y": 0.005305196008203671,
+      "max_impulse_velocity_residual": 2.1117074711085593e-07,
+      "max_torque_omega_residual": 5.21911599785666e-26,
+      "independently_inferred_mass_median": 3.5000014571384597,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 9.23790937079616e-07,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_float_horizontal_3_9",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.65073928833007,
+      "tail_rms_y": 0.004426114469229356,
+      "max_impulse_velocity_residual": 2.1117074711085593e-07,
+      "max_torque_omega_residual": 8.370279786403411e-25,
+      "independently_inferred_mass_median": 3.4999883578793267,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0,
+      "independent_midpoint_root": {
+        "root_y": 97.65092592592592,
+        "local_wet_area_slope": 43.200000013143836,
+        "undamped_local_period": 1.0124992729955105
+      }
+    },
+    {
+      "fixture": "oracle_float_horizontal_3_9",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.29031524658204,
+      "tail_rms_y": 0.005242109328558341,
+      "max_impulse_velocity_residual": 2.111707502194804e-07,
+      "max_torque_omega_residual": 1.0044336335329772e-25,
+      "independently_inferred_mass_median": 3.500001553712394,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 9.484107739154979e-07,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_float_vertical_1_23",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.14561869303385,
+      "tail_rms_y": 0.004242839642315202,
+      "max_impulse_velocity_residual": 2.1117074888721277e-07,
+      "max_torque_omega_residual": 5.243537334974851e-23,
+      "independently_inferred_mass_median": 3.5000007604185397,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0,
+      "independent_midpoint_root": {
+        "root_y": 97.14583333333334,
+        "local_wet_area_slope": 48.00000001523585,
+        "undamped_local_period": 0.960541149572809
+      }
+    },
+    {
+      "fixture": "oracle_float_vertical_1_23",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.2903040568034,
+      "tail_rms_y": 0.005310535019780432,
+      "max_impulse_velocity_residual": 2.1117074977539119e-07,
+      "max_torque_omega_residual": 6.144013282207065e-24,
+      "independently_inferred_mass_median": 3.5000015910137767,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 9.251087327299956e-07,
+      "oracle_replacement_torque_residual": 2.7249313916399985e-15
+    },
+    {
+      "fixture": "frozen_pitched_single",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 97.1457021077474,
+      "tail_rms_y": 0.0022423461849829618,
+      "max_impulse_velocity_residual": 2.1117100328877446e-07,
+      "max_torque_omega_residual": 1.5386607432610333e-08,
+      "independently_inferred_mass_median": 3.4999986525846394,
+      "independently_inferred_inertia_median": 209.9999926666778,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_submerged_open",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 119.4079315185547,
+      "tail_rms_y": 0.466219033523363,
+      "max_impulse_velocity_residual": 2.997262242843135e-07,
+      "max_torque_omega_residual": 5.987211665084245e-25,
+      "independently_inferred_mass_median": 3.499999680845077,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_submerged_wall141",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 119.8888244628906,
+      "tail_rms_y": 0.115558814102069,
+      "max_impulse_velocity_residual": 1.771109814168363e-07,
+      "max_torque_omega_residual": 2.260748388493994e-08,
+      "independently_inferred_mass_median": 3.500000337545904,
+      "independently_inferred_inertia_median": 209.99998417048806,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "frozen_submerged_wall142",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "frozen_reservoir_hydro_only",
+      "wake_changed_faces": 0,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 119.4079315185547,
+      "tail_rms_y": 0.466219033523363,
+      "max_impulse_velocity_residual": 2.997262242843135e-07,
+      "max_torque_omega_residual": 5.987211665084245e-25,
+      "independently_inferred_mass_median": 3.499999680845077,
+      "independently_inferred_inertia_median": null,
+      "oracle_replacement_force_residual": 0.0,
+      "oracle_replacement_torque_residual": 0.0
+    },
+    {
+      "fixture": "live_float_single",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "native_live_total_response",
+      "wake_changed_faces": 12107,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 95.0316042582194,
+      "tail_rms_y": 2.4968466417377857
+    },
+    {
+      "fixture": "live_float_horizontal_3_9",
+      "cover": {
+        "area": 288.0,
+        "centre": [
+          0.0,
+          0.0
+        ],
+        "inertia_at_mass_3_5": 210.0,
+        "occupied_cells": 288,
+        "normalised_union_sha256": "cba3c45062fb01574854948330875911783f8deed9d399f7923ff7faede3fde2"
+      },
+      "intended_mass": 3.5,
+      "intended_inertia": 210,
+      "water_quantity_equal": true,
+      "mode": "native_live_total_response",
+      "wake_changed_faces": 11141,
+      "capacity_limited_steps": 0,
+      "correction_steps": 0,
+      "tail_mean_y": 94.69944458007812,
+      "tail_rms_y": 0.8554257883827064
+    }
+  ],
+  "cover_spreads": {
+    "frozen_float_": 0.7570246378580663,
+    "oracle_float_": 1.1189778646780724e-05
+  },
+  "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+  "limitations": [
+    "This reduction does not execute the runtime or independently reproduce its timing.",
+    "Mass/inertia metadata are intended values; actual backend parameter readback remains a strengthening control.",
+    "Impulse residuals include float32 rounding and any actual collision in the wall trajectories.",
+    "Within-trajectory sample counts are not independent trial replication.",
+    "Midpoint formula is restricted to the unoccluded horizontal Current field."
+  ]
+}

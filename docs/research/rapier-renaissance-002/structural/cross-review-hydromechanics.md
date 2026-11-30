@@ -56,3 +56,52 @@ A dry cavity inside a four-strip frame does not establish trapped-air displaceme
 ## Successor experiment requested
 
 Retain one fixed fluid observation and one authoritative occupied union. Compare current per-rectangle midpoint sampling, a canonical union sampling rule and exact integration where analytically available. Measure force and torque across translation phase, rotation, mass/COM offsets and equivalent cover changes; record node count and actual native time separately. Then re-enable evolving Water and mechanical motion to see whether fixed-pose improvements survive coupling delay, displacement and contact. This ordering tests representation quality before attributing behavior to Rapier or choosing a production force interface.
+
+## Independent review of the subsequent dynamic witness
+
+The follow-on [dynamic dossier](../hydromechanics/dynamics-and-quality.md) and its
+exact retained `adapter-probe.gd` and `adapter-common.gd` were independently read.
+The reviewed compressed trajectory archive has SHA-256
+`2549324d8caadf50375a09af0e19620cb0331369b4b9d73eb4d1840337dac1dc`.
+The structural reduction [review_hydro_dynamics.py](../../../../tools/rapier_renaissance_002/structural/review_hydro_dynamics.py)
+does not call the hydromechanical author's analysis code. It reconstructs exact
+occupied cell unions, analytic mass moments, discrete impulse response, sharp-plane
+polygon clipping and the restricted native midpoint equilibrium independently.
+
+All four axis-aligned covers have area 288, centroid `(0,0)` and analytic inertia
+210 at common mass 3.5. The reduction reproduces the final-window native cover
+spread of 0.7570246379 cells and the oracle spread of 0.00001118978 cells.
+Independent native-model roots are 97.1458333, 96.8939394, 97.6509259 and
+97.1458333. The respective local wet-area derivatives are 48, 44, 43.2 and 48;
+the associated small-heave periods match the dossier's independent predictions.
+These calculations support the identified representation-dependent restoring
+force, rather than relying solely on a visual comparison of trajectories.
+
+The actual source interventions are appropriately narrow: body gravity scale is
+zero; the common gravity impulse is 9.1 per step; damping and sleep are disabled;
+the frozen branch does not tick the World; Current-law Water has zero wake-face
+changes; and the oracle replaces only buoyancy after asserting capacity scale 1.
+Native surface resistance remains in the applied impulse and torque. The
+independent polygon calculation agrees with the recorded oracle replacement
+force within about 9.5×10⁻⁷ impulse units, consistent with the recorded Vector2
+precision. The frozen floating trajectories' impulse-to-velocity residual is
+about 2.2×10⁻⁷ cells/s. The pitched witness independently infers inertia
+209.999993 from torque and angular acceleration. These residuals describe the
+retained traces; they are not newly declared physical acceptance tolerances.
+
+One strengthening control was requested: the original dynamic probe sets mass
+and inertia but does not retain actual `body_get_param` readbacks of mass,
+inertia, COM, gravity scale and damping. Its metadata records intended values.
+The half-grid covers have an exact common analytic COM, and the measured force
+response supports the intended mass and inertia, but explicit readback is still
+preferable to assuming automatic COM construction. Small float rounding in
+automatic COM cannot plausibly account for the observed three-quarter-cell
+heave difference; the fixed-pose native witness already establishes the force
+bias independently of Rapier mass properties. Subsequent readback evidence should
+be appended with its own source identity instead of rewriting the earlier trace.
+
+The early Wave-law attempt is correctly retained as a confounded control because
+coupling preparation can write wake feedback even without a World tick. The two
+live Wave trajectories are also correctly described as unsettled mixed-coupling
+observations. Their numerical variation cannot establish comparative damping or
+equilibrium quality for a production boat.
