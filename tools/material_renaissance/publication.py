@@ -144,11 +144,12 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
                       graphical: Path | None = None) -> tuple[dict, dict]:
     candidate = custody.verify(ROOT, candidate_directory, platform)
     base.validate_candidate_context(candidate, source, platform)
-    audition = evaluator.base.verified_execution(evidence / "audition", candidate, graphical=platform == "windows", platform=platform)
+    audition = evaluator.base.verified_execution(evidence / "audition", candidate, graphical=platform == "windows", platform=platform,
+                                                 additional_frames=renaissance.SCENES)
     renaissance.verify_execution(evidence / "renaissance", candidate, platform == "windows", audition["godot_sha256"])
     if graphical is not None:
         evaluator.base.verified_execution(graphical / "audition", candidate, graphical=True, platform=platform,
-                                         godot_digest=audition["godot_sha256"])
+                                         godot_digest=audition["godot_sha256"], additional_frames=renaissance.SCENES)
         renaissance.verify_execution(graphical / "renaissance", candidate, True, audition["godot_sha256"])
     presentation = (graphical if graphical is not None else evidence) / "presentation"
     renaissance.verify_presentation(presentation, candidate, audition["godot_sha256"])
