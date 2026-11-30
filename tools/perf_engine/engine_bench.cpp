@@ -36,6 +36,7 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 #if defined(__linux__)
@@ -126,7 +127,19 @@ void profile_stop(const char*) {}
 
 LiquidSolverPolicy policy(bool water_pressure, bool brine_inertial) {
     auto words = LiquidSolverPolicy::default_request();
-    if (water_pressure) words[21] = 3;
+    if (water_pressure) {
+        words[21] = 3;
+        // 001E: ENGINE_BENCH_PF_VARIANT (0 reference, 1 cached, 2 cached_dormant) and
+        // ENGINE_BENCH_PF_GAS=0|1 (pressure_flow_v1 family block, atmospheric 32 rows),
+        // encoded as native/tests/test_lcb_pressure.cpp pressure_request does.
+        if (const char* v = std::getenv("ENGINE_BENCH_PF_VARIANT")) words[22] = std::atoi(v);
+        if (const char* g = std::getenv("ENGINE_BENCH_PF_GAS")) {
+            const auto family_count_at = words.size() - 2U;
+            words[family_count_at] = 1;
+            words.insert(words.begin() + static_cast<std::ptrdiff_t>(family_count_at) + 1,
+                         {3, 1, 2, std::atoi(g) != 0 ? 1 : 0, 32});
+        }
+    }
     if (brine_inertial) words[20U + 6U * 3U + 1U] = 4;
     auto result = LiquidSolverPolicy::decode(std::span<const std::int32_t>(words));
     if (!result.accepted()) throw std::runtime_error("policy refused: " + result.refusal.message());
@@ -168,6 +181,36 @@ void build_dam(Builder& b) {
     b.rect(s / 3 + 8, s / 4, 8, s - s / 4 - 8, Material::Wall);
     b.rect(s / 3 + 8, s - s / 6, 8, s / 6 - 8, Material::Empty);
     b.rect(s / 2, s - s / 10, s / 3, 8, Material::Stone);
+}
+// PressureFlow gas stress (001E): sealed rooms whose Water slab starts high and
+// falls through trapped air (compartments split, merge and compress), inverted
+// cups trapping air under a tank, and a U-tube; one vented room as control.
+void build_pf_sealed(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    const auto room = std::max<std::int64_t>(96, s / 8);
+    for (std::int64_t ry = 16; ry + room < s / 2; ry += room + 24) {
+        for (std::int64_t rx = 16; rx + room < s - 16; rx += room + 24) {
+            b.rect(rx, ry, room, 6, Material::Wall);
+            b.rect(rx, ry + room - 6, room, 6, Material::Wall);
+            b.rect(rx, ry, 6, room, Material::Wall);
+            b.rect(rx + room - 6, ry, 6, room, Material::Wall);
+            b.rect(rx + 6, ry + 10, room - 12, room / 3, Material::Water);
+            b.rect(rx + room / 2, ry + room / 2, room / 4, 6, Material::Wall);  // a shelf splits the falling sheet
+        }
+    }
+    b.rect(16 + 6, 16, 12, 6, Material::Empty);  // vent the first room (control)
+    const auto tank_y = s / 2 + 32;
+    b.rect(16, tank_y, s - 32, s - tank_y - 8, Material::Water);
+    for (std::int64_t cx = 64; cx + 80 < s - 64; cx += 160) {  // inverted cups: air trapped under Wall
+        b.rect(cx, tank_y + 40, 80, 6, Material::Wall);
+        b.rect(cx, tank_y + 40, 6, 60, Material::Wall);
+        b.rect(cx + 74, tank_y + 40, 6, 60, Material::Wall);
+        b.rect(cx + 6, tank_y + 46, 68, 40, Material::Empty);
+    }
+    const auto u = s - s / 4;  // U-tube with unequal arms
+    b.rect(u, tank_y - 200, 6, 200, Material::Wall);
+    b.rect(u + 60, tank_y - 120, 6, 120, Material::Wall);
 }
 // Owner Mixed2048 stamps (godot/tests/test_workbench_rectangles_memo.gd) scaled to side.
 void build_mixed_owner(Builder& b) {
@@ -299,6 +342,19 @@ void build_react_layered(Builder& b) {
     }
     b.rect(s / 3 + 40, s / 2 - 40, 16, 16, Material::Lava);  // Lava ignites the stacks
 }
+// Deferred-event stress (001E): a destructible scene for host-queued explosions
+// (World::queue_explosion, the only producer of TickStats::deferred_events).
+// Wall lattice (collapses into granular Stone), Sand and Coal bands, a Water
+// basin and Gunpowder pockets; --blasts N queues N explosions per tick.
+void build_react_blast(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    for (std::int64_t y = s / 4; y < s - s / 4; y += 48)
+        for (std::int64_t x = 16; x < s - 16; x += 48) b.rect(x, y, 40, 6, Material::Wall);
+    for (std::int64_t y = s / 4 + 8; y < s - s / 4; y += 96) b.rect(16, y, s - 32, 12, (y / 96) % 2 ? Material::Sand : Material::Coal);
+    b.rect(s / 2, s - s / 6, s / 3, s / 6 - 8, Material::Water);
+    for (std::int64_t i = 0; i < 6; ++i) b.rect(s / 8 + i * s / 8, s / 2 + 20, 24, 24, Material::Gunpowder);
+}
 // Compound: thermal, chemical, liquid, gaseous and explosive activity together.
 void build_react_compound(Builder& b) {
     const auto s = b.side;
@@ -321,12 +377,23 @@ void build_react_compound(Builder& b) {
 // canvas plus ENGINE_BENCH_ISLANDS (default 1) identical 512x512 active islands
 // (Sand rain, ordinary Water dam, Lava/Coal fire) spread along a diagonal. Active
 // work is constant per island regardless of canvas size.
+// Island origin: up to 4 islands along a diagonal (001D layout); more than 4 on a
+// square grid (001E activity-density sweep), one per grid cell.
+int island_count() { return std::max(1, std::getenv("ENGINE_BENCH_ISLANDS") ? std::atoi(std::getenv("ENGINE_BENCH_ISLANDS")) : 1); }
+std::pair<std::int64_t, std::int64_t> island_origin(int i, int islands, std::int64_t s) {
+    if (islands <= 4)
+        return {(s - 512) * (i + 1) / (islands + 1), std::max<std::int64_t>(0, s - 64 - 512 - (s / 3) * i / std::max(1, islands))};
+    int g = 1;
+    while (g * g < islands) ++g;
+    const auto pitch = (s - 64) / g;
+    return {(i % g) * pitch + std::max<std::int64_t>(0, (pitch - 512) / 2), (i / g) * pitch + std::max<std::int64_t>(0, (pitch - 512) / 2)};
+}
 void build_island(Builder& b) {
     const auto s = b.side;
-    const int islands = std::max(1, std::getenv("ENGINE_BENCH_ISLANDS") ? std::atoi(std::getenv("ENGINE_BENCH_ISLANDS")) : 1);
+    const int islands = island_count();
     b.rect(0, s - 64, s, 64, Material::Stone);
     for (int i = 0; i < islands; ++i) {
-        const auto ox = (s - 512) * (i + 1) / (islands + 1), oy = std::max<std::int64_t>(0, s - 64 - 512 - (s / 3) * i / std::max(1, islands));
+        const auto [ox, oy] = island_origin(i, islands, s);
         b.rect(ox, oy + 504, 512, 8, Material::Wall);
         b.rect(ox, oy, 8, 512, Material::Wall);
         b.rect(ox + 504, oy, 8, 512, Material::Wall);
@@ -340,12 +407,12 @@ void build_island(Builder& b) {
 
 struct Workload { const char* name; void (*build)(Builder&); };
 constexpr Workload kWorkloads[] = {
-    {"sand_rain", build_sand_rain}, {"water_dam", build_dam}, {"wave_dam", build_dam}, {"pf_dam", build_dam},
+    {"sand_rain", build_sand_rain}, {"water_dam", build_dam}, {"wave_dam", build_dam}, {"pf_dam", build_dam}, {"pf_sealed", build_pf_sealed},
     {"waterwall", build_dam}, {"mixed_owner", build_mixed_owner}, {"mixed_owner_plain", build_mixed_owner},
     {"dense_mixed", build_dense_mixed}, {"fire", build_fire}, {"settled", build_settled},
     {"brine_inertial", build_brine},
     {"game_mixed", build_mixed_owner}, {"game_dam", build_dam}, {"game_adversary", build_adversary},
-    {"wave_adversary", build_adversary}, {"island", build_island},
+    {"wave_adversary", build_adversary}, {"react_blast", build_react_blast}, {"island", build_island},
     {"react_acid", build_react_acid}, {"react_lava_water", build_react_lava_water},
     {"react_combustion", build_react_combustion}, {"react_layered", build_react_layered},
     {"react_compound", build_react_compound}, {"game_react_compound", build_react_compound},
@@ -384,11 +451,15 @@ WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t
         wave.spill.launch_budget = 128;
         c.ballistic_water.enabled = true;
     }
-    if (name == "pf_dam") c.liquid_solver_policy = policy(true, false);
+    if (name == "pf_dam" || name == "pf_sealed") c.liquid_solver_policy = policy(true, false);
     if (const char* v = std::getenv("ENGINE_BENCH_SLEEP_AFTER")) c.wave_flow.sleep_after = std::atoi(v);
     if (const char* v = std::getenv("ENGINE_BENCH_WAKE_PEAK")) c.wave_flow.wake_peak = std::atoi(v);
     if (const char* v = std::getenv("ENGINE_BENCH_SUBSTEPS")) c.wave_flow.substeps = std::atoi(v);
     if (const char* v = std::getenv("ENGINE_BENCH_PJT")) c.parallel_job_threshold = static_cast<std::uint32_t>(std::atoi(v));
+    // 001E: bound the per-core job scratch (about 10 KB per slot) instead of
+    // sizing it for every scheduling core of the canvas; a tick that exceeds it
+    // fails explicitly ("active scheduling-core capacity exhausted").
+    if (const char* v = std::getenv("ENGINE_BENCH_CORES")) c.active_core_capacity = static_cast<std::size_t>(std::atoll(v));
     if (name == "brine_inertial") {
         c.liquid_solver_policy = policy(false, true);
         c.maximum_rule_radius = InertialParameters::kExecutionRadius;
@@ -415,7 +486,7 @@ int main(int argc, char** argv) {
     const auto workers = static_cast<std::uint32_t>(std::atoi(argv[3]));
     const int warmup = std::atoi(argv[4]), ticks = std::atoi(argv[5]);
     bool fine = false, hash = false, serial = false, diag = false, spikes = false, task_barrier = false;
-    int gap_us = 0, bodies = 0;
+    int gap_us = 0, bodies = 0, blasts = 0;
     bool move_bodies = false, drip = false, relocate = false;
     const char* profile = nullptr;
     const char* hash_trace = nullptr;
@@ -430,6 +501,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--task-barrier")) task_barrier = true;
         else if (!std::strcmp(argv[i], "--bodies") && i + 1 < argc) bodies = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--gap-us") && i + 1 < argc) gap_us = std::atoi(argv[++i]);
+        else if (!std::strcmp(argv[i], "--blasts") && i + 1 < argc) blasts = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--profile") && i + 1 < argc) profile = argv[++i];
         else if (!std::strcmp(argv[i], "--hash-trace") && i + 1 < argc) hash_trace = argv[++i];
         else if (!std::strcmp(argv[i], "--move-bodies")) move_bodies = true;
@@ -450,7 +522,16 @@ int main(int argc, char** argv) {
         cfg.pubpres_task_completion_barrier = task_barrier;
         auto world = std::make_unique<World>(cfg);
         world->reserve_region({0, 0, side, side});
-        if (name.find("react") != std::string::npos || name == "island") world->reserve_temperature_region({0, 0, side, side});
+        // ENGINE_BENCH_TEMP=islands: reserve temperature only where the island
+        // fixtures burn (other chunks allocate on demand, counted in allocations).
+        const char* temp_mode = std::getenv("ENGINE_BENCH_TEMP");
+        if (name == "island" && temp_mode && !std::strcmp(temp_mode, "islands")) {
+            const int islands = island_count();
+            for (int i = 0; i < islands; ++i) {
+                const auto [ox, oy] = island_origin(i, islands, side);
+                world->reserve_temperature_region({std::max<std::int64_t>(0, ox - 128), std::max<std::int64_t>(0, oy - 128), 768, 768});
+            }
+        } else if (name.find("react") != std::string::npos || name == "island") world->reserve_temperature_region({0, 0, side, side});
         Builder builder{*world, side};
         found->build(builder);
         if (bodies >= 0 && (bodies > 0 || std::getenv("ENGINE_BENCH_MASK"))) {
@@ -469,7 +550,20 @@ int main(int argc, char** argv) {
         std::FILE* trace = hash_trace ? std::fopen(hash_trace, "w") : nullptr;
         long long tick_index = 0;
         // Moving-mask adversary: every body slides one cell right per tick.
+        long long blasts_refused = 0;
         const auto move = [&]() {
+            // Deterministic explosion stream: positions from a per-tick LCG, a third
+            // of them snapped onto chunk seams (x or y = 128k - 1 / 128k), radius 3..24.
+            for (int e = 0; e < blasts; ++e) {
+                std::uint64_t r = static_cast<std::uint64_t>(tick_index) * 6364136223846793005ULL + static_cast<std::uint64_t>(e) * 1442695040888963407ULL + 1ULL;
+                r ^= r >> 29; r *= 0xbf58476d1ce4e5b9ULL; r ^= r >> 32;
+                auto x = 32 + static_cast<std::int64_t>(r % static_cast<std::uint64_t>(side - 64));
+                auto y = side / 4 + static_cast<std::int64_t>((r >> 20) % static_cast<std::uint64_t>(side / 2));
+                if (e % 3 == 0) x = std::max<std::int64_t>(32, std::min<std::int64_t>(side - 32, (x / 128) * 128 - static_cast<std::int64_t>((r >> 40) & 1U)));
+                if (e % 3 == 1) y = std::max<std::int64_t>(32, std::min<std::int64_t>(side - 32, (y / 128) * 128 - static_cast<std::int64_t>((r >> 41) & 1U)));
+                const auto radius = static_cast<std::int32_t>(3 + (r >> 44) % 22);
+                if (!world->queue_explosion(x, y, radius, static_cast<std::uint8_t>(64 + (r >> 50) % 128))) ++blasts_refused;
+            }
             if (drip && tick_index % 7 == 0) {
                 const auto x = 40 + (tick_index * 37) % (side - 80);
                 for (std::int64_t y = 140; y < 146; ++y)
@@ -591,12 +685,12 @@ int main(int argc, char** argv) {
         const auto n = static_cast<double>(std::max(ticks, 1));
         std::printf("{\"workload\":\"%s\",\"diag\":%d,\"gap_us\":%d,\"task_barrier\":%d,\"side\":%lld,\"workers\":%u,\"fine\":%d,\"serial\":%d,\"warmup\":%d,\"ticks\":%d,"
                     "\"ticks_per_s\":%.2f,\"tick_mean_ms\":%.3f,\"tick_p50_ms\":%.3f,\"tick_p95_ms\":%.3f,\"tick_p99_ms\":%.3f,\"tick_max_ms\":%.3f,"
-                    "\"visited_per_tick\":%.0f,\"moved_per_tick\":%.0f,\"cores_per_tick\":%.1f,\"active_chunks\":%.1f,\"active_blocks\":%.1f,\"deferred_per_tick\":%.1f,\"dirty_chunks_per_tick\":%.1f,\"allocations\":%.0f,"
+                    "\"visited_per_tick\":%.0f,\"moved_per_tick\":%.0f,\"cores_per_tick\":%.1f,\"active_chunks\":%.1f,\"active_blocks\":%.1f,\"deferred_per_tick\":%.1f,\"dirty_chunks_per_tick\":%.1f,\"allocations\":%.0f,\"blasts_per_tick\":%d,\"blasts_refused\":%lld,"
                     "\"workers_observed\":%.0f,\"build_ms\":%.1f,\"warmup_ms\":%.1f,\"hash_ms\":%.1f,\"destroy_ms\":%.1f,"
                     "\"rss_mb\":%.1f,\"peak_mb\":%.1f,\"rss_before_mb\":%.1f,\"physical_hash\":\"%016llx\"}\n",
                     name.c_str(), diag ? 1 : 0, gap_us, task_barrier ? 1 : 0, static_cast<long long>(side), workers, fine ? 1 : 0, serial ? 1 : 0, warmup, ticks,
                     1000.0 * ticks / std::max(total, 1e-9), total / n, pct(durations, 0.5), pct(durations, 0.95),
-                    pct(durations, 0.99), pct(durations, 1.0), visited / n, moved / n, cores / n, chunks / n, blocks / n, deferred / n, dirty / n, allocations,
+                    pct(durations, 0.99), pct(durations, 1.0), visited / n, moved / n, cores / n, chunks / n, blocks / n, deferred / n, dirty / n, allocations, blasts, blasts_refused,
                     seen, ms(t0, t1), ms(t1, t2), ms(t4, t5), ms(t5, t6), mem.rss_mb, mem.peak_mb, before.rss_mb,
                     static_cast<unsigned long long>(digest));
     } catch (const std::exception& error) {

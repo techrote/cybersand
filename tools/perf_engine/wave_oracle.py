@@ -40,6 +40,37 @@ CASES = [
     ("mixed_owner1024", "mixed_owner", 1024, 300, ["--bodies", "2"], {}),
     ("game_dam1024_moving", "game_dam", 1024, 300, ["--bodies", "4", "--move-bodies"], {}),
 ]
+# 001E "wide" set: non-Wave candidates (ST1, EP1v2, LW1/LW2, LC1) on ordinary,
+# PressureFlow, reactive, deferred-event and large sparse Worlds, with sleep/wake
+# cycles, region clipping and >256-tick epoch wraps.
+WIDE_CASES = [
+    ("island4096_sleepwake", "island", 4096, 800, [], {"ENGINE_BENCH_ISLANDS": "2"}),
+    ("island4096_region", "island", 4096, 400, ["--region", "1000", "2000", "3900", "4096"], {"ENGINE_BENCH_ISLANDS": "2"}),
+    ("island2048_sleep1", "island", 2048, 400, [], {"ENGINE_BENCH_SLEEP_AFTER": "1"}),
+    ("water512", "water_dam", 512, 400, [], {}),
+    ("pf512", "pf_dam", 512, 300, [], {}),
+    ("pf1024_region", "pf_dam", 1024, 300, ["--region", "100", "100", "900", "1000"], {}),
+    ("pf1024_bodies", "pf_dam", 1024, 300, ["--bodies", "3", "--move-bodies", "--drip"], {}),
+    ("pf2048", "pf_dam", 2048, 200, [], {}),
+    ("pf512_gas0", "pf_dam", 512, 300, [], {"ENGINE_BENCH_PF_GAS": "0"}),
+    ("pf_sealed1024_gas1", "pf_sealed", 1024, 200, [], {"ENGINE_BENCH_PF_GAS": "1"}),
+    ("pf_sealed1024_gas0", "pf_sealed", 1024, 200, [], {"ENGINE_BENCH_PF_GAS": "0"}),
+    ("pf_sealed1024_cached", "pf_sealed", 1024, 200, [], {"ENGINE_BENCH_PF_GAS": "1", "ENGINE_BENCH_PF_VARIANT": "1"}),
+    ("pf_sealed1024_dormant", "pf_sealed", 1024, 200, ["--bodies", "2", "--move-bodies"], {"ENGINE_BENCH_PF_GAS": "1", "ENGINE_BENCH_PF_VARIANT": "2"}),
+    ("pf_sealed512_gas0_dormant", "pf_sealed", 512, 300, [], {"ENGINE_BENCH_PF_GAS": "0", "ENGINE_BENCH_PF_VARIANT": "2"}),
+    ("sand1024", "sand_rain", 1024, 300, [], {}),
+    ("react_combustion1024", "react_combustion", 1024, 300, [], {}),
+    ("react_layered1024", "react_layered", 1024, 300, [], {}),
+    ("react_compound1024", "react_compound", 1024, 300, [], {}),
+    ("react_lava_water1024", "react_lava_water", 1024, 300, [], {}),
+    ("react_acid1024", "react_acid", 1024, 300, [], {}),
+    ("game_react_compound1024", "game_react_compound", 1024, 300, ["--bodies", "3", "--move-bodies"], {}),
+    ("blast1024_8", "react_blast", 1024, 300, ["--blasts", "8"], {}),
+    ("blast2048_32", "react_blast", 2048, 300, ["--blasts", "32"], {}),
+    ("brine512", "brine_inertial", 512, 300, [], {}),
+    ("mixed2048_bodies5_wide", "game_mixed", 2048, 300, ["--bodies", "5", "--move-bodies"], {}),
+]
+WIDE_WORKER_VARIANTS = [("island4096_sleepwake", 1), ("blast2048_32", 12), ("pf512", 1), ("pf_sealed1024_gas1", 1), ("react_compound1024", 3), ("water512", 2)]
 WORKER_VARIANTS = [("mixed2048_bodies5", 1), ("mixed2048_bodies5", 3), ("adversary1024_all", 1), ("adversary1024_all", 12)]
 
 
@@ -74,8 +105,15 @@ def main():
     ap.add_argument("baseline"); ap.add_argument("candidate")
     ap.add_argument("--verify"); ap.add_argument("--out"); ap.add_argument("--only", default="")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--set", default="wave", choices=["wave", "wide", "all"])
     args = ap.parse_args()
-    cases = [c for c in CASES if args.only in c[0]]
+    global WORKER_VARIANTS
+    pool_cases = {"wave": CASES, "wide": WIDE_CASES, "all": CASES + WIDE_CASES}[args.set]
+    if args.set == "wide":
+        WORKER_VARIANTS = WIDE_WORKER_VARIANTS
+    elif args.set == "all":
+        WORKER_VARIANTS = WORKER_VARIANTS + WIDE_WORKER_VARIANTS
+    cases = [c for c in pool_cases if args.only in c[0]]
     tmp = tempfile.mkdtemp(prefix="wave_oracle_")
     jobs = []
     for c in cases:

@@ -7,6 +7,9 @@ Plans (fixed in this file so the measurement configuration is recorded):
   small      512 / 1024 workloads at workers 1,2,3,4,6,8,12
   scale      sparse/dense/actor scenes at 2048, 3072, 4096 (harness only)
   actors     game_mixed 2048 with 0,1,2,5,10 bodies, cold and settled
+  deferred   react_blast with 0/4/16/64 queued explosions per tick (1024, 2048)
+  giga       island 1/4/16 at 8192..24576, bounded core scratch, island-only temperature
+  density    island 1..64 at a fixed 16384^2 canvas
 Each (case, rep) runs every exe back to back, rotating the order per rep, so
 drifting machine state affects all arms alike. One JSON line per run.
 """
@@ -26,6 +29,14 @@ PLANS = {
               ("game_mixed", 60, 60, ["--bodies", "5"], {}))
              if not (w == "game_mixed" and side > 8192)]
              + [("react_combustion", side, 6, 20, 30, [], {}) for side in (6144, 8192)],
+    # 001E deferred-event stress: host-queued explosions per tick (0 = scene only).
+    "deferred": [("react_blast", side, 6, 30, 150, ["--blasts", str(n)] if n else [], {}) for side in (1024, 2048) for n in (0, 4, 16, 64)],
+    # 001E gigapixel (bounded per-core scratch, temperature reserved only at the islands).
+    "giga": [("island", side, 6, 60, 120, [], {"ENGINE_BENCH_ISLANDS": str(k), "ENGINE_BENCH_CORES": "8192", "ENGINE_BENCH_TEMP": "islands"})
+             for side in (8192, 16384, 24576) for k in (1, 4, 16)],
+    # 001E activity density at a fixed 16384^2 canvas: 1..64 identical islands.
+    "density": [("island", 16384, 6, 60, 120, [], {"ENGINE_BENCH_ISLANDS": str(k), "ENGINE_BENCH_CORES": "16384", "ENGINE_BENCH_TEMP": "islands"})
+                for k in (1, 4, 16, 36, 64)],
     "actors": [("game_mixed", 2048, 6, warm, 120, ["--bodies", str(b)] if b else []) for warm in (0, 250) for b in (0, 1, 2, 5, 10)],
 }
 
