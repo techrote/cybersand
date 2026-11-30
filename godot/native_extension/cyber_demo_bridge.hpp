@@ -165,14 +165,15 @@ public:
             out["detail"] = "The API-reported path bytes are unavailable to FileAccess";
             return out;
         }
-        const auto file = FileAccess::open(path,FileAccess::READ);
-        const auto digest = FileAccess::get_sha256(path);
-        if (file.is_null() || digest.length() != 64) {
+        // Fresh on every call: one handle, bounded chunks, native SHA-256. The
+        // size and digest both come from the bytes actually read.
+        const auto observed = observe_file_sha256(path, kRuntimeFileChunkBytes, false);
+        if (String(observed["status"]) != "observed") {
             out["detail"] = "The API-reported path bytes could not be read completely";
             return out;
         }
-        out["current_file_size"] = static_cast<std::int64_t>(file->get_length());
-        out["current_file_sha256"] = digest;
+        out["current_file_size"] = observed["size"];
+        out["current_file_sha256"] = observed["sha256"];
         out["status"] = "path_file_observed";
         out["detail"] = "API-reported library path and current file hash; mapped-module and source/publication binding require separate evidence";
         return out;
@@ -624,6 +625,51 @@ public:
     [[nodiscard]] static String sha256_hex(const PackedByteArray& bytes, bool portable) {
         const std::span<const std::uint8_t> view{bytes.ptr(), static_cast<std::size_t>(bytes.size())};
         return String(cybersand::Sha256::hex(portable ? cybersand::Sha256::portable_of(view) : cybersand::Sha256::of(view)).c_str());
+    }
+
+    // Streamed SHA-256 of the current bytes at path, read freshly through one
+    // FileAccess handle in chunks of at most chunk_bytes. Status is "observed"
+    // only when exactly the length seen at open was read, nothing follows it and
+    // the length is unchanged afterwards; "size" is the number of bytes hashed.
+    // Otherwise status is "invalid_request", "unavailable", "open_failed",
+    // "incomplete_read" or "inconsistent_length", with no digest. portable
+    // forces the portable compression (digest unchanged). Never cached.
+    static constexpr std::int64_t kRuntimeFileChunkBytes = std::int64_t{1} << 20;
+    static constexpr std::int64_t kMaximumFileChunkBytes = std::int64_t{1} << 26;
+    [[nodiscard]] static Dictionary observe_file_sha256(const String& path, std::int64_t chunk_bytes, bool portable) {
+        Dictionary out;
+        out["status"] = "invalid_request";
+        out["sha256"] = Variant();
+        out["size"] = Variant();
+        if (chunk_bytes <= 0 || chunk_bytes > kMaximumFileChunkBytes) return out;
+        out["status"] = "unavailable";
+        if (path.is_empty() || !FileAccess::file_exists(path)) return out;
+        const auto file = FileAccess::open(path, FileAccess::READ);
+        out["status"] = "open_failed";
+        if (file.is_null()) return out;
+        const std::uint64_t length = file->get_length();
+        cybersand::Sha256 hash;
+        if (portable) hash.use_portable_compression();
+        std::uint64_t hashed = 0;
+        while (hashed < length) {
+            const auto want = static_cast<std::int64_t>(
+                std::min<std::uint64_t>(static_cast<std::uint64_t>(chunk_bytes), length - hashed));
+            const PackedByteArray bytes = file->get_buffer(want);
+            if (bytes.size() != want) {
+                out["status"] = "incomplete_read";
+                return out;
+            }
+            hash.update(std::span<const std::uint8_t>{bytes.ptr(), static_cast<std::size_t>(want)});
+            hashed += static_cast<std::uint64_t>(want);
+        }
+        if (!file->get_buffer(1).is_empty() || file->get_length() != length) {
+            out["status"] = "inconsistent_length";
+            return out;
+        }
+        out["status"] = "observed";
+        out["sha256"] = String(cybersand::Sha256::hex(hash.finish()).c_str());
+        out["size"] = static_cast<std::int64_t>(hashed);
+        return out;
     }
 
     // The UI receives native-generated request values and actual admission
@@ -1264,6 +1310,8 @@ protected:
                                     &CyberDemoBridge::get_sha256_compression);
         ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("sha256_hex", "bytes", "portable"),
                                     &CyberDemoBridge::sha256_hex);
+        ClassDB::bind_static_method("CyberDemoBridge", D_METHOD("observe_file_sha256", "path", "chunk_bytes", "portable"),
+                                    &CyberDemoBridge::observe_file_sha256);
         ClassDB::bind_method(D_METHOD("queue_explosion", "world", "x", "y", "radius"), &CyberDemoBridge::queue_explosion);
         ClassDB::bind_method(D_METHOD("get_last_error"), &CyberDemoBridge::get_last_error);
     }

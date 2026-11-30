@@ -85,6 +85,10 @@ public:
         return hash.finish();
     }
 
+    // Regression control for streaming callers: compress only with the portable
+    // path from now on. The digest is unchanged.
+    void use_portable_compression() noexcept { portable_only_ = true; }
+
     // Regression control: the same digest using only the portable compression.
     [[nodiscard]] static Digest portable_of(std::span<const std::uint8_t> bytes) noexcept {
         Sha256 hash;
