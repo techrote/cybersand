@@ -16,10 +16,13 @@ The actual three-world coupled recovery, material accounting, completed motion
 and raw evidence have been independently reviewed on both platforms. Sequence 4
 then failed Windows packaging while deleting a newly staged Git pack index;
 no complete/update evaluator was produced and extraction did not execute.
-The narrowly reviewed cleanup repair is tooling-only. Sequence 5 retains only
-the exact fresh sequence-4 runtimes under the complete-input custody contract,
-adds an actual Windows read-only-file control, and must execute its own focused
-and delivery checks. No corrected hosted evaluator exists at this checkpoint.
+Sequence 5 passed the actual Windows read-only cleanup controls, native sanitizers
+and both exact retained-runtime joins. Its ninth Windows preflight test then
+refused host-translated CRLF Git-reference bytes before physical/package execution.
+The source reader remains strict. Sequence 6 changes only two reference writes to
+explicit ASCII SHA plus LF and retains the exact sequence-4 runtime bytes. Its
+actual Windows preflight, selected physical and delivery checks remain required.
+No corrected hosted evaluator exists at this checkpoint.
 The full admission campaign remains deferred until owner retesting.
 
 ## Latest hosted qualification and delivery boundary
@@ -80,6 +83,41 @@ packaging 627; extraction is skipped. Focused expenditure through four attempts
 is **5,503 job seconds (91 min 43 s)**. Automatic PR costs remain separately
 recorded, including the unperformed cancellation described in
 [the access limitation](hosted-attempt-4-cancellation-limitation.json).
+
+## Sequence 5 preflight and narrow delivery successor
+
+Application `604fb0df48da7bd8923b9d7fef8beeeff34d586b`, tree
+`995fd9802bfcf01f783b2b1edd5f160f1e42174a`, ran in
+[46391722977](https://github.com/techrote/cybersand/actions/runs/46391722977).
+The [independent native review](hosted-sequence5-native-independent.json)
+authenticates 128,752 ASan/UBSan assertions, 27 custody controls and all 102
+frozen inputs. The [runtime review](hosted-sequence5-retained-runtime-independent.json)
+checks all 135 complete native/build inputs per platform and all eight original
+provider artifact files byte for byte. Both retained jobs passed in 31 seconds
+without recompiling or changing the original ECC runtime build identity.
+
+The [Windows preflight failure](hosted-sequence5-windows-preflight-failure.json)
+preserves the complete original job log. Eight of nine tests passed, including
+an actual read-only-file unlink denial followed by successful bounded cleanup.
+The ninth real Git-bundle test then reached the unchanged strict portable-source
+reader and failed because two `Path.write_text` calls translated LF to CRLF.
+Windows physics, package construction and independent extraction did not execute.
+The whole failed Windows job cost 42 seconds; the nine tests took 2.679 seconds.
+
+The delivery-only correction replaces both writes with explicit ASCII bytes and
+asserts exact successor reference bytes in the existing real-history control.
+No source-reader rule, physics/native code, runtime binary or original archive is
+relaxed or replaced. Request sequence 6 retains the original ECC artifact pins.
+Its actual hosted Windows and delivery outcome is pending. The independently
+reviewed local control [records](sequence6-anchor-independent-review.json) pass
+9/0 and the [principal custody suite](sequence6-principal-controls.json) passes
+27/0; these local Linux results do not claim Windows execution.
+
+Sequence 5's Linux physical job completed successfully in 393 provider seconds;
+its original artifact is being independently replayed and retains its own source
+identity. [Focused sequence-5 accounting](hosted-attempt-5-accounting.json) totals
+651 summed job seconds. Focused expenditure through five attempts is 6,154
+job seconds (102 minutes 34 seconds); automatic PR costs remain separate.
 
 ## Original witness custody and source reconciliation
 
@@ -626,7 +664,12 @@ separately in the original [first](hosted-attempt-1-ci-ledger.json),
 | Sequence 1 | 919 | 3,465 | 4,384 |
 | Sequence 2 | 1,615 | 4,840 | 6,455 |
 | Sequence 3 | 1,123 | 5,058 | 6,181 |
-| Through sequence 3 | **3,657** | **13,363** | **17,020** |
+| Sequence 4 | 1,846 | 4,172 | 6,018 |
+| Through sequence 4 | **5,503** | **17,535** | **23,038** |
+
+[Sequence-4 complete provider ledger](hosted-attempt-4-ci-ledger.json) includes
+its automatic Art Windows failure at the separate production-runtime custody
+boundary. No cancellation occurred and its cost is included.
 
 These are summed provider job durations, not billing or elapsed wall time.
 Sequence 3's automatic Art Windows job failed its final package custody check
@@ -641,9 +684,9 @@ changed; no historical DLL/SO is substituted.
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Executed and passed on hosted sources | Four focused native sanitizer jobs; sequence-2 and sequence-4 fresh Linux/Windows runtime builds with independent custody replay; sequence-2 all nine cases on both platforms; sequence-3 Linux all nine; sequence-4 all ten on both platforms with preserved raw evidence. Original identities remain explicit. |
-| Executed and failed on hosted source | First runtime wrappers lacked dependency-log binding; sequence-2 packaging hit an import collision; sequence-3 Windows failed the live-edit oracle; sequence-4 packaging could not delete a staged Git pack index. Failed results remain failed and no evaluator was produced by these attempts. |
-| Not yet executed at this source checkpoint | Sequence-5 actual Windows read-only cleanup control, strict retained-runtime joins and fresh selected physical receipts; corrected full/update archives; actual shipped updater and independent extracted execution. |
+| Executed and passed on hosted sources | Five focused native sanitizer jobs; sequence-5 strict retained runtime joins and actual Windows read-only cleanup controls; sequence-2 and sequence-4 fresh Linux/Windows runtime builds with independent custody replay; sequence-2 all nine cases on both platforms; sequence-3 Linux all nine; sequence-4 all ten on both platforms with preserved raw evidence. Original identities remain explicit. |
+| Executed and failed on hosted source | First runtime wrappers lacked dependency-log binding; sequence-2 packaging hit an import collision; sequence-3 Windows failed the live-edit oracle; sequence-4 packaging could not delete a staged Git pack index; sequence-5 preflight refused CRLF Git-reference bytes. Failed results remain failed and no evaluator was produced by these attempts. |
+| Not yet executed at this source checkpoint | Sequence-6 canonical Git-reference Windows control and source-bound selected physical receipts; corrected full/update archives; actual shipped updater and independent extracted execution. Sequence-5 Linux completed successfully; its detailed independent replay is retained separately. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
 The focused workflow contains

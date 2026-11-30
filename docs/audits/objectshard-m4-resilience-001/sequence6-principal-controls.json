@@ -1,0 +1,36 @@
+{
+  "schema": "objectshard-resilience-sequence6-principal-control-v1",
+  "completed_at": "2026-11-30T09:43:12.313479+00:00",
+  "scope": "Canonical LF source reference correction; actual Windows delivery pending.",
+  "source_inputs_sha256": {
+    ".github/objectshard-resilience-run.json": "acae6a0b34326507f2298e97c18f6d856e2b53289f5a1c7fbc433147d65102ff",
+    ".github/workflows/objectshard-m4-resilience.yml": "e4f03f315c2639755c2ce598e5f6861383bb8378ebdab0bf87ed5e1224f54b56",
+    "tools/objectshard_resilience/evaluator_update.py": "e21311c8f6bcf7e8b61feb50cfaf8770053330287bb56b85be7f667e52e69927",
+    "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+    "tools/objectshard_resilience/launcher.py": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+    "tools/objectshard_resilience/package.py": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/support.py": "8ad4d07ad7ba293843db04410095209c1912a003775c47facfed1b994eb955a7",
+    "tools/objectshard_resilience/test_custody.py": "685c1821259a32217c832874231942d0cb793a6bee8787a1a18825ad64affcd2",
+    "tools/objectshard_resilience/test_evaluator_update.py": "8eda5381e1a867aca6e3a6f4b057e8fe339bf73f3a3fcb27a27d8c8fddefbfaf",
+    "tools/objectshard_resilience/test_inventory_custody.py": "a3820e5da345e62b32eec09c6bbc60757e6aaaf9de24632641e78d28cd4bac50",
+    "tools/objectshard_resilience/test_retained_request.py": "ff5087f64fa693855f4bf3acd10ae4d6418071e4d405d823ff523bdbedf703d3",
+    "tools/objectshard_resilience/test_source_custody.py": "797f19edf5246a9388fd84ad00f937b96e227f3aefecc36d82d1cc905d2f3973"
+  },
+  "tests": 27,
+  "failures": 0,
+  "test_seconds": 1.449,
+  "test_command": "python3 -B -m unittest discover -s tools/objectshard_resilience -p 'test_*.py' -v",
+  "test_evidence": "Principal executed complete27 controls and observed27/0; independent nine-control original log is retained with sequence6-anchor-independent-review.json.",
+  "native_and_godot_subtrees_identical_to": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "physical_owner_accepted": false,
+  "full_integrated_campaign_executed": false,
+  "pending": [
+    "Actual Windows nine-control preflight at successor source",
+    "Selected source-bound physical execution",
+    "Complete/update archive creation",
+    "Actual shipped updater, launcher/module checks and extracted physical execution"
+  ]
+}

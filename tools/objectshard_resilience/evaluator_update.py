@@ -321,11 +321,11 @@ def stage_reusable_source(source, source_commit, destination, lab):
         # During this private staging operation HEAD must first anchor the
         # authenticated base; the successor is not imported yet.
         for name in ('HEAD', lab.PORTABLE_SOURCE_REF):
-            (destination / '.git' / name).write_text(BASE_SOURCE + '\n', encoding='ascii')
+            (destination / '.git' / name).write_bytes((BASE_SOURCE + '\n').encode('ascii'))
         lab.git(destination, 'bundle', 'verify', str(bundle))
         lab.git(destination, 'bundle', 'unbundle', str(bundle))
         for name in ('HEAD', lab.PORTABLE_SOURCE_REF):
-            (destination / '.git' / name).write_text(source_commit + '\n', encoding='ascii')
+            (destination / '.git' / name).write_bytes((source_commit + '\n').encode('ascii'))
         for name, digest in original_objects.items():
             require(sha(destination / '.git/objects' / name) == digest, 'Original Git object bytes changed')
         lab.verify_source(destination, repository, expected_source=source_commit,

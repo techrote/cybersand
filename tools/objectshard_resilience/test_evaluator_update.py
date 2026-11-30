@@ -204,6 +204,9 @@ class SuccessorHistory(unittest.TestCase):
             with patch.object(update, 'BASE_SOURCE', baseline):
                 record = update.stage_reusable_source(source, candidate, destination, lab)
             self.assertEqual(record['source_commit'], candidate)
+            for name in ('HEAD', lab.PORTABLE_SOURCE_REF):
+                self.assertEqual((destination / '.git' / name).read_bytes(),
+                                 (candidate + '\n').encode('ascii'))
             self.assertEqual((destination / 'app.gd').read_text(), 'corrected')
             self.assertEqual(record['source_object_reuse']['original_objects_sha256'], old_objects)
             for name, digest in old_objects.items():

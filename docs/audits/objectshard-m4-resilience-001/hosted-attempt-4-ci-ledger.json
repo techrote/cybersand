@@ -1,0 +1,1819 @@
+{
+  "schema": "objectshard-resilience-ci-expenditure-v1",
+  "application": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "focused_run_id": 46385873527,
+  "focused_job_seconds": 1846,
+  "automatic_pr_runs": [
+    {
+      "run_id": 46385886504,
+      "name": "Native source-scope advisory (report only)",
+      "jobs": [
+        {
+          "id": 141735971998,
+          "run_id": 46385886504,
+          "workflow_name": "Native source-scope advisory (report only)",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886504",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9Mng",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971998",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886504/job/141735971998",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:56:18Z",
+          "name": "exact-source report-only Native scope",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Check out the exact executed commit and complete comparison history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:11Z"
+            },
+            {
+              "name": "Preserve provider and runner policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:11Z",
+              "completed_at": "2026-11-30T08:56:12Z"
+            },
+            {
+              "name": "Verify scope advice and source-failure contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:12Z",
+              "completed_at": "2026-11-30T08:56:14Z"
+            },
+            {
+              "name": "Report the immutable Git comparison without authorizing a skip",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:14Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Retain authenticated apparatus and report identities",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Upload original scope evidence including failed decisions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:17Z"
+            },
+            {
+              "name": "Post Check out the exact executed commit and complete comparison history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T08:56:17Z",
+              "completed_at": "2026-11-30T08:56:18Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T08:56:18Z",
+              "completed_at": "2026-11-30T08:56:18Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971998",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168799,
+          "runner_name": "GitHub Actions 1000168799",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 31
+    },
+    {
+      "run_id": 46385886349,
+      "name": "Architectural Generator A+B source qualification",
+      "jobs": [
+        {
+          "id": 141735971920,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9MUA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971920",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141735971920",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:56:18Z",
+          "name": "GEN-007 fail-closed four-file publication guards",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:14Z"
+            },
+            {
+              "name": "Compile and challenge source-bound publisher",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:14Z",
+              "completed_at": "2026-11-30T08:56:16Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:16Z",
+              "completed_at": "2026-11-30T08:56:16Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T08:56:16Z",
+              "completed_at": "2026-11-30T08:56:16Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971920",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168798,
+          "runner_name": "GitHub Actions 1000168798",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735974114,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9U4g",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735974114",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141735974114",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T08:55:45Z",
+          "started_at": "2026-11-30T08:55:45Z",
+          "completed_at": "2026-11-30T08:55:44Z",
+          "name": "Explicit SWARM-004 manual qualification route",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735974114",
+          "labels": [],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 141736247526,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACOA5g",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736247526",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141736247526",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T08:56:19Z",
+          "started_at": "2026-11-30T08:56:19Z",
+          "completed_at": "2026-11-30T08:56:19Z",
+          "name": "Pinned source-matched Windows DLL",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736247526",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 141736248078,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACODDg",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736248078",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141736248078",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T08:56:19Z",
+          "started_at": "2026-11-30T08:56:19Z",
+          "completed_at": "2026-11-30T08:56:19Z",
+          "name": "Windows graphical owner workflow and packaged re-execution",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736248078",
+          "labels": [
+            "windows-2022"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 141736248846,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACOGDg",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736248846",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141736248846",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T08:56:19Z",
+          "started_at": "2026-11-30T08:56:19Z",
+          "completed_at": "2026-11-30T08:56:19Z",
+          "name": "Linux native GEN-007 and graphical Workbench",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736248846",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        },
+        {
+          "id": 141736249020,
+          "run_id": 46385886349,
+          "workflow_name": "Architectural Generator A+B source qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886349",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACOGvA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736249020",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886349/job/141736249020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "created_at": "2026-11-30T08:56:19Z",
+          "started_at": "2026-11-30T08:56:19Z",
+          "completed_at": "2026-11-30T08:56:19Z",
+          "name": "Atomically retain only two qualified native libraries and two provenance records",
+          "steps": [],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736249020",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": null,
+          "runner_name": null,
+          "runner_group_id": null,
+          "runner_group_name": null
+        }
+      ],
+      "job_seconds": 30
+    },
+    {
+      "run_id": 46385886116,
+      "name": "Native",
+      "jobs": [
+        {
+          "id": 141735971332,
+          "run_id": 46385886116,
+          "workflow_name": "Native",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886116",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9KBA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971332",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886116/job/141735971332",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:56:51Z",
+          "name": "candidate_asan",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Checkout exact HEAD",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:12Z"
+            },
+            {
+              "name": "Compile and execute actual native copy paths under ASan",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:12Z",
+              "completed_at": "2026-11-30T08:56:46Z"
+            },
+            {
+              "name": "Preserve source, executable and ASan stdout/stderr",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:46Z",
+              "completed_at": "2026-11-30T08:56:48Z"
+            },
+            {
+              "name": "Post Checkout exact HEAD",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T08:56:48Z",
+              "completed_at": "2026-11-30T08:56:48Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T08:56:48Z",
+              "completed_at": "2026-11-30T08:56:48Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971332",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168792,
+          "runner_name": "GitHub Actions 1000168792",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735971609,
+          "run_id": 46385886116,
+          "workflow_name": "Native",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886116",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9LGQ",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971609",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886116/job/141735971609",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:57:00Z",
+          "name": "windows_msvc",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:47Z",
+              "completed_at": "2026-11-30T08:55:48Z"
+            },
+            {
+              "name": "Checkout exact repaired candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:56:18Z"
+            },
+            {
+              "name": "Compile with actual Windows MSVC and execute all native / C ABI cases",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:18Z",
+              "completed_at": "2026-11-30T08:56:57Z"
+            },
+            {
+              "name": "Retain actual Windows MSVC build and process results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:57Z",
+              "completed_at": "2026-11-30T08:56:57Z"
+            },
+            {
+              "name": "Post Checkout exact repaired candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T08:56:57Z",
+              "completed_at": "2026-11-30T08:56:59Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T08:56:59Z",
+              "completed_at": "2026-11-30T08:56:59Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971609",
+          "labels": [
+            "windows-2022"
+          ],
+          "runner_id": 1000168800,
+          "runner_name": "GitHub Actions 1000168800",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735971799,
+          "run_id": 46385886116,
+          "workflow_name": "Native",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886116",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9L1w",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971799",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886116/job/141735971799",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:57:07Z",
+          "name": "baseline_original_ubsan",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Checkout immutable candidate with exact upstream history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:18Z"
+            },
+            {
+              "name": "Reproduce original main UBSan failures against the same test source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:18Z",
+              "completed_at": "2026-11-30T08:57:03Z"
+            },
+            {
+              "name": "Retain authentic baseline sanitizer failures",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:57:03Z",
+              "completed_at": "2026-11-30T08:57:05Z"
+            },
+            {
+              "name": "Post Checkout immutable candidate with exact upstream history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T08:57:05Z",
+              "completed_at": "2026-11-30T08:57:05Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T08:57:05Z",
+              "completed_at": "2026-11-30T08:57:05Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971799",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168794,
+          "runner_name": "GitHub Actions 1000168794",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735971811,
+          "run_id": 46385886116,
+          "workflow_name": "Native",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886116",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9L4w",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971811",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886116/job/141735971811",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:48Z",
+          "completed_at": "2026-11-30T08:56:54Z",
+          "name": "candidate_ubsan",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:50Z"
+            },
+            {
+              "name": "Checkout candidate exact head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:50Z",
+              "completed_at": "2026-11-30T08:56:21Z"
+            },
+            {
+              "name": "Compile source-matched production World and C ABI with UBSan",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:21Z",
+              "completed_at": "2026-11-30T08:56:48Z"
+            },
+            {
+              "name": "Execute every case as separate real native UBSan process",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:48Z",
+              "completed_at": "2026-11-30T08:56:49Z"
+            },
+            {
+              "name": "Retain original candidate output including failed cases",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:49Z",
+              "completed_at": "2026-11-30T08:56:52Z"
+            },
+            {
+              "name": "Post Checkout candidate exact head",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T08:56:52Z",
+              "completed_at": "2026-11-30T08:56:52Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T08:56:52Z",
+              "completed_at": "2026-11-30T08:56:52Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971811",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168793,
+          "runner_name": "GitHub Actions 1000168793",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 283
+    },
+    {
+      "run_id": 46385886214,
+      "name": "World-art integrated preview real GUI qualification",
+      "jobs": [
+        {
+          "id": 141735971196,
+          "run_id": 46385886214,
+          "workflow_name": "World-art integrated preview real GUI qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886214",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9JfA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971196",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886214/job/141735971196",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:57:29Z",
+          "name": "linux-opengl-llvmpipe",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:47Z",
+              "completed_at": "2026-11-30T08:55:48Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:59Z"
+            },
+            {
+              "name": "Prepare Godot 4.7 stable on Linux",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:55:59Z",
+              "completed_at": "2026-11-30T08:56:12Z"
+            },
+            {
+              "name": "Compile/import scripts and run exact RG8 geometry oracles",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:12Z",
+              "completed_at": "2026-11-30T08:56:19Z"
+            },
+            {
+              "name": "Launch the standalone scene via the documented Godot CLI",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:19Z",
+              "completed_at": "2026-11-30T08:56:47Z"
+            },
+            {
+              "name": "Run actual interactive GUI with screenshot and 120-feature coverage",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:47Z",
+              "completed_at": "2026-11-30T08:57:26Z"
+            },
+            {
+              "name": "Preserve Godot framebuffer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T08:57:26Z",
+              "completed_at": "2026-11-30T08:57:27Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T08:57:27Z",
+              "completed_at": "2026-11-30T08:57:27Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T08:57:27Z",
+              "completed_at": "2026-11-30T08:57:27Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971196",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168797,
+          "runner_name": "GitHub Actions 1000168797",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735971666,
+          "run_id": 46385886214,
+          "workflow_name": "World-art integrated preview real GUI qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886214",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9LUg",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971666",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886214/job/141735971666",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T08:57:11Z",
+          "name": "windows-angle",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:09Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:09Z",
+              "completed_at": "2026-11-30T08:56:09Z"
+            },
+            {
+              "name": "Download source-pinned Windows Godot and verify archive",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:09Z",
+              "completed_at": "2026-11-30T08:56:11Z"
+            },
+            {
+              "name": "Import scripts and execute real Windows ANGLE GUI smoke",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:11Z",
+              "completed_at": "2026-11-30T08:57:05Z"
+            },
+            {
+              "name": "Preserve ANGLE original framebuffer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:57:05Z",
+              "completed_at": "2026-11-30T08:57:07Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T08:57:07Z",
+              "completed_at": "2026-11-30T08:57:07Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-30T08:57:07Z",
+              "completed_at": "2026-11-30T08:57:08Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T08:57:08Z",
+              "completed_at": "2026-11-30T08:57:08Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971666",
+          "labels": [
+            "windows-2022"
+          ],
+          "runner_id": 1000168802,
+          "runner_name": "GitHub Actions 1000168802",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 186
+    },
+    {
+      "run_id": 46385886196,
+      "name": "World-art integrated unattended capture qualification",
+      "jobs": [
+        {
+          "id": 141735971131,
+          "run_id": 46385886196,
+          "workflow_name": "World-art integrated unattended capture qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886196",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9JOw",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971131",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886196/job/141735971131",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T09:03:22Z",
+          "name": "windows-angle",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:48Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:56:03Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:03Z",
+              "completed_at": "2026-11-30T08:56:04Z"
+            },
+            {
+              "name": "Download source-pinned Windows Godot and verify archive",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:04Z",
+              "completed_at": "2026-11-30T08:56:07Z"
+            },
+            {
+              "name": "Publication and evaluation-package regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:07Z",
+              "completed_at": "2026-11-30T08:56:10Z"
+            },
+            {
+              "name": "Unattended capture qualification (Windows OpenGL ANGLE)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:10Z",
+              "completed_at": "2026-11-30T09:02:23Z"
+            },
+            {
+              "name": "Summarise evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T09:02:23Z",
+              "completed_at": "2026-11-30T09:02:23Z"
+            },
+            {
+              "name": "Prepare pinned Godot license and copyright notices",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T09:02:23Z",
+              "completed_at": "2026-11-30T09:02:24Z"
+            },
+            {
+              "name": "Build source-qualified portable Windows evaluation package",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T09:02:24Z",
+              "completed_at": "2026-11-30T09:03:10Z"
+            },
+            {
+              "name": "Publish qualified Windows evaluation ZIP",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T09:03:10Z",
+              "completed_at": "2026-11-30T09:03:15Z"
+            },
+            {
+              "name": "Preserve Windows package qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T09:03:15Z",
+              "completed_at": "2026-11-30T09:03:16Z"
+            },
+            {
+              "name": "Preserve ANGLE framebuffer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-30T09:03:16Z",
+              "completed_at": "2026-11-30T09:03:19Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23,
+              "started_at": "2026-11-30T09:03:19Z",
+              "completed_at": "2026-11-30T09:03:19Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24,
+              "started_at": "2026-11-30T09:03:19Z",
+              "completed_at": "2026-11-30T09:03:20Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25,
+              "started_at": "2026-11-30T09:03:20Z",
+              "completed_at": "2026-11-30T09:03:20Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971131",
+          "labels": [
+            "windows-2022"
+          ],
+          "runner_id": 1000168801,
+          "runner_name": "GitHub Actions 1000168801",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141735971654,
+          "run_id": 46385886196,
+          "workflow_name": "World-art integrated unattended capture qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886196",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9LRg",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735971654",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886196/job/141735971654",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:47Z",
+          "completed_at": "2026-11-30T09:00:53Z",
+          "name": "linux-opengl-llvmpipe",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:47Z",
+              "completed_at": "2026-11-30T08:55:48Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:56:00Z"
+            },
+            {
+              "name": "Prepare Godot 4.7 stable on Linux",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:00Z",
+              "completed_at": "2026-11-30T08:56:07Z"
+            },
+            {
+              "name": "Publication and evaluation-package regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:07Z",
+              "completed_at": "2026-11-30T08:56:10Z"
+            },
+            {
+              "name": "Unattended capture qualification (Xvfb + OpenGL/llvmpipe)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:10Z",
+              "completed_at": "2026-11-30T09:00:49Z"
+            },
+            {
+              "name": "Summarise evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T09:00:49Z",
+              "completed_at": "2026-11-30T09:00:49Z"
+            },
+            {
+              "name": "Preserve Godot framebuffer evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T09:00:49Z",
+              "completed_at": "2026-11-30T09:00:51Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T09:00:51Z",
+              "completed_at": "2026-11-30T09:00:51Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T09:00:51Z",
+              "completed_at": "2026-11-30T09:00:51Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735971654",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168795,
+          "runner_name": "GitHub Actions 1000168795",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 761
+    },
+    {
+      "run_id": 46385886156,
+      "name": "Documentation and provenance",
+      "jobs": [
+        {
+          "id": 141735970688,
+          "run_id": 46385886156,
+          "workflow_name": "Documentation and provenance",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886156",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9HgA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735970688",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886156/job/141735970688",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:46Z",
+          "completed_at": "2026-11-30T09:04:41Z",
+          "name": "consistency",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:47Z",
+              "completed_at": "2026-11-30T08:55:48Z"
+            },
+            {
+              "name": "Check out pinned companion workspace documentation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:48Z",
+              "completed_at": "2026-11-30T08:55:49Z"
+            },
+            {
+              "name": "Check out current source and complete audited history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:56:14Z"
+            },
+            {
+              "name": "Validate active CI provider policy",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:14Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Test CI provider policy checker",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Validate Actions syntax with pinned actionlint",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Audit workflow inventory and scheduling policies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:21Z"
+            },
+            {
+              "name": "Retain machine-readable workflow inventory",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T08:56:21Z",
+              "completed_at": "2026-11-30T08:56:22Z"
+            },
+            {
+              "name": "Validate current documentation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T08:56:22Z",
+              "completed_at": "2026-11-30T08:56:23Z"
+            },
+            {
+              "name": "Validate dependency pins and published runtime provenance",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10,
+              "started_at": "2026-11-30T08:56:23Z",
+              "completed_at": "2026-11-30T08:56:23Z"
+            },
+            {
+              "name": "Verify read-only CI coordination and publication custody contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T08:56:23Z",
+              "completed_at": "2026-11-30T08:56:38Z"
+            },
+            {
+              "name": "Verify soliding object reuse and original compiler contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-11-30T08:56:38Z",
+              "completed_at": "2026-11-30T08:56:50Z"
+            },
+            {
+              "name": "Retain soliding build contract evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T08:56:50Z",
+              "completed_at": "2026-11-30T08:56:50Z"
+            },
+            {
+              "name": "Check LCB capability matrix is source-derived",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14,
+              "started_at": "2026-11-30T08:56:50Z",
+              "completed_at": "2026-11-30T08:56:51Z"
+            },
+            {
+              "name": "Check LCB policy wire/hash contract vectors",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15,
+              "started_at": "2026-11-30T08:56:51Z",
+              "completed_at": "2026-11-30T08:56:51Z"
+            },
+            {
+              "name": "Check native LCB setup and run receipt canonical vectors",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-11-30T08:56:51Z",
+              "completed_at": "2026-11-30T08:56:51Z"
+            },
+            {
+              "name": "Check material catalogue shadow compatibility",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-11-30T08:56:51Z",
+              "completed_at": "2026-11-30T09:03:57Z"
+            },
+            {
+              "name": "Check LCB scenario definitions and registry are source-derived",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-30T09:03:57Z",
+              "completed_at": "2026-11-30T09:04:29Z"
+            },
+            {
+              "name": "Verify retained M11 records against their audited Git revision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-11-30T09:04:29Z",
+              "completed_at": "2026-11-30T09:04:29Z"
+            },
+            {
+              "name": "Test validation failure contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 20,
+              "started_at": "2026-11-30T09:04:29Z",
+              "completed_at": "2026-11-30T09:04:30Z"
+            },
+            {
+              "name": "Test soliding evidence integrity contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 21,
+              "started_at": "2026-11-30T09:04:30Z",
+              "completed_at": "2026-11-30T09:04:30Z"
+            },
+            {
+              "name": "Test coupled-lockstep evidence reducer contracts",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22,
+              "started_at": "2026-11-30T09:04:30Z",
+              "completed_at": "2026-11-30T09:04:31Z"
+            },
+            {
+              "name": "Evaluate current retrieval routes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23,
+              "started_at": "2026-11-30T09:04:31Z",
+              "completed_at": "2026-11-30T09:04:33Z"
+            },
+            {
+              "name": "Validate Git LFS objects and whitespace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 24,
+              "started_at": "2026-11-30T09:04:33Z",
+              "completed_at": "2026-11-30T09:04:37Z"
+            },
+            {
+              "name": "Retain retrieval evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25,
+              "started_at": "2026-11-30T09:04:37Z",
+              "completed_at": "2026-11-30T09:04:38Z"
+            },
+            {
+              "name": "Retain material catalogue parity evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26,
+              "started_at": "2026-11-30T09:04:38Z",
+              "completed_at": "2026-11-30T09:04:39Z"
+            },
+            {
+              "name": "Post Check out current source and complete audited history",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 51,
+              "started_at": "2026-11-30T09:04:39Z",
+              "completed_at": "2026-11-30T09:04:39Z"
+            },
+            {
+              "name": "Post Check out pinned companion workspace documentation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 52,
+              "started_at": "2026-11-30T09:04:39Z",
+              "completed_at": "2026-11-30T09:04:39Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 53,
+              "started_at": "2026-11-30T09:04:39Z",
+              "completed_at": "2026-11-30T09:04:39Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735970688",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168791,
+          "runner_name": "GitHub Actions 1000168791",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 535
+    },
+    {
+      "run_id": 46385886553,
+      "name": "Art Workbench collaborative qualification",
+      "jobs": [
+        {
+          "id": 141735972431,
+          "run_id": 46385886553,
+          "workflow_name": "Art Workbench collaborative qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886553",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhAB9OTw",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141735972431",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886553/job/141735972431",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:55:44Z",
+          "started_at": "2026-11-30T08:55:48Z",
+          "completed_at": "2026-11-30T08:56:18Z",
+          "name": "Identify separately registered mergedown campaign",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:55:49Z",
+              "completed_at": "2026-11-30T08:55:50Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:55:50Z",
+              "completed_at": "2026-11-30T08:56:14Z"
+            },
+            {
+              "name": "Keep ordinary qualification for any application change",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:14Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T08:56:15Z",
+              "completed_at": "2026-11-30T08:56:15Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141735972431",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168796,
+          "runner_name": "GitHub Actions 1000168796",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141736244336,
+          "run_id": 46385886553,
+          "workflow_name": "Art Workbench collaborative qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886553",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACN0cA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736244336",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886553/job/141736244336",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:56:18Z",
+          "started_at": "2026-11-30T08:56:21Z",
+          "completed_at": "2026-11-30T08:56:48Z",
+          "name": "Verify application qualification source",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:56:21Z",
+              "completed_at": "2026-11-30T08:56:23Z"
+            },
+            {
+              "name": "Checkout exact source and qualification ancestry",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:56:23Z",
+              "completed_at": "2026-11-30T08:56:44Z"
+            },
+            {
+              "name": "Test application evidence boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:56:44Z",
+              "completed_at": "2026-11-30T08:56:45Z"
+            },
+            {
+              "name": "Prove reuse or require full application qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:56:45Z",
+              "completed_at": "2026-11-30T08:56:45Z"
+            },
+            {
+              "name": "Retain application qualification decision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:56:45Z",
+              "completed_at": "2026-11-30T08:56:46Z"
+            },
+            {
+              "name": "Post Checkout exact source and qualification ancestry",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10,
+              "started_at": "2026-11-30T08:56:46Z",
+              "completed_at": "2026-11-30T08:56:47Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-11-30T08:56:47Z",
+              "completed_at": "2026-11-30T08:56:47Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736244336",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168803,
+          "runner_name": "GitHub Actions 1000168803",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141736475252,
+          "run_id": 46385886553,
+          "workflow_name": "Art Workbench collaborative qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886553",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACb6dA",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736475252",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886553/job/141736475252",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-11-30T08:56:48Z",
+          "started_at": "2026-11-30T08:56:51Z",
+          "completed_at": "2026-11-30T09:23:25Z",
+          "name": "Windows 4.7 collaborative Art and installed evaluator",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:56:52Z",
+              "completed_at": "2026-11-30T08:56:55Z"
+            },
+            {
+              "name": "Checkout exact source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:56:55Z",
+              "completed_at": "2026-11-30T08:57:15Z"
+            },
+            {
+              "name": "Materialize source-matched native runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:57:15Z",
+              "completed_at": "2026-11-30T08:57:17Z"
+            },
+            {
+              "name": "Authenticate official Godot 4.7",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:57:17Z",
+              "completed_at": "2026-11-30T08:57:19Z"
+            },
+            {
+              "name": "Import and execute fresh user-data Workbench tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:57:19Z",
+              "completed_at": "2026-11-30T09:14:40Z"
+            },
+            {
+              "name": "Execute fresh collaborative native and displayed owner-control gates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T09:14:40Z",
+              "completed_at": "2026-11-30T09:22:50Z"
+            },
+            {
+              "name": "Download verified application qualification decision",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T09:22:50Z",
+              "completed_at": "2026-11-30T09:22:50Z"
+            },
+            {
+              "name": "Checkout fresh committed packaging inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T09:22:50Z",
+              "completed_at": "2026-11-30T09:23:12Z"
+            },
+            {
+              "name": "Materialize and check fresh packaging inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T09:23:12Z",
+              "completed_at": "2026-11-30T09:23:16Z"
+            },
+            {
+              "name": "Package exact source with retained Windows runtime",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 10,
+              "started_at": "2026-11-30T09:23:16Z",
+              "completed_at": "2026-11-30T09:23:18Z"
+            },
+            {
+              "name": "Exercise actual delivered launcher from an extracted installation",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 11,
+              "started_at": "2026-11-30T09:23:18Z",
+              "completed_at": "2026-11-30T09:23:18Z"
+            },
+            {
+              "name": "Retain qualified Windows evaluator",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 12,
+              "started_at": "2026-11-30T09:23:18Z",
+              "completed_at": "2026-11-30T09:23:18Z"
+            },
+            {
+              "name": "Retain evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-11-30T09:23:18Z",
+              "completed_at": "2026-11-30T09:23:22Z"
+            },
+            {
+              "name": "Post Checkout fresh committed packaging inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 25,
+              "started_at": "2026-11-30T09:23:22Z",
+              "completed_at": "2026-11-30T09:23:23Z"
+            },
+            {
+              "name": "Post Checkout exact source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 26,
+              "started_at": "2026-11-30T09:23:23Z",
+              "completed_at": "2026-11-30T09:23:24Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 27,
+              "started_at": "2026-11-30T09:23:24Z",
+              "completed_at": "2026-11-30T09:23:24Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736475252",
+          "labels": [
+            "windows-2022"
+          ],
+          "runner_id": 1000168804,
+          "runner_name": "GitHub Actions 1000168804",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        },
+        {
+          "id": 141736475310,
+          "run_id": 46385886553,
+          "workflow_name": "Art Workbench collaborative qualification",
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46385886553",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOUHiL-88AAAAhACb6rg",
+          "head_sha": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+          "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141736475310",
+          "html_url": "https://github.com/techrote/cybersand/actions/runs/46385886553/job/141736475310",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-11-30T08:56:48Z",
+          "started_at": "2026-11-30T08:56:51Z",
+          "completed_at": "2026-11-30T09:08:26Z",
+          "name": "Linux 4.7 native and displayed collaborative Art",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-11-30T08:56:51Z",
+              "completed_at": "2026-11-30T08:56:53Z"
+            },
+            {
+              "name": "Checkout exact source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-11-30T08:56:53Z",
+              "completed_at": "2026-11-30T08:57:04Z"
+            },
+            {
+              "name": "Materialize source-matched native runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-11-30T08:57:04Z",
+              "completed_at": "2026-11-30T08:57:09Z"
+            },
+            {
+              "name": "Authenticate official Godot 4.7",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-11-30T08:57:09Z",
+              "completed_at": "2026-11-30T08:57:11Z"
+            },
+            {
+              "name": "Import exact project",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-11-30T08:57:11Z",
+              "completed_at": "2026-11-30T08:57:19Z"
+            },
+            {
+              "name": "Execute session isolation and native regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-11-30T08:57:19Z",
+              "completed_at": "2026-11-30T09:00:32Z"
+            },
+            {
+              "name": "Execute fresh collaborative native and owner-control gates",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-11-30T09:00:32Z",
+              "completed_at": "2026-11-30T09:01:38Z"
+            },
+            {
+              "name": "Exercise displayed Godot UI and native authoring",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-11-30T09:01:38Z",
+              "completed_at": "2026-11-30T09:08:21Z"
+            },
+            {
+              "name": "Retain evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-11-30T09:08:21Z",
+              "completed_at": "2026-11-30T09:08:25Z"
+            },
+            {
+              "name": "Post Checkout exact source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-11-30T09:08:25Z",
+              "completed_at": "2026-11-30T09:08:25Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-11-30T09:08:25Z",
+              "completed_at": "2026-11-30T09:08:25Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141736475310",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000168805,
+          "runner_name": "GitHub Actions 1000168805",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ],
+      "job_seconds": 2346
+    }
+  ],
+  "automatic_pr_job_seconds": 4172,
+  "full_integrated_campaign_executed": false,
+  "measurement": "Summed completed provider job durations; not billed minutes or elapsed wall time.",
+  "automatic_art_windows": {
+    "job_id": 141736475252,
+    "conclusion": "failure",
+    "provider_logs": "https://github.com/techrote/cybersand/actions/runs/46385886553/job/141736475252",
+    "observed_lines": [
+      "2026-11-30T09:23:16.5118158Z \u001b[36;1mif ($LASTEXITCODE -ne 0) { throw 'Art evaluator packaging refused' }\u001b[0m",
+      "2026-11-30T09:23:18.5212477Z ValueError: Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.cpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_native_cell_world.hpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.cpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: godot/native_extension/cyber_object_shard_lab.hpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/object_shard_coordinator.hpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/include/cybersand/world.hpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_coordinator.cpp; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/object_shard_fire.inc; Windows x86_64 Godot 4.7 (actual GitHub-hosted headless execution) requires rebuild for source input: native/src/world_quantity.inc",
+      "2026-11-30T09:23:18.6216010Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m  21 | \u001b[0m if ($LASTEXITCODE -ne 0) { \u001b[36;1mthrow 'Art evaluator packaging refused'\u001b[0m }\u001b[0m",
+      "2026-11-30T09:23:18.6217048Z \u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mArt evaluator packaging refused\u001b[0m"
+    ],
+    "classification": "Existing automatic Art packaging requires a newer production runtime. No production runtime is published by this mission, and this failed check is not waived or counted as a pass."
+  },
+  "cancellation": "No cancel capability was available; signed-out browser inspection did not cancel this run. It completed with the costs above.",
+  "total_job_seconds": 6018
+}
