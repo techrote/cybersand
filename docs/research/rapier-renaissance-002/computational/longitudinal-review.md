@@ -2,6 +2,7 @@
 title: RR002 longitudinal application apparatus independent review
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-longitudinal-review]
 scope: Static observer review before the principal's longitudinal campaign; risks are not demonstrated product defects
 related-documents: [cross-review.md, callback-review.md, ../application-protocol.md]
 last-reviewed: 2026-11-30

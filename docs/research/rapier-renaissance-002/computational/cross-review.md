@@ -29,6 +29,45 @@ wake policy and post-edit mechanical stability remain necessary controls.
 Terrain normally remains present during ObjectShard fragment retirement, so the
 computational empty-space transition is a separate lifecycle workload.
 
+### Independent retained-trace reduction, 16:40 UTC
+
+The reviewer independently reduced **132 fresh retained trials**: 84 resting
+partition controls, 21 canonical perforated-mask controls and 27 free-spin
+controls. [review_structural.py](../../../../tools/rapier_renaissance_002/computational/review_structural.py)
+verifies compressed-trace hashes and every source-capsule member. It reconstructs
+nonoverlapping unit-cell unions and mass/COM/inertia (including intrinsic cell
+inertia 1/6), verifies the exact one-cell erasure, and sums installation plus
+the first eight post-edit bridge timings. All 132 checks pass. The maximum
+observed-versus-unit-cell mass-property relative difference is `3.69249e-8`;
+this describes retained float readbacks, not an owner acceptance threshold.
+
+The [independent reduction](evidence/structural-independent-review.json) confirms
+these recovered medians:
+
+| Resting partition | Original install + eight steps | Exact delta | Detached rebuild |
+|---:|---:|---:|---:|
+| 64 rectangles | 2.650 ms | 3.116 ms | 2.715 ms |
+| 256 rectangles | 18.839 ms | 5.485 ms | 10.935 ms |
+| 512 rectangles | 84.474 ms | 16.292 ms | 15.130 ms |
+
+The natural connected 512-rectangle plate separately gives 77.802, 14.320 and
+11.543 ms. Its size/mass differ from the artificial partition control. At 512
+artificial partitions, staged original remove/add medians are 35.867/35.884 ms;
+reverse-index removal gives 34.819/34.958 ms. This rejects front-vector shifts as
+the sole explanation. It does not assign all cost to the named filter scan or
+fit an asymptotic runtime law from three sizes.
+
+The generated delta reserves only new rectangles, removes obsolete indices in
+reverse, retains exact unchanged RIDs, and checks a multiset against the target
+while maintaining actual server order separately. Ordered readback semantics
+therefore change. Detachment also changes backend body ownership. Neither is a
+qualified general-purpose operation. The eight-step timer includes the source
+bridge's real step and flush but excludes the subsequent complete observer
+readback; it is a stated transition window, not total application latency or
+proof of settling. The 64-shape negative result and restore-sleep penetration
+defect remain essential controls. Subsequent joint/COM countercontrols are
+tracked in the structural lane and the [mutation source review](wrapper-mutation-source-review.md).
+
 ## Hydromechanical observation
 
 The donor-adapter gauge-wall result was checked independently against its exact
@@ -158,3 +197,43 @@ after that event, so it does not isolate idle-prefix hidden state from continued
 clear/reinstall effects. A common suffix after different prefixes is the next
 discriminating experiment. The hydromechanical investigator accepted this
 qualification and owns the follow-up; no optimized default is proposed here.
+
+### Common suffix and one-variable phase follow-up, 16:40 UTC
+
+The hydromechanical lane resolved the confound with four prefix/suffix protocols
+and a separately identified phase-accessor build. This reviewer independently
+reduced all **52 successful raw runs**, including 312 recorded assertions, in
+[review_wave_phase.py](../../../../tools/rapier_renaissance_002/computational/review_wave_phase.py).
+The [independent output](evidence/wave-phase-independent-review.json) binds raw
+and metadata hashes and compares complete changed-cell lists and retained sparse
+face flux separately from hashes, including worker/repeat agreement.
+
+With identical post-event handling, repeated versus retained prefixes have the
+same visible cells before reactivation but 480 versus 180 executed Wave rounds.
+The endpoint differs in 535 cells, including 61 material IDs; Water quantity L1
+difference is 698, signed quantity difference zero, and 1,323 retained-flux faces
+differ with L1 difference 264,729. The Water centre-of-mass shift is about
+−0.000332 cells horizontally. Exact-state disagreement is demonstrated, but a
+perceptible boat-force difference is not inferred from this small global moment.
+
+The accessor-only build matches unchanged-source observations. Setting only
+`wave_->round` before the common event to zero makes material/flux trajectories
+equal across prefixes. Setting it to 480 reconstructs the original repeated-
+prefix trajectory. With the same suffix, recorded full physical and quiescent
+hashes agree too. These hashes are native digest observations, not a complete
+serialized-state byte comparison. Diagnostic work counters are intentionally
+not forced equal after changing the retained phase.
+
+Source inspection confirms the patch writes only that phase field under a
+research macro in a temporary copy. Invocation precedes the same four-cell Water
+insertion and suffix mask operation. Accepted `advance_wave_flow` returns on no
+tasks before incrementing `state.round`; fractional transfer rounding uses that
+phase. The intervention identifies a specific work-dependent future state in
+this bounded fixture. Generic worker interleaving or a consumed random stream
+is unnecessary to explain it.
+
+Visible cell equality and quantity conservation alone therefore cannot qualify
+skipping idle native work. A successor must declare whether phase follows
+executed rounds, native semantic time or a local fluid rule and qualify the
+result. Phase alignment is not proposed as a production repair; moving
+boundaries, contacts, reactive state and persistence can expose more requirements.

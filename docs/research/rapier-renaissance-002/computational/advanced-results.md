@@ -2,6 +2,7 @@
 title: RR002 constraint quality, state transfer and resource experiments
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-advanced-results]
 scope: Accepted-runtime isolated measurements, source-matched packing variant and explicit limits
 related-documents: [README.md, measured-results.md, constraint-energy-protocol.md, multiple-space-protocol.md, interface-inventory.md, callback-review.md]
 last-reviewed: 2026-11-30

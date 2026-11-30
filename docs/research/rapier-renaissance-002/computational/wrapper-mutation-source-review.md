@@ -142,3 +142,86 @@ These observations were independently sent to the structural investigator to
 correct an initial single-static-body interpretation. Static chunk partitioning
 is also distinct from multiple physics spaces: all those chunk bodies share the
 same world and do not create one worker pool per chunk.
+
+## Detachment preserves the Godot RID but destroys backend joint participation
+
+The structural lane's later pinned-mutation control exposes a consequential
+counterexample: after detached rebuilding, the Godot joint still reports PIN,
+but the hung body falls approximately 48 cells to the floor. Original full
+replacement and exact delta retain their anchor in that fixture. The explicit
+caller-rebind control restores the anchor. Consult the structural extended
+archive for measured traces; the following is an independent exact-source path.
+
+At accepted addon `172c66f5a88bf1164c2b8cf2d775ed889edefd75`:
+
+| Operation | Source consequence |
+|---|---|
+| `RapierBody::set_space`, lines 2351–2365 | Calls base space reassignment, recreates shapes, then restores body settings; no joint reconstruction |
+| `RapierCollisionObjectBase::set_space`, lines 281–310 | Destroys the old backend body before detaching; reattachment creates a new backend handle |
+| `destroy_body` → `PhysicsEngine::body_destroy` | Calls `PhysicsWorld::remove_rigid_body` |
+| `PhysicsWorld::remove_rigid_body`, lines 500–520 | Passes impulse and multibody joint sets into Rapier's body removal |
+| `joint_get_type`, server lines 2529–2535 | Reads the retained Godot-side joint object |
+| `RapierRevoluteJoint::get_type`, lines 560–563 | Returns PIN without checking a live backend joint handle |
+
+[Addon body reassignment](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/bodies/rapier_body.rs),
+[backend removal](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/rapier_wrapper/physics_world.rs),
+and [Rapier 0.35.1 body removal](https://github.com/dimforge/rapier/blob/v0.35.1/src/dynamics/rigid_body_set.rs)
+show the full chain: removing a rigid body unconditionally removes its attached
+impulse and multibody joints, independently of the collider-removal flag.
+
+Thus a nominal joint type is an admission indicator, not proof of continuing
+physical constraint after backend-body replacement. A future detach transaction
+would need authoritative joint ownership, anchor identities and complete setting
+reconstruction. `joint_make_pin` creates a new revolute joint; its general
+`copy_settings_from` copies max force, collision disabling, joint type and IDs,
+not all pin motor/limit/softness parameters. An explicit simple-pin rebind control
+does not qualify authored machines with motors or arbitrary joint types.
+[Joint creation and settings](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_physics_server_impl.rs).
+
+## Retained colliders and a changed COM: a contact-recycling hypothesis
+
+Repeated erosion supplied a different counterexample: the exact-delta research
+body can rest above its true geometric floor, with the gap tracking cumulative
+COM change. Ray intersections agree with current body/local-shape geometry.
+Reissuing unchanged local shape transforms removes the gap but adds substantial
+work. This points toward contact state rather than a translated collision shape;
+the structural lane owns replication and further controls. It is not yet a
+profile-based attribution or a qualified repair.
+
+The accepted wrapper's `body_set_mass_properties` (`rapier_wrapper/body.rs`,
+lines 487–530) zeros collider density and supplies explicit additional mass,
+inertia and local COM. Already-zero density does not itself mark a new collider
+mass-property change. Rapier's body setter marks local mass properties changed.
+The wrapper does not explicitly rebuild contact anchors at this point.
+
+Rapier 0.35.1's
+[`pair_update.rs`](https://github.com/dimforge/rapier/blob/v0.35.1/src/geometry/narrow_phase/pair_update.rs)
+provides a specific competing mechanism. Lines 533–575 express solver anchors
+in the current body COM frame and freeze COM-relative lever arms during a full
+contact update. The recycling path at lines 108–167 can retain these values when
+relative collider pose/rotation changes little; it permits the collider
+`LOCAL_MASS_PROPERTIES` flag among recycling-safe changes. Its relative-pose
+test does not compare the body COM that defined the stored anchors.
+
+The unchanged-transform control is therefore stronger than a redundant pose
+write. The wrapper's `collider_set_transform` calls `set_shape` and
+`set_position_wrt_parent`; Rapier unconditionally marks SHAPE and PARENT there,
+which prevent recycling. The same calls also invoke the expensive per-body
+shape/filter refresh, explaining why this control is unsuitable as an assumed
+cheap remedy. [Collider setters](https://github.com/dimforge/rapier/blob/v0.35.1/src/geometry/collider.rs).
+
+The accepted wrapper constructs integration parameters with default fields for
+contact recycling; source search found no exposed wrapper control for the
+Rapier `contact_recycling` flag. A Godot setting with a similar legacy name is
+not evidence that it reaches this field. The
+[Rapier default](https://github.com/dimforge/rapier/blob/v0.35.1/src/dynamics/integration_parameters.rs)
+enables recycling. A narrower accepted-runtime causal control can enable a
+collision-filter hook by adding an exception to a distant noninteracting sentinel.
+Hooked pairs cannot recycle, while the actual floor contacts remain allowed.
+This must retain equal sentinel ownership and be explicitly labelled; it tests
+the mechanism without promoting a new collision policy or rebuilding the backend.
+
+A mass/COM-only change through the unchanged source bridge is also valuable:
+its existing path retains shapes when geometry is unchanged. That control can
+distinguish a defect confined to the new delta method from a broader dynamic
+mass-property requirement. Current evidence should not yet claim either scope.
