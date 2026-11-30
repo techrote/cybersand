@@ -29,7 +29,7 @@ automated pass is not owner acceptance.
 - [Original remote qualification ledger](docs/audits/2026-11-30-web-renaissance/browser-remote-qualification.md).
 - [Final native preview regression](docs/audits/2026-11-30-web-renaissance/browser-preview-budget-final-native.md).
 
-At 14:55 UTC, both final builds, both Windows Firefox core profiles, Chromium threaded core, and Firefox tools, advanced authoring and launcher gameplay routes had passed. Chromium compatibility was completing its plain-host stage; other extended jobs remained running or queued. No final failure had been reported. This timestamped checkpoint is not an all-green aggregate; subsequent outcomes remain in the final workflow and evidence ledger.
+At 15:14 UTC, both final builds, all four browser/profile core jobs and native-authority comparison had passed. All eight Windows Firefox compatibility extended routes passed (tools34, advanced40, envelopes19, launcher37, backup29, two-tab24, EngineCapture18, Wave visual18). Chromium threaded launcher36 passed. Chromium full tools remains failed after24 positives at unsubmitted Apply after a geometry shift; its focused exact-evaluator replay is running. Chromium advanced-tools remains failed after31 positives when its20-minute total budget expired in offline preview. Other Chromium extended jobs remain active/queued. This is not an all-green aggregate.
 
 Both final builds passed 30 Web Python contracts. Compatibility additionally passed 61 original native checkpoint archive checks and 65 native generator scheduling checks, with zero failures. The reconstructed fixture was executed afresh on the published source.
 
@@ -47,6 +47,8 @@ Fallback 7af passed both builds, all four core browser/profile jobs and native-a
 Each Actions artifact is an outer ZIP containing the self-contained evaluator ZIP; extract both layers. The evaluator includes its launcher, original application/native manifests and checksum seal. Final run artifacts also contain original reports, screenshots and harness source. Download availability is governed by the stated90-day Actions retention; preserve the matching evaluator with exported native checkpoints.
 
 The final outer-artifact SHA256 values are compatibility `37ca6ea39d14069e0c83fd63dbd0800fb2d2bd3d1936917d5ae99625d600ada5` and threaded `5f49210b37ea75ba1f3845498afe1f855a6093ffbb031d134ca0df60cb8e73df`. These identify GitHub's outer archive, not the enclosed evaluator ZIP. Inner ZIP hashes and full runtime identities are retained separately by the delivery collector.
+
+[Packaged evidence snapshot](https://github.com/techrote/cybersand/actions/runs/46445542595/artifacts/15390104664): both verified evaluators plus525 original files/34 reports collected at15:02UTC. It explicitly preserves a partial workflow snapshot and the failed Chromium route. Inner evidence ZIP:94,638,154 bytes; SHA256 `a445331311a906db5677dae70993909c11d89ef0334f5153920212d6b9218279`. Later collections supplement rather than rewrite this original.
 
 
 ### Current subsystem parity matrix
@@ -79,7 +81,21 @@ The transient IDBFS race, Art Traffic focused-window F2 return, Chromium text in
 
 Dense 2048 is functionally exercised but is not accepted as interactively responsive. One local compatibility observation had a 1,595 ms native turn, about 0.51 ticks/s and 1 presentation FPS, with 860,487,680 bytes of allocated WASM capacity. Capacity is not RSS, and that run overlapped build work. A private native Current 512 sync/async authority/pause/reset/publication/join control passed, but the process was killed while entering dense 2048. No actual Web asynchronous-owner pass was established; production ownership remains unchanged.
 
-Exact final timing, frame-tail, worker and allocated-memory observations are inside the original browser reports. The read-only delivery collector is being used to extract them without relabeling historical samples. Until that collection completes, the earlier source-specific performance table below remains the numeric reference; no missing final measurement is invented.
+### Exact final-source measurements
+
+These are single hosted software-renderer samples on final source `dd352f7`, not owner hardware benchmarks. Cold launcher comes from each observer-only persistence route, without private qualification Worlds; warm launcher and running measurements come from the separate core route. They are not paired benchmark distributions. Original report identities are in [the final delivery summary](docs/audits/2026-11-30-web-renaissance/final-delivery-summary.json).
+
+| Browser / profile | Cold / warm launcher | Workbench transition | Native ticks/s | Process frames/s | RAF median / p95 / p99 | Click upper bound | WASM capacity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Windows Firefox / compat | 13.99 / 13.15 s | 19.49 s | 20.53 | 10.26 | 95 / 143 / 155 ms | 0.75 s | 238.5 MiB |
+| Windows Firefox / threaded | 18.92 / 21.91 s | 21.01 s | 21.49 | 10.74 | 94 / 143 / 162 ms | 0.84 s | 286.3 MiB |
+| Linux Chromium / compat | 3.56 / 5.52 s | 10.79 s | 4.03 | 2.02 | 500 / 517 / 517 ms | 3.95 s | 238.5 MiB |
+| Linux Chromium / threaded | 6.43 / 7.36 s | 5.04 s | 7.06 | 3.53 | 283 / 300 / 300 ms | 2.22 s | 286.3 MiB |
+
+Running samples span approximately 5.7–8.8 seconds of observed application uptime. The click bound ends at native revision/CPU submission plus two RAF callbacks and includes 500ms observer sampling; it is not a GPU fence or physical display measurement. Capacity is allocated WASM linear memory, not live allocation or RSS. Threaded PThread metadata showed 8 running and 24 unused workers in these samples; those include engine/pool ownership and are not eight cellular workers. Exact native ownership and renderer details remain in the original reports.
+
+Both package seals passed all 28 payload checks. Final compatibility native SHA256 is `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375`; final threaded is **`c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada`**. The threaded value is the recorded 54-byte Binaryen variant, not the earlier f8d value. Those bytes are not interchangeable for strict checkpoint compatibility. Both final manifests are clean and record compiled source `dd352f7`.
+
 
 The shared executor became unavailable late in the mission. Hosted qualification continued independently. Some late local raw files could not be retrieved afterward. Their observed results and inaccessible paths are labeled in the [executor-loss audit](docs/audits/2026-11-30-web-renaissance/late-runtime-and-executor-loss.md); they are not presented as delivered files. Published source, committed screenshots/audits and hosted artifacts remain independently available.
 

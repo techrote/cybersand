@@ -16,6 +16,10 @@ Use the current published integration head and matching exports. The
 the delivered source; historical evidence must not be relabeled as a
 qualification of a later commit.
 
+## Closing status
+
+Final dd352 passed all four core browser/profile jobs, native parity and all eight Windows Firefox feature routes. EngineCapture and paused Wave visibility each passed18 checks. Chromium full tools retains its unsubmitted-Apply failure after24 positives; a permanent stable-geometry harness correction and [separate exact-evaluator replay](https://github.com/techrote/cybersand/actions/runs/46447132671) address that narrow boundary without relabeling the original. Chromium advanced-tools retains31 positives before its20-minute total budget expired in offline Art preview: isolate that remaining lifecycle before changing deadlines or product code. Later outcomes are in the handover and workflow. Read the preserved original reproductions below in that scope.
+
 ## Contents
 
 - [P0-A: Execution and evidence custody](#p0-a-execution-and-evidence-custody) — recover the host and distinguish committed evidence from unavailable local originals.
