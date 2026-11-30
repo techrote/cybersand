@@ -110,7 +110,10 @@ func edit_value() -> void:
 		var direction: String="symmetric" if scope.selected==3 else "directed"
 		var found: bool=false
 		for pair: Dictionary in candidate.pairs:
-			if int(pair.source)==s and int(pair.target)==t and str(pair.direction)==direction:
+			if str(pair.direction)!=direction: continue
+			var direct: bool=int(pair.source)==s and int(pair.target)==t
+			var inverse: bool=direction=="symmetric" and int(pair.source)==t and int(pair.target)==s
+			if direct or inverse:
 				pair["values"][key]=int(value.value);found=true;break
 		if not found: candidate.pairs.append({"source":s,"target":t,"direction":direction,"values":{key:int(value.value)}})
 	var result: Dictionary=CyberTransportProfiles.resolve(candidate)
