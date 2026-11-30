@@ -1,5 +1,7 @@
 # PERF-ENGINE-001D: cumulative optimisation results and large-world characterisation (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Historical (001D). Superseded figures: the huge-World RSS, build and destroy figures (§4 and §7) include harness-sized job scratch, and the ST1 gains (§3) assume threshold 8, which the game does not use. See `PERF-ENGINE-001-FINAL.md` §7.
+
 Research / Draft / HOLD. Base: accepted main `2e8d81dd9`.
 - **Native harness:** `tools/perf_engine/engine_bench.cpp`, llvm-mingw clang 23.1 `-O3 -DNDEBUG`,
   6 workers unless stated, on the owner's machine (Ryzen 5 5600X 6C/12T).

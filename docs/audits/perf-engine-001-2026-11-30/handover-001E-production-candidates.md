@@ -1,5 +1,7 @@
 # PERF-ENGINE-001E: production-candidate handover packages, part 2 (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Current. Final dispositions: `PERF-ENGINE-001-FINAL.md` §3 (ST1 rejected; PF2 not landed for performance).
+
 Research / Draft / HOLD. This continues `handover-001D-production-candidates.md` (A: Wave v2;
 B: L1; C: EP1v2) against accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
 - **Form:** every candidate is a patch script that asserts unique anchors, changes nothing
@@ -81,8 +83,10 @@ skipped chunk, or an order mismatch against the map.
 - **CI native families** with the verify modes on: aggregate tests, ASan/UBSan, TSan and the
   soliding (activity/discovery) suites, plain and sanitized. Results are in
   `suites/families-001e.txt`.
-- **Save/restore:** covered by the aggregate and `test_persistent_area_continuation` paths
-  (restore forces a full pass).
+- **Save/restore:** the aggregate tests' snapshot round trips (`test_world`, `test_lcb_pressure`,
+  `test_water_inertial`) pass with the verify modes on; restore forces a full pass.
+  `test_persistent_area_continuation` (a separate Makefile target) was **not** run, so it is a
+  production gate.
 - **Sparse coordinate extremes:** LW changes no coordinate arithmetic; `epoch_wrap_sparse` and
   `wave_mask_extremes` run under the cumulative build.
 

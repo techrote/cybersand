@@ -1,5 +1,7 @@
 # PERF-ENGINE-001E: gigapixel scalability, World lifecycle and cumulative optimisation (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Current measurements. The canonical synthesis is `PERF-ENGINE-001-FINAL.md`.
+
 Research / Draft / HOLD. Base is accepted main `2e8d81dd9`. Patches are in `patches/`.
 **Harness:** `tools/perf_engine/`, built with llvm-mingw clang 23.1 `-O3` (Windows, as the
 GDExtension) and WSL g++ 13.3 (profiling and sanitizers). These are local builds, not CI

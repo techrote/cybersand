@@ -1,5 +1,7 @@
 # PERF-ENGINE-001C: lockstep cadence recovery and Wave v2 qualification (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Historical (001C). Current dispositions and figures are in `PERF-ENGINE-001-FINAL.md`.
+
 Research / Draft / HOLD. Base: accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
 - **Machine:** owner Windows 11, Ryzen 5 5600X (6C/12T), TITAN RTX, Godot 4.7-stable.
 - **Builds:** all DLLs and harnesses are local builds on the CI compile line (llvm-mingw clang

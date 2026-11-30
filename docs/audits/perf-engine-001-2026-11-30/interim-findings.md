@@ -1,5 +1,7 @@
 # PERF-ENGINE-001 interim findings (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Historical (001). Superseded where it conflicts by `PERF-ENGINE-001-FINAL.md`, the canonical synthesis.
+
 Research / Draft / HOLD. Source: accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
 Machine: owner Windows 11, Ryzen 5 5600X (6C/12T), TITAN RTX. Native builds are local
 (llvm-mingw clang 23.1 `-O3 -DNDEBUG`; g++ 13.3 for profiling); none of them is CI custody.

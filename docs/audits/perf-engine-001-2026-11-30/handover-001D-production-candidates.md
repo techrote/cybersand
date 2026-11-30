@@ -1,5 +1,7 @@
 # PERF-ENGINE-001D: production-candidate handover packages (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Current with `handover-001E-production-candidates.md`. Final dispositions are in `PERF-ENGINE-001-FINAL.md` §3; the machine-readable form is `integration-manifest.json`.
+
 Research / Draft / HOLD. These are three independently consumable candidates against accepted
 main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. Each is a reproducible patch script that
 asserts its anchors are unique and changes nothing else.

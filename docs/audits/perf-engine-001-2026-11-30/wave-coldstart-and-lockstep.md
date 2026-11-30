@@ -1,5 +1,7 @@
 # PERF-ENGINE-001B: Wave cold-start acceleration and the lockstep phase finding (30 November 2026)
 
+> **Status (closure, 30 Nov 2026):** Historical (001B). Current dispositions and figures are in `PERF-ENGINE-001-FINAL.md`.
+
 Research / Draft / HOLD. Base: accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c` (native
 source). Machine: owner Windows 11, Ryzen 5 5600X (6C/12T), TITAN RTX.
 - **Builds:** local, using llvm-mingw clang 23.1 `-O3 -DNDEBUG` (the GDExtension compile line and
