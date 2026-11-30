@@ -1,0 +1,16 @@
+{
+  "fixture_id": "app-reactive-4-512",
+  "family": "reactive",
+  "extent": 512,
+  "actors": 4,
+  "native_workers": 2,
+  "warmup_steps": 30,
+  "measurement_steps": 600,
+  "max_fps": 60,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 4,
+  "variant_label": "reactive-entry-six-hundred-steps",
+  "journal": true,
+  "callback_timing": false
+}

@@ -1,0 +1,6362 @@
+{
+  "schema": "cybersand.rr002.structural.terrain.v1",
+  "started_utc": "2026-11-30T16:44:12.118881+00:00",
+  "complete": true,
+  "ok": true,
+  "evidence_class": "executed_accepted_main_terrain_bridge_isolated_server",
+  "source_manifest": {
+    "schema": "cybersand.rr002.accepted-terrain-sources.v1",
+    "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "files": [
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/rapier_physics_bridge.gd",
+        "bytes": 35512,
+        "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+        "git_blob_sha1": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/rigid_body_coupling.gd",
+        "bytes": 2802,
+        "sha256": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+        "git_blob_sha1": "70ce5e87468055f669f92f52692f42cabcaf37bf"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/cell_world.gd",
+        "bytes": 78760,
+        "sha256": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+        "git_blob_sha1": "ea8da8c902f5bb6f68a2c92231b104d9fb26d229"
+      }
+    ],
+    "scope": "Verbatim source; terrain harness loads a clearly identified constants-only CellWorld stand-in."
+  },
+  "source_capsule": {
+    "file": "apparatus-71eb3623b154f6768959.zip",
+    "sha256": "b2ed23817fa37ec87fa72d4478bfb886eb128e9d5fd3cfbd1c330a3d10884500",
+    "content_manifest_sha256": "71eb3623b154f6768959fd22acbe66eb5bacf20063479e45f93490e686f3d37f",
+    "files": {
+      "analyze_physics.py": "8db3aa208bad0d9b0e6330fb7ed18186c700892f82858bc71061920a964b108d",
+      "export_owner_package.py": "291f02cfd0fd32a221ee1a723ecdda6c3fc495768467371fca0e95db2ecc6fdd",
+      "fixture_geometry.py": "25db6af6ed27a752e36213e65c9290ef0f46258622917dc0a511e2eeaa46cf25",
+      "freeze_main_sources.py": "87406f02d5e810db779f8f5c53357fee0bd30a64bd9a9c026fa3b0de6af07fca",
+      "freeze_sources.py": "a938cac682227f7e3d44ed618d87bd2d83ecc5bfbcb9b06dffc278c22a15f0d2",
+      "frozen/godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.windows.json": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "frozen/godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "frozen/godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "frozen/godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "frozen/manifest.json": "9e29f9eee4264f9828357a9efd5ff907917b2673be8c024ac4b1d14555e640ad",
+      "frozen/native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "frozen/native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "frozen/native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "frozen/native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "frozen/native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "frozen_main/godot/scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "frozen_main/godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "frozen_main/godot/scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "frozen_main/manifest.json": "9104e6ee563d0d6d257bc9d076f0ebd0e3ab096c5048653bbc3359356265dfab",
+      "generated/cell_world_constants.gd": "bcd0c8d0e3cd2542f4ac37f7d6d3bc891a3c63912db9291d773b8426d97a8302",
+      "geometry_representations.py": "c16ccb55db6c304e9babbedfbe5eac0dccf3f3c5b1c143dca90324b9fea32cd2",
+      "native_area_quota_probe.cpp": "b95cab614ee939f74ac1120e37b57c6eed69941cd38b87ecb3775a322bfbac64",
+      "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a",
+      "native_geometry_probe.cpp": "9b7481056381ad367aa879394865fff2bc9dd924716f557f86e4978289fba7a8",
+      "native_instrumentation.py": "8959a178e53dcf41af71fc37217775c82027fae991d0556c60d1fa959ea20a1b",
+      "native_lifecycle_probe.cpp": "9e6c65c4bfc5095368fa7af60a79f20e3925797a6d4ba046fa90a74cb012b53e",
+      "native_probe_common.hpp": "f03da9c46d26234b1c62777df740c425413f5fb13190977372f52c59cf813479",
+      "physics_probe.gd": "4b918a72939dd297e982717e60741aa4c0fa6ad07d5e28e7947ba6e4cf03ac2a",
+      "plot_mutation_evidence.py": "a98cb24f5b47e02081fb47bb4e5f7ae50fe7bad48ae8ac2822071f7bd01adf72",
+      "review_hydro_boundary.py": "85d0606cf6b566d46fb902a4d1bede471202a86324cec20cd09051582b2de8c3",
+      "review_hydro_dynamics.py": "cf88556a876a6c2f7111b531bdbe0d95a2d2829271cdd2936b39663558b76fa3",
+      "run_area_quota.py": "93d88a1c1bdbbaebb7546b38a0ba3c9f36c591b3a562f8730f49a61c9e4af2c9",
+      "run_lifecycle.py": "643d9ac3832a416f39ce7edbda22b2d3248cb3f406964ed38a14ceec0ab694e3",
+      "run_native.py": "f3b09f43cd369b4fb1936e520269aded45df717ede39d8051aa22e4fb8404745",
+      "run_physics.py": "8aa2406e91b5b88fb6d69eeae9ae5a97a4faed1dbcb343dd18c1fe33fb6c1f2d",
+      "run_terrain.py": "3006432ded29644b47bfd6ab759fa6d05ff7bda5480cd209634bb356495f2069",
+      "terrain_probe.gd": "b24da3005ef94c2f79e97357d97f0b2eb514203345aedfcd9f7be6980e7456a2",
+      "variant_bridges.py": "013bc43b6c33c6ab5084aa3c2198cc62a1d7d6d0e73fd9c5d5a4b4060e563455"
+    },
+    "captured_before_execution": true
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier": {
+      "schema_version": 1,
+      "status": "source-matched-cooperative-bvh-backport",
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "workflow_run": "https://github.com/techrote/cybersand/actions/runs/40056501226",
+      "build_artifact": "rapier-bvh-linux-patched-40056501226",
+      "build_record": {
+        "schema_version": 1,
+        "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "variant": "patched",
+        "platform": "linux",
+        "build_inputs": {
+          "status": "candidate; runtime publication requires paired control and patched evidence",
+          "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+          "addon_tag": "v0.35.2",
+          "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+          "crate": "rapier2d",
+          "crate_version": "0.35.1",
+          "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+          "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+          "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+          "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+          "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+          "rust_toolchain": "1.98.0",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "register-docs",
+            "single-dim2",
+            "api-custom"
+          ],
+          "release_overrides": {
+            "CARGO_PROFILE_RELEASE_DEBUG": "1",
+            "CARGO_PROFILE_RELEASE_STRIP": "none"
+          },
+          "upstream_reports": [
+            "https://github.com/dimforge/rapier/issues/1008",
+            "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+          ],
+          "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+          "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973"
+        },
+        "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+        "join_regression_exit": 0,
+        "artifacts": {
+          "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+          "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "join-regression.log": "49e2c95c803d961ba9419f8b90ad50a3b96d3b0099e387cf79894f36098c8d24"
+        }
+      },
+      "source_inputs": {
+        "third_party/rapier-bvh-build.lock.json": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "tools/ci/build_rapier_bvh_candidate.py": "f849f5175eded2cd296dd4e0feda2632ffee91714406f0f595834dbda9a482a5",
+        ".github/workflows/rapier-bvh-build.yml": "4a0e145c473f2cdef64263ee1e5b64d0c974e68c15d505944ee22364776d831d"
+      },
+      "validated_platform": "linux x86_64 Godot 4.7",
+      "validation_scope": "Exact artifact in same-host alternating physical-actor stress; final full-suite/exact-head results are recorded in PR #236.",
+      "evidence": "docs/audits/2026-10-24-physical-actor-bvh-validation.md",
+      "scope": "v0.35.2 addon / rapier2d 0.35.1; cooperative deferred-BVH receive only; other architectures and Web retain original release artifacts"
+    },
+    "native_extension": null
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "method": {
+    "counts": [
+      64,
+      512,
+      1024,
+      2048
+    ],
+    "repetitions": 3,
+    "budget_usec": 4000,
+    "main_workbench_budget_source": "main.gd WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC=4000 at accepted source",
+    "measurement_order": "queue; indivisible chunk update; eight manual steps; shape readback and point queries",
+    "constant_only_standin": "Only otherwise-unexecuted hard-material predicates require CyberCellWorld constants.",
+    "limits": [
+      "No native preparation, ordinary application scheduling, dynamic contacts or rendering.",
+      "A cooperative budget checked after one chunk is not a hard per-call deadline.",
+      "Shape readbacks and spatial probes follow the first eight steps to avoid moving deferred work ahead of the timing window.",
+      "Query checks establish post-eight-step coherence, not immediate pre-step coherence."
+    ]
+  },
+  "results": [
+    {
+      "id": "r00-n0064",
+      "count": 64,
+      "repetition": 0,
+      "returncode": 0,
+      "elapsed_seconds": 0.27167584800190525,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r00-n0064.json.gz",
+      "trace_sha256": "7d977988ce83b5926f0c173b68af775b04439546b521a773270bf2a1312ecc1b",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 536,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 531.0,
+          "steps": [
+            {
+              "outer_usec": 522,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 499.0
+            },
+            {
+              "outer_usec": 94,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 82.0
+            },
+            {
+              "outer_usec": 78,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 70.0
+            },
+            {
+              "outer_usec": 64,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 57.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 64,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 147,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 132.0
+            },
+            {
+              "outer_usec": 107,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 97.0
+            },
+            {
+              "outer_usec": 153,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 140.0
+            },
+            {
+              "outer_usec": 121,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 113.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 42.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 63,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 184,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 182.0,
+          "steps": [
+            {
+              "outer_usec": 553,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 536.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 87,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 81.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 176,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 174.0,
+          "steps": [
+            {
+              "outer_usec": 259,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 245.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 33.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 698,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 695.0,
+          "steps": [
+            {
+              "outer_usec": 304,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 290.0
+            },
+            {
+              "outer_usec": 65,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 382,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 380.0,
+          "steps": [
+            {
+              "outer_usec": 103,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 91.0
+            },
+            {
+              "outer_usec": 119,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 108.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 56,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r00-n0512",
+      "count": 512,
+      "repetition": 0,
+      "returncode": 0,
+      "elapsed_seconds": 0.4635689460046706,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r00-n0512.json.gz",
+      "trace_sha256": "05f5c686b7c6c19a12be9e99fc75affeaf105883c9f95136c9757dcfb2c6902f",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 34524,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 34518.0,
+          "steps": [
+            {
+              "outer_usec": 1386,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1358.0
+            },
+            {
+              "outer_usec": 102,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 90.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 73,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 65.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 512,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 114,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 70.0
+            },
+            {
+              "outer_usec": 362,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 338.0
+            },
+            {
+              "outer_usec": 98,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 84.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 51.0
+            },
+            {
+              "outer_usec": 148,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 136.0
+            },
+            {
+              "outer_usec": 240,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 226.0
+            },
+            {
+              "outer_usec": 104,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 95.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 511,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 944,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 940.0,
+          "steps": [
+            {
+              "outer_usec": 397,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 380.0
+            },
+            {
+              "outer_usec": 337,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 323.0
+            },
+            {
+              "outer_usec": 175,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 161.0
+            },
+            {
+              "outer_usec": 171,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 156.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 101,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 91.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 47.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 1673,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 57,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 1669.0,
+          "steps": [
+            {
+              "outer_usec": 621,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 597.0
+            },
+            {
+              "outer_usec": 102,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 88.0
+            },
+            {
+              "outer_usec": 74,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 60.0
+            },
+            {
+              "outer_usec": 67,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 54.0
+            },
+            {
+              "outer_usec": 65,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 63,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 51.0
+            },
+            {
+              "outer_usec": 62,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 51.0
+            },
+            {
+              "outer_usec": 63,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 111592,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 111584.0,
+          "steps": [
+            {
+              "outer_usec": 1799,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1756.0
+            },
+            {
+              "outer_usec": 129,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 116.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 58,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 35733,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 35726.0,
+          "steps": [
+            {
+              "outer_usec": 444,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 325.0
+            },
+            {
+              "outer_usec": 95,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 83.0
+            },
+            {
+              "outer_usec": 62,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 55.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 42.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r00-n1024",
+      "count": 1024,
+      "repetition": 0,
+      "returncode": 0,
+      "elapsed_seconds": 1.7269193489992176,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r00-n1024.json.gz",
+      "trace_sha256": "8a1a5e7a9070858d925a4cf30f426521aadbff5f2e2f8943a5f5f21cea513f6c",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 265761,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 265753.0,
+          "steps": [
+            {
+              "outer_usec": 1482,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1446.0
+            },
+            {
+              "outer_usec": 117,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 105.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 53.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 47.0
+            },
+            {
+              "outer_usec": 84,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 69.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 115,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 108.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 1024,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 102,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 88.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1023,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 2278,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 2274.0,
+          "steps": [
+            {
+              "outer_usec": 4157,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 4133.0
+            },
+            {
+              "outer_usec": 96,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 86.0
+            },
+            {
+              "outer_usec": 61,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 54.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 26.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 2458,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 2455.0,
+          "steps": [
+            {
+              "outer_usec": 1287,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 1264.0
+            },
+            {
+              "outer_usec": 110,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 95.0
+            },
+            {
+              "outer_usec": 163,
+              "source_flush_usec": 36.0,
+              "source_rapier_usec": 71.0
+            },
+            {
+              "outer_usec": 81,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 70.0
+            },
+            {
+              "outer_usec": 171,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 149.0
+            },
+            {
+              "outer_usec": 92,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 74.0
+            },
+            {
+              "outer_usec": 69,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 59.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 747823,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 747568.0,
+          "steps": [
+            {
+              "outer_usec": 5613,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 5152.0
+            },
+            {
+              "outer_usec": 157,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 137.0
+            },
+            {
+              "outer_usec": 113,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 96.0
+            },
+            {
+              "outer_usec": 136,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 122.0
+            },
+            {
+              "outer_usec": 63,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 104,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 93.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 304956,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 304947.0,
+          "steps": [
+            {
+              "outer_usec": 342,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 306.0
+            },
+            {
+              "outer_usec": 75,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 66.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 51.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 25.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r00-n2048",
+      "count": 2048,
+      "repetition": 0,
+      "returncode": 0,
+      "elapsed_seconds": 11.032630263005558,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r00-n2048.json.gz",
+      "trace_sha256": "4754389d293a6a7f5490cfd79ac82be0ad6d041e0c27afc94bfde2761e4ffdee",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 2353003,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2352994.0,
+          "steps": [
+            {
+              "outer_usec": 6414,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 6147.0
+            },
+            {
+              "outer_usec": 1375,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 1359.0
+            },
+            {
+              "outer_usec": 113,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 100.0
+            },
+            {
+              "outer_usec": 113,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 104.0
+            },
+            {
+              "outer_usec": 66,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 62,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 55.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 3,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 8,
+          "remaining_chunks": 0,
+          "retained_rids": 2048,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 141,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 126.0
+            },
+            {
+              "outer_usec": 77,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 70.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2047,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 6341,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 128,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 6248.0,
+          "steps": [
+            {
+              "outer_usec": 628,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 601.0
+            },
+            {
+              "outer_usec": 2191,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 2168.0
+            },
+            {
+              "outer_usec": 100,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 89.0
+            },
+            {
+              "outer_usec": 80,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 72.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 53.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 5662,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 5656.0,
+          "steps": [
+            {
+              "outer_usec": 767,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 743.0
+            },
+            {
+              "outer_usec": 96,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 82.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 75,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 66.0
+            },
+            {
+              "outer_usec": 135,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 123.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 38.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 4982855,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 4982766.0,
+          "steps": [
+            {
+              "outer_usec": 8568,
+              "source_flush_usec": 5.0,
+              "source_rapier_usec": 7780.0
+            },
+            {
+              "outer_usec": 579,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 546.0
+            },
+            {
+              "outer_usec": 531,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 510.0
+            },
+            {
+              "outer_usec": 91,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 80.0
+            },
+            {
+              "outer_usec": 66,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 59.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 318,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 305.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 2673327,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 101,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2673316.0,
+          "steps": [
+            {
+              "outer_usec": 908,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 865.0
+            },
+            {
+              "outer_usec": 159,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 137.0
+            },
+            {
+              "outer_usec": 114,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 98.0
+            },
+            {
+              "outer_usec": 113,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 100.0
+            },
+            {
+              "outer_usec": 91,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 80.0
+            },
+            {
+              "outer_usec": 155,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 137.0
+            },
+            {
+              "outer_usec": 306,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 112.0
+            },
+            {
+              "outer_usec": 71,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 55.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r01-n2048",
+      "count": 2048,
+      "repetition": 1,
+      "returncode": 0,
+      "elapsed_seconds": 11.19522524200147,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r01-n2048.json.gz",
+      "trace_sha256": "429915f80de4fa162eb440fbf2b9b8ca3a389359a741d4328c5606554d33b4e7",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 2559415,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2559407.0,
+          "steps": [
+            {
+              "outer_usec": 3400,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 3198.0
+            },
+            {
+              "outer_usec": 99,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 88.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 51.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 139,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 125.0
+            },
+            {
+              "outer_usec": 88,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 80.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 43.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 3,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 2048,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 83,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 69.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 78,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 72.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 64,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 59.0
+            },
+            {
+              "outer_usec": 56,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 84,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 77.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2047,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 6315,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 8,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 6227.0,
+          "steps": [
+            {
+              "outer_usec": 799,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 778.0
+            },
+            {
+              "outer_usec": 47,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 75,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 69.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 69,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 64.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 26.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 6005,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 6000.0,
+          "steps": [
+            {
+              "outer_usec": 1662,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1633.0
+            },
+            {
+              "outer_usec": 86,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 77.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 56,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 67,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 60.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 55.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 37.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 5779286,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 5779081.0,
+          "steps": [
+            {
+              "outer_usec": 9563,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 8903.0
+            },
+            {
+              "outer_usec": 161,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 140.0
+            },
+            {
+              "outer_usec": 56,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 46.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 68,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 57.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 51.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 2137099,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 79,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2136988.0,
+          "steps": [
+            {
+              "outer_usec": 5249,
+              "source_flush_usec": 4.0,
+              "source_rapier_usec": 4186.0
+            },
+            {
+              "outer_usec": 207,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 179.0
+            },
+            {
+              "outer_usec": 142,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 125.0
+            },
+            {
+              "outer_usec": 176,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 163.0
+            },
+            {
+              "outer_usec": 130,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 112.0
+            },
+            {
+              "outer_usec": 90,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 78.0
+            },
+            {
+              "outer_usec": 76,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 64.0
+            },
+            {
+              "outer_usec": 70,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 60.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r01-n1024",
+      "count": 1024,
+      "repetition": 1,
+      "returncode": 0,
+      "elapsed_seconds": 1.8482787160028238,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r01-n1024.json.gz",
+      "trace_sha256": "358dd27dcf7f785d39aa71f64e0c86090924e234df2624d26a2d0fda1816de05",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 355580,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 355571.0,
+          "steps": [
+            {
+              "outer_usec": 1988,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1938.0
+            },
+            {
+              "outer_usec": 526,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 511.0
+            },
+            {
+              "outer_usec": 121,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 111.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 47.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 1024,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 137,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 118.0
+            },
+            {
+              "outer_usec": 78,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 66.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 25.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 170,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 161.0
+            },
+            {
+              "outer_usec": 68,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 62.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1023,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 2431,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 2425.0,
+          "steps": [
+            {
+              "outer_usec": 839,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 806.0
+            },
+            {
+              "outer_usec": 87,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 75.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 58,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 2296,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 2290.0,
+          "steps": [
+            {
+              "outer_usec": 484,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 426.0
+            },
+            {
+              "outer_usec": 85,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 75.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 552561,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 7,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 552552.0,
+          "steps": [
+            {
+              "outer_usec": 1806,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1755.0
+            },
+            {
+              "outer_usec": 136,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 121.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 160,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 136.0
+            },
+            {
+              "outer_usec": 121,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 108.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 111,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 93.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 326061,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 326052.0,
+          "steps": [
+            {
+              "outer_usec": 366,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 331.0
+            },
+            {
+              "outer_usec": 4403,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 4372.0
+            },
+            {
+              "outer_usec": 186,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 156.0
+            },
+            {
+              "outer_usec": 102,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 86.0
+            },
+            {
+              "outer_usec": 106,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 92.0
+            },
+            {
+              "outer_usec": 89,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 78.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 74,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 55.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r01-n0512",
+      "count": 512,
+      "repetition": 1,
+      "returncode": 0,
+      "elapsed_seconds": 0.5889168740031892,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r01-n0512.json.gz",
+      "trace_sha256": "dfcbd78d7eb34bdb3d2bf8f857390b8414b7ad9e0cb1a6bd1984f05329eb874c",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 46443,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 46436.0,
+          "steps": [
+            {
+              "outer_usec": 2235,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 2197.0
+            },
+            {
+              "outer_usec": 73,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 63.0
+            },
+            {
+              "outer_usec": 90,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 80.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 70,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 62.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 3,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 512,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 89,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 77.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 511,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 960,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 957.0,
+          "steps": [
+            {
+              "outer_usec": 368,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 354.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 82,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 73.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 55.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 117,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 110.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 47.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 925,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 922.0,
+          "steps": [
+            {
+              "outer_usec": 419,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 398.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 82,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 75.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 70501,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 70492.0,
+          "steps": [
+            {
+              "outer_usec": 1155,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1109.0
+            },
+            {
+              "outer_usec": 113,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 100.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 35382,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 35373.0,
+          "steps": [
+            {
+              "outer_usec": 266,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 234.0
+            },
+            {
+              "outer_usec": 83,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 74.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 168,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 157.0
+            },
+            {
+              "outer_usec": 73,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 65.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r01-n0064",
+      "count": 64,
+      "repetition": 1,
+      "returncode": 0,
+      "elapsed_seconds": 0.2724091470008716,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r01-n0064.json.gz",
+      "trace_sha256": "9158c1bc04a7ea399e9e5218d2fe5c47f652a2c7b0d3fbf328e974f5600f9874",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 305,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 301.0,
+          "steps": [
+            {
+              "outer_usec": 884,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 859.0
+            },
+            {
+              "outer_usec": 85,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 74.0
+            },
+            {
+              "outer_usec": 125,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 113.0
+            },
+            {
+              "outer_usec": 55,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 48.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 1,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 64,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 129,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 116.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 39.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 63,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 126,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 124.0,
+          "steps": [
+            {
+              "outer_usec": 2636,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 2615.0
+            },
+            {
+              "outer_usec": 83,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 74.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 24.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 100,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 94.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 119,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 116.0,
+          "steps": [
+            {
+              "outer_usec": 243,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 228.0
+            },
+            {
+              "outer_usec": 47,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 477,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 475.0,
+          "steps": [
+            {
+              "outer_usec": 525,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 508.0
+            },
+            {
+              "outer_usec": 61,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 55.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 208,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 206.0,
+          "steps": [
+            {
+              "outer_usec": 99,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 89.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 33.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 27.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r02-n0064",
+      "count": 64,
+      "repetition": 2,
+      "returncode": 0,
+      "elapsed_seconds": 0.2755703810034902,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r02-n0064.json.gz",
+      "trace_sha256": "d9502ff40600c330b8267c2a990316a70fc6a59cba5f1f4ce5aa8d6404bc5fd4",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 301,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 298.0,
+          "steps": [
+            {
+              "outer_usec": 1323,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 1257.0
+            },
+            {
+              "outer_usec": 134,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 123.0
+            },
+            {
+              "outer_usec": 182,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 172.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 126,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 119.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 33.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 1,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 64,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 75,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 64.0
+            },
+            {
+              "outer_usec": 170,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 154.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 101,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 93.0
+            },
+            {
+              "outer_usec": 58,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 53.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 148,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 140.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 63,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 124,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 122.0,
+          "steps": [
+            {
+              "outer_usec": 215,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 203.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 29,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 23.0
+            },
+            {
+              "outer_usec": 26,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 22.0
+            },
+            {
+              "outer_usec": 27,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 22.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 29,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 25.0
+            },
+            {
+              "outer_usec": 76,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 72.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 116,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 113.0,
+          "steps": [
+            {
+              "outer_usec": 498,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 486.0
+            },
+            {
+              "outer_usec": 47,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 97,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 92.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 174,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 166.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 451,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 449.0,
+          "steps": [
+            {
+              "outer_usec": 779,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 758.0
+            },
+            {
+              "outer_usec": 171,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 161.0
+            },
+            {
+              "outer_usec": 242,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 229.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 334,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 331.0,
+          "steps": [
+            {
+              "outer_usec": 193,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 180.0
+            },
+            {
+              "outer_usec": 64,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 210,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 206.0
+            },
+            {
+              "outer_usec": 74,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 68.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r02-n0512",
+      "count": 512,
+      "repetition": 2,
+      "returncode": 0,
+      "elapsed_seconds": 0.478628552002192,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r02-n0512.json.gz",
+      "trace_sha256": "4ce590230983aa1f8a2b14a8304fc3ece532c40a08427a305736480dddda6d6e",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 37581,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 37574.0,
+          "steps": [
+            {
+              "outer_usec": 1159,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 1127.0
+            },
+            {
+              "outer_usec": 107,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 88.0
+            },
+            {
+              "outer_usec": 390,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 376.0
+            },
+            {
+              "outer_usec": 100,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 90.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 512,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 218,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 200.0
+            },
+            {
+              "outer_usec": 121,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 62.0
+            },
+            {
+              "outer_usec": 70,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 60.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 511,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 1358,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 1354.0,
+          "steps": [
+            {
+              "outer_usec": 732,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 713.0
+            },
+            {
+              "outer_usec": 176,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 162.0
+            },
+            {
+              "outer_usec": 186,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 176.0
+            },
+            {
+              "outer_usec": 61,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 53.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 77,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 66.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 957,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 511,
+          "source_build_usec": 954.0,
+          "steps": [
+            {
+              "outer_usec": 556,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 542.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 29,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 23.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 30,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 25.0
+            },
+            {
+              "outer_usec": 28,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 23.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 512,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 71352,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 3,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 71264.0,
+          "steps": [
+            {
+              "outer_usec": 2798,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 2753.0
+            },
+            {
+              "outer_usec": 112,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 99.0
+            },
+            {
+              "outer_usec": 126,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 111.0
+            },
+            {
+              "outer_usec": 494,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 477.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 35538,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                15.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 35530.0,
+          "steps": [
+            {
+              "outer_usec": 289,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 258.0
+            },
+            {
+              "outer_usec": 74,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 64.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 52.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r02-n1024",
+      "count": 1024,
+      "repetition": 2,
+      "returncode": 0,
+      "elapsed_seconds": 1.7485081640043063,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r02-n1024.json.gz",
+      "trace_sha256": "a2ffb346f7343064b9fbe43f5c56852f94bffb0d793342fa41f7677ed6103e21",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 403930,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 403046.0,
+          "steps": [
+            {
+              "outer_usec": 30387,
+              "source_flush_usec": 55.0,
+              "source_rapier_usec": 28172.0
+            },
+            {
+              "outer_usec": 202,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 177.0
+            },
+            {
+              "outer_usec": 85,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 71.0
+            },
+            {
+              "outer_usec": 61,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 69,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 59.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 76,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 66.0
+            },
+            {
+              "outer_usec": 47,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 5,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 432,
+          "remaining_chunks": 0,
+          "retained_rids": 1024,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 164,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 140.0
+            },
+            {
+              "outer_usec": 66,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 54.0
+            },
+            {
+              "outer_usec": 58,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 81,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 70.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 47,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 37.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1023,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 5772,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 10,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 5764.0,
+          "steps": [
+            {
+              "outer_usec": 1756,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1719.0
+            },
+            {
+              "outer_usec": 127,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 110.0
+            },
+            {
+              "outer_usec": 59,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 46.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 2179,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 8,
+          "remaining_chunks": 0,
+          "retained_rids": 1023,
+          "source_build_usec": 2175.0,
+          "steps": [
+            {
+              "outer_usec": 1048,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 1022.0
+            },
+            {
+              "outer_usec": 62,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 91,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 76.0
+            },
+            {
+              "outer_usec": 120,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 108.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 26.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 1024,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 525736,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 525727.0,
+          "steps": [
+            {
+              "outer_usec": 1911,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 1875.0
+            },
+            {
+              "outer_usec": 112,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 100.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            },
+            {
+              "outer_usec": 38,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 147,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 137.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 26.0
+            },
+            {
+              "outer_usec": 27,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 23.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 250819,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                31.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 250811.0,
+          "steps": [
+            {
+              "outer_usec": 383,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 289.0
+            },
+            {
+              "outer_usec": 86,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 72.0
+            },
+            {
+              "outer_usec": 74,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 63.0
+            },
+            {
+              "outer_usec": 94,
+              "source_flush_usec": 34.0,
+              "source_rapier_usec": 48.0
+            },
+            {
+              "outer_usec": 79,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 67.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 39,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 31.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    },
+    {
+      "id": "r02-n2048",
+      "count": 2048,
+      "repetition": 2,
+      "returncode": 0,
+      "elapsed_seconds": 10.08925586300029,
+      "timeout": false,
+      "trace_file": "terrain-chunk-scaling-01-traces/r02-n2048.json.gz",
+      "trace_sha256": "7b7ca3ba54311ca715ff80a318fc15fe1b3075a9c5a80972b8864fb64f0b87b6",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 2221950,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 6,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2221939.0,
+          "steps": [
+            {
+              "outer_usec": 12001,
+              "source_flush_usec": 5.0,
+              "source_rapier_usec": 9165.0
+            },
+            {
+              "outer_usec": 164,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 147.0
+            },
+            {
+              "outer_usec": 166,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 155.0
+            },
+            {
+              "outer_usec": 65,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 34,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 47.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 40.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 3,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 94,
+          "remaining_chunks": 0,
+          "retained_rids": 2048,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 147,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 129.0
+            },
+            {
+              "outer_usec": 66,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 48,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 42.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 61,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 56.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 40.0
+            },
+            {
+              "outer_usec": 55,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 31,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 27.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2047,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 10033,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 131,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 9913.0,
+          "steps": [
+            {
+              "outer_usec": 1492,
+              "source_flush_usec": 42.0,
+              "source_rapier_usec": 1380.0
+            },
+            {
+              "outer_usec": 164,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 143.0
+            },
+            {
+              "outer_usec": 83,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 71.0
+            },
+            {
+              "outer_usec": 58,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 48.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 46.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 45.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 6602,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 9,
+          "remaining_chunks": 0,
+          "retained_rids": 2047,
+          "source_build_usec": 6594.0,
+          "steps": [
+            {
+              "outer_usec": 781,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 746.0
+            },
+            {
+              "outer_usec": 117,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 102.0
+            },
+            {
+              "outer_usec": 67,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 56.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 92,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 81.0
+            },
+            {
+              "outer_usec": 55,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 47.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 2048,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 4692614,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 8,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 4692301.0,
+          "steps": [
+            {
+              "outer_usec": 13898,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 13524.0
+            },
+            {
+              "outer_usec": 128,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 114.0
+            },
+            {
+              "outer_usec": 52,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 39.0
+            },
+            {
+              "outer_usec": 79,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 71.0
+            },
+            {
+              "outer_usec": 41,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 37.0
+            },
+            {
+              "outer_usec": 33,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 27.0
+            },
+            {
+              "outer_usec": 40,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 2399237,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                63.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 217,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 2398698.0,
+          "steps": [
+            {
+              "outer_usec": 15702,
+              "source_flush_usec": 5.0,
+              "source_rapier_usec": 13753.0
+            },
+            {
+              "outer_usec": 203,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 180.0
+            },
+            {
+              "outer_usec": 106,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 90.0
+            },
+            {
+              "outer_usec": 167,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 151.0
+            },
+            {
+              "outer_usec": 138,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 124.0
+            },
+            {
+              "outer_usec": 73,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 61.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    }
+  ],
+  "import": {
+    "command": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/rr002-terrain-dpq497zw",
+      "--import"
+    ],
+    "returncode": 0,
+    "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (4 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  20% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberCellWorld\u001b[39m\u001b[0m\n[  40% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberRapierPhysicsBridge\u001b[39m\u001b[0m\n[  60% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberRigidBodyCoupling\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n",
+    "stderr": ""
+  },
+  "finished_utc": "2026-11-30T16:44:58.362875+00:00"
+}

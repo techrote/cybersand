@@ -22,6 +22,40 @@ RR002 does not duplicate the dependency atlas, deferred-BVH repair programme or
 generic cross-version comparisons. It supplies application questions and fixtures
 that an independently identified candidate can consume.
 
+## Later read-only reconciliation at 16:52 UTC
+
+The companion advanced to `5e3c44ee47e9a183af25dd4af3a872ed5661bfa2`. Its index still
+described research in progress. The following are **companion-reported measurements
+and source findings**, inspected from that immutable repository tree; they are not
+additional RR002 executions or final companion qualification.
+
+- The [static compound removal experiment](https://github.com/techrote/cybersand/blob/5e3c44ee47e9a183af25dd4af3a872ed5661bfa2/docs/research/rapier-renaissance-001/experiments/query-anchor-removal.md)
+  reports that official addon 0.36.1 leaves removed shape-index-0 geometry query-visible
+  on a two-shape static body, with a dynamic collision witness. Matching accepted
+  0.35.2 controls pass. The [source explanation](https://github.com/techrote/cybersand/blob/5e3c44ee47e9a183af25dd4af3a872ed5661bfa2/docs/research/rapier-renaissance-001/upstream/static-compound-lifecycle.md)
+  identifies loss of the compound anchor handle. This intersects CyberSand's real
+  incremental terrain update path and supplies an application qualification case.
+  RR002 does not infer that all newer geometry operations fail or run another repair programme.
+- That same source review establishes a representation distinction: retaining a
+  Godot shape RID under static compound aggregation need not retain a separate
+  Rapier collider. A candidate comparison must observe underlying mutation work
+  and contacts instead of treating unchanged Godot resource count as unchanged
+  backend topology.
+- The [foundation mechanics study](https://github.com/techrote/cybersand/blob/5e3c44ee47e9a183af25dd4af3a872ed5661bfa2/docs/research/rapier-renaissance-001/experiments/foundation-mechanics.md)
+  reports equal motion in a resting support control but different contact-impulse
+  reports: about 20.416668 in the accepted arm versus 16.333334 in the modern arm,
+  whose reference is `m*g*dt = 16.333333`. The inspected explanation is removal of
+  a warm-start reporting contribution, not a 25% change in actual body support.
+  Future pressure/fracture/energy telemetry must calibrate reporting semantics
+  independently of body trajectories.
+
+RR002 in turn contributes two new mutation questions: detaching a pinned body
+can lose actual constraint participation despite a nominal PIN type; incremental
+erosion with changing centre of mass can expose contact-state continuity problems.
+The structural dossier retains the controls and subsequent causal refinements.
+These are application-specific qualification inputs, not a request to change the
+companion's selected workstream or production runtime.
+
 ## Application questions for upstream expertise
 
 | Application evidence/requirement | Complementary question | Qualification needed |

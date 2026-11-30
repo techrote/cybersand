@@ -20,12 +20,12 @@
       "name": "Local exact shape reuse and bounded mutation batches",
       "evidence_class": "Measured experimental benefit plus source mechanism",
       "reference": "structural/measured-findings.md",
-      "basis": "Canonical connected 512-rectangle plate: full replacement plus eight steps 77.802 ms, exact diff 14.320 ms, detached replacement 11.543 ms. Small 64-shape diff was not faster. Wrapper source also identifies repeated derived-state visits, without a measured CPU attribution.",
+      "basis": "Connected 512-rectangle plate initial full replacement plus eight steps 77.802 ms versus exact diff 14.320 ms; the 64-shape diff was not faster. Follow-up rejects detached rebuild for pinned bodies and identifies COM/contact offsets even in exact-delta and unchanged-geometry paths.",
       "argument_for": "Reuse unchanged exact geometry and update derived state once at a defined transaction boundary.",
       "argument_against": "Contact history, shape ordering, queries, sleeping and joints can change even when occupied union is identical; deferred work can move cost into later steps.",
-      "next_experiment": "Matched real M 4 packets under pinned joints, dense contact, repeated erosion and fresh queries; instrument wrapper phases and retain complete transition/settling cost.",
+      "next_experiment": "Qualify working joints and mass/contact revision together with exact geometry reuse; instrument wrapper phases and retain complete transition/settling cost.",
       "assessment": {
-        "physical_correctness": "Independent union, mass and momentum oracles; qualify contacts rather than assume equivalence.",
+        "physical_correctness": "Require correct support after mass-only COM updates, actual joint participation, union/moment checks and acknowledged fresh queries.",
         "computational_cost": "Large measured high-complexity opportunity; small packets and full settling remain separate.",
         "integration_complexity": "Moderate bridge cache work; a bulk API adds wrapper qualification.",
         "reliability": "No stale RID, partial install, invalid sleeping contact or lifetime violation.",
@@ -38,7 +38,7 @@
         "upstream_relationship": "Ask companion about upstream bulk mutation, stable identifiers and repaired deferred work."
       },
       "disposition": "Draft/HOLD hypothesis; no production implementation",
-      "qualification_update": "Fresh24 pinned trials reject detached rebuilding: anchor error about48pixels despite nominal PIN type, while full replacement and exact delta remain within1.52588e-5pixel. Retain timing only as a mechanically invalid experimental arm."
+      "qualification_update": "Detached anchor error reached 48.0267 cells despite nominal PIN type; explicit fixture-pin reconstruction restored the tested anchor. Repeated COM changes require contact invalidation qualification before local reuse can be promoted."
     },
     {
       "id": "ARCH-GEO-02",
@@ -61,6 +61,54 @@
         "platform_portability": "Shape support varies across backend and Web runtimes.",
         "maintenance": "Multiple oracles/converters raise ongoing cost.",
         "upstream_relationship": "Upstream compound, convex and query features may widen options without selecting one."
+      },
+      "disposition": "Draft/HOLD hypothesis; no production implementation"
+    },
+    {
+      "id": "ARCH-GEO-03",
+      "name": "Explicit mass/contact revision transaction",
+      "evidence_class": "Measured signed defect, diagnostic countercontrol and source-supported mechanism",
+      "reference": "structural/evidence/extended-01/cargo-mass-only-01.json",
+      "basis": "Unmodified public M4 bridge with constructed admitted Cargo shift has unchanged 512 rectangles and mass 1600, but about+0.594833-cell support gap; reverse COM shift gives about 0.595276-cell penetration. Boundary rays stay correct; the filter-hook control removes both.",
+      "argument_for": "Track and invalidate contact state when COM changes even if geometry handles and union remain unchanged.",
+      "argument_against": "A broad cache reset can increase cost and disturbance; the diagnostic filter-hook changes contact policy and is not a complete repair.",
+      "next_experiment": "Instrument contact-anchor coordinate frames and apply the smallest revision-aware correction under both COM signs, rotation, multiple contacts, joints and changing mass.",
+      "assessment": {
+        "physical_correctness": "Exact mass/COM/inertia plus signed support, contact and query checks; validate without relying solely on nominal handles.",
+        "computational_cost": "Measure invalidation and later solve/settling cost; preserve delta savings only if physical outcomes hold.",
+        "integration_complexity": "Potentially narrow wrapper/core change, but requires precise derived-state ownership.",
+        "reliability": "Exercise retirement, detachment, shape replacement, sleeping and deferred maintenance under the accepted repair.",
+        "determinism": "Contact refresh may alter warm starts and trajectories; define candidate comparison tolerances explicitly.",
+        "ownership": "Native moments remain authoritative; backend owns contact caches and their revision validity.",
+        "persistence": "Derived contacts need a documented reconstruction policy; serialized COM and anchors must agree.",
+        "authoring": "Changing Cargo and erosion should not create unexplained hovering or penetration.",
+        "platform_portability": "Repeat on Windows/Linux accepted binaries and any later candidate; no owner result exists yet.",
+        "maintenance": "Prefer a precise invariant over permanently enabling a diagnostic collision hook.",
+        "upstream_relationship": "Give companion the application witness and exact COM/contact invariant; no separate upstream repair programme here."
+      },
+      "disposition": "Draft/HOLD; proven bounded failure, repair unqualified"
+    },
+    {
+      "id": "ARCH-GEO-04",
+      "name": "Bound the indivisible terrain installation unit",
+      "evidence_class": "Accepted-runtime adversarial measurement plus source budget inspection",
+      "reference": "structural/evidence/extended-01/terrain-chunk-scaling-01.json",
+      "basis": "One accepted-main 64-cell chunk with 2048 shapes took about 4.983 seconds for full replacement; a cooperative 4 ms allowance is checked between operations. The 512-shape replacement was 71.352 ms while its one-cell erase was about 0.960 ms.",
+      "argument_for": "Batch derived-state work or stage explicitly acknowledged installation so a single chunk cannot silently defeat editing latency goals.",
+      "argument_against": "Staging partial geometry changes collision semantics and may violate native acknowledgement; smaller chunks create other overheads.",
+      "next_experiment": "Attribute one-chunk costs, vary changed fraction at fixed union and specify whether installation is atomic, prepared or incrementally exposed.",
+      "assessment": {
+        "physical_correctness": "No ghost/missing contact or stale query at the declared boundary; use bodies resting on edited terrain.",
+        "computational_cost": "Measure worst observed operation and whole transition; avoid claiming a hard deadline from a cooperative allowance.",
+        "integration_complexity": "Bulk wrapper maintenance may be smaller than an application transaction redesign.",
+        "reliability": "Prepared installs need cancellation, reset and failure-containment rules.",
+        "determinism": "Keep canonical geometry order and explicit activation/acknowledgement time.",
+        "ownership": "Native terrain remains authoritative; pending geometry must not be mistaken for installed state.",
+        "persistence": "Caches/prepared packets reconstruct from saved cells; pending transitions need defined checkpoint treatment.",
+        "authoring": "Show pending/refused work and guarantee a documented editing interaction.",
+        "platform_portability": "Cost and available interfaces differ across desktop/Web; qualify each required platform.",
+        "maintenance": "A new staged state machine adds more obligations than a narrow derived-state batch.",
+        "upstream_relationship": "Ask companion about compound mutation, stable collider identifiers and batched derived-state maintenance."
       },
       "disposition": "Draft/HOLD hypothesis; no production implementation"
     },
@@ -189,7 +237,7 @@
       "name": "Make fragment admission and representation an explicit physical policy",
       "evidence_class": "Source limits and native lifecycle experiments",
       "reference": "structural/requirements-and-opportunities.md",
-      "basis": "M 4 may retain disconnected islands in one compound when split admission is unavailable; shape/edit caps change which edit sequence is admissible.",
+      "basis": "M4 may retain disconnected islands in one compound when split admission is unavailable; shape/edit caps change which edit sequence is admissible.",
       "argument_for": "Lifecycle policy can avoid more work than solver tuning and make capacity behaviour predictable.",
       "argument_against": "Retirement, aggregation or cellular conversion changes motion, material interaction and revisit semantics.",
       "next_experiment": "Bounded repeated fracture with explicit refusals and a complete material/momentum ledger.",

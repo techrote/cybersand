@@ -44,6 +44,14 @@ The empty Linux fixture has no physical owner: it completed 300 native ticks in 
 
 These are single-process hosted reference observations, not repeated platform comparisons. Windows/Linux differences confound CPU, host scheduling, launcher and environment. They cannot support a causal operating-system speed claim. All reported response ages in the retained hosted observations were zero; the initial observer did not yet record the later explicit association Boolean, so the independent audit checks available identities rather than inventing missing observations.
 
+## Second hosted campaign and contradictory timing
+
+The [second hosted campaign](https://github.com/techrote/cybersand/actions/runs/46465351951), at research source `1f5322e865a41d1ca5da77a62586ccebf8c5e78a`, passed seven Linux controls and five runs through the actual Windows portable launcher. It adds the public terrain/save/reload procedure and the two-reset longitudinal smoke fixture. Its [independent audit](evidence/application-hosted-02-audit.json) verifies all twelve retained results. Windows raw configuration and diagnostic text preserve original CRLF bytes, with an explicit `-text` archive attribute rather than silently normalized evidence.
+
+The second Windows host reported an EPYC 9V74 virtual CPU, whereas the first reported EPYC 9V45. The mixed workshop completed **30.0010 steps/s** with native median **11.1332 ms** and inclusive step median **0.2505 ms**, compared with approximately 60 steps/s and 5.3991/0.1420 ms in the first campaign. It observed 600 physics and 600 process callbacks for 300 completed steps. The second Linux mixed run completed **32.0875 steps/s**, with native median **9.8919 ms** and step median **0.2280 ms**. These are distinct hosts and observer revisions; they do not establish an OS effect or an observer regression.
+
+The second Windows runner, four-Water-body, terrain and reset-smoke fixtures remained approximately 60 steps/s. They passed 16, 16, 28 and 64 checks respectively. The meaningful result is successful bounded application/launcher execution alongside substantial mixed-workload timing variability. Neither campaign establishes owner-machine capacity. Original records and package receipts are retained in [Linux evidence](evidence/application-hosted-linux-02) and [Windows evidence](evidence/application-hosted-windows-02).
+
 ## Main-loop cap and observer controls
 
 The ordered main-loop cap experiment used 60, unlimited, 120, 120, unlimited, 60 FPS. The Godot physics-callback setting remained at 60 Hz.
@@ -110,6 +118,16 @@ The corrected probe resets arrays inside the typed subclass. Python and PowerShe
 - One subsequent public Step advanced the manual/physical counter from 300 to 301, native tick from 301 to 302 and explicit Workbench step serial from 0 to 1.
 
 Reloading the authored spawn is expected authoring semantics. This experiment does not establish serialization of the moved live barrel. The example also shows why completion receipts and log diagnostics belong in research tools: process exit alone is an inadequate oracle.
+
+## Reactive entry and a retained process interruption
+
+The fresh `reactive-entry-02` variant observes four ordinary barrels entering the accepted Water/terrain fixture with authored lava, sodium, gunpowder and fire enabled. It uses 30 warm-up and 600 measured physical steps, two requested native workers, a 60 Hz callback target and 1/60-second numerical step. It completed **51.5048 steps/s**, native median **8.9912 ms**, inclusive Rapier-step median **0.1595 ms**, and all 17 checks. All 600 response batches matched their observed snapshot; all 2,400 body actions had ordinal sample age zero and no recorded refusal. [Original summary](evidence/application-local-01/reactive-entry-02/summary.json), [independent audit](evidence/application-local-01/reactive-completed-audit.json).
+
+This is an active-material workload, not an equal-work comparison with an inert reservoir. The measured window scanned 1,059,546 cells in aggregate, with 16–40 material-phase jobs per step. Those job counts are not unique active blocks. Observed Wave Water quantity changed from 10,928,793 to 11,096,224 between measured steps 31 and 630. This single field is not a closed total-material ledger: reactions, phase changes and other native reservoirs are not exhaustively counted by this observer. It would be incorrect to diagnose conservation failure or infer a specific reaction from that change alone.
+
+The first otherwise source/runtime/config-identical attempt ended with **SIGKILL (exit −9)** after 15.7422 seconds, without runner timeout or final result. No cause is established; no kernel/OOM diagnosis is available. Its 240 retained sample rows, steps 31–270, exactly match the completed repeat's selected body states, sleeping flags, coupling actions, native work/contact counters and Wave observations. Wall timings and publication serials are outside that equality projection. [Prefix review](evidence/application-local-01/reactive-prefix-review.json).
+
+The original failure remains an incomplete experiment. The directory auditor now detects attempted-process metadata without a final result, so such a run cannot disappear silently from aggregate validation. The [expected rejection record](evidence/qualification/expected-rejected-reactive-interruption.json) records that behaviour. The successful repeat does not explain the signal or retroactively complete the first attempt.
 
 ## Limits and next evidence
 

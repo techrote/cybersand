@@ -22,11 +22,12 @@ import tempfile
 import time
 import zipfile
 
-from fixture_geometry import PARTITIONS, fixture, oracle, erosion_sequence
+from fixture_geometry import PARTITIONS, fixture, oracle, erosion_sequence, cargo_cells
 from variant_bridges import generate
 
 VARIANTS = ["unchanged_control", "full_replace_wake", "exact_diff_wake", "full_replace_restore_sleep",
-            "staged_full_replace_wake", "reverse_full_replace_wake", "detached_full_replace_wake"]
+            "staged_full_replace_wake", "reverse_full_replace_wake", "detached_full_replace_wake",
+            "detached_full_replace_repin", "exact_diff_refresh_transforms", "exact_diff_filter_hook"]
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
 
 
@@ -163,10 +164,11 @@ def main():
     p.add_argument("--settle-steps", type=int, default=600)
     p.add_argument("--after-steps", type=int, default=240)
     p.add_argument("--motion", choices=["rest","free_spin","pinned","slide"], default="rest")
-    p.add_argument("--family", choices=["partitioned_solid","canonical_perforated"], default="partitioned_solid")
+    p.add_argument("--family", choices=["partitioned_solid","canonical_perforated","cargo_shift"], default="partitioned_solid")
     p.add_argument("--sequence-edits",type=int,default=0,help="0 selects the single-edit control; otherwise8..32 top-edge edits")
     p.add_argument("--between-edit-steps",type=int,default=12)
     p.add_argument("--neighbor-bodies",type=int,choices=[0,1,2],default=0,help="additional source-bridge bodies resting on the subject")
+    p.add_argument("--cargo-reverse",action="store_true",help="reverse the prescribed Cargo shift to test the predicted support-error sign")
     p.add_argument("--timeout", type=int, default=90)
     p.add_argument("--keep-stage", type=Path)
     args = p.parse_args()
@@ -177,10 +179,15 @@ def main():
         p.error("experiment exceeds bounded repetitions, steps or timeout")
     if args.family == "canonical_perforated" and any(n not in [64,256,512] for n in args.counts):
         p.error("canonical perforated family defines64,256,512 shapes")
+    if args.family=="cargo_shift" and (args.counts!=[512] or args.motion!="rest" or args.sequence_edits):
+        p.error("cargo_shift is a single unchanged-cover512-shape rest publication")
+    if args.cargo_reverse and args.family!="cargo_shift":p.error("cargo-reverse requires cargo_shift")
     if args.sequence_edits and (not 8<=args.sequence_edits<=32 or args.family!="canonical_perforated" or args.motion!="rest"):
         p.error("repeated erosion requires8..32 edits of canonical_perforated in rest mode")
     if not 8<=args.between_edit_steps<=120:p.error("between-edit-steps must be8..120")
     if args.neighbor_bodies and args.motion not in ["rest"]:p.error("loaded contacts are a rest-mode fixture")
+    if "detached_full_replace_repin" in args.variants and args.motion!="pinned":
+        p.error("explicit pin reconstruction is only defined for the pinned fixture")
     if platform.system() not in ["Linux","Windows"]:
         p.error("frozen accepted artifacts support Linux/Windows x86_64 in this instrument")
     local = Path(__file__).resolve().parent
@@ -230,6 +237,7 @@ def main():
         "method":{"counts":args.counts,"variants":args.variants,"repetitions":args.repetitions,
                   "settle_steps":args.settle_steps,"after_steps":args.after_steps,"motion":args.motion,"family":args.family,
                   "sequence_edits":args.sequence_edits,"between_edit_steps":args.between_edit_steps,"neighbor_bodies":args.neighbor_bodies,
+                  "cargo_reverse":args.cargo_reverse,
                   "source_parameters":"gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
                   "step_timing":"real Rapier call and query flush measured by frozen bridge; sample readback excluded",
                   "limitations":["Isolated physics only; excludes native/cellular/main/presentation costs.",
@@ -288,6 +296,14 @@ renderer/rendering_method="gl_compatibility"
                                 "classification":runtime_classification},
                             "apparatus_manifest_sha256":source_capsule["content_manifest_sha256"]}
                         spec["neighbor_bodies"]=args.neighbor_bodies
+                        if args.family=="cargo_shift":
+                            cargo_before,cargo_after=cargo_cells()
+                            if args.cargo_reverse:cargo_before,cargo_after=cargo_after,cargo_before
+                            spec["original_oracle"]=oracle(before,*dimensions,extra_mass_cells=cargo_before)
+                            spec["changed_oracle"]=oracle(after,*dimensions,extra_mass_cells=cargo_after)
+                            spec["material_operation"]="32 unit-mass noncolliding Sand cargo cells move between empty structural-mask holes; no live World tick"
+                            spec["cargo_direction"]="bottom_to_top" if args.cargo_reverse else "top_to_bottom"
+                            spec["expected_probe_cell_hit"]=True
                         if args.neighbor_bodies:
                             neighbor=[[0,0,dimensions[0],8]]
                             spec["neighbor_rectangles"]=neighbor

@@ -44,3 +44,11 @@ The replacement worktrees remain isolated from production branches. Their common
 Both accepted Linux runtime hashes were reverified against the original content-addressed donor objects after recovery. The new checkouts refer to those exact read-only bytes. No runtime was rebuilt, repinned or relabelled.
 
 The initial filesystem was already nearly full. Evidence and checkpoints are kept compact; generated imports, private profiles and runtime copies do not become repository artifacts. Any subsequent interruption or limitation is recorded here rather than silently folded into successful execution.
+
+## Later interruptions and exact publication
+
+The first reactive entry process ended with SIGKILL without runner timeout or a final result. Its recorded prefix and the completed same-source repeat are retained separately in the [application findings](application-findings.md). No cause is established. A completed repeat does not retroactively complete the interrupted process.
+
+Subsequent disk pressure was addressed by removing only verified duplicate raw copies after exact comparison with committed, recoverable originals. The principal's [197-file comparison](evidence/qualification/redundant-application-raw-reclamation.json) and the computational lane's corresponding record preserve those hashes. Other missions' files were not removed or changed.
+
+Authenticated Git-data publication creates new commit metadata while preserving a verified complete Git tree. The [publication map](evidence/source-publication-map.json) records public checkpoints and known exact local/public tree correspondences. An original run's local checkout hash is retained honestly even when that intermediate commit is not directly resolvable on GitHub. Exact copied observer/runner files, configuration, public frozen production sources and specialist source capsules provide the reproducible experimental identities.

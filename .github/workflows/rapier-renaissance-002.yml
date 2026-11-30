@@ -12,8 +12,38 @@ concurrency:
   group: rr002-research-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: false
 jobs:
-  linux:
+  campaign-selection:
     if: github.head_ref == 'research/rapier-renaissance-002-applied-physics' || github.ref == 'refs/heads/research/rapier-renaissance-002-applied-physics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      requested: ${{ steps.select.outputs.requested }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+          lfs: false
+      - name: Select explicit research campaign
+        id: select
+        env:
+          RR002_EVENT: ${{ github.event_name }}
+          RR002_ACTION: ${{ github.event.action }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          explicit = os.environ['RR002_EVENT'] == 'workflow_dispatch' or os.environ['RR002_ACTION'] == 'opened'
+          changed = subprocess.check_output(['git', 'diff', '--name-only', 'HEAD^', 'HEAD', '--', 'tools/rapier_renaissance_002/campaign-request.json'], text=True).strip()
+          requested = explicit or bool(changed)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('requested=' + str(requested).lower() + '\n')
+          print('Research campaign requested:', requested)
+          print('Documentation-only checkpoints retain the already measured sealed package; update the request or dispatch explicitly for another campaign.')
+          PY
+  linux:
+    needs: campaign-selection
+    if: needs.campaign-selection.outputs.requested == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -50,7 +80,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   windows:
-    if: github.head_ref == 'research/rapier-renaissance-002-applied-physics' || github.ref == 'refs/heads/research/rapier-renaissance-002-applied-physics'
+    needs: campaign-selection
+    if: needs.campaign-selection.outputs.requested == 'true'
     runs-on: windows-2022
     timeout-minutes: 45
     defaults:

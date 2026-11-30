@@ -10,10 +10,16 @@ related-documents: [../README.md, physics-protocol.md, outage-and-evidence.md]
 
 # Structural mechanics, geometry and lifecycle
 
-**Research in progress, Draft/HOLD.** CyberSand needs a backend that can install changing pixel-derived geometry without losing authority, inventing mass, leaving stale contacts or turning local erosion into an unbounded amount of interface work. The present application already makes several deliberate bounded-work choices; those choices must be understood before proposing alternatives.
+**Draft/HOLD applied research.** CyberSand needs a backend that can install changing pixel-derived geometry without losing authority, inventing mass, leaving stale contacts or turning local erosion into an unbounded amount of interface work. The present application already makes several deliberate bounded-work choices; those choices must be understood before proposing alternatives.
 
 ## Navigation
 
+- [Contact refresh findings](contact-refresh-findings.md): mass-only Cargo changes reproduce signed support errors; boundary queries and two contact-refresh controls distinguish the cause.
+- [Extended findings](extended-findings.md): actual pin loss despite nominal PIN, repeated erosion, per-chunk terrain cost, area-limited splitting and the sliding control.
+- [Initial measured findings](measured-findings.md): retained single-edit timing, exact covers, native phases, fragmentation and capacity evidence before the deeper quality controls.
+- [Backend requirements and opportunities](requirements-and-opportunities.md): mandatory outcomes and qualified successor hypotheses.
+- [Owner package](owner-package/rr002-structural-owner-20261130-1656.zip): frozen source and bounded Linux/Windows research runner; separately verified Godot/addon required.
+- [Extended evidence inventory](evidence/extended-01/archive-inventory.json): hashes for every retained trace and source capsule; [compact independent reduction](evidence/extended-analysis.json.gz).
 - [Physics experiment protocol](physics-protocol.md): controlled geometry, mechanical checks, timing boundaries and variant limitations.
 - [Execution reset and evidence retention](outage-and-evidence.md): distinguishes surviving transcript observations from reproducible fresh raw measurements.
 - [Portable source manifest](../../../../tools/rapier_renaissance_002/structural/frozen/manifest.json): byte identities of the frozen public source and accepted runtime provenance.
@@ -53,7 +59,7 @@ Accepted-main terrain is chunked at 64 cells and already matches exact rectangle
 
 The supplementary ObjectShard bridge retains shapes when the rectangle packet is unchanged, including a mass-only cargo update. When rectangles change, it reserves the replacement shapes, clears all old attachments, installs the new cover, explicitly installs mass properties, preserves the old pose and remaining rigid velocity field, frees old shapes and wakes the body. Native batch erosion already preflights the exact post-edit cover before debiting any material, then performs one rebuild. Comparing 32 acknowledged single-cell edits with one 32-cell batch characterizes existing transaction granularity; it does not discover a missing batching implementation. [Bridge mutation](https://github.com/techrote/cybersand/blob/eac25f8f8994ec4d2f52a35862a5ca18b6f1f275/godot/scripts/object_shard_physics_bridge.gd), [batch erosion](https://github.com/techrote/cybersand/blob/eac25f8f8994ec4d2f52a35862a5ca18b6f1f275/native/src/object_shard.cpp).
 
-The research compares unchanged publication, current full replacement, exact shape reuse, reverse-index full removal, and detached-body rebuilding. The last three are isolated hypotheses. Preserving a shape RID does not prove that contact manifolds survive: body-level mass/COM, pose writes and waking still affect the backend. Detaching a body changes its space/contact lifecycle and must eventually be evaluated with joints, callbacks and shared-space ownership before it could inform engineering.
+The research compares unchanged publication, current full replacement, exact shape reuse, reverse-index full removal, and detached-body rebuilding. The last three are isolated hypotheses. Preserving a shape RID does not prove that contact manifolds survive: body-level mass/COM, pose writes and waking still affect the backend. The extended cases now demonstrate both a retained-contact COM error and actual pin loss on detachment. Neither faster method is qualified by its initial one-edit timing. [Contact findings](contact-refresh-findings.md), [constraint findings](extended-findings.md).
 
 ## Fragmentation and structural quality
 
@@ -69,7 +75,7 @@ When a split is refused for capacity, the source deliberately retains the whole 
 
 Reabsorption is explicit authoring conversion, not automatic disposal of small, sleeping or off-screen fragments. It requires low linear/angular motion, a near-quarter-turn orientation, checked destinations and compatible event state. Its source thresholds are `speed <= .25`, `abs(omega) <= .01`, and quarter-turn error at most `.001` radians. These are existing conversion guards, not newly invented physical-quality acceptance thresholds. Long-lived worlds, vehicles and mechanical buildings will need a deliberate persistence/lifecycle policy beyond solver throughput.
 
-## Immediate research questions
+## Questions addressed and still open
 
 1. How much changing-geometry cost belongs to allocation, collider removal, collider addition, mass/readback and the first subsequent solver steps?
 2. Does shape reuse help the whole transition at naturally produced high complexity, or only a synthetic partitioned solid?
@@ -78,13 +84,15 @@ Reabsorption is explicit authoring conversion, not automatic disposal of small, 
 5. Can mass, COM, angular momentum and energy witnesses distinguish representation faults from solver correction?
 6. Do exact geometry alternatives change hydromechanical quadrature even when the collision union and raster occupancy are identical?
 
-The final dossier will distinguish source-proven mechanisms, repeatable measurements, mathematical consequences and unresolved hypotheses. No performance acceptance threshold is inferred from the hosted CPU.
+The linked records distinguish source-proven mechanisms, repeatable measurements, mathematical consequences and unresolved hypotheses. The retained controls substantially answer questions 1–6 within their isolated scope; mixed live application behavior, owner Windows results, direct contact-cache branch instrumentation and production architecture remain unresolved. No performance acceptance threshold is inferred from the hosted CPU.
 
 ## Retained measurements after recovery
 
 The [measured findings](measured-findings.md) interpret the retained runtime, native geometry, admission and lifecycle observations. The [requirements and opportunities](requirements-and-opportunities.md) distinguish mandatory invariants from research hypotheses. Raw evidence and exact apparatus capsules are in [recovered-01](evidence/recovered-01/). The retained address/undefined checks cover both geometry and lifecycle apparatus; leak detection is explicitly disabled.
 
 ## Representation and extension records
+
+- [Owner observation procedure](owner-observation.md) pairs trace replay with support, constraint, erosion and friction diagnostics, and defines the limits of isolated visual evaluation.
 
 - [Geometry alternatives](geometry-alternatives.md) compares exact cover counts, edit history, admission and coordinate-system consequences.
 - [Extended protocol](extended-protocol.md) registers pinned mutation, sustained erosion, sliding, storage-area admission and accepted-main terrain probes.

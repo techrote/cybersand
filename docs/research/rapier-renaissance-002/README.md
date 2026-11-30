@@ -27,19 +27,27 @@ The primary application control is accepted main `2e8d81dd9510657e537e52a6e9e493
 
 | Record | Research purpose |
 | --- | --- |
+| [Executive synthesis](executive-synthesis.md) | Integrated causal findings, application architecture assessment and decision implications |
 | [Workload atlas](workload-atlas.md) / [machine-readable axes](workload-atlas.json) | Everyday, adversarial and future workload definitions; fresh hosted application measurements |
 | [Methodology](methodology.md) | Evidence classes, causal controls and observation limits |
 | [Exact source/runtime identities](source-identities.json) | Accepted control and separately frozen active development |
 | [Application experiment protocol](application-protocol.md) | Ordinary Workbench observation, source custody and public lifecycle controls |
+| [Measured application findings](application-findings.md) | Hosted portability, callback/native-worker controls, reactive entry and terrain lifecycle |
+| [Longitudinal protocol](longitudinal-protocol.md) | Sustained Water operation, repeated reset, sparse observation and complete-work counters |
 | [Structural dossier](structural/README.md) | ObjectShard, geometry, mutation, splitting and lifecycle |
 | [Hydromechanics dossier](hydromechanics/README.md) | Native Water, supplementary Pixelboats, force integration and dynamic quality |
 | [Computational dossier](computational/README.md) | Scheduling, actual worker controls, interface costs and scaling |
 | [Mechanical quality framework](mechanical-quality.md) | Quantitative definitions, physical controls and repeatable owner procedures |
 | [Backend requirements](backend-requirements.md) | Mandatory contracts, quality, reliability, performance and strategic capabilities |
+| [Architecture hypotheses](architecture-hypotheses.md) / [register](architecture-hypotheses.json) | Evidence, counterarguments and eleven evaluation axes for consequential alternatives |
+| [Successor missions](successor-missions.md) / [register](successor-missions.json) | Prioritized proven problems, promising experiments and unresolved architecture |
+| [Recovered historical evidence](recovered-evidence.md) | Earlier measurements, owner records, stress tools, superseded findings and comparability limits |
+| [Companion interface](companion-interface.md) | Read-only RENAISSANCE-001 findings and explicit application qualification questions |
 | [Owner research instructions](../../../tools/rapier_renaissance_002/owner/README.md) | Portable Windows fixture execution and physical evaluation |
+| [Evidence archive guide](evidence-index.md) / [byte manifest](evidence/archive-manifest.json) | Raw custody, failed attempts, exact hashes and reproduction routes |
 | [Execution continuity](execution-continuity.md) | Executor loss, recoverable checkpoints and evidence that could not be retained |
 
-The synthesis, architecture alternatives and prioritised successor register are being developed as further causal experiments finish. Substantive source and raw-evidence checkpoints are committed throughout the session. [Draft/HOLD PR #809](https://github.com/techrote/cybersand/pull/809) is the review route; no mainline merge is performed.
+The synthesis and registers are updated as further causal experiments finish. Substantive source and raw-evidence checkpoints are committed throughout the session. [Draft/HOLD PR #809](https://github.com/techrote/cybersand/pull/809) is the review route; no mainline merge is performed.
 
 ## Accepted runtime control
 
@@ -48,6 +56,10 @@ The inspected accepted control is Godot `4.7.stable.official.5b4e0cb0f`, Godot R
 The fresh [native input verification](evidence/accepted-native-input-equivalence.json) checks all 123 recorded build-input hashes for each accepted Linux and Windows manifest against the frozen source. Each executed fixture separately verifies actual binary bytes. The original native build identity remains distinct from input-equivalent application source; nothing is rebuilt or relabelled as a newer accepted runtime.
 
 ## Retained hosted research package
+
+**Current package:** [hosted campaign 46465351951](https://github.com/techrote/cybersand/actions/runs/46465351951), research source `1f5322e865a41d1ca5da77a62586ccebf8c5e78a`, passed twelve Linux/Windows controls. Download the [Windows artifact](https://github.com/techrote/cybersand/actions/runs/46465351951/artifacts/15398824879), then extract the contained `CyberSand-RR002-Windows-Research.zip`. The inner ZIP SHA-256 is `47518fd33f8ffd7dd8ed7f8c5d511c0be511ba156e4c524096740c792ad30c03`; its [receipt](evidence/application-hosted-windows-02/package-archive-receipt.json) and manifest bind 1,559 files. This package adds terrain and reset-smoke launchers plus the bounded longitudinal fixture. See [owner instructions](../../../tools/rapier_renaissance_002/owner/README.md). It expires on 2027-02-28 under the recorded artifact retention policy.
+
+**Earlier package, retained for provenance:**
 
 [Hosted campaign 46444085870](https://github.com/techrote/cybersand/actions/runs/46444085870) passed its Linux application and Windows package/launcher jobs at research source `cc82db4b24fd2d15a2d49dab092c73a7583d4515`. The [Windows artifact](https://github.com/techrote/cybersand/actions/runs/46444085870/artifacts/15389863435) contains the sealed portable ZIP; its exact [archive receipt](evidence/application-hosted-windows-01/package-archive-receipt.json) binds the original package. Artifact retention expires on 2027-02-28; source and retained measurements remain reproducible repository records. This is headless hosted portability evidence, not owner Windows 11/Ryzen/TITAN RTX or interactive acceptance.
 

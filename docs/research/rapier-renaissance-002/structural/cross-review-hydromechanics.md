@@ -149,3 +149,43 @@ isolation, but does not qualify displaced-volume exchange, ejection, wake
 momentum or full fluid/body conservation. The live Wave controls and future
 moving-boundary experiments are necessary before the same architecture could
 be judged for boats, damaged hulls, pumps or deformable floating structures.
+
+## Follow-up readback, surface and ordering review
+
+The requested actual-property control is now available in hydro checkpoint
+`cdcb2de30a6e9dad69725bb8ff1d8b02485651f7`. Independent structural reduction
+confirms all four covers read back mass 3.5, inertia 210, local and direct COM
+(0,0), zero effective gravity and damping, and disabled sleeping. These are new
+two-step observations of the same setup, not properties retroactively inserted
+into the earlier thirty-second records. [Independent review receipt](evidence/recovered-02/hydro-boundary-independent-review.json),
+[review program](../../../../tools/rapier_renaissance_002/structural/review_hydro_boundary.py).
+
+The additional moving-surface control closes another useful gap. With the same
+24×12 continuous union, native Boolean occupancy hash, pose, velocity, mass and
+inertia, resistance angular impulse is 0.703210 for one rectangle and 0.272305
+for the horizontal 1+11 cover. The volume-only oracle therefore cannot be treated
+as a complete cover-invariant wrench. Surface sample locations, weights and
+wetness reconstruction need their own qualification. The four stationary-Current
+controls have no wake writes and no active numerical wrench clamp. [Hydro surface
+interpretation and raw evidence](../hydromechanics/surface-and-wake-controls.md).
+
+Reversing eight columns of the same 128×64 solid is a different causal control:
+the continuous rectangle multiset, candidate positions, mass, motion and native
+mask remain identical, but traversal changes. Both Wave orders exhaust the
+64-face budget and retain the same summed flux. Independent review finds 128
+different retained face/flux triples between the two results and a 6.566% change
+in horizontal resistance. The smaller unsaturated order pair has identical
+retained flux and resistance. This is evidence about bounded feedback allocation,
+not merely floating-point summation or a changed solid. Reversing body velocity
+produces only a 0.0259% resistance difference, so the forward reduction must not
+be generalized as a symmetric improvement.
+
+This matters directly to future collider retention. The structural exact-delta
+instrument intentionally maintains separate canonical publication order and
+actual server shape order. A force interface should consume an explicitly defined
+material/geometry representation, not accidentally inherit whichever collider
+indices survive a removal. Canonical ordering alone makes results reproducible;
+it does not make a truncated spatial budget physically balanced. A successor
+must evaluate geometry-derived boundary sampling and allocation under the same
+bounded-work contracts. The donor's fixed authored Pixelboats hull is different,
+so none of these paired controls establishes a current live hull-edit defect.

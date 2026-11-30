@@ -1,0 +1,67 @@
+{
+  "allowance_seconds": 600.0,
+  "backoff_seconds": [],
+  "cleanup_reserve_seconds": 10.0,
+  "commands": [
+    {
+      "allowance_seconds": 589.922,
+      "command": [
+        "git",
+        "lfs",
+        "install",
+        "--local"
+      ],
+      "joined": true,
+      "label": "lfs-setup",
+      "log": "lfs-setup.log",
+      "log_bytes": 40,
+      "log_sha256": "4fea4bc2b3b77e0192bd58ef65c3a0c982ecc7409dbffab6873bb6e04be6a875",
+      "pid": 7844,
+      "returncode": 0,
+      "seconds": 0.32799999999997453,
+      "timed_out": false
+    },
+    {
+      "allowance_seconds": 589.594,
+      "command": [
+        "git",
+        "lfs",
+        "pull",
+        "--include=godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll,godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "--exclude="
+      ],
+      "joined": true,
+      "label": "lfs-pull-1",
+      "log": "lfs-pull-1.log",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pid": 6896,
+      "retryable_service_timeout": false,
+      "returncode": 0,
+      "seconds": 2.0160000000000764,
+      "timed_out": false
+    }
+  ],
+  "max_attempts": 3,
+  "objects": [
+    {
+      "actual_bytes": 6901760,
+      "actual_sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8",
+      "bytes": 6901760,
+      "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "sha256": "0fa95cd8b99501b8f428e659d9ec679fce33e969531b50a74b3d4a58df6ba4e8"
+    },
+    {
+      "actual_bytes": 9987072,
+      "actual_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "bytes": 9987072,
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+    }
+  ],
+  "retry_scope": "observed Git LFS batch service timeout only",
+  "schema": "cybersand-lfs-acquisition-v1",
+  "seconds": 2.4529999999999745,
+  "source_commit": "1f5322e865a41d1ca5da77a62586ccebf8c5e78a",
+  "status": "passed"
+}

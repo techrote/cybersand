@@ -2,6 +2,7 @@
 title: RR002 computational opportunity and research register
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-opportunities]
 scope: Evidence-ranked subsequent investigations, counterarguments and qualification cost
 related-documents: [README.md, measured-results.md, wrapper-mutation-source-review.md, cross-review.md, ../backend-requirements.md]
 last-reviewed: 2026-11-30
@@ -19,14 +20,51 @@ qualification; this register implements none of them.
 
 | ID | Workload and question | Current evidence | Recommended next decision |
 |---|---|---|---|
+| C-09 | Changed local COM with retained colliders | Unmodified donor Cargo path separates/penetrates; boundary queries and readbacks pass; two contact-refresh controls remove it | Qualify narrow COM-aware contact invalidation before promoting geometry optimizations |
 | C-01 | Large changing compounds: repeated wrapper housekeeping | Exact nested source path plus structural stage/reverse-removal controls | Test one narrowly instrumented or batched wrapper path against full transition behavior |
-| C-02 | Rigid masks above otherwise idle Water: avoidable versus semantically required work | Native dry-mask witness and visible-state/continuation counterexample | Establish a common-suffix oracle before proposing invalidation changes |
+| C-02 | Rigid masks above otherwise idle Water: avoidable versus semantically required work | Common-suffix/phase intervention resolves the bounded continuation difference | Compare exact no-op certificates while preserving phase, ownership and future behavior |
 | C-03 | Whole-application sample fences and callback pacing | All-body/action/Wave trace agreement across callback controls, inclusive-gap and CPU differences | Qualify owner input/publication latency and graphical contention |
 | C-04 | State transfer for many registered or sleeping bodies | Direct-state substitution negative; exact method's many-proxy local cache positive with order controls | Test the narrow per-call cache in a real application fixture before a broader API |
-| C-05 | Cellular worker allocation and completion policy | Exact-header synthetic tasks with result oracles; source controls | Compare actual World scenes at 1/2/4/6 workers with process CPU and semantic checks |
+| C-05 | Cellular worker allocation and completion policy | Primitive controls plus real Workbench 1/2/4/6 sweep: one slower, no stable winner among 2/4/6 | Measure owner graphical latency and active-region/task demand before choosing a resource policy |
 | C-06 | Empty-world retirement and overlapping candidate spaces | Repeated lifecycle, matched eight-body world layouts, allocator reservation diagnostic | Track phase-aligned resources through repeated real owner adoption |
 | C-07 | Long or unequal-mass assemblies | Executed equal-duration error/energy tradeoffs and constant-count topology controls | Add contacts and measured actuator work before exposing a new solver preset |
 | C-08 | Observability and authoring | Distinct clocks, timer scopes and activity states already proven consequential | Make future qualification output carry identities and completed-work counts by construction |
+
+## C-09 — Preserve contact meaning across local mass-property changes
+
+**Observed correctness problem.** The frozen unmerged ObjectShard M4 public
+bridge retains all 512 collider RIDs when Cargo moves inside unchanged structural
+occupancy. On the accepted backend, a +0.595-cell local COM shift leaves a
+0.594833-cell floor gap; reversing it produces 0.595276-cell penetration. Three
+processes repeat each direction. Immediate pose, mass/COM/inertia readbacks and
+final boundary rays remain correct. The actual frozen native Registry validates
+those independently constructed active Cargo states and identical collision
+packets; no live World transport trajectory is claimed.
+
+**Causal evidence.** Accepted source freezes solver anchors in the COM frame,
+but its contact-recycling guard compares collider pose and does not test the COM
+change. Enabling a noninteracting collision-filter hook, which prevents recycling
+for affected pairs, removes both errors. Reissuing identical local shape
+transforms also removes the forward error but costs substantially more. The
+[source and independent 81-run review](wrapper-mutation-source-review.md) retains
+the chain and experimental limits. This is broader than the proposed exact-diff
+geometry algorithm, but is not an accepted-main ObjectShard feature claim.
+
+**Candidate and counterargument.** A narrow invalidation or anchor-rebasing
+operation could preserve useful contact history while updating its reference
+frame. Invalidating every pair on any mass/inertia edit could impose avoidable
+work and disturb otherwise valid warm starts; rebasing cached quantities can be
+incorrect when geometry, dominance, rotation or contact topology also changes.
+The research hook is not a production collision policy, and no speed or fidelity
+gain is inferred for a not-yet-built repair.
+
+**Qualification.** Preserve owner/session/generation barriers, exact geometry,
+query freshness, mass properties and velocity-field continuity; cover both COM
+directions, loads, sliding/rotating contacts, joints, sleep/wake, repeated edits
+and retirement. Separate pure mass, inertia and COM changes. A future upstream
+fix should be checked on the common corpus and source-bound Windows/Linux/Web
+variants. Authoring and persistence should describe the material/mass change;
+ephemeral backend contact-cache identity must not become authoritative saved state.
 
 ## C-01 — Bound the cost of compound mutation
 
@@ -43,9 +81,12 @@ percentage to those counts.
 **Candidate approaches.** Exact retained-rectangle diff, a wrapper mutation
 transaction that refreshes aggregate flags once, or a cached one-way-shape count
 could address different portions of the work. The structural lane's detach and
-rebuild approach is another control, but changes engine body/collider lifecycle
-and may invalidate joints despite a retained Godot RID. Its speed alone cannot
-qualify it. Existing accepted terrain already uses exact diff per 64-by-64 chunk,
+rebuild approach changes engine body/collider lifecycle and **does invalidate
+attached pins in the measured fixture**, despite a retained Godot RID and nominal
+PIN type. Explicit owner rebind restores that simple constraint; complete authored
+joint reconstruction is unqualified. Exact delta has a separate repeated-COM
+contact defect described under C-09. Neither measured speedup qualifies a direct
+production substitution. Existing accepted terrain uses exact diff per 64-by-64 chunk,
 so a proposal must first identify which application path still pays replacement.
 
 **Strongest argument for.** This is application-specific changing geometry with a
@@ -90,8 +131,19 @@ unchanged occupancy from changed occupancy, while retaining required contact
 observation reset, pressure invalidation and deterministic continuation. It might
 also separate native phases whose mathematical state must advance every semantic
 tick from caches that can be skipped exactly. This is a hypothesis, not a proven
-optimization. The hydromechanical lane owns the exact raw records and common-
-suffix experiments.
+optimization. The hydromechanical lane owns the exact raw records. Independent
+review of 52 continuation/phase-control runs verifies 312 comparisons: repeated
+and retained prefixes have equal cells but Wave rounds 480 versus 180; the same
+later protocol differs in 535 cells. Aligning only the stored phase removes that
+bounded difference, and the phase-480 control reconstructs the repeated-prefix
+trajectory. This locates a cause; it does not qualify general retention.
+
+The frozen PERF Wave v2 candidate is a separate exact-computation question: its
+reviewed patches preserve task selection, rounds and quiet/woken reduction while
+avoiding certified no-op calculations. That is compatible with this finding.
+Its reported parity belongs to its actual fixtures, with a newly identified
+moving-mask harness coverage limit documented in the
+[historical inventory](../recovered-evidence.md) and hydro cross-review.
 
 **Arguments.** The cost has a concrete pre-backend origin and could affect resting
 structures, off-screen fragments and boats near Water. Conversely, continued
@@ -190,10 +242,15 @@ nine-thread addition. Godot's own WorkerThread pool is also resident in the
 minimal process. Summing all configured or resident threads would overstate
 simultaneous CPU demand.
 
-A matched actual-World comparison at 1/2/4/6 native workers should preserve
-semantic state and record task distribution, process CPU, completed physical
-steps, waiting, input/publication latency and render behavior. Test a higher count
-only if those measurements leave a useful question. The owner has six physical
+The principal's matched actual-Workbench comparison at 1/2/4/6 native workers
+preserves selected physical/action observations. One worker is slower in this
+mixed fixture, while two, four and six have no stable whole-application winner.
+The native phase can improve without a matching completed-step improvement;
+the callback/sample fence remains part of the transaction. This hosted headless
+result supplies no graphical latency or preferred owner-machine count.
+Further resource experiments should record task distribution, process CPU,
+completed physical steps, waiting, input/publication latency and render behavior.
+Test a higher count only if those measurements leave a useful question. The owner has six physical
 cores and twelve SMT threads; the hosted nine-CPU EPYC exposure is different.
 Static worker limits can help one material mix while harming another. Adaptive
 allocation adds state and reproducibility complexity and is a later hypothesis.
@@ -220,11 +277,15 @@ Creation/destruction, stale RIDs, queries, callbacks, failure quarantine and
 repeated reset must remain correct. This is closely related to upstream wrapper
 lifecycle and can be posed to RENAISSANCE-001 without repeating its join repair.
 
-Multiple-space resources are a separate question. Prepared adoption intentionally
-retains the old owner while a private candidate world is checked. Those pools can
-coexist while mostly sleeping. The multiple-space protocol measures residency,
-sequential work and teardown; it does not establish concurrent scheduling or a
-case for removing transactional staging. Future world partitioning would also
+Multiple-space resources are a separate question. Prepared physical adoption
+intentionally retains the old graph while a private `World2D` candidate is checked;
+its native replacement is a separate `World` with a distinct pool lifetime.
+Inactive native areas can also retain their original World and pool, but the
+accepted persistent-area contract is actor-free. The
+[resource ownership review](resource-ownership.md) distinguishes these classes.
+Their pools can coexist without running simultaneously. The multiple-space
+protocol measures residency, sequential work and teardown; it does not establish
+concurrent scheduling or a case for removing transactional staging. Future world partitioning would also
 need cross-world contact, joint, persistence and owner-transfer rules. Chunking
 terrain bodies inside one world already avoids creating a pool per terrain chunk.
 
@@ -289,7 +350,8 @@ requirement for research, not a proposal to put every counter into the normal UI
 ## Questions for the companion mission and later investigations
 
 RENAISSANCE-001 can clarify which candidate wrappers already support safe batched
-shape mutation, aggregate one-way flags, explicit pool control, efficient empty-
+shape mutation, correct contact refresh after COM-only changes, aggregate one-way
+flags, explicit pool control, efficient empty-
 world reset, batched authoritative state access, and stable constraint/motor
 parameters. Those answers should be tested against this workload corpus rather
 than used to choose a migration in advance.

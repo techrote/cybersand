@@ -70,6 +70,29 @@ The first wake attempt used `resolve_overlaps=false` and inadvertently excluded 
 
 This does not establish a current live Pixelboats geometry-edit defect: the donor's authored hull has a fixed six-proxy order and different dimensions. It does establish that a future geometry representation, large hull or bounded-feedback policy must qualify order and budget behaviour. Sorting proxies to favour one demonstration would not solve the physical representation question. Candidate alternatives include geometry-derived boundary sampling, balanced budget allocation, and explicitly separated observation/feedback transactions; each needs cost, conservation, determinism and moving-Water evaluation.
 
+## Independent source-equation replay identifies the complete measured mechanism
+
+A separate standard-library [Python replay](../../../../tools/rapier_renaissance_002/hydromechanics/wake_replay.py) reproduces **every recorded face-flux value, wake diagnostic and resistance/mean-flow result** in all twelve corrected witnesses. Its 150 checks pass against the retained native raw bytes. This is an executed mathematical model cross-checked against native measurements, not another native measurement or a throughput benchmark. [Model metadata](evidence/wake-replay-01/wake-replay-metadata.json) · [Results](evidence/wake-replay-01/wake-replay-results.json) · [Checks](evidence/wake-replay-01/wake-replay-checks.json)
+
+The large body spans x = 64…192, so the reconstructed row gauges are at integer cells **63 and 193**. Left-facing wake nodes write face x = 61; the velocity sampled at gauge 63 averages faces 62 and 63, missing those writes. Right-facing nodes write face 193; gauge 193 averages faces 192 and 193 and therefore sees the right-side feedback. For full Water cells, the source conversion is
+
+\[
+u(x,y)=\frac{q(x-1,y)+q(x,y)}{2\cdot4096\cdot255}\frac{N_{substeps}}{\Delta t}.
+\]
+
+In these prepared adapter fixtures, `N_substeps=1`, the native default selected by the recorded construction options. The separate C++ active-Water corpus explicitly uses two substeps; those configurations must not be conflated. Subsequent row interpolation and surface integration turn the right-side writes into mean sampled flow **0.15686275 cells/s**, while the left-budgeted large witness reports zero. This exactly explains the different resistance components. It also explains why equal total applied flux does not imply equal body forcing. [Gauge source](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/godot/native_extension/workbench_hydromechanics.inc) · [Default substeps](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/native/include/cybersand/wave_flow.hpp)
+
+Two explicitly theoretical interventions separate competing explanations:
+
+| Source-model intervention | Result for large ascending/descending columns | What remains unresolved |
+|---|---|---|
+| Observe the unchanged field before feedback | Both resistance impulses are −7.1680002 | The two fluid-feedback fields still differ; transaction semantics, physical lag and reciprocal exchange need qualification |
+| Evaluate every current candidate in this finite model | Both have 192 changed faces and resistance −6.6973472 | Existing bounded-work contracts are relaxed only in the model; no production budget increase is proposed |
+
+Even the all-candidate counterfactual does not make every representation equivalent. One large proxy produces 128 changed faces, whereas eight columns produce 192, because the source clamps each wake edge to 32 candidate nodes. Equal resistance in this particular field therefore does not prove equal subsequent fluid evolution. The counterfactual narrows the causal explanation; it does not select a successor algorithm or erase the cost of additional work.
+
+The replay is deliberately restricted to the measured axis-aligned, fully submerged rectangular unions, initially stationary Water of mass 255, and zero angular velocity. It is not a general duplicate native solver. Rotated, partially wet, moving and reacting environments remain successor controls.
+
 ## Actual accepted-Rapier body-property readback
 
 The structural review requested actual properties rather than only intended setup metadata. A separate four-case, two-step diagnostic records identical mass **3.5**, inertia **210**, local/direct COM **(0,0)**, gravity scale and effective gravity **zero**, linear/angular damping **zero**, `can_sleep=false` and `is_sleeping=false` for all four equivalent covers. Direct inverse mass and inertia agree as well. The 33 apparatus checks pass. [Readback archive](evidence/dynamics-readback-01/archive-manifest.json)

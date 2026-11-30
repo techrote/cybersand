@@ -45,6 +45,7 @@ def fixture(count, family):
     mask = [[not (y % 2 and x % 2 and 1 <= x < holes*2) for x in range(width)] for y in range(height)]
     before = row_cover(mask)
     assert len(before) == count
+    if family == "cargo_shift":return before,[r[:] for r in before],[width,height]
     mask[0][0] = False
     after = row_cover(mask)
     return before, after, [width,height]
@@ -85,7 +86,12 @@ def erosion_sequence(count, family, edits):
     return result
 
 
-def oracle(cover, width=32, height=16):
+def cargo_cells():
+    before=[[x,1] for x in range(1,60,2)]+[[1,3],[3,3]]
+    return before,[[x,32-y] for x,y in before]
+
+
+def oracle(cover, width=32, height=16, extra_mass_cells=None):
     occupancy = [0] * (width * height)
     for x, y, w, h in cover:
         assert w > 0 and h > 0 and 0 <= x < x+w <= width and 0 <= y < y+h <= height
@@ -94,8 +100,14 @@ def oracle(cover, width=32, height=16):
                 occupancy[cy*width+cx] += 1
     assert max(occupancy, default=0) <= 1, "overlapping rectangles are not an equivalent partition"
     cells = [(at % width + .5, at // width + .5) for at, n in enumerate(occupancy) if n]
+    extra_mass_cells=extra_mass_cells or []
+    assert len({tuple(p) for p in extra_mass_cells})==len(extra_mass_cells)
+    for x,y in extra_mass_cells:
+        assert 0<=x<width and 0<=y<height and occupancy[y*width+x]==0
+        cells.append((x+.5,y+.5))
     mass = len(cells)
     com = [math.fsum(c[k] for c in cells)/mass for k in [0, 1]]
     inertia = math.fsum((x-com[0])**2 + (y-com[1])**2 + 1/6 for x, y in cells)
     return {"mass": mass, "com": com, "inertia": inertia, "union_sha256": hashlib.sha256(bytes(occupancy)).hexdigest(),
-            "bounds": [width, height], "rectangle_count": len(cover), "unit_cell_inertia": 1/6}
+            "bounds": [width, height], "rectangle_count": len(cover), "unit_cell_inertia": 1/6,
+            "mass_extra_cells":extra_mass_cells}

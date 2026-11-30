@@ -3,6 +3,7 @@
   "reason": "The executor outage removed initial temporary Git objects. Recovered checkpoints were published through the GitHub data API; commit metadata differs, while each entire Git tree was verified identical.",
   "repository": "techrote/cybersand",
   "branch": "research/rr002-computational",
+  "coverage": "Published checkpoints through local 22cef3cd6d2f62f860de299c2d48486a969f0d24; this inventory's own later commit is not self-referential.",
   "checkpoints": [
     {
       "local_commit": "6f42825e7e8a6fc64dcd1a031cd5b4c95747f9ef",
@@ -28,6 +29,126 @@
       "local_commit": "e2130971629af9531ea56517af133c67e96ce998",
       "remote_commit": "200c7f83572c1c9c6dd9dce45396dbcf54afa7d2",
       "tree": "02160b6904b6cd816206074663786b46885d9e40"
+    },
+    {
+      "local_commit": "1bd9e896c0733305d951ef8eca75f220d641c08b",
+      "remote_commit": "1eeb3641860fcd561468abd45c5df66b44b6713f",
+      "tree": "c27b7a9f260a5b5c3c9a2d4c33f53b5934b870cb"
+    },
+    {
+      "local_commit": "31b58bf722acc68aecd127e39363f4f1b3d32ea3",
+      "remote_commit": "14e97add7598bec8c909aafd30d3fb4477350e70",
+      "tree": "95bbcbdeda2ed53a3149505887ff3fc2d37d011e"
+    },
+    {
+      "local_commit": "feb703286c450b84e53d4105a86c12ff40bad7e3",
+      "remote_commit": "7cfc6674e4b82cc986dc8a47cb4f1564ed6c78e6",
+      "tree": "f603392a2a8fc6fc25bf6ff635b51ac53b4c1da2"
+    },
+    {
+      "local_commit": "b3878e5e088e9a1a65ab0ea57bed828831f9f0a1",
+      "remote_commit": "aa62c91ceefd06619982d7cfbdc772ed5598052c",
+      "tree": "fdc1aad21762396709b80d44ca833b5bdd8027b2"
+    },
+    {
+      "local_commit": "2132d4751ea21fe89bbcd745afe510e1faa5de32",
+      "remote_commit": "5e4deda6921d427b479093caa84da3a9c1739a69",
+      "tree": "092ea5d1702a288143ca7f684208cff62a7f82ce"
+    },
+    {
+      "local_commit": "7e8e15c13476cf62169e7539acca848a889016f2",
+      "remote_commit": "13bd9cb5fccae1732071e7a8447f215b8592f75e",
+      "tree": "b25c50ac80dda1fd55dbab810e533a4f72e6eb11"
+    },
+    {
+      "local_commit": "4f970ffe42950d28f04937ca4fac7f361ab59512",
+      "remote_commit": "496254166f4fb0c363ac68671916197d8010ccf0",
+      "tree": "3cb75051baed9891fc5ba7bead62d8e7952c0c12"
+    },
+    {
+      "local_commit": "cc312ddf6ebf77805f7d22105ae7a5d25e32f6bc",
+      "remote_commit": "9e4874e3916921320c903b5f3b228cebf2c2871e",
+      "tree": "43dd8d820d60681014bf8a4d734cdb7e4a826e3f"
+    },
+    {
+      "local_commit": "a54b72e2cf54355d6ba4271f721200d7001a0ed1",
+      "remote_commit": "e59a39883f249566636b904c8b74d3792e80b362",
+      "tree": "76da5e16e8d1e1944295953f0f6ed7929f5c3896"
+    },
+    {
+      "local_commit": "1a4cbc60d9e5fdda94e0c9a8117fa15770fed06e",
+      "remote_commit": "5130679cf4558ec387460a89e10632e2093771df",
+      "tree": "d5eb38e803869773bab0db34ba71563947d5e42c"
+    },
+    {
+      "local_commit": "786ab8d6ffd58ce8c404cc23184f5a49baaec29f",
+      "remote_commit": "2c1df0934218b924a3233e8a74412da6ec9af7d6",
+      "tree": "e4e147cbd2924c6262e5efa40a14e74f37b0d9a6"
+    },
+    {
+      "local_commit": "dd6668721884d716196f04a246b138f34b10f945",
+      "remote_commit": "b00620c9164319fb00c40d2aaca411de27c8022f",
+      "tree": "e082602ea7ed85d8f9b64ac04217e055325bd1c9"
+    },
+    {
+      "local_commit": "5b97f3f44598732b5f5a79fc6850518305b5e5fb",
+      "remote_commit": "eb7303e3d85056bf439947e1357efac473766584",
+      "tree": "5e5cbb4a64bb859b79f52a73ba90ca7d259290db"
+    },
+    {
+      "local_commit": "14f51d1112185fae35bd11f450cf56687146c976",
+      "remote_commit": "eb97a84ac997d071ecaba54e81200eb98fd63826",
+      "tree": "062415d1fced435abe9ecd82d26ffa3fecae209e"
+    },
+    {
+      "local_commit": "7f7a7ba1467e92ebe10b7a105020ce8626d73baa",
+      "remote_commit": "09c559590199601b5e486e85768bc89b277f625f",
+      "tree": "3906171ee3bc0adc2ed3eb434e72d89445d9d151"
+    },
+    {
+      "local_commit": "80a8d80e715b16088a85484dad7d2d5fba6ec0dc",
+      "remote_commit": "2452332808d52bfcee1682bae25fc16bad905015",
+      "tree": "0fa0f43ec7fe971ab86e977e1f679ffa4b2e9919"
+    },
+    {
+      "local_commit": "4931ce07030e029c1fcb68c4b349ba4afe243735",
+      "remote_commit": "8dd40d95538b3d637a2a731e856c670fb1ab7397",
+      "tree": "5e32450aaf6b72db4be15d6e1f88f143ebe613ea"
+    },
+    {
+      "local_commit": "04e83638fe3974cdba9d72e2f5b5e7f2896852fb",
+      "remote_commit": "8ef7c8e48886fe3264f757efa57cfac64c9c1358",
+      "tree": "adf7c27530c6949d5d4e2f3226b8536a7bdda02e"
+    },
+    {
+      "local_commit": "26fa24d43624de288ebd6b731f82c832bbbcedf4",
+      "remote_commit": "893280c3c5be7ac84a3d446c26aa7fee05e05e50",
+      "tree": "85ec3c206660d871c8cb5d39fc9946efd3bbc4f1"
+    },
+    {
+      "local_commit": "94512b7ba9031b5a82dde83002e913f3d9b23594",
+      "remote_commit": "158f5ee21bf69c98f8d7a1b5a9873304e98e6542",
+      "tree": "1a04675f83e4a72c73b62304233758bba3751856"
+    },
+    {
+      "local_commit": "26c483a4bc7b9d2fe8b1e762fae36e861e6f755d",
+      "remote_commit": "88e709405109d53b2b54a5db5ac4553206f780d3",
+      "tree": "94249c30b85b49f6bdd89c03e2168a07ef11447e"
+    },
+    {
+      "local_commit": "790eb983e04888d4203e8c3032d092ead435928b",
+      "remote_commit": "2fd48fb5aaefa67071fb68f0be2a9de0d0537aa2",
+      "tree": "37bafb7ad73b27e31186fdcaf8a958cd5e42c4a9"
+    },
+    {
+      "local_commit": "e85fbf077262a92a2f18f1c2f9e98bd9b3aa85bf",
+      "remote_commit": "37a2ff861d246dddadbf913c5535b0fd452139f9",
+      "tree": "47ad652b73408018aeed5c1430772fca7c9dd6a7"
+    },
+    {
+      "local_commit": "22cef3cd6d2f62f860de299c2d48486a969f0d24",
+      "remote_commit": "9adace809d421bc1bd10ac5af2b123dfa7927bd9",
+      "tree": "d8a95fdf22d5ff8e762cce6e33d99a5f95aa8ccc"
     }
   ]
 }

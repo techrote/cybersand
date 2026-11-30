@@ -1,0 +1,36 @@
+{
+  "schema": "rr002-source-publication-map-v1",
+  "repository": "https://github.com/techrote/cybersand",
+  "branch": "research/rapier-renaissance-002-applied-physics",
+  "method": "Authenticated Git-data publication preserves exact complete trees but creates different commit metadata. Local measurement checkout hashes are retained as original identities; copied per-run apparatus and frozen source capsules are the exact reproduction interface. Not every intermediate local commit is a remotely resolvable GitHub commit.",
+  "checkpoints": [
+    {
+      "published_commit": "e140d284b087e55ab96e26769a98238dfd4844a4",
+      "tree": "0055ab2700503d8b3a528c68a2cdf594d6811bef"
+    },
+    {
+      "published_commit": "69025da73b1909aafe4b37218faa2cfd5f289b54",
+      "tree": "a37eeaae7cdc28e59fd06902f6ce59525a936420"
+    },
+    {
+      "published_commit": "cc82db4b24fd2d15a2d49dab092c73a7583d4515",
+      "tree": "5d7ddd86046ec17fbd1912d73b8858bb651451cd"
+    },
+    {
+      "published_commit": "5ab86bd037ac8aec04069cd4a3c94387542b92d1",
+      "tree": "41951a675120e8865f338701e8fa35afaabd6b8f"
+    },
+    {
+      "published_commit": "706264c2f9490d3c4f41cdb1c43b37e86ce0d872",
+      "tree": "c608999d57fa7b1a4e8ddb10e46d0ded52bd99a6",
+      "local_checkpoint": "d83720a178c19a1d96d5f14a9eb65cb4ef568f1a",
+      "exact_tree_equal": true
+    },
+    {
+      "published_commit": "1f5322e865a41d1ca5da77a62586ccebf8c5e78a",
+      "tree": "a8f4e4ec5b011603506de92058094304ec2d777d",
+      "local_checkpoint": "8cfb12d5c2b6659d1f4376b2a4b27e9fcce77ef4",
+      "exact_tree_equal": true
+    }
+  ]
+}

@@ -23,12 +23,15 @@ separates actual source facts, isolated measurements and proposed experiments.
 | This dossier | Execution ownership, real worker controls, instrumentation boundaries and reproduction |
 | [Measured baseline results](measured-results.md) | Initial 165 retained runs, negative controls, causal interpretation and limits |
 | [Advanced measured results](advanced-results.md) | 123 additional runs: energy versus anchor quality, constraint topology, exact Workbench packing and multi-world resources |
+| [Computational attribution](bottleneck-attribution.md) | Which findings concern scheduling, native work, wrapper mutation, solver quality, interface transfer or lifecycle; explicit whole-app latency limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
+| [Independent contact/COM review](evidence/structural-contacts-independent-review.json) | 81 retained structural countercontrols plus native Cargo oracle: actual joints, COM-only updates, queries and contact recycling |
 | [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
 | [Callback-cadence review](callback-review.md) | Independent all-body/action/Wave trace comparison and inclusive timing interpretation |
 | [Longitudinal observer review](longitudinal-review.md) | Sampling, reset receipts, association and residency-monitor risks before the long campaign |
 | [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
 | [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
+| [Resource ownership](resource-ownership.md) | Distinct native candidate/resident Worlds and prepared Rapier spaces; accepted persistence and memory-accounting limits |
 | [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
 | [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
 | [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |
@@ -46,6 +49,12 @@ uses schema v2 and new hashes. **No full timing matrix had run before the outage
 Old smoke observations are not relabelled as new measurements. Subsequent code
 commits use a persistent shared Git object store, and raw output is saved outside
 the temporary filesystem. The cause of the environment loss is unknown.
+
+Later shared-disk pressure required removing 25 redundant uncompressed raw copies
+only after byte-for-byte comparison with the retained gzip archives and their
+already published Git blobs. All original bytes remain recoverable; the
+[reclamation record](evidence/redundant-raw-reclamation.json) binds original and
+compressed hashes and paths. This is storage deduplication, not missing evidence.
 
 The selected Linux runtime is Godot `4.7.stable.official.5b4e0cb0f` and accepted
 Rapier SHA-256 `566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a`.

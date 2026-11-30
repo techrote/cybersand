@@ -1,0 +1,18 @@
+{
+  "fixture_id": "app-terrain-edit-512",
+  "family": "rest",
+  "extent": 512,
+  "actors": 1,
+  "model": "reference_barrel",
+  "native_workers": 2,
+  "warmup_steps": 180,
+  "measurement_steps": 120,
+  "max_fps": 60,
+  "detailed": true,
+  "body_trace_limit": 1,
+  "lifecycle": true,
+  "terrain_edit": true,
+  "post_edit_steps": 30,
+  "campaign_case": 5,
+  "variant_label": "app-terrain-edit-512"
+}

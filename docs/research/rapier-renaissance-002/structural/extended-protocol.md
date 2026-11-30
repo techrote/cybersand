@@ -35,6 +35,16 @@ cost. No arbitrary owner quality threshold is assigned in advance. The ideal
 constraint has a fixed endpoint; observed error relative to the unchanged and
 original controls determines whether further numerical qualification is useful.
 
+After the first retained control showed actual constraint loss despite a nominal
+PIN, a separately identified causal arm, `detached_full_replace_repin`, was
+registered. It repeats the same detached geometry transaction and explicitly
+recreates the known fixture pin at its original world anchor before stepping.
+The rebind calls are timed separately and included in the transition cost. This
+tests whether restoring the backend link restores the constrained trajectory;
+it is not a generic joint-graph restoration strategy. Authored local anchors,
+motors, collision exceptions, callbacks, generations and transaction ownership
+would require separate reconstruction contracts.
+
 ## Repeated erosion under load
 
 **Question:** does exact rectangle matching remain correct after repeated server
@@ -54,6 +64,35 @@ process are correlated observations, not independent repetitions. Three new
 processes per selected arm provide the replication boundary. All original and
 experimental arms receive the same accepted publications. The unchanged arm
 is an observation/no-mutation control and is never treated as equivalent work.
+
+The first 32-edit run exposed a reproducible apparent support gap in the delta
+arm, near the cumulative COM shift. A follow-up adds actual backend ray queries
+through two unchanged outer boundaries after the final step. This distinguishes
+body/local-shape readback agreement from actual world collision placement, and
+can separate a geometry-offset hypothesis from a contact-cache hypothesis.
+The separately registered `exact_diff_refresh_transforms` arm reissues every
+unchanged local shape transform after the source's mass/COM update. The extra
+calls are timed and included in the transition; an unchanged result remains
+useful negative evidence about that proposed refresh mechanism.
+
+An independent computational source review identified a narrower countercontrol:
+Rapier v0.35.1 can recycle contacts after local mass-property changes, whereas a
+FILTER_CONTACT_PAIRS hook excludes the pair from that recycling path. The
+`exact_diff_filter_hook` arm adds one collision exception to a distant shapeless
+static sentinel, so none of the tested floor or load contacts is excluded. All
+arms in this apparatus revision create the same sentinel. The hook is enabled
+before settling. This is a source-derived diagnostic use of the accepted runtime;
+it is not a production exception policy or a rebuilt backend. Actual source and
+query controls must accompany any interpretation.
+
+A separate `cargo_shift` family holds the canonical512 structural cover fixed
+while32 unit-mass, noncolliding Sand cells move from top holes to bottom holes.
+The collision union is unchanged and total mass remains constant; exact COM and
+inertia are recomputed from structural plus Cargo unit cells. This specifically
+tests the unmodified public bridge's existing mass-only update path, rather than
+inferring that an experimental delta failure is limited to that experiment.
+No live World transport or material transfer is simulated by the physics runner;
+the native publication's admission/moment contract is a separate control.
 
 ## Sliding representation quality
 

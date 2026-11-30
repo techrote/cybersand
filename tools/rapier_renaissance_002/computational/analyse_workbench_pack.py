@@ -53,7 +53,7 @@ def main():
         group["metrics"]={key:dist(values) for key,values in group["metrics"].items()}
         group["identical_final_packets_across_valid_repetitions"]=len(set(group["packet_hashes"]))==1 and group["valid_runs"]>1
     result["limitations"]=["Timer quantization matters for very small methods","Only local synchronous reads are cached; no invalidation across calls",
-        "Expanded 128-body/eight-proxy fixture exceeds current Workbench proxy admission and is prospective",
+        "128 bodies with eight proxies each exceeds default 8-actor/64-body/64-proxy budgets, remains within the authored/native 4096 ceilings, and does not execute full Workbench admission",
         "Equivalence is checked outside packing timers but its cache/allocation effects remain in the surrounding process",
         "No owner-machine, rendered or full native-coupling performance claim"]
     args.output.parent.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,15 @@
+{
+  "schema": "rr002-application-evidence-audit-v1",
+  "observed_at_utc": "2026-11-30T17:08:36.596252+00:00",
+  "runs": [],
+  "incomplete_process_records": [
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-local-01/reactive-entry-01/metadata.json",
+      "schema": "rr002-process-v2",
+      "exit_code": -9,
+      "timed_out": false,
+      "reason": "Attempted process has no final result; partial evidence is not completion."
+    }
+  ],
+  "passed": false
+}

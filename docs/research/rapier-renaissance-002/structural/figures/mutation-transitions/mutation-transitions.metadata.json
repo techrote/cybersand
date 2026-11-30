@@ -1,0 +1,194 @@
+{
+  "schema": "cybersand.rr002.structural.figure.v1",
+  "analysis_file": "physics-analysis-recovered.json",
+  "analysis_sha256": "e7df094a67243fdaddd18493aab9aa1a8a6b231a390e4eb430bd4ccf0e1f96b2",
+  "plot_source_sha256": "e7e55a5dc3d77fdf847a81ec9adac563ecabdda73095234cae741e3c1056bc40",
+  "matplotlib_version": "3.10.8",
+  "rows": [
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 64,
+      "variant": "full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 2650,
+        "p95_nearest_rank": 3050,
+        "min": 2232,
+        "max": 3050,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 256,
+      "variant": "full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 18839,
+        "p95_nearest_rank": 21158,
+        "min": 18231,
+        "max": 21158,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 512,
+      "variant": "full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 84474,
+        "p95_nearest_rank": 90141,
+        "min": 80558,
+        "max": 90141,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 64,
+      "variant": "exact_diff_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 3116,
+        "p95_nearest_rank": 3623,
+        "min": 2685,
+        "max": 3623,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 256,
+      "variant": "exact_diff_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 5485,
+        "p95_nearest_rank": 5741,
+        "min": 5481,
+        "max": 5741,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 512,
+      "variant": "exact_diff_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 16292,
+        "p95_nearest_rank": 20522,
+        "min": 15880,
+        "max": 20522,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 64,
+      "variant": "detached_full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 2715,
+        "p95_nearest_rank": 2766,
+        "min": 2629,
+        "max": 2766,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 256,
+      "variant": "detached_full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 10935,
+        "p95_nearest_rank": 11677,
+        "min": 10462,
+        "max": 11677,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "partitioned_solid",
+      "initial_shapes": 512,
+      "variant": "detached_full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 15130,
+        "p95_nearest_rank": 15761,
+        "min": 15063,
+        "max": 15761,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73"
+    },
+    {
+      "family": "canonical_perforated",
+      "initial_shapes": 512,
+      "variant": "full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 77802,
+        "p95_nearest_rank": 157502,
+        "min": 75777,
+        "max": 157502,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "b05942facbe92b78179d30d50fa90040155f23048f990bc3a7ea3e1418ca3f81"
+    },
+    {
+      "family": "canonical_perforated",
+      "initial_shapes": 512,
+      "variant": "exact_diff_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 14320,
+        "p95_nearest_rank": 98199,
+        "min": 14152,
+        "max": 98199,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "b05942facbe92b78179d30d50fa90040155f23048f990bc3a7ea3e1418ca3f81"
+    },
+    {
+      "family": "canonical_perforated",
+      "initial_shapes": 512,
+      "variant": "detached_full_replace_wake",
+      "trials": 3,
+      "transition8_usec": {
+        "median": 11543,
+        "p95_nearest_rank": 23717,
+        "min": 11376,
+        "max": 23717,
+        "samples": 3
+      },
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "apparatus_manifest_sha256": "b05942facbe92b78179d30d50fa90040155f23048f990bc3a7ea3e1418ca3f81"
+    }
+  ],
+  "limitations": [
+    "Separate geometries are not pooled.",
+    "Three-process ranges are descriptive, not confidence intervals.",
+    "No asymptotic model, owner threshold or production speedup is inferred."
+  ]
+}

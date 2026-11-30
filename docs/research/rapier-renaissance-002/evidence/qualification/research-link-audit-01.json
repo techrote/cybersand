@@ -1,0 +1,8 @@
+{
+  "schema": "rr002-research-relative-link-audit-v1",
+  "source": "13106a39cf95c9d7a782e47d368a5ebd398c6986",
+  "method": "Resolve local Markdown inline-link paths against the full committed Git tree, including sparse-excluded files; does not verify external URLs or anchor text.",
+  "documents": 58,
+  "errors": [],
+  "passed": true
+}

@@ -39,7 +39,7 @@ def main():
                     "sanitizer_environment":{"ASAN_OPTIONS":env.get("ASAN_OPTIONS")}},
         "host":{"platform":platform.platform(),"cpu_count":os.cpu_count(),
                 "affinity":sorted(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None},
-        "method":{"cycles":args.cycles,"warmup_cycles":1,"local_area_limit":65536,"per_body_area_limit":16384,
+        "method":{"cycles":args.cycles,"warmup_cycles":0,"local_area_limit":65536,"per_body_area_limit":16384,
                   "body_limit":16,"shape_limit":512,"parents":4,"parent_bounds":[128,128],
                   "structural_cells_per_parent":256,"islands_per_parent":64,
                   "authority":"actual Registry; no World material debit or Rapier lifecycle instantiated",

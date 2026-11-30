@@ -2,6 +2,7 @@
 title: RR002 constraint quality, state transfer and resource experiments
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-advanced-results]
 scope: Accepted-runtime isolated measurements, source-matched packing variant and explicit limits
 related-documents: [README.md, measured-results.md, constraint-energy-protocol.md, multiple-space-protocol.md, interface-inventory.md, callback-review.md]
 last-reviewed: 2026-11-30
@@ -279,10 +280,21 @@ favor the local cache in all three repeats for 16 bodies/eight proxies
 (source-first +60/+61/+65 μs; cache-first +38/+38/+30.5 μs) and for 128/eight
 (source-first +435 to +459; cache-first +353 to +366 μs).
 
-The 128/eight case has 1,024 proxies and exceeds current total-proxy admission;
-it forecasts a prospective API workload. A scaffold with 128 physical bodies
-does not claim 128 currently admitted logical actors either. The measured case
-within the 128-proxy bound, 16/eight, is the narrower next application control.
+The 128/eight case has 1,024 proxies. It exceeds the default eight-logical-actor,
+64-body, 64-proxy setup and the measured mixed-workshop's 24 bodies/24 proxies,
+but remains within the accepted authored ceiling of 4,096 for each budget.
+The native transient identity ceiling is also 4,096. This scaffold does not run
+full authored admission or prove practical capacity at those limits. The
+16/eight case is a smaller next application control, also requiring a declared
+capacity expansion beyond default proxy/actor budgets where applicable.
+[Accepted capacity contract](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/workbench_sandbox_capacity.gd),
+[native identity ceiling](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/native/include/cybersand/world.hpp#L208-L215).
+
+**Interpretation correction, 17:30 UTC:** an earlier version incorrectly stated
+a 128-proxy hard admission bound. Principal source review corrected that claim;
+the timing/packet measurements and their ordinary-application limitations are
+unchanged. Defaults, configurable ceilings and executed workload counts are
+separate facts.
 
 The conclusion is specific: a per-call local cache is promising for many-proxy
 packing and preserves the complete observed packet in this apparatus. It does

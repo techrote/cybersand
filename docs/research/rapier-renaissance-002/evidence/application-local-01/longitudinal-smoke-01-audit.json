@@ -1,0 +1,45 @@
+{
+  "schema": "rr002-application-evidence-audit-v1",
+  "observed_at_utc": "2026-11-30T16:45:59.455409+00:00",
+  "runs": [
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-local-01/longitudinal-smoke-01/result.json.gz",
+      "fixture_id": "app-water-impact-reset-smoke-512",
+      "original_sha256": "73a5308de83e28a4ad6f092e3ef80035a4087d86d449526f558ed069cdd7c1b8",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-local-01/longitudinal-smoke-01/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "no_runtime_error_diagnostics": true,
+        "requested_completed_steps": true,
+        "retained_row_count": true,
+        "sparse_step_offsets_and_terminal": true,
+        "manual_steps_matches_observed_step_deltas": true,
+        "native_tick_matches_observed_step_deltas": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true,
+        "exact_requested_native_step_serial": true,
+        "public_step_same_owner_epoch": true,
+        "all_completed_batches_associated": true,
+        "all_matched_body_action_ages_accounted": true,
+        "requested_reset_cycles_complete": true,
+        "cycle_step_counts": true,
+        "fresh_reset_epochs": true,
+        "cycle_exact_public_steps": true,
+        "step-journal.jsonl_original_sha256": true,
+        "process-monitor.jsonl_original_sha256": true,
+        "progress.json_original_sha256": true,
+        "observed_response_identity_association": true
+      },
+      "passed": true,
+      "runtime_error_lines": [],
+      "response_association_scope": "explicitly observed",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    }
+  ],
+  "passed": true
+}

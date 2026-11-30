@@ -25,6 +25,15 @@ Every trial uses the accepted repaired Rapier binary with SHA-256
 The [raw evidence directory](evidence/recovered-01/) contains runtime identity,
 source capsules, exact rectangle packets, failures, per-step traces and checksums.
 
+**Qualification added after these initial trials:** repeated erosion and a
+constant-geometry Cargo control expose COM-dependent support errors with retained
+contacts. A pinned fixture demonstrates actual constraint loss during detached
+replacement despite a surviving nominal PIN. Read the
+[contact findings](contact-refresh-findings.md) and
+[extended findings](extended-findings.md) before interpreting any timing gain
+below as an engineering opportunity. Initial single-edit receipts remain valid
+for their narrower scope; neither experimental method is production-qualified.
+
 ## The expensive transition is shape installation, with a strong complexity dependence
 
 The controlled fixture holds one body's 32×16 occupied solid union, mass,
@@ -65,9 +74,10 @@ The exact-delta variant preserves shape RID identity for unchanged rectangles;
 that fact does **not** establish preservation of contact manifolds or body-level
 caches. It still writes authoritative mass properties, pose and wake state.
 The detached arm preserves occupied geometry, mass properties and final space
-membership in these fixtures, but its effects on joints, callbacks, constraints
-and dense contact remain a qualification question. It is an experimental
-countercontrol, not a proposed production patch.
+membership in these fixtures. Later constrained cases reject it without explicit
+pin reconstruction, and sustained contact reveals a separate COM-refresh
+requirement for retained geometry. It is an experimental countercontrol, not a
+proposed production patch.
 
 Source evidence and retained results:
 [resting experiment](evidence/recovered-01/physics-rest-recovered.json),

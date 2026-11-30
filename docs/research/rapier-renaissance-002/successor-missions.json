@@ -1,0 +1,138 @@
+{
+  "schema": "rr002-successor-missions-v1",
+  "disposition": "Draft/HOLD",
+  "as_of": "2026-11-30",
+  "items": [
+    {
+      "id": "NEXT-GEOMETRY",
+      "priority": "First",
+      "category": "Proven bounded mechanical failures; promising cost reduction",
+      "mission": "Qualify geometry mutation as a complete mechanical transaction",
+      "scope": "Investigate pinned-body detachment and changing-COM contact continuity on the accepted runtime, then compare a narrow repair or candidate against full replacement.",
+      "deliverable": "Contact/query/joint/mass/velocity ledger, negative controls, complete transition/settling cost and Windows fixture.",
+      "success": "Equal occupied union and declared moments; actual constraint participation and valid acknowledged queries; acceptable post-edit settling.",
+      "size": "Further Pro session with structural and wrapper/core expertise",
+      "upstream": "Companion source knowledge helps; no migration is required.",
+      "owner": "Loaded erosion/collapse judgement; hosted timings remain preliminary.",
+      "risk": "High if cache or ownership changes lack lifecycle qualification."
+    },
+    {
+      "id": "NEXT-HYDRO",
+      "priority": "First",
+      "category": "Proven model sensitivity; promising mathematical intervention",
+      "mission": "Define decomposition-independent fluid observation and force integration",
+      "scope": "Separate reconstructed field from quadrature; test barriers, cavities, relative flow, torque, moving boundaries and saturated wake work.",
+      "deliverable": "Physical specification, canonical-union adapter, exact force/field oracles, active Water counterexamples and owner boat procedure.",
+      "success": "Equivalent physical geometry yields consistent declared wrench; field bias and exchange limits remain explicit.",
+      "size": "Further Pro session; narrower equation/readback work suitable for Extra High",
+      "upstream": "Application-side cause; alternative fluid engines remain strategic companion questions.",
+      "owner": "Boat feel, damping, waves and grounding.",
+      "risk": "High physical-model risk; denser sampling can converge toward a biased field."
+    },
+    {
+      "id": "NEXT-CLOCK",
+      "priority": "First",
+      "category": "Observed scheduling limitation requiring owner hardware",
+      "mission": "Measure the owner's complete execution and presentation timeline",
+      "scope": "Sealed accepted runtime, fixed completed work, native-worker/callback controls, rendered/headless and input-to-state/presentation response.",
+      "deliverable": "Joined event trace with topology, actual work, publication latency and frame pacing.",
+      "success": "Causal wait/phase explanation with exact Step/time semantics and representative quality; no subtraction of unrelated medians.",
+      "size": "Owner-assisted Extra High capture; focused Pro analysis for architecture changes",
+      "upstream": "Verify actual worker controls instead of assuming newer knobs.",
+      "owner": "Required: Windows 11, Ryzen 5 5600X, TITAN RTX, Godot4.7.",
+      "risk": "Medium/high; higher callback cadence changes wall-time simulation progress."
+    },
+    {
+      "id": "NEXT-PHASE",
+      "priority": "First",
+      "category": "Proven continuation sensitivity; semantic decision required",
+      "mission": "Define boundary retention and Wave phase semantics",
+      "scope": "Separate unchanged-mask retention from phase advancement; repeat common-suffix controls across moving, reactive and multiple-body scenes. Repair the benchmark's attempted body-id-zero clear before using it as moving-boundary coverage.",
+      "deliverable": "State inventory, exact continuation projections, corrected movement witness and cost/quality comparison.",
+      "success": "A named semantic policy with evidence that claimed exact paths retain it; counterexamples preserved.",
+      "size": "Focused Pro session; benchmark-clear witness suitable for Extra High",
+      "upstream": "Application-native investigation; does not duplicate engine concurrency repair.",
+      "owner": "Review visible consequences only after deterministic causal controls.",
+      "risk": "High if work elision silently changes future state."
+    },
+    {
+      "id": "NEXT-API",
+      "priority": "Second",
+      "category": "Measured micro-cost; application gain unqualified",
+      "mission": "Qualify one authoritative body-state snapshot or narrow cache",
+      "scope": "Test actual caller ordering and frame/epoch identity around Workbench packing; compare exact output, history and all consumers before adding a new native interface.",
+      "deliverable": "Small experimental patch with same-state trace proof and ordinary-application timing.",
+      "success": "Removed repeated reads without stale state, altered ownership or changed history; measured whole-application value.",
+      "size": "Extra High for exact cache qualification; Pro only if a new cross-boundary interface is justified",
+      "upstream": "Use supported interface capability first; direct-Rapier ownership remains separate.",
+      "owner": "Paired rendered timing at ordinary admitted actor counts.",
+      "risk": "Medium; stale observations and hidden caller order."
+    },
+    {
+      "id": "NEXT-PERSISTENCE",
+      "priority": "Second",
+      "category": "Unresolved architecture needed for long-lived worlds",
+      "mission": "Specify and prototype a complete paused live checkpoint",
+      "scope": "Inventory native phases/flux/reservoirs, body/joint state, controllers, epochs and coupling; distinguish restart from exact continuation and cross-runtime replay.",
+      "deliverable": "Versioned research schema and one Water/body save-reload/common-suffix fixture.",
+      "success": "Explicitly defined continuation projection and controlled comparison after reload, without relabelling authored Setup Save.",
+      "size": "Further Pro session with native and mechanical ownership expertise",
+      "upstream": "Companion can report serialization capability and state omitted by engine formats.",
+      "owner": "Choose desired persistence promise and acceptable migration semantics.",
+      "risk": "High architectural and compatibility cost."
+    },
+    {
+      "id": "NEXT-FRAGMENTS",
+      "priority": "Second",
+      "category": "Proven capacity effects; prospective scaling",
+      "mission": "Characterize fragment admission, retirement and representation policy",
+      "scope": "Vary active/sleeping fragments, occupied bounds, create/retire rate and retained material; preserve current caps and explicit refusal while evaluating alternatives.",
+      "deliverable": "Material/momentum ledger, lifecycle/resource trends and policy options for bounded worlds.",
+      "success": "Every material parcel and body has one owner, capacity outcomes are explicit, and lower work has a declared physical meaning.",
+      "size": "Further Pro session; isolated admission and retirement witnesses suitable for Extra High",
+      "upstream": "Engine sleeping/contact costs complement application admission semantics.",
+      "owner": "Collapse, debris persistence and revisit expectations.",
+      "risk": "High if aggregation, retirement or cellular conversion silently changes mechanics."
+    },
+    {
+      "id": "NEXT-TERRAIN",
+      "priority": "First",
+      "category": "Measured worst-case cooperative-budget overrun",
+      "mission": "Bound one terrain-chunk installation transaction",
+      "scope": "Attribute accepted-main 64-cell chunk mutation cost across shape count and changed fraction; evaluate preparation/batching/incremental installation with explicit collision acknowledgement.",
+      "deliverable": "Per-operation cost ledger, editor latency traces and correctness-qualified prototype.",
+      "success": "Declared indivisible work bound or explicitly staged semantics; valid queries/collisions throughout the chosen transaction.",
+      "size": "Extra High for wrapper-phase attribution; Pro for a staged transaction redesign",
+      "upstream": "Coordinate compound mutation and derived-state batching with companion source findings.",
+      "owner": "Paused editing responsiveness and dynamic bodies resting on edited terrain.",
+      "risk": "High if staging exposes partial geometry or breaks native acknowledgement."
+    },
+    {
+      "id": "NEXT-CANDIDATE",
+      "priority": "After mandatory witnesses",
+      "category": "Backend qualification interface for RENAISSANCE-001",
+      "mission": "Run the application corpus against named candidate runtimes",
+      "scope": "Use exact runtime identities and unchanged fixtures; include shape removal/query witnesses, COM contacts, real joints, force-unit calibration, Water, mixed scenes and lifecycle.",
+      "deliverable": "Candidate comparison with mandatory gates before quality/performance ranking.",
+      "success": "No dropped geometry, joints, responses or state; version-specific contact-report units are explicit; all negative results retained.",
+      "size": "Further Pro session after candidate availability; narrow witness reruns suitable for Extra High",
+      "upstream": "Companion owns upstream changes, candidate provenance and generic comparisons.",
+      "owner": "Final rendered quality and response evaluation on Windows11/Ryzen5600X/TITAN RTX.",
+      "risk": "High; a newer version is not presumed superior."
+    },
+    {
+      "id": "NEXT-WORKBENCH",
+      "priority": "Second",
+      "category": "Observability and authoring opportunity",
+      "mission": "Design a bounded mechanical experiment workspace",
+      "scope": "Expose authoritative pose/COM, force components, sample identity, query/mutation acknowledgement, time policy and fixture parameters without overwhelming ordinary interaction.",
+      "deliverable": "Research-only overlays, parameter receipts, input replay and observer-cost controls.",
+      "success": "An owner can reproduce a physical judgement and relate it to explicit metrics without changing simulation authority.",
+      "size": "Extra High for focused overlays; Pro for authoring and persistence architecture",
+      "upstream": "Use backend diagnostics only with documented units and scope.",
+      "owner": "Required qualitative procedures for weight, boat handling, collapse and manipulation.",
+      "risk": "Medium; instrumentation cost and confusing presentation with authoritative state."
+    }
+  ]
+}
+

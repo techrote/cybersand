@@ -1,0 +1,512 @@
+{
+  "apparatus_sha256": "d88e54fbd0be48f9cca037c3eb6e3c387acf48be501817f212059a306355c05f",
+  "cargo_cases": [
+    {
+      "cargo_mass": null,
+      "cargo_position_relative_to_default": null,
+      "centre_of_mass_relative_to_default": [
+        0.0,
+        0.0
+      ],
+      "classification": "authored default",
+      "displaced_solid_area": 495.0,
+      "id": "default",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 4.156146110106799,
+          "angle_radians": 0.07253843381531841,
+          "buoyancy_first_moment_x": 2.842170943040401e-14,
+          "com_y_relative_to_waterline": -1.418450158576733,
+          "displaced_area": 174.99999999999997,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 21898.00682591465,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 183.37646476055204,
+          "angle_radians": 3.2005230807389884,
+          "buoyancy_first_moment_x": -4.092726157978177e-12,
+          "com_y_relative_to_waterline": -1.657689906178609,
+          "displaced_area": 174.99999999999997,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 28831.6506920994,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 595.8342791551883,
+      "mass": 3.5,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -0.0,
+        -0.0
+      ],
+      "satisfies_current_compound_area_centroid_rule": true,
+      "stern_mount_relative_to_new_com": [
+        -24.875757575757575,
+        4.427272727272728
+      ],
+      "zero_trim_thrust_torque": -974.0000000000001
+    },
+    {
+      "cargo_mass": null,
+      "cargo_position_relative_to_default": null,
+      "centre_of_mass_relative_to_default": [
+        0.0,
+        0.0
+      ],
+      "classification": "theoretical uniform mass scaling; unchanged shape",
+      "displaced_solid_area": 495.0,
+      "id": "uniform_mass_1.6",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 3.8002633376616575,
+          "angle_radians": 0.06632710768502495,
+          "buoyancy_first_moment_x": 1.4210854715202004e-13,
+          "com_y_relative_to_waterline": 0.8303548127507894,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 28719.224895675437,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 184.3030784642723,
+          "angle_radians": 3.2166955407630056,
+          "buoyancy_first_moment_x": 3.979039320256561e-13,
+          "com_y_relative_to_waterline": 0.5308318131992396,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 21789.967619487015,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 953.3348466483012,
+      "mass": 5.6000000000000005,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -0.0,
+        -0.0
+      ],
+      "satisfies_current_compound_area_centroid_rule": true,
+      "stern_mount_relative_to_new_com": [
+        -24.875757575757575,
+        4.427272727272728
+      ],
+      "zero_trim_thrust_torque": -974.0000000000001
+    },
+    {
+      "cargo_mass": null,
+      "cargo_position_relative_to_default": null,
+      "centre_of_mass_relative_to_default": [
+        0.0,
+        0.0
+      ],
+      "classification": "source-authored mass/inertia factors; also changes drag",
+      "displaced_solid_area": 495.0,
+      "id": "curated_loaded",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 3.8002633376616575,
+          "angle_radians": 0.06632710768502495,
+          "buoyancy_first_moment_x": 1.4210854715202004e-13,
+          "com_y_relative_to_waterline": 0.8303548127507894,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 28719.224895675437,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 184.3030784642723,
+          "angle_radians": 3.2166955407630056,
+          "buoyancy_first_moment_x": 3.979039320256561e-13,
+          "com_y_relative_to_waterline": 0.5308318131992396,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 21789.967619487015,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 1334.6687853076216,
+      "mass": 5.6000000000000005,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -0.0,
+        -0.0
+      ],
+      "satisfies_current_compound_area_centroid_rule": true,
+      "stern_mount_relative_to_new_com": [
+        -24.875757575757575,
+        4.427272727272728
+      ],
+      "zero_trim_thrust_torque": -974.0000000000001
+    },
+    {
+      "cargo_mass": 2.1,
+      "cargo_position_relative_to_default": [
+        0.0,
+        0.0
+      ],
+      "centre_of_mass_relative_to_default": [
+        0.0,
+        0.0
+      ],
+      "classification": "hypothetical point cargo; zero added displacement",
+      "displaced_solid_area": 495.0,
+      "id": "point_cargo_centre",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 3.8002633376616575,
+          "angle_radians": 0.06632710768502495,
+          "buoyancy_first_moment_x": 1.4210854715202004e-13,
+          "com_y_relative_to_waterline": 0.8303548127507894,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 28719.224895675437,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 184.3030784642723,
+          "angle_radians": 3.2166955407630056,
+          "buoyancy_first_moment_x": 3.979039320256561e-13,
+          "com_y_relative_to_waterline": 0.5308318131992396,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 21789.967619487015,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 595.8342791551883,
+      "mass": 5.6,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -0.0,
+        -0.0
+      ],
+      "satisfies_current_compound_area_centroid_rule": true,
+      "stern_mount_relative_to_new_com": [
+        -24.875757575757575,
+        4.427272727272728
+      ],
+      "zero_trim_thrust_torque": -974.0000000000001
+    },
+    {
+      "cargo_mass": 2.1,
+      "cargo_position_relative_to_default": [
+        -15.0,
+        -5.0
+      ],
+      "centre_of_mass_relative_to_default": [
+        -5.625,
+        -1.8750000000000002
+      ],
+      "classification": "hypothetical point cargo; zero added displacement",
+      "displaced_solid_area": 495.0,
+      "id": "point_cargo_stern_high",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": -12.45083999389837,
+          "angle_radians": -0.21730815253251723,
+          "buoyancy_first_moment_x": -1.1368683772161603e-13,
+          "com_y_relative_to_waterline": 0.14022261245387546,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 7482.188885002528,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 194.15748636746238,
+          "angle_radians": 3.3886874045082234,
+          "buoyancy_first_moment_x": -3.780087354243733e-12,
+          "com_y_relative_to_waterline": 4.152866278533274,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 22787.695911041625,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 923.9592791551883,
+      "mass": 5.6,
+      "rectangle_area_centroid_relative_to_new_com": [
+        5.625,
+        1.8750000000000002
+      ],
+      "satisfies_current_compound_area_centroid_rule": false,
+      "stern_mount_relative_to_new_com": [
+        -19.250757575757575,
+        6.302272727272728
+      ],
+      "zero_trim_thrust_torque": -1386.5
+    },
+    {
+      "cargo_mass": 2.1,
+      "cargo_position_relative_to_default": [
+        15.0,
+        -5.0
+      ],
+      "centre_of_mass_relative_to_default": [
+        5.625,
+        -1.8750000000000002
+      ],
+      "classification": "hypothetical point cargo; zero added displacement",
+      "displaced_solid_area": 495.0,
+      "id": "point_cargo_bow_high",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 15.321827234421738,
+          "angle_radians": 0.2674163326623964,
+          "buoyancy_first_moment_x": -2.2737367544323206e-13,
+          "com_y_relative_to_waterline": 0.2768091811717973,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 11166.703356053402,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 169.68163728192494,
+          "angle_radians": 2.961503250744352,
+          "buoyancy_first_moment_x": -9.663381206337363e-13,
+          "com_y_relative_to_waterline": 3.8122700449754294,
+          "displaced_area": 280.0,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 17225.335507720956,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 923.9592791551883,
+      "mass": 5.6,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -5.625,
+        1.8750000000000002
+      ],
+      "satisfies_current_compound_area_centroid_rule": false,
+      "stern_mount_relative_to_new_com": [
+        -30.500757575757575,
+        6.302272727272728
+      ],
+      "zero_trim_thrust_torque": -1386.5
+    },
+    {
+      "cargo_mass": 2.1,
+      "cargo_position_relative_to_default": [
+        0.0,
+        -10.0
+      ],
+      "centre_of_mass_relative_to_default": [
+        0.0,
+        -3.7500000000000004
+      ],
+      "classification": "hypothetical point cargo; zero added displacement",
+      "displaced_solid_area": 495.0,
+      "id": "point_cargo_centre_high",
+      "ideal_hydrostatic_roots": [
+        {
+          "angle_degrees": 4.288542447506307,
+          "angle_radians": 0.07484918582052114,
+          "buoyancy_first_moment_x": -4.689582056016661e-13,
+          "com_y_relative_to_waterline": -2.92351803544953,
+          "displaced_area": 279.99999999999994,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 25507.065402766104,
+          "restoring_under_quasi_static_heave": true
+        },
+        {
+          "angle_degrees": 183.7404583563179,
+          "angle_radians": 3.2068759674412757,
+          "buoyancy_first_moment_x": 3.410605131648481e-12,
+          "com_y_relative_to_waterline": 4.276910333841123,
+          "displaced_area": 279.99999999999994,
+          "found": true,
+          "note": "Ideal sharp-plane hydrostatics only; pitch stiffness allows height to re-equilibrate",
+          "quasi_static_pitch_stiffness": 25008.50091589086,
+          "restoring_under_quasi_static_heave": true
+        }
+      ],
+      "inertia": 727.0842791551883,
+      "mass": 5.6,
+      "rectangle_area_centroid_relative_to_new_com": [
+        -0.0,
+        3.7500000000000004
+      ],
+      "satisfies_current_compound_area_centroid_rule": false,
+      "stern_mount_relative_to_new_com": [
+        -24.875757575757575,
+        8.177272727272728
+      ],
+      "zero_trim_thrust_torque": -1799.0
+    }
+  ],
+  "classification": "executed theoretical mass/actuator/hydrostatic analysis; no native or backend execution",
+  "curated_presets": [
+    {
+      "authored_factors": {
+        "drag": 1.0,
+        "id": "balanced",
+        "inertia": 1.0,
+        "label": "Balanced",
+        "mass": 1.0,
+        "slam": 1.0,
+        "thrust": 1.0
+      },
+      "centre_of_mass": [
+        0.0,
+        0.0
+      ],
+      "fully_wet_unresisted_acceleration": 62.857142857142854,
+      "id": "balanced",
+      "inertia": 595.8342791551883,
+      "inertia_relative_to_default": 1.0,
+      "mass": 3.5,
+      "static_required_displaced_area": 175.0,
+      "zero_trim_unresisted_angular_acceleration": -1.6346827198008804
+    },
+    {
+      "authored_factors": {
+        "drag": 0.85,
+        "id": "light",
+        "inertia": 0.8,
+        "label": "Light / lively",
+        "mass": 0.7,
+        "slam": 1.0,
+        "thrust": 1.0
+      },
+      "centre_of_mass": [
+        0.0,
+        0.0
+      ],
+      "fully_wet_unresisted_acceleration": 89.79591836734694,
+      "id": "light",
+      "inertia": 333.66719632690547,
+      "inertia_relative_to_default": 0.56,
+      "mass": 2.4499999999999997,
+      "static_required_displaced_area": 122.49999999999999,
+      "zero_trim_unresisted_angular_acceleration": -2.9190762853587144
+    },
+    {
+      "authored_factors": {
+        "drag": 1.15,
+        "id": "loaded",
+        "inertia": 1.4,
+        "label": "Loaded / deliberate",
+        "mass": 1.6,
+        "slam": 1.0,
+        "thrust": 1.0
+      },
+      "centre_of_mass": [
+        0.0,
+        0.0
+      ],
+      "fully_wet_unresisted_acceleration": 39.285714285714285,
+      "id": "loaded",
+      "inertia": 1334.6687853076216,
+      "inertia_relative_to_default": 2.2399999999999998,
+      "mass": 5.6000000000000005,
+      "static_required_displaced_area": 280.0,
+      "zero_trim_unresisted_angular_acceleration": -0.7297690713396787
+    },
+    {
+      "authored_factors": {
+        "drag": 0.45,
+        "id": "low_drag",
+        "inertia": 1.0,
+        "label": "Low-drag comparison",
+        "mass": 1.0,
+        "slam": 1.0,
+        "thrust": 1.0
+      },
+      "centre_of_mass": [
+        0.0,
+        0.0
+      ],
+      "fully_wet_unresisted_acceleration": 62.857142857142854,
+      "id": "low_drag",
+      "inertia": 595.8342791551883,
+      "inertia_relative_to_default": 1.0,
+      "mass": 3.5,
+      "static_required_displaced_area": 175.0,
+      "zero_trim_unresisted_angular_acceleration": -1.6346827198008804
+    }
+  ],
+  "dependencies_sha256": {
+    "integration_model.py": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+    "pixelboat_analytic_reference.py": "8433bb45cdc36771f46ef9426c645b88842eaaa1cec2c7f73dfd1152db38cc40"
+  },
+  "hull_reference": {
+    "area": 495.0,
+    "density": 0.02,
+    "full_thrust": 220.0,
+    "inertia": 595.8342791551883,
+    "mass": 3.5,
+    "stern_mount": [
+      -24.875757575757575,
+      4.427272727272728
+    ]
+  },
+  "limitations": [
+    "Hypothetical cargo is a rigidly attached point: no added area or local inertia",
+    "No cargo configuration was admitted to the native adapter or application",
+    "Double geometry can differ slightly from Godot Vector2 construction",
+    "Ideal connected flat-reservoir roots omit native gauge/quadrature/feedback effects",
+    "Root brackets are 0 and pi, each plus/minus0.5 radian; no bracketed root is not no equilibrium",
+    "Restoring quasi-static pitch stiffness does not predict dynamic capsize or handling",
+    "Unresisted accelerations omit resistance, gravity, contacts and generic damping"
+  ],
+  "recorded_utc": "2026-11-30T17:19:22.018955+00:00",
+  "schema": "rr002.vehicle-mass-reference.v1",
+  "source_commit": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+  "source_sha256": {
+    "godot/native_extension/workbench_granular_coupling.inc": "03befecdbef7972f61ad2fc3a91512a591aa83443723c05e222507eac4590c35",
+    "godot/scripts/physical_actor_rig.gd": "6689b8975a728059a6c191588409cf4b0cc3e686eed1be77f50571b79a71e3b3",
+    "godot/scripts/pixelboat_controller.gd": "dc699dee31642d5c9c65c5bdd6a28c0997d36065c9b884f7655d3b72c22439b9",
+    "godot/scripts/pixelboat_profile.gd": "8866a7882a3ef543481a84f149f3aa5a119085c4860ec9351554fc1c8da8ccb6",
+    "godot/scripts/pixelboats_config.gd": "36f49aec69fee2ca62cb95e42eed6648c289ceb37a6b166e3525e63bc0efa062",
+    "godot/scripts/pixelboats_panel.gd": "14e6ddfa0ba3655ae0d539370bf22bb398fb02091d1884d025eaa09038c97215",
+    "godot/scripts/workbench_physics_bridge.gd": "d00ddc6ad3ba0833b715fc00392c9d76083d113c9fd222c01992a5ca31585fb8",
+    "godot/scripts/workbench_sandbox_capacity.gd": "bba4245b878709054fcc4af9dca29d2da43cfbf7cde6efd956f7a914ad25f7ea"
+  },
+  "trim_cases": [
+    {
+      "force": [
+        215.19247216143725,
+        -45.74057197990705
+      ],
+      "torque": 185.11561683393063,
+      "trim_degrees": -12.0,
+      "unresisted_angular_acceleration": 0.3106830595520609
+    },
+    {
+      "force": [
+        216.5963714940572,
+        -38.548824309028824
+      ],
+      "torque": 0.0,
+      "trim_degrees": -10.091573239917196,
+      "unresisted_angular_acceleration": 0.0
+    },
+    {
+      "force": [
+        220.0,
+        0.0
+      ],
+      "torque": -974.0000000000001,
+      "trim_degrees": 0.0,
+      "unresisted_angular_acceleration": -1.6346827198008804
+    },
+    {
+      "force": [
+        215.19247216143725,
+        45.74057197990705
+      ],
+      "torque": -2090.5471430633843,
+      "trim_degrees": 12.0,
+      "unresisted_angular_acceleration": -3.5086050202205468
+    }
+  ]
+}

@@ -57,9 +57,13 @@ The source explanation is direct. [`advance_wave_flow`](https://github.com/techr
 
 The investigation therefore distinguishes a work-dependent retained phase from generic worker scheduling or a consumed random-number stream. The observation is reproducible with one worker and no rigid-body engine. It does not implicate Rapier.
 
+The computational investigator independently reduced all 52 records, including complete retained cell/flux arrays, with 312 checks. That review confirms common-suffix attribution, accessor parity, the 535-cell/698-unit L1 difference, phase-zero alignment and phase-480 reconstruction. Native hash equality is treated as equality of the recorded digests, not as a claim to have compared an unavailable complete serialized World. [Independent computational review](../computational/cross-review.md) · [Review record](../computational/evidence/wave-phase-independent-review.json)
+
 ## Consequences and limits
 
 Repeated mask installation is not only an execution-cost question. Removing redundant work can also change a future native phase unless the architecture explicitly defines the intended semantic clock. Conversely, advancing a phase in sleeping worlds is itself a physical-continuation change and needs qualification; it is not automatically a safe fix.
+
+This does not mean every optimization that skips Water calculations changes phase. The frozen PERF-ENGINE-001 Wave v2 candidate preserves solve-set/task selection and round advancement while eliding certified no-op work inside selected tasks. An [independent source reconciliation](cross-review-perf-wave.md) finds no conflict with that candidate's exactness claim, and separately identifies a moving-mask coverage limitation in its frozen research harness.
 
 The next design question is whether this phase should follow executed Wave rounds, semantic native time, a local fluid region or another declared rule. Each choice has consequences for deterministic continuation, chunk activation, active/idle transitions, persistence and interaction with actual moving boundaries. The source currently gives it a work-dependent meaning. This mission does not choose or install a successor.
 

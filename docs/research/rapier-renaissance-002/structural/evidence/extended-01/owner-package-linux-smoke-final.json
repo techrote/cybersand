@@ -1,0 +1,27 @@
+{
+  "schema": "cybersand.rr002.structural.owner-package-check.v1",
+  "utc": "2026-11-30T16:57:01.994320+00:00",
+  "package": "rr002-structural-owner-20261130-1656.zip",
+  "package_sha256": "76c739bdcf889a17e7bd6dc5aa1177be203247ce3d600f7f3d7beeda2e760a16",
+  "manifest_files_verified": 26,
+  "runs": [
+    {
+      "name": "first",
+      "returncode": 0,
+      "stdout": "{\"id\": \"r00-n016-exact_diff_filter_hook-pinned\", \"ok\": true, \"returncode\": 0}\n{\"output\": \"/tmp/rr002-structural-owner-extracted-1656/results/first.json\", \"runs\": 1, \"ok\": true}\n",
+      "stderr": "",
+      "result_ok": true,
+      "apparatus_manifest": "2267b9e6024e1e346ae52335dc24095bb5289f60899ea6e4c352b0b3061f3acc"
+    },
+    {
+      "name": "with_existing_results",
+      "returncode": 0,
+      "stdout": "{\"id\": \"r00-n016-exact_diff_filter_hook-pinned\", \"ok\": true, \"returncode\": 0}\n{\"output\": \"/tmp/rr002-structural-owner-extracted-1656/results/with_existing_results.json\", \"runs\": 1, \"ok\": true}\n",
+      "stderr": "",
+      "result_ok": true,
+      "apparatus_manifest": "2267b9e6024e1e346ae52335dc24095bb5289f60899ea6e4c352b0b3061f3acc"
+    }
+  ],
+  "result_directory_excluded_from_source_capsule": true,
+  "classification": "Linux extracted-package smoke; not a Windows execution or performance measurement"
+}

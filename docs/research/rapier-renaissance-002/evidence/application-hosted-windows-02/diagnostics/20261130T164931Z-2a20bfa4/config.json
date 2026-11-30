@@ -1,0 +1,20 @@
+{
+  "fixture_id": "app-water-impact-reset-smoke-512",
+  "family": "water_impacts",
+  "extent": 512,
+  "actors": 4,
+  "native_workers": 2,
+  "warmup_steps": 20,
+  "measurement_steps": 60,
+  "max_fps": 60,
+  "detailed": true,
+  "lifecycle": true,
+  "body_trace_limit": 4,
+  "trace_stride": 10,
+  "callback_timing": false,
+  "journal": true,
+  "window_timeout_seconds": 60,
+  "longitudinal_cycles": 2,
+  "cycle_warmup_steps": 5,
+  "cycle_measurement_steps": 30
+}

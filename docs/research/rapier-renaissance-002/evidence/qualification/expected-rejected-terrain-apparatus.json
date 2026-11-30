@@ -1,0 +1,39 @@
+{
+  "schema": "rr002-application-evidence-audit-v1",
+  "observed_at_utc": "2026-11-30T16:45:59.510996+00:00",
+  "runs": [
+    {
+      "path": "docs/research/rapier-renaissance-002/evidence/application-local-01/terrain-edit-01/result.json.gz",
+      "fixture_id": "app-terrain-edit-512",
+      "original_sha256": "5593be9d418f276f042d46367aa7f77c82439ef616bd63f262d783117db70a55",
+      "metadata_path": "docs/research/rapier-renaissance-002/evidence/application-local-01/terrain-edit-01/metadata.json",
+      "checks": {
+        "original_result_sha256": true,
+        "recorded_assertions_passed": true,
+        "native_owner_joined": true,
+        "no_runtime_error_diagnostics": false,
+        "requested_terrain_procedure_complete": false,
+        "requested_completed_steps": true,
+        "retained_row_count": true,
+        "step_consecutive": true,
+        "manual_steps_consecutive": true,
+        "native_tick_consecutive": true,
+        "observed_body_state_finite": true,
+        "manual_after_step_exactly_one": true,
+        "physical_tick_after_exactly_one": true,
+        "acknowledged_native_step_exactly_one": true,
+        "native_step_serial_exactly_one": true,
+        "exact_requested_native_step_serial": true,
+        "public_step_same_owner_epoch": true,
+        "observed_response_identity_association": true
+      },
+      "passed": false,
+      "runtime_error_lines": [
+        "SCRIPT ERROR: Invalid assignment of property or key 'rows' with value of type 'Array' on a base object of type 'Control (ObservedMain)'."
+      ],
+      "response_association_scope": "explicitly observed",
+      "scope": "Post-hoc audit of original recorded fields, not a rerun or a stronger original instrument."
+    }
+  ],
+  "passed": false
+}

@@ -28,6 +28,9 @@ A requirement can be **mandatory now**, a **mechanical-quality expectation**, a 
 | GEO-02 | Mass, centre of mass and inertia correspond to the declared material/geometry model. | Independent cell-square moment integration, including each cell's intrinsic inertia and the parallel-axis term. Do not compare only bounding boxes or shape counts. |
 | GEO-03 | Geometry mutation produces valid contacts and queries at its declared acknowledgement boundary. | Resting, moving and dense-contact edits; observe the installation and following steps, penetration, stale queries and wake policy. Immediate replacement time alone is insufficient. |
 | GEO-04 | Topology changes preserve the specified momentum/velocity contract or explicitly record intended impulses. | For COM relocation, test continuity of the velocity field and distinguish that from conservation after material removal. Splitting needs a separate fragment momentum/material ledger. |
+| GEO-05 | A mass/COM update preserves correct support contacts even when the occupied union and shape handles do not change. | Supplementary M4 Cargo controls expose a signed support offset of about 0.595 cell with correct boundary queries. Test both COM-shift signs, refreshed contacts and an unchanged-mass control; geometry equality alone is insufficient. |
+| GEO-06 | Body/space transitions preserve actual constraints, or reconstruct them through an explicit complete contract. | A nominal PIN type survived the detached-rebuild experiment while the body fell about 48 cells. Measure anchor motion and verify limits, motors, collision exclusions and ownership; a valid RID/type receipt is not a working joint. |
+| GEO-07 | A stated geometry work allowance identifies its indivisible unit and worst observed overrun. | The accepted-main chunk path can execute one expensive chunk beyond a cooperative budget. Retain per-chunk shape count, actual changed shapes and inclusive elapsed cost before promising an editing latency bound. |
 | CAP-01 | Body, shape, occupied-cell, edit and packet capacities remain bounded with explicit outcomes. | Test actual admission limits and one-over-limit cases. Do not silently drop colliders, fragments or material to obtain throughput. |
 | LIFE-01 | Creation, retirement, reset and teardown do not retain live authority or abandon worker ownership. | Repeated lifecycle controls; record a bounded quiescence interval and the allocation/thread trend before declaring a leak. Preserve refusal and failed-world quarantine behaviour. |
 | NUM-01 | Valid bounded fixtures retain finite poses, velocities, forces and moments. | Finite-state assertions are necessary but do not establish plausible physical behaviour. Pair them with contact/constraint/energy observations. |
@@ -71,13 +74,15 @@ Report process timeouts, native refusals, capacity exhaustion, failed imports, i
 
 A 60 Hz request corresponds to a 16.67 ms nominal interval; that arithmetic is a scheduling budget, not an invented acceptance gate. Owner hardware, scene complexity, input latency and desired physical quality determine practical targets. Any proposed threshold should state its source, workload, confidence and tradeoff.
 
-## Compatibility and persistence
+## Compatibility, authored Workbench Save and live Rapier/native state
 
 The current desktop reference is Godot 4.7 with the selected native and Rapier extension interfaces on Windows/Linux x86-64. A candidate must preserve required RID lifecycle, shape APIs, joint semantics, query behaviour, force/impulse conventions, callback ownership and thread restrictions. Numeric units and coordinate conventions must be explicit, especially for angular quantities, COM offsets and fluid density.
 
 Web is a separate platform qualification question. Its active restoration branch and backend/runtime identities must be reconciled independently. Desktop results do not establish Web concurrency, extension or performance compatibility.
 
 Current Workbench Save preserves an authored start. It is not a complete serialized live rigid-body/cellular checkpoint or a deterministic replay system. A migration must keep existing authored files meaningful. Full mechanical state persistence, cross-version replay and long-lived mechanical worlds require explicit future schemas and ownership decisions; they cannot be claimed by successfully reopening an authored recipe.
+
+The new ordinary reset observations record unchanged Water quantity and retained unselected body state while the native World generation changes and Wave rounds restart at zero. Separately, the [controlled phase experiment](hydromechanics/continuation-phase-findings.md) shows that executed Wave round phase can affect a later identical material event. A live checkpoint therefore needs an explicit inventory of future-relevant native, mechanical, controller and coupling state; retaining visible cells and body transforms is not enough to claim continuation equivalence.
 
 The requirements for deterministic execution should distinguish: deterministic admission/order; exactly controlled manual stepping; repeatability within a pinned runtime/platform; and cross-runtime bitwise equality. These are different promises. Backend replacement must preserve existing exact contracts and negotiate any new numerical tolerances rather than silently claiming all four.
 

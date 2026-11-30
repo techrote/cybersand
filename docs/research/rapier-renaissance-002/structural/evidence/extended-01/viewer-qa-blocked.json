@@ -1,0 +1,21 @@
+{
+  "schema": "cybersand.rr002.structural.viewer-qa-limitation.v1",
+  "utc": "2026-11-30T16:57:22.488617+00:00",
+  "browser_status": "blocked_before_launch",
+  "attempted_wrapper": "/usr/bin/chromium",
+  "wrapper_exists": true,
+  "missing_executable": "/usr/lib/chromium/chromium",
+  "executable_exists": false,
+  "observed_failure": "Playwright BrowserType.launch TargetClosedError; Chromium wrapper exit127: exec: /usr/lib/chromium/chromium: not found",
+  "alternate_local_browser_search": "No executable named chrome/chromium/firefox/headless_shell/chrome-headless-shell found in the inspected primary runtime, /opt/google, /usr/lib/chromium, or /root/.cache/ms-playwright paths.",
+  "javascript_syntax_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": {
+    "trace_viewer.html": "8cda64c7eec4885ee3201aa93f5985b5093f37f7156b10dbed3c8b51bfb5be71",
+    "trace_viewer.js": "b7db7c6b65b26984f33acd1d1e4bf8c2e7036fa82e11336a9bcdedc9c559bc9d"
+  },
+  "scope": "Viewer browser loading, interactive controls, observation download and visual layout are unverified in this environment. This does not affect the recorded physics results. Owner manual replay remains required."
+}

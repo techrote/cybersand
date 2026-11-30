@@ -1,0 +1,1387 @@
+{
+  "schema": "rr002-redundant-raw-reclamation-v1",
+  "all_exact_committed_copies": true,
+  "records": [
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/campaign.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/campaign.json",
+      "bytes": 491740,
+      "sha256": "6d8bc10c0c1de6aa393843bd1a13742a3cb415f6834885d072bea507336797b3",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/config.json",
+      "bytes": 328,
+      "sha256": "aaba5ccda7e1ef35e51c7f7829174948e0c6cb35d8d304198ae0377de64233ad",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2987,
+      "sha256": "e9d07b6e6c490c2f401f91dd62f6d7256e375d6275fee6fec89c2dc045f67853",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "5821a8770835cc1f66b671b12fdd85264683a57cdb4f4194ece9772441a4b100",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 204030,
+      "sha256": "90f69f07ce4413663419ab4865d0c0ba2be7558cd031232f3a8d7a4641b82d61",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-app-mixed-workshop-1024/summary.json",
+      "bytes": 18763,
+      "sha256": "a98fbaa0b11ef14a17b9b9bbba69894193171991f5760f35efbb4f8000cb75fc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-00-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-00-config.json",
+      "bytes": 328,
+      "sha256": "aaba5ccda7e1ef35e51c7f7829174948e0c6cb35d8d304198ae0377de64233ad",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/config.json",
+      "bytes": 326,
+      "sha256": "312cceb6d662bcc708696c4fe11491d98b3efcb92bb247fb1de07a9efee6a263",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3009,
+      "sha256": "f5c25f1df8af708a5eb35646853a1713a4cdc1edc66befa5cd5bb53cbd384eeb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "651f2ec025e53640688d6313dbec77053fc5af46527bfacc312d94ce6f7ec861",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 216348,
+      "sha256": "e86acddaa97878368c6719b00a39e3d482adf289392f737830fd2d263f2dd0fd",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-app-mixed-workshop-1024/summary.json",
+      "bytes": 18806,
+      "sha256": "d9b2f1c979aadc5c0173f37188c48e0c92304c1be36a8e512e6ed968e2fdd5bf",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-01-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-01-config.json",
+      "bytes": 326,
+      "sha256": "312cceb6d662bcc708696c4fe11491d98b3efcb92bb247fb1de07a9efee6a263",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/config.json",
+      "bytes": 330,
+      "sha256": "39d4b9769a5683cc2435ede037d94a0078105c4ad4cd304b3ffa2e0bc41129bc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3010,
+      "sha256": "20050f8765c9e1d3d9a4d6705f9375d4c51d8e96eb708566e52bd0d3a70cc89b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 330,
+      "sha256": "635fa99b90f14f3a07ca8603472e15a774a54dd4faa6ba91437e98eb43c0a68a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 212199,
+      "sha256": "993581f681ab647aa2c446e9c0a68fe79a50dd35e182bc47fa9280d83ad3d623",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-app-mixed-workshop-1024/summary.json",
+      "bytes": 18791,
+      "sha256": "2931802f753b137193c13bc5da2954f360308357a4349eed4a0e152921aeab9c",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-02-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-02-config.json",
+      "bytes": 330,
+      "sha256": "39d4b9769a5683cc2435ede037d94a0078105c4ad4cd304b3ffa2e0bc41129bc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/config.json",
+      "bytes": 330,
+      "sha256": "c0cdc6140a3e70a8a40d0de33088a6cdcf2d034341335932a352d26f5084927d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3009,
+      "sha256": "baa04ebff8ffc1e5315074e6f28101f3c3150c739c7adb33b093995c5bb34cf8",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 330,
+      "sha256": "0e618acad6b0a2a8b7dd02107a04ed6b9c1e2fddbc86e223b413bf7f835cb8a8",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 211932,
+      "sha256": "7d164e59328f75a3833a9599a0d34db03630ac243fc8f36ca275ec38f73d3ed1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-app-mixed-workshop-1024/summary.json",
+      "bytes": 18775,
+      "sha256": "a107029c13233ae6e5a1f610009a5235badb76255c87439b3fc497759e011f51",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-03-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-03-config.json",
+      "bytes": 330,
+      "sha256": "c0cdc6140a3e70a8a40d0de33088a6cdcf2d034341335932a352d26f5084927d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/config.json",
+      "bytes": 326,
+      "sha256": "825afd2d64111e123bd7ff730de36d9aeeac456cf742f45994aef9b0b3f1a04b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2991,
+      "sha256": "d9e590b862b2908df8ac07a3bf14b5b41b18646e78dea531cba5dcb207f0b3eb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "4619e3895eb68edcac7143e8a6181e7db24d4c7ba7feabda3d27812636335e18",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 214851,
+      "sha256": "ed08bf4c35c427aa468f2ccf3e1a9a80da09dac744a21b45f5d5148851292cbe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-app-mixed-workshop-1024/summary.json",
+      "bytes": 18798,
+      "sha256": "3fc518ecd0ad944f536bdc803f0674bf4daf4564aedd6aca65a34817811f93a0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-04-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-04-config.json",
+      "bytes": 326,
+      "sha256": "825afd2d64111e123bd7ff730de36d9aeeac456cf742f45994aef9b0b3f1a04b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/config.json",
+      "bytes": 328,
+      "sha256": "82838770c469c0cd077beb65f8bb72756b413af0f5e184baebc606cc6add543d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3000,
+      "sha256": "a7eec77b8cce3ec02ce5ff85bc632fe661c1aa34dd19f21a288948ddb406e428",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "01cb73abaf36fb8c4c6a7924b36d36cc4c87a9728c35d1b2b76ffbd80e5931ae",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 203629,
+      "sha256": "e925c9cda0be5d53f461e1e61816dd45b5809dfcf5f02d382be8cd9180aaa006",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-app-mixed-workshop-1024/summary.json",
+      "bytes": 18804,
+      "sha256": "f3d947eec0541522c746b576b12b0aee8f331f6b1ada187407449211e81ba1cb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-05-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-05-config.json",
+      "bytes": 328,
+      "sha256": "82838770c469c0cd077beb65f8bb72756b413af0f5e184baebc606cc6add543d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/config.json",
+      "bytes": 330,
+      "sha256": "ebda0fd3fb04847771165d0e1b01b22565c6bd26eda23828211d6558e813646f",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3001,
+      "sha256": "023b495832b488a973cd9b581c05eaf4c483656c0955de568559c23a1c82e610",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "936ebf731389266959f00e781cbe973f2d2bf5e962e2c6e0d25944e6f84fcfe6",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 212290,
+      "sha256": "2414209925bfd4b37f14a1149c7d645fcb2d12a771cc9079d6e049a851c41922",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-app-mixed-workshop-1024/summary.json",
+      "bytes": 18787,
+      "sha256": "f637ea0c79a07d832bbf3d750bc43319bcb9335f74c69ec1e30801511f9292a0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-06-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-06-config.json",
+      "bytes": 330,
+      "sha256": "ebda0fd3fb04847771165d0e1b01b22565c6bd26eda23828211d6558e813646f",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/config.json",
+      "bytes": 332,
+      "sha256": "27de68e4d1db32e0db49f4b380263f1ef954bc1bb2656542c9b8139d63cc7da4",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3000,
+      "sha256": "766a00c0a557245fc04ccc771de2128c48ff0e670b2b93ba3735c4495305cdb1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "590698b9bdf5453865cf4c1db9cc97fc66a954268942ba4d20649ff2b22818bc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 11184,
+      "sha256": "7a356b973c4ef5deaf7712a7558619b1786062c8497679975741fe3993285d6d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-app-mixed-workshop-1024/summary.json",
+      "bytes": 16558,
+      "sha256": "60a782c5e7e771fd838860d8cf76bc907a8fff241c656ff3d87b37ae1822e439",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-07-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-07-config.json",
+      "bytes": 332,
+      "sha256": "27de68e4d1db32e0db49f4b380263f1ef954bc1bb2656542c9b8139d63cc7da4",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/config.json",
+      "bytes": 332,
+      "sha256": "a34010acd9561d2e24b33b184b77fb1eb3b01fd5081ffc0ebb7520248a87dc03",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2992,
+      "sha256": "1befe7eb0742447dfcd1ab12e69c4ad4bf67da0ff7acc927933e87efc71e8dc0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 330,
+      "sha256": "2039c2c6a8920b01a7174df22836bc3eb50f230164744c8f5b8c631361ae1f9c",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 11192,
+      "sha256": "a253bd8329d91ee2a92bedb009d9738dba541b6035d779b9ea9709f7f5054a65",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-app-mixed-workshop-1024/summary.json",
+      "bytes": 16556,
+      "sha256": "7cd020a1201f40c1eb86065f559d1f47042ae0db1306780bea9ba287e545a8fe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-08-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-08-config.json",
+      "bytes": 332,
+      "sha256": "a34010acd9561d2e24b33b184b77fb1eb3b01fd5081ffc0ebb7520248a87dc03",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/config.json",
+      "bytes": 330,
+      "sha256": "942d716b4a9b2047f40251f1e3785326fd532ef1190f471b9f3316f1e90f8f04",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3001,
+      "sha256": "58127ed81d34d6e5e7fbbad79f7fb108d752fef6a472599faba2f2151af7eb9d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "baff2e981572456c4a49ba9d4d3c47e26c2c56934f197ccba2e76027e353d5d9",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 212010,
+      "sha256": "0f9271c4e74f49be7c796443e05178e519f6b88fb1d3ba5f92016f0937bb4a1c",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-app-mixed-workshop-1024/summary.json",
+      "bytes": 18773,
+      "sha256": "06e778c4c158613ea78f6db2be99a45a678030aecaa2ed8c1c81ffe47196fd21",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-09-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-09-config.json",
+      "bytes": 330,
+      "sha256": "942d716b4a9b2047f40251f1e3785326fd532ef1190f471b9f3316f1e90f8f04",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "fd0a24dfe9f7b7508233ddc7d47a546798d3fd24928de6aeeadae19c1536dc3e",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2990,
+      "sha256": "c800af1f048a889542bee07697430ddfc1cd659cc8de43e196217eb73ae8dc74",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 330,
+      "sha256": "f16f98601c0b76e6f5dbb4cd033b05eb19b00e3831218be901b179e7d8c14107",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 216000,
+      "sha256": "09412fc5c4a833f61a4c78eb2c3eddd0af04cf7aebc7f3fdc64a9b15d24aec8f",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-app-mixed-workshop-1024/summary.json",
+      "bytes": 18820,
+      "sha256": "47df16b4aa72ced689a2fc33c8b1d21fedfc4ac7ed8f2e8d178daec381bbbba4",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-10-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-10-config.json",
+      "bytes": 333,
+      "sha256": "fd0a24dfe9f7b7508233ddc7d47a546798d3fd24928de6aeeadae19c1536dc3e",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "1c5d954f995ec872bb29a8e0602d37e30b67376fd4ed90387e50cd57a0798751",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3009,
+      "sha256": "9024e246f9e67d7f38591555042617860bfde139f73a394d1e0fbf7ba05da665",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "a422e8afe471c25c96eb9348aadc4eb57e54106b5a539fff2e845ad51e638a85",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 213236,
+      "sha256": "e8149e4475d233c740d21b54a1f0f80b2acb8096a3b70c301b21d0d4b184e7a8",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-app-mixed-workshop-1024/summary.json",
+      "bytes": 18799,
+      "sha256": "804c69ab94391b6463cc31a07babb8092136ffab6af899fe753f27c9b6ec34ae",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-11-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-11-config.json",
+      "bytes": 333,
+      "sha256": "1c5d954f995ec872bb29a8e0602d37e30b67376fd4ed90387e50cd57a0798751",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "dd83a59e71fbf8f7ba9c4743a255b0d6effd6cefbe63969df5c2774de6140b64",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3020,
+      "sha256": "15a6fa086e2ebdc29981ad6a0bd53e03830527a8769e221e81b4c54585ca5a79",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "081f081ca5b01dfeb311260d3094e8a4f45336e24ebd2c468ea9146a66ed0075",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 214384,
+      "sha256": "044329cf319aff0006aebd47c273ec701ef47e974ac7101aaf777633236b8f8b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-app-mixed-workshop-1024/summary.json",
+      "bytes": 18792,
+      "sha256": "cbfde604d49d3cf5e04e1685c6b47480dc7767ea4c816ce156f722fa1415dd62",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-12-config.json",
+      "bytes": 333,
+      "sha256": "dd83a59e71fbf8f7ba9c4743a255b0d6effd6cefbe63969df5c2774de6140b64",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "caf6889b746eea108d304445b78de0270334b9485423501927f0e8333b6512f1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3008,
+      "sha256": "834ae68bde96c5357f1b0dc3472d2812733a166677175b72a3c3dc222e5ff4cb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "aa0803b2d3ea091c7c91cb744bfb155b0a027e1261955898c9bf02d0ef9249d4",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 213853,
+      "sha256": "563239150b97f4fd3a6992a2aba3566b4a7dc870e76c024c514256b616f6e4c0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-app-mixed-workshop-1024/summary.json",
+      "bytes": 18813,
+      "sha256": "f1ad0f1db6fc1e1d5550392e5165ec2f1940625cdaeab4a04420a9ff6d85c542",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-13-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-13-config.json",
+      "bytes": 333,
+      "sha256": "caf6889b746eea108d304445b78de0270334b9485423501927f0e8333b6512f1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "30cafb6b41cf866357bb9175289c66c59d323c084dae115591bdfc06c069e136",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3000,
+      "sha256": "752434eb85389ababeae389038bb80aa0c23ac0c60e6b0bd6c6aed086e62c08b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "a24a7d110d2760779e92e2c381e243adb9954fecf7d33f651ff5c83e991895c5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 214311,
+      "sha256": "74b8b1eb194e33713a02ed1fa968407bf1adb8be8c8585c7ea07c7f11c8d6627",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-app-mixed-workshop-1024/summary.json",
+      "bytes": 18806,
+      "sha256": "05f660e9e295e78b3a916ec92012098b6fc041fa7f84ee8e94656cc2fffd4313",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-14-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-14-config.json",
+      "bytes": 333,
+      "sha256": "30cafb6b41cf866357bb9175289c66c59d323c084dae115591bdfc06c069e136",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "7d48a63650c4ff5be91f40c7249a0efdec6b321eb26596a04dd53f4e5f3d2fc1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2991,
+      "sha256": "81cbeeb6165644bd48577922572e51762081d5b011e167da3ca432439741d82d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "043709cf5d916291dbc4409363daad4d683406f40042145903036fb7726be8a2",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 210861,
+      "sha256": "b69985ee1b350d37f6d530f89ae452048c0d6885afe8d58eaa619e8b9f62e3f5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-app-mixed-workshop-1024/summary.json",
+      "bytes": 18800,
+      "sha256": "5dbea3a330086b2fbcccea6cbb811a4e3f606ef948cde0e5cefa64d76848d3cc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-15-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-15-config.json",
+      "bytes": 333,
+      "sha256": "7d48a63650c4ff5be91f40c7249a0efdec6b321eb26596a04dd53f4e5f3d2fc1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "9c3713286a79c2816c1ffd97b403e604854c60b47aa075ec7eb7534dbed8cd4b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3010,
+      "sha256": "4b2cad6b0b397dde576da51c9d57b5bc5ceaf8bd53d7c3413cd18068f92ea585",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "202dff0bf0ac7b15ca16c7cc8c20e4a56ab4375ee639854aae1f22f6d70d0ebc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 213675,
+      "sha256": "97f76f1a3dd2db4819711515bf79a9791db264d93589657f681a941a643edb35",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-app-mixed-workshop-1024/summary.json",
+      "bytes": 18803,
+      "sha256": "6d9c8c67889081e71269be267f662a7c2aab2f034f1e7fec0130f658ec24b8a6",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-16-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-16-config.json",
+      "bytes": 333,
+      "sha256": "9c3713286a79c2816c1ffd97b403e604854c60b47aa075ec7eb7534dbed8cd4b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 28730,
+      "sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/config.json",
+      "bytes": 333,
+      "sha256": "88fca6d0d3c5781f3b42c544f371aca378d3a03c2cdf3b584e456a395a005728",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/metadata.json",
+      "bytes": 2990,
+      "sha256": "17e6c4420f3a80bfdb71f318546009cef2a85710da5abc9f3679fc6341e210d0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "3d9d19c9d22138a95f6a8a8a2349f50c715adf7cfb9505d310a8edf1e0a2a5f7",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 213707,
+      "sha256": "b3ef431c52b6287cb98466313ea759e980578ee83797daabb4019ac648a0ba2b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/runner.py",
+      "bytes": 11172,
+      "sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-app-mixed-workshop-1024/summary.json",
+      "bytes": 18790,
+      "sha256": "a91d14ff7747f79bcbb7e929283d50a6df97010efe16ae81a0b401cc2e3f4697",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-17-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/case-17-config.json",
+      "bytes": 333,
+      "sha256": "88fca6d0d3c5781f3b42c544f371aca378d3a03c2cdf3b584e456a395a005728",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/comparison.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/comparison.json",
+      "bytes": 7904,
+      "sha256": "e2f10ec9d4827f021dbef5372a53a7a5e5abb8b52ebb6b188894bebe1d29064a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/request.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/pacing-workers-01/request.json",
+      "bytes": 4445,
+      "sha256": "1cc402bb0803c78368f32337da4d51ca1507446a43d5ae590545846bf62182f7",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/campaign.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/campaign.json",
+      "bytes": 168078,
+      "sha256": "c8bba4e5ee842cf3c896031990bb73dbbfdd4ff85cf29694f1887a90d87a9377",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/config.json",
+      "bytes": 360,
+      "sha256": "a0f6a10b251887899b76c0367851099e2da37fc59afb7c321126a03994c8bdcb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3057,
+      "sha256": "8c6b0780807237287b9cd79aa8bf3639d3a54276357f3968e24d5cd149ea0bc1",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "f0f9c821a97f8bdff791c0ba2bbe9cdb56b26d00be3bb19f8c9de97f17f8595b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1096318,
+      "sha256": "038fedde575438a755bf17122c772acf7574300ad0fb9ce43b367af937aebdc7",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-app-mixed-workshop-1024/summary.json",
+      "bytes": 18924,
+      "sha256": "3c30ff645ba5efe60f0dfc2106324823bbaccc56c2a06c04e1d4a626a7531598",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-00-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-00-config.json",
+      "bytes": 360,
+      "sha256": "a0f6a10b251887899b76c0367851099e2da37fc59afb7c321126a03994c8bdcb",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/config.json",
+      "bytes": 362,
+      "sha256": "5c3b1eace93c05d18403cc321c12c62cce6d09cb555ca0a2513c748e19055f01",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3048,
+      "sha256": "0ebf3f89f278faab3e5c676d9d7d21a6e9dc7836ec2dbb03c4e6d8228d379b9b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "074c7423ab78b4977055399919f44a41942e19b4a3f697438b21cdaaf76b6d31",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1097692,
+      "sha256": "98b91e07af82a4cb9d3a67a554c1d4fbbe77652645b283db3e269c5962df8b0b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-app-mixed-workshop-1024/summary.json",
+      "bytes": 18939,
+      "sha256": "2e7569478669c0a2cd55c63279f41e0a861d88c0c00633fb3a71686bbc357d5b",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-01-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-01-config.json",
+      "bytes": 362,
+      "sha256": "5c3b1eace93c05d18403cc321c12c62cce6d09cb555ca0a2513c748e19055f01",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/config.json",
+      "bytes": 362,
+      "sha256": "002a747072f14d2fa9989e19250762b2bfc1b7a7eb6cb791a442f53b88093e5d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3054,
+      "sha256": "d2b11028984e807c486cb8e1b3a367a5de7997197287d87c5bcaaad46341c2ee",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "a41cad04af009f1b6494fb273212662a7ecd2c11ca19bb6e5a72cb477493ada3",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1113512,
+      "sha256": "bb1941867ab270d67ff96bc6c2f23c2a44bee65c45be5afd18e65c255dc753a3",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-app-mixed-workshop-1024/summary.json",
+      "bytes": 18946,
+      "sha256": "cd4c950d13cd1f8ba359a66c38e5c5d8db504c35e3a20f3055185a291ea7091a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-02-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-02-config.json",
+      "bytes": 362,
+      "sha256": "002a747072f14d2fa9989e19250762b2bfc1b7a7eb6cb791a442f53b88093e5d",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/config.json",
+      "bytes": 362,
+      "sha256": "f511cafd9d54ee5516f3471e7ee6aa049401e05d6397aac71233738e9bf6fe42",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3056,
+      "sha256": "423b846a17f9357b24712e31649e0713a483aeb7883b03e0699da3fbd5f9ce0c",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "66de7574cc663b8b0069f061f97f16982703d3405aa86ded1b5d06dff9f78d46",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1111790,
+      "sha256": "4b3ae188b20458397ab7051183758efdca3dc978c753cf85424264769ccfb7dc",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-app-mixed-workshop-1024/summary.json",
+      "bytes": 18932,
+      "sha256": "94c0d75d6c3c972feaa3539898a5b7dfe6bd692b5eab0795dfd059754a66034a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-03-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-03-config.json",
+      "bytes": 362,
+      "sha256": "f511cafd9d54ee5516f3471e7ee6aa049401e05d6397aac71233738e9bf6fe42",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/config.json",
+      "bytes": 362,
+      "sha256": "65107dfb4bf4aba1680b2c3d8aebeab38a4b4f42d35c9b478550a41f6e97146a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3054,
+      "sha256": "b69986d9b1168d7889dd0890a0032fe3154aeae2a796843999939bb6eb575215",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "0791564d7990a9b9547488dfe7eca00a07a0465ae1da325fb68848483d848493",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1101101,
+      "sha256": "ae09c7be062540128ab2e5dbb409b0e215f5c7590e463b6718bef4a45cea32b9",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-app-mixed-workshop-1024/summary.json",
+      "bytes": 18959,
+      "sha256": "49c96c511e4e1a2732080f6ca268ea22b0994097b8dcbc4ae87ea7101b1651b6",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-04-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-04-config.json",
+      "bytes": 362,
+      "sha256": "65107dfb4bf4aba1680b2c3d8aebeab38a4b4f42d35c9b478550a41f6e97146a",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/apparatus.gd",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/apparatus.gd",
+      "bytes": 29799,
+      "sha256": "b0ac005055d5ff80d00270a0cb7b7142bc9e6d0f3954e7890fabd998bb4fbd06",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/config.json",
+      "bytes": 360,
+      "sha256": "288cbca5ee8e802e82242f3537b27f7ce82e524bd491752ecd9a834d790645fd",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/metadata.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/metadata.json",
+      "bytes": 3047,
+      "sha256": "2a454f4f6c9b6677b4ed1a67e44dc7f566eceb16b2050fbeadd6e184d20a9b38",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/process.log.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/process.log.gz",
+      "bytes": 331,
+      "sha256": "2f6b4e00ce8b1ffea91293249c3a547096cdcd2f71183e6d0a616b53d3db40e0",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/result.json.gz",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/result.json.gz",
+      "bytes": 1096704,
+      "sha256": "754006e75f88e77314a1ef9ce165614730944c211093675d5f04627224105564",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/runner.py",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/runner.py",
+      "bytes": 11960,
+      "sha256": "5429d904508bea5bd9dba627ac6e91e3ee44e027727a17acae2da0e4dd053dfe",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-app-mixed-workshop-1024/summary.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-app-mixed-workshop-1024/summary.json",
+      "bytes": 18943,
+      "sha256": "eede02a7a10fe96c105fd2c85e68618fce2a8c6dee065f9e03e9a04e4c3130d5",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/case-05-config.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/case-05-config.json",
+      "bytes": 360,
+      "sha256": "288cbca5ee8e802e82242f3537b27f7ce82e524bd491752ecd9a834d790645fd",
+      "exact_committed_copy": true
+    },
+    {
+      "retired_duplicate": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/callback-cadence-01/request.json",
+      "committed_copy": "docs/research/rapier-renaissance-002/evidence/application-local-01/callback-cadence-01/request.json",
+      "bytes": 2226,
+      "sha256": "40d6306c1cee409921bba059087d1e3bc6deb3f6596983628e4eeec2d4bb8f11",
+      "exact_committed_copy": true
+    }
+  ],
+  "bytes_reclaimable": 12223991,
+  "method": "Remove only private duplicate raw files after exact comparison with the existing committed research archive; committed originals remain recoverable."
+}

@@ -2,6 +2,7 @@
 title: RR002 computational cross-review record
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-cross-review]
 scope: Independent review of other research lanes and the application qualification framework
 related-documents: [README.md, measured-results.md, wrapper-mutation-source-review.md, ../backend-requirements.md, ../application-protocol.md]
 last-reviewed: 2026-11-30
@@ -28,6 +29,45 @@ the dossier must preserve that negative result. Body occupancy, mass properties,
 wake policy and post-edit mechanical stability remain necessary controls.
 Terrain normally remains present during ObjectShard fragment retirement, so the
 computational empty-space transition is a separate lifecycle workload.
+
+### Independent retained-trace reduction, 16:40 UTC
+
+The reviewer independently reduced **132 fresh retained trials**: 84 resting
+partition controls, 21 canonical perforated-mask controls and 27 free-spin
+controls. [review_structural.py](../../../../tools/rapier_renaissance_002/computational/review_structural.py)
+verifies compressed-trace hashes and every source-capsule member. It reconstructs
+nonoverlapping unit-cell unions and mass/COM/inertia (including intrinsic cell
+inertia 1/6), verifies the exact one-cell erasure, and sums installation plus
+the first eight post-edit bridge timings. All 132 checks pass. The maximum
+observed-versus-unit-cell mass-property relative difference is `3.69249e-8`;
+this describes retained float readbacks, not an owner acceptance threshold.
+
+The [independent reduction](evidence/structural-independent-review.json) confirms
+these recovered medians:
+
+| Resting partition | Original install + eight steps | Exact delta | Detached rebuild |
+|---:|---:|---:|---:|
+| 64 rectangles | 2.650 ms | 3.116 ms | 2.715 ms |
+| 256 rectangles | 18.839 ms | 5.485 ms | 10.935 ms |
+| 512 rectangles | 84.474 ms | 16.292 ms | 15.130 ms |
+
+The natural connected 512-rectangle plate separately gives 77.802, 14.320 and
+11.543 ms. Its size/mass differ from the artificial partition control. At 512
+artificial partitions, staged original remove/add medians are 35.867/35.884 ms;
+reverse-index removal gives 34.819/34.958 ms. This rejects front-vector shifts as
+the sole explanation. It does not assign all cost to the named filter scan or
+fit an asymptotic runtime law from three sizes.
+
+The generated delta reserves only new rectangles, removes obsolete indices in
+reverse, retains exact unchanged RIDs, and checks a multiset against the target
+while maintaining actual server order separately. Ordered readback semantics
+therefore change. Detachment also changes backend body ownership. Neither is a
+qualified general-purpose operation. The eight-step timer includes the source
+bridge's real step and flush but excludes the subsequent complete observer
+readback; it is a stated transition window, not total application latency or
+proof of settling. The 64-shape negative result and restore-sleep penetration
+defect remain essential controls. Subsequent joint/COM countercontrols are
+tracked in the structural lane and the [mutation source review](wrapper-mutation-source-review.md).
 
 ## Hydromechanical observation
 
@@ -158,3 +198,120 @@ after that event, so it does not isolate idle-prefix hidden state from continued
 clear/reinstall effects. A common suffix after different prefixes is the next
 discriminating experiment. The hydromechanical investigator accepted this
 qualification and owns the follow-up; no optimized default is proposed here.
+
+### Common suffix and one-variable phase follow-up, 16:40 UTC
+
+The hydromechanical lane resolved the confound with four prefix/suffix protocols
+and a separately identified phase-accessor build. This reviewer independently
+reduced all **52 successful raw runs**, including 312 recorded assertions, in
+[review_wave_phase.py](../../../../tools/rapier_renaissance_002/computational/review_wave_phase.py).
+The [independent output](evidence/wave-phase-independent-review.json) binds raw
+and metadata hashes and compares complete changed-cell lists and retained sparse
+face flux separately from hashes, including worker/repeat agreement.
+
+With identical post-event handling, repeated versus retained prefixes have the
+same visible cells before reactivation but 480 versus 180 executed Wave rounds.
+The endpoint differs in 535 cells, including 61 material IDs; Water quantity L1
+difference is 698, signed quantity difference zero, and 1,323 retained-flux faces
+differ with L1 difference 264,729. The Water centre-of-mass shift is about
+−0.000332 cells horizontally. Exact-state disagreement is demonstrated, but a
+perceptible boat-force difference is not inferred from this small global moment.
+
+The accessor-only build matches unchanged-source observations. Setting only
+`wave_->round` before the common event to zero makes material/flux trajectories
+equal across prefixes. Setting it to 480 reconstructs the original repeated-
+prefix trajectory. With the same suffix, recorded full physical and quiescent
+hashes agree too. These hashes are native digest observations, not a complete
+serialized-state byte comparison. Diagnostic work counters are intentionally
+not forced equal after changing the retained phase.
+
+Source inspection confirms the patch writes only that phase field under a
+research macro in a temporary copy. Invocation precedes the same four-cell Water
+insertion and suffix mask operation. Accepted `advance_wave_flow` returns on no
+tasks before incrementing `state.round`; fractional transfer rounding uses that
+phase. The intervention identifies a specific work-dependent future state in
+this bounded fixture. Generic worker interleaving or a consumed random stream
+is unnecessary to explain it.
+
+Visible cell equality and quantity conservation alone therefore cannot qualify
+skipping idle native work. A successor must declare whether phase follows
+executed rounds, native semantic time or a local fluid rule and qualify the
+result. Phase alignment is not proposed as a production repair; moving
+boundaries, contacts, reactive state and persistence can expose more requirements.
+
+## Structural contacts, COM and joint countercontrols: independent reduction
+
+`review_structural_contacts.py` independently checks 81 retained process runs
+across six formal campaigns and the actual frozen native Cargo publication oracle.
+The [result](evidence/structural-contacts-independent-review.json) verifies six
+source capsules, every compressed trace hash, the exact accepted backend identity,
+independent cell-plus-Cargo moments, sequential timing rows, unchanged installation
+poses, final geometry boundaries and all observed pin-anchor errors. The reducer
+does not import the structural timing/quality summaries as its oracle.
+
+Two counterexamples survive that review. Detaching/recreating the backend body
+loses the physical pin despite a retained Godot RID and nominal PIN type; the
+reported maximum anchor error is 48.0267 cells. Reconstructing the simple pin
+restores the bounded original behavior, without proving motor/limit setting
+reconstruction. Separately, the unmodified donor bridge's mass-only Cargo path
+retains 512 RIDs but develops a +0.594833-cell gap or −0.595276-cell penetration
+when COM changes by ±0.595 cells. Correct boundary rays exclude displaced collider
+geometry as the cause of those resting offsets.
+
+The independent source chain and accepted-runtime hook/transform countercontrols
+support stale COM-relative recycled contact data. A distant shapeless sentinel is
+present in all hook-control arms; its exception excludes no actual floor/load
+pair. Enabling the filter hook prevents recycling and removes the offset. Reissuing
+unchanged local transforms also removes it at a substantial measured cost.
+These are diagnostic controls, not a production workaround or repair qualification.
+
+The native Registry oracle preserves exactly the same structural rectangle array
+and mask digest while changing Cargo moments and the shape-publication digest.
+Independent unit-cell integration reproduces mass 1,600 and both COM/inertia
+states. The oracle constructs admitted active Cargo states, not a live material
+transport history. The donor remains unmerged M4. Full source reasoning and
+scope are recorded in the [wrapper review](wrapper-mutation-source-review.md).
+
+## Principal synthesis review, 17:24 UTC
+
+The reviewer inspected the computational/application claims in principal commit
+`df497be87` without changing its files. Reviewed SHA-256 values were
+`d8aff37b2e0a0889aee44bdc8837164c2ca26cc777cefabed87881a63c9f7dad`
+for `executive-synthesis.md`,
+`cdce0c86540d09c5e1b16dbbba152b1af70d15caf1a6c30eb7f30562f09f2549`
+for `successor-missions.md`, and
+`affcc596664a669c2aa3c863d7983b95b6b488027a7626db5e02650969b5b03f`
+for `architecture-hypotheses.md`. The JSON register has twelve hypotheses, each
+with all eleven declared assessment axes.
+
+The principal numerical claims agree with retained evidence. In particular,
+512 naturally sleeping bodies have run-median step/readback/packing aggregates
+84/328.5/215 microseconds; these are separate scopes, not additive frame medians.
+The exact 16-by-eight proxy packing control has a 54.5-microsecond median paired
+difference, while the prospective 128-by-eight case has 406.5 microseconds.
+Callback results preserve all selected 24-body/action/Wave traces at fixed
+numerical dt, with a changed completed-step rate and whole-process CPU ratio.
+The synthesis appropriately does not turn that result into a solver-capacity,
+owner-hardware or input-latency claim. The constraint-energy statement retains
+its declared reference-energy denominator and does not equate tighter anchors
+with smaller energy drift.
+
+Two precision improvements were initially recommended. Name the prospective
+cache case as **128 bodies with eight proxies each (1,024 total proxies)**,
+and distinguish real prepared mechanical spaces from native candidate and
+inactive resident Worlds, and mention the actor-free domain of current native
+persistence when discussing future live mechanical checkpoints. The
+[resource ownership review](resource-ownership.md) provides exact source anchors.
+Neither refinement overturns the principal conclusions. Existing controls still
+do not establish worker oversubscription, GPU completion, practical boat feel,
+or a universal rate/latency acceptance threshold.
+
+**Principal correction, 17:30 UTC.** This review initially also claimed that
+1,024 proxies exceeded a 128-proxy hard admission bound. That claim was wrong
+and is withdrawn. The exact accepted capacity file defines default budgets of
+eight logical actors, 64 bodies and 64 proxies, with independently authored
+ceilings of 4,096. The native transient identity ceiling is 4,096 as well.
+Neither packing scaffold performed full authored admission, but neither can be
+called forbidden solely by its count. The revised interpretation preserves raw
+timings and packet-equality results. Source anchors and the explicit correction
+are retained in [advanced results](advanced-results.md).
