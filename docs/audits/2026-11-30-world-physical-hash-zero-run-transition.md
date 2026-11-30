@@ -50,10 +50,26 @@ changes.
 ## Qualification
 
 **Permanent regression (`e59960aae`).** `Makefile` defines
-`CYBERSAND_PHYSICAL_HASH_ORACLE` for the main, AddressSanitizer/UBSan and
-ThreadSanitizer test binaries and for the Wave flow and Wave spill binaries. In those
-builds every production `physical_state_hash()` and `liquid_comparison_hash()`
-evaluation is recomputed by the oracle, and any difference aborts. The new
+`CYBERSAND_PHYSICAL_HASH_ORACLE` for exactly seven targets:
+- `build/tests`, `build/tests_sanitized` and `build/tests_tsan`;
+- `build/test_wave_flow` and `build/test_wave_flow_sanitized`;
+- `build/test_wave_spill` and `build/test_wave_spill_sanitized`.
+
+Since `8dee4e041` (WB800-06B), the hosted MSVC qualification
+(`pf-gas-exact-windows-native.yml`) and the developer `build_windows_msvc.bat` test
+build define it too. Inside these builds every production `physical_state_hash()` and
+`liquid_comparison_hash()` evaluation is recomputed by the oracle, and any difference
+aborts.
+
+The other native test binaries do not define it. They still exercise the production
+hash against their own frozen expectations:
+- Wave thread-sanitizer, Wave empty-derived, task-completion, soliding, worldgen,
+  persistent-worker-pool, the standalone showcase and probe binaries;
+- the historical PF522 comparative MSVC script.
+
+Production builds (GDExtension, `build/benchmark`, the shared library,
+`build_windows_msvc.bat` benchmark/DLL) and the throughput benchmark below never
+define it. The new
 `WB800-06A exact zero-run physical hash oracle` test adds:
 - **`ZeroRunFnv1a` against an independent serial FNV-1a written in the test.** It
   covers `prime^n` for n = 0–4096, 65,536, 1,000,003, 42,000,000 and 2^64 − 1, and

@@ -547,8 +547,9 @@ The ranked follow-up research (exact hash acceleration, evidence file hashing an
 retired-World release) is in [WB800-05 research](2026-11-29-wb800-05-fingerprint-admission-research.md).
 Its first item, exact zero-run FNV-1a for the physical fingerprint, landed in WB800-06A
 (`6fedc4f44`, [transition and qualification](2026-11-30-world-physical-hash-zero-run-transition.md)).
-That record has identical digests, a permanent per-byte oracle in every native test
-build, and 57.6 → 18.0 ms per Wave Mixed2048 hash under the production clang
+That record has identical digests, a permanent per-byte oracle in the main, sanitizer
+and Wave native test builds and the MSVC qualification (the exact target list is in
+the record), and 57.6 → 18.0 ms per Wave Mixed2048 hash under the production clang
 toolchain. Its physical spawn effect is not yet measured; that waits for the combined
 B-C-C-B.
 
