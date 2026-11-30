@@ -40,8 +40,8 @@ of zero paints one cell. Empty is the eraser. Pause before precise construction.
 | **Spillway wilds** | A mixed ruin with wet vegetation, nano scaffolding, service wires, flowers and a decomposer floor | Erase the Oil tank's small Rubber gate above the Aerogel, then repair or obstruct the resulting flow; ignite the separate fuel flask |
 
 All four are ordinary editable starts, without hidden emitters or automatic
-replenishment. Reloading the same start repeats its authored geometry and native
-seed. Your painting, timing and selected policies can deliberately change its
+replenishment. Reloading the same start repeats its authored geometry and initial
+native state. Your painting, timing and selected policies can deliberately change its
 subsequent evolution.
 
 ## Five experiments worth trying
@@ -86,6 +86,12 @@ and 255** using the same restored start and **Apply draft**. The value gates
 sideways movement after vertical/diagonal attempts; a falling column is not a
 useful viscosity comparison. Existing generic liquids remain available too.
 Water, Lava, Acid and Oil have specialized consumers and do not gain this slider.
+
+The evaluator includes three source-matched files in **Profiles/**: lateral
+viscosity **0**, **128** and **255** for those four materials. Use **Load named
+profile…** to prepare one, then **Apply draft**. Restore the same authored start
+before each comparison; loading a file does not activate it. These files are
+exported and reopened against the actual packaged runtime during qualification.
 
 **Revert** restores configuration, not cells or elapsed time. **Restore start**
 repeats the authored scene. A named profile is saved separately and loading it

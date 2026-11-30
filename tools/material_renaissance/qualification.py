@@ -26,6 +26,8 @@ import package_material_audition_candidate as audition_package
 
 SCHEMA = "cybersand.material-renaissance.execution"
 MARKER = "MATERIAL_RENAISSANCE_RESULT"
+PRESENTATION_ATLAS = "material-id-slots-000-160.png"
+PRESENTATION_MARKER = re.compile(r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 161 ID slots,[^\n]*\)$", re.M)
 SCENES = ("material-industrial-bench", "material-programmable-garden",
           "material-living-terrarium", "material-mixed-playground")
 NATIVE_TESTS = ("test_material_renaissance_quality", "test_material_renaissance_exotic",
@@ -173,6 +175,75 @@ def execute(root: Path, candidate: Path, godot: Path, evidence: Path, graphical:
     return report
 
 
+def verify_presentation(evidence: Path, candidate: dict, godot_digest: str | None = None) -> dict:
+    report = json.loads((evidence / "presentation.json").read_text(encoding="utf-8"))
+    custody.require(report.get("schema") == "cybersand.material-renaissance.presentation" and
+                    report.get("status") == "passed" and report.get("graphical") is True and
+                    report.get("platform") == candidate["platform"] and
+                    all(report.get(key) == candidate[key] for key in ("source_commit", "source_tree", "native_sha256")) and
+                    report.get("candidate_sha256") == hashlib.sha256(custody.canonical(candidate)).hexdigest(),
+                    "Presentation execution is not the qualified graphical source/runtime")
+    custody.require(report.get("godot_version") == custody.VERSION and
+                    isinstance(report.get("godot_sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", report["godot_sha256"]) and
+                    (godot_digest is None or report["godot_sha256"] == godot_digest), "Presentation engine identity changed")
+    verify_inventory(evidence, report.get("files_sha256"))
+    process = json.loads((evidence / "material-presentation.receipt.json").read_text())
+    log = evidence / "material-presentation.log"
+    custody.require(process == report.get("process") and process.get("status") == "passed" and
+                    type(process.get("exit_code")) is int and process["exit_code"] == 0 and
+                    process.get("log_sha256") == custody.sha(log), "Presentation process receipt is failed or inconsistent")
+    text = log.read_text(encoding="utf-8", errors="replace")
+    custody.require(not custody.ERRORS.search(text) and not re.search(r"SHADER ERROR|Shader compilation failed", text) and
+                    len(PRESENTATION_MARKER.findall(text)) == 1,
+                    "Presentation requires the unique full-catalogue actual-pixel completion, not a headless skip")
+    atlas = evidence / "frames" / PRESENTATION_ATLAS
+    header = atlas.read_bytes()[:24]
+    custody.require(len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR" and
+                    struct.unpack(">II", header[16:24]) == (576, 336) and report.get("atlas") == {
+                        "file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas), "width": 576, "height": 336},
+                    "Presentation atlas is absent, truncated or differs from all 161 tested slots")
+    return report
+
+
+def execute_presentation(root: Path, candidate_directory: Path, godot: Path, evidence: Path) -> dict:
+    root, candidate_directory, godot, evidence = (p.resolve() for p in (root, candidate_directory, godot, evidence))
+    target = "windows" if os.name == "nt" else "linux"
+    candidate = custody.verify(root, candidate_directory, target)
+    custody.require(not evidence.exists(), "Choose new immutable graphical presentation evidence")
+    custody.require(subprocess.check_output([str(godot), "--version"], text=True, timeout=30).strip() == custody.VERSION,
+                    "Presentation requires the pinned Godot engine")
+    runtime = root / custody.RUNTIMES[target]
+    custody.require(custody.sha(runtime) == candidate["native_sha256"], "Presentation runtime differs from candidate")
+    evidence.mkdir(parents=True)
+    environment = dict(os.environ, APPDATA=str(evidence / "userdata"), XDG_DATA_HOME=str(evidence / "userdata"),
+                       CYBERSAND_SOURCE_REVISION=candidate["source_commit"], CYBERSAND_PRESENTATION_EVIDENCE=str(evidence / "frames"))
+    command = [str(godot), "--audio-driver", "Dummy", "--path", str(root / "godot"),
+               "--rendering-method", "gl_compatibility", "--max-fps", "30"]
+    if target == "windows": command += ["--rendering-driver", "opengl3_angle"]
+    command += ["--script", "res://tests/test_material_presentation_render.gd"]
+    report = {"schema": "cybersand.material-renaissance.presentation", "status": "running", "graphical": True,
+              "platform": target, **{key: candidate[key] for key in ("source_commit", "source_tree", "native_sha256")},
+              "candidate_sha256": custody.sha(candidate_directory / custody.MANIFEST),
+              "godot_version": custody.VERSION, "godot_sha256": custody.sha(godot)}
+    try:
+        report["process"] = custody.run_process(command, evidence / "material-presentation.log", environment, 1200)
+        atlas = evidence / "frames" / PRESENTATION_ATLAS
+        report["atlas"] = {"file": "frames/" + PRESENTATION_ATLAS, "sha256": custody.sha(atlas), "width": 576, "height": 336}
+        custody.verify(root, candidate_directory, target)
+        custody.require(custody.sha(runtime) == candidate["native_sha256"], "Presentation runtime changed during execution")
+        report["status"] = "passed"
+        report["files_sha256"] = inventory(evidence, ("presentation.json",))
+        custody.write(evidence / "presentation.json", report)
+        verify_presentation(evidence, candidate, custody.sha(godot))
+    except BaseException as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        report["files_sha256"] = inventory(evidence, ("presentation.json",))
+        custody.write(evidence / "presentation.json", report)
+    return verify_presentation(evidence, candidate, custody.sha(godot))
+
+
 def native_build(root: Path, output: Path, compiler: str, target: str, sanitizers: bool = False) -> dict:
     root, output = root.resolve(), output.resolve()
     custody.require(not output.exists(), "Native build evidence is immutable")
@@ -260,7 +331,7 @@ def native_run(root: Path, suite: Path, evidence: Path) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=("record", "verify", "run", "native-build", "native-run"))
+    p.add_argument("command", choices=("record", "verify", "run", "presentation", "native-build", "native-run"))
     p.add_argument("--root", type=Path, default=ROOT)
     p.add_argument("--candidate", type=Path)
     p.add_argument("--runtime", type=Path)
@@ -283,6 +354,9 @@ def main() -> int:
     elif a.command == "run":
         custody.require(a.candidate and a.godot and a.evidence, "Run requires candidate, Godot, evidence")
         result = execute(a.root, a.candidate, a.godot, a.evidence, a.graphical)
+    elif a.command == "presentation":
+        custody.require(a.candidate and a.godot and a.evidence, "Presentation requires candidate, Godot and evidence")
+        result = execute_presentation(a.root, a.candidate, a.godot, a.evidence)
     elif a.command == "native-build":
         custody.require(a.output and a.platform, "Native build requires output and platform")
         result = native_build(a.root, a.output, a.compiler, a.platform, a.sanitizers)

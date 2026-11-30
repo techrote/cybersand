@@ -45,8 +45,16 @@ func run() -> void:
 	var unsupported := Profiles.defaults("water-viscosity")
 	unsupported.materials = [{"material_id":3,"viscosity":10}]
 	expect(not Profiles.validate_profile(unsupported,state).ok,"metadata-only Water viscosity is not exposed as live")
-	unsupported.materials = [{"material_id":132,"density":1000}]
-	expect(not Profiles.validate_profile(unsupported,state).ok,"synthetic material132 cannot enter a current-scene profile")
+	unsupported.materials = [{"material_id":161,"density":1000}]
+	expect(not Profiles.validate_profile(unsupported,state).ok,"isolated material161 cannot enter a current-scene profile")
+	var fuel_cap: Dictionary = state.capabilities[0].duplicate(true)
+	fuel_cap.material_id = 132
+	fuel_cap.declared = 16
+	fuel_cap.effective = 16
+	state.capabilities.append(fuel_cap)
+	var fuel_trial := Profiles.defaults("fuel-density")
+	fuel_trial.materials = [{"material_id":132,"density":20}]
+	expect(Profiles.validate_profile(fuel_trial,state).ok,"allocated Fuel Gas132 is admitted when the copied native capability allows its consumer")
 	unsupported.materials = [{"material_id":2,"rgba":[1,2,3,4]}]
 	expect(not Profiles.validate_profile(unsupported,state).ok,"unsupported appearance cannot be silently discarded")
 	unsupported.materials = [{"material_id":2,"density":500},{"material_id":2,"viscosity":20}]

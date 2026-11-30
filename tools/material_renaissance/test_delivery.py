@@ -9,6 +9,7 @@ import struct
 import tempfile
 import unittest
 import qualification as q
+import package as evaluator
 
 
 class DeliveryGuards(unittest.TestCase):
@@ -92,6 +93,113 @@ class DeliveryGuards(unittest.TestCase):
 
     def test_unsafe_inventory_refused(self):
         with self.assertRaises(ValueError): q.verify_inventory(self.root, {"../outside": "0" * 64})
+
+
+class PresentationDeliveryGuards(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name); (self.root / "frames").mkdir()
+        self.candidate = dict(platform="windows", source_commit="a" * 40, source_tree="b" * 40, native_sha256="c" * 64)
+        self.atlas = self.root / "frames" / q.PRESENTATION_ATLAS
+        self.atlas.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 576, 336))
+        self.log = self.root / "material-presentation.log"
+        self.positive = "MATERIAL_PRESENTATION_RENDER: actual pixels passed (synthetic receipt only, all 161 ID slots, bounds)\n"
+        self.log.write_text(self.positive)
+        self.report = dict(schema="cybersand.material-renaissance.presentation", status="passed", graphical=True,
+            godot_version=q.custody.VERSION, godot_sha256="d" * 64, **self.candidate,
+            candidate_sha256=hashlib.sha256(q.custody.canonical(self.candidate)).hexdigest())
+        self.save()
+
+    def save(self):
+        process = dict(status="passed", exit_code=0, log_sha256=q.custody.sha(self.log))
+        q.custody.write(self.root / "material-presentation.receipt.json", process)
+        self.report.update(process=process, atlas=dict(file="frames/"+q.PRESENTATION_ATLAS,
+            sha256=q.custody.sha(self.atlas), width=576, height=336),
+            files_sha256=q.inventory(self.root, ("presentation.json",)))
+        q.custody.write(self.root / "presentation.json", self.report)
+
+    def test_complete_source_and_engine_bound_presentation_record(self):
+        self.assertEqual(q.verify_presentation(self.root, self.candidate, "d" * 64)["status"], "passed")
+
+    def test_zero_exit_headless_skip_duplicate_or_shader_error_is_not_pixels(self):
+        for text in ("MATERIAL_PRESENTATION_RENDER: headless skip\n", self.positive * 2,
+                     self.positive + "SHADER ERROR: invalid output\n"):
+            self.log.write_text(text); self.save()
+            with self.subTest(text=text), self.assertRaises(ValueError): q.verify_presentation(self.root, self.candidate)
+
+    def test_old_132_slot_atlas_is_refused_even_with_matching_rehashed_inventory(self):
+        self.atlas.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 576, 264))
+        self.save()
+        with self.assertRaises(ValueError): q.verify_presentation(self.root, self.candidate)
+
+    def test_different_source_engine_or_headless_report_refuses(self):
+        with self.assertRaises(ValueError): q.verify_presentation(self.root, self.candidate | {"source_commit": "f" * 40})
+        with self.assertRaises(ValueError): q.verify_presentation(self.root, self.candidate, "e" * 64)
+        self.report["graphical"] = False; self.save()
+        with self.assertRaises(ValueError): q.verify_presentation(self.root, self.candidate)
+
+
+class NamedProfileDeliveryGuards(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name); (self.root / "profiles").mkdir()
+        self.candidate = dict(source_commit="a" * 40, source_tree="b" * 40, native_sha256="c" * 64)
+        for value, name in zip(evaluator.PROFILE_VISCOSITIES, evaluator.PROFILE_NAMES):
+            profile = dict(schema_version=1, profile_id=name[:-5], reactions=[],
+                           materials=[dict(material_id=identity, viscosity=value) for identity in evaluator.PROFILE_MATERIALS])
+            envelope = dict(payload=dict(schema_id="cybersand.material-audition.profile", schema_version=1,
+                name=name, description="Synthetic envelope; not runtime evidence", profile=profile,
+                source_identity="native-file-sha256:" + self.candidate["native_sha256"], native_compatibility="synthetic-compatibility"),
+                sha256="d" * 64)
+            q.custody.write(self.root / "profiles" / name, envelope)
+        self.report = dict(self.candidate, files_sha256=q.inventory(self.root))
+
+    def test_exact_original_profiles_and_identical_owner_copies(self):
+        import shutil
+        hashes = evaluator.qualified_profiles(self.root, self.report, self.candidate)
+        self.assertEqual(set(hashes), set(evaluator.PROFILE_NAMES))
+        owner = self.root / "owner-package"
+        shutil.copytree(self.root / "profiles", owner / "Profiles")
+        evaluator.verify_profile_copies(owner, hashes)
+        for name in evaluator.PROFILE_NAMES:
+            self.assertEqual((self.root / "profiles" / name).read_bytes(), (owner / "Profiles" / name).read_bytes())
+
+    def test_missing_extra_uninventoried_and_changed_profiles_refuse(self):
+        path = self.root / "profiles" / evaluator.PROFILE_NAMES[0]; original = path.read_bytes()
+        for mutation in ("missing", "extra", "uninventoried", "changed"):
+            with self.subTest(mutation=mutation):
+                report = copy.deepcopy(self.report)
+                if mutation == "missing": path.unlink()
+                elif mutation == "extra": (self.root / "profiles/extra.json").write_text("{}")
+                elif mutation == "uninventoried": del report["files_sha256"]["profiles/" + path.name]
+                else: path.write_bytes(original + b" ")
+                with self.assertRaises(ValueError): evaluator.qualified_profiles(self.root, report, self.candidate)
+                path.write_bytes(original); (self.root / "profiles/extra.json").unlink(missing_ok=True)
+
+    def test_different_native_runtime_source_or_property_scope_refuse(self):
+        path = self.root / "profiles" / evaluator.PROFILE_NAMES[0]; original = json.loads(path.read_text())
+        for mutation in ("runtime", "source", "property", "value"):
+            envelope = copy.deepcopy(original); report = copy.deepcopy(self.report)
+            if mutation == "runtime": envelope["payload"]["source_identity"] = "native-file-sha256:" + "e" * 64
+            elif mutation == "source": report["source_commit"] = "f" * 40
+            elif mutation == "property": envelope["payload"]["profile"]["materials"][0]["density"] = 7
+            else: envelope["payload"]["profile"]["materials"][0]["viscosity"] = 128
+            q.custody.write(path, envelope); report["files_sha256"] = q.inventory(self.root)
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                evaluator.qualified_profiles(self.root, report, self.candidate)
+
+    def test_owner_copy_missing_extra_or_tampered_refuses(self):
+        import shutil
+        hashes = evaluator.qualified_profiles(self.root, self.report, self.candidate)
+        owner = self.root / "owner-package"
+        shutil.copytree(self.root / "profiles", owner / "Profiles")
+        path = owner / "Profiles" / evaluator.PROFILE_NAMES[0]; original = path.read_bytes()
+        for mutation in ("missing", "extra", "changed"):
+            if mutation == "missing": path.unlink()
+            elif mutation == "extra": (owner / "Profiles/extra.json").write_text("{}")
+            else: path.write_bytes(original + b" ")
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError): evaluator.verify_profile_copies(owner, hashes)
+            path.write_bytes(original); (owner / "Profiles/extra.json").unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

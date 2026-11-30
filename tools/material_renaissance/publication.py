@@ -149,6 +149,8 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
         evaluator.base.verified_execution(graphical / "audition", candidate, graphical=True, platform=platform,
                                          godot_digest=audition["godot_sha256"])
         renaissance.verify_execution(graphical / "renaissance", candidate, True, audition["godot_sha256"])
+    presentation = (graphical if graphical is not None else evidence) / "presentation"
+    renaissance.verify_presentation(presentation, candidate, audition["godot_sha256"])
     binary = candidate_directory / Path(engine.RUNTIMES[platform]).name
     identity = engine.runtime_identity(binary, platform)
     custody.require(identity["sha256"] == candidate["native_sha256"], "Qualified runtime changed")
@@ -162,6 +164,7 @@ def retained_manifest(source: str, platform: str, candidate_directory: Path, evi
         "candidate_manifest_sha256": custody.sha(candidate_directory / custody.MANIFEST),
         "validation_sha256": custody.sha(evidence / "renaissance/execution.json"),
         "audition_validation_sha256": custody.sha(evidence / "audition/execution.json"),
+        "presentation_validation_sha256": custody.sha(presentation / "presentation.json"),
         "qualification_cases": [row[0] for row in custody.CASES] + ["material_renaissance_test"],
         "acceptance": "Source-bound native, Workbench, four-scene and extracted Windows qualification; physical owner acceptance remains pending.",
         "canonical_defaults_changed": True, "disposition": "Draft/HOLD", "physical_owner_acceptance": "OWNER-PENDING",

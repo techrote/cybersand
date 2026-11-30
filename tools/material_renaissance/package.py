@@ -20,6 +20,9 @@ base = renaissance.audition_package
 custody = renaissance.custody
 ROOT = Path(__file__).resolve().parents[2]
 OWNER_GUIDE = "docs/operations/material-renaissance/owner-evaluation.md"
+PROFILE_VISCOSITIES = (0, 128, 255)
+PROFILE_MATERIALS = (135, 142, 144, 149)
+PROFILE_NAMES = tuple("renaissance-viscosity-" + str(value) + ".json" for value in PROFILE_VISCOSITIES)
 GUIDE = """CYBERSAND - MATERIAL RENAISSANCE
 
 Extract the entire ZIP into a writable folder. Run Open Workbench.cmd.
@@ -34,9 +37,67 @@ Load replaces the canvas after confirmation. Paint small patches, Play or
 single-step, pause to inspect, and reload a scene for its original arrangement.
 
 Read Owner-evaluation.md for physical checks, tuning controls and limitations.
+For repeatable flow comparisons, use Current scene -> Load named profile and
+choose a file in Profiles/: viscosity 0, 128 or 255 for the four new liquids.
+Load prepares a draft; Apply changes the current World's configuration. Reload
+the same showcase between trials to restore its arrangement, and use Reset to
+accepted defaults to restore default settings. These profiles require this DLL.
 Report the scene, material, action, result and source identity below.
 Draft/HOLD: graphical qualification does not imply owner acceptance or a merge.
 """
+
+
+def qualified_profiles(directory: Path, report: dict, candidate: dict) -> dict:
+    """Preserve the three actual native-qualified profile envelopes verbatim."""
+    custody.require(all(report.get(key) == candidate[key] for key in ("source_commit", "source_tree", "native_sha256")),
+                    "Named profile execution belongs to another source or runtime")
+    profiles = directory / "profiles"
+    custody.require(profiles.is_dir() and not profiles.is_symlink(), "Missing qualified named profile directory")
+    entries = list(profiles.iterdir())
+    custody.require({entry.name for entry in entries} == set(PROFILE_NAMES) and
+                    all(entry.is_file() and not entry.is_symlink() for entry in entries),
+                    "Qualified profiles must contain exactly the three original regular files")
+    inventory = report.get("files_sha256", {})
+    custody.require({name for name in inventory if name.startswith("profiles/")} ==
+                    {"profiles/" + name for name in PROFILE_NAMES},
+                    "Profile files are missing or extra in the original execution inventory")
+    result, compatibilities = {}, set()
+    for value, name in zip(PROFILE_VISCOSITIES, PROFILE_NAMES):
+        path = profiles / name
+        digest = custody.sha(path)
+        custody.require(path.stat().st_size <= 65536 and inventory["profiles/" + name] == digest,
+                        "Qualified named profile changed: " + name)
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+        custody.require(isinstance(envelope, dict) and isinstance(envelope.get("payload"), dict),
+                        "Named profile is not its qualified envelope")
+        payload = envelope["payload"]
+        profile = payload.get("profile", {})
+        custody.require(isinstance(profile, dict), "Named profile body is not an object")
+        rows = profile.get("materials", [])
+        custody.require(payload.get("source_identity") == "native-file-sha256:" + candidate["native_sha256"] and
+                        isinstance(payload.get("native_compatibility"), str) and bool(payload["native_compatibility"]) and
+                        payload.get("schema_id") == "cybersand.material-audition.profile" and
+                        payload.get("schema_version") == 1 and profile.get("schema_version") == 1,
+                        "Named profile runtime or schema differs from its qualified native owner")
+        custody.require(isinstance(rows, list) and len(rows) == len(PROFILE_MATERIALS) and
+                        all(isinstance(row, dict) for row in rows) and
+                        {row.get("material_id") for row in rows} == set(PROFILE_MATERIALS) and
+                        all(set(row) == {"material_id", "viscosity"} and type(row["material_id"]) is int and
+                            type(row["viscosity"]) is int and row["viscosity"] == value for row in rows) and
+                        profile.get("reactions") == [], "Named profile changes more than the four qualified viscosities")
+        result[name] = digest
+        compatibilities.add(payload["native_compatibility"])
+    custody.require(len(compatibilities) == 1, "Named profiles have different native compatibility identities")
+    return result
+
+
+def verify_profile_copies(package: Path, qualified: dict) -> None:
+    directory = package / "Profiles"
+    custody.require(directory.is_dir() and not directory.is_symlink(), "Owner profile directory is missing")
+    entries = list(directory.iterdir())
+    custody.require({path.name for path in entries} == set(PROFILE_NAMES) and
+                    all(path.is_file() and not path.is_symlink() and custody.sha(path) == qualified[path.name]
+                        for path in entries), "Owner profile copies are missing, extra or changed")
 
 
 def verify(package: Path) -> dict:
@@ -46,8 +107,16 @@ def verify(package: Path) -> dict:
                     mission.get("scenes") == list(renaissance.SCENES) and
                     mission.get("owner_acceptance") == "PENDING", "Missing Renaissance package identity")
     candidate = custody.verify(package / "source", package / "qualification/candidate", "windows")
-    renaissance.verify_execution(package / "qualification/renaissance-source-execution", candidate, True,
-                                 custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    source_execution = package / "qualification/renaissance-source-execution"
+    report = renaissance.verify_execution(source_execution, candidate, True,
+                                          custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    presentation = package / "qualification/material-presentation"
+    renaissance.verify_presentation(presentation, candidate, custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
+    custody.require(mission.get("presentation_sha256") == custody.sha(presentation / "presentation.json"),
+                    "Full-catalogue graphical evidence identity changed")
+    profiles = qualified_profiles(source_execution, report, candidate)
+    custody.require(mission.get("profiles_sha256") == profiles, "Owner profile manifest differs from original execution")
+    verify_profile_copies(package, profiles)
     custody.require(custody.sha(package / "README.txt") == mission.get("guide_sha256"), "Guide changed")
     custody.require(custody.sha(package / "Owner-evaluation.md") == mission.get("owner_guide_sha256"),
                     "Physical owner-evaluation guide changed")
@@ -63,12 +132,17 @@ def verify(package: Path) -> dict:
 def build(args: argparse.Namespace) -> Path:
     candidate = custody.verify(ROOT, args.candidate, "windows")
     console = args.engine.with_name(args.engine.stem + "_console.exe")
-    renaissance.verify_execution(args.evidence / "renaissance", candidate, True, custody.sha(console))
+    report = renaissance.verify_execution(args.evidence / "renaissance", candidate, True, custody.sha(console))
+    renaissance.verify_presentation(args.evidence / "presentation", candidate, custody.sha(console))
+    profiles = qualified_profiles(args.evidence / "renaissance", report, candidate)
     inherited = argparse.Namespace(**vars(args))
     inherited.evidence = args.evidence / "audition"
     base.build(inherited)
     package = args.output
     shutil.copytree(args.evidence / "renaissance", package / "qualification/renaissance-source-execution",
+                    ignore=shutil.ignore_patterns("userdata"))
+    shutil.copytree(args.evidence / "renaissance/profiles", package / "Profiles")
+    shutil.copytree(args.evidence / "presentation", package / "qualification/material-presentation",
                     ignore=shutil.ignore_patterns("userdata"))
     path = package / base.MANIFEST
     identity = json.loads(path.read_text(encoding="utf-8"))
@@ -98,6 +172,8 @@ def build(args: argparse.Namespace) -> Path:
         "scenes": list(renaissance.SCENES), "owner_acceptance": "PENDING",
         "material_catalogue_expanded": True, "molten_glass_cooling_repaired": True,
         "performance": performance, "performance_status_sha256": custody.sha(status_destination),
+        "profiles_sha256": profiles,
+        "presentation_sha256": custody.sha(package / "qualification/material-presentation/presentation.json"),
         "owner_guide_sha256": custody.sha(package / "Owner-evaluation.md"),
         "guide_sha256": custody.sha(package / "README.txt")}
     identity["canonical_defaults_changed"] = True

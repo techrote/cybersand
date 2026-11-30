@@ -202,6 +202,12 @@ jobs:
           set -euo pipefail
           python3 tools/material_renaissance/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/headless
           xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/material_renaissance/qualification.py run --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/graphical --graphical
+      - name: Exercise all 161 material slots on a real Linux display
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+        shell: bash
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/material_renaissance/qualification.py presentation --candidate build/renaissance-linux --godot "$RUNNER_TEMP/godot47/Godot_v4.7-stable_linux.x86_64" --evidence evidence/graphical/presentation
       - name: Retain original Linux evidence and candidate
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -354,6 +360,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Renaissance native Windows suite failed' }
           python tools/material_renaissance/qualification.py run --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows --graphical
           if ($LASTEXITCODE -ne 0) { throw 'Windows current-scene qualification failed' }
+      - name: Exercise all 161 material slots on the Windows renderer
+        shell: pwsh
+        run: |
+          python tools/material_renaissance/qualification.py presentation --candidate build/renaissance-windows --godot $env:GODOT --evidence evidence/windows/presentation
+          if ($LASTEXITCODE -ne 0) { throw 'Windows full-catalogue actual-pixel qualification failed' }
       - name: Stage engine notices and signed release redistributable
         shell: pwsh
         run: |

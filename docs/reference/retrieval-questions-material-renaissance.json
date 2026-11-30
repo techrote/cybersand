@@ -160,6 +160,29 @@
         "../tools/material_renaissance/benchmark.py"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-09",
+      "query": "Do Resin, Morph Gel, Repair Gel and Grey Goo have real Materials Lab viscosity controls, and does viscosity change their fall speed?",
+      "canonical": [
+        "operations/material-renaissance/exotic-consumer-ledger.md",
+        "systems/material-audition-consumers.md"
+      ],
+      "facts": [
+        "Exactly those four new liquid identities add a generic CellularYield viscosity consumer; the complete current-scene roster has eleven admitted viscosity materials.",
+        "The control gates lateral attempts after vertical and diagonal fall attempts, so unobstructed gravity and lifecycle evolution are not a viscosity comparison.",
+        "Source-local native tests use 96 horizontal bays at viscosity 0, 128 and 255, one and four configured workers, plus matching twelve-tick vertical controls and atomic invalid-value refusal.",
+        "Materials Lab Inspect and Current scene identify the same admitted consumers; live profiles change configuration at the existing owner boundary rather than replacing the World.",
+        "The consumer ledger's source-local tests do not substitute for integrated graphical, extracted Windows or physical owner acceptance."
+      ],
+      "sources": [
+        "../native/include/cybersand/material_audition.hpp",
+        "../native/src/material_renaissance_exotic.inc",
+        "../native/tests/test_material_renaissance_exotic.cpp",
+        "../godot/scripts/material_lab_catalogue.gd",
+        "../tools/material_catalogue/lab.py"
+      ],
+      "revision_sensitive": true
     }
   ]
 }

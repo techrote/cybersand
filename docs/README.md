@@ -23,7 +23,10 @@ for the four playable starts, painting, reset, save/reopen and physical review.
 The [exotic recipes](operations/material-renaissance/exotic-materials.md) explain
 finite growth, repair, signalling and the recovered 36-concept disposition;
 the [living-pixel contract](systems/material-renaissance-living.md) explains
-flora, real spores, selective critters and the pinned Xenocean intake.
+flora, real spores, selective critters and the pinned Xenocean intake. The
+[exotic consumer ledger](operations/material-renaissance/exotic-consumer-ledger.md)
+maps each material and the four new viscosity controls to positive and negative
+native witnesses, with explicit source and execution limits.
 
 There are 161 allocated slots: 159 paintable materials plus the Empty eraser,
 with reserved ID 10 retained. Existing IDs 0–131 remain stable. Authoring catalogue

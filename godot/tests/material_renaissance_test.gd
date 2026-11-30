@@ -5,9 +5,11 @@ extends "res://tests/test_art_undo.gd"
 const Renaissance = preload("res://scripts/workbench_material_renaissance_scenes.gd")
 const Scenes = preload("res://scripts/workbench_material_audition_scenes.gd")
 const Catalogue = preload("res://scripts/material_lab_catalogue.gd")
+const Profiles = preload("res://scripts/material_audition_profile.gd")
 var frames: Array = []
 var comparison_frames: Array = []
 var recipe_trials: Array = []
+var named_profiles: Array = []
 var evidence := ""
 var native_backend := false
 
@@ -120,6 +122,32 @@ func observed_play(id: String, start_tick: int) -> bool:
 			"frame_ms_max":intervals.back(),"physical_owner_acceptance":false})
 	return check(ticks>=target,"ordinary showcase completes observed native motion: "+id)
 
+func export_named_profiles(lab: Variant) -> bool:
+	if evidence.is_empty(): return true
+	lab._tabs.current_tab = 5
+	if not await until(func() -> bool: lab.audition_panel.refresh_scene(); return lab.audition_panel._available(),"native profile export readback"): return false
+	var state: Dictionary = lab.audition_panel.active_state.duplicate(true)
+	var directory := evidence.get_base_dir().path_join("profiles")
+	if not check(DirAccess.make_dir_recursive_absolute(directory)==OK,"named trial directory is writable"): return false
+	for amount: int in [0,128,255]:
+		var profile := Profiles.defaults("renaissance-viscosity-%d" % amount)
+		for material_id: int in [135,142,144,149]:
+			profile.materials.append({"material_id":material_id,"viscosity":amount})
+		var filename := "renaissance-viscosity-%d.json" % amount
+		var path := directory.path_join(filename)
+		var saved := Profiles.save(path,profile,state,"Renaissance lateral viscosity %d" % amount,
+			"Resin, Morph Gel, Repair Gel and Grey Goo. Restore the same start, Load named profile, then Apply draft. Vertical falling is unchanged; Revert restores configuration, not simulation.")
+		if not check(saved.get("ok",false),"source-bound named profile saves: "+filename): return false
+		var reopened := Profiles.load_file(path,state)
+		if not check(reopened.get("ok",false) and reopened.get("profile",{})==profile,"named profile reopens exact admitted values: "+filename): return false
+		named_profiles.append({"file":"profiles/"+filename,"sha256":FileAccess.get_sha256(path),
+			"source_identity":state.source_identity,"native_compatibility":state.native_compatibility,
+			"profile_id":profile.profile_id,"materials":profile.materials})
+	lab.audition_panel.refresh_scene()
+	var after: Dictionary = lab.audition_panel.active_state
+	return check(after.get("profile",{})==state.profile and after.get("revision",-1)==state.revision \
+		and after.get("world_id","")==state.world_id,"exporting profiles preserves current native defaults, revision and World")
+
 func mounted_authoring(policy: PackedInt32Array) -> bool:
 	if not await fresh(): return false
 	var material_ids: PackedInt32Array = worker.paint_materials()
@@ -148,6 +176,7 @@ func mounted_authoring(policy: PackedInt32Array) -> bool:
 	for id: int in [132,135,142,144,149,150,155,160]:
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"Lab inspects appended material "+str(id))
+	if not await export_named_profiles(lab): return false
 	bench._materials_lab_window.hide()
 	for id: String in Renaissance.IDS:
 		var opened: Dictionary = bench.load_material_audition_demo(id)
@@ -207,7 +236,7 @@ func run() -> void:
 	check(identity()==source_identity,"observed source and native runtime remain unchanged during execution")
 	var result := {"checks":checks,"failures":failures,"native_backend":native_backend,
 		"display":DisplayServer.get_name(),"godot":Engine.get_version_info().string,"frames":frames,"comparison_frames":comparison_frames,
-		"source_identity":source_identity,"recipe_trials":recipe_trials,"native_material_witnesses":witnesses,
+		"source_identity":source_identity,"recipe_trials":recipe_trials,"named_profiles":named_profiles,"native_material_witnesses":witnesses,
 		"workbench_frame_observations":measurements}
 	if not evidence.is_empty():
 		var file := FileAccess.open(evidence.path_join("readback.json"),FileAccess.WRITE)
