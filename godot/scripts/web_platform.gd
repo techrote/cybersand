@@ -134,6 +134,18 @@ func _run_qualification_probes() -> void:
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
 		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
 		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_performance_test') === '1'",true)):
+		# An explicit private benchmark starts while the launcher is idle. The
+		# harness must wait for completion before activating Workbench; ordinary
+		# sessions never construct these reference Worlds or collect raw samples.
+		var origin := get_tree().current_scene
+		JavaScriptBridge.eval("window.cybersandPerformanceRows=[];window.cybersandPerformanceProgress={sequence:0,status:'starting'}",true)
+		var progress := func(value: Dictionary) -> void:
+			JavaScriptBridge.eval("(() => {const p="+JSON.stringify(value)+";p.sequence=(window.cybersandPerformanceProgress?.sequence||0)+1;window.cybersandPerformanceProgress=p;if(p.row)window.cybersandPerformanceRows.push(p.row);})()",true)
+		var cancelled := func() -> bool:
+			return not is_instance_valid(origin) or get_tree().current_scene != origin
+		var performance_result: Dictionary = await preload("res://scripts/web_performance_probe.gd").run(get_tree(),progress,cancelled)
+		JavaScriptBridge.eval("window.cybersandPerformanceProbe="+JSON.stringify(performance_result),true)
 
 
 func get_capabilities() -> Dictionary:
@@ -252,6 +264,12 @@ func _publish_snapshot() -> void:
 		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
 		if _test_mode and scene.has_method("web_feature_observation"):
 			state["launcher_feature"] = scene.call("web_feature_observation")
+		if _test_mode:
+			state["input_focus"] = {"window_focused":scene.get_window().has_focus(),
+				"left_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT),
+				"right_pressed":Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT),
+				"physical_wasd_pressed":Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_A) \
+					or Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_D)}
 		if scene.has_method("web_performance_observation"):
 			state["host_costs"] = scene.call("web_performance_observation")
 		var properties: Dictionary = {}

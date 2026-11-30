@@ -2397,7 +2397,20 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		# A loss/regain between physics callbacks must still retire old edges.
-		cancel_playable_course_input()
+		if OS.has_feature("web"):
+			release_browser_focus_input()
+		else:
+			cancel_playable_course_input()
+
+
+func release_browser_focus_input() -> void:
+	# Pinned Web Godot clears pressed Input on window blur, but canvas blur
+	# (for example focusing the browser controls) only sends FOCUS_OUT. Its key
+	# listeners belong to the canvas, so a later DOM keyup can otherwise be lost.
+	# Cancel gestures/leases BEFORE synthetic releases can finalize a stroke or
+	# charged action. The existing shared cancellation owns those semantics.
+	cancel_playable_course_input()
+	Input.release_pressed_events()
 
 
 func _exit_tree() -> void:
