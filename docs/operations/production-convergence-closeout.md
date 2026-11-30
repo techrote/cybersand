@@ -26,6 +26,14 @@ Permanent tooling in `tools/simulation_qualification/` builds independently iden
 
 The production candidate must use source-matched published runtimes. An old DLL cannot provide the new `precise_delay_usec` binding. Local builds are development measurements, with compiler and engine differences disclosed. Actual Windows execution and physical owner evaluation are separate from Linux execution and cross-compilation.
 
+## Open the Windows evaluator
+
+Use the Windows artifact identified in the PR closeout. Extract its evaluator ZIP into a new directory and keep the supplied files together. The package includes the pinned Godot engine, Windows native runtime, Rapier, required runtime support and application source.
+
+Run **Verify and Open Workbench.cmd**. The launcher prints the application source commit and native runtime SHA-256, checks the sealed payload, and imports a private project copy before opening the normal Shared Workbench. Allow this first import to finish before judging Place responsiveness. The package's `candidate-manifest.json` records every delivered file; the CI artifact digest provides the independent download pin.
+
+Execution copies, import/application logs and an isolated owner profile are created beside the extracted evaluator in `CyberSand-Runs-<source>-<runtime>`. The original delivered source remains byte-exact. Repeated launches of the same evaluator preserve that private profile; different evaluator identities use different profiles. Keep baseline and candidate runs separate.
+
 ## Owner acceptance sequence
 
 Use the self-contained evaluator only when the ledger identifies its exact source and runtime. Start a fresh process and use a new private evaluation directory. Compare with accepted main using the same scene, settings, recording state and window size.
@@ -36,5 +44,9 @@ Use the self-contained evaluator only when the ledger identifies its exact sourc
 4. Pause, Step once, resume, and repeat. Check both recording on and recording off. Confirm a Step advances exactly one native tick when the existing contract allows it.
 5. Replace the scene and World; test any applicable persistent-area continuation. Shut down, restart and repeat a short Water run.
 6. Report visual or behavioural differences, crashes, sustained slowdown, memory growth and shutdown delays alongside the evaluator identities and logs.
+
+For each Mixed2048 actor count, observe the first three seconds after Place and then a settled interval. Keep the window size, recording state, simulation settings and actor count the same between baseline and candidate. Record native tick median/p95/maximum, physics and draw cadence when available, and distinguish equal elapsed-time comparisons from equal completed-tick comparisons. Repeat Place, Reset and Restore so admission cost is not mistaken for sustained simulation cost.
+
+A useful owner report includes the manifest's source/runtime identities, Windows/GPU/CPU details, scenario and actor count, recording state, exact action sequence, expected versus observed behaviour, and the private run logs. Report isolated worst-tick spikes as well as averages. Sustained memory growth during an otherwise settled scene matters more than one allocator high-water observation; neither is assumed away.
 
 A human acceptance result is required before mainline merge. Preserve the protected source commits with a normal merge commit; do not squash or rebase this candidate.

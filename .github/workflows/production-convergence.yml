@@ -40,7 +40,7 @@ jobs:
           assert type(request['sequence']) is int and request['sequence']>0
           assert request['baseline']==os.environ['BASELINE']
           scope=request.get('scope','full')
-          assert scope in {'full','followup','linux-performance'}
+          assert scope in {'full','followup','linux-performance','reactive'}
           if scope!='full':
               prior=request['qualified_source']
               assert len(prior)==40 and all(c in '0123456789abcdef' for c in prior)
@@ -59,7 +59,7 @@ jobs:
           python3 tools/ci/test_validate_worker_poll_evidence.py
   focused-native:
     needs: admission
-    if: needs.admission.outputs.scope != 'linux-performance'
+    if: needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup'
     runs-on: ubuntu-24.04
     # One hour compilation + 250 minutes of bounded cases + capture headroom.
     timeout-minutes: 360
@@ -91,7 +91,7 @@ jobs:
           retention-days: 90
   diagnostic-spill:
     needs: admission
-    if: needs.admission.outputs.scope != 'linux-performance'
+    if: needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup'
     runs-on: ubuntu-24.04
     # Preserve the original full-law TSan control; only its measured spill
     # allowance changes from ten to twenty minutes. No assertion is changed.
@@ -118,7 +118,7 @@ jobs:
           retention-days: 90
   differential:
     needs: admission
-    if: needs.admission.outputs.scope != 'linux-performance'
+    if: needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
@@ -211,9 +211,17 @@ jobs:
               print(json.dumps({'variant': role, 'capacity_refusal_exit': 1, 'refused_measurement_emitted': False, 'control_completed_ticks': 1, 'passed': True}), flush=True)
           PY
       - name: Run alternating native timing and equal-tick memory measurements
-        run: python3 tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --plan all --max-side 8192 --reps 3 --out build/convergence/performance.jsonl
+        env:
+          QUALIFICATION_SCOPE: ${{ needs.admission.outputs.scope }}
+        run: |
+          set -euo pipefail
+          if [ "$QUALIFICATION_SCOPE" = reactive ]; then
+            python3 tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --plan reactive --reps 5 --out build/convergence/performance.jsonl
+          else
+            python3 tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --plan all --max-side 8192 --reps 3 --out build/convergence/performance.jsonl
+          fi
       - name: Run Linux lifecycle and retained memory comparison
-        if: always() && needs.admission.outputs.scope != 'linux-performance'
+        if: always() && (needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup')
         run: python3 tools/simulation_qualification/lifecycle.py build/convergence/baseline/world_lifecycle build/convergence/candidate/world_lifecycle --max-side 8192 --reps 3 --out build/convergence/lifecycle.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -229,7 +237,7 @@ jobs:
           retention-days: 90
   windows-poll:
     needs: admission
-    if: needs.admission.outputs.scope != 'linux-performance'
+    if: needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup'
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -275,7 +283,7 @@ jobs:
           retention-days: 90
   windows-native-build:
     needs: admission
-    if: needs.admission.outputs.scope != 'linux-performance'
+    if: needs.admission.outputs.scope == 'full' || needs.admission.outputs.scope == 'followup'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

@@ -8,11 +8,30 @@ import its source patches or turn historical results into current passes.
 the public-API benchmark against that checkout's unmodified native source.
 It records every source input, compiler, command and executable digest. Core
 objects are shared only within that exact invocation. Use the same current
-harness against the accepted baseline and candidate. `verify` enables all
-certificate, epoch, activity and resident-order diagnostics; `fallback` also
-forces the conservative occupied-rectangle body-mask path. `normal`, `asan`
-and `tsan` preserve assertions for focused native tests. Sanitizer execution
-must be recorded separately from compilation.
+harness against the accepted baseline and candidate. Build modes preserve
+distinct execution paths:
+
+| Mode | Wave execution | Additional checks |
+| --- | --- | --- |
+| `release` | Optimized production paths | Release configuration |
+| `normal` | Optimized production paths | Test assertions |
+| `verify` | Original full-law loops | All derived-state diagnostics and assertions |
+| `fallback` | Original full-law loops with forced conservative mask rectangle | All diagnostics and assertions |
+| `asan` | Optimized production paths | Address/undefined sanitizers, derived-state diagnostics and assertions |
+| `tsan` | Optimized production paths | Thread sanitizer, derived-state diagnostics and assertions |
+| `tsan-verify` | Original full-law loops | Thread sanitizer, all diagnostics and assertions |
+
+`CYBERSAND_WAVE_VERIFY_NOWET` deliberately disables the Wave shortcuts to
+check their claims against full computation. It belongs only to the three
+control modes above; combining it with every sanitizer run would leave the
+optimized paths untested. The other four diagnostic macros remain enabled in
+`asan` and `tsan`. `test_build_modes.py` preprocesses the actual Wave source
+to verify this distinction. Record sanitizer execution separately from compilation.
+
+The standalone `make simulation-optimizations-*` targets are independent
+full-law control witnesses for epochs and coordinate limits. Use the source-bound
+`build.py --mode asan` or `--mode tsan` suite to exercise optimized Wave paths
+under sanitizers.
 
 `differential.py <baseline> <candidate> --verify <verified-candidate> --set all
 --jobs 1 --out <results.jsonl>` compares physical hash, state hash, both liquid
@@ -24,7 +43,11 @@ Output retains executable digests, configuration and first divergence.
 
 `run_suite.py <build-directory> --out <evidence-directory>` explicitly executes
 Wave flow/spill/body/empty-derived, coordinate limits, 800-tick epoch wraps in
-four directory configurations and both separate persistent-area suites.
+four directory configurations and both separate persistent-area suites. It reads
+the source-bound mode from `build.json`. Each fixture has a 600-second limit;
+only TSan spill has a bounded 1200-second limit. `--only test_wave_spill`
+runs that unchanged fixture alone for a diagnostic retry. Failed runs and
+partial logs remain evidence even if a later retry passes.
 
 `performance.py <baseline> <candidate> --plan all --max-side 4096 --reps 3
 --out <measurements.jsonl>` alternates both arms. Actor, Wave, sparse resident,

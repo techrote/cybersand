@@ -53,8 +53,8 @@ def main():
                                 raise ValueError(f"exit={result.returncode}; JSON rows={len(rows)}; {result.stderr[-1200:]}")
                             row.update(rows[0])
                             # Completion covers both warm-up and measured ticks.
-                            # A successful process exit alone cannot certify that
-                            # a quarantined World advanced through the campaign.
+                            # Bind the timing receipt to the World's semantic work,
+                            # including both warm-up and measured ticks.
                             if row.get("completed_ticks") != warmup + ticks:
                                 raise ValueError("World did not complete its requested semantic ticks")
                             row["passed"]=True

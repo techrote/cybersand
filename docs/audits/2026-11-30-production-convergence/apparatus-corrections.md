@@ -16,13 +16,13 @@ Review of the current World implementation confirmed that its failure path alrea
 
 The original [focused TSan job](https://github.com/techrote/cybersand/actions/runs/46521557200/job/142211770476) completed 23 of 24 cases. The unchanged test_wave_spill process reached its 600-second watchdog; no race was reported. Original evidence is retained in [artifact 15430436777](https://github.com/techrote/cybersand/actions/runs/46521557200/artifacts/15430436777), ZIP SHA-256 `6c6fa860caad43c381bff90c22aa305d3a289c27e92060c29063a83d63f9e933`.
 
-Measured timing supports a bounded allowance correction: diagnostic flow was about 169 seconds under ASan and 350 seconds under TSan; body-boundary was about 146 versus 291 seconds; ASan spill required about 378 seconds. The follow-up permits 1,200 seconds for spill under TSan, retains every test/assertion, and reruns the original full-law spill control as well as optimized-path sanitizers. A completed retry is still required; a timeout is never a pass.
+Measured timing supports a bounded allowance correction: diagnostic flow was about 169 seconds under ASan and 350 seconds under TSan; body-boundary was about 146 versus 291 seconds; ASan spill required about 378 seconds. The follow-up permits 1,200 seconds for spill under TSan, retains every test/assertion, and reruns the original full-law spill control as well as optimized-path sanitizers. The [retry](https://github.com/techrote/cybersand/actions/runs/46527829427/job/142233802912) subsequently passed all 47 checks in about 767 seconds. Its executable SHA-256 `c6c8627ca2fa9d06c0689cbf936c464be97193a34862b6fada709d9c167768dc` is byte-identical to the timed-out executable; native and test input hashes also match. Its completed log SHA-256 `9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473` matches the other completed controls. [Artifact 15432000806](https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15432000806) preserves the completed evidence. The original timeout remains a failure; the identical completed retry establishes the insufficient allowance.
 
 ## Optimized Wave paths under focused sanitizers
 
 Review found that the first focused ASan/UBSan and TSan modes enabled CYBERSAND_WAVE_VERIFY_NOWET. That independent control deliberately executes the full Wave law instead of the W1/W3/W4 shortcuts. Its passing results qualify the diagnostic control. The complete ordinary Native sanitizer families did exercise optimized production paths, but the new focused coordinate/epoch/lifecycle witnesses needed the same optimized-path sanitizer coverage.
 
-The follow-up changes only build-mode selection: ASan/UBSan and TSan retain epoch/activity/resident verification while allowing optimized Wave branches to execute. The verify and fallback modes retain the independent full-law control. The follow-up request reruns both focused sanitizer modes in addition to the eight-channel and measurement campaign. Original diagnostic-control results remain preserved; they are not relabelled as optimized-path sanitizer results.
+The follow-up changes only build-mode selection: ASan/UBSan and TSan retain epoch/activity/resident verification while allowing optimized Wave branches to execute. The verify and fallback modes retain the independent full-law control. The follow-up request reruns both focused sanitizer modes in addition to the eight-channel and measurement campaign. Original diagnostic-control results remain preserved; they are not relabelled as optimized-path sanitizer results. Optimized ASan/UBSan subsequently passed all 24 focused cases with leak scanning enabled; its build manifest confirms NOWET is absent and the other four diagnostic checks remain enabled. Its 18 lifecycle/coordinate/epoch observation logs match the original normal build.
 
 ## Runner search utility and bounded Linux retry
 
@@ -33,6 +33,14 @@ The timing step was consequently skipped; the independent `always()` lifecycle s
 ## Parent and child lockstep receipts
 
 The completed application logs show that test_coupling_lockstep_desktop can include its successful CLI child's nine-assertion receipt followed by the parent's completed receipt. A generic one-summary rule would incorrectly reject this real passing output. The private production publisher now identifies the final parent summary, requires all three ordered parent-phase witnesses and validates any captured child summary. Child-only, missing-phase, failed-child and duplicate-parent outputs remain rejected. The established shared publisher and production test are unchanged; the new adversarial fixture records the observed output shape.
+
+## Reactive timing confirmation
+
+The corrected complete Linux campaign [46528788975](https://github.com/techrote/cybersand/actions/runs/46528788975) completed all 150 semantic timing rows. Combustion p50 medians were 15.841 ms for baseline and 16.667 ms for candidate (about 5.2% slower), with paired repeats 15.701/16.303, 16.118/16.667 and 15.841/20.831 ms. Other reactive medians were about 0.8–3.3% slower.
+
+The same campaign also showed substantial variation in identical repeated island controls: the 8,192-square one-island argv, environment and semantic counters gave baseline p50 3.736 ms under the giga plan and 7.823 ms under density; candidate was 3.394 and 5.957 ms. This prevents attributing a small reactive timing difference to the implementation from that run alone.
+
+Request sequence 4 runs the existing six reactive fixtures only, with five alternating baseline/candidate repetitions on a fresh runner. Source, workload, tunables, semantic work and assertions are unchanged. Original observations are retained regardless of the confirmation result; the campaign does not tune a benchmark to reproduce a reference value.
 
 ## Executor outage
 
