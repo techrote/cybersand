@@ -127,6 +127,9 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::get_water_experiment_policy);
     ClassDB::bind_method(D_METHOD("get_wave_flow_status"), &CyberNativeCellWorld::get_wave_flow_status);
     ClassDB::bind_method(D_METHOD("inspect_wave_flow_cell", "point"), &CyberNativeCellWorld::inspect_wave_flow_cell);
+    ClassDB::bind_method(D_METHOD("set_water_driver", "settings"), &CyberNativeCellWorld::set_water_driver);
+    ClassDB::bind_method(D_METHOD("get_water_driver"), &CyberNativeCellWorld::get_water_driver);
+    ClassDB::bind_method(D_METHOD("water_driver_before_tick"), &CyberNativeCellWorld::water_driver_before_tick);
     ClassDB::bind_method(D_METHOD("get_liquid_solver_policy"),
                          &CyberNativeCellWorld::get_liquid_solver_policy);
     ClassDB::bind_method(D_METHOD("get_liquid_policy_session_generation"),
@@ -652,7 +655,11 @@ void CyberNativeCellWorld::prepare_body_coupling(bool resolve_overlaps) {
         coupling_failure_context_ = {"boundary pressure"};
         accumulate_boundary_pressure();
         coupling_failure_context_ = {"contact sampling"};
-        if (workbench_) accumulate_workbench_contacts();
+        if (workbench_) {
+            accumulate_workbench_contacts();
+            coupling_failure_context_ = {"Water surface momentum transfer"};
+            impart_workbench_water_wake();
+        }
         else accumulate_granular_bearing();
     }
     previous_bodies_ = current_bodies_;
@@ -975,6 +982,8 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            if (workbench_ && material==cybersand::Material::Water &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -3040,7 +3049,9 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
+#include "water_driver_coupling.inc"
 #include "material_audition_adapter.inc"
 
 }  // namespace godot

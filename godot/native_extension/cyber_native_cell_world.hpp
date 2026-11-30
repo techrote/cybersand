@@ -4,6 +4,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/hydromechanics.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -16,6 +17,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
+#include <godot_cpp/variant/rect2i.hpp>
 
 #include <array>
 #include <cstdint>
@@ -115,6 +117,11 @@ public:
     // caller is the exclusive World owner, between ticks.
     [[nodiscard]] Dictionary get_wave_flow_status() const;
     [[nodiscard]] Dictionary inspect_wave_flow_cell(Vector2i point) const;
+    // PIXELBOATS-001 generic bounded Water actuator. Exclusive owner commands
+    // and semantic-tick application; configuration never crosses a World reset.
+    [[nodiscard]] Dictionary set_water_driver(const Dictionary& settings);
+    [[nodiscard]] Dictionary get_water_driver() const;
+    void water_driver_before_tick();
     // Applied LCB-001 liquid solver policy receipt of the live World. The
     // generation counts committed World replacements; refusals never advance it.
     [[nodiscard]] Dictionary get_liquid_solver_policy() const;
@@ -271,6 +278,29 @@ private:
     // observational binding discovers an invalid World. Keep the first cause.
     mutable std::uint64_t tick_failure_count_ = 0;
     std::uint64_t liquid_policy_session_generation_ = 0;
+    struct WaterDriverSettings {
+        bool enabled = false;
+        Rect2i region{};
+        std::uint32_t period_ticks = 180;
+        std::int32_t amplitude_q = 0, current_q = 0;
+    };
+    struct WaterDriverState {
+        WaterDriverSettings settings{};
+        std::uint64_t generation = UINT64_MAX, origin_tick = 0, last_tick = UINT64_MAX;
+        std::uint64_t ticks = 0, changed_faces = 0, skipped_faces = 0, saturated_faces = 0;
+        std::int64_t applied_flux = 0;
+        cybersand::WaveFlowImpulseResult last{};
+        std::int32_t last_delta_flux = 0;
+    };
+    WaterDriverState water_driver_{};
+    struct WaterWakeState {
+        std::uint64_t generation = UINT64_MAX, samples = 0, changed_faces = 0, skipped_faces = 0;
+        std::uint64_t last_changed_faces = 0, last_sample_points = 0, capacity_hits = 0;
+        std::int64_t applied_flux = 0;
+    };
+    WaterWakeState water_wake_{};
+    void impart_workbench_water_wake();
+    [[nodiscard]] static Dictionary water_driver_settings_dictionary(const WaterDriverSettings& settings);
     Vector2i extent_{kWorldWidth, kWorldHeight};
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
@@ -280,6 +310,8 @@ private:
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        cybersand::hydro::Config hydro{};
+        Vector2 hydro_probe{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -342,6 +374,7 @@ private:
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
     Dictionary workbench_body_result(std::size_t id) const;
+    Dictionary workbench_hydromechanics(std::size_t id) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

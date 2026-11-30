@@ -102,6 +102,14 @@ $(BUILD_DIR)/wave_mt_matrix: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/
 
 wave-mt-matrix: $(BUILD_DIR)/wave_mt_matrix
 
+# PIXELBOATS pure-native inlet calibration. Excludes Rapier, presentation and
+# publication; it must not be reported as completed gameplay throughput.
+.PHONY: pixelboats-water-bench
+$(BUILD_DIR)/pixelboats_water: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/bench/pixelboats_water.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O3 -DNDEBUG -pthread $(SIMULATION_SOURCES) native/bench/pixelboats_water.cpp -o $@
+
+pixelboats-water-bench: $(BUILD_DIR)/pixelboats_water
+
 wave-flow-test: $(BUILD_DIR)/test_wave_flow
 	./$(BUILD_DIR)/test_wave_flow
 

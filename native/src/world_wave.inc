@@ -312,6 +312,76 @@ std::int32_t World::wave_flow_flux(std::int64_t x, std::int64_t y) const noexcep
     return chunk == nullptr ? 0 : chunk->wave->flux[at.index];
 }
 
+WaveFlowImpulseResult World::impart_wave_flow(RectI64 faces, std::int32_t delta_flux) {
+    using O = WaveFlowImpulseOutcome;
+    using L = WaveFlowImpulseLimits;
+    WaveFlowImpulseResult result;
+    if (tick_failed_) { result.outcome = O::WorldFailed; return result; }
+    if (tick_in_progress_) { result.outcome = O::TickInProgress; return result; }
+    if (wave_ == nullptr) { result.outcome = O::Disabled; return result; }
+    // Include the right neighbour in the representability check. Refuse the
+    // complete request before mutation; never clip a malformed actuator.
+    if (faces.width <= 0 || faces.height <= 0 || faces.width > L::kMaximumFaces ||
+        faces.height > L::kMaximumFaces / faces.width ||
+        faces.x > std::numeric_limits<std::int64_t>::max() - faces.width ||
+        faces.y > std::numeric_limits<std::int64_t>::max() - (faces.height - 1) ||
+        delta_flux < -L::kMaximumDelta || delta_flux > L::kMaximumDelta)
+        return result;
+    const auto first = address(faces.x, faces.y).chunk;
+    const auto last = address(faces.x + faces.width, faces.y + faces.height - 1).chunk;
+    if (!wave_chunk_coordinate_fits(first, config_.chunk_size) ||
+        !wave_chunk_coordinate_fits(last, config_.chunk_size)) return result;
+    result.outcome = O::Applied;
+    result.requested_faces = static_cast<std::uint32_t>(faces.width * faces.height);
+    // A stopped actuator must be a true no-op, including sleep/hash witnesses.
+    if (delta_flux == 0) return result;
+    const auto selected = [&](std::int64_t x, std::int64_t y) {
+        if (!selected_core_region_) return true;
+        const auto core = scheduler_geometry_.core_for_cell(x, y);
+        const auto& region = *selected_core_region_;
+        return core.x >= region.min_x && core.x <= region.max_x &&
+               core.y >= region.min_y && core.y <= region.max_y;
+    };
+    for (std::int64_t row = 0; row < faces.height; ++row) {
+        const auto y = faces.y + row;
+        for (std::int64_t column = 0; column < faces.width; ++column) {
+            const auto x = faces.x + column;
+            if (!selected(x, y) || !selected(x + 1, y)) { ++result.paused_faces; continue; }
+            const auto left = address(x, y), right = address(x + 1, y);
+            auto* a = find_chunk(left.chunk);
+            auto* b = find_chunk(right.chunk);
+            if (a == nullptr || b == nullptr) { ++result.nonresident_faces; continue; }
+            if (transient_obstacle_at(x, y) != 0U || transient_obstacle_at(x + 1, y) != 0U) {
+                ++result.blocked_faces; continue;
+            }
+            const auto material_a = a->cells[left.index].material_value();
+            const auto material_b = b->cells[right.index].material_value();
+            if (material_a != Material::Water || material_b != Material::Water) {
+                if ((material_a != Material::Water && material_a != Material::Empty) ||
+                    (material_b != Material::Water && material_b != Material::Empty)) ++result.blocked_faces;
+                else ++result.dry_faces;
+                continue;
+            }
+            auto& flux = a->wave->flux[left.index];
+            // External forcing is bounded without reducing an already larger
+            // native flux as an accidental consequence of saturation.
+            const auto low = std::min(flux, -L::kMaximumExternalFlux);
+            const auto high = std::max(flux, L::kMaximumExternalFlux);
+            const auto next = static_cast<std::int32_t>(std::clamp<std::int64_t>(
+                static_cast<std::int64_t>(flux) + delta_flux, low, high));
+            const auto change = static_cast<std::int64_t>(next) - flux;
+            if (change != delta_flux) ++result.saturated_faces;
+            if (change == 0) continue;
+            flux = next;
+            result.applied_flux += change;
+            ++result.changed_faces;
+            wake_wave_chunk(*a);
+            wake_wave_chunk(*b);
+        }
+    }
+    return result;
+}
+
 WaveFlowDiagnostics World::wave_flow_diagnostics() const noexcept {
     if (wave_ == nullptr) return {};
     auto result = wave_->diagnostics;

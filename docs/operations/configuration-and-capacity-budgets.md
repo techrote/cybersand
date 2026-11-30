@@ -10,6 +10,11 @@ related-documents: [../reference/configuration-reference.md, ../systems/world-st
 
 # Configuration and capacity budgets
 
+## Pixelboats candidate limits
+
+The [Pixelboats integration](../systems/pixelboats.md) admits eight copied wave-driver requests, 4,096 selected native faces per semantic tick, periods of 32–1,200 ticks, amplitude 0–64 and signed current −32–32; amplitude plus absolute current cannot exceed 64. Wake feedback has separate bounded per-owner and total sample limits, reported saturation and capacity counters. [Hydromechanics](../systems/rigid-body-hydromechanics.md) explains shape, reconstructed-waterline and numerical impulse limits. The inlet is an authored opt-in workload; global production defaults remain unchanged.
+
+
 ## Experimental persistent-area budgets
 
 The opt-in [GEN-006 contract](../systems/persistent-authored-areas.md#game-time-catch-up-and-simulate-ahead) owns its fixed canvas, native slice/operation budgets, explicit debt and profile storage bounds. These are separate prototype refusal limits; ordinary World, material, response, liquid and body capacities are unchanged. Capture/storage/restore latency is additional to the native stepping budget and is measured in the [qualification ledger](../audits/2026-11-21-gen006-persistent-areas.md).

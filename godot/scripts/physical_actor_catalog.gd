@@ -8,9 +8,12 @@ extends RefCounted
 const Sampled = preload("res://scripts/actor_rig_catalog.gd")
 const Player = preload("res://scripts/player_actor_catalog.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
+const Boat = preload("res://scripts/pixelboat_profile.gd")
 const PASSIVE_BARREL: StringName = &"reference_barrel"
 const VERSION: int = 1
 const MAX_PARTS: int = 8
+# Legacy F5 hosts have no compound hydromechanical publication. Workbench's
+# independent actor registry exposes setBoats only through its compatible owner.
 const SET_IDS: Array[StringName] = [&"setA", &"setB", &"setF", &"setY", &"setU", &"setV", &"setX", &"setP", &"set4LY"]
 const RIG_IDS: Array[StringName] = [
 	&"runner", &"skimmer", &"crawler", &"scout", &"scrabbler", &"ripper",
@@ -31,11 +34,14 @@ const EXTRA_NAMES: Dictionary = {
 
 
 static func has_rig(rig_id: StringName) -> bool:
-	return rig_id in RIG_IDS or rig_id in Flight.IDS or rig_id == PASSIVE_BARREL
+	return rig_id in RIG_IDS or rig_id in Flight.IDS or rig_id in Boat.IDS or rig_id == PASSIVE_BARREL
 
 
 static func rigs_in_set(set_id: StringName) -> Array[StringName]:
 	var result: Array[StringName] = []
+	if set_id == &"setBoats":
+		result.append_array(Boat.IDS)
+		return result
 	# Append a new selection family without renumbering the 46 original actor
 	# indices or making dedicated scientific/sampled actors part of 4LY.
 	if set_id == &"set4LY":
@@ -48,6 +54,8 @@ static func rigs_in_set(set_id: StringName) -> Array[StringName]:
 
 
 static func set_for(rig_id: StringName) -> StringName:
+	if rig_id in Boat.IDS:
+		return &"setBoats"
 	if rig_id in Flight.IDS:
 		return &"set4LY"
 	if Player.has_rig(rig_id):
@@ -58,6 +66,8 @@ static func set_for(rig_id: StringName) -> StringName:
 
 
 static func name_for(rig_id: StringName) -> String:
+	if rig_id in Boat.IDS:
+		return "Inlet Runner"
 	if rig_id in Flight.IDS:
 		return str(rig_id).trim_prefix("4ly_").capitalize()
 	if Player.has_rig(rig_id):
@@ -70,6 +80,8 @@ static func definition(rig_id: StringName) -> Dictionary:
 
 
 static func entry(rig_id: StringName) -> Dictionary:
+	if rig_id in Boat.IDS:
+		return Boat.definition()
 	if rig_id == PASSIVE_BARREL:
 		# Independent instance of Main/TestBody1, with no pilot, usable or mount.
 		return {"id":rig_id, "name":"Passive barrel", "equipment_preparation":"none",
@@ -130,6 +142,8 @@ static func entry(rig_id: StringName) -> Dictionary:
 
 
 static func controls_text(rig_id: StringName, supplied: Dictionary = {}) -> String:
+	if rig_id in Boat.IDS:
+		return Boat.controls()
 	if rig_id in Flight.IDS:
 		return "WASD: world-frame desired velocity (up is W). Release: bounded brake and hover with a live lease. Escape/menu/focus cancellation: passive fall. F5: select or reset a fresh chassis at the map spawn. No equipment; power/assistance is host-owned."
 	if Player.has_rig(rig_id):

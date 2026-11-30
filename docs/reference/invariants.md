@@ -11,6 +11,11 @@ last-reviewed: 2026-11-21
 
 # Architectural and simulation invariants
 
+## Pixelboats candidate ownership and bounds
+
+The [generic hydromechanical contract](../systems/rigid-body-hydromechanics.md) keeps Rapier on Main and all Water state on the existing exclusive native owner. The copied [wave/current mailbox](../systems/pixelboats.md) is bounded to eight commands, and native forcing to 4,096 faces. Readback never emits wake feedback; duplicate physical samples cannot repeat it. Native forcing changes retained momentum without creating or deleting material. Authored sea settings become saveable only after their matching generation-bound receipt. An active forcing driver pins unsupported persistent-area continuation. Existing material, body-mask, publication and acknowledgement contracts still apply.
+
+
 ## Opt-in persistent authored areas
 
 The [persistent-area contract](../systems/persistent-authored-areas.md#lifecycle-and-atomic-handoff) retains a frozen live owner until a private target is validated, its completed game time is durable, and native/Main adoption is acknowledged. Native checkpoint bytes, original source identity and edited authoring metadata have separate authority. Failed or stale operations cannot grant new time or silently regenerate a seed; unsupported host dependencies refuse travel. This remains a scoped Draft/HOLD prototype.

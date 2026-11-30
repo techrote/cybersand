@@ -4,6 +4,7 @@ extends "res://scripts/rapier_physics_bridge.gd"
 # stable identity above this bounded body map. Compound proxies own occupancy
 # only, never duplicate inertia, drive, history or impulse authority.
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
 const MAX_SESSION: int = 9007199254740991
@@ -26,6 +27,7 @@ var _history: Array[Dictionary] = []
 var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
+var _hydro_rigs: Array = []
 
 
 func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
@@ -57,6 +59,13 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 				"actor_instance_id":int(definition.instance_id), "actor_slot":actor_slot, "part_index":part,
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
 				"budget":float(definition.workbench_options.budget)})
+			var physical_definition: Dictionary = rigs[actor_slot]._definition
+			var hydro: Variant = definition.workbench_options.get("hydromechanics",physical_definition.get("hydromechanics",null))
+			if hydro != null:
+				if not BoatProfile.validate_hydro(hydro).is_empty(): return ERR_INVALID_DATA
+				_members[-1]["hydromechanics"]=hydro.duplicate(true)
+				_members[-1]["hydromechanical_probe"]=Vector2(physical_definition.get("propulsor_mount",Vector2.ZERO)) if part==0 else Vector2.ZERO
+			_hydro_rigs.append(rigs[actor_slot] if part==0 and hydro!=null else null)
 			_rects.append(rectangles)
 			for rect: Dictionary in rectangles:
 				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
@@ -204,6 +213,17 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		seen[slot] = true
 		var member: Dictionary = _members[slot]
 		if row.get("instance_id") != member.instance_id or row.get("generation") != member.generation or row.get("budget") != member.budget: return _refuse("identity")
+		if member.has("hydromechanics"):
+			var hydro: Variant=row.get("hydromechanics")
+			if not hydro is Dictionary or hydro.get("version")!=1 or hydro.get("model")!="displaced-volume/wet-surface-v1": return _refuse("hydromechanics")
+			for key: String in ["wet_area","area","wetted_surface","propulsor_wetness","capacity_scale","resistance_scale","torque"]:
+				if not (hydro.get(key) is int or hydro.get(key) is float) or not is_finite(float(hydro[key])): return _refuse("hydromechanics")
+			if float(hydro.propulsor_wetness)<0.0 or float(hydro.propulsor_wetness)>1.0+0.000000001 \
+				or float(hydro.wet_area)<0.0 or float(hydro.wet_area)>float(hydro.area)+0.00001: return _refuse("hydromechanics")
+			for key: String in ["impulse","buoyancy_impulse","resistance_impulse","mean_flow"]:
+				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
+		elif row.has("hydromechanics"):
+			return _refuse("hydromechanics")
 		if not row.get("sample") is int or row.sample < 0 or row.sample >= SAMPLE_SERIAL_LIMIT: return _refuse("sample")
 		for key: String in ["impulse","correction","com"]:
 			if not row.get(key) is Vector2 or not Vector2(row[key]).is_finite(): return _refuse("wrench")
@@ -234,7 +254,8 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var scale: float = 1.0 / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
-			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction})
+			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction,
+			"hydromechanics":row.get("hydromechanics",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
 	_last_snapshot = snapshot_serial
@@ -244,6 +265,8 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var slot: int = action.id - 1
 		_accepted_samples[slot] = action.sample
 		_apply(slot, action)
+		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
+			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics)
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
@@ -281,6 +304,7 @@ func shutdown() -> void:
 	_session = 0
 	_history.clear()
 	_members.clear()
+	_hydro_rigs.clear()
 	_rects.clear()
 	_geometry.clear()
 	_actor_body_offsets.clear()

@@ -1,0 +1,533 @@
+{
+  "schema": "pixelboats-001-native-water-calibration-v1",
+  "recorded_utc": "2026-11-30T11:33:33.027429+00:00",
+  "disposition": "provisional authored profiles; Draft/HOLD pending owner physical evaluation",
+  "baseline_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "source_state": "in-progress integration branch before first source checkpoint; file digests identify calibrated water/recipe sources, final application custody is in record.md",
+  "source_sha256": {
+    "native/bench/pixelboats_water.cpp": "e8bb1dc2c16fbd30ebacf59d760c6904ffdb78eaf1c4603b27d54a2ace712f9e",
+    "native/include/cybersand/wave_flow.hpp": "4946173e1ec464368d7fc03839718b56fee6dda783e3b420feba5a8297fe14b7",
+    "native/include/cybersand/world.hpp": "4d236d196f9c40f0cb8129d8c84c149f194b406a1b9627ab69cbe63ea46cb7cb",
+    "native/src/world_wave.inc": "879acd5811825c3e66c8880547416821e8985dbce103f651ba1fd1a4ddf6130e",
+    "godot/scripts/pixelboats_config.gd": "36f49aec69fee2ca62cb95e42eed6648c289ceb37a6b166e3525e63bc0efa062",
+    "godot/scripts/pixelboats_scenes.gd": "b71c21241ebf041fba8cea920b1bcaddb0bd69746e09c27170776029363feb71"
+  },
+  "native_benchmark_sha256": "07d59d9187afc88b05055f1bf5168ee23e3c5a3082dea6436b25364b525b1877",
+  "environment": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "native_workers": 4,
+    "build_command": "make build/pixelboats_water",
+    "timing_limit": "shared Linux development machine; other compilation and qualification may overlap; native-only elapsed counters exclude coupling, Rapier, publication, rendering, gauge/ledger inspection"
+  },
+  "measurement": {
+    "world_cells": [
+      768,
+      512
+    ],
+    "water_policy": "scenario-specific Wave Flow v1 with 2 substeps and ballistic spill enabled; production defaults unchanged",
+    "region": [
+      600,
+      280,
+      16,
+      128
+    ],
+    "duration_ticks": 1200,
+    "mass_unit": "native Water quantity units; maximum 255 per ordinary Water cell",
+    "surface_gauge": "first Water cell at least128 units with two Water cells immediately below; fractional surface y+1-min(quantity,255)/255; detached droplets excluded",
+    "crest_and_trough_reference_y": 300,
+    "arrival_threshold_cells": 0.5,
+    "arrival_caution": "x176 control changes1cell from initial shore settling at tick63; first threshold there does not establish forced-wave arrival",
+    "quantity_assertion": "visible+overfill+ballistic exactly27640470 after every tick in each arm",
+    "boundary_assertion": "zero Water quantity in region[0,512,768,128] below closed floor each tick",
+    "timing_scope": "World.tick plus separately timed impart_wave_flow; not complete gameplay semantic steps or frame rate"
+  },
+  "decisions": [
+    "Move strip from x720 to x600: the coastal arm reaches x500 half-cell threshold at tick105 versus223; outerwater becomes active sooner while sheltered starting harbour remains distant.",
+    "Keep Harbour amplitude1.5 period180: roughly2\u20134cell crests, without additional ballistic wave launches beyond startup control.",
+    "Keep Coastal amplitude6 period120: broader clear travelling disturbance, roughly8cell crests atx500.",
+    "Extend Rough Inlet period88 to180 at amplitude16/current-0.5 for longer swell timing; x500 crest8.72cells versus8.0; do not claim stronger perceived handling before piloting.",
+    "Keep Mayhem amplitude30 period64/current-2 as short, energetic disturbance; substantially more launched Water quantity is evidence of activity, not proof of better coherent swell.",
+    "Opposing Current adds bounded local signed face momentum. A finite closed basin recirculates and develops pressure gradients; this is not a uniform open-ocean current."
+  ],
+  "arms": [
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 0.0,
+      "period": 120,
+      "current": 0.0,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 162.78163,
+      "native_ms_p50": 5.54108,
+      "native_ms_p95": 9.263543,
+      "actuator_ms_per_tick": 0.0006,
+      "changed_faces": 0,
+      "skipped_faces": 0,
+      "saturated_faces": 0,
+      "wave_launched_units": 22977,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "6669930481785340835",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 0.0,
+          "trough_cells": 1.0
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": -1,
+          "crest_cells": 0.0,
+          "trough_cells": 0.494118
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": -1,
+          "crest_cells": 0.0,
+          "trough_cells": 0.419608
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": -1,
+          "crest_cells": 0.0,
+          "trough_cells": 0.447059
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": -1,
+          "crest_cells": 0.0,
+          "trough_cells": 0.34902
+        }
+      ],
+      "arm": "unforced_control",
+      "command": "build/pixelboats_water 0 120 0 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 1.5,
+      "period": 180,
+      "current": 0.0,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 145.852372,
+      "native_ms_p50": 6.482425,
+      "native_ms_p95": 9.295186,
+      "actuator_ms_per_tick": 0.054836,
+      "changed_faces": 2057497,
+      "skipped_faces": 371431,
+      "saturated_faces": 0,
+      "wave_launched_units": 22977,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "14830441941348929934",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 1.937255,
+          "trough_cells": 2.309804
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 245,
+          "crest_cells": 3.541176,
+          "trough_cells": 4.0
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 115,
+          "crest_cells": 3.929412,
+          "trough_cells": 4.066667
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 17,
+          "crest_cells": 3.772549,
+          "trough_cells": 4.003922
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 103,
+          "crest_cells": 2.709804,
+          "trough_cells": 2.0
+        }
+      ],
+      "arm": "harbour",
+      "command": "build/pixelboats_water 1.5 180 0 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 6.0,
+      "period": 120,
+      "current": 0.0,
+      "driver_x": 720,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 105.647555,
+      "native_ms_p50": 7.04537,
+      "native_ms_p95": 21.011417,
+      "actuator_ms_per_tick": 0.076125,
+      "changed_faces": 2054966,
+      "skipped_faces": 361674,
+      "saturated_faces": 0,
+      "wave_launched_units": 60275,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "13209339297758124848",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 8.0,
+          "trough_cells": 8.003922
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 352,
+          "crest_cells": 8.764706,
+          "trough_cells": 8.439216
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 223,
+          "crest_cells": 8.698039,
+          "trough_cells": 9.003922
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 125,
+          "crest_cells": 8.921569,
+          "trough_cells": 9.003922
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 23,
+          "crest_cells": 9.67451,
+          "trough_cells": 9.211765
+        }
+      ],
+      "arm": "coastal_previous_strip",
+      "command": "build/pixelboats_water 6 120 0 720 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 6.0,
+      "period": 120,
+      "current": 0.0,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 148.267644,
+      "native_ms_p50": 6.176762,
+      "native_ms_p95": 9.228694,
+      "actuator_ms_per_tick": 0.052981,
+      "changed_faces": 2053486,
+      "skipped_faces": 363154,
+      "saturated_faces": 0,
+      "wave_launched_units": 37517,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "12732799718056771446",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 7.788235,
+          "trough_cells": 8.003922
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 235,
+          "crest_cells": 8.0,
+          "trough_cells": 8.203922
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 105,
+          "crest_cells": 8.0,
+          "trough_cells": 8.415686
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 7,
+          "crest_cells": 8.87451,
+          "trough_cells": 9.082353
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 93,
+          "crest_cells": 11.996078,
+          "trough_cells": 10.482353
+        }
+      ],
+      "arm": "coastal",
+      "command": "build/pixelboats_water 6 120 0 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 16.0,
+      "period": 88,
+      "current": -0.5,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 150.726625,
+      "native_ms_p50": 6.492691,
+      "native_ms_p95": 8.652423,
+      "actuator_ms_per_tick": 0.056886,
+      "changed_faces": 2081848,
+      "skipped_faces": 375752,
+      "saturated_faces": 0,
+      "wave_launched_units": 377780,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "9838659553963110859",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 7.0,
+          "trough_cells": 8.0
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 232,
+          "crest_cells": 7.843137,
+          "trough_cells": 8.003922
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 102,
+          "crest_cells": 8.0,
+          "trough_cells": 9.0
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 5,
+          "crest_cells": 8.996078,
+          "trough_cells": 11.188235
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 91,
+          "crest_cells": 9.996078,
+          "trough_cells": 11.003922
+        }
+      ],
+      "arm": "rough_previous_period",
+      "command": "build/pixelboats_water 16 88 -0.5 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 16.0,
+      "period": 180,
+      "current": -0.5,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 149.87923,
+      "native_ms_p50": 6.536909,
+      "native_ms_p95": 8.683459,
+      "actuator_ms_per_tick": 0.05996,
+      "changed_faces": 2079423,
+      "skipped_faces": 378177,
+      "saturated_faces": 0,
+      "wave_launched_units": 347802,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "4344223628425161731",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 6.756863,
+          "trough_cells": 7.270588
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 235,
+          "crest_cells": 7.976471,
+          "trough_cells": 8.372549
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 105,
+          "crest_cells": 8.721569,
+          "trough_cells": 9.003922
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 8,
+          "crest_cells": 8.992157,
+          "trough_cells": 11.164706
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 94,
+          "crest_cells": 8.0,
+          "trough_cells": 7.0
+        }
+      ],
+      "arm": "rough_inlet",
+      "command": "build/pixelboats_water 16 180 -0.5 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 10.0,
+      "period": 110,
+      "current": -5.0,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 145.385782,
+      "native_ms_p50": 6.566439,
+      "native_ms_p95": 10.199103,
+      "actuator_ms_per_tick": 0.05137,
+      "changed_faces": 2007336,
+      "skipped_faces": 450264,
+      "saturated_faces": 0,
+      "wave_launched_units": 196781,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "2176492177073768106",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 14.0,
+          "trough_cells": 6.0
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 228,
+          "crest_cells": 9.0,
+          "trough_cells": 7.003922
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 99,
+          "crest_cells": 8.682353,
+          "trough_cells": 8.215686
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 1,
+          "crest_cells": 9.0,
+          "trough_cells": 13.011765
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 87,
+          "crest_cells": 7.996078,
+          "trough_cells": 24.203922
+        }
+      ],
+      "arm": "opposing_current",
+      "command": "build/pixelboats_water 10 110 -5 600 1200 4"
+    },
+    {
+      "schema": "pixelboats-native-water-v1",
+      "scope": "native Water only; no Rapier or presentation",
+      "width": 768,
+      "height": 512,
+      "amplitude": 30.0,
+      "period": 64,
+      "current": -2.0,
+      "driver_x": 600,
+      "ticks": 1200,
+      "workers": 4,
+      "participants": 4,
+      "initial_water": 27640470,
+      "final_water": 27640470,
+      "native_ticks_per_second": 161.240996,
+      "native_ms_p50": 5.684751,
+      "native_ms_p95": 9.407133,
+      "actuator_ms_per_tick": 0.04911,
+      "changed_faces": 2074281,
+      "skipped_faces": 383319,
+      "saturated_faces": 0,
+      "wave_launched_units": 1472912,
+      "initial_hash": "11975851272608054136",
+      "final_hash": "18232827444459414353",
+      "gauges": [
+        {
+          "x": 176,
+          "first_half_cell_tick": 63,
+          "crest_cells": 8.980392,
+          "trough_cells": 7.309804
+        },
+        {
+          "x": 368,
+          "first_half_cell_tick": 231,
+          "crest_cells": 7.52549,
+          "trough_cells": 6.443137
+        },
+        {
+          "x": 500,
+          "first_half_cell_tick": 101,
+          "crest_cells": 7.992157,
+          "trough_cells": 8.0
+        },
+        {
+          "x": 600,
+          "first_half_cell_tick": 5,
+          "crest_cells": 10.988235,
+          "trough_cells": 13.0
+        },
+        {
+          "x": 704,
+          "first_half_cell_tick": 90,
+          "crest_cells": 7.980392,
+          "trough_cells": 10.003922
+        }
+      ],
+      "arm": "mayhem",
+      "command": "build/pixelboats_water 30 64 -2 600 1200 4"
+    }
+  ],
+  "limitations": [
+    "No boat, Rapier, body coupling, camera, framebuffer, publication or owner input is exercised by this native apparatus.",
+    "No exact physical momentum conservation claim: external actuator supplies momentum, while native Water quantity remains exact.",
+    "These are provisional game-scene profiles and diagnostic timings, not measured real ocean conditions or Windows owner hardware performance.",
+    "Basin reflections, terrain and startup settling affect maximum excursions; no spectral or ocean-wave similarity claim."
+  ]
+}

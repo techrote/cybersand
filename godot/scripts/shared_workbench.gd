@@ -105,6 +105,7 @@ var _processor_label := ""
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
+var pixelboats := preload("res://scripts/pixelboats_panel.gd").new()
 var paint_editor: Control
 var reciprocal_panel: Control
 # Created only by the explicit Strata action or a layered document load. The
@@ -279,6 +280,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Materials Lab…",open_materials_lab)
 	_button(row,"Strata Theatre…",open_strata)
 	_button(row,"Water Lab…",water_lab.open)
+	_button(row,"Boating…",pixelboats.open)
 	engine_lab = preload("res://scripts/workbench_engine_lab.gd").new()
 	engine_lab.name = "EngineLab"
 	# Window nodes default visible. Keep it hidden *before* entering
@@ -413,13 +415,18 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_status)
+	pixelboats.mount(self)
 	DisplayServer.window_set_title("CyberSand · Development workbench")
 	_processor_label = "%s · %d logical CPUs" % [OS.get_processor_name(),OS.get_processor_count()]
 	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so"
 	var binary_hash := FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
 	_runtime_label = "%s · Godot %s · native %s · definitions %s" % [OS.get_name(),Engine.get_version_info().string,binary_hash.left(12),Fleet.registry_hash().left(12)]
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
-	if recovery.is_empty(): new_canvas.call_deferred()
+	if recovery.is_empty() and get_tree().has_meta("cybersand_pixelboats_start"):
+		var boating_scene := str(get_tree().get_meta("cybersand_pixelboats_start","inlet"))
+		get_tree().remove_meta("cybersand_pixelboats_start")
+		pixelboats.load_scene.call_deferred(boating_scene)
+	elif recovery.is_empty(): new_canvas.call_deferred()
 	else: apply.call_deferred(recovery)
 
 
@@ -602,6 +609,7 @@ func _compact_model_ids() -> Array[String]:
 	# contains all families; placed non-flyers remain directly available here.
 	var result: Array[String] = []
 	for index: int in Fleet.count(): result.append(Fleet.stable_id(index))
+	for model: StringName in ActorCatalog.Boats.IDS: result.append(str(model))
 	result.append(Setup.BARREL)
 	for a: Dictionary in applied.get("actors",[]):
 		if str(a.model) not in result: result.append(str(a.model))
@@ -725,6 +733,7 @@ func _fill_roster() -> void:
 	_roster.add_item("Observer / no human pilot",0)
 	var available := []
 	for index: int in Fleet.count(): available.append(Fleet.stable_id(index))
+	for model: StringName in ActorCatalog.Boats.IDS: available.append(str(model))
 	for a: Dictionary in applied.get("actors",[]):
 		if a.model not in available: available.append(a.model)
 	for model_id: String in available:
@@ -1033,6 +1042,7 @@ func _poll_flatten() -> void:
 		str(_material_baseline.extent),_material_baseline.cells.size()]
 
 func _exit_tree() -> void:
+	pixelboats.shutdown()
 	if actor_interaction != null: actor_interaction.cancel("closed")
 	cancel_flatten("Flatten cancelled during shutdown; no baseline was adopted.")
 	if reciprocal_panel != null: reciprocal_panel.cancel("Workbench exited; experimental generation cancelled.")
@@ -1372,6 +1382,7 @@ func installed(candidate: Dictionary) -> void:
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
 	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
+	pixelboats.installed()
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
 		preload("res://tests/support/material_audition_launcher_witness.gd").attach(self)
 	_report_launch_admission()
@@ -1675,6 +1686,7 @@ func _save_block_reason() -> String:
 		return "No acknowledged authored start is available to save."
 	if not host.pending_microscenario_apply.is_empty() or step_pending or is_flatten_pending():
 		return "Wait for the current owner transaction before saving."
+	if pixelboats.pending(): return "Wait for the native sea-condition acknowledgement before saving."
 	# Admission is not completion. Ordinary brush commands and both editors
 	# retain the shared owner boundary until native work/receipts are settled.
 	var edits: Dictionary = host.simulation_worker.paint_state()
@@ -2178,6 +2190,7 @@ func _process(_delta: float) -> void:
 	_status.tooltip_text = _status.text
 	water_spray.refresh(context)
 	equipment.refresh(context)
+	pixelboats.refresh(context)
 	if _details.visible:
 		var selected := body_state(selected_id())
 		var policy: Dictionary = context.get("liquid_solver_policy",{})

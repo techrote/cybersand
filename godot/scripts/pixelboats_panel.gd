@@ -1,0 +1,432 @@
+extends RefCounted
+
+# Presentation and authored controls only. The existing Shared Workbench owns
+# the World, Rapier session, painting, camera and prepared replacements.
+const Config = preload("res://scripts/pixelboats_config.gd")
+const Scenes = preload("res://scripts/pixelboats_scenes.gd")
+const Boat = preload("res://scripts/pixelboat_profile.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+
+var wb: Control
+var strip: HFlowContainer
+var window: Window
+var sea := OptionButton.new()
+var feel := OptionButton.new()
+var metrics := Label.new()
+var status := Label.new()
+var scenario := OptionButton.new()
+var solver := OptionButton.new()
+var wave_enabled := CheckButton.new()
+var amplitude := SpinBox.new()
+var period := SpinBox.new()
+var current := SpinBox.new()
+var mass := SpinBox.new()
+var inertia := SpinBox.new()
+var flotation := SpinBox.new()
+var drag := SpinBox.new()
+var slam := SpinBox.new()
+var thrust := SpinBox.new()
+var response := SpinBox.new()
+var _pending_driver := 0
+var _pending_generation := -1
+var _pending_config: Dictionary = {}
+var _pending_save := false
+var _driver_install_pending: Dictionary = {}
+var _spray_owned := false
+var _spray_restore: Dictionary = {}
+var _spray_requested_restore: Dictionary = {}
+var _spray_target: Dictionary = {}
+var _spray_queued := false
+var _status := "Choose an inlet or spawn Inlet Runner from the ordinary Pilot / Place model selectors."
+var _installed_scene := ""
+var _launch_scene := ""
+var _last_measure_usec := 0
+var _last_native_tick := -1
+var _steps_per_second := 0.0
+var _metrics_identity := -1
+
+func mount(workbench: Control) -> void:
+	wb = workbench
+	strip = wb._row(wb)
+	strip.name = "PixelboatsControls"
+	wb.move_child(strip,1)
+	strip.hide()
+	wb._label(strip,"BOATING")
+	wb._picker(strip,sea,Config.SEAS.map(func(v: Dictionary) -> String: return v.label),
+		func(index: int) -> void: change_sea(str(Config.SEAS[index].id)))
+	wb._picker(strip,feel,Config.FEELS.map(func(v: Dictionary) -> String: return v.label),
+		func(index: int) -> void: change_feel(str(Config.FEELS[index].id)))
+	wb._button(strip,"Pilot / follow boat",pilot_boat)
+	wb._button(strip,"Reset boat",reset_boat)
+	wb._button(strip,"Boating settings…",open)
+	metrics.text = "W/Space thrust · S reverse · A/D rotate · Shift boost · P pause · R reset"
+	metrics.tooltip_text = "Release to coast. A/D apply independent pitch torque even in air; Q/E optionally trim the propulsor. Brush / Eraser remain usable during play."
+	strip.add_child(metrics)
+
+func _caption(parent: Control, text: String, size: int = 14) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size",size)
+	parent.add_child(label)
+	return label
+
+func _build_window() -> void:
+	window = Window.new()
+	window.hide()
+	window.title = "CyberSand / Pixelboats"
+	window.size = Vector2i(880,680)
+	window.min_size = Vector2i(660,480)
+	window.transient = true
+	window.exclusive = false
+	window.force_native = false
+	window.theme = wb.theme
+	wb.add_child(window)
+	window.close_requested.connect(close)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side: String in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,14)
+	window.add_child(margin)
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation",10)
+	margin.add_child(outer)
+	_caption(outer,"PIXELBOATS / INLET RUNNER",22)
+	_caption(outer,"Pilot a real rigid hull through simulated Water. Wave forcing, hull tuning and painting all use the ordinary Workbench owners.")
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation",12)
+	scroll.add_child(body)
+	_caption(body,"Start a boating scene",17)
+	var row: HFlowContainer = wb._row(body)
+	wb._picker(row,scenario,Config.SCENES.map(func(v: Dictionary) -> String: return v.label))
+	wb._button(row,"Load selected scene",func() -> void: load_scene(str(Config.SCENES[scenario.selected].id)))
+	wb._button(row,"Restore scene start",func() -> void: wb.restore_start())
+	_caption(body,"Load replaces the canvas with a prepared authored start. Save your current work first. The inlet starts paused with the boat selected and piloted.")
+	_caption(body,"Sea conditions · live native forcing",17)
+	row = wb._row(body)
+	wave_enabled.text = "Wave / current driver"
+	wave_enabled.focus_mode = Control.FOCUS_NONE
+	row.add_child(wave_enabled)
+	wb._spin(row,"Strength",amplitude,0,64,0.5,6)
+	wb._spin(row,"Period / ticks",period,32,600,1,120)
+	wb._spin(row,"Current",current,-32,32,0.5,0)
+	row = wb._row(body)
+	wb._button(row,"Apply sea conditions",apply_wave_fields)
+	wb._button(row,"Restore named sea",func() -> void: change_sea(str(Config.SEAS[sea.selected].id)))
+	_caption(body,"A bounded strip at the far shore pushes existing Water. Negative current opposes the boat's forward direction. Strength and current are cell-model controls, not ocean metres. Changes preserve phase and live Water; acknowledgements appear below.")
+	_caption(body,"Physical impact spray is enabled for boating starts: overlapping Water launches as native parcels and re-enters the same material ledger. Water Lab → Transport & spray exposes its bounded controls.")
+	_caption(body,"Hull and propulsion · prepared physical tuning",17)
+	row = wb._row(body)
+	wb._spin(row,"Load ×",mass,0.25,2.5,0.05,1)
+	wb._spin(row,"Inertia ×",inertia,0.25,3,0.05,1)
+	wb._spin(row,"Flotation ×",flotation,0.1,4,0.05,1)
+	row = wb._row(body)
+	wb._spin(row,"Water drag ×",drag,0,4,0.05,1)
+	wb._spin(row,"Entry resistance ×",slam,0,4,0.05,1)
+	row = wb._row(body)
+	wb._spin(row,"Thrust ×",thrust,0,3,0.05,1)
+	wb._spin(row,"Throttle response",response,0.25,10,0.05,2.4)
+	wb._button(row,"Apply hull tuning",apply_hull_fields)
+	_caption(body,"Hull tuning uses the existing prepared replacement: live terrain and current poses are retained, controllers restart. More load changes draft and stability. No automatic self-righting is added. The first hull uses solid displacement; interior flooding and slosh are deferred.")
+	_caption(body,"Water law comparison",17)
+	row = wb._row(body)
+	wb._picker(row,solver,Config.SOLVERS.map(func(v: Dictionary) -> String: return v.label))
+	wb._button(row,"Reload scene with selected law",func() -> void:
+		var settings := _settings()
+		settings.solver = str(Config.SOLVERS[solver.selected].id)
+		load_scene(str(settings.scene),settings))
+	wb._button(row,"Advanced Water Lab",func() -> void: close(); wb.water_lab.open())
+	_caption(body,"Reload compares the same authored geometry. The travelling-wave/current driver is available for Wave Flow; comparison laws use their own native transport. Ballistic Water remains an explicit scene option. This selection changes only this authored boating start.")
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.text = _status
+	outer.add_child(status)
+	row = wb._row(outer)
+	wb._button(row,"Pilot and close",func() -> void: pilot_boat(); close())
+	wb._button(row,"Close",close)
+	_caption(outer,Boat.controls()+" P: play/pause. R: reset selected. F: camera. Mouse: live Brush/Eraser.",12)
+
+func open() -> void:
+	if wb == null: return
+	wb._cancel()
+	if not is_instance_valid(window): _build_window()
+	_sync_fields()
+	window.popup_centered_clamped(Vector2i(880,680),0.95)
+
+func close() -> void:
+	if is_instance_valid(window): window.hide()
+	if wb != null: wb.get_window().grab_focus()
+
+func shutdown() -> void:
+	# The detailed Window is lazy. Its not-yet-parented controls are Nodes,
+	# not reference-counted resources, and must be retired on ordinary exit.
+	for node: Node in [status,scenario,solver,wave_enabled,amplitude,period,current,
+			mass,inertia,flotation,drag,slam,thrust,response]:
+		if is_instance_valid(node) and node.get_parent() == null: node.free()
+	_pending_config.clear()
+	_driver_install_pending.clear()
+	_spray_target.clear()
+	wb = null
+
+func _settings() -> Dictionary:
+	if wb != null and wb.applied.get(Config.KEY) is Dictionary: return wb.applied[Config.KEY].duplicate(true)
+	return Config.defaults()
+
+func _first_boat() -> int:
+	if wb == null: return 0
+	var selected: Dictionary = wb.actor(wb.applied,wb.selected_id())
+	if str(selected.get("model","")) == Config.MODEL: return int(selected.id)
+	for actor: Dictionary in wb.applied.get("actors",[]):
+		if str(actor.model) == Config.MODEL: return int(actor.id)
+	return 0
+
+func pilot_boat() -> bool:
+	var id := _first_boat()
+	if id == 0: return wb.refuse("Place Inlet Runner in this canvas or load a boating scene first.")
+	if not wb.pilot_instance(id): return false
+	wb.select_instance(id)
+	wb._camera.select(1)
+	wb.set_camera(1)
+	return true
+
+func reset_boat() -> bool:
+	var id := _first_boat()
+	if id == 0: return wb.refuse("No boat is installed in this canvas.")
+	wb.select_instance(id)
+	return wb.reset_selected()
+
+func _policy_for(solver_id: String, base: PackedInt32Array) -> PackedInt32Array:
+	var selected := Config.item(Config.SOLVERS,solver_id)
+	if selected.is_empty() or wb._liquids == null or wb._liquids.bridge == null: return PackedInt32Array()
+	for option: Dictionary in wb._liquids.bridge.liquid_policy_assignment_choices(base,Setup.WATER):
+		if option.get("family","") == selected.family and option.get("variant","") == selected.variant and option.get("accepted",false):
+			return PackedInt32Array(option.request)
+	return PackedInt32Array()
+
+func load_scene(scene_id: String = "inlet", requested: Dictionary = {}) -> bool:
+	if wb.busy(): return wb.refuse("Wait for the current owner transaction.")
+	if wb._liquids == null or wb._liquids.bridge == null: return wb.refuse("Native liquid policy interface unavailable.")
+	if not ClassDB.class_has_method(&"CyberNativeCellWorld",&"set_water_driver"):
+		return wb.refuse("Pixelboats needs its source-matched native runtime; this build has no Water driver.")
+	var settings := Config.defaults(scene_id) if requested.is_empty() else requested.duplicate(true)
+	settings.scene = scene_id
+	var error := Config.validate(settings)
+	if not error.is_empty(): return wb.refuse(error)
+	var base: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else PackedInt32Array(wb.applied.liquid_policy)
+	var policy := _policy_for(str(settings.solver),base)
+	if policy.is_empty(): return wb.refuse("The requested boating Water law is unavailable in this native runtime.")
+	var candidate := Scenes.create(scene_id,policy)
+	if candidate.is_empty(): return wb.refuse("Unknown boating scene.")
+	candidate[Config.KEY] = settings
+	var checked: Dictionary = wb._liquids.bridge.validate_liquid_policy(policy)
+	if not checked.get("accepted",false): return wb.refuse(str(checked.get("refusal",{})))
+	candidate.rule_radius = maxi(2,int(checked.receipt.get("minimum_rule_radius",2)))
+	var actor: Dictionary = candidate.actors[0]
+	actor.options = _profile_options(str(settings.feel))
+	if not _spray_owned:
+		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
+		_spray_requested_restore = wb.water_spray._requested.duplicate(true)
+	if not wb.apply(candidate,false,0,false,false,{},{},false): return false
+	_launch_scene = scene_id
+	_status = "Preparing %s in the shared Workbench…" % Config.item(Config.SCENES,scene_id).label
+	wb.message = _status
+	close()
+	return true
+
+func installed() -> void:
+	_pending_driver = 0
+	_pending_config.clear()
+	_pending_save = false
+	_driver_install_pending.clear()
+	_metrics_identity = -1
+	_last_measure_usec = 0
+	_last_native_tick = -1
+	_steps_per_second = 0.0
+	var settings: Dictionary = wb.applied.get(Config.KEY,{})
+	strip.visible = not settings.is_empty() or _first_boat() > 0
+	if settings.is_empty():
+		if _spray_owned:
+			_spray_owned = false
+			_spray_target = _spray_restore.duplicate(true) if not _spray_restore.is_empty() else {"enabled":false,"jet_enabled":false}
+			_spray_queued = false
+			wb.water_spray._requested = _spray_requested_restore.duplicate(true)
+		_installed_scene = ""
+		return
+	_installed_scene = str(settings.scene)
+	var fresh_boating := not _spray_owned or not _launch_scene.is_empty()
+	if not _spray_owned and _spray_restore.is_empty():
+		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
+	_spray_owned = true
+	_spray_target = {"enabled":true,"launch_scale":1.4,"threshold":0.25,"budget":96,
+		"upward_bias":0.65,"reaction_gain":0.0,"jet_enabled":false} if fresh_boating else wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
+	wb.water_spray._requested.merge(_spray_target,true)
+	_spray_queued = false
+	# installed() runs inside the existing prepared-owner commit. Queue only
+	# after that transaction has released its fence, before the first Play tick.
+	_driver_install_pending = settings.duplicate(true)
+	_sync_fields()
+	if not _launch_scene.is_empty():
+		_launch_scene = ""
+		wb._name.text = "pixelboats-"+_installed_scene
+		pilot_boat.call_deferred()
+		wb.message = "%s ready · P to play. W/Space thrust, S reverse, A/D rotate, Shift boost. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		print("PIXELBOATS_SCENE_READY ",JSON.stringify({"scene":_installed_scene,"boat":_first_boat(),
+			"world_generation":int(wb.host.last_uploaded_world_generation),"paused":wb.host.paused}))
+
+func _submit_driver(settings: Dictionary, restart: bool, save_when_accepted: bool) -> bool:
+	if wb.busy() or _pending_driver > 0: return wb.refuse("Wait for the current boating configuration acknowledgement.")
+	if not wb.host.simulation_worker.has_method(&"queue_water_driver"):
+		return wb.refuse("This native/worker runtime does not provide the boating water driver.")
+	var request := Config.driver(settings,Setup.extent_of(wb.applied),restart)
+	if request.is_empty(): return wb.refuse("Invalid bounded boating driver request.")
+	var generation := int(wb.host.tower_context.get("water_driver",{}).get("world_generation",-1))
+	if generation < 0: return wb.refuse("Waiting for the source-matched native Water driver readback.")
+	var serial := int(wb.host.simulation_worker.queue_water_driver(request,generation))
+	if serial <= 0: return wb.refuse("The native owner is busy or changing. Sea conditions were not queued.")
+	_pending_driver = serial
+	_pending_generation = generation
+	_pending_config = settings.duplicate(true)
+	_pending_save = save_when_accepted
+	_status = "Sea conditions queued; waiting for native acknowledgement."
+	return true
+
+func change_sea(id: String) -> bool:
+	if not wb.applied.has(Config.KEY): return wb.refuse("Load a boating scene to use its bounded wave driver.")
+	var next := Config.with_sea(_settings(),id)
+	if next.is_empty(): return wb.refuse("Unknown sea profile.")
+	return _submit_driver(next,false,true)
+
+func apply_wave_fields() -> bool:
+	if not wb.applied.has(Config.KEY): return wb.refuse("Load a boating scene before applying sea conditions.")
+	var next := _settings()
+	next.enabled = wave_enabled.button_pressed
+	next.amplitude = amplitude.value
+	next.period_ticks = int(period.value)
+	next.current = current.value
+	var error := Config.validate(next)
+	if not error.is_empty(): return wb.refuse(error)
+	return _submit_driver(next,false,true)
+
+func _profile_options(id: String) -> Dictionary:
+	var profile := Config.item(Config.FEELS,id)
+	var options := Setup.DEFAULT_OPTIONS.duplicate(true)
+	options.mass_multiplier = profile.get("mass",1.0)
+	options.inertia_multiplier = profile.get("inertia",1.0)
+	options["hydromechanics"] = Boat.hydro_defaults()
+	options.hydromechanics.drag = profile.get("drag",1.0)
+	options.hydromechanics.slam = profile.get("slam",1.0)
+	options["boat"] = Boat.boat_defaults()
+	options.boat.thrust_multiplier = profile.get("thrust",1.0)
+	return options
+
+func change_feel(id: String) -> bool:
+	if Config.item(Config.FEELS,id).is_empty(): return wb.refuse("Unknown physical-feel profile.")
+	return _apply_options(_profile_options(id),id)
+
+func apply_hull_fields() -> bool:
+	var id := _first_boat()
+	if id == 0: return wb.refuse("Select or place a boat before tuning it.")
+	var options: Dictionary = wb.actor(wb.applied,id).options.duplicate(true)
+	options.mass_multiplier = mass.value
+	options.inertia_multiplier = inertia.value
+	options["hydromechanics"] = {"density":float(Boat.hydro_defaults().density)*flotation.value,"drag":drag.value,"slam":slam.value}
+	options["boat"] = {"thrust_multiplier":thrust.value,"throttle_slew":response.value}
+	return _apply_options(options,str(_settings().feel))
+
+func _apply_options(options: Dictionary, profile_id: String) -> bool:
+	if not wb._editable_authored_world(): return false
+	if _pending_driver > 0: return wb.refuse("Wait for the sea-condition acknowledgement before replacing the physical owner.")
+	var id := _first_boat()
+	if id == 0: return wb.refuse("Place a boat before applying hull tuning.")
+	var next: Dictionary = wb.applied.duplicate(true)
+	wb.actor(next,id).options = options
+	if next.has(Config.KEY): next[Config.KEY].feel = profile_id
+	if not wb.apply(next,true,0,false,not wb.host.paused,{},{},false): return false
+	_status = "Preparing hull tuning; live terrain and poses retained, controller state restarts."
+	wb.message = _status
+	return true
+
+func _sync_fields() -> void:
+	var settings := _settings()
+	for pair: Array in [[sea,Config.SEAS,settings.sea],[feel,Config.FEELS,settings.feel],
+			[scenario,Config.SCENES,settings.scene],[solver,Config.SOLVERS,settings.solver]]:
+		var picker: OptionButton = pair[0]
+		for index: int in pair[1].size():
+			if index < picker.item_count and str(pair[1][index].id) == str(pair[2]): picker.select(index)
+	if not is_instance_valid(window): return
+	wave_enabled.set_pressed_no_signal(bool(settings.enabled))
+	amplitude.set_value_no_signal(float(settings.amplitude))
+	period.set_value_no_signal(float(settings.period_ticks))
+	current.set_value_no_signal(float(settings.current))
+	var id := _first_boat()
+	var options: Dictionary = wb.actor(wb.applied,id).get("options",Setup.DEFAULT_OPTIONS)
+	var hydro: Dictionary = options.get("hydromechanics",Boat.hydro_defaults())
+	var engine: Dictionary = options.get("boat",Boat.boat_defaults())
+	mass.set_value_no_signal(float(options.mass_multiplier))
+	inertia.set_value_no_signal(float(options.inertia_multiplier))
+	flotation.set_value_no_signal(float(hydro.density)/float(Boat.hydro_defaults().density))
+	drag.set_value_no_signal(float(hydro.drag))
+	slam.set_value_no_signal(float(hydro.slam))
+	thrust.set_value_no_signal(float(engine.thrust_multiplier))
+	response.set_value_no_signal(float(engine.throttle_slew))
+
+func pending() -> bool:
+	return _pending_driver > 0 or not _driver_install_pending.is_empty() or not _spray_target.is_empty()
+
+func refresh(context: Dictionary) -> void:
+	if wb == null or wb.applied.is_empty(): return
+	strip.visible = wb.applied.has(Config.KEY) or _first_boat() > 0
+	var driver: Dictionary = context.get("water_driver",{})
+	var receipt: Dictionary = driver.get("receipt",{})
+	if not _spray_target.is_empty() and not wb.busy():
+		if not _spray_queued:
+			_spray_queued = wb.host.simulation_worker.queue_water_spray(_spray_target)
+		var sprayed: Dictionary = context.get("water_spray",{})
+		var actual_spray: Dictionary = sprayed.get("settings",{})
+		var same := _spray_queued
+		for key: String in _spray_target:
+			if not actual_spray.has(key) or actual_spray[key] != _spray_target[key]: same = false
+		if same:
+			_spray_target.clear()
+		elif _spray_queued and not str(sprayed.get("receipt",{}).get("refusal","")).is_empty():
+			_status = "Physical spray refused: "+str(sprayed.receipt.refusal)
+			_spray_target.clear()
+	if not _driver_install_pending.is_empty() and not wb.busy() and int(driver.get("world_generation",-1)) >= 0:
+		var to_install := _driver_install_pending.duplicate(true)
+		_driver_install_pending.clear()
+		_submit_driver(to_install,true,false)
+	if _pending_driver > 0 and int(receipt.get("request_id",-1)) == _pending_driver:
+		var matched := int(receipt.get("world_generation",-2)) == _pending_generation
+		if matched and bool(receipt.get("accepted",false)):
+			if _pending_save: wb.applied[Config.KEY] = _pending_config.duplicate(true)
+			_status = "%s applied · %s. Driver phase follows native ticks." % [Config.item(Config.SEAS,str(_pending_config.sea)).label,
+				"forcing on" if _pending_config.enabled and _pending_config.solver == "wave" else "forcing off"]
+		else:
+			_status = "Sea conditions refused; previous authored settings retained. "+str(receipt.get("reason",receipt.get("refusal","Owner identity changed.")))
+		_pending_driver = 0
+		_pending_config.clear()
+		_pending_save = false
+		_sync_fields()
+	if is_instance_valid(window): status.text = _status
+	if not strip.visible: return
+	var now := Time.get_ticks_usec()
+	var tick := int(wb.host.latest_snapshot.tick_index) if wb.host.latest_snapshot != null else -1
+	var generation := int(driver.get("world_generation",wb.host.last_uploaded_world_generation))
+	if _metrics_identity != generation:
+		_metrics_identity = generation
+		_last_measure_usec = now
+		_last_native_tick = tick
+	if now-_last_measure_usec >= 750000:
+		_steps_per_second = maxf(0.0,float(tick-_last_native_tick)*1000000.0/float(now-_last_measure_usec))
+		_last_measure_usec = now
+		_last_native_tick = tick
+	var state: Dictionary = wb.body_state(_first_boat())
+	var velocity: Vector2 = state.get("linear_velocity",Vector2.ZERO)
+	var angle := float(state.get("rotation",0.0))
+	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
+		"Paused" if wb.host.paused else "W/Space thrust · S reverse · A/D rotate · Shift boost",
+		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
+	metrics.tooltip_text = _status+"\nNative tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."

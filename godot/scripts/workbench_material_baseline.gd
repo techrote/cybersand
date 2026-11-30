@@ -172,6 +172,7 @@ static func _canonical_setup(setup: Dictionary) -> Dictionary:
 	for actor: Dictionary in setup.actors: Setup.canonical_actor_numbers(actor)
 	if setup.has(Setup.EQUIPMENT_KEY):
 		setup[Setup.EQUIPMENT_KEY] = Setup.Equipment.canonical(setup[Setup.EQUIPMENT_KEY])
+	if setup.has(Setup.Pixelboats.KEY): setup[Setup.Pixelboats.KEY] = Setup.Pixelboats.canonicalize(setup[Setup.Pixelboats.KEY])
 	return setup
 
 

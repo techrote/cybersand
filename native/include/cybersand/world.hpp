@@ -464,6 +464,10 @@ public:
     // Copied retained right-face flux, in 1/4096 mass units per substep.
     // Includes frozen/excluded faces; zero when the solver/chunk is absent.
     [[nodiscard]] std::int32_t wave_flow_flux(std::int64_t x, std::int64_t y) const noexcept;
+    // Exclusive owner, between ticks. Rect cells name their right-hand faces.
+    // Only resident, selected, unmasked Water-to-Water faces accept an impulse;
+    // skipped faces remain unchanged and are counted. No allocation or mass edit.
+    [[nodiscard]] WaveFlowImpulseResult impart_wave_flow(RectI64 faces, std::int32_t delta_flux);
     // Opt-in W-CY owns only Water motion/quantity; material identity and hooks
     // remain Water. No sidecar is needed for its indivisible full-cell state.
     [[nodiscard]] bool water_cellular_yield_enabled() const noexcept { return water_cellular_yield_; }

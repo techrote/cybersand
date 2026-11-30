@@ -10,6 +10,13 @@ related-documents: [source-checkpoint-and-recovery.md, testing-validation-and-re
 
 # Local build and validation
 
+## PIXELBOATS-001 source-bound evaluation
+
+The [mission workflow](../../.github/workflows/pixelboats-001.yml) runs on an explicit `tools/pixelboats/qualification-request.json` change on `integration/pixelboats-001-hydromechanical`. It builds pinned Linux and Windows native candidates, runs real native/Rapier and graphical Workbench witnesses, then seals and independently extracts the Windows evaluator. It preserves Draft/HOLD and does not publish to accepted main.
+
+`python tools/pixelboats/qualify.py --godot /absolute/pinned-godot --candidate /absolute/candidate --output /new/evidence --graphical --regressions` checks committed source, exact runtime bytes, complete process receipts and original logs. `--development` is explicitly non-qualifying. The package gate requires the complete source campaign, actual graphical execution and separate fresh extraction. Local compiler drift remains diagnostic only. [Owner controls](pixelboats-evaluation.md), [source contract](../systems/pixelboats.md), and [dated results](../audits/2026-11-30-pixelboats-001/record.md) retain their different authority.
+
+
 ## GEN-006 persistent-area candidate qualification
 
 Use the bounded [persistent-area evaluator](persistent-areas-evaluation.md) and [exact-source qualification ledger](../audits/2026-11-21-gen006-persistent-areas.md). `make persistent-area-test` and `make persistent-area-sanitize` exercise complete native continuation. `tools/ci/run_persistent_areas_qualification.py` runs native bridge, Store/Clock, actual Main, graphical travel and real-process crash/reopen checks. The dedicated Draft/HOLD workflow builds and qualifies source-matched Linux and Windows runtimes and an extracted Windows evaluator; it does not run the unrelated 80-Gentek publication corpus. A local toolchain-drift binary is diagnostic evidence only.

@@ -1,0 +1,7 @@
+# PIXELBOATS-001 delivery recovery — 30 November 2026
+
+Draft/HOLD. Owner reported the initial build loaded and was promising after fresh extraction but requested flyer-style steering. Initial checkpoint `59913b22bfd2bd653718c95fc203d3cb18967d03` remains immutable. [Original run](https://github.com/techrote/cybersand/actions/runs/46410909169) passed native, graphical Linux and Windows source execution; extracted execution failed at the missing tools/pubpres_mainline/common.py selector dependency after 147 graphical boat checks passed. Owner also reported the strict verifier rejecting a Godot-generated alpha-cutout.png.import sidecar.
+
+Recovery preserves native Water and Rapier. W/Space forward, S reverse, A/D independent bounded torque, Shift 1.5× boost, optional Q/E trim. Airborne steering is an explicit gameplay assist; thrust remains wetness gated. No upright servo. The torque cap and boost are provisional tuning choices.
+
+Stage the missing selector; verify sealed payload and a fresh isolated runtime copy; retain diagnostic logs; exercise actual distributed launch twice and then run extracted regressions in a separate copy. No verifier refusal suppressed. Fresh hosted qualification and physical owner acceptance are pending.
