@@ -4412,6 +4412,7 @@ void test_water_normalization_canonical_vectors();
 void test_liquid_run_receipt_native_identity();
 void test_liquid_construction_refusal_native_issuance();
 void test_quantity_ledger();
+void test_physical_hash_oracle();
 
 int main(int argc, char** argv) {
     struct Test {
@@ -4587,6 +4588,7 @@ int main(int argc, char** argv) {
         {"LCB-001 native run receipt identity", test_liquid_run_receipt_native_identity},
         {"LCB-001 native-issued construction refusals", test_liquid_construction_refusal_native_issuance},
         {"LCB-001 native quantity ledger", test_quantity_ledger},
+        {"WB800-06A exact zero-run physical hash oracle", test_physical_hash_oracle},
         {"BW-001 ballistic Water defaults unchanged", test_ballistic_water_defaults_unchanged},
         {"BW-001 ballistic Water upward arc and return", test_ballistic_water_upward_arc_and_return},
         {"BW-001 ballistic Water ceiling wall no tunnel", test_ballistic_water_ceiling_wall_no_tunnel},
