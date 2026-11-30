@@ -665,7 +665,7 @@ func _begin_render() -> void:
 
 func _process(_delta: float) -> void:
 	if not visible or _generator == null: return
-	if WebPolicy.inline_jobs():
+	if OS.has_feature("web") or WebPolicy.inline_jobs():
 		_advance_browser_preview()
 	else:
 		_advance_preview_step(PREVIEW_CELLS_PER_FRAME)
