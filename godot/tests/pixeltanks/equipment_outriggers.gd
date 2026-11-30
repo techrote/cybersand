@@ -92,8 +92,8 @@ func _case(deployed: bool) -> Dictionary:
 	bridge.step()
 	var equipment_bodies: Array[RigidBody2D] = equipment.bodies()
 	vehicle.register_equipment_bodies(equipment_bodies)
-	# Establish support before loading. The earlier airborne-load witness
-	# tipped during the leg stroke; that is a distinct recovery workload.
+	# Establish support before loading. The earlier fixture began with an
+	# airborne load before the support stroke had completed.
 	for tick: int in range(300):
 		vehicle.advance({"brake":true},DT)
 		equipment.advance({"outriggers":deployed and tick==0},DT)
@@ -104,12 +104,17 @@ func _case(deployed: bool) -> Dictionary:
 	# Explicit paused apparatus placement of the independent load, before
 	# attachment. No transforms are assigned while the payload is operated.
 	var initial_load_position: Vector2 = Equipment._pose(hook).origin+Vector2(0.0,10.0)
+	# Frozen nodes do not receive normal dynamic pose synchronization. Keep
+	# scene and server placement coherent before unfreezing or creating joints.
+	payload.global_transform = Transform2D(0.0,initial_load_position)
 	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(0.0,initial_load_position))
 	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2.ZERO)
 	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,0.0)
 	bridge.step()
+	_check(Equipment._pose(payload).origin.distance_to(initial_load_position)<0.01,label+": authored frozen payload pose reaches physics")
 	_check(equipment.attach_grapple(),label+": real independent load attached after support preparation")
 	payload.freeze = false
+	_check(Equipment._pose(payload).origin.distance_to(initial_load_position)<0.01,label+": unfreezing preserves authored payload placement")
 	var assembly: Array[RigidBody2D] = equipment.bodies()
 	assembly.append_array(equipment.attached_payload_bodies())
 	vehicle.register_equipment_bodies(assembly)
@@ -132,7 +137,8 @@ func _case(deployed: bool) -> Dictionary:
 		var tilt: float = absf(wrapf(Equipment._pose(vehicle.chassis_body()).get_rotation(),-PI,PI))
 		max_tilt = maxf(max_tilt,tilt)
 		if tick in [0,15,30,60,120,240,480,719]:
-			loading_trace.append({"tick":tick,"tilt":tilt,"feet":equipment.refresh_observation().outriggers})
+			loading_trace.append({"tick":tick,"tilt":tilt,"feet":equipment.refresh_observation().outriggers,
+				"payload":Equipment._pose(payload).origin,"hook_gap":equipment.refresh_observation().get("grapple_anchor_error_cells",-1.0)})
 		if tick>=600:
 			steady_count += 1
 			tilt_sum += tilt

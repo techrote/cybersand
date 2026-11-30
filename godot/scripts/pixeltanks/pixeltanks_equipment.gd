@@ -39,6 +39,8 @@ var _previous: Dictionary = {}
 var _outriggers_deployed: bool = false
 var _tether: Dictionary = {}
 var _grapple: Dictionary = {}
+var _grapple_targets_restricted: bool = false
+var _grapple_targets: Dictionary = {}
 var _last_tether_reason: String = "not_deployed"
 var _gravity: float = 156.0
 var _half_width: float = 12.0
@@ -352,8 +354,10 @@ func advance(input: Dictionary, delta: float) -> void:
 				detach_grapple()
 		if input.get("dump", false) == true:
 			detach_grapple()
-		if not _grapple.is_empty() and not is_instance_valid(_grapple.target.get_ref()):
-			detach_grapple()
+		if not _grapple.is_empty():
+			var payload: Variant = _grapple.target.get_ref()
+			if not is_instance_valid(payload) or not payload is RigidBody2D or not payload.is_inside_tree():
+				detach_grapple()
 	_tool_clock += delta
 	if _tool_clock >= TOOL_INTERVAL:
 		_tool_clock = fmod(_tool_clock, TOOL_INTERVAL)
@@ -403,7 +407,7 @@ func _actuator_gravity_torque(joint: Dictionary) -> float:
 		torque -= (centre - pivot).cross(acceleration * body.mass * body.gravity_scale)
 	if not _grapple.is_empty() and _bucket_index >= 0 and _parts[_bucket_index] in joint.subtree:
 		var payload: Variant = _grapple.target.get_ref()
-		if is_instance_valid(payload) and payload is RigidBody2D:
+		if is_instance_valid(payload) and payload is RigidBody2D and payload.is_inside_tree():
 			var centre: Vector2 = _pose(payload) * _local_com(payload)
 			torque -= (centre - pivot).cross(acceleration * payload.mass * payload.gravity_scale)
 	return torque
@@ -529,6 +533,34 @@ func _drive_tether(reel: float, delta: float) -> void:
 		PhysicsServer2D.body_apply_impulse(target.get_rid(), -impulse, end - _pose(target).origin)
 
 
+
+func set_grapple_targets(targets: Array[RigidBody2D]) -> void:
+	var unchanged: bool = _grapple_targets_restricted and targets.size() == _grapple_targets.size()
+	if unchanged:
+		for target: RigidBody2D in targets:
+			if not is_instance_valid(target) or not target.is_inside_tree() or not _grapple_targets.has(target.get_rid()) or _grapple_targets[target.get_rid()].get_ref() != target:
+				unchanged = false
+				break
+	if unchanged:
+		return
+	# Explicit root ownership admission. Empty means no target is admissible.
+	# Weak references preserve the external owner's lifetime authority.
+	_grapple_targets_restricted = true
+	_grapple_targets.clear()
+	for target: RigidBody2D in targets:
+		if is_instance_valid(target) and target.is_inside_tree():
+			_grapple_targets[target.get_rid()] = weakref(target)
+	if not _grapple.is_empty():
+		var target: Variant = _grapple.target.get_ref()
+		if not is_instance_valid(target) or not _grapple_targets.has(target.get_rid()):
+			detach_grapple()
+
+
+func clear_grapple_target_filter() -> void:
+	_grapple_targets_restricted = false
+	_grapple_targets.clear()
+
+
 func attach_grapple() -> bool:
 	if not configured or str(_spec.kind) != "crane" or _bucket_index < 0 or not _grapple.is_empty():
 		return false
@@ -542,12 +574,16 @@ func attach_grapple() -> bool:
 	if hit.is_empty() or not hit.get("collider") is RigidBody2D:
 		return false
 	var target: RigidBody2D = hit.collider
+	if _grapple_targets_restricted and (not _grapple_targets.has(target.get_rid()) or _grapple_targets[target.get_rid()].get_ref() != target):
+		return false
 	var pin := PinJoint2D.new()
 	pin.name = "LiftingHook"
 	pin.position = to_local(Vector2(hit.position))
 	pin.softness = 0.0
 	_attach_constraint(pin, hook, target)
-	_grapple = {"node": pin, "target": weakref(target)}
+	_grapple = {"node": pin, "target": weakref(target),
+		"anchor_hook": _pose(hook).affine_inverse() * Vector2(hit.position),
+		"anchor_target": _pose(target).affine_inverse() * Vector2(hit.position)}
 	return true
 
 
@@ -562,11 +598,23 @@ func detach_grapple() -> void:
 	_grapple.clear()
 
 
+
+func _grapple_anchor_error() -> float:
+	if _grapple.is_empty() or _bucket_index < 0:
+		return -1.0
+	var target: Variant = _grapple.target.get_ref()
+	if not is_instance_valid(target) or not target is RigidBody2D or not target.is_inside_tree():
+		return -1.0
+	var a: Vector2 = _pose(_parts[_bucket_index]) * Vector2(_grapple.anchor_hook)
+	var b: Vector2 = _pose(target) * Vector2(_grapple.anchor_target)
+	return a.distance_to(b)
+
+
 func attached_payload_bodies() -> Array[RigidBody2D]:
 	var result: Array[RigidBody2D] = []
 	if not _grapple.is_empty():
 		var target: Variant = _grapple.target.get_ref()
-		if is_instance_valid(target) and target is RigidBody2D:
+		if is_instance_valid(target) and target is RigidBody2D and target.is_inside_tree():
 			result.append(target)
 	return result
 
@@ -706,6 +754,7 @@ func refresh_observation() -> Dictionary:
 		"joint_count": _constraints.size(), "actuators": actuators,
 		"outriggers_deployed": _outriggers_deployed, "outriggers": legs, "tether": tether,
 		"grapple_attached": not _grapple.is_empty(),
+		"grapple_anchor_error_cells": _grapple_anchor_error(),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
 		"bucket_mass_estimate": _bucket_mass,
 		"bucket_mass_units": "native density-model mass; not SI",
@@ -823,6 +872,8 @@ func shutdown() -> void:
 	_base_masses.clear()
 	_excluded.clear()
 	_collision_peers.clear()
+	_grapple_targets.clear()
+	_grapple_targets_restricted = false
 	_chassis = null
 	_space = RID()
 	configured = false

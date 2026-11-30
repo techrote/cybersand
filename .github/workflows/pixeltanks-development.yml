@@ -7,6 +7,8 @@ on:
       - 'godot/tests/pixeltanks/**'
       - 'native/include/cybersand/mechanical_terrain.hpp'
       - 'native/tests/test_mechanical_terrain.cpp'
+      - 'native/include/cybersand/hydromechanics.hpp'
+      - 'native/tests/test_hydromechanics.cpp'
       - 'tools/pixeltanks/devcheck.py'
       - '.github/workflows/pixeltanks-development.yml'
   workflow_dispatch:
@@ -31,6 +33,8 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           python3 tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o evidence/hydromechanics
+          evidence/hydromechanics 2>&1 | tee evidence/hydromechanics.log
           make CXX=g++-13 pixeltanks-terrain-test 2>&1 | tee evidence/terrain-native.log
           make CXX=g++-13 pixeltanks-terrain-sanitize 2>&1 | tee evidence/terrain-sanitize.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

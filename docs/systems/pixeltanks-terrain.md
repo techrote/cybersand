@@ -323,3 +323,44 @@ reconciliation still modify real cells. This isolates an honest shared-world
 material workload without claiming a qualified fleet scheduler. Authored
 fixture code is not an executed performance result; exact-source logs must be
 retained before reporting comparisons.
+
+## Experimental amphibious component
+
+Mechanical owners may opt into the retained Pixelboats displaced-volume and
+wet-surface component. The pure
+[hydromechanical accumulator](../../native/include/cybersand/hydromechanics.hpp)
+is reused from source
+[13b63bd868f63c13fa109b9868dae105249ae80e](https://github.com/techrote/cybersand/commit/13b63bd868f63c13fa109b9868dae105249ae80e).
+The bounded
+[native observation adapter](../../godot/native_extension/workbench_hydromechanics.inc)
+reads actual Water beside the body's current masked silhouette. It reconstructs
+a local cross-section for volume quadrature, measures wet exterior surfaces and
+samples a three-by-three external propulsor footprint. It owns no fluid cells.
+
+This is an explicit model approximation. Unknown or obstructed side gauges are
+dry; the model does not implement trapped air, flooding, sealed compartments,
+cargo-water ownership or a replacement pressure solver. It retains a maximum
+192 sampled rows, at most 64 by 64 volume nodes per rectangle, and the existing
+eight-rectangle owner bound.
+
+An opted-in owner supplies `hydromechanics` with exactly `density`, `drag` and
+`slam`, plus a COM-relative `hydromechanical_probe` and optional
+`hydromechanical_com_offset`. Density lies in 0.002–0.08 model mass per cell area;
+drag and slam lie in 0–4. The probe is bounded to 128 cells and COM offset to
+32 cells. Configuration remains fixed for that physical owner lifetime.
+Ballast trim may shift the COM-relative probe only while preserving its authored
+mount and matching the common collision-geometry shift.
+
+The native row adds one bounded buoyancy/resistance wrench and publishes its
+components, wet area, sampled counts, wet propulsor fraction and any numerical
+capacity scaling. The old Water boundary-pressure approximation is suppressed
+only for that opted-in owner; actual conservative overlap displacement remains.
+Fluid gravity is fixed at 156 model acceleration units, so Pump and Unweight
+change the assembly's effective loading without also changing buoyancy.
+Ordinary Workbench owners cannot silently enable this experimental component.
+
+The binding witness constructs dry, partly immersed, fully immersed and Pump
+cases from actual native Water, checks exact unchanged Water ownership, compares
+the declared full-volume force, validates COM-relative probe continuity and
+preserves ordinary Workbench refusal. Exact-source execution and integrated
+land–water traversal must be recorded independently before claiming qualification.

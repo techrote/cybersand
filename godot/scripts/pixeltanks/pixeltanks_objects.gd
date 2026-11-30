@@ -94,6 +94,9 @@ func restore_state(state: Dictionary) -> bool:
 			return false
 		var body: RigidBody2D = _entries[-1].rig.bodies()[0]
 		var pose := Transform2D(float(value.angle),Vector2(value.position))
+		body.global_transform = pose
+		body.linear_velocity = value.velocity
+		body.angular_velocity = float(value.angular_velocity)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,pose)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,value.velocity)
 		PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,float(value.angular_velocity))

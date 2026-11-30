@@ -45,9 +45,31 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             row.get("external_drive",Variant()).get_type() != Variant::BOOL) return false;
         for (const auto& owner : next.owners) if (owner.instance == instance) return false;
         next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"]};
+        auto& next_owner=next.owners[id];
+        if (row.has("hydromechanics")) {
+            // The ordinary immutable Workbench path never opts into this
+            // experimental PixelTanks/Pixelboats mechanical component.
+            if (!mechanical_mass_updates || row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
+                row.get("hydromechanical_probe",Variant()).get_type()!=Variant::VECTOR2) return false;
+            const Dictionary hydro=row["hydromechanics"];
+            if (hydro.size()!=3 || !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
+            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam")};
+            next_owner.hydro_probe=row["hydromechanical_probe"];
+            if (row.has("hydromechanical_com_offset")) {
+                if (row["hydromechanical_com_offset"].get_type()!=Variant::VECTOR2) return false;
+                next_owner.hydro_com_offset=row["hydromechanical_com_offset"];
+            }
+            if (!cybersand::hydro::valid(next_owner.hydro) || !next_owner.hydro_probe.is_finite() ||
+                std::abs(next_owner.hydro_probe.x)>128. || std::abs(next_owner.hydro_probe.y)>128. ||
+                !next_owner.hydro_com_offset.is_finite() || std::abs(next_owner.hydro_com_offset.x)>32. ||
+                std::abs(next_owner.hydro_com_offset.y)>32.) return false;
+        } else if (row.has("hydromechanical_probe") || row.has("hydromechanical_com_offset")) return false;
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
-            previous.first != first || previous.count != count || previous.budget != budget)) return false;
+            previous.first != first || previous.count != count || previous.budget != budget ||
+            previous.hydro!=next_owner.hydro ||
+            (previous.hydro_probe+previous.hydro_com_offset).distance_squared_to(
+                next_owner.hydro_probe+next_owner.hydro_com_offset)>1e-8)) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
@@ -114,6 +136,11 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 const auto& first_shape=next.geometry[owner.first];
                 if (std::abs((r[0]-old_part[0])-(first_shape[0]-old_first[0]))>tolerance ||
                     std::abs((r[1]-old_part[1])-(first_shape[1]-old_first[1]))>tolerance) return false;
+                if (owner.hydro.enabled) {
+                    const auto& previous_owner=old.owners[next.owner_of[i]];
+                    if (std::abs(r[0]+owner.hydro_com_offset.x-old_part[0]-previous_owner.hydro_com_offset.x)>tolerance ||
+                        std::abs(r[1]+owner.hydro_com_offset.y-old_part[1]-previous_owner.hydro_com_offset.y)>tolerance) return false;
+                }
             }
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
             min_y=std::min(min_y,r[1]-r[3]*.5); max_y=std::max(max_y,r[1]+r[3]*.5);
@@ -366,7 +393,14 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         const auto droplet=spray_droplet_impulse(static_cast<std::uint16_t>(i));
         impulse=impulse+Vec{droplet.x,droplet.y};
     }
-    const double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
+    double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
+    const auto hydro=workbench_hydromechanics(id);
+    if (owner.hydro.enabled) {
+        if (hydro.is_empty()) return {};
+        const Vector2 hydro_impulse=hydro["impulse"];
+        impulse=impulse+Vec{hydro_impulse.x,hydro_impulse.y};
+        torque+=static_cast<double>(hydro["torque"]);
+    }
     if (!std::isfinite(impulse.x) || !std::isfinite(impulse.y) || !std::isfinite(torque)) return {};
     Dictionary row;
     row["id"]=static_cast<std::int64_t>(id); row["instance_id"]=owner.instance; row["generation"]=owner.generation;
@@ -382,6 +416,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["normal_capacity"]=passive.capacity; row["body_capacity"]=cap; row["event_cost"]=cost*event_scale;
     row["passive_impulse"]=sampled_vec(passive.impulse.x,passive.impulse.y); row["passive_torque"]=passive.torque;
     row["passivity_rejected"]=passive.passive_rejected; row["nodes"]=passive.nodes;
+    if (owner.hydro.enabled) row["hydromechanics"]=hydro;
     return row;
 }
 

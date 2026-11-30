@@ -986,6 +986,12 @@ void CyberNativeCellWorld::accumulate_boundary_pressure() {
             }
             ++observations_[body_id].contacts;
             if (workbench_ && cybersand::MaterialRules::supports_granular_load(material)) continue;
+            // A hydro-enabled mechanical owner receives displaced-volume
+            // buoyancy and wet-surface resistance once in its physical row.
+            // Retain actual overlap displacement; suppress only the old Water
+            // boundary-pressure approximation for this opted-in owner.
+            if (material == cybersand::Material::Water && workbench_ &&
+                workbench_->sample.owners[workbench_->sample.owner_of[body_id]].hydro.enabled) continue;
             const Vector2 normal{-static_cast<double>(direction.x),
                                  -static_cast<double>(direction.y)};
             const auto impulse = normal * boundary_gain_ * density_scale(material, 0.01) *
@@ -3061,6 +3067,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
 #include "material_audition_adapter.inc"
 

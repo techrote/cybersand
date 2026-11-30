@@ -51,6 +51,7 @@ func _run() -> void:
 		await _mass_and_lifecycle()
 		await _coupling_geometry()
 		await _drivetrain_budget()
+		await _water_input_admission()
 		await _linked_track_lab()
 		for architecture: String in Definitions.ARCHITECTURES:
 			await _centipede(architecture)
@@ -69,12 +70,12 @@ func _run() -> void:
 	print("PIXELTANKS_TRACK_REPORT " + JSON.stringify(report))
 	quit(0 if failures.is_empty() else 1)
 
-func _new_fixture(architecture: String, origin: Vector2, rectangles: PackedInt32Array) -> Dictionary:
+func _new_fixture(architecture: String, origin: Vector2, rectangles: PackedInt32Array, model: String = "scout") -> Dictionary:
 	var fixture := Node2D.new()
 	root.add_child(fixture)
 	var vehicle: Node2D = Vehicle.new()
 	fixture.add_child(vehicle)
-	var result: Error = vehicle.configure(Definitions.entry("scout", architecture), origin, fixture.get_world_2d().space)
+	var result: Error = vehicle.configure(Definitions.entry(model, architecture), origin, fixture.get_world_2d().space)
 	check(result == OK, architecture + " configures real vehicle")
 	var bridge: RefCounted = Bridge.new()
 	if result == OK:
@@ -331,10 +332,12 @@ func _coupling_geometry() -> void:
 	var owner := OnePart.new()
 	owner.body = chassis
 	owner.rectangles = vehicle.collision_rects(0)
+	check(bridge.configure_hydromechanics(0, {"density": 0.02, "drag": 1.0, "slam": 1.0}, Vector2(-18, 6)) == OK, "hydro profile admitted before response session")
 	var admitted: Error = bridge.configure_instances(
 		[{"instance_id": 901, "workbench_options": {"budget": 20.0, "response": "LA-SELECTIVE"}}],
 		[owner], 7)
 	check(admitted == OK, "mechanical bridge creates one response owner")
+	check(bridge.configure_hydromechanics(0, {"density": 0.02, "drag": 1.0, "slam": 1.0}, Vector2.ZERO) != OK, "live hydro profile topology change refused")
 	if admitted != OK:
 		_destroy(fixture)
 		return
@@ -365,6 +368,7 @@ func _coupling_geometry() -> void:
 	var reconstructed: Vector2 = com + local_center.rotated(float(sample.states[3]))
 	var shape_center := Vector2(float(sample.states[1]), float(sample.states[2]))
 	check(reconstructed.distance_to(shape_center) < 0.0001, "native COM-relative geometry reconstructs world shape center")
+	check(Vector2(sample.bodies[0].hydromechanical_probe) + Vector2(sample.bodies[0].hydromechanical_com_offset) == Vector2(-18, 6), "hydro probe stays at authored mount through COM changes")
 	check(shape_center.distance_to(pose.origin) < 0.0001, "trim does not move authored collision geometry")
 	check(com.distance_to(shape_center) > 0.1, "witness exercises nonzero physical COM offset")
 	check(is_equal_approx(float(sample.states[11]), chassis.inertia), "final sample uses updated moment of inertia")
@@ -501,5 +505,46 @@ func _centipede(architecture: String) -> void:
 		"maximum_anchor_error": maximum_anchor_error, "all_bodies_finite": all_finite,
 		"wall_seconds": float(Time.get_ticks_usec() - started)/1000000.0,
 		"ballast_scope": "lead section", "semantic_ticks": total_ticks - ticks_before})
+	_destroy(fixture)
+	await process_frame
+
+func _water_input_admission() -> void:
+	# Protocol guard witness only. Native Water forces and material conservation
+	# are exercised separately by test_amphibian.gd against the actual World.
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 100), PackedInt32Array([-1000, 400, 4000, 32]), "amphibian")
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var vehicle: Node2D = fixture.vehicle
+	var chassis: RigidBody2D = vehicle.chassis_body()
+	var before: Vector2 = PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var dry := {"accepted": true, "sample": 1, "session": 99, "propulsor_wetness": 0.0, "mean_flow": Vector2.ZERO}
+	check(vehicle.apply_water_drive({"drive": 1.0}, DT, dry), "accepted dry fluid receipt is inspectable")
+	check(PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY) == before, "dry propulsor applies no impulse")
+	var duplicate: Dictionary = dry.duplicate()
+	duplicate["propulsor_wetness"] = 1.0
+	check(not vehicle.apply_water_drive({"drive": 1.0}, DT, duplicate), "same native sample cannot apply water drive twice")
+	var malformed: Dictionary = duplicate.duplicate()
+	malformed["sample"] = 2
+	malformed["propulsor_wetness"] = NAN
+	check(not vehicle.apply_water_drive({"drive": 1.0}, DT, malformed), "nonfinite fluid receipt refused")
+	var wet: Dictionary = duplicate.duplicate()
+	wet["sample"] = 2
+	check(vehicle.apply_water_drive({"drive": 1.0}, DT, wet), "new accepted wet receipt drives actual body")
+	var after: Vector2 = PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	check(after.x > before.x and after.is_finite(), "wet propulsion uses finite actual impulse")
+	var force: float = float(vehicle.refresh_observation().water.thrust_force)
+	check(absf(force) <= float(vehicle.definition.water_propulsor.maximum_force), "water drive respects force limit")
+	var partial: Dictionary = wet.duplicate()
+	partial["sample"] = 3
+	partial["propulsor_wetness"] = 0.25
+	check(vehicle.apply_water_drive({"drive": 1.0}, DT, partial), "partial wet footprint admitted")
+	check(absf(float(vehicle.refresh_observation().water.thrust_force)) <= float(vehicle.definition.water_propulsor.maximum_force) * 0.25 + 0.0001, "partial wetness scales available thrust")
+	vehicle.clear_actions()
+	check(not bool(vehicle.refresh_observation().water.control_active), "pause/action clear retires water control display")
+	rows.append({"architecture": "sampled", "fixture": "water_input_admission",
+		"scope": "synthetic receipt guards; actual native land-water-land is separate",
+		"dry_impulse": 0.0, "wet_velocity_increment": after.x - before.x, "wet_thrust_force": force})
 	_destroy(fixture)
 	await process_frame

@@ -109,6 +109,83 @@ func qualify_equipment_replay(options: Dictionary) -> void:
 	expect(int(fresh_receipt[0].get("collected",0))==4,
 		"new configured world admits new equipment lifetime")
 
+func hydro_sample(serial: int, offset: float = 0.0, loading: float = 156.0) -> Dictionary:
+	var value := sample(serial,2.0,offset)
+	value.bodies[0]["gravity"] = loading
+	value.bodies[0]["hydromechanics"] = {"density":0.02,"drag":1.0,"slam":1.0}
+	value.bodies[0]["hydromechanical_probe"] = Vector2(-6.0-offset,0.0)
+	value.bodies[0]["hydromechanical_com_offset"] = Vector2(offset,0.0)
+	return value
+
+func hydro_fixture(options: Dictionary, surface_y: int, loading: float) -> Dictionary:
+	var target: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	expect(target.diagnostic_reset(options),"hydro exclusive native fixture constructed")
+	expect(target.diagnostic_fill_rect(Vector2i(10,surface_y),Vector2i(100,110-surface_y),3),
+		"hydro fixture uses actual native Water")
+	# Authored displaced hull volume starts empty. The production hydro helper
+	# reconstructs only from actual Water outside the same native occupancy mask.
+	expect(target.diagnostic_fill_rect(Vector2i(46,46),Vector2i(8,8),0),
+		"hydro authored initial hull volume contains no retained Water")
+	var water_before := count_material(target,3)
+	var value := hydro_sample(1,0.0,loading)
+	expect(prepare(target,value),"mechanical hydro owner admitted")
+	var packet: Dictionary = target.workbench_coupling_results()
+	expect(bool(packet.get("valid",false)) and packet.get("rows",[]).size()==1,"hydro response is valid")
+	if not bool(packet.get("valid",false)) or packet.get("rows",[]).is_empty(): return {}
+	var row: Dictionary = packet.rows[0]
+	var hydro: Dictionary = row.get("hydromechanics",{})
+	expect(not hydro.is_empty(),"hydro instrumentation accompanies actual physical row")
+	if hydro.is_empty(): return {}
+	expect(count_material(target,3)==water_before,"hydro sampling never creates or removes actual Water")
+	var total: Vector2 = row.impulse
+	var fluid: Vector2 = hydro.impulse
+	expect(total.is_equal_approx(fluid),"hydro owner receives one fluid wrench without legacy Water pressure")
+	expect(int(hydro.get("sample_rows",999))<=192 and int(hydro.get("volume_samples",99999))<=4096,
+		"native hydro sampling respects local quadrature bounds")
+	return {"world":target,"hydro":hydro,"row":row}
+
+func qualify_hydromechanics(options: Dictionary) -> void:
+	var dry := hydro_fixture(options,70,156.0)
+	var partial := hydro_fixture(options,50,156.0)
+	var wet := hydro_fixture(options,30,156.0)
+	var pumped := hydro_fixture(options,30,312.0)
+	if dry.is_empty() or partial.is_empty() or wet.is_empty() or pumped.is_empty(): return
+	expect(float(dry.hydro.wet_area)==0.0 and Vector2(dry.hydro.impulse)==Vector2.ZERO,
+		"dry assembly has no fabricated buoyancy")
+	expect(float(partial.hydro.wet_area)>0.0 and float(partial.hydro.wet_area)<64.0,
+		"partial immersion produces intermediate displaced volume")
+	expect(is_equal_approx(float(wet.hydro.wet_area),64.0) and float(wet.hydro.buoyancy_impulse.y)<0.0,
+		"full native immersion provides upward volume-based buoyancy")
+	expect(is_equal_approx(float(wet.hydro.buoyancy_impulse.y),-0.02*64.0*156.0/60.0),
+		"full-volume native buoyancy matches declared model units")
+	expect(float(dry.hydro.propulsor_wetness)==0.0 and float(wet.hydro.propulsor_wetness)>0.9,
+		"propulsor admission samples real external Water")
+	expect(Vector2(pumped.hydro.buoyancy_impulse).is_equal_approx(Vector2(wet.hydro.buoyancy_impulse)) 		and float(pumped.hydro.fluid_gravity)==156.0,
+		"Pump changes assembly weight without scaling fluid gravity")
+	expect(wet.world.simulation_tick(),"hydro native semantic tick completed")
+	var shifted := hydro_sample(2,3.0)
+	expect(wet.world.mechanical_prepare_occupancy(shifted.states,shifted.geometry,shifted.bodies,1,1),
+		"hydro COM-relative probe follows actual ballast trim")
+	expect(prepare(wet.world,shifted),"trimmed hydro shape and authored propulsor mount admitted")
+	var wrong_mount := hydro_sample(3,3.0)
+	wrong_mount.bodies[0]["hydromechanical_probe"] = Vector2(-8.0,0.0)
+	expect(not prepare(wet.world,wrong_mount),"hydro propulsor mount cannot move during an owner lifetime")
+	var wrong_offset := hydro_sample(3,3.0)
+	wrong_offset.bodies[0]["hydromechanical_com_offset"] = Vector2(4.0,0.0)
+	wrong_offset.bodies[0]["hydromechanical_probe"] = Vector2(-10.0,0.0)
+	expect(not prepare(wet.world,wrong_offset),"hydro COM offset must match proxy geometry shift")
+	var changed_settings := hydro_sample(3,3.0)
+	changed_settings.bodies[0].hydromechanics["density"] = 0.03
+	expect(not prepare(wet.world,changed_settings),"hydro material model requires owner reconstruction to change")
+	var ordinary: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	var ordinary_options: Dictionary = options.duplicate()
+	ordinary_options.erase("mechanical_world")
+	expect(ordinary.diagnostic_reset(ordinary_options),"ordinary hydro-refusal fixture constructed")
+	expect(not prepare(ordinary,hydro_sample(1)),"ordinary Workbench does not silently enable experimental hydro")
+	print("PIXELTANKS_HYDRO_BINDING dry_area=",dry.hydro.wet_area," partial_area=",partial.hydro.wet_area,
+		" full_area=",wet.hydro.wet_area," full_buoyancy=",wet.hydro.buoyancy_impulse,
+		" pumped_buoyancy=",pumped.hydro.buoyancy_impulse," fluid_gravity=",wet.hydro.fluid_gravity)
+
 func _run() -> void:
 	if not ClassDB.class_exists("CyberNativeCellWorld"):
 		expect(false,"source-matched native class available")
@@ -173,6 +250,7 @@ func _run() -> void:
 	expect(restored_crop.cells==source_crop.cells,"complete compact canvas identity preserved")
 	qualify_dynamic_coupling(options)
 	qualify_equipment_replay(options)
+	qualify_hydromechanics(options)
 	# Actual allocation and probing at both principal canvas shapes.
 	# This is a native storage witness, not a traversal/performance pass.
 	expect(not world.diagnostic_reset({"extent":Vector2i(8192,1024),"telemetry":false}),

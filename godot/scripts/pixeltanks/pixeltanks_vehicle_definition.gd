@@ -5,7 +5,7 @@ extends RefCounted
 # Entries describe real mechanical differences; equipment is constructed by
 # PixelTanksEquipment before the shared Rapier bridge is admitted.
 const VERSION: int = 1
-const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus", "centipede"]
+const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus", "centipede", "amphibian"]
 const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks"]
 const BOUNDS: Dictionary = {
 	"chassis_mass": Vector2(0.25, 80.0),
@@ -99,6 +99,18 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 				"traction_stiffness": 18.0, "ballast_capacity": 5.0,
 				"tint": Color(0.48, 0.73, 0.32),
 				"description": "Two driven suspended chassis sections with a limited mechanical hinge"}, true)
+		"amphibian":
+			result.merge({"chassis_size": Vector2(48, 14), "chassis_mass": 5.0,
+				"wheel_radius": 5.0, "wheel_mass": 0.5, "suspension_rest": 8.0,
+				"suspension_travel": 12.0, "spring_stiffness": 115.0,
+				"spring_damping": 16.0, "drive_torque": 2200.0,
+				"target_speed": 36.0, "track_inertia": 80.0,
+				"traction_stiffness": 24.0, "ballast_capacity": 8.0,
+				"hydromechanics": {"density": 0.02, "drag": 1.0, "slam": 1.0},
+				"water_propulsor": {"local_x": -16.8, "local_y": 8.5,
+					"maximum_force": 250.0, "target_speed": 22.0, "gain": 30.0},
+				"tint": Color(0.26, 0.67, 0.78),
+				"description": "Experimental native-buoyancy crawler with water-gated stern propulsion"}, true)
 	return result
 
 static func validate(value: Variant) -> String:
@@ -127,6 +139,23 @@ static func validate(value: Variant) -> String:
 			return key + " outside admitted bounds"
 	if float(definition.suspension_rest) > float(definition.suspension_travel):
 		return "rest extension exceeds travel"
+	if definition.has("hydromechanics"):
+		if not definition.hydromechanics is Dictionary or definition.hydromechanics.size() != 3:
+			return "hydromechanics requires density, drag and slam"
+		var hydro_bounds: Dictionary = {"density": Vector2(0.002, 0.08), "drag": Vector2(0.0, 4.0), "slam": Vector2(0.0, 4.0)}
+		for key: String in hydro_bounds:
+			var number: Variant = definition.hydromechanics.get(key)
+			if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)) or float(number) < hydro_bounds[key].x or float(number) > hydro_bounds[key].y:
+				return "invalid hydro " + key
+		if not definition.get("water_propulsor") is Dictionary or definition.water_propulsor.size() != 5:
+			return "hydromechanics requires a bounded authored propulsor"
+		var propulsion_bounds: Dictionary = {"local_x": Vector2(-128.0, 128.0), "local_y": Vector2(-128.0, 128.0), "maximum_force": Vector2(0.0, 2000.0), "target_speed": Vector2(0.0, 60.0), "gain": Vector2(0.0, 200.0)}
+		for key: String in propulsion_bounds:
+			var number: Variant = definition.water_propulsor.get(key)
+			if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)) or float(number) < propulsion_bounds[key].x or float(number) > propulsion_bounds[key].y:
+				return "invalid propulsor " + key
+	elif definition.has("water_propulsor"):
+		return "water propulsion requires native hydromechanics"
 	if not definition.get("equipment") is Dictionary:
 		return "equipment must be an object"
 	return ""

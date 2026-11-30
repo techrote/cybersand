@@ -11,6 +11,8 @@ var _worlds: OptionButton
 var _canvases: OptionButton
 var _architecture: OptionButton
 var _materials: OptionButton
+var _fleet_picker: OptionButton
+var _placing_vehicle: String = ""
 var _object_kind: OptionButton
 var _placing: String = ""
 var _experiment: OptionButton
@@ -100,6 +102,8 @@ func _build_ui() -> void:
 	var row := HFlowContainer.new()
 	root.add_child(row)
 	_vehicles = _picker(row,Definitions.ids())
+	_fleet_picker = _picker(row,["1 · SCOUT"])
+	_fleet_picker.item_selected.connect(_select_fleet)
 	_architecture = _picker(row,["Sampled suspension · production","Physical suspended wheels · advanced","24 physical links · laboratory"])
 	_worlds = _picker(row,Worlds.NAMES)
 	var sizes: Array[String] = []
@@ -107,6 +111,13 @@ func _build_ui() -> void:
 	_canvases = _picker(row,sizes)
 	_canvases.select(1)
 	_button(row,"Build selected world",_open)
+	_button(row,"Add chosen vehicle",func() -> void:
+		runtime.set_paused(true)
+		_rearm = true
+		_painting = false
+		_placing = ""
+		_placing_vehicle = Definitions.ids()[_vehicles.selected]
+		_message = "Click clear space to add "+_placing_vehicle+"; four-machine maximum. Esc cancels.")
 	_pause = _button(row,"Play · P",_toggle_pause)
 	_button(row,"Step · .",_single_step)
 	_button(row,"Reset",_open)
@@ -130,6 +141,7 @@ func _build_ui() -> void:
 		runtime.set_paused(true)
 		_rearm = true
 		_painting = false
+		_placing_vehicle = ""
 		_placing = ["crate","heavy_crate","girder"][_object_kind.selected]
 		_message = "Click clear canvas space to place "+_placing+". Esc cancels; P resumes.")
 	_button(tools,"Overlays",func() -> void:
@@ -189,6 +201,7 @@ func _build_ui() -> void:
 
 func _open(custom: bool = false) -> void:
 	_placing = ""
+	_placing_vehicle = ""
 	_experiment_tick = -1
 	_rearm = true
 	var model: String = Definitions.ids()[_vehicles.selected]
@@ -207,6 +220,14 @@ func _open(custom: bool = false) -> void:
 	for key: String in _tuning: _tuning[key].value = definition[key]
 	_message = "%s / %s / %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
 	_follow = true
+
+func _select_fleet(index: int) -> void:
+	if runtime == null or not runtime.active() or not runtime.select_vehicle(index): return
+	_rearm = true
+	_equipment_mode = false
+	_follow = true
+	_camera_center = runtime.observation().position
+	_message = "Controlling "+str(runtime.config.definition.name)+". Other machines continue physical simulation."
 
 func _single_step() -> void:
 	_experiment_tick = -1
@@ -344,6 +365,10 @@ func _process(delta: float) -> void:
 	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · B ballast · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
 	_status.text = ("PAINT ON · left paint / right erase · " if _painting else "")+("SLOW ¼ · " if _slow else "")+_message
 	if runtime.failed: _status.text = "HOLD: "+runtime.last_error
+	if _fleet_picker.item_count!=state.fleet.size():
+		_fleet_picker.clear()
+		for member: Dictionary in state.fleet: _fleet_picker.add_item("%d · %s" % [member.id,member.name])
+	_fleet_picker.select(int(state.selected_vehicle))
 	var v: Dictionary = state.vehicle
 	var e: Dictionary = state.equipment
 	var totals: Dictionary = state.material.get("totals",{})
@@ -392,6 +417,15 @@ func _canvas_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom = maxi(0,_zoom-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = mini(2,_zoom+1)
+	if not _placing_vehicle.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		if content.has_point(event.position):
+			var position: Vector2 = Vector2(runtime.view.position)+(event.position-content.position)/content.size*Vector2(runtime.view.size)
+			var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
+			if runtime.spawn_vehicle(Definitions.entry(_placing_vehicle,architecture),position):
+				_select_fleet(runtime.selected_vehicle)
+				_placing_vehicle = ""
+			else: _message = runtime.last_error
+		return
 	if not _placing.is_empty() and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 		if content.has_point(event.position):
 			var position: Vector2 = Vector2(runtime.view.position)+(event.position-content.position)/content.size*Vector2(runtime.view.size)
@@ -417,6 +451,8 @@ func _draw_map() -> void:
 		_map.draw_line(point-Vector2(0,8),point+Vector2(0,8),Color("#5b8791"),1.0)
 		_map.draw_string(ThemeDB.fallback_font,point+Vector2(4,-3),str(marker.name),
 			HORIZONTAL_ALIGNMENT_LEFT,100,10,Color("#9cbdc5"))
+	for member: Dictionary in runtime.fleet_observation():
+		if not bool(member.selected): _map.draw_circle(Vector2(float(member.position.x)/extent.x*_map.size.x,27),3.0,Color("#72c5d2"))
 	var x: float = runtime.observation().position.x/extent.x*_map.size.x
 	_map.draw_circle(Vector2(x,27),4.0,Color("#f6cd66"))
 	var camera_x: float = float(runtime.view.position.x)/extent.x*_map.size.x
@@ -446,6 +482,7 @@ func _input(event: InputEvent) -> void:
 		KEY_TAB: _toggle_equipment()
 		KEY_ESCAPE:
 			_placing = ""
+			_placing_vehicle = ""
 			_experiment_tick = -1
 			runtime.set_paused(true)
 			_rearm = true

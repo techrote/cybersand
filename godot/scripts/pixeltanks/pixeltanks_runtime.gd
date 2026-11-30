@@ -11,6 +11,7 @@ const Bridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
 const DT: float = 1.0/60.0
 const HISTORY_LIMIT: int = 600
 const RECTANGLE_CAP: int = 32768
+const FLEET_LIMIT: int = 4
 
 class PartOwner extends RefCounted:
 	var body: RigidBody2D
@@ -24,6 +25,10 @@ var world: Object
 var vehicle: Node2D
 var equipment: Node2D
 var objects: Node2D
+var fleet: Array[Dictionary] = []
+var selected_vehicle: int = 0
+var _body_members := PackedInt32Array()
+var _chassis_indices := PackedInt32Array()
 var terrain: RefCounted
 var bridge: RefCounted
 var viewport: SubViewport
@@ -104,6 +109,8 @@ func configure(value: Dictionary) -> bool:
 	objects = Objects.new()
 	viewport.add_child(objects)
 	objects.configure(float(definition.gravity))
+	fleet = [{"id":1,"definition":definition.duplicate(true),"vehicle":vehicle,"equipment":equipment}]
+	selected_vehicle = 0
 	terrain = Terrain.new()
 	terrain.configure(world,extent)
 	config = value.duplicate(true)
@@ -139,34 +146,59 @@ func configure(value: Dictionary) -> bool:
 
 func _rebuild_body_map() -> bool:
 	if bridge != null: bridge.shutdown()
-	_bodies = vehicle.bodies()
-	_bodies.append_array(equipment.bodies())
-	if is_instance_valid(objects): _bodies.append_array(objects.bodies())
-	_sizes = vehicle.body_sizes()
-	_sizes.append_array(equipment.body_sizes())
-	if is_instance_valid(objects): _sizes.append_array(objects.body_sizes())
-	var own_bodies: Array[RigidBody2D] = vehicle.assembly_bodies()
-	own_bodies.append_array(equipment.bodies())
-	equipment.exclude_assembly_bodies(own_bodies)
-	var assembly_equipment: Array[RigidBody2D] = equipment.bodies()
-	assembly_equipment.append_array(equipment.attached_payload_bodies())
-	vehicle.register_equipment_bodies(assembly_equipment)
+	_bodies.clear()
+	_sizes.clear()
+	_body_members.clear()
+	_chassis_indices.clear()
+	var owners: Array = []
+	var owner_definitions: Array = []
+	for member_index: int in range(fleet.size()):
+		var member: Dictionary = fleet[member_index]
+		var crawler: Node2D = member.vehicle
+		var apparatus: Node2D = member.equipment
+		_chassis_indices.append(_bodies.size())
+		var parts: Array[RigidBody2D] = crawler.bodies()
+		var chassis_parts: int = parts.size()
+		parts.append_array(apparatus.bodies())
+		var sizes_value: PackedVector2Array = crawler.body_sizes()
+		sizes_value.append_array(apparatus.body_sizes())
+		var own_bodies: Array[RigidBody2D] = crawler.assembly_bodies()
+		own_bodies.append_array(apparatus.bodies())
+		apparatus.exclude_assembly_bodies(own_bodies)
+		var attached: Array[RigidBody2D] = apparatus.bodies()
+		attached.append_array(apparatus.attached_payload_bodies())
+		crawler.register_equipment_bodies(attached)
+		for i: int in range(parts.size()):
+			var part := PartOwner.new()
+			part.body = parts[i]
+			part.rectangles = crawler.collision_rects(i) if i<chassis_parts else apparatus.collision_rects(i-chassis_parts)
+			owners.append(part)
+			_bodies.append(parts[i])
+			_sizes.append(sizes_value[i])
+			_body_members.append(member_index)
+			owner_definitions.append({"instance_id":owners.size(),"workbench_options":{"budget":20.0,"response":"LA-SELECTIVE"}})
+	if is_instance_valid(objects):
+		var parts: Array[RigidBody2D] = objects.bodies()
+		var sizes_value: PackedVector2Array = objects.body_sizes()
+		for i: int in range(parts.size()):
+			var part := PartOwner.new()
+			part.body = parts[i]
+			part.rectangles = objects.collision_rects(i)
+			owners.append(part)
+			_bodies.append(parts[i])
+			_sizes.append(sizes_value[i])
+			_body_members.append(-1)
+			owner_definitions.append({"instance_id":owners.size(),"workbench_options":{"budget":20.0,"response":"LA-SELECTIVE"}})
 	bridge = Bridge.new()
 	if bridge.initialize(viewport.world_2d.space,_bodies,_sizes) != OK:
 		_fail("Rapier body admission refused.")
 		return false
-	var owners: Array = []
-	var owner_definitions: Array = []
-	var chassis_parts: int = vehicle.bodies().size()
-	var machinery_parts: int = chassis_parts+equipment.bodies().size()
-	for i: int in range(_bodies.size()):
-		var part := PartOwner.new()
-		part.body = _bodies[i]
-		if i<chassis_parts: part.rectangles = vehicle.collision_rects(i)
-		elif i<machinery_parts: part.rectangles = equipment.collision_rects(i-chassis_parts)
-		else: part.rectangles = objects.collision_rects(i-machinery_parts)
-		owners.append(part)
-		owner_definitions.append({"instance_id":i+1,"workbench_options":{"budget":20.0,"response":"LA-SELECTIVE"}})
+	for index: int in range(fleet.size()):
+		var crawler: Node2D = fleet[index].vehicle
+		var profile: Dictionary = crawler.hydromechanics_profile()
+		if not profile.is_empty() and bridge.configure_hydromechanics(_chassis_indices[index],profile,crawler.water_propulsor_mount())!=OK:
+			_fail("Hydromechanical body admission refused.")
+			return false
 	if bridge.configure_instances(owner_definitions,owners,1) != OK:
 		_fail("Cellular body ownership admission refused.")
 		return false
@@ -186,8 +218,9 @@ func active() -> bool:
 	return world != null and is_instance_valid(vehicle) and bridge != null
 
 func clear_actions() -> void:
-	if is_instance_valid(vehicle): vehicle.clear_actions()
-	if is_instance_valid(equipment): equipment.clear_actions()
+	for member: Dictionary in fleet:
+		if is_instance_valid(member.vehicle): member.vehicle.clear_actions()
+		if is_instance_valid(member.equipment): member.equipment.clear_actions()
 
 func set_paused(value: bool) -> void:
 	clear_actions()
@@ -202,26 +235,37 @@ func _fail(reason: String) -> void:
 func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	if not active() or failed or (paused and not manual): return observation()
 	var started: int = Time.get_ticks_usec()
-	var assembly_equipment: Array[RigidBody2D] = equipment.bodies()
-	assembly_equipment.append_array(equipment.attached_payload_bodies())
-	vehicle.register_equipment_bodies(assembly_equipment)
-	vehicle.advance(input,DT,Callable(terrain,"probe"))
-	equipment.advance(input,DT)
-	assembly_equipment = equipment.bodies()
-	assembly_equipment.append_array(equipment.attached_payload_bodies())
-	vehicle.register_equipment_bodies(assembly_equipment)
+	_refresh_grapple_targets()
+	for member_index: int in range(fleet.size()):
+		var member: Dictionary = fleet[member_index]
+		var crawler: Node2D = member.vehicle
+		var apparatus: Node2D = member.equipment
+		var controls: Dictionary = input if member_index==selected_vehicle else {}
+		var attached: Array[RigidBody2D] = apparatus.bodies()
+		attached.append_array(apparatus.attached_payload_bodies())
+		crawler.register_equipment_bodies(attached)
+		crawler.advance(controls,DT,Callable(terrain,"probe"))
+		apparatus.advance(controls,DT)
+		attached = apparatus.bodies()
+		attached.append_array(apparatus.attached_payload_bodies())
+		crawler.register_equipment_bodies(attached)
 	if _topology_dirty and not _rebuild_body_map(): return observation()
 	var drives: Array[bool] = []
-	drives.resize(_bodies.size())
-	drives.fill(absf(float(input.get("drive",0.0))) > 0.001 or bool(input.get("tool",false)))
+	var driving: bool = absf(float(input.get("drive",0.0)))>0.001 or bool(input.get("tool",false))
+	for member_index: int in _body_members: drives.append(driving and member_index==selected_vehicle)
 	var preview: Dictionary = bridge.preview_sample(drives)
 	if preview.is_empty() or not world.mechanical_prepare_occupancy(preview.states,preview.geometry,
 			preview.bodies,preview.session,preview.epoch):
 		_fail("Native mechanical occupancy refused.")
 		return observation()
 	var material_start: int = Time.get_ticks_usec()
-	for receipt: Dictionary in terrain.apply_requests(equipment.material_requests()):
-		equipment.accept_material_receipt(receipt)
+	var requests: Array[Dictionary] = []
+	for member: Dictionary in fleet: requests.append_array(member.equipment.material_requests())
+	for receipt: Dictionary in terrain.apply_requests(requests):
+		for member: Dictionary in fleet:
+			if int(member.id)==int(receipt.get("bucket_id",-1)):
+				member.equipment.accept_material_receipt(receipt)
+				break
 	var vehicle_before: Dictionary = vehicle.refresh_observation()
 	var contacts: Array = vehicle.wheel_contacts()
 	terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
@@ -245,9 +289,12 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		if result.has("refusal"):
 			_fail("Synchronous body response refused: "+str(result.refusal))
 			return observation()
+	for index: int in range(fleet.size()):
+		var controls: Dictionary = input if index==selected_vehicle else {}
+		fleet[index].vehicle.apply_water_drive(controls,DT,bridge.hydromechanics_receipt(_chassis_indices[index]))
 	if not _sync_terrain(): return observation()
 	bridge.step()
-	vehicle.complete_step()
+	for member: Dictionary in fleet: member.vehicle.complete_step()
 	if is_instance_valid(objects): objects.refresh()
 	tick += 1
 	_run_steps += 1
@@ -257,8 +304,10 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		if not pose.is_finite() or not velocity.is_finite():
 			_fail("Non-finite mechanical state.")
 			break
-	var equipment_view: Dictionary = equipment.refresh_observation()
-	if not str(equipment_view.get("fault","")).is_empty(): _fail(str(equipment_view.fault))
+	for member: Dictionary in fleet:
+		var equipment_view: Dictionary = member.equipment.refresh_observation()
+		if not str(equipment_view.get("fault","")).is_empty(): _fail(str(equipment_view.fault))
+		if not str(member.vehicle.fault).is_empty(): _fail(str(member.vehicle.fault))
 	_last_step_usec = Time.get_ticks_usec()-started
 	var state: Dictionary = observation()
 	history.append({"tick":tick,"position":state.position,"velocity":state.velocity,
@@ -267,9 +316,23 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		"slip":state.vehicle.get("slip_ratio",0.0),
 		"winch":state.equipment.get("tether",{}).get("tension",0.0)})
 	if history.size() > HISTORY_LIMIT: history.pop_front()
-	vehicle.queue_redraw()
-	equipment.queue_redraw()
+	for member: Dictionary in fleet:
+		member.vehicle.queue_redraw()
+		member.equipment.queue_redraw()
 	return state
+
+func _refresh_grapple_targets() -> void:
+	var targets: Array[RigidBody2D] = objects.bodies() if is_instance_valid(objects) else []
+	for member: Dictionary in fleet:
+		var connected: Array[RigidBody2D] = member.vehicle.assembly_bodies()
+		for body: RigidBody2D in member.vehicle.bodies():
+			if body not in connected: targets.append(body)
+	for member: Dictionary in fleet:
+		var admitted: Array[RigidBody2D] = targets.duplicate()
+		for other: Dictionary in fleet:
+			if other.id==member.id: continue
+			for held: RigidBody2D in other.equipment.attached_payload_bodies(): admitted.erase(held)
+		if member.equipment.has_method("set_grapple_targets"): member.equipment.set_grapple_targets(admitted)
 
 func _sync_terrain() -> bool:
 	var started: int = Time.get_ticks_usec()
@@ -304,6 +367,7 @@ func observation() -> Dictionary:
 		"paused":paused,"failed":failed,"last_error":last_error,"position":position,"velocity":velocity,
 		"vehicle":vehicle_view,"equipment":equipment_view,"body_count":_bodies.size(),
 		"loose_object_count":objects.count() if is_instance_valid(objects) else 0,
+		"fleet":fleet_observation(),"selected_vehicle":selected_vehicle,
 		"collider_count":bridge.hard_surface_shape_count() if bridge != null else 0,
 		"native_ms":float(world.get_simulation_time_ms()) if world != null else 0.0,
 		"physics_ms":bridge.last_step_time_ms() if bridge != null else 0.0,
@@ -354,6 +418,96 @@ func paint(point: Vector2i, material: int, radius: int = 5) -> bool:
 	refresh_render(true)
 	return true
 
+func fleet_observation() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for index: int in range(fleet.size()):
+		var member: Dictionary = fleet[index]
+		var body: RigidBody2D = member.vehicle.chassis_body()
+		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		result.append({"id":member.id,"name":str(member.definition.name),"position":pose.origin,
+			"selected":index==selected_vehicle,"body_count":member.vehicle.bodies().size()+member.equipment.bodies().size()})
+	return result
+
+func select_vehicle(index: int) -> bool:
+	if index<0 or index>=fleet.size() or failed: return false
+	clear_actions()
+	selected_vehicle = index
+	history.clear()
+	vehicle = fleet[index].vehicle
+	equipment = fleet[index].equipment
+	config.definition = fleet[index].definition.duplicate(true)
+	config.vehicle = str(config.definition.id)
+	config.architecture = str(config.definition.track_architecture)
+	last_error = ""
+	return true
+
+func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Dictionary:
+	var problem: String = Definitions.validate(definition)
+	if not problem.is_empty() or not position.is_finite() or id<1 or id>FLEET_LIMIT:
+		_refuse(problem if not problem.is_empty() else "Invalid vehicle placement.")
+		return {}
+	var crawler: Node2D = ArticulatedVehicle.new() if int(definition.get("section_count",1))==2 else Vehicle.new()
+	viewport.add_child(crawler)
+	if crawler.configure(definition,position,viewport.world_2d.space)!=OK:
+		crawler.shutdown()
+		crawler.free()
+		_refuse("Vehicle construction refused.")
+		return {}
+	var apparatus: Node2D = Equipment.new()
+	viewport.add_child(apparatus)
+	if apparatus.configure(crawler.chassis_body(),definition.equipment,viewport.world_2d.space,id)!=OK:
+		apparatus.shutdown()
+		apparatus.free()
+		crawler.shutdown()
+		crawler.free()
+		_refuse("Equipment construction refused.")
+		return {}
+	crawler.topology_changed.connect(func() -> void: _topology_dirty = true)
+	return {"id":id,"definition":definition.duplicate(true),"vehicle":crawler,"equipment":apparatus}
+
+func _empty_assembly_space(member: Dictionary) -> bool:
+	var parts: Array[RigidBody2D] = member.vehicle.bodies()
+	parts.append_array(member.equipment.bodies())
+	var sizes_value: PackedVector2Array = member.vehicle.body_sizes()
+	sizes_value.append_array(member.equipment.body_sizes())
+	var exclusions: Array[RID] = []
+	for body: RigidBody2D in parts: exclusions.append(body.get_rid())
+	for i: int in range(parts.size()):
+		var pose: Transform2D = PhysicsServer2D.body_get_state(parts[i].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var half: Vector2 = sizes_value[i]*0.5+Vector2.ONE
+		var bounds := Rect2(pose*Vector2(-half.x,-half.y),Vector2.ZERO)
+		for corner: Vector2 in [Vector2(half.x,-half.y),Vector2(half.x,half.y),Vector2(-half.x,half.y)]: bounds = bounds.expand(pose*corner)
+		var rect := Rect2i(Vector2i(bounds.position.floor()),Vector2i(bounds.end.ceil())-Vector2i(bounds.position.floor()))
+		if not Rect2i(Vector2i.ZERO,config.extent).encloses(rect): return false
+		var sample: Dictionary = world.mechanical_terrain_snapshot(rect.position,rect.size)
+		var cells: PackedByteArray = sample.get("cells",PackedByteArray())
+		if not sample.get("ok",false) or cells.count(0)!=cells.size(): return false
+		var shape := RectangleShape2D.new()
+		shape.size = sizes_value[i]+Vector2.ONE
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = shape
+		query.transform = pose
+		query.collision_mask = 1
+		query.exclude = exclusions
+		if not PhysicsServer2D.space_get_direct_state(viewport.world_2d.space).intersect_shape(query,1).is_empty(): return false
+	return true
+
+func spawn_vehicle(definition: Dictionary, position: Vector2) -> bool:
+	if not active() or failed or fleet.size()>=FLEET_LIMIT:
+		return _refuse("Build a World with space for at most four machines.")
+	var member: Dictionary = _construct_member(definition,position,fleet.size()+1)
+	if member.is_empty(): return false
+	if not _empty_assembly_space(member):
+		member.equipment.shutdown()
+		member.vehicle.shutdown()
+		member.equipment.free()
+		member.vehicle.free()
+		return _refuse("Place the complete machine in clear space inside the World.")
+	fleet.append(member)
+	if not _rebuild_body_map() or not _sync_terrain(): return false
+	select_vehicle(fleet.size()-1)
+	return true
+
 func spawn_object(kind: String, position: Vector2) -> bool:
 	if not active() or failed or not position.is_finite() or not is_instance_valid(objects):
 		return _refuse("No active mechanical world.")
@@ -388,13 +542,51 @@ func capture_state() -> Dictionary:
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var native_bytes: PackedByteArray = persistence.export_physical_state(world)
 	if native_bytes.is_empty(): return {"ok":false,"reason":"Native continuation serialization refused."}
+	var primary: Dictionary = fleet[0]
+	var extra: Array[Dictionary] = []
+	for index: int in range(1,fleet.size()):
+		var member: Dictionary = fleet[index]
+		extra.append({"id":member.id,"definition":member.definition.duplicate(true),
+			"vehicle":member.vehicle.capture_state(),"equipment":member.equipment.export_state()})
 	return {"ok":true,"schema":1,"kind":"pixeltanks-continuation",
 		"extent":config.extent,"environment":config.environment,
-		"definition":config.definition.duplicate(true),"native":native_bytes,
-		"cargo":world.mechanical_cargo_state(),"vehicle":vehicle.capture_state(),
-		"equipment":equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
+		"definition":primary.definition.duplicate(true),"native":native_bytes,
+		"cargo":world.mechanical_cargo_state(),"vehicle":primary.vehicle.capture_state(),
+		"equipment":primary.equipment.export_state(),"objects":objects.capture_state(),"tick":tick,"view":view,
+		"fleet_extra":extra,"selected_vehicle":selected_vehicle,
 		"constraints":"live recovery tethers released; articulated constraints reconstructed",
 		"replay":"native continuation and mechanical poses; Rapier solver caches are not serialized"}
+
+func _restore_extra_members(value: Variant) -> bool:
+	if not value is Array or value.size()>FLEET_LIMIT-1: return false
+	for record: Variant in value:
+		if not record is Dictionary or not record.get("definition") is Dictionary or not record.get("id") is int:
+			return false
+		if int(record.id)!=fleet.size()+1: return false
+		var member: Dictionary = _construct_member(record.definition,environment.spawn,int(record.id))
+		if member.is_empty(): return false
+		fleet.append(member)
+		if not member.vehicle.restore_state(record.get("vehicle",{})): return false
+		if member.equipment.restore_state(record.get("equipment",{}))!=OK: return false
+	return true
+
+func _cargo_consistent() -> bool:
+	var cargo: Dictionary = world.mechanical_cargo_state()
+	if not bool(cargo.get("ok",false)): return false
+	var occupied: Dictionary = {}
+	for member: Dictionary in fleet:
+		var bucket: Dictionary = member.equipment.export_state()
+		if int(bucket.get("bucket_id",-1))!=int(member.id): return false
+		var found: bool = false
+		for bank: Dictionary in cargo.get("buckets",[]):
+			if int(bank.get("bucket_id",-1))!=int(member.id): continue
+			found = int(bank.get("remaining",-1))==int(bucket.get("bucket_cells",-2)) and 				is_equal_approx(float(bank.get("carried_mass",-1.0)),float(bucket.get("bucket_mass",-2.0)))
+			occupied[int(member.id)] = true
+			break
+		if not found: return false
+	for bank: Dictionary in cargo.get("buckets",[]):
+		if not occupied.has(int(bank.get("bucket_id",-1))) and int(bank.get("remaining",-1))!=0: return false
+	return true
 
 func restore_state(state: Dictionary) -> bool:
 	if state.get("schema") != 1 or state.get("kind") != "pixeltanks-continuation" or not state.get("extent") is Vector2i \
@@ -428,20 +620,17 @@ func restore_state(state: Dictionary) -> bool:
 		stage = "equipment bodies and targets"
 		admitted = candidate.equipment.restore_state(state.get("equipment",{})) == OK
 	if admitted:
+		stage = "additional mechanical assemblies"
+		admitted = candidate._restore_extra_members(state.get("fleet_extra",[]))
+	if admitted:
 		stage = "native/equipment cargo agreement"
-		var cargo: Dictionary = candidate.world.mechanical_cargo_state()
-		var bucket: Dictionary = candidate.equipment.export_state()
-		var stored_count: int = -1
-		var stored_mass: float = -1.0
-		for bank: Dictionary in cargo.get("buckets",[]):
-			if int(bank.get("bucket_id",-1)) == int(bucket.get("bucket_id",-2)):
-				stored_count = int(bank.get("remaining",-1))
-				stored_mass = float(bank.get("carried_mass",-1.0))
-		admitted = bool(cargo.get("ok",false)) and stored_count == int(bucket.get("bucket_cells",-2)) \
-			and is_equal_approx(stored_mass,float(bucket.get("bucket_mass",-2.0)))
+		admitted = candidate._cargo_consistent()
 	if admitted:
 		stage = "loose physical objects"
 		admitted = candidate.objects.restore_state(state.get("objects",{"schema":1,"next_id":1,"entries":[]}))
+	if admitted:
+		stage = "selected vehicle"
+		admitted = state.get("selected_vehicle",0) is int and candidate.select_vehicle(int(state.get("selected_vehicle",0)))
 	if admitted: admitted = candidate._rebuild_body_map()
 	if not admitted:
 		candidate.close()
@@ -463,6 +652,10 @@ func restore_state(state: Dictionary) -> bool:
 	vehicle = candidate.vehicle
 	equipment = candidate.equipment
 	objects = candidate.objects
+	fleet = candidate.fleet
+	selected_vehicle = candidate.selected_vehicle
+	_body_members = candidate._body_members
+	_chassis_indices = candidate._chassis_indices
 	terrain = candidate.terrain
 	bridge = candidate.bridge
 	config = candidate.config
@@ -481,9 +674,14 @@ func restore_state(state: Dictionary) -> bool:
 	history.clear()
 	_run_started_usec = Time.get_ticks_usec()
 	_run_steps = 0
-	for connection: Dictionary in vehicle.topology_changed.get_connections():
-		vehicle.topology_changed.disconnect(connection.callable)
-	vehicle.topology_changed.connect(func() -> void: _topology_dirty = true)
+	for member: Dictionary in fleet:
+		for connection: Dictionary in member.vehicle.topology_changed.get_connections():
+			member.vehicle.topology_changed.disconnect(connection.callable)
+		member.vehicle.topology_changed.connect(func() -> void: _topology_dirty = true)
+	_topology_dirty = false
+	candidate.fleet = []
+	candidate._body_members = PackedInt32Array()
+	candidate._chassis_indices = PackedInt32Array()
 	candidate.world = null
 	candidate.viewport = null
 	candidate.vehicle = null
@@ -500,9 +698,11 @@ func restore_state(state: Dictionary) -> bool:
 func close() -> void:
 	clear_actions()
 	if bridge != null: bridge.shutdown()
-	if is_instance_valid(equipment): equipment.shutdown()
+	for member: Dictionary in fleet:
+		if is_instance_valid(member.equipment): member.equipment.shutdown()
+		if is_instance_valid(member.vehicle): member.vehicle.shutdown()
+	fleet.clear()
 	if is_instance_valid(objects): objects.close()
-	if is_instance_valid(vehicle): vehicle.shutdown()
 	if is_instance_valid(viewport): viewport.free()
 	if is_instance_valid(_adopted_container): _adopted_container.free()
 	_adopted_container = null
@@ -518,6 +718,9 @@ func close() -> void:
 	_texture = null
 	_bodies.clear()
 	_sizes.clear()
+	_body_members.clear()
+	_chassis_indices.clear()
+	selected_vehicle = 0
 
 func _exit_tree() -> void:
 	close()

@@ -50,6 +50,8 @@ var _last_delta: float = 1.0 / 60.0
 var _previous_velocity := Vector2.ZERO
 var _acceleration := Vector2.ZERO
 var _brace: bool = false
+var _water_observation: Dictionary = {}
+var _last_water_sample_key: String = ""
 
 func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -> Error:
 	if configured or not is_inside_tree():
@@ -60,6 +62,8 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	definition = specification.duplicate(true)
 	_tick = 0
 	_completed_tick = 0
+	_water_observation.clear()
+	_last_water_sample_key = ""
 	_belt_omega = 0.0
 	_belt_phase = 0.0
 	ballast_mass = 0.0
@@ -538,6 +542,7 @@ func refresh_observation() -> Dictionary:
 		"track_lab": _linked_track.observation() if _linked_track != null else {},
 		"ray_queries": _ray_queries, "mechanics_usec": _last_step_usec,
 		"wheels": _wheel_rows.duplicate(true), "fault": fault,
+		"water": _water_observation.duplicate(true),
 		"units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
 		"measurement_notes": "spring/traction/load/pressure are model outputs; RID poses/velocities measured; physical-wheel traction impulse unavailable",
 	}
@@ -567,6 +572,8 @@ func history() -> Array[Dictionary]:
 	return _history.duplicate(true)
 
 func clear_actions() -> void:
+	_water_observation["thrust_force"] = 0.0
+	_water_observation["control_active"] = false
 	_last_input.clear()
 	_kick_time = 0.0
 	_kick_cooldown = 0.0
@@ -701,6 +708,12 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2(-size.x * 0.20, -size.y * 0.5 - 5.0), Vector2(size.x * 0.30, 5.0)), tint.darkened(0.25))
 	draw_rect(Rect2(Vector2(-size.x * 0.15, -size.y * 0.5 - 4.0), Vector2(size.x * 0.12, 3.0)), Color(0.44, 0.85, 0.95))
 	draw_rect(Rect2(Vector2(size.x * 0.5 - 3.0, -2.0), Vector2(3.0, 2.0)), Color(1.0, 0.90, 0.49))
+	if definition.has("hydromechanics"):
+		var propulsor: Vector2 = water_propulsor_mount()
+		draw_rect(Rect2(propulsor - Vector2(1.5, 1.0), Vector2(3, 2)), Color(0.25, 0.75, 0.91))
+		var thrust: float = float(_water_observation.get("thrust_force", 0.0))
+		if absf(thrust) > 1.0:
+			draw_line(propulsor, propulsor - Vector2(signf(thrust) * minf(12.0, absf(thrust) * 0.04), 0.0), Color(0.45, 0.87, 0.98), 1.0)
 	if ballast_mass > 0.001:
 		draw_rect(Rect2(_ballast_point() - Vector2(2, 2), Vector2(4, 4)), Color(0.32, 0.34, 0.42))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
@@ -744,3 +757,45 @@ func _draw() -> void:
 			draw_set_transform_matrix(local_from_world * _pose(body))
 			draw_rect(Rect2(Vector2(-2, -2), Vector2(4, 4)), Color(0.43, 0.45, 0.53))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+func hydromechanics_profile() -> Dictionary:
+	return Dictionary(definition.get("hydromechanics", {})).duplicate(true)
+
+func water_propulsor_mount() -> Vector2:
+	var setting: Dictionary = definition.get("water_propulsor", {})
+	return Vector2(float(setting.get("local_x", 0.0)), float(setting.get("local_y", 0.0)))
+
+func apply_water_drive(input: Dictionary, delta: float, receipt: Dictionary) -> bool:
+	# Called only after the accepted native response and before the same Rapier
+	# step. The native probe measures actual Water outside the masked hull.
+	_water_observation["thrust_force"] = 0.0
+	_water_observation["control_active"] = false
+	if not configured or not definition.has("hydromechanics"): return false
+	if not is_finite(delta) or delta <= 0.0 or delta > MAX_DELTA: return false
+	if not bool(receipt.get("accepted", false)) or typeof(receipt.get("sample")) != TYPE_INT or typeof(receipt.get("session")) != TYPE_INT: return false
+	var key: String = "%d:%d" % [int(receipt.session), int(receipt.sample)]
+	if key == _last_water_sample_key: return false
+	var wet_value: Variant = receipt.get("propulsor_wetness")
+	var flow: Variant = receipt.get("mean_flow")
+	if typeof(wet_value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(wet_value)) or float(wet_value) < 0.0 or float(wet_value) > 1.0: return false
+	if not flow is Vector2 or not flow.is_finite(): return false
+	_last_water_sample_key = key
+	var wet: float = float(wet_value)
+	var setting: Dictionary = definition.water_propulsor
+	var drive: float = _finite_axis(input.get("drive", 0.0))
+	var brake: bool = bool(input.get("brake", false))
+	var pose: Transform2D = _pose(_chassis)
+	var axis: Vector2 = pose.x.normalized()
+	var relative_speed: float = (_velocity(_chassis) - Vector2(flow)).dot(axis)
+	var thrust: float = 0.0
+	if wet > 0.0 and (absf(drive) > 0.001 or brake):
+		var target: float = 0.0 if brake else drive * float(setting.target_speed)
+		thrust = clampf((target - relative_speed) * float(setting.gain), -float(setting.maximum_force), float(setting.maximum_force)) * wet
+	var point: Vector2 = pose * water_propulsor_mount()
+	_impulse(_chassis, axis * thrust * delta, point)
+	_water_observation = receipt.duplicate(true)
+	_water_observation.merge({"enabled": true, "control_active": absf(thrust) > 0.000001,
+		"thrust_force": thrust, "thrust_impulse": axis * thrust * delta,
+		"propulsor_world": point, "relative_speed": relative_speed,
+		"reaction_semantics": "modeled water reaction; no conserved fluid momentum field is authored"}, true)
+	return true

@@ -16,11 +16,11 @@ import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
 FOCUSED = ("pixeltanks_tracks", "pixeltanks_equipment", "pixeltanks_terrain",
-           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded", "pixeltanks_recovery", "pixeltanks_population", "pixeltanks_outriggers", "pixeltanks_excavation")
+           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded", "pixeltanks_recovery", "pixeltanks_population", "pixeltanks_outriggers", "pixeltanks_excavation", "pixeltanks_fleet")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_actor_composition_native")
 SCRIPTS = dict(zip(FOCUSED, ("test_tracks.gd", "equipment_mechanics.gd", "test_terrain.gd",
-                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd", "equipment_recovery.gd", "test_population.gd", "equipment_outriggers.gd", "equipment_runtime_excavation.gd")))
+                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd", "equipment_recovery.gd", "test_population.gd", "equipment_outriggers.gd", "equipment_runtime_excavation.gd", "test_fleet.gd")))
 MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
            "pixeltanks_equipment": "PIXELTANKS_EQUIPMENT_RESULT ",
            "pixeltanks_runtime": "PIXELTANKS_RUNTIME_RESULT ",
@@ -30,7 +30,8 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
            "pixeltanks_recovery": "PIXELTANKS_EQUIPMENT_RECOVERY_RESULT ",
            "pixeltanks_population": "PIXELTANKS_POPULATION_RESULT ",
            "pixeltanks_outriggers": "PIXELTANKS_EQUIPMENT_OUTRIGGERS_RESULT ",
-           "pixeltanks_excavation": "PIXELTANKS_EQUIPMENT_RUNTIME_EXCAVATION_RESULT "}
+           "pixeltanks_excavation": "PIXELTANKS_EQUIPMENT_RUNTIME_EXCAVATION_RESULT ",
+           "pixeltanks_fleet": "PIXELTANKS_FLEET_RESULT "}
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()

@@ -91,6 +91,7 @@ func _run() -> void:
 	await _dynamic_winch()
 	await _ground_anchor()
 	await _overload()
+	await _hook_lifecycle()
 	_finish(start)
 
 
@@ -99,6 +100,8 @@ func _dynamic_winch() -> void:
 	var e = f.equipment
 	var chassis: RigidBody2D = f.chassis
 	var target: RigidBody2D = f.target
+	var no_hook_targets: Array[RigidBody2D] = []
+	e.set_grapple_targets(no_hook_targets)
 	_check(not e.attach_tether(Vector2.RIGHT,false),"ground anchor refuses an independent moving body")
 	_check(e.attach_tether(Vector2.RIGHT,true),"winch attaches independent moving body")
 	var original_distance: float = Equipment._pose(chassis).origin.distance_to(Equipment._pose(target).origin)
@@ -202,6 +205,54 @@ func _overload() -> void:
 	rows.append({"case":"overload","broken_step":broken_step,"applied_max":applied_max,"requested_max":requested_max,
 		"final":e.refresh_observation().tether})
 	await _retire(f)
+
+
+
+func _hook_lifecycle() -> void:
+	var owner := Node2D.new()
+	root.add_child(owner)
+	var chassis: RigidBody2D = _body(owner,Vector2(80.0,100.0),Vector2(24.0,8.0),8.0)
+	chassis.freeze = true
+	var equipment = Equipment.new()
+	owner.add_child(equipment)
+	_check(equipment.configure(chassis,{"kind":"crane","gravity":0.0,"outriggers":false},owner.get_world_2d().space,1)==OK,
+		"hook lifecycle equipment admitted")
+	var hook: RigidBody2D = equipment.bodies()[equipment._bucket_index]
+	var payload: RigidBody2D = _body(owner,Equipment._pose(hook).origin+Vector2(0.0,10.0),Vector2(6.0,6.0),1.0)
+	var bodies: Array[RigidBody2D] = [chassis]
+	bodies.append_array(equipment.bodies())
+	bodies.append(payload)
+	var sizes := PackedVector2Array([Vector2(24.0,8.0)])
+	sizes.append_array(equipment.body_sizes())
+	sizes.append(Vector2(6.0,6.0))
+	var bridge = Bridge.new()
+	_check(bridge.initialize(owner.get_world_2d().space,bodies,sizes)==OK,"hook lifecycle real physics admitted")
+	bridge.step()
+	var initial_joints: int = int(equipment.refresh_observation().joint_count)
+	var admitted: Array[RigidBody2D] = []
+	equipment.set_grapple_targets(admitted)
+	_check(not equipment.attach_grapple(),"empty ownership allowlist refuses hook target")
+	admitted.append(payload)
+	equipment.set_grapple_targets(admitted)
+	_check(equipment.attach_grapple(),"explicit independent hook target admitted")
+	_check(int(equipment.refresh_observation().joint_count)==initial_joints+1,"hook owns exactly one added constraint")
+	admitted.clear()
+	equipment.set_grapple_targets(admitted)
+	_check(not bool(equipment.refresh_observation().grapple_attached),"withdrawing ownership admission releases hook")
+	admitted.append(payload)
+	equipment.set_grapple_targets(admitted)
+	_check(equipment.attach_grapple(),"hook may reattach after renewed ownership admission")
+	owner.remove_child(payload)
+	equipment.advance({},DT)
+	_check(not bool(equipment.refresh_observation().grapple_attached),"leaving the scene releases payload attachment")
+	_check(equipment.attached_payload_bodies().is_empty(),"removed payload leaves assembly membership")
+	_check(int(equipment.refresh_observation().joint_count)==initial_joints,"removed payload leaves no owned hook constraint")
+	_check(is_instance_valid(payload),"equipment never destroys externally owned payload")
+	payload.free()
+	bridge.shutdown()
+	equipment.shutdown()
+	owner.queue_free()
+	await process_frame
 
 
 func _finish(started: int) -> void:
