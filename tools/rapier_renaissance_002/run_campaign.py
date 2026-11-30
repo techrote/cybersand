@@ -22,7 +22,7 @@ def main():
   if not re.fullmatch(r"app-[a-z0-9-]+",fixture):raise ValueError("Invalid fixture identifier")
   config=json.loads((fixtures/(fixture+".json")).read_text())
   overrides=case.get("overrides",{})
-  if set(overrides)-{"native_workers","warmup_steps","measurement_steps","detailed","body_trace_limit","max_fps","lifecycle","pilot"}:
+  if set(overrides)-{"native_workers","warmup_steps","measurement_steps","detailed","body_trace_limit","max_fps","lifecycle","pilot","physics_callback_hz"}:
    raise ValueError("Unrecognized research override")
   config.update(overrides);config["campaign_case"]=index;config["variant_label"]=case.get("label",fixture)
   cfg=out/(f"case-{index:02d}-config.json");cfg.write_text(json.dumps(config,indent=2)+"\n")

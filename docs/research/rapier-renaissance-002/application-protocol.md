@@ -26,6 +26,7 @@ The primary application source is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. Ob
 | app-reactive-4-512 | Same Water family with lava, sodium, gunpowder and fire enabled | Actual native activity, displacement and refusal counters |
 | app-mixed-workshop-1024 | Accepted authored mixed workshop | Inventory is read after actual adoption; recipe counts are not substituted |
 | app-water-reference-512 | Existing authored Water evaluation recipe | Its actual bodies, liquid policy and fixed time step |
+| app-terrain-edit-512 | Public support removal followed by authored Save/Load | Native/installed terrain revisions, exact paused work, falling body and new owner epoch |
 
 The default observation has 180 warm-up physical steps and 300 measured steps. The empty world has no physical actor owner, so its clock is explicitly native ticks. Comparing those clocks as if they were identical would be invalid.
 
@@ -41,6 +42,10 @@ Body state reads use authoritative PhysicsServer values after the real completed
 
 A physics-callback duration includes the main script's callback and observer work. `space_step` is an inclusive wrapper/engine timer. Neither is a pure solver timer. Frame callback duration is not GPU render time.
 
+The refined observer records native snapshot serial/epoch and checks their association with the bridge's actual application receipt before summarising sample ages. It keeps the first publication timer belonging to the completed step rather than allowing a later same-tick administrative publication to overwrite it. Reported sleeping state is separate from wrapper active-batch membership. Callback counts are retained even if detailed timing samples reach their bounded capacity.
+
+On supported Unix hosts, the Python runner records child user/system CPU using a `RUSAGE_CHILDREN` delta around only the Godot subprocess. Its scope includes startup, warm-up, measurement and teardown. Average occupied cores from this quantity is not a measurement-window-only utilisation estimate, a physical-core topology claim or GPU time. Cgroup limits and reported affinity accompany newer runs. Windows reports unavailable Python resource accounting explicitly.
+
 ## Public lifecycle controls
 
 The observer defers its Pause request until the completed callback finishes, then calls the same Workbench Pause path used by the UI. It waits for a native paused publication before checking stable manual-step count and requesting one Step.
@@ -48,6 +53,10 @@ The observer defers its Pause request until the completed callback finishes, the
 During initial apparatus development, writing only the host's `paused` flag omitted the session's suspension transaction and caused a later `cancelled_generation` refusal for articulated/mixed workloads. Calling the actual public Pause method made those same lifecycle checks pass. This was an observer defect, not established evidence of a public-UI defect.
 
 The lifecycle record distinguishes display snapshot ticks from worker-direct snapshot ticks and retains the Workbench step serial. A displayed tick difference around Pause is not by itself proof that one manual Step advanced multiple semantic ticks.
+
+The refined lifecycle predicate requires the exact newly requested Workbench Step serial in a paused native publication, then checks one native tick as well as one physical/manual step. A [post-hoc audit of the eight original hosted runs](evidence/application-hosted-01-audit.json) also verifies their recorded native/manual increments and original result hashes; it does not pretend the earlier instrument already contained the newer guard.
+
+The terrain procedure erases support with ordinary `paint`, waits for a newer native geometry revision to match the fully installed revision, checks that paused editing performed no manual physics step, and observes the subsequent public Play interval. It then saves after live motion and reloads the authored start. Revision latency is a frame-polled completion upper bound, not subsystem CPU time. The saved recipe and its digest are retained before the private profile is removed.
 
 ## Reproduction
 

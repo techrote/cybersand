@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 canonical-for: [rr002-computational-architecture]
 scope: Applied scheduling, resource allocation and PhysicsServer research; Draft/HOLD and no production qualification
-related-documents: [wrapper-mutation-source-review.md]
+related-documents: [measured-results.md, wrapper-mutation-source-review.md, cross-review.md]
 last-reviewed: 2026-11-30
 ---
 
@@ -21,9 +21,19 @@ separates actual source facts, isolated measurements and proposed experiments.
 | Record | Purpose |
 |---|---|
 | This dossier | Execution ownership, real worker controls, instrumentation boundaries and reproduction |
+| [Measured baseline results](measured-results.md) | Initial 165 retained runs, negative controls, causal interpretation and limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
+| [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
+| [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
+| [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
+| [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
+| [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
+| [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |
+| [Evidence manifest](evidence/manifest.json) and [baseline analysis](evidence/analysis.json) | 25 raw archives, 288 process runs: 279 valid and nine retained failed initial joint-admission attempts; 123 new runs cover energy, topology, spaces and exact packing |
+| [Source publication map](evidence/source-publication-map.json) | Local/repository commit correspondence with identical complete Git trees |
 | `run_server_probe.py` / `server_probe.gd` | Accepted-runtime body, sleeping, geometry, query, lifecycle and joint controls |
 | `run_worker_pool.py` / `worker_pool_probe.cpp` | Exact native pool primitive with synthetic tasks and serial result oracle |
+| `run_workbench_pack.py` / `workbench_pack_probe.gd` | Exact copied sample-packing method and local-property-cache experiment |
 
 The first local checkpoint was `816b39853`; the executor stopped responding around
 14:31 UTC and returned with its temporary filesystem replaced around 14:35. That
@@ -155,7 +165,7 @@ threshold. Neither synthetic task is a real World workload.
 | Native owner step time | Broader owner turn | Pure kernel cost or a subtractable pair without matching identities |
 | Bridge `last_step_time_ms` / trace solver timer | Static `space_step` call, wrapper and underlying engine entry/work/completion | Pure solver time; excludes following batch/readback/flush |
 | Flush time | Explicit query/callback flush | All Godot-facing interface costs |
-| Active-body count | Backend active batch | Registered bodies, contacts or CPU utilization |
+| Active-body count | Wrapper active batch, including the admission-specific discrepancy in the measured report | Registered bodies, independently observed Rapier awake state, contacts or CPU utilization |
 | Observed native workers | Maximum useful participants in a dispatch; inline path can report 1 | Per-worker time share or proof that a pool existed |
 | Physics callback rate | Scheduling opportunities | Completed mechanical steps; callbacks can be held |
 | Render/process rate | Callbacks/submissions according to metric | GPU completion, display scanout or semantic simulation progress |

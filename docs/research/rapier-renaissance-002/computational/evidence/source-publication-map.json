@@ -1,0 +1,33 @@
+{
+  "schema": "rr002-source-publication-map-v1",
+  "reason": "The executor outage removed initial temporary Git objects. Recovered checkpoints were published through the GitHub data API; commit metadata differs, while each entire Git tree was verified identical.",
+  "repository": "techrote/cybersand",
+  "branch": "research/rr002-computational",
+  "checkpoints": [
+    {
+      "local_commit": "6f42825e7e8a6fc64dcd1a031cd5b4c95747f9ef",
+      "remote_commit": "7318bfef8472969cc56e7b2be83fc0635b22338a",
+      "tree": "a8020f1098cbcb6c87413bbf24047a61bb971d5c"
+    },
+    {
+      "local_commit": "29cf949ff382819540a2ea709a556798e5fe647a",
+      "remote_commit": "494f83342ac9ab2365841991dfbb851732d1bce1",
+      "tree": "813b4b6c82307c7ef66486d179891dcc5ef73e5b"
+    },
+    {
+      "local_commit": "e05fa3aabb6ea3dcbe7b497a78ffac2286dd8cae",
+      "remote_commit": "3ed246fef2c296bc9d2843a7daf853fcf8e52f13",
+      "tree": "b5305b71f67fc92d6cf63d5024a06426f1d90dfb"
+    },
+    {
+      "local_commit": "7b18a177ed02c51df92ed845727b8f514824627f",
+      "remote_commit": "e9577022642e2c5b3ad6c58a353a2603beefe541",
+      "tree": "d65e569a4240851d9ae6862ace124fc85c0b6298"
+    },
+    {
+      "local_commit": "e2130971629af9531ea56517af133c67e96ce998",
+      "remote_commit": "200c7f83572c1c9c6dd9dce45396dbcf54afa7d2",
+      "tree": "02160b6904b6cd816206074663786b46885d9e40"
+    }
+  ]
+}

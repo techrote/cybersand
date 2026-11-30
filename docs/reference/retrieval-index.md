@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## RAPIER-RENAISSANCE-002 applied physics research
+
+The [research index](../research/rapier-renaissance-002/README.md) routes application workloads, structural geometry, Water/Pixelboats coupling and computational evidence. The [workload atlas](../research/rapier-renaissance-002/workload-atlas.md) preserves source and host limits; [backend requirements](../research/rapier-renaissance-002/backend-requirements.md) distinguish mandatory contracts from quality expectations. This is Draft/HOLD research, not production qualification. [Focused retrieval questions](retrieval-questions-rr002.json) are an authored development set; existing frozen questions remain unchanged.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

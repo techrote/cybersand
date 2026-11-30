@@ -1,0 +1,181 @@
+{
+  "schema": "rr002-campaign-request-v1",
+  "campaign_id": "application-pacing-workers-01",
+  "purpose": "Separate main-loop cap, observation level and native worker effects at unchanged fixed simulation delta and authored mixed workload. Screening with two mirrored-order repeats, not a population capacity estimate.",
+  "cases": [
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps60-rep1",
+      "overrides": {
+        "max_fps": 60,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps0-rep1",
+      "overrides": {
+        "max_fps": 0,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps120-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps120-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps0-rep2",
+      "overrides": {
+        "max_fps": 0,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "pacing-fps60-rep2",
+      "overrides": {
+        "max_fps": 60,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "observer-true-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "detailed": true
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "observer-false-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "detailed": false
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "observer-false-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "detailed": false
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "observer-true-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "warmup_steps": 180,
+        "measurement_steps": 600,
+        "detailed": true
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers1-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 1,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers2-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 2,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers4-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 4,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers6-rep1",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 6,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers6-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 6,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers4-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 4,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers2-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 2,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    },
+    {
+      "fixture": "app-mixed-workshop-1024",
+      "label": "native-workers1-rep2",
+      "overrides": {
+        "max_fps": 120,
+        "native_workers": 1,
+        "warmup_steps": 180,
+        "measurement_steps": 600
+      }
+    }
+  ]
+}

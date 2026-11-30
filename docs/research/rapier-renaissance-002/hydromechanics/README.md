@@ -5,7 +5,7 @@ document-kind: reference
 scope: Draft/HOLD application-specific Water and Pixelboats research, with source-pinned diagnostic experiments and no production qualification
 canonical-for: [rapier-renaissance-002-hydromechanics]
 last-reviewed: 2026-11-30
-related-documents: [source-models.md, continuity.md, ../README.md]
+related-documents: [source-models.md, dynamics-and-quality.md, native-active-environments.md, continuity.md, ../README.md]
 ---
 
 # Hydromechanics research dossier
@@ -19,6 +19,14 @@ The accepted-main application control is `2e8d81dd9510657e537e52a6e9e493e9576bf8
 | Record | Purpose |
 | --- | --- |
 | [Models, source trace and causal findings](source-models.md) | What each layer computes, verified sampling effects, exact integration and interpretation |
+| [Dynamic response and mechanical quality](dynamics-and-quality.md) | Fourteen accepted-Rapier trajectories, cover-dependent equilibrium/stiffness and the bounded flat-plane oracle |
+| [General row-field integration](row-field-alternative.md) | Executed bilinear-field integration alternative; preserves observation bias while removing tested cover dependence |
+| [Active and reactive native workloads](native-active-environments.md) | 94 native runs, redundant mask work, reactive material activity and a failed continuation-equivalence control |
+| [Computational cross-review](cross-review-computational.md) | Independent raw-record reduction, semantic-clock interpretation and fluid-specific sleeping requirements |
+| [Pixelboats as a research instrument](pixelboats-research-instrument.md) | Source-pinned controller/representation analysis and executed ideal hydrostatic references |
+| [Quality and owner procedures](quality-and-owner-procedures.md) | Defined physical measures, portable mathematical apparatus and concise owner observations |
+| [Requirements and opportunities](requirements-and-opportunities.md) | Mandatory contracts, physical-quality expectations, architecture tradeoffs and successor missions |
+| [Continuation experiment protocol](continuation-experiment-protocol.md) | Pre-execution common-suffix, phase-intervention, surface/wake and backend-property controls |
 | [Continuity record](continuity.md) | Executor loss, unavailable earlier raw files and the boundary of the recovered work |
 | [Recovered native adapter metadata](evidence/adapter-recovered-02/adapter-metadata.json) | All 120 donor input checks, native/Godot hashes, exact probe/runner identities and host scope |
 | [Recovered native adapter results](evidence/adapter-recovered-02/adapter-results.jsonl) | 55 actual-native fixtures, including controls, mask hashes and material census |
@@ -35,6 +43,10 @@ The accepted-main application control is `2e8d81dd9510657e537e52a6e9e493e9576bf8
 **Executed mathematical model:** denser midpoint integration reduces error relative to the reconstructed Water field, but error relative to an ideal sharp waterline is not monotonic. Across the defined 192 sampling cases, reducing spacing from 1 to 0.5 cells increases maximum absolute angular-impulse error relative to the sharp waterline from approximately 0.048 to 1.953. The denser rule is converging toward a smoothed reconstructed field; the coarser rule had partly cancelled that field's error. Exact integration of the reconstructed field is additive across the tested equivalent covers to floating-point precision. This supplies a useful research alternative without selecting it for production. [Model and summary](evidence/integration-01/integration-summary.json)
 
 **Scope clarification:** the four-strip hollow frame receives lift from its 128 occupied square cells whether its 160-cell interior is initially Water or Empty. The donor explicitly supplies solid-volume buoyancy and no trapped-air/flooding model. Empty cockpit markings or empty ObjectShard cells must not silently become displacement volume. [Source contract](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/docs/systems/pixelboats.md)
+
+**Actual accepted Rapier plus supplementary native diagnostic:** the same four rectangle covers settle at floating heights spanning 0.7570 cells in a frozen Current reservoir. A research intervention replacing only buoyancy with exact flat-plane integration reduces the spread to 0.0000112 cells while preserving the native surface resistance. The source-model force slopes also predict distinct measured heave periods. This establishes a mechanical consequence of the integration bias, not a qualified general-purpose coupling replacement. [Dynamic dossier](dynamics-and-quality.md)
+
+**Unchanged accepted-main native source in a standalone diagnostic:** a stationary mask 28 cells above settled Water keeps four Wave chunks active when cleared/reinstalled every tick, costing approximately 3.08 ms per World tick with one worker on this host. A retained-mask control costs approximately 0.0011 ms after warm-up. Although idle material contents match, a later identical Water insertion yields different cell contents under the two continuing protocols. The work amplification is established; safe retention semantics remain unresolved. [Native dossier](native-active-environments.md)
 
 ## Runtime identity and recovery
 
@@ -60,4 +72,4 @@ python3 tools/rapier_renaissance_002/hydromechanics/integration_model.py \
   --output /absolute/path/to/new-model-directory
 ```
 
-The reconstructed accepted-main [native Water harness](../../../../tools/rapier_renaissance_002/hydromechanics/native_water_probe.cpp) and [runner](../../../../tools/rapier_renaissance_002/hydromechanics/run_native.py) are staged for the coordinated native timing window. At this checkpoint they have not yet compiled or executed. Their prescribed masks do not include live rigid-body dynamics or adapter overlap ejection.
+The accepted-main [native Water harness](../../../../tools/rapier_renaissance_002/hydromechanics/native_water_probe.cpp) and [runner](../../../../tools/rapier_renaissance_002/hydromechanics/run_native.py) have completed 94 coordinated hosted runs. Their prescribed masks do not include live rigid-body dynamics or adapter overlap ejection. Commands and limitations are in the [native dossier](native-active-environments.md). Actual accepted-Rapier trajectory commands are in the [dynamic dossier](dynamics-and-quality.md).

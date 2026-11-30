@@ -1,0 +1,70 @@
+{
+  "archiver_sha256": "52daec7a339632476fd930bb5ab8e117ae03319f158d11f04e97fc7010d6a08d",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7888,
+      "original_name": "adapter-common.gd",
+      "original_sha256": "7f319128a8e7c10cf05418ed7655bce08fdf40a7d56272ca82d0d823a2f3e372",
+      "stored_bytes": 7888,
+      "stored_name": "adapter-common.gd",
+      "stored_sha256": "7f319128a8e7c10cf05418ed7655bce08fdf40a7d56272ca82d0d823a2f3e372"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 221,
+      "original_name": "adapter-diagnostics.txt",
+      "original_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+      "stored_bytes": 221,
+      "stored_name": "adapter-diagnostics.txt",
+      "stored_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 29349,
+      "original_name": "adapter-metadata.json",
+      "original_sha256": "ab178fd698b83a8a2dcc54b6a06a4aa6548faf4a5f351b24fa74304157918d14",
+      "stored_bytes": 29349,
+      "stored_name": "adapter-metadata.json",
+      "stored_sha256": "ab178fd698b83a8a2dcc54b6a06a4aa6548faf4a5f351b24fa74304157918d14"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 8630,
+      "original_name": "adapter-probe.gd",
+      "original_sha256": "cc413cfc90a84ed9b916d33f1083a4d3d32f7c94a40bda57d0e039a38ea9059c",
+      "stored_bytes": 8630,
+      "stored_name": "adapter-probe.gd",
+      "stored_sha256": "cc413cfc90a84ed9b916d33f1083a4d3d32f7c94a40bda57d0e039a38ea9059c"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 2470923,
+      "original_name": "adapter-results.jsonl",
+      "original_sha256": "6b4fb79d91f9d240b3aa52a0310a56b15171aad9a751f2d919f5317e4e46de32",
+      "stored_bytes": 581163,
+      "stored_name": "adapter-results.jsonl.gz",
+      "stored_sha256": "d0c19968113c0a3efc510caf6a8b1ef6e75db232eb1197887004bd0d44f56c9e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 6934,
+      "original_name": "adapter-runner.py",
+      "original_sha256": "e99f286f3c9749ad5e3a6d2b90d2871fd76d73a76258375c497290e793c476e7",
+      "stored_bytes": 6934,
+      "stored_name": "adapter-runner.py",
+      "stored_sha256": "e99f286f3c9749ad5e3a6d2b90d2871fd76d73a76258375c497290e793c476e7"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 14984,
+      "original_name": "analysis.json",
+      "original_sha256": "4ea689e919afd3dc4ba0db29d6536cf60a6db2a204e27d88d49bd74d1d33d83d",
+      "stored_bytes": 14984,
+      "stored_name": "analysis.json",
+      "stored_sha256": "4ea689e919afd3dc4ba0db29d6536cf60a6db2a204e27d88d49bd74d1d33d83d"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "dynamics-01"
+}

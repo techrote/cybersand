@@ -22,6 +22,8 @@ The first mechanism is visible in accepted-main [`accumulate_boundary_pressure`]
 
 This distinction prevents an engine migration from being credited with a force model change that actually occurs above the engine. It also prevents a Water rendering or transport improvement from being assumed to improve rigid-body hydromechanics automatically.
 
+For an opt-in donor body, the adapter skips the old adjacent-Water boundary heuristic before adding the hydromechanical wrench. It still assembles other native contact/arrival/passive contributions and booked spray-droplet impulses into the total body response. Thus “Wave supplies no vertical velocity to the surface-drag sampler” does not mean the complete application can never transfer vertical Water momentum. The relevant missing state is specific to the hydromechanical relative-flow model. [Boundary gate](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/godot/native_extension/cyber_native_cell_world.cpp) · [Combined response](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/godot/native_extension/workbench_granular_coupling.inc)
+
 ## Authority, geometry and transaction order
 
 Native World owns cellular materials, fractional Water quantities, retained Wave flux and ballistic parcels. Godot/Rapier own live rigid-body pose and velocity. The main-thread owner copies body samples; the exclusive native owner installs transient geometry and computes copied observations. The body mask is separate from material storage. Overlap handling may move stored material, but painting a rigid body into the authoritative cell layer is not the representation.
@@ -41,7 +43,7 @@ J_{B,y}=-\rho\,g\,\Delta t\,A_i w_i,\qquad
 L_B=\sum_i(x_i-x_{COM})J_{B,y,i}.
 \]
 
-The implemented density parameter is bounded to 0.002–0.08 and drag/entry coefficients to 0–4. For the research rectangle, density 0.02, area 288, gravity 156 and timestep 1/60 produce upward impulse 14.976 at full immersion. At mass 3.5, ideal unbounded buoyant equilibrium would require displaced area `mass/density = 175` square cells, before other forces or capacity controls. This is an analytical expectation, not a measured equilibrium trajectory.
+The implemented density parameter is bounded to 0.002–0.08 and drag/entry coefficients to 0–4. For the research rectangle, density 0.02, area 288, gravity 156 and timestep 1/60 produce upward impulse 14.976 at full immersion. At mass 3.5, ideal unbounded buoyant equilibrium requires displaced area `mass/density = 175` square cells, before other forces or capacity controls. That analytical expectation is separately compared with actual accepted-Rapier trajectories in the [dynamic dossier](dynamics-and-quality.md).
 
 For a wet surface element, relative velocity includes body translation, angular point velocity and the sampled Water velocity. Positive entering normal speed receives a linear-plus-quadratic resistance; tangential slip receives signed quadratic skin resistance. A downward-facing surface adds entry resistance. There is no upright servo or added-mass pressure solution in this accumulator. The exact implementation is in [hydromechanics.hpp](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/native/include/cybersand/hydromechanics.hpp).
 
@@ -118,7 +120,7 @@ The wide, shallow, slightly pitched case illustrates cancellation. For width 128
 
 Exact ramp integration is additive across all 48 tested cover/pose combinations within floating-point tolerance; analytical area/moment and reflection checks also pass. A 32-row comparison with the recovered native adapter agrees within approximately 5.14 × 10⁻⁵ area units and 5.84 × 10⁻⁵ angular-impulse units; copied float32 geometry is an expected contributing difference, not proved to be the only one. [Cross-check](evidence/integration-01/native-crosscheck.json)
 
-This alternative currently applies to a flat unoccluded field. General row reconstruction is piecewise bilinear in x and y; integrating its clipped pieces would require higher polygon moments and explicit handling of clamped gauge interpolation. Its physical value, native computational cost and numerical robustness remain open research questions. It should not be installed merely because this idealised oracle is more accurate.
+The first alternative applies to a flat unoccluded field. A subsequent [executed row-field model](row-field-alternative.md) integrates the general piecewise-bilinear reconstruction using higher polygon moments and explicit clamped-gauge splits. It removes tested cover dependence but preserves the blocked-gauge bias; in that witness, exact integration increases the spurious torque slightly. Native computational cost, moving-field value and production numerical robustness remain open. It should not be installed merely because the mathematical integral is more accurate.
 
 ## Cavities, wakes and future hydraulic machinery
 

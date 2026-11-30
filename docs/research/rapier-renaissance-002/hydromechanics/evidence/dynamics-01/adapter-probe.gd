@@ -1,0 +1,136 @@
+extends "res://adapter_common.gd"
+
+# Bounded causal trajectories: accepted Rapier integrates a single body driven
+# by the supplementary native adapter. Frozen-reservoir cases isolate sampling.
+# Live-Water cases also tick the actual native World, with explicit overlap
+# handling. This harness does not claim ordinary Workbench scheduling coverage.
+
+func physical_sample(rid: RID, rectangles: Array, serial: int) -> Dictionary:
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var omega: float = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+	var value := sample_at(pose.origin,pose.get_rotation(),rectangles)
+	for i: int in rectangles.size():
+		var offset: int = i*17
+		value.states[offset+6]=velocity.x
+		value.states[offset+7]=velocity.y
+		value.states[offset+8]=omega
+		value.states[offset+10]=serial
+	return value
+
+func create_shape(space: RID, rectangles: Array, position: Vector2, angle: float, dynamic: bool) -> Dictionary:
+	var rid := PhysicsServer2D.body_create()
+	PhysicsServer2D.body_set_mode(rid,PhysicsServer2D.BODY_MODE_RIGID if dynamic else PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_space(rid,space)
+	var shapes: Array[RID] = []
+	for r: Array in rectangles:
+		var shape := PhysicsServer2D.rectangle_shape_create()
+		PhysicsServer2D.shape_set_data(shape,Vector2(r[2],r[3])*.5)
+		PhysicsServer2D.body_add_shape(rid,shape,Transform2D(0,Vector2(r[0],r[1])))
+		shapes.append(shape)
+	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(angle,position))
+	if dynamic:
+		PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_MASS,3.5)
+		PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_INERTIA,210.0)
+		PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,0.0)
+		PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_LINEAR_DAMP,0.0)
+		PhysicsServer2D.body_set_param(rid,PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP,0.0)
+		PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_CAN_SLEEP,false)
+	return {"rid":rid,"shapes":shapes}
+
+func free_body(value: Dictionary) -> void:
+	PhysicsServer2D.body_clear_shapes(value.rid)
+	PhysicsServer2D.free_rid(value.rid)
+	for shape: RID in value.shapes: PhysicsServer2D.free_rid(shape)
+
+func trajectory(name: String, rectangles: Array, position: Vector2, angle: float, count: int,
+		live_water: bool = false, extras: Array = []) -> void:
+	var space := PhysicsServer2D.space_create()
+	PhysicsServer2D.space_set_active(space,false)
+	var body := create_shape(space,rectangles,position,angle,true)
+	var walls: Array = []
+	for r: Array in [[0,252,384,4,1],[0,0,4,252,1],[380,0,4,252,1]]+extras:
+		if int(r[4])==1:
+			walls.append(create_shape(space,[[0,0,r[2],r[3]]],Vector2(r[0]+r[2]*.5,r[1]+r[3]*.5),0,false))
+	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
+	var initial := physical_sample(body.rid,rectangles,1)
+	if not check(prepare(world,initial,extras),name+" native preparation"):
+		quit(1);return
+	var water_start: String = world.get_wave_flow_status().water_quantity
+	var rows: Array = []
+	var capacity_count := 0
+	var correction_count := 0
+	var maximum_correction := 0.0
+	var maximum_speed := 0.0
+	var valid := true
+	for tick: int in count:
+		var sample := physical_sample(body.rid,rectangles,tick+1)
+		if not world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,1,1,live_water):
+			check(false,name+" native sample "+str(tick));valid=false;break
+		if live_water:
+			world.water_driver_before_tick()
+			if not world.simulation_tick(): check(false,name+" native tick");valid=false;break
+		var packet: Dictionary = world.workbench_coupling_results()
+		if not packet.get("valid",false): check(false,name+" valid response");valid=false;break
+		var row: Dictionary = packet.rows[0]
+		var hydro: Dictionary = row.hydromechanics
+		var impulse: Vector2 = row.impulse if live_water else hydro.impulse
+		var torque: float = row.torque if live_water else hydro.torque
+		var correction: Vector2 = row.correction if live_water else Vector2.ZERO
+		if correction != Vector2.ZERO:
+			correction_count+=1;maximum_correction=maxf(maximum_correction,correction.length())
+			var pose: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+			pose.origin+=correction
+			PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM,pose)
+			var velocity: Vector2 = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			if velocity.x*correction.x<0: velocity.x=0
+			if velocity.y*correction.y<0: velocity.y=0
+			PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,velocity)
+			# Same-point sample is used immediately. Rebase only for correction.
+			torque-=correction.cross(impulse)
+		PhysicsServer2D.body_apply_central_impulse(body.rid,impulse+Vector2(0,3.5*156*DT))
+		PhysicsServer2D.body_apply_torque_impulse(body.rid,torque)
+		ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_step",space,DT)
+		ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_flush_queries",space)
+		var state: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var omega: float = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		if not state.is_finite() or not velocity.is_finite() or not is_finite(omega): check(false,name+" finite trajectory");valid=false;break
+		maximum_speed=maxf(maximum_speed,velocity.length())
+		capacity_count+=int(float(hydro.capacity_scale)<.999999)
+		rows.append({"step":tick+1,"position":state.origin,"velocity":velocity,"angle":state.get_rotation(),"omega":omega,
+			"wet_area":hydro.wet_area,"buoyancy":hydro.buoyancy_impulse,"buoyancy_torque":hydro.buoyancy_torque,
+			"resistance":hydro.resistance_impulse,"resistance_torque":hydro.resistance_torque,
+			"applied_impulse":impulse,"applied_torque":torque,"correction":correction,
+			"capacity_scale":hydro.capacity_scale,"resistance_scale":hydro.resistance_scale,
+			"kinetic_energy":.5*3.5*velocity.length_squared()+.5*210*omega*omega})
+	var water_end: String = world.get_wave_flow_status().water_quantity
+	check(water_start==water_end,name+" closed Water quantity")
+	check(rows.size()==count and valid,name+" completed trajectory")
+	print("RR002_RESULT ",JSON.stringify(plain({"fixture":name,"classification":"accepted Rapier plus supplementary native diagnostic; isolated causal dynamics",
+		"mode":"native_live_total_response" if live_water else "frozen_reservoir_hydro_only",
+		"rectangles":rectangles,"initial_position":position,"initial_angle":angle,"mass":3.5,"inertia":210,"dt":DT,
+		"extra_material_rectangles":extras,"manual_gravity_impulse":[0,3.5*156*DT],"sleeping_enabled":false,
+		"completed_steps":rows.size(),"water_start":water_start,"water_end":water_end,"capacity_limited_steps":capacity_count,
+		"correction_steps":correction_count,"maximum_correction":maximum_correction,"maximum_speed":maximum_speed,"trajectory":rows})))
+	free_body(body)
+	for wall: Dictionary in walls: free_body(wall)
+	PhysicsServer2D.free_rid(space)
+
+func run() -> void:
+	if not check(ClassDB.class_exists(&"CyberDemoBridge") and ClassDB.class_exists(&"RapierPhysicsServer2D"),"native and accepted Rapier loaded"):
+		quit(1);return
+	transport=Transport.resolve(Transport.preset(0))
+	bridge=ClassDB.instantiate(&"CyberDemoBridge")
+	var covers := {"single":[[0,0,24,12]],"horizontal_1_11":[[0,-5.5,24,1],[0,.5,24,11]],
+		"horizontal_3_9":[[0,-4.5,24,3],[0,1.5,24,9]],"vertical_1_23":[[-11.5,0,1,12],[.5,0,23,12]]}
+	for cover: String in covers:
+		trajectory("frozen_float_"+cover,covers[cover],Vector2(128,96.5),0,600)
+	trajectory("frozen_pitched_single",covers.single,Vector2(128,96.5),.1,600)
+	trajectory("frozen_submerged_open",covers.single,Vector2(128,120),0,10)
+	trajectory("frozen_submerged_wall141",covers.single,Vector2(128,120),0,10,false,[[141,110,1,20,1]])
+	trajectory("frozen_submerged_wall142",covers.single,Vector2(128,120),0,10,false,[[142,110,1,20,1]])
+	trajectory("live_float_single",covers.single,Vector2(128,96.5),0,600,true)
+	trajectory("live_float_horizontal_3_9",covers.horizontal_3_9,Vector2(128,96.5),0,600,true)
+	print("RR002_TERMINAL ",JSON.stringify({"checks":checks,"failures":failures,"fixtures":10,"schema":"rr002.hydro-dynamics.v1"}))
+	quit(1 if failures else 0)

@@ -12,6 +12,9 @@ FILES = [(BRIDGE, "godot/scripts/" + name) for name in [
     "object_shard_physics_bridge.gd", "object_shard_motion_recovery.gd",
     "object_shard_constraint_geometry.gd"]] + [(BASELINE, "godot/addons/godot-rapier2d/" + name) for name in [
     "godot-rapier2d.gdextension", "runtime-provenance.linux.json", "runtime-provenance.windows.json"]]
+FILES += [(BRIDGE, path) for path in ["native/src/object_shard.cpp",
+    "native/include/cybersand/object_shard.hpp", "native/include/cybersand/precision_storage.hpp",
+    "native/include/cybersand/material.hpp", "native/include/cybersand/interaction_rules.hpp"]]
 
 
 def main():

@@ -10,6 +10,10 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## RAPIER-RENAISSANCE-002 applied physics research — 2026-11-30
+
+Use the [research index](../research/rapier-renaissance-002/README.md) for exact accepted-main/runtime controls, ordinary Workbench fixtures, structural/hydromechanical/computational dossiers, retained failures and owner research procedures. Work remains isolated on `research/rapier-renaissance-002-applied-physics`, Draft/HOLD PR #809. Frozen accepted main is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`; unmerged ObjectShard and Pixelboats have separate identities. The corpus informs subsequent backend qualification and does not replace production physics, merge main or change another mission's active branch. RENAISSANCE-001 independently owns the upstream and deferred-BVH research.
+
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 
 The owner authorized full integration and delivery of #745 RAMCACHE and #785 Strata Theatre 003 with its intended 002 predecessor. Read the [integration guide](ramcache-strata-integration.md) for acceptance scope, safe mode boundaries and source/runtime/package custody. Preserve current main features, Classic defaults and all historical failures. The optional enhanced-optics 90% retention gate is explicitly waived; unrelated correctness/performance gates remain. Root alone performs final mainline merges. ObjectShard M4 and ongoing PUBPRES remain excluded.

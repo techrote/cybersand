@@ -1,0 +1,21 @@
+{
+  "check_count": 102,
+  "classification": "executed mathematical research model; no native World or Rapier",
+  "flat_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "limitations": [
+    "Buoyancy volume/first moment only; no drag integration",
+    "Exactness is for the reconstructed field, not physical pressure",
+    "Synthetic stepped/partial fields are deterministic observations, not evolved fluid states",
+    "No native throughput claim",
+    "Nonoverlapping solid rectangles only; no sealed-air displacement"
+  ],
+  "passed": true,
+  "recorded_utc": "2026-11-30T15:30:41.284127+00:00",
+  "result_count": 75,
+  "runtime": "3.12.14",
+  "sampler_blob": "63a1de6eb26490a3d0005c0a03c6c1f99fb99c8f",
+  "schema": "rr002.row-field-integration.v1",
+  "source_donor": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+  "source_sha256": "b8cb251cb952669ded11f2d5dbabafde7c8cf890570919674141fe51366857d0"
+}

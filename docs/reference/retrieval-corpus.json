@@ -1,8 +1,16 @@
 {
   "version": 1,
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-11-30",
   "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
   "documents": [
+    "research/rapier-renaissance-002/README.md",
+    "research/rapier-renaissance-002/workload-atlas.md",
+    "research/rapier-renaissance-002/application-protocol.md",
+    "research/rapier-renaissance-002/backend-requirements.md",
+    "research/rapier-renaissance-002/mechanical-quality.md",
+    "research/rapier-renaissance-002/structural/README.md",
+    "research/rapier-renaissance-002/hydromechanics/README.md",
+    "research/rapier-renaissance-002/computational/README.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",

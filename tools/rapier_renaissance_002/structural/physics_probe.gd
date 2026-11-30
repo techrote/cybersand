@@ -69,9 +69,39 @@ func _sample(bridge: Variant, rectangles: Array, tick: int, phase: String) -> Di
 		"floor_penetration": maxf(0.0, lowest-FLOOR_Y), "floor_gap": FLOOR_Y-lowest,
 		"reported_contacts": direct.get_contact_count() if direct != null else -1,
 		"mass": mass, "inertia": inertia, "com_x": com.x, "com_y": com.y,
+		"gravity_scale": float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE)),
+		"linear_damping": float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_LINEAR_DAMP)),
+		"angular_damping": float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP)),
 		"world_com_x": world_com.x, "world_com_y": world_com.y,
 		"kinetic_energy": 0.5*mass*float(velocity.length_squared()) + 0.5*inertia*omega*omega,
 		"angular_momentum_world_origin": inertia*omega + mass*(world_com.x*velocity.y-world_com.y*velocity.x)}
+
+func _contact_features(bridge: Variant, tick: int) -> Dictionary:
+	var rid: RID = bridge.bodies[1].rid
+	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(rid)
+	var contacts: Array = []
+	if direct != null:
+		for index: int in range(direct.get_contact_count()):
+			var shape_index: int = direct.get_contact_local_shape(index)
+			var item: Dictionary = {"local_shape_index": shape_index,
+				"collider_shape_index": direct.get_contact_collider_shape(index)}
+			var position: Vector2 = direct.get_contact_local_position(index)
+			var normal: Vector2 = direct.get_contact_local_normal(index)
+			var impulse: Vector2 = direct.get_contact_impulse(index)
+			item["get_contact_local_position"] = [position.x,position.y]
+			item["get_contact_local_normal"] = [normal.x,normal.y]
+			item["get_contact_impulse"] = [impulse.x,impulse.y]
+			if shape_index >= 0 and shape_index < PhysicsServer2D.body_get_shape_count(rid):
+				var shape: RID = PhysicsServer2D.body_get_shape(rid,shape_index)
+				var half: Vector2 = PhysicsServer2D.shape_get_data(shape)
+				var local_pose: Transform2D = PhysicsServer2D.body_get_shape_transform(rid,shape_index)
+				item["shape_rid_id"] = str(shape.get_id())
+				item["shape_half_size"] = [half.x,half.y]
+				item["shape_local_origin"] = [local_pose.origin.x,local_pose.origin.y]
+			else:
+				item["shape_index_outside_current_body"] = true
+			contacts.append(item)
+	return {"tick":tick,"reported_contacts":contacts,"reporting_cap":32}
 
 func _run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
@@ -111,6 +141,7 @@ func _run() -> void:
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 0.25)
 	var samples: Array = []
 	var timings: Array = []
+	var contact_observations: Array = []
 	var mutation: Dictionary = {}
 	var settle_steps: int = int(input.settle_steps)
 	var after_steps: int = int(input.after_steps)
@@ -128,6 +159,10 @@ func _run() -> void:
 			result = bridge.install_geometry(next)
 			var install_usec: int = Time.get_ticks_usec()-begin
 			_require(result.get("ok", false), "geometry install: " + str(result))
+			_require(PhysicsServer2D.body_get_space(rid) == bridge.space, "mutation preserves space attachment")
+			_require(PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_RIGID, "mutation preserves rigid mode")
+			_require(is_equal_approx(float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE)),
+				float(before_sample.gravity_scale)), "mutation preserves gravity scale")
 			if variant == "full_replace_restore_sleep":
 				# Deliberate negative historical-policy control; source wakes instead.
 				PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, before_sample.sleeping)
@@ -159,12 +194,22 @@ func _run() -> void:
 			int(bridge.timings.rapier_flush_usec)-before_flush,outer_usec])
 		if tick >= maxi(0,settle_steps-120):
 			samples.append(_sample(bridge,rectangles,tick,"settled_control" if tick < settle_steps else "post_mutation"))
+		if tick == settle_steps-1 or (tick >= settle_steps and tick < settle_steps+8) or tick == settle_steps+after_steps-1:
+			contact_observations.append(_contact_features(bridge,tick))
 	var output: Dictionary = {"schema": "cybersand.rr002.structural.physics.trace.v2",
 		"engine_version": Engine.get_version_info(), "fixture": input, "reservation_usec": reservation_usec,
-		"mutation": mutation, "samples": samples, "timings": timings,
+		"mutation": mutation, "samples": samples, "timings": timings,"contact_observations":contact_observations,
 		"timing_columns": ["tick","rapier_step_usec","query_flush_usec","bridge_step_outer_usec"],
 		"errors": _errors, "finished_steps": bridge.steps, "diagnostics": bridge.diagnostics(),
 		"ok": _errors.is_empty() and bridge.steps == settle_steps+after_steps}
+	var physics_settings: Dictionary = {}
+	for property: Dictionary in ProjectSettings.get_property_list():
+		var key: String = str(property.name)
+		if key.begins_with("physics/2d/") or key.begins_with("physics/rapier") or key.begins_with("physics/common/"):
+			physics_settings[key] = ProjectSettings.get_setting(key)
+	output["registered_physics_settings"] = physics_settings
+	output["processor_name"] = OS.get_processor_name()
+	output["processor_count"] = OS.get_processor_count()
 	var shutdown_begin: int = Time.get_ticks_usec()
 	bridge.shutdown()
 	output["shutdown_usec"] = Time.get_ticks_usec()-shutdown_begin

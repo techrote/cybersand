@@ -34,6 +34,9 @@ def analyse(path):
                 timed = [i for i,column in enumerate(measured["columns"]) if column.endswith("_usec")]
                 totals = [sum(row[i] for i in timed) for row in measured["samples"]]
                 if totals: metrics = {**metrics,"timed_transaction_sum_usec":{"median":statistics.median(totals)}}
+                bridge_timed = [i for i in timed if measured["columns"][i] != "energy_observer_usec"]
+                bridge_totals = [sum(row[i] for i in bridge_timed) for row in measured["samples"]]
+                if bridge_totals: metrics = {**metrics,"timed_bridge_phase_sum_usec":{"median":statistics.median(bridge_totals)}}
                 case.setdefault("thread_count_snapshots",[]).append({key:value for key,value in measured.items() if key.startswith("threads_")})
                 case["final_states"].append({key:value for key,value in measured["final"].items() if key != "positions_and_velocities"})
         for metric, values in metrics.items():

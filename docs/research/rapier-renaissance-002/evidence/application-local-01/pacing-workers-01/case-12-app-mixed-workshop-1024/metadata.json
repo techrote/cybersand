@@ -1,0 +1,71 @@
+{
+  "schema": "rr002-process-v2",
+  "evidence_class": "measured-current-host",
+  "started_at_utc": "2026-11-30T15:48:30.855484+00:00",
+  "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "runtime_role": "accepted-control",
+  "candidate_label": "",
+  "checkout_head": "7970f2deebd0026fccad0b2cde6050bff4f62899",
+  "checkout_tree": "8caad4b4f44021f73b94ecea3180c6d36c6d6c43",
+  "apparatus_sha256": "302109c5c7cbc2b96992327d81c01be7e1287204b7ff16153d41dcece35dec26",
+  "runner_sha256": "d3d5cb559947b1e2ca8b664ec9e2676fccb9b665debe43ce2ae158201b1d25b5",
+  "config_sha256": "dd83a59e71fbf8f7ba9c4743a255b0d6effd6cefbe63969df5c2774de6140b64",
+  "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "logical_cpus": 9,
+  "host_limits": {
+    "reported_cpu_model": "AMD EPYC 7763 64-Core Processor"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "command": [
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--audio-driver",
+    "Dummy",
+    "--path",
+    "/tmp/rapier-renaissance-002/cybersand/godot",
+    "--script",
+    "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/apparatus.gd",
+    "--",
+    "--rr002-config=/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/config.json",
+    "--rr002-output=/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/pacing-workers-01/case-12-app-mixed-workshop-1024/result.json"
+  ],
+  "timeout_seconds": 240,
+  "render_requested": false,
+  "concurrent_load": "RR002 principal exclusive runtime block15:40-16:00; light source/documentation work continues; unrelated missions may share host.",
+  "private_profile": "/tmp/rr002-private-profile-csiynvwu",
+  "environment_selectors": {
+    "CYBERSAND_DIAG_PHYSICS_PUBLICATION": "",
+    "CYBERSAND_WORKBENCH_COUPLING_CLOCK": ""
+  },
+  "production_delta_paths": "",
+  "preflight_failures": [],
+  "exit_code": 0,
+  "timed_out": false,
+  "process_wall_seconds": 35.174948670995946,
+  "child_process_cpu": {
+    "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+    "user_seconds": 48.329260000000005,
+    "system_seconds": 3.4026620000000003,
+    "total_seconds": 51.731922000000004,
+    "average_occupied_cores": 1.4707035533688317,
+    "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+  },
+  "process_log_sha256": "3ee38d3ec0ddf9ef5b9b6fe8563a9a86c544ab875613017e150f8eaac8a748e9",
+  "result_sha256": "ef11562109368a0c144451482acec895fcf38aac5d6448d0d8d5e9a67c7be20c",
+  "process_and_assertions_passed": true,
+  "private_profile_removed": true
+}

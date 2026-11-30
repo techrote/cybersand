@@ -1,0 +1,10 @@
+{
+  "schema": "rr002-experiment-adjudication-v1",
+  "classification": "failed-apparatus",
+  "original_exit_code": 0,
+  "original_runner_claimed_pass": true,
+  "accepted_as_successful_experiment": false,
+  "reason": "Godot SCRIPT ERROR invalid assignment of untyped Array to ObservedMain.rows stopped terrain_edit_and_authored_reload; result terrain_edit is empty. Original raw files and runner receipt are retained unchanged.",
+  "correction": "Typed observation reset within ObservedMain; require complete requested procedure records and scan process diagnostics for SCRIPT ERROR/ERROR before interpreting exit zero as success.",
+  "scope": "Initial measurement and lifecycle fields exist, but the requested terrain/save/reload trial did not complete."
+}

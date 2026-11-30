@@ -1,0 +1,1167 @@
+{
+  "schema": "rr002-workbench-pack-analysis-v1",
+  "input": "workbench-pack-principal-01.json.gz",
+  "input_sha256": "02f611559b749dc90fe6b3a898b1ad0d16989e9d94a8827c96ad055cc21a1b1c",
+  "apparatus_sha256": "1d698d32bc7ed4eaef2f91da4fe7135cdcd0c590e4b4125c7525124b774b64e6",
+  "method": "Paired calls read identical actual RID state; alternate first caller; aggregate fresh-process summaries without pooling step samples as independent trials",
+  "scope": "Copied accepted method and local-property-cache experiment; not whole Workbench/application throughput",
+  "source_pass": true,
+  "failures": [],
+  "runs": [
+    {
+      "case": "bodies1-proxies8",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 25.0,
+      "cached_median_usec": 21.5,
+      "paired_delta_median_usec": 5.5,
+      "source_mean_usec": 25.473333333333333,
+      "cached_mean_usec": 22.006666666666668,
+      "sum_source_over_cached": 1.1575280218115722,
+      "source_first": {
+        "source_median_usec": 26.0,
+        "cached_median_usec": 18.5,
+        "paired_delta_median_usec": 8.0,
+        "source_mean_usec": 28.346666666666668,
+        "cached_mean_usec": 19.026666666666667,
+        "sum_source_over_cached": 1.4898388227049755
+      },
+      "cached_first": {
+        "source_median_usec": 21.0,
+        "cached_median_usec": 23.0,
+        "paired_delta_median_usec": -2.0,
+        "source_mean_usec": 22.6,
+        "cached_mean_usec": 24.986666666666668,
+        "sum_source_over_cached": 0.9044823906083245
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 8,
+      "actual_proxies": 8,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 11.0
+    },
+    {
+      "case": "bodies128-proxies1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 975.0,
+      "cached_median_usec": 930.0,
+      "paired_delta_median_usec": 50.0,
+      "source_mean_usec": 1087.1333333333334,
+      "cached_mean_usec": 986.3166666666667,
+      "sum_source_over_cached": 1.1022153128643606,
+      "source_first": {
+        "source_median_usec": 1000.5,
+        "cached_median_usec": 871.0,
+        "paired_delta_median_usec": 134.0,
+        "source_mean_usec": 1076.3533333333332,
+        "cached_mean_usec": 976.9133333333333,
+        "sum_source_over_cached": 1.1017899916062155
+      },
+      "cached_first": {
+        "source_median_usec": 920.5,
+        "cached_median_usec": 952.0,
+        "paired_delta_median_usec": -49.0,
+        "source_mean_usec": 1097.9133333333334,
+        "cached_mean_usec": 995.72,
+        "sum_source_over_cached": 1.1026326008650358
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 546.0
+    },
+    {
+      "case": "bodies16-proxies8",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 271.0,
+      "cached_median_usec": 221.5,
+      "paired_delta_median_usec": 50.0,
+      "source_mean_usec": 291.25333333333333,
+      "cached_mean_usec": 246.18666666666667,
+      "sum_source_over_cached": 1.183058925476603,
+      "source_first": {
+        "source_median_usec": 277.0,
+        "cached_median_usec": 214.0,
+        "paired_delta_median_usec": 60.0,
+        "source_mean_usec": 298.92,
+        "cached_mean_usec": 252.27333333333334,
+        "sum_source_over_cached": 1.1849052614888613
+      },
+      "cached_first": {
+        "source_median_usec": 262.0,
+        "cached_median_usec": 227.5,
+        "paired_delta_median_usec": 38.0,
+        "source_mean_usec": 283.58666666666664,
+        "cached_mean_usec": 240.1,
+        "sum_source_over_cached": 1.1811189782035263
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 81.0
+    },
+    {
+      "case": "bodies16-proxies1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 137.5,
+      "cached_median_usec": 126.0,
+      "paired_delta_median_usec": 3.0,
+      "source_mean_usec": 168.26666666666668,
+      "cached_mean_usec": 183.71333333333334,
+      "sum_source_over_cached": 0.9159197300141525,
+      "source_first": {
+        "source_median_usec": 159.5,
+        "cached_median_usec": 112.5,
+        "paired_delta_median_usec": 26.0,
+        "source_mean_usec": 178.00666666666666,
+        "cached_mean_usec": 143.52666666666667,
+        "sum_source_over_cached": 1.2402341028380324
+      },
+      "cached_first": {
+        "source_median_usec": 116.5,
+        "cached_median_usec": 130.5,
+        "paired_delta_median_usec": -11.0,
+        "source_mean_usec": 158.52666666666667,
+        "cached_mean_usec": 223.9,
+        "sum_source_over_cached": 0.7080244156617538
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 16,
+      "actual_proxies": 16,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 71.0
+    },
+    {
+      "case": "bodies1-proxies1",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 16.0,
+      "cached_median_usec": 15.0,
+      "paired_delta_median_usec": 3.0,
+      "source_mean_usec": 18.533333333333335,
+      "cached_mean_usec": 17.543333333333333,
+      "sum_source_over_cached": 1.0564316929507884,
+      "source_first": {
+        "source_median_usec": 20.0,
+        "cached_median_usec": 14.0,
+        "paired_delta_median_usec": 6.0,
+        "source_mean_usec": 20.78,
+        "cached_mean_usec": 14.006666666666666,
+        "sum_source_over_cached": 1.4835792479771537
+      },
+      "cached_first": {
+        "source_median_usec": 15.0,
+        "cached_median_usec": 19.0,
+        "paired_delta_median_usec": -4.0,
+        "source_mean_usec": 16.286666666666665,
+        "cached_mean_usec": 21.08,
+        "sum_source_over_cached": 0.7726122707147375
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 1,
+      "actual_proxies": 1,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 15.0
+    },
+    {
+      "case": "bodies128-proxies8",
+      "repeat": 0,
+      "valid_apparatus": true,
+      "source_median_usec": 2327.5,
+      "cached_median_usec": 1904.0,
+      "paired_delta_median_usec": 410.5,
+      "source_mean_usec": 2473.33,
+      "cached_mean_usec": 2051.35,
+      "sum_source_over_cached": 1.2057084359080605,
+      "source_first": {
+        "source_median_usec": 2340.5,
+        "cached_median_usec": 1867.5,
+        "paired_delta_median_usec": 459.0,
+        "source_mean_usec": 2476.7266666666665,
+        "cached_mean_usec": 1990.18,
+        "sum_source_over_cached": 1.2444736991963876
+      },
+      "cached_first": {
+        "source_median_usec": 2303.5,
+        "cached_median_usec": 1920.5,
+        "paired_delta_median_usec": 353.0,
+        "source_mean_usec": 2469.9333333333334,
+        "cached_mean_usec": 2112.52,
+        "sum_source_over_cached": 1.1691881418085193
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 1024,
+      "actual_proxies": 1024,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 657.0
+    },
+    {
+      "case": "bodies128-proxies1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 950.5,
+      "cached_median_usec": 913.5,
+      "paired_delta_median_usec": 37.0,
+      "source_mean_usec": 1137.85,
+      "cached_mean_usec": 987.1066666666667,
+      "sum_source_over_cached": 1.1527123039725529,
+      "source_first": {
+        "source_median_usec": 982.0,
+        "cached_median_usec": 860.5,
+        "paired_delta_median_usec": 117.5,
+        "source_mean_usec": 1078.0933333333332,
+        "cached_mean_usec": 948.8866666666667,
+        "sum_source_over_cached": 1.136166595237928
+      },
+      "cached_first": {
+        "source_median_usec": 898.5,
+        "cached_median_usec": 947.0,
+        "paired_delta_median_usec": -46.5,
+        "source_mean_usec": 1197.6066666666666,
+        "cached_mean_usec": 1025.3266666666666,
+        "sum_source_over_cached": 1.1680244995090996
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 537.0
+    },
+    {
+      "case": "bodies1-proxies8",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 24.0,
+      "cached_median_usec": 21.0,
+      "paired_delta_median_usec": 5.0,
+      "source_mean_usec": 28.24,
+      "cached_mean_usec": 24.183333333333334,
+      "sum_source_over_cached": 1.1677463818056513,
+      "source_first": {
+        "source_median_usec": 25.5,
+        "cached_median_usec": 18.0,
+        "paired_delta_median_usec": 8.0,
+        "source_mean_usec": 29.093333333333334,
+        "cached_mean_usec": 22.493333333333332,
+        "sum_source_over_cached": 1.2934202726733848
+      },
+      "cached_first": {
+        "source_median_usec": 21.0,
+        "cached_median_usec": 22.0,
+        "paired_delta_median_usec": -1.0,
+        "source_mean_usec": 27.386666666666667,
+        "cached_mean_usec": 25.873333333333335,
+        "sum_source_over_cached": 1.0584900798763206
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 8,
+      "actual_proxies": 8,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 11.0
+    },
+    {
+      "case": "bodies16-proxies8",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 277.0,
+      "cached_median_usec": 225.5,
+      "paired_delta_median_usec": 54.5,
+      "source_mean_usec": 292.7633333333333,
+      "cached_mean_usec": 243.32,
+      "sum_source_over_cached": 1.2032029152282318,
+      "source_first": {
+        "source_median_usec": 283.0,
+        "cached_median_usec": 218.0,
+        "paired_delta_median_usec": 61.0,
+        "source_mean_usec": 297.8,
+        "cached_mean_usec": 235.27333333333334,
+        "sum_source_over_cached": 1.2657618089597915
+      },
+      "cached_first": {
+        "source_median_usec": 266.5,
+        "cached_median_usec": 230.0,
+        "paired_delta_median_usec": 38.0,
+        "source_mean_usec": 287.7266666666667,
+        "cached_mean_usec": 251.36666666666667,
+        "sum_source_over_cached": 1.1446492507624983
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 82.0
+    },
+    {
+      "case": "bodies1-proxies1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 13.0,
+      "cached_median_usec": 12.0,
+      "paired_delta_median_usec": -0.5,
+      "source_mean_usec": 14.943333333333333,
+      "cached_mean_usec": 13.11,
+      "sum_source_over_cached": 1.1398423595219933,
+      "source_first": {
+        "source_median_usec": 14.0,
+        "cached_median_usec": 10.0,
+        "paired_delta_median_usec": 4.0,
+        "source_mean_usec": 18.86,
+        "cached_mean_usec": 11.34,
+        "sum_source_over_cached": 1.6631393298059964
+      },
+      "cached_first": {
+        "source_median_usec": 10.0,
+        "cached_median_usec": 13.0,
+        "paired_delta_median_usec": -3.0,
+        "source_mean_usec": 11.026666666666667,
+        "cached_mean_usec": 14.88,
+        "sum_source_over_cached": 0.7410394265232975
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 1,
+      "actual_proxies": 1,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 9.0
+    },
+    {
+      "case": "bodies128-proxies8",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 2268.5,
+      "cached_median_usec": 1863.5,
+      "paired_delta_median_usec": 403.0,
+      "source_mean_usec": 2378.9133333333334,
+      "cached_mean_usec": 1964.32,
+      "sum_source_over_cached": 1.2110620129781977,
+      "source_first": {
+        "source_median_usec": 2305.5,
+        "cached_median_usec": 1838.5,
+        "paired_delta_median_usec": 441.5,
+        "source_mean_usec": 2407.0533333333333,
+        "cached_mean_usec": 1943.9933333333333,
+        "sum_source_over_cached": 1.2382004053511844
+      },
+      "cached_first": {
+        "source_median_usec": 2235.0,
+        "cached_median_usec": 1872.5,
+        "paired_delta_median_usec": 356.5,
+        "source_mean_usec": 2350.7733333333335,
+        "cached_mean_usec": 1984.6466666666668,
+        "sum_source_over_cached": 1.1844795211238273
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 1024,
+      "actual_proxies": 1024,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 661.5
+    },
+    {
+      "case": "bodies16-proxies1",
+      "repeat": 1,
+      "valid_apparatus": true,
+      "source_median_usec": 128.0,
+      "cached_median_usec": 120.0,
+      "paired_delta_median_usec": 16.5,
+      "source_mean_usec": 138.13,
+      "cached_mean_usec": 146.83333333333334,
+      "sum_source_over_cached": 0.9407264472190693,
+      "source_first": {
+        "source_median_usec": 132.0,
+        "cached_median_usec": 107.0,
+        "paired_delta_median_usec": 24.0,
+        "source_mean_usec": 144.17333333333335,
+        "cached_mean_usec": 129.4,
+        "sum_source_over_cached": 1.1141679546625451
+      },
+      "cached_first": {
+        "source_median_usec": 114.0,
+        "cached_median_usec": 126.0,
+        "paired_delta_median_usec": -12.0,
+        "source_mean_usec": 132.08666666666667,
+        "cached_mean_usec": 164.26666666666668,
+        "sum_source_over_cached": 0.8040990259740259
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 16,
+      "actual_proxies": 16,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 69.0
+    },
+    {
+      "case": "bodies128-proxies8",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 2185.5,
+      "cached_median_usec": 1786.0,
+      "paired_delta_median_usec": 406.5,
+      "source_mean_usec": 2384.7166666666667,
+      "cached_mean_usec": 2104.2966666666666,
+      "sum_source_over_cached": 1.1332606777561465,
+      "source_first": {
+        "source_median_usec": 2188.0,
+        "cached_median_usec": 1747.0,
+        "paired_delta_median_usec": 435.5,
+        "source_mean_usec": 2343.6,
+        "cached_mean_usec": 1889.74,
+        "sum_source_over_cached": 1.240170605480119
+      },
+      "cached_first": {
+        "source_median_usec": 2185.0,
+        "cached_median_usec": 1805.0,
+        "paired_delta_median_usec": 366.0,
+        "source_mean_usec": 2425.8333333333335,
+        "cached_mean_usec": 2318.8533333333335,
+        "sum_source_over_cached": 1.0461348712582081
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 1024,
+      "actual_proxies": 1024,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 639.0
+    },
+    {
+      "case": "bodies1-proxies8",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 23.0,
+      "cached_median_usec": 20.0,
+      "paired_delta_median_usec": 6.0,
+      "source_mean_usec": 23.763333333333332,
+      "cached_mean_usec": 20.873333333333335,
+      "sum_source_over_cached": 1.138454167997445,
+      "source_first": {
+        "source_median_usec": 25.0,
+        "cached_median_usec": 17.0,
+        "paired_delta_median_usec": 7.0,
+        "source_mean_usec": 26.22,
+        "cached_mean_usec": 18.613333333333333,
+        "sum_source_over_cached": 1.4086676217765044
+      },
+      "cached_first": {
+        "source_median_usec": 20.0,
+        "cached_median_usec": 21.0,
+        "paired_delta_median_usec": -1.0,
+        "source_mean_usec": 21.30666666666667,
+        "cached_mean_usec": 23.133333333333333,
+        "sum_source_over_cached": 0.9210374639769452
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 8,
+      "actual_proxies": 8,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 10.0
+    },
+    {
+      "case": "bodies16-proxies8",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 280.0,
+      "cached_median_usec": 229.5,
+      "paired_delta_median_usec": 57.5,
+      "source_mean_usec": 307.25333333333333,
+      "cached_mean_usec": 255.31666666666666,
+      "sum_source_over_cached": 1.2034205888112801,
+      "source_first": {
+        "source_median_usec": 282.0,
+        "cached_median_usec": 217.0,
+        "paired_delta_median_usec": 65.0,
+        "source_mean_usec": 313.56,
+        "cached_mean_usec": 244.10666666666665,
+        "sum_source_over_cached": 1.284520428228097
+      },
+      "cached_first": {
+        "source_median_usec": 263.5,
+        "cached_median_usec": 234.5,
+        "paired_delta_median_usec": 30.5,
+        "source_mean_usec": 300.94666666666666,
+        "cached_mean_usec": 266.52666666666664,
+        "sum_source_over_cached": 1.1291427999699843
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 82.0
+    },
+    {
+      "case": "bodies1-proxies1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 19.0,
+      "cached_median_usec": 18.0,
+      "paired_delta_median_usec": 2.0,
+      "source_mean_usec": 51.26,
+      "cached_mean_usec": 142.51333333333332,
+      "sum_source_over_cached": 0.35968564344856624,
+      "source_first": {
+        "source_median_usec": 24.0,
+        "cached_median_usec": 15.0,
+        "paired_delta_median_usec": 7.5,
+        "source_mean_usec": 50.03333333333333,
+        "cached_mean_usec": 26.64,
+        "sum_source_over_cached": 1.8781281281281281
+      },
+      "cached_first": {
+        "source_median_usec": 15.0,
+        "cached_median_usec": 23.0,
+        "paired_delta_median_usec": -7.0,
+        "source_mean_usec": 52.486666666666665,
+        "cached_mean_usec": 258.38666666666666,
+        "sum_source_over_cached": 0.20313225656638628
+      },
+      "actual_bodies": 1,
+      "actual_shapes": 1,
+      "actual_proxies": 1,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 13.0
+    },
+    {
+      "case": "bodies16-proxies1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 121.0,
+      "cached_median_usec": 114.0,
+      "paired_delta_median_usec": 3.0,
+      "source_mean_usec": 136.85333333333332,
+      "cached_mean_usec": 127.51333333333334,
+      "sum_source_over_cached": 1.0732472421184713,
+      "source_first": {
+        "source_median_usec": 123.0,
+        "cached_median_usec": 107.0,
+        "paired_delta_median_usec": 16.0,
+        "source_mean_usec": 149.29333333333332,
+        "cached_mean_usec": 123.24,
+        "sum_source_over_cached": 1.2114032240614518
+      },
+      "cached_first": {
+        "source_median_usec": 113.0,
+        "cached_median_usec": 118.0,
+        "paired_delta_median_usec": -5.0,
+        "source_mean_usec": 124.41333333333333,
+        "cached_mean_usec": 131.78666666666666,
+        "sum_source_over_cached": 0.9440509915014165
+      },
+      "actual_bodies": 16,
+      "actual_shapes": 16,
+      "actual_proxies": 16,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 68.0
+    },
+    {
+      "case": "bodies128-proxies1",
+      "repeat": 2,
+      "valid_apparatus": true,
+      "source_median_usec": 967.0,
+      "cached_median_usec": 913.0,
+      "paired_delta_median_usec": 58.0,
+      "source_mean_usec": 1053.9433333333334,
+      "cached_mean_usec": 962.14,
+      "sum_source_over_cached": 1.095415774558103,
+      "source_first": {
+        "source_median_usec": 993.5,
+        "cached_median_usec": 864.0,
+        "paired_delta_median_usec": 117.0,
+        "source_mean_usec": 1088.2266666666667,
+        "cached_mean_usec": 926.0266666666666,
+        "sum_source_over_cached": 1.1751569429246098
+      },
+      "cached_first": {
+        "source_median_usec": 927.5,
+        "cached_median_usec": 924.5,
+        "paired_delta_median_usec": -26.0,
+        "source_mean_usec": 1019.66,
+        "cached_mean_usec": 998.2533333333333,
+        "sum_source_over_cached": 1.0214441224004596
+      },
+      "actual_bodies": 128,
+      "actual_shapes": 128,
+      "actual_proxies": 128,
+      "byte_comparisons": 360,
+      "final_packet_sha256": "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742",
+      "final_packet_hashes_match": true,
+      "oracle_median_usec": 549.0
+    }
+  ],
+  "cases": {
+    "bodies1-proxies8": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 24.0,
+          "min": 23.0,
+          "max": 25.0,
+          "values": [
+            25.0,
+            24.0,
+            23.0
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 21.0,
+          "min": 20.0,
+          "max": 21.5,
+          "values": [
+            21.5,
+            21.0,
+            20.0
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 5.5,
+          "min": 5.0,
+          "max": 6.0,
+          "values": [
+            5.5,
+            5.0,
+            6.0
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 25.473333333333333,
+          "min": 23.763333333333332,
+          "max": 28.24,
+          "values": [
+            25.473333333333333,
+            28.24,
+            23.763333333333332
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 22.006666666666668,
+          "min": 20.873333333333335,
+          "max": 24.183333333333334,
+          "values": [
+            22.006666666666668,
+            24.183333333333334,
+            20.873333333333335
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 1.1575280218115722,
+          "min": 1.138454167997445,
+          "max": 1.1677463818056513,
+          "values": [
+            1.1575280218115722,
+            1.1677463818056513,
+            1.138454167997445
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 11.0,
+          "min": 10.0,
+          "max": 11.0,
+          "values": [
+            11.0,
+            11.0,
+            10.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c",
+        "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c",
+        "feffb03ef14b0969d906510bb796cbfcd137f85e721622a4989a2bf6417d4d2c"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    },
+    "bodies128-proxies1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 967.0,
+          "min": 950.5,
+          "max": 975.0,
+          "values": [
+            975.0,
+            950.5,
+            967.0
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 913.5,
+          "min": 913.0,
+          "max": 930.0,
+          "values": [
+            930.0,
+            913.5,
+            913.0
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 50.0,
+          "min": 37.0,
+          "max": 58.0,
+          "values": [
+            50.0,
+            37.0,
+            58.0
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 1087.1333333333334,
+          "min": 1053.9433333333334,
+          "max": 1137.85,
+          "values": [
+            1087.1333333333334,
+            1137.85,
+            1053.9433333333334
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 986.3166666666667,
+          "min": 962.14,
+          "max": 987.1066666666667,
+          "values": [
+            986.3166666666667,
+            987.1066666666667,
+            962.14
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 1.1022153128643606,
+          "min": 1.095415774558103,
+          "max": 1.1527123039725529,
+          "values": [
+            1.1022153128643606,
+            1.1527123039725529,
+            1.095415774558103
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 546.0,
+          "min": 537.0,
+          "max": 549.0,
+          "values": [
+            546.0,
+            537.0,
+            549.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742",
+        "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742",
+        "16e882e18f38ca1dd3fc7589fa3365afef2e20a3f036d325ec2f3e2a0ff51742"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    },
+    "bodies16-proxies8": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 277.0,
+          "min": 271.0,
+          "max": 280.0,
+          "values": [
+            271.0,
+            277.0,
+            280.0
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 225.5,
+          "min": 221.5,
+          "max": 229.5,
+          "values": [
+            221.5,
+            225.5,
+            229.5
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 54.5,
+          "min": 50.0,
+          "max": 57.5,
+          "values": [
+            50.0,
+            54.5,
+            57.5
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 292.7633333333333,
+          "min": 291.25333333333333,
+          "max": 307.25333333333333,
+          "values": [
+            291.25333333333333,
+            292.7633333333333,
+            307.25333333333333
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 246.18666666666667,
+          "min": 243.32,
+          "max": 255.31666666666666,
+          "values": [
+            246.18666666666667,
+            243.32,
+            255.31666666666666
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 1.2032029152282318,
+          "min": 1.183058925476603,
+          "max": 1.2034205888112801,
+          "values": [
+            1.183058925476603,
+            1.2032029152282318,
+            1.2034205888112801
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 82.0,
+          "min": 81.0,
+          "max": 82.0,
+          "values": [
+            81.0,
+            82.0,
+            82.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01",
+        "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01",
+        "1fe3399b46990e0e4b45b2b709c85bf2b9ab62c36d0ae35eeeb28ac030817b01"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    },
+    "bodies16-proxies1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 128.0,
+          "min": 121.0,
+          "max": 137.5,
+          "values": [
+            137.5,
+            128.0,
+            121.0
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 120.0,
+          "min": 114.0,
+          "max": 126.0,
+          "values": [
+            126.0,
+            120.0,
+            114.0
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 3.0,
+          "min": 3.0,
+          "max": 16.5,
+          "values": [
+            3.0,
+            16.5,
+            3.0
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 138.13,
+          "min": 136.85333333333332,
+          "max": 168.26666666666668,
+          "values": [
+            168.26666666666668,
+            138.13,
+            136.85333333333332
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 146.83333333333334,
+          "min": 127.51333333333334,
+          "max": 183.71333333333334,
+          "values": [
+            183.71333333333334,
+            146.83333333333334,
+            127.51333333333334
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 0.9407264472190693,
+          "min": 0.9159197300141525,
+          "max": 1.0732472421184713,
+          "values": [
+            0.9159197300141525,
+            0.9407264472190693,
+            1.0732472421184713
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 69.0,
+          "min": 68.0,
+          "max": 71.0,
+          "values": [
+            71.0,
+            69.0,
+            68.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1",
+        "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1",
+        "592387edc11f09023a0eb34ab15fd3445566dc6e9ffd7ee75358e70cd9f82be1"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    },
+    "bodies1-proxies1": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 16.0,
+          "min": 13.0,
+          "max": 19.0,
+          "values": [
+            16.0,
+            13.0,
+            19.0
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 15.0,
+          "min": 12.0,
+          "max": 18.0,
+          "values": [
+            15.0,
+            12.0,
+            18.0
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 2.0,
+          "min": -0.5,
+          "max": 3.0,
+          "values": [
+            3.0,
+            -0.5,
+            2.0
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 18.533333333333335,
+          "min": 14.943333333333333,
+          "max": 51.26,
+          "values": [
+            18.533333333333335,
+            14.943333333333333,
+            51.26
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 17.543333333333333,
+          "min": 13.11,
+          "max": 142.51333333333332,
+          "values": [
+            17.543333333333333,
+            13.11,
+            142.51333333333332
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 1.0564316929507884,
+          "min": 0.35968564344856624,
+          "max": 1.1398423595219933,
+          "values": [
+            1.0564316929507884,
+            1.1398423595219933,
+            0.35968564344856624
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 13.0,
+          "min": 9.0,
+          "max": 15.0,
+          "values": [
+            15.0,
+            9.0,
+            13.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898",
+        "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898",
+        "8cdf2ead30703ebbefeb92144f9dfd7953fa0ed4870ed568b04f2cbef34a7898"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    },
+    "bodies128-proxies8": {
+      "runs": 3,
+      "valid_runs": 3,
+      "metrics": {
+        "source_median_usec": {
+          "n": 3,
+          "median": 2268.5,
+          "min": 2185.5,
+          "max": 2327.5,
+          "values": [
+            2327.5,
+            2268.5,
+            2185.5
+          ]
+        },
+        "cached_median_usec": {
+          "n": 3,
+          "median": 1863.5,
+          "min": 1786.0,
+          "max": 1904.0,
+          "values": [
+            1904.0,
+            1863.5,
+            1786.0
+          ]
+        },
+        "paired_delta_median_usec": {
+          "n": 3,
+          "median": 406.5,
+          "min": 403.0,
+          "max": 410.5,
+          "values": [
+            410.5,
+            403.0,
+            406.5
+          ]
+        },
+        "source_mean_usec": {
+          "n": 3,
+          "median": 2384.7166666666667,
+          "min": 2378.9133333333334,
+          "max": 2473.33,
+          "values": [
+            2473.33,
+            2378.9133333333334,
+            2384.7166666666667
+          ]
+        },
+        "cached_mean_usec": {
+          "n": 3,
+          "median": 2051.35,
+          "min": 1964.32,
+          "max": 2104.2966666666666,
+          "values": [
+            2051.35,
+            1964.32,
+            2104.2966666666666
+          ]
+        },
+        "sum_source_over_cached": {
+          "n": 3,
+          "median": 1.2057084359080605,
+          "min": 1.1332606777561465,
+          "max": 1.2110620129781977,
+          "values": [
+            1.2057084359080605,
+            1.2110620129781977,
+            1.1332606777561465
+          ]
+        },
+        "oracle_median_usec": {
+          "n": 3,
+          "median": 657.0,
+          "min": 639.0,
+          "max": 661.5,
+          "values": [
+            657.0,
+            661.5,
+            639.0
+          ]
+        }
+      },
+      "packet_hashes": [
+        "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b",
+        "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b",
+        "3c818cfa06848e09f200b0882692a729b9eb68c57482cd6b6562e3513282254b"
+      ],
+      "identical_final_packets_across_valid_repetitions": true
+    }
+  },
+  "limitations": [
+    "Timer quantization matters for very small methods",
+    "Only local synchronous reads are cached; no invalidation across calls",
+    "Expanded 128-body/eight-proxy fixture exceeds current Workbench proxy admission and is prospective",
+    "Equivalence is checked outside packing timers but its cache/allocation effects remain in the surrounding process",
+    "No owner-machine, rendered or full native-coupling performance claim"
+  ]
+}

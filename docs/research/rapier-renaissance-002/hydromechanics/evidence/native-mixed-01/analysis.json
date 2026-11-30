@@ -1,0 +1,1197 @@
+{
+  "analysis": {
+    "failed_entries": [],
+    "groups": [
+      {
+        "content_hashes": [
+          "7e6c3e2d31e1c260"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 136855,
+          "contact_impulse_y": 1005677,
+          "contacts": 6474,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5083824,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.026009,
+        "physical_hashes": [
+          "36d0dcae8ddbaa5b"
+        ],
+        "quiescent_hashes": [
+          "1f40bb4dc6bb937f"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.481985,
+        "tick_p50_ms_runs": [
+          3.487045,
+          3.476925
+        ],
+        "tick_p95_ms_runs": [
+          3.892263,
+          6.260993
+        ],
+        "tick_total_ms_mean": 883.910172,
+        "wave_phase_ms": {
+          "apply_ns": 90.6937655,
+          "column_ns": 473.38908100000003,
+          "flux_ns": 274.67968199999996,
+          "launch_ns": 0.2595095,
+          "merge_ns": 0.4895685,
+          "prepare_ns": 0.83992
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "7e6c3e2d31e1c260"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 136855,
+          "contact_impulse_y": 1005677,
+          "contacts": 6474,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5083824,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.037069500000000005,
+        "physical_hashes": [
+          "36d0dcae8ddbaa5b"
+        ],
+        "quiescent_hashes": [
+          "1f40bb4dc6bb937f"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.3962255,
+        "tick_p50_ms_runs": [
+          2.416318,
+          2.376133
+        ],
+        "tick_p95_ms_runs": [
+          4.165305,
+          2.96637
+        ],
+        "tick_total_ms_mean": 602.6968965,
+        "wave_phase_ms": {
+          "apply_ns": 93.9217055,
+          "column_ns": 258.5016415,
+          "flux_ns": 169.96798,
+          "launch_ns": 0.4577405,
+          "merge_ns": 0.9823465,
+          "prepare_ns": 2.5512155
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "d6651621c78065e3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.000721,
+        "physical_hashes": [
+          "8a181d10adedd473"
+        ],
+        "quiescent_hashes": [
+          "407ad5a4ec62e33d"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 120,
+        "tick_p50_ms_mean": 0.000471,
+        "tick_p50_ms_runs": [
+          0.000471,
+          0.000471
+        ],
+        "tick_p95_ms_runs": [
+          2.662579,
+          2.828841
+        ],
+        "tick_total_ms_mean": 82.8261015,
+        "wave_phase_ms": {
+          "apply_ns": 7.355678,
+          "column_ns": 48.091930000000005,
+          "flux_ns": 27.130979,
+          "launch_ns": 0.0021735,
+          "merge_ns": 0.005346,
+          "prepare_ns": 0.1259745
+        },
+        "wave_tasks": 720,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "d6651621c78065e3"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 0,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.000957,
+        "physical_hashes": [
+          "8a181d10adedd473"
+        ],
+        "quiescent_hashes": [
+          "407ad5a4ec62e33d"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 120,
+        "tick_p50_ms_mean": 0.0009315,
+        "tick_p50_ms_runs": [
+          0.001062,
+          0.000801
+        ],
+        "tick_p95_ms_runs": [
+          1.711537,
+          1.783792
+        ],
+        "tick_total_ms_mean": 52.688553999999996,
+        "wave_phase_ms": {
+          "apply_ns": 7.1553819999999995,
+          "column_ns": 28.3035765,
+          "flux_ns": 16.665,
+          "launch_ns": 0.0044255,
+          "merge_ns": 0.0135705,
+          "prepare_ns": 0.24214449999999998
+        },
+        "wave_tasks": 720,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "f0029dbf5e7100cf"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -1150,
+          "contact_impulse_y": 0,
+          "contacts": 4263,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 2896126,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.025012,
+        "physical_hashes": [
+          "6f7c52644aba601e"
+        ],
+        "quiescent_hashes": [
+          "240144ad155e8098"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.4333435,
+        "tick_p50_ms_runs": [
+          3.471876,
+          3.394811
+        ],
+        "tick_p95_ms_runs": [
+          4.364107,
+          3.752912
+        ],
+        "tick_total_ms_mean": 846.2019315,
+        "wave_phase_ms": {
+          "apply_ns": 82.804311,
+          "column_ns": 449.1046945,
+          "flux_ns": 269.4703855,
+          "launch_ns": 0.0172885,
+          "merge_ns": 0.4825905,
+          "prepare_ns": 0.8401485
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "f0029dbf5e7100cf"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -1150,
+          "contact_impulse_y": 0,
+          "contacts": 4263,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 2896126,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.035506499999999996,
+        "physical_hashes": [
+          "6f7c52644aba601e"
+        ],
+        "quiescent_hashes": [
+          "240144ad155e8098"
+        ],
+        "repeats": 2,
+        "scenario": "flat",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.3115365,
+        "tick_p50_ms_runs": [
+          2.205363,
+          2.41771
+        ],
+        "tick_p95_ms_runs": [
+          2.886138,
+          2.970106
+        ],
+        "tick_total_ms_mean": 565.7304295,
+        "wave_phase_ms": {
+          "apply_ns": 77.3423365,
+          "column_ns": 248.19711999999998,
+          "flux_ns": 155.970042,
+          "launch_ns": 0.036930000000000004,
+          "merge_ns": 0.7218925,
+          "prepare_ns": 1.4247065
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "d61e13fb635dc787"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 37599,
+          "contact_impulse_y": 658208,
+          "contacts": 7118,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 6860964,
+          "pair_events": 256,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 256,
+          "temperature_allocations": 0,
+          "visited_cells": 80314
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.034784999999999996,
+        "physical_hashes": [
+          "6d02766b666db99"
+        ],
+        "quiescent_hashes": [
+          "6e600696cb0ec55d"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 5.3086245,
+        "tick_p50_ms_runs": [
+          6.64202,
+          3.975229
+        ],
+        "tick_p95_ms_runs": [
+          7.485877,
+          4.569043
+        ],
+        "tick_total_ms_mean": 1203.749247,
+        "wave_phase_ms": {
+          "apply_ns": 115.236316,
+          "column_ns": 610.7221115,
+          "flux_ns": 362.3215245,
+          "launch_ns": 1.2191165,
+          "merge_ns": 0.7964905,
+          "prepare_ns": 1.0845535
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "d61e13fb635dc787"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 37599,
+          "contact_impulse_y": 658208,
+          "contacts": 7118,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 6860964,
+          "pair_events": 256,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 256,
+          "temperature_allocations": 0,
+          "visited_cells": 80314
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.037430000000000005,
+        "physical_hashes": [
+          "6d02766b666db99"
+        ],
+        "quiescent_hashes": [
+          "6e600696cb0ec55d"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.1169155,
+        "tick_p50_ms_runs": [
+          2.811007,
+          3.422824
+        ],
+        "tick_p95_ms_runs": [
+          4.095205,
+          4.666425
+        ],
+        "tick_total_ms_mean": 813.8856854999999,
+        "wave_phase_ms": {
+          "apply_ns": 118.6110795,
+          "column_ns": 328.70791599999995,
+          "flux_ns": 221.1268455,
+          "launch_ns": 1.5433875000000001,
+          "merge_ns": 0.981101,
+          "prepare_ns": 1.347146
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "f794541e2d9d8168"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5455481,
+          "pair_events": 256,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 256,
+          "temperature_allocations": 0,
+          "visited_cells": 71475
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.0016875,
+        "physical_hashes": [
+          "a331c20d3ff5d07"
+        ],
+        "quiescent_hashes": [
+          "f35edb2629860231"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.7352705,
+        "tick_p50_ms_runs": [
+          3.78797,
+          3.682571
+        ],
+        "tick_p95_ms_runs": [
+          4.502509,
+          5.515195
+        ],
+        "tick_total_ms_mean": 916.15398,
+        "wave_phase_ms": {
+          "apply_ns": 94.67912899999999,
+          "column_ns": 463.046787,
+          "flux_ns": 271.9743085,
+          "launch_ns": 0.7461095,
+          "merge_ns": 0.5412494999999999,
+          "prepare_ns": 0.812054
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "f794541e2d9d8168"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5455481,
+          "pair_events": 256,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 256,
+          "temperature_allocations": 0,
+          "visited_cells": 71475
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.001738,
+        "physical_hashes": [
+          "a331c20d3ff5d07"
+        ],
+        "quiescent_hashes": [
+          "f35edb2629860231"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.683755,
+        "tick_p50_ms_runs": [
+          2.238696,
+          3.128814
+        ],
+        "tick_p95_ms_runs": [
+          2.853459,
+          3.72463
+        ],
+        "tick_total_ms_mean": 645.972584,
+        "wave_phase_ms": {
+          "apply_ns": 97.38164800000001,
+          "column_ns": 276.63199,
+          "flux_ns": 166.830578,
+          "launch_ns": 1.160151,
+          "merge_ns": 1.0681705,
+          "prepare_ns": 1.0744665000000002
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "791cd0aee02996e0"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -483688,
+          "contact_impulse_y": 21705622,
+          "contacts": 17666,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5787534,
+          "pair_events": 225,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 206,
+          "temperature_allocations": 0,
+          "visited_cells": 88828
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.025202000000000002,
+        "physical_hashes": [
+          "4b1f95331ddbc31d"
+        ],
+        "quiescent_hashes": [
+          "4d7b90267aa0c2c0"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.814795,
+        "tick_p50_ms_runs": [
+          3.835089,
+          3.794501
+        ],
+        "tick_p95_ms_runs": [
+          4.249104,
+          4.160637
+        ],
+        "tick_total_ms_mean": 929.5883205,
+        "wave_phase_ms": {
+          "apply_ns": 91.3037965,
+          "column_ns": 466.3299235,
+          "flux_ns": 274.25892999999996,
+          "launch_ns": 0.542916,
+          "merge_ns": 0.5313835,
+          "prepare_ns": 0.828909
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "791cd0aee02996e0"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -483688,
+          "contact_impulse_y": 21705622,
+          "contacts": 17666,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5787534,
+          "pair_events": 225,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 206,
+          "temperature_allocations": 0,
+          "visited_cells": 88828
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.028839,
+        "physical_hashes": [
+          "4b1f95331ddbc31d"
+        ],
+        "quiescent_hashes": [
+          "4d7b90267aa0c2c0"
+        ],
+        "repeats": 2,
+        "scenario": "quench",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.5082839999999997,
+        "tick_p50_ms_runs": [
+          2.403992,
+          2.612576
+        ],
+        "tick_p95_ms_runs": [
+          2.826355,
+          3.214243
+        ],
+        "tick_total_ms_mean": 593.283561,
+        "wave_phase_ms": {
+          "apply_ns": 85.0722955,
+          "column_ns": 242.9887385,
+          "flux_ns": 154.0720025,
+          "launch_ns": 0.802945,
+          "merge_ns": 0.7950395,
+          "prepare_ns": 1.084411
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "99e66f75b8fac7fe"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 786891,
+          "contact_impulse_y": 465311,
+          "contacts": 4826,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11547849,
+          "pair_events": 564,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 548,
+          "temperature_allocations": 0,
+          "visited_cells": 231642
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.027001,
+        "physical_hashes": [
+          "51501b6b012c8a7c"
+        ],
+        "quiescent_hashes": [
+          "ed2bd429a29a220a"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 4.6488365,
+        "tick_p50_ms_runs": [
+          4.500053,
+          4.79762
+        ],
+        "tick_p95_ms_runs": [
+          7.654595,
+          6.172066
+        ],
+        "tick_total_ms_mean": 1196.5575005,
+        "wave_phase_ms": {
+          "apply_ns": 124.2485085,
+          "column_ns": 583.7894624999999,
+          "flux_ns": 349.555701,
+          "launch_ns": 1.8953545,
+          "merge_ns": 0.598503,
+          "prepare_ns": 1.0459275
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "99e66f75b8fac7fe"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 786891,
+          "contact_impulse_y": 465311,
+          "contacts": 4826,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11547849,
+          "pair_events": 564,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 548,
+          "temperature_allocations": 0,
+          "visited_cells": 231642
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.0360775,
+        "physical_hashes": [
+          "51501b6b012c8a7c"
+        ],
+        "quiescent_hashes": [
+          "ed2bd429a29a220a"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.1381655000000004,
+        "tick_p50_ms_runs": [
+          3.060916,
+          3.215415
+        ],
+        "tick_p95_ms_runs": [
+          4.229576,
+          4.185103
+        ],
+        "tick_total_ms_mean": 776.6708795,
+        "wave_phase_ms": {
+          "apply_ns": 122.0525165,
+          "column_ns": 297.759542,
+          "flux_ns": 196.727481,
+          "launch_ns": 2.362009,
+          "merge_ns": 0.8435325,
+          "prepare_ns": 1.4748665
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "a92760b9e0fa48fc"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11139930,
+          "pair_events": 564,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 548,
+          "temperature_allocations": 0,
+          "visited_cells": 230719
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.002094,
+        "physical_hashes": [
+          "19dbe1ab723adb58"
+        ],
+        "quiescent_hashes": [
+          "7c771dc522a00a1d"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 4.308364,
+        "tick_p50_ms_runs": [
+          4.414092,
+          4.202636
+        ],
+        "tick_p95_ms_runs": [
+          7.260035,
+          7.115835
+        ],
+        "tick_total_ms_mean": 1134.8891425,
+        "wave_phase_ms": {
+          "apply_ns": 122.32418150000001,
+          "column_ns": 562.7558835,
+          "flux_ns": 314.4325925,
+          "launch_ns": 2.1319915,
+          "merge_ns": 0.590472,
+          "prepare_ns": 0.783798
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "a92760b9e0fa48fc"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11139930,
+          "pair_events": 564,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 548,
+          "temperature_allocations": 0,
+          "visited_cells": 230719
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.0018835000000000002,
+        "physical_hashes": [
+          "19dbe1ab723adb58"
+        ],
+        "quiescent_hashes": [
+          "7c771dc522a00a1d"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.883744,
+        "tick_p50_ms_runs": [
+          2.909843,
+          2.857645
+        ],
+        "tick_p95_ms_runs": [
+          3.957496,
+          3.579618
+        ],
+        "tick_total_ms_mean": 725.3420685000001,
+        "wave_phase_ms": {
+          "apply_ns": 123.122812,
+          "column_ns": 302.990653,
+          "flux_ns": 166.4218855,
+          "launch_ns": 2.9418935,
+          "merge_ns": 0.8864890000000001,
+          "prepare_ns": 1.0771555
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "f1ee25034423e2f7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 32928,
+          "contact_impulse_y": 22136983,
+          "contacts": 15714,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11010137,
+          "pair_events": 523,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 488,
+          "temperature_allocations": 0,
+          "visited_cells": 226208
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.025984,
+        "physical_hashes": [
+          "4db914e8dfefc704"
+        ],
+        "quiescent_hashes": [
+          "cb98a19612515c0d"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 4.394029,
+        "tick_p50_ms_runs": [
+          4.491717,
+          4.296341
+        ],
+        "tick_p95_ms_runs": [
+          7.775883,
+          7.28396
+        ],
+        "tick_total_ms_mean": 1181.121255,
+        "wave_phase_ms": {
+          "apply_ns": 122.41116450000001,
+          "column_ns": 576.975116,
+          "flux_ns": 347.3500085,
+          "launch_ns": 0.870174,
+          "merge_ns": 0.5607495,
+          "prepare_ns": 1.032407
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "f1ee25034423e2f7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 32928,
+          "contact_impulse_y": 22136983,
+          "contacts": 15714,
+          "hard_revision_changed_ticks": 22,
+          "moved_cells": 11010137,
+          "pair_events": 523,
+          "peak_fire_cells": 63,
+          "peak_steam_cells": 488,
+          "temperature_allocations": 0,
+          "visited_cells": 226208
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.041838,
+        "physical_hashes": [
+          "4db914e8dfefc704"
+        ],
+        "quiescent_hashes": [
+          "cb98a19612515c0d"
+        ],
+        "repeats": 2,
+        "scenario": "reactive",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.0297574999999997,
+        "tick_p50_ms_runs": [
+          3.099719,
+          2.959796
+        ],
+        "tick_p95_ms_runs": [
+          5.602577,
+          4.124501
+        ],
+        "tick_total_ms_mean": 759.3809615,
+        "wave_phase_ms": {
+          "apply_ns": 127.14314200000001,
+          "column_ns": 292.97771,
+          "flux_ns": 190.15277,
+          "launch_ns": 1.1143605,
+          "merge_ns": 1.041348,
+          "prepare_ns": 1.1392185000000001
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "bab8861a0fa67b95"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 163413,
+          "contact_impulse_y": 1641561,
+          "contacts": 8051,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 6579420,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 61440
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.0271605,
+        "physical_hashes": [
+          "122b32134c58f9f7"
+        ],
+        "quiescent_hashes": [
+          "3b1bc86593e11dae"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.837587,
+        "tick_p50_ms_runs": [
+          3.776869,
+          3.898305
+        ],
+        "tick_p95_ms_runs": [
+          4.218446,
+          4.489563
+        ],
+        "tick_total_ms_mean": 939.65734,
+        "wave_phase_ms": {
+          "apply_ns": 92.94962799999999,
+          "column_ns": 479.54830000000004,
+          "flux_ns": 285.82446649999997,
+          "launch_ns": 0.9461335,
+          "merge_ns": 0.588905,
+          "prepare_ns": 0.9298040000000001
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "bab8861a0fa67b95"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 163413,
+          "contact_impulse_y": 1641561,
+          "contacts": 8051,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 6579420,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 61440
+        },
+        "mask": "moving",
+        "mask_p50_ms_mean": 0.036058,
+        "physical_hashes": [
+          "122b32134c58f9f7"
+        ],
+        "quiescent_hashes": [
+          "3b1bc86593e11dae"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.8902465,
+        "tick_p50_ms_runs": [
+          2.690412,
+          3.090081
+        ],
+        "tick_p95_ms_runs": [
+          4.01207,
+          3.949255
+        ],
+        "tick_total_ms_mean": 718.875898,
+        "wave_phase_ms": {
+          "apply_ns": 112.051355,
+          "column_ns": 294.251152,
+          "flux_ns": 198.893999,
+          "launch_ns": 1.8587145,
+          "merge_ns": 1.0996774999999999,
+          "prepare_ns": 1.3985020000000001
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "9c01875fcc910b65"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5428456,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 61440
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.001723,
+        "physical_hashes": [
+          "659312dab7588bd8"
+        ],
+        "quiescent_hashes": [
+          "68c4759da5143d4b"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.6418245000000002,
+        "tick_p50_ms_runs": [
+          3.635843,
+          3.647806
+        ],
+        "tick_p95_ms_runs": [
+          4.022237,
+          5.84278
+        ],
+        "tick_total_ms_mean": 902.184708,
+        "wave_phase_ms": {
+          "apply_ns": 92.6224615,
+          "column_ns": 461.244273,
+          "flux_ns": 269.112793,
+          "launch_ns": 0.7608245,
+          "merge_ns": 0.571388,
+          "prepare_ns": 0.6869514999999999
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "9c01875fcc910b65"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 5428456,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 61440
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.001833,
+        "physical_hashes": [
+          "659312dab7588bd8"
+        ],
+        "quiescent_hashes": [
+          "68c4759da5143d4b"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.6617625,
+        "tick_p50_ms_runs": [
+          2.673319,
+          2.650206
+        ],
+        "tick_p95_ms_runs": [
+          4.022008,
+          3.851207
+        ],
+        "tick_total_ms_mean": 706.2442265,
+        "wave_phase_ms": {
+          "apply_ns": 103.746794,
+          "column_ns": 293.058534,
+          "flux_ns": 183.2193535,
+          "launch_ns": 1.927191,
+          "merge_ns": 1.596674,
+          "prepare_ns": 3.0594505
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "96d1d9189ad4f247"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -268976,
+          "contact_impulse_y": 768000,
+          "contacts": 4619,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 4578978,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 53856
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.0254225,
+        "physical_hashes": [
+          "53e52b63c806a2ef"
+        ],
+        "quiescent_hashes": [
+          "14840f8ab6924ab1"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.6526045,
+        "tick_p50_ms_runs": [
+          3.597651,
+          3.707558
+        ],
+        "tick_p95_ms_runs": [
+          4.24813,
+          6.439838
+        ],
+        "tick_total_ms_mean": 942.501212,
+        "wave_phase_ms": {
+          "apply_ns": 94.1585915,
+          "column_ns": 496.587014,
+          "flux_ns": 289.05888749999997,
+          "launch_ns": 0.1947275,
+          "merge_ns": 0.5436535,
+          "prepare_ns": 0.9140485
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "96d1d9189ad4f247"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": -268976,
+          "contact_impulse_y": 768000,
+          "contacts": 4619,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 4578978,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 53856
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.038156499999999996,
+        "physical_hashes": [
+          "53e52b63c806a2ef"
+        ],
+        "quiescent_hashes": [
+          "14840f8ab6924ab1"
+        ],
+        "repeats": 2,
+        "scenario": "stone",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 2.6984440000000003,
+        "tick_p50_ms_runs": [
+          2.733733,
+          2.663155
+        ],
+        "tick_p95_ms_runs": [
+          3.625185,
+          3.540295
+        ],
+        "tick_total_ms_mean": 678.4798049999999,
+        "wave_phase_ms": {
+          "apply_ns": 98.96166600000001,
+          "column_ns": 288.8489285,
+          "flux_ns": 193.5570515,
+          "launch_ns": 0.33489650000000004,
+          "merge_ns": 1.0435664999999998,
+          "prepare_ns": 1.348893
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      }
+    ],
+    "limitations": [
+      "Hosted standalone native timings, not owner or whole-application performance",
+      "Different mask scenarios change workload and are not optimization pairs",
+      "Equal cell content is weaker than equal full future-affecting state",
+      "Physical and quiescent hashes include Wave sleep/cache continuation state"
+    ],
+    "retained_mask_pairs": []
+  },
+  "analysis_source_sha256": "6ff27d2595b4953508d5a95d2f8497a3d6b8567de678d55bc89410ef4d881000",
+  "classification": "reduction of retained raw evidence",
+  "input_name": "native-results.jsonl",
+  "input_uncompressed_sha256": "c20ba7d30a9e56b53f79c2f9828a17bc2ee9c9e80c2aee9624753580d3e010db",
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "kind": "native",
+  "schema": "rr002.hydro-analysis.v1"
+}

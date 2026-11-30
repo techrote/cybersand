@@ -135,6 +135,8 @@ not establish physical Windows 11/NVIDIA appearance, sound or owner preference.
 
 ## Development
 
+The isolated [RAPIER-RENAISSANCE-002 applied physics research](docs/research/rapier-renaissance-002/README.md) provides source-bound workloads, mechanical quality measures and backend requirements. Its Draft/HOLD experiments do not replace the selected production dependency or establish owner-machine acceptance.
+
 **Current source, reviewed 2026-09-08:** this checkout preserves the acquired
 `web-demo-m11` history plus existing local work, checkpointed before the RAG
 rewrite as `126175c`. Inspect current HEAD/status; historical M11 `BUILD_ID` and

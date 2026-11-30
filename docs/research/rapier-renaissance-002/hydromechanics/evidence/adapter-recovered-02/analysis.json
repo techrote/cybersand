@@ -1,0 +1,246 @@
+{
+  "analysis": {
+    "max_native_model_area_delta": 5.136692467999637e-05,
+    "max_native_model_torque_delta": 5.8356171546591895e-05,
+    "native_model_comparison": [
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_single_phase0.00_angle0.00",
+        "model_area": 144.0,
+        "native_area": 144.0,
+        "torque_delta": -4.44089209850063e-16
+      },
+      {
+        "area_delta": 6.821210263296962e-13,
+        "fixture": "cover_horizontal_1_11_phase0.00_angle0.00",
+        "model_area": 135.66666666666669,
+        "native_area": 135.666666666666,
+        "torque_delta": -7.389644451905043e-16
+      },
+      {
+        "area_delta": -8.526512829121202e-14,
+        "fixture": "cover_horizontal_3_9_phase0.00_angle0.00",
+        "model_area": 138.23999999999992,
+        "native_area": 138.24,
+        "torque_delta": -0.0
+      },
+      {
+        "area_delta": -2.842170943040401e-14,
+        "fixture": "cover_vertical_1_23_phase0.00_angle0.00",
+        "model_area": 143.99999999999997,
+        "native_area": 144.0,
+        "torque_delta": -1.146105432781042e-14
+      },
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_single_phase0.00_angle0.30",
+        "model_area": 144.0,
+        "native_area": 144.0,
+        "torque_delta": 1.0658141036401503e-13
+      },
+      {
+        "area_delta": -1.3286202005247105e-05,
+        "fixture": "cover_horizontal_1_11_phase0.00_angle0.30",
+        "model_area": 144.639034993905,
+        "native_area": 144.639048280107,
+        "torque_delta": 1.0394998346541229e-05
+      },
+      {
+        "area_delta": -3.6864577509732044e-05,
+        "fixture": "cover_horizontal_3_9_phase0.00_angle0.30",
+        "model_area": 144.22229942634448,
+        "native_area": 144.222336290922,
+        "torque_delta": -2.0718888881887665e-05
+      },
+      {
+        "area_delta": 4.3455079349996595e-05,
+        "fixture": "cover_vertical_1_23_phase0.00_angle0.30",
+        "model_area": 144.11555440727636,
+        "native_area": 144.115510952197,
+        "torque_delta": -5.250689392077845e-05
+      },
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_single_phase0.25_angle0.00",
+        "model_area": 144.0,
+        "native_area": 144.0,
+        "torque_delta": -4.44089209850063e-16
+      },
+      {
+        "area_delta": 6.536993168992922e-13,
+        "fixture": "cover_horizontal_1_11_phase0.25_angle0.00",
+        "model_area": 146.66666666666666,
+        "native_area": 146.666666666666,
+        "torque_delta": -7.389644451905043e-16
+      },
+      {
+        "area_delta": -8.526512829121202e-14,
+        "fixture": "cover_horizontal_3_9_phase0.25_angle0.00",
+        "model_area": 149.0399999999999,
+        "native_area": 149.04,
+        "torque_delta": -8.88178419700125e-16
+      },
+      {
+        "area_delta": -2.842170943040401e-14,
+        "fixture": "cover_vertical_1_23_phase0.25_angle0.00",
+        "model_area": 143.99999999999997,
+        "native_area": 144.0,
+        "torque_delta": -1.146105432781042e-14
+      },
+      {
+        "area_delta": -8.526512829121202e-14,
+        "fixture": "cover_single_phase0.25_angle0.30",
+        "model_area": 150.7328254698269,
+        "native_area": 150.732825469827,
+        "torque_delta": 7.638334409421077e-14
+      },
+      {
+        "area_delta": -1.5184230392151221e-05,
+        "fixture": "cover_horizontal_1_11_phase0.25_angle0.30",
+        "model_area": 149.6569984662426,
+        "native_area": 149.657013650473,
+        "torque_delta": 1.2700003233945267e-05
+      },
+      {
+        "area_delta": -4.8045692750520175e-05,
+        "fixture": "cover_horizontal_3_9_phase0.25_angle0.30",
+        "model_area": 150.41084817465025,
+        "native_area": 150.410896220343,
+        "torque_delta": -1.9746264857900542e-05
+      },
+      {
+        "area_delta": 3.904673471311071e-05,
+        "fixture": "cover_vertical_1_23_phase0.25_angle0.30",
+        "model_area": 150.7775489838847,
+        "native_area": 150.77750993715,
+        "torque_delta": -5.6778082599961976e-05
+      },
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_single_phase0.50_angle0.00",
+        "model_area": 144.0,
+        "native_area": 144.0,
+        "torque_delta": -4.44089209850063e-16
+      },
+      {
+        "area_delta": 6.252776074688882e-13,
+        "fixture": "cover_horizontal_1_11_phase0.50_angle0.00",
+        "model_area": 157.66666666666663,
+        "native_area": 157.666666666666,
+        "torque_delta": -1.6271428648906293e-15
+      },
+      {
+        "area_delta": -1.4210854715202004e-13,
+        "fixture": "cover_horizontal_3_9_phase0.50_angle0.00",
+        "model_area": 159.83999999999986,
+        "native_area": 159.84,
+        "torque_delta": -8.88178419700125e-16
+      },
+      {
+        "area_delta": -2.842170943040401e-14,
+        "fixture": "cover_vertical_1_23_phase0.50_angle0.00",
+        "model_area": 143.99999999999997,
+        "native_area": 144.0,
+        "torque_delta": -1.146105432781042e-14
+      },
+      {
+        "area_delta": -2.5579538487363607e-13,
+        "fixture": "cover_single_phase0.50_angle0.30",
+        "model_area": 157.44293948057174,
+        "native_area": 157.442939480572,
+        "torque_delta": 8.704148513061227e-14
+      },
+      {
+        "area_delta": -1.5184231102693957e-05,
+        "fixture": "cover_horizontal_1_11_phase0.50_angle0.30",
+        "model_area": 156.9903317995759,
+        "native_area": 156.990346983807,
+        "torque_delta": 1.3317551196934119e-05
+      },
+      {
+        "area_delta": -4.5776367016969743e-05,
+        "fixture": "cover_horizontal_3_9_phase0.50_angle0.30",
+        "model_area": 157.435483566042,
+        "native_area": 157.435529342409,
+        "torque_delta": -1.8901536407156527e-05
+      },
+      {
+        "area_delta": 3.904673422994165e-05,
+        "fixture": "cover_vertical_1_23_phase0.50_angle0.30",
+        "model_area": 157.32886558635823,
+        "native_area": 157.328826539624,
+        "torque_delta": -5.598090253400301e-05
+      },
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_single_phase0.75_angle0.00",
+        "model_area": 156.0,
+        "native_area": 156.0,
+        "torque_delta": -4.44089209850063e-16
+      },
+      {
+        "area_delta": 5.968558980384842e-13,
+        "fixture": "cover_horizontal_1_11_phase0.75_angle0.00",
+        "model_area": 168.6666666666666,
+        "native_area": 168.666666666666,
+        "torque_delta": -7.389644451905043e-16
+      },
+      {
+        "area_delta": -1.1368683772161603e-13,
+        "fixture": "cover_horizontal_3_9_phase0.75_angle0.00",
+        "model_area": 170.63999999999987,
+        "native_area": 170.64,
+        "torque_delta": 5.897504706808835e-16
+      },
+      {
+        "area_delta": 0.0,
+        "fixture": "cover_vertical_1_23_phase0.75_angle0.00",
+        "model_area": 156.0,
+        "native_area": 156.0,
+        "torque_delta": -9.68469748841017e-15
+      },
+      {
+        "area_delta": 5.684341886080802e-14,
+        "fixture": "cover_single_phase0.75_angle0.30",
+        "model_area": 163.09013355682205,
+        "native_area": 163.090133556822,
+        "torque_delta": 7.105427357601002e-14
+      },
+      {
+        "area_delta": -9.49014389561853e-06,
+        "fixture": "cover_horizontal_1_11_phase0.75_angle0.30",
+        "model_area": 162.35178021569212,
+        "native_area": 162.351789705836,
+        "torque_delta": 1.554939592196547e-05
+      },
+      {
+        "area_delta": -5.136692467999637e-05,
+        "fixture": "cover_horizontal_3_9_phase0.75_angle0.30",
+        "model_area": 162.97908801705032,
+        "native_area": 162.979139383975,
+        "torque_delta": -1.7592194721416377e-05
+      },
+      {
+        "area_delta": 3.283886613303366e-05,
+        "fixture": "cover_vertical_1_23_phase0.75_angle0.30",
+        "model_area": 163.31095496335814,
+        "native_area": 163.310922124492,
+        "torque_delta": -5.8356171546591895e-05
+      }
+    ],
+    "wall_control": {
+      "area_ratio": 0.5,
+      "same_body_mask": true,
+      "same_immediate_census": true,
+      "same_water_quantity": true,
+      "torque_delta": 27.456
+    }
+  },
+  "analysis_source_sha256": "6ff27d2595b4953508d5a95d2f8497a3d6b8567de678d55bc89410ef4d881000",
+  "classification": "reduction of retained raw evidence",
+  "input_name": "adapter-results.jsonl",
+  "input_uncompressed_sha256": "4edf6378936b12bbf1b2eb8117b08571520d39745876b76b262c34ae4152ddf1",
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "kind": "adapter",
+  "schema": "rr002.hydro-analysis.v1"
+}

@@ -67,8 +67,11 @@ function Run-Bounded([string[]]$Arguments,[string]$Name,[int]$Seconds) {
     $timedOut = -not $process.WaitForExit($Seconds*1000)
     if ($timedOut) { Stop-Process -Id $process.Id -Force; $process.WaitForExit() }
     $watch.Stop()
+    $diagnostics = (Get-Content -LiteralPath $stdout -Raw) + "`n" + (Get-Content -LiteralPath $stderr -Raw)
+    $errorLines = @($diagnostics -split '\r?\n' | Where-Object { $_ -match 'SCRIPT ERROR:|ERROR:' })
     return [ordered]@{ arguments=$Arguments; exit_code=$process.ExitCode; timed_out=$timedOut;
-        wall_seconds=$watch.Elapsed.TotalSeconds; stdout_sha256=(Hash $stdout); stderr_sha256=(Hash $stderr) }
+        wall_seconds=$watch.Elapsed.TotalSeconds; stdout_sha256=(Hash $stdout); stderr_sha256=(Hash $stderr);
+        runtime_error_lines=$errorLines }
 }
 $record = [ordered]@{
     schema='rr002-windows-owner-run-v1'; disposition='Draft/HOLD'; owner_physical_acceptance_recorded=$false;
@@ -83,7 +86,7 @@ $record = [ordered]@{
 }
 try {
     $record.import = Run-Bounded @('--headless','--audio-driver','Dummy','--path',$project,'--editor','--import','--quit') 'import' 180
-    if ($record.import.exit_code -ne 0 -or $record.import.timed_out) { throw 'Research project import failed.' }
+    if ($record.import.exit_code -ne 0 -or $record.import.timed_out -or @($record.import.runtime_error_lines).Count -gt 0) { throw 'Research project import failed.' }
     $arguments = @('--audio-driver','Dummy','--render-thread','safe','--path',$project,'--script',$probe)
     if ($Headless) { $arguments = @('--headless') + $arguments }
     $arguments += @('--',('--rr002-config=' + $configPath),('--rr002-output=' + $resultPath))
@@ -93,7 +96,16 @@ try {
     if (Test-Path -LiteralPath $resultPath) {
         $result = Get-Content -LiteralPath $resultPath -Raw | ConvertFrom-Json
         $record.result_sha256 = Hash $resultPath
-        $record.checks_passed = ($record.execution.exit_code -eq 0 -and -not $record.execution.timed_out -and @($result.failures).Count -eq 0 -and $result.worker_joined)
+        $complete = $true
+        if ($config.PSObject.Properties.Name -contains 'terrain_edit' -and $config.terrain_edit) {
+            $complete = ($result.terrain_edit.PSObject.Properties.Name -contains 'completed' -and $result.terrain_edit.completed)
+        }
+        if ($Interactive) { $complete = ($complete -and $result.owner_interactive.PSObject.Properties.Name -contains 'manual_end') }
+        if ($config.PSObject.Properties.Name -contains 'longitudinal_cycles' -and $config.longitudinal_cycles -gt 0) {
+            $complete = ($complete -and $result.PSObject.Properties.Name -contains 'longitudinal' -and $result.longitudinal.completed)
+        }
+        $record.requested_procedures_complete = $complete
+        $record.checks_passed = ($record.execution.exit_code -eq 0 -and -not $record.execution.timed_out -and @($result.failures).Count -eq 0 -and $result.worker_joined -and @($record.execution.runtime_error_lines).Count -eq 0 -and $complete)
     }
 } catch {
     $record.failure = $_.Exception.Message

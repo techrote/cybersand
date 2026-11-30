@@ -1,0 +1,22 @@
+{
+  "schema": "rr002-execution-notes-v1",
+  "date": "2026-11-30",
+  "scope": "Supplementary provenance; original raw records are unchanged",
+  "contention_reports": [
+    {
+      "reported_by": "structural investigator",
+      "reported_interval_utc": [
+        "2026-11-30T16:09:00Z",
+        "2026-11-30T16:10:00Z"
+      ],
+      "interval_precision": "Approximate; investigator stated execution ended before 16:09:52 UTC",
+      "work": "Brief single-process pure-Python geometry reference regeneration; no Godot/native runtime work",
+      "overlapping_record": "allocator-spaces-principal-01.json.gz",
+      "record_interval_utc": [
+        "2026-11-30T16:09:30.955011Z",
+        "2026-11-30T16:09:33.206670Z"
+      ],
+      "interpretation": "Resource-mechanism evidence is retained. Do not claim allocator wall-time improvement from this batch. Earlier energy/packing/layout/topology batches ended before the reported interval; all hosted runs still have uncontrolled unrelated machine load."
+    }
+  ]
+}

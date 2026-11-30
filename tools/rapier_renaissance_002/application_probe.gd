@@ -1,6 +1,7 @@
 extends SceneTree
 # Research-only observer around ordinary Workbench owners; reconstructed v2.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const WaterScenes = preload("res://scripts/workbench_water_comparison_scenes.gd")
 const LIMIT_MS := 180000
 
 class ObservedMain extends "res://scripts/main.gd":
@@ -17,10 +18,27 @@ class ObservedMain extends "res://scripts/main.gd":
 	var rows: Array[Dictionary] = []
 	var physics_callbacks: Array = []
 	var process_callbacks: Array = []
+	var physics_callbacks_seen := 0
+	var process_callbacks_seen := 0
 	var apply_usec := 0
 	var action: Dictionary = {}
 	var errors: Array[String] = []
 	var pause_receipt: Dictionary = {}
+	var trace_stride := 1
+	var callback_timing := true
+	var completed_observations := 0
+	var response_totals: Dictionary = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"age_histogram":{}}
+	var journal: FileAccess
+	var journal_cycle := 0
+
+	func reset_observation_arrays() -> void:
+		rows = []
+		physics_callbacks = []
+		process_callbacks = []
+		physics_callbacks_seen = 0
+		process_callbacks_seen = 0
+		completed_observations = 0
+		response_totals = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"age_histogram":{}}
 
 	func pause_after_callback() -> void:
 		var tick: int = physical_actor_session.tick if physical_actor_session != null else -1
@@ -41,14 +59,18 @@ class ObservedMain extends "res://scripts/main.gd":
 	func _physics_process(delta: float) -> void:
 		var t: int = Time.get_ticks_usec()
 		super._physics_process(delta)
-		if capture and detailed and started>0 and physics_callbacks.size()<36000:
-			physics_callbacks.append([t,Time.get_ticks_usec()-t])
+		if capture and started>0:
+			physics_callbacks_seen += 1
+			if detailed and callback_timing and physics_callbacks.size()<36000:
+				physics_callbacks.append([t,Time.get_ticks_usec()-t])
 
 	func _process(delta: float) -> void:
 		var t: int = Time.get_ticks_usec()
 		super._process(delta)
-		if capture and detailed and started>0 and process_callbacks.size()<36000:
-			process_callbacks.append([t,Time.get_ticks_usec()-t])
+		if capture and started>0:
+			process_callbacks_seen += 1
+			if detailed and callback_timing and process_callbacks.size()<36000:
+				process_callbacks.append([t,Time.get_ticks_usec()-t])
 
 	func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -> void:
 		var t: int = Time.get_ticks_usec()
@@ -62,6 +84,8 @@ class ObservedMain extends "res://scripts/main.gd":
 		if detailed and not rows.is_empty() and physical_actor_session!=null \
 				and int(rows.back().step)==physical_actor_session.tick and not rows.back().has("publish_body_usec"):
 			rows.back()["publish_body_usec"] = Time.get_ticks_usec()-t
+			rows.back()["publish_body_started_usec"] = t
+			rows.back()["publish_body_completed_usec"] = Time.get_ticks_usec()
 			rows.back()["publication_timer_scope"] = "after_this_completed_step"
 
 	func _record_completed_playable_course_step() -> void:
@@ -77,6 +101,25 @@ class ObservedMain extends "res://scripts/main.gd":
 		if started==0:
 			started = now
 			native_start = observed_snapshot.tick_index if observed_snapshot!=null else -1
+		completed_observations += 1
+		if tick!=begin_step+completed_observations:
+			errors.append("nonconsecutive completed physical step")
+			capture = false
+			pause_after_callback.call_deferred()
+			return
+		if detailed:
+			var live_bridge: Variant = physical_actor_session.bridge
+			var matched: bool = observed_snapshot!=null \
+				and int(live_bridge.last_application.get("snapshot",-1))==observed_snapshot.serial \
+				and observed_snapshot.rigid_body_epoch==live_bridge._epoch
+			response_totals["associated_batches" if matched else "unassociated_batches"] += 1
+			for live_response: Dictionary in live_bridge.last_application.get("bodies",[]):
+				response_totals.body_actions += 1
+				if live_response.has("refusal"): response_totals.refusals += 1
+				if matched and live_response.has("age"):
+					var age: String = str(live_response.age)
+					response_totals.age_histogram[age] = int(response_totals.age_histogram.get(age,0))+1
+		if trace_stride>1 and tick<end_step and posmod(tick-begin_step,trace_stride)!=0: return
 		if rows.size()>=36000:
 			errors.append("observation capacity")
 			capture = false
@@ -104,6 +147,14 @@ class ObservedMain extends "res://scripts/main.gd":
 					"scanned_cells":s.scanned_last_tick,"active_blocks":s.active_blocks_last_tick,
 					"eligible_blocks":s.eligible_blocks_last_tick,"scheduler_jobs":s.scheduler_jobs_last_tick,
 					"native_worker_request":s.native_worker_request,"native_worker_capacity":s.scheduler_thread_capacity_hint})
+				var wave: Dictionary = s.lab_context.get("wave_flow",{})
+				var wave_observation: Dictionary = {}
+				for key: String in ["enabled","workers_requested","workers_observed","maximum_participants",
+						"ticks","rounds","last_tasks","last_solved_chunks","storage_bytes","capacity_refusals",
+						"resident_cell_bytes","active_chunks","chunks","water_quantity","water_cells","completed_tick"]:
+					if wave.has(key): wave_observation[key] = wave[key]
+				row["wave_flow"] = wave_observation
+				row["material_phase_jobs"] = s.scheduler_jobs_last_tick
 			var b: Variant = physical_actor_session.bridge
 			var associated: bool = observed_snapshot!=null \
 				and int(b.last_application.get("snapshot",-1))==observed_snapshot.serial \
@@ -136,6 +187,9 @@ class ObservedMain extends "res://scripts/main.gd":
 					errors.append("nonfinite authoritative body state")
 			row["body_states"] = states
 		rows.append(row)
+		if journal!=null:
+			journal.store_line(JSON.stringify({"event":"sample","cycle":journal_cycle,"row":row}))
+			journal.flush()
 		if tick>=end_step:
 			finished = now
 			native_end = observed_snapshot.tick_index if observed_snapshot!=null else -1
@@ -181,6 +235,7 @@ func recipe() -> Dictionary:
 	var family: String = str(config.get("family","empty"))
 	if family=="mixed_workshop": return Setup.mixed_actor_workshop(policy)
 	if family=="water_reference": return Setup.water_evaluation(policy)
+	if family=="water_impacts": return WaterScenes.create("impacts",policy)
 	var extent: int = int(config.get("extent",512))
 	var data := Setup.fresh(policy,Vector2i(extent,extent))
 	var count: int = int(config.get("actors",1))
@@ -232,6 +287,7 @@ func workload_inventory() -> Dictionary:
 		"applied_liquid_policy":host.shared_workbench.applied.get("liquid_policy",[]),
 		"fire_enabled":host.shared_workbench.applied.get("fire",false),
 		"fixed_dt_seconds":host.rapier_bridge.fixed_delta(),"wait_native_sample":host.engine_lab_wait_native_sample,
+		"physics_callback_target_hz":Engine.physics_ticks_per_second,"main_loop_fps_cap":Engine.max_fps,
 		"independent_coupling_observed":host.simulation_worker._independent_coupling,
 		"pixel_pacing":host.simulation_worker.engine_lab_pixel_pacing(),
 		"wave_context":host.tower_context.get("wave_flow",{}).duplicate(true),
@@ -266,6 +322,118 @@ func terrain_receipt() -> Dictionary:
 		"paint":host.simulation_worker.paint_state(),"native":snapshot_receipt(),
 		"physical_tick":host.physical_actor_session.tick,"manual_steps":host.rapier_bridge.manual_step_count()}
 
+func all_body_states() -> Array[Dictionary]:
+	var states: Array[Dictionary] = []
+	for rid: RID in host.physical_actor_session.bridge._body_rids:
+		var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var angular: float = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
+		states.append({"position":[pose.origin.x,pose.origin.y],"angle":pose.get_rotation(),
+			"velocity":[velocity.x,velocity.y],"angular_velocity":angular,
+			"sleeping":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)})
+		check(pose.is_finite() and velocity.is_finite() and is_finite(angular),"finite longitudinal body state")
+	return states
+
+func world_receipt() -> Dictionary:
+	var snapshot: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
+	var wave: Dictionary = snapshot.lab_context.get("wave_flow",{})
+	return {"native":snapshot_receipt(),"world_generation":snapshot.render_world_generation,
+		"water_quantity":wave.get("water_quantity",""),"wave_rounds":wave.get("rounds",-1),
+		"wave_ticks":wave.get("ticks",-1),"wave_storage_bytes":wave.get("storage_bytes",-1),
+		"godot_static_memory_bytes":OS.get_static_memory_usage()}
+
+func progress_checkpoint(phase: String, records: Array[Dictionary]) -> void:
+	var receipt: Dictionary = {"schema":"rr002-longitudinal-progress-v1","phase":phase,
+		"elapsed_usec":Time.get_ticks_usec()-script_started,"checks":checks,"failures":failures,"cycles":records}
+	var file := FileAccess.open(output.get_base_dir().path_join("progress.json"),FileAccess.WRITE)
+	if file!=null: file.store_string(JSON.stringify(receipt,"\t")+"\n")
+	if host.journal!=null:
+		host.journal.store_line(JSON.stringify({"event":"progress","phase":phase,"completed_cycles":records.size(),
+			"elapsed_usec":receipt.elapsed_usec,"checks":checks,"failures":failures}))
+		host.journal.flush()
+
+func longitudinal_cycles() -> Dictionary:
+	var count: int = clampi(int(config.get("longitudinal_cycles",0)),0,120)
+	var warmup: int = clampi(int(config.get("cycle_warmup_steps",30)),1,600)
+	var measured: int = clampi(int(config.get("cycle_measurement_steps",120)),2,3600)
+	var records: Array[Dictionary] = []
+	var ui: Control = host.shared_workbench
+	if not check(str(config.get("family",""))=="water_impacts" and ui.applied.actors.size()==4,
+		"longitudinal reset oracle uses the four-barrel accepted impacts recipe"):
+		return {"completed":false,"cycles":records}
+	for cycle: int in range(count):
+		if not failures.is_empty(): break
+		var selected: int = cycle%4+1
+		var before_epoch: int = host._physical_epoch
+		var before_world: Dictionary = world_receipt()
+		var before_states: Array[Dictionary] = all_body_states()
+		check(ui.select_instance(selected),"public longitudinal actor selection")
+		var reset_started: int = Time.get_ticks_usec()
+		var admitted: bool = ui.reset_selected()
+		var record: Dictionary = {"cycle":cycle+1,"selected_actor":selected,"before_world":before_world,
+			"before_states":before_states,"reset_admitted":admitted}
+		if not check(admitted,"public Reset selected admitted: "+ui.message):
+			records.append(record)
+			break
+		var adopted: bool = await until(func() -> bool:
+			var s: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
+			return host._physical_epoch>before_epoch and host.pending_microscenario_apply.is_empty() \
+				and not ui.busy() and host._physical_terrain_ready and s.paused and s.rigid_body_epoch==host._physical_epoch,30000)
+		record["reset_adoption_usec"] = Time.get_ticks_usec()-reset_started
+		if not check(adopted,"reset adopts fresh paused native and physical owner"):
+			records.append(record)
+			break
+		record["after_world"] = world_receipt()
+		record["after_states"] = all_body_states()
+		record["new_epoch"] = host._physical_epoch
+		var quantity_observed: bool = not str(before_world.water_quantity).is_empty() \
+			and not str(record.after_world.water_quantity).is_empty()
+		record["water_quantity_observed"] = quantity_observed
+		if quantity_observed:
+			record["water_quantity_equal"] = before_world.water_quantity==record.after_world.water_quantity
+			record["water_quantity_delta"] = int(str(record.after_world.water_quantity))-int(str(before_world.water_quantity))
+		var authored: Array = ui.applied.actors[selected-1].spawn
+		var selected_pose: Array = record.after_states[selected-1].position
+		record["selected_spawn_error_pixels"] = Vector2(authored[0],authored[1]).distance_to(Vector2(selected_pose[0],selected_pose[1]))
+		check(float(record.selected_spawn_error_pixels)<0.001,"selected barrel returns to authored spawn")
+		var peer_displacement := 0.0
+		for peer: int in range(4):
+			if peer==selected-1: continue
+			var a: Array = before_states[peer].position
+			var b: Array = record.after_states[peer].position
+			peer_displacement = maxf(peer_displacement,Vector2(a[0],a[1]).distance_to(Vector2(b[0],b[1])))
+		record["maximum_peer_position_change_pixels"] = peer_displacement
+		check(peer_displacement<0.001,"reset retains unselected paused barrel positions")
+		if not failures.is_empty():
+			records.append(record)
+			break
+		host.reset_observation_arrays()
+		host.journal_cycle = cycle+1
+		host.begin_step = host.physical_actor_session.tick+warmup
+		host.end_step = host.begin_step+measured
+		host.started = 0
+		host.finished = 0
+		host.capture = true
+		check(ui.toggle_pause() and not host.paused,"public cycle Play admitted")
+		var completed: bool = await until(func() -> bool: return not host.capture,180000)
+		check(completed and host.completed_observations==measured,"cycle completed actual requested steps")
+		check(await until(func() -> bool:
+			return host.paused and host.simulation_worker.take_latest_snapshot(0).paused and not ui.busy(),10000),
+			"cycle public Pause acknowledged")
+		record["actual_physical_steps"] = host.completed_observations
+		record["window_wall_usec"] = host.finished-host.started
+		record["samples"] = host.rows
+		record["response_totals"] = host.response_totals.duplicate(true)
+		record["world_after_window"] = world_receipt()
+		record["lifecycle"] = await lifecycle()
+		check(host.errors.is_empty() and not host.simulation_worker.has_failed(),"longitudinal owners remain healthy")
+		records.append(record)
+		progress_checkpoint("cycles",records)
+	progress_checkpoint("complete" if failures.is_empty() and records.size()==count else "failed",records)
+	return {"requested_cycles":count,"completed":failures.is_empty() and records.size()==count,
+		"scope":"continuous initial World followed by public retained-cell actor resets; owner epochs and native Worlds are recorded separately",
+		"cycles":records}
+
 func terrain_edit_and_authored_reload() -> Dictionary:
 	# This procedure authors a floor cut through the public brush path. It never
 	# edits a body pose, calls a native paint method directly or forces a wake.
@@ -297,9 +465,7 @@ func terrain_edit_and_authored_reload() -> Dictionary:
 	if not installed: return record
 	var after_steps: int = clampi(int(config.get("post_edit_steps",30)),30,120)
 	var first: int = host.physical_actor_session.tick
-	host.rows = []
-	host.physics_callbacks = []
-	host.process_callbacks = []
+	host.reset_observation_arrays()
 	host.started = Time.get_ticks_usec()
 	host.finished = 0
 	host.begin_step = first
@@ -349,6 +515,7 @@ func terrain_edit_and_authored_reload() -> Dictionary:
 	record["reload_spawn_error_pixels"] = loaded_position.distance_to(admitted_position)
 	check(float(record.reload_spawn_error_pixels)<0.001,
 		"authored reload restores admitted spawn rather than the evolved live pose")
+	record["completed"] = failures.is_empty()
 	return record
 
 func lifecycle() -> Dictionary:
@@ -418,7 +585,9 @@ func _run() -> void:
 		return
 	var warmup: int = int(config.get("warmup_steps",180))
 	var measured: int = int(config.get("measurement_steps",300))
-	if not check(warmup>=1 and measured>=2 and warmup+measured<=36000,"bounded requested steps"):
+	var stride: int = clampi(int(config.get("trace_stride",1)),1,600)
+	if not check(warmup>=1 and measured>=2 and warmup+measured<=240000 \
+		and ceili(float(measured)/float(stride))<=36000,"bounded requested steps and retained sample count"):
 		await finish()
 		return
 	ProjectSettings.set_setting("cybersand/native_worker_threads",int(config.get("native_workers",0)))
@@ -450,8 +619,13 @@ func _run() -> void:
 		await finish()
 		return
 	result["admission_usec"] = Time.get_ticks_usec()-admission_start
+	if config.has("physics_callback_hz"):
+		host.engine_lab_set_rapier_hz(int(config.physics_callback_hz))
 	result["workload"] = workload_inventory()
 	result["recipe"] = setup
+	result["randomization"] = {"authored_seed":null,
+		"policy":"No random fixture generation; fixed authored cells and spawns. Native ordinary cell randomness derives from x, y, tick and stream.",
+		"source":"native/src/world.cpp::World::deterministic_random; no user seed parameter in Setup-v2"}
 	if empty:
 		await empty_native_window(warmup,measured)
 		await finish()
@@ -462,23 +636,35 @@ func _run() -> void:
 	host.begin_step = first+warmup
 	host.end_step = first+warmup+measured
 	host.detailed = bool(config.get("detailed",true))
+	host.trace_stride = stride
+	host.callback_timing = bool(config.get("callback_timing",true))
 	host.body_limit = clampi(int(config.get("body_trace_limit",1)),0,128)
+	if bool(config.get("journal",false)):
+		host.journal = FileAccess.open(output.get_base_dir().path_join("step-journal.jsonl"),FileAccess.WRITE)
+		check(host.journal!=null,"durable step journal opened")
+		if host.journal!=null:
+			host.journal.store_line(JSON.stringify({"event":"begin","schema":"rr002-step-journal-v1","config":config}))
+			host.journal.flush()
 	host.capture = true
 	if bool(config.get("pilot",false)):
 		host.action = {"move":Vector2(0.25,-0.5),"trim":0.0,"primary":false,"effort":1.0}
 	if check(ui.toggle_pause() and not host.paused,"public Play admitted"):
-		var completed: bool = await until(func() -> bool: return not host.capture)
-		check(completed and host.rows.size()==measured,"bounded physical window completed")
+		var window_limit: int = clampi(int(config.get("window_timeout_seconds",180)),5,7200)*1000
+		var completed: bool = await until(func() -> bool: return not host.capture,window_limit)
+		check(completed and host.completed_observations==measured,"bounded physical window completed")
 	if not host.paused:
 		check(await until(func() -> bool: return host.paused,5000),"public Pause follows callback")
 	check(await until(func() -> bool:
 		return host.simulation_worker.take_latest_snapshot(0).paused and not ui.busy()),"terminal native pause acknowledged")
-	result.merge({"steps":host.rows,"actual_physical_steps":host.rows.size(),
+	result.merge({"steps":host.rows,"actual_physical_steps":host.completed_observations,
+		"trace_stride":host.trace_stride,"response_totals":host.response_totals.duplicate(true),
+		"physics_callbacks_seen":host.physics_callbacks_seen,"process_callbacks_seen":host.process_callbacks_seen,
+		"callback_sample_capacity":36000,
 		"physics_callbacks":host.physics_callbacks,"process_callbacks":host.process_callbacks,
 		"measurement_started_usec":host.started,"measurement_finished_usec":host.finished,
 		"native_tick_start":host.native_start,"native_tick_end":host.native_end,
 		"observer_errors":host.errors,"pause_receipt":host.pause_receipt})
-	check(host.errors.is_empty(),"bounded observer and finite body states")
+	check(host.errors.is_empty(),"no observer errors; finite-state scope follows recorded body samples")
 	check(not host.simulation_worker.has_failed(),"native owner healthy")
 	var checkpoint := FileAccess.open(output,FileAccess.WRITE)
 	if checkpoint!=null:
@@ -487,6 +673,8 @@ func _run() -> void:
 	if bool(config.get("lifecycle",true)) and failures.is_empty(): result["lifecycle"] = await lifecycle()
 	if bool(config.get("terrain_edit",false)) and failures.is_empty():
 		result["terrain_edit"] = await terrain_edit_and_authored_reload()
+	if int(config.get("longitudinal_cycles",0))>0 and failures.is_empty():
+		result["longitudinal"] = await longitudinal_cycles()
 	var hold: int = clampi(int(config.get("owner_hold_seconds",0)),0,900)
 	if hold>0 and failures.is_empty():
 		result["owner_interactive"] = {"requested_seconds":hold,"manual_start":host.rapier_bridge.manual_step_count(),
@@ -503,6 +691,9 @@ func finish() -> void:
 		"rendered_frames":Engine.get_frames_drawn(),"app_source":OS.get_environment("RR002_APP_SOURCE"),
 		"evidence_class":"measured-current-host","disposition":"Draft/HOLD research"})
 	if is_instance_valid(host):
+		if host.journal!=null:
+			host.journal.store_line(JSON.stringify({"event":"finish","checks":checks,"failures":failures}))
+			host.journal.close()
 		var worker: Variant = host.simulation_worker
 		host.queue_free()
 		await process_frame

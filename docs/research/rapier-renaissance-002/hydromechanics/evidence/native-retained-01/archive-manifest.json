@@ -1,0 +1,61 @@
+{
+  "archiver_sha256": "52daec7a339632476fd930bb5ab8e117ae03319f158d11f04e97fc7010d6a08d",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 16083,
+      "original_name": "analysis.json",
+      "original_sha256": "bb3f7a06ccbc7cc5f5ce19e4031df50416ffc65192bcbeaa558c5d34ad0de437",
+      "stored_bytes": 16083,
+      "stored_name": "analysis.json",
+      "stored_sha256": "bb3f7a06ccbc7cc5f5ce19e4031df50416ffc65192bcbeaa558c5d34ad0de437"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 3,
+      "original_name": "native-failures.json",
+      "original_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stored_bytes": 3,
+      "stored_name": "native-failures.json",
+      "stored_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 13751,
+      "original_name": "native-metadata.json",
+      "original_sha256": "007b64deb764ae9ecec544b89ff610c0bb7143eef7521952482b538295e9410b",
+      "stored_bytes": 13751,
+      "stored_name": "native-metadata.json",
+      "stored_sha256": "007b64deb764ae9ecec544b89ff610c0bb7143eef7521952482b538295e9410b"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 297313,
+      "original_name": "native-results.jsonl",
+      "original_sha256": "27d4b161bf59ca6bdf40eb3b6417888f38698aea2e43bd7ca7de173b4d3a5282",
+      "stored_bytes": 47474,
+      "stored_name": "native-results.jsonl.gz",
+      "stored_sha256": "b9267e0d2f2fb6574dc81f09b3c40715da166a22f4bdcec79bc3b7ab6105953e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 10896,
+      "original_name": "native-water-probe.cpp",
+      "original_sha256": "758688634ea177eb5e34e057715aac42a920c1ed8a9d61653bce2a045224046f",
+      "stored_bytes": 10896,
+      "stored_name": "native-water-probe.cpp",
+      "stored_sha256": "758688634ea177eb5e34e057715aac42a920c1ed8a9d61653bce2a045224046f"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 7321,
+      "original_name": "native-water-runner.py",
+      "original_sha256": "290711db5fd9e6a2c429ef0c91277e53192fbd780448c6178296ca6efabfeb0d",
+      "stored_bytes": 7321,
+      "stored_name": "native-water-runner.py",
+      "stored_sha256": "290711db5fd9e6a2c429ef0c91277e53192fbd780448c6178296ca6efabfeb0d"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "native-retained-01"
+}

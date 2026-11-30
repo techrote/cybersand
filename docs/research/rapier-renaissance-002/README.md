@@ -25,16 +25,31 @@ The primary application control is accepted main `2e8d81dd9510657e537e52a6e9e493
 
 ## Navigation
 
-- [Methodology and common evidence contract](methodology.md)
-- [Frozen programme and runtime identities](source-identities.json)
+| Record | Research purpose |
+| --- | --- |
+| [Workload atlas](workload-atlas.md) / [machine-readable axes](workload-atlas.json) | Everyday, adversarial and future workload definitions; fresh hosted application measurements |
+| [Methodology](methodology.md) | Evidence classes, causal controls and observation limits |
+| [Exact source/runtime identities](source-identities.json) | Accepted control and separately frozen active development |
+| [Application experiment protocol](application-protocol.md) | Ordinary Workbench observation, source custody and public lifecycle controls |
+| [Structural dossier](structural/README.md) | ObjectShard, geometry, mutation, splitting and lifecycle |
+| [Hydromechanics dossier](hydromechanics/README.md) | Native Water, supplementary Pixelboats, force integration and dynamic quality |
+| [Computational dossier](computational/README.md) | Scheduling, actual worker controls, interface costs and scaling |
+| [Mechanical quality framework](mechanical-quality.md) | Quantitative definitions, physical controls and repeatable owner procedures |
+| [Backend requirements](backend-requirements.md) | Mandatory contracts, quality, reliability, performance and strategic capabilities |
+| [Owner research instructions](../../../tools/rapier_renaissance_002/owner/README.md) | Portable Windows fixture execution and physical evaluation |
+| [Execution continuity](execution-continuity.md) | Executor loss, recoverable checkpoints and evidence that could not be retained |
 
-The workload atlas, research apparatus, specialist dossiers, result archive, backend requirements, architecture hypotheses and owner research instructions are being assembled here. Each substantive checkpoint is committed on the isolated research branch.
+The synthesis, architecture alternatives and prioritised successor register are being developed as further causal experiments finish. Substantive source and raw-evidence checkpoints are committed throughout the session. [Draft/HOLD PR #809](https://github.com/techrote/cybersand/pull/809) is the review route; no mainline merge is performed.
 
 ## Accepted runtime control
 
 The inspected accepted control is Godot `4.7.stable.official.5b4e0cb0f`, Godot Rapier addon `v0.35.2`, with the selected Windows/Linux x86-64 cooperative deferred-BVH join repair. The underlying crate recorded by the accepted repair provenance is `rapier2d 0.35.1`; addon and crate version numbers are distinct.
 
-For the initial Linux control, the native library's 123 recorded build-input hashes all match the accepted-main source. Both native and Rapier libraries were materialized from existing content-addressed objects and independently SHA-256 checked. They were not rebuilt or relabelled.
+The fresh [native input verification](evidence/accepted-native-input-equivalence.json) checks all 123 recorded build-input hashes for each accepted Linux and Windows manifest against the frozen source. Each executed fixture separately verifies actual binary bytes. The original native build identity remains distinct from input-equivalent application source; nothing is rebuilt or relabelled as a newer accepted runtime.
+
+## Retained hosted research package
+
+[Hosted campaign 46444085870](https://github.com/techrote/cybersand/actions/runs/46444085870) passed its Linux application and Windows package/launcher jobs at research source `cc82db4b24fd2d15a2d49dab092c73a7583d4515`. The [Windows artifact](https://github.com/techrote/cybersand/actions/runs/46444085870/artifacts/15389863435) contains the sealed portable ZIP; its exact [archive receipt](evidence/application-hosted-windows-01/package-archive-receipt.json) binds the original package. Artifact retention expires on 2027-02-28; source and retained measurements remain reproducible repository records. This is headless hosted portability evidence, not owner Windows 11/Ryzen/TITAN RTX or interactive acceptance.
 
 ## Initial reconciliation findings
 

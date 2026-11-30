@@ -94,7 +94,7 @@ def summarize(trace):
 
 def capsule(local, generated, target):
     files = {str(p.relative_to(local)): p.read_bytes() for p in local.rglob("*") if p.is_file()
-             and "__pycache__" not in p.parts and p.suffix in [".py", ".gd", ".json", ".gdextension", ".md"]}
+             and "__pycache__" not in p.parts and p.suffix in [".py", ".gd", ".cpp", ".hpp", ".json", ".gdextension", ".md"]}
     files["generated/variant_bridge.gd"] = generated.encode()
     manifest = {name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(files.items())}
     digest = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
@@ -115,6 +115,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--godot", type=Path, required=True)
     p.add_argument("--rapier-library", type=Path, required=True)
+    p.add_argument("--experimental-runtime-manifest", type=Path,
+                   help="explicit future candidate identity; default remains the frozen accepted runtime")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--counts", type=int, nargs="+", choices=list(PARTITIONS), default=[1,64,512])
     p.add_argument("--variants", nargs="+", choices=VARIANTS,
@@ -145,9 +147,20 @@ def main():
     host = "windows" if platform.system() == "Windows" else "linux"
     provenance_path = f"godot/addons/godot-rapier2d/runtime-provenance.{host}.json"
     provenance = json.loads((frozen / provenance_path).read_text())
+    runtime_classification = "accepted_repaired_runtime"
+    if args.experimental_runtime_manifest:
+        candidate = json.loads(args.experimental_runtime_manifest.read_text())
+        if candidate.get("classification") != "experimental_runtime" or not all(
+                candidate.get(key) for key in ["artifact","sha256","build_commit","source_ref","backend_api"]):
+            p.error("experimental manifest needs classification,artifact,sha256,build_commit,source_ref,backend_api")
+        if candidate["backend_api"] != "RapierPhysicsServer2D":
+            p.error("this instrument requires the frozen bridge's RapierPhysicsServer2D interface")
+        provenance = candidate
+        runtime_classification = "explicit_experimental_runtime"
+        provenance_path = str(args.experimental_runtime_manifest.resolve())
     library_sha = sha(args.rapier_library)
     if library_sha != provenance["sha256"]:
-        p.error("Rapier artifact differs from the frozen accepted provenance")
+        p.error("Rapier artifact differs from the selected explicit provenance")
     version = subprocess.run([str(args.godot),"--version"],check=True,capture_output=True,text=True).stdout.strip()
     if version != GODOT_VERSION:
         p.error("Godot version differs from " + GODOT_VERSION)
@@ -159,10 +172,12 @@ def main():
     records = []
     payload = {"schema":"cybersand.rr002.structural.physics.v2",
         "started_utc":dt.datetime.now(dt.timezone.utc).isoformat(), "finished_utc":None, "complete":False,
-        "evidence_class":"measured_accepted_runtime_isolated_structural_apparatus", "outage_reconstruction":True,
+        "evidence_class":"measured_isolated_structural_apparatus", "runtime_classification":runtime_classification,
+        "outage_reconstruction":True,
         "baseline_source":manifest["baseline"], "bridge_source":manifest["bridge"], "source_manifest":manifest,
         "runtime":{"godot_version":version,"godot_sha256":sha(args.godot),"rapier_sha256":library_sha,
-                   "rapier_build_commit":provenance["build_commit"],"accepted_provenance":provenance_path,"native_extension":None},
+                   "rapier_build_commit":provenance["build_commit"],"provenance_path":provenance_path,
+                   "provenance":provenance,"native_extension":None},
         "source_capsule":source_capsule,
         "host":{"platform":platform.platform(),"cpu_count":os.cpu_count(),"processor":platform.processor(),
                 "affinity":sorted(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None,
@@ -203,9 +218,11 @@ config/name="RR002 Structural Research Instrument"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 ''')
-        imported = subprocess.run([str(args.godot),"--headless","--path",str(stage),"--editor","--quit"],
+        import_command = [str(args.godot),"--headless","--path",str(stage),"--import"]
+        imported = subprocess.run(import_command,
                                   capture_output=True,text=True,timeout=args.timeout)
-        payload["import"] = {"returncode":imported.returncode,"stdout":imported.stdout[-4000:],"stderr":imported.stderr[-4000:]}
+        payload["import"] = {"command":import_command,"returncode":imported.returncode,
+                             "stdout":imported.stdout[-4000:],"stderr":imported.stderr[-4000:]}
         atomic_json(args.output, payload)
         if imported.returncode == 0:
             for repeat in range(args.repetitions):

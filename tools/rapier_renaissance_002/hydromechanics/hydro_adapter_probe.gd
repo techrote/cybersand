@@ -45,12 +45,13 @@ func sample_at(position: Vector2, angle: float, rectangles: Array) -> Dictionary
 			"gravity":156.0, "external_drive":false, "hydromechanics":{"density":.02,"drag":1.0,"slam":1.0},
 			"hydromechanical_probe":Vector2(-14,3)}]}
 
-func prepare(world: Variant, sample: Dictionary, extra: Array) -> bool:
+func prepare(world: Variant, sample: Dictionary, extra: Array, wave_enabled: bool = true) -> bool:
 	var s: PackedFloat64Array = sample.states
-	var generic := PackedFloat32Array([1,s[12],s[13],s[3],24,12,0,0,0,3.5,1])
+	var generic := PackedFloat32Array([1,s[12],s[13],s[3],24,12,s[6],s[7],s[8],s[9],1])
 	var options := {"workbench_extent":SIZE, "workbench_response":"LA-SELECTIVE", "workbench_sample":sample,
 		"region":PackedInt32Array([0,0,SIZE.x,SIZE.y]), "intent":"exploratory", "definition_hash":"rr002-hydro-adapter-recovered-v1".sha256_text(),
-		"initial_bodies":generic,"workbench_worker_threads":1,"workbench_wave_flow":true}
+		"initial_bodies":generic,"workbench_worker_threads":1}
+	if wave_enabled: options.workbench_wave_flow=true
 	var cells := PackedInt32Array([0,252,384,4,1,0,0,4,252,1,380,0,4,252,1,4,96,376,156,3])
 	for r: Array in extra: cells.append_array(PackedInt32Array(r))
 	var token: int = bridge.prepare_liquid_world(world,cells,transport.packed,PackedInt32Array([1,8,12,0]),PackedInt32Array(),bridge.default_liquid_policy(),options)

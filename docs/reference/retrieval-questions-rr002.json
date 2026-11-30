@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-30",
+  "scope": "Authored additive RR002 development retrieval questions, not held-out evaluation or production qualification. Existing frozen questions remain unchanged.",
+  "questions": [
+    {
+      "id": "RR002-01",
+      "query": "What is the accepted runtime and source for RAPIER RENAISSANCE002 and does its research replace production physics?",
+      "canonical": [
+        "research/rapier-renaissance-002/README.md"
+      ],
+      "facts": [
+        "Accepted main is frozen at 2e8d81dd9510657e537e52a6e9e493e9576bf89c.",
+        "The selected Godot Rapier addon is v0.35.2 with the retained cooperative deferred-BVH repair; addon and crate versions are distinct.",
+        "Draft/HOLD research selects no dependency and claims no production qualification."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/README.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RR002-02",
+      "query": "How should CyberSand physics workloads distinguish body count sleeping collider mutation and native Water cost?",
+      "canonical": [
+        "research/rapier-renaissance-002/workload-atlas.md"
+      ],
+      "facts": [
+        "The atlas has sixteen independent dimensions, including actual bodies, colliders, constraints, mutation, sleeping, native activity and stepping mode.",
+        "Native material contacts are not Rapier contact-pair counts.",
+        "Admission ceilings and isolated 512-body fixtures do not establish interactive capacity."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/workload-atlas.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RR002-03",
+      "query": "Does an authored Workbench Save retain the live Rapier and native simulation state?",
+      "canonical": [
+        "research/rapier-renaissance-002/backend-requirements.md"
+      ],
+      "facts": [
+        "Authored starting setup and live continuation are different requirements.",
+        "Pause and Step need exact mechanical and native acknowledgements.",
+        "Persistence and cross-platform determinism require separately specified scope."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/backend-requirements.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RR002-04",
+      "query": "Can fresh sample age or a small space step timer prove CyberSand responsiveness and pure solver performance?",
+      "canonical": [
+        "research/rapier-renaissance-002/application-protocol.md"
+      ],
+      "facts": [
+        "Completed physical steps differ from display or callback counts.",
+        "The inclusive space_step timer is not solver-only time.",
+        "Native and publication costs need paired identities; hosted headless results do not establish owner responsiveness."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/application-protocol.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RR002-05",
+      "query": "How should mechanical quality be evaluated for buoyancy topology changes resting jitter and owner feel?",
+      "canonical": [
+        "research/rapier-renaissance-002/mechanical-quality.md"
+      ],
+      "facts": [
+        "Exact contracts, physical-model comparisons and owner judgement are distinct.",
+        "Energy and momentum accounting must include removed material and external work.",
+        "Quality thresholds require justified models or owner evaluation rather than invented limits."
+      ],
+      "sources": [
+        "research/rapier-renaissance-002/mechanical-quality.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

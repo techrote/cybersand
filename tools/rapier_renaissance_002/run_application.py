@@ -30,12 +30,52 @@ def git(root,*args):
  p=subprocess.run(["git","-C",str(root),*args],capture_output=True,text=True)
  return p.stdout.strip() if p.returncode==0 else ""
 
+def host_limits():
+ out={}
+ for name in ("cpu.max","cpu.weight","cpuset.cpus.effective","memory.max"):
+  path=Path("/sys/fs/cgroup")/name
+  if path.is_file():out[name]=path.read_text().strip()
+ if Path("/proc/cpuinfo").is_file():
+  for line in Path("/proc/cpuinfo").read_text().splitlines():
+   if line.startswith("model name"):
+    out["reported_cpu_model"]=line.split(":",1)[1].strip();break
+ return out
+
 def dist(values):
  a=sorted(map(float,values))
  if not a:return {"n":0}
  def q(p):return a[min(len(a)-1,int((len(a)-1)*p))]
  return {"n":len(a),"min":a[0],"median":statistics.median(a),"mean":statistics.fmean(a),
          "p95":q(.95),"p99":q(.99),"max":a[-1]}
+
+def process_sample(pid,started):
+ """Linux process residency, including all its threads, not CPU utilisation."""
+ status=Path("/proc")/str(pid)/"status"
+ if not status.is_file():return None
+ try:
+  fields=dict(line.split(":",1) for line in status.read_text().splitlines() if ":" in line)
+  row={"elapsed_seconds":time.monotonic()-started}
+  for source,target in (("VmRSS","rss_kib"),("VmHWM","peak_rss_kib"),("VmSize","virtual_kib"),("Threads","threads")):
+   if source in fields:row[target]=int(fields[source].split()[0])
+  return row
+ except (OSError,ValueError):return None
+
+def run_process(command,cwd,env,log,timeout,monitor_path,interval):
+ started=time.monotonic();deadline=started+timeout;timed_out=False
+ child=subprocess.Popen(command,cwd=cwd,env=env,stdout=log,stderr=subprocess.STDOUT)
+ with monitor_path.open("w",encoding="utf-8") as monitor:
+  monitor.write(json.dumps({"event":"begin","method":"Linux /proc/<pid>/status sampled by external runner",
+    "scope":"whole Godot process; resident threads are not simultaneous CPU demand", "interval_seconds":interval})+"\n")
+  monitor.flush()
+  while child.poll() is None:
+   row=process_sample(child.pid,started)
+   if row is not None:monitor.write(json.dumps(row)+"\n");monitor.flush()
+   remaining=deadline-time.monotonic()
+   if remaining<=0:
+    child.kill();child.wait();timed_out=True;break
+   try:child.wait(timeout=min(interval,remaining))
+   except subprocess.TimeoutExpired:pass
+ return child.returncode,timed_out
 
 def summarize(r):
  rows=r.get("steps",[])
@@ -47,6 +87,8 @@ def summarize(r):
       "checks":r.get("checks",0),"failures":r.get("failures",[]),
       "worker_joined":r.get("worker_joined",False),"workload":r.get("workload",{}),
       "lifecycle":r.get("lifecycle",{})}
+ for key in ("physics_callbacks_seen","process_callbacks_seen","callback_sample_capacity"):
+  if key in r:out[key]=r[key]
  for key in ("space_step_ms","flush_queries_ms","native_tick_ms","worker_step_ms","terrain_build_ms",
              "apply_results_usec","publish_body_usec","active_bodies","native_contacts","native_displaced",
              "native_unresolved","scanned_cells","active_blocks","scheduler_jobs"):
@@ -68,6 +110,14 @@ def summarize(r):
    key=a["refusal"];out["response_refusals"][key]=out["response_refusals"].get(key,0)+1
  for key in ("physics_callbacks","process_callbacks"):
   out[key+"_inclusive_usec"]=dist([x[1] for x in r.get(key,[])])
+ if "response_totals" in r:out["all_completed_step_response_totals"]=r["response_totals"]
+ if "longitudinal" in r:
+  cycles=r["longitudinal"].get("cycles",[])
+  out["longitudinal"]={"completed":r["longitudinal"].get("completed",False),"cycles":len(cycles),
+   "cycle_steps":sum(x.get("actual_physical_steps",0) for x in cycles),
+   "reset_adoption_usec":dist([x["reset_adoption_usec"] for x in cycles if "reset_adoption_usec" in x]),
+   "selected_spawn_error_pixels":dist([x["selected_spawn_error_pixels"] for x in cycles if "selected_spawn_error_pixels" in x]),
+   "maximum_peer_position_change_pixels":dist([x["maximum_peer_position_change_pixels"] for x in cycles if "maximum_peer_position_change_pixels" in x])}
  return out
 
 def main():
@@ -79,6 +129,7 @@ def main():
  p.add_argument("--timeout",type=float,default=240)
  p.add_argument("--render",action="store_true")
  p.add_argument("--compact",action="store_true",help="Losslessly gzip large original result/log after hashing")
+ p.add_argument("--monitor-seconds",type=float,default=0,help="Optional whole-process /proc residency sampling interval; zero disables")
  p.add_argument("--application-source",default=ACCEPTED_MAIN)
  p.add_argument("--runtime-role",choices=("accepted-control","experimental-candidate"),default="accepted-control")
  p.add_argument("--candidate-label",default="")
@@ -112,6 +163,7 @@ def main():
  "config_sha256":sha(out/"config.json"),"godot_sha256":sha(args.godot),
  "native_sha256":sha(native),"rapier_sha256":sha(rapier),
  "platform":platform.platform(),"machine":platform.machine(),"logical_cpus":os.cpu_count(),
+ "host_limits":host_limits(),
  "affinity":sorted(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None,
  "command":command,"timeout_seconds":args.timeout,"render_requested":args.render,
  "concurrent_load":args.load_note,"private_profile":str(profile),
@@ -140,8 +192,12 @@ def main():
     log.write("Preflight refused: "+"; ".join(failures)+"\n");meta.update(exit_code=None,timed_out=False)
    else:
     try:
-     child=subprocess.run(command,cwd=app_root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout)
-     meta.update(exit_code=child.returncode,timed_out=False)
+     if args.monitor_seconds>0:
+      code,timed_out=run_process(command,app_root,env,log,args.timeout,out/"process-monitor.jsonl",max(.1,args.monitor_seconds))
+      meta.update(exit_code=code,timed_out=timed_out,process_monitor_interval_seconds=max(.1,args.monitor_seconds))
+     else:
+      child=subprocess.run(command,cwd=app_root,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout)
+      meta.update(exit_code=child.returncode,timed_out=False)
     except subprocess.TimeoutExpired:meta.update(exit_code=None,timed_out=True)
   meta["process_wall_seconds"]=time.monotonic()-started
   if usage_before is not None:
@@ -154,15 +210,30 @@ def main():
     "method":"RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"}
   else:meta["child_process_cpu"]={"scope":"unavailable on this runner platform"}
   meta["process_log_sha256"]=sha(out/"process.log")
+  log_text=(out/"process.log").read_text(encoding="utf-8",errors="replace")
+  meta["runtime_error_lines"]=[line for line in log_text.splitlines() if "SCRIPT ERROR:" in line or "ERROR:" in line]
   if (out/"result.json").exists():
    meta["result_sha256"]=sha(out/"result.json")
    result=json.loads((out/"result.json").read_text())
    summary=summarize(result)
+   incomplete=[]
+   if config.get("terrain_edit") and result.get("terrain_edit",{}).get("completed") is not True:
+    incomplete.append("requested terrain/save/reload procedure did not complete")
+   if config.get("owner_hold_seconds",0)>0 and "manual_end" not in result.get("owner_interactive",{}):
+    incomplete.append("requested owner interval did not complete")
+   if config.get("longitudinal_cycles",0)>0 and result.get("longitudinal",{}).get("completed") is not True:
+    incomplete.append("requested longitudinal reset cycles did not complete")
+   meta["incomplete_procedures"]=incomplete
+   summary["runner_runtime_error_lines"]=meta["runtime_error_lines"]
+   summary["runner_incomplete_procedures"]=incomplete
    (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
-   success=meta["exit_code"]==0 and not result.get("failures") and result.get("worker_joined",False)
+   success=meta["exit_code"]==0 and not result.get("failures") and result.get("worker_joined",False) \
+    and not meta["runtime_error_lines"] and not incomplete
   meta["process_and_assertions_passed"]=bool(success)
+  for name in ("step-journal.jsonl","process-monitor.jsonl","progress.json"):
+   if (out/name).exists():meta[name+"_sha256"]=sha(out/name)
   if args.compact:
-   for name in ("result.json","process.log"):
+   for name in ("result.json","process.log","step-journal.jsonl","process-monitor.jsonl","progress.json"):
     file=out/name
     if file.exists():
      data=file.read_bytes();compressed=gzip.compress(data,compresslevel=6,mtime=0)

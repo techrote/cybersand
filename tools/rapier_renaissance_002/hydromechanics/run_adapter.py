@@ -5,6 +5,7 @@ import argparse, datetime, hashlib, json, os, pathlib, platform, shutil, subproc
 
 SOURCE = "59913b22bfd2bd653718c95fc203d3cb18967d03"
 LIBRARY = "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc"
+RAPIER = "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
 HERE = pathlib.Path(__file__).resolve().parent
 
 def sha(data: bytes) -> str:
@@ -15,6 +16,9 @@ def main() -> int:
     ap.add_argument("--repo", type=pathlib.Path, default=HERE.parents[2])
     ap.add_argument("--godot", type=pathlib.Path, required=True)
     ap.add_argument("--library", type=pathlib.Path, required=True)
+    ap.add_argument("--rapier", type=pathlib.Path)
+    ap.add_argument("--probe", type=pathlib.Path, default=HERE / "hydro_adapter_probe.gd")
+    ap.add_argument("--probe-arg",action="append",default=[],help="Explicit user argument passed to the research probe after --")
     ap.add_argument("--output", type=pathlib.Path, required=True)
     ap.add_argument("--timeout", type=int, default=180)
     args = ap.parse_args()
@@ -31,14 +35,16 @@ def main() -> int:
     mismatches = [path for path, value in inputs.items() if value["recorded"] != value["actual"]]
     if mismatches:
         raise SystemExit("Source manifest mismatch: " + repr(mismatches))
-    probe = HERE / "hydro_adapter_probe.gd"
-    snapshots = {"adapter-probe.gd":probe.read_bytes(), "adapter-runner.py":pathlib.Path(__file__).read_bytes()}
+    probe = args.probe.resolve()
+    snapshots = {"adapter-probe.gd":probe.read_bytes(), "adapter-runner.py":pathlib.Path(__file__).read_bytes(),
+        "adapter-common.gd":(HERE / "hydro_adapter_probe.gd").read_bytes()}
     for name, data in snapshots.items(): (out / name).write_bytes(data)
-    meta = {"schema":"rr002.native-adapter-run.v2", "classification":"supplementary diagnostic native runtime; no Rapier",
+    meta = {"schema":"rr002.native-adapter-run.v2", "classification":"accepted Rapier plus supplementary diagnostic native" if args.rapier else "supplementary diagnostic native runtime; no Rapier",
         "source_commit":SOURCE, "source_input_checks":inputs, "source_input_count":len(inputs), "source_mismatches":mismatches,
         "ledger_sha256":sha(ledger_bytes), "native_sha256":lib_hash, "godot_sha256":sha(args.godot.read_bytes()),
         "godot_version":subprocess.check_output([str(args.godot),"--version"], text=True).strip(),
         "probe_sha256":sha(snapshots["adapter-probe.gd"]), "runner_sha256":sha(snapshots["adapter-runner.py"]),
+        "snapshot_sha256":{name:sha(data) for name,data in snapshots.items()},"probe_arguments":args.probe_arg,
         "host":platform.platform(),"machine":platform.machine(),"cpu_affinity":sorted(os.sched_getaffinity(0)) if hasattr(os,"sched_getaffinity") else None,
         "started_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"owner_hardware":False,
         "runtime_qualification":"Toolchain drift diagnostic donor; source-manifest match is not reproduced-build qualification"}
@@ -50,10 +56,24 @@ def main() -> int:
         shutil.copy2(args.library, addon / "bin/libcybersand_native.linux.x86_64.so")
         (project / "transport_profiles.gd").write_bytes(git("godot/scripts/transport_profiles.gd"))
         (project / "probe.gd").write_bytes(snapshots["adapter-probe.gd"])
-        (project / "project.godot").write_text('config_version=5\n[application]\nconfig/name="RR002 native adapter research"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
+        (project / "adapter_common.gd").write_bytes(snapshots["adapter-common.gd"])
+        project_text = 'config_version=5\n[application]\nconfig/name="RR002 native adapter research"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
+        extensions = ["res://addons/cybersand_native/cybersand_native.gdextension"]
+        if args.rapier:
+            rapier_hash = sha(args.rapier.read_bytes())
+            if rapier_hash != RAPIER: raise SystemExit("Refusing an unrecorded Rapier library")
+            meta["rapier_sha256"] = rapier_hash
+            rapier_addon = project / "addons/godot-rapier2d"
+            (rapier_addon / "bin").mkdir(parents=True)
+            (rapier_addon / "godot-rapier2d.gdextension").write_bytes(git("godot/addons/godot-rapier2d/godot-rapier2d.gdextension"))
+            shutil.copy2(args.rapier, rapier_addon / "bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so")
+            extensions.append("res://addons/godot-rapier2d/godot-rapier2d.gdextension")
+            project_text += '[physics]\n2d/physics_engine="Rapier2D"\n2d/default_gravity=156.0\n2d/default_linear_damp=0.0\n2d/default_angular_damp=0.0\n'
+        (project / "project.godot").write_text(project_text)
         (project / ".godot").mkdir()
-        (project / ".godot/extension_list.cfg").write_text("res://addons/cybersand_native/cybersand_native.gdextension\n")
+        (project / ".godot/extension_list.cfg").write_text("\n".join(extensions)+"\n")
         command = [str(args.godot), "--headless", "--path", str(project), "--script", "res://probe.gd"]
+        if args.probe_arg: command += ["--",*args.probe_arg]
         meta["command"] = command
         try:
             completed = subprocess.run(command,capture_output=True,text=True,timeout=args.timeout)

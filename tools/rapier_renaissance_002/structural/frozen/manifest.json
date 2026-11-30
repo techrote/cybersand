@@ -44,6 +44,41 @@
       "bytes": 4193,
       "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
       "git_blob_sha1": "d4e9870d87c0711303f173ba4424ada468613380"
+    },
+    {
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "path": "native/src/object_shard.cpp",
+      "bytes": 41565,
+      "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "git_blob_sha1": "12de7c56a867a7a65e552dacc30ebd4669e9a6a1"
+    },
+    {
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "path": "native/include/cybersand/object_shard.hpp",
+      "bytes": 13441,
+      "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "git_blob_sha1": "17e737997724edf9d2ff5c2ab8a77ff3afe6af1b"
+    },
+    {
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "path": "native/include/cybersand/precision_storage.hpp",
+      "bytes": 2800,
+      "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "git_blob_sha1": "92788b111182b977ba7a781f367732560fefb8fc"
+    },
+    {
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "path": "native/include/cybersand/material.hpp",
+      "bytes": 29262,
+      "sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "git_blob_sha1": "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3"
+    },
+    {
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "path": "native/include/cybersand/interaction_rules.hpp",
+      "bytes": 73581,
+      "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "git_blob_sha1": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79"
     }
   ],
   "scope": "Verbatim application source only; no runtime binaries or production changes."

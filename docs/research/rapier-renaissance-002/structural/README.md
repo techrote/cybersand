@@ -79,3 +79,7 @@ Reabsorption is explicit authoring conversion, not automatic disposal of small, 
 6. Do exact geometry alternatives change hydromechanical quadrature even when the collision union and raster occupancy are identical?
 
 The final dossier will distinguish source-proven mechanisms, repeatable measurements, mathematical consequences and unresolved hypotheses. No performance acceptance threshold is inferred from the hosted CPU.
+
+## Retained measurements after recovery
+
+The [measured findings](measured-findings.md) interpret the retained runtime, native geometry, admission and lifecycle observations. The [requirements and opportunities](requirements-and-opportunities.md) distinguish mandatory invariants from research hypotheses. Raw evidence and exact apparatus capsules are in [recovered-01](evidence/recovered-01/). The retained address/undefined checks cover both geometry and lifecycle apparatus; leak detection is explicitly disabled.
