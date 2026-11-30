@@ -27,5 +27,5 @@ jobs:
         with:
           name: web-toolchain-receipt-${{ matrix.profile }}
           path: ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: error

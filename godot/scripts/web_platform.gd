@@ -23,7 +23,10 @@ const BRIDGE_SCRIPT := """
     indexed_db: typeof indexedDB !== 'undefined',
     web_locks: !!navigator.locks, storage: api.storage,
     native_process: false, local_file_paths: false,
-    model_service: false, durable_profile: false,
+    model_service: false,
+    durable_profile: !!window.isSecureContext && typeof indexedDB !== 'undefined' &&
+      !!navigator.locks && window.CyberSandGoblinBootstrap?.isolated_memfs !== true,
+    durable_profile_scope: 'Exclusive browser profile; success requires an acknowledged atomic IndexedDB transaction. Eviction protection is reported separately.',
     isolated_developer_scope: window.CyberSandGoblinBootstrap?.isolated_memfs === true
   });
   api.refreshStorage = async (requestPersistent = false) => {
@@ -112,12 +115,15 @@ func _ready() -> void:
 	_test_mode = bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_test') === '1'", true))
 	_refresh_capabilities()
 	_publish_snapshot()
-	if _test_mode: _run_native_probe.call_deferred()
+	if _test_mode: _run_qualification_probes.call_deferred()
 
 
-func _run_native_probe() -> void:
-	var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
-	JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
+func _run_qualification_probes() -> void:
+	# Observing the real application must not silently construct extra Worlds.
+	# CPU-heavy private qualification requires its own explicit opt-in query.
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_native_test') === '1'",true)):
+		var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
+		JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
 	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_residency_test') === '1'",true)):
 		var residency: Dictionary = await preload("res://scripts/web_residency_probe.gd").new().run(get_tree())
 		JavaScriptBridge.eval("window.cybersandResidencyProbe=" + JSON.stringify(residency),true)
@@ -222,6 +228,8 @@ func _publish_snapshot() -> void:
 		"uptime_ms":(Time.get_ticks_usec()-_started_usec)/1000.0,
 		"engine":Engine.get_version_info().string, "capabilities":get_capabilities(),
 		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
+		"physics_ticks_per_second":Engine.physics_ticks_per_second,
+		"max_physics_steps_per_frame":Engine.max_physics_steps_per_frame,
 		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
 		"godot_static_memory_bytes":OS.get_static_memory_usage(),
 		"frame_intervals_ms":_frame_intervals, "test_mode":_test_mode}
@@ -270,6 +278,14 @@ func _publish_snapshot() -> void:
 					"brush_material":bench.paint_editor.material_id if bench.paint_editor != null else -1}
 				if _test_mode and not bench._generated_active.is_empty():
 					state["generated_map"] = preload("res://scripts/workbench_generated_map.gd").provenance(bench._generated_active)
+				if _test_mode and bench.strata != null and bench.strata.has_method("web_observation"):
+					state["strata"] = bench.strata.web_observation()
+				if _test_mode and is_instance_valid(bench.architecture_lab) and bench.architecture_lab.visible:
+					state["architecture"] = bench.architecture_lab.session.summary()
+				if _test_mode and bench._materials_lab_panel != null and bench._materials_lab_panel.visible:
+					var audition: Variant = bench._materials_lab_panel.audition_panel
+					if audition != null and audition.has_method("web_observation"):
+						state["material_audition"] = audition.web_observation()
 		if properties.has("world_view"):
 			var view: Variant = scene.get("world_view")
 			if view is Control:
@@ -305,36 +321,60 @@ func _publish_snapshot() -> void:
 	_bridge.publish(JSON.stringify(state))
 
 
-func _collect_controls(node: Node, result: Array, window_offset: Vector2 = Vector2.ZERO) -> void:
+static func control_root_rect(control: Control, local: Rect2) -> Rect2:
+	# Embedded Labs may deliberately compensate the root's stretch. A plain
+	# Window.position + get_global_rect() mixes the two coordinate systems.
+	# CanvasItem.get_screen_transform() also omits embedded Window stretch;
+	# compose the viewport screen transform with the item canvas transform.
+	var root_window: Window = control.get_tree().root
+	var to_root: Transform2D = root_window.get_screen_transform().affine_inverse() \
+		* control.get_viewport().get_screen_transform() * control.get_global_transform_with_canvas()
+	return to_root * local
+
+
+func _collect_controls(node: Node, result: Array) -> void:
 	if result.size() >= 512: return
 	if node is Window:
 		if not node.visible: return
-		window_offset += Vector2(node.position)
 	if node is Control and not node.is_visible_in_tree(): return
-	if node is TabBar:
+	if node is ItemList:
+		var list_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var list_rect := [list_box.position.x,list_box.position.y,list_box.size.x,list_box.size.y]
+		for index: int in mini(node.item_count,256):
+			if result.size() >= 512: break
+			# Godot 4.7 returns unscrolled content coordinates here.
+			var item_box: Rect2 = node.get_item_rect(index)
+			item_box.position -= Vector2(0,node.get_v_scroll_bar().value)
+			item_box = control_root_rect(node,item_box)
+			result.append({"text":node.get_item_text(index),"path":str(node.get_path()),"type":"Item",
+				"disabled":node.is_item_disabled(index) or not node.is_item_selectable(index),"index":index,
+				"selected":node.is_selected(index),"list_rect":list_rect,
+				"rect":[item_box.position.x,item_box.position.y,item_box.size.x,item_box.size.y]})
+	elif node is TabBar:
 		for index: int in node.tab_count:
 			if node.is_tab_hidden(index): continue
-			var tab_box: Rect2 = node.get_tab_rect(index)
-			tab_box.position += node.global_position + window_offset
+			var tab_box: Rect2 = control_root_rect(node,node.get_tab_rect(index))
 			result.append({"text":node.get_tab_title(index),"path":str(node.get_path()),"type":"Tab",
 				"disabled":node.is_tab_disabled(index),"index":index,
 				"rect":[tab_box.position.x,tab_box.position.y,tab_box.size.x,tab_box.size.y]})
 	elif node is Label:
-		var label_box: Rect2 = node.get_global_rect()
-		label_box.position += window_offset
+		var label_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
 		result.append({"text":node.text,"path":str(node.get_path()),"type":"Label","disabled":true,
 			"rect":[label_box.position.x,label_box.position.y,label_box.size.x,label_box.size.y]})
+	elif node is LineEdit:
+		var edit_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		result.append({"text":node.text,"placeholder":node.placeholder_text,"path":str(node.get_path()),
+			"type":"LineEdit","disabled":not node.editable,
+			"rect":[edit_box.position.x,edit_box.position.y,edit_box.size.x,edit_box.size.y]})
 	elif node is SpinBox:
-		var spin_box: Rect2 = node.get_global_rect()
-		spin_box.position += window_offset
+		var spin_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
 		result.append({"text":str(node.name),"path":str(node.get_path()),"type":"SpinBox",
 			"disabled":not node.editable,"value":node.value,"minimum":node.min_value,"maximum":node.max_value,
 			"rect":[spin_box.position.x,spin_box.position.y,spin_box.size.x,spin_box.size.y]})
 	elif node is BaseButton:
-		var box: Rect2 = node.get_global_rect()
-		box.position += window_offset
+		var box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
 		var entry := {"text":str(node.get("text")) if node is Button else str(node.name),
-			"path":str(node.get_path()),"disabled":node.disabled,
+			"path":str(node.get_path()),"disabled":node.disabled,"pressed":node.button_pressed,
 			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]}
 		if node is OptionButton:
 			var options: Array[String] = []
@@ -342,4 +382,4 @@ func _collect_controls(node: Node, result: Array, window_offset: Vector2 = Vecto
 			entry["options"] = options
 			entry["selected"] = node.selected
 		result.append(entry)
-	for child: Node in node.get_children(true): _collect_controls(child, result, window_offset)
+	for child: Node in node.get_children(true): _collect_controls(child, result)

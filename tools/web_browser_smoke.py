@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import threading
 import tempfile
+import sys
+import os
 
 from package_web import verify_export
 from serve_web import WebHandler
@@ -30,9 +32,12 @@ def main() -> int:
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','tools'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','tools','advanced-tools','envelopes','goblin'),default='workbench')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
+    parser.add_argument('--skip-native-probe',action='store_true',help='Observe ordinary startup without constructing private qualification Worlds')
+    parser.add_argument('--without-isolation',action='store_true',help='Serve without COOP/COEP and require the observed browser to agree')
+    parser.add_argument('--expect-isolation-refusal',action='store_true',help='Qualify a threaded engine refusing startup without its required isolation')
     parser.add_argument('--render-quality',choices=('detailed','efficient'))
     parser.add_argument('--timeout-seconds',type=int,default=300)
     args = parser.parse_args()
@@ -42,6 +47,9 @@ def main() -> int:
     if (output/'report.json').exists(): parser.error('Use a fresh evidence output directory')
     output.mkdir(parents=True,exist_ok=True)
     identity = verify_export(directory)
+    if args.expect_isolation_refusal and (not args.without_isolation or identity['profile'] != 'threaded'
+            or args.scenario != 'workbench' or args.observe_only or args.residency_probe or args.memory_probe):
+        parser.error('Isolation refusal requires a threaded export, --without-isolation, and no application scenario/private probe')
     (output/'served-build-info.json').write_text(json.dumps(identity,indent=2)+'\n')
     # Concurrent compiler/export work must not replace PCK/WASM midway through
     # a cold/warm qualification. Seal a private copy and verify it independently.
@@ -51,8 +59,19 @@ def main() -> int:
     if verify_export(served) != identity:
         snapshot.cleanup()
         raise ValueError('Export changed while preparing the browser source snapshot')
+    # Keep the exact input inventory after the private serving directory closes.
+    # A later export may legitimately replace the shared build directory.
+    shutil.copy2(served/'SHA256SUMS',output/'served-SHA256SUMS')
+    source_manifest=identity.get('application_source_manifest')
+    if source_manifest:
+        manifest_path=served/source_manifest
+        if not manifest_path.resolve().is_relative_to(served.resolve()) or not manifest_path.is_file():
+            snapshot.cleanup()
+            raise ValueError('Application source manifest is missing or outside the sealed export')
+        shutil.copy2(manifest_path,output/'served-application-source.json')
     access = (output/'http.log').open('w',encoding='utf-8')
     class LoggedHandler(WebHandler):
+        isolation_headers = not args.without_isolation
         def log_message(self, format, *values):
             access.write(f'{self.log_date_time_string()} {format % values}\n')
             access.flush()
@@ -67,11 +86,16 @@ def main() -> int:
     if args.observe_only: command += ['--observe-only','true']
     if args.residency_probe: command += ['--residency-probe','true']
     if args.memory_probe: command += ['--memory-probe','true']
+    if args.skip_native_probe: command += ['--skip-native-probe','true']
+    if args.without_isolation: command += ['--without-isolation','true']
+    if args.expect_isolation_refusal: command += ['--expect-isolation-refusal','true']
     if args.render_quality: command += ['--render-quality',args.render_quality]
     (output/'process.json').write_text(json.dumps({'command':command,'served_directory':str(directory)},indent=2)+'\n')
     try:
         with (output/'process.log').open('w',encoding='utf-8') as log:
-            result = subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout_seconds+60)
+            environment = os.environ.copy()
+            environment['CYBERSAND_BROWSER_PYTHON'] = sys.executable
+            result = subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,timeout=args.timeout_seconds+60,env=environment)
         print((output/'process.log').read_text(encoding='utf-8'))
         if not (output/'report.json').is_file():
             print('Browser process supplied no structured report; see retained process.log')

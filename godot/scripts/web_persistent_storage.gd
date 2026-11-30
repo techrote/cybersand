@@ -14,11 +14,6 @@ const JAVASCRIPT := """
   const sessions = new Map();
   const MAX_BYTES = 128 * 1024 * 1024, MAX_FILES = 64;
   const reply = (s, token, value) => { if (s.callback) s.callback(token, JSON.stringify(value)); };
-  const base64 = bytes => {
-    const array = new Uint8Array(bytes); let text = '';
-    for (let i=0;i<array.length;i+=16384) text += String.fromCharCode(...array.subarray(i,i+16384));
-    return btoa(text);
-  };
   const decode = text => { const value=atob(text), bytes=new Uint8Array(value.length); for(let i=0;i<value.length;i++)bytes[i]=value.charCodeAt(i); return bytes.buffer; };
   const transaction = (db, mode) => {
     if (mode === 'readwrite') return db.transaction('profiles', mode, {durability:'strict'});
@@ -27,9 +22,10 @@ const JAVASCRIPT := """
   const openDatabase = () => new Promise((resolve,reject) => {
     const request=indexedDB.open('cybersand-native-profiles-v1',1);
     request.onupgradeneeded=()=>request.result.createObjectStore('profiles');
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error||new Error('IndexedDB open failed'));
-    request.onblocked=()=>reject(new Error('Another tab blocks the profile database upgrade'));
+    let settled=false;
+    request.onsuccess=()=>{if(settled){request.result.close();return;}settled=true;resolve(request.result);};
+    request.onerror=()=>{settled=true;reject(request.error||new Error('IndexedDB open failed'));};
+    request.onblocked=()=>{settled=true;reject(new Error('Another tab blocks the profile database upgrade'));};
   });
   const load = (db,key) => new Promise((resolve,reject) => {
     const tx=transaction(db,'readonly'); const req=tx.objectStore('profiles').get(key); let value;
@@ -39,7 +35,8 @@ const JAVASCRIPT := """
     tx.onabort=()=>reject(tx.error||new Error('IndexedDB profile read aborted'));
   });
   const api = {
-    bind(id,callback){sessions.set(id,{callback,db:null,key:null,generation:0,release:null,held:false,staged:null,closed:false});},
+    bind(id,callback){sessions.set(id,{callback,db:null,key:null,generation:0,release:null,held:false,
+      files:new Map(),staged:null,closed:false,committing:false});},
     async open(id,token,key){
       const s=sessions.get(id);
       if(!s)return;
@@ -69,29 +66,33 @@ const JAVASCRIPT := """
             if(file.bytes.byteLength>64*1024*1024||bytes>MAX_BYTES)throw new Error('Stored profile exceeds the browser byte bound.');
           }
           s.generation=value?.generation||0;
+          s.files=new Map(files.map(file=>[file.name,file.bytes]));
           const hold=new Promise(resolve=>{s.release=resolve;});
           answered=true;
-          reply(s,token,{ok:true,generation:s.generation,files:files.map(file=>({name:file.name,data:base64(file.bytes)})),
+          reply(s,token,{ok:true,generation:s.generation,files:files.map(file=>({name:file.name,bytes:file.bytes.byteLength})),
             bytes,durability:'exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested'});
           await hold;
         } catch(error){if(!answered){answered=true;reply(s,token,{ok:false,error:String(error),quarantined:true});}}
-        finally{if(s.db)s.db.close();s.db=null;s.release=null;s.held=false;s.staged=null;}
+        finally{if(s.db)s.db.close();s.db=null;s.release=null;s.held=false;s.staged=null;s.files.clear();}
       }).catch(error=>{if(!answered)reply(s,token,{ok:false,error:String(error)});});
     },
-    begin(id){const s=sessions.get(id);if(!s?.held||!s.db)return false;s.staged=[];return true;},
+    readBuffer(id,name){const s=sessions.get(id);return s?.held?s.files.get(name)||null:null;},
+    begin(id){const s=sessions.get(id);if(!s?.held||!s.db||s.committing)return false;s.staged=new Map(s.files);return true;},
     stage(id,name,data){
       const s=sessions.get(id);if(!s?.staged)return false;
-      if(s.staged.length>=MAX_FILES)throw new Error('Profile entry bound exceeded');
+      if(!s.staged.has(name)&&s.staged.size>=MAX_FILES)throw new Error('Profile entry bound exceeded');
       const bytes=decode(data);
       if(bytes.byteLength>64*1024*1024)throw new Error('Profile file bound exceeded');
-      s.staged.push({name,bytes});return true;
+      s.staged.set(name,bytes);return true;
     },
+    remove(id,name){const s=sessions.get(id);if(!s?.staged)return false;s.staged.delete(name);return true;},
     commit(id,token){
       const s=sessions.get(id);
-      if(!s?.held||!s.db||!s.staged){if(s)reply(s,token,{ok:false,error:'No exclusively owned staged profile.'});return;}
-      const files=s.staged;s.staged=null;
+      if(!s?.held||!s.db||!s.staged||s.committing){if(s)reply(s,token,{ok:false,error:'No exclusively owned staged profile.'});return;}
+      const staged=s.staged,files=Array.from(staged,([name,bytes])=>({name,bytes}));s.staged=null;
       if(files.reduce((sum,file)=>sum+file.bytes.byteLength,0)>MAX_BYTES){reply(s,token,{ok:false,error:'Browser profile exceeds 128 MiB.'});return;}
       let tx,conflict='';
+      const started=performance.now();s.committing=true;
       try{
         tx=transaction(s.db,'readwrite');
         const store=tx.objectStore('profiles');
@@ -101,11 +102,12 @@ const JAVASCRIPT := """
           if(generation!==s.generation){conflict='Stored generation changed; refusing stale publication.';tx.abort();return;}
           store.put({schema:1,generation:s.generation+1,files},s.key);
         };
-        tx.oncomplete=()=>{s.generation++;reply(s,token,{ok:true,generation:s.generation,
-          durability:'exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested',bytes:files.reduce((n,f)=>n+f.bytes.byteLength,0)});};
-        tx.onabort=()=>reply(s,token,{ok:false,error:conflict||String(tx.error||'Profile transaction aborted'),publication_uncertain:false});
+        tx.oncomplete=()=>{s.generation++;s.files=staged;s.committing=false;reply(s,token,{ok:true,generation:s.generation,
+          durability:'exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested',
+          bytes:files.reduce((n,f)=>n+f.bytes.byteLength,0),transaction_ms:performance.now()-started});};
+        tx.onabort=()=>{s.committing=false;reply(s,token,{ok:false,error:conflict||String(tx.error||'Profile transaction aborted'),publication_uncertain:false});};
         tx.onerror=()=>{};
-      }catch(error){reply(s,token,{ok:false,error:String(error),publication_uncertain:false});}
+      }catch(error){s.committing=false;reply(s,token,{ok:false,error:String(error),publication_uncertain:false});}
     },
     close(id){const s=sessions.get(id);if(!s)return;s.closed=true;s.callback=null;if(s.release)s.release();sessions.delete(id);}
   };
@@ -118,6 +120,8 @@ var _callback: JavaScriptObject
 var _session := ""
 var _root := ""
 var _files: Dictionary = {}
+var _changed: Dictionary = {}
+var _deleted: Dictionary = {}
 var _results: Dictionary = {}
 var _sequence := 0
 var _generation := 0
@@ -129,7 +133,8 @@ var _failed := ""
 var _metrics := {"read_requests":0,"read_bytes":0,"write_requests":0,"write_bytes":0,
 	"publication_requests":0,"publication_calls":0,"removal_requests":0,"enumeration_requests":0,
 	"file_flush_calls":0,"directory_flush_calls":0,"checkpoint_read_bytes":0,"checkpoint_write_bytes":0,
-	"indexeddb_commits":0,"indexeddb_bytes":0}
+	"indexeddb_commits":0,"indexeddb_bytes":0,"bridge_sent_bytes":0,"bridge_received_bytes":0,
+	"bridge_send_us":0,"transaction_ms":0.0}
 
 
 static func _fail(message: String, extra: Dictionary = {}) -> Dictionary:
@@ -179,12 +184,20 @@ func prepare_open(absolute_path: String) -> Dictionary:
 		if not _valid_name(name) or _files.has(name):
 			close_profile()
 			return _fail("Invalid browser profile name; retained data is quarantined",{"quarantined":true})
-		var data := Marshalls.base64_to_raw(str(entry.data))
+		var buffer: Variant = _bridge.readBuffer(_session,name)
+		if not JavaScriptBridge.is_js_buffer(buffer):
+			close_profile()
+			return _fail("Stored browser profile buffer is unavailable; retained data is quarantined",{"quarantined":true})
+		var data := JavaScriptBridge.js_buffer_to_packed_byte_array(buffer)
+		if data.size()!=int(entry.bytes):
+			close_profile()
+			return _fail("Stored browser profile byte length changed; retained data is quarantined",{"quarantined":true})
 		total += data.size()
 		if data.size()>MAX_FILE_BYTES or total>MAX_PROFILE_BYTES or _files.size()>=MAX_FILES:
 			close_profile()
 			return _fail("Stored browser profile exceeds bounded capacity",{"quarantined":true})
 		_files[name] = data
+	_metrics.bridge_received_bytes += total
 	_generation = int(loaded.generation)
 	_prepared = true
 	return {"ok":true,"generation":_generation,"bytes":total,"durability":loaded.durability}
@@ -226,7 +239,12 @@ func close_profile() -> void:
 	_acquired = false
 	_prepared = false
 	_files.clear()
+	_changed.clear()
+	_deleted.clear()
 	_results.clear()
+	_dirty = false
+	_failed = ""
+	_generation = 0
 
 
 func list_files() -> Dictionary:
@@ -266,6 +284,8 @@ func write_new(name: String, data: PackedByteArray) -> Dictionary:
 	if _files.size()>=MAX_FILES or int(inventory.bytes)+data.size()>MAX_PROFILE_BYTES:
 		return _fail("Browser profile exceeds 64 files or 128 MiB; prior durable state retained")
 	_files[name] = data.duplicate()
+	_changed[name] = true
+	_deleted.erase(name)
 	_dirty = true
 	_metrics.write_bytes += data.size()
 	if name.begins_with("area-") and name.ends_with(".cypa"): _metrics.checkpoint_write_bytes += data.size()
@@ -284,6 +304,10 @@ func publish(stage: String, target: String, expected_target_sha256: String, expe
 		return _fail("Browser manifest compare-and-swap refused stale or mismatched bytes")
 	_files[target] = _files[stage]
 	_files.erase(stage)
+	_changed[target] = true
+	_changed.erase(stage)
+	_deleted[stage] = true
+	_deleted.erase(target)
 	_dirty = true
 	_metrics.publication_calls += 1
 	return {"ok":true,"published":true,"sha256":expected_stage_sha256}
@@ -292,7 +316,10 @@ func publish(stage: String, target: String, expected_target_sha256: String, expe
 func remove_file(name: String) -> Dictionary:
 	_metrics.removal_requests += 1
 	if not _acquired or not _valid_name(name): return _fail("Invalid browser profile removal")
-	if _files.erase(name): _dirty = true
+	if _files.erase(name):
+		_dirty = true
+		_changed.erase(name)
+		_deleted[name] = true
 	return {"ok":true}
 
 
@@ -301,9 +328,14 @@ func flush() -> Dictionary:
 	if not _acquired or _waiting: return _fail("Browser profile is closed or another I/O operation is pending")
 	if not _dirty: return {"ok":true,"generation":_generation,"unchanged":true}
 	if not bool(_bridge.begin(_session)): return _fail("Browser profile lost its exclusive storage owner")
-	for name: String in _files:
+	var transfer_started := Time.get_ticks_usec()
+	for name: String in _deleted:
+		if not bool(_bridge.remove(_session,name)): return _fail("Browser profile deletion staging failed")
+	for name: String in _changed:
 		if not bool(_bridge.stage(_session,name,Marshalls.raw_to_base64(_files[name]))):
 			return _fail("Browser profile staging failed")
+		_metrics.bridge_sent_bytes += _files[name].size()
+	_metrics.bridge_send_us += Time.get_ticks_usec()-transfer_started
 	_sequence += 1
 	_bridge.commit(_session,_sequence)
 	var committed: Dictionary = await _wait(_sequence)
@@ -313,8 +345,11 @@ func flush() -> Dictionary:
 		return committed
 	_generation = int(committed.generation)
 	_dirty = false
+	_changed.clear()
+	_deleted.clear()
 	_metrics.indexeddb_commits += 1
 	_metrics.indexeddb_bytes += int(committed.bytes)
+	_metrics.transaction_ms += float(committed.get("transaction_ms",0.0))
 	return committed
 
 

@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand-browser-storage-probe-v1",
+  "browser": "chromium",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "exclusive-first-open",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "generation": 0,
+        "files": [],
+        "bytes": 0,
+        "durability": "exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested"
+      }
+    },
+    {
+      "name": "concurrent-tab-refused",
+      "ok": true,
+      "result": {
+        "ok": false,
+        "error": "This persistent profile is open in another browser tab."
+      }
+    },
+    {
+      "name": "awaited-atomic-commit",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "generation": 1,
+        "durability": "exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested",
+        "bytes": 57,
+        "transaction_ms": 1.449999999254942
+      }
+    },
+    {
+      "name": "delta-publication-retains-unchanged-opaque-bytes-and-deletes-staging",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "generation": 2,
+        "durability": "exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested",
+        "bytes": 52,
+        "transaction_ms": 0.75,
+        "retained": "native-opaque-checkpoint",
+        "deleted": true
+      }
+    },
+    {
+      "name": "fresh-page-exact-readback",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "generation": 2,
+        "files": [
+          {
+            "name": "current.cypm",
+            "bytes": 28
+          },
+          {
+            "name": "area-a.cypa",
+            "bytes": 24
+          }
+        ],
+        "bytes": 52,
+        "durability": "exclusive-Web-Lock; IndexedDB-transaction-complete; strict-durability-requested",
+        "manifest": "manifest-updated-exact-bytes",
+        "area": "native-opaque-checkpoint"
+      }
+    },
+    {
+      "name": "stale-generation-refused",
+      "ok": true,
+      "result": {
+        "ok": false,
+        "error": "Stored generation changed; refusing stale publication.",
+        "publication_uncertain": false
+      }
+    },
+    {
+      "name": "failed-publication-retains-last-durable-bytes",
+      "ok": true,
+      "result": {}
+    },
+    {
+      "name": "isolated-developer-evaluator-refuses-durable-profile",
+      "ok": true,
+      "result": {
+        "ok": false,
+        "error": "Persistent profiles are unavailable in the isolated developer evaluator."
+      }
+    }
+  ],
+  "version": "141.0.7390.37"
+}

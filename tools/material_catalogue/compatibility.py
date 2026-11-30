@@ -617,6 +617,18 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# WEB-RENAISSANCE-001: shared browser appearance adaptation under the owner's
+# explicit platform-restoration mandate. Detailed OpenGL/ANGLE active tokens
+# remain identical to accepted main; Efficient is an explicit presentation
+# choice. This source-custody admission does not grant owner browser acceptance.
+REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
+    "from_lf_sha256": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36",
+    "to_lf_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+    "source_commit": "c330268ef40e72b776c455f676b9e18a0d0c0e64",
+    "record": "docs/audits/2026-11-30-web-renaissance/palette-transition.md",
+    "issue": 805, "pr": 805},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

@@ -61,6 +61,7 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
             raise ValueError('Export changed while preparing the evaluator snapshot')
         shutil.copy2(ROOT / 'tools/serve_web.py', folder / 'serve_web.py')
         shutil.copy2(ROOT / 'tools/web/Start-WebPreview.ps1', folder / 'Start-WebPreview.ps1')
+        shutil.copytree(ROOT / 'tools/web/hosting', folder / 'hosting')
         (folder / 'Open CyberSand.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WebPreview.ps1"\r\npause\r\n')
         (folder / 'open-cybersand.sh').write_text('#!/bin/sh\ncd -- "$(dirname -- "$0")"\nexec python3 serve_web.py --open\n', encoding='utf-8')
         (folder / 'open-cybersand.sh').chmod(0o755)
@@ -71,7 +72,7 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
             'The bundled PowerShell server needs no Python or development toolchain.\n'
             'On Linux/macOS run: python3 serve_web.py --open\n'
             'Do not open index.html as a file. The server provides the required cross-origin headers.\n\n'
-            'Use Firefox first, then Chromium. Choose Shared Workbench. Paint Sand/Water, run/pause,\n'
+            'Use Firefox first, then Chromium. Choose Development workbench. Paint Sand/Water, run/pause,\n'
             'change materials, inspect Water Lab, use a generator, and try the physical Actor Workshop.\n'
             'F2 returns to the launcher. Try Strata Theatre and a 1024/2048 authored world.\n'
             'Save/download an authored start, reload the browser, then import it.\n'
@@ -85,12 +86,23 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
             'Cross-Origin-Embedder-Policy: require-corp\n'
             'Cross-Origin-Resource-Policy: same-origin\n'
             'Serve .wasm as application/wasm and .pck as application/octet-stream.\n'
+            'Ready-to-copy examples and curl verification: hosting/HOSTING.md.\n'
+            'Check hosting/HOST-FILE-SIZES.json against the host per-file upload limit.\n'
             'No credentials or model-service keys belong in this static payload.\n', encoding='utf-8')
         if evidence:
             report = json.loads(evidence.read_text(encoding='utf-8'))
             if report.get('build_info') != identity:
                 raise ValueError('Browser evidence does not identify this export')
             shutil.copy2(evidence, folder / 'browser-qualification.json')
+        payload_sizes = {path.relative_to(folder).as_posix(): path.stat().st_size
+                         for path in folder.rglob('*') if path.is_file() and path.name != 'SHA256SUMS'}
+        largest_name = max(payload_sizes, key=payload_sizes.get)
+        (folder / 'hosting/HOST-FILE-SIZES.json').write_text(json.dumps({
+            'schema':'cybersand-static-host-file-sizes-v1',
+            'profile':profile,'source_commit':identity['source_commit'],
+            'scope':'All payload files except checksum/inventory self-references',
+            'largest_payload':{'file':largest_name,'bytes':payload_sizes[largest_name]},
+            'files':payload_sizes},indent=2)+'\n',encoding='utf-8')
         files = sorted(p for p in folder.rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
         inventory = {p.relative_to(folder).as_posix(): {'sha256': digest(p), 'bytes': p.stat().st_size} for p in files}
         (folder / 'SHA256SUMS').write_text(''.join(f"{item['sha256']}  {name}\n" for name, item in inventory.items()), encoding='utf-8')

@@ -1,0 +1,568 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+
+// Capture the scenario module when loaded, before an independent lane can
+// edit the working tree while a long browser run is already in flight.
+const scenarioSourceSha256=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
+
+/** Ordinary Godot UI scenarios. All page evaluation is read-only telemetry.
+ * The host harness owns browser/process custody, source seals and console gates.
+ */
+export async function runModernFeatureScenarios({page,report,output,deadline,
+  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
+  const current = () => page.evaluate(()=>window.cybersand);
+  const phase = name => setPhase?.(name);
+  report.modern_features ||= [];
+  report.modern_scenario={schema:'cybersand-modern-feature-ui-v1',
+    sha256:scenarioSourceSha256,
+    input_scope:'Ordinary mouse, keyboard, browser file chooser and download; page evaluation reads telemetry only'};
+
+  async function clickItem(item) {
+    let state=await current(),canvas=await page.locator('canvas').boundingBox();
+    const sameControl=value=>value.path===item.path&&
+      (item.type==='Item'?value.text===item.text:(item.index===undefined||value.index===item.index));
+    let target=state.controls.find(sameControl)||item;
+    for(let attempt=0;attempt<12&&(target.rect[1]<0||target.rect[1]+target.rect[3]>state.viewport[1]-24);attempt++){
+      await page.mouse.move(canvas.x+canvas.width*.78,canvas.y+canvas.height*.65);
+      await page.mouse.wheel(0,target.rect[1]<0?-400:400);
+      await page.waitForTimeout(650);
+      state=await current();canvas=await page.locator('canvas').boundingBox();
+      target=state.controls.find(sameControl);
+      if(!target)throw new Error('Control disappeared during ordinary scrolling: '+item.path);
+    }
+    const [x,y,w,h]=target.rect,viewport=state.viewport;
+    if(!canvas||!viewport||w<=0||h<=0||y+h<0||y>viewport[1])
+      throw new Error('Control has no visible input rectangle: '+target.path);
+    await page.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],
+      canvas.y+(y+h/2)*canvas.height/viewport[1]);
+  }
+
+  async function selectOption(predicate,choice) {
+    const state=await current();
+    const item=state.controls.find(value=>value.options&&!value.disabled&&predicate(value));
+    if(!item)throw new Error('Required visible option control is unavailable');
+    const index=typeof choice==='number'?choice:item.options.findIndex(choice);
+    if(index<0||index>=item.options.length)throw new Error('Required option is unavailable: '+String(choice));
+    if(item.selected===index)return item;
+    await clickItem(item);
+    await page.keyboard.press('Home');
+    for(let i=0;i<index;i++)await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
+      value=>value.path===path&&value.selected===index),{path:item.path,index},limit(30000));
+    return item;
+  }
+
+  async function typeField(item,text) {
+    await clickItem(item);
+    await page.keyboard.press('Control+A');
+    await page.keyboard.insertText(String(text));
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    // Filtering is synchronous in Godot, but the read-only observer is sampled.
+    // Wait for this actual field acknowledgement before picking an ItemList row
+    // whose index/rectangle may have changed during the same user input.
+    await page.waitForFunction(({path,text,kind})=>window.cybersand.controls.some(
+      value=>value.path===path&&(kind==='SpinBox'?value.value===Number(text):value.text===String(text))),
+      {path:item.path,text,kind:item.type},limit(30000));
+  }
+
+  async function downloadFrom(pattern,filename) {
+    if(!output)throw new Error('Evidence output directory is required for portable downloads');
+    const pending=page.waitForEvent('download',limit(30000));
+    await clickControl(pattern);
+    const download=await pending,path=join(output,filename);
+    await download.saveAs(path);
+    const bytes=readFileSync(path);
+    const artifact={file:filename,suggested_filename:download.suggestedFilename(),
+      bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+    report.modern_downloads ||= [];
+    report.modern_downloads.push(artifact);
+    check('portable-modern-download-'+filename,bytes.length>64&&bytes.length<=64*1024*1024,artifact);
+    return {path,bytes,artifact};
+  }
+
+  async function importFrom(pattern,path) {
+    const pending=page.waitForEvent('filechooser',limit(30000));
+    await clickControl(pattern);
+    const chooser=await pending;
+    await chooser.setFiles(path);
+  }
+
+  async function canvasStroke() {
+    const state=await current(),canvas=await page.locator('canvas').boundingBox();
+    const [vx,vy,vw,vh]=state.world_view_rect,viewport=state.viewport;
+    check('modern-native-canvas-addressable',vw>100&&vh>100,{rect:state.world_view_rect});
+    const point=(x,y)=>({x:canvas.x+(vx+vw*x)*canvas.width/viewport[0],
+      y:canvas.y+(vy+vh*y)*canvas.height/viewport[1]});
+    const a=point(.49,.46),b=point(.53,.48);
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(b.x,b.y,{steps:8});await page.mouse.up();
+  }
+
+  // Native generation is accepted only after its real preview, source fence,
+  // installation acknowledgement and subsequent simulation progression.
+  phase('modern-native-generation');
+  await setPaused(true);
+  await clickControl(/^New from generator/);
+  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Generate preview'&&!item.disabled));
+  await selectOption(item=>item.options.includes('512 × 512'),text=>text==='512 × 512');
+  await selectOption(item=>item.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
+  await snapshot('modern-generator-form');
+  await clickControl(/^Generate preview$/);
+  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Install into workbench'&&!item.disabled));
+  await snapshot('modern-generator-verified-preview');await capture('07-modern-generator-preview');
+  const generationBefore=(await current()).native.generation;
+  await clickControl(/^Install into workbench$/);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>generation,generationBefore,limit(120000));
+  await setPaused(true);
+  const generated=await snapshot('modern-generated-native-world');
+  check('modern-generated-world-source-qualified',generated.extent[0]===512&&generated.extent[1]===512&&
+    generated.generated_map?.sha256?.length===64&&!!generated.generated_map.generator_fingerprint,
+    {extent:generated.extent,provenance:generated.generated_map});
+  await capture('08-modern-generated-world');
+  await setPaused(false);
+  const generatedTick=(await current()).native.tick;
+  await page.waitForFunction(tick=>window.cybersand.native.tick>tick+8,generatedTick,limit(60000));
+  await setPaused(true);
+  const generatedRun=await snapshot('modern-generated-native-progression');
+  check('modern-generated-world-simulates',generatedRun.native.tick>generatedTick+8&&!generatedRun.native.failed);
+  report.modern_features.push({feature:'GEN-007 Deepworks',status:'passed',source:generated.generated_map,
+    scope:'Native preview, source-qualified 512 installation and actual simulation; no broader Gentek parity claim'});
+
+  // Change one actually admitted property, inspect the native effective value,
+  // and exercise the original same-runtime profile import/export contract.
+  phase('modern-material-audition');
+  await clickControl(/^Materials Lab/);
+  await waitState(()=>window.cybersand.controls.some(item=>item.type==='Tab'&&item.text==='Current scene'));
+  await clickControl(/^Current scene$/);
+  await waitState(()=>window.cybersand.material_audition?.available&&!window.cybersand.material_audition.pending);
+  const search=(await current()).controls.find(item=>item.type==='LineEdit'&&
+    item.placeholder==='Find a material by name or number…');
+  check('modern-material-catalogue-search-visible',!!search);
+  await typeField(search,'Sand');
+  await snapshot('modern-material-search-applied');
+  await waitState(()=>window.cybersand.controls.some(item=>item.type==='Item'&&/^002\s+Sand$/i.test(item.text)));
+  await clickItem((await current()).controls.find(item=>item.type==='Item'&&/^002\s+Sand$/i.test(item.text)));
+  await waitState(()=>window.cybersand.material_audition?.selected_material===2);
+  const auditionBefore=await snapshot('modern-audition-native-before');
+  const audition=auditionBefore.material_audition;
+  const capability=audition.capabilities.find(row=>row.change_class==='live'&&row.kind==='material');
+  check('modern-audition-live-native-capability',!!capability,{material:audition.selected_material,capabilities:audition.capabilities});
+  const key=`material:${capability.material_id}:${capability.property}`;
+  const desired=capability.effective<capability.maximum?capability.effective+1:capability.effective-1;
+  const fieldPath=audition.fields[key]?.path;
+  const field=auditionBefore.controls.find(item=>item.path===fieldPath&&item.type==='SpinBox');
+  check('modern-audition-visible-field-bound-to-capability',!!field,{key,fieldPath,desired});
+  await typeField(field,desired);
+  await clickControl(/^Apply draft$/);
+  await page.waitForFunction(({revision,key,value})=>{
+    const a=window.cybersand.material_audition;
+    return a?.available&&!a.pending&&a.revision>revision&&a.capabilities.some(row=>
+      `material:${row.material_id}:${row.property}`===key&&row.effective===value);
+  },{revision:audition.revision,key,value:desired},limit(60000));
+  const applied=await snapshot('modern-audition-native-effective');
+  check('modern-audition-changes-existing-native-world',applied.material_audition.world_id===audition.world_id&&
+    applied.native.generation===auditionBefore.native.generation&&
+    applied.material_audition.source_identity.startsWith('web-native-wasm-sha256:'),
+    {before:audition,after:applied.material_audition});
+  await capture('09-modern-material-audition');
+  const name=(await current()).controls.find(item=>item.type==='LineEdit'&&item.placeholder==='Name this material profile');
+  check('modern-audition-profile-name-editable',!!name);
+  await typeField(name,'Web Renaissance qualification');
+  const profile=await downloadFrom(/^Save named profile/,'modern-material-profile.json');
+  const profileValue=JSON.parse(profile.bytes.toString('utf8'));
+  check('modern-audition-profile-retains-web-runtime-identity',
+    profileValue.payload.source_identity===applied.material_audition.source_identity&&
+    profileValue.payload.native_compatibility===applied.material_audition.native_compatibility,
+    {source_identity:profileValue.payload.source_identity,native_compatibility:profileValue.payload.native_compatibility});
+  await clickControl(/^Reset to accepted defaults$/);
+  await page.waitForFunction(revision=>window.cybersand.material_audition?.available&&
+    !window.cybersand.material_audition.pending&&window.cybersand.material_audition.revision>revision,
+    applied.material_audition.revision,limit(60000));
+  const reset=await snapshot('modern-audition-reset');
+  check('modern-audition-reset-native-effective-default',reset.material_audition.capabilities.some(row=>
+    `material:${row.material_id}:${row.property}`===key&&row.effective===capability.declared));
+  await importFrom(/^Load named profile/,profile.path);
+  await page.waitForFunction(({key,value})=>window.cybersand.material_audition?.fields[key]?.value===value,
+    {key,value:desired},limit(30000));
+  const draft=await snapshot('modern-audition-imported-private-draft');
+  check('modern-audition-import-does-not-silently-apply',draft.material_audition.revision===reset.material_audition.revision);
+  await clickControl(/^Apply draft$/);
+  await page.waitForFunction(({revision,key,value})=>{
+    const a=window.cybersand.material_audition;
+    return a?.available&&!a.pending&&a.revision>revision&&a.capabilities.some(row=>
+      `material:${row.material_id}:${row.property}`===key&&row.effective===value);
+  },{revision:reset.material_audition.revision,key,value:desired},limit(60000));
+  await snapshot('modern-audition-import-reapplied-native');
+  await clickControl(/^Close$/);
+  await waitState(()=>!window.cybersand.controls.some(item=>item.text==='Apply draft'&&!item.disabled));
+  report.modern_features.push({feature:'Material Audition',status:'passed',material:capability.material_id,
+    property:capability.property,effective_before:capability.effective,effective_after:desired,
+    scope:'Existing native World configuration readback plus same-runtime profile download/import and explicit reapplication'});
+
+  // Keep a portable four-plane authored start, edit only the rear native plane,
+  // advance the actual Play owner, then reopen the exact downloaded scene.
+  phase('modern-strata-authoring');
+  await clickControl(/^Strata Theatre/);
+  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
+  await clickControl(/^Scenes$/);
+  await waitState(()=>window.cybersand.controls.some(item=>/^Load selected example/.test(item.text)&&!item.disabled));
+  const beforeStrata=(await current()).native.generation;
+  await clickControl(/^Load selected example/);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>generation&&window.cybersand.strata?.ready,beforeStrata,limit(120000));
+  await clickControl(/^Fit loaded scene$/);
+  await clickControl(/^Close Strata Theatre$/);
+  await setPaused(true);
+  const strataStart=await snapshot('modern-strata-native-scene');
+  check('modern-strata-three-independent-native-decorative-owners',strataStart.strata.enabled&&
+    strataStart.strata.owner.native_world_count===3&&!strataStart.strata.owner.owns_play_world&&
+    strataStart.extent[0]===1024&&strataStart.extent[1]===768,{strata:strataStart.strata,extent:strataStart.extent});
+  await capture('10-modern-strata-scene');
+  const originalScene=await downloadFrom(/^Download start/,'modern-strata-start.cybersand');
+  await clickControl(/^Strata Theatre/);
+  await clickControl(/^Layers$/);
+  await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
+  await clickControl(/^Close Strata Theatre$/);
+  await waitState(()=>window.cybersand.strata?.active==='scripted');
+  await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+  const beforeRear=await snapshot('modern-strata-before-rear-brush');
+  await canvasStroke();
+  await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
+    beforeRear.strata.owner.layers.scripted.native_revision,limit(60000));
+  const rear=await snapshot('modern-strata-rear-native-edit');
+  check('modern-strata-pointer-edits-native-rear-plane',rear.strata.last_edit_receipt.ok===true&&
+    rear.strata.last_edit_receipt.changed>0&&
+    rear.strata.owner.layers.scripted.revision>beforeRear.strata.owner.layers.scripted.revision,
+    {receipt:rear.strata.last_edit_receipt,owner:rear.strata.owner});
+  check('modern-strata-rear-edit-preserves-play-and-other-planes',
+    rear.native.generation===beforeRear.native.generation&&
+    rear.native.simulation_revision===beforeRear.native.simulation_revision&&
+    ['effects','background'].every(id=>rear.strata.owner.layers[id].native_revision===
+      beforeRear.strata.owner.layers[id].native_revision));
+  await capture('11-modern-strata-rear-painted');
+  await clickControl(/^Strata Theatre/);
+  await selectOption(item=>item.options.includes('Rear architecture'),text=>text.startsWith('Play ·'));
+  await clickControl(/^Close Strata Theatre$/);
+  await selectOption(item=>item.options[0]==='Observer / no human pilot',1);
+  await waitState(()=>window.cybersand.workbench.ready);
+  await setPaused(false);
+  const actorBefore=await snapshot('modern-strata-pilot-before-input');
+  check('modern-strata-actual-physical-body-published',actorBefore.actors?.body_states?.length>=11);
+  await page.keyboard.down('d');
+  try {
+    await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
+  } finally { await page.keyboard.up('d'); }
+  await setPaused(true);
+  const moved=await snapshot('modern-strata-pilot-after-input');
+  const beforeBodies=actorBefore.actors.body_states,afterBodies=moved.actors.body_states;
+  const firstId=beforeBodies[0];let bodyAt=-1;
+  for(let i=0;i<afterBodies.length;i+=11)if(afterBodies[i]===firstId){bodyAt=i;break;}
+  const displacement=bodyAt<0?0:Math.hypot(afterBodies[bodyAt+1]-beforeBodies[1],afterBodies[bodyAt+2]-beforeBodies[2]);
+  check('modern-strata-piloted-rapier-body-progresses',bodyAt>=0&&displacement>.25&&moved.native.tick>actorBefore.native.tick+32,
+    {body_id:firstId,displacement,ticks:moved.native.tick-actorBefore.native.tick});
+  check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
+  await capture('12-modern-strata-physical-progression');
+  await importFrom(/^Import start/,originalScene.path);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.strata?.ready&&
+    window.cybersand.native.generation>generation,moved.native.generation,limit(120000));
+  await setPaused(true);
+  const restored=await snapshot('modern-strata-original-authored-scene-restored');
+  check('modern-strata-original-four-plane-scene-restored',restored.extent.join(',')===strataStart.extent.join(',')&&
+    restored.strata.planes.every(plane=>{const original=strataStart.strata.planes.find(row=>row.id===plane.id);
+      return original&&plane.revision===original.revision&&plane.rectangles===original.rectangles;}),
+    {before:strataStart.strata.planes,restored:restored.strata.planes});
+  await capture('13-modern-strata-restored');
+  report.modern_features.push({feature:'Strata Theatre and physical actor',status:'passed',
+    scope:'Complete four-plane native scene, actual rear-plane brush, unchanged Play authority during decorative edit, static rear ticks, real keyboard-driven Rapier progression, original authored scene download/import'});
+}
+
+/** Optional second route: actual native Gentek composition and staged Architecture.
+ * It deliberately starts from the ordinary core harness, independently of the
+ * first route, so a later feature failure preserves its completed evidence.
+ */
+export async function runAdvancedFeatureScenarios({page,report,output,deadline,
+  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
+  const current=()=>page.evaluate(()=>window.cybersand);
+  report.modern_features ||= [];
+  report.advanced_scenario={schema:'cybersand-advanced-feature-ui-v1',
+    sha256:scenarioSourceSha256,
+    input_scope:'Ordinary mouse, keyboard, browser chooser and downloads; read-only telemetry'};
+
+  async function clickItem(item) {
+    if(!item)throw new Error('Advanced scenario control is unavailable');
+    const state=await current(),canvas=await page.locator('canvas').boundingBox();
+    const latest=state.controls.find(row=>row.path===item.path&&
+      (item.index===undefined||row.index===item.index))||item;
+    const [x,y,w,h]=latest.rect;
+    if(!canvas||w<=0||h<=0||x<0||y<0||x+w>state.viewport[0]||y+h>state.viewport[1])
+      throw new Error('Advanced control is outside the visible viewport: '+latest.path);
+    await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
+      canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
+  }
+  async function option(item,text) {
+    const state=await current(),latest=state.controls.find(row=>row.path===item.path);
+    const index=latest?.options?.indexOf(text)??-1;
+    if(index<0)throw new Error('Advanced scenario option is unavailable: '+text);
+    if(latest.selected===index)return;
+    await clickItem(latest);await page.keyboard.press('Home');
+    for(let at=0;at<index;at++)await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
+      row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
+  }
+  async function download(pattern,filename) {
+    const pending=page.waitForEvent('download',limit(30000));
+    await clickControl(pattern);const event=await pending,path=join(output,filename);
+    await event.saveAs(path);const bytes=readFileSync(path);
+    const record={file:filename,bytes:bytes.length,
+      sha256:createHash('sha256').update(bytes).digest('hex')};
+    report.modern_downloads ||= [];report.modern_downloads.push(record);
+    check('advanced-portable-download-'+filename,bytes.length>64&&bytes.length<=64*1024*1024,record);
+    return {path,value:JSON.parse(bytes.toString('utf8'))};
+  }
+
+  setPhase?.('advanced-gentek-composition');
+  await setPaused(true);await clickControl(/^New from generator/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.text==='Architectural Generator…'&&!row.disabled));
+  await option((await current()).controls.find(row=>row.options?.includes('512 × 512')),'512 × 512');
+  await clickControl(/^Architectural Generator/);
+  await waitState(()=>window.cybersand.controls.filter(row=>row.placeholder==='Find style…').length===5);
+  const cards=(await current()).controls.filter(row=>row.options?.includes('Arched Viaduct'));
+  check('advanced-gentek-catalogue-five-real-style-cards',cards.length===5&&
+    cards.every(row=>row.options.includes('Megatruss Station')&&row.options.includes('Rib Vault')),
+    {cards:cards.length,catalogue_count:cards[0]?.options.length});
+  for(const [slot,name] of ['Arched Viaduct','Megatruss Station','Rib Vault'].entries())
+    await option(cards[slot],name);
+  await clickControl(/^Equal shares$/);
+  const project=await download(/^Save…$/,'advanced-gentek-project.json');
+  const styles=project.value.styles.filter(style=>style.enabled);
+  check('advanced-gentek-authored-composition-is-explicit',styles.length===3&&
+    styles.map(style=>style.preset.module).join(',')==='arcade,megatruss_station,rib_vault'&&
+    Math.abs(styles.reduce((sum,style)=>sum+style.share,0)-100)<.00001&&
+    project.value.extent.join(',')==='512,512',
+    {extent:project.value.extent,styles:styles.map(style=>({id:style.preset.id,module:style.preset.module,share:style.share}))});
+  await snapshot('advanced-gentek-composed-form');await capture('14-gentek-composition');
+  // Both parent preview and nested form are visible; the nested confirmation
+  // button is the last matching child in the observed scene traversal.
+  await clickItem((await current()).controls.filter(row=>row.text==='Generate preview'&&!row.disabled).at(-1));
+  await waitState(()=>!window.cybersand.controls.some(row=>row.placeholder==='Find style…')&&
+    window.cybersand.controls.some(row=>row.text==='Install into workbench'&&!row.disabled));
+  await snapshot('advanced-gentek-native-preview');await capture('15-gentek-native-preview');
+  const generation=(await current()).native.generation;
+  await clickControl(/^Install into workbench$/);
+  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>before,generation,limit(120000));
+  await setPaused(true);
+  const installed=await snapshot('advanced-gentek-installed-native-world');
+  const modules=installed.generated_map?.recipe?.modules?.map(module=>module.module)||[];
+  check('advanced-gentek-three-native-modules-installed',installed.extent.join(',')==='512,512'&&
+    installed.generated_map.sha256.length===64&&installed.generated_map.receipt_hashes.length>0&&
+    ['arcade','megatruss_station','rib_vault'].every(module=>modules.includes(module)),
+    {modules,provenance:installed.generated_map});
+  await setPaused(false);const tick=(await current()).native.tick;
+  await page.waitForFunction(before=>window.cybersand.native.tick>before+8,tick,limit(60000));
+  await setPaused(true);await capture('16-gentek-installed-world');
+  report.modern_features.push({feature:'Gentek composition',status:'passed',
+    modules:['arcade','megatruss_station','rib_vault'],
+    scope:'Three actual catalogue selections, explicit shares, portable project, native preview and source-qualified 512 installation followed by simulation; remaining catalogue entries are not individually browser-qualified'});
+
+  setPhase?.('advanced-native-architecture');
+  const oldGeneration=(await current()).native.generation;
+  await clickControl(/^New blank$/);
+  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>before,oldGeneration,limit(120000));
+  await setPaused(true);await clickControl(/^Architecture…$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.type==='Tab'&&row.text==='Construction'));
+  await clickControl(/^Construction$/);
+  await waitState(()=>window.cybersand.architecture?.stages?.length>0);
+  const loaded=await snapshot('advanced-architecture-loaded-proposal');
+  check('advanced-architecture-unexecuted-proposal',loaded.architecture.stages.every(stage=>
+    stage.state==='proposed'&&!stage.native_result.result_sha256));
+  await clickControl(/^Inspect \+ zero-write preview$/);
+  await waitState(()=>window.cybersand.architecture?.has_current_preview&&!window.cybersand.architecture.busy);
+  const preview=await snapshot('advanced-architecture-zero-write-preview');
+  check('advanced-architecture-preview-preserves-native-source',
+    preview.native.generation===loaded.native.generation&&
+    preview.native.simulation_revision===loaded.native.simulation_revision&&
+    preview.architecture.stages[preview.architecture.selected].host_budget.changed_cells>0);
+  await capture('17-architecture-zero-write-preview');
+  await clickControl(/^Approve stage$/);
+  await waitState(()=>window.cybersand.architecture?.stages?.some(stage=>stage.state==='completed'&&
+    stage.native_result.status==='completed'&&stage.native_result.result_sha256.length===64)&&
+    !window.cybersand.architecture.busy);
+  const built=await snapshot('advanced-architecture-verified-native-construction');
+  const completed=built.architecture.stages.find(stage=>stage.state==='completed');
+  check('advanced-architecture-actual-native-readback',completed.native_result.changed_cells>0&&
+    completed.native_result.checked_cells>=completed.native_result.changed_cells&&
+    completed.native_result.same_stage&&built.native.generation===loaded.native.generation&&
+    built.native.simulation_revision>loaded.native.simulation_revision,
+    {native_result:completed.native_result,stage:completed.id});
+  await clickControl(/^Native result$/);await capture('18-architecture-native-readback');
+  const session=await download(/^Save session/,'advanced-architecture-session.json');
+  check('advanced-architecture-document-retains-native-receipt',session.value.plan_sha256?.length===64&&
+    session.value.states[completed.id]==='completed'&&session.value.records.some(record=>
+      record.status==='completed'&&record.result_sha256===completed.native_result.result_sha256));
+  const beforeOpen=(await current()).native.simulation_revision;
+  const fileChooser=page.waitForEvent('filechooser',limit(30000));
+  await clickControl(/^Open session/);await (await fileChooser).setFiles(session.path);
+  await waitState(()=>window.cybersand.architecture?.imported_history_bytes>0&&
+    window.cybersand.architecture.records===0&&window.cybersand.architecture.stages.every(stage=>stage.state==='proposed'));
+  const reopened=await snapshot('advanced-architecture-imported-history');
+  check('advanced-architecture-import-does-not-promote-historical-execution',
+    reopened.native.simulation_revision===beforeOpen&&!reopened.architecture.has_current_preview&&
+    reopened.architecture.stages.every(stage=>!stage.native_result.result_sha256),
+    {native_revision:reopened.native.simulation_revision,history_bytes:reopened.architecture.imported_history_bytes});
+  await capture('19-architecture-imported-history');await clickControl(/^Close Architecture$/);
+  report.modern_features.push({feature:'Architecture staged construction',status:'passed',
+    stage:completed.id,native_result:completed.native_result,
+    scope:'Actual zero-write native inspection, explicit stage approval, verified native changed cells/readback and portable session reopen with fresh approval required; one representative stage, not all plans'});
+
+  // The existing Configuration status already reads accepted actor commands.
+  // Use that visible UI and published physical bodies; do not issue hidden
+  // observation leases or invoke a controller through browser evaluation.
+  setPhase?.('advanced-ambient-inhabitants');
+  await clickControl(/^Configuration/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.type==='Tab'&&row.text==='Actors'));
+  await clickControl(/^Actors$/);
+  await option((await current()).controls.find(row=>row.options?.includes('Oil / Water preference garden')),
+    'Oil / Water preference garden');
+  const ambientGeneration=(await current()).native.generation;
+  await clickControl(/^Load scene$/);
+  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>before&&window.cybersand.extent[0]===1024,
+    ambientGeneration,limit(120000));
+  await clickControl(/^Close$/);await setPaused(true);
+  const inspector=(await current()).controls.find(row=>row.options?.[0]==='Observer');
+  check('advanced-ambient-three-authored-actors',inspector?.options.length===4,
+    {instances:inspector?.options});
+  await option(inspector,inspector.options[1]);
+  await clickControl(/^Configuration/);await clickControl(/^Controllers$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.options?.[row.selected]==='Procedural NPC / Ambient'));
+  const ambientBefore=await snapshot('advanced-ambient-policy-before-play');
+  const beforeStatus=ambientBefore.controls.find(row=>row.type==='Label'&&/Accepted \d+ \/ refused \d+/.test(row.text));
+  const acceptedBefore=Number(beforeStatus?.text.match(/Accepted (\d+)/)?.[1]??0);
+  check('advanced-ambient-native-physical-bodies-published',ambientBefore.actors?.body_states?.length>=33);
+  await clickControl(/^Close$/);await setPaused(false);
+  const ambientTick=(await current()).native.tick;
+  await page.waitForFunction(tick=>window.cybersand.native.tick>tick+48,ambientTick,limit(120000));
+  await setPaused(true);
+  const ambientMoved=await snapshot('advanced-ambient-native-progression');
+  let displacement=0;
+  for(let beforeAt=0;beforeAt<ambientBefore.actors.body_states.length;beforeAt+=11) {
+    const previous=ambientBefore.actors.body_states;
+    const after=ambientMoved.actors.body_states;
+    for(let afterAt=0;afterAt<after.length;afterAt+=11)if(previous[beforeAt]===after[afterAt])
+      displacement=Math.max(displacement,Math.hypot(after[afterAt+1]-previous[beforeAt+1],
+        after[afterAt+2]-previous[beforeAt+2]));
+  }
+  check('advanced-ambient-actual-rapier-progression',displacement>.25&&ambientMoved.native.tick>ambientTick+48,
+    {maximum_body_displacement:displacement,ticks:ambientMoved.native.tick-ambientTick});
+  await clickControl(/^Configuration/);await clickControl(/^Controllers$/);
+  await page.waitForFunction(before=>window.cybersand.controls.some(row=>row.type==='Label'&&
+    Number(row.text.match(/Accepted (\d+) \/ refused 0/)?.[1]??0)>before),acceptedBefore,limit(30000));
+  const ambientAfter=await snapshot('advanced-ambient-admitted-policy-commands');
+  const status=ambientAfter.controls.find(row=>row.type==='Label'&&/Accepted \d+ \/ refused \d+/.test(row.text));
+  check('advanced-ambient-controller-remains-procedural',ambientAfter.controls.some(
+    row=>row.options?.[row.selected]==='Procedural NPC / Ambient'),{status:status?.text});
+  await capture('20-ambient-native-policy');await clickControl(/^Close$/);
+  report.modern_features.push({feature:'Ambient inhabitants',status:'passed',
+    scope:'Ordinary Oil/Water garden loading, three physical actors, explicit Ambient controller selection readback, accepted policy commands and actual Rapier progression; specific material preference behavior remains covered by separate native controls',
+    controller_status:status?.text,maximum_body_displacement:displacement});
+}
+
+/** Optional expensive qualification for ordinary large Workbench worlds.
+ * The generator, installation, material picker and brush are real UI paths.
+ * Observed WASM capacity/RAF samples retain the host harness's honest scope;
+ * these are software-browser envelopes, not hardware performance promises.
+ */
+export async function runWorldEnvelopeScenarios({page,report,deadline,
+  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const current=()=>page.evaluate(()=>window.cybersand);
+  const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
+  report.world_envelopes ||= [];
+  report.envelope_scenario={schema:'cybersand-ordinary-world-envelopes-v1',
+    sha256:scenarioSourceSha256,
+    scope:'Real GEN-007 preview, installation, pointer painting and simulation in 1024/2048; read-only telemetry'};
+
+  async function select(predicate,wanted) {
+    const state=await current(),item=state.controls.find(row=>row.options&&!row.disabled&&predicate(row));
+    if(!item)throw new Error('World envelope option control is unavailable');
+    const index=item.options.findIndex(wanted);
+    if(index<0)throw new Error('World envelope option is unavailable');
+    if(item.selected===index)return;
+    const canvas=await page.locator('canvas').boundingBox(),[x,y,w,h]=item.rect;
+    await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
+      canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
+    await page.keyboard.press('Home');
+    for(let at=0;at<index;at++)await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
+      row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
+  }
+
+  for(const side of [1024,2048]) {
+    setPhase?.('ordinary-world-envelope-'+side);
+    await setPaused(true);await clickControl(/^New from generator/);
+    await waitState(()=>window.cybersand.controls.some(row=>row.text==='Generate preview'&&!row.disabled));
+    await select(row=>row.options.includes('512 × 512'),text=>text===`${side} × ${side}`);
+    await select(row=>row.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
+    const started=Date.now();
+    await snapshot(`envelope-${side}-generator-form`);await clickControl(/^Generate preview$/);
+    await page.waitForFunction(()=>window.cybersand.controls.some(row=>
+      row.text==='Install into workbench'&&!row.disabled),null,limit(600000));
+    await snapshot(`envelope-${side}-verified-native-preview`);
+    await capture(`envelope-${side}-preview`);
+    const generation=(await current()).native.generation;
+    await clickControl(/^Install into workbench$/);
+    await page.waitForFunction(({generation,side})=>window.cybersand.workbench.ready&&
+      window.cybersand.native.generation>generation&&window.cybersand.extent[0]===side&&
+      window.cybersand.extent[1]===side,{generation,side},limit(180000));
+    await setPaused(true);
+    const beforeOverview=(await current()).last_uploaded_render_snapshot_serial;
+    await select(row=>row.options.includes('Overview'),text=>text==='Overview');
+    await page.waitForFunction(serial=>window.cybersand.last_uploaded_render_snapshot_serial>serial,
+      beforeOverview,limit(120000));
+    const installed=await snapshot(`envelope-${side}-installed`);
+    check(`ordinary-${side}-native-generator-installed`,installed.generated_map?.sha256?.length===64&&
+      installed.generated_map.receipt_hashes.length>0&&!installed.native.failed,
+      {extent:installed.extent,sha256:installed.generated_map.sha256,
+        generator_fingerprint:installed.generated_map.generator_fingerprint});
+    await select(row=>row.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+    const before=await snapshot(`envelope-${side}-before-brush`),canvas=await page.locator('canvas').boundingBox();
+    const [vx,vy,vw,vh]=before.world_view_rect,viewport=before.viewport;
+    const point=(x,y)=>({x:canvas.x+(vx+vw*x)*canvas.width/viewport[0],
+      y:canvas.y+(vy+vh*y)*canvas.height/viewport[1]});
+    const a=point(.47,.46),b=point(.53,.49),brushStarted=Date.now();
+    await page.mouse.move(a.x,a.y);await page.mouse.down();
+    await page.mouse.move(b.x,b.y,{steps:8});await page.mouse.up();
+    await page.waitForFunction(({generation,revision,actions})=>window.cybersand.native.generation===generation&&
+      window.cybersand.native.simulation_revision>revision&&window.cybersand.workbench.paint_actions>actions,
+      {generation:before.native.generation,revision:before.native.simulation_revision,
+        actions:before.workbench.paint_actions},limit(120000));
+    const painted=await snapshot(`envelope-${side}-actual-native-brush`);
+    const brushAcknowledgementMs=Date.now()-brushStarted;
+    check(`ordinary-${side}-pointer-paints-native-world`,painted.workbench.brush_material===131&&
+      painted.native.simulation_revision>before.native.simulation_revision,
+      {revision_before:before.native.simulation_revision,revision_after:painted.native.simulation_revision,
+        brush_acknowledgement_ms:brushAcknowledgementMs,
+        latency_scope:'Wall time through pointer gesture and telemetry acknowledgement; not a GPU scanout measurement'});
+    await capture(`envelope-${side}-painted`);
+    await setPaused(false);const tick=(await current()).native.tick;
+    await page.waitForFunction(before=>window.cybersand.native.tick>before+16,tick,limit(180000));
+    await setPaused(true);const progressed=await snapshot(`envelope-${side}-native-progression`);
+    check(`ordinary-${side}-native-simulation-progresses`,progressed.native.tick>tick+16&&!progressed.native.failed);
+    await capture(`envelope-${side}-running`);
+    const browser=report.observations.at(-1)?.browser||{};
+    report.world_envelopes.push({side,status:'passed',total_ui_ms:Date.now()-started,
+      brush_acknowledgement_ms:brushAcknowledgementMs,paint_actions:painted.workbench.paint_actions-before.workbench.paint_actions,
+      ticks:progressed.native.tick-tick,wasm_linear_memory_bytes:browser.wasm_linear_memory_bytes,
+      memory_scope:browser.memory_scope,frame_time_ms:browser.frame_time_ms,
+      renderer:browser.renderer,source_sha256:installed.generated_map.sha256});
+  }
+}

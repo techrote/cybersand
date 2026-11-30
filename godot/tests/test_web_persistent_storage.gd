@@ -23,6 +23,8 @@ func _initialize() -> void:
 	var two: Dictionary = store.write_new("stage-2.cypm",second)
 	_expect(not store.publish("stage-2.cypm","current.cypm",one.sha256,"wrong").ok,"wrong source digest refused")
 	_expect(store.publish("stage-2.cypm","current.cypm",one.sha256,two.sha256).ok,"manifest CAS staged")
+	_expect(store._changed.size()==1 and store._changed.has("current.cypm"),"only surviving changed target transfers on flush")
+	_expect(store._deleted.has("stage-1.cypm") and store._deleted.has("stage-2.cypm"),"replaced staging names become atomic deletions")
 	var readback: Dictionary = store.read_file("current.cypm",100)
 	readback.bytes[0] = 0
 	_expect(store.read_file("current.cypm",100).bytes==second,"read payload cannot mutate retained authority")
@@ -32,8 +34,11 @@ func _initialize() -> void:
 	for index: int in range(63): _expect(store.write_new("blob-%d"%index,first).ok,"bounded inventory entry")
 	_expect(not store.write_new("overflow",first).ok,"entry capacity refused")
 	_expect(store.telemetry().pending_durable_publication,"staging is not a durable ACK")
+	store._failed = "qualification failed transaction"
 	store.close_profile()
 	_expect(not store.read_file("current.cypm",100).ok,"closed owner refused")
+	_expect(store._files.is_empty() and store._changed.is_empty() and store._deleted.is_empty(),"close discards unacknowledged staging after failed transaction")
+	_expect(store._failed.is_empty() and not store._dirty,"released owner can prepare a fresh retained profile")
 	print("WEB_PERSISTENT_STORAGE_STAGING "+JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures==0 else 1)
 

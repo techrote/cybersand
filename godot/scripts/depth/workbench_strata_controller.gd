@@ -71,6 +71,22 @@ func document() -> Dictionary:
 	return _document.duplicate(true)
 
 
+func web_observation() -> Dictionary:
+	# Test-only browser telemetry consumes existing owner metadata. No native
+	# capture, publication, material upload or simulation tick is requested.
+	var planes: Array[Dictionary] = []
+	for plane: Dictionary in _document.get("planes",[]):
+		planes.append({"id":plane.get("id",""),"revision":plane.get("revision",0),
+			"rectangles":plane.get("rectangles",[]).size(),"locked":plane.get("locked",false)})
+	var receipt := {}
+	for key: String in ["status","ok","layer_id","applied","changed","authoring_revision","revision","backend","generation"]:
+		if last_edit_receipt.has(key): receipt[key] = last_edit_receipt[key]
+	return {"enabled":enabled(),"active":active_layer(),"ready":has_document(),
+		"authoring_busy":authoring_busy(),"presentation":_document.get("presentation",{}).duplicate(true),
+		"extent":_document.get("extent",[]),"planes":planes,"owner":layer_owner.stats(),
+		"last_edit_receipt":receipt,"status":_status}
+
+
 func has_document() -> bool:
 	return _layer_ready
 
@@ -135,6 +151,10 @@ func open_panel() -> void:
 		_window.close_requested.connect(_window.hide)
 	_refresh_panel()
 	_window.popup_centered_clamped(Vector2i(980,760),0.9)
+
+
+func close_panel() -> void:
+	if is_instance_valid(_window): _window.hide()
 
 
 func _refresh_panel() -> void:

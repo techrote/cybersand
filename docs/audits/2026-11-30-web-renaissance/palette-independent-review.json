@@ -1,0 +1,84 @@
+{
+  "schema": "cybersand-web-palette-independent-review-v1",
+  "reviewer_lane": "native-wasm",
+  "disposition": "Draft/HOLD; source review and native gates do not establish visual or owner acceptance",
+  "source_equivalence": {
+    "schema": "cybersand-palette-detailed-source-equivalence-v1",
+    "scope": "Active source tokens only; not compiler output, GPU pixels or owner acceptance",
+    "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "shader": "godot/shaders/material_palette.gdshader",
+    "baseline_lf_sha256": "57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36",
+    "current_lf_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+    "modes": [
+      {
+        "mode": "native-opengl-detailed",
+        "equivalent": true,
+        "baseline_tokens": 31375,
+        "current_tokens": 31375,
+        "baseline_token_sha256": "7987426b74b5dbbff69c7971de9d4c7a3b9102893a3292981c8ac31d1e7a5de5",
+        "current_token_sha256": "7987426b74b5dbbff69c7971de9d4c7a3b9102893a3292981c8ac31d1e7a5de5"
+      },
+      {
+        "mode": "angle-bounded-detailed",
+        "equivalent": true,
+        "baseline_tokens": 31378,
+        "current_tokens": 31378,
+        "baseline_token_sha256": "47357fc7857ccb8ade65f4988c3a33e9a9a680b8f189ed551755b84d4dc7a4a9",
+        "current_token_sha256": "47357fc7857ccb8ade65f4988c3a33e9a9a680b8f189ed551755b84d4dc7a4a9"
+      }
+    ],
+    "passed": true
+  },
+  "native_tests": {
+    "compile-bounds": {
+      "result": {
+        "assertions": 31,
+        "failures": 0,
+        "production_variant": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "angle_bounded_crossfade",
+          "variant_sha256": "e1f11cb0727059616a11082c08ffb39145e6f3151ff2b6091ee63423c62d039e"
+        }
+      },
+      "log_sha256": "1821bd9187dd8d8bc0ffd9688c6a6ab49bd1e7bacca7961cd4cb1c69b4b6771b",
+      "log": "/workspace/scratch/bdfd5a08f962/web-toolchain/palette-review-compile-bounds.log"
+    },
+    "quality": {
+      "result": {
+        "checks": 22,
+        "failures": [],
+        "scope": "real native shared Workbench authority and appearance switching; no graphical throughput claim"
+      },
+      "log_sha256": "8fef3e6f93717f5df4f43259e0c1584b4ec21f7ee0d2fca076c07d6d47075f44",
+      "log": "/workspace/scratch/bdfd5a08f962/web-toolchain/palette-review-quality.log"
+    }
+  },
+  "review_findings": [
+    {
+      "area": "Efficient Empty fast path",
+      "result": "No colour mutation in apply_volume_and_contact applies to material ID0; caller still applies neighbour relief."
+    },
+    {
+      "area": "Efficient rigid-body fast path",
+      "result": "For finite valid body extents, half-width plus half-height bounds both rotated axes; +1 margin precedes the unchanged exact inside test."
+    },
+    {
+      "area": "Browser pacing",
+      "result": "Only synchronous owner and budgets1/2/8 admitted. Fixed physics rate is unchanged and predecessor Engine catch-up budget is restored at Main retirement."
+    },
+    {
+      "area": "Detailed desktop source",
+      "result": "Both ordinary OpenGL and accepted ANGLE active token streams are identical to accepted main; source custody still needs explicit transition because raw file bytes changed."
+    },
+    {
+      "area": "Preferences and tooltip",
+      "result": "Two minor findings sent to principal: initial Efficient selection should preserve custom pre-ready effect preferences; tooltip should permit explicit glow toggle. Principal reports both corrected after this22-check test. Later extended24-check receipt belongs to principal."
+    }
+  ]
+}

@@ -195,6 +195,7 @@ func _build() -> void:
 	_button(top,"Undo native edit",func() -> void: _history(false),"Uses the ordinary Workbench authoring history.")
 	_button(top,"Redo native edit",func() -> void: _history(true))
 	_button(top,"Stop / cancel",stop_all,"Cancel planning and stop any admitted native work. Already applied cells remain in ordinary Undo history.")
+	_button(top,"Close Architecture",_close,"Stop pending work and return to the Workbench. Completed native edits remain in ordinary Undo history.")
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.max_lines_visible = 3
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

@@ -91,7 +91,7 @@ jobs:
         with:
           name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
           path: build/evaluators/*
-          retention-days: 30
+          retention-days: 90
           compression-level: 0
           if-no-files-found: error
       - name: Retain toolchain and dependency receipts
@@ -103,7 +103,7 @@ jobs:
             ${{ runner.temp }}/web-lfs
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
             build/web-libs/*.build.json
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: warn
 
   chromium-linux:
@@ -140,13 +140,30 @@ jobs:
         env:
           WEB_PROFILE: ${{ matrix.profile }}
         run: node tools/web/storage_probe.mjs --browser chromium --output "evidence/storage-chromium-$WEB_PROFILE.json"
+      - name: Restore exact native persistent areas in a fresh Chromium session
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --scenario persistence --skip-native-probe --output "evidence/persistence-chromium-$WEB_PROFILE" --timeout-seconds 900
+      - name: Qualify isolated Goblin CONTROL and its original transcript in Chromium
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --scenario goblin --skip-native-probe --output "evidence/goblin-chromium-$WEB_PROFILE" --timeout-seconds 600
+      - name: Qualify Chromium plain-host behavior
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          if [ "$WEB_PROFILE" = threaded ]; then
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --without-isolation --expect-isolation-refusal --output "evidence/plain-host-chromium-$WEB_PROFILE" --timeout-seconds 120
+          else
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --without-isolation --skip-native-probe --output "evidence/plain-host-chromium-$WEB_PROFILE" --timeout-seconds 600
+          fi
       - name: Retain original browser reports and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-chromium-${{ matrix.profile }}-${{ github.run_attempt }}
           path: evidence
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: error
 
   firefox-windows:
@@ -184,11 +201,57 @@ jobs:
         env:
           WEB_PROFILE: ${{ matrix.profile }}
         run: node tools/web/storage_probe.mjs --browser firefox --headed true --output "evidence/storage-firefox-$env:WEB_PROFILE.json"
+      - name: Restore exact native persistent areas in a fresh Windows Firefox session
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --scenario persistence --skip-native-probe --output "evidence/persistence-firefox-$env:WEB_PROFILE" --timeout-seconds 900
+      - name: Qualify isolated Goblin CONTROL and its original transcript in Windows Firefox
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --scenario goblin --skip-native-probe --output "evidence/goblin-firefox-$env:WEB_PROFILE" --timeout-seconds 600
+      - name: Qualify Windows Firefox plain-host behavior
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          if ($env:WEB_PROFILE -eq "threaded") {
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --without-isolation --expect-isolation-refusal --output "evidence/plain-host-firefox-$env:WEB_PROFILE" --timeout-seconds 120
+          } else {
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --without-isolation --skip-native-probe --output "evidence/plain-host-firefox-$env:WEB_PROFILE" --timeout-seconds 600
+          }
       - name: Retain original browser reports and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-firefox-windows-${{ matrix.profile }}-${{ github.run_attempt }}
           path: evidence
-          retention-days: 30
+          retention-days: 90
+          if-no-files-found: error
+
+  native-authority-parity:
+    needs: [chromium-linux, firefox-windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: web-*-${{ github.run_attempt }}
+          path: browser-evidence
+      - name: Compare exact native authority across both engines and profiles
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          names = {'chromium-compat', 'chromium-threaded', 'firefox-compat', 'firefox-threaded'}
+          reports = sorted(path for path in Path('browser-evidence').rglob('report.json') if path.parent.name in names)
+          subprocess.run(['python3', 'tools/web/compare_native_probes.py', *map(str, reports),
+                          '--require-browser-matrix', '--output', 'evidence/native-cross-browser-parity.json'], check=True)
+          PY
+      - name: Retain exact native authority comparison
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-authority-parity-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
           if-no-files-found: error

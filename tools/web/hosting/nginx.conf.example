@@ -1,0 +1,29 @@
+# Replace the server name, certificate paths, and root. Install this block in
+# the existing nginx http context, then run nginx -t before reloading nginx.
+server {
+    listen 443 ssl;
+    server_name cybersand.example.org;
+    ssl_certificate /etc/ssl/cybersand/fullchain.pem;
+    ssl_certificate_key /etc/ssl/cybersand/privkey.pem;
+
+    root /srv/cybersand;
+    index index.html;
+    autoindex off;
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    add_header Cross-Origin-Opener-Policy same-origin always;
+    add_header Cross-Origin-Embedder-Policy require-corp always;
+    add_header Cross-Origin-Resource-Policy same-origin always;
+    add_header Cache-Control no-store always;
+
+    location / { try_files $uri $uri/ =404; }
+    location ~ \.wasm$ {
+        types { application/wasm wasm; }
+        try_files $uri =404;
+    }
+    location ~ \.pck$ {
+        types { application/octet-stream pck; }
+        try_files $uri =404;
+    }
+}

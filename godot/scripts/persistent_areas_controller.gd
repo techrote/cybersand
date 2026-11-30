@@ -2286,9 +2286,10 @@ func _run_web_io(method: String, arguments: Array) -> Dictionary:
 	if method == "_open_with_identity":
 		var prepared: Dictionary = await _store.prepare_web_profile(str(arguments[0]))
 		if not prepared.get("ok",false): return prepared
-	if method == "close_profile" and _store._io != null:
-		var before_close: Dictionary = await _store.flush_web_storage()
-		if not before_close.get("ok",false): return before_close
+	# Closing releases the owner and discards unacknowledged staging, as the
+	# desktop Store does. Save/exit already awaited its durable publication.
+	# Retrying a quarantined transaction must be able to close and reopen the
+	# last acknowledged generation even when flush() now refuses that owner.
 	var result: Variant = _run_io(method,arguments)
 	if method == "close_profile" and result == null: return {"ok":true}
 	if not result is Dictionary:

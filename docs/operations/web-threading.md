@@ -114,19 +114,61 @@ Painting, generation, material selection, physical actors and Strata use shared
 application components. On a no-thread export, bounded private preparation jobs
 run inline and preserve the same validation/adoption fences.
 
+Web starts in the shared **Appearance · Efficient** mode. It retains material
+IDs, catalogue colours, condition/program response, liquid coverage, contact
+relief and exact picking, while omitting procedural surface finishes,
+decorative particles and vapour history. Glow starts off and can be enabled
+separately. **Detailed** restores the full current-material finish. The desktop
+default remains Detailed. `?render_quality=detailed` and
+`?render_quality=efficient` select a reproducible initial choice.
+
+**Pacing · Responsive** allows two fixed physics catch-up callbacks between
+display/input frames. **One step** allows one; **Maximum ticks** allows eight.
+The native/Rapier time step is unchanged. Under load, fewer catch-up callbacks
+improve opportunities to process input and display while game time may advance
+more slowly than wall time. This is a visible scheduling choice, not a different
+simulation law. Desktop owner scheduling remains unchanged.
+
 `CyberWebFileTransfer` uses an explicit browser file chooser and download for
 portable authored starts, audition profiles and supported Architecture/Strata
 documents. Import bytes still pass their original format validators. A saved
 authored start is not a complete dynamic replay. Browser `user://` belongs to
 the origin; an IDBFS sync request by itself is not a durable acknowledgement.
 
+Persistent-area profiles use a separate browser backend with an exclusive
+origin-scoped Web Lock and generation compare-and-swap in IndexedDB. The
+unchanged profile, envelope, native continuation and manifest validators run
+before acceptance. Private staging copies are not saves: the shared controller
+waits for the atomic transaction's `complete` event before acknowledging
+publication. The backend requests strict transaction durability and refuses
+unsupported storage or lock access. Closing a failed/quarantined session
+discards unacknowledged staging, releases ownership and permits a fresh reopen
+from the last acknowledged generation.
+
+The browser backend admits at most 64 files, 64 MiB per file and 128 MiB per
+profile. Changed files and deletions are transferred; unchanged immutable bytes
+stay in the browser cache. Fresh-page reads use ArrayBuffers rather than a
+base64 JSON copy of the entire profile. These bounds are separate from browser
+quota, WASM memory capacity and native resident-world budgets. Origin storage
+can still be cleared by browser settings; use portable downloads where the
+format permits them. Current/Wave serialization admission remains native-owned:
+the Web adapter does not turn a refused Wave physical continuation into an
+approximate save.
+
+`goblin.html` is an explicit isolated developer entry. Its bootstrap binds
+source/runtime identity and starts a fresh memory filesystem without ordinary
+persistent profile access. Transcript/corpus downloads are user initiated.
+Returning to the product reloads `index.html`; do not reuse the isolated VM as
+a persistent session.
+
 Native material compilation, external executables, desktop recording and
 model-service/key controls are explicitly unavailable in the browser. The UI
 explains those capabilities; it never substitutes script simulation when the
-native extension is unavailable. WebGL2 selects the source-bound bounded
-crossfade palette already used for ANGLE's compilation constraints: the current
-material finish is retained, while the prior side of a temporal crossfade uses
-its base colour. Desktop OpenGL retains its original full crossfade.
+native extension is unavailable. Both Web appearance choices use the
+source-bound bounded crossfade already established for ANGLE's compilation
+constraints: the prior side of a temporal crossfade uses its base colour.
+Detailed retains the full current-material finish. Desktop OpenGL Detailed
+retains its original full crossfade.
 
 ## Permanent browser qualification
 
@@ -146,20 +188,35 @@ python tools/web_browser_smoke.py --directory build/web --browser chromium \
   --output /path/to/new-evidence-directory --timeout-seconds 600
 python tools/web_browser_smoke.py --directory build/web --browser firefox \
   --headed --output /path/to/new-firefox-evidence-directory --timeout-seconds 600
+python tools/web_browser_smoke.py --directory build/web --browser firefox \
+  --headed --skip-native-probe --scenario persistence \
+  --output /path/to/new-persistence-evidence --timeout-seconds 900
+python tools/web_browser_smoke.py --directory build/web --browser firefox \
+  --headed --skip-native-probe --scenario tools \
+  --output /path/to/new-tools-evidence --timeout-seconds 900
 ```
 
 The server and browser are children of one invocation. Reports retain source
 identity, browser/host version, native backend, worker policy, screenshots,
 console errors and ordinary pointer/keyboard interactions. `?web_test=1` enables
-read-only control geometry for automation plus an isolated native safety probe;
-it is not a privileged gameplay mutation API. The native probe checks copied
-Current/Wave state, import refusal, pool lifecycle and real Rapier stepping.
+read-only control geometry and observations; it constructs no qualification
+Worlds and supplies no privileged gameplay mutation API. The separate
+`?web_native_test=1` probe checks copied Current/Wave state, import refusal,
+pool lifecycle and real Rapier stepping. The harness requests it by default;
+`--skip-native-probe` explicitly records omission and permits ordinary startup
+measurement. Warm reloads omit private probes. Optional `--residency-probe` and
+`--memory-probe` exercise private RAMCACHE and 512/1024/2048 Current/Wave owners;
+those results are correctness/memory evidence, not ordinary gameplay timings.
 Normal browser qualification additionally requires painting, native progression
 and navigation. `--observe-only` is explicitly diagnostic, never a full pass.
 
 Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
-time, browser animation-frame intervals and JavaScript heap size have different
-scopes; none may be relabelled as GPU completion or total WASM memory. Hosted
+time, browser animation-frame intervals, JavaScript heap and allocated WASM
+linear capacity have different scopes. Capacity is not live native allocation
+or process RSS; RAF is not GPU completion. Pointer timings retain their exact
+observation scope: a whole-gesture upper bound, and a short-click upper bound
+to a submitted material revision followed by two RAF callbacks. The observer's
+500 ms sampling interval remains part of those upper bounds. Hosted
 software GPU results are not the owner's physical Windows/Firefox acceptance.
 
 ## Reference benchmark and parity checks
@@ -209,6 +266,11 @@ Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).
 Historical tests exposed a stall with 12 prewarmed pthreads; a later four-worker
 export used 24, and current Auto exports use 32. The preserved record does not
 establish the minimum safe pool or robustness on every low-core device.
+The mission's six-worker residency probe observed a safe temporary increase to
+33 browser Worker objects while validating/restoring a private continuation
+alongside two resident owners. A prewarmed/cached Worker count is not the number
+of actively owned native simulation threads. Preserve the separate pool and
+native-owner observations when checking lifecycle.
 Retest replacement, import, benchmark cancellation, and pool release whenever
 sizing changes. Browser/device coverage, complete replay, and production
 frame-time thresholds remain incomplete.

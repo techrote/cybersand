@@ -60,6 +60,9 @@ class WebDeliveryTests(unittest.TestCase):
             self.assertEqual(archive.read('CyberSand-Web-compat/index.wasm'),b'fixture:index.wasm')
             self.assertIn('CyberSand-Web-compat/Open CyberSand.cmd',archive.namelist())
             self.assertIn('Cross-Origin-Embedder-Policy',archive.read('CyberSand-Web-compat/Start-WebPreview.ps1').decode())
+            self.assertIn('Cross-Origin-Embedder-Policy',archive.read('CyberSand-Web-compat/hosting/_headers.example').decode())
+            sizes=json.loads(archive.read('CyberSand-Web-compat/hosting/HOST-FILE-SIZES.json'))
+            self.assertEqual(sizes['files']['index.wasm'],len(b'fixture:index.wasm'))
         with self.assertRaisesRegex(ValueError,'overwrite'): package(self.export,output)
 
     def test_wrong_browser_export_identity_refused(self):
@@ -86,6 +89,23 @@ class WebDeliveryTests(unittest.TestCase):
                 with self.assertRaises(urllib.error.HTTPError) as error:
                     urllib.request.urlopen(origin+suffix)
                 self.assertEqual(error.exception.code,404)
+        finally:
+            server.shutdown();server.server_close();thread.join(timeout=5)
+
+    def test_plain_host_control_omits_all_isolation_headers(self):
+        class PlainHandler(WebHandler):
+            isolation_headers=False
+            def log_message(self,*args): pass
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(PlainHandler,directory=str(self.export)))
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:
+            origin=f'http://127.0.0.1:{server.server_port}'
+            with urllib.request.urlopen(origin+'/index.wasm') as response:
+                self.assertEqual(response.headers['Content-Type'],'application/wasm')
+                for header in ('Cross-Origin-Opener-Policy','Cross-Origin-Embedder-Policy','Cross-Origin-Resource-Policy'):
+                    self.assertNotIn(header,response.headers)
+            with urllib.request.urlopen(origin+'/__cybersand_health') as response:
+                self.assertFalse(json.load(response)['cross_origin_isolation_headers'])
         finally:
             server.shutdown();server.server_close();thread.join(timeout=5)
 

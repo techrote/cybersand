@@ -55,6 +55,8 @@ overlapping controls are not combined into an artificial coverage total.
 | `test_web_owner_exploration` | 77 | Native 512/1024/2048 generation, 2048 installation, Water scene reset, 1024 Deepworks and actor/edit/save route |
 | `test_web_authored_file_transport` | 23 | Exact original ordinary, material-baseline and Strata bytes; corruption/truncation refusal, bounded ZIP members and cleanup |
 | `test_material_audition_profile` | 45 | Existing schema and UI-contract checks; no browser or native physical acceptance claimed |
+| `test_web_owner_material_audition` | 86 | Same native/Rapier owners while effective Sand/Oil density changes actual exchange; ambient and manual actor coexistence, explicit reset, saved-start defaults and stale identity refusal |
+| `test_web_native_identity` | 11 | Bounded sealed Web manifest identity; wrong schema, profile or digest refused without a desktop binary fallback |
 | `test_web_goblin_profile` | 13 | Pure bootstrap identity validation and failure without an isolated browser profile |
 | Isolated `goblin_web_owner` | 1,108 | 52 actual adapter actions with synchronous owner and inline private planning |
 | Ordinary desktop `goblin_adapter` | 1,108 | Same 52 actions through the desktop asynchronous owner |
@@ -75,6 +77,17 @@ privately, retains the result, and admits it only through the next ordinary
 `_consume_plan()` turn. Busy, cancellation, replacement, source fences and
 close-time cleanup include that pending inline result. Both 1,108-assertion
 Goblin controls and the 64-assertion ordinary paint control passed afterward.
+
+The Material Audition controller previously attempted to identify every
+non-Windows native library through the Linux `.so` path. A Web export has no
+such library, leaving named profiles without their required runtime identity.
+Web now reads its bounded sealed `runtime-provenance.web.json`, requires the
+actual compatibility/threaded profile and SHA-256 shape, and uses that declared
+WASM identity in the original profile envelope. It does not claim to rehash
+mapped browser bytes. Missing or inconsistent provenance still refuses profile
+admission. The 86-assertion control retains the original Sand/Oil physical
+fixture and actual native effect checks; its Linux result is not browser
+qualification.
 
 Goblin shape gestures reconstructed requested camera coordinates, while ordinary
 input uses the last submitted PUBPRES mapping. They now invert that exact
@@ -102,6 +115,8 @@ godot --headless --path godot --script res://tests/test_web_owner_generation.gd
 godot --headless --path godot --script res://tests/test_web_owner_strata.gd
 godot --headless --path godot --script res://tests/test_web_owner_ambient.gd
 godot --headless --path godot --script res://tests/test_web_owner_exploration.gd
+godot --headless --path godot --script res://tests/test_web_owner_material_audition.gd
+godot --headless --path godot --script res://tests/test_web_native_identity.gd
 ```
 
 Goblin must use its dedicated-profile runner. Its wrapper deliberately lives

@@ -3,8 +3,11 @@ import {mkdirSync, writeFileSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
+import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios} from './modern_feature_scenarios.mjs';
 
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
@@ -14,26 +17,48 @@ const url = new URL(args.get('--url'));
 const timeout = Number(args.get('--timeout-ms') || 300000);
 const observeOnly = args.get('--observe-only') === 'true';
 const scenario = args.get('--scenario') || 'workbench';
+const withoutIsolation = args.get('--without-isolation') === 'true';
+const expectIsolationRefusal = args.get('--expect-isolation-refusal') === 'true';
+const nativeProbeRequested = !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
 mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
+report.native_probe_requested=nativeProbeRequested;
+report.requested_isolation_headers=!withoutIsolation;
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs'].map(name=>{
+  const bytes=readFileSync(new URL(name,import.meta.url));
+  writeFileSync(output+'/harness-'+name,bytes);
+  return [name,createHash('sha256').update(bytes).digest('hex')];
+}));
+report.cold_startup_scope=nativeProbeRequested||args.get('--residency-probe')==='true'||args.get('--memory-probe')==='true'
+  ?'Observer plus explicitly requested private qualification probes; not ordinary owner startup'
+  :'Read-only observer, with no private qualification Worlds';
 let browser, context, page, phase='startup';
 const deadline = () => Math.max(1,timeout-(performance.now()-started));
 const save = () => writeFileSync(output+'/report.json',JSON.stringify(report,null,2)+'\n');
 const check = (name,ok,detail={}) => { report.checks.push({...detail,name,ok:!!ok}); save(); if(!ok) throw new Error(name); };
 const snapshot = async label => {
   const observed = await page.evaluate(()=>{
-    const canvas=document.querySelector('canvas'),gl=canvas?.getContext('webgl2');
+    const canvas=document.querySelector('canvas'),gl=window.cybersand?canvas?.getContext('webgl2'):null;
     const debug=gl?.getExtension('WEBGL_debug_renderer_info');
-    let wasmBytes=null;try{wasmBytes=engine?.rtenv?.HEAPU8?.buffer?.byteLength??null;}catch{}
+    let wasmBytes=null,pthreadPool=null;
+    try{
+      wasmBytes=engine?.rtenv?.HEAPU8?.buffer?.byteLength??null;
+      const pool=engine?.rtenv?.PThread;
+      if(pool)pthreadPool={running:pool.runningWorkers?.length??null,unused:pool.unusedWorkers?.length??null,
+        finished:pool.finishedThreads?.size??null,pthreads:Object.keys(pool.pthreads||{}).length};
+    }catch{}
     return {state:window.cybersand||null,browser:{
       raf_intervals_ms:window.__cybersandBrowser.raf.slice(),
       workers_created:window.__cybersandBrowser.workers_created,
       workers_active:window.__cybersandBrowser.workers_active,
       worker_errors:window.__cybersandBrowser.worker_errors.slice(),
+      worker_create_events:window.__cybersandBrowser.worker_create_events.slice(),
+      worker_count_scope:'created-minus-explicit-terminate is separate from PThread running/unused metadata',
+      pthread_pool:pthreadPool,
       memory:performance.memory?{used_js_heap:performance.memory.usedJSHeapSize,total_js_heap:performance.memory.totalJSHeapSize}:null,
       wasm_linear_memory_bytes:wasmBytes,
       memory_scope:'WASM allocated linear capacity and JavaScript heap; neither is native live allocation or process RSS',
@@ -98,6 +123,7 @@ const setPaused = async wanted => {
 
 try {
   report.build_info = await fetch(new URL('build-info.json',url)).then(r=>{if(!r.ok)throw new Error('Missing build-info');return r.json();});
+  if(expectIsolationRefusal&&(!withoutIsolation||report.build_info.profile!=='threaded'))throw new Error('Expected isolation refusal requires a threaded export without isolation headers');
   const launch={headless:report.headless,timeout:60000};
   if(args.get('--executable'))launch.executablePath=args.get('--executable');
   if(browserName==='chromium')launch.args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'];
@@ -111,10 +137,13 @@ try {
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
   await page.addInitScript(()=>{
-    window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],memory_samples:[]};
+    window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[]};
     const OriginalWorker=window.Worker;
     window.Worker=class extends OriginalWorker{
       constructor(...args){super(...args);window.__cybersandBrowser.workers_created++;window.__cybersandBrowser.workers_active++;
+        window.__cybersandBrowser.worker_create_events.push({time_ms:performance.now(),name:args[1]?.name??'',
+          native_probe_terminal:window.cybersandNativeProbe?.terminal??false,
+          residency_probe_terminal:window.cybersandResidencyProbe?.terminal??false,memory_probe_terminal:window.cybersandMemoryProbe?.terminal??false});
         this.__counted=true;this.addEventListener('error',event=>window.__cybersandBrowser.worker_errors.push(event.message));}
       terminate(){if(this.__counted){window.__cybersandBrowser.workers_active--;this.__counted=false;}return super.terminate();}
     };
@@ -128,23 +157,48 @@ try {
         extent:window.cybersand?.extent??null,generation:window.cybersand?.native?.generation??null});
       if(rows.length>1200)rows.shift();
     },500);
+    addEventListener('pointerup',event=>{
+      if(event.target instanceof HTMLCanvasElement)window.__cybersandBrowser.last_canvas_pointer_up_ms=performance.now();
+    },true);
   });
   url.searchParams.set('web_test','1');
+  if(scenario==='goblin')url.pathname=new URL('goblin.html',url).pathname;
+  if(nativeProbeRequested)url.searchParams.set('web_native_test','1');
   if(args.get('--render-quality'))url.searchParams.set('render_quality',args.get('--render-quality'));
   if(args.get('--residency-probe')==='true')url.searchParams.set('web_residency_test','1');
   if(args.get('--memory-probe')==='true')url.searchParams.set('web_memory_test','1');
   const cold=performance.now();
   await page.goto(url.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
-  await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
-  report.cold_launcher_ms=performance.now()-cold;
-  const launcher=await snapshot('cold-launcher');
+  if(expectIsolationRefusal){
+    phase='expected-isolation-refusal';
+    await page.waitForFunction(()=>{
+      const notice=document.querySelector('#status-notice');
+      return notice&&notice.getBoundingClientRect().height>0&&/SharedArrayBuffer|Cross Origin Isolation|cross.origin.isolat/i.test(notice.textContent);
+    },null,{timeout:Math.min(deadline(),30000)});
+    report.startup_refusal=await page.evaluate(()=>({notice:document.querySelector('#status-notice').textContent,
+      cross_origin_isolated:crossOriginIsolated,shared_array_buffer:typeof SharedArrayBuffer!=='undefined',
+      application_started:!!window.cybersand,workers_created:window.__cybersandBrowser.workers_created}));
+    check('threaded-required-isolation-refused-before-application',
+      report.startup_refusal.cross_origin_isolated===false&&!report.startup_refusal.application_started&&
+      report.startup_refusal.workers_created===0,{refusal:report.startup_refusal});
+    await capture('01-threaded-isolation-required');
+    check('no-unhandled-browser-exception-on-expected-refusal',report.page_errors.length===0,{errors:report.page_errors});
+    report.status='expected-refusal';
+  }else{
+  if(scenario==='goblin')await waitState(()=>window.cybersand?.scene?.endsWith('goblin.tscn')&&window.cybersand.process_frames>4);
+  else await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
+  report[scenario==='goblin'?'cold_goblin_ms':'cold_launcher_ms']=performance.now()-cold;
+  const launcher=await snapshot(scenario==='goblin'?'cold-goblin':'cold-launcher');
   check('real-browser-native-extension-available',launcher.capabilities.native_available);
-  check('cross-origin-isolated',launcher.capabilities.cross_origin_isolated);
+  check(withoutIsolation?'compatibility-works-without-isolation-headers':'cross-origin-isolated',
+    launcher.capabilities.cross_origin_isolated===!withoutIsolation);
   const launcherImage=await capture('01-launcher');
-  check('launcher-visible-rendered-pixels',launcherImage.colors>=20&&launcherImage.lit_fraction>0.01,launcherImage);
-  await waitState(()=>window.cybersandNativeProbe?.terminal===true);
-  report.native_probe=await page.evaluate(()=>window.cybersandNativeProbe);
-  check('real-wasm-authority-parity-rejection-lifecycle',report.native_probe.ok,{failures:report.native_probe.failures});
+  check(scenario==='goblin'?'isolated-goblin-visible-rendered-pixels':'launcher-visible-rendered-pixels',launcherImage.colors>=20&&launcherImage.lit_fraction>0.01,launcherImage);
+  if(nativeProbeRequested){
+    await waitState(()=>window.cybersandNativeProbe?.terminal===true);
+    report.native_probe=await page.evaluate(()=>window.cybersandNativeProbe);
+    check('real-wasm-authority-parity-rejection-lifecycle',report.native_probe.ok,{failures:report.native_probe.failures});
+  }else report.native_probe={omitted:true,reason:'Explicit --skip-native-probe; this run makes no private-probe pass claim'};
   if(args.get('--residency-probe')==='true'){
     await waitState(()=>window.cybersandResidencyProbe?.terminal===true);
     report.residency_probe=await page.evaluate(()=>window.cybersandResidencyProbe);
@@ -158,6 +212,55 @@ try {
     await snapshot('native-world-envelope-completed');
   }
   if(observeOnly){report.status='diagnostic-only';}
+  else if(scenario==='goblin') {
+    phase='isolated-goblin-campaign';
+    report.goblin_bootstrap=await page.evaluate(()=>window.CyberSandGoblinBootstrap);
+    check('goblin-exclusive-disposable-filesystem-admitted',launcher.capabilities.isolated_developer_scope===true&&
+      launcher.goblin?.launch?.ok===true&&launcher.goblin.launch.profile.persistent===false&&
+      launcher.goblin.launch.launch.policy==='CONTROL'&&launcher.goblin.launch.launch.budget===16,
+      {launch:launcher.goblin?.launch,bootstrap:report.goblin_bootstrap});
+    await clickControl(/^Start$/);
+    await waitState(()=>window.cybersand.goblin.running||window.cybersand.goblin.state!=='idle');
+    await snapshot('goblin-control-started');
+    await page.waitForFunction(()=>window.cybersand.goblin.running===false&&window.cybersand.goblin.state!=='idle',null,
+      {timeout:Math.min(deadline(),240000)});
+    const finished=await snapshot('goblin-control-terminal');
+    check('goblin-control-budget-completed',finished.goblin.termination==='budget_complete'&&
+      finished.goblin.attempted===16&&finished.goblin.error==='',{goblin:finished.goblin});
+    await capture('02-goblin-completed');
+    const pending=page.waitForEvent('download',{timeout:Math.min(deadline(),30000)});
+    await clickControl(/^Download current transcript$/);
+    const download=await pending,transcriptPath=output+'/goblin-transcript.json';
+    await download.saveAs(transcriptPath);
+    const bytes=readFileSync(transcriptPath),tape=JSON.parse(bytes.toString('utf8'));
+    report.goblin_transcript={file:'goblin-transcript.json',bytes:bytes.length,
+      sha256:createHash('sha256').update(bytes).digest('hex'),header:tape.header,summary:tape.summary};
+    check('goblin-original-browser-transcript-downloaded',tape.header?.evidence_kind==='browser_web'&&
+      tape.header.provenance.source_commit===report.build_info.source_commit&&bytes.length<32*1024*1024,
+      report.goblin_transcript);
+    const verified=spawnSync(process.env.CYBERSAND_BROWSER_PYTHON||'python',[
+      fileURLToPath(new URL('../gip014/verify_transcript.py',import.meta.url)),transcriptPath],
+      {encoding:'utf8',timeout:60000,maxBuffer:8*1024*1024});
+    writeFileSync(output+'/goblin-transcript-verification.txt',(verified.stdout||'')+(verified.stderr||''));
+    check('goblin-independent-original-transcript-verifier',verified.status===0,{status:verified.status,error:verified.error?.message});
+    report.goblin_storage_observation=await page.evaluate(async()=>({
+      databases:typeof indexedDB.databases==='function'?(await indexedDB.databases()).map(database=>database.name):null,
+      isolated:window.CyberSandGoblinBootstrap?.isolated_memfs===true}));
+    check('goblin-no-persistent-area-database-opened',report.goblin_storage_observation.databases===null||
+      !report.goblin_storage_observation.databases.includes('cybersand-native-profiles-v1'),report.goblin_storage_observation);
+    phase='intentional-reload';
+    await page.keyboard.press('F2');
+    await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4);
+    const product=await snapshot('goblin-exit-fresh-product-page');
+    check('goblin-exit-recreates-normal-product-page',product.capabilities.isolated_developer_scope===false);
+    const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
+      item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+    report.navigation_teardown_messages=report.console.filter(isTeardown);
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&!isTeardown(item));
+    check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
+    check('no-engine-browser-console-errors',errors.length===0,{errors});
+    report.status='passed';
+  }
   else if(scenario==='persistence') {
     phase='ordinary-persistence';
     await clickControl(/^Persistent areas/);
@@ -197,10 +300,11 @@ try {
     await waitState(()=>window.cybersand.scene?.endsWith('feature_launcher.tscn'));
     await snapshot('persistent-owner-closed');
     phase='intentional-reload';
-    await page.reload({waitUntil:'load',timeout:Math.min(deadline(),90000)});
+    const reopenUrl=new URL(page.url());
+    for(const key of ['web_native_test','web_residency_test','web_memory_test'])reopenUrl.searchParams.delete(key);
+    await page.goto(reopenUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4);
     phase='persistent-reopen';
-    await waitState(()=>window.cybersandNativeProbe?.terminal===true);
     await clickControl(/^Persistent areas/);
     await waitState(()=>window.cybersand?.persistent_areas&&(!window.cybersand.persistent_areas.busy||window.cybersand.persistent_areas.quarantined));
     const restored=await snapshot('persistent-restored-after-page-reload');
@@ -239,6 +343,25 @@ try {
     await setPaused(true);
     const image=await capture('02-workbench-paused');
     check('workbench-visible-rendered-pixels',image.colors>=20&&image.lit_fraction>0.01,image);
+    const clickBefore=await snapshot('before-single-brush-click');
+    const clickCanvas=await page.locator('canvas').boundingBox(),clickView=clickBefore.world_view_rect;
+    const clickX=clickCanvas.x+(clickView[0]+clickView[2]*0.66)*clickCanvas.width/clickBefore.viewport[0];
+    const clickY=clickCanvas.y+(clickView[1]+clickView[3]*0.55)*clickCanvas.height/clickBefore.viewport[1];
+    await page.mouse.click(clickX,clickY,{delay:40});
+    await page.waitForFunction(({revision,generation})=>window.cybersand.native.generation===generation&&
+      window.cybersand.native.simulation_revision>revision&&
+      window.cybersand.last_uploaded_revision>=window.cybersand.native.simulation_revision,
+      {revision:clickBefore.native.simulation_revision,generation:clickBefore.native.generation},
+      {timeout:Math.min(deadline(),60000)});
+    const clickPresented=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve({
+      released_ms:window.__cybersandBrowser.last_canvas_pointer_up_ms,observed_ms:performance.now(),
+      native_revision:window.cybersand.native.simulation_revision,submitted_revision:window.cybersand.last_uploaded_revision,
+      submitted_serial:window.cybersand.last_uploaded_render_snapshot_serial})))));
+    report.single_brush_click={...clickPresented,
+      release_to_submission_and_two_raf_upper_bound_ms:clickPresented.observed_ms-clickPresented.released_ms,
+      scope:'Real pointer release through native revision and CPU render submission, then two browser RAF callbacks; 500 ms state sampling, not a GPU fence or physical display measurement'};
+    check('single-click-native-and-render-submission-observed',Number.isFinite(report.single_brush_click.release_to_submission_and_two_raf_upper_bound_ms)&&
+      clickPresented.submitted_revision>clickBefore.native.simulation_revision,report.single_brush_click);
     const before=await snapshot('before-brush');
     const canvas=await page.locator('canvas').boundingBox();
     const brushAt=performance.now();
@@ -279,52 +402,12 @@ try {
     check('ordinary-file-chooser-restores-authored-start',imported.native.generation>beforeImport.native.generation&&!imported.native.failed,
       {generation:imported.native.generation,extent:imported.extent,message:imported.workbench.message});
     await capture('05-imported-start');
-    if(scenario==='tools'){
-      phase='ordinary-generation';
-      await clickControl(/^New from generator/);
-      await waitState(()=>window.cybersand.controls.some(item=>item.text==='Generate preview'&&!item.disabled));
-      const form=await snapshot('generator-dialog');
-      const extent=form.controls.find(item=>item.options?.includes('512 × 512'));
-      if(extent&&extent.text!=='512 × 512'){
-        await clickControl(new RegExp('^'+extent.text+'$'));
-        await page.keyboard.press('Home');await page.keyboard.press('Enter');
-      }
-      await clickControl(/^Generate preview$/);
-      await waitState(()=>window.cybersand.controls.some(item=>item.text==='Install into workbench'&&!item.disabled));
-      await snapshot('verified-native-generator-preview');await capture('07-generator-preview');
-      const prior=await page.evaluate(()=>window.cybersand.native.generation);
-      await clickControl(/^Install into workbench$/);
-      await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.native.generation>generation,
-        prior,{timeout:Math.min(deadline(),120000)});
-      await setPaused(true);
-      const generated=await snapshot('generated-native-world-installed');
-      check('ordinary-native-generator-installs-verified-plane',generated.generated_map?.sha256?.length===64&&
-        generated.extent[0]===512&&generated.extent[1]===512,{provenance:generated.generated_map});
-      await capture('08-generated-world');
-      await setPaused(false);
-      const generatorTick=await page.evaluate(()=>window.cybersand.native.tick);
-      await page.waitForFunction(tick=>window.cybersand.native.tick>tick+8,generatorTick,{timeout:Math.min(deadline(),60000)});
-      await setPaused(true);await snapshot('generated-world-native-progression');
-      phase='ordinary-strata';
-      await clickControl(/^Strata Theatre/);
-      await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
-      await clickControl(/^Scenes$/);
-      await waitState(()=>window.cybersand.controls.some(item=>item.text==='Load selected example…'&&!item.disabled));
-      const beforeStrata=await page.evaluate(()=>window.cybersand.native.generation);
-      await clickControl(/^Load selected example/);
-      await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.native.generation>generation,
-        beforeStrata,{timeout:Math.min(deadline(),120000)});
-      await clickControl(/^Fit loaded scene$/);
-      const strata=await snapshot('strata-native-example-installed');
-      check('ordinary-strata-example-admitted',strata.native.generation>beforeStrata&&!strata.native.failed&&
-        strata.extent[0]===1024&&strata.extent[1]===768,{extent:strata.extent,actors:strata.actors});
-      await capture('09-strata-example');
-      await page.keyboard.press('Escape');
-      await setPaused(false);
-      const strataTick=await page.evaluate(()=>window.cybersand.native.tick);
-      await page.waitForFunction(tick=>window.cybersand.native.tick>tick+8,strataTick,{timeout:Math.min(deadline(),60000)});
-      await setPaused(true);await snapshot('strata-native-progression');await capture('10-strata-progressed');
-    }
+    if(scenario==='tools')await runModernFeatureScenarios({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='advanced-tools')await runAdvancedFeatureScenarios({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='envelopes')await runWorldEnvelopeScenarios({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     await page.keyboard.press('F2');
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.uptime_ms>500);
     await snapshot('returned-launcher');
@@ -332,9 +415,12 @@ try {
     check('normal-navigation-session-closed',true);
     const warm=performance.now();
     phase='intentional-reload';
-    await page.reload({waitUntil:'load',timeout:Math.min(deadline(),90000)});
+    const warmUrl=new URL(page.url());
+    for(const key of ['web_native_test','web_residency_test','web_memory_test'])warmUrl.searchParams.delete(key);
+    await page.goto(warmUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
     report.warm_launcher_ms=performance.now()-warm;
+    report.warm_startup_scope='Read-only observer, with no private qualification Worlds';
     await snapshot('warm-launcher');
     phase='warm-launcher';
     const reloadedIdentity=await page.evaluate(()=>fetch('build-info.json').then(response=>response.json()));
@@ -350,6 +436,7 @@ try {
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }
+  }
   report.browser_observation=await page.evaluate(()=>({user_agent:navigator.userAgent,cross_origin_isolated:crossOriginIsolated,
     secure_context:isSecureContext,hardware_concurrency:navigator.hardwareConcurrency,memory:performance.memory?{
       used_js_heap:performance.memory.usedJSHeapSize,total_js_heap:performance.memory.totalJSHeapSize}:null,
@@ -363,4 +450,4 @@ try {
 }
 console.log(JSON.stringify({status:report.status,browser:browserName,checks:report.checks.map(x=>({name:x.name,ok:x.ok})),
   report:output+'/report.json',failure:report.failure},null,2));
-process.exitCode=report.status==='passed'||report.status==='diagnostic-only'?0:1;
+process.exitCode=['passed','diagnostic-only','expected-refusal'].includes(report.status)?0:1;

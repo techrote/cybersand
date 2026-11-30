@@ -231,6 +231,12 @@ def compile_extension(cpp: Path, dest: Path, platform: str, threaded: bool,
         # Match the existing Windows bridge build's Vector2 narrowing policy.
         flags += ["-Wno-c++11-narrowing", "-sSIDE_MODULE=1", "-sWASM_BIGINT", "-sMEMORY64=0",
                   "-sSUPPORT_LONGJMP=wasm", "-fwasm-exceptions", "-sWASM_LEGACY_EXCEPTIONS=1", "-fvisibility=hidden"]
+        # Inline godot-cpp diagnostics contain __FILE__. Canonicalize checkout
+        # paths so local and hosted builds with the same pinned inputs produce
+        # the same side-module bytes, rather than different string addresses.
+        # This affects diagnostic filenames only, never desktop build flags.
+        flags += [f"-ffile-prefix-map={ROOT}=.",
+                  f"-ffile-prefix-map={cpp.resolve()}=godot-cpp"]
         if threaded:
             flags += ["-pthread"]
     else:

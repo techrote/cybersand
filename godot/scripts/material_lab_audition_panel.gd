@@ -218,6 +218,23 @@ func _selected_rows() -> Array:
 			rows.append(row)
 	return rows
 
+func web_observation() -> Dictionary:
+	# Expose copied UI/native receipts for browser qualification without issuing
+	# another owner request or serializing the whole material capability table.
+	var fields := {}
+	for key: String in _controls:
+		var field: SpinBox = _controls[key]
+		fields[key] = {"path":str(field.get_path()),"value":field.value}
+	var receipt := {}
+	for key: String in ["ok","status","code","request_id","revision","error"]:
+		if last_receipt.has(key): receipt[key] = last_receipt[key]
+	return {"available":_available(),"selected_material":selected_id,"pending":not _pending.is_empty(),
+		"world_id":active_state.get("world_id",""),"revision":active_state.get("revision",-1),
+		"source_identity":active_state.get("source_identity",""),
+		"native_compatibility":active_state.get("native_compatibility",""),
+		"profile":active_state.get("profile",{}).duplicate(true),"capabilities":_selected_rows().duplicate(true),
+		"fields":fields,"last_receipt":receipt,"status":_status.text}
+
 func _refresh_fields() -> void:
 	if not is_node_ready(): return
 	# Pending text is a draft even before the field loses focus. Read it before

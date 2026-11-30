@@ -31,6 +31,7 @@ try{
         if(waiters.has(key)){waiters.get(key)(value);waiters.delete(key);}else replies.set(key,value);
       });
       window.result=(id,token)=>new Promise(resolve=>{const key=id+':'+token;if(replies.has(key)){resolve(replies.get(key));replies.delete(key);}else waiters.set(key,resolve);});
+      window.readText=(id,name)=>new TextDecoder().decode(CyberSandPersistent.readBuffer(id,name));
     });return page;
   };
   const first=await makePage();
@@ -42,15 +43,24 @@ try{
   const committed=await first.evaluate(()=>{
     CyberSandPersistent.begin('first');CyberSandPersistent.stage('first','current.cypm',btoa('manifest-exact-bytes'));
     CyberSandPersistent.stage('first','area-a.cypa',btoa('native-opaque-checkpoint'));
+    CyberSandPersistent.stage('first','obsolete.cypa',btoa('stale-staging'));
     CyberSandPersistent.commit('first',2);return result('first',2);
   });
   check('awaited-atomic-commit',committed.ok&&committed.generation===1,committed);
+  const delta=await first.evaluate(async()=>{
+    CyberSandPersistent.begin('first');CyberSandPersistent.stage('first','current.cypm',btoa('manifest-updated-exact-bytes'));
+    CyberSandPersistent.remove('first','obsolete.cypa');CyberSandPersistent.commit('first',3);
+    const reply=await result('first',3);
+    return {...reply,retained:readText('first','area-a.cypa'),deleted:CyberSandPersistent.readBuffer('first','obsolete.cypa')===null};
+  });
+  check('delta-publication-retains-unchanged-opaque-bytes-and-deletes-staging',delta.ok&&delta.generation===2&&
+    delta.retained==='native-opaque-checkpoint'&&delta.deleted,delta);
   await first.close();
   const reopened=await makePage();
-  const durable=await reopened.evaluate(()=>{bindOwner('reopen');CyberSandPersistent.open('reopen',1,'fixture');return result('reopen',1);});
-  check('fresh-page-exact-readback',durable.ok&&durable.generation===1&&durable.files.length===2&&
-    durable.files.find(x=>x.name==='current.cypm')?.data===Buffer.from('manifest-exact-bytes').toString('base64')&&
-    durable.files.find(x=>x.name==='area-a.cypa')?.data===Buffer.from('native-opaque-checkpoint').toString('base64'),durable);
+  const durable=await reopened.evaluate(async()=>{bindOwner('reopen');CyberSandPersistent.open('reopen',1,'fixture');
+    const reply=await result('reopen',1);return {...reply,manifest:readText('reopen','current.cypm'),area:readText('reopen','area-a.cypa')};});
+  check('fresh-page-exact-readback',durable.ok&&durable.generation===2&&durable.files.length===2&&
+    durable.manifest==='manifest-updated-exact-bytes'&&durable.area==='native-opaque-checkpoint',durable);
   await reopened.evaluate(()=>new Promise((resolve,reject)=>{
     const request=indexedDB.open('cybersand-native-profiles-v1',1);
     request.onsuccess=()=>{const db=request.result,tx=db.transaction('profiles','readwrite'),store=tx.objectStore('profiles'),get=store.get('fixture');
@@ -61,9 +71,10 @@ try{
   check('stale-generation-refused',!stale.ok&&stale.error.includes('Stored generation changed'),stale);
   await reopened.close();
   const final=await makePage();
-  const retained=await final.evaluate(()=>{bindOwner('final');CyberSandPersistent.open('final',1,'fixture');return result('final',1);});
-  check('failed-publication-retains-last-durable-bytes',retained.ok&&retained.generation===2&&
-    retained.files.find(x=>x.name==='current.cypm')?.data===Buffer.from('manifest-exact-bytes').toString('base64'));
+  const retained=await final.evaluate(async()=>{bindOwner('final');CyberSandPersistent.open('final',1,'fixture');
+    const reply=await result('final',1);return {...reply,manifest:readText('final','current.cypm')};});
+  check('failed-publication-retains-last-durable-bytes',retained.ok&&retained.generation===3&&
+    retained.manifest==='manifest-updated-exact-bytes');
   const isolated=await makePage();
   const refused=await isolated.evaluate(()=>{
     window.CyberSandGoblinBootstrap={isolated_memfs:true};

@@ -19,6 +19,17 @@ var _native_bound: int
 var _frames: int = 0
 
 
+func _pool_state() -> Dictionary:
+	if not OS.has_feature("web"): return {}
+	var encoded: Variant = JavaScriptBridge.eval("""JSON.stringify((() => {
+		const p = typeof engine !== 'undefined' && engine.rtenv && engine.rtenv.PThread;
+		return p ? {running:p.runningWorkers?.length ?? null, unused:p.unusedWorkers?.length ?? null,
+			finished:p.finishedThreads?.size ?? null, pthreads:Object.keys(p.pthreads || {}).length} : {};
+	})())""")
+	var parsed: Variant = JSON.parse_string(str(encoded))
+	return parsed if parsed is Dictionary else {}
+
+
 func _check(value: bool, label: String) -> bool:
 	_report.checks.append({"name":label,"passed":value})
 	if not value: _report.failures.append(label)
@@ -79,11 +90,15 @@ func _installed() -> bool:
 
 
 func _finish() -> Dictionary:
+	_report["pool_before_retirement"] = _pool_state()
 	if _worker!=null:
 		_report["owner_before_retirement"] = _worker.execution_owner_status()
 		_worker.stop_worker()
 		_worker = null
-	await _tree.process_frame
+	# Let browser thread-exit messages retire reusable pool entries. These are
+	# observable JS pool counts, not a claim about native allocation or RSS.
+	for index: int in range(4): await _tree.process_frame
+	_report["pool_after_retirement"] = _pool_state()
 	_report["main_frames"] = _frames
 	_report.ok = _report.failures.is_empty()
 	_report.terminal = true
@@ -96,6 +111,7 @@ func run(tree: SceneTree, requested_workers: int = 6) -> Dictionary:
 		"web":OS.has_feature("web"),"threaded":OS.has_feature("threads"),
 		"checks":[],"failures":[],"phases":[],
 		"scope":"private native three-area RAMCACHE lifecycle; no persistent storage or gameplay timing claim"}
+	_report["pool_at_start"] = _pool_state()
 	var setting_before: Variant = ProjectSettings.get_setting("cybersand/native_worker_threads",0)
 	var resolution: Dictionary = Benchmark.worker_resolution(requested_workers)
 	_report["worker_resolution"] = resolution
@@ -154,7 +170,7 @@ func run(tree: SceneTree, requested_workers: int = 6) -> Dictionary:
 		"Prepared native continuation exactly matches uninterrupted reference")
 	_check(int(_worker.paint_state().tick)>started_tick,"Active A advances while B prepares")
 	_report.phases.append({"phase":"B-ready","native_workers":receipt_b.worker_threads,
-		"completed_tick":ticks_b,"continuation_sha256":held_b.result.capsule.sha256})
+		"completed_tick":ticks_b,"continuation_sha256":held_b.result.capsule.sha256,"pool":_pool_state()})
 	var before: int = int(_worker.persistent_prefetch_poll(0).private_preparations_started)
 	admitted = _worker.persistent_prefetch_request(_prediction("c","6".repeat(32)))
 	if not _check(admitted.get("ok",false),"C preparation admits with two resident native Worlds"): return await _finish()
@@ -165,6 +181,7 @@ func run(tree: SceneTree, requested_workers: int = 6) -> Dictionary:
 	var cancelled: Dictionary = await _prediction_result(token)
 	_check(cancelled.get("ok",false) and cancelled.get("status","")=="cancelled",
 		"Cancelled C joins and retires without adoption")
+	_report.phases.append({"phase":"C-cancelled","pool":_pool_state()})
 	var residents: Dictionary = await _request("resident_status","7".repeat(32))
 	if not _check(residents.get("ok",false) and residents.result.entries.size()==2 \
 		and int(residents.result.active.handle)==active_handle,"Cancellation retains exactly A/B and original active A"):
@@ -180,6 +197,6 @@ func run(tree: SceneTree, requested_workers: int = 6) -> Dictionary:
 		return await _finish()
 	_report.phases.append({"phase":"C-ready-three-HOT","native_workers":prepared.result.receipt.worker_threads,
 		"resident_count":residents.result.entries.size(),"private_preparations_started":prepared.private_preparations_started,
-		"native_counters":residents.result.get("counters",{})})
+		"native_counters":residents.result.get("counters",{}),"pool":_pool_state()})
 	_check(ProjectSettings.get_setting("cybersand/native_worker_threads",0)==setting_before,"Process worker setting remains untouched")
 	return await _finish()

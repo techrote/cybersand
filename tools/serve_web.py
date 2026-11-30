@@ -15,11 +15,12 @@ import webbrowser
 class WebHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
                       '.wasm': 'application/wasm', '.pck': 'application/octet-stream'}
+    isolation_headers = True
 
     def do_GET(self):
         if self.path.split('?', 1)[0] == '/__cybersand_health':
             data = json.dumps({'server': 'cybersand-web-preview-v1',
-                               'cross_origin_isolation_headers': True}).encode('utf-8')
+                               'cross_origin_isolation_headers': self.isolation_headers}).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Content-Length', str(len(data)))
@@ -42,9 +43,10 @@ class WebHandler(SimpleHTTPRequestHandler):
         return str(translated)
 
     def end_headers(self):
-        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
-        self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
-        self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
+        if self.isolation_headers:
+            self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+            self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
+            self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
@@ -55,6 +57,8 @@ def main(default_directory: Path | None = None):
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--bind', default='127.0.0.1')
     parser.add_argument('--open', action='store_true')
+    parser.add_argument('--without-isolation', action='store_true',
+                        help='Test ordinary static hosting without COOP/COEP; threaded exports must refuse startup')
     parser.add_argument('--duration', type=float, default=0,
                         help='Stop after this many seconds; 0 serves until Ctrl+C')
     parser.add_argument('--ready-file', type=Path,
@@ -64,7 +68,9 @@ def main(default_directory: Path | None = None):
     for filename in ('index.html', 'index.js', 'index.wasm', 'index.pck'):
         if not (directory / filename).is_file():
             parser.error(f'Incomplete export: missing {directory / filename}')
-    server = ThreadingHTTPServer((args.bind, args.port), partial(WebHandler, directory=str(directory)))
+    class PreviewHandler(WebHandler):
+        isolation_headers = not args.without_isolation
+    server = ThreadingHTTPServer((args.bind, args.port), partial(PreviewHandler, directory=str(directory)))
     url = f'http://{args.bind}:{server.server_port}/'
     print(f'Serving {directory}\n{url}\nPress Ctrl+C to stop.', flush=True)
     if args.ready_file:

@@ -30,7 +30,7 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and at the 10:55 UTC recheck and are not imported. Recheck live
+at mission start and at the 11:23 UTC recheck and are not imported. Recheck live
 main before the final freeze and admit newly accepted changes. Source presence
 is not inferred from a plan or an unresolved donor branch.
 
@@ -57,8 +57,12 @@ The old `web-demo-m11` branch is not the baseline.
   for ANGLE. The shared toolbar additionally offers **Detailed** and
   **Efficient** material presentation. Efficient preserves the material table,
   material programs, coverage, contact relief and native authority while
-  omitting procedural surface finishes, glow and vapour. Detailed remains the
-  default at this checkpoint. Changing quality does not recreate the World.
+  omitting procedural surface finishes, decorative particles and vapour.
+  Optional glow starts off. Efficient is the browser default; Detailed remains
+  selectable and remains the desktop default. Changing quality does not
+  recreate the World. A retained source-token proof and independent review
+  authenticate unchanged Detailed OpenGL/ANGLE behavior in the
+  [palette transition](docs/audits/2026-11-30-web-renaissance/palette-transition.md).
 - Web's visible **Pacing** choice defaults to two physics catch-up callbacks
   per display frame, with one-step and eight-step alternatives. The native and
   Rapier fixed time step is unchanged. Under load, fewer callbacks allow input
@@ -68,7 +72,8 @@ The old `web-demo-m11` branch is not the baseline.
   value with generation compare-and-swap. The application acknowledges a save
   only after the transaction's completion event. Browser quota, permission and
   lock failures are explicit refusals; a filesystem staging write alone is not
-  a durable save. Full application reload qualification is still in progress.
+  a durable save. Ordinary Firefox compatibility save/travel/fresh-VM reload
+  has passed exact all-area native checksum, physical-hash and tick checks.
 - Goblin is a separate, explicit developer entry, `goblin.html`, with a fresh
   in-memory filesystem and checked source/runtime bootstrap. It cannot open a
   normal durable profile. Returning to the product reloads `index.html`.
@@ -119,6 +124,27 @@ contains its own complete input manifests and SHA-256 file seal. These are
 recovery checkpoints, not a claim that later local edits have passed the same
 hosted matrix.
 
+The next clean published checkpoint,
+`6cd7c9f2a7090bde8a98e82c2bf2a1f682344cdd`, also passed both builds and all four
+browser/profile jobs in
+[run 46407632363](https://github.com/techrote/cybersand/actions/runs/46407632363).
+That adds actual Windows PowerShell preview-server checks and browser storage
+primitive checks. Its Documentation/provenance failure identified the palette
+source-custody registration requirement; the retained reviewed transition
+addresses that specific requirement without altering the frozen material lock.
+Both checkpoint startup measurements included private qualification work;
+subsequent observer-only runs separate ordinary startup from those probes.
+
+Local content-manifest-bound Firefox compatibility additionally passed the
+full persistent-area application route: 14 checks, exact A/B/C native SHA-256,
+physical hashes and completed ticks after a fresh WASM reload. The
+[storage record](docs/audits/2026-11-30-web-renaissance/browser-storage.md)
+retains the exact identities, screenshots, bounds and visible latency. Actual
+isolated Goblin browser CONTROL passed 11 browser checks and an independently
+verified 16-action transcript with 203 assertions and no failures; no profile
+database was opened. These later snapshots still require final committed-source
+hosted and owner evaluation.
+
 ## Shared application and desktop controls
 
 The [application control record](docs/audits/2026-11-30-web-renaissance-application-controls.md)
@@ -134,7 +160,7 @@ comparison with an independently stepped native control, paused edits,
 one tick per callback and stopped-owner refusal. Unchanged desktop controls
 passed interest ownership 57, physics pacing 956, physics publication 64 and
 presentation history 17 checks. The ordinary asynchronous Goblin control passed
-1,108. Presentation quality and pacing passed 22 native checks, including
+1,108. Presentation quality and pacing passed 24 native checks, including
 unchanged World hash, native image/revision and material-program bytes through
 mode changes and restoration of desktop engine pacing on exit. These are
 modified-source Linux observations, not a substitute for final-source gates.
@@ -150,14 +176,14 @@ modified-source Linux observations, not a substitute for final-source gates.
 | PUBPRES | Shared immutable publication, fences and submitted mapping | Ordinary browser paint/ticks; desktop pacing/publication/history controls | Browser actor presentation and interaction witnesses |
 | Current materials and editing | Shared material catalogue and native edit transactions | Ordinary browser Sand stroke; 64 native controls including material 131 | Multi-material browser witness, undo and large edits |
 | Material Audition | Shared native prepare/apply and browser profile transport | Native schema/UI controls | Runtime identity correction, actual browser Apply/save/import |
-| Generation and Genteks | Shared generator; inline private preparation on compatibility | Native install/trace/seed controls | Ordinary browser preview and installation |
+| Generation and Genteks | Shared generator; inline private preparation on compatibility | Native install/trace/seed controls; actual Firefox GEN-007 preview/install/tick progression | Broader Gentek composition and final-source browser gate |
 | Architecture | Shared native construction, project/style/plan/history transport | 178 native controls across six examples | Actual browser construction and document roundtrip |
 | Strata Theatre | Shared four-plane authoring and presentation | 431 native controls | Browser scene import, play, restore and visual inspection |
 | Exploration | Accepted scenes, native generation and ordinary editing | 77 native controls at 512/1024/2048 | Actual browser route and large-world responsiveness |
 | Ambient | Accepted inhabitants and shared physical integration | 43 actual native behavior checks | Browser inhabitants and gameplay witness |
-| Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls | Actual browser isolation, campaign and downloads |
-| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Browser storage primitives; full travel/save/reload exercised with a harness pause race retained as failure | Corrected end-to-end hash equality, failure and lock-contention qualification |
-| RAMCACHE | Accepted shared residency, synchronous prefetch where required | 28 native controls; compatibility WASM probe passed | Threaded peak ownership and ordinary area lifecycle |
+| Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls; actual Firefox isolated 16-action CONTROL and transcript download | Final-source Windows/profile matrix and broader campaigns |
+| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Actual Firefox 14-check save/travel/fresh-VM restore with exact all-area hashes/ticks; both engines' storage primitives | Final-source Windows/Chromium/profile matrix and application failure injection |
+| RAMCACHE | Accepted shared residency, synchronous prefetch where required | Actual 28-check WASM probe in both profiles, six-worker threaded transient ownership; ordinary Firefox area travel | Dense large-area workloads and final-source matrix |
 | Browser files | User-selected imports; validated browser downloads | Actual authored start download and file-chooser import locally | Advanced document formats in browser |
 | Art interfaces | Shared local authoring and native construction; redacted traffic export | Native application controls | Browser dialog/transport witnesses; direct model-service credentials remain unavailable |
 | ObjectShard M4 | Not admitted: PR #797 is unresolved Draft/HOLD | Live source admission check | Recheck main; include only after acceptance |
