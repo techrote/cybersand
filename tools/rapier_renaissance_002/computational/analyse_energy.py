@@ -28,6 +28,11 @@ def analyse_run(run):
     step=values("space_step_usec")
     bridge_indices=[i for name,i in columns.items() if name.endswith("_usec") and name!="energy_observer_usec"]
     bridge=[sum(row[i] for i in bridge_indices) for row in measured]
+    property_groups={}
+    for properties in m["mass_properties_after_first_step"]:
+        key=json.dumps(properties,sort_keys=True,separators=(",",":"))
+        group=property_groups.setdefault(key,{"body_count":0,"properties":properties})
+        group["body_count"]+=1
     out.update(dt=dt,frequency_hz=1/dt,solver_iterations=c["solver_iterations"],bodies=c["bodies"],
                internal_pgs_iterations=m["settings"].get("physics/rapier/solver/num_internal_pgs_iterations"),
                links_per_chain=c.get("links_per_chain",c["bodies"]),
@@ -55,7 +60,8 @@ def analyse_run(run):
                bridge_total_ms_per_simulated_second=sum(bridge)/duration/1000,
                energy_observer_total_ms_per_simulated_second=sum(values("energy_observer_usec"))/duration/1000,
                full_measured_loop_ms_per_simulated_second=m["measurement_loop_wall_usec"]/duration/1000,
-               mass_properties=m["mass_properties_after_first_step"])
+               mass_properties_sha256=hashlib.sha256(json.dumps(m["mass_properties_after_first_step"],sort_keys=True,separators=(",",":")).encode()).hexdigest(),
+               mass_property_groups=list(property_groups.values()))
     if not connected:
         positions=m["final"]["positions_and_velocities"]
         gravity=float(m["mass_properties_after_first_step"][0]["observed_total_gravity"][1])

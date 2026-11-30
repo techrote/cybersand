@@ -56,6 +56,8 @@ def main():
     for group in out["cases"].values():group["metrics"]={key:dist(values) for key,values in group["metrics"].items()}
     layout_states={r["recorded_final_state_sha256"] for r in out["runs"] if r["valid_apparatus"] and r["case"].startswith("eight-bodies-")}
     out["matched_layout_recorded_final_states_equal"]=len(layout_states)==1 if layout_states else None
+    allocator_states={r["recorded_final_state_sha256"] for r in out["runs"] if r["valid_apparatus"] and r["case"].startswith("eight-spaces-")}
+    out["allocator_variant_recorded_final_states_equal"]=len(allocator_states)==1 if allocator_states else None
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
     for case,group in out["cases"].items():
         m=group["metrics"];print(case,"threads",m.get("threads_resident",{}).get("median"),"step_us",m.get("step_median_usec",{}).get("median"),

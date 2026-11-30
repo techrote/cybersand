@@ -21,7 +21,7 @@ separates actual source facts, isolated measurements and proposed experiments.
 | Record | Purpose |
 |---|---|
 | This dossier | Execution ownership, real worker controls, instrumentation boundaries and reproduction |
-| [Measured results](measured-results.md) | 165 retained runs, negative controls, causal interpretation and limits |
+| [Measured baseline results](measured-results.md) | Initial 165 retained runs, negative controls, causal interpretation and limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
 | [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
 | [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
@@ -29,7 +29,7 @@ separates actual source facts, isolated measurements and proposed experiments.
 | [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
 | [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
 | [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |
-| [Evidence manifest](evidence/manifest.json) and [analysis](evidence/analysis.json) | Hashes, raw compressed records and run-level summaries |
+| [Evidence manifest](evidence/manifest.json) and [baseline analysis](evidence/analysis.json) | 25 raw archives, 288 process runs: 279 valid and nine retained failed initial joint-admission attempts; 123 new runs cover energy, topology, spaces and exact packing |
 | [Source publication map](evidence/source-publication-map.json) | Local/repository commit correspondence with identical complete Git trees |
 | `run_server_probe.py` / `server_probe.gd` | Accepted-runtime body, sleeping, geometry, query, lifecycle and joint controls |
 | `run_worker_pool.py` / `worker_pool_probe.cpp` | Exact native pool primitive with synthetic tasks and serial result oracle |
