@@ -1,0 +1,1762 @@
+{
+  "schema": "rr002-application-independent-review-v1",
+  "apparatus_sha256": "97180e2eb2288451df0bf323c1d5fe241e76584772d9b392f3f458fb7865a83d",
+  "semantic_fields": [
+    "step",
+    "manual_steps",
+    "native_tick",
+    "completed_sample",
+    "consumed_body_sample",
+    "active_bodies",
+    "body_states",
+    "native_contacts",
+    "native_displaced",
+    "native_unresolved",
+    "scanned_cells",
+    "active_blocks",
+    "eligible_blocks",
+    "scheduler_jobs"
+  ],
+  "semantic_scope": "Recorded completed-step clocks, body subset, work counters and full retained response actions; no full cell digest or unobserved body states",
+  "clock_scope": "Endpoint differences on the common monotonic clock. Native-completion-to-physical-completion includes feedback capture/publication, owner waits, Main work and physics; it is not pure idle or synchronization time.",
+  "runs": [
+    {
+      "case": "case-00-app-mixed-workshop-1024",
+      "result_path": "case-00-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "90f69f07ce4413663419ab4865d0c0ba2be7558cd031232f3a8d7a4641b82d61",
+      "metadata_sha256": "e9d07b6e6c490c2f401f91dd62f6d7256e375d6275fee6fec89c2dc045f67853",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 0.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 60.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps60-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.2948252204814,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.768786,
+        "median": 11.1242485,
+        "mean": 12.176550791666667,
+        "p95": 16.844395,
+        "p99": 19.336033,
+        "max": 24.474193
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.248,
+        "median": 0.4395,
+        "mean": 0.5623,
+        "p95": 0.797,
+        "p99": 2.252,
+        "max": 28.184
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 40.007595,
+        "system_seconds": 4.149696,
+        "total_seconds": 44.157291,
+        "average_occupied_cores": 1.21419366325776,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33356,
+          "min": 24238,
+          "max": 108193,
+          "sum": 20446528
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3659,
+          "min": 2736,
+          "max": 23393,
+          "sum": 2342101
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11130,
+          "min": 9775,
+          "max": 24496,
+          "sum": 7294900
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 18218,
+          "min": 5286,
+          "max": 93058,
+          "sum": 10809527
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11454761414749731,
+        "native_call_interval_usec": 0.3567794003950206,
+        "native_completion_to_physical_completion_usec": 0.5286729854574821
+      }
+    },
+    {
+      "case": "case-01-app-mixed-workshop-1024",
+      "result_path": "case-01-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "e86acddaa97878368c6719b00a39e3d482adf289392f737830fd2d263f2dd0fd",
+      "metadata_sha256": "f5c25f1df8af708a5eb35646853a1713a4cdc1edc66befa5cd5bb53cbd384eeb",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 1.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 0.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps0-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.734295819273758,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.702032,
+        "median": 12.3813065,
+        "mean": 13.488056371666666,
+        "p95": 18.689984,
+        "p99": 24.934012,
+        "max": 33.599183
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.299,
+        "median": 0.533,
+        "mean": 0.769285,
+        "p95": 1.814,
+        "p99": 6.527,
+        "max": 10.505
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 43.969764999999995,
+        "system_seconds": 3.387499,
+        "total_seconds": 47.357263999999994,
+        "average_occupied_cores": 1.3828086842814085,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 34017,
+          "min": 19499,
+          "max": 98294,
+          "sum": 20150192
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3760,
+          "min": 2768,
+          "max": 29542,
+          "sum": 2392411
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 12401,
+          "min": 9710,
+          "max": 33618,
+          "sum": 8087648
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 16161,
+          "min": 5276,
+          "max": 76250,
+          "sum": 9670133
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11872894312868086,
+        "native_call_interval_usec": 0.4013682847289991,
+        "native_completion_to_physical_completion_usec": 0.47990277214232
+      }
+    },
+    {
+      "case": "case-02-app-mixed-workshop-1024",
+      "result_path": "case-02-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "993581f681ab647aa2c446e9c0a68fe79a50dd35e182bc47fa9280d83ad3d623",
+      "metadata_sha256": "20050f8765c9e1d3d9a4d6705f9375d4c51d8e96eb708566e52bd0d3a70cc89b",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 2.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps120-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.18663417545691,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.750524,
+        "median": 11.5350635,
+        "mean": 12.630313121666667,
+        "p95": 16.867149,
+        "p99": 17.45335,
+        "max": 21.856571
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.3,
+        "median": 0.49,
+        "mean": 0.5827950000000001,
+        "p95": 0.849,
+        "p99": 2.616,
+        "max": 17.793
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 42.337182999999996,
+        "system_seconds": 2.906841,
+        "total_seconds": 45.244023999999996,
+        "average_occupied_cores": 1.3115125105290528,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33369,
+          "min": 21965,
+          "max": 179208,
+          "sum": 20522638
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3656,
+          "min": 2682,
+          "max": 12825,
+          "sum": 2287520
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11563,
+          "min": 9757,
+          "max": 21864,
+          "sum": 7572761
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17577,
+          "min": 5730,
+          "max": 161236,
+          "sum": 10662357
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11146325340826067,
+        "native_call_interval_usec": 0.3689954965828467,
+        "native_completion_to_physical_completion_usec": 0.5195412500088926
+      }
+    },
+    {
+      "case": "case-03-app-mixed-workshop-1024",
+      "result_path": "case-03-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "7d164e59328f75a3833a9599a0d34db03630ac243fc8f36ca275ec38f73d3ed1",
+      "metadata_sha256": "baa04ebff8ffc1e5315074e6f28101f3c3150c739c7adb33b093995c5bb34cf8",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 3.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps120-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.675824263329808,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.756854,
+        "median": 12.1401655,
+        "mean": 12.56543983,
+        "p95": 17.278179,
+        "p99": 19.127998,
+        "max": 22.644826
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.298,
+        "median": 0.4945,
+        "mean": 0.61013,
+        "p95": 1.044,
+        "p99": 3.373,
+        "max": 6.584
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 41.477493,
+        "system_seconds": 3.2920450000000003,
+        "total_seconds": 44.769538000000004,
+        "average_occupied_cores": 1.3050872891087628,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33332,
+          "min": 23199,
+          "max": 92352,
+          "sum": 20192364
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3511,
+          "min": 2657,
+          "max": 19887,
+          "sum": 2217796
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 12139,
+          "min": 9763,
+          "max": 26250,
+          "sum": 7535809
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17646,
+          "min": 6288,
+          "max": 59076,
+          "sum": 10438759
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.10983340038838445,
+        "native_call_interval_usec": 0.3732009288263623,
+        "native_completion_to_physical_completion_usec": 0.5169656707852532
+      }
+    },
+    {
+      "case": "case-04-app-mixed-workshop-1024",
+      "result_path": "case-04-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "ed08bf4c35c427aa468f2ccf3e1a9a80da09dac744a21b45f5d5148851292cbe",
+      "metadata_sha256": "d9e590b862b2908df8ac07a3bf14b5b41b18646e78dea531cba5dcb207f0b3eb",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 4.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 0.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps0-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 31.04593442622612,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.71331,
+        "median": 11.4211135,
+        "mean": 12.656215716666667,
+        "p95": 17.542777,
+        "p99": 20.502572,
+        "max": 23.648186
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.318,
+        "median": 0.496,
+        "mean": 0.6517316666666666,
+        "p95": 1.566,
+        "p99": 3.036,
+        "max": 6.629
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 42.569153,
+        "system_seconds": 3.20022,
+        "total_seconds": 45.769373,
+        "average_occupied_cores": 1.3678400277906477,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33619,
+          "min": 19874,
+          "max": 85422,
+          "sum": 19274374
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3581,
+          "min": 2687,
+          "max": 32332,
+          "sum": 2216153
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11444,
+          "min": 9720,
+          "max": 23658,
+          "sum": 7584954
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 16267,
+          "min": 5453,
+          "max": 70010,
+          "sum": 9473267
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11497924653739727,
+        "native_call_interval_usec": 0.3935253098232918,
+        "native_completion_to_physical_completion_usec": 0.4914954436393109
+      }
+    },
+    {
+      "case": "case-05-app-mixed-workshop-1024",
+      "result_path": "case-05-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "e925c9cda0be5d53f461e1e61816dd45b5809dfcf5f02d382be8cd9180aaa006",
+      "metadata_sha256": "a7eec77b8cce3ec02ce5ff85bc632fe661c1aa34dd19f21a288948ddb406e428",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 5.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 60.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "pacing-fps60-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.90089348853226,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.693997,
+        "median": 11.9494735,
+        "mean": 12.887234658333334,
+        "p95": 17.352369,
+        "p99": 18.620993,
+        "max": 19.811949
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.296,
+        "median": 0.477,
+        "mean": 0.5696616666666667,
+        "p95": 0.906,
+        "p99": 2.594,
+        "max": 7.659
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 40.495225,
+        "system_seconds": 2.655742,
+        "total_seconds": 43.150966999999994,
+        "average_occupied_cores": 1.2558228006422598,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33267,
+          "min": 23728,
+          "max": 55299,
+          "sum": 20031170
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3710,
+          "min": 2782,
+          "max": 9111,
+          "sum": 2289391
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11953,
+          "min": 9700,
+          "max": 19822,
+          "sum": 7725028
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17274,
+          "min": 6599,
+          "max": 29621,
+          "sum": 10016751
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11429142681131457,
+        "native_call_interval_usec": 0.3856503639078496,
+        "native_completion_to_physical_completion_usec": 0.5000582092808358
+      }
+    },
+    {
+      "case": "case-06-app-mixed-workshop-1024",
+      "result_path": "case-06-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "2414209925bfd4b37f14a1149c7d645fcb2d12a771cc9079d6e049a851c41922",
+      "metadata_sha256": "023b495832b488a973cd9b581c05eaf4c483656c0955de568559c23a1c82e610",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 6.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "observer-true-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.17130591720007,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 10.016262,
+        "median": 11.96364,
+        "mean": 12.850343331666666,
+        "p95": 16.915532,
+        "p99": 17.919919,
+        "max": 49.363424
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.305,
+        "median": 0.459,
+        "mean": 0.5672916666666666,
+        "p95": 0.948,
+        "p99": 2.225,
+        "max": 14.156
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 44.138445,
+        "system_seconds": 3.076074,
+        "total_seconds": 47.214518999999996,
+        "average_occupied_cores": 1.3310084950093837,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33367,
+          "min": 22929,
+          "max": 114591,
+          "sum": 20532059
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3695,
+          "min": 2818,
+          "max": 38817,
+          "sum": 2382311
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11973,
+          "min": 10023,
+          "max": 49383,
+          "sum": 7705055
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17362,
+          "min": 6600,
+          "max": 91986,
+          "sum": 10444693
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11602884055612737,
+        "native_call_interval_usec": 0.3752694749221206,
+        "native_completion_to_physical_completion_usec": 0.508701684521752
+      }
+    },
+    {
+      "case": "case-07-app-mixed-workshop-1024",
+      "result_path": "case-07-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "7a356b973c4ef5deaf7712a7558619b1786062c8497679975741fe3993285d6d",
+      "metadata_sha256": "766a00c0a557245fc04ccc771de2128c48ff0e670b2b93ba3735c4495305cdb1",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 7.0,
+        "detailed": false,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "observer-false-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": false,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 0,
+      "sample_ages": {
+        "n": 0
+      },
+      "observed_body_counts": [
+        0
+      ],
+      "selected_semantic_trace_sha256": "0726234eb4bffd853b19a38f2f01400838e0db7640a3fdc1941b7a5e22802942",
+      "physical_steps_per_second": 28.743569704162557,
+      "native_tick_ms": {
+        "n": 0
+      },
+      "space_step_ms": {
+        "n": 0
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 46.041839,
+        "system_seconds": 2.9738279999999997,
+        "total_seconds": 49.015667,
+        "average_occupied_cores": 1.415988472479627,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 0
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 0
+        },
+        "native_call_interval_usec": {
+          "n": 0
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 0
+        }
+      },
+      "clock_interval_total_fractions": {}
+    },
+    {
+      "case": "case-08-app-mixed-workshop-1024",
+      "result_path": "case-08-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "a253bd8329d91ee2a92bedb009d9738dba541b6035d779b9ea9709f7f5054a65",
+      "metadata_sha256": "1befe7eb0742447dfcd1ab12e69c4ad4bf67da0ff7acc927933e87efc71e8dc0",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 8.0,
+        "detailed": false,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "observer-false-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": false,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 0,
+      "sample_ages": {
+        "n": 0
+      },
+      "observed_body_counts": [
+        0
+      ],
+      "selected_semantic_trace_sha256": "0726234eb4bffd853b19a38f2f01400838e0db7640a3fdc1941b7a5e22802942",
+      "physical_steps_per_second": 29.196014743987444,
+      "native_tick_ms": {
+        "n": 0
+      },
+      "space_step_ms": {
+        "n": 0
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 44.095635,
+        "system_seconds": 3.047019,
+        "total_seconds": 47.142654,
+        "average_occupied_cores": 1.3708049067027794,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 0
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 0
+        },
+        "native_call_interval_usec": {
+          "n": 0
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 0
+        }
+      },
+      "clock_interval_total_fractions": {}
+    },
+    {
+      "case": "case-09-app-mixed-workshop-1024",
+      "result_path": "case-09-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "0f9271c4e74f49be7c796443e05178e519f6b88fb1d3ba5f92016f0937bb4a1c",
+      "metadata_sha256": "58127ed81d34d6e5e7fbbad79f7fb108d752fef6a472599faba2f2151af7eb9d",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 9.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "observer-true-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.39767111649415,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.738945,
+        "median": 11.3856805,
+        "mean": 12.60819569,
+        "p95": 17.029285,
+        "p99": 18.327399,
+        "max": 46.623127
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.29,
+        "median": 0.436,
+        "mean": 0.532675,
+        "p95": 0.926,
+        "p99": 2.272,
+        "max": 6.175
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 43.412157,
+        "system_seconds": 3.0200370000000003,
+        "total_seconds": 46.432194,
+        "average_occupied_cores": 1.3024636676592816,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33341,
+          "min": 21125,
+          "max": 102870,
+          "sum": 20374124
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3554,
+          "min": 2747,
+          "max": 28968,
+          "sum": 2246576
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11393,
+          "min": 9745,
+          "max": 46633,
+          "sum": 7558129
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17855,
+          "min": 7726,
+          "max": 86763,
+          "sum": 10569419
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.110266139540527,
+        "native_call_interval_usec": 0.3709670658723781,
+        "native_completion_to_physical_completion_usec": 0.5187667945870948
+      }
+    },
+    {
+      "case": "case-10-app-mixed-workshop-1024",
+      "result_path": "case-10-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "09412fc5c4a833f61a4c78eb2c3eddd0af04cf7aebc7f3fdc64a9b15d24aec8f",
+      "metadata_sha256": "c800af1f048a889542bee07697430ddfc1cd659cc8de43e196217eb73ae8dc74",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 10.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 1.0,
+        "variant_label": "native-workers1-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 26.688735285332605,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 16.395807,
+        "median": 18.263766500000003,
+        "mean": 20.42241130333333,
+        "p95": 30.502466,
+        "p99": 33.173494,
+        "max": 47.689992
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.266,
+        "median": 0.53,
+        "mean": 0.6083083333333333,
+        "p95": 1.019,
+        "p99": 2.116,
+        "max": 4.329
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 38.175053,
+        "system_seconds": 3.57124,
+        "total_seconds": 41.746293,
+        "average_occupied_cores": 1.1255311330045021,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33665,
+          "min": 26896,
+          "max": 69027,
+          "sum": 22446635
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3477,
+          "min": 2714,
+          "max": 13509,
+          "sum": 2171800
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 18282,
+          "min": 16401,
+          "max": 47698,
+          "sum": 12240530
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 12734,
+          "min": 5996,
+          "max": 39011,
+          "sum": 8034305
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.09675392324952048,
+        "native_call_interval_usec": 0.5453169261227796,
+        "native_completion_to_physical_completion_usec": 0.35792915062769987
+      }
+    },
+    {
+      "case": "case-11-app-mixed-workshop-1024",
+      "result_path": "case-11-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "e8149e4475d233c740d21b54a1f0f80b2acb8096a3b70c301b21d0d4b184e7a8",
+      "metadata_sha256": "9024e246f9e67d7f38591555042617860bfde139f73a394d1e0fbf7ba05da665",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 11.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "native-workers2-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.134584835322343,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 10.00512,
+        "median": 13.5647445,
+        "mean": 14.423379590000001,
+        "p95": 18.749778,
+        "p99": 24.333165,
+        "max": 93.06108
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.244,
+        "median": 0.476,
+        "mean": 0.8114199999999999,
+        "p95": 2.375,
+        "p99": 7.483,
+        "max": 9.805
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 45.468737000000004,
+        "system_seconds": 3.3005370000000003,
+        "total_seconds": 48.769274,
+        "average_occupied_cores": 1.39297339137339,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33391,
+          "min": 24431,
+          "max": 116863,
+          "sum": 20557846
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3881,
+          "min": 2852,
+          "max": 43724,
+          "sum": 2428732
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 13560,
+          "min": 10012,
+          "max": 93069,
+          "sum": 8642339
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 15687,
+          "min": 5383,
+          "max": 68591,
+          "sum": 9486775
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11814136558859328,
+        "native_call_interval_usec": 0.42039127056404646,
+        "native_completion_to_physical_completion_usec": 0.46146736384736026
+      }
+    },
+    {
+      "case": "case-12-app-mixed-workshop-1024",
+      "result_path": "case-12-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "044329cf319aff0006aebd47c273ec701ef47e974ac7101aaf777633236b8f8b",
+      "metadata_sha256": "15a6fa086e2ebdc29981ad6a0bd53e03830527a8769e221e81b4c54585ca5a79",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 12.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 4.0,
+        "variant_label": "native-workers4-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 28.559626645712786,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 6.558705,
+        "median": 12.3658375,
+        "mean": 12.986331156666667,
+        "p95": 19.282652,
+        "p99": 25.481329,
+        "max": 38.369269
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.258,
+        "median": 0.559,
+        "mean": 1.175335,
+        "p95": 4.156,
+        "p99": 6.969,
+        "max": 13.969
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 48.329260000000005,
+        "system_seconds": 3.4026620000000003,
+        "total_seconds": 51.731922000000004,
+        "average_occupied_cores": 1.4707035533688317,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33607,
+          "min": 15274,
+          "max": 156835,
+          "sum": 20982760
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 4065,
+          "min": 2729,
+          "max": 33867,
+          "sum": 2603148
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 12365,
+          "min": 6566,
+          "max": 38421,
+          "sum": 7787263
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17199,
+          "min": 5644,
+          "max": 122566,
+          "sum": 10592349
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.12406127697214285,
+        "native_call_interval_usec": 0.3711267249875612,
+        "native_completion_to_physical_completion_usec": 0.504811998040296
+      }
+    },
+    {
+      "case": "case-13-app-mixed-workshop-1024",
+      "result_path": "case-13-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "563239150b97f4fd3a6992a2aba3566b4a7dc870e76c024c514256b616f6e4c0",
+      "metadata_sha256": "834ae68bde96c5357f1b0dc3472d2812733a166677175b72a3c3dc222e5ff4cb",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 13.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 6.0,
+        "variant_label": "native-workers6-rep1",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 29.12517300352764,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 6.281012,
+        "median": 11.919630000000002,
+        "mean": 12.465325918333333,
+        "p95": 19.01984,
+        "p99": 23.839123,
+        "max": 32.269166
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.286,
+        "median": 0.532,
+        "mean": 0.9363216666666667,
+        "p95": 3.343,
+        "p99": 4.816,
+        "max": 9.749
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 48.861903000000005,
+        "system_seconds": 3.432687,
+        "total_seconds": 52.29459000000001,
+        "average_occupied_cores": 1.5014431870935383,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33557,
+          "min": 16147,
+          "max": 89894,
+          "sum": 20565667
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 4192,
+          "min": 2926,
+          "max": 14776,
+          "sum": 2651435
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 11935,
+          "min": 6286,
+          "max": 33984,
+          "sum": 7477688
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17603,
+          "min": 5246,
+          "max": 66289,
+          "sum": 10436544
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.12892531032424087,
+        "native_call_interval_usec": 0.36360055815354786,
+        "native_completion_to_physical_completion_usec": 0.5074741315222112
+      }
+    },
+    {
+      "case": "case-14-app-mixed-workshop-1024",
+      "result_path": "case-14-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "74b8b1eb194e33713a02ed1fa968407bf1adb8be8c8585c7ea07c7f11c8d6627",
+      "metadata_sha256": "752434eb85389ababeae389038bb80aa0c23ac0c60e6b0bd6c6aed086e62c08b",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 14.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 6.0,
+        "variant_label": "native-workers6-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 28.51739489795288,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 6.730587,
+        "median": 12.334932,
+        "mean": 13.217012363333334,
+        "p95": 19.928905,
+        "p99": 24.617802,
+        "max": 32.353716
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.287,
+        "median": 0.5335000000000001,
+        "mean": 1.1270166666666668,
+        "p95": 3.913,
+        "p99": 6.053,
+        "max": 7.43
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 49.044305,
+        "system_seconds": 3.1837669999999996,
+        "total_seconds": 52.228072,
+        "average_occupied_cores": 1.489533307691907,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33580,
+          "min": 16341,
+          "max": 116557,
+          "sum": 21004893
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 4055,
+          "min": 2821,
+          "max": 42830,
+          "sum": 2634852
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 12344,
+          "min": 6739,
+          "max": 32362,
+          "sum": 7928552
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17380,
+          "min": 5645,
+          "max": 94247,
+          "sum": 10441489
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.12543991535686472,
+        "native_call_interval_usec": 0.37746214655794724,
+        "native_completion_to_physical_completion_usec": 0.49709793808518804
+      }
+    },
+    {
+      "case": "case-15-app-mixed-workshop-1024",
+      "result_path": "case-15-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "b69985ee1b350d37f6d530f89ae452048c0d6885afe8d58eaa619e8b9f62e3f5",
+      "metadata_sha256": "81cbeeb6165644bd48577922572e51762081d5b011e167da3ca432439741d82d",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 15.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 4.0,
+        "variant_label": "native-workers4-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 31.800366626426836,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 5.80916,
+        "median": 8.5163065,
+        "mean": 9.289207963333332,
+        "p95": 14.713741,
+        "p99": 23.468693,
+        "max": 43.216241
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.289,
+        "median": 0.4745,
+        "mean": 0.770475,
+        "p95": 2.588,
+        "p99": 4.727,
+        "max": 10.363
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 46.783785,
+        "system_seconds": 3.345436,
+        "total_seconds": 50.129221,
+        "average_occupied_cores": 1.4890890790577198,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 32916,
+          "min": 14482,
+          "max": 125330,
+          "sum": 18832585
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3757,
+          "min": 2721,
+          "max": 17630,
+          "sum": 2367430
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 8526,
+          "min": 5815,
+          "max": 43226,
+          "sum": 5570048
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 19629,
+          "min": 4698,
+          "max": 104478,
+          "sum": 10895107
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.12570924278318668,
+        "native_call_interval_usec": 0.29576651320039177,
+        "native_completion_to_physical_completion_usec": 0.5785242440164216
+      }
+    },
+    {
+      "case": "case-16-app-mixed-workshop-1024",
+      "result_path": "case-16-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "97f76f1a3dd2db4819711515bf79a9791db264d93589657f681a941a643edb35",
+      "metadata_sha256": "4b2cad6b0b397dde576da51c9d57b5bc5ceaf8bd53d7c3413cd18068f92ea585",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 16.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 2.0,
+        "variant_label": "native-workers2-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 27.876553699720453,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 9.664927,
+        "median": 12.112066,
+        "mean": 13.21146799,
+        "p95": 17.983398,
+        "p99": 21.518661,
+        "max": 39.341723
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.289,
+        "median": 0.503,
+        "mean": 0.7107466666666666,
+        "p95": 1.836,
+        "p99": 4.266,
+        "max": 6.231
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 46.778206000000004,
+        "system_seconds": 3.392353,
+        "total_seconds": 50.170559000000004,
+        "average_occupied_cores": 1.3744700964646808,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33479,
+          "min": 21916,
+          "max": 153575,
+          "sum": 21488604
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3708,
+          "min": 2708,
+          "max": 51199,
+          "sum": 2495529
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 12129,
+          "min": 9671,
+          "max": 41038,
+          "sum": 7927246
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 17498,
+          "min": 5909,
+          "max": 134756,
+          "sum": 11065829
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.11613267199674768,
+        "native_call_interval_usec": 0.3689046529034645,
+        "native_completion_to_physical_completion_usec": 0.5149626750997878
+      }
+    },
+    {
+      "case": "case-17-app-mixed-workshop-1024",
+      "result_path": "case-17-app-mixed-workshop-1024/result.json.gz",
+      "result_sha256": "b3ef431c52b6287cb98466313ea759e980578ee83797daabb4019ac648a0ba2b",
+      "metadata_sha256": "17e6c4420f3a80bfdb71f318546009cef2a85710da5abc9f3679fc6341e210d0",
+      "config": {
+        "actors": 6.0,
+        "body_trace_limit": 1.0,
+        "campaign_case": 17.0,
+        "detailed": true,
+        "extent": 1024.0,
+        "family": "mixed_workshop",
+        "fixture_id": "app-mixed-workshop-1024",
+        "lifecycle": true,
+        "max_fps": 120.0,
+        "measurement_steps": 600.0,
+        "native_workers": 1.0,
+        "variant_label": "native-workers1-rep2",
+        "warmup_steps": 180.0
+      },
+      "process_and_assertions_passed": true,
+      "recorded_steps": 600,
+      "detailed": true,
+      "missing_semantic_fields": {},
+      "explicitly_associated_responses": 600,
+      "sample_ages": {
+        "n": 14400,
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "observed_body_counts": [
+        1
+      ],
+      "selected_semantic_trace_sha256": "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4",
+      "physical_steps_per_second": 28.148334969689873,
+      "native_tick_ms": {
+        "n": 600,
+        "min": 16.433642,
+        "median": 17.869148,
+        "mean": 18.757170743333333,
+        "p95": 22.308523,
+        "p99": 30.424845,
+        "max": 53.393966
+      },
+      "space_step_ms": {
+        "n": 600,
+        "min": 0.275,
+        "median": 0.495,
+        "mean": 0.6784466666666666,
+        "p95": 2.047,
+        "p99": 3.915,
+        "max": 6.268
+      },
+      "whole_process_cpu": {
+        "scope": "whole Godot process including startup, warm-up, measurement and teardown",
+        "user_seconds": 40.002209,
+        "system_seconds": 3.031884,
+        "total_seconds": 43.034093,
+        "average_occupied_cores": 1.1682373249561822,
+        "method": "RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"
+      },
+      "clock_intervals": {
+        "physical_interval_usec": {
+          "n": 599,
+          "median": 33496,
+          "min": 25151,
+          "max": 134215,
+          "sum": 21281185
+        },
+        "previous_physical_to_next_native_start_usec": {
+          "n": 599,
+          "median": 3547,
+          "min": 2942,
+          "max": 42584,
+          "sum": 2318558
+        },
+        "native_call_interval_usec": {
+          "n": 599,
+          "median": 17880,
+          "min": 16440,
+          "max": 53905,
+          "sum": 11243639
+        },
+        "native_completion_to_physical_completion_usec": {
+          "n": 599,
+          "median": 12078,
+          "min": 5467,
+          "max": 111118,
+          "sum": 7718988
+        }
+      },
+      "clock_interval_total_fractions": {
+        "previous_physical_to_next_native_start_usec": 0.10894872630447976,
+        "native_call_interval_usec": 0.528337073334967,
+        "native_completion_to_physical_completion_usec": 0.36271420036055324
+      }
+    }
+  ],
+  "detailed_trace_groups": {
+    "cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4": [
+      "case-00-app-mixed-workshop-1024",
+      "case-01-app-mixed-workshop-1024",
+      "case-02-app-mixed-workshop-1024",
+      "case-03-app-mixed-workshop-1024",
+      "case-04-app-mixed-workshop-1024",
+      "case-05-app-mixed-workshop-1024",
+      "case-06-app-mixed-workshop-1024",
+      "case-09-app-mixed-workshop-1024",
+      "case-10-app-mixed-workshop-1024",
+      "case-11-app-mixed-workshop-1024",
+      "case-12-app-mixed-workshop-1024",
+      "case-13-app-mixed-workshop-1024",
+      "case-14-app-mixed-workshop-1024",
+      "case-15-app-mixed-workshop-1024",
+      "case-16-app-mixed-workshop-1024",
+      "case-17-app-mixed-workshop-1024"
+    ]
+  },
+  "detailed_runs": 16,
+  "all_detailed_traces_equal": true,
+  "limitations": [
+    "Only retained observed state is compared, not full simulation equivalence or cross-platform determinism",
+    "Low-detail runs cannot establish missing response/body equivalence",
+    "Clock partition is algebraic and inclusive; no attribution of all gaps to waiting",
+    "CPU scope includes startup, warm-up, measurement and teardown; no GPU measurement"
+  ]
+}
