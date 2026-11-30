@@ -24,6 +24,10 @@ def cases(profile):
                 for readback in ["three-state-calls", "direct-state-object"]]
     if profile == "contacts":
         return [{"id":f"pile-{count}", "scenario":"pile", "bodies":count, "warmup":240} for count in [32, 128, 512]]
+    if profile == "sleeping":
+        return [{"id":f"sleep-{count}-{admission}", "scenario":"sleeping", "bodies":count,
+                 "sleep_admission":admission} for count in [128,512]
+                for admission in ["before-first-step","after-first-step","natural"]]
     if profile == "lifecycle":
         return [{"id":"retire-with-static-sentinel" if sentinel else "retire-last-body", "scenario":"lifecycle",
                  "bodies":1, "sentinel":sentinel, "warmup":10, "steps":100} for sentinel in [False, True]]
@@ -43,7 +47,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--runtime-repo", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints"], default="baseline")
+    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping"], default="baseline")
     parser.add_argument("--repetitions", type=int, default=3, choices=range(1,6))
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rayon-env", type=int)

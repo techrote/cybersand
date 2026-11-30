@@ -80,7 +80,8 @@ func build() -> void:
 		PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, position))
 		PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_CAN_SLEEP, scenario != "free")
 		if scenario == "free": PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(12, 0))
-		if scenario == "sleeping": PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_SLEEPING, true)
+		if scenario == "sleeping" and config.get("sleep_admission", "before-first-step") == "before-first-step":
+			PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_SLEEPING, true)
 		bodies.append(body)
 		initial_positions.append(position)
 		transforms.append(Transform2D(0.0, position))
@@ -280,7 +281,10 @@ func _run() -> void:
 	report["thread_names_after_space"] = thread_names()
 	var warmup: int = int(config.get("warmup", 120))
 	var steps: int = int(config.get("steps", 300))
-	for index: int in range(warmup): one_step(index)
+	for index: int in range(warmup):
+		one_step(index)
+		if index == 0 and config.get("scenario") == "sleeping" and config.get("sleep_admission") == "after-first-step":
+			for body: RID in bodies: PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	report["threads_after_warmup"] = threads()
 	var samples: Array = []
 	var measurement_started: int = Time.get_ticks_usec()
