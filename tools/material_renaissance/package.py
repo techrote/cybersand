@@ -6,6 +6,7 @@ fresh extraction, all four Renaissance scenes. Owner acceptance remains pending.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,36 +19,23 @@ import qualification as renaissance
 base = renaissance.audition_package
 custody = renaissance.custody
 ROOT = Path(__file__).resolve().parents[2]
+OWNER_GUIDE = "docs/operations/material-renaissance/owner-evaluation.md"
 GUIDE = """CYBERSAND - MATERIAL RENAISSANCE
 
 Extract the entire ZIP into a writable folder. Run Open Workbench.cmd.
 The first launch imports the project. Keep source and dependencies together.
 
-Open Materials Lab in the ordinary Workbench. Its Demonstration scene selector
-offers four repeatable environments (Load replaces the canvas after confirmation):
-  Material industrial bench: fuels, residue, curing and useful finishes.
-  Material programmable garden: finite feedstock growth, repair and signals.
-  Material living terrarium: contrasting flora and small living materials.
-  Material mixed playground: combine new families with familiar matter.
+Open Workbench -> Materials Lab -> Current scene, then use the scene selector:
+  Afterhours foundry - fuels, residue, curing and useful finishes.
+  Pulse garden - finite feedstock growth, repair and signals.
+  Lumen conservatory - contrasting flora and small living materials.
+  Spillway wilds - combine new families with familiar matter.
+Load replaces the canvas after confirmation. Paint small patches, Play or
+single-step, pause to inspect, and reload a scene for its original arrangement.
 
-Paint small patches using the ordinary palette, then Play or single-step.
-Pause to inspect reactions. Walls contain matter; Erase removes unwanted patches.
-Reload a demonstration for its initial arrangement. Undo/Redo covers authoring
-edits, not elapsed simulation. Save/reopen an authored scene; distinguish an
-authored scene save from a complete live continuation checkpoint.
-
-Try isolated Molten Glass inside a Wall cup: its existing countdown now completes.
-Touching molten pools retain their existing mutual-heating behavior. Compare
-growth with plentiful, depleted and blocked feedstock. Look for containment,
-extinction, readable colors, responsive painting and stable rest.
-
-Materials Lab live tuning remains explicit and scene-local. Apply changes only
-supported properties; Revert restores settings without moving flowed cells back.
-The chemistry is game-like, not a claim of real chemical fidelity.
-
-Report the scene, material, action, result and source identity below. Automated
-Windows qualification is not an owner TITAN RTX performance result. Draft/HOLD:
-no merge or physical acceptance is implied.
+Read Owner-evaluation.md for physical checks, tuning controls and limitations.
+Report the scene, material, action, result and source identity below.
+Draft/HOLD: graphical qualification does not imply owner acceptance or a merge.
 """
 
 
@@ -61,6 +49,14 @@ def verify(package: Path) -> dict:
     renaissance.verify_execution(package / "qualification/renaissance-source-execution", candidate, True,
                                  custody.sha(package / "Godot_v4.7-stable_win64_console.exe"))
     custody.require(custody.sha(package / "README.txt") == mission.get("guide_sha256"), "Guide changed")
+    custody.require(custody.sha(package / "Owner-evaluation.md") == mission.get("owner_guide_sha256"),
+                    "Physical owner-evaluation guide changed")
+    performance = package / "qualification/material-performance-status.json"
+    custody.require(custody.sha(performance) == mission.get("performance_status_sha256") and
+                    json.loads(performance.read_text()) == mission.get("performance") and
+                    mission["performance"].get("source_commit") == identity["source_commit"] and
+                    mission["performance"].get("owner_acceptance") == "PENDING",
+                    "Evaluator performance status is missing or differs from its source")
     return identity
 
 
@@ -76,13 +72,33 @@ def build(args: argparse.Namespace) -> Path:
                     ignore=shutil.ignore_patterns("userdata"))
     path = package / base.MANIFEST
     identity = json.loads(path.read_text(encoding="utf-8"))
-    (package / "README.txt").write_text(GUIDE + "\nSource: " + candidate["source_commit"] +
+    custody.require(not (ROOT / OWNER_GUIDE).is_symlink() and custody.git(ROOT, "show", candidate["source_commit"] + ":" + OWNER_GUIDE)
+                    == (ROOT / OWNER_GUIDE).read_bytes().replace(b"\r\n", b"\n"),
+                    "Owner guide is not the committed candidate source")
+    shutil.copyfile(ROOT / OWNER_GUIDE, package / "Owner-evaluation.md")
+    performance_path = getattr(args, "performance_status", None)
+    performance = json.loads(performance_path.read_text()) if performance_path is not None else {
+        "schema": "cybersand.material-renaissance.performance-status", "source_commit": candidate["source_commit"],
+        "disposition": "HOLD_NOT_EVALUATED", "runtime_publication_eligible": False, "owner_acceptance": "PENDING"}
+    custody.require(performance.get("source_commit") == candidate["source_commit"] and performance.get("owner_acceptance") == "PENDING",
+                    "Evaluator performance status belongs to another source")
+    status_destination = package / "qualification/material-performance-status.json"
+    custody.write(status_destination, performance)
+    performance_evidence = getattr(args, "performance_evidence", None)
+    if performance_evidence is not None and performance_evidence.exists():
+        shutil.copytree(performance_evidence, package / "qualification/material-performance")
+    (package / "README.txt").write_text(GUIDE + "\nPerformance disposition: " + performance["disposition"] +
+        "\nRead qualification/material-performance-status.json and its retained evidence.\n"
+        "A usable graphical evaluator does not imply the performance gate or owner acceptance passed.\n" +
+        "\nSource: " + candidate["source_commit"] +
         "\nNative DLL SHA-256: " + candidate["native_sha256"] +
         "\nOriginal qualification: qualification/source-execution and qualification/renaissance-source-execution.\n",
         encoding="utf-8")
     identity["material_renaissance"] = {"mission": "MATERIAL-RENAISSANCE-001", "issue": 807,
         "scenes": list(renaissance.SCENES), "owner_acceptance": "PENDING",
         "material_catalogue_expanded": True, "molten_glass_cooling_repaired": True,
+        "performance": performance, "performance_status_sha256": custody.sha(status_destination),
+        "owner_guide_sha256": custody.sha(package / "Owner-evaluation.md"),
         "guide_sha256": custody.sha(package / "README.txt")}
     identity["canonical_defaults_changed"] = True
     identity["files_sha256"] = base.files(package)
@@ -91,23 +107,52 @@ def build(args: argparse.Namespace) -> Path:
     return package
 
 
-def verify_extracted(package: Path, evidence: Path, archive: Path) -> dict:
-    identity = verify(package)
-    candidate_directory = package / "qualification/candidate"
-    candidate = custody.verify(package / "source", candidate_directory, "windows")
-    engine = custody.sha(package / "Godot_v4.7-stable_win64_console.exe")
+def verify_archive_execution(evidence: Path, archive: Path, candidate: dict,
+                             candidate_digest: str, *, source_execution: Path | None = None) -> dict:
+    """Recheck the exact delivered ZIP and its original Windows receipts.
+
+    This is portable read-only verification of prior target-OS execution, not
+    another execution claim. The Windows smoke path also verifies the complete
+    extracted source/package before producing these receipts.
+    """
+    with zipfile.ZipFile(archive) as zipped:
+        manifest_bytes = zipped.read(base.MANIFEST)
+        identity = json.loads(manifest_bytes)
+        with zipped.open("Godot_v4.7-stable_win64_console.exe") as stream:
+            engine = hashlib.file_digest(stream, "sha256").hexdigest()
+        bundled_candidate = zipped.read("qualification/candidate/" + custody.MANIFEST)
+    custody.require(hashlib.sha256(bundled_candidate).hexdigest() == candidate_digest and
+                    json.loads(bundled_candidate) == candidate and
+                    all(identity.get(key) == candidate[key] for key in ("source_commit", "source_tree", "native_sha256")) and
+                    identity.get("material_renaissance", {}).get("owner_acceptance") == "PENDING",
+                    "Archive candidate or owner disposition differs from the qualified source")
+    if source_execution is not None:
+        base.verified_execution(source_execution / "audition", candidate, graphical=True,
+                                 candidate_digest=candidate_digest, godot_digest=engine)
+        renaissance.verify_execution(source_execution / "renaissance", candidate, True, engine)
     base.verify_extracted_execution(evidence / "audition", candidate, archive,
-        candidate_digest=custody.sha(candidate_directory / custody.MANIFEST), godot_digest=engine)
+        candidate_digest=candidate_digest, godot_digest=engine)
     renaissance.verify_execution(evidence / "renaissance", candidate, True, engine)
     report = json.loads((evidence / "package-execution.json").read_text(encoding="utf-8"))
     custody.require(report.get("schema") == "cybersand.material-renaissance.package-execution" and
         report.get("status") == "passed" and report.get("relocated_zip_executed") is True and
         report.get("source_commit") == identity["source_commit"] and
         report.get("archive_sha256") == custody.sha(archive) and report.get("archive_bytes") == archive.stat().st_size and
-        report.get("package_manifest_sha256") == custody.sha(package / base.MANIFEST) and
+        report.get("package_manifest_sha256") == hashlib.sha256(manifest_bytes).hexdigest() and
         report.get("audition_sha256") == custody.sha(evidence / "audition/package-execution.json") and
         report.get("renaissance_sha256") == custody.sha(evidence / "renaissance/execution.json"),
         "Delivered archive, source identity or extracted execution changed")
+    return report
+
+
+def verify_extracted(package: Path, evidence: Path, archive: Path) -> dict:
+    verify(package)
+    candidate_directory = package / "qualification/candidate"
+    candidate = custody.verify(package / "source", candidate_directory, "windows")
+    report = verify_archive_execution(evidence, archive, candidate,
+                                      custody.sha(candidate_directory / custody.MANIFEST))
+    custody.require(report["package_manifest_sha256"] == custody.sha(package / base.MANIFEST),
+                    "Pristine evaluator manifest differs from the extracted archive")
     return report
 
 
@@ -144,7 +189,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("build", "verify", "smoke"))
     p.add_argument("--output", type=Path, required=True)
-    for name in ("candidate", "evidence", "archive", "engine", "engine-notices", "vc-runtime"):
+    for name in ("candidate", "evidence", "archive", "engine", "engine-notices", "vc-runtime", "performance-status", "performance-evidence"):
         p.add_argument("--" + name, type=Path)
     p.add_argument("--python-root", type=Path, default=Path(sys.base_prefix))
     p.add_argument("--git-root", type=Path, default=Path(r"C:\Program Files\Git"))

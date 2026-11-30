@@ -182,7 +182,8 @@ def native_build(root: Path, output: Path, compiler: str, target: str, sanitizer
     compiler_version = subprocess.check_output([compiler, "--version"], text=True, timeout=30)
     flags = ["-std=c++20", "-O1", "-Wall", "-Wextra", "-Wpedantic", "-pthread", "-I", str(root / "native/include")]
     if target == "windows":
-        flags += ["-static-libgcc", "-static-libstdc++", "-Wl,--stack,8388608"]
+        # LLVM-MinGW needs full static linkage to close libc++ and winpthread.
+        flags += ["-static", "-Wl,--no-undefined", "-Wl,--stack,8388608"]
     if sanitizers:
         flags += ["-g", "-fno-omit-frame-pointer", "-fsanitize=address,undefined"]
     report = {"schema": "cybersand.material-renaissance.native-build", "status": "building",

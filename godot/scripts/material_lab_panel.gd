@@ -8,6 +8,7 @@ const Experiment = preload("res://scripts/material_lab_experiment.gd")
 const Service = preload("res://scripts/material_lab_service.gd")
 const WorldPanel = preload("res://scripts/material_lab_world_panel.gd")
 const AuditionPanel = preload("res://scripts/material_lab_audition_panel.gd")
+const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const EFFECT_KINDS: Array[String] = ["replace_with_defaults","keep_existing","set_state"]
 var catalogue := Catalogue.new()
 var experiment := Experiment.new()
@@ -531,6 +532,8 @@ func select_material(id: int) -> void:
 		return
 	_summary.text = "%03d / %s · built-in material" % [id,info.name]
 	_summary.tooltip_text = policy_context + "\n" + JSON.stringify(info.get("solver",{}))
+	var play_help: String = MaterialHelp.for_material(id)
+	if not play_help.is_empty(): _summary.tooltip_text = play_help + "\n\n" + _summary.tooltip_text
 	_summary.text += "\n" + ("Inspect and isolated comparison copy Workbench movement settings; reopen to refresh those settings." if policy_context.begins_with("Workbench") else ("Showing settings from this separate experiment." if not applied_policy.is_empty() else "Showing built-in movement settings; no running game has been inspected."))
 	_property_tree.clear()
 	var root := _property_tree.create_item()
@@ -543,6 +546,7 @@ func select_material(id: int) -> void:
 			item.set_text(column,explanation)
 			item.set_tooltip_text(column,explanation + ("\n\nTechnical: " + value if explanation != value else ""))
 	var notes: Array[String] = []
+	if not play_help.is_empty(): notes.append("Paint and play\n" + play_help)
 	for note: Variant in info.get("notes",[]): notes.append(str(note))
 	notes.append("Capabilities: " + str(info.get("capabilities",{})))
 	notes.append("Semantic families: " + str(info.get("families",[])))

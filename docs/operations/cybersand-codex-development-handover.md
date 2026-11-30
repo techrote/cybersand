@@ -4,11 +4,42 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## MATERIAL-RENAISSANCE-001 — 2026-11-30
+
+[Issue #807](https://github.com/techrote/cybersand/issues/807) authorizes this
+material-quality mission over accepted main
+`2e8d81dd9510657e537e52a6e9e493e9576bf89c`.
+[Draft/HOLD PR #813](https://github.com/techrote/cybersand/pull/813) is the single
+integrated candidate. Read the [material contract](../systems/material-renaissance.md),
+[exotic recipes and historical disposition](material-renaissance/exotic-materials.md),
+[living-pixel contract and Xenocean provenance](../systems/material-renaissance-living.md)
+and [physical evaluation guide](material-renaissance/owner-evaluation.md).
+
+The allocation appends 29 materials at IDs 132–160, retaining IDs 0–131 and
+reserved ID 10: 161 allocated slots, 159 paintable materials plus the Empty eraser.
+The authoring catalogue is schema 2; its descriptor-only synthetic fixture is
+ID 161. Native save formats are unchanged. Preserve the immutable compatibility
+baseline and its deliberately narrow successor guard; do not rewrite historical
+hashes or reuse the earlier experimental #358 allocation as production identity.
+The dated entries below describe their original source checkpoints.
+
+The four showcases run in ordinary Workbench with existing painting, history,
+Materials Lab and save controls. No general ecology engine, per-plant owner,
+scripting system or Water-quantity shortcut belongs to this implementation.
+Keep all finite life/feed costs, masks, local bounds, worker determinism and
+snapshot continuation qualified at the actual integrated source.
+The [performance registration](material-renaissance/performance-registration.md)
+preserves accepted main as the unchanged-workload comparator and separates new
+material costs. Integrated hosted Windows and performance qualification remain
+pending at this checkpoint; predecessor or lane-local passes do not qualify the
+union. Explicit physical owner acceptance is still required. Keep Draft/HOLD;
+do not merge, mark Ready or infer acceptance from implementation completion.
 
 ## RAMCACHE-STRATA-INTEGRATION-001 — 2026-11-28
 

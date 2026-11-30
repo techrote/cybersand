@@ -116,10 +116,15 @@ wall-clock lifetime under arbitrary pausing, masking or frame rates.
 
 ## Historical 36-concept disposition
 
-The [canonical issue](https://github.com/techrote/cybersand/issues/807) preserves
-the exact six-family bank recovered from the 25 October proposal. This is
-historical creative intent, not evidence of implementation. Nine names are
-implemented here; 27 remain deferred. Similar behavior is not double-counted.
+Conversation recovery confirmed the original user commission at
+`2026-10-25 19:51:20Z` and assistant proposal at `19:51:31Z`, including the
+six-family structure and the first twelve names. The complete 36-name bank
+below follows the [canonical issue](https://github.com/techrote/cybersand/issues/807).
+The remaining twenty-four names were not returned verbatim from the original
+conversation in that recovery. No original repository implementation, historical
+commit or public artifact URL was independently recovered. The bank records
+creative intent, not evidence of implementation. Nine names are implemented
+here; 27 remain deferred. Similar behavior is not double-counted.
 
 | Family | Implemented names | Deferred names and reason |
 |---|---|---|
@@ -138,12 +143,15 @@ to the recovered 36-name list.
 ## Source-local qualification
 
 [Native adversarial tests](../../../native/tests/test_material_renaissance_exotic.cpp)
-passed ten groups and 4,638 assertions at lane source `5c1dcd0af`, over shared
-integration `48c448842`, on Linux/GCC/O1/native phased World. Cases cover identity,
+passed twelve groups and 5,683 assertions at test source `ee717ae183`, over frozen
+native integration `40cdf8e5f`, on Linux/GCC 14.2/O1/native phased World. Cases cover identity,
 gas motion/expiry/ignition, cure/sorption, body masks, feed costs, growth budgets,
 4,096-tick dormant reawakening, refractory propagation, inhibition, persistent
 loop containment, Goo extinction, travelling-life bounds, fractional Water
 against all eighteen IDs, one/four-worker comparison and exact save continuation.
+The [consumer ledger](exotic-consumer-ledger.md) records actual Materials Lab
+viscosity effects and unchanged vertical controls for all four new liquids,
+plus direct powder and inert-product controls.
 
 The first development failure remains recorded: a Feed pellet slid off a
 one-cell pedestal before the sampled contact lane. A wider tray corrected the

@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-30",
+  "scope": "Additive MATERIAL-RENAISSANCE-001 Draft/HOLD candidate questions. Frozen baseline and predecessor fixtures retain their original source scope.",
+  "questions": [
+    {
+      "id": "MATERIAL-RENAISSANCE-01",
+      "query": "How many Material Renaissance materials exist, did old material IDs change, and why is the isolated synthetic fixture now ID 161?",
+      "canonical": [
+        "systems/material-renaissance.md",
+        "systems/materials-and-rule-kernels.md"
+      ],
+      "facts": [
+        "The Draft/HOLD successor appends 29 materials at IDs 132 through 160 and retains the identities and complete descriptor rows at IDs 0 through 131.",
+        "There are 161 allocated slots, reserved ID 10, and 159 paintable materials plus the Empty eraser.",
+        "The authoring catalogue uses schema 2 and the isolated descriptor-only synthetic fixture moves to ID 161; this is not a native save-format change.",
+        "The immutable historical compatibility baseline is retained, with an explicit narrow successor guard instead of rewritten historical hashes."
+      ],
+      "sources": [
+        "../materials/catalogue/catalogue.json",
+        "../tools/material_catalogue/compiler.py",
+        "../tools/material_catalogue/compatibility.py",
+        "../tools/material_catalogue/lab.py"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-02",
+      "query": "Did Renaissance implement all 36 historical nanotechnology proposals or import Xenocean's 22 plant programs and critter engine?",
+      "canonical": [
+        "operations/material-renaissance/exotic-materials.md",
+        "systems/material-renaissance-living.md"
+      ],
+      "facts": [
+        "Nine names from the recovered 36-concept proposal are implemented; 27 remain deferred, with explicit family-by-family disposition.",
+        "Xenocean was inspected read-only at commit 3f3f004fae46531e0566cec6fd6111bcaf650e57, including its 22 plant programs and critter descriptions.",
+        "The bounded living adaptation uses six flora, one spore and four one-cell material critters in existing kernels and compact state.",
+        "No Xenocean per-plant objects, path queues, sprite assets or general ecology scheduler were imported; the inspected tree had no LICENSE file."
+      ],
+      "sources": [
+        "systems/material-renaissance-living.md",
+        "operations/material-renaissance/exotic-materials.md",
+        "../native/src/world_living_kernels.inc"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-03",
+      "query": "Can the new plants, Mycelium spores or Lanternsnail recycling grow forever, and does Tide Kelp consume Water?",
+      "canonical": [
+        "systems/material-renaissance-living.md"
+      ],
+      "facts": [
+        "Flora spend and split finite growth energy; blocked, dry or inhibited attempts also spend energy, and mature hazard-free cells can sleep.",
+        "Mycelium spends a finite fruiting budget on actual stalk, cap and spore cells; Living Spore ages and pays energy to germinate.",
+        "The four material critters have finite life, never reproduce and never refill their life; Lanternsnail pays eight additional life units per recycled cell.",
+        "Tide Kelp uses local Water or Brine as a growth condition but grows into Empty only, without replacing or consuming Water."
+      ],
+      "sources": [
+        "../native/src/world_living_kernels.inc",
+        "../native/tests/test_material_renaissance_living.cpp"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-04",
+      "query": "How does Bloomboing pollination produce a real daughter plant, and is any decorative timber a fertile spore bed?",
+      "canonical": [
+        "systems/material-renaissance-living.md"
+      ],
+      "facts": [
+        "Bloomboing collects eight growth units from an active Bloom Climber, carries pollen, and spends eight additional life units to deliver a real genotype-bearing Living Spore.",
+        "Germination requires suitable local substrate and remaining spore energy; the native fertile timber helper means Wood or Oak Timber, not every building material that looks wooden.",
+        "The first terrarium flower has a small Chemical Glass cloche and nearby Packed Earth landing bed; the other trellis flowers remain open.",
+        "The lane-local native recipe witness establishes collection, delivery and daughter germination, not physical Windows appearance or owner acceptance."
+      ],
+      "sources": [
+        "../native/src/world_living_kernels.inc",
+        "../godot/scripts/workbench_material_renaissance_scenes.gd",
+        "systems/material-renaissance-living.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-05",
+      "query": "Why does Repair Gel fail above a lone floor, what does Nano Feed pay for, and how is Morph Gel different?",
+      "canonical": [
+        "operations/material-renaissance/exotic-materials.md"
+      ],
+      "facts": [
+        "Repair Gel needs a one-cell gap with opposing left/right or above/below hard anchors plus adjacent Nano Feed; a lone floor or only diagonal anchors is insufficient.",
+        "A successful repair consumes one Feed cell into Waste and turns the gel into stable Scar Tissue.",
+        "Morph Gel has finite life and can consume Feed to become a small Branchite growth budget beside any two hard neighbors; unused gel becomes Waste.",
+        "Scar Tissue and Nano Waste do not independently restore resources or repair structures."
+      ],
+      "sources": [
+        "../native/src/material_renaissance_exotic.inc",
+        "../godot/scripts/material_renaissance_help.gd",
+        "../native/tests/test_material_renaissance_exotic.cpp"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-06",
+      "query": "Does a Synaptech loop stop when Pulse Cell fuel runs out, do diagonal wires connect, and how can I interrupt a wave?",
+      "canonical": [
+        "operations/material-renaissance/exotic-materials.md"
+      ],
+      "facts": [
+        "Synaptech has actual excitation and refractory phases and reads diagonal as well as axial neighboring contacts.",
+        "Pulse Cell spends finite source fuel; one Nano Feed cell can restore pulses, but a closed loop can retain a circulating wave after source fuel is gone.",
+        "An Inhibitor Cell beside the path suppresses transmission and can extinguish the circulating wave.",
+        "This is fixed-population excitable dynamics, not a claim of conserved electrical energy or an unbounded supply of new material."
+      ],
+      "sources": [
+        "../native/src/material_renaissance_exotic.inc",
+        "../native/tests/test_material_renaissance_exotic.cpp",
+        "../godot/scripts/material_renaissance_help.gd"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-07",
+      "query": "Where can I play the Material Renaissance industrial bench, programmable garden, living terrarium and mixed playground, and find material recipe help?",
+      "canonical": [
+        "operations/material-renaissance/owner-evaluation.md",
+        "systems/material-renaissance.md"
+      ],
+      "facts": [
+        "Four authored material showcase starts run inside ordinary Shared Workbench using its existing native World, painting, history and save controls.",
+        "New-material menu tooltips and existing Materials Lab Inspect notes explain Try, Watch and Limit recipes for all 29 appended IDs.",
+        "The owner guide supplies the physical evaluation route; hosted or headless passes do not establish human feel, display quality or physical acceptance.",
+        "PR 813 remains Draft/HOLD until the explicitly required owner acceptance; implementation does not authorize a mainline merge."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_material_renaissance_scenes.gd",
+        "../godot/scripts/material_renaissance_help.gd",
+        "../godot/scripts/shared_workbench.gd",
+        "../godot/scripts/material_lab_panel.gd"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "MATERIAL-RENAISSANCE-08",
+      "query": "What unchanged-workload performance gate must Renaissance pass, and can lane-local tests qualify the integrated Windows evaluator?",
+      "canonical": [
+        "operations/material-renaissance/performance-registration.md",
+        "systems/material-renaissance.md",
+        "operations/material-renaissance/owner-evaluation.md"
+      ],
+      "facts": [
+        "The frozen comparator is accepted main 2e8d81dd9510657e537e52a6e9e493e9576bf89c; the identical apparatus measures baseline and candidate on one machine in alternating order.",
+        "Each unchanged arm, size and worker combination must retain at least 95 percent of baseline median throughput and match setup and final physical tuple digests.",
+        "A p95 or p99 ratio over 1.10 requires explicit tail review; new growth and mature ecology workloads are characterized separately without a fabricated old-material comparator.",
+        "Lane-local native, source, graphical, extracted Windows and physical owner evidence have separate scopes; pending integrated Windows or performance gates cannot be reported as passed."
+      ],
+      "sources": [
+        "operations/material-renaissance/performance-registration.md",
+        "../native/bench/material_renaissance.cpp",
+        "../tools/material_renaissance/benchmark.py"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

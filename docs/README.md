@@ -4,13 +4,35 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
 
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
+
+## Material Renaissance — 2026-11-30 Draft/HOLD
+
+The [integrated material contract](systems/material-renaissance.md) owns the
+29-material successor, append-only IDs 132–160, source compatibility and shared
+Workbench integration under [#807](https://github.com/techrote/cybersand/issues/807)
+and [Draft PR #813](https://github.com/techrote/cybersand/pull/813).
+Use the [owner evaluation guide](operations/material-renaissance/owner-evaluation.md)
+for the four playable starts, painting, reset, save/reopen and physical review.
+The [exotic recipes](operations/material-renaissance/exotic-materials.md) explain
+finite growth, repair, signalling and the recovered 36-concept disposition;
+the [living-pixel contract](systems/material-renaissance-living.md) explains
+flora, real spores, selective critters and the pinned Xenocean intake.
+
+There are 161 allocated slots: 159 paintable materials plus the Empty eraser,
+with reserved ID 10 retained. Existing IDs 0–131 remain stable. Authoring catalogue
+schema 2 moves the isolated synthetic fixture to ID 161; native save formats are
+unchanged. The [performance registration](operations/material-renaissance/performance-registration.md)
+defines the unchanged-workload gate. Integrated hosted Windows and performance
+results remain pending at this checkpoint; source and lane-local tests do not
+grant physical owner acceptance. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
+are additive to the unchanged frozen sets.
 
 ## Persistent authored areas · GEN-006
 

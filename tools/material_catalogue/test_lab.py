@@ -280,7 +280,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/renaissance"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
         self.assertEqual(powder["candidate"]["target_id"], 161)
@@ -293,6 +293,22 @@ class LabTests(unittest.TestCase):
                 imported = lab.import_candidate(fixtures / name)
                 self.assertEqual(imported["candidate"]["source_catalogue_sha256"], powder["candidate"]["source_catalogue_sha256"])
                 self.assertEqual(imported["state"], "validated_candidate")
+
+    def test_original_examples_refuse_cross_catalogue_reinterpretation(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        examples = sorted(fixtures.glob("lab-*.json"))
+        self.assertEqual(len(examples), 6)
+        for path in examples:
+            with self.subTest(fixture=path.name):
+                original = path.read_bytes()
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                self.assertEqual(path.read_bytes(), original)
+        # Re-labeling only the source cannot turn the historical isolated
+        # powder132 into the now allocated FuelGas132 identity.
+        old_powder = json.loads((fixtures / "lab-synthetic-powder-v1.json").read_text())["candidate"]
+        old_powder["source_catalogue_sha256"] = lab.digest(lab.baseline())
+        self.refuse(old_powder, "retain the template identity")
 
     def test_unexecutable_rule_initiators_are_refused_but_inert_targets_survive(self):
         candidate = lab.create_candidate(3)
@@ -504,7 +520,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         self.assertEqual(result["receipt"]["observed"]["candidate_material"]["id"], 161)
         self.assertTrue(result["receipt"]["observed"]["production_registry_unchanged"])
 
-    def test_native_generated_powder132_consumes_appearance_and_explicit_capabilities(self):
+    def test_native_generated_powder161_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
         candidate["descriptor"]["rgba"] = [11, 71, 211, 255]

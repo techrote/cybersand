@@ -14,7 +14,8 @@ concurrency:
 
 # Draft/HOLD evaluator only. Native source tests precede target runtime builds.
 # Artifacts require actual target-OS and delivered-ZIP graphical execution.
-# No runtime branch publication, Ready promotion or merge.
+# Optional four-path runtime publication requires explicit intent, every gate
+# and an unchanged source lease. No Ready promotion or main merge.
 env:
   GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
   GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
@@ -27,12 +28,19 @@ jobs:
     if: github.ref == 'refs/heads/integration/material-renaissance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      publish_runtimes: ${{ steps.publication_request.outputs.enabled }}
+      artifact_attempt: ${{ steps.publication_request.outputs.attempt }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Read explicit publication opt-in without enabling it
+        id: publication_request
+        shell: bash
+        run: python3 tools/material_renaissance/publication.py request-enabled --source-sha "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
       - name: Validate source and delivery contracts
         shell: bash
         run: |
@@ -45,6 +53,11 @@ jobs:
           python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
           python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
           python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
+          python3 tools/ci/test_material_audition_texture_imports.py > evidence/texture-import-guards.log 2>&1
+          python3 tools/material_renaissance/test_publication.py > evidence/publication-guards.log 2>&1
+          CYBERSAND_LAB_CXX=/usr/bin/g++-13 python3 -m unittest discover -s tools/material_catalogue -p 'test_lab.py' -q > evidence/materials-lab-source.log 2>&1
+          make -j2 CXX=g++-13 build/tests > evidence/core-build.log 2>&1
+          timeout 15m ./build/tests > evidence/core-execution.log 2>&1
           python3 tools/material_renaissance/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-native
           python3 tools/material_renaissance/qualification.py native-run --suite build/renaissance-native --evidence evidence/native
           python3 tools/material_renaissance/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-sanitized --sanitizers
@@ -69,12 +82,17 @@ jobs:
     if: github.ref == 'refs/heads/integration/material-renaissance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Record performance artifact attempt
+        id: identity
+        run: echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Build identical apparatus against accepted and candidate sources
         shell: bash
         run: |
@@ -269,7 +287,11 @@ jobs:
   windows:
     name: Windows native, graphical and relocated offline evaluator
     needs: [windows-build, linux, performance]
-    if: github.ref == 'refs/heads/integration/material-renaissance-001'
+    # Preserve real graphical/ZIP evidence during a separate performance HOLD.
+    # The failed gate travels in the evaluator and still blocks publication.
+    if: >-
+      ${{ always() && !cancelled() && github.ref == 'refs/heads/integration/material-renaissance-001'
+          && needs.windows-build.result == 'success' && needs.linux.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 150
     outputs:
@@ -293,6 +315,17 @@ jobs:
         with:
           name: material-renaissance-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
           path: build/renaissance-windows
+      - name: Retain performance evidence even when its gate failed
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: material-renaissance-performance-${{ github.sha }}-${{ github.run_id }}-${{ needs.performance.outputs.artifact_attempt || github.run_attempt }}
+          path: evidence/performance
+      - name: Record explicit evaluator performance disposition
+        shell: pwsh
+        run: |
+          python tools/material_renaissance/publication.py performance-status --source-sha $env:GITHUB_SHA --job-result '${{ needs.performance.result }}' --performance evidence/performance --output evidence/material-performance-status.json
+          if ($LASTEXITCODE -ne 0) { throw 'Performance status custody failed' }
       - name: Authenticate Windows engine and install the source candidate
         shell: pwsh
         run: |
@@ -342,7 +375,7 @@ jobs:
         run: |
           $package = Join-Path $env:RUNNER_TEMP 'material-renaissance-evaluator'
           $engine = Join-Path $env:RUNNER_TEMP 'godot47/Godot_v4.7-stable_win64.exe'
-          python tools/material_renaissance/package.py build --candidate build/renaissance-windows --evidence evidence/windows --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP 'notices') --vc-runtime (Join-Path $env:RUNNER_TEMP 'vc-runtime') --output $package
+          python tools/material_renaissance/package.py build --candidate build/renaissance-windows --evidence evidence/windows --engine $engine --engine-notices (Join-Path $env:RUNNER_TEMP 'notices') --vc-runtime (Join-Path $env:RUNNER_TEMP 'vc-runtime') --performance-status evidence/material-performance-status.json --performance-evidence evidence/performance --output $package
           if ($LASTEXITCODE -ne 0) { throw 'Evaluator assembly failed' }
           python tools/material_renaissance/package.py smoke --output $package --evidence evidence/relocated-package --archive delivery/CyberSand-Material-Renaissance-Windows.zip
           if ($LASTEXITCODE -ne 0) { throw 'Relocated evaluator execution failed' }
@@ -363,4 +396,80 @@ jobs:
           path: evidence/
           if-no-files-found: warn
           retention-days: 90
+
+  publish-runtimes:
+    name: Opt-in source-qualified Draft branch runtimes
+    needs: [source, performance, linux, windows-build, windows]
+    if: >-
+      ${{ github.repository == 'techrote/cybersand' && github.event_name == 'push'
+          && github.ref == 'refs/heads/integration/material-renaissance-001'
+          && needs.source.outputs.publish_runtimes == 'true' && needs.performance.result == 'success'
+          && needs.source.result == 'success' && needs.linux.result == 'success'
+          && needs.windows-build.result == 'success' && needs.windows.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out the exact qualified source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+      - name: Authenticate explicit intent and current branch lease
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance/test_publication.py
+          python3 tools/material_renaissance/publication.py check-source --source-sha "$GITHUB_SHA"
+          git lfs install --local
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-source-${{ github.sha }}-${{ github.run_id }}-${{ needs.source.outputs.artifact_attempt }}
+          path: build/publication/source
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-performance-${{ github.sha }}-${{ github.run_id }}-${{ needs.performance.outputs.artifact_attempt }}
+          path: build/publication/performance
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-linux-${{ github.sha }}-${{ github.run_id }}-${{ needs.linux.outputs.artifact_attempt }}
+          path: build/publication/linux
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows-build.outputs.artifact_attempt }}
+          path: build/publication/windows-candidate
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-windows-evidence-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows.outputs.artifact_attempt }}
+          path: build/publication/windows-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: material-renaissance-owner-windows-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows.outputs.artifact_attempt }}
+          path: build/publication/delivery
+      - name: Recheck original receipts and stage exactly four runtime paths
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance/publication.py stage --source-sha "$GITHUB_SHA" --source-bundle build/publication/source --performance build/publication/performance --linux-bundle build/publication/linux --windows-candidate build/publication/windows-candidate --windows-evidence build/publication/windows-evidence --windows-archive build/publication/delivery/CyberSand-Material-Renaissance-Windows.zip
+          git add -- godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll godot/addons/cybersand_native/runtime-provenance.linux.json godot/addons/cybersand_native/runtime-provenance.json
+          python3 tools/material_renaissance/publication.py check-index --source-sha "$GITHUB_SHA"
+          git diff --check --cached
+          git diff --exit-code
+      - name: Append only the qualified child under the unchanged source lease
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance/publication.py check-source --source-sha "$GITHUB_SHA"
+          python3 tools/material_renaissance/publication.py check-index --source-sha "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'build(materials): publish source-qualified Renaissance candidate runtimes'
+          test "$(git rev-list --parents -n 1 HEAD)" = "$(git rev-parse HEAD) $GITHUB_SHA"
+          git push --force-with-lease="refs/heads/integration/material-renaissance-001:$GITHUB_SHA" origin HEAD:refs/heads/integration/material-renaissance-001
+          {
+            echo '### Renaissance Draft candidate runtimes published'
+            echo "Qualified source: $GITHUB_SHA"
+            echo "Four-path child: $(git rev-parse HEAD)"
+            echo 'Draft/HOLD remains. No Ready, main merge, or physical owner acceptance.'
+          } >> "$GITHUB_STEP_SUMMARY"
 

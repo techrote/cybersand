@@ -107,6 +107,12 @@ void resin_and_aerogel() {
     require(accelerator.set_cell_state(10, 10, Material::Resin, 16, 0), "accelerator fixture refused");
     step(accelerator, 20);
     require(accelerator.stored_material(10, 10) == Material::CuredResin, "cured neighbour failed to accelerate cure");
+    World uncatalysed;
+    pair_vessel(uncatalysed, Material::Resin, Material::Wall);
+    require(uncatalysed.set_cell_state(10, 10, Material::Resin, 16, 0), "uncatalysed fixture refused");
+    step(uncatalysed, 20);
+    require(uncatalysed.stored_material(10, 10) == Material::Resin,
+            "equal-budget control cured without the accelerating neighbour");
     World sorb;
     pair_vessel(sorb, Material::Aerogel, Material::Oil);
     step(sorb, 8);
@@ -407,11 +413,137 @@ void parallel_masks_and_exact_continuation() {
         require(all->stored_material(x, 10) == static_cast<Material>(id), "round-trip ID changed");
     }
 }
+
+std::uint64_t new_liquid_lateral_moves(Material material, std::int32_t viscosity,
+                                       std::uint32_t workers) {
+    WorldConfig config;
+    config.worker_threads = workers;
+    config.parallel_job_threshold = 1;
+    World world(config);
+    for (int bay = 0; bay < 96; ++bay) {
+        const int x = (bay % 16) * 10, y = (bay / 16) * 16;
+        vessel(world, x, y, 5, 3);
+        world.set(x + 2, y + 1, material);
+    }
+    MaterialAuditionProfile profile;
+    profile.profile_id = "renaissance-viscosity";
+    profile.viscosity[static_cast<std::size_t>(material)] = viscosity;
+    const auto identity = world.material_audition_world_id();
+    const auto tick = world.completed_tick_index();
+    require(world.apply_material_audition(identity, world.material_audition_revision(), profile).applied(),
+            "new liquid viscosity was not admitted");
+    require(world.material_audition_world_id() == identity && world.completed_tick_index() == tick,
+            "applying viscosity reset the native World");
+    const auto revision = world.material_audition_revision();
+    const auto before_refusal = world.physical_state_hash();
+    profile.viscosity[static_cast<std::size_t>(material)] = 256;
+    require(world.apply_material_audition(identity, revision, profile).outcome == MaterialAuditionOutcome::InvalidValue,
+            "out-of-range viscosity was accepted");
+    require(world.material_audition_revision() == revision && world.physical_state_hash() == before_refusal,
+            "refused viscosity partially changed the World");
+    step(world, 1);
+    std::uint64_t moved = 0;
+    for (int bay = 0; bay < 96; ++bay)
+        moved += world.stored_material((bay % 16) * 10 + 2, (bay / 16) * 16 + 1) != material;
+    return moved;
+}
+
+void new_liquid_viscosity_actual_consumer_and_negative_control() {
+    for (unsigned id = 132; id <= 149; ++id) {
+        const auto material = static_cast<Material>(id);
+        const bool liquid = material == Material::Resin || material == Material::MorphGel ||
+                            material == Material::RepairGel || material == Material::GreyGoo;
+        require(material_audition_supports_viscosity(material) == liquid,
+                "new viscosity capability has no corresponding lateral consumer");
+    }
+    for (const auto material : {Material::Resin, Material::MorphGel, Material::RepairGel, Material::GreyGoo}) {
+        const auto fast = new_liquid_lateral_moves(material, 0, 1);
+        const auto medium = new_liquid_lateral_moves(material, 128, 1);
+        const auto slow = new_liquid_lateral_moves(material, 255, 1);
+        require(fast > medium && medium > slow,
+                "new liquid viscosity did not change actual lateral movement monotonically");
+        require(new_liquid_lateral_moves(material, 0, 4) == fast &&
+                new_liquid_lateral_moves(material, 128, 4) == medium &&
+                new_liquid_lateral_moves(material, 255, 4) == slow,
+                "new liquid viscosity changed with worker configuration");
+
+        WorldConfig config;
+        config.worker_threads = 4;
+        config.parallel_job_threshold = 1;
+        World fall_fast(config), fall_slow(config);
+        for (auto* world : {&fall_fast, &fall_slow}) {
+            for (int bay = 0; bay < 16; ++bay) {
+                vessel(*world, bay * 10, 0, 5, 48);
+                world->set(bay * 10 + 2, 2, material);
+            }
+            MaterialAuditionProfile profile;
+            profile.profile_id = "renaissance-fall-control";
+            profile.viscosity[static_cast<std::size_t>(material)] = world == &fall_fast ? 0 : 255;
+            require(world->apply_material_audition(world->material_audition_world_id(),
+                    world->material_audition_revision(), profile).applied(), "vertical control refused");
+        }
+        step(fall_fast, 12);
+        step(fall_slow, 12);
+        bool identical = true;
+        for (int y = 0; y < 48; ++y)
+            for (int x = 0; x < 160; ++x)
+                identical = identical && fall_fast.stored_material(x, y) == fall_slow.stored_material(x, y) &&
+                            fall_fast.stored_state_a(x, y) == fall_slow.stored_state_a(x, y) &&
+                            fall_fast.stored_state_b(x, y) == fall_slow.stored_state_b(x, y) &&
+                            fall_fast.stored_temperature(x, y) == fall_slow.stored_temperature(x, y);
+        require(identical, "lateral-only viscosity altered an unobstructed vertical fall");
+        require(fall_fast.stored_material(2, 14) == material, "vertical negative control did not actually fall");
+        std::cout << "VISCOSITY_CONSUMER material_id=" << static_cast<unsigned>(material)
+                  << " bays=96 ticks=1 moves_nu0=" << fast << " moves_nu128=" << medium
+                  << " moves_nu255=" << slow << " worker_parity=1 vertical_control_ticks=12 vertical_identical=1\n";
+    }
+}
+
+void powders_and_structural_products_have_scoped_behavior() {
+    for (const auto powder : {Material::Ash, Material::ConductiveGranules, Material::NanoFeed, Material::NanoWaste}) {
+        World falling;
+        vessel(falling, 0, 0, 32, 32);
+        falling.set(15, 16, powder);
+        step(falling, 1);
+        require(falling.stored_material(15, 17) == powder && population(falling, powder) == 1U,
+                "new powder did not execute existing granular transport exactly once");
+        World blocked;
+        pair_vessel(blocked, powder, Material::Wall);
+        step(blocked, 128);
+        require(blocked.stored_material(10, 10) == powder && population(blocked, powder) == 1U,
+                "blocked powder manufactured or lost material");
+    }
+    for (const auto solid : {Material::CuredResin, Material::ScarTissue, Material::InhibitorCell}) {
+        World inert;
+        pair_vessel(inert, solid, Material::NanoFeed);
+        step(inert, 128);
+        require(inert.stored_material(10, 10) == solid && inert.stored_material(11, 10) == Material::NanoFeed,
+                "structural or inhibitory product consumed feed autonomously");
+    }
+    World waste;
+    pair_vessel(waste, Material::NanoSeed, Material::NanoWaste);
+    step(waste, 512);
+    require(waste.stored_material(10, 10) == Material::NanoSeed &&
+            waste.stored_material(11, 10) == Material::NanoWaste && population(waste, Material::Branchite) == 0U,
+            "NanoWaste was accepted as fresh feed");
+    World uncharged;
+    pair_vessel(uncharged, Material::ConductiveGranules, Material::Synaptech);
+    for (int tick = 0; tick < 64; ++tick) {
+        step(uncharged, 1);
+        require(uncharged.stored_state_a(11, 10) == 0U && uncharged.stored_state_b(10, 10) == 0U,
+                "unpowered granules manufactured signal charge");
+    }
+    World heat;
+    pair_vessel(heat, Material::Aerogel, Material::Lava);
+    step(heat, 8);
+    require(population(heat, Material::Aerogel) == 0U && population(heat, Material::Ash) == 1U,
+            "Aerogel did not produce its declared heat residue");
+}
 }
 
 int main() {
     try {
-        const std::array<std::pair<const char*, void(*)()>, 10> cases{{
+        const std::array<std::pair<const char*, void(*)()>, 12> cases{{
             {"descriptor_boundaries", descriptor_boundaries},
             {"gas_transport_ignition_and_expiry", gas_transport_ignition_and_expiry},
             {"resin_and_aerogel", resin_and_aerogel},
@@ -422,6 +554,8 @@ int main() {
             {"travelling_lifetimes_and_closed_signal_loop", travelling_lifetimes_and_closed_signal_loop},
             {"exact_water_quantity_for_every_new_identity", exact_water_quantity_for_every_new_identity},
             {"parallel_masks_and_exact_continuation", parallel_masks_and_exact_continuation},
+            {"new_liquid_viscosity_actual_consumer_and_negative_control", new_liquid_viscosity_actual_consumer_and_negative_control},
+            {"powders_and_structural_products_have_scoped_behavior", powders_and_structural_products_have_scoped_behavior},
         }};
         for (const auto& [name, run] : cases) {
             current_case = name;
