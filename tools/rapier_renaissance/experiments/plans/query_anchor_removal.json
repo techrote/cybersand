@@ -1,0 +1,8 @@
+{
+  "case": "query_transition",
+  "shape_count": 2,
+  "shared_resource": false,
+  "remove_index": 0,
+  "refresh_queries": false,
+  "seed": 3721
+}

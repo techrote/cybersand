@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evidence-integrity counterexamples for the isolated scheduler apparatus."""
+"""Source-only request and evidence checks; no scheduler subprocess is launched."""
 
 from copy import deepcopy
 import json
@@ -11,7 +11,34 @@ import run_matrix as subject
 
 class MatrixContractTests(unittest.TestCase):
     def setUp(self):
-        self.request = json.loads((Path(__file__).parent / "requests/scheduler-v1.json").read_text())
+        self.request = json.loads((Path(__file__).parent / "requests/normal-completion-v1.json").read_text())
+
+    def test_active_population_is_normal_completion_only(self):
+        trials = subject.enumerate_normal_completion_trials(self.request)
+        self.assertEqual(len(trials), 28)
+        self.assertTrue(all(trial["expected"] == "success" for trial in trials))
+
+    def test_historical_requests_are_not_executable(self):
+        for name in ["scheduler-v1.json", "scheduler-v2.json"]:
+            with self.subTest(name=name):
+                historical = json.loads((Path(__file__).parent / "requests" / name).read_text())
+                with self.assertRaisesRegex(ValueError, "Only normal-completion"):
+                    subject.enumerate_normal_completion_trials(historical)
+
+    def test_scope_label_does_not_authorize_unregistered_scenarios(self):
+        self.request["cases"][0]["scenario"] = "unregistered"
+        with self.assertRaisesRegex(ValueError, "outside the normal-completion scope"):
+            subject.enumerate_normal_completion_trials(self.request)
+
+    def test_blocking_worker_churn_is_outside_current_scope(self):
+        self.request["cases"][0]["policies"] = ["blocking"]
+        with self.assertRaisesRegex(ValueError, "outside the normal-completion scope"):
+            subject.enumerate_normal_completion_trials(self.request)
+
+    def test_normal_requests_cannot_accept_a_non_success_outcome(self):
+        self.request["cases"][0]["expected"] = {"default": "timeout"}
+        with self.assertRaisesRegex(ValueError, "require success"):
+            subject.enumerate_normal_completion_trials(self.request)
 
     def test_duplicate_case_cannot_replace_distinct_scope(self):
         self.request["cases"].append(deepcopy(self.request["cases"][0]))

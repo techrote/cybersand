@@ -48,7 +48,7 @@ assets belong under `tools/rapier_renaissance/`. Historical failures are retaine
 |---|---|---|
 | CyberSand architecture and strategic synthesis | Principal | Tracing current main and isolated active development |
 | Addon, Rapier, Parry, Salva and integration ecosystem | Researcher 1 | Live sources pinned; implementation archaeology active |
-| Deferred BVH, Rayon and contribution preparation | Researcher 2 | Historical mainline audit recovered; causal experiments active |
+| Deferred BVH, Rayon and contribution preparation | Researcher 2 | Historical/source review and normal-completion checks |
 | Mechanical quality, performance and soft bodies | Researcher 3 | Accepted runtime and pinned Godot located; isolated fixtures active |
 
 ## Initial limitations and recovery
@@ -63,3 +63,25 @@ uncompiled apparatus as executed evidence.
 
 The final report will replace this live status with a linked deliverable index,
 explicit findings, unresolved questions and source-bound reproduction routes.
+
+## Research output index
+
+- [CyberSand physics architecture and ownership dossier](architecture.md)
+- [Foundation mechanics — isolated Godot addon comparison](experiments/foundation-mechanics.md)
+- [Static compound anchor removal — isolated runtime finding](experiments/query-anchor-removal.md)
+- [Rapier Renaissance upstream source atlas](upstream/README.md)
+- [Complete Godot Rapier 0.35.2 to 0.36.1 commit atlas](upstream/addon-commit-atlas.md)
+- [Rapier core change and exposure atlas](upstream/core-change-atlas.md)
+- [Official Rapier C API as a future native integration route](upstream/direct-c-api.md)
+- [Platform builds, gdext and physics ownership boundaries](upstream/platforms-and-ownership.md)
+- [Salva source comparison and fluid integration boundary](upstream/salva-fluid-boundary.md)
+- [Deformable body capability and exposure map](upstream/soft-bodies.md)
+- [Static compound ownership and removal in Godot Rapier 0.36.1](upstream/static-compound-lifecycle.md)
+
+Executable apparatus is under `tools/rapier_renaissance/`; exact measured inputs and results are in the dated audit directory. This is a live index while the mission continues.
+
+## Revised scope and environment recovery
+
+The owner revised the mission during execution to prioritize ordinary positive-completion tests and historical/source maintenance review. The active concurrency runner now accepts only registered normal-completion cases; earlier requests remain historical evidence and are not executable through it. No further application-hang induction is part of this mission.
+
+At approximately14:31–14:36UTC, the shared execution environment restarted after severe resource pressure. Workspace files survived, while temporary filesystems were cleared. Uncheckpointed observations are explicitly marked unavailable. The mission recovered space through a sparse checkout of its own clone; other programmes were not modified. Large addon builds moved to isolated GitHub-hosted jobs.

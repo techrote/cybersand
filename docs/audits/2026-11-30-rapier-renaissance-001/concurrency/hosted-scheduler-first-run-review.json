@@ -1,0 +1,3429 @@
+{
+  "schema_version": 1,
+  "study_id": "RAPIER-RENAISSANCE-001",
+  "review_kind": "read_only_completed_hosted_log_review",
+  "reviewed_at_utc": "2026-11-30 14:43:13 UTC",
+  "run_id": 46437503848,
+  "run_attempt": 1,
+  "source_sha": "51b0d30e3605ca818e0cee6c038ce027fbdceba9",
+  "overall_conclusion": "failure",
+  "request_id": "RAPIER-RENAISSANCE-001-SCHEDULER-V2",
+  "request_git_blob": "b47ae11b19078db7f06f3d959352c585c09c1878",
+  "runner_git_blob": "bdd5b58fe6e43b45e0e53cddeb5b9515634fb935",
+  "registered_trial_count": 239,
+  "completed_jobs": [
+    {
+      "platform": "ubuntu-24.04",
+      "job_id": 141913322779,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46437503848/job/141913322779",
+      "job_conclusion": "success",
+      "observed_count": 239,
+      "unique_trial_count": 239,
+      "request_order_exactly_matches": true,
+      "histogram": {
+        "timeout": 24,
+        "success": 187,
+        "panic": 24,
+        "process_failure": 4
+      },
+      "unexpected": [],
+      "artifact_id": 15387662238,
+      "artifact_zip_sha256_reported_by_upload": "87f301c31396a0c8e5508c36b642c00ef73419cb5f5eae4ba4bb7ada9dd75981",
+      "observations": [
+        {
+          "n": 1,
+          "trial_id": "saturated--blocking--w1--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 2,
+          "trial_id": "saturated--blocking--w1--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 3,
+          "trial_id": "saturated--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 4,
+          "trial_id": "saturated--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 5,
+          "trial_id": "saturated--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 6,
+          "trial_id": "saturated--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 7,
+          "trial_id": "saturated--blocking--w8--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 8,
+          "trial_id": "saturated--blocking--w8--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 9,
+          "trial_id": "saturated--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 10,
+          "trial_id": "saturated--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 11,
+          "trial_id": "saturated--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 12,
+          "trial_id": "saturated--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 13,
+          "trial_id": "saturated--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 14,
+          "trial_id": "saturated--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 15,
+          "trial_id": "saturated--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 16,
+          "trial_id": "saturated--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 17,
+          "trial_id": "saturated--instrumented_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 18,
+          "trial_id": "saturated--instrumented_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 19,
+          "trial_id": "saturated--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 20,
+          "trial_id": "saturated--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 21,
+          "trial_id": "saturated--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 22,
+          "trial_id": "saturated--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 23,
+          "trial_id": "saturated--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 24,
+          "trial_id": "saturated--instrumented_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 25,
+          "trial_id": "saturated--cooperative_backoff--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 26,
+          "trial_id": "saturated--cooperative_backoff--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 27,
+          "trial_id": "saturated--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 28,
+          "trial_id": "saturated--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 29,
+          "trial_id": "saturated--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 30,
+          "trial_id": "saturated--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 31,
+          "trial_id": "saturated--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 32,
+          "trial_id": "saturated--cooperative_backoff--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 33,
+          "trial_id": "fifo_saturated--blocking--w1--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 34,
+          "trial_id": "fifo_saturated--blocking--w1--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 35,
+          "trial_id": "fifo_saturated--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 36,
+          "trial_id": "fifo_saturated--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 37,
+          "trial_id": "fifo_saturated--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 38,
+          "trial_id": "fifo_saturated--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 39,
+          "trial_id": "fifo_saturated--blocking--w8--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 40,
+          "trial_id": "fifo_saturated--blocking--w8--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 41,
+          "trial_id": "fifo_saturated--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 42,
+          "trial_id": "fifo_saturated--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 43,
+          "trial_id": "fifo_saturated--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 44,
+          "trial_id": "fifo_saturated--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 45,
+          "trial_id": "fifo_saturated--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 46,
+          "trial_id": "fifo_saturated--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 47,
+          "trial_id": "fifo_saturated--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 48,
+          "trial_id": "fifo_saturated--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 49,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 50,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 51,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 52,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 53,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 54,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 55,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 56,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 57,
+          "trial_id": "fifo_saturated--cooperative_backoff--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 58,
+          "trial_id": "fifo_saturated--cooperative_backoff--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 59,
+          "trial_id": "fifo_saturated--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 60,
+          "trial_id": "fifo_saturated--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 61,
+          "trial_id": "fifo_saturated--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 62,
+          "trial_id": "fifo_saturated--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 63,
+          "trial_id": "fifo_saturated--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 64,
+          "trial_id": "fifo_saturated--cooperative_backoff--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 65,
+          "trial_id": "nested--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 66,
+          "trial_id": "nested--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 67,
+          "trial_id": "nested--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 68,
+          "trial_id": "nested--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 69,
+          "trial_id": "nested--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 70,
+          "trial_id": "nested--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 71,
+          "trial_id": "nested--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 72,
+          "trial_id": "nested--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 73,
+          "trial_id": "nested--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 74,
+          "trial_id": "nested--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 75,
+          "trial_id": "nested--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 76,
+          "trial_id": "nested--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 77,
+          "trial_id": "nested--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 78,
+          "trial_id": "nested--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 79,
+          "trial_id": "nested--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 80,
+          "trial_id": "nested--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 81,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 82,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 83,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 84,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 85,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 86,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 87,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 88,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 89,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 90,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 91,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 92,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 93,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 94,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 95,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 96,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 97,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 98,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 99,
+          "trial_id": "outside_delayed--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 100,
+          "trial_id": "outside_delayed--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 101,
+          "trial_id": "outside_delayed--blocking--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 102,
+          "trial_id": "outside_delayed--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 103,
+          "trial_id": "outside_delayed--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 104,
+          "trial_id": "outside_delayed--blocking--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 105,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 106,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 107,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 108,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 109,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 110,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 111,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 112,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 113,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 114,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 115,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 116,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 117,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 118,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 119,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 120,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 121,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 122,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 123,
+          "trial_id": "inside_delayed--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 124,
+          "trial_id": "inside_delayed--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 125,
+          "trial_id": "inside_delayed--blocking--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 126,
+          "trial_id": "inside_delayed--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 127,
+          "trial_id": "inside_delayed--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 128,
+          "trial_id": "inside_delayed--blocking--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 129,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 130,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 131,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 132,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 133,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 134,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 135,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 136,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 137,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 138,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 139,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 140,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 141,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 142,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 143,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 144,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 145,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 146,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 147,
+          "trial_id": "outside_disconnected--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 148,
+          "trial_id": "outside_disconnected--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 149,
+          "trial_id": "outside_disconnected--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 150,
+          "trial_id": "outside_disconnected--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 151,
+          "trial_id": "outside_disconnected--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 152,
+          "trial_id": "outside_disconnected--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 153,
+          "trial_id": "outside_disconnected--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 154,
+          "trial_id": "outside_disconnected--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 155,
+          "trial_id": "inside_disconnected--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 156,
+          "trial_id": "inside_disconnected--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 157,
+          "trial_id": "inside_disconnected--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 158,
+          "trial_id": "inside_disconnected--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 159,
+          "trial_id": "inside_disconnected--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 160,
+          "trial_id": "inside_disconnected--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 161,
+          "trial_id": "inside_disconnected--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 162,
+          "trial_id": "inside_disconnected--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 163,
+          "trial_id": "handled_producer_panic--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 164,
+          "trial_id": "handled_producer_panic--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 165,
+          "trial_id": "handled_producer_panic--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 166,
+          "trial_id": "handled_producer_panic--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 167,
+          "trial_id": "handled_producer_panic--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 168,
+          "trial_id": "handled_producer_panic--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 169,
+          "trial_id": "handled_producer_panic--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 170,
+          "trial_id": "handled_producer_panic--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 171,
+          "trial_id": "default_producer_panic--blocking--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 172,
+          "trial_id": "default_producer_panic--exact_cooperative--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 173,
+          "trial_id": "default_producer_panic--instrumented_cooperative--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 174,
+          "trial_id": "default_producer_panic--cooperative_backoff--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 175,
+          "trial_id": "cross_pool--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 176,
+          "trial_id": "cross_pool--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 177,
+          "trial_id": "cross_pool--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 178,
+          "trial_id": "cross_pool--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 179,
+          "trial_id": "cross_pool--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 180,
+          "trial_id": "cross_pool--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 181,
+          "trial_id": "cross_pool--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 182,
+          "trial_id": "cross_pool--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 183,
+          "trial_id": "cross_pool--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 184,
+          "trial_id": "cross_pool--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 185,
+          "trial_id": "cross_pool--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 186,
+          "trial_id": "cross_pool--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 187,
+          "trial_id": "cross_pool--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 188,
+          "trial_id": "cross_pool--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 189,
+          "trial_id": "cross_pool--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 190,
+          "trial_id": "cross_pool--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 191,
+          "trial_id": "pool_lifetime--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 192,
+          "trial_id": "pool_lifetime--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 193,
+          "trial_id": "pool_lifetime--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 194,
+          "trial_id": "pool_lifetime--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 195,
+          "trial_id": "pool_lifetime--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 196,
+          "trial_id": "pool_lifetime--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 197,
+          "trial_id": "pool_lifetime--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 198,
+          "trial_id": "pool_lifetime--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 199,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 200,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 201,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 202,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 203,
+          "trial_id": "pool_lifetime--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 204,
+          "trial_id": "pool_lifetime--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 205,
+          "trial_id": "pool_lifetime--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 206,
+          "trial_id": "pool_lifetime--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 207,
+          "trial_id": "dependency_cycle--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 208,
+          "trial_id": "dependency_cycle--exact_cooperative--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 209,
+          "trial_id": "dependency_cycle--instrumented_cooperative--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 210,
+          "trial_id": "dependency_cycle--cooperative_backoff--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 211,
+          "trial_id": "structured_join--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 212,
+          "trial_id": "structured_join--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 213,
+          "trial_id": "structured_join--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 214,
+          "trial_id": "structured_join--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 215,
+          "trial_id": "structured_join--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 216,
+          "trial_id": "structured_join--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 217,
+          "trial_id": "structured_join--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 218,
+          "trial_id": "structured_join--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 219,
+          "trial_id": "inline_branch--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 220,
+          "trial_id": "inline_branch--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 221,
+          "trial_id": "inline_branch--exact_cooperative--w1--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 222,
+          "trial_id": "receiver_dropped--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 223,
+          "trial_id": "receiver_dropped--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 224,
+          "trial_id": "receiver_dropped--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 225,
+          "trial_id": "receiver_dropped--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 226,
+          "trial_id": "receiver_dropped--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 227,
+          "trial_id": "receiver_dropped--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 228,
+          "trial_id": "churn--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 229,
+          "trial_id": "churn--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 230,
+          "trial_id": "churn--blocking--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 231,
+          "trial_id": "churn--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 232,
+          "trial_id": "churn--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 233,
+          "trial_id": "churn--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 234,
+          "trial_id": "churn--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 235,
+          "trial_id": "churn--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 236,
+          "trial_id": "churn--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 237,
+          "trial_id": "churn--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 238,
+          "trial_id": "churn--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 239,
+          "trial_id": "churn--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        }
+      ]
+    },
+    {
+      "platform": "macos-15",
+      "job_id": 141913323259,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46437503848/job/141913323259",
+      "job_conclusion": "success",
+      "observed_count": 239,
+      "unique_trial_count": 239,
+      "request_order_exactly_matches": true,
+      "histogram": {
+        "timeout": 24,
+        "success": 187,
+        "panic": 24,
+        "process_failure": 4
+      },
+      "unexpected": [],
+      "artifact_id": 15388905704,
+      "artifact_zip_sha256_reported_by_upload": "21a800d888a29c02bd6a37b73925c654ef734a2202175e33150ff9db6ebc630b",
+      "observations": [
+        {
+          "n": 1,
+          "trial_id": "saturated--blocking--w1--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 2,
+          "trial_id": "saturated--blocking--w1--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 3,
+          "trial_id": "saturated--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 4,
+          "trial_id": "saturated--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 5,
+          "trial_id": "saturated--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 6,
+          "trial_id": "saturated--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 7,
+          "trial_id": "saturated--blocking--w8--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 8,
+          "trial_id": "saturated--blocking--w8--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 9,
+          "trial_id": "saturated--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 10,
+          "trial_id": "saturated--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 11,
+          "trial_id": "saturated--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 12,
+          "trial_id": "saturated--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 13,
+          "trial_id": "saturated--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 14,
+          "trial_id": "saturated--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 15,
+          "trial_id": "saturated--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 16,
+          "trial_id": "saturated--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 17,
+          "trial_id": "saturated--instrumented_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 18,
+          "trial_id": "saturated--instrumented_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 19,
+          "trial_id": "saturated--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 20,
+          "trial_id": "saturated--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 21,
+          "trial_id": "saturated--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 22,
+          "trial_id": "saturated--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 23,
+          "trial_id": "saturated--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 24,
+          "trial_id": "saturated--instrumented_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 25,
+          "trial_id": "saturated--cooperative_backoff--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 26,
+          "trial_id": "saturated--cooperative_backoff--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 27,
+          "trial_id": "saturated--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 28,
+          "trial_id": "saturated--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 29,
+          "trial_id": "saturated--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 30,
+          "trial_id": "saturated--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 31,
+          "trial_id": "saturated--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 32,
+          "trial_id": "saturated--cooperative_backoff--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 33,
+          "trial_id": "fifo_saturated--blocking--w1--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 34,
+          "trial_id": "fifo_saturated--blocking--w1--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 35,
+          "trial_id": "fifo_saturated--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 36,
+          "trial_id": "fifo_saturated--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 37,
+          "trial_id": "fifo_saturated--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 38,
+          "trial_id": "fifo_saturated--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 39,
+          "trial_id": "fifo_saturated--blocking--w8--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 40,
+          "trial_id": "fifo_saturated--blocking--w8--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 41,
+          "trial_id": "fifo_saturated--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 42,
+          "trial_id": "fifo_saturated--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 43,
+          "trial_id": "fifo_saturated--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 44,
+          "trial_id": "fifo_saturated--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 45,
+          "trial_id": "fifo_saturated--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 46,
+          "trial_id": "fifo_saturated--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 47,
+          "trial_id": "fifo_saturated--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 48,
+          "trial_id": "fifo_saturated--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 49,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 50,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 51,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 52,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 53,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 54,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 55,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 56,
+          "trial_id": "fifo_saturated--instrumented_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 57,
+          "trial_id": "fifo_saturated--cooperative_backoff--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 58,
+          "trial_id": "fifo_saturated--cooperative_backoff--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 59,
+          "trial_id": "fifo_saturated--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 60,
+          "trial_id": "fifo_saturated--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 61,
+          "trial_id": "fifo_saturated--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 62,
+          "trial_id": "fifo_saturated--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 63,
+          "trial_id": "fifo_saturated--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 64,
+          "trial_id": "fifo_saturated--cooperative_backoff--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 65,
+          "trial_id": "nested--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 66,
+          "trial_id": "nested--blocking--w2--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 67,
+          "trial_id": "nested--blocking--w4--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 68,
+          "trial_id": "nested--blocking--w4--r001",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 69,
+          "trial_id": "nested--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 70,
+          "trial_id": "nested--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 71,
+          "trial_id": "nested--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 72,
+          "trial_id": "nested--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 73,
+          "trial_id": "nested--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 74,
+          "trial_id": "nested--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 75,
+          "trial_id": "nested--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 76,
+          "trial_id": "nested--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 77,
+          "trial_id": "nested--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 78,
+          "trial_id": "nested--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 79,
+          "trial_id": "nested--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 80,
+          "trial_id": "nested--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 81,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 82,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 83,
+          "trial_id": "fairness_lifo--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 84,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 85,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 86,
+          "trial_id": "fairness_lifo--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 87,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 88,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 89,
+          "trial_id": "fairness_lifo--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 90,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 91,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 92,
+          "trial_id": "fairness_fifo--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 93,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 94,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 95,
+          "trial_id": "fairness_fifo--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 96,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 97,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 98,
+          "trial_id": "fairness_fifo--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 99,
+          "trial_id": "outside_delayed--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 100,
+          "trial_id": "outside_delayed--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 101,
+          "trial_id": "outside_delayed--blocking--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 102,
+          "trial_id": "outside_delayed--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 103,
+          "trial_id": "outside_delayed--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 104,
+          "trial_id": "outside_delayed--blocking--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 105,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 106,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 107,
+          "trial_id": "outside_delayed--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 108,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 109,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 110,
+          "trial_id": "outside_delayed--exact_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 111,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 112,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 113,
+          "trial_id": "outside_delayed--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 114,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 115,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 116,
+          "trial_id": "outside_delayed--instrumented_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 117,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 118,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 119,
+          "trial_id": "outside_delayed--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 120,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 121,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 122,
+          "trial_id": "outside_delayed--cooperative_backoff--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 123,
+          "trial_id": "inside_delayed--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 124,
+          "trial_id": "inside_delayed--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 125,
+          "trial_id": "inside_delayed--blocking--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 126,
+          "trial_id": "inside_delayed--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 127,
+          "trial_id": "inside_delayed--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 128,
+          "trial_id": "inside_delayed--blocking--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 129,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 130,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 131,
+          "trial_id": "inside_delayed--exact_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 132,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 133,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 134,
+          "trial_id": "inside_delayed--exact_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 135,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 136,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 137,
+          "trial_id": "inside_delayed--instrumented_cooperative--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 138,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 139,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 140,
+          "trial_id": "inside_delayed--instrumented_cooperative--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 141,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 142,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 143,
+          "trial_id": "inside_delayed--cooperative_backoff--w2--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 144,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 145,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 146,
+          "trial_id": "inside_delayed--cooperative_backoff--w4--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 147,
+          "trial_id": "outside_disconnected--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 148,
+          "trial_id": "outside_disconnected--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 149,
+          "trial_id": "outside_disconnected--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 150,
+          "trial_id": "outside_disconnected--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 151,
+          "trial_id": "outside_disconnected--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 152,
+          "trial_id": "outside_disconnected--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 153,
+          "trial_id": "outside_disconnected--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 154,
+          "trial_id": "outside_disconnected--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 155,
+          "trial_id": "inside_disconnected--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 156,
+          "trial_id": "inside_disconnected--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 157,
+          "trial_id": "inside_disconnected--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 158,
+          "trial_id": "inside_disconnected--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 159,
+          "trial_id": "inside_disconnected--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 160,
+          "trial_id": "inside_disconnected--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 161,
+          "trial_id": "inside_disconnected--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 162,
+          "trial_id": "inside_disconnected--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 163,
+          "trial_id": "handled_producer_panic--blocking--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 164,
+          "trial_id": "handled_producer_panic--blocking--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 165,
+          "trial_id": "handled_producer_panic--exact_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 166,
+          "trial_id": "handled_producer_panic--exact_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 167,
+          "trial_id": "handled_producer_panic--instrumented_cooperative--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 168,
+          "trial_id": "handled_producer_panic--instrumented_cooperative--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 169,
+          "trial_id": "handled_producer_panic--cooperative_backoff--w2--r000",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 170,
+          "trial_id": "handled_producer_panic--cooperative_backoff--w2--r001",
+          "outcome": "panic",
+          "oracle_met": true,
+          "registered_expected": "panic"
+        },
+        {
+          "n": 171,
+          "trial_id": "default_producer_panic--blocking--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 172,
+          "trial_id": "default_producer_panic--exact_cooperative--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 173,
+          "trial_id": "default_producer_panic--instrumented_cooperative--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 174,
+          "trial_id": "default_producer_panic--cooperative_backoff--w2--r000",
+          "outcome": "process_failure",
+          "oracle_met": true,
+          "registered_expected": "panic_or_process_failure"
+        },
+        {
+          "n": 175,
+          "trial_id": "cross_pool--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 176,
+          "trial_id": "cross_pool--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 177,
+          "trial_id": "cross_pool--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 178,
+          "trial_id": "cross_pool--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 179,
+          "trial_id": "cross_pool--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 180,
+          "trial_id": "cross_pool--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 181,
+          "trial_id": "cross_pool--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 182,
+          "trial_id": "cross_pool--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 183,
+          "trial_id": "cross_pool--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 184,
+          "trial_id": "cross_pool--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 185,
+          "trial_id": "cross_pool--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 186,
+          "trial_id": "cross_pool--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 187,
+          "trial_id": "cross_pool--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 188,
+          "trial_id": "cross_pool--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 189,
+          "trial_id": "cross_pool--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 190,
+          "trial_id": "cross_pool--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 191,
+          "trial_id": "pool_lifetime--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 192,
+          "trial_id": "pool_lifetime--blocking--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 193,
+          "trial_id": "pool_lifetime--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 194,
+          "trial_id": "pool_lifetime--blocking--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 195,
+          "trial_id": "pool_lifetime--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 196,
+          "trial_id": "pool_lifetime--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 197,
+          "trial_id": "pool_lifetime--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 198,
+          "trial_id": "pool_lifetime--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 199,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 200,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 201,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 202,
+          "trial_id": "pool_lifetime--instrumented_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 203,
+          "trial_id": "pool_lifetime--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 204,
+          "trial_id": "pool_lifetime--cooperative_backoff--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 205,
+          "trial_id": "pool_lifetime--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 206,
+          "trial_id": "pool_lifetime--cooperative_backoff--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 207,
+          "trial_id": "dependency_cycle--blocking--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 208,
+          "trial_id": "dependency_cycle--exact_cooperative--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 209,
+          "trial_id": "dependency_cycle--instrumented_cooperative--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 210,
+          "trial_id": "dependency_cycle--cooperative_backoff--w2--r000",
+          "outcome": "timeout",
+          "oracle_met": true,
+          "registered_expected": "timeout"
+        },
+        {
+          "n": 211,
+          "trial_id": "structured_join--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 212,
+          "trial_id": "structured_join--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 213,
+          "trial_id": "structured_join--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 214,
+          "trial_id": "structured_join--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 215,
+          "trial_id": "structured_join--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 216,
+          "trial_id": "structured_join--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 217,
+          "trial_id": "structured_join--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 218,
+          "trial_id": "structured_join--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 219,
+          "trial_id": "inline_branch--exact_cooperative--w1--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 220,
+          "trial_id": "inline_branch--exact_cooperative--w1--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 221,
+          "trial_id": "inline_branch--exact_cooperative--w1--r002",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 222,
+          "trial_id": "receiver_dropped--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 223,
+          "trial_id": "receiver_dropped--exact_cooperative--w2--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 224,
+          "trial_id": "receiver_dropped--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 225,
+          "trial_id": "receiver_dropped--exact_cooperative--w4--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 226,
+          "trial_id": "receiver_dropped--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 227,
+          "trial_id": "receiver_dropped--exact_cooperative--w8--r001",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 228,
+          "trial_id": "churn--blocking--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 229,
+          "trial_id": "churn--blocking--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 230,
+          "trial_id": "churn--blocking--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "observe"
+        },
+        {
+          "n": 231,
+          "trial_id": "churn--exact_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 232,
+          "trial_id": "churn--exact_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 233,
+          "trial_id": "churn--exact_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 234,
+          "trial_id": "churn--instrumented_cooperative--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 235,
+          "trial_id": "churn--instrumented_cooperative--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 236,
+          "trial_id": "churn--instrumented_cooperative--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 237,
+          "trial_id": "churn--cooperative_backoff--w2--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 238,
+          "trial_id": "churn--cooperative_backoff--w4--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        },
+        {
+          "n": 239,
+          "trial_id": "churn--cooperative_backoff--w8--r000",
+          "outcome": "success",
+          "oracle_met": true,
+          "registered_expected": "success"
+        }
+      ]
+    }
+  ],
+  "failed_job": {
+    "platform": "windows-2022",
+    "job_id": 141913323693,
+    "observed_count": 0,
+    "stage": "helper identity contract preflight",
+    "failure": "Expected LF helper digest differs from CRLF checkout helper digest.",
+    "expected_lf_sha256": "5b7ffe6d3c06c405462a2f71202015097e90acd1979429f1fff03710794b4bc4",
+    "observed_crlf_sha256": "51a98dd703d957e200d3a59a3bdd7f892d3d605ab5c4839f47dfd0d726011173",
+    "contract_tests_run": 10,
+    "contract_failures": 1,
+    "artifact_upload": "Failed because matrix output directory was not created."
+  },
+  "evidence_scope": [
+    "All 239 ordered, unique trial identities in each completed job exactly match the registered request expansion.",
+    "The logs report each actual outcome and expectation match. Actual expected timeouts, panics, and process failures remain distinct outcomes; 239 is not a count of successful child processes.",
+    "The published runner only exits successfully after it verifies final source fingerprints and complete trial accounting. A successful job therefore corroborates these runner checks, although matrix.json was not re-opened during this log-only review.",
+    "The scheduler fixture directly exercises a detached producer and helper. It is not a Rapier physics or Godot application acceptance campaign.",
+    "The forced all-other-workers-occupied fixture establishes a progress failure under that arrangement. It does not reproduce or prove the exact sleeping-worker race in historical engine captures.",
+    "The isolated one-worker helper fixture deliberately bypasses Rapier's single-worker inline branch. Rapier's real single-worker path must be assessed separately.",
+    "Finite LIFO/FIFO queues do not establish starvation freedom under unlimited arrivals."
+  ],
+  "limits": [
+    "Per-case raw stdout, event sequencing, binary hashes, and CPU metrics reside in retained artifacts and were not independently re-read here. This review covers complete job logs and executed source.",
+    "Windows had no scheduler result in this run. The campaign remains failed even though the Linux and macOS jobs met their registered expectations.",
+    "Pre-reset local experiment receipts were lost from temporary storage. Local counts and timing anecdotes are not substituted for these independently accessible hosted records.",
+    "No additional scheduler or physics process was executed during this review."
+  ]
+}

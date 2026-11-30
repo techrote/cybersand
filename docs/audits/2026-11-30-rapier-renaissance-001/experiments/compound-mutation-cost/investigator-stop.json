@@ -1,0 +1,11 @@
+{
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "stopped_utc": "2026-11-30T15:01:32.733010+00:00",
+  "reason": "Clear/rebuild returned duplicate query hits. This invalidates geometry equivalence and makes those timing samples unsuitable as a clean performance comparison. Campaign stopped before further larger clear/rebuild cases.",
+  "method": "Ctrl-C to the unified execution session",
+  "observed_campaign_exit": 130,
+  "completed_attempts": 73,
+  "last_completed_attempt": "n1024-identical-accepted-0352-patched-tauto-r0",
+  "classification": "investigator stop; not a watchdog timeout; incomplete campaign"
+}

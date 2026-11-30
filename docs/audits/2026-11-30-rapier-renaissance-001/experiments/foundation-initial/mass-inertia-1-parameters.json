@@ -1,0 +1,9 @@
+{
+  "case": "mass_inertia",
+  "mass": 1.0,
+  "width": 20.0,
+  "height": 10.0,
+  "impulse_x": 10.0,
+  "offset_y": 5.0,
+  "seed": 3721
+}

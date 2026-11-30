@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run registered, individually bounded Rayon processes and retain every outcome."""
+"""Run registered normal-completion Rayon checks and retain every actual outcome."""
 
 from __future__ import annotations
 
@@ -86,6 +86,39 @@ def enumerate_trials(request: dict) -> list[dict]:
             trials.append(trial)
     if not trials or len({t["trial_id"] for t in trials}) != len(trials):
         raise ValueError("Empty or nonunique registered trial population")
+    return trials
+
+
+def enumerate_normal_completion_trials(request: dict) -> list[dict]:
+    """Keep the active execution path inside the revised owner scope.
+
+    Historical requests and outcome parsing remain available for evidence review.
+    They are not executable through this runner after the scope revision.
+    """
+    if request.get("execution_scope") != "normal_completion_only":
+        raise ValueError("Only normal-completion requests are currently executable")
+    allowed = {
+        "churn": {"exact_cooperative", "instrumented_cooperative"},
+        "outside_delayed": {"blocking", "exact_cooperative", "instrumented_cooperative"},
+        "inside_delayed": {"exact_cooperative", "instrumented_cooperative"},
+        "inline_branch": {"exact_cooperative"},
+    }
+    trials = enumerate_trials(request)
+    for trial in trials:
+        if trial["expected"] != "success":
+            raise ValueError("Normal-completion requests require success for every trial")
+        if trial["policy"] not in allowed.get(trial["scenario"], set()):
+            raise ValueError("Scenario/policy is outside the normal-completion scope")
+        if trial["workers"] not in {1, 2, 4}:
+            raise ValueError("Normal-completion checks use at most four workers")
+        if trial["scenario"] == "churn":
+            if trial["workers"] == 1 or not 1 <= trial.get("amount", 0) <= 2000:
+                raise ValueError("Cooperative churn requires 2/4 workers and 1..2000 iterations")
+        elif trial["scenario"] == "inline_branch":
+            if trial["workers"] != 1 or "amount" in trial:
+                raise ValueError("The supported inline selection uses one worker")
+        elif not 0 <= trial.get("amount", -1) <= 50:
+            raise ValueError("Successful external producers use a delay of 0..50 ms")
     return trials
 
 
@@ -203,13 +236,13 @@ def main() -> int:
         import resource
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request", type=Path, default=LAB / "requests/scheduler-v1.json")
+    parser.add_argument("--request", type=Path, default=LAB / "requests/normal-completion-v1.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--toolchain-bin", type=Path)
     parser.add_argument("--target-dir", type=Path)
     args = parser.parse_args()
     request = json.loads(args.request.read_text())
-    trials = enumerate_trials(request)
+    trials = enumerate_normal_completion_trials(request)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "request.json").write_bytes(args.request.read_bytes())
     env = os.environ.copy()

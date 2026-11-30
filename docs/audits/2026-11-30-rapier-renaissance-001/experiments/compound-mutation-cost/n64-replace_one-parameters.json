@@ -1,0 +1,9 @@
+{
+  "case": "compound_mutation_cost",
+  "shape_count": 64,
+  "mutation": "replace_one",
+  "cycles": 30,
+  "warmup": 120,
+  "refresh_queries": false,
+  "seed": 3721
+}

@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "source_head": "a8ea2321919940bf4a467b9a7ed4af924ff5efbf",
+  "variant": "stock-core0361",
+  "binary": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-binaries/rapier036",
+    "size": 3433824,
+    "sha256": "54aa01dd61af40b6de4caf5d631d377102d824b6cb2ef1b9e46ecd32f97e0bd1"
+  },
+  "input": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-parameters/soft_rope.json",
+    "size": 121,
+    "sha256": "cb2bb46667419e35843d09d3f0b9ec9e8f296248edd10e97a964aa8e10cdc08d"
+  },
+  "source": [
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/main.rs",
+      "size": 9311,
+      "sha256": "d37b1867f6d9fe0985675df16cf2f525feb53e6a8b6cef40dc2617f5ca39bc95"
+    },
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/soft.rs",
+      "size": 11376,
+      "sha256": "9f9e5740078524767516a179edcb135fec833b1c49d9eecffa0461f9541eb2f6"
+    }
+  ],
+  "cargo_toml": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.toml",
+    "size": 643,
+    "sha256": "cf7f2c8bd29ac54886d3bd9b1b2d86ddb29da21d67887eecaf61278f9b88d6d3"
+  },
+  "cargo_lock": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.lock",
+    "size": 21180,
+    "sha256": "3f0abc0921689d546bd340d726e554d1704e44f144f55d9574bd77cc730a2378"
+  },
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8",
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_core_lab.py",
+    "size": 3802,
+    "sha256": "464a70049e1afe1ba5daa9475d12508d166306366ef37d8a89cb003711463a87"
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "python": "3.12.14",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "qualification": "hosted-or-local-measurement; owner-hardware-qualification-not-implied"
+  },
+  "parameters": {
+    "case": "soft_rope",
+    "dt": 0.008333333333333333,
+    "threads": 1,
+    "seed": 3721,
+    "steps": 600,
+    "warmup": 300
+  },
+  "runs": [
+    {
+      "trial": 0,
+      "started_utc": "2026-11-30T14:16:47.416659+00:00",
+      "timed_out": false,
+      "returncode": 0,
+      "watchdog_seconds": 180,
+      "wall_seconds": 0.03368982700339984,
+      "result": {
+        "experiment": "RAPIER-RENAISSANCE-001",
+        "features": [
+          "default",
+          "parallel",
+          "enhanced-determinism",
+          "profiler"
+        ],
+        "float_width": 32,
+        "layer": "standalone-rapier-core",
+        "parameters": {
+          "case": "soft_rope",
+          "dt": 0.008333333333333333,
+          "seed": 3721,
+          "steps": 600,
+          "threads": 1,
+          "warmup": 300
+        },
+        "rapier_version": "0.36.1",
+        "result": {
+          "checkpoints": [
+            {
+              "endpoint": [
+                2.0,
+                2.9995741844177246
+              ],
+              "load": {
+                "mass": 1.0,
+                "omega": 2.81292072967787e-10,
+                "position": [
+                  2.0,
+                  2.849574089050293
+                ],
+                "rotation": 4.306474068408589e-13,
+                "sleeping": false,
+                "velocity": [
+                  -9.376396360727401e-12,
+                  -0.08175000548362732
+                ]
+              },
+              "max_strain": 8.702278137207031e-06,
+              "step": 1
+            },
+            {
+              "endpoint": [
+                -0.7543073892593384,
+                0.9389839172363281
+              ],
+              "load": {
+                "mass": 1.0,
+                "omega": 2.070310592651367,
+                "position": [
+                  -0.7989675998687744,
+                  0.7956525087356567
+                ],
+                "rotation": -0.30227649211883545,
+                "sleeping": false,
+                "velocity": [
+                  -5.538616180419922,
+                  2.644862413406372
+                ]
+              },
+              "max_strain": 0.20880448818206787,
+              "step": 121
+            },
+            {
+              "endpoint": [
+                -1.8106396198272705,
+                2.359581232070923
+              ],
+              "load": {
+                "mass": 1.0,
+                "omega": -3.1302733421325684,
+                "position": [
+                  -1.957114815711975,
+                  2.327031373977661
+                ],
+                "rotation": -1.352135181427002,
+                "sleeping": false,
+                "velocity": [
+                  0.7455790042877197,
+                  -2.6405792236328125
+                ]
+              },
+              "max_strain": 0.06098306179046631,
+              "step": 241
+            },
+            {
+              "endpoint": [
+                1.7860556840896606,
+                1.8039697408676147
+              ],
+              "load": {
+                "mass": 1.0,
+                "omega": -0.3325631618499756,
+                "position": [
+                  1.9332029819488525,
+                  1.8334158658981323
+                ],
+                "rotation": 1.768507480621338,
+                "sleeping": false,
+                "velocity": [
+                  1.4898353815078735,
+                  3.2971339225769043
+                ]
+              },
+              "max_strain": 0.1532578468322754,
+              "step": 361
+            },
+            {
+              "endpoint": [
+                1.0882399082183838,
+                1.1028401851654053
+              ],
+              "load": {
+                "mass": 1.0,
+                "omega": -24.7172794342041,
+                "position": [
+                  1.1373159885406494,
+                  0.9606751203536987
+                ],
+                "rotation": 0.3319553732872009,
+                "sleeping": false,
+                "velocity": [
+                  -4.5133137702941895,
+                  -3.7202606201171875
+                ]
+              },
+              "max_strain": 0.28583478927612305,
+              "step": 481
+            }
+          ],
+          "effective_threads": 1,
+          "final_load": {
+            "mass": 1.0,
+            "omega": 2.927421808242798,
+            "position": [
+              -2.0095040798187256,
+              2.358577251434326
+            ],
+            "rotation": -0.94059818983078,
+            "sleeping": false,
+            "velocity": [
+              -0.2505476772785187,
+              0.3449849486351013
+            ]
+          },
+          "final_soft": {
+            "angular_momentum_origin": -0.053936637938022614,
+            "cells": 0,
+            "dynamic_particle_mass": 0.9600001573562622,
+            "edges": 47,
+            "finite": true,
+            "kinetic_energy": 0.29330530762672424,
+            "momentum": [
+              -0.19814670085906982,
+              0.31240159273147583
+            ],
+            "particles": 25,
+            "pieces": [
+              {
+                "cells": 0,
+                "edges": 47,
+                "handle": [
+                  0,
+                  0
+                ],
+                "particles": 25,
+                "positions": [
+                  [
+                    0.0,
+                    3.0
+                  ],
+                  [
+                    -0.06525826454162598,
+                    2.944960355758667
+                  ],
+                  [
+                    -0.13983944058418274,
+                    2.905536651611328
+                  ],
+                  [
+                    -0.2111862599849701,
+                    2.858952522277832
+                  ],
+                  [
+                    -0.2850746214389801,
+                    2.8171274662017822
+                  ],
+                  [
+                    -0.36613550782203674,
+                    2.79056453704834
+                  ],
+                  [
+                    -0.45096319913864136,
+                    2.7849910259246826
+                  ],
+                  [
+                    -0.5346160531044006,
+                    2.772625207901001
+                  ],
+                  [
+                    -0.6178840398788452,
+                    2.758500337600708
+                  ],
+                  [
+                    -0.7024894952774048,
+                    2.7561724185943604
+                  ],
+                  [
+                    -0.7854005098342896,
+                    2.7717528343200684
+                  ],
+                  [
+                    -0.8685298562049866,
+                    2.783891201019287
+                  ],
+                  [
+                    -0.952815055847168,
+                    2.7854647636413574
+                  ],
+                  [
+                    -1.0358632802963257,
+                    2.7733829021453857
+                  ],
+                  [
+                    -1.1165213584899902,
+                    2.7476093769073486
+                  ],
+                  [
+                    -1.1834383010864258,
+                    2.6960859298706055
+                  ],
+                  [
+                    -1.2530850172042847,
+                    2.6496429443359375
+                  ],
+                  [
+                    -1.32939612865448,
+                    2.61435604095459
+                  ],
+                  [
+                    -1.406234622001648,
+                    2.581315279006958
+                  ],
+                  [
+                    -1.4850857257843018,
+                    2.5525033473968506
+                  ],
+                  [
+                    -1.567299723625183,
+                    2.5359575748443604
+                  ],
+                  [
+                    -1.647979974746704,
+                    2.5131025314331055
+                  ],
+                  [
+                    -1.7322702407836914,
+                    2.5084176063537598
+                  ],
+                  [
+                    -1.8122776746749878,
+                    2.4831573963165283
+                  ],
+                  [
+                    -1.8883088827133179,
+                    2.446977376937866
+                  ]
+                ],
+                "rest_volume": -0.0,
+                "topology_version": 0,
+                "volume": -0.0
+              }
+            ],
+            "soft_bodies": 1
+          },
+          "state_trace_sha256": "b549d3304f66b7e789fb24217dbe79be0aee570b9459d6e3459e952cf4a29855",
+          "tail_attachment_error": {
+            "count": 300,
+            "mean": 8.557053690443203e-05,
+            "median": 8.568033808842301e-05,
+            "min": 4.915124804938387e-07,
+            "p95": 0.0001774588723492343,
+            "p99": 0.0003359806200023739,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 0.00040795071981847286
+          },
+          "tail_endpoint_y": {
+            "count": 300,
+            "mean": 1.6788902191321056,
+            "median": 1.6439891457557678,
+            "min": 0.714336633682251,
+            "p95": 2.648062598705292,
+            "p99": 2.6686259794235228,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 2.6698737144470215
+          },
+          "tail_structural_strain": {
+            "count": 300,
+            "mean": 0.11987074931462606,
+            "median": 0.12940627336502075,
+            "min": 0.006532192230224609,
+            "p95": 0.23243136405944828,
+            "p99": 0.304032472372055,
+            "percentile_method": "linear interpolation (n-1)*q",
+            "worst": 0.31918954849243164
+          },
+          "timings": {
+            "ccd_us": {
+              "count": 300,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.0
+            },
+            "collision_detection_us": {
+              "count": 300,
+              "mean": 3.2105666666666672,
+              "median": 2.34,
+              "min": 1.6520000000000001,
+              "p95": 6.222950000000001,
+              "p99": 8.489609999999997,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 46.317
+            },
+            "constraint_maintenance_us": {
+              "count": 300,
+              "mean": 0.9200266666666662,
+              "median": 0.5810000000000001,
+              "min": 0.51,
+              "p95": 1.2025000000000003,
+              "p99": 1.553,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 75.251
+            },
+            "island_construction_us": {
+              "count": 300,
+              "mean": 0.8707466666666667,
+              "median": 0.24,
+              "min": 0.16,
+              "p95": 0.5509999999999999,
+              "p99": 0.9209999999999999,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 90.059
+            },
+            "pipeline_us": {
+              "count": 300,
+              "mean": 38.78363666666671,
+              "median": 28.884,
+              "min": 25.528,
+              "p95": 104.13805,
+              "p99": 157.60847999999996,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 253.54499999999996
+            },
+            "solver_us": {
+              "count": 300,
+              "mean": 29.627839999999996,
+              "median": 22.958,
+              "min": 20.718999999999998,
+              "p95": 70.46720000000002,
+              "p99": 138.92750999999987,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 243.386
+            },
+            "update_us": {
+              "count": 300,
+              "mean": 1.260413333333333,
+              "median": 0.402,
+              "min": 0.32,
+              "p95": 1.0035000000000003,
+              "p99": 4.1047199999996105,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 121.878
+            },
+            "user_changes_us": {
+              "count": 300,
+              "mean": 0.3432600000000002,
+              "median": 0.27,
+              "min": 0.19999999999999998,
+              "p95": 0.6924500000000001,
+              "p99": 0.9927899999999993,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 2.835
+            },
+            "wall_step_us": {
+              "count": 300,
+              "mean": 52.69595666666665,
+              "median": 38.096500000000006,
+              "min": 34.204,
+              "p95": 120.64165000000003,
+              "p99": 185.3060699999998,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 349.995
+            }
+          }
+        },
+        "schema_version": 1,
+        "seed": 3721,
+        "status": "Draft/HOLD"
+      },
+      "stdout_unparsed": null,
+      "parse_error": null,
+      "stderr": ""
+    }
+  ]
+}

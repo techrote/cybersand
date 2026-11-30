@@ -1,4 +1,4 @@
-name: Rapier Renaissance isolated concurrency research
+name: Rapier Renaissance normal concurrency completion
 
 on:
   push:
@@ -33,14 +33,15 @@ jobs:
           rustup override set 1.98.0
           rustc -Vv
           cargo -V
-      - name: Run registered bounded scheduler matrix
+      - name: Run registered normal completion checks
         shell: bash
         env:
           CARGO_BUILD_JOBS: '2'
         run: |
-          python tools/rapier_renaissance/concurrency/test_matrix_contract.py
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
           python tools/rapier_renaissance/concurrency/run_matrix.py \
-            --request tools/rapier_renaissance/concurrency/requests/scheduler-v2.json \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
             --output build/rapier-renaissance-concurrency \
             --target-dir build/rapier-renaissance-concurrency-target
       - name: Retain source identities and every original outcome
@@ -48,7 +49,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rapier-renaissance-concurrency-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/rapier-renaissance-concurrency/
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
           if-no-files-found: error
           retention-days: 90
 
@@ -69,14 +72,15 @@ jobs:
           rustup override set 1.98.0
           rustc -Vv
           cargo -V
-      - name: Run registered bounded scheduler matrix
+      - name: Run registered normal completion checks
         shell: bash
         env:
           CARGO_BUILD_JOBS: '2'
         run: |
-          python tools/rapier_renaissance/concurrency/test_matrix_contract.py
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
           python tools/rapier_renaissance/concurrency/run_matrix.py \
-            --request tools/rapier_renaissance/concurrency/requests/scheduler-v2.json \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
             --output build/rapier-renaissance-concurrency \
             --target-dir build/rapier-renaissance-concurrency-target
       - name: Retain source identities and every original outcome
@@ -84,7 +88,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rapier-renaissance-concurrency-windows-2022-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/rapier-renaissance-concurrency/
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
           if-no-files-found: error
           retention-days: 90
 
@@ -105,14 +111,15 @@ jobs:
           rustup override set 1.98.0
           rustc -Vv
           cargo -V
-      - name: Run registered bounded scheduler matrix
+      - name: Run registered normal completion checks
         shell: bash
         env:
           CARGO_BUILD_JOBS: '2'
         run: |
-          python tools/rapier_renaissance/concurrency/test_matrix_contract.py
+          mkdir -p build/rapier-renaissance-preflight
+          python tools/rapier_renaissance/concurrency/test_matrix_contract.py 2>&1 | tee build/rapier-renaissance-preflight/contract.log
           python tools/rapier_renaissance/concurrency/run_matrix.py \
-            --request tools/rapier_renaissance/concurrency/requests/scheduler-v2.json \
+            --request tools/rapier_renaissance/concurrency/requests/normal-completion-v1.json \
             --output build/rapier-renaissance-concurrency \
             --target-dir build/rapier-renaissance-concurrency-target
       - name: Retain source identities and every original outcome
@@ -120,6 +127,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rapier-renaissance-concurrency-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/rapier-renaissance-concurrency/
+          path: |
+            build/rapier-renaissance-concurrency/
+            build/rapier-renaissance-preflight/
           if-no-files-found: error
           retention-days: 90

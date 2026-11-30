@@ -1,0 +1,1631 @@
+{
+  "schema_version": 1,
+  "study_id": "RAPIER-RENAISSANCE-001",
+  "review_kind": "read_only_historical_candidate_cohort_reconciliation",
+  "reviewed_at_utc": "2026-11-30 14:53:45 UTC",
+  "source_record_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "candidate_total": {
+    "completed": 750,
+    "passed": 750,
+    "timeouts": 0,
+    "other_failures": 0,
+    "windows": 450,
+    "linux": 300
+  },
+  "independent_log_review": {
+    "contributing_jobs": 25,
+    "unique_jobs": 25,
+    "all_launch_orders_match_declared_fixture_order": true,
+    "all_progress_sequences_complete": true,
+    "all_expected_source_commits_present": true,
+    "candidate_counts_by_cohort_platform_test_status": {
+      "40053106474|windows|test_physical_actor_arena|passed": 50,
+      "40053106474|windows|test_physical_actor_rigs|passed": 50,
+      "40053106474|windows|test_physical_usable_course|passed": 50,
+      "40053639095|windows|test_physical_actor_arena|passed": 50,
+      "40053639095|windows|test_physical_actor_rigs|passed": 50,
+      "40053639095|windows|test_physical_usable_course|passed": 50,
+      "40053639095|linux|test_physical_actor_arena|passed": 50,
+      "40053639095|linux|test_physical_actor_rigs|passed": 50,
+      "40053639095|linux|test_physical_usable_course|passed": 50,
+      "40056501226|windows|test_physical_actor_arena|passed": 50,
+      "40056501226|windows|test_physical_actor_rigs|passed": 50,
+      "40056501226|windows|test_physical_usable_course|passed": 50,
+      "40056501226|linux|test_physical_actor_arena|passed": 50,
+      "40056501226|linux|test_physical_actor_rigs|passed": 50,
+      "40056501226|linux|test_physical_usable_course|passed": 50
+    },
+    "same_host_control_counts": {
+      "windows|test_physical_actor_arena|passed": 48,
+      "windows|test_physical_actor_rigs|passed": 46,
+      "windows|test_physical_usable_course|passed": 50,
+      "linux|test_physical_actor_arena|passed": 50,
+      "linux|test_physical_actor_rigs|passed": 50,
+      "linux|test_physical_usable_course|passed": 50,
+      "windows|test_physical_actor_arena|timeout": 2,
+      "windows|test_physical_actor_rigs|timeout": 4
+    },
+    "first_windows_control_counts": {
+      "test_physical_actor_arena|passed": 46,
+      "test_physical_actor_rigs|passed": 44,
+      "test_physical_actor_rigs|timeout": 6,
+      "test_physical_usable_course|passed": 48,
+      "test_physical_usable_course|timeout": 2,
+      "test_physical_actor_arena|timeout": 4
+    }
+  },
+  "cohorts": [
+    {
+      "run": {
+        "run_id": 40053106474,
+        "head_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-10-24T02:11:08Z",
+        "artifact_count": 0,
+        "artifacts": []
+      },
+      "candidate_trials": 150,
+      "candidate_windows": 150,
+      "candidate_linux": 0,
+      "windows_control_timeouts": 12,
+      "disposition": "Incomplete campaign: Linux candidate provenance preflight failed; completed Windows candidate outcomes remain valid platform observations.",
+      "candidate_frequency_job": 120757337685,
+      "control_frequency_job": 120757337673,
+      "linux_failure_job": 120751750037,
+      "linux_failure_text": "RuntimeError: Candidate changed the pinned join or upstream dependency lock",
+      "linux_physical_launches_in_inspected_failure_job": 0,
+      "apparatus_cause_scope": "The historical audit attributes the failure to LF/CRLF source-hash canonicalization. The live job log independently confirms the provenance rejection before case launches; this review did not rebuild those artifacts."
+    },
+    {
+      "run": {
+        "run_id": 40053639095,
+        "head_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-10-24T02:18:45Z",
+        "artifact_count": 0,
+        "artifacts": []
+      },
+      "candidate_trials": 300,
+      "candidate_windows": 150,
+      "candidate_linux": 150,
+      "control_trials": 300,
+      "control_timeouts": 0,
+      "qualification_job": 120758501430,
+      "qualification": {
+        "qualified": false,
+        "control_counts": {
+          "linux/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "linux/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "linux/test_physical_usable_course": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "windows/test_physical_usable_course": {
+            "passed": 50
+          }
+        },
+        "patched_counts": {
+          "linux/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "linux/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "linux/test_physical_usable_course": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "windows/test_physical_usable_course": {
+            "passed": 50
+          }
+        },
+        "errors": [
+          "Control did not reproduce a timeout"
+        ]
+      },
+      "disposition": "Complete outcome population; registered paired qualification failed because the blocking control did not reproduce a timeout."
+    },
+    {
+      "run": {
+        "run_id": 40056501226,
+        "head_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-10-24T03:00:10Z",
+        "artifact_count": 0,
+        "artifacts": []
+      },
+      "candidate_trials": 300,
+      "candidate_windows": 150,
+      "candidate_linux": 150,
+      "control_trials": 300,
+      "control_timeouts": 6,
+      "qualification_job": 120767817607,
+      "qualification": {
+        "qualified": true,
+        "control_counts": {
+          "linux/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "linux/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "linux/test_physical_usable_course": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_arena": {
+            "passed": 48,
+            "timeout": 2
+          },
+          "windows/test_physical_actor_rigs": {
+            "passed": 46,
+            "timeout": 4
+          },
+          "windows/test_physical_usable_course": {
+            "passed": 50
+          }
+        },
+        "patched_counts": {
+          "linux/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "linux/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "linux/test_physical_usable_course": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_arena": {
+            "passed": 50
+          },
+          "windows/test_physical_actor_rigs": {
+            "passed": 50
+          },
+          "windows/test_physical_usable_course": {
+            "passed": 50
+          }
+        },
+        "errors": []
+      },
+      "disposition": "Same-host comparison qualification passed, but the overall workflow correctly remained failed because control trials failed."
+    }
+  ],
+  "candidate_batch_log_receipts": [
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750075,
+      "name": "physical-actor-stress / windows-stress (0, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750075",
+      "decoded_log_characters": 1816146,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750097,
+      "name": "physical-actor-stress / windows-stress (1, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750097",
+      "decoded_log_characters": 1813339,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750222,
+      "name": "physical-actor-stress / windows-stress (2, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750222",
+      "decoded_log_characters": 1816980,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750081,
+      "name": "physical-actor-stress / windows-stress (3, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750081",
+      "decoded_log_characters": 1813623,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750121,
+      "name": "physical-actor-stress / windows-stress (4, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750121",
+      "decoded_log_characters": 1817003,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503368,
+      "name": "physical-actor-stress / linux-stress (0, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503368",
+      "decoded_log_characters": 1797293,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503351,
+      "name": "physical-actor-stress / linux-stress (1, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503351",
+      "decoded_log_characters": 1797436,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503319,
+      "name": "physical-actor-stress / linux-stress (2, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503319",
+      "decoded_log_characters": 1797126,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503432,
+      "name": "physical-actor-stress / linux-stress (3, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503432",
+      "decoded_log_characters": 1800831,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503330,
+      "name": "physical-actor-stress / linux-stress (4, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503330",
+      "decoded_log_characters": 1794464,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753504065,
+      "name": "physical-actor-stress / windows-stress (0, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753504065",
+      "decoded_log_characters": 1817141,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503380,
+      "name": "physical-actor-stress / windows-stress (1, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503380",
+      "decoded_log_characters": 1813145,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503328,
+      "name": "physical-actor-stress / windows-stress (2, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503328",
+      "decoded_log_characters": 1817028,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503362,
+      "name": "physical-actor-stress / windows-stress (3, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503362",
+      "decoded_log_characters": 1817112,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40053639095,
+      "source_sha": "4c2bb37b6b0376509693b1d04fb4581a6503d099",
+      "job_id": 120753503289,
+      "name": "physical-actor-stress / windows-stress (4, patched)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053639095/job/120753503289",
+      "decoded_log_characters": 1817184,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322961,
+      "name": "physical-actor-stress / linux-paired (0)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322961",
+      "decoded_log_characters": 3561623,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "physical_cores": 2,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322940,
+      "name": "physical-actor-stress / linux-paired (1)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322940",
+      "decoded_log_characters": 3561193,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "physical_cores": 2,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322990,
+      "name": "physical-actor-stress / linux-paired (2)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322990",
+      "decoded_log_characters": 3562225,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD EPYC 7763 64-Core Processor",
+        "physical_cores": 2,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322925,
+      "name": "physical-actor-stress / linux-paired (3)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322925",
+      "decoded_log_characters": 3559245,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD EPYC 7763 64-Core Processor",
+        "physical_cores": 2,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322929,
+      "name": "physical-actor-stress / linux-paired (4)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322929",
+      "decoded_log_characters": 3550582,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD EPYC 9V45 96-Core Processor",
+        "physical_cores": 2,
+        "affinity": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322950,
+      "name": "physical-actor-stress / windows-paired (0)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322950",
+      "decoded_log_characters": 3481159,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 9,
+            "timeout": 1
+          },
+          "test_physical_actor_rigs": {
+            "passed": 9,
+            "timeout": 1
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 19,
+        "rigs": 19,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "processors": [
+          {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4
+          }
+        ],
+        "physical_cores": 2
+      },
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T03:31:46.4118679Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322964,
+      "name": "physical-actor-stress / windows-paired (1)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322964",
+      "decoded_log_characters": 3382314,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 9,
+            "timeout": 1
+          },
+          "test_physical_actor_rigs": {
+            "passed": 7,
+            "timeout": 3
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 19,
+        "rigs": 17,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "processors": [
+          {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4
+          }
+        ],
+        "physical_cores": 2
+      },
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T03:34:38.7156672Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322927,
+      "name": "physical-actor-stress / windows-paired (2)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322927",
+      "decoded_log_characters": 3585058,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "processors": [
+          {
+            "Name": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4
+          }
+        ],
+        "physical_cores": 2
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322906,
+      "name": "physical-actor-stress / windows-paired (3)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322906",
+      "decoded_log_characters": 3584829,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "processors": [
+          {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4
+          }
+        ],
+        "physical_cores": 2
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    },
+    {
+      "run_id": 40056501226,
+      "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "job_id": 120762322910,
+      "name": "physical-actor-stress / windows-paired (4)",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40056501226/job/120762322910",
+      "decoded_log_characters": 3584994,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 2,
+      "launches": 60,
+      "launch_order_matches_registered": true,
+      "progress_records": 10,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "control": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        },
+        "patched": {
+          "test_physical_actor_arena": {
+            "passed": 10
+          },
+          "test_physical_actor_rigs": {
+            "passed": 10
+          },
+          "test_physical_usable_course": {
+            "passed": 10
+          }
+        }
+      },
+      "result_markers": {
+        "arena": 20,
+        "rigs": 20,
+        "course": 20
+      },
+      "hardware": {
+        "logical_processors": 4,
+        "processor": "AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD",
+        "processors": [
+          {
+            "Name": "AMD EPYC 7763 64-Core Processor                ",
+            "NumberOfCores": 2,
+            "NumberOfLogicalProcessors": 4
+          }
+        ],
+        "physical_cores": 2
+      },
+      "apparatus_exceptions": [],
+      "github_errors": []
+    }
+  ],
+  "first_windows_control_batch_log_receipts": [
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750062,
+      "name": "physical-actor-stress / windows-stress (0, control)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750062",
+      "decoded_log_characters": 1756617,
+      "expected_source_present": true,
+      "batch": 0,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 9,
+          "timeout": 1
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 9,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T02:31:10.6105096Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750120,
+      "name": "physical-actor-stress / windows-stress (1, control)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750120",
+      "decoded_log_characters": 1786818,
+      "expected_source_present": true,
+      "batch": 1,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 9,
+          "timeout": 1
+        },
+        "test_physical_actor_rigs": {
+          "passed": 9,
+          "timeout": 1
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 9,
+        "rigs": 9,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T02:29:56.1367448Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750236,
+      "name": "physical-actor-stress / windows-stress (2, control)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750236",
+      "decoded_log_characters": 1752375,
+      "expected_source_present": true,
+      "batch": 2,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 8,
+          "timeout": 2
+        },
+        "test_physical_actor_rigs": {
+          "passed": 9,
+          "timeout": 1
+        },
+        "test_physical_usable_course": {
+          "passed": 9,
+          "timeout": 1
+        }
+      },
+      "result_markers": {
+        "arena": 8,
+        "rigs": 9,
+        "course": 9
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T02:33:39.3045457Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750090,
+      "name": "physical-actor-stress / windows-stress (3, control)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750090",
+      "decoded_log_characters": 1623735,
+      "expected_source_present": true,
+      "batch": 3,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 9,
+          "timeout": 1
+        },
+        "test_physical_actor_rigs": {
+          "passed": 7,
+          "timeout": 3
+        },
+        "test_physical_usable_course": {
+          "passed": 10
+        }
+      },
+      "result_markers": {
+        "arena": 9,
+        "rigs": 7,
+        "course": 10
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T02:38:59.5276640Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "run_id": 40053106474,
+      "source_sha": "18f6105736fb5a0a37e96c5220857f21ed0630e2",
+      "job_id": 120751750063,
+      "name": "physical-actor-stress / windows-stress (4, control)",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/40053106474/job/120751750063",
+      "decoded_log_characters": 1822102,
+      "expected_source_present": true,
+      "batch": 4,
+      "imports": 1,
+      "launches": 30,
+      "launch_order_matches_registered": true,
+      "progress_records": 30,
+      "completed_progress_sequence": true,
+      "terminal_counts": {
+        "test_physical_actor_arena": {
+          "passed": 10
+        },
+        "test_physical_actor_rigs": {
+          "passed": 10
+        },
+        "test_physical_usable_course": {
+          "passed": 9,
+          "timeout": 1
+        }
+      },
+      "result_markers": {
+        "arena": 10,
+        "rigs": 10,
+        "course": 9
+      },
+      "hardware": null,
+      "apparatus_exceptions": [],
+      "github_errors": [
+        "2026-10-24T02:43:05.9298596Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "separate_followup": {
+    "run": {
+      "run_id": 40061137057,
+      "head_sha": "8ff66b7cbc9e7bb71d84ea16fc5974ce2241b68a",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-10-24T04:08:08Z",
+      "artifact_count": 0,
+      "artifacts": []
+    },
+    "trials": 300,
+    "frequency_job": 120778355791,
+    "scope": "Published-default campaign; its six 50-trial zero-timeout summary rows and all batch job conclusions were inspected. It is not included in the 750 candidate total or the later 600 mainline total."
+  },
+  "review_hardening": {
+    "final_review_head": "330ded5aa0937b4a46ea0b5f270583a8e0375931",
+    "all_three_threads_resolved": true,
+    "threads": [
+      {
+        "id": "PRRT_kwDOUHiL-86v1w2R",
+        "path": "tools/ci/summarize_rapier_pair.py",
+        "is_resolved": true,
+        "head_sha": "330ded5aa0937b4a46ea0b5f270583a8e0375931",
+        "comments": [
+          {
+            "database_id": 4366064473,
+            "created_at": "2026-10-24T05:03:30Z",
+            "body": "**[P2] Pair qualification can succeed without same-host evidence.** When every `identity` omits `paired_protocol`, `paired_hosts` stays empty and this conditional skips all host/hardware/fixture/order checks. `test_complete_pair_with_reproduced_control_qualifies` currently exercises exactly that fail-open path. Require the same-host protocol for the accepted paired mode (and all 5 distinct batches per platform/variant); keep older separate-host comparisons behind an explicitly nonqualifying/legacy mode."
+          },
+          {
+            "database_id": 4368224946,
+            "created_at": "2026-10-24T19:25:20Z",
+            "body": "Fixed in current head `330ded5aa0937b4a46ea0b5f270583a8e0375931`. Every paired report must declare the same-host protocol, explicit host/batch/variant, matching fixture/hardware/order, one source/run/attempt cohort, successful preflight and completed final input verification. Omitting all protocol fields now rejects qualification. The 12 paired tests pass, and independent re-review reran the original missing-protocol counterexample successfully. Older separate-host evidence remains historical and cannot qualify this accepted paired mode."
+          }
+        ]
+      },
+      {
+        "id": "PRRT_kwDOUHiL-86v1w2T",
+        "path": "tools/ci/stress_rapier_same_host.py",
+        "is_resolved": true,
+        "head_sha": "330ded5aa0937b4a46ea0b5f270583a8e0375931",
+        "comments": [
+          {
+            "database_id": 4366064475,
+            "created_at": "2026-10-24T05:03:30Z",
+            "body": "**[P2] `completed` is published before post-run input verification.** This `save()` executes after the 30th trial but `input_drift` is only measured at lines 125–133. An interruption in between leaves `stress.json` saying `completed: true` with no final fixture/runtime verification, and the summarizer accepts it. Keep `completed=false` until final hashes are compared; write a distinct `finalized/inputs_verified` marker after that check and require it in the aggregate. Add an interruption fault-injection test."
+          },
+          {
+            "database_id": 4368225084,
+            "created_at": "2026-10-24T19:25:23Z",
+            "body": "Fixed in `330ded5aa0937b4a46ea0b5f270583a8e0375931`. Each report starts with input_verification_complete=false and completed=false. The thirtieth-case checkpoint remains incomplete; only final fixture/runtime hashing and a successful preflight can publish completion. The reducer requires the final receipt and empty drift list. Four same-host tests include the pre-verification checkpoint and post-final-trial drift fault; both preserve all 30 records while refusing premature completion. Independent re-review confirmed the original interruption counterexample."
+          }
+        ]
+      },
+      {
+        "id": "PRRT_kwDOUHiL-86v1w2V",
+        "path": "tools/ci/summarize_physical_stress.py",
+        "is_resolved": true,
+        "head_sha": "330ded5aa0937b4a46ea0b5f270583a8e0375931",
+        "comments": [
+          {
+            "database_id": 4366064478,
+            "created_at": "2026-10-24T05:03:31Z",
+            "body": "**[P2] Ten files are not proof of five distinct batches on each OS.** This checks number of reports plus aggregated 50/50 per test and per-file 0..9 iterations, but not a unique batch identifier for each report. A duplicate batch under another artifact name can replace a missing batch and still produce green counts, especially in the published-default stress mode. Require explicit batch index 0..4 + OS + variant + run/attempt identity, reject duplicate/missing keys, and cover this with a negative test."
+          },
+          {
+            "database_id": 4368225217,
+            "created_at": "2026-10-24T19:25:25Z",
+            "body": "Fixed in `330ded5aa0937b4a46ea0b5f270583a8e0375931`. Producers now declare JSON host, batch 0..4 and variant; CLI host must match the OS. Reducers compare those declarations to artifact paths and the expected variant, require five distinct declared batches per OS, and bind source/run/attempt to the workflow expectations. The negative test copies batch 0 over batch 4: apparent 50/50 passing outcomes still reject missing batch 4, duplicate declared batch 0 and path mismatch. All 13 default-reducer tests pass; independent re-review reran that exact counterexample. Workflow call sites supply every new declaration."
+          }
+        ]
+      }
+    ],
+    "verified_source_blobs": {
+      "paired_reducer": "5d297ea25a3b1d4e6a28e12a8b7179a64e192a8a",
+      "same_host_producer": "f6952b81dd526c065163cf609e71bc090fb96468",
+      "default_reducer": "8586302682233135e1d0f384ceea97b10e5fa9fa",
+      "paired_negative_tests": "fb31c8916287d42b8492d23b1fd1fd9007ebbb05",
+      "samehost_negative_tests": "5b282ae04bb0ba2c7ac50a6db1be04c982080e1c"
+    },
+    "source_assessment": [
+      "The final paired reducer requires the same-host protocol and explicit platform, batch and variant identities, checks the source/run/attempt cohort, and compares hardware, fixtures and alternating order.",
+      "The final same-host producer starts with input_verification_complete=false and only publishes completion after final fixture/runtime checks and successful preflight; reducers require this receipt and an empty drift list.",
+      "The final default reducer binds declared batch identities to artifact paths and rejects duplicate or missing batches.",
+      "Negative test sources cover omitted protocol fields, the pre-verification checkpoint, post-trial drift, and copying batch 0 over batch 4.",
+      "These fixes postdate the three earlier candidate cohorts. They do not retroactively change their source identity or establish that old reports satisfy the newer receipt schema."
+    ]
+  },
+  "method": [
+    "Fetched every contributing candidate batch job log: five initial Windows jobs, ten corrected separate-host jobs, and ten same-host paired jobs.",
+    "Checked 30 ordered case launches and 30 cumulative count updates per separate-host candidate batch.",
+    "Checked 60 ordered control/candidate launches, ten cumulative pair records, and exact alternating order in each same-host batch.",
+    "Parsed count-only Python representations as validated data; no logged code was evaluated.",
+    "Independently inspected all five initial Windows control batch logs and the corrected/same-host qualification-job JSON outputs.",
+    "Retrieved current workflow conclusions and artifact inventories; all four early campaign artifact lists are empty as of this review."
+  ],
+  "limits": [
+    "Original batch ZIPs have expired and were not re-opened. Live job logs independently preserve population and terminal counts; binary, fixture and detailed per-attempt hashes remain supported by committed historical provenance.",
+    "A count of 750 zero-timeout candidate trials combines different cohorts, hosts and fixtures. It is not a single randomized population and does not establish a universal failure-rate bound.",
+    "The historical blocking site was confirmed by captured stacks. The precise sleeping-worker race and the mechanism of every uninstrumented timeout were not traced by these counts.",
+    "No additional experiment, retry, source build, runtime replacement, workflow dispatch, or upstream publication occurred during this review."
+  ]
+}

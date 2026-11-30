@@ -1,0 +1,2041 @@
+{
+  "schema_version": 1,
+  "experiment": "RAPIER-RENAISSANCE-001",
+  "status": "Draft/HOLD",
+  "source_head": "a8ea2321919940bf4a467b9a7ed4af924ff5efbf",
+  "variant": "stock-core0361",
+  "binary": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-binaries/rapier036",
+    "size": 3433824,
+    "sha256": "54aa01dd61af40b6de4caf5d631d377102d824b6cb2ef1b9e46ecd32f97e0bd1"
+  },
+  "input": {
+    "path": "/tmp/rapier-renaissance-001/physics/core-parameters/soft_stretch.json",
+    "size": 124,
+    "sha256": "fdd266c9f0b17aabcd8c0e3784f4076b31b706603b20d433aab1ebb29127bb6c"
+  },
+  "source": [
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/main.rs",
+      "size": 9311,
+      "sha256": "d37b1867f6d9fe0985675df16cf2f525feb53e6a8b6cef40dc2617f5ca39bc95"
+    },
+    {
+      "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/src/soft.rs",
+      "size": 11376,
+      "sha256": "9f9e5740078524767516a179edcb135fec833b1c49d9eecffa0461f9541eb2f6"
+    }
+  ],
+  "cargo_toml": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.toml",
+    "size": 643,
+    "sha256": "cf7f2c8bd29ac54886d3bd9b1b2d86ddb29da21d67887eecaf61278f9b88d6d3"
+  },
+  "cargo_lock": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/core/Cargo.lock",
+    "size": 21180,
+    "sha256": "3f0abc0921689d546bd340d726e554d1704e44f144f55d9574bd77cc730a2378"
+  },
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8",
+  "runner": {
+    "path": "/workspace/scratch/848da4281c19/cybersand/tools/rapier_renaissance/experiments/run_core_lab.py",
+    "size": 3802,
+    "sha256": "464a70049e1afe1ba5daa9475d12508d166306366ef37d8a89cb003711463a87"
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 7763 64-Core Processor",
+    "python": "3.12.14",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "qualification": "hosted-or-local-measurement; owner-hardware-qualification-not-implied"
+  },
+  "parameters": {
+    "case": "soft_stretch",
+    "dt": 0.008333333333333333,
+    "threads": 1,
+    "seed": 3721,
+    "steps": 600,
+    "warmup": 300
+  },
+  "runs": [
+    {
+      "trial": 0,
+      "started_utc": "2026-11-30T14:16:47.538026+00:00",
+      "timed_out": false,
+      "returncode": 0,
+      "watchdog_seconds": 180,
+      "wall_seconds": 0.01575492299889447,
+      "result": {
+        "experiment": "RAPIER-RENAISSANCE-001",
+        "features": [
+          "default",
+          "parallel",
+          "enhanced-determinism",
+          "profiler"
+        ],
+        "float_width": 32,
+        "layer": "standalone-rapier-core",
+        "parameters": {
+          "case": "soft_stretch",
+          "dt": 0.008333333333333333,
+          "seed": 3721,
+          "steps": 600,
+          "threads": 1,
+          "warmup": 300
+        },
+        "rapier_version": "0.36.1",
+        "result": {
+          "checkpoints": [
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.03256290405988693,
+                "momentum": [
+                  0.18504448235034943,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.10011401027441025,
+                        0.0
+                      ],
+                      [
+                        0.20017296075820923,
+                        0.0
+                      ],
+                      [
+                        0.30035412311553955,
+                        0.0
+                      ],
+                      [
+                        0.4005771577358246,
+                        0.0
+                      ],
+                      [
+                        0.5008792877197266,
+                        0.0
+                      ],
+                      [
+                        0.6013402342796326,
+                        0.0
+                      ],
+                      [
+                        0.7018570899963379,
+                        0.0
+                      ],
+                      [
+                        0.8030266761779785,
+                        0.0
+                      ],
+                      [
+                        0.9033386707305908,
+                        0.0
+                      ],
+                      [
+                        1.0049999952316284,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 1,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.04729211702942848,
+                "momentum": [
+                  0.24501542747020721,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.11737586557865143,
+                        0.0
+                      ],
+                      [
+                        0.22418269515037537,
+                        0.0
+                      ],
+                      [
+                        0.3446637690067291,
+                        0.0
+                      ],
+                      [
+                        0.4604581892490387,
+                        0.0
+                      ],
+                      [
+                        0.5775485038757324,
+                        0.0
+                      ],
+                      [
+                        0.6940748691558838,
+                        0.0
+                      ],
+                      [
+                        0.8097887635231018,
+                        0.0
+                      ],
+                      [
+                        0.9305124878883362,
+                        0.0
+                      ],
+                      [
+                        1.037642240524292,
+                        0.0
+                      ],
+                      [
+                        1.1549999713897705,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 31,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.047292646020650864,
+                "momentum": [
+                  0.24501585960388184,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.13419120013713837,
+                        0.0
+                      ],
+                      [
+                        0.247585266828537,
+                        0.0
+                      ],
+                      [
+                        0.3878868520259857,
+                        0.0
+                      ],
+                      [
+                        0.5189661383628845,
+                        0.0
+                      ],
+                      [
+                        0.6525954604148865,
+                        0.0
+                      ],
+                      [
+                        0.785115122795105,
+                        0.0
+                      ],
+                      [
+                        0.9160359501838684,
+                        0.0
+                      ],
+                      [
+                        1.0568147897720337,
+                        0.0
+                      ],
+                      [
+                        1.170844554901123,
+                        0.0
+                      ],
+                      [
+                        1.3050000667572021,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 61,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0472932904958725,
+                "momentum": [
+                  0.24501757323741913,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.1510065644979477,
+                        0.0
+                      ],
+                      [
+                        0.27098792791366577,
+                        0.0
+                      ],
+                      [
+                        0.43110987544059753,
+                        0.0
+                      ],
+                      [
+                        0.577474057674408,
+                        0.0
+                      ],
+                      [
+                        0.7276424765586853,
+                        0.0
+                      ],
+                      [
+                        0.8761553764343262,
+                        0.0
+                      ],
+                      [
+                        1.0222830772399902,
+                        0.0
+                      ],
+                      [
+                        1.1831172704696655,
+                        0.0
+                      ],
+                      [
+                        1.3040467500686646,
+                        0.0
+                      ],
+                      [
+                        1.4550000429153442,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 91,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.002573218196630478,
+                "momentum": [
+                  0.05937667191028595,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16786077618598938,
+                        0.0
+                      ],
+                      [
+                        0.2947043776512146,
+                        0.0
+                      ],
+                      [
+                        0.47401145100593567,
+                        0.0
+                      ],
+                      [
+                        0.6359567046165466,
+                        0.0
+                      ],
+                      [
+                        0.8023225665092468,
+                        0.0
+                      ],
+                      [
+                        0.9669718742370605,
+                        0.0
+                      ],
+                      [
+                        1.1279000043869019,
+                        0.0
+                      ],
+                      [
+                        1.305553674697876,
+                        0.0
+                      ],
+                      [
+                        1.4332650899887085,
+                        0.0
+                      ],
+                      [
+                        1.600000023841858,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 121,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 3.547754104382683e-11,
+                "momentum": [
+                  -2.9179184366512345e-06,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16741254925727844,
+                        0.0
+                      ],
+                      [
+                        0.2940964698791504,
+                        0.0
+                      ],
+                      [
+                        0.4729193150997162,
+                        0.0
+                      ],
+                      [
+                        0.6345793604850769,
+                        0.0
+                      ],
+                      [
+                        0.8006948828697205,
+                        0.0
+                      ],
+                      [
+                        0.965277910232544,
+                        0.0
+                      ],
+                      [
+                        1.1262106895446777,
+                        0.0
+                      ],
+                      [
+                        1.3043667078018188,
+                        0.0
+                      ],
+                      [
+                        1.4321556091308594,
+                        0.0
+                      ],
+                      [
+                        1.600000023841858,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 151,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 3.6292528010628544e-11,
+                "momentum": [
+                  -3.08589483211108e-06,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16741254925727844,
+                        0.0
+                      ],
+                      [
+                        0.2940964698791504,
+                        0.0
+                      ],
+                      [
+                        0.4729193150997162,
+                        0.0
+                      ],
+                      [
+                        0.6345793604850769,
+                        0.0
+                      ],
+                      [
+                        0.8006948828697205,
+                        0.0
+                      ],
+                      [
+                        0.965277910232544,
+                        0.0
+                      ],
+                      [
+                        1.1262106895446777,
+                        0.0
+                      ],
+                      [
+                        1.3043667078018188,
+                        0.0
+                      ],
+                      [
+                        1.4321556091308594,
+                        0.0
+                      ],
+                      [
+                        1.600000023841858,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 181,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16741254925727844,
+                        0.0
+                      ],
+                      [
+                        0.2940964698791504,
+                        0.0
+                      ],
+                      [
+                        0.4729193150997162,
+                        0.0
+                      ],
+                      [
+                        0.6345793604850769,
+                        0.0
+                      ],
+                      [
+                        0.8006948828697205,
+                        0.0
+                      ],
+                      [
+                        0.965277910232544,
+                        0.0
+                      ],
+                      [
+                        1.1262106895446777,
+                        0.0
+                      ],
+                      [
+                        1.3043667078018188,
+                        0.0
+                      ],
+                      [
+                        1.4321556091308594,
+                        0.0
+                      ],
+                      [
+                        1.600000023841858,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 211,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.8181818723678589,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16741254925727844,
+                        0.0
+                      ],
+                      [
+                        0.2940964698791504,
+                        0.0
+                      ],
+                      [
+                        0.4729193150997162,
+                        0.0
+                      ],
+                      [
+                        0.6345793604850769,
+                        0.0
+                      ],
+                      [
+                        0.8006948828697205,
+                        0.0
+                      ],
+                      [
+                        0.965277910232544,
+                        0.0
+                      ],
+                      [
+                        1.1262106895446777,
+                        0.0
+                      ],
+                      [
+                        1.3043667078018188,
+                        0.0
+                      ],
+                      [
+                        1.4321556091308594,
+                        0.0
+                      ],
+                      [
+                        1.600000023841858,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 240,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 16.233999252319336,
+                "momentum": [
+                  -4.206380844116211,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.16581587493419647,
+                        0.0
+                      ],
+                      [
+                        0.29161667823791504,
+                        0.0
+                      ],
+                      [
+                        0.4680027365684509,
+                        0.0
+                      ],
+                      [
+                        0.6263734102249146,
+                        0.0
+                      ],
+                      [
+                        0.7880631685256958,
+                        0.0
+                      ],
+                      [
+                        0.9453375935554504,
+                        0.0
+                      ],
+                      [
+                        1.0985138416290283,
+                        0.0
+                      ],
+                      [
+                        1.257631778717041,
+                        0.0
+                      ],
+                      [
+                        1.382644534111023,
+                        0.0
+                      ],
+                      [
+                        1.529139757156372,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 241,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.15146033465862274,
+                "momentum": [
+                  0.47846707701683044,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.10002774000167847,
+                        0.0
+                      ],
+                      [
+                        0.20003804564476013,
+                        0.0
+                      ],
+                      [
+                        0.3000691831111908,
+                        0.0
+                      ],
+                      [
+                        0.40009090304374695,
+                        0.0
+                      ],
+                      [
+                        0.5001128911972046,
+                        0.0
+                      ],
+                      [
+                        0.6001307368278503,
+                        0.0
+                      ],
+                      [
+                        0.7001461982727051,
+                        0.0
+                      ],
+                      [
+                        0.8001588582992554,
+                        0.0
+                      ],
+                      [
+                        0.9001657962799072,
+                        0.0
+                      ],
+                      [
+                        1.00017249584198,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 271,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 5.102586328575853e-06,
+                "momentum": [
+                  0.0027771503664553165,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09988994151353836,
+                        0.0
+                      ],
+                      [
+                        0.19984911382198334,
+                        0.0
+                      ],
+                      [
+                        0.29972565174102783,
+                        0.0
+                      ],
+                      [
+                        0.399639368057251,
+                        0.0
+                      ],
+                      [
+                        0.4995521008968353,
+                        0.0
+                      ],
+                      [
+                        0.5994814038276672,
+                        0.0
+                      ],
+                      [
+                        0.6994196176528931,
+                        0.0
+                      ],
+                      [
+                        0.799369752407074,
+                        0.0
+                      ],
+                      [
+                        0.899341881275177,
+                        0.0
+                      ],
+                      [
+                        0.9993155598640442,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 301,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 3.235598171613674e-07,
+                "momentum": [
+                  -0.0006993323913775384,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.10000084340572357,
+                        0.0
+                      ],
+                      [
+                        0.20000115036964417,
+                        0.0
+                      ],
+                      [
+                        0.3000021278858185,
+                        0.0
+                      ],
+                      [
+                        0.40000277757644653,
+                        0.0
+                      ],
+                      [
+                        0.500003457069397,
+                        0.0
+                      ],
+                      [
+                        0.6000040173530579,
+                        0.0
+                      ],
+                      [
+                        0.700004518032074,
+                        0.0
+                      ],
+                      [
+                        0.8000048995018005,
+                        0.0
+                      ],
+                      [
+                        0.9000051021575928,
+                        0.0
+                      ],
+                      [
+                        1.0000052452087402,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 331,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 361,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 391,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 421,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 451,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 481,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 511,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 541,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 571,
+              "structural_rest_length_sum": 1.0
+            },
+            {
+              "max_plastic_strain": 0.0,
+              "soft_body_count": 1,
+              "state": {
+                "angular_momentum_origin": 0.0,
+                "cells": 0,
+                "dynamic_particle_mass": 0.9090909957885742,
+                "edges": 19,
+                "finite": true,
+                "kinetic_energy": 0.0,
+                "momentum": [
+                  0.0,
+                  0.0
+                ],
+                "particles": 11,
+                "pieces": [
+                  {
+                    "cells": 0,
+                    "edges": 19,
+                    "handle": [
+                      0,
+                      0
+                    ],
+                    "particles": 11,
+                    "positions": [
+                      [
+                        0.0,
+                        0.0
+                      ],
+                      [
+                        0.09999980032444,
+                        0.0
+                      ],
+                      [
+                        0.19999971985816956,
+                        0.0
+                      ],
+                      [
+                        0.29999953508377075,
+                        0.0
+                      ],
+                      [
+                        0.39999935030937195,
+                        0.0
+                      ],
+                      [
+                        0.49999919533729553,
+                        0.0
+                      ],
+                      [
+                        0.5999990701675415,
+                        0.0
+                      ],
+                      [
+                        0.6999989151954651,
+                        0.0
+                      ],
+                      [
+                        0.7999988794326782,
+                        0.0
+                      ],
+                      [
+                        0.8999988436698914,
+                        0.0
+                      ],
+                      [
+                        0.9999988079071045,
+                        0.0
+                      ]
+                    ],
+                    "rest_volume": -0.0,
+                    "topology_version": 0,
+                    "volume": -0.0
+                  }
+                ],
+                "soft_bodies": 1
+              },
+              "step": 600,
+              "structural_rest_length_sum": 1.0
+            }
+          ],
+          "effective_threads": 1,
+          "final_soft": {
+            "angular_momentum_origin": 0.0,
+            "cells": 0,
+            "dynamic_particle_mass": 0.9090909957885742,
+            "edges": 19,
+            "finite": true,
+            "kinetic_energy": 0.0,
+            "momentum": [
+              0.0,
+              0.0
+            ],
+            "particles": 11,
+            "pieces": [
+              {
+                "cells": 0,
+                "edges": 19,
+                "handle": [
+                  0,
+                  0
+                ],
+                "particles": 11,
+                "positions": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.09999980032444,
+                    0.0
+                  ],
+                  [
+                    0.19999971985816956,
+                    0.0
+                  ],
+                  [
+                    0.29999953508377075,
+                    0.0
+                  ],
+                  [
+                    0.39999935030937195,
+                    0.0
+                  ],
+                  [
+                    0.49999919533729553,
+                    0.0
+                  ],
+                  [
+                    0.5999990701675415,
+                    0.0
+                  ],
+                  [
+                    0.6999989151954651,
+                    0.0
+                  ],
+                  [
+                    0.7999988794326782,
+                    0.0
+                  ],
+                  [
+                    0.8999988436698914,
+                    0.0
+                  ],
+                  [
+                    0.9999988079071045,
+                    0.0
+                  ]
+                ],
+                "rest_volume": -0.0,
+                "topology_version": 0,
+                "volume": -0.0
+              }
+            ],
+            "soft_bodies": 1
+          },
+          "first_tear_step": null,
+          "state_trace_sha256": "e0edc98defc4e06e05c3acb1c05dc43421007f802539c286c4cc55cf8b79a8ef",
+          "timings": {
+            "ccd_us": {
+              "count": 300,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "p99": 0.0,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.0
+            },
+            "collision_detection_us": {
+              "count": 300,
+              "mean": 0.6639200000000004,
+              "median": 0.59,
+              "min": 0.56,
+              "p95": 0.9434000000000001,
+              "p99": 1.5044199999999979,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 1.953
+            },
+            "constraint_maintenance_us": {
+              "count": 300,
+              "mean": 0.03827333333333317,
+              "median": 0.03,
+              "min": 0.029,
+              "p95": 0.041,
+              "p99": 0.08,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 1.142
+            },
+            "island_construction_us": {
+              "count": 300,
+              "mean": 0.0721166666666665,
+              "median": 0.06,
+              "min": 0.049,
+              "p95": 0.12100000000000001,
+              "p99": 0.16049999999999956,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.522
+            },
+            "pipeline_us": {
+              "count": 300,
+              "mean": 3.7737166666666737,
+              "median": 1.613,
+              "min": 1.553,
+              "p95": 13.097500000000002,
+              "p99": 16.455619999999993,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 35.316
+            },
+            "solver_us": {
+              "count": 300,
+              "mean": 1.8449333333333102,
+              "median": 0.03,
+              "min": 0.02,
+              "p95": 10.379,
+              "p99": 11.318299999999994,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 30.747000000000003
+            },
+            "update_us": {
+              "count": 300,
+              "mean": 0.10891666666666609,
+              "median": 0.081,
+              "min": 0.08,
+              "p95": 0.22005000000000002,
+              "p99": 0.27050999999999953,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 0.39000000000000007
+            },
+            "user_changes_us": {
+              "count": 300,
+              "mean": 0.2792000000000003,
+              "median": 0.152,
+              "min": 0.13899999999999998,
+              "p95": 0.25,
+              "p99": 0.4317099999999993,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 31.7
+            },
+            "wall_step_us": {
+              "count": 300,
+              "mean": 13.52468333333332,
+              "median": 9.718,
+              "min": 9.337,
+              "p95": 24.44360000000001,
+              "p99": 51.49891999999994,
+              "percentile_method": "linear interpolation (n-1)*q",
+              "worst": 112.11
+            }
+          }
+        },
+        "schema_version": 1,
+        "seed": 3721,
+        "status": "Draft/HOLD"
+      },
+      "stdout_unparsed": null,
+      "parse_error": null,
+      "stderr": ""
+    }
+  ]
+}

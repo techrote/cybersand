@@ -1,0 +1,1712 @@
+{
+  "schema": "addon-commit-inventory/v1",
+  "baseline": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+  "candidate": "7bd25b62de20078419f059e6a157df5ded350902",
+  "commits": [
+    {
+      "sha": "7e28a04931db01a133d968515aa978a575705fa1",
+      "author_date": "2026-08-10T13:00:07+02:00",
+      "committer_date": "2026-08-10T13:00:07+02:00",
+      "subject": "add rapier profiler",
+      "body": "",
+      "files": [
+        {
+          "added": "118",
+          "deleted": "0",
+          "path": "Cargo.lock"
+        },
+        {
+          "added": "3",
+          "deleted": "1",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "87",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/engine_compare.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/engine_compare.tscn"
+        },
+        {
+          "added": "76",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/scaling_bench.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/scaling_bench.tscn"
+        },
+        {
+          "added": "24",
+          "deleted": "5",
+          "path": "src/rapier_wrapper/physics_world.rs"
+        },
+        {
+          "added": "190",
+          "deleted": "11",
+          "path": "src/servers/rapier_profiler.rs"
+        },
+        {
+          "added": "11",
+          "deleted": "1",
+          "path": "src/servers/rapier_project_settings.rs"
+        },
+        {
+          "added": "6",
+          "deleted": "2",
+          "path": "src/spaces/rapier_space.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/7e28a04931db01a133d968515aa978a575705fa1"
+    },
+    {
+      "sha": "641585de3467a898b99320b84b52afd1203e617d",
+      "author_date": "2026-08-14T15:21:19+02:00",
+      "committer_date": "2026-08-14T15:21:19+02:00",
+      "subject": "update godot rapier physics star count",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "0",
+          "path": "README.md"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/641585de3467a898b99320b84b52afd1203e617d"
+    },
+    {
+      "sha": "85326f970ed5fdb2b09c332548fb1c56e490ab8b",
+      "author_date": "2026-08-28T22:52:12+03:00",
+      "committer_date": "2026-08-28T22:52:12+03:00",
+      "subject": "Fixes to area vs area. Ghost collision fix for compound shape. and other fixes. (#620)",
+      "body": "- Fix https://github.com/appsinacup/godot-rapier-physics/issues/617\n- WIP on for ghost collisions for regular shape (eg. not polyline).\nhttps://github.com/dimforge/parry/pull/442 . Needs parry PR to be\nmerged.\n- Fix https://github.com/appsinacup/godot-rapier-physics/issues/621\n- Fix https://github.com/appsinacup/godot-rapier-physics/issues/616",
+      "files": [
+        {
+          "added": "14",
+          "deleted": "0",
+          "path": ".cargo/config.toml"
+        },
+        {
+          "added": "16",
+          "deleted": "1",
+          "path": ".github/actions/build/action.yml"
+        },
+        {
+          "added": "20",
+          "deleted": "0",
+          "path": ".github/workflows/linux_builds.yml"
+        },
+        {
+          "added": "7",
+          "deleted": "0",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "3",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CharacterBody/character_body_2d.tscn"
+        },
+        {
+          "added": "79",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CharacterBody/tests/character_body_2d/steepening_slope.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CharacterBody/tests/character_body_2d/steepening_slope.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CharacterBody/tests/character_body_2d/steepening_slope.tscn"
+        },
+        {
+          "added": "3",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/CollisionShape/collision_shape_2d.tscn"
+        },
+        {
+          "added": "80",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/decomposed_polygon_seam.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/decomposed_polygon_seam.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/decomposed_polygon_seam.tscn"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/DirectSpaceState/direct_space_state_2d.tscn"
+        },
+        {
+          "added": "88",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/compound_shape_indices.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/compound_shape_indices.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/compound_shape_indices.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/engine_compare.gd.uid"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/performance/scaling_bench.gd.uid"
+        },
+        {
+          "added": "12",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/area_3d.tscn"
+        },
+        {
+          "added": "82",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/monitor_direction.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/monitor_direction.tscn"
+        },
+        {
+          "added": "85",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/runtime_scale.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/runtime_scale.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/runtime_scale.tscn"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/CollisionShape/collision_shape_3d.tscn"
+        },
+        {
+          "added": "78",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/decomposed_polygon_seam.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/decomposed_polygon_seam.tscn"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/RigidBody/rigid_body_3d.tscn"
+        },
+        {
+          "added": "151",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_property_changes.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_property_changes.tscn"
+        },
+        {
+          "added": "54",
+          "deleted": "5",
+          "path": "src/bodies/rapier_area.rs"
+        },
+        {
+          "added": "4",
+          "deleted": "13",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "105",
+          "deleted": "0",
+          "path": "src/bodies/rapier_collision_object_base.rs"
+        },
+        {
+          "added": "155",
+          "deleted": "11",
+          "path": "src/bodies/rapier_collision_object_impl.rs"
+        },
+        {
+          "added": "12",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/body.rs"
+        },
+        {
+          "added": "85",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/collider.rs"
+        },
+        {
+          "added": "9",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/query.rs"
+        },
+        {
+          "added": "27",
+          "deleted": "6",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        },
+        {
+          "added": "4",
+          "deleted": "2",
+          "path": "src/shapes/rapier_heightmap_shape_3d.rs"
+        },
+        {
+          "added": "103",
+          "deleted": "2",
+          "path": "src/spaces/rapier_direct_space_state_impl.rs"
+        },
+        {
+          "added": "307",
+          "deleted": "254",
+          "path": "src/spaces/rapier_space_body_helper.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/85326f970ed5fdb2b09c332548fb1c56e490ab8b"
+    },
+    {
+      "sha": "4c84afb988fead7dbf8a4c709715a7cfd9a315e3",
+      "author_date": "2026-08-29T15:44:19+03:00",
+      "committer_date": "2026-08-29T15:44:19+03:00",
+      "subject": "disable the parry fix.",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "0",
+          "path": "src/bodies/rapier_collision_object_base.rs"
+        },
+        {
+          "added": "13",
+          "deleted": "10",
+          "path": "src/spaces/rapier_direct_space_state_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4c84afb988fead7dbf8a4c709715a7cfd9a315e3"
+    },
+    {
+      "sha": "dc15d31c817f31365308d3720f7289342a4660c5",
+      "author_date": "2026-08-30T14:47:15+03:00",
+      "committer_date": "2026-08-30T14:47:15+03:00",
+      "subject": "Fix compond nested colliders (#623)",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "8",
+          "path": "Cargo.lock"
+        },
+        {
+          "added": "9",
+          "deleted": "6",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/CollisionShape/collision_shape_2d.tscn"
+        },
+        {
+          "added": "202",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_composite_shapes.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_composite_shapes.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_composite_shapes.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "123",
+          "deleted": "42",
+          "path": "src/bodies/rapier_collision_object_base.rs"
+        },
+        {
+          "added": "81",
+          "deleted": "49",
+          "path": "src/bodies/rapier_collision_object_impl.rs"
+        },
+        {
+          "added": "88",
+          "deleted": "21",
+          "path": "src/rapier_wrapper/collider.rs"
+        },
+        {
+          "added": "76",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/shape.rs"
+        },
+        {
+          "added": "7",
+          "deleted": "3",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        },
+        {
+          "added": "19",
+          "deleted": "20",
+          "path": "src/spaces/rapier_direct_space_state_impl.rs"
+        },
+        {
+          "added": "5",
+          "deleted": "11",
+          "path": "src/spaces/rapier_space_body_helper.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/dc15d31c817f31365308d3720f7289342a4660c5"
+    },
+    {
+      "sha": "d6f7a3faccc9c1adbc43ff197d38277084a0db93",
+      "author_date": "2026-08-30T15:46:14+03:00",
+      "committer_date": "2026-08-30T15:46:14+03:00",
+      "subject": "update version to latest",
+      "body": "",
+      "files": [
+        {
+          "added": "2",
+          "deleted": "0",
+          "path": "CHANGELOG.md"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/d6f7a3faccc9c1adbc43ff197d38277084a0db93"
+    },
+    {
+      "sha": "0cd266c5c323635e5e60280e8ae4cef2f4ef9a5a",
+      "author_date": "2026-09-04T15:30:23+03:00",
+      "committer_date": "2026-09-04T15:30:23+03:00",
+      "subject": "mention balaur in the readme",
+      "body": "",
+      "files": [
+        {
+          "added": "8",
+          "deleted": "0",
+          "path": "README.md"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/0cd266c5c323635e5e60280e8ae4cef2f4ef9a5a"
+    },
+    {
+      "sha": "d91e9ea4e4f3b74320bf1aebb91795506975baf3",
+      "author_date": "2026-09-08T06:49:24+02:00",
+      "committer_date": "2026-09-08T07:49:24+03:00",
+      "subject": "ide: remove reference to nonexisting script (#632)",
+      "body": "",
+      "files": [
+        {
+          "added": "0",
+          "deleted": "4",
+          "path": ".vscode/settings.json"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/d91e9ea4e4f3b74320bf1aebb91795506975baf3"
+    },
+    {
+      "sha": "faa72e15b330cd2305e92eda3ed7024fdad92149",
+      "author_date": "2026-09-08T21:21:46+02:00",
+      "committer_date": "2026-09-08T22:21:46+03:00",
+      "subject": "test: add (failing) test for 2d fluids (#631)",
+      "body": "It seems fluid collisions broke recently and the test suite couldn't\ncatch it",
+      "files": [
+        {
+          "added": "9",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/fluid_2d.tscn"
+        },
+        {
+          "added": "30",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/collision_detection.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/collision_detection.gd.uid"
+        },
+        {
+          "added": "41",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/collision_detection.tscn"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/faa72e15b330cd2305e92eda3ed7024fdad92149"
+    },
+    {
+      "sha": "c593136428e5aa6c37d2141ed2f0db8ab50848fc",
+      "author_date": "2026-09-08T22:57:01+03:00",
+      "committer_date": "2026-09-08T22:57:01+03:00",
+      "subject": "fix layers not working. Also add version query API (#633)",
+      "body": "- Fixes https://github.com/appsinacup/godot-rapier-physics/issues/629\n- Fixes https://github.com/appsinacup/godot-rapier-physics/issues/628\n- Fixes https://github.com/appsinacup/godot-rapier-physics/issues/627",
+      "files": [
+        {
+          "added": "5",
+          "deleted": "3",
+          "path": ".github/workflows/test_checks.yml"
+        },
+        {
+          "added": "9",
+          "deleted": "0",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "Cargo.lock"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "README.md"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin2d/addons/godot-rapier2d/plugin.info.cfg"
+        },
+        {
+          "added": "59",
+          "deleted": "0",
+          "path": "bin2d/tests/features/Version/tests/2d/version_api.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/features/Version/tests/2d/version_api.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/features/Version/tests/2d/version_api.tscn"
+        },
+        {
+          "added": "9",
+          "deleted": "0",
+          "path": "bin2d/tests/features/Version/version_2d.tscn"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/CollisionShape/collision_shape_2d.tscn"
+        },
+        {
+          "added": "155",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_grows_with_shapes.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_grows_with_shapes.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/CollisionShape/tests/2d/compound_grows_with_shapes.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin3d/addons/godot-rapier3d/plugin.info.cfg"
+        },
+        {
+          "added": "59",
+          "deleted": "0",
+          "path": "bin3d/tests/features/Version/tests/3d/version_api.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/features/Version/tests/3d/version_api.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/features/Version/tests/3d/version_api.tscn"
+        },
+        {
+          "added": "9",
+          "deleted": "0",
+          "path": "bin3d/tests/features/Version/version_3d.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/Area/tests/3d/monitor_direction.gd.uid"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/CollisionShape/collision_shape_3d.tscn"
+        },
+        {
+          "added": "76",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/compound_grows_with_shapes.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/compound_grows_with_shapes.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/compound_grows_with_shapes.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CollisionShape/tests/3d/decomposed_polygon_seam.gd.uid"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_property_changes.gd.uid"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "17",
+          "deleted": "0",
+          "path": "src/bodies/rapier_collision_object_base.rs"
+        },
+        {
+          "added": "16",
+          "deleted": "16",
+          "path": "src/bodies/rapier_collision_object_impl.rs"
+        },
+        {
+          "added": "31",
+          "deleted": "17",
+          "path": "src/rapier_wrapper/collider.rs"
+        },
+        {
+          "added": "2",
+          "deleted": "1",
+          "path": "src/servers/mod.rs"
+        },
+        {
+          "added": "8",
+          "deleted": "0",
+          "path": "src/servers/rapier_physics_server_extra.rs"
+        },
+        {
+          "added": "3",
+          "deleted": "4",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c593136428e5aa6c37d2141ed2f0db8ab50848fc"
+    },
+    {
+      "sha": "9d932ebaef56c61010f6bde801c13ddceb290078",
+      "author_date": "2026-09-09T07:12:13+02:00",
+      "committer_date": "2026-09-09T08:12:13+03:00",
+      "subject": "fluid2d: fix canvas layer cutting off (#636)",
+      "body": "This is another change I had to make in my project so that fluids are\nrendered properly.\n\nI've also added a sample with a fluid simulation + a moving camera.\n\nvibeslop disclosure: I originally had AI find the fix, though then\nreworked it a bit\n\n-----\n\ncomparison before / after:\n\n\nhttps://github.com/user-attachments/assets/c4f5e429-a089-42ab-9017-49318ebefb45",
+      "files": [
+        {
+          "added": "2",
+          "deleted": "4",
+          "path": "bin2d/addons/godot-rapier2d/fluid_2d_renderer.gd"
+        },
+        {
+          "added": "5",
+          "deleted": "5",
+          "path": "bin2d/addons/godot-rapier2d/fluid_2d_shader_renderer.gd"
+        },
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "bin2d/project.godot"
+        },
+        {
+          "added": "82",
+          "deleted": "0",
+          "path": "bin2d/samples/fluid_rendering/fluid_shader.tscn"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/9d932ebaef56c61010f6bde801c13ddceb290078"
+    },
+    {
+      "sha": "c82969a71fe10e139444de40651a50c621a65679",
+      "author_date": "2026-09-09T07:13:45+02:00",
+      "committer_date": "2026-09-09T08:13:45+03:00",
+      "subject": "lint / autoformat Rust code (#634)",
+      "body": "Sorry for the PR spam; I'm mostly trying to keep as few changes as\npossible from upstream, and with the way the scripts for linting etc.\nare configured these changes would always be automatically made when\nrunning the dev build script for example.",
+      "files": [
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "src/shapes/rapier_capsule_shape.rs"
+        },
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "src/shapes/rapier_circle_shape.rs"
+        },
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "src/shapes/rapier_concave_polygon_shape.rs"
+        },
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "src/shapes/rapier_convex_polygon_shape.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c82969a71fe10e139444de40651a50c621a65679"
+    },
+    {
+      "sha": "eaf7163addc955e56d46b616e769aab58d4668e9",
+      "author_date": "2026-09-09T07:17:08+02:00",
+      "committer_date": "2026-09-09T08:17:08+03:00",
+      "subject": "scripts: support windows/cygwin (#635)",
+      "body": "cygwin ships with Git for Windows, so most Windows dev machines should\nhave this.\n\nI considered rewriting the scripts to use a command runner like\ncasey/just or cargo-make, but tbh this suffices.\n\n- For the web-wasm script I removed the Linux path as it seems to have\nnot actually build a wasm target.\n- The test.sh script seems to have been broken without the --scene\nparameter. Maybe the Godot CLI changed over time here.",
+      "files": [
+        {
+          "added": "8",
+          "deleted": "3",
+          "path": "scripts/build-dev-2d-f64.sh"
+        },
+        {
+          "added": "6",
+          "deleted": "6",
+          "path": "scripts/build-dev-2d-web.sh"
+        },
+        {
+          "added": "7",
+          "deleted": "2",
+          "path": "scripts/build-dev-2d.sh"
+        },
+        {
+          "added": "8",
+          "deleted": "3",
+          "path": "scripts/build-dev-3d.sh"
+        },
+        {
+          "added": "3",
+          "deleted": "1",
+          "path": "scripts/test.sh"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/eaf7163addc955e56d46b616e769aab58d4668e9"
+    },
+    {
+      "sha": "9b59cb598abfb1a4d8711ccb59fc9d52c1d91da1",
+      "author_date": "2026-09-15T16:31:38+02:00",
+      "committer_date": "2026-09-15T17:31:38+03:00",
+      "subject": "test: add test for fluid data having the same length (#639)",
+      "body": "I've run into an issue where the remaining time array seems to have a\ndifferent length than the other data buffers (meaning that some points\nseem to have no time associated with them).\n\nI had a look at the code, but I couldn't spot any obvious place where\nthe length of the points array is changed, but time array isn't kept in\nsynch.",
+      "files": [
+        {
+          "added": "3",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/fluid_2d.tscn"
+        },
+        {
+          "added": "29",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/iterate_on_data.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/iterate_on_data.gd.uid"
+        },
+        {
+          "added": "15",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Fluid/tests/iterate_on_data.tscn"
+        },
+        {
+          "added": "6",
+          "deleted": "7",
+          "path": "src/fluids/fluid_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/9b59cb598abfb1a4d8711ccb59fc9d52c1d91da1"
+    },
+    {
+      "sha": "8d014213cbaef96f1d0313a36d627cd2ce6d88ec",
+      "author_date": "2026-09-15T20:34:59+03:00",
+      "committer_date": "2026-09-15T20:34:59+03:00",
+      "subject": "Update README.md",
+      "body": "",
+      "files": [
+        {
+          "added": "9",
+          "deleted": "1",
+          "path": "README.md"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/8d014213cbaef96f1d0313a36d627cd2ce6d88ec"
+    },
+    {
+      "sha": "461abdeb329e81a5eea95eff9ff4e308bf0dbe26",
+      "author_date": "2026-09-29T22:10:03+02:00",
+      "committer_date": "2026-09-29T22:10:03+02:00",
+      "subject": "Update to latest parry/rapier (#637)",
+      "body": "",
+      "files": [
+        {
+          "added": "2",
+          "deleted": "0",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "added": "34",
+          "deleted": "34",
+          "path": "Cargo.lock"
+        },
+        {
+          "added": "13",
+          "deleted": "19",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "14",
+          "deleted": "1",
+          "path": "README.md"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin2d/addons/godot-rapier2d/plugin.info.cfg"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/Area/area_2d.tscn"
+        },
+        {
+          "added": "73",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/world_boundary_mask.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/world_boundary_mask.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/world_boundary_mask.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin3d/addons/godot-rapier3d/plugin.info.cfg"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "src/rapier_wrapper/collider.rs"
+        },
+        {
+          "added": "2",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/event_handler.rs"
+        },
+        {
+          "added": "22",
+          "deleted": "16",
+          "path": "src/rapier_wrapper/physics_hooks.rs"
+        },
+        {
+          "added": "7",
+          "deleted": "0",
+          "path": "src/rapier_wrapper/physics_world.rs"
+        },
+        {
+          "added": "5",
+          "deleted": "1",
+          "path": "src/rapier_wrapper/query.rs"
+        },
+        {
+          "added": "23",
+          "deleted": "10",
+          "path": "src/rapier_wrapper/separation_ray_dispatcher.rs"
+        },
+        {
+          "added": "3",
+          "deleted": "4",
+          "path": "src/spaces/rapier_direct_space_state_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/461abdeb329e81a5eea95eff9ff4e308bf0dbe26"
+    },
+    {
+      "sha": "ea14c11668ded37953610c1e48cbda135785a9c9",
+      "author_date": "2026-10-02T09:46:34+02:00",
+      "committer_date": "2026-10-02T09:46:34+02:00",
+      "subject": "Update iterate_on_data.gd",
+      "body": "",
+      "files": [
+        {
+          "added": "2",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/Fluid/tests/iterate_on_data.gd"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/ea14c11668ded37953610c1e48cbda135785a9c9"
+    },
+    {
+      "sha": "29ce4faf410a2026b49c875d107ff228f4e334f6",
+      "author_date": "2026-10-12T13:24:28-07:00",
+      "committer_date": "2026-10-12T22:24:28+02:00",
+      "subject": "keep area space overrides until last body shape exits the area (#643)",
+      "body": "# Keep area space overrides until the last shape exits\n\nThis fixes a bug where an Area's space overrides are being removed on\nmulti-shape bodies as soon as the first body shape exits the area\ninstead of when the last body shape exits the area. It also fixes space\noverrides staying on bodies after the Area is removed from the tree.\n\nFixes #645\n\n## Example of the bug\n\nGiven an Area with space overrides:\n\n```\nvar area = Area2D.new()\n\narea.linear_damp_space_override = Area2D.SPACE_OVERRIDE_COMBINE\narea.linear_damp = 0.5\n\narea.gravity_space_override = Area2D.SPACE_OVERRIDE_COMBINE\narea.gravity_point = false\narea.gravity_direction = Vector2.RIGHT\n\nadd_child(area)\n```\n\nIf a Rigidbody composed of multiple shapes enters the area, the area's\nspace overrides apply as soon as the first body shape enters the area,\nwhich makes sense. However on exiting, `remove_area` is called as each\nshape exits, and the area space override is disabled immediately.\n\nThis means that the space override is disabled before the body fully\nexits the area.\n\nIt also means that `SPACE_OVERRIDE_COMBINE` overrides stack, since\n`add_area` is called for every shape that enters. A Rigidbody with 2\nshapes inside the area above gets a linear damp of 1.0 instead of 0.5.\n\n## Removing the area from the tree\n\nWhen an Area is removed from the tree, Godot calls `area_set_space` with\nan empty space. `area_set_space` cleared the area's monitored objects\nwithout removing the area from the bodies inside it, so those bodies\nkept the area's space overrides after the area was gone. This happens\nwith single-shape bodies too.\n\n## Fix\n\nThe fix adds a counter to `IdWithPriority` that increments on every\n`add_area` and decrements on every `remove_area`. Only when the counter\nreaches 0 is the area space override actually disabled.\n\n`area_set_space` now calls `disable_space_override` before the area's\nspace changes, so the bodies inside it release the area's space\noverrides.",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/Area/area_2d.tscn"
+        },
+        {
+          "added": "135",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/space_override_multi_shape.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/space_override_multi_shape.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/Area/tests/2d/space_override_multi_shape.tscn"
+        },
+        {
+          "added": "84",
+          "deleted": "7",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "13",
+          "deleted": "0",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/29ce4faf410a2026b49c875d107ff228f4e334f6"
+    },
+    {
+      "sha": "4179137422a24c4318d1fcf7d0d71c954319fcdf",
+      "author_date": "2026-10-12T22:24:37+02:00",
+      "committer_date": "2026-10-12T22:24:37+02:00",
+      "subject": "Fix Shape2D collision with a shared resource (#650)",
+      "body": "Fixes #648.\n\nCalling `Shape2D.collide*()` with the same resource for both operands\npassed duplicate RIDs to `get_disjoint_mut`, which panicked before the\ncollision query could run. The query only needs immutable shape IDs, so\nthis change uses two immutable lookups and preserves the existing\n`false` result for missing shapes.\n\nThe new public-API regression coverage exercises distinct and shared\nshape resources across overlap, separation, motion, and\ncontact-returning variants.\n\nValidation:\n- `cargo fmt -- --check`\n- `cargo clippy --all-targets --features=single-dim2,api-4-7`\n- `cargo clippy --all-targets --features=single-dim3,api-4-7`\n- `cargo test --all-targets\n--features=single-dim2,test,register-docs,api-4-7` (75 passed)\n- `cargo test --all-targets --features=single-dim3,api-4-7` (52 passed)\n- Godot 4.7.2 2D unit suite (`UNIT TESTS STATUS: SUCCESS`)\n- Godot 4.7.2 full 2D regression scene (`STATUS: SUCCESS`, 236/239\nmonitors; the three suite-labelled expected failures remain)\n\nThis is an AI-assisted contribution. The failure was reproduced against\nv0.36.0, the patch was independently reviewed for RID aliasing and test\ncoverage, and the listed checks were run locally on macOS arm64.",
+      "files": [
+        {
+          "added": "5",
+          "deleted": "1",
+          "path": "bin2d/test/unit/api_tests.tscn"
+        },
+        {
+          "added": "70",
+          "deleted": "0",
+          "path": "bin2d/test/unit/test_shape.gd"
+        },
+        {
+          "added": "12",
+          "deleted": "4",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4179137422a24c4318d1fcf7d0d71c954319fcdf"
+    },
+    {
+      "sha": "455e480cb98a49861b0b9383d554d8b63eaf3979",
+      "author_date": "2026-10-12T22:27:09+02:00",
+      "committer_date": "2026-10-12T22:27:09+02:00",
+      "subject": "lint",
+      "body": "",
+      "files": [
+        {
+          "added": "3",
+          "deleted": "1",
+          "path": "src/rapier_wrapper/query.rs"
+        },
+        {
+          "added": "1",
+          "deleted": "3",
+          "path": "src/servers/rapier_math.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/455e480cb98a49861b0b9383d554d8b63eaf3979"
+    },
+    {
+      "sha": "4056ab9f5a41b26e545b1e70c882ace147eb8689",
+      "author_date": "2026-10-14T21:36:03+02:00",
+      "committer_date": "2026-10-14T21:36:03+02:00",
+      "subject": "feat: add `space_update_queries` to see moves before the next step (#652)",
+      "body": "## Add `space_update_queries` to see moves before the next step (#649)\n\nSpace queries only see bodies, areas and shapes as they were at the last\nstep. If a script moves a body with `body_set_state()` (or moves an\narea, or adds a body, or moves a shape within its body), raycasts and\nshape queries miss the change until the next `space_step`. Rollback\nnetcode needs those queries during a re-simulated tick, before the step.\n\nThis adds `space_update_queries(space)` to `RapierPhysicsServer2D` and\n`RapierPhysicsServer3D`:\n\n```gdscript\nPhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, xform)\nRapierPhysicsServer2D.space_update_queries(space)\nvar hits := space_state.intersect_shape(query)  # sees the body at xform\n```\n\n### What it does\n\n- Updates the colliders modified since the last step, and their\nbroad-phase AABBs, without stepping.\n- Kinematic bodies stay where they are until the step, as in Godot. A\nkinematic target isn't a position change.\n- Calling it or not doesn't change the simulation. Two changes make sure\nof that:\n- **Broad-phase restore.** The first call after a step saves a copy of\nthe broad phase, and the next step starts from that copy. The shape of\nthe tree depends on when its leaves are updated, and so does the order\nof the contact pairs the step finds.\n- **Collider order.** When a body is moved, its colliders are added to\nRapier's modified list right away. Rapier itself only adds them at the\nstep. That way the step sees the changes in the same order with or\nwithout the call.\n- Its cost grows with the size of the space: each call goes through\nevery collider, and the first call after a step copies the broad phase.\n\n### ⚠️ Breaking\n\nBinary (`RustBincode`) states exported with v0.36.0 can't be imported\nanymore, because the saved physics state gained a field. JSON exports\nstill import.\n\n### Tests\n\nNew 2D and 3D tests in `tests/nodes/DirectSpaceState`:\n\n- `update_queries_moves`: static bodies, rigid bodies and areas moved\nsince the step are found, and no longer found once moved away.\n- `update_queries_added`: added bodies, and shapes moved within a\nsingle-shape or compound body.\n- `update_queries_reused_index`: a new collider reusing a freed\ncollider's index is found, and the freed one isn't.\n- `update_queries_kinematic`: kinematic bodies only move at the step.\n- `update_queries_state`: the whole exported physics state after 300\nticks is the same with and without the call. In 2D it fails when either\nfix above is disabled.\n- `update_queries_rollback`: ticks re-simulate identically from\nsnapshots taken at any point of a tick, including JSON and binary\nexports.\n\nCloses #649\n\nThis is an AI assisted contribution",
+      "files": [
+        {
+          "added": "19",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/DirectSpaceState/direct_space_state_2d.tscn"
+        },
+        {
+          "added": "75",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_added.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_added.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_added.tscn"
+        },
+        {
+          "added": "66",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_kinematic.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_kinematic.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_kinematic.tscn"
+        },
+        {
+          "added": "91",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_moves.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_moves.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_moves.tscn"
+        },
+        {
+          "added": "84",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_reused_index.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_reused_index.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_reused_index.tscn"
+        },
+        {
+          "added": "146",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_rollback.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_rollback.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_rollback.tscn"
+        },
+        {
+          "added": "131",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_state.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_state.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/update_queries_state.tscn"
+        },
+        {
+          "added": "19",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/DirectSpaceState/direct_space_state_3d.tscn"
+        },
+        {
+          "added": "75",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_added.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_added.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_added.tscn"
+        },
+        {
+          "added": "66",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_kinematic.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_kinematic.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_kinematic.tscn"
+        },
+        {
+          "added": "91",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_moves.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_moves.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_moves.tscn"
+        },
+        {
+          "added": "84",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_reused_index.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_reused_index.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_reused_index.tscn"
+        },
+        {
+          "added": "146",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_rollback.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_rollback.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_rollback.tscn"
+        },
+        {
+          "added": "131",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_state.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_state.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/DirectSpaceState/tests/3d/update_queries_state.tscn"
+        },
+        {
+          "added": "20",
+          "deleted": "4",
+          "path": "src/rapier_wrapper/body.rs"
+        },
+        {
+          "added": "107",
+          "deleted": "20",
+          "path": "src/rapier_wrapper/physics_world.rs"
+        },
+        {
+          "added": "16",
+          "deleted": "0",
+          "path": "src/servers/rapier_physics_server_extra.rs"
+        },
+        {
+          "added": "19",
+          "deleted": "3",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/4056ab9f5a41b26e545b1e70c882ace147eb8689"
+    },
+    {
+      "sha": "1a0b6940250e3e6076c798c1c8364408ac39506b",
+      "author_date": "2026-10-25T01:52:45+08:00",
+      "committer_date": "2026-10-24T19:52:45+02:00",
+      "subject": "Ship separate editor and export libraries (#646)",
+      "body": "Fixes #638 while preserving built-in help for Fluid2D/Fluid3D and the\nother extension classes in the editor.\n\nEach existing platform job builds two optimized libraries sequentially:\nan export library without `register-docs`, and an editor library with\nit. The artifacts are staged separately before Cargo replaces the\noutput, then packaged together; no matrix jobs are added. This covers\nnative/Web dynamic and static libraries, iOS framework metadata, macOS\nuniversal libraries, and signing of both macOS frameworks.\n\nThe `.gdextension` files put `editor.debug` entries first and load their\nlibraries from `bin/editor/`. Both debug and release exports keep the\noriginal `bin/` paths and omit documentation. This follows Godot's\n[ordered feature\nmatching](https://docs.godotengine.org/en/4.7/engine_details/engine_api/gdextension/gdextension_file.html).\nDevelopment scripts, local release scripts, integration-test builds, and\nbuild instructions follow the same layout.\n\nValidation:\n- `cargo fmt -- --config-path rustfmt.toml` and 2D/3D all-target Clippy,\nwith and without `register-docs`: pass, with three existing dead-code\nwarnings.\n- Real optimized Windows x86_64 2D builds of both variants: pass.\nFluid2D's description is present in the editor DLL and absent from the\nexport DLL.\n- Godot 4.7 headless editor loads the selected `bin/editor/` DLL. A\nfirst fresh-project import exited with `0xC0000005` during shutdown;\nsubsequent import/startup returned 0. This is not a complete\nexport-runtime test.\n- Actual packaging script exercised with distinct fixture payloads: 32\nplatform/dimension cases pass; ordered library selection: 96\neditor/debug-export/release-export cases pass. Shell/YAML checks and\ninstrumented composite staging cover zigbuild, macOS universal/static\nvariants, and Web profile/flags.\n- Actual macOS/iOS/Android/Linux/Web compilation, signing, and\nexported-game execution remain for upstream CI/platform validation.",
+      "files": [
+        {
+          "added": "26",
+          "deleted": "31",
+          "path": ".github/actions/build/action.yml"
+        },
+        {
+          "added": "3",
+          "deleted": "4",
+          "path": ".github/workflows/android_builds.yml"
+        },
+        {
+          "added": "4",
+          "deleted": "8",
+          "path": ".github/workflows/ios_builds.yml"
+        },
+        {
+          "added": "11",
+          "deleted": "10",
+          "path": ".github/workflows/linux_builds.yml"
+        },
+        {
+          "added": "19",
+          "deleted": "7",
+          "path": ".github/workflows/macos_builds.yml"
+        },
+        {
+          "added": "30",
+          "deleted": "19",
+          "path": ".github/workflows/test_checks.yml"
+        },
+        {
+          "added": "2",
+          "deleted": "4",
+          "path": ".github/workflows/web_builds.yml"
+        },
+        {
+          "added": "3",
+          "deleted": "5",
+          "path": ".github/workflows/windows_builds.yml"
+        },
+        {
+          "added": "12",
+          "deleted": "2",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "added": "5",
+          "deleted": "3",
+          "path": "README.md"
+        },
+        {
+          "added": "16",
+          "deleted": "0",
+          "path": "bin2d/addons/godot-rapier2d/godot-rapier2d.gdextension"
+        },
+        {
+          "added": "16",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/godot-rapier3d.gdextension"
+        },
+        {
+          "added": "7",
+          "deleted": "4",
+          "path": "scripts/build-dev-2d-f64.sh"
+        },
+        {
+          "added": "4",
+          "deleted": "5",
+          "path": "scripts/build-dev-2d-web.sh"
+        },
+        {
+          "added": "8",
+          "deleted": "5",
+          "path": "scripts/build-dev-2d.sh"
+        },
+        {
+          "added": "7",
+          "deleted": "4",
+          "path": "scripts/build-dev-3d.sh"
+        },
+        {
+          "added": "11",
+          "deleted": "2",
+          "path": "scripts/build-rel-2d.sh"
+        },
+        {
+          "added": "11",
+          "deleted": "2",
+          "path": "scripts/build-rel-3d.sh"
+        },
+        {
+          "added": "58",
+          "deleted": "0",
+          "path": "scripts/package-build.sh"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/1a0b6940250e3e6076c798c1c8364408ac39506b"
+    },
+    {
+      "sha": "85fa652af39bc69e0ff407f35f4de3f2d9f6f01d",
+      "author_date": "2026-11-08T16:27:16+01:00",
+      "committer_date": "2026-11-08T16:27:16+01:00",
+      "subject": "Build the CI test extension with serde-serialize (#661)",
+      "body": "",
+      "files": [
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": ".github/workflows/test_checks.yml"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/85fa652af39bc69e0ff407f35f4de3f2d9f6f01d"
+    },
+    {
+      "sha": "6e05053045873ce40ba2f55f6242866a16f5244f",
+      "author_date": "2026-11-08T16:27:20+01:00",
+      "committer_date": "2026-11-08T16:27:20+01:00",
+      "subject": "Fix character bodies losing the floor among many nearby bodies (#656)",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/CharacterBody/character_body_3d.tscn"
+        },
+        {
+          "added": "68",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CharacterBody/tests/character_body_3d/many_nearby_bodies.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CharacterBody/tests/character_body_3d/many_nearby_bodies.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/CharacterBody/tests/character_body_3d/many_nearby_bodies.tscn"
+        },
+        {
+          "added": "6",
+          "deleted": "24",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "7",
+          "deleted": "12",
+          "path": "src/rapier_wrapper/query.rs"
+        },
+        {
+          "added": "18",
+          "deleted": "43",
+          "path": "src/spaces/rapier_space_body_helper.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/6e05053045873ce40ba2f55f6242866a16f5244f"
+    },
+    {
+      "sha": "07fe274edc6f39345d70f433f58cd8754fd6d920",
+      "author_date": "2026-11-08T16:27:28+01:00",
+      "committer_date": "2026-11-08T16:27:28+01:00",
+      "subject": "Pass the body state and user data to force integration callbacks (#657)",
+      "body": "",
+      "files": [
+        {
+          "added": "3",
+          "deleted": "2",
+          "path": "bin2d/tests/nodes/RigidBody/rigid_body_2d.tscn"
+        },
+        {
+          "added": "64",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/force_integration_callback.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/force_integration_callback.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/force_integration_callback.tscn"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/RigidBody/rigid_body_3d.tscn"
+        },
+        {
+          "added": "64",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/force_integration_callback.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/force_integration_callback.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/force_integration_callback.tscn"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "src/bodies/rapier_body.rs"
+        },
+        {
+          "added": "8",
+          "deleted": "8",
+          "path": "src/spaces/rapier_space.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/07fe274edc6f39345d70f433f58cd8754fd6d920"
+    },
+    {
+      "sha": "b162df75b6db1afcb170119614f4f5d9a651a752",
+      "author_date": "2026-11-08T16:28:11+01:00",
+      "committer_date": "2026-11-08T16:28:11+01:00",
+      "subject": "Apply joint body and IK axis changes at runtime (#658)",
+      "body": "",
+      "files": [
+        {
+          "added": "3",
+          "deleted": "0",
+          "path": "bin2d/addons/godot-rapier2d/custom_nodes/rapier_damped_spring_joint_2d.gd"
+        },
+        {
+          "added": "8",
+          "deleted": "2",
+          "path": "bin2d/addons/godot-rapier2d/custom_nodes/rapier_fixed_joint_2d.gd"
+        },
+        {
+          "added": "3",
+          "deleted": "0",
+          "path": "bin2d/addons/godot-rapier2d/custom_nodes/rapier_groove_joint_2d.gd"
+        },
+        {
+          "added": "3",
+          "deleted": "0",
+          "path": "bin2d/addons/godot-rapier2d/custom_nodes/rapier_pin_joint_2d.gd"
+        },
+        {
+          "added": "8",
+          "deleted": "2",
+          "path": "bin2d/addons/godot-rapier2d/custom_nodes/rapier_rope_joint_2d.gd"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/RigidBody/rigid_body_2d.tscn"
+        },
+        {
+          "added": "61",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/runtime_joint_nodes.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/runtime_joint_nodes.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/RigidBody/tests/2d/runtime_joint_nodes.tscn"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_cone_twist_joint_3d.gd"
+        },
+        {
+          "added": "8",
+          "deleted": "2",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_fixed_joint_3d.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_generic_6dof_joint_3d.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_hinge_joint_3d.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_pin_joint_3d.gd"
+        },
+        {
+          "added": "8",
+          "deleted": "2",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_rope_joint_3d.gd"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/addons/godot-rapier3d/custom_nodes/rapier_slider_joint_3d.gd"
+        },
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin3d/tests/nodes/RigidBody/rigid_body_3d.tscn"
+        },
+        {
+          "added": "61",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_joint_nodes.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_joint_nodes.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin3d/tests/nodes/RigidBody/tests/3d/runtime_joint_nodes.tscn"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/b162df75b6db1afcb170119614f4f5d9a651a752"
+    },
+    {
+      "sha": "8c2b890eedf4d6e0d580340ccfdb3ed733a29d46",
+      "author_date": "2026-11-08T16:28:15+01:00",
+      "committer_date": "2026-11-08T16:28:15+01:00",
+      "subject": "Report resting contacts within rounding from rest_info (#659)",
+      "body": "",
+      "files": [
+        {
+          "added": "14",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/collide_shape_resting_contact.gd"
+        },
+        {
+          "added": "5",
+          "deleted": "5",
+          "path": "src/rapier_wrapper/query.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/8c2b890eedf4d6e0d580340ccfdb3ed733a29d46"
+    },
+    {
+      "sha": "233192e4f46d018550c8abfdc179508997029231",
+      "author_date": "2026-11-08T16:28:19+01:00",
+      "committer_date": "2026-11-08T16:28:19+01:00",
+      "subject": "Queue RID frees from other threads until the next step (#660)",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "1",
+          "path": "bin2d/tests/nodes/DirectSpaceState/direct_space_state_2d.tscn"
+        },
+        {
+          "added": "30",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/off_thread_free.gd"
+        },
+        {
+          "added": "1",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/off_thread_free.gd.uid"
+        },
+        {
+          "added": "6",
+          "deleted": "0",
+          "path": "bin2d/tests/nodes/DirectSpaceState/tests/2d/off_thread_free.tscn"
+        },
+        {
+          "added": "3",
+          "deleted": "4",
+          "path": "src/servers/rapier_physics_server_extra.rs"
+        },
+        {
+          "added": "24",
+          "deleted": "0",
+          "path": "src/servers/rapier_physics_server_impl.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/233192e4f46d018550c8abfdc179508997029231"
+    },
+    {
+      "sha": "c15cdae411de93229ad2691c8792e1a434d6c34e",
+      "author_date": "2026-11-08T16:36:12+01:00",
+      "committer_date": "2026-11-08T16:36:12+01:00",
+      "subject": "Add a project setting for the solver thread count (#662)",
+      "body": "",
+      "files": [
+        {
+          "added": "16",
+          "deleted": "7",
+          "path": "src/servers/rapier_project_settings.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c15cdae411de93229ad2691c8792e1a434d6c34e"
+    },
+    {
+      "sha": "c824e6ceef5b769f9659603415a7fe8538ebe0d9",
+      "author_date": "2026-11-08T18:03:38+01:00",
+      "committer_date": "2026-11-08T18:03:38+01:00",
+      "subject": "Release v0.36.1 and update dependencies",
+      "body": "",
+      "files": [
+        {
+          "added": "23",
+          "deleted": "0",
+          "path": "CHANGELOG.md"
+        },
+        {
+          "added": "95",
+          "deleted": "98",
+          "path": "Cargo.lock"
+        },
+        {
+          "added": "9",
+          "deleted": "13",
+          "path": "Cargo.toml"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "README.md"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin2d/addons/godot-rapier2d/plugin.info.cfg"
+        },
+        {
+          "added": "1",
+          "deleted": "1",
+          "path": "bin3d/addons/godot-rapier3d/plugin.info.cfg"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c824e6ceef5b769f9659603415a7fe8538ebe0d9"
+    },
+    {
+      "sha": "350cbf2a724d7476c71646d12ba506383c816047",
+      "author_date": "2026-11-19T19:41:50+01:00",
+      "committer_date": "2026-11-19T19:41:50+01:00",
+      "subject": "fix lint and sign error. (#667)",
+      "body": "- Fixes https://github.com/appsinacup/godot-rapier-physics/issues/666\n- For signing, I had on my apple developer page something I needed to\naccept, and I believe that's why it failed, but remains to be seen.",
+      "files": [
+        {
+          "added": "0",
+          "deleted": "1",
+          "path": "src/bodies/rapier_collision_object_impl.rs"
+        },
+        {
+          "added": "6",
+          "deleted": "6",
+          "path": "src/rapier_wrapper/fluid.rs"
+        },
+        {
+          "added": "4",
+          "deleted": "4",
+          "path": "src/spaces/rapier_space_body_helper.rs"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/350cbf2a724d7476c71646d12ba506383c816047"
+    },
+    {
+      "sha": "c6c3bd67baf77b0a4b2486e677b84b11ffe3e2ad",
+      "author_date": "2026-11-19T21:11:10+01:00",
+      "committer_date": "2026-11-19T21:11:10+01:00",
+      "subject": "release signing chain after signing editor build",
+      "body": "",
+      "files": [
+        {
+          "added": "4",
+          "deleted": "4",
+          "path": ".github/workflows/macos_builds.yml"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/c6c3bd67baf77b0a4b2486e677b84b11ffe3e2ad"
+    },
+    {
+      "sha": "7bd25b62de20078419f059e6a157df5ded350902",
+      "author_date": "2026-11-20T08:44:36+01:00",
+      "committer_date": "2026-11-20T08:44:36+01:00",
+      "subject": "Keep static libraries out of macOS framework signature (#668)",
+      "body": "## Problem\n\nThe v0.36.1 macOS frameworks fail signature verification, so they can't\nbe loaded in a project:\n\n```\ncodesign -vvv --deep --strict libgodot_rapier.macos.framework\na sealed resource is missing or invalid\nfile missing: .../libgodot_rapier.macos.framework/libgodot_rapier.macos.arm64.a\nfile missing: .../libgodot_rapier.macos.framework/libgodot_rapier.macos.x86_64.a\n```\n\nSigning and notarization succeed in CI. The breakage happens later:\nsince #646, `scripts/package-build.sh` copies the static `.a` libraries\ninto the framework **before** Mac Sign, so `--deep` seals them into\n`CodeResources`. The Upload step then puts only `*.dylib`,\n`CodeResources` and `Info.plist` into the main artifact, and the `.a`\nfiles go to the separate `static-rapier-*` artifact. The released\nframework is missing files its signature lists. Before #646 the `.a`\nfiles were copied in after signing.\n\n## Fix\n\n- Before signing, move the `.a` files out of both frameworks (export and\neditor).\n- After signing, move them back so the static artifact layout stays the\nsame.\n\n## Follow-up\n\nAfter merge, rebuild on main and re-publish the v0.36.1 macOS assets.",
+      "files": [
+        {
+          "added": "16",
+          "deleted": "0",
+          "path": ".github/workflows/macos_builds.yml"
+        }
+      ],
+      "url": "https://github.com/appsinacup/godot-rapier-physics/commit/7bd25b62de20078419f059e6a157df5ded350902"
+    }
+  ]
+}

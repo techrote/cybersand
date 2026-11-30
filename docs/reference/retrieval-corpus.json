@@ -202,7 +202,18 @@
     "systems/strata-optics.md",
     "operations/strata-optical-composition.md",
     "operations/strata-optics-evaluation.md",
-    "research/rapier-renaissance-001/README.md"
+    "research/rapier-renaissance-001/README.md",
+    "research/rapier-renaissance-001/architecture.md",
+    "research/rapier-renaissance-001/experiments/foundation-mechanics.md",
+    "research/rapier-renaissance-001/experiments/query-anchor-removal.md",
+    "research/rapier-renaissance-001/upstream/README.md",
+    "research/rapier-renaissance-001/upstream/addon-commit-atlas.md",
+    "research/rapier-renaissance-001/upstream/core-change-atlas.md",
+    "research/rapier-renaissance-001/upstream/direct-c-api.md",
+    "research/rapier-renaissance-001/upstream/salva-fluid-boundary.md",
+    "research/rapier-renaissance-001/upstream/soft-bodies.md",
+    "research/rapier-renaissance-001/upstream/static-compound-lifecycle.md",
+    "research/rapier-renaissance-001/upstream/platforms-and-ownership.md"
   ],
   "navigation": [
     "README.md",

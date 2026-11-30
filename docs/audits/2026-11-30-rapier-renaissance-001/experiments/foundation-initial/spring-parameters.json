@@ -1,0 +1,11 @@
+{
+  "case": "spring",
+  "mass": 1.0,
+  "stiffness": 20.0,
+  "damping": 1.0,
+  "can_sleep": false,
+  "dt": 0.008333333333333333,
+  "steps": 720,
+  "reconfigure_step": -1,
+  "seed": 3721
+}
