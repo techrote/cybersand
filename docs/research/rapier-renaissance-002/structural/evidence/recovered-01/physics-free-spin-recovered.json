@@ -1,0 +1,262 @@
+{
+  "schema": "cybersand.rr002.structural.physics.v2",
+  "started_utc": "2026-11-30T15:19:30.671519+00:00",
+  "finished_utc": "2026-11-30T15:19:38.048169+00:00",
+  "complete": true,
+  "evidence_class": "measured_isolated_structural_apparatus",
+  "runtime_classification": "accepted_repaired_runtime",
+  "outage_reconstruction": true,
+  "baseline_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "bridge_source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+  "source_manifest": {
+    "schema": "cybersand.rr002.frozen.v1",
+    "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "bridge": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+    "files": [
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_physics_bridge.gd",
+        "bytes": 91875,
+        "sha256": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+        "git_blob_sha1": "fd5629ae56c0d20bf2b3122727395717629b9352"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_motion_recovery.gd",
+        "bytes": 8680,
+        "sha256": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "git_blob_sha1": "b5d9f5c15935415dc13870589a4449ea08d62f1a"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_constraint_geometry.gd",
+        "bytes": 16050,
+        "sha256": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "git_blob_sha1": "ca068a898d37bae78eac6c043ac07b8e29b32cf3"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "bytes": 2486,
+        "sha256": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+        "git_blob_sha1": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "bytes": 4095,
+        "sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "git_blob_sha1": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "bytes": 4193,
+        "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "git_blob_sha1": "d4e9870d87c0711303f173ba4424ada468613380"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/src/object_shard.cpp",
+        "bytes": 41565,
+        "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+        "git_blob_sha1": "12de7c56a867a7a65e552dacc30ebd4669e9a6a1"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/object_shard.hpp",
+        "bytes": 13441,
+        "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+        "git_blob_sha1": "17e737997724edf9d2ff5c2ab8a77ff3afe6af1b"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/precision_storage.hpp",
+        "bytes": 2800,
+        "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "git_blob_sha1": "92788b111182b977ba7a781f367732560fefb8fc"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/material.hpp",
+        "bytes": 29262,
+        "sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "git_blob_sha1": "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/interaction_rules.hpp",
+        "bytes": 73581,
+        "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "git_blob_sha1": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79"
+      }
+    ],
+    "scope": "Verbatim application source only; no runtime binaries or production changes."
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "rapier_build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+    "provenance_path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+    "provenance": {
+      "schema_version": 1,
+      "status": "source-matched-cooperative-bvh-backport",
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "workflow_run": "https://github.com/techrote/cybersand/actions/runs/40056501226",
+      "build_artifact": "rapier-bvh-linux-patched-40056501226",
+      "build_record": {
+        "schema_version": 1,
+        "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "variant": "patched",
+        "platform": "linux",
+        "build_inputs": {
+          "status": "candidate; runtime publication requires paired control and patched evidence",
+          "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+          "addon_tag": "v0.35.2",
+          "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+          "crate": "rapier2d",
+          "crate_version": "0.35.1",
+          "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+          "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+          "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+          "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+          "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+          "rust_toolchain": "1.98.0",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "register-docs",
+            "single-dim2",
+            "api-custom"
+          ],
+          "release_overrides": {
+            "CARGO_PROFILE_RELEASE_DEBUG": "1",
+            "CARGO_PROFILE_RELEASE_STRIP": "none"
+          },
+          "upstream_reports": [
+            "https://github.com/dimforge/rapier/issues/1008",
+            "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+          ],
+          "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+          "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973"
+        },
+        "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+        "join_regression_exit": 0,
+        "artifacts": {
+          "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+          "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "join-regression.log": "49e2c95c803d961ba9419f8b90ad50a3b96d3b0099e387cf79894f36098c8d24"
+        }
+      },
+      "source_inputs": {
+        "third_party/rapier-bvh-build.lock.json": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "tools/ci/build_rapier_bvh_candidate.py": "f849f5175eded2cd296dd4e0feda2632ffee91714406f0f595834dbda9a482a5",
+        ".github/workflows/rapier-bvh-build.yml": "4a0e145c473f2cdef64263ee1e5b64d0c974e68c15d505944ee22364776d831d"
+      },
+      "validated_platform": "linux x86_64 Godot 4.7",
+      "validation_scope": "Exact artifact in same-host alternating physical-actor stress; final full-suite/exact-head results are recorded in PR #236.",
+      "evidence": "docs/audits/2026-10-24-physical-actor-bvh-validation.md",
+      "scope": "v0.35.2 addon / rapier2d 0.35.1; cooperative deferred-BVH receive only; other architectures and Web retain original release artifacts"
+    },
+    "native_extension": null
+  },
+  "source_capsule": {
+    "file": "apparatus-4f54ceac0a23c2b5abb5.zip",
+    "sha256": "dcfd9c6a50e77656fbf48f53d169a241087f51a370ed563b9046ae13c5174d70",
+    "content_manifest_sha256": "4f54ceac0a23c2b5abb50883f78e74ea474c2fd40764c951f803e17ab5285e73",
+    "files": {
+      "analyze_physics.py": "26184ebdf8fc123b0f6b53c5d169edb4b86e26e5c00e532845e10324d5810dd5",
+      "export_owner_package.py": "e7b8b599eda15065c23f9046278e3b3e5c4465a03a2c3d9711281b3b300c8d76",
+      "fixture_geometry.py": "362167e437fa1a738b1ea6cf43ecdf3abaee20693f42df37537bf2e1301e02c7",
+      "freeze_sources.py": "a938cac682227f7e3d44ed618d87bd2d83ecc5bfbcb9b06dffc278c22a15f0d2",
+      "frozen/godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.windows.json": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "frozen/godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "frozen/godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "frozen/godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "frozen/manifest.json": "9e29f9eee4264f9828357a9efd5ff907917b2673be8c024ac4b1d14555e640ad",
+      "frozen/native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "frozen/native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "frozen/native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "frozen/native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "frozen/native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "generated/variant_bridge.gd": "3ecd820343d85813414515952c493f5ff7f3053bf42b7071457193938ad80632",
+      "geometry_representations.py": "e2220eefc86bf226d8ec9ca67e1e2d007cdf6b1e30aa26aa1076da6f2459cb30",
+      "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a",
+      "native_geometry_probe.cpp": "9b7481056381ad367aa879394865fff2bc9dd924716f557f86e4978289fba7a8",
+      "native_instrumentation.py": "8959a178e53dcf41af71fc37217775c82027fae991d0556c60d1fa959ea20a1b",
+      "native_lifecycle_probe.cpp": "9e6c65c4bfc5095368fa7af60a79f20e3925797a6d4ba046fa90a74cb012b53e",
+      "native_probe_common.hpp": "f03da9c46d26234b1c62777df740c425413f5fb13190977372f52c59cf813479",
+      "physics_probe.gd": "bc9b0205adb85546544d15f68a66b14d5e08aee65408a2dce9e1e09da2e30659",
+      "run_lifecycle.py": "643d9ac3832a416f39ce7edbda22b2d3248cb3f406964ed38a14ceec0ab694e3",
+      "run_native.py": "f3b09f43cd369b4fb1936e520269aded45df717ede39d8051aa22e4fb8404745",
+      "run_physics.py": "4a9ff0d211c9c229b0376a0bb9e5545f38eafae458b22c3e7f079516f2939300",
+      "variant_bridges.py": "013bc43b6c33c6ab5084aa3c2198cc62a1d7d6d0e73fd9c5d5a4b4060e563455"
+    },
+    "captured_before_execution": true
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "processor": "",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "renderer": "headless",
+    "rapier_worker_control": "accepted defaults; no pool override"
+  },
+  "method": {
+    "counts": [
+      1,
+      64,
+      512
+    ],
+    "variants": [
+      "full_replace_wake",
+      "exact_diff_wake",
+      "detached_full_replace_wake"
+    ],
+    "repetitions": 3,
+    "settle_steps": 120,
+    "after_steps": 120,
+    "motion": "free_spin",
+    "family": "partitioned_solid",
+    "source_parameters": "gravity156,friction0.78,bounce0,cast-shapeCCD,dt1/60; source bridge settings",
+    "step_timing": "real Rapier call and query flush measured by frozen bridge; sample readback excluded",
+    "limitations": [
+      "Isolated physics only; excludes native/cellular/main/presentation costs.",
+      "Reported contacts are capped32; they are not full solver manifold count.",
+      "Retained RIDs do not prove retained contact manifolds.",
+      "Restore-sleep is a deliberately negative historical-policy arm.",
+      "Reverse/delta/detached arms are research variants, not production qualification.",
+      "Detached mutation recreates physics body ownership/contact state and has no joints in this fixture.",
+      "Hosted runtime measurements are not owner-hardware results."
+    ]
+  },
+  "results": [],
+  "ok": false,
+  "import": {
+    "returncode": -6,
+    "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberObjectShardPhysicsBridge\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n",
+    "stderr": "ERROR: Parameter \"singleton\" is null.\n   at: is_cmdline_mode (editor/editor_node.cpp:6619)\n"
+  }
+}
