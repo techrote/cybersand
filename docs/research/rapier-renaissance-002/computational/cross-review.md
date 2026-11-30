@@ -102,6 +102,38 @@ measurement and teardown, which is appropriate for that counter. It cannot be
 substituted for measured-window CPU utilization. Whole-process CPU/wall is an
 average occupied-core count, not a count of resident workers or GPU work.
 
+### Independent reduction of the first pacing/worker campaign
+
+The principal's `pacing-workers-01` retains 18 successful fresh processes. The
+16 detailed runs each record the same 600 physical steps, numbered 181 through
+780. A separate reducer compared completed-step/native/sample clocks, the one
+retained body's full six-component state and reported sleep, native work/contact
+counters, and **all 24 bodies' retained response actions at every step**. The
+canonical selected trace is identical across all 16 detailed runs, including
+native worker requests 1/2/4/6 and maximum-FPS settings 0/60/120. Its SHA-256 is
+`cf0b14bb1ac05491796d25cd57cc0689e34f51052945e0cfe2e48883020367c4`.
+All 9,600 detailed response batches explicitly match their observed snapshot;
+all 230,400 retained body ages are zero. The two low-detail controls cannot prove
+equality for fields that they intentionally omit.
+
+This is strong **observed-trace agreement**, not a full native-state digest,
+all-body pose comparison, replay guarantee or cross-platform determinism result.
+The [machine-readable independent review](evidence/application-independent-review.json)
+retains every input result hash, exact selected fields, run summaries and the
+reduction scope. Reproduce it with `review_application_campaign.py CAMPAIGN_DIR
+--output REVIEW.json`; the principal owns the corresponding raw campaign.
+
+The reducer also retains an inclusive clock partition between adjacent completed
+physical steps: previous physical completion to the next native call's start,
+that native call's duration, and native completion to the next physical
+completion. The three intervals algebraically sum to the physical interval;
+their separate medians need not sum to its median. In accepted source,
+[`_capture_workbench_result`](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/simulation_worker.gd#L4030-L4079)
+runs after the native completion timestamp. Consequently the final interval
+includes feedback computation/publication, ownership and callback delays, Main
+work and the physics step. Calling the entire interval pure synchronization wait
+would overstate what these clocks identify.
+
 ## Native mask invalidation and continuation review
 
 The dry-clearance and reactivation standalone native probes were independently

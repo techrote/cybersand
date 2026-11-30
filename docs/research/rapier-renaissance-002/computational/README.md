@@ -26,10 +26,14 @@ separates actual source facts, isolated measurements and proposed experiments.
 | [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
 | [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
 | [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
+| [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
+| [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
+| [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |
 | [Evidence manifest](evidence/manifest.json) and [analysis](evidence/analysis.json) | Hashes, raw compressed records and run-level summaries |
 | [Source publication map](evidence/source-publication-map.json) | Local/repository commit correspondence with identical complete Git trees |
 | `run_server_probe.py` / `server_probe.gd` | Accepted-runtime body, sleeping, geometry, query, lifecycle and joint controls |
 | `run_worker_pool.py` / `worker_pool_probe.cpp` | Exact native pool primitive with synthetic tasks and serial result oracle |
+| `run_workbench_pack.py` / `workbench_pack_probe.gd` | Exact copied sample-packing method and local-property-cache experiment |
 
 The first local checkpoint was `816b39853`; the executor stopped responding around
 14:31 UTC and returned with its temporary filesystem replaced around 14:35. That
