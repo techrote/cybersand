@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Pinned source build entry points, Windows workspace wrappers, platform boundaries and freshness limits
 canonical-for: [build-entry-points, dependency-pins, build-freshness]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-11-30
 related-documents: [source-checkpoint-and-recovery.md, testing-validation-and-replay.md, web-threading.md, deepworks-exhibition.md, ../systems/depth-layers-and-parallax.md]
 ---
 
@@ -621,12 +621,12 @@ validation build with this override is not bit-identical M11 reproduction.
 
 ## Repository-native build and test commands
 
-From the source root on a configured Linux host:
+From the source root on a configured Linux host, the direct developer targets are:
 
 ```sh
-timeout 120 make test
-timeout 300 make sanitize
-timeout 300 make thread-sanitize
+make test
+make sanitize
+make thread-sanitize
 # GODOT_CPP_ROOT and SCONS_PYTHON identify the pinned dependencies:
 timeout 3600 tools/build_pinned_godot_cpp.sh linux
 timeout 3600 tools/build_native_extension.sh
@@ -642,11 +642,34 @@ Windows cross-builds use `build_pinned_godot_cpp.sh windows` and
 with `LLVM_MINGW_ROOT`/`WINDOWS_CXX`. PE/import inspection alone cannot prove a
 Windows runtime launch.
 
-Each GitHub-hosted Native family job retains a 90-minute overall allowance;
-the separate policy job has 5 minutes and the `native` evidence aggregate has
-10 minutes. The original individual
-build, test and benchmark commands retain their separate deadlines; increasing
-the job allowance does not skip cases or relax sanitizer failures. The
+For bounded reproduction of a Native CI family, use the existing shared runner
+and its derived parent allowance. Choose `native-normal`, `asan-ubsan`, `tsan`,
+`worldgen`, `soliding-normal` or `soliding-asan`; use a fresh output directory for
+each execution:
+
+```sh
+native_suite=native-normal
+native_output="$PWD/build/native-local/$native_suite-001"
+native_seconds="$(python3 tools/ci/native_execution_policy.py family-seconds "$native_suite")"
+python3 tools/ci/run_timed_command.py \
+  --policy-key native_suite_seconds --label "native-family-$native_suite" \
+  --timeout-seconds "$native_seconds" --output-dir "$native_output/family" -- \
+  bash tools/ci/run_native_family.sh "$native_suite" "$native_output"
+```
+
+The family runner preserves each registered compile/test watchdog and original
+exit, including timeout failures. Its CI sanitizer commands explicitly disable
+leak detection; the direct `make sanitize` target above enables it. A single
+family is not the complete Native matrix, and local receipts do not establish
+hosted source/run qualification. Do not wrap these broad targets in the obsolete
+two- or five-minute deadlines.
+
+The [Native workflow](../../.github/workflows/native.yml) derives each family job's
+overall allowance from the complete command inventory through
+[`native_execution_policy.py`](../../tools/ci/native_execution_policy.py); the
+separate policy job and `native` evidence aggregate each have 180 minutes.
+The [shared policy](ci-execution-and-performance.md#owner-policy-and-acceptance-boundary)
+retains independent build/test watchdogs and all assertions. The historical
 [pressure-reference acceptance](../audits/2026-10-24-lcb001-pressure-reference-publication.md#exact-head-acceptance-and-merge)
 records the 45-minute aggregate cancellation and successful 50-minute rerun.
 The [MAT-002 completion audit](../audits/2026-10-19-mat002-review-and-validation.md#completion-resumed--2258-utc)
@@ -1390,11 +1413,15 @@ runtime manifests; the current release gate remains separate from M11 integrity.
 For the standalone CLI's current material-admission and sampled-accounting gate:
 
 ```sh
-timeout 300 make physics-characterisation-test
+physics_seconds="$(python3 tools/ci/native_execution_policy.py command-seconds worldgen physics-characterisation-sanitize)"
+timeout "$physics_seconds" make physics-characterisation-test
 ASAN_OPTIONS=detect_leaks=1:strict_string_checks=1 \
   UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
-  timeout 300 make physics-characterisation-sanitize
+  timeout "$physics_seconds" make physics-characterisation-sanitize
 ```
+
+The derived allowance includes compilation and the complete CLI invocation
+inventory; a 300-second per-invocation budget is not a whole-target timeout.
 
 The sanitized command includes leak detection when the execution environment
 supports process inspection. Native CI uses its explicitly recorded ASan/UBSan
