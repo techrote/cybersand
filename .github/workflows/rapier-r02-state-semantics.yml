@@ -105,10 +105,14 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
+          set +e
           python3 tools/rapier_renaissance/run_r02_state_semantics.py \
             --godot "$GODOT_BIN" --project "$CURRENT_PROJECT" --suite --keep-going \
             --out build/r02/current 2>&1 | tee build/r02/current/runner.log
-          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
 
       - name: Build isolated Godot Rapier v0.36.1
         run: |
@@ -135,8 +139,9 @@ jobs:
           project="$RUNNER_TEMP/r02-candidate"
           mkdir -p "$project/addons" "$project/tools/rapier_renaissance" build/r02/candidate-default
           cp -a "$CANDIDATE_SOURCE/bin2d/addons/godot-rapier2d" "$project/addons/"
-          mkdir -p "$project/addons/godot-rapier2d/bin"
+          mkdir -p "$project/addons/godot-rapier2d/bin/editor"
           cp "$CANDIDATE_SOURCE/target/release/libgodot_rapier.so" "$project/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+          cp "$CANDIDATE_SOURCE/target/release/libgodot_rapier.so" "$project/addons/godot-rapier2d/bin/editor/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
           cp godot/tools/rapier_renaissance/state_semantics_fixture.gd "$project/tools/rapier_renaissance/"
           cat > "$project/project.godot" <<'EOF'
           [application]
@@ -164,10 +169,14 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
+          set +e
           python3 tools/rapier_renaissance/run_r02_state_semantics.py \
             --godot "$GODOT_BIN" --project "$CANDIDATE_PROJECT" --suite --keep-going \
             --out build/r02/candidate-default 2>&1 | tee build/r02/candidate-default/runner.log
-          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
 
       - name: Execute v0.36.1 worker-count matrix
         id: candidate_workers

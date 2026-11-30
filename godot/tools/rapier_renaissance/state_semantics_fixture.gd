@@ -391,7 +391,7 @@ func _write_json(path: String, value: Variant) -> bool:
 
 func _read_json(path: String) -> Variant:
 	var text := FileAccess.get_file_as_string(path)
-	var parsed := JSON.parse_string(text)
+	var parsed: Variant = JSON.parse_string(text)
 	return parsed
 
 
