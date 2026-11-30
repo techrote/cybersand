@@ -75,6 +75,7 @@ def main():
     parser.add_argument("--runtime-role", choices=["accepted-control","experimental-candidate"], default="accepted-control")
     parser.add_argument("--candidate-label", default="")
     args = parser.parse_args()
+    if args.output.exists(): parser.error("Output already exists; use a new evidence filename")
     if not 1 <= args.steps <= 3600: parser.error("--steps must be within 1..3600")
     registered = cases(args.profile)
     if args.selected_cases:
@@ -134,7 +135,7 @@ def main():
                 environment.update(XDG_DATA_HOME=str(project/"private-data"),XDG_CONFIG_HOME=str(project/"private-config"),
                                    APPDATA=str(project/"private-roaming"),LOCALAPPDATA=str(project/"private-local"))
                 if args.rayon_env is not None: environment["RAYON_NUM_THREADS"] = str(args.rayon_env)
-                row = {"case":case["id"],"repeat":repeat,"command":command}
+                row = {"case":case["id"],"repeat":repeat,"command":command,"config":config}
                 try:
                     completed = subprocess.run(command,text=True,capture_output=True,timeout=90,env=environment)
                     row.update(returncode=completed.returncode,stdout=completed.stdout,stderr=completed.stderr)

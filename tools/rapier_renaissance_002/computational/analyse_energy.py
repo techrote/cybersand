@@ -13,9 +13,10 @@ def distribution(values):
 
 def analyse_run(run):
     m=run.get("measurement",{})
-    out={"case":run["case"],"repeat":run["repeat"],"valid_apparatus":m.get("pass",False),
+    valid=bool(m.get("pass",False)) and run.get("returncode")==0 and "ERROR:" not in run.get("stderr","")
+    out={"case":run["case"],"repeat":run["repeat"],"valid_apparatus":valid,
          "failures":m.get("failures",[])}
-    if not m.get("pass"):return out
+    if not valid:return out
     c=m["config"];dt=float(c["fixed_dt"])
     columns={name:i for i,name in enumerate(m["columns"])}
     measured=m["samples"];warmup=m["warmup_samples"];all_rows=warmup+measured
@@ -33,6 +34,7 @@ def analyse_run(run):
                actual_installed_joints=m["final"]["constraint_error"]["joints"],
                actual_dynamic_shapes=m["final"]["actual_dynamic_shape_count"],
                reported_sleeping_bodies=m["final"]["sleeping_bodies"],
+               reported_sleeping_bodies_max_entire_run=max(values("reported_sleeping_bodies",all_rows)),
                final_state_sha256=hashlib.sha256(json.dumps(m["final"]["positions_and_velocities"],separators=(",",":")).encode()).hexdigest(),
                final_energy=energy[-1],minimum_energy=min(energy),maximum_energy=max(energy),
                energy_after_warmup=energy[len(warmup)-1],

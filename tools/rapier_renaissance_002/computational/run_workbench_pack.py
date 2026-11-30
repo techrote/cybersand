@@ -106,7 +106,7 @@ def main():
                 command=[args.godot,"--headless","--audio-driver","Dummy","--path",str(project),"--script","res://probe.gd","--","--config="+str(project/"config.json")]
                 env=os.environ.copy();env.update(GODOT_SILENCE_ROOT_WARNING="1",XDG_DATA_HOME=str(project/"private-data"),
                     XDG_CONFIG_HOME=str(project/"private-config"),APPDATA=str(project/"private-roaming"),LOCALAPPDATA=str(project/"private-local"))
-                row={"case":case["id"],"repeat":repeat,"command":command}
+                row={"case":case["id"],"repeat":repeat,"command":command,"config":config}
                 try:
                     done=subprocess.run(command,capture_output=True,text=True,timeout=90,env=env)
                     row.update(returncode=done.returncode,stdout=done.stdout,stderr=done.stderr)
