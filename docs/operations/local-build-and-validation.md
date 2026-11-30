@@ -588,7 +588,11 @@ for import, 180 s per Godot runner, and rejects Godot error output even with exi
 ### Repository-contained Windows desktop launcher
 
 **Current:** a source checkout can launch the retained desktop test project without
-the companion-workspace `dev.cmd`:
+the companion-workspace `dev.cmd`. Use a real Git clone with Git available on
+PATH; a downloaded GitHub source ZIP does not supply the required checkout identity.
+The native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+If cloning skipped LFS downloads (as permitted for the standalone World Art
+viewer), install Git LFS and run `git lfs pull` from the source root before launch.
 
 ```powershell
 .\launch-desktop.cmd
@@ -605,7 +609,9 @@ Windows DLL/provenance file and Rapier Windows DLL are present, verifies the
 CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
 Godot and runtime identities before launch. The default action runs
 `godot/project.godot` through its configured `main.tscn`; `-Editor` opens the
-same project in the editor.
+same project in the editor. `-PrintIdentityOnly` runs these same dependency,
+Godot-version, Git-identity and native-hash checks, then exits without starting
+the application; it does not work around missing prerequisites.
 
 The launcher deliberately contains **no build step**. A missing, hash-mismatched or
 wrong-version runtime is an explicit failure; it never rebuilds, replaces or
