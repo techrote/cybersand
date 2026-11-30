@@ -367,6 +367,14 @@ func _run() -> void:
 		checkpoint.store_string(JSON.stringify(result,"\t")+"\n")
 		checkpoint.close()
 	if bool(config.get("lifecycle",true)) and failures.is_empty(): result["lifecycle"] = await lifecycle()
+	var hold: int = clampi(int(config.get("owner_hold_seconds",0)),0,900)
+	if hold>0 and failures.is_empty():
+		result["owner_interactive"] = {"requested_seconds":hold,"manual_start":host.rapier_bridge.manual_step_count(),
+			"physical_acceptance":"Owner judgement has not been recorded by this instrument."}
+		var deadline: int = Time.get_ticks_msec()+hold*1000
+		await until(func() -> bool: return Time.get_ticks_msec()>=deadline,hold*1000+1000)
+		result.owner_interactive["manual_end"] = host.rapier_bridge.manual_step_count()
+		check(not host.simulation_worker.has_failed(),"native owner healthy after interactive interval")
 	await finish()
 
 func finish() -> void:
