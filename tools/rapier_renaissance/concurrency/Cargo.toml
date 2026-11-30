@@ -1,0 +1,16 @@
+[package]
+name = "rapier-renaissance-concurrency"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["parallel"]
+parallel = []
+
+[dependencies]
+rayon = "=1.12.0"
+
+[profile.release]
+debug = 1
+strip = "none"

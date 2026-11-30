@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "request_id": "RAPIER-RENAISSANCE-001-SCHEDULER-V2",
+  "registered_at": "2026-11-30",
+  "purpose": "Bounded direct Rayon regressions, exact historical helper, and explicitly separate alternatives. No production runtime replacement.",
+  "toolchain": "1.98.0",
+  "scheduler": {
+    "rayon": "1.12.0",
+    "rayon-core": "1.13.0"
+  },
+  "cases": [
+    {
+      "id": "saturated",
+      "scenario": "saturated",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "expected": {
+        "blocking": "timeout",
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "queued_producer",
+        "join_enter"
+      ],
+      "scope_note": "Forced all-other-workers-occupied helper control; workers=1 intentionally bypasses Rapier inline selection. This is not the historical sleeping-worker trigger."
+    },
+    {
+      "id": "fifo_saturated",
+      "scenario": "fifo_saturated",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "expected": {
+        "blocking": "timeout",
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "queued_producer",
+        "join_enter"
+      ],
+      "scope_note": "Forced all-other-workers-occupied helper control; workers=1 intentionally bypasses Rapier inline selection. This is not the historical sleeping-worker trigger."
+    },
+    {
+      "id": "nested",
+      "scenario": "nested",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4
+      ],
+      "expected": {
+        "blocking": "timeout",
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "queued_producer",
+        "join_enter"
+      ]
+    },
+    {
+      "id": "fairness_lifo",
+      "scenario": "fairness_lifo",
+      "policies": [
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 3,
+      "required_events": [
+        "queued_producer",
+        "join_return"
+      ],
+      "amount": 4096
+    },
+    {
+      "id": "fairness_fifo",
+      "scenario": "fairness_fifo",
+      "policies": [
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 3,
+      "required_events": [
+        "queued_producer",
+        "join_return"
+      ],
+      "amount": 4096
+    },
+    {
+      "id": "outside_delayed",
+      "scenario": "outside_delayed",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 3,
+      "required_events": [
+        "external_producer_enter",
+        "join_return"
+      ],
+      "amount": 50
+    },
+    {
+      "id": "inside_delayed",
+      "scenario": "inside_delayed",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 3,
+      "required_events": [
+        "external_producer_enter",
+        "join_return"
+      ],
+      "amount": 50
+    },
+    {
+      "id": "outside_disconnected",
+      "scenario": "outside_disconnected",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "panic"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "sender_disconnected",
+        "join_enter"
+      ]
+    },
+    {
+      "id": "inside_disconnected",
+      "scenario": "inside_disconnected",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "panic"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "sender_disconnected",
+        "join_enter"
+      ]
+    },
+    {
+      "id": "handled_producer_panic",
+      "scenario": "handled_producer_panic",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "panic"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "producer_enter",
+        "detached_panic_handler",
+        "join_enter"
+      ]
+    },
+    {
+      "id": "default_producer_panic",
+      "scenario": "default_producer_panic",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "panic_or_process_failure"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 1,
+      "required_events": [
+        "producer_enter"
+      ]
+    },
+    {
+      "id": "cross_pool",
+      "scenario": "cross_pool",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "process_start"
+      ]
+    },
+    {
+      "id": "pool_lifetime",
+      "scenario": "pool_lifetime",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "process_start"
+      ]
+    },
+    {
+      "id": "dependency_cycle",
+      "scenario": "dependency_cycle",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2
+      ],
+      "expected": {
+        "default": "timeout"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 1,
+      "required_events": [
+        "producer_waiting_for_joiner_lock",
+        "join_enter"
+      ],
+      "scope_note": "Intentional application dependency cycle. Cooperative yielding cannot resolve a producer requiring a lock retained by its waiter."
+    },
+    {
+      "id": "structured_join",
+      "scenario": "structured_join",
+      "policies": [
+        "exact_cooperative"
+      ],
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "structured_join_enter",
+        "structured_join_return"
+      ],
+      "scope_note": "Separately registered rayon::join producer; this requires integration restructuring and is not a replacement wrapper for an already detached receiver."
+    },
+    {
+      "id": "inline_branch",
+      "scenario": "inline_branch",
+      "policies": [
+        "exact_cooperative"
+      ],
+      "workers": [
+        1
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 3,
+      "required_events": [
+        "inline_branch_selected"
+      ],
+      "scope_note": "Tests the current_num_threads()==1 selection contract only; no Rapier physics step is run here."
+    },
+    {
+      "id": "receiver_dropped",
+      "scenario": "receiver_dropped",
+      "policies": [
+        "exact_cooperative"
+      ],
+      "workers": [
+        2,
+        4,
+        8
+      ],
+      "expected": {
+        "default": "success"
+      },
+      "timeout_seconds": 3,
+      "repetitions": 2,
+      "required_events": [
+        "producer_tolerates_dropped_receiver"
+      ]
+    },
+    {
+      "id": "churn",
+      "scenario": "churn",
+      "policies": [
+        "blocking",
+        "exact_cooperative",
+        "instrumented_cooperative",
+        "cooperative_backoff"
+      ],
+      "workers": [
+        2,
+        4,
+        8
+      ],
+      "expected": {
+        "blocking": "observe",
+        "default": "success"
+      },
+      "timeout_seconds": 30,
+      "repetitions": 1,
+      "required_events": [
+        "churn_progress"
+      ],
+      "amount": 20000,
+      "scope_note": "Unforced scheduler churn. Any control hang is retained as an observation; this population is not the Godot or Rapier physics reproducer."
+    }
+  ],
+  "changes_from_v1": [
+    "Receive-point fairness counter is captured before returning to Rayon scheduler.",
+    "Default detached-producer panic explicitly allows receiver panic or process abort, retaining actual exit code and category.",
+    "Every run builds; source-ambiguous skip-build shortcut removed."
+  ]
+}
