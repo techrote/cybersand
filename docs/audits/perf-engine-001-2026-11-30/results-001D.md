@@ -152,3 +152,55 @@ Every arm held about 60 draws/s, with 0.1–0.3 draw gaps over 33 ms per second.
 base and stack (172 MB at Mixed2048 with actors), so this is not native storage. It is
 unattributed; a plausible cause is allocator high-water from about twice as many native ticks and
 publications in the same window. To be investigated with the host-allocation work.
+
+## 7. Huge Worlds (owner request; native harness only, not Workbench support)
+
+**Fixed-activity islands** (`island`: a static Stone floor plus N identical 512² active islands
+with Sand, ordinary Water and a Lava/Coal fire). Raw rows: `matrices/mx-huge.jsonl`.
+
+| World | Resident | 1 island, base mean | 4 islands, base p50 | Mixed + 5 actors p50, base → stack |
+|---|---|---|---|---|
+| 2048² | 0.12 GB | 2.9 ms | 8.4 ms | 33 → **9.5 ms** |
+| 4096² | 0.43 GB | 3.7 | 7.4 | 137 → **35.5** |
+| 6144² | 0.94 GB | 2.8 | 7.5 | 314 → **89** |
+| 8192² | 1.64 GB | 3.2–4.3 | 11.3 | 699 → **167** |
+| 16384² | 6.4 GB | 4.1–11.7 | 22.2 | — |
+| 24576² | 11.9 GB | — | 25.3 | — |
+
+**Dense combustion** (`react_combustion`, single run each): 6144² base 572 / stack 599 ms;
+8192² base 1024 / stack 677 ms.
+
+**Scaling law.**
+- **Active work:** costs follow active cells.
+- **Per resident chunk:** two serial owner-thread loops in `begin_tick` and `finish_tick` visit
+  every resident chunk and activity block each tick. In the 16384² single-island profile they
+  are 44% of all samples.
+
+**LW1 + LW2: exact per-chunk bookkeeping skips** (patches `patch_lw1_finish_tick_skip.py` and
+`patch_lw2_begin_tick_skip.py`).
+- **LW1** (`finish_tick`): an inactive chunk skips its block loop. This is safe because every
+  activation also marks its chunk (audited: world wake paths, owner-side merge of PressureFlow row
+  wakes, deserialization).
+- **LW2** (`begin_tick`): skips chunks that are inactive, unchanged, have no region transition
+  and no due scheduled wake.
+  - It keeps a conservative per-chunk earliest-due bound. The bound is lowered at both
+    wake-scheduling writers, recomputed on every full pass, and forced at restore.
+- **Verify modes:** `CYBERSAND_LW1_VERIFY` and `CYBERSAND_LW2_VERIFY` terminate on any violation.
+- **Exactness:** 8-channel parity in 8 cases, including region clipping, 600–800-tick sleep and
+  wake cycles, reactive scenes, PressureFlow and moving actors. The verify builds never fired.
+
+**Measured** (stack + LW1 + LW2 against main, 1 island, 2 runs each):
+
+| World | Main (mean / p99) | Stack + LW1 + LW2 (mean / p99) |
+|---|---|---|
+| 16384² | 4.08 / 6.40 ms | **2.97 / 3.78 ms** |
+| 8192² | 3.20 / 6.71 ms | **2.75 / 4.17 ms** |
+
+**24576², 4 islands (0.6 G cells, 11.9 GB resident):** main 25.3 ms per tick against
+**10.8 ms (−57%, about 93 ticks/s)**.
+
+**32768²** is estimated at about 21 GB resident (linear in cells); it was not run with 26.6 GB free
+on a desktop in use.
+
+**New lead:** destroying a 24576² World takes **12 s**, and building it 3 s. Deallocating many
+chunk allocations is a candidate for bulk or arena storage at very large sizes.
