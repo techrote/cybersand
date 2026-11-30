@@ -28,10 +28,12 @@ optimized paths untested. The other four diagnostic macros remain enabled in
 `asan` and `tsan`. `test_build_modes.py` preprocesses the actual Wave source
 to verify this distinction. Record sanitizer execution separately from compilation.
 
-The standalone `make simulation-optimizations-*` targets are independent
-full-law control witnesses for epochs and coordinate limits. Use the source-bound
-`build.py --mode asan` or `--mode tsan` suite to exercise optimized Wave paths
-under sanitizers.
+The standalone Make targets provide epoch and coordinate witnesses.
+`make simulation-optimizations-test` keeps the complete original Wave computation
+as an independent control. Its `-sanitize` and `-thread-sanitize` counterparts
+exercise production paths with the same four diagnostics as the Python builder.
+The mode regression expands the actual Make recipes and checks their diagnostic
+and sanitizer flags against the source-bound modes.
 
 `differential.py <baseline> <candidate> --verify <verified-candidate> --set all
 --jobs 1 --out <results.jsonl>` compares physical hash, state hash, both liquid

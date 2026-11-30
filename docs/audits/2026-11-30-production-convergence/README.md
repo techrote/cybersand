@@ -1,41 +1,74 @@
 # PRODUCTION-CONVERGENCE-CLOSEOUT-001 evidence ledger
 
-**Draft/HOLD; implementation and qualification in progress.** [Candidate PR #815](https://github.com/techrote/cybersand/pull/815).
+**Production source qualified; Draft/HOLD pending source-matched publication and owner physical acceptance.** [Candidate PR #815](https://github.com/techrote/cybersand/pull/815).
 
 | Role | Immutable identity / intake disposition |
 |---|---|
 | Accepted main | `2e8d81dd9510657e537e52a6e9e493e9576bf89c` |
 | Research closure #804 | `c87b18e870c2428c1216dc3d5ba8f721c97fb833`, Draft/unmerged |
-| Production source checkpoint | `06807a3a484738f612015458c3f61bd2a154814a` |
+| Combined production implementation | `06807a3a484738f612015458c3f61bd2a154814a` |
+| First hosted source | `c6c0335bd793d0b14a6966daa10e769eab670e3e` |
+| Corrected qualification source | `5d8dc875967b9036a53320f2ba7a03692e423650` |
+| Linux witness correction | `3292948a9fb596a9c70f34d44f4de7957ea7a5da` |
+| Fresh reactive confirmation | `fea527512eb737730d41c0c8a1e2828bcb9431e8` |
 | #800 | `485cb89e7e50bdddb7681abfc6b271ed430cfc84`, Draft/unmerged |
 | #797 | `eac25f8f8994ec4d2f52a35862a5ca18b6f1f275`, Draft/unmerged |
 
 ## Source portfolio
 
-Wave v2, standalone L1, EP1v2, LW1–LW3 and LC1 are implemented as the production candidate. The principal reviewed the independently authored native lanes and their combined `world.cpp`. [Protected-source transitions](protected-source.md) preserve the full inherited history and frozen identity inputs. PF2, ST1, H2, PF1 and W5 are excluded.
+All five accepted groups are implemented: coherent Wave v2 (W1/W2v2/W3/W4v2), standalone L1, EP1v2, ordered LW1–LW3 and LC1. Production native and application source has remained byte-identical since the implementation checkpoint. Subsequent changes strengthen regression coverage, evidence, CI and delivery custody.
 
-Production deviations include domain-specific names, admission-time reservation for resident iteration, truthful derived-storage accounting, a shared poll helper tested directly, stricter eight-channel trace admission and an explicit rectangular-mask diagnostic build. Historical profiling signals and duplicated timer implementations are not retained in production.
+The principal reviewed the independently authored native lanes and their combined `world.cpp`. [Protected-source transitions](protected-source.md) preserve the full inherited history and frozen identity inputs. PF2, ST1, H2, PF1 and W5 remain excluded; neither independent programme was absorbed.
 
-## Qualification at this checkpoint
+Production deviations include domain-specific names and comments, admission-time reservation for resident iteration, derived-storage accounting, one shared poll helper tested directly, strict eight-channel trace admission, and an explicit rectangular-mask fallback build. Historical profiling signals and duplicated timer implementations are not retained. Windows timer ownership is thread-local RAII, conversion is bounded, failures fall back safely, and exactly three existing worker poll sites use the helper without changing predicates or ownership.
 
-The combined production source is committed in `06807a3a484738f612015458c3f61bd2a154814a`. The first hosted qualification source is `c6c0335bd793d0b14a6966daa10e769eab670e3e`; subsequent apparatus and delivery preparation changes preserve its native, application and focused-test source files.
+## Source qualification
 
-| Gate | Observed result on the first hosted source |
+| Gate | Evidence and actual result |
 |---|---|
-| [Native families](https://github.com/techrote/cybersand/actions/runs/46521557111) | Normal, ASan/UBSan and TSan each passed 192 recorded test commands; soliding normal and ASan passed. World-generation completed 16 cases in each normal/sanitizer mode, with 774,842 assertions per mode and zero failures. The full Native workflow and aggregate passed. |
-| [Focused combined campaign](https://github.com/techrote/cybersand/actions/runs/46521557200) | Normal, diagnostic, rectangular-mask fallback and ASan/UBSan each passed all 24 cases. Focused diagnostic TSan completed 23/24; spill reached its 600-second allowance and is being rerun unchanged with a bounded 1,200-second allowance. Both eight-channel differential populations remained running. The passing ASan job uses the full-law Wave diagnostic control; follow-up sanitizer modes also cover optimized Wave paths. |
-| [Windows/Linux Godot](https://github.com/techrote/cybersand/actions/runs/46521557117) | Complete success: 565 Linux cases across 36 shards and 533 actual Windows cases across 34 shards; both builds, graphical Workbench smoke, coverage aggregation and retained timing history passed. 77 jobs succeeded; two Draft-only gates were intentionally skipped. |
-| Actual Windows polling | 2,000 worker lifetimes with no handle increase; all high-resolution availability probes true. Idle helper medians were 0.625% of one core at 100 microseconds and 0.312% at 250 microseconds. Synthetic active-work CPU is separately reported and is not helper overhead. |
-| Native lifecycle | All 120 matched lifecycle trials completed. Windows 16,384-square, full-temperature teardown medians were about 1.39 seconds for baseline and 0.39 seconds for candidate. These are hosted native measurements, not graphical owner measurements. |
-| Documentation/provenance | Original synthetic Make fixture failure is preserved and corrected by including its new parse-time dependency. All 12 original fixture tests passed locally before the executor interruption; hosted rerun is required. |
-| Runtime/evaluator | Publisher and extracted-package qualification are prepared but remain unarmed until the remaining source gates pass. No runtime publication or owner acceptance is claimed. |
+| Full native | [First source](https://github.com/techrote/cybersand/actions/runs/46521557111) and [corrected source](https://github.com/techrote/cybersand/actions/runs/46527830123) both passed: normal, ASan/UBSan and TSan each 192 recorded test commands; soliding normal and ASan; all aggregates. World-generation completed 16 cases per normal/sanitizer mode, 774,842 assertions per mode, zero failures. |
+| Focused production invariants | [Original campaign](https://github.com/techrote/cybersand/actions/runs/46521557200): normal, diagnostic, forced fallback and diagnostic ASan each 24/24. Diagnostic TSan was 23/24 because spill exceeded 600 seconds; its original failure remains preserved. [Corrected campaign](https://github.com/techrote/cybersand/actions/runs/46527829427): optimized ASan/UBSan 24/24 and optimized TSan 24/24; diagnostic TSan spill 47/47 assertions in about 767 seconds under a 1,200-second bound. The successful diagnostic executable is byte-identical to the original timed-out executable. |
+| Sanitizer coverage | Full-law control and optimized shortcuts both qualified. Optimized ASan/TSan omit only `CYBERSAND_WAVE_VERIFY_NOWET`; four independent derived-state diagnostics remain enabled. Focused ASan enables leak detection. The inherited full-native ASan family uses its existing `detect_leaks=0` policy. |
+| Combined exactness | Corrected Wave population: 23 fixtures, 55 comparisons, 19,500 compared ticks. Corrected wide/reactive/lifecycle population: 25 fixtures, 56 comparisons, 17,900 compared ticks. All eight independently observed channels match the accepted baseline every compared tick. Thirty coordinate/epoch comparisons also match. Original populations passed separately. |
+| Windows/Linux application | [Complete source-built run](https://github.com/techrote/cybersand/actions/runs/46521557117): 565 Linux cases across 36 shards and 533 actual Windows cases across 34 shards. Both builds, graphical Workbench smoke, coverage aggregation and retained timing history passed. 77 jobs succeeded; two Draft-only gates intentionally skipped. |
+| Actual Windows L1 | Six direct checks, 2,000 worker lifetimes plus concurrent coverage, no handle growth (59→59); independent probe 58→58. All high-resolution availability probes true. Idle CPU medians 0.625% of one core at 100 microseconds and 0.312% at 250 microseconds. Portable and injected Win32 failure paths are retained. |
+| Documentation/protected source | [Corrected hosted check](https://github.com/techrote/cybersand/actions/runs/46528797385) and [latest check](https://github.com/techrote/cybersand/actions/runs/46532237975) passed. The original synthetic Make checkout failure is preserved; its missing parse-time dependency was added without weakening assertions. |
+| Durable regression entry points | Make sanitizer targets now use the same optimized-path defines as Python modes; four actual-source/Make-expansion tests passed locally. `simulation-derived-state.yml` adds ordinary main/ready-PR coverage for 21 bounded epoch, mask, empty-Water and lifecycle cases in five modes, with corresponding portable polling helper tests. Existing expensive flow/spill/body gates remain intact. Hosted execution of this new entry point is still required. |
 
-Detailed bounded records: [Wave/native review](wave-native-review.md), [Wave/native results](wave-native-results.json), [World lifecycle review](world-lifecycle.md), [World lifecycle results](world-lifecycle-results.json), [first native performance campaign](native-performance-initial.json), [Windows polling qualification](../production-convergence-closeout-001/worker-poll-qualification.md), and [apparatus corrections](apparatus-corrections.md). Hosted raw logs/artifacts are authoritative where local logs became unavailable during the executor interruption.
+The exactness channels are physical hash, state hash, PressureVariantEquivalenceV1, QuiescentPhysicalContentV1, Water quantity, body/contact forces, render-dirty state and activity state. Fixture coverage includes workers 1/4/12, coordinate extremes, multiple epoch wraps, moving masks, ballistic/spill operation, scheduled wakes, region transitions, restore, separate persistent-area continuation, pressure and reactive fronts. Permanent verification remains compile-time diagnostic work; release code has no independent scan overhead.
 
-The [follow-up campaign](https://github.com/techrote/cybersand/actions/runs/46527829427) at `5d8dc875967b9036a53320f2ba7a03692e423650` emits explicit completed-tick receipts and complete bounded JSON rows, reruns eight-channel comparisons, executes optimized Wave paths under both focused sanitizers, and validates actual Windows polling evidence. Existing World failures already throw into the original harness's failure handler; no false-success timing or production failure was found. Full graphical comparative timings, equal-wall/equal-tick graphical memory analysis, naturally occurring timer-lapse capture, and owner physical acceptance remain separate outstanding work. Historical research figures are references only. The Linux timing completion witness encountered an unavailable `rg` utility; a narrowly scoped third request replaces that exact-line check with `grep` and reruns only the affected Linux timing. Its independently completed 48 lifecycle observations remain valid. See the apparatus record for the original failure and correction.
+Detailed bounded records: [Wave/native review](wave-native-review.md), [Wave/native results](wave-native-results.json), [World lifecycle review](world-lifecycle.md), [World lifecycle results](world-lifecycle-results.json), [Windows polling qualification](../production-convergence-closeout-001/worker-poll-qualification.md), [full Godot coverage](../production-convergence-closeout-001/godot-full-suite-evidence.json), and [apparatus corrections](apparatus-corrections.md). Hosted raw logs/artifacts remain authoritative where local logs were lost during the executor interruption.
 
-## Integration seams
+## Matched native performance and memory
 
-#800 overlaps native hash/admission and worker files; its fingerprint acceleration, evidence hashing, memo/receipt and diagnostic contracts must survive later convergence. #797 overlaps Wave and World ownership; W3 requires semantic re-anchoring and W4 verification if ObjectShard lands first. Neither programme is absorbed or modified here.
+[Qualified performance record](native-performance-qualified.json) contains 378 guarded successful executions, four artifact-bound campaigns, executable identities, ordered pair data and negative results. Baseline is accepted main. Native results use equal semantic tick counts; transient body masks are not graphical Rapier actor counts.
 
-The [owner guide](../../operations/production-convergence-closeout.md) defines the physical acceptance sequence. A runtime or evaluator link will be added only after source-matched publication and package qualification actually succeed.
+| Matched scope | Baseline → production candidate |
+|---|---|
+| Windows Mixed2048, first 120 ticks, 0/1/5/10 masks; median tick p50 (ms) | 33.178→15.756 / 53.954→17.107 / 79.176→17.925 / 78.972→19.240 |
+| Windows Mixed2048, 250 warmup +120 measured ticks, 0/1/5/10 masks; median p50 (ms) | 13.321→12.513 / 15.383→12.621 / 15.370→12.711 / 15.246→12.588 |
+| Linux Mixed2048, first 120 ticks, 0/10 masks; median p50 (ms) | 20.781→9.182 / 41.587→10.855 |
+| Linux Wave512, first 300 / after 250 warmup +300 ticks; p50 (ms) | 1.111→0.952 / 1.104→0.943 |
+| Windows 16,384² full-temperature, 4 workers, sleeping / one active island; p50 (ms) | 1.9834→0.0893 / 6.1373→4.0843 |
+| Same Windows active World synchronous teardown (ms) | 1,398.1437→335.3540 |
+| Linux 8,192² full-temperature active teardown (ms) | 48.1603→43.9080 |
+
+These are three-repetition medians except the fresh reactive confirmation, which uses five alternating matched pairs per fixture. [Corrected Linux timing](https://github.com/techrote/cybersand/actions/runs/46528788975) passed both refusal and successful-completion witnesses. [Fresh reactive confirmation](https://github.com/techrote/cybersand/actions/runs/46532229125) uses the same executable identities, six fixtures, six workers, parallel threshold two, 60 warmup plus 150 measured ticks, and exact completion/counter checks.
+
+Combustion shows a small repeatable tradeoff: p50 medians 18.517→18.768 ms; median paired p50 +1.459%, CPU per tick +1.554%, wall time +1.358%, all five pairs slower. The original +5.2% observation is preserved but did not reproduce at that magnitude. Five other reactive fixtures had p50 median paired changes of +0.2–0.9%, with mixed pair directions and CPU/wall mostly within ±0.8%. Initial sparse-active timing and CPU negatives remain in the record. Windows zero-mask first-window worst observed tick increased 57.405→59.712 ms despite substantial median/p95 gains. No uniform speedup or blanket no-regression claim is made.
+
+Native-owned storage increases by 131,152 bytes at 8,192² and 524,368 bytes at 16,384², consistent with resident-order storage. Live/peak memory is essentially unchanged in these measurements: Linux lifecycle live RSS differences at most 0.10 MiB; Windows body-mask live/peak differences about 0–0.2 MiB. Linux immediate post-destruction RSS was about 4.2 MiB higher in one 8,192² lifecycle apparatus; other native workloads returned more memory, and Windows 16,384² returned about 1.25–1.72 MiB more. Allocator layout/retention is an inference supported by complete synchronous ownership and passing focused leak checks, not a direct heap census. Repeated large-World process-RSS growth and graphical memory attribution remain unmeasured.
+
+## Runtime delivery and remaining qualification
+
+This checkpoint arms the established source-matched publisher after source qualification. It must freshly build Linux and Windows runtimes, execute thirteen registered cases on each actual target OS with isolated user data, validate source and evidence identities, test the extracted Windows evaluator including its delivered launcher, and atomically publish only the two runtimes and two provenance manifests. A successful build alone is not publication. No runtime identity or evaluator acceptance is claimed before that workflow completes.
+
+The existing Art workflow currently consumes the retained repository runtime; its latest first-test timeout is being classified from preserved evidence. Source-built full application suites have passed. This discrepancy must be resolved or explicitly classified, not hidden by disabling that workflow.
+
+Full graphical Mixed2048 0/1/5/10-actor cold 0–3-second and settled cadence/draw/CPU/RSS comparisons, equal-wall/equal-tick graphical memory attribution, naturally occurring Windows timer-lapse capture, and owner physical acceptance remain outstanding. Hosted graphical smoke does not substitute for that physical campaign.
+
+## Integration and merge disposition
+
+#800 overlaps native hash/admission and worker files; its fingerprint acceleration, evidence hashing, Restore memo/receipt and diagnostic contracts must survive future convergence. #797 overlaps Wave and World ownership; W3 needs semantic re-anchoring and W4 verification if ObjectShard lands first. Both remain independent and unmerged.
+
+The [owner guide](../../operations/production-convergence-closeout.md) defines the physical acceptance sequence. Preserve the production protected-source history through a normal merge after explicit owner acceptance; do not squash, rebase or merge automatically. **Draft/HOLD remains in force.**

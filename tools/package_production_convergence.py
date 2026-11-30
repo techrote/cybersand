@@ -171,6 +171,7 @@ def qualify(args) -> None:
     shutil.copytree(package, stage)
     # The profile isolates environments; the underlying runner owns command globals.
     underlying = publication._runner
+    ordinary_root = underlying.ROOT
     underlying.ROOT = stage
     ordinary_command = underlying.case_command
 
@@ -198,26 +199,42 @@ def qualify(args) -> None:
     report = {"schema": "production-convergence-windows-package-execution-v1", "source_commit": expected,
               "native_sha256": manifest["native_sha256"], "manifest_sha256": sha(package / "candidate-manifest.json"),
               "status": "running", "cases": []}
-    for case in cases:
-        result, failed = runner.run_case(str(godot), case, output,
-                                         "preflight" if case.name == "import" else "case")
-        report["cases"].append(result)
-        (output / "qualification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        publication.engine.require(not failed and result.get("skip_messages") == [],
-                                   "Extracted evaluation execution failed: " + case.name)
-        if case.name in publication.engine.CASE_MARKERS:
-            publication.engine.require(len(re.findall(publication.engine.CASE_MARKERS[case.name],
-                (output / (case.name + ".log")).read_text(encoding="utf-8"))) == 1,
-                "Missing or ambiguous actual test result: " + case.name)
-        if case.name == "test_workbench_canvas":
-            publication.engine.require(len(re.findall(r"(?m)^WORKBENCH_CANVAS [1-9][0-9]* checks, 0 failures\s*$",
-                (output / "test_workbench_canvas.log").read_text(encoding="utf-8"))) == 1,
-                "Missing or ambiguous completed canvas result")
-        if case.name == "launcher":
-            publication.engine.require("SHARED_WORKBENCH_LAUNCH_READY" in (output / "launcher.log").read_text(encoding="utf-8"),
-                                       "Launcher did not enter the Shared Workbench")
-    verify_original_payload(package, manifest, report["manifest_sha256"])
-    verify(package)
+    try:
+        for case in cases:
+            result, failed = runner.run_case(str(godot), case, output,
+                                             "preflight" if case.name == "import" else "case")
+            if case.name == "launcher":
+                # The delivered launcher chooses its persistent evaluator profile.
+                result = dict(result)
+                result.pop("user_data_isolation", None)
+                result["owner_profile_scope"] = "private-per-source-runtime; paths in launcher.log"
+            report["cases"].append(result)
+            (output / "qualification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            publication.engine.require(not failed and result.get("skip_messages") == [],
+                                       "Extracted evaluation execution failed: " + case.name)
+            if case.name in publication.engine.CASE_MARKERS:
+                publication.engine.require(len(re.findall(publication.engine.CASE_MARKERS[case.name],
+                    (output / (case.name + ".log")).read_text(encoding="utf-8"))) == 1,
+                    "Missing or ambiguous actual test result: " + case.name)
+            if case.name == "test_workbench_canvas":
+                publication.engine.require(len(re.findall(r"(?m)^WORKBENCH_CANVAS [1-9][0-9]* checks, 0 failures\s*$",
+                    (output / "test_workbench_canvas.log").read_text(encoding="utf-8"))) == 1,
+                    "Missing or ambiguous completed canvas result")
+            if case.name == "launcher":
+                publication.engine.require("SHARED_WORKBENCH_LAUNCH_READY" in (output / "launcher.log").read_text(encoding="utf-8"),
+                                           "Launcher did not enter the Shared Workbench")
+        verify_original_payload(package, manifest, report["manifest_sha256"])
+        verify(package)
+    finally:
+        underlying.ROOT = ordinary_root
+        underlying.case_command = ordinary_command
+    # Retain failed execution copies; successful evidence only needs the logs.
+    try:
+        shutil.rmtree(stage)
+        report["temporary_project_removed"] = True
+    except OSError as error:
+        report["temporary_project_removed"] = False
+        report["temporary_project_cleanup_error"] = str(error)
     report["status"] = "passed"
     report["payload_unchanged"] = True
     report["log_sha256"] = {path.name: sha(path) for path in output.glob("*.log")}

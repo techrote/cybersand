@@ -4,7 +4,7 @@ name: Production convergence source-matched runtime publication
 # from this filter, and existing ready-for-review acceptance gates are unchanged.
 # Each target OS executes thirteen registered Wave/spill, worker/lockstep and
 # persistent-area lifecycle cases with independent per-case user-data directories.
-# No request file is shipped by this preparation: build and publication stay unarmed.
+# A committed, validated request is required before any build or publication.
 on:
   pull_request:
     types: [opened, synchronize, reopened]

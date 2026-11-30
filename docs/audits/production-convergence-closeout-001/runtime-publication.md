@@ -1,11 +1,11 @@
 # Production convergence runtime custody
 
-This prepares a dedicated, **unarmed** publisher for
-integration/production-convergence-closeout-001. No publication request is
-included. The production commander must first review the combined qualification
-and explicitly commit the source-bound request. Publication remains a Draft/HOLD
-delivery action and does not authorize merging or represent physical owner
-acceptance.
+The production commander has reviewed the combined source qualification and
+committed request sequence 1 for integration/production-convergence-closeout-001.
+This arms the source-bound publisher; completion still depends on fresh builds,
+target-OS execution, extracted-package qualification and the atomic publication
+lease. Publication remains a Draft/HOLD delivery action and does not authorize
+merging or represent physical owner acceptance.
 
 ## Established mechanism retained
 
@@ -36,7 +36,8 @@ and prevents builds or publication. The request path is
 tools/ci/production_runtime_publish_request.json; its exact fixed fields are
 declared in engine.REQUEST_VALUE, plus a positive integer request_sequence.
 An altered, uncommitted, foreign-programme or otherwise nonconforming request is
-rejected before any build. This record deliberately does not create that file.
+rejected before any build. Request sequence 1 is committed with this record.
+The branch is held at that exact source while publication is running.
 
 ## Target-OS qualification
 
@@ -92,7 +93,7 @@ The output is build/convergence/worker-poll-receipt.json. An optional
 worker-poll-toolchain.txt compiler transcript is retained by digest when present.
 Use Python 3.12, as in the established Windows application runner.
 
-## Evaluator preparation
+## Evaluator custody
 
 The dedicated package helper adapts the existing desktop packager while retaining
 its engine, runtime, LFS, notices and VC redistribution checks. It copies the
@@ -108,7 +109,8 @@ and the delivered launcher. Package execution and retained evidence must pass
 before the runtime publisher can proceed. The package remains Draft/HOLD; its
 runtime must be matched to the eventual four-path publication commit before it
 is presented as the owner delivery. No completed evaluator or runtime publication
-is claimed by this preparation record.
+is claimed by this arming record; final identities belong in the convergence
+closeout after those jobs actually pass.
 
 ## Preparation evidence and environment loss
 
@@ -131,3 +133,30 @@ the production verifier; they do not simulate or claim Godot execution. These
 additions and the revised package workflow require hosted execution before
 arming. The unchanged native implementation retains its separately recorded
 qualification identities.
+
+## Qualification reviewed before arming
+
+The production source has not changed since `06807a3a484738f612015458c3f61bd2a154814a`.
+The commander reviewed the completed [full native campaign](https://github.com/techrote/cybersand/actions/runs/46527830123),
+[565 Linux / 533 Windows application cases](https://github.com/techrote/cybersand/actions/runs/46521557117),
+and [corrected focused/differential campaign](https://github.com/techrote/cybersand/actions/runs/46527829427).
+Optimized ASan/UBSan and TSan each passed 24 cases; the independent full-law
+TSan spill control passed all 47 assertions using the same executable that had
+exceeded its original 600-second allowance. Both corrected eight-channel
+populations passed: 111 comparisons and 37,400 tick observations, plus 30
+coordinate/epoch comparisons. Separate persistent-area cases are included.
+
+[Publisher preparation guards](https://github.com/techrote/cybersand/actions/runs/46528788955)
+passed 30 inherited custodian tests, 15 profile tests and 10 evaluator tests.
+The final lockstep marker was also checked against all 26 actual Windows/Linux
+case logs from the source-built application campaign. The last package-helper
+change corrects launcher profile reporting, restores runner globals and removes
+successful temporary copies only after sealed-payload verification. Hosted
+guards execute again at the arming source before any runtime is built.
+
+The [qualified native performance record](../2026-11-30-production-convergence/native-performance-qualified.json)
+retains gains, the small confirmed combustion cost, raw observation summaries,
+artifact digests and memory qualifications. Graphical physical comparison,
+graphical memory attribution and owner acceptance remain explicitly outstanding.
+An existing Art workflow timeout while using the previous repository runtime is
+under separate causal review; the fresh source-built full application suite passed.

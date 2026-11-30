@@ -6,7 +6,7 @@ This review covers the Wave v2 and EP1v2 implementation originating in local com
 
 The canonical synthesis, machine manifest and both candidate handovers were read before implementation. Research scripts were used as a specification in a disposable reference tree. Production source was reviewed and rewritten with domain names, explanatory invariants, durable diagnostics and focused tests.
 
-**No blocking source defect was found in the A review or C's independent Wave/epoch review. This is a source review, not owner acceptance.** The production branch remains Draft/HOLD.
+**Wave v2 and EP1v2 completed Linux native correctness and sanitizer qualification inside the combined production stack.** The authoritative hosted source is `5d8dc875967b9036a53320f2ba7a03692e423650`; its native inputs are unchanged from the integrated source above. No blocking native source defect was found in source review or completed qualification. The production candidate remains Draft/HOLD for owner physical acceptance.
 
 ## Wave and epoch invariants
 
@@ -40,12 +40,43 @@ Executable hashes use raw bytes. Source/harness inputs and source identity are c
 
 The Water quantity scalar observes bulk Water within the authored canvas; the canonical hashes and separate ballistic tests cover global parcel ownership. Most authored differential cases use six workers, with selected additional 1/4/12 variants. Native equal-tick performance measurements do not replace graphical cold/settled or equal-wall-clock memory measurements.
 
-A Windows measurement issue was reported to the principal: `std::clock()` must not be assumed to represent process CPU on every Windows CRT. Explicit `GetProcessTimes` is required before making a Windows CPU claim. Current case flags were checked against supported harness switches; rejecting unknown future flags would make apparatus failures clearer.
+Windows process CPU measurement now uses `GetProcessTimes`. The corrected harness checks the World failure state and completed semantic clock after every requested tick and rejects incomplete work. Current case flags were checked against supported harness switches.
 
-## Evidence and limits
+## Completed qualification
 
-See [wave-native-results.json](wave-native-results.json) for the exact observed local and hosted results. Locally, 21 release invocations and 22 diagnostic invocations passed. The diagnostic set includes the existing fourteen ballistic and three signed-inertial functions. Eighteen lifecycle/coordinate/epoch comparisons matched optimized release observations exactly.
+Detailed source identities, fixture counts, artifact URLs, digests and preserved failures are in [wave-native-results.json](wave-native-results.json).
 
-The temporary executor became unavailable before raw local logs could be uploaded. The JSON record preserves observations already inspected; missing input/executable hashes and raw logs are explicitly not invented. Hosted normal, verification, forced-rectangle and ASan/UBSan jobs independently completed all twenty-four combined focused invocations and retain source-bound artifacts. All eighteen observation-bearing lifecycle, mask and epoch logs match exactly across these four modes.
+| Qualification | Result |
+| --- | --- |
+| Wave differential against accepted main | 23 cases, 55 comparisons and 19,500 compared ticks; all eight channels exact |
+| Wide differential, including pressure, reactive and sleep/wake workloads | 25 cases, 56 comparisons and 17,900 compared ticks; all eight channels exact |
+| Signed-coordinate and epoch witnesses against accepted main | 30 comparisons, 19,920 trace rows at 1/4/12 workers; exact |
+| Combined focused normal, independent verification and forced-rectangle controls | 24 invocations passed in each mode |
+| Optimized focused ASan/UBSan | 24 invocations passed; leak scanning enabled |
+| Optimized focused TSan | 24 invocations passed |
+| Full Native core | All 192 registered tests passed in normal, ASan/UBSan and TSan families |
+| Remaining Native families | Both soliding families and worldgen passed; final aggregate passed |
 
-Local combined sanitizer compilation was killed by the environment without a source diagnostic. Tiny sanitizer apparatus probes are recorded only as environment evidence. The full Native core also passed all 192 registered tests in normal, ASan/UBSan and TSan families; soliding normal and ASan families passed. Focused TSan, accepted-baseline differential completion and the Native worldgen family remain in progress at the recorded checkpoint. Application behavior, published runtime custody, physical Windows measurements and owner acceptance remain separate gates.
+The corrected Wave and wide jobs are in [run 46527829427](https://github.com/techrote/cybersand/actions/runs/46527829427). They include cold and settled Worlds, moving and relocated masks, delayed Water edits, overfill fallback, clipping, ballistic/spill interaction, extreme legal Wave tunables, multiple wraps, sparse/deadline scenes and the inherited reactive fixtures. Separate persistent-area continuation and residency/lifetime suites were executed explicitly in every focused mode.
+
+Both authoritative oracle ZIPs were downloaded and checked against their published SHA256 digests. All 159 process traces were independently reparsed, checking every tick and all eight fields. Every process completed its requested semantic ticks; all trace bytes also match the original campaign. The 45 coordinate/epoch trace logs were independently reparsed and compared. Eighteen observation-bearing focused logs match normal mode exactly under both optimized sanitizers.
+
+The complete Native source run is [46527830123](https://github.com/techrote/cybersand/actions/runs/46527830123). Worldgen includes sixteen executions in each of its normal and sanitized groups, 774,842 semantic-plane assertions per run with no failures, and 154 CLI material-accounting invocations.
+
+## Preserved apparatus failures and corrections
+
+The original focused builder enabled `CYBERSAND_WAVE_VERIFY_NOWET` under both sanitizers. That macro deliberately executes the original Wave loops and checks skip claims. Those original results are retained as diagnostic-control evidence. Corrected `asan` and `tsan` modes omit only `NOWET`, retain the other four derived-state diagnostics, and execute production shortcuts. Actual artifact manifests confirm these flags and identical native/test source inputs. A permanent regression preprocesses the real Wave source to enforce this distinction.
+
+The original diagnostic TSan job passed twenty-three focused fixtures; spill exceeded its 600-second subprocess allowance. The partial log contains 38 PASS lines and no TSan warning or fatal marker. The unchanged spill test subsequently passed all 47 registered tests in approximately 767 seconds under a bounded 1200-second allowance.
+
+This retry used a byte-identical executable: `c6c8627ca2fa9d06c0689cbf936c464be97193a34862b6fada709d9c167768dc`. Native input hashes and the spill test hash also match exactly. Its completed output digest matches earlier normal and diagnostic controls. This establishes an insufficient timeout as the cause without rewriting the original failed job as successful. The failed artifact and partial log remain in the JSON record.
+
+Standalone Make sanitizer targets were aligned with the same optimized four-diagnostic modes after qualification. The ordinary Make target retains the original-computation control with all five diagnostics. A new regression expands actual Make recipes and compares diagnostic and sanitizer flags with the Python modes. All four mode regressions passed locally; production source and fixture assertions were unchanged. The principal's final readiness checkpoint owns the hosted guard for this tooling change.
+
+## Evidence custody and residual scope
+
+Before the temporary executor was lost, 21 local release invocations and 22 diagnostic invocations passed. The latter included fourteen existing ballistic tests and three existing signed-inertial tests. Eighteen local lifecycle/coordinate/epoch comparisons matched exactly. Original local logs and input/executable manifests could not be recovered; observed counts and comparison digests are retained without inventing missing custody.
+
+A fresh executor was used to inspect independently retained hosted artifacts and validate the Make mode regression. Eight hosted ZIPs were downloaded and verified, including the original timeout, its unchanged-binary retry, both optimized sanitizer runs and both generations of oracle populations.
+
+This record qualifies native simulation changes. Host-worker lifecycle, Windows execution, graphical cold/settled behavior, memory measurements, runtime publication and the evaluator are recorded by their responsible lanes. No graphical performance claim or owner acceptance is inferred from these native results. Combined protected-source history is recorded in [protected-source.md](protected-source.md); the principal retains branch and publication custody. Neither #800 nor #797 was absorbed, and future ObjectShard convergence still requires semantic review of W3 and renewed W4 verification.

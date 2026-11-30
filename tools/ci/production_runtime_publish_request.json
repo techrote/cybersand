@@ -1,0 +1,8 @@
+{
+  "schema": "production-convergence-runtime-publish-request-v1",
+  "family": "production-convergence-closeout-001",
+  "variant": "qualified-production-candidate",
+  "scope": "linux-windows-native-wave-worker-lifecycle",
+  "intent": "publish-source-matched-runtimes",
+  "request_sequence": 1
+}

@@ -1,0 +1,245 @@
+name: Simulation derived-state invariants
+
+on:
+  push:
+    branches: [main, integration/production-convergence-closeout-001]
+    paths:
+      - 'native/**'
+      - 'godot/native_extension/**'
+      - 'godot/scripts/simulation_worker.gd'
+      - 'tools/simulation_qualification/**'
+      - 'tools/ci/check_ci_provider_policy.py'
+      - 'Makefile'
+      - '.github/workflows/simulation-derived-state.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    paths:
+      - 'native/**'
+      - 'godot/native_extension/**'
+      - 'godot/scripts/simulation_worker.gd'
+      - 'tools/simulation_qualification/**'
+      - 'tools/ci/check_ci_provider_policy.py'
+      - 'Makefile'
+      - '.github/workflows/simulation-derived-state.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Preserve push/manual attempts; supersede only ordinary PR checks.
+concurrency:
+  group: simulation-derived-state-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  CXX: g++-13
+  ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:strict_string_checks=1
+  UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+  TSAN_OPTIONS: halt_on_error=1
+
+jobs:
+  invariants:
+    name: Derived-state invariants / ${{ matrix.mode }}
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    # 60m compilation + 21*10m cases + 10m suite capture + 20m helpers +
+    # 30m preparation/artifact capture = 330m, with a further 30m job reserve.
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        mode: [normal, verify, fallback, asan, tsan]
+    env:
+      MODE: ${{ matrix.mode }}
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Record source and select bounded invariant cases
+        id: prepare
+        run: |
+          set -euo pipefail
+          mkdir -p build/simulation-derived-state
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools/simulation_qualification")
+          from run_suite import commands, timeout_seconds
+
+          root = Path("build/simulation-derived-state")
+          mode = os.environ["MODE"]
+          # Existing Native gates retain the full flow/spill/body fixtures.
+          # This lane adds the new invariant regressions without rebuilding
+          # the same World translation unit separately for each executable.
+          excluded = {"test_wave_flow", "test_wave_spill", "test_wave_body_boundary"}
+          selected = [(label, command) for label, command in commands((root / "bin").resolve())
+                      if label not in excluded]
+          assert len(selected) == 21
+          assert all(timeout_seconds(label, mode) == 600 for label, _ in selected)
+          targets = sorted({Path(command[0]).name for _, command in selected})
+          assert len(targets) == 6
+          (root / "cases.txt").write_text("".join(label + "\n" for label, _ in selected))
+          (root / "targets.txt").write_text("".join(target + "\n" for target in targets))
+          (root / "selection.json").write_text(json.dumps({
+              "mode": mode, "cases": [{"label": label, "command": command} for label, command in selected],
+              "targets": targets, "case_timeout_seconds": 600, "build_timeout_seconds": 3600,
+              "suite_timeout_seconds": 13200, "helper_timeout_seconds": 1200,
+              "preparation_capture_seconds": 1800, "job_timeout_minutes": 360,
+          }, indent=2) + "\n")
+          paths = [
+              ".github/workflows/simulation-derived-state.yml", "Makefile",
+              "tools/simulation_qualification/build.py", "tools/simulation_qualification/run_suite.py",
+              "godot/native_extension/worker_poll_wait.hpp", "native/tests/test_worker_poll_wait.cpp",
+              "native/tests/test_worker_poll_wait_win32.cpp", "native/tests/support/worker_poll_win32/windows.h",
+          ]
+          source = {
+              "source_sha": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "event": os.environ["GITHUB_EVENT_NAME"],
+              "ref": os.environ["GITHUB_REF"], "mode": mode,
+              "compiler": subprocess.check_output([os.environ["CXX"], "--version"], text=True),
+              "inputs": {path: hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in paths},
+          }
+          (root / "source.json").write_text(json.dumps(source, indent=2) + "\n")
+          print(json.dumps({"source_sha": source["source_sha"], "mode": mode,
+                            "cases": len(selected), "targets": targets}), flush=True)
+          PY
+          python3 tools/ci/check_ci_provider_policy.py > build/simulation-derived-state/provider-policy.json
+          python3 -m unittest discover -s tools/simulation_qualification -p 'test_*.py' > build/simulation-derived-state/harness-tests.log 2>&1
+
+      - name: Build one shared core for all selected regressions
+        id: build
+        run: |
+          set -euo pipefail
+          mapfile -t targets < build/simulation-derived-state/targets.txt
+          status=0
+          timeout --kill-after=30s 3600 python3 tools/simulation_qualification/build.py \
+            --cxx "$CXX" --mode "$MODE" --out build/simulation-derived-state/bin \
+            --targets "${targets[@]}" > build/simulation-derived-state/build.log 2>&1 || status=$?
+          printf '%s\n' "$status" > build/simulation-derived-state/build-exit-code.txt
+          if [ "$status" -ne 0 ]; then tail -n 80 build/simulation-derived-state/build.log || true; fi
+          exit "$status"
+
+      - name: Run epoch, mask, empty-Water and lifecycle invariants
+        id: suite
+        run: |
+          set -euo pipefail
+          mapfile -t cases < build/simulation-derived-state/cases.txt
+          status=0
+          timeout --kill-after=30s 13200 python3 tools/simulation_qualification/run_suite.py \
+            build/simulation-derived-state/bin --only "${cases[@]}" \
+            --out build/simulation-derived-state/results > build/simulation-derived-state/suite.log 2>&1 || status=$?
+          printf '%s\n' "$status" > build/simulation-derived-state/suite-exit-code.txt
+          capture=0
+          cat build/simulation-derived-state/suite.log || capture=$?
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          exit "$capture"
+
+      - name: Run portable polling and Win32 failure-path helper regressions
+        id: poll
+        if: always() && (matrix.mode == 'normal' || matrix.mode == 'asan' || matrix.mode == 'tsan')
+        run: |
+          set -euo pipefail
+          mkdir -p build/simulation-derived-state
+          case "$MODE" in
+            normal) targets=(worker-poll-test worker-poll-failure-test) ;;
+            asan) targets=(worker-poll-sanitize) ;;
+            tsan) targets=(worker-poll-thread-sanitize) ;;
+            *) exit 1 ;;
+          esac
+          status=0
+          timeout --kill-after=30s 1200 make --no-print-directory -j1 CXX="$CXX" \
+            BUILD_DIR=build/simulation-derived-state/helpers "${targets[@]}" \
+            > build/simulation-derived-state/worker-poll.log 2>&1 || status=$?
+          printf '%s\n' "$status" > build/simulation-derived-state/worker-poll-exit-code.txt
+          capture=0
+          cat build/simulation-derived-state/worker-poll.log || capture=$?
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          exit "$capture"
+
+      - name: Preserve and validate complete attempt receipts
+        if: always()
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          SUITE_OUTCOME: ${{ steps.suite.outcome }}
+          POLL_OUTCOME: ${{ steps.poll.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          root = Path("build/simulation-derived-state")
+          root.mkdir(parents=True, exist_ok=True)
+          mode = os.environ["MODE"]
+          outcomes = {key.lower(): os.environ[key + "_OUTCOME"] for key in ("PREPARE", "BUILD", "SUITE", "POLL")}
+          errors = [key + " outcome: " + outcomes[key] for key in ("prepare", "build", "suite")
+                    if outcomes[key] != "success"]
+          poll_required = mode in ("normal", "asan", "tsan")
+          if outcomes["poll"] != ("success" if poll_required else "skipped"):
+              errors.append("poll outcome: " + outcomes["poll"])
+          executable_hashes = {}
+          try:
+              selection = json.loads((root / "selection.json").read_text())
+              source = json.loads((root / "source.json").read_text())
+              build = json.loads((root / "bin/build.json").read_text())
+              suite = json.loads((root / "results/summary.json").read_text())
+              assert source["source_sha"] == build["source_commit"] == build["harness_commit"] == os.environ["GITHUB_SHA"]
+              assert build["mode"] == suite["mode"] == selection["mode"] == mode
+              assert build["status"] == "passed" and build["source_worktree_status"] == ""
+              assert build["targets"] == selection["targets"]
+              assert suite["complete"] is True and suite["passed"] is True
+              assert len(suite["results"]) == len(selection["cases"]) == 21
+              for result, expected in zip(suite["results"], selection["cases"]):
+                  assert result["label"] == expected["label"] and result["command"] == expected["command"]
+                  assert result["passed"] is True and result["returncode"] == 0 and result["error"] is None
+                  assert result["timeout_seconds"] == 600
+                  log = root / "results" / (result["label"] + ".log")
+                  assert hashlib.sha256(log.read_bytes()).hexdigest() == result["log_sha256"]
+              for path, expected in source["inputs"].items():
+                  assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected
+              for target, expected in build["executables"].items():
+                  actual = hashlib.sha256((root / "bin" / target).read_bytes()).hexdigest()
+                  assert actual == expected
+                  executable_hashes[target] = actual
+          except (AssertionError, KeyError, OSError, ValueError) as error:
+              errors.append("Incomplete or inconsistent native evidence: " + repr(error))
+          if poll_required:
+              suffix = {"normal": "", "asan": "_sanitized", "tsan": "_tsan"}[mode]
+              for stem in ("test_worker_poll_wait", "test_worker_poll_wait_win32"):
+                  binary = root / "helpers" / (stem + suffix)
+                  if binary.is_file():
+                      executable_hashes[binary.name] = hashlib.sha256(binary.read_bytes()).hexdigest()
+                  else:
+                      errors.append("Missing polling executable: " + str(binary))
+          receipt = {
+              "schema": 1, "source_sha": os.environ["GITHUB_SHA"], "mode": mode,
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "outcomes": outcomes, "passed": not errors, "errors": errors,
+              "executables": executable_hashes,
+              "evidence_sha256": {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+                                  for path in sorted(root.rglob("*")) if path.is_file()
+                                  and path.suffix in (".log", ".json", ".txt")},
+          }
+          (root / "attempt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps({"mode": mode, "passed": not errors, "errors": errors}), flush=True)
+          raise SystemExit(bool(errors))
+          PY
+
+      - name: Retain immutable source and attempt evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: simulation-derived-state-${{ matrix.mode }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/simulation-derived-state/*.log
+            build/simulation-derived-state/*.json
+            build/simulation-derived-state/*.txt
+            build/simulation-derived-state/bin/build.json
+            build/simulation-derived-state/results/
+          if-no-files-found: error
+          retention-days: 90
