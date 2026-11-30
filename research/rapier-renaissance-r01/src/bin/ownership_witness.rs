@@ -189,6 +189,71 @@ fn claim_race(repeats: usize) {
 
 // Unlike the earlier broadcast harness, two independent OS callers install
 // their parent operations into one registry, modeling concurrent world callers.
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ClaimOrder { JoinerFirst, WorkerFirst, Contended }
+
+// The worker is externally injected and admitted before install. Both
+// claimants enter a two-party barrier before claiming. Ordered modes then
+// enforce the first claim, while Contended allows either side to win.
+// Every trial waits for the worker's completion and checks exactly one
+// execution, so a losing detached worker cannot silently remain outstanding.
+fn claim_contended(repeats: usize, order: ClaimOrder) {
+    let p=pool(2);
+    let mut self_claims=0usize;
+    let mut worker_claims=0usize;
+    mark("ARMED");
+    for id in 0..repeats {
+        let slot=Arc::new(Mutex::new(Some(id)));
+        let count=Arc::new(AtomicUsize::new(0));
+        let barrier=Arc::new(Barrier::new(2));
+        let ws=slot.clone();
+        let wc=count.clone();
+        let wb=barrier.clone();
+        let (ready_tx,ready_rx)=mpsc::channel();
+        let (worker_claim_tx,worker_claim_rx)=mpsc::channel();
+        let (joiner_claim_tx,joiner_claim_rx)=mpsc::channel();
+        let (result_tx,result_rx)=mpsc::channel();
+        let (done_tx,done_rx)=mpsc::channel();
+        p.spawn(move || {
+            ready_tx.send(()).unwrap();
+            wb.wait();
+            if order==ClaimOrder::JoinerFirst { joiner_claim_rx.recv().unwrap(); }
+            let v=ws.lock().unwrap().take();
+            if order==ClaimOrder::WorkerFirst { worker_claim_tx.send(()).unwrap(); }
+            if let Some(v)=v {
+                wc.fetch_add(1,Ordering::SeqCst);
+                result_tx.send(v).unwrap();
+            }
+            done_tx.send(()).unwrap();
+        });
+        ready_rx.recv_timeout(Duration::from_secs(3)).unwrap();
+        let (value,self_claim)=p.install(|| {
+            barrier.wait();
+            if order==ClaimOrder::WorkerFirst { worker_claim_rx.recv().unwrap(); }
+            let v=slot.lock().unwrap().take();
+            if order==ClaimOrder::JoinerFirst { joiner_claim_tx.send(()).unwrap(); }
+            if let Some(v)=v {
+                count.fetch_add(1,Ordering::SeqCst);
+                (v,true)
+            } else {
+                // This witness intentionally uses a serial, independent owner.
+                // It does not assert that a parallel BVH owner is safe to block on.
+                (result_rx.recv().unwrap(),false)
+            }
+        });
+        assert_eq!(value,id);
+        done_rx.recv_timeout(Duration::from_secs(3)).unwrap();
+        assert_eq!(count.load(Ordering::SeqCst),1);
+        assert!(slot.lock().unwrap().is_none());
+        if self_claim { self_claims+=1; } else { worker_claims+=1; }
+    }
+    assert_eq!(self_claims+worker_claims,repeats);
+    if order==ClaimOrder::JoinerFirst { assert_eq!(self_claims,repeats); }
+    if order==ClaimOrder::WorkerFirst { assert_eq!(worker_claims,repeats); }
+    println!("EXACTLY_ONCE={repeats} SELF={self_claims} WORKER={worker_claims}");
+}
+
 fn concurrent_install(cooperative: bool) {
     let p = Arc::new(pool(2));
     let admitted = Arc::new(Barrier::new(2));
@@ -281,6 +346,9 @@ fn main() {
         "claimed-running-clean"=>claimed_running(false),
         "claimed-running-dependent"=>claimed_running(true),
         "claim-race"=>claim_race(n),
+        "claim-joiner-first"=>claim_contended(n,ClaimOrder::JoinerFirst),
+        "claim-worker-first"=>claim_contended(n,ClaimOrder::WorkerFirst),
+        "claim-contended"=>claim_contended(n,ClaimOrder::Contended),
         "concurrent-install-blocking"=>concurrent_install(false),
         "concurrent-install-cooperative"=>concurrent_install(true),
         "serial-worlds"=>serial_worlds(),

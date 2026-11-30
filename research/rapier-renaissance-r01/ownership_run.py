@@ -23,6 +23,9 @@ def main():
         ("claimed-running-clean",2,"pass",["CLAIMED","RUNNING_OWNER_WAIT","RETURNED"]),
         ("claimed-running-dependent",2,"timeout",["CLAIMED","RUNNING_OWNER_WAIT","DEPENDENT_ENTERED"]),
         ("claim-race",512,"pass",["ARMED","EXACTLY_ONCE=512 SELF=*","RETURNED"]),
+        ("claim-joiner-first",128,"pass",["ARMED","EXACTLY_ONCE=128 SELF=128 WORKER=0","RETURNED"]),
+        ("claim-worker-first",128,"pass",["ARMED","EXACTLY_ONCE=128 SELF=0 WORKER=128","RETURNED"]),
+        ("claim-contended",512,"pass",["ARMED","EXACTLY_ONCE=512 SELF=*","RETURNED"]),
         ("concurrent-install-blocking",2,"timeout",["BOTH_INSTALLS_ARMED"]),
         ("concurrent-install-cooperative",2,"pass",["BOTH_INSTALLS_ARMED","RETURNED"]),
         ("serial-worlds",4,"pass",["ARMED","WORLD_STEP_RESULTS=4096","RETURNED"]),
@@ -36,7 +39,7 @@ def main():
     for case,n,expected,markers in cases:
         start=time.monotonic()
         code=None
-        timeout=10 if case in ("claim-race","serial-worlds") else 5
+        timeout=10 if case in ("claim-race","claim-joiner-first","claim-worker-first","claim-contended","serial-worlds") else 5
         try:
             q=subprocess.run([str(a.binary.resolve()),case,str(n)],capture_output=True,timeout=timeout)
             code=q.returncode
