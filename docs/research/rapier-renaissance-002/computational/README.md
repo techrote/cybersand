@@ -32,6 +32,7 @@ separates actual source facts, isolated measurements and proposed experiments.
 | [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
 | [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
 | [Resource ownership](resource-ownership.md) | Distinct native candidate/resident Worlds and prepared Rapier spaces; accepted persistence and memory-accounting limits |
+| [Profiler scope review](profiler-scope-review.md) | Selected binaries omit internal profiling; source spans have distinct event denominators, shared read/reset windows and a feature-build inconsistency |
 | [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
 | [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
 | [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |
@@ -193,6 +194,8 @@ a smaller interface control, not full Workbench reproduction.
 Accepted addon features omit profiling; its profiling spans become no-ops. Pure
 broad phase, narrow phase, solver and wrapper synchronization need a separately
 identified diagnostic build if such attribution becomes decision-relevant.
+The [profiler source review](profiler-scope-review.md) records why its existing
+global span means cannot substitute for a joined per-step event trace.
 Preserve the accepted runtime as control. Native start/completion clocks are
 updated after every successful tick, outside the adjacent independent-coupling
 block. Initial negative sentinels are unavailable data, not timestamps.

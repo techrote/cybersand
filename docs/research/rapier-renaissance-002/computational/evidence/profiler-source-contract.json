@@ -1,0 +1,236 @@
+{
+  "schema": "rr002-profiler-source-contract-v1",
+  "recorded_utc": "2026-11-30T17:30:40.555487+00:00",
+  "evidence_class": "exact-frozen-source-and-selected-runtime-provenance",
+  "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "addon_source": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+  "runtime_executed": false,
+  "profiling_feature_compiled_here": false,
+  "sources": [
+    {
+      "revision": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "path": "Cargo.toml",
+      "bytes": 3106,
+      "sha256": "cf50f2c62767cb6bc30308e08c3e2cb697c87accf158400a25acd1339e6599fc",
+      "git_blob_sha": "4d68067f41c4acdaa1c8e3df533a85e951621493"
+    },
+    {
+      "revision": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "path": "src/servers/rapier_profiler.rs",
+      "bytes": 6338,
+      "sha256": "0a6e6f10672645499085ba8a60aa2bec82140e7b7cf6f4329b8a9b3d41933e46",
+      "git_blob_sha": "7e9a0334b2b7ea871399b2462d92a379bdac6c8e"
+    },
+    {
+      "revision": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "path": "src/rapier_wrapper/physics_world.rs",
+      "bytes": 35286,
+      "sha256": "a1cde6039ac35e67e8602beeedf675a3f78bf7ce65922b0dcbbf0e4b6f5a4070",
+      "git_blob_sha": "9f87c45dd24d67a5d8c1f97c89e9c134710226a2"
+    },
+    {
+      "revision": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+      "path": "src/spaces/rapier_space.rs",
+      "bytes": 30893,
+      "sha256": "67861cfb32924ff153f93fa783ce36325809e9d3ad510e6911388bbf5d7534b8",
+      "git_blob_sha": "b701bd2cc55b1fef6a456a70370ce7dc0ae765c0"
+    },
+    {
+      "revision": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "bytes": 4095,
+      "sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "git_blob_sha": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+    },
+    {
+      "revision": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+      "bytes": 4193,
+      "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "git_blob_sha": "d4e9870d87c0711303f173ba4424ada468613380"
+    }
+  ],
+  "selected_runtimes": [
+    {
+      "platform": "linux",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "register-docs",
+        "single-dim2",
+        "api-custom"
+      ],
+      "profiling_enabled": false
+    },
+    {
+      "platform": "windows",
+      "sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "features": [
+        "serde-serialize",
+        "parallel",
+        "register-docs",
+        "single-dim2",
+        "api-custom"
+      ],
+      "profiling_enabled": false
+    }
+  ],
+  "span_table": {
+    "declared_array_length": 12,
+    "initializer_entries": 11,
+    "enum_variants": 11,
+    "lengths_match": false,
+    "entries": [
+      {
+        "span": "Step",
+        "monitor": "rapier/step_ms"
+      },
+      {
+        "span": "Solver",
+        "monitor": "rapier/solver_ms"
+      },
+      {
+        "span": "ActiveSync",
+        "monitor": "rapier/active_sync_ms"
+      },
+      {
+        "span": "Events",
+        "monitor": "rapier/events_ms"
+      },
+      {
+        "span": "EventsCollision",
+        "monitor": "rapier/events_collision_ms"
+      },
+      {
+        "span": "EventsContactForce",
+        "monitor": "rapier/events_contact_force_ms"
+      },
+      {
+        "span": "Fluids",
+        "monitor": "rapier/fluids_ms"
+      },
+      {
+        "span": "FlushQueries",
+        "monitor": "rapier/flush_queries_ms"
+      },
+      {
+        "span": "FlushCollect",
+        "monitor": "rapier/flush_collect_ms"
+      },
+      {
+        "span": "FlushDispatch",
+        "monitor": "rapier/flush_dispatch_ms"
+      },
+      {
+        "span": "FlushCall",
+        "monitor": "rapier/flush_call_ms"
+      }
+    ]
+  },
+  "source_anchors": {
+    "profiler": {
+      "const SPANS:": [
+        44
+      ],
+      "static SPAN_ACCUM:": [
+        80
+      ],
+      "static GAUGE_VALUE:": [
+        81
+      ],
+      "fn take_mean_ms": [
+        85
+      ],
+      "nanos.swap(0": [
+        87
+      ],
+      "count.swap(0": [
+        88
+      ],
+      "accum.count.fetch_add(1": [
+        99
+      ],
+      "start: Instant::now()": [
+        120
+      ],
+      "pub fn report_if_due()": [
+        148,
+        194
+      ],
+      "const EVERY: u64 = 120": [
+        150
+      ],
+      "#[cfg(not(feature = \"profiling\"))]": [
+        173,
+        197
+      ]
+    },
+    "world": {
+      "Span::Step": [
+        226
+      ],
+      "Span::Solver": [
+        260
+      ],
+      "thread_pool.install": [
+        264
+      ],
+      "physics_pipeline.step(": [
+        265,
+        282
+      ],
+      "Span::Fluids": [
+        298
+      ],
+      "Span::ActiveSync": [
+        307
+      ],
+      "Span::Events)": [
+        326
+      ],
+      "Span::EventsCollision": [
+        328
+      ],
+      "Span::EventsContactForce": [
+        346
+      ]
+    },
+    "space": {
+      "Span::FlushQueries": [
+        750
+      ],
+      "Span::FlushCollect": [
+        757
+      ],
+      "Span::FlushDispatch": [
+        774
+      ],
+      "Span::FlushCall": [
+        76
+      ],
+      "callback.call()": [
+        777
+      ],
+      "report_if_due()": [
+        477
+      ]
+    }
+  },
+  "algebraic_example_not_a_measurement": {
+    "dispatch_total_usec": 10,
+    "callback_count": 2,
+    "callback_total_usec": 6,
+    "callback_mean_usec": 3,
+    "dispatch_minus_callback_mean_usec": 7,
+    "actual_dispatch_bookkeeping_usec": 4,
+    "interpretation": "Means with different event denominators cannot be subtracted as nested total costs."
+  },
+  "limitations": [
+    "No profiling build or monitor execution was attempted.",
+    "The array-length inconsistency belongs to the excluded profiling feature, not the selected runtime path.",
+    "Elapsed Instant scopes are wall time, not summed per-worker CPU time.",
+    "Global per-span means and last-written gauges lack world/step identity.",
+    "Reading resets an accumulator; separate monitor/report consumers change its averaging window."
+  ]
+}

@@ -340,6 +340,15 @@ different clocks and scopes. A future mechanical workbench should retain:
 - Instrumentation mode and estimated observer cost, plus headless/rendered scope.
 - Authored-start identity separately from live-state/replay identity.
 
+The accepted runtime omits the wrapper's compile-time profiling feature.
+Its [existing profiler source](profiler-scope-review.md) also uses global
+read/reset means with differing event denominators: per-callback time cannot
+simply be subtracted from per-flush time. A diagnostic successor should expose
+aligned totals/counts and world/step identity before using those spans for
+causal wrapper-versus-engine attribution. The reviewed feature's span-table
+length inconsistency also needs separate build validation; it is not a failure
+in the selected binary path.
+
 These fields make backend candidates comparable and tuning authorable. They also
 prevent false confidence from unchanged totals, a successful API call, a nominal
 frame rate or an inactive-looking object. Instrumentation can perturb allocation,
