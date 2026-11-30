@@ -619,3 +619,42 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+# Short desktop owner polls: execute the production helper without Godot. The
+# Win32 stub fixture is Linux-only and qualifies error paths, not kernel timing.
+WORKER_POLL_HEADER := godot/native_extension/worker_poll_wait.hpp
+WORKER_POLL_STUB := native/tests/support/worker_poll_win32/windows.h
+WORKER_POLL_STUB_FLAGS := -Inative/tests/support/worker_poll_win32
+.PHONY: worker-poll-test worker-poll-failure-test worker-poll-sanitize worker-poll-thread-sanitize
+
+$(BUILD_DIR)/test_worker_poll_wait: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror -pthread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O2 -g -Werror -pthread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_sanitized: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32_sanitized: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_tsan: native/tests/test_worker_poll_wait.cpp $(WORKER_POLL_HEADER) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $< -o $@
+
+$(BUILD_DIR)/test_worker_poll_wait_win32_tsan: native/tests/test_worker_poll_wait_win32.cpp $(WORKER_POLL_HEADER) $(WORKER_POLL_STUB) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(WORKER_POLL_STUB_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=thread $< -o $@
+
+worker-poll-test: $(BUILD_DIR)/test_worker_poll_wait
+	./$(BUILD_DIR)/test_worker_poll_wait
+
+worker-poll-failure-test: $(BUILD_DIR)/test_worker_poll_wait_win32
+	./$(BUILD_DIR)/test_worker_poll_wait_win32
+
+worker-poll-sanitize: $(BUILD_DIR)/test_worker_poll_wait_sanitized $(BUILD_DIR)/test_worker_poll_wait_win32_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_win32_sanitized
+
+worker-poll-thread-sanitize: $(BUILD_DIR)/test_worker_poll_wait_tsan $(BUILD_DIR)/test_worker_poll_wait_win32_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_tsan
+	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_worker_poll_wait_win32_tsan

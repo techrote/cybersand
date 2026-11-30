@@ -2863,6 +2863,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             any_active = any_active || block.active;
         }
         chunk.active = any_active;
+        // The wake summary is derived, never serialized. Force the first
+        // post-restore metadata pass to rebuild it from authoritative deadlines.
+        chunk.earliest_interaction_tick = 1;
         chunk.quiet_ticks = any_active ? 0U : w.config_.sleep_after_quiet_ticks;
         std::size_t non_empty = 0;
         for (auto& cell : chunk.cells) {
