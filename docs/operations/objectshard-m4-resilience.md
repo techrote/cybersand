@@ -141,12 +141,23 @@ unchanged. The previous mission's temporary integration-branch push opt-ins in
 `native.yml` and `gdextension.yml` are removed: otherwise every corrective push
 would launch the complete campaign despite Draft status. Main pushes, manual
 full runs and the complete Ready/non-Draft PR requirements are preserved.
-The focused campaign runs selected native ASan/UBSan suites, fresh source-matched
-Linux and Windows native builds, actual Rapier/Workbench cases and independent
+The focused campaign runs selected native ASan/UBSan suites, source-matched
+Linux and Windows native runtimes, actual Rapier/Workbench cases and independent
 execution from the delivered Windows archive. Its evidence must be described
 as focused qualification, never full integrated CI or production runtime
 publication. A local GCC 14 development build does not substitute for the
 pinned hosted build.
+
+The request explicitly selects either a fresh build or retained native input
+reuse. The retained route pins the original application/tree, run/attempt, two
+successful runtime jobs, platform artifact IDs, names and provider ZIP digests.
+It verifies the original eight-file archives and uses the unchanged custody
+reader to compare all 135 native/build inputs with the successor application.
+Original binaries and receipts remain byte-exact, and the resulting record
+identifies the application and original build separately. This is useful for a
+delivery-tooling repair after successful physical execution. The successor
+still runs its own complete focused physical inventory and independent Windows
+extraction; earlier gameplay receipts are never relabeled at the newer source.
 
 The new complete portable evaluator authenticates the original sequence-17
 archive and payload before reusing its portable dependencies. It replaces the

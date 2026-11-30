@@ -48,13 +48,37 @@ by refused native application. Neither reached the sixteen-body limit.
 The owner device used Windows 11, Ryzen 5 5600X and TITAN RTX with
 `opengl3/gl_compatibility`; a hosted ANGLE lane does not reproduce that device.
 
+## Corrected application and native runtime identities
+
+The application that completed sequence-2 physical qualification is
+`ebbdb88cda89cb86e1b3656abae7466a30ab8d60`, tree
+`0096f3e78dcec1661d46cc156b6c61081c587bb8`, built in
+[sequence 2, run 46361405820](https://github.com/techrote/cybersand/actions/runs/46361405820).
+The complete `native` and `godot` trees equal the first corrective candidate
+`27e4f4db851d5b970e2110047b1b9cfd26ddff16`. Sequence 2 changes only the missing
+dependency-log workflow binding, request sequence, reviewed catalogue transition
+and associated evidence. It does not change gameplay or test assertions.
+
+| Runtime | Actual binary SHA-256 | Original runtime artifact |
+|---|---|---|
+| Windows, 7,410,688 bytes | `1dd758aab7e8e7fbcd19417df2a00240faf5cd95967113be160b140cc2496071` | `15350577277` |
+| Linux, 6,242,376 bytes | `542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3` | `15351345671` |
+
+Independent [runtime custody replay](hosted-attempt-2-runtimes.json) binds all
+127 source inputs and the original godot-cpp, compiler, build-script and log
+receipts on both platforms. Toolchain drift is false. The original complete
+replays are retained for [Linux](hosted-attempt-2-runtime-linux.json) and
+[Windows](hosted-attempt-2-runtime-windows.json). Runtime custody is distinct
+from actual physical execution and owner acceptance. This focused build does
+not promote or replace the repository's production runtime publication.
+
 ## Corrections and executable witnesses
 
 | Failure mode | Implementation | Executable evidence and interpretation |
 |---|---|---|
 | Fire alone activates a stale small-fragment motion envelope | `native/src/object_shard_fire.inc` uses existing material-COM domain, envelope and interpolation | `external_fire` contrasts Fire on/off, single/two-cell and sparse 26-to-one survivors; `test_object_shard_m4_resilience_fire.gd` runs actual Rapier collision intervals. Original binary fails; fixed binary passes the unchanged assertions. |
 | Dense displacement spends the probe budget before reaching known nearby vacancies | `Coordinator::reconcile_overlap` checks preallocated just-vacated cells within unchanged radius/budget | `coordinator` submerged 32-by-16 slab witness: original planner exhausts 10,000 probes at step zero; corrected planner completes eight segments and 256 Water relocations. Exact radius-64 acceptance/radius-65 refusal remain explicit. |
-| True destination exhaustion follows an already completed Rapier segment | Native exact no-commit proof; Main guarded actual contact constraint; worker `constrain_motion` under original lease | Native repeated Water/Sand/mixed exhaustion tests establish material and contact rollback; the combined Workbench witness must separately establish real physical correction, actor clocks, native ACK and continued progression. Native supplied-pose tests alone do not establish physical recovery. |
+| True destination exhaustion follows an already completed Rapier segment | Native exact no-commit proof; Main guarded actual contact constraint; worker `constrain_motion` under original lease | Native repeated Water/Sand/mixed exhaustion tests establish material and contact rollback; the combined actual Workbench witness independently establishes physical correction, actor clocks, native ACK and continued progression, including one-body and three-body exhaustion. Native supplied-pose tests alone do not establish physical recovery. |
 | Returning to a previously accepted pose can worsen an existing Rapier floor penetration | Explicit bounded `static_terrain_monotone_upward` policy for unchanged, pre-step, coplanar owned terrain | Actual bridge positives cover initial penetration and 96 repeated resting intervals; executable negatives cover new, foreign or replaced floors, positive-depth blockers and an overhead obstruction. Continuous coverage and radial monotonicity are independently reviewed implementation predicates. Ordinary guarded return remains the default. |
 | A refused, already executed excursion contains real contact that cannot be discarded | Private preallocated native contact journal and dedicated `Coordinator::constrain_motion` continuation | Original-only Fire and Water exposures survive two distinct responsible-body refusals, then commit and consume exactly once. Public queue, World revision and clocks remain unchanged before commit; forced journal capacity remains held. |
 | A broadphase query can miss newly inserted or moved collision blockers | Current Main collider roster plus direct shape sweep in `object_shard_physics_bridge.gd` | `test_object_shard_m4_constraint_bridge.gd` inserts endpoint, mid-path and rotational blockers after a real step. Each must refuse before physical mutation. Exact floor tangency and positive-depth collision are separate controls. |
@@ -113,10 +137,26 @@ Executed local development evidence currently includes:
   thermal fragments entering Water twice. Live pointer erosion, actor/native
   clocks, contact-history commits, complete material census, pause and restore
   are asserted. Every final hold reason is empty and recovery failures are zero.
+- A coverage review distinguished the dedicated single-cell collision proof
+  from two-cell bodies merely appearing in combined scenes. The supplemental
+  [two-cell collision fixture](fixtures/test_object_shard_m4_two_cell_collision.gd)
+  closes that gap against the frozen hosted application/runtime. Five small
+  horizontal drifts begin with zero spin, then produce actual Rapier contacts
+  with the installed native terrain RIDs. Both the author and an independent
+  specialist pass **9,086 checks, 2,400 genuine physical segments and 2,400
+  matching native pose acknowledgements**. Each contact segment is explicitly
+  acknowledged; mass two, inertia 5/6, exact Wood inventory and clock integrity
+  remain valid. Observed collision-induced peak spin is approximately 90–104
+  rad/s with remote ordinary Fire active. This is an external, separately hashed
+  Linux fixture; it changes no production source and is not a full Workbench,
+  Windows or exact-owner replay claim. The independent run verifies the entire
+  8,900-file source projection before and after execution; see
+  [the complete receipt](two-cell-independent-qualification.json).
 
-The development runtime used GCC 14 with explicitly allowed toolchain drift;
-it is not the portable Windows runtime or a substitute for the pinned hosted
-build. Earlier combined native library SHA-256:
+The earlier development runs above used GCC 14 with explicitly allowed toolchain drift;
+Those binaries are not the portable Windows runtime or a substitute for the
+pinned hosted build. The supplemental two-cell run separately uses the pinned hosted Linux
+runtime identified above. Earlier combined native library SHA-256:
 `a16c304d452591bf8210e130c7ca5b8134c14b445fbd567e72e9738d00c6891f`.
 It was built from local native integration `1fee6f7004b00586c6ad1d4612698338436ef226`.
 Scripts continue to be qualified at their separately captured input hashes.
@@ -145,10 +185,28 @@ Multi-storey tower. Restore start means current authored edits; reselecting a
 named demonstration loads its original recipe. Neither is a live physics save.
 
 `WaitingForPhysicalReceipt` is an admission state while an actual pending
-interval drains. Its earlier owner observation alone does not establish a
-distinct persistent fault. The combined test measures painting-to-drained
-receipt latency, checks the edit queue, then pauses/resumes/restores and verifies
-fresh owner identity. An unresolved or excessive wait must be reported as such.
+interval drains. The original snapshot supplies no elapsed duration, so it
+cannot establish whether that owner's wait was excessive. An independent
+production-pointer development probe passed 68 assertions: four acknowledged
+eraser transactions debited exactly four Wood cells, native ticks progressed
+from 26 to 30, and 21 actual pointer events exercised editing. The wait appeared
+for 11 callbacks, then cleared; the measured Water-paint-to-drained-receipt
+interval was 6,055 microseconds and the pending queue reached zero. The complete
+edit/geometry/publication interval was 143,923 microseconds. These are measured
+development-run values, not a Windows owner-hardware latency guarantee.
+Pause/resume/restore produced a fresh owner identity. The combined regressions
+also assert the ordinary editing path. Hosted sequence-2 Linux records seven
+temporary waiting callbacks. Its 1.441-second timer covers the entire held-erasure
+exercise (nine pointer events, five applied erasures, polling, release, drain
+and final checks); it does not measure one paint or the waiting label's duration.
+Individual input-to-receipt intervals were 7.285, 125.323, 154.185, 119.258 and
+122.512 milliseconds. The separate ordinary Water-paint-to-completed-paused/drained
+state measured **166.999 milliseconds**, with the physical wait observed and
+pending count zero. Import/startup is outside both timers; software frame cadence
+is included. These measured boundaries preserve slower hosted observations
+alongside the development values. A persistent original painting defect
+has not been demonstrated; a future unresolved or excessive wait must be
+exported with its bounded diagnostic record.
 
 ## CI expenditure and remaining admission gates
 
@@ -178,13 +236,55 @@ rules and 19 specialized mechanisms, and 32 existing adverse controls. All 12
 identity inputs and the compatibility lock remain unchanged; see the
 [transition qualification](material-census-transition-qualification.json).
 
+Focused sequence 2, [run 46361405820](https://github.com/techrote/cybersand/actions/runs/46361405820),
+passed native **128,186 checks plus 11 custody tests**, both exact native builds,
+and all nine selected real-engine cases on **both Linux and Windows**. The
+independently verified Linux execution totals **32,891 checks, zero failures**;
+all original log hashes, semantic receipts and natural zero exits agree in the
+[Linux review](hosted-attempt-2-linux-physical.json). Principal independent replay
+of the original [Windows physical evidence](hosted-attempt-2-windows-physical.json)
+verifies **32,874 checks, zero failures**, all original logs/semantic receipts,
+the complete 8,900-file committed inventory and all 127 native inputs.
+The separate
+[Documentation/provenance run](https://github.com/techrote/cybersand/actions/runs/46361413488)
+also passed; its production runtime-publication check remained intentionally
+skipped under Draft.
+
+Sequence-2 packaging then failed before producing an evaluator: the new
+focused helper occupied Python's module key `run_focus`, which the unchanged
+historical custody reader also uses for its `validate_runtime` import. Windows
+physical evidence remains in artifact `15350802954`; independent extraction was
+skipped. The repair isolates the focused module and adds an import-order
+regression. The already reviewed retained-native reader supports a tooling-only
+successor by comparing every original native/build input, preserving the
+original receipt bytes and explicitly recording separate application and
+original-build identities. Focused gameplay receipts cannot transfer across
+that successor; it must execute its own selected cases and extracted package.
+The [repair review](delivery-tooling-review.json) records **15 passing Python
+controls**, pinned actionlint, provider/scheduling policies and unchanged
+historical evidence. Both specialists independently reviewed the private module
+loader and reuse predicates. Independent restoration of both original provider
+archives passed all **135 native/build input bindings**, with original receipt
+bytes unchanged; see [retained-wrapper review](retained-wrapper-independent-review.json).
+Request sequence 3 selects that explicit retained route. Its hosted physical,
+package and extraction results remain unclaimed at this checkpoint.
+
+[Sequence-2 accounting](hosted-attempt-2-accounting.json): native **155 s**,
+Linux build **467 s**, Windows build **347 s**, Linux physical **293 s**, Windows
+physical plus failed packaging **353 s**, extraction **not executed**. Total
+**1,615 observed job seconds (26 min 55 s)**. The two focused attempts together
+consume **2,534 job seconds (42 min 14 s)**. Automatic PR workflow expenditure
+is separate; the [complete first-publication ledger](hosted-attempt-1-ci-ledger.json)
+records an additional **3,465 job seconds**, including the automatically
+superseded Art Workbench Windows job. None of these values is provider billing.
+
 | State | Activity |
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Executed and passed on hosted source | First focused native sanitizer job and independent artifact/source replay, identified above. |
-| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. |
-| Not yet executed at this source checkpoint | Hosted physical Linux/Windows assertions, completed Windows runtime, complete archive and independent extraction. |
+| Executed and passed on hosted source | Both focused native sanitizer jobs; sequence-2 Linux/Windows runtime builds and independent custody replay; all nine physical cases on both platforms; sequence-2 Documentation/provenance. |
+| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. Sequence-2 packaging hit the module-name collision after physical assertions had passed. |
+| Not yet executed at this source checkpoint | Complete corrected Windows archive and independent extracted execution; fresh focused receipts at the delivery-tooling successor. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
 The focused workflow contains

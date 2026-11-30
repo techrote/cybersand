@@ -53,10 +53,13 @@ jobs:
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with: {persist-credentials: false, fetch-depth: 0}
-    - name: Admit candidate and pinned build dependency
+    - name: Admit exact runtime selection
+      id: runtime_request
+      run: python3 tools/objectshard_resilience/request.py
+    - name: Acquire pinned build dependency
+      if: steps.runtime_request.outputs.phase == 'build'
       run: |
         set -euo pipefail
-        python3 tools/objectshard_resilience/request.py
         python3 -m venv "$RUNNER_TEMP/scons"
         "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt
         git init "$RUNNER_TEMP/godot-cpp"
@@ -64,7 +67,7 @@ jobs:
         git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT"
         git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
     - name: Acquire pinned Windows cross compiler
-      if: matrix.platform == 'windows'
+      if: matrix.platform == 'windows' && steps.runtime_request.outputs.phase == 'build'
       run: |
         set -euo pipefail
         curl --fail --location --retry 3 --max-time 300 --output "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz
@@ -73,6 +76,7 @@ jobs:
         tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
         ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
     - name: Build only the current candidate with complete source custody
+      if: steps.runtime_request.outputs.phase == 'build'
       env:
         PLATFORM: ${{ matrix.platform }}
         GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
@@ -88,6 +92,12 @@ jobs:
         mkdir -p build/resilience-build
         tools/build_pinned_godot_cpp.sh "$PLATFORM" > build/resilience-build/godot-cpp.log 2>&1
         python3 tools/pubpres_playability_build/build_runtime.py --platform "$PLATFORM" --source-root "$PWD" --source-sha "$GITHUB_SHA" --output-dir build/resilience-build/runtime
+    - name: Authenticate retained original bytes and identical native inputs
+      if: steps.runtime_request.outputs.phase == 'retained'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PLATFORM: ${{ matrix.platform }}
+      run: python3 tools/objectshard_resilience/request.py --platform "$PLATFORM" --restore-runtime build/resilience-build
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()
       with:

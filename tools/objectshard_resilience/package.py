@@ -36,7 +36,8 @@ import zipfile
 
 from support import (BASE_ARCHIVE_SHA256, BASE_MANIFEST_SHA256, BASE_SOURCE, BASE_TREE,
                      MANIFEST, MISSION, ROOT, SCHEMA, base, common, digest, lab, legacy, require, write_json)
-import run_focus
+from support import focused_driver
+run_focus = focused_driver()
 
 SCENES = ('ordinary', 'tower', 'owner_tower', 'resilience_lava', 'resilience_water', 'mixed', 'editing_yard')
 COMMANDS = {'Open Workbench.cmd': 'ordinary', 'Open Intact Tower.cmd': 'tower',

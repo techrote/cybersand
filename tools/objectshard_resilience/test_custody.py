@@ -6,17 +6,40 @@ import json
 from pathlib import Path
 import tempfile
 import subprocess
+import sys
 import unittest
 import zipfile
 
 import package as evaluator
 import request
-import run_focus
 import source_custody
-from support import ROOT, digest
+from support import ROOT, digest, focused_driver
+run_focus = focused_driver()
 
 
 class FocusedEvidence(unittest.TestCase):
+    def test_packager_and_retained_native_reader_do_not_share_module_names(self):
+        # The actual hosted package failed here after all nine engine cases
+        # passed: package imported our run_focus, then the frozen native reader
+        # imported its own run_focus.validate_runtime from that cached module.
+        code = ('import sys; from pathlib import Path; '
+                'sys.path.insert(0,"tools/objectshard_resilience"); import package; '
+                'sys.path.insert(0,"tools/pubpres_final_recovery"); import retained_runtime; '
+                'import run_focus; '
+                'assert Path(run_focus.__file__).resolve() == '
+                'Path("tools/pubpres003/run_focus.py").resolve(); '
+                'assert retained_runtime.exact_runtime is run_focus.validate_runtime; '
+                'assert package.run_focus.__name__ == "_objectshard_resilience_focused_driver"; '
+                'assert package.run_focus is not run_focus; '
+                'import launcher; import extracted; '
+                'assert launcher.evaluator.run_focus is package.run_focus; '
+                'assert extracted.run_focus is package.run_focus; '
+                'print("isolated package, owner, extracted and frozen native readers")')
+        result = subprocess.run([sys.executable, '-B', '-c', code], cwd=ROOT,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_only_nonempty_unique_successful_semantic_receipts_admit(self):
         valid = {'schema': 'case-v1', 'checks': 3, 'failures': []}
         self.assertEqual(run_focus.receipt('engine startup\n' + json.dumps(valid), 'case-v1'), valid)
@@ -37,6 +60,9 @@ class FocusedEvidence(unittest.TestCase):
 
     def test_campaign_cannot_expand_to_acceptance_or_stale_runtime(self):
         original = json.loads((ROOT / request.REQUEST).read_bytes())
+        self.assertEqual(request.validate(original), original)
+        original = {key: value for key, value in original.items() if key != 'retained_runtime'}
+        original.update(phase='build', runtime_source=None)
         self.assertEqual(request.validate(original), original)
         for key, value in [('runtime_publication', True), ('merge_authorized', True),
                            ('full_integrated_qualification', 'passed'), ('phase', 'publish'),

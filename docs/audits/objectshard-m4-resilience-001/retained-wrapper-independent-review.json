@@ -1,0 +1,70 @@
+{
+  "schema": "objectshard-independent-retained-wrapper-replay-v1",
+  "status": "passed",
+  "reviewer": "specialist-B",
+  "driver_file_sha256": {
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/support.py": "6cb363f2d64b1a59b9f71d158ff3ae799b5406cbd5329229065a9eeffd95cea5"
+  },
+  "request": {
+    "schema": "objectshard-m4-resilience-campaign-v1",
+    "request_sequence": 3,
+    "phase": "retained",
+    "runtime_source": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "retained_runtime": {
+      "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8",
+      "run_id": 46361405820,
+      "run_attempt": 1,
+      "artifacts": {
+        "linux": {
+          "id": 15351345671,
+          "job_id": 141657155346,
+          "name": "objectshard-resilience-runtime-linux-46361405820-1",
+          "sha256": "853c13acf2a77a4c421e366dd6f29d64e2e83ecdb64278e2664344ae0a804666"
+        },
+        "windows": {
+          "id": 15350577277,
+          "job_id": 141657155649,
+          "name": "objectshard-resilience-runtime-windows-46361405820-1",
+          "sha256": "d7fbe983fae1d47131f3d3f8f1c90a809aff05816aaeef0cccaa0367a0253114"
+        }
+      }
+    },
+    "full_integrated_qualification": "deferred until owner physical retest",
+    "runtime_publication": false,
+    "merge_authorized": false
+  },
+  "results": [
+    {
+      "platform": "linux",
+      "application": {
+        "source_commit": "2f959ef5a5dc9f8e5812d28bfb36379adabbb1a7",
+        "source_tree": "747fef09d151b227e06c7f316fa6651ac83266a1"
+      },
+      "original_build": {
+        "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+        "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+      },
+      "runtime_sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "complete_input_count": 135,
+      "receipt": "/workspace/scratch/6a8f33b896e6/dense-hosted-46361405820/independent-retained-linux/runtime/RETAINED-ARTIFACT.json",
+      "receipt_sha256": "e896fd6de3af76a02ceea120696c97912a654aaf69888498254bc119eaf97315"
+    },
+    {
+      "platform": "windows",
+      "application": {
+        "source_commit": "2f959ef5a5dc9f8e5812d28bfb36379adabbb1a7",
+        "source_tree": "747fef09d151b227e06c7f316fa6651ac83266a1"
+      },
+      "original_build": {
+        "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+        "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+      },
+      "runtime_sha256": "1dd758aab7e8e7fbcd19417df2a00240faf5cd95967113be160b140cc2496071",
+      "complete_input_count": 135,
+      "receipt": "/workspace/scratch/6a8f33b896e6/dense-hosted-46361405820/independent-retained-windows/runtime/RETAINED-ARTIFACT.json",
+      "receipt_sha256": "964e22f88eba8072c842471605547e8b9a10087fcce9b768d8f641db0a6025c8"
+    }
+  ],
+  "scope": "Independent restore wrapper execution using authentic original provider metadata/jobs and ZIP bytes. Complete native/build input join at separately identified application, no fresh native build or inherited gameplay credit."
+}

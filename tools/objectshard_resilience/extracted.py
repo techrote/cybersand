@@ -29,7 +29,8 @@ from pathlib import Path
 import time
 
 import package as evaluator
-import run_focus
+from support import focused_driver
+run_focus = focused_driver()
 from support import common, digest, lab, require, write_json
 
 

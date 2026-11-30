@@ -10,7 +10,18 @@ The integration branch triggers this workflow only when the committed
 `runtime_source: null` requires a fresh runtime for that exact application source.
 No runtime publication, Ready transition or merge occurs.
 
-The six jobs are five native sanitizer suites; two pinned native builds; actual
+For a tooling-only successor, `phase: retained` pins an original runtime source,
+tree, workflow run/attempt, and each platform's successful original build job ID
+and provider artifact ID, name and ZIP digest. The bounded existing GitHub reader and unchanged native custody
+readers authenticate the archive and every complete native/build input before
+retaining those original receipts and binary bytes. `RETAINED-ARTIFACT.json`
+separately binds the successor application and original build. No earlier focused
+receipt becomes a new-source pass: both platforms, packaging and independent
+extraction execute again at the successor identity. A native or build-input change
+fails this route and requires `phase: build`.
+
+The six jobs are five native sanitizer suites; two pinned native builds or strict
+retained-native joins; actual
 Linux Workbench/Rapier checks; actual Windows checks plus packaging; and an
 independent Windows runner that extracts the actual uploaded archive, launches
 the shipped commands and reruns the semantic assertions. Job timeouts are ceilings,
@@ -65,3 +76,7 @@ toolchain drift must stay explicitly separate: the formal runner refuses such
 build receipts. `python3 -B -m unittest discover -s tools/objectshard_resilience -p
 'test_*.py' -v` exercises evidence, scope, witness custody and hostile archive
 negative controls.
+
+The focused Python driver is loaded under a private module name. The retained
+native reader keeps its own historical `run_focus` module; the actual package,
+owner launcher and extracted verifier import-order regression guards this boundary.

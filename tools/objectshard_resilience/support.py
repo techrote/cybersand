@@ -19,6 +19,24 @@ sys.path[:] = _original_path
 common, lab, base = legacy.common, legacy.lab, legacy.base
 require, digest, canonical, write_json = common.require, common.digest, common.canonical, common.write_json
 
+
+def focused_driver():
+    """Keep this driver distinct from the retained native reader's run_focus."""
+    name = '_objectshard_resilience_focused_driver'
+    path = ROOT / 'tools/objectshard_resilience/run_focus.py'
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        try:
+            spec.loader.exec_module(module)
+        except BaseException:
+            del sys.modules[name]
+            raise
+    module = sys.modules[name]
+    require(Path(module.__file__).resolve() == path, 'Focused driver came from another source')
+    return module
+
 BASE_SOURCE = '7c247eb927c474c33d4fb7fd9e16697e3b959f67'
 BASE_TREE = '0ec5027547e506010ce4da909b4dcbeb4a87a594'
 BASE_ARCHIVE_SHA256 = '3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c'
