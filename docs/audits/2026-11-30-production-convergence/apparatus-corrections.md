@@ -24,6 +24,16 @@ Review found that the first focused ASan/UBSan and TSan modes enabled CYBERSAND_
 
 The follow-up changes only build-mode selection: ASan/UBSan and TSan retain epoch/activity/resident verification while allowing optimized Wave branches to execute. The verify and fallback modes retain the independent full-law control. The follow-up request reruns both focused sanitizer modes in addition to the eight-channel and measurement campaign. Original diagnostic-control results remain preserved; they are not relabelled as optimized-path sanitizer results.
 
+## Runner search utility and bounded Linux retry
+
+The sequence-2 Linux timing job [142233803107](https://github.com/techrote/cybersand/actions/runs/46527829427/job/142233803107) correctly refused an undersized scheduling-core reservation, but the added negative witness depended on an unavailable `rg` command. Its log contains both `rg: command not found` and the expected native refusal message. This is an undeclared apparatus dependency, not a simulation failure. The exact-line predicate now uses the runner's standard `grep -Fqx --`.
+
+The timing step was consequently skipped; the independent `always()` lifecycle step completed all 48 trials. The original [artifact](https://github.com/techrote/cybersand/actions/runs/46527829427/artifacts/15429254634) remains retained (ZIP SHA-256 `0f5fde4c12599c793659859446bdcc1a3213800c7f2c2d8f87bac1f3688536c2`). Request sequence 3 reruns only Linux timing and its completion witness. It does not repeat the valid lifecycle, Windows, differential or sanitizer campaigns.
+
+## Parent and child lockstep receipts
+
+The completed application logs show that test_coupling_lockstep_desktop can include its successful CLI child's nine-assertion receipt followed by the parent's completed receipt. A generic one-summary rule would incorrectly reject this real passing output. The private production publisher now identifies the final parent summary, requires all three ordered parent-phase witnesses and validates any captured child summary. Child-only, missing-phase, failed-child and duplicate-parent outputs remain rejected. The established shared publisher and production test are unchanged; the new adversarial fixture records the observed output shape.
+
 ## Executor outage
 
 The shared execution environment became unavailable during the session. Source, protected transitions and the first hosted campaign were already preserved remotely. All follow-up commits use the repository connector with exact parent leases. The three lanes reconstructed their small evidence records from previously observed results; unavailable local raw logs are explicitly identified and are not claimed as remotely preserved artifacts.

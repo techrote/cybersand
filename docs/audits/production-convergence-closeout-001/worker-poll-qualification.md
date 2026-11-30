@@ -95,6 +95,26 @@ overhead and do not establish application active-CPU cost. The complete raw
 measurements remain available; no observation was removed or rewritten to match
 the research reference.
 
+## Combined application execution
+
+The source-matched combined stack at
+c6c0335bd793d0b14a6966daa10e769eab670e3e completed
+[GDExtension run 46521557117](https://github.com/techrote/cybersand/actions/runs/46521557117)
+with 77 successful jobs and no failures. The two conditional Draft-only jobs,
+ready validation scope and physical-actor-stress, were skipped as configured.
+
+Linux independently aggregated 565 unique cases across 36 successful shards.
+Windows independently verified 533 cases across 34 actual Windows shards and
+567 hash-verified logs. Both native library builds, Workbench graphical smoke,
+coverage aggregations and retained execution/timing history passed. These are
+actual Godot executions, separate from the portable/fake-Win32 helper controls.
+
+The exact Linux development runtime observed in the independent readback was
+13e581b165f2d476b52b3a01b526fb4fb0c361cd3b5def0f0ea57ee60a661cc8.
+This identifies the tested development artifact; it does not relabel it as a
+published runtime or claim an owner package has been accepted. The dedicated
+runtime publisher retains its own later source, run and artifact identities.
+
 ## Remaining acceptance scope
 
 The Windows helper result establishes native timer behavior and handle lifetime.

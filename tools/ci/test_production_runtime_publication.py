@@ -32,7 +32,9 @@ def json_line(marker, value):
 
 SUCCESS_LOGS = {
     "test_coupling_lockstep_semantics": "COUPLING_LOCKSTEP_SEMANTICS ok\n",
-    "test_coupling_lockstep_desktop": "COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=100 failures=0\n",
+    "test_coupling_lockstep_desktop": ("COUPLING_LOCKSTEP_DESKTOP sandbox+actor {}\n"
+        "COUPLING_LOCKSTEP_DESKTOP lab {}\nCOUPLING_LOCKSTEP_DESKTOP slow {}\n"
+        "COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=100 failures=0\n"),
     "test_simulation_worker_interest_ownership": "SIMULATION_WORKER_INTEREST_OWNERSHIP: 30 assertions; 0 failures\n",
     "test_workbench_owner_deadline": "WORKBENCH_OWNER_DEADLINE: 80 checks, 0 failures\n",
     "test_workbench_physics_publication": json_line("PHYSICS_PUBLICATION_RESULT", {"checks": 150, "failures": []}),
@@ -185,6 +187,22 @@ class Receipts(unittest.TestCase):
                       {"sections": {key: True for key in WORKBENCH[:-1]}}):
             self.write_log(name, json_line("WORKBENCH_WAVE_RESULT", original_value | delta))
             with self.subTest(delta=delta), self.assertRaises(RuntimeError):
+                profile.verify_case_results(self.root, self.report)
+
+
+    def test_real_cli_child_receipt_does_not_replace_complete_parent(self):
+        name = "test_coupling_lockstep_desktop"
+        parent = SUCCESS_LOGS[name]
+        child = "COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=9 failures=0\n"
+        combined = parent.replace("COUPLING_LOCKSTEP_DESKTOP_RESULT", child + "COUPLING_LOCKSTEP_DESKTOP_RESULT")
+        self.write_log(name, combined)
+        profile.verify_case_results(self.root, self.report)
+        for output in (child, parent.replace("assertions=100", "assertions=9"), parent + parent,
+                       combined.replace("assertions=9 failures=0", "assertions=9 failures=1"),
+                       combined.replace("COUPLING_LOCKSTEP_DESKTOP lab {}\n", ""),
+                       parent.replace("assertions=100", "assertions=63")):
+            self.write_log(name, output)
+            with self.subTest(output=output), self.assertRaises(RuntimeError):
                 profile.verify_case_results(self.root, self.report)
 
     def test_every_child_has_fresh_userdata_and_unchanged_process_environment(self):

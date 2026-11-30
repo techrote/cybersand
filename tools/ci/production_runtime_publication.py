@@ -38,7 +38,7 @@ engine.REQUEST_VALUE = {
 }
 engine.CASE_MARKERS = {
     "test_coupling_lockstep_semantics": r"(?m)^COUPLING_LOCKSTEP_SEMANTICS ok\s*$",
-    "test_coupling_lockstep_desktop": r"(?m)^COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=[1-9][0-9]* failures=0\s*$",
+    "test_coupling_lockstep_desktop": r"(?m)^COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=[1-9][0-9]* failures=0\s*\Z",
     "test_simulation_worker_interest_ownership": r"(?m)^SIMULATION_WORKER_INTEREST_OWNERSHIP: [1-9][0-9]* assertions; 0 failures\s*$",
     "test_workbench_owner_deadline": r"(?m)^WORKBENCH_OWNER_DEADLINE: [1-9][0-9]* checks, 0 failures\s*$",
     "test_workbench_physics_publication": r"(?m)^PHYSICS_PUBLICATION_RESULT (\{[^\n]+\})\s*$",
@@ -103,11 +103,38 @@ JSON_COUNTS = {
 }
 _verify_case_results = engine.verify_case_results
 
+# The CLI child runs three expectations and six check_clean expectations. The
+# complete parent exercises all five scenarios and at least one body: at least
+# 64 expectations. Captured child stdout must not masquerade as parent completion.
+LOCKSTEP_CLI_CHILD_ASSERTIONS = 9
+LOCKSTEP_PARENT_MIN_ASSERTIONS = 64
+LOCKSTEP_PARENT_PHASES = ("sandbox+actor", "lab", "slow")
+
+
+def verify_lockstep_desktop_output(output: str) -> None:
+    summaries = list(re.finditer(
+        r"(?m)^COUPLING_LOCKSTEP_DESKTOP_RESULT assertions=([0-9]+) failures=([0-9]+)\s*$", output))
+    engine.require(len(summaries) in (1, 2)
+                   and all(int(row[2]) == 0 for row in summaries)
+                   and int(summaries[-1][1]) >= LOCKSTEP_PARENT_MIN_ASSERTIONS
+                   and (len(summaries) == 1 or int(summaries[0][1]) == LOCKSTEP_CLI_CHILD_ASSERTIONS),
+                   "Incomplete or ambiguous lockstep parent/CLI-child receipt")
+    positions = []
+    for phase in LOCKSTEP_PARENT_PHASES:
+        matches = list(re.finditer(r"(?m)^COUPLING_LOCKSTEP_DESKTOP " + re.escape(phase) + r" [^\n]+$", output))
+        engine.require(len(matches) == 1, "Missing or duplicate lockstep parent phase: " + phase)
+        positions.append(matches[0].start())
+    engine.require(positions == sorted(positions) and positions[-1] < summaries[-1].start(),
+                   "Lockstep parent phases did not precede final completion")
+
+
+
 
 def verify_case_results(directory: Path, report: dict) -> None:
     # Retain independent log digests, exact ordered coverage, process status,
     # diagnostic rejection and unique summary checks from the shared custodian.
     _verify_case_results(directory, report)
+    verify_lockstep_desktop_output((directory / "test_coupling_lockstep_desktop.log").read_text(encoding="utf-8"))
     isolation = [row.get("user_data_isolation", {}) for row in report["results"]]
     directories = [row.get("directory") for row in isolation]
     engine.require(all(row.get("policy") == "fresh-per-case-v1" and row.get("removed_after_exit") is True
