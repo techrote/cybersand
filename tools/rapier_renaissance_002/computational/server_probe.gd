@@ -92,10 +92,17 @@ func build() -> void:
 		PhysicsServer2D.body_set_space(floor_body, space)
 		PhysicsServer2D.body_add_shape(floor_body, make_shape(Vector2(4000, 8)))
 		PhysicsServer2D.body_set_state(floor_body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, Vector2(0, 500)))
+	if scenario == "chain":
+		# Accepted addon does not install a pin when the second RID is empty.
+		# Use a real static anchor, also retained in the no-joint control.
+		floor_body = PhysicsServer2D.body_create()
+		PhysicsServer2D.body_set_mode(floor_body, PhysicsServer2D.BODY_MODE_STATIC)
+		PhysicsServer2D.body_set_space(floor_body, space)
+		PhysicsServer2D.body_set_state(floor_body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, Vector2(-4, 0)))
 	if scenario == "chain" and bool(config.get("joints_enabled", true)):
 		for index: int in range(count):
 			var joint := PhysicsServer2D.joint_create()
-			var previous := RID() if index == 0 else bodies[index - 1]
+			var previous := floor_body if index == 0 else bodies[index - 1]
 			PhysicsServer2D.joint_make_pin(joint, Vector2(index * 8 - 4, 0), bodies[index], previous)
 			PhysicsServer2D.joint_disable_collisions_between_bodies(joint, true)
 			if PhysicsServer2D.joint_get_type(joint) != PhysicsServer2D.JOINT_TYPE_PIN: failures.append("pin_joint_type_not_installed")
@@ -192,6 +199,7 @@ func final_state(total_steps: int) -> Dictionary:
 	return {"finite":finite, "sleeping_bodies":asleep, "kinematic_expected_position_max_error_pixels":max_error,
 		"constraint_error":constraint_error(poses), "positions_and_velocities":state,
 		"actual_body_count":bodies.size(), "actual_dynamic_shape_count":installed_shapes,
+		"actual_static_anchor_bodies":int(config.get("scenario") == "chain"),
 		"collider_count_interpretation":"Enabled rectangle attachment maps to one collider in accepted wrapper; no underlying set inspection."}
 
 func lifecycle(report: Dictionary) -> void:
