@@ -22,7 +22,9 @@ Do not turn the Idle-to-block idea into a production recommendation based only o
 
 The addon uses an unsafe singleton (v0.35.2 src/servers/rapier_physics_singleton.rs lines 31–49). Rust's ordinary exclusive borrow rules are useful for the safe pipeline but do not constitute a proof of FFI, callback, TLS or reentrant application-lock safety. No such violation has been demonstrated in CyberSand; these are explicit upgrade review obligations.
 
-The proposed upstream #1096 patch at 62ab369ee55a299ac199104beebba9831949e0ef is open. Its description correctly says Rayon does not always wake a peer; its inline source comment incorrectly says Rayon wakes no sleeping worker for a local push. Distinguish these statements. Reported tests are upstream author claims. No upstream write was made.
+The proposed upstream #1096 patch at 62ab369ee55a299ac199104beebba9831949e0ef is open. Its description correctly says Rayon does not always wake a peer; its inline source comment incorrectly says Rayon wakes no sleeping worker for a local push. Distinguish these statements. Reported tests are upstream author claims. Its four current GitHub Actions workflows are action_required, not green qualification evidence. No upstream write was made.
+
+Godot Rapier #640 now contains a separate macOS v0.36.1 report: 8/30 default-thread-count processes hung in the same deferred-BVH receive topology, versus 0/30 with num_threads=1; the reporter states transform hashes were identical. Treat this as external corroboration, not R01-owned qualification. It strengthens the conclusion that the defect is cross-platform and still present in the released 0.36.1 line while leaving the repair-correctness analysis unchanged.
 
 ## Priorities for RENAISSANCE-001 and -002
 
