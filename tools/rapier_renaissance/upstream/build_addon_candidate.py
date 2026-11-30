@@ -26,10 +26,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "target", "output", "toolchain-bin"):
         p.add_argument("--" + name, required=True, type=Path)
-    p.add_argument("--variant", required=True, choices=("stock", "removal"))
+    p.add_argument("--variant", required=True, choices=("stock", "removal", "placement"))
     p.add_argument("--low-memory", action="store_true")
     a = p.parse_args()
-    d = json.loads(DEFINITION.read_text())
+    definition = LAB / "addon-build-definition-placement.json" if a.variant == "placement" else DEFINITION
+    d = json.loads(definition.read_text())
     source = a.source.resolve()
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
@@ -41,7 +42,7 @@ def main():
         raise ValueError("Research patch hash mismatch")
     if a.variant == "stock" and diff:
         raise ValueError("Stock source is modified")
-    if a.variant == "removal":
+    if a.variant != "stock":
         if git("diff", "--name-only", "HEAD").splitlines() != [d["patched_file"]] or sha(source / d["patched_file"]) != d["patched_file_sha256"]:
             raise ValueError("Candidate differs from the exact registered repair")
     a.output.mkdir(parents=True, exist_ok=False)
@@ -54,7 +55,7 @@ def main():
     command = ["cargo", "build", "--locked", "--release", "--jobs", "1", "--features", ",".join(d["features"])]
     if a.low_memory:
         command += ["--config", "profile.release.lto=false", "--config", "profile.release.codegen-units=16", "--config", "profile.release.package.godot-core.opt-level=0"]
-    record = {"schema": "rapier-addon-research-build/v1", "definition": d, "definition_sha256": sha(DEFINITION),
+    record = {"schema": "rapier-addon-research-build/v1", "definition": d, "definition_sha256": sha(definition),
               "runner_sha256": sha(__file__), "variant": a.variant, "started_at_utc": utc(), "command": command,
               "rustc": rustc, "host": platform.platform(), "source_tree": git("rev-parse", "HEAD^{tree}"),
               "source_diff": diff, "cargo_lock_sha256": sha(source / "Cargo.lock"), "low_memory_profile": a.low_memory,

@@ -5,7 +5,7 @@ on:
     branches: [research/rapier-renaissance-001]
     paths:
       - 'tools/rapier_renaissance/upstream/build_addon_candidate.py'
-      - 'tools/rapier_renaissance/upstream/addon-build-definition.json'
+      - 'tools/rapier_renaissance/upstream/addon-build-definition*.json'
       - 'tools/rapier_renaissance/upstream/patches/**'
       - '.github/workflows/rapier-renaissance-upstream.yml'
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [stock, removal]
+        variant: [removal, placement]
     steps:
       - name: Check out research apparatus
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -47,12 +47,17 @@ jobs:
           rustup override set 1.98.0
           rustc -Vv
           cargo -V
-      - name: Apply only the registered removal repair
-        if: matrix.variant == 'removal'
+      - name: Apply only the registered research patch
+        if: matrix.variant != 'stock'
         shell: bash
         run: |
-          git -C build/upstream-addon apply --check "$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch"
-          git -C build/upstream-addon apply "$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch"
+          if [ '${{ matrix.variant }}' = 'placement' ]; then
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removal-and-place-excluded-shape.patch"
+          else
+            RENAISSANCE_PATCH="$GITHUB_WORKSPACE/tools/rapier_renaissance/upstream/patches/addon-0.36.1-preserve-removed-collider-lifetime.patch"
+          fi
+          git -C build/upstream-addon apply --check "$RENAISSANCE_PATCH"
+          git -C build/upstream-addon apply "$RENAISSANCE_PATCH"
       - name: Build separate research artifact and provenance
         shell: bash
         run: |
