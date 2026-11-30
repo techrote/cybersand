@@ -36,6 +36,7 @@ var _tool_clock: float = 0.0
 var _previous: Dictionary = {}
 var _outriggers_deployed: bool = false
 var _tether: Dictionary = {}
+var _grapple: Dictionary = {}
 var _last_tether_reason: String = "not_deployed"
 var _gravity: float = 156.0
 var _half_width: float = 12.0
@@ -50,7 +51,7 @@ static func default_spec(kind: String = "none") -> Dictionary:
 
 
 static func validate_spec(specification: Dictionary) -> String:
-	if int(specification.get("version", VERSION)) != VERSION:
+	if not _finite_integer(specification.get("version", VERSION), VERSION, VERSION):
 		return "Unsupported equipment version."
 	if str(specification.get("kind", "none")) not in KINDS:
 		return "Unknown equipment kind."
@@ -76,9 +77,15 @@ static func _finite_number(value: Variant) -> bool:
 	return (value is int or value is float) and is_finite(float(value))
 
 
+static func _finite_integer(value: Variant, low: int, high: int) -> bool:
+	return _finite_number(value) and float(value) == floorf(float(value)) and float(value) >= float(low) and float(value) <= float(high)
+
+
 func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID(), bucket_id: int = 1) -> Error:
 	if configured:
 		return ERR_ALREADY_IN_USE
+	if _shutting_down:
+		return ERR_UNAVAILABLE
 	if not is_inside_tree() or not is_instance_valid(chassis) or not chassis.is_inside_tree() or bucket_id < 1 or bucket_id > 64:
 		return ERR_INVALID_PARAMETER
 	fault = validate_spec(specification)
@@ -261,6 +268,11 @@ func advance(input: Dictionary, delta: float) -> void:
 		fault = "Equipment requires a finite, bounded semantic step."
 		clear_actions()
 		return
+	for body: RigidBody2D in [_chassis] + _parts:
+		if not _pose(body).is_finite() or not _velocity(body).is_finite() or not is_finite(_omega(body)):
+			fault = "Nonfinite equipment assembly state."
+			clear_actions()
+			return
 	var axes: Variant = input.get("equipment_axis", Vector3.ZERO)
 	if not axes is Vector3 or not axes.is_finite():
 		axes = Vector3.ZERO
@@ -289,12 +301,23 @@ func advance(input: Dictionary, delta: float) -> void:
 	if _finite_number(input.get("reel", 0.0)):
 		reel = clampf(float(input.get("reel", 0.0)), -1.0, 1.0)
 	_drive_tether(reel, delta)
+	if str(_spec.kind) == "crane":
+		if _pressed(input, "tool"):
+			if _grapple.is_empty():
+				attach_grapple()
+			else:
+				detach_grapple()
+		if input.get("dump", false) == true:
+			detach_grapple()
+		if not _grapple.is_empty() and not is_instance_valid(_grapple.target.get_ref()):
+			detach_grapple()
 	_tool_clock += delta
 	if _tool_clock >= TOOL_INTERVAL:
 		_tool_clock = fmod(_tool_clock, TOOL_INTERVAL)
 		_queue_tool(input)
 	_previous = {"anchor": bool(input.get("anchor", false)),
-		"winch": bool(input.get("winch", false)), "outriggers": bool(input.get("outriggers", false))}
+		"winch": bool(input.get("winch", false)), "outriggers": bool(input.get("outriggers", false)),
+		"tool": bool(input.get("tool", false))}
 	queue_redraw()
 
 
@@ -357,7 +380,7 @@ func attach_tether(direction: Vector2, winch: bool = false) -> bool:
 	var direct: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(_space)
 	if direct == null:
 		return false
-	var origin: Vector2 = _pose(_chassis).origin
+	var origin: Vector2 = _tether_origin()
 	var query := PhysicsRayQueryParameters2D.create(origin, origin + direction.normalized() * MAX_TETHER_LENGTH, 1, _excluded)
 	var hit: Dictionary = direct.intersect_ray(query)
 	if hit.is_empty():
@@ -406,7 +429,7 @@ func _drive_tether(reel: float, delta: float) -> void:
 		return
 	if str(_tether.mode) == "winch":
 		_tether.length = clampf(float(_tether.length) - reel * 16.0 * delta, MIN_TETHER_LENGTH, MAX_TETHER_LENGTH)
-	var start: Vector2 = _pose(_chassis).origin
+	var start: Vector2 = _tether_origin()
 	var end: Vector2 = _tether.point
 	var offset: Vector2 = end - start
 	var distance: float = offset.length()
@@ -427,9 +450,51 @@ func _drive_tether(reel: float, delta: float) -> void:
 	var force: float = minf(raw, float(_spec.tether_max_force))
 	_tether.tension = force
 	var impulse: Vector2 = direction * force * delta
-	PhysicsServer2D.body_apply_central_impulse(_chassis.get_rid(), impulse)
+	PhysicsServer2D.body_apply_impulse(_chassis.get_rid(), impulse, start - _pose(_chassis).origin)
 	if target != null:
 		PhysicsServer2D.body_apply_impulse(target.get_rid(), -impulse, end - _pose(target).origin)
+
+
+func attach_grapple() -> bool:
+	if not configured or str(_spec.kind) != "crane" or _bucket_index < 0 or not _grapple.is_empty():
+		return false
+	var direct: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(_space)
+	if direct == null:
+		return false
+	var hook: RigidBody2D = _parts[_bucket_index]
+	var origin: Vector2 = _pose(hook).origin
+	var query := PhysicsRayQueryParameters2D.create(origin, origin + Vector2.DOWN * 14.0, 1, _excluded)
+	var hit: Dictionary = direct.intersect_ray(query)
+	if hit.is_empty() or not hit.get("collider") is RigidBody2D:
+		return false
+	var target: RigidBody2D = hit.collider
+	var pin := PinJoint2D.new()
+	pin.name = "LiftingHook"
+	pin.position = to_local(Vector2(hit.position))
+	pin.softness = 0.0
+	_attach_constraint(pin, hook, target)
+	_grapple = {"node": pin, "target": weakref(target)}
+	return true
+
+
+func detach_grapple() -> void:
+	if _grapple.is_empty():
+		return
+	var pin: PinJoint2D = _grapple.node
+	if is_instance_valid(pin):
+		PhysicsServer2D.joint_clear(pin.get_rid())
+		_constraints.erase(pin)
+		pin.queue_free()
+	_grapple.clear()
+
+
+func attached_payload_bodies() -> Array[RigidBody2D]:
+	var result: Array[RigidBody2D] = []
+	if not _grapple.is_empty():
+		var target: Variant = _grapple.target.get_ref()
+		if is_instance_valid(target) and target is RigidBody2D:
+			result.append(target)
+	return result
 
 
 func _attachment_has_support() -> bool:
@@ -454,18 +519,19 @@ func _queue_tool(input: Dictionary) -> void:
 	var radius: int = 4
 	var limit: int = 16
 	if kind == "blade" and not _parts.is_empty():
-		var drive: float = float(input.get("drive", input.get("throttle", 0.0)))
+		var raw_drive: Variant = input.get("drive", input.get("throttle", 0.0))
+		var drive: float = clampf(float(raw_drive), -1.0, 1.0) if _finite_number(raw_drive) else 0.0
 		if absf(drive) < 0.05 and input.get("tool", false) != true:
 			return
 		var pose: Transform2D = _pose(_parts[0])
-		point = pose * Vector2(0.0, 4.0)
+		point = pose * Vector2(-2.5 if drive < 0.0 else 2.5, 5.0)
 		direction = Vector2i(-1 if drive < 0.0 else 1, -1)
 		operation = "push"
 		radius = 6
 		limit = 24
 	elif kind == "excavator" and _bucket_index >= 0:
 		var pose: Transform2D = _pose(_parts[_bucket_index])
-		point = pose * Vector2(3.0, 3.0)
+		point = pose * Vector2(3.0, 5.0)
 		if input.get("dump", false) == true:
 			operation = "release"
 		elif input.get("tool", false) == true:
@@ -491,12 +557,15 @@ func material_requests() -> Array[Dictionary]:
 
 
 func accept_material_receipt(receipt: Dictionary) -> bool:
-	if not configured or int(receipt.get("bucket_id", _bucket_id)) != _bucket_id:
+	if not configured or not _finite_integer(receipt.get("bucket_id"), _bucket_id, _bucket_id):
 		return false
-	var serial: int = int(receipt.get("request_id", _receipt_serial + 1))
-	if serial <= _receipt_serial:
+	var identity: Variant = receipt.get("equipment_request_id", receipt.get("request_id"))
+	if not _finite_integer(identity, 1, _request_serial):
 		return false
-	if receipt.has("remaining") and (not receipt.remaining is int or int(receipt.remaining) < 0 or int(receipt.remaining) > 4096):
+	var serial: int = int(identity)
+	if serial <= _receipt_serial or serial > _request_serial:
+		return false
+	if receipt.has("remaining") and not _finite_integer(receipt.remaining, 0, 4096):
 		return false
 	_receipt_serial = serial
 	_last_receipt = receipt.duplicate(true)
@@ -540,11 +609,12 @@ func refresh_observation() -> Dictionary:
 	if not _tether.is_empty():
 		tether.merge({"mode": str(_tether.mode), "length": float(_tether.length),
 			"tension": float(_tether.tension), "requested_tension": float(_tether.raw_tension),
-			"point": Vector2(_tether.point), "overload_ticks": int(_tether.overload_ticks)})
+			"point": Vector2(_tether.point), "mount": _tether_origin(), "overload_ticks": int(_tether.overload_ticks)})
 	return {"version": VERSION, "configured": configured, "fault": fault,
 		"kind": str(_spec.get("kind", "none")), "body_count": _parts.size(),
 		"joint_count": _constraints.size(), "actuators": actuators,
 		"outriggers_deployed": _outriggers_deployed, "outriggers": legs, "tether": tether,
+		"grapple_attached": not _grapple.is_empty(),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
 		"bucket_mass_estimate": float(_bucket_count) * CELL_PAYLOAD_MASS,
 		"bucket_mass_units": "model mass; 0.025 per stored granular cell",
@@ -557,6 +627,9 @@ func export_state() -> Dictionary:
 	var targets: Array[float] = []
 	for joint: Dictionary in _rotary:
 		targets.append(float(joint.target))
+	var leg_targets: Array[float] = []
+	for leg: Dictionary in _legs:
+		leg_targets.append(float(leg.target))
 	var parts: Array[Dictionary] = []
 	for body: RigidBody2D in _parts:
 		var pose: Transform2D = _pose(body)
@@ -564,9 +637,9 @@ func export_state() -> Dictionary:
 		parts.append({"position": [pose.origin.x, pose.origin.y], "angle": pose.get_rotation(),
 			"velocity": [velocity.x, velocity.y], "angular_velocity": _omega(body)})
 	return {"version": VERSION, "kind": str(_spec.get("kind", "none")), "parts": parts,
-		"targets": targets, "outriggers_deployed": _outriggers_deployed,
+		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
-		"tether_restore": "released", "held_controls": "cleared"}
+		"tether_restore": "released", "grapple_restore": "released", "held_controls": "cleared"}
 
 
 func restore_state(state: Dictionary) -> Error:
@@ -574,6 +647,12 @@ func restore_state(state: Dictionary) -> Error:
 		return ERR_INVALID_DATA
 	var parts: Variant = state.get("parts")
 	var targets: Variant = state.get("targets")
+	var leg_targets: Variant = state.get("leg_targets")
+	if not leg_targets is Array or leg_targets.size() != _legs.size():
+		return ERR_INVALID_DATA
+	for value: Variant in leg_targets:
+		if not _finite_number(value) or float(value) < 0.0 or float(value) > 14.0:
+			return ERR_INVALID_DATA
 	if not parts is Array or parts.size() != _parts.size() or not targets is Array or targets.size() != _rotary.size():
 		return ERR_INVALID_DATA
 	for index: int in range(parts.size()):
@@ -592,7 +671,7 @@ func restore_state(state: Dictionary) -> Error:
 	for index: int in range(targets.size()):
 		if not _finite_number(targets[index]) or float(targets[index]) < float(_rotary[index].limits.x) or float(targets[index]) > float(_rotary[index].limits.y):
 			return ERR_INVALID_DATA
-	if not state.get("outriggers_deployed", false) is bool or not state.get("bucket_cells", 0) is int or int(state.get("bucket_cells", 0)) < 0 or int(state.get("bucket_cells", 0)) > 4096:
+	if not state.get("outriggers_deployed", false) is bool or not _finite_integer(state.get("bucket_cells"), 0, 4096) or not _finite_integer(state.get("bucket_id"), _bucket_id, _bucket_id):
 		return ERR_INVALID_DATA
 	# Validate first. The host must restore the native-owned bucket separately.
 	for index: int in range(parts.size()):
@@ -605,6 +684,8 @@ func restore_state(state: Dictionary) -> Error:
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, float(row.angular_velocity))
 	for index: int in range(targets.size()):
 		_rotary[index].target = float(targets[index])
+	for index: int in range(leg_targets.size()):
+		_legs[index].target = float(leg_targets[index])
 	_outriggers_deployed = bool(state.get("outriggers_deployed", false))
 	_bucket_count = int(state.get("bucket_cells", 0))
 	# Saved velocities already describe a loaded bucket. Avoid loading twice.
@@ -612,6 +693,7 @@ func restore_state(state: Dictionary) -> Error:
 		_parts[_bucket_index].mass = _base_masses[_bucket_index] + _bucket_count * CELL_PAYLOAD_MASS
 		_parts[_bucket_index].inertia = maxf(0.01, _parts[_bucket_index].mass * _sizes[_bucket_index].length_squared() / 12.0)
 	detach_tether("released_on_restore")
+	detach_grapple()
 	clear_actions()
 	return OK
 
@@ -628,6 +710,7 @@ func shutdown() -> void:
 	_shutting_down = true
 	clear_actions()
 	detach_tether("shutdown")
+	detach_grapple()
 	for node: Joint2D in _constraints:
 		if is_instance_valid(node):
 			PhysicsServer2D.joint_clear(node.get_rid())
@@ -665,8 +748,14 @@ static func _omega(body: RigidBody2D) -> float:
 
 
 static func _velocity_at(body: RigidBody2D, point: Vector2) -> Vector2:
-	var offset: Vector2 = point - _pose(body).origin
+	var pose: Transform2D = _pose(body)
+	var local_com: Vector2 = body.center_of_mass if body.center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else Vector2.ZERO
+	var offset: Vector2 = point - pose * local_com
 	return _velocity(body) + Vector2(-offset.y, offset.x) * _omega(body)
+
+
+func _tether_origin() -> Vector2:
+	return _pose(_chassis) * Vector2(_half_width * 0.6, -2.0)
 
 
 func _draw() -> void:
@@ -674,6 +763,8 @@ func _draw() -> void:
 		return
 	for index: int in range(_parts.size()):
 		var pose: Transform2D = _pose(_parts[index])
+		if not pose.is_finite():
+			continue
 		var half: Vector2 = _sizes[index] * 0.5
 		var points := PackedVector2Array()
 		for corner: Vector2 in [Vector2(-half.x, -half.y), Vector2(half.x, -half.y), half, Vector2(-half.x, half.y)]:
@@ -690,5 +781,5 @@ func _draw() -> void:
 		draw_line(to_local(_pose(_chassis) * Vector2(leg.mount)), to_local(_pose(leg.body).origin), Color("#afc4c7"), 2.0)
 	if not _tether.is_empty():
 		var color := Color("#e87546") if float(_tether.tension) > float(_spec.tether_max_force) * 0.8 else Color("#d8deb5")
-		draw_line(to_local(_pose(_chassis).origin), to_local(Vector2(_tether.point)), color, 0.8)
+		draw_line(to_local(_tether_origin()), to_local(Vector2(_tether.point)), color, 0.8)
 		draw_circle(to_local(Vector2(_tether.point)), 2.0, color)

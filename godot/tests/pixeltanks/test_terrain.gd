@@ -1,0 +1,97 @@
+extends SceneTree
+
+const Terrain = preload("res://scripts/pixeltanks/pixeltanks_terrain.gd")
+var checks := 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func expect(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		printerr("PIXELTANKS_TERRAIN_FAIL: "+label)
+
+func count_material(world: Variant, material: int) -> int:
+	var capture: Dictionary = world.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
+	var count := 0
+	var cells: PackedByteArray = capture.get("cells",PackedByteArray())
+	for value: int in cells:
+		if value == material: count += 1
+	return count
+
+func _run() -> void:
+	if not ClassDB.class_exists("CyberNativeCellWorld"):
+		expect(false,"source-matched native class available")
+		quit(1)
+		return
+	var world: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	var options := {"mechanical_world":true,"extent":Vector2i(256,128),
+		"workers":1,"workbench":true,"telemetry":false,"wave_flow":false}
+	expect(world.diagnostic_reset(options),"mechanical native World constructed")
+	if not world.has_method("mechanical_terrain_command"):
+		expect(false,"source-matched terrain API available")
+		quit(1)
+		return
+	expect(world.diagnostic_fill_rect(Vector2i(0,100),Vector2i(256,4),1),"hard floor seeded")
+	expect(world.diagnostic_fill_rect(Vector2i(24,85),Vector2i(16,15),2),"Sand bank seeded")
+	expect(world.diagnostic_fill_rect(Vector2i(180,90),Vector2i(12,4),9),"Ice support seeded")
+	var terrain := Terrain.new()
+	terrain.configure(world,Vector2i(256,128))
+	var granular := terrain.probe(Vector2(32,60),Vector2(32,110))
+	var hard := terrain.probe(Vector2(140,60),Vector2(140,110))
+	var ice := terrain.probe(Vector2(185,60),Vector2(185,110))
+	expect(bool(granular.get("hit",false)) and int(granular.get("material_id",0))==2,"real Sand support probed")
+	expect(bool(granular.get("displaceable",false)),"Sand marked movable")
+	expect(bool(hard.get("hit",false)) and int(hard.get("material_id",0))==1,"real hard support probed")
+	expect(float(ice.get("friction",1))<float(granular.get("friction",0)),"Ice model traction differs")
+	expect(not bool(terrain.probe(Vector2.ZERO,Vector2(99999,0)).get("hit",true)),"unbounded probe refused")
+	var crop := terrain.crop(Vector2i(20,80),Vector2i(32,24))
+	expect(bool(crop.get("ok",false)) and crop.cells.size()==768 and crop.rgba.size()==3072,"bounded crop owns exact native material/RGBA")
+	expect(not bool(terrain.crop(Vector2i.ZERO,Vector2i(2048,2048)).get("ok",true)),"oversize crop refused")
+	var before := count_material(world,2)
+	var gathered := terrain.collect(Vector2i(32,86),0,3,8)
+	expect(bool(gathered.get("ok",false)) and int(gathered.get("collected",0))==8,"equipment collects actual cells")
+	expect(count_material(world,2)+int(gathered.get("remaining",0))==before,"World plus cargo conservation")
+	var release := terrain.release(Vector2i(100,50),0,3,4)
+	expect(int(release.get("released",0))==4 and int(release.get("remaining",-1))==4,"partial release retains remaining cargo")
+	expect(count_material(world,2)+int(release.get("remaining",0))==before,"partial release conserved")
+	var stale: Dictionary = world.mechanical_terrain_command({"kind":"collect","origin":Vector2i(32,90),
+		"request_id":int(release.get("request_id",0)),"bucket_id":0,"radius":3,"max_cells":4})
+	expect(not bool(stale.get("ok",true)) and str(stale.get("reason",""))=="stale_request","repeated command rejected")
+	var invalid: Dictionary = world.mechanical_terrain_command({"kind":"push","origin":Vector2i(32,90),
+		"request_id":999,"radius":"3","max_cells":4})
+	expect(not bool(invalid.get("ok",true)) and not world.has_failed(),"invalid type refuses without poisoning World")
+	var cargo := terrain.cargo_state()
+	expect(int(cargo.get("schema",0))==1 and cargo.parcels.size()==20,"bounded cargo state captured")
+	var bridge: Variant = ClassDB.instantiate("CyberDemoBridge")
+	var bytes: PackedByteArray = bridge.export_physical_state(world)
+	expect(not bytes.is_empty(),"native full physical state exported")
+	var restored: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	expect(restored.diagnostic_reset(options),"restore target configured")
+	expect(bridge.import_physical_state(restored,bytes),"native physical state imported")
+	expect(restored.mechanical_refresh_coupling(),"transient mask field safely reconstructed")
+	expect(restored.mechanical_restore_cargo(cargo),"cargo ownership restored")
+	expect(not restored.mechanical_restore_cargo(cargo),"cargo import cannot duplicate held material")
+	var restored_cargo: Dictionary = restored.mechanical_cargo_state()
+	expect(restored_cargo.parcels==cargo.parcels,"cargo tuples remain exact")
+	expect(count_material(restored,2)==count_material(world,2),"native cells remain exact after reload")
+	var restored_crop: Dictionary = restored.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
+	var source_crop: Dictionary = world.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
+	expect(restored_crop.cells==source_crop.cells,"complete compact canvas identity preserved")
+	# Actual allocation and probing at both principal canvas shapes.
+	# This is a native storage witness, not a traversal/performance pass.
+	expect(not world.diagnostic_reset({"extent":Vector2i(8192,1024),"telemetry":false}),
+		"ordinary diagnostic extent contract remains bounded")
+	for extent: Vector2i in [Vector2i(8192,1024),Vector2i(4096,2048)]:
+		var started := Time.get_ticks_usec()
+		expect(world.diagnostic_reset({"mechanical_world":true,"extent":extent,"workers":1,
+			"workbench":true,"telemetry":false}),"principal mechanical canvas constructed "+str(extent))
+		expect(world.diagnostic_fill_rect(Vector2i(extent.x-16,extent.y-8),Vector2i(8,4),2),
+			"far-edge native material authored "+str(extent))
+		var far: Dictionary = world.mechanical_terrain_snapshot(Vector2i(extent.x-32,extent.y-32),Vector2i(32,32))
+		expect(bool(far.get("ok",false)) and far.cells.count(2)==32,"far-edge crop exact "+str(extent))
+		print("PIXELTANKS_CANVAS ",extent," construct_and_probe_ms=",float(Time.get_ticks_usec()-started)/1000.0)
+	print("PIXELTANKS_TERRAIN_RESULT checks=",checks," failures=",failures.size())
+	quit(0 if failures.is_empty() else 1)

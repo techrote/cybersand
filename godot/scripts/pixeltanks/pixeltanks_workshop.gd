@@ -1,0 +1,404 @@
+extends Control
+const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
+const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
+const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
+const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
+var runtime: Node
+var _canvas: TextureRect
+var _vehicles: OptionButton
+var _worlds: OptionButton
+var _canvases: OptionButton
+var _architecture: OptionButton
+var _materials: OptionButton
+var _experiment: OptionButton
+var _status: Label
+var _controls: Label
+var _telemetry: RichTextLabel
+var _map: Control
+var _pause: Button
+var _follow: bool = true
+var _painting: bool = false
+var _equipment_mode: bool = false
+var _focused: bool = true
+var _rearm: bool = true
+var _slow: bool = false
+var _slow_credit: float = 0.0
+var _refresh_clock: float = 0.0
+var _zoom: int = 1
+var _camera_center := Vector2.ZERO
+var _experiment_tick: int = -1
+var _experiment_name: String = ""
+var _message: String = ""
+var _closed: bool = false
+var _tuning: Dictionary = {}
+var _smoke_frames: int = 0
+
+func _ready() -> void:
+	runtime = Runtime.new()
+	add_child(runtime)
+	_build_ui()
+	_open()
+	print("PIXELTANKS_WORKSHOP_READY")
+	if "--pixeltanks-smoke" in OS.get_cmdline_user_args():
+		_smoke_frames = 120
+		runtime.set_paused(false)
+
+func _button(parent: Node, caption: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = caption
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b
+
+func _label(parent: Node, caption: String, font_size: int = 15) -> Label:
+	var l := Label.new()
+	l.text = caption
+	l.add_theme_font_size_override("font_size",font_size)
+	parent.add_child(l)
+	return l
+
+func _picker(parent: Node, options: Array) -> OptionButton:
+	var p := OptionButton.new()
+	p.focus_mode = Control.FOCUS_NONE
+	for value: Variant in options: p.add_item(str(value))
+	parent.add_child(p)
+	return p
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color("#101922")
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for edge: String in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+edge,14)
+	add_child(margin)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation",8)
+	margin.add_child(root)
+	var heading := HBoxContainer.new()
+	root.add_child(heading)
+	var title: Label = _label(heading,"PIXELTANKS  /  MECHANICAL WORKSHOP",24)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(heading,"Shared Workbench",func() -> void:
+		get_tree().set_meta("cybersand_feature","shared_workbench")
+		get_tree().change_scene_to_file("res://main.tscn"))
+	_button(heading,"Menu · F2",func() -> void: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
+	var row := HFlowContainer.new()
+	root.add_child(row)
+	_vehicles = _picker(row,Definitions.ids())
+	_architecture = _picker(row,["Sampled suspension","Physical suspended wheels"])
+	_worlds = _picker(row,Worlds.NAMES)
+	var sizes: Array[String] = []
+	for extent: Vector2i in Worlds.CANVASES: sizes.append(Worlds.canvas_label(extent))
+	_canvases = _picker(row,sizes)
+	_canvases.select(1)
+	_button(row,"Build selected world",_open)
+	_pause = _button(row,"Play · P",_toggle_pause)
+	_button(row,"Step · .",func() -> void: runtime.step({},true))
+	_button(row,"Reset",_open)
+	_button(row,"Slow ¼",func() -> void: _slow = not _slow)
+	_button(row,"Save continuation",_save)
+	_button(row,"Reopen",_load)
+	_button(row,"Export log",_export)
+	var tools := HFlowContainer.new()
+	root.add_child(tools)
+	_button(tools,"Drive / equipment · Tab",_toggle_equipment)
+	_button(tools,"Follow / free camera",func() -> void: _follow = not _follow)
+	_button(tools,"Zoom −",func() -> void: _zoom = mini(2,_zoom+1))
+	_button(tools,"Zoom +",func() -> void: _zoom = maxi(0,_zoom-1))
+	_button(tools,"Paint terrain",func() -> void:
+		_painting = not _painting
+		runtime.clear_actions())
+	_materials = _picker(tools,["Sand","Hard wall","Stone","Water","Ice","Clay","Erase"])
+	_button(tools,"Overlays",func() -> void:
+		runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
+	_experiment = _picker(tools,["Suspension Drop","Stair Climb","Slope Ascent","Granular Traverse",
+		"Repeated Ruts","Pump Loading","Unweight Recovery","Anchored Full Torque","Winch Recovery",
+		"Dynamic Ballast","Payload Release","Excavation","Compound Excitation"])
+	_button(tools,"Run experiment",_run_experiment)
+	var split := HBoxContainer.new()
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(split)
+	_canvas = TextureRect.new()
+	_canvas.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_canvas.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_canvas.custom_minimum_size = Vector2(640,360)
+	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_canvas.gui_input.connect(_canvas_input)
+	split.add_child(_canvas)
+	var side := VBoxContainer.new()
+	side.custom_minimum_size.x = 300
+	split.add_child(side)
+	_label(side,"PHYSICS LAB",19)
+	_telemetry = RichTextLabel.new()
+	_telemetry.custom_minimum_size = Vector2(300,300)
+	_telemetry.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_telemetry.bbcode_enabled = true
+	side.add_child(_telemetry)
+
+	_label(side,"Parameters apply on rebuild",14)
+	for item: Array in [["chassis_mass","Mass",0.25,40.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
+			["spring_damping","Damping",0.0,80.0,1.0],["drive_torque","Motor torque",1.0,8000.0,50.0],
+			["target_speed","Track target",2.0,120.0,1.0]]:
+		var line := HBoxContainer.new()
+		side.add_child(line)
+		var label: Label = _label(line,str(item[1]),13)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var spin := SpinBox.new()
+		spin.min_value = float(item[2])
+		spin.max_value = float(item[3])
+		spin.step = float(item[4])
+		spin.custom_minimum_size.x = 125
+		line.add_child(spin)
+		_tuning[str(item[0])] = spin
+	_button(side,"Rebuild with these parameters",func() -> void: _open(true))
+	_map = Control.new()
+	_map.custom_minimum_size.y = 40
+	_map.draw.connect(_draw_map)
+	_map.gui_input.connect(_map_input)
+	root.add_child(_map)
+	_controls = _label(root,"",14)
+	_status = _label(root,"",14)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func _open(custom: bool = false) -> void:
+	_experiment_tick = -1
+	_rearm = true
+	var model: String = Definitions.ids()[_vehicles.selected]
+	var architecture: String = "sampled" if _architecture.selected == 0 else "suspended_wheels"
+	var definition: Dictionary = Definitions.entry(model,architecture)
+	if custom:
+		for key: String in _tuning: definition[key] = float(_tuning[key].value)
+	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
+		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":model,
+		"architecture":architecture,"definition":definition}
+	if not runtime.configure(settings):
+		_message = runtime.last_error
+		return
+	_canvas.texture = runtime.viewport.get_texture()
+	_camera_center = runtime.observation().position
+	for key: String in _tuning: _tuning[key].value = definition[key]
+	_message = "%s / %s / %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
+	_follow = true
+
+func _toggle_pause() -> void:
+	_experiment_tick = -1
+	_rearm = true
+	runtime.set_paused(not runtime.paused)
+
+func _toggle_equipment() -> void:
+	_equipment_mode = not _equipment_mode
+	_rearm = true
+	runtime.clear_actions()
+
+func _save() -> void:
+	runtime.set_paused(true)
+	var result: Dictionary = Persistence.save(runtime)
+	_message = "Saved: "+str(result.get("path","")) if result.get("ok",false) else str(result.get("reason","Save failed."))
+
+func _load() -> void:
+	_experiment_tick = -1
+	_rearm = true
+	var result: Dictionary = Persistence.restore(runtime)
+	if result.get("ok",false):
+		_canvas.texture = runtime.viewport.get_texture()
+		_camera_center = runtime.observation().position
+		_message = "Reopened paused. Native material/cargo and mechanical poses retained; recovery tether released."
+	else: _message = str(result.get("reason","Load failed."))
+
+func _export() -> void:
+	var directory: String = "user://pixeltanks/logs"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
+	var path: String = directory+"/session-"+str(Time.get_unix_time_from_system()).replace(".","-")+".json"
+	var file := FileAccess.open(path,FileAccess.WRITE)
+	if file == null:
+		_message = "Cannot write session log."
+		return
+	file.store_string(JSON.stringify({"schema":1,"source":ProjectSettings.get_setting("cybersand/pixeltanks_source","development"),
+		"config":Definitions.portable(runtime.config.get("definition",{})),
+		"extent":str(runtime.config.get("extent")),"state":runtime.observation(),
+		"bounded_history":runtime.history,"terrain":runtime.terrain.history(),
+		"scope":"per-session model and measured values; no SI pressure or exact replay claim"},"\t"))
+	file.close()
+	_message = "Session log: "+ProjectSettings.globalize_path(path)
+
+func _axis(negative: Key, positive: Key) -> float:
+	return float(Input.is_physical_key_pressed(positive))-float(Input.is_physical_key_pressed(negative))
+
+func _input_state() -> Dictionary:
+	if not _focused or _painting: return {}
+	if get_viewport().gui_get_focus_owner() is LineEdit: return {}
+	if _rearm:
+		if not Input.is_anything_pressed(): _rearm = false
+		return {}
+	var drive: float = _axis(KEY_A,KEY_D)
+	if Input.is_physical_key_pressed(KEY_LEFT): drive = -1.0
+	if Input.is_physical_key_pressed(KEY_RIGHT): drive = 1.0
+	var action: Dictionary = {"drive":0.0 if _equipment_mode else drive,
+		"brake":not _equipment_mode and (Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)),
+		"pump":Input.is_physical_key_pressed(KEY_CTRL),"unweight":Input.is_physical_key_pressed(KEY_SPACE),
+		"brace":Input.is_physical_key_pressed(KEY_SHIFT),"ballast":Input.is_physical_key_pressed(KEY_B),
+		"trim":0.0 if _equipment_mode else _axis(KEY_Q,KEY_E),
+		"ride":_axis(KEY_T,KEY_R),"kick":Input.is_physical_key_pressed(KEY_F),
+		"drop_weight":Input.is_physical_key_pressed(KEY_G),"anchor":Input.is_physical_key_pressed(KEY_X),
+		"winch":Input.is_physical_key_pressed(KEY_C),"outriggers":Input.is_physical_key_pressed(KEY_O),
+		"reel":_axis(KEY_Z,KEY_V),"tool":Input.is_physical_key_pressed(KEY_M),
+		"dump":Input.is_physical_key_pressed(KEY_N)}
+	if _equipment_mode:
+		action["equipment_axis"] = Vector3(_axis(KEY_S,KEY_W),_axis(KEY_A,KEY_D),_axis(KEY_Q,KEY_E))
+	return action
+
+func _physics_process(_delta: float) -> void:
+	if runtime == null or not runtime.active() or runtime.failed or runtime.paused: return
+	_slow_credit += 0.25 if _slow else 1.0
+	if _slow_credit < 1.0: return
+	_slow_credit -= 1.0
+	var action: Dictionary = _experiment_action() if _experiment_tick >= 0 else _input_state()
+	runtime.step(action)
+	if _experiment_tick >= 0:
+		_experiment_tick += 1
+		if _experiment_tick >= 900:
+			runtime.set_paused(true)
+			_experiment_tick = -1
+			_message = "Experiment finished: 900 semantic steps. Export the bounded session log."
+	if _smoke_frames > 0:
+		_smoke_frames -= 1
+		if _smoke_frames == 0:
+			print("PIXELTANKS_OWNER_LAUNCH_COMPLETE: "+str(runtime.tick))
+			get_tree().quit(1 if runtime.failed else 0)
+
+func _process(delta: float) -> void:
+	if runtime == null or not runtime.active(): return
+	var state: Dictionary = runtime.observation()
+	if _follow:
+		var target: Vector2 = state.position+Vector2(clampf(state.velocity.x*1.5,-90,90),-25)
+		_camera_center = _camera_center.lerp(target,1.0-exp(-delta*5.0))
+	var sizes: Array[Vector2i] = [Vector2i(320,180),Vector2i(512,288),Vector2i(960,540)]
+	var view_size: Vector2i = sizes[_zoom]
+	runtime.set_view(Rect2i(Vector2i(_camera_center-Vector2(view_size)*0.5),view_size))
+	_refresh_clock += delta
+	if _refresh_clock < 0.05: return
+	_refresh_clock = 0.0
+	runtime.refresh_render()
+	_pause.text = "Play · P" if runtime.paused else "Pause · P"
+	_controls.text = "EQUIPMENT: W/S boom · A/D stick · Q/E bucket · M dig / hook · N release · Tab drive" if _equipment_mode else "DRIVE: A/D · S brake · Ctrl Pump · Space Unweight · B ballast · Q/E trim · Shift Brace · F Kick · G drop · R/T height"
+	_status.text = ("PAINT ON · left paint / right erase · " if _painting else "")+("SLOW ¼ · " if _slow else "")+_message
+	if runtime.failed: _status.text = "HOLD: "+runtime.last_error
+	var v: Dictionary = state.vehicle
+	var e: Dictionary = state.equipment
+	var totals: Dictionary = state.material.get("totals",{})
+	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\ncontacts %d | slip %.2f\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nX anchor · C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
+		str(v.get("vehicle_id","")),str(v.get("architecture","")),state.tick,state.semantic_steps_per_second,
+		Engine.get_frames_per_second(),state.position.x,state.position.y,state.velocity.x,state.velocity.y,
+		float(v.get("mass",0.0)),float(v.get("ballast_mass",0.0)),float(v.get("effective_gravity_multiplier",1.0)),
+		float(v.get("trim",0.0)),int(v.get("contact_count",0)),float(v.get("slip_ratio",0.0)),
+		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
+		state.body_count,state.collider_count,state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
+		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]
+	_map.queue_redraw()
+
+func _content_rect() -> Rect2:
+	var scale_factor: float = minf(_canvas.size.x/960.0,_canvas.size.y/540.0)
+	var image_size := Vector2(960,540)*scale_factor
+	return Rect2((_canvas.size-image_size)*0.5,image_size)
+
+func _canvas_input(event: InputEvent) -> void:
+	if not runtime.active(): return
+	var content: Rect2 = _content_rect()
+	if event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0:
+		_follow = false
+		_camera_center -= event.relative/content.size*Vector2(runtime.view.size)
+		return
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP: _zoom = maxi(0,_zoom-1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: _zoom = mini(2,_zoom+1)
+	if not _painting: return
+	var local: Vector2 = _canvas.get_local_mouse_position()
+	if not content.has_point(local): return
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT): return
+	var cell := Vector2i(Vector2(runtime.view.position)+(local-content.position)/content.size*Vector2(runtime.view.size))
+	var material_ids: Array[int] = [2,58,13,3,9,103,0]
+	runtime.paint(cell,0 if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) else material_ids[_materials.selected],5)
+
+func _draw_map() -> void:
+	_map.draw_rect(Rect2(Vector2.ZERO,_map.size),Color("#182c37"))
+	if runtime == null or not runtime.active(): return
+	var extent: Vector2i = runtime.config.extent
+	for marker: Dictionary in runtime.environment.landmarks:
+		var point := Vector2(float(marker.position.x)/extent.x*_map.size.x,20)
+		_map.draw_line(point-Vector2(0,8),point+Vector2(0,8),Color("#5b8791"),1.0)
+		_map.draw_string(ThemeDB.fallback_font,point+Vector2(4,-3),str(marker.name),
+			HORIZONTAL_ALIGNMENT_LEFT,100,10,Color("#9cbdc5"))
+	var x: float = runtime.observation().position.x/extent.x*_map.size.x
+	_map.draw_circle(Vector2(x,27),4.0,Color("#f6cd66"))
+	var camera_x: float = float(runtime.view.position.x)/extent.x*_map.size.x
+	var camera_width: float = float(runtime.view.size.x)/extent.x*_map.size.x
+	_map.draw_rect(Rect2(camera_x,1,camera_width,_map.size.y-2),Color("#acd5db"),false,1.0)
+
+func _map_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and runtime.active():
+		_follow = false
+		_camera_center.x = event.position.x/maxf(1.0,_map.size.x)*runtime.config.extent.x
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo: return
+	match event.physical_keycode:
+		KEY_P: _toggle_pause()
+		KEY_PERIOD: runtime.step({},true)
+		KEY_TAB: _toggle_equipment()
+		KEY_ESCAPE:
+			_experiment_tick = -1
+			runtime.set_paused(true)
+			_rearm = true
+		KEY_F2: get_tree().change_scene_to_file("res://feature_launcher.tscn")
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_focused = false
+		_rearm = true
+		_experiment_tick = -1
+		if runtime != null: runtime.clear_actions()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_focused = true
+		_rearm = true
+
+func _run_experiment() -> void:
+	var names: Array[String] = ["drop","stairs","slope","granular","ruts","pump","unweight",
+		"anchor","winch","ballast","payload","excavation","compound"]
+	var env_indices: Array[int] = [0,0,1,2,2,2,2,3,3,0,0,4,3]
+	var experiment_index: int = _experiment.selected
+	_worlds.select(env_indices[experiment_index])
+	if experiment_index == 11: _vehicles.select(3)
+	_open()
+	if runtime.failed or not runtime.active(): return
+	_experiment_name = names[experiment_index]
+	_experiment_tick = 0
+	runtime.set_paused(false)
+	_message = "Running "+_experiment.get_item_text(experiment_index)+" / 900 semantic steps; Esc cancels."
+
+func _experiment_action() -> Dictionary:
+	var t: int = _experiment_tick
+	match _experiment_name:
+		"drop": return {}
+		"stairs","slope","granular": return {"drive":1.0 if t > 120 else 0.0}
+		"ruts": return {"drive":1.0 if t%480 < 240 else -1.0}
+		"pump": return {"drive":0.8,"pump":t>120 and t<600}
+		"unweight": return {"drive":0.8,"ballast":t==20,"unweight":t>300 and t<650}
+		"anchor": return {"anchor":t==30,"drive":1.0 if t>60 else 0.0,"kick":t==300}
+		"winch": return {"winch":t==30,"reel":1.0 if t>60 else 0.0,"unweight":t>300}
+		"ballast": return {"ballast":t in [60,180,300],"trim":sin(t*0.01),"pump":t>480 and t<600}
+		"payload": return {"ballast":t==30,"drive":0.7 if t>90 else 0.0,"drop_weight":t==300}
+		"excavation": return {"equipment_axis":Vector3(0.2,-0.25,0.3) if t<300 else Vector3(-0.2,0.2,-0.3),
+			"tool":t>150 and t<420,"dump":t>600,"outriggers":t==5}
+		"compound": return {"drive":sin(t*0.008),"pump":t%180<60,"unweight":t%180>120,
+			"brace":t%90<30,"ballast":t==40,"trim":sin(t*0.01),"ride":sin(t*0.02),
+			"kick":t%180==90,"anchor":t in [200,400],"drop_weight":t==600}
+	return {}
+
+func _exit_tree() -> void:
+	_closed = true
+	if is_instance_valid(runtime): runtime.close()

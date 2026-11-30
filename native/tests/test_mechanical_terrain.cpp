@@ -1,0 +1,197 @@
+#include "cybersand/mechanical_terrain.hpp"
+
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
+namespace {
+using namespace cybersand;
+using Terrain = MechanicalTerrain;
+constexpr RectI64 bounds{0,0,256,128};
+std::uint64_t checks=0;
+void require(bool condition,const char* label) {
+    ++checks;
+    if (!condition) throw std::runtime_error(label);
+}
+std::unique_ptr<World> fresh() {
+    auto config=std::make_unique<WorldConfig>();
+    config->worker_threads=1; config->active_chunk_capacity=16;
+    config->maximum_chunk_count=16;
+    auto world=std::make_unique<World>(*config);
+    world->reserve_region(bounds);
+    world->configure_transient_obstacles(bounds);
+    world->set_simulation_region(bounds);
+    return world;
+}
+std::uint64_t count(const World& world,Material material) {
+    std::uint64_t result=0;
+    for (std::int64_t y=0;y<bounds.height;++y)
+        for (std::int64_t x=0;x<bounds.width;++x)
+            result+=world.stored_material(x,y)==material;
+    return result;
+}
+std::uint64_t cargo_count(const Terrain& terrain,Material material) {
+    std::uint64_t result=0;
+    for(std::size_t bucket=0;bucket<Terrain::kBuckets;++bucket) {
+        const auto& cargo=terrain.cargo(bucket);
+        for(std::size_t i=0;i<cargo.count;++i) result+=cargo.cells[i].material==material;
+    }
+    return result;
+}
+Terrain::Command command(Terrain::Kind kind,int x,int y,int radius=0,unsigned maximum=1) {
+    Terrain::Command value; value.kind=kind; value.x=x; value.y=y;
+    value.radius=radius; value.maximum_cells=maximum;
+    return value;
+}
+void tuple_transport() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    require(world->set_cell_state(20,40,Material::Sand,19,7),"seed sand tuple");
+    world->set_temperature(20,40,999);
+    const auto hard=world->hard_surface_revision();
+    auto push=command(Terrain::Kind::Push,20,40);
+    const auto result=terrain->apply(*world,bounds,push);
+    require(result.accepted && result.moved==1,"one conservative push");
+    require(world->stored_material(20,40)==Material::Empty,"source vacated");
+    require(world->stored_material(21,40)==Material::Sand,"destination owns sand");
+    require(world->stored_state_a(21,40)==19 && world->stored_state_b(21,40)==7,"states transported");
+    require(world->stored_temperature(21,40)==999,"thermal state transported");
+    require(world->stored_temperature(20,40)==world->config().ambient_temperature,"source heat retired");
+    require(count(*world,Material::Sand)==1,"no duplicated sand");
+    require(world->hard_surface_revision()==hard,"powder move does not rebuild hard terrain");
+}
+void obstacles_and_boundaries() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    world->set(20,40,Material::Sand); world->set(21,40,Material::Wall);
+    auto push=command(Terrain::Kind::Push,20,40);
+    require(terrain->apply(*world,bounds,push).moved==0,"wall blocks path");
+    require(world->stored_material(20,40)==Material::Sand,"blocked source retained");
+    world->set(21,40,Material::Empty);
+    require(world->set_transient_obstacle(21,40,1),"set foreign body mask");
+    require(terrain->apply(*world,bounds,push).moved==0,"mask blocks path");
+    world->clear_transient_obstacles();
+    require(world->set_transient_obstacle(20,40,1),"set source mask");
+    require(terrain->apply(*world,bounds,push).moved==0,"masked source protected");
+    world->clear_transient_obstacles();
+    world->set(21,40,Material::Wall);
+    push.dy=-1;
+    require(terrain->apply(*world,bounds,push).moved==0,"no diagonal hard corner cut");
+    world->set(255,60,Material::Sand);
+    push=command(Terrain::Kind::Push,255,60);
+    require(terrain->apply(*world,bounds,push).moved==0,"world boundary protects parcel");
+    auto invalid=push; invalid.radius=13;
+    const auto before=world->state_hash();
+    require(!terrain->apply(*world,bounds,invalid).accepted,"over-radius refused");
+    invalid=push; invalid.maximum_cells=65;
+    require(!terrain->apply(*world,bounds,invalid).accepted,"over-budget refused");
+    invalid=push; invalid.bucket=8;
+    require(!terrain->apply(*world,bounds,invalid).accepted,"over-bucket refused");
+    require(world->state_hash()==before,"invalid requests mutate nothing");
+}
+void bucket_custody() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    require(world->set_cell_state(20,40,Material::Stone,17,9),"seed stone tuple");
+    world->set_temperature(20,40,1234);
+    auto gather=command(Terrain::Kind::Collect,20,40);
+    auto result=terrain->apply(*world,bounds,gather);
+    require(result.collected==1 && result.remaining==1,"collected to native cargo");
+    require(count(*world,Material::Stone)==0 && cargo_count(*terrain,Material::Stone)==1,"single authority while held");
+    require(terrain->apply(*world,bounds,gather).collected==0,"same source cannot recollect");
+    world->set(80,40,Material::Wall);
+    auto release=command(Terrain::Kind::Release,80,40);
+    require(terrain->apply(*world,bounds,release).released==0,"occupied release retains cargo");
+    require(terrain->cargo(0).count==1,"blocked cargo not lost");
+    world->set(80,40,Material::Empty);
+    result=terrain->apply(*world,bounds,release);
+    require(result.released==1 && result.remaining==0,"release transfers ownership");
+    require(world->stored_state_a(80,40)==17 && world->stored_state_b(80,40)==9,"cargo preserves state");
+    require(world->stored_temperature(80,40)==1234,"cargo preserves temperature");
+    require(count(*world,Material::Stone)==1 && cargo_count(*terrain,Material::Stone)==0,"release conserved");
+    require(terrain->apply(*world,bounds,release).released==0,"empty cargo creates nothing");
+}
+void mixed_and_wet_refusal() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    require(world->set_cell_state(30,40,Material::Water,137,0),"seed fractional Water");
+    world->set_temperature(30,40,350);
+    auto gather=command(Terrain::Kind::Collect,30,40);
+    const auto result=terrain->apply(*world,bounds,gather);
+    require(result.collected==0 && result.unsupported==1,"liquid cargo explicitly unsupported");
+    require(world->liquid_mass(30,40)==137 && world->stored_temperature(30,40)==350,"Water untouched");
+    world->set(29,40,Material::Sand);
+    auto push=command(Terrain::Kind::Push,29,40);
+    require(terrain->apply(*world,bounds,push).moved==0,"grain cannot tunnel through Water");
+    world->set(50,40,Material::Concrete);
+    gather=command(Terrain::Kind::Collect,50,40);
+    require(terrain->apply(*world,bounds,gather).collected==0,"hard structures not silently excavated");
+}
+void capacity_and_reconstruction() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    for(int y=18;y<=42;++y) for(int x=18;x<=82;++x) world->set(x,y,Material::Sand);
+    const auto before=count(*world,Material::Sand);
+    for(unsigned iteration=0;iteration<20;++iteration) {
+        auto gather=command(Terrain::Kind::Collect,iteration<10 ? 30:70,30,12,64);
+        const auto result=terrain->apply(*world,bounds,gather);
+        require(result.collected<=64 && result.scanned<=625,"per-command work bounded");
+    }
+    require(terrain->cargo(0).count==Terrain::kBucketCapacity,"capacity reached exactly");
+    require(count(*world,Material::Sand)+cargo_count(*terrain,Material::Sand)==before,"full cargo conservation");
+    auto restored=std::make_unique<Terrain>();
+    const auto& held=terrain->cargo(0);
+    for(std::size_t i=0;i<held.count;++i)
+        require(restored->restore_parcel(0,held.cells[i]),"cargo reconstruction accepted");
+    require(!restored->restore_parcel(0,held.cells[0]),"overfull reconstruction refused");
+    require(!restored->restore_parcel(8,held.cells[0]),"invalid bucket refused");
+    require(!restored->restore_parcel(1,{Material::Water,255,0,200}),"liquid reconstruction refused");
+    for(unsigned iteration=0;iteration<20;++iteration) {
+        auto drop=command(Terrain::Kind::Release,iteration<10 ? 150:190,60,12,64);
+        (void)terrain->apply(*world,bounds,drop);
+    }
+    require(terrain->empty(),"all cargo returned");
+    require(count(*world,Material::Sand)==before,"full unload conservation");
+}
+void repeated_deformation_and_ticks() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    for(int x=1;x<255;++x) world->set(x,120,Material::Wall);
+    for(int y=0;y<=120;++y) {world->set(1,y,Material::Wall);world->set(254,y,Material::Wall);}
+    for(int y=85;y<115;++y) for(int x=40;x<140;++x) world->set(x,y,Material::Sand);
+    const auto before=count(*world,Material::Sand);
+    std::uint64_t transferred=0;
+    const auto start=std::chrono::steady_clock::now();
+    for(unsigned step=0;step<3600;++step) {
+        if(step%12==0) {
+            auto push=command(Terrain::Kind::Push,80+static_cast<int>((step/12)%40),113,3,8);
+            push.dx=(step/12)%2==0 ? 1:-1; push.dy=-1; push.reach=12;
+            transferred+=terrain->apply(*world,bounds,push).moved;
+        }
+        if(step%60==0) {
+            auto gather=command(Terrain::Kind::Collect,85,116,4,8);
+            transferred+=terrain->apply(*world,bounds,gather).collected;
+            auto drop=command(Terrain::Kind::Release,50,40,5,8);
+            transferred+=terrain->apply(*world,bounds,drop).released;
+        }
+        (void)world->tick();
+        require(!world->has_failed(),"sustained world healthy");
+    }
+    require(world->completed_tick_index()==3600,"3600 successful semantic ticks");
+    require(count(*world,Material::Sand)+cargo_count(*terrain,Material::Sand)==before,"sustained total conservation");
+    require(transferred>0,"stress exercised actual material transfer");
+    const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+    std::cout<<"MECHANICAL_TERRAIN_STRESS ticks=3600 seconds="<<seconds
+             <<" semantic_steps_per_second="<<3600.0/seconds<<" transferred="<<transferred
+             <<" grains="<<before<<" chunks="<<world->chunk_count()<<'\n';
+}
+}
+int main() {
+    try {
+        tuple_transport(); obstacles_and_boundaries(); bucket_custody();
+        mixed_and_wet_refusal(); capacity_and_reconstruction(); repeated_deformation_and_ticks();
+        std::cout<<"MECHANICAL_TERRAIN_PASS checks="<<checks<<'\n';
+        return 0;
+    } catch(const std::exception& error) {
+        std::cerr<<"MECHANICAL_TERRAIN_FAIL checks="<<checks<<" error="<<error.what()<<'\n';
+        return 1;
+    }
+}

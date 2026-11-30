@@ -4,7 +4,7 @@ extends RefCounted
 # Exclusive native World adapter. A future worker host may carry the same
 # request/receipt values; this class never owns a second material plane.
 const MAX_HISTORY := 240
-var native_world: Object
+var native_world: Variant
 var extent := Vector2i.ZERO
 var _sequence := 0
 var _history: Array[Dictionary] = []

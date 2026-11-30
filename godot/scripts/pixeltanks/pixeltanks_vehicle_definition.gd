@@ -126,6 +126,11 @@ static func portable(definition: Dictionary) -> Dictionary:
 
 static func from_portable(value: Dictionary) -> Dictionary:
 	var result: Dictionary = value.duplicate(true)
+	for key: String in ["schema_version", "wheel_count"]:
+		var number: Variant = result.get(key)
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)) or float(number) != floorf(float(number)):
+			return {}
+		result[key] = int(number)
 	var size: Variant = result.get("chassis_size")
 	if not size is Array or size.size() != 2:
 		return {}

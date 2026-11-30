@@ -165,6 +165,7 @@ public:
     [[nodiscard]] Dictionary mechanical_terrain_probe(Vector2 from, Vector2 to) const;
     [[nodiscard]] Dictionary mechanical_cargo_state() const;
     [[nodiscard]] bool mechanical_restore_cargo(const Dictionary& state);
+    [[nodiscard]] bool mechanical_refresh_coupling();
     [[nodiscard]] Dictionary diagnostic_snapshot(Vector2i origin, Vector2i size,
                                                   bool include_histogram = false) const;
     [[nodiscard]] Array diagnostic_body_metrics() const;

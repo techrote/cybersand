@@ -225,3 +225,34 @@ bool CyberNativeCellWorld::mechanical_restore_cargo(const Dictionary& state) try
     mechanical_cargo_import_allowed_=false;
     return true;
 } catch (const std::exception&) { return false; }
+
+
+bool CyberNativeCellWorld::mechanical_refresh_coupling() try {
+    if (!mechanical_terrain_ || !world_ || world_->has_failed() || world_->is_tick_in_progress()) return false;
+    // CYPS persists material authority, not live Rapier occupancy. Restore a
+    // fresh overlay without touching a single stored cell, then let the host
+    // publish reconstructed body transforms before it advances native time.
+    world_->configure_transient_obstacles({0,0,extent_.x,extent_.y},false);
+    if (workbench_) {
+        world_->enable_transient_granular_wrenches(true);
+        const auto reset_sample=[](WorkbenchSample& sample) {
+            sample.proxies.fill({}); sample.geometry.fill({});
+            sample.owners.fill({}); sample.owner_of.fill(0);
+            sample.session=0; sample.epoch=0;
+        };
+        reset_sample(workbench_->sample);
+        reset_sample(workbench_->pending);
+        workbench_->valid = false;
+        workbench_->sampled = false;
+        workbench_->prepared_tick = 0;
+    }
+    current_bodies_.fill({});
+    previous_bodies_.fill({});
+    clear_observations();
+    raster_indices_.clear();
+    return true;
+} catch (const std::exception& error) {
+    record_native_failure("mechanical_refresh_coupling",error.what()); return false;
+} catch (...) {
+    record_native_failure("mechanical_refresh_coupling","unknown native exception"); return false;
+}

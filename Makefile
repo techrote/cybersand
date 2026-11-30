@@ -619,3 +619,18 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+
+# PIXELTANKS-GENESIS-001 conservative material mechanics over actual World.
+.PHONY: pixeltanks-terrain-test pixeltanks-terrain-sanitize
+$(BUILD_DIR)/test_mechanical_terrain: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_mechanical_terrain.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_mechanical_terrain.cpp -o $@
+
+$(BUILD_DIR)/test_mechanical_terrain_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_mechanical_terrain.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_mechanical_terrain.cpp -o $@
+
+pixeltanks-terrain-test: $(BUILD_DIR)/test_mechanical_terrain
+	$<
+
+pixeltanks-terrain-sanitize: $(BUILD_DIR)/test_mechanical_terrain_sanitized
+	$<

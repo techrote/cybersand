@@ -1,0 +1,238 @@
+extends SceneTree
+const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
+const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
+const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
+const DT: float = 1.0 / 60.0
+var failures: Array[String] = []
+var checks: int = 0
+var rows: Array[Dictionary] = []
+var total_ticks: int = 0
+var start_usec: int = 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func check(condition: bool, message: String) -> void:
+	checks += 1
+	if not condition:
+		failures.append(message)
+		push_error(message)
+
+func _run() -> void:
+	start_usec = Time.get_ticks_usec()
+	for id: String in Definitions.ids():
+		for architecture: String in Definitions.ARCHITECTURES:
+			var definition: Dictionary = Definitions.entry(id, architecture)
+			check(Definitions.validate(definition).is_empty(), id + "/" + architecture + " catalogue validates")
+			var wire: Variant = JSON.parse_string(JSON.stringify(Definitions.portable(definition)))
+			check(wire is Dictionary and Definitions.from_portable(wire) == definition, id + " portable JSON roundtrip")
+	var invalid: Dictionary = Definitions.entry("scout")
+	invalid["chassis_mass"] = NAN
+	check(not Definitions.validate(invalid).is_empty(), "nonfinite mass refused")
+	invalid = Definitions.entry("scout")
+	invalid["wheel_count"] = 32
+	check(not Definitions.validate(invalid).is_empty(), "unbounded wheel population refused")
+	if not ClassDB.class_exists("RapierPhysicsServer2D"):
+		check(false, "selected Rapier backend unavailable; no substitute physics qualification")
+	else:
+		for architecture: String in Definitions.ARCHITECTURES:
+			await _mobility(architecture)
+			await _obstacles(architecture, "stairs")
+			await _obstacles(architecture, "slope")
+		await _mass_and_lifecycle()
+	var report: Dictionary = {"schema_version": 1, "checks": checks, "failures": failures,
+		"semantic_ticks": total_ticks, "wall_seconds": float(Time.get_ticks_usec() - start_usec) / 1000000.0,
+		"architectures": rows, "backend": str(ProjectSettings.get_setting("physics/2d/physics_engine", "")),
+		"godot": Engine.get_version_info(), "physical_owner_qualification": false}
+	var destination: String = OS.get_environment("CYBERSAND_PIXELTANKS_TRACK_REPORT")
+	if not destination.is_empty():
+		var file: FileAccess = FileAccess.open(destination, FileAccess.WRITE)
+		if file == null:
+			check(false, "cannot write requested track report")
+		else:
+			file.store_string(JSON.stringify(report, "\t") + "\n")
+			file.close()
+	print("PIXELTANKS_TRACK_REPORT " + JSON.stringify(report))
+	quit(0 if failures.is_empty() else 1)
+
+func _new_fixture(architecture: String, origin: Vector2, rectangles: PackedInt32Array) -> Dictionary:
+	var fixture := Node2D.new()
+	root.add_child(fixture)
+	var vehicle: Node2D = Vehicle.new()
+	fixture.add_child(vehicle)
+	var result: Error = vehicle.configure(Definitions.entry("scout", architecture), origin, fixture.get_world_2d().space)
+	check(result == OK, architecture + " configures real vehicle")
+	var bridge: RefCounted = Bridge.new()
+	if result == OK:
+		result = bridge.initialize(fixture.get_world_2d().space, vehicle.bodies(), vehicle.body_sizes())
+		check(result == OK, architecture + " bridge initializes")
+		if result == OK:
+			check(bridge.rebuild_hard_surface_colliders_from_rectangles(rectangles) > 0, architecture + " actual terrain colliders")
+	return {"fixture": fixture, "vehicle": vehicle, "bridge": bridge, "ready": result == OK}
+
+func _step(fixture: Dictionary, input: Dictionary, count: int) -> Dictionary:
+	var vehicle: Node2D = fixture.vehicle
+	var bridge: RefCounted = fixture.bridge
+	var last: Dictionary = {}
+	for index: int in range(count):
+		vehicle.advance(input, DT)
+		bridge.step()
+		last = vehicle.complete_step()
+		total_ticks += 1
+		if not Vector2(last.position).is_finite() or not Vector2(last.linear_velocity).is_finite() or not is_finite(float(last.angular_velocity)) or absf(float(last.angular_velocity)) > 200.0 or not str(last.fault).is_empty():
+			check(false, "finite bounded mechanics at tick %d: %s" % [total_ticks, str(last.fault)])
+			break
+	return last
+
+func _destroy(fixture: Dictionary) -> void:
+	fixture.bridge.shutdown()
+	fixture.vehicle.shutdown()
+	check(fixture.vehicle.bodies().is_empty(), "shutdown releases all owned bodies")
+	fixture.fixture.free()
+
+func _mobility(architecture: String) -> void:
+	var fixture: Dictionary = _new_fixture(architecture, Vector2(100, 130), PackedInt32Array([-2000, 180, 6000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var vehicle: Node2D = fixture.vehicle
+	var started: int = Time.get_ticks_usec()
+	var settled: Dictionary = _step(fixture, {}, 360)
+	check(absf(float(settled.rotation)) < 0.35 and absf(Vector2(settled.linear_velocity).y) < 3.0, architecture + " settles without upright servo")
+	check(float(settled.position.y) < 177.0 and float(settled.position.y) > 150.0, architecture + " supported above floor")
+	var forward: Dictionary = _step(fixture, {"drive": 1.0}, 240)
+	check(float(forward.position.x) - float(settled.position.x) > 12.0, architecture + " contact-driven forward traversal")
+	var before_brake: float = absf(float(forward.chassis_speed))
+	var stopped: Dictionary = _step(fixture, {"brake": true}, 180)
+	check(absf(float(stopped.chassis_speed)) < maxf(2.0, before_brake * 0.5), architecture + " drivetrain braking")
+	var reversed: Dictionary = _step(fixture, {"drive": -1.0}, 240)
+	check(float(reversed.position.x) < float(stopped.position.x) - 10.0, architecture + " reverse propulsion")
+	var neutral: Dictionary = _step(fixture, {"brake": true}, 180)
+	var mass: float = float(neutral.mass)
+	var loaded: Dictionary = _step(fixture, {"pump": true, "brake": true}, 180)
+	check(is_equal_approx(float(loaded.mass), mass), architecture + " Pump keeps inertial mass")
+	check(float(loaded.position.y) > float(neutral.position.y) + 0.2, architecture + " Pump compresses suspension")
+	var unloaded: Dictionary = _step(fixture, {"unweight": true, "brake": true}, 240)
+	check(is_equal_approx(float(unloaded.mass), mass), architecture + " Unweight keeps inertial mass")
+	check(float(unloaded.position.y) < float(loaded.position.y) - 0.2, architecture + " Unweight extends suspension")
+	_step(fixture, {"pump": true, "unweight": true}, 1)
+	check(is_equal_approx(vehicle.effective_gravity_multiplier, 1.0), architecture + " simultaneous loading is neutral")
+	vehicle.advance({"pump": true}, DT)
+	vehicle.clear_actions()
+	check(is_equal_approx(vehicle.effective_gravity_multiplier, 1.0), architecture + " focus/pause cancellation releases loading")
+	var stress: Dictionary = _step(fixture, {"brake": true, "brace": true}, 3600)
+	check(absf(float(stress.angular_velocity)) < 20.0, architecture + " sustained 3600-tick stability")
+	check(vehicle.history().size() <= Vehicle.MAX_HISTORY, architecture + " bounded telemetry retention")
+	var retained_acceleration: Vector2 = stress.acceleration_estimate
+	var retained_history_count: int = vehicle.history().size()
+	vehicle.refresh_observation()
+	vehicle.refresh_observation()
+	check(vehicle.observation().acceleration_estimate == retained_acceleration and vehicle.history().size() == retained_history_count, architecture + " UI reads preserve step observations")
+	rows.append({"architecture": architecture, "fixture": "flat",
+		"forward_distance": float(forward.position.x) - float(settled.position.x),
+		"forward_speed": forward.chassis_speed, "braked_speed": stopped.chassis_speed,
+		"reverse_distance": float(reversed.position.x) - float(stopped.position.x),
+		"pump_sag": float(loaded.position.y) - float(neutral.position.y),
+		"unweight_rise": float(loaded.position.y) - float(unloaded.position.y),
+		"body_count": stress.body_count, "joint_count": stress.joint_count,
+		"last_step_ms": fixture.bridge.last_step_time_ms(),
+		"last_mechanics_usec": stress.mechanics_usec,
+		"wall_seconds": float(Time.get_ticks_usec() - started) / 1000000.0})
+	_destroy(fixture)
+	await process_frame
+
+func _obstacles(architecture: String, kind: String) -> void:
+	var rectangles := PackedInt32Array([-1000, 180, 4000, 64])
+	if kind == "stairs":
+		for index: int in range(6):
+			rectangles.append_array(PackedInt32Array([170 + index * 24, 180 - (index + 1) * 4, 24, (index + 1) * 4]))
+		rectangles.append_array(PackedInt32Array([314, 156, 200, 24]))
+	else:
+		for index: int in range(40):
+			rectangles.append_array(PackedInt32Array([160 + index * 5, 180 - index, 5, index + 1]))
+		rectangles.append_array(PackedInt32Array([360, 140, 200, 40]))
+	var fixture: Dictionary = _new_fixture(architecture, Vector2(100, 140), rectangles)
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var settled: Dictionary = _step(fixture, {}, 240)
+	var final: Dictionary = _step(fixture, {"drive": 0.75}, 720)
+	check(float(final.position.x) > 170.0, architecture + " " + kind + " enters obstacle")
+	var cleared: bool = float(final.position.x) > (330.0 if kind == "stairs" else 375.0)
+	# This prospective crossing gate retains actual failure and achieved travel.
+	check(cleared, architecture + " " + kind + " clears fixture")
+	rows.append({"architecture": architecture, "fixture": kind, "cleared": cleared,
+		"distance": float(final.position.x) - float(settled.position.x),
+		"final_x": final.position.x, "final_y": final.position.y,
+		"final_angle": final.rotation, "body_count": final.body_count,
+		"joint_count": final.joint_count, "slip": final.slip_ratio,
+		"last_step_ms": fixture.bridge.last_step_time_ms()})
+	_destroy(fixture)
+	await process_frame
+
+func _angular_momentum(body: RigidBody2D) -> float:
+	var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var omega: float = float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+	return body.inertia * omega + (pose * body.center_of_mass).cross(velocity * body.mass)
+
+func _mass_and_lifecycle() -> void:
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 140), PackedInt32Array([-1000, 180, 4000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var vehicle: Node2D = fixture.vehicle
+	var chassis: RigidBody2D = vehicle.chassis_body()
+	var dry: float = chassis.mass
+	check(vehicle.set_ballast(3.0), "actual ballast admitted")
+	check(is_equal_approx(chassis.mass, dry + 3.0), "ballast changes actual inertial mass")
+	check(vehicle.set_trim(0.7) and chassis.center_of_mass.x > 0.0, "trim changes COM")
+	var mass_before: float = chassis.mass
+	check(not vehicle.set_ballast(NAN) and not vehicle.set_trim(INF), "nonfinite live mass controls refused")
+	check(is_equal_approx(chassis.mass, mass_before), "refused mass update leaves body unchanged")
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.2, Vector2(100, 120)))
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(12, -3))
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, 1.2)
+	var momentum_before: Vector2 = Vector2(12, -3) * chassis.mass
+	var angular_before: float = _angular_momentum(chassis)
+	check(vehicle.release_ballast(), "Drop Weight creates independent rigid body")
+	var bodies: Array[RigidBody2D] = vehicle.bodies()
+	var momentum_after := Vector2.ZERO
+	var angular_after: float = 0.0
+	for body: RigidBody2D in bodies:
+		momentum_after += Vector2(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)) * body.mass
+		angular_after += _angular_momentum(body)
+	check(momentum_after.distance_to(momentum_before) < 0.01, "payload split preserves linear momentum")
+	check(absf(angular_after - angular_before) < 0.5, "payload split preserves angular momentum")
+	var released: RigidBody2D = bodies[-1]
+	var ordinary_gravity: float = released.gravity_scale
+	vehicle.advance({"pump": true}, DT)
+	check(is_equal_approx(released.gravity_scale, ordinary_gravity), "Pump excludes detached payload")
+	check(chassis.gravity_scale > released.gravity_scale, "Pump still affects retained chassis")
+	var attached: Array[RigidBody2D] = [released]
+	vehicle.register_equipment_bodies(attached)
+	check(is_equal_approx(released.gravity_scale, chassis.gravity_scale), "lifting attached payload shares assembly loading")
+	vehicle.register_equipment_bodies([])
+	check(is_equal_approx(released.gravity_scale, ordinary_gravity), "detaching during Pump restores payload gravity")
+	var saved: Dictionary = vehicle.capture_state()
+	check(not saved.has("pump") and not saved.has("unweight"), "save excludes transient held controls")
+	var roundtrip: Variant = JSON.parse_string(JSON.stringify(saved))
+	check(roundtrip is Dictionary and vehicle.restore_state(roundtrip), "mechanical state JSON restores")
+	check(is_equal_approx(vehicle.effective_gravity_multiplier, 1.0), "restore clears held gravity controls")
+	var bad: Dictionary = vehicle.capture_state()
+	bad.parts[0].state[0] = INF
+	var before: Transform2D = PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	check(not vehicle.restore_state(bad), "nonfinite persisted pose refused")
+	check(PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM) == before, "invalid restore performs no partial mutation")
+	_destroy(fixture)
+	await process_frame
+	for cycle: int in range(8):
+		var repeated: Dictionary = _new_fixture("suspended_wheels" if cycle % 2 else "sampled", Vector2(100, 140), PackedInt32Array([-1000, 180, 4000, 32]))
+		if repeated.ready:
+			_step(repeated, {}, 60)
+			check(repeated.vehicle.bodies().size() == (5 if cycle % 2 else 1), "repeat lifecycle exact body count")
+		_destroy(repeated)
+		await process_frame

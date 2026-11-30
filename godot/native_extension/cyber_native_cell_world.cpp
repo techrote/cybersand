@@ -114,6 +114,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_terrain_probe","from","to"), &CyberNativeCellWorld::mechanical_terrain_probe);
     ClassDB::bind_method(D_METHOD("mechanical_cargo_state"), &CyberNativeCellWorld::mechanical_cargo_state);
     ClassDB::bind_method(D_METHOD("mechanical_restore_cargo","state"), &CyberNativeCellWorld::mechanical_restore_cargo);
+    ClassDB::bind_method(D_METHOD("mechanical_refresh_coupling"), &CyberNativeCellWorld::mechanical_refresh_coupling);
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
     ClassDB::bind_method(D_METHOD("diagnostic_reset", "options"), &CyberNativeCellWorld::diagnostic_reset);
