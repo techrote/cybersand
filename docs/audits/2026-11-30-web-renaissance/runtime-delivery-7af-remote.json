@@ -1,0 +1,319 @@
+{
+  "schema": "cybersand-hosted-runtime-delivery-log-ledger-v1",
+  "recorded_date": "2026-11-30",
+  "source_commit": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+  "source_tree": "0c5a05f4ee5b1dfbf43d5af790ce52d482a5841d",
+  "workflow_run": 46435598230,
+  "workflow_url": "https://github.com/techrote/cybersand/actions/runs/46435598230",
+  "evidence_scope": "Decoded GitHub build/parity job logs and artifact API metadata, retrieved after local executor loss. ZIP contents were not independently downloaded or extracted in this verification.",
+  "disposition": "Draft/HOLD",
+  "profiles": [
+    {
+      "profile": "compat",
+      "job_id": 141906620129,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46435598230/job/141906620129",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore pinned compiler and templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare and verify pinned build dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize exact editor and Web extension inputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify build and packaging refusal contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile and export exact modern application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify original native checkpoint archive contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package portable evaluator",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain source-matched evaluator and manifests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain toolchain and dependency receipts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Restore pinned compiler and templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "package": {
+        "schema": "cybersand-web-evaluator-v1",
+        "profile": "compat",
+        "source_commit": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "archive": "CyberSand-Web-compat.zip",
+        "bytes": 25944855,
+        "sha256": "5fe9b749557ad09de7cfbef3e9a20cc9142d5ea6137f0e3649d4eda48aa18192",
+        "disposition": "Draft/HOLD",
+        "browser_evidence_included": false,
+        "browser_evidence_status": null,
+        "browser_evidence_scope": null
+      },
+      "outer_artifact": {
+        "id": 15385734336,
+        "name": "cybersand-web-compat-7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "bytes": 25966122,
+        "digest": "sha256:3a1e0a08eb731a895cc2bb10f71770e0a2b6c5aab9f716ce41b62789be395219",
+        "expired": false,
+        "created_at": "2026-11-30T14:11:59Z",
+        "expires_at": "2027-02-28T14:08:13Z",
+        "head_sha": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "url": "https://github.com/techrote/cybersand/actions/runs/46435598230/artifacts/15385734336"
+      },
+      "python_contracts": {
+        "checks": 30,
+        "status": "OK",
+        "seconds": 1.128
+      },
+      "native_profile_archive": {
+        "checks": 61,
+        "failures": 0,
+        "bytes": 19593106,
+        "sha256": "3c33be769b56cb84c1acdf3705b150c948cfb41d2986f8b5700a7c38674934e2",
+        "scope": "Real native evolution, original envelope/transport refusal, independent copy and all-area native restore; browser paths separate"
+      },
+      "godot_runtime": "4.7.stable.official.5b4e0cb0f",
+      "lfs_acquisition": {
+        "source_commit": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "status": "passed",
+        "objects": [
+          {
+            "actual_bytes": 5633848,
+            "actual_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+            "bytes": 5633848,
+            "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+            "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+          },
+          {
+            "actual_bytes": 117275416,
+            "actual_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "bytes": 117275416,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+          },
+          {
+            "actual_bytes": 2754113,
+            "actual_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+            "bytes": 2754113,
+            "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+            "sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+          },
+          {
+            "actual_bytes": 2751606,
+            "actual_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+            "bytes": 2751606,
+            "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+            "sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+          }
+        ]
+      },
+      "selected_rapier_input_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+      "native_wasm_sha256": null,
+      "application_inputs_sha256": null,
+      "compiled_source_commit": null,
+      "has_local_changes": null,
+      "diagnostics": []
+    },
+    {
+      "profile": "threaded",
+      "job_id": 141906619658,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/46435598230/job/141906619658",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check out exact source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore pinned compiler and templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare and verify pinned build dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Materialize exact editor and Web extension inputs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify build and packaging refusal contracts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile and export exact modern application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify original native checkpoint archive contracts",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Package portable evaluator",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain source-matched evaluator and manifests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain toolchain and dependency receipts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Restore pinned compiler and templates",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Check out exact source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "package": {
+        "schema": "cybersand-web-evaluator-v1",
+        "profile": "threaded",
+        "source_commit": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "archive": "CyberSand-Web-threaded.zip",
+        "bytes": 25964187,
+        "sha256": "026c830e0bbc2f9b5552d6fe03dac0a2bc584ececb079a7420076f829fe4995c",
+        "disposition": "Draft/HOLD",
+        "browser_evidence_included": false,
+        "browser_evidence_status": null,
+        "browser_evidence_scope": null
+      },
+      "outer_artifact": {
+        "id": 15385948793,
+        "name": "cybersand-web-threaded-7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "bytes": 25985478,
+        "digest": "sha256:bc0027192d1be7bf07cac8932a75708b5f71f3f5961a1da0e68649253cf43ea4",
+        "expired": false,
+        "created_at": "2026-11-30T14:10:41Z",
+        "expires_at": "2027-02-28T14:08:13Z",
+        "head_sha": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "url": "https://github.com/techrote/cybersand/actions/runs/46435598230/artifacts/15385948793"
+      },
+      "python_contracts": {
+        "checks": 30,
+        "status": "OK",
+        "seconds": 1.105
+      },
+      "native_profile_archive": {
+        "status": "intentionally skipped duplicate native test"
+      },
+      "godot_runtime": "4.7.stable.official.5b4e0cb0f",
+      "lfs_acquisition": {
+        "source_commit": "7af9430f925d0c099c788f2d65ba1b9cc2b56705",
+        "status": "passed",
+        "objects": [
+          {
+            "actual_bytes": 5633848,
+            "actual_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+            "bytes": 5633848,
+            "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+            "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+          },
+          {
+            "actual_bytes": 117275416,
+            "actual_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+            "bytes": 117275416,
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+          },
+          {
+            "actual_bytes": 2754113,
+            "actual_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+            "bytes": 2754113,
+            "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+            "sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528"
+          },
+          {
+            "actual_bytes": 2751606,
+            "actual_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+            "bytes": 2751606,
+            "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+            "sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2"
+          }
+        ]
+      },
+      "selected_rapier_input_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+      "native_wasm_sha256": null,
+      "application_inputs_sha256": null,
+      "compiled_source_commit": null,
+      "has_local_changes": null,
+      "diagnostics": []
+    }
+  ],
+  "native_authority_parity": {
+    "job_id": 141914802909,
+    "conclusion": "success",
+    "passed": true,
+    "reports": 4,
+    "laws": [
+      {
+        "law": "Current",
+        "samples": 8
+      },
+      {
+        "law": "Wave",
+        "samples": 8
+      }
+    ],
+    "failures": [],
+    "scope": "Source-matched Linux Chromium and Windows Firefox compatibility/threaded private native authority; no owner acceptance or final-child-source claim"
+  },
+  "unobserved_fields": {
+    "application_inputs_sha256": "Not printed in retrieved build or parity logs; available in packaged build-info.json and full source manifest, which were not extracted here.",
+    "native_wasm_sha256": "Not printed in retrieved logs. Do not copy an older build hash into this checkpoint's observed identity.",
+    "compiled_source_commit": "Not printed individually in retrieved logs; normal builder ran from exact checked-out source and its source guard was tested, but the per-module build record was not independently extracted.",
+    "has_local_changes": "Not printed in retrieved logs; do not substitute an assumed clean flag for the artifact's actual manifest."
+  },
+  "notes": [
+    "The inner evaluator ZIP SHA256 printed by package_web.py differs from the outer GitHub artifact ZIP digest. Both are recorded separately.",
+    "All30 build/packaging contract tests passed on each build job.",
+    "No SCRIPT ERROR, Parse Error, or line beginning ERROR: was found in either complete decoded build job log.",
+    "The compatibility job separately passed61 original native profile archive checks; the threaded job intentionally skips that duplicate native test.",
+    "These package identities belong only to7af9430f925d0c099c788f2d65ba1b9cc2b56705. They do not identify the later recovered generator-preview correction."
+  ]
+}

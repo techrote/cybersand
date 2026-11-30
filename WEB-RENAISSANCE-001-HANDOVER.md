@@ -16,10 +16,77 @@ This is the continuously updated delivery checkpoint for the Web restoration
 mission. [Draft PR #805](https://github.com/techrote/cybersand/pull/805) contains
 the sole integration lineage. A working, source-matched intermediate evaluator
 has passed automated Windows Firefox and Linux Chromium execution in both
-profiles. The mission continues into advanced feature and performance work;
-an implementation, export or automated pass is not owner acceptance.
+profiles. Final application and delivery status appear below. An implementation, export or
+automated pass is not owner acceptance.
 
-## Current delivery checkpoint
+## Final application checkpoint
+
+**Final application source: `dd352f7d2c17ddb06a75f83761589c6a4871b2d6`; tree: `0c52bb99807771275cac73b2d3e838cb944ce24a`.** Later handover and evidence-collection commits do not relabel the evaluator source.
+
+- [Final exact-source qualification](https://github.com/techrote/cybersand/actions/runs/46441415924).
+- [Independently qualified fallback, source 7af9430](https://github.com/techrote/cybersand/actions/runs/46435598230).
+- [Executable continuation backlog](docs/audits/2026-11-30-web-renaissance/WEB-RENAISSANCE-001-CONTINUATION.md).
+- [Original remote qualification ledger](docs/audits/2026-11-30-web-renaissance/browser-remote-qualification.md).
+- [Final native preview regression](docs/audits/2026-11-30-web-renaissance/browser-preview-budget-final-native.md).
+
+At 14:55 UTC, both final builds, both Windows Firefox core profiles, Chromium threaded core, and Firefox tools, advanced authoring and launcher gameplay routes had passed. Chromium compatibility was completing its plain-host stage; other extended jobs remained running or queued. No final failure had been reported. This timestamped checkpoint is not an all-green aggregate; subsequent outcomes remain in the final workflow and evidence ledger.
+
+Both final builds passed 30 Web Python contracts. Compatibility additionally passed 61 original native checkpoint archive checks and 65 native generator scheduling checks, with zero failures. The reconstructed fixture was executed afresh on the published source.
+
+Fallback 7af passed both builds, all four core browser/profile jobs and native-authority comparison (four reports; eight Current and eight Wave samples; zero failures). Each core combination passed 22 Workbench,16 persistent-area and 12 isolated Goblin checks. Both Windows preview servers passed four independent checks, including expected 403 traversal refusal. All six Firefox compatibility extended routes passed: tools 34, advanced 40, envelopes 19, launcher 37, backup 29 and two-tab 24. Chromium threaded tools 34 and advanced 40 also passed. Later sources are not automatically awarded earlier passes.
+
+### Downloadable evaluators
+
+| Package | Exact-source download |
+|---|---|
+| Compatibility | [CyberSand-Web-compat, final dd352f7](https://github.com/techrote/cybersand/actions/runs/46441415924/artifacts/15388294752) |
+| Threaded | [CyberSand-Web-threaded, final dd352f7](https://github.com/techrote/cybersand/actions/runs/46441415924/artifacts/15389876385) |
+| Qualified fallback compatibility | [CyberSand-Web-compat, 7af9430](https://github.com/techrote/cybersand/actions/runs/46435598230/artifacts/15385734336) |
+| Qualified fallback threaded | [CyberSand-Web-threaded, 7af9430](https://github.com/techrote/cybersand/actions/runs/46435598230/artifacts/15385948793) |
+
+Each Actions artifact is an outer ZIP containing the self-contained evaluator ZIP; extract both layers. The evaluator includes its launcher, original application/native manifests and checksum seal. Final run artifacts also contain original reports, screenshots and harness source. Download availability is governed by the stated90-day Actions retention; preserve the matching evaluator with exported native checkpoints.
+
+The final outer-artifact SHA256 values are compatibility `37ca6ea39d14069e0c83fd63dbd0800fb2d2bd3d1936917d5ae99625d600ada5` and threaded `5f49210b37ea75ba1f3845498afe1f855a6093ffbb031d134ca0df60cb8e73df`. These identify GitHub's outer archive, not the enclosed evaluator ZIP. Inner ZIP hashes and full runtime identities are retained separately by the delivery collector.
+
+
+### Current subsystem parity matrix
+
+| Subsystem | Delivered path and completed browser evidence | Remaining limit |
+|---|---|---|
+| Launcher / Workbench / painting | Shared accepted scenes; real rendering, pointer edits, run/pause, downloads/imports and warm reload across both engines/profiles | Owner visual and responsiveness acceptance |
+| Native / current materials / Wave | Actual C++ WASM, current catalogue, native edits and exact Current/Wave cross-runtime state comparison | Dense-world throughput; focused Wave visibility result is separate |
+| Rapier / actors / PUBPRES | Native stepping, physical input/progression, live/consumed/presented pose and launcher gameplay | Broader owner workloads |
+| Threading / RAMCACHE | Actual native task participation; shared residency, restore/cancel/retire ownership probe and area travel | Complete application asynchronous owner remains unqualified |
+| Generation / Genteks | GEN-007 install/progression, three-style composition; final native65 preview regression and final Firefox tools 34 | Recipe bounds remain authoritative; Chromium final route independently reported |
+| Material Audition | Native apply/readback and download/reset/import/reapply in hosted Firefox and Chromium tools | Broader material-profile selection |
+| Architecture | Preview without live write, explicit native approval/readback, original session roundtrip and historical-source fence | Imported history never implies fresh admission |
+| Strata Theatre | Four-plane authoring, rear edit, physical progression and original document restoration | Owner scene/visual acceptance |
+| Exploration / 1024 / 2048 | Native generated-world installation, rendered Overview, ordinary brush and subsequent ticks | Dense 2048 is correctness-qualified, not responsiveness-accepted |
+| Ambient | Three-actor native handoff preserves identities/World and executes procedural control | Broader inhabitant loads |
+| Goblin | Explicit isolated VM; ordinary CONTROL and original16-action/203-assertion transcript verification | Broader campaigns; separate durable-profile scope |
+| Persistent areas / backup | Atomic save acknowledgement, A→B→A, exact fresh-VM restore, two-tab exclusion, original native backup/import into independent profile | Profile management and future native-version transitions |
+| Art / browser files | Offline/native editing and explicit approval, redacted traffic, focused F2, MEMFS transient staging | External model credentials and subprocess tools remain unavailable |
+| Engine Lab | Original clock/pose downloads and browser identity implemented; final hosted capture route independently reported | Complete lifecycle must pass on its own source |
+| ObjectShard M4 / held donors | Excluded while PRs797,796,798 remain Draft/HOLD | Admit only after accepted main changes |
+
+### Final behavior and limitations
+
+Both Web profiles now repeat the shared generator dialog's private units under an 8 ms soft budget, at most 32 units and 65,536 requested cells per callback. Native calls and final digest/texture creation remain atomic. This is not a hard 8 ms latency guarantee. Phase, attempt, cancellation and source-attestation fences are preserved; desktop scheduling is unchanged.
+
+The final CI adds independent Engine Lab capture and paused Wave Free/Overview visual routes. Its 16 extended jobs use two independent hosted machines per browser target. The existing four core browser/profile jobs and native-authority comparison remain required.
+
+The transient IDBFS race, Art Traffic focused-window F2 return, Chromium text input and actor initial-terrain readiness harness were corrected. Full hosted advanced routes now exercise native Architecture, Gentek composition, Wave progression/conservation, Ambient actor handoff, offline Art approval and redacted traffic export. Original failures remain available in their earlier runs.
+
+Dense 2048 is functionally exercised but is not accepted as interactively responsive. One local compatibility observation had a 1,595 ms native turn, about 0.51 ticks/s and 1 presentation FPS, with 860,487,680 bytes of allocated WASM capacity. Capacity is not RSS, and that run overlapped build work. A private native Current 512 sync/async authority/pause/reset/publication/join control passed, but the process was killed while entering dense 2048. No actual Web asynchronous-owner pass was established; production ownership remains unchanged.
+
+Exact final timing, frame-tail, worker and allocated-memory observations are inside the original browser reports. The read-only delivery collector is being used to extract them without relabeling historical samples. Until that collection completes, the earlier source-specific performance table below remains the numeric reference; no missing final measurement is invented.
+
+The shared executor became unavailable late in the mission. Hosted qualification continued independently. Some late local raw files could not be retrieved afterward. Their observed results and inaccessible paths are labeled in the [executor-loss audit](docs/audits/2026-11-30-web-renaissance/late-runtime-and-executor-loss.md); they are not presented as delivered files. Published source, committed screenshots/audits and hosted artifacts remain independently available.
+
+The historical checkpoints below retain original source-specific evidence. This final checkpoint and its linked ledgers govern current claims. Draft/HOLD and explicit owner acceptance remain the merge gate.
+
+## Historical delivery checkpoint (13:40 UTC)
+
 
 At 13:40 UTC the published source is
 `028f378c4bad681da10eee1bc22a1b1c4dfaa200`, tree
@@ -75,7 +142,7 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and at the 13:30 UTC recheck and are not imported. Recheck live
+at mission start and at the 14:35 UTC recheck and are not imported. Recheck live
 main before the final freeze and admit newly accepted changes. Source presence
 is not inferred from a plan or an unresolved donor branch.
 
@@ -283,7 +350,7 @@ unchanged World hash, native image/revision and material-program bytes through
 mode changes and restoration of desktop engine pacing on exit. These are
 modified-source Linux observations, not a substitute for final-source gates.
 
-## Subsystem disposition at this checkpoint
+## Historical subsystem disposition at source028
 
 | Subsystem | Implemented Web path | Strongest completed evidence | Remaining qualification |
 |---|---|---|---|
@@ -326,6 +393,9 @@ the isolated Goblin developer entry have separate qualification scopes. Do not
 enter model-service credentials into the Web application.
 
 ## Continuation checkpoint
+
+Use the [prioritized executable backlog](docs/audits/2026-11-30-web-renaissance/WEB-RENAISSANCE-001-CONTINUATION.md), with exact files, commands, evidence and acceptance criteria. The [Windows preview audit](docs/audits/2026-11-30-web-renaissance/windows-preview-gate.md) records the corrected 403 fixture and strict process exit gates. The following paragraph is the retained intermediate delivery plan; final identities and evidence are recorded above.
+
 
 The principal owns integration and final qualification. The three specialist
 lanes own native/build convergence, shared application convergence, and browser

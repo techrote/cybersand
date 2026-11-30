@@ -214,14 +214,13 @@ integration branch push is an explicit qualification trigger. The separate
 [toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
 verified cache rather than publishing an expiring compiler artifact dependency.
 
-Four core browser/profile jobs are complemented by twelve independent feature
+Four core browser/profile jobs are complemented by sixteen independent feature
 jobs: Windows Firefox compatibility and Linux Chromium threaded each run
 `tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`
-and `persistence-adversarial`. Each job retains original outcomes, screenshots,
-harness sources and export seals even on failure. The three longer authoring
+`persistence-adversarial`, `engine-capture` and `wave-visual`. Each job retains original outcomes, screenshots,
+harness sources and export seals even on failure. The authoring and focused capture/visual
 routes explicitly omit duplicated core interaction; the separate core jobs
-remain required. The Firefox matrix allows two simultaneous feature jobs and
-Chromium one. A positive subset is not an aggregate pass.
+remain required. Both feature matrices allow two simultaneous jobs on independent hosted machines. A positive subset is not an aggregate pass.
 
 The compatibility storage gates also execute `--engine-filesystem-probe` in
 both browsers. That isolated real-engine regression deliberately reproduces the
@@ -352,3 +351,21 @@ native-owner observations when checking lifecycle.
 Retest replacement, import, benchmark cancellation, and pool release whenever
 sizing changes. Browser/device coverage, complete replay, and production
 frame-time thresholds remain incomplete.
+
+## Bounded Web generator previews
+
+Both Web profiles repeat existing private preview units under an 8 ms soft
+scheduling budget, at most 32 units and 65,536 requested cells per callback.
+Native calls and final hash/texture creation remain atomic. Phase, attempt,
+cancellation and source-attestation fences are preserved. Desktop retains one
+generation unit and 8,192 colour cells per callback. The native test override
+exercises the browser policy.
+
+The build executes `godot/tests/test_web_generator_preview_budget.gd`, retaining
+its original log. It checks exact native materials, receipts, provenance and
+colour raster, cancellation, explicit proposal restore, semantic bounds and
+maximum/oversized chunks. Actual browser preview/install acceptance remains the
+tools route. Final evaluator identities and evidence are linked from the
+[handover](../../WEB-RENAISSANCE-001-HANDOVER.md). Do not combine PCK, JavaScript,
+native modules or manifests from different exports. The read-only delivery
+evidence collector preserves original hosted results without rebuilding the app.
