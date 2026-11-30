@@ -19,7 +19,7 @@ proc = subprocess.run(["addr2line", "-f", "-C", "-i", "-e", exe] + [hex(pc) for 
                       capture_output=True, text=True)
 # addr2line -i prints 2 lines per frame, a variable number of frames per address;
 # re-run per address in batches is slow, so delimit with a sentinel address.
-inner, outer = {}, {}
+inner, outer, where = {}, {}, {}
 batch = 500
 for start in range(0, len(unique), batch):
     chunk = unique[start:start + batch]
@@ -37,6 +37,9 @@ for start in range(0, len(unique), batch):
         names = frames[0::2]
         inner[pc] = names[0] if names else "??"
         outer[pc] = names[-1] if names else "??"
+        # Deepest frame located in an engine source file (inlined helpers skipped).
+        locs = [f.split("/")[-1].split(" ")[0] for f in frames[1::2]]
+        where[pc] = next((l for l in locs if l.startswith("world")), locs[0] if locs else "??")
 n = len(samples)
 threads = collections.Counter(t for t, _ in samples)
 owner = min(threads) if threads else 0
@@ -46,6 +49,10 @@ for label, table in (("innermost", inner), ("outermost", outer)):
     print(f"\n-- by {label} function")
     for name, c in count.most_common(top):
         print(f"{c / n:6.1%}  {name}")
+line_count = collections.Counter(where.get(pc, "??") for _, pc in samples)
+print("\n-- by engine source line (deepest world* frame)")
+for name, c in line_count.most_common(top):
+    print(f"{c / n:6.1%}  {name}")
 owner_count = collections.Counter(outer.get(pc, "??") for t, pc in samples if t == owner)
 print("\n-- owner-thread outermost")
 for name, c in owner_count.most_common(12):

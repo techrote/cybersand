@@ -9,6 +9,11 @@
 //   --task-barrier    pubpres_task_completion_barrier (actual-task completion)
 //   --bodies <n>      configure the full transient mask and stamp n spread 16x16 bodies
 //   --hash            print physical_state_hash at the end (parity checks)
+//   --hash-trace f    write "tick physical_state_hash" after every tick (warm-up included) to f
+//   --move-bodies     shift every body one cell right per tick (moving-mask adversary)
+//   --drip            owner edit before every 7th tick: a 6x6 Water blob high in a dry column
+//   --region x0 y0 x1 y1  set_simulation_region (selected-core clipping / paused faces)
+//   env ENGINE_BENCH_SLEEP_AFTER / _WAKE_PEAK / _SUBSTEPS override Wave tunables
 //   --profile <file>  Linux only: SIGPROF/ucontext PC sampling at 1 kHz of CPU time
 // Prints one JSON line: tick-duration distribution, TickStats counters, World
 // shape and memory. Workloads build state through the public World API only.
@@ -205,13 +210,42 @@ void build_brine(Builder& b) {
     b.rect(s / 2, s - s / 8, s / 3, s / 16, Material::Stone);
 }
 
+// PERF-ENGINE-001 Wave adversary: features that invalidate inert-skip claims.
+// Chunk-aligned surfaces (y = 384 is the top row of chunk 3 at 128-cell chunks),
+// a U-tube pushing overfill up into an empty prefix, Oil floating on Water and
+// Oil on the chunk boundary rows, a Water slab falling through empty chunks
+// into a dry Sand/Stone chunk, and Sand piles in otherwise dry columns.
+void build_adversary(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    // U-tube: left arm level at 200, right arm level at 384, joined at the bottom.
+    b.rect(8, 200, 120, s - 208, Material::Water);
+    b.rect(128, 160, 16, s - 260, Material::Wall);
+    b.rect(144, 384, 112, s - 392, Material::Water);
+    b.rect(256, 160, 16, s - 168, Material::Wall);
+    // Oil on chunk-boundary rows (383/384/385) over Water on a shelf.
+    b.rect(272, 383, 96, 3, Material::Oil);
+    b.rect(272, 386, 96, 240, Material::Water);
+    b.rect(272, 626, 96, 8, Material::Stone);
+    // Oil floating on an open basin.
+    b.rect(400, s / 2 - 24, s / 4, 24, Material::Oil);
+    b.rect(400, s / 2, s / 4, s / 2 - 8, Material::Water);
+    // Falling slab over a dry Sand/Stone chunk.
+    b.rect(400 + s / 4 + 32, 16, 48, 96, Material::Water);
+    b.rect(400 + s / 4, s - 200, 160, 64, Material::Sand);
+    b.rect(400 + s / 4, s - 136, 160, 128, Material::Stone);
+    // Sand piles in dry columns.
+    for (std::int64_t i = 0; i < 4; ++i) b.rect(s / 2 + 200 + i * 80, s - 300 + i * 30, 40, 40, Material::Sand);
+}
+
 struct Workload { const char* name; void (*build)(Builder&); };
 constexpr Workload kWorkloads[] = {
     {"sand_rain", build_sand_rain}, {"water_dam", build_dam}, {"wave_dam", build_dam}, {"pf_dam", build_dam},
     {"waterwall", build_dam}, {"mixed_owner", build_mixed_owner}, {"mixed_owner_plain", build_mixed_owner},
     {"dense_mixed", build_dense_mixed}, {"fire", build_fire}, {"settled", build_settled},
     {"brine_inertial", build_brine},
-    {"game_mixed", build_mixed_owner}, {"game_dam", build_dam},
+    {"game_mixed", build_mixed_owner}, {"game_dam", build_dam}, {"game_adversary", build_adversary},
+    {"wave_adversary", build_adversary},
 };
 
 WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t workers, bool fine, bool serial, bool diag) {
@@ -226,7 +260,7 @@ WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t
     c.workbench_parallel_pressure_heads = true;
     if (serial) c.backend = SimulationBackend::SerialInPlace;
     if (fine) c.scheduling_core_size = 32;
-    if (name == "wave_dam" || name == "mixed_owner" || name == "waterwall") c.wave_flow.enabled = true;
+    if (name == "wave_dam" || name == "mixed_owner" || name == "waterwall" || name == "wave_adversary") c.wave_flow.enabled = true;
     if (name == "waterwall") {
         c.wave_flow.substeps = 3;
         c.wave_flow.flux_smoothing = 16;
@@ -248,6 +282,9 @@ WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t
         c.ballistic_water.enabled = true;
     }
     if (name == "pf_dam") c.liquid_solver_policy = policy(true, false);
+    if (const char* v = std::getenv("ENGINE_BENCH_SLEEP_AFTER")) c.wave_flow.sleep_after = std::atoi(v);
+    if (const char* v = std::getenv("ENGINE_BENCH_WAKE_PEAK")) c.wave_flow.wake_peak = std::atoi(v);
+    if (const char* v = std::getenv("ENGINE_BENCH_SUBSTEPS")) c.wave_flow.substeps = std::atoi(v);
     if (name == "brine_inertial") {
         c.liquid_solver_policy = policy(false, true);
         c.maximum_rule_radius = InertialParameters::kExecutionRadius;
@@ -275,7 +312,11 @@ int main(int argc, char** argv) {
     const int warmup = std::atoi(argv[4]), ticks = std::atoi(argv[5]);
     bool fine = false, hash = false, serial = false, diag = false, spikes = false, task_barrier = false;
     int gap_us = 0, bodies = 0;
+    bool move_bodies = false, drip = false;
     const char* profile = nullptr;
+    const char* hash_trace = nullptr;
+    long long region[4] = {0, 0, 0, 0};
+    bool use_region = false;
     for (int i = 6; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--fine")) fine = true;
         else if (!std::strcmp(argv[i], "--hash")) hash = true;
@@ -286,6 +327,13 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--bodies") && i + 1 < argc) bodies = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--gap-us") && i + 1 < argc) gap_us = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--profile") && i + 1 < argc) profile = argv[++i];
+        else if (!std::strcmp(argv[i], "--hash-trace") && i + 1 < argc) hash_trace = argv[++i];
+        else if (!std::strcmp(argv[i], "--move-bodies")) move_bodies = true;
+        else if (!std::strcmp(argv[i], "--drip")) drip = true;
+        else if (!std::strcmp(argv[i], "--region") && i + 4 < argc) {
+            for (auto& r : region) r = std::atoll(argv[++i]);
+            use_region = true;
+        }
     }
     const Workload* found = nullptr;
     for (const auto& w : kWorkloads) if (name == w.name) found = &w;
@@ -311,8 +359,34 @@ int main(int argc, char** argv) {
                         (void)world->set_transient_obstacle(x, y, static_cast<std::uint16_t>(b + 1));
             }
         }
+        if (use_region) world->set_simulation_region(RectI64{region[0], region[1], region[2] - region[0], region[3] - region[1]});
+        std::FILE* trace = hash_trace ? std::fopen(hash_trace, "w") : nullptr;
+        long long tick_index = 0;
+        // Moving-mask adversary: every body slides one cell right per tick.
+        const auto move = [&]() {
+            if (drip && tick_index % 7 == 0) {
+                const auto x = 40 + (tick_index * 37) % (side - 80);
+                for (std::int64_t y = 140; y < 146; ++y)
+                    for (std::int64_t xx = x; xx < x + 6; ++xx) world->set(xx, y, Material::Water);
+            }
+            if (!move_bodies || bodies <= 0) return;
+            for (int b = 0; b < bodies; ++b) {
+                const auto cx = side / 8 + (side * 6 / 8) * b / std::max(1, bodies - 1) + tick_index;
+                const auto cy = side / 10 + (side / 2) * b / std::max(1, bodies - 1);
+                if (cx + 16 >= side) continue;
+                for (std::int64_t y = cy; y < cy + 16; ++y) {
+                    (void)world->set_transient_obstacle(cx, y, 0);
+                    (void)world->set_transient_obstacle(cx + 16, y, static_cast<std::uint16_t>(b + 1));
+                }
+            }
+        };
+        const auto after_tick = [&]() {
+            ++tick_index;
+            if (trace) std::fprintf(trace, "%lld %016llx\n", tick_index,
+                                    static_cast<unsigned long long>(world->physical_state_hash()));
+        };
         const auto t1 = Clock::now();
-        for (int i = 0; i < warmup; ++i) (void)world->tick();
+        for (int i = 0; i < warmup; ++i) { move(); (void)world->tick(); after_tick(); }
         const auto t2 = Clock::now();
         const auto wave0 = world->wave_flow_diagnostics();
         if (profile) profile_start();
@@ -321,9 +395,11 @@ int main(int argc, char** argv) {
         double visited = 0, moved = 0, cores = 0, chunks = 0, blocks = 0, seen = 0;
         for (int i = 0; i < ticks; ++i) {
             if (gap_us > 0) std::this_thread::sleep_for(std::chrono::microseconds(gap_us));
+            move();
             const auto a = Clock::now();
             const auto stats = world->tick();
             const auto b = Clock::now();
+            after_tick();
             durations.push_back(std::chrono::duration<double, std::milli>(b - a).count());
             visited += static_cast<double>(stats.visited_cells);
             moved += static_cast<double>(stats.moved_cells);
@@ -340,6 +416,7 @@ int main(int argc, char** argv) {
                                  static_cast<unsigned long long>(warmup + 1 + static_cast<long long>(i)), durations[i], median);
         }
         if (profile) profile_stop(profile);
+        if (trace) std::fclose(trace);
         const auto wave1 = world->wave_flow_diagnostics();
         const auto wd = [&](std::uint64_t a, std::uint64_t b) { return static_cast<double>(b - a) / 1e6 / std::max(ticks, 1); };
         std::fprintf(stderr, "wave_ms_per_tick prepare %.3f column %.3f flux %.3f apply %.3f merge %.3f launch %.3f tasks_per_pass %u\n",
