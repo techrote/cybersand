@@ -73,6 +73,64 @@ def receipt(raw, schema):
     return value
 
 
+def case_environment(environment, folder: Path, name: str):
+    require(name in CASES, 'Unknown focused inventory owner')
+    inventory = folder.resolve() / 'inventory' / name
+    require(not inventory.parent.is_symlink() and not getattr(inventory.parent, 'is_junction', lambda: False)(),
+            'Linked inventory namespace refused')
+    require(not inventory.exists() and not inventory.is_symlink(), 'Preserve previous case inventory: ' + name)
+    inventory.mkdir(parents=True)
+    return {**environment, 'CYBERSAND_TEST_ARTIFACT_DIR': str(inventory)}
+
+
+def inventory_files(value, folder: Path, name: str):
+    """Rebind retained bytes by case, never by a former host's absolute path."""
+    require(name in CASES, 'Unknown focused inventory owner')
+    expected = {}
+
+    def visit(item):
+        if isinstance(item, dict):
+            if item.get('retained') is True and 'path' in item:
+                path = item.get('path')
+                match = re.search(r'(?:^|/)inventory/' + re.escape(name) + r'/([^/]+)$',
+                                  path.replace('\\', '/') if isinstance(path, str) else '')
+                require(match is not None, 'Retained raw evidence names another case or namespace')
+                basename = match[1]
+                require(re.fullmatch(r'inventory-[0-9]{3,}-[A-Za-z0-9_.-]+', basename)
+                        and type(item.get('bytes')) is int and item['bytes'] >= 0
+                        and isinstance(item.get('sha256'), str) and common.HEX64.fullmatch(item['sha256']),
+                        'Invalid retained raw evidence identity')
+                key = 'inventory/' + name + '/' + basename
+                identity = {'bytes': item['bytes'], 'sha256': item['sha256']}
+                require(key not in expected or expected[key] == identity, 'Conflicting retained raw evidence')
+                expected[key] = identity
+            for child in item.values():
+                visit(child)
+        elif isinstance(item, list):
+            for child in item:
+                visit(child)
+
+    visit(value)
+    directory = folder / 'inventory' / name
+    actual = {}
+    require(not directory.parent.is_symlink() and not getattr(directory.parent, 'is_junction', lambda: False)(),
+            'Linked inventory namespace refused')
+    if directory.exists():
+        require(directory.is_dir() and not directory.is_symlink()
+                and not getattr(directory, 'is_junction', lambda: False)(), 'Linked case inventory refused')
+        for path in directory.iterdir():
+            require(path.is_file() and not path.is_symlink()
+                    and not getattr(path, 'is_junction', lambda: False)()
+                    and re.fullmatch(r'inventory-[0-9]{3,}-[A-Za-z0-9_.-]+', path.name)
+                    and path.name == path.name.rstrip(' .'), 'Unexpected case inventory entry')
+            actual['inventory/' + name + '/' + path.name] = {'bytes': path.stat().st_size, 'sha256': digest(path)}
+    require(all(actual.get(path) == identity for path, identity in expected.items()),
+            'Retained raw inventory differs: ' + name)
+    # The final paint census also writes raw bytes even where its parent case
+    # retains only the completed assertion. Bind those extra raw files as well.
+    return dict(sorted(actual.items()))
+
+
 def verify(folder: Path, source: Path, runtime: Path, platform: str):
     record = json.loads((folder / RECORD).read_bytes())
     require(record.get('schema') == 'objectshard-m4-resilience-focused-qualification-v1'
@@ -100,6 +158,8 @@ def verify(folder: Path, source: Path, runtime: Path, platform: str):
                 and case.get('timed_out') is False and not ERROR.search(raw), 'Original focused process failed or skipped')
         if case['name'] in CASES:
             require(receipt(raw, CASES[case['name']]) == case.get('receipt'), 'Original semantic receipt differs')
+            require(inventory_files(case['receipt'], folder, case['name']) == case.get('inventory_files'),
+                    'Original case inventory identity differs')
     for name, expected in record.get('script_inputs_sha256', {}).items():
         require(digest(source / name) == expected, 'Executed source changed: ' + name)
     require(set(record.get('script_inputs_sha256', {})) >= {'godot/tests/' + name + '.gd' for name in CASES},
@@ -131,7 +191,6 @@ def main():
     environment = common.selected_environment(os.environ)
     environment.update(PYTHONDONTWRITEBYTECODE='1', GODOT_SILENCE_ROOT_WARNING='1',
                        CYBERSAND_SOURCE_REVISION=identity['source_commit'],
-                       CYBERSAND_TEST_ARTIFACT_DIR=str(args.output.resolve() / 'inventory'),
                        APPDATA=str(args.output.resolve() / 'userdata'),
                        XDG_DATA_HOME=str(args.output.resolve() / 'userdata'))
     record = {'schema': 'objectshard-m4-resilience-focused-qualification-v1',
@@ -159,12 +218,14 @@ def main():
         record['generated_imports'] = source_custody.import_settings(source)
         for name, schema in CASES.items():
             argv = [*flags, *([] if args.render else ['--headless']), '--script', 'res://tests/' + name + '.gd']
-            case, raw = execute(argv, source, environment, args.output / (name + '.log'), complex_process_seconds())
+            selected_environment = case_environment(environment, args.output, name)
+            case, raw = execute(argv, source, selected_environment, args.output / (name + '.log'), complex_process_seconds())
             case['name'] = name
             record['cases'].append(case)
             try:
                 require(case['natural_completion'] and not case['error_or_skip'], 'Engine case failed: ' + name)
                 case['receipt'] = receipt(raw, schema)
+                case['inventory_files'] = inventory_files(case['receipt'], args.output, name)
             except Exception as error:
                 record['failures'].append(str(error))
             print(json.dumps({'name': name, 'returncode': case['returncode'], 'wall_seconds': case['wall_seconds'],

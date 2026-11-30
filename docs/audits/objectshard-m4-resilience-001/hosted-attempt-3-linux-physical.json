@@ -1,0 +1,219 @@
+{
+  "schema": "objectshard-resilience-linux-independent-artifact-review-v1",
+  "provider_run": 46364970907,
+  "provider_job": 141668722972,
+  "provider_artifact": 15352685776,
+  "archive_sha256": "984a613202683cf240f4918cb70e105154afd63764214b0e01d77a903c11ae22",
+  "source": {
+    "source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+    "source_tree": "960bdd44d9d21aee2d06fa22c6545a255ffb43cf"
+  },
+  "runtime": {
+    "cybersand_runtime": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "size": 6242376
+    },
+    "rapier_runtime": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416
+    },
+    "runtime_build_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "runtime_provenance": {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha256": "46ca38fd8f839377186defd15f3ece344f0f32aa948d0e907740191a2adcbe98"
+    },
+    "runtime_source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379"
+  },
+  "record_sha256": "fb49ea9a38bf6e4701e626d853e2868595984187c855a8266613259af7ee98ac",
+  "status": "passed",
+  "executed_source": {
+    "committed_inventory_sha256": "74d1911b68f31685ddf4ea74975c9491bac5cd273c8e037cff22903715161bd1",
+    "extension_descriptors_sha256": {
+      "godot/addons/cybersand_native/cybersand_native.gdextension": "9f02ab03e73abbe65eed39c55dd6af9bd7c35953893165067e0dcafa570297c7",
+      "godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14"
+    },
+    "native_overlays_sha256": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": "46ca38fd8f839377186defd15f3ece344f0f32aa948d0e907740191a2adcbe98"
+    },
+    "policy": "all tracked blobs; exact LFS materializations; reviewed generated imports; no executable shadows",
+    "schema": "objectshard-resilience-executed-source-v1",
+    "tracked_file_count": 8914
+  },
+  "independent_source_checks": {
+    "complete_committed_inventory_count": 8914,
+    "complete_committed_inventory_digest_matches": true,
+    "source_script_hashes_rechecked": 13,
+    "native_input_hashes_rechecked": 127,
+    "extension_descriptor_hashes_rechecked": 2
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rendered": true,
+  "cases": [
+    {
+      "name": "import",
+      "checks": null,
+      "wall_seconds": 6.296612523000022,
+      "log_sha256": "c73bba13e2a22441eacce31d98ad0f083a5e3a881ee3201c84d082540c5a4ce1"
+    },
+    {
+      "name": "test_object_shard_m4_constraint_bridge",
+      "checks": 544,
+      "wall_seconds": 4.937748284999998,
+      "log_sha256": "c25b321e32b8bee04e8a44e02a538b36d8ed700dd7d7b15140ba3e731d27017c"
+    },
+    {
+      "name": "test_object_shard_m4_motion_recovery",
+      "checks": 58,
+      "wall_seconds": 1.931836272000055,
+      "log_sha256": "b8b07c0f8de70228131dd4c75482a890afedf443c09deb098c3875a67e5c3510"
+    },
+    {
+      "name": "test_object_shard_m4_completed_sample",
+      "checks": 110,
+      "wall_seconds": 46.536348825999994,
+      "log_sha256": "6f9d8741b001321ab7fbd0d31352c6fd1597f27a8f3e7d7ce2cca758022103b2"
+    },
+    {
+      "name": "test_object_shard_m4_resilience_fire",
+      "checks": 12805,
+      "wall_seconds": 12.251942052999766,
+      "log_sha256": "5057458253f58a09828352c5e5be80f1af54f25d463d7a3bf2a758d62e961715"
+    },
+    {
+      "name": "test_object_shard_m4_resilience",
+      "checks": 4608,
+      "wall_seconds": 223.33408657500013,
+      "log_sha256": "fc0efc3e41f85611ff3a0e1c04855df1161c5b752666f83b908be4ef5c981d66"
+    },
+    {
+      "name": "test_object_shard_m4_small_fragment_chain",
+      "checks": 8471,
+      "wall_seconds": 9.446086615999775,
+      "log_sha256": "d3499ba506c99ebe003f3c00daa78394a499e231854776709ad1c3294ed02175"
+    },
+    {
+      "name": "test_object_shard_m4_sparse_parent_motion",
+      "checks": 6223,
+      "wall_seconds": 6.4401860870002565,
+      "log_sha256": "e7406382d261ac2233e09ee8e516d3352fa9249347e99cfc3fe9efcfb6f6225e"
+    },
+    {
+      "name": "test_object_shard_m4_same_world_physical_chain",
+      "checks": 49,
+      "wall_seconds": 0.929599830999905,
+      "log_sha256": "143ce787bcc0d6e3c46ac466b8b13a5ed498db0ba4ddf0dc04a94d5cda62d5a5"
+    },
+    {
+      "name": "test_object_shard_m4_disabled_input",
+      "checks": 11,
+      "wall_seconds": 8.14737080499981,
+      "log_sha256": "d71cc713ce2be3f4f2db4bf3df972345d43ad8df7d3c440aa5566928cd17d8c4"
+    }
+  ],
+  "assertions_total": 32879,
+  "wall_seconds": 322.5897578850004,
+  "combined_workbench": {
+    "cases": [
+      {
+        "kind": "water",
+        "native_ticks_advanced": 182,
+        "acknowledged_recoveries_during_measurement": 350,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "mixed",
+        "native_ticks_advanced": 182,
+        "acknowledged_recoveries_during_measurement": 349,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "exhausted",
+        "native_ticks_advanced": 27,
+        "acknowledged_recoveries_during_measurement": 108,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "exhausted_multiple",
+        "native_ticks_advanced": 25,
+        "acknowledged_recoveries_during_measurement": 300,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "water",
+        "native_ticks_advanced": 183,
+        "acknowledged_recoveries_during_measurement": 354,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "lava",
+        "native_ticks_advanced": 624,
+        "acknowledged_recoveries_during_measurement": 0,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "combined",
+        "native_ticks_advanced": 622,
+        "acknowledged_recoveries_during_measurement": 0,
+        "final_hold": "",
+        "recovery_failures": 0
+      },
+      {
+        "kind": "combined",
+        "native_ticks_advanced": 621,
+        "acknowledged_recoveries_during_measurement": 0,
+        "final_hold": "",
+        "recovery_failures": 0
+      }
+    ],
+    "acknowledged_recoveries_during_measurement": 1461,
+    "retained_recovery_rows_independently_checked": 256,
+    "retained_rows_prove": "actual RID constraint; zero corrective physical steps and no actor replay; same native tick; committed contact history; valid exact policy and native acknowledgement",
+    "retained_rows_counting_scope": "Rows are checked across eight final snapshots and may repeat; 1,461 actual recoveries are counted separately from after-minus-before counters."
+  },
+  "editing_timing_interpretation": {
+    "source": "godot/tests/test_object_shard_m4_resilience.gd::_live_erosion and _editing_and_restore",
+    "live_erosion": {
+      "actual_pointer_events": 9,
+      "input_to_publication_usec": 1673311,
+      "native_tick_after": 44,
+      "native_tick_before": 25,
+      "removed_wood": 5,
+      "waiting_callbacks": {
+        "WaitingForPhysicalReceipt": 7
+      }
+    },
+    "individual_input_to_receipt_usec": [
+      7243,
+      162521,
+      143257,
+      143343,
+      148449
+    ],
+    "ordinary_water_paint": {
+      "after_generation": 13,
+      "before_generation": 12,
+      "latency_is_advisory": true,
+      "paint_to_paused_receipt_usec": 154447,
+      "pending": 0,
+      "physical_receipt_wait_observed": true
+    },
+    "live_erosion_timer_scope": "Entire held-erasure exercise: begins before repeated target/pointer loop, includes process-frame polling, release, input.drain(), receipt assertions and final inventory/tick checks. This is not one paint or a waiting-label duration.",
+    "ordinary_water_timer_scope": "Ordinary Water paint dispatch to f.pause() completion after interval/paint drain; includes pausing, not solely native paint service.",
+    "limitations": [
+      "Waiting callbacks count observations, not duration.",
+      "Import/startup is outside the timers; software frame cadence is included, but warmup causality is not established.",
+      "The temporary wait cleared and pending reached zero; measured software-run latency is variable.",
+      "Original owner wait duration remains unknown."
+    ]
+  },
+  "scope": "Independent provider/artifact, complete committed input identity, original log and unique semantic receipt replay for nine selected Linux rendered physical cases. New source executed; retained original native build remains separately identified. Not full integrated admission, Windows execution, or owner acceptance."
+}

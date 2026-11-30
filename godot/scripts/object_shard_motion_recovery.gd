@@ -7,7 +7,7 @@ extends RefCounted
 const MAX_CONSTRAINTS_PER_SEGMENT: int = 16
 const POSE_EPSILON: float = 0.00001
 const MAX_UPWARD_CONSTRAINT: float = 4.0
-const CONSTRAINT_POLICIES: Array[String] = ["previous_native_pose", "static_terrain_monotone_upward"]
+const CONSTRAINT_POLICIES: Array[String] = ["previous_native_pose", "static_terrain_monotone_upward", "previous_native_pose_group"]
 const IDENTITY_KEYS: Array[String] = ["session", "id", "generation", "body_generation", "geometry_revision"]
 const MOTION_KEYS: Array[String] = ["x", "y", "rotation", "vx", "vy", "angular_velocity"]
 
@@ -48,12 +48,53 @@ static func reversible_displacement(receipt: Dictionary) -> bool:
 			if not (pose.get(key) is float or pose.get(key) is int) or not is_finite(float(pose[key])): return false
 	return true
 
-static func constrained_poses(original: Array, corrected: Array, proof: Dictionary, policy: String = "previous_native_pose") -> bool:
+static func constraint_owner_ids(proof: Dictionary, policy: String, raw_ids: Variant = []) -> Array[int]:
+	var result: Array[int] = []
+	if policy not in CONSTRAINT_POLICIES or not raw_ids is Array: return result
+	var before: Variant = proof.get("before")
+	if not before is Dictionary or not before.get("id") is int or int(before.id)<=0: return result
+	var responsible: int = int(before.id)
+	if policy!="previous_native_pose_group":
+		if not raw_ids.is_empty(): return result
+		result.append(responsible)
+		return result
+	if raw_ids.size()<2 or raw_ids.size()>MAX_CONSTRAINTS_PER_SEGMENT: return result
+	var previous: int = 0
+	for value: Variant in raw_ids:
+		if not value is int or int(value)<=previous: return []
+		previous=int(value)
+		result.append(previous)
+	if not result.has(responsible): return []
+	return result
+
+
+static func constrained_poses(original: Array, corrected: Array, proof: Dictionary, policy: String = "previous_native_pose",
+		owner_ids: Array = [], native_frame: Dictionary = {}) -> bool:
 	if policy not in CONSTRAINT_POLICIES: return false
 	if original.is_empty() or original.size() > MAX_CONSTRAINTS_PER_SEGMENT or corrected.size() != original.size(): return false
 	var before: Dictionary = proof.get("before", {})
 	var attempted: Dictionary = proof.get("attempted", {})
 	var responsible: int = int(before.get("id", 0))
+	var members: Array[int] = constraint_owner_ids(proof,policy,owner_ids)
+	if members.is_empty(): return false
+	var group: bool = policy=="previous_native_pose_group"
+	var native_targets: Dictionary = {}
+	if group:
+		# The independently held native frame owns old targets. Caller-supplied
+		# physical evidence cannot choose an arbitrary neighboring body's pose.
+		if native_frame.get("session")!=before.get("session") \
+			or native_frame.get("tick")!=proof.get("semantic_tick_before") \
+			or native_frame.get("quarantined",true)!=false or not native_frame.get("shards") is Array:
+			return false
+		for value: Variant in native_frame.shards:
+			if not value is Dictionary: return false
+			var shard: Dictionary = value
+			if not shard.get("id") is int: return false
+			var id: int = int(shard.id)
+			if not members.has(id): continue
+			if native_targets.has(id) or shard.get("geometry_pending",true)!=false: return false
+			native_targets[id]=shard
+		if native_targets.size()!=members.size(): return false
 	var seen: Dictionary = {}
 	var serial: int = -1
 	var changed: bool = false
@@ -80,11 +121,26 @@ static func constrained_poses(original: Array, corrected: Array, proof: Dictiona
 			if prior.get("pose_serial") != attempted.get("pose_serial"): return false
 			for key: String in MOTION_KEYS:
 				if prior.get(key) != attempted.get(key): return false
+			changed = true
+		if members.has(id):
+			var target: Dictionary = before
+			if group:
+				target=native_targets[id]
+				for key: String in IDENTITY_KEYS:
+					if target.get(key)!=prior.get(key): return false
+				if not target.get("pose_serial") is int or int(target.pose_serial)>=int(prior.pose_serial): return false
+				if id==responsible:
+					for key: String in IDENTITY_KEYS+["pose_serial","rotation"]:
+						if target.get(key)!=before.get(key): return false
+					if target.get("position_x")!=before.get("x") or target.get("position_y")!=before.get("y"): return false
+				for key: String in ["position_x","position_y","rotation"]:
+					if not (target.get(key) is float or target.get(key) is int) or not is_finite(float(target[key])): return false
 			for key: String in ["x", "rotation"]:
-				if absf(float(actual[key])-float(before.get(key, INF))) > POSE_EPSILON: return false
-			var upward: float = float(before.get("y",INF))-float(actual.y)
+				var target_key: String = "position_x" if group and key=="x" else key
+				if absf(float(actual[key])-float(target.get(target_key, INF))) > POSE_EPSILON: return false
+			var upward: float = float(target.get("position_y" if group else "y",INF))-float(actual.y)
 			if not is_finite(upward): return false
-			if policy == "previous_native_pose":
+			if policy in ["previous_native_pose","previous_native_pose_group"]:
 				if absf(upward) > POSE_EPSILON: return false
 			elif upward < 0.0 or upward > MAX_UPWARD_CONSTRAINT:
 				return false
@@ -93,9 +149,10 @@ static func constrained_poses(original: Array, corrected: Array, proof: Dictiona
 			# A stopped body is still dynamic and awake; future physical steps
 			# may move it as soon as the ordinary material can be displaced.
 			if actual.sleeping: return false
-			changed = true
 		else:
 			for key: String in MOTION_KEYS:
 				if actual.get(key) != prior.get(key): return false
 			if actual.get("sleeping") != prior.get("sleeping"): return false
+	for id: int in members:
+		if not seen.has(id): return false
 	return changed

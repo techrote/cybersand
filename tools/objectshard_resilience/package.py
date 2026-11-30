@@ -27,12 +27,14 @@ for _bootstrap_part in ('tools', 'godot'):
             raise RuntimeError('Untracked executable Python cache before helper imports: ' + _bootstrap_directory)
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import stat
 import zipfile
+import evaluator_update
 
 from support import (BASE_ARCHIVE_SHA256, BASE_MANIFEST_SHA256, BASE_SOURCE, BASE_TREE,
                      MANIFEST, MISSION, ROOT, SCHEMA, base, common, digest, lab, legacy, require, write_json)
@@ -157,9 +159,11 @@ Application: `{identity['source_commit']}`
 Tree: `{identity['source_tree']}`
 Draft/HOLD. Focused native/real-Rapier checks only; full admission awaits your retest.
 
-Extract this complete evaluator to a NEW writable folder. Your original sequence-17
-evaluator and its authored saves remain untouched. All engine/runtime, assets,
+Use the NEW evaluator folder created by **Apply Update.cmd**, or extract the complete
+fallback archive to a NEW writable folder. Your original sequence-17 evaluator and
+its authored saves remain untouched. All engine/runtime, assets,
 Python, Git and Materials Lab compiler dependencies are included. Keep them together.
+Close each test window before opening the next named launcher.
 
 1. Run **Verify Evaluator.cmd**. It must report passed for the identity above.
 2. Open **Open Lava Fragmentation.cmd**. Press Play. Lava and Fire act on thin
@@ -210,8 +214,7 @@ def build(args):
         saved = history / Path(name).name
         shutil.copyfile(args.output / 'source' / name, saved)
         dependency_files[name] = saved
-    shutil.rmtree(args.output / 'source')
-    repository = lab.stage_source(source, identity['source_commit'], args.output / 'source')
+    repository = evaluator_update.stage_reusable_source(source, identity['source_commit'], args.output / 'source', lab)
     shutil.rmtree(args.output / 'provenance')
     shutil.copytree(runtime, args.output / 'provenance/windows')
     common.install_runtime(args.output / 'source', args.output / 'provenance/windows', args.output / 'source/godot', 'windows')
@@ -226,7 +229,7 @@ def build(args):
     shutil.copyfile(args.output / 'vcruntime140.dll', args.output / 'source/godot/addons/cybersand_native/bin/vcruntime140.dll')
     omitted = legacy.omit_regenerated_imports(args.output / 'source')
     shutil.rmtree(args.output / 'qualification')
-    shutil.copytree(focus, args.output / 'qualification/focused', ignore=shutil.ignore_patterns('userdata', 'inventory', '*.dmp'))
+    shutil.copytree(focus, args.output / 'qualification/focused', ignore=shutil.ignore_patterns('userdata', '*.dmp'))
     for path in args.output.glob('*.cmd'): path.unlink()
     for name, scene in COMMANDS.items(): (args.output / name).write_bytes(command(scene))
     (args.output / 'Verify Evaluator.cmd').write_bytes(command(verify=True))
@@ -254,12 +257,25 @@ def build(args):
     with zipfile.ZipFile(args.archive, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
         for name in sorted([*record['files_sha256'], MANIFEST, MANIFEST + '.sha256']):
             bundle.write(args.output / name, name)
+    archived = {**record['files_sha256'], MANIFEST: digest(args.output / MANIFEST),
+                MANIFEST + '.sha256': digest(args.output / (MANIFEST + '.sha256'))}
+    with zipfile.ZipFile(args.archive) as bundle:
+        require(set(evaluator_update.zip_inventory(bundle)) == set(archived), 'Full archive inventory differs')
+        for name, expected in archived.items():
+            with bundle.open(name) as stream:
+                require(hashlib.file_digest(stream, 'sha256').hexdigest() == expected,
+                        'Full fallback archive bytes differ: ' + name)
     receipt = {'schema': SCHEMA, 'source_commit': record['source_commit'], 'source_tree': record['source_tree'],
                'archive_sha256': digest(args.archive), 'archive_bytes': args.archive.stat().st_size,
                'manifest_sha256': digest(args.output / MANIFEST), 'physical_owner_evaluated': False,
+               'archive_payload_verified': True,
                'independent_extracted_execution': 'pending', 'full_integrated_qualification': 'deferred'}
     write_json(Path(str(args.archive) + '.json'), receipt)
     Path(str(args.archive) + '.sha256').write_text(receipt['archive_sha256'] + '  ' + args.archive.name + '\n', encoding='ascii')
+    update_archive = args.archive.parent.parent / 'update-archive' / (
+        'CyberSand-M4-Resilience-Update-' + identity['source_commit'][:12] + '.zip')
+    update_receipt = evaluator_update.build(args.output, old, args.output.parent / 'update', update_archive)
+    print(json.dumps({'update': update_receipt}), flush=True)
     print(json.dumps(receipt), flush=True)
     return 0
 

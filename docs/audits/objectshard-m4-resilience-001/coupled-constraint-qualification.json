@@ -1,0 +1,136 @@
+{
+  "aggregate_budget_followup": {
+    "base_commit": "f7e5d974",
+    "inputs": {
+      "godot/scripts/object_shard_physics_bridge.gd": "0783639bf7ca38384c50bac477e619cb87d3864f191be83484e5272c0f89fc3e",
+      "godot/tests/test_object_shard_m4_constraint_bridge.gd": "315f7d4858fac90aad2272d853a320f36ed6ad65810acb6b5cb620ca507aa01b"
+    },
+    "limit": 65536,
+    "negative": "A pre-exhausted budget refuses before any RID or serial change.",
+    "positive_charged_pair_queries": 2,
+    "qualification": {
+      "checks": 674,
+      "failures": 0,
+      "log": "motion-evidence/coupled-bridge-budget-final.log",
+      "sha256": "192b5d26837fe05948257c9600805a5c3cf61961ae8154a220dedf2c2e53581b"
+    },
+    "scope": "One charged pair budget now spans the initial single-body sweep, every floor retry, all group expansions/foreign sweeps and synchronized internal rectangle-pair visits in one physical constraint attempt. No reset between stages. Shape roster/capacity scans remain separately bounded by admitted collider/shape counts and at most16 owner expansions."
+  },
+  "engine": {
+    "path": "godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "focused_constraint_bridge": {
+    "checks": 671,
+    "failures": 0,
+    "log": "motion-evidence/coupled-bridge-full-final.log",
+    "sha256": "c95053cf2fe294970fb3d0d5a8d7bbf5b4cfc3435d6298a12ea859025eef7fc6"
+  },
+  "guarantees": [
+    "One Main-owned physical interval remains completed; no solver time or actor effects replayed.",
+    "Only a strict sweep blocker can add a structural body to the bounded connected component.",
+    "Sorted selected owners are bounded by the existing16-body constraint capacity; unrelated bodies remain untouched.",
+    "Native previous poses must match retained genuine actual RID observations and unchanged geometry.",
+    "All foreign/current colliders retain strict conservative shape sweeps.",
+    "Internal pairs require one fixed separating axis and order at both ends of each of16 pieces, reduced by a second-derivative curvature bound and explicit scalar-double arithmetic allowance.",
+    "Conformal endpoint norm drift is bounded to2^-23 and all current rectangle/COM data are read back exactly.",
+    "New group and prior-contact paths require exact post-write target basis/origin readback before any native submission.",
+    "Previously witnessed static-floor depth may persist only under unchanged floor/body provenance and a no-increase proof; no collision epsilon is introduced."
+  ],
+  "loaded_native_limit": "The native addon loads for the test project but no native motion/material API is called by these bridge-local fixtures. Joined group continuation requires B/root new native runtime and independent C qualification.",
+  "loaded_native_sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+  "measured_guard_wall_usec": {
+    "before_first_certifying_axis_exit_eroded_pair": 37404,
+    "eroded_pair_internal": 17384,
+    "scope": "Single local software-run measurements; not a throughput or owner-latency guarantee.",
+    "simple_pair_internal": 762,
+    "simple_pair_total": 928
+  },
+  "near_contact_reconstruction": {
+    "certificate": {
+      "basis_source": "actual_current_and_previously_observed_RID_transforms",
+      "certified_pairs": 24,
+      "clock_steps": 0,
+      "minimum_certificate": {
+        "certificate": {
+          "axis_tests": 20,
+          "curvature_allowance": 1.63962642111043e-06,
+          "minimum_separation": 1.07951744133536e-06,
+          "ok": true,
+          "pieces": 16,
+          "rounding_allowance": 1.54119011413726e-10
+        },
+        "owners": [
+          1,
+          3
+        ],
+        "shapes": [
+          18,
+          20
+        ]
+      },
+      "minimum_certified_separation": 1.07951744133536e-06,
+      "ok": true,
+      "outcome": "SynchronizedCurrentShapePathsClear",
+      "pieces": 16,
+      "visited_pairs": 420,
+      "wall_usec": 17384
+    },
+    "scope": "Exact recorded rectangle geometry and pose reconstruction, not deterministic solver replay. All420 pair combinations checked; continuous scalar-double fixed-axis certificates enclose synchronized current-to-prior motion.",
+    "source": "qualification-evidence/post-erasure-contact-floor-only/failure-geometry.json",
+    "source_sha256": "dc0a6a1d6f49cfbee8c5bc605d293607fa91f2979ab2375769d4a577fc2dec73"
+  },
+  "negative_controls": [
+    "Foreign live actor blocking a group target refuses without mutation.",
+    "Stale previous actual sample refuses.",
+    "Geometry installed after the prior sample refuses.",
+    "Changed actual rectangle extents inside the older approximate readback tolerance refuse under exact group readback.",
+    "Clear endpoints with an internal mid-path crossing refuse.",
+    "Scaled, sheared and nonfinite path matrices refuse.",
+    "Sparse far corners increase the subtracted arithmetic bound.",
+    "Late floor replacement, post-observation body geometry and new foreign actor cannot authorize prior-depth persistence.",
+    "All earlier671-suite controls (including former594 population) continue; count671 is the full current suite, not an extra671checks."
+  ],
+  "old_bridge": {
+    "application": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "file_sha256": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+    "observed": "Two real Rapier intervals leave a moving partner occupying the responsible body previous pose. Single-body reverse correction is refused MaterialConstraintCollision.",
+    "result": {
+      "checks": 6,
+      "failures": 1,
+      "log": "motion-evidence/coupled-external-before.log",
+      "sha256": "1a085f78541fad027f5279a0bbf2dc24ab767452b3f7eb429459a610f4cd0590"
+    }
+  },
+  "production_inputs": {
+    "docs/audits/objectshard-m4-resilience-001/fixtures/test_object_shard_m4_coupled_collision.gd": "e73e0231738056969000f05fddf6b3b1f8898bd38ff2bdddf3e652f69604b8f0",
+    "godot/scripts/object_shard_constraint_geometry.gd": "311973c84580aa6d156cfe7574d4aaac51be76cbb6ce672022cf003c8235d34d",
+    "godot/scripts/object_shard_physics_bridge.gd": "a7cd94d4c908a7ca075cebd2a449b89c9e00a50fca0ba84c39c7596ec01e94d3",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "c0d5d06206c621f548a46731dff07d40cce040593f973dda4a98a61fb6c33d5a"
+  },
+  "production_parent_commit": "2e9141efe4d806c693ea4f6141d74321169f4a10",
+  "protocol_dependency": {
+    "commit": "6d252e51",
+    "file": "godot/scripts/object_shard_motion_recovery.gd",
+    "sha256": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e"
+  },
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "same_external_driver_after": {
+    "checks": 11,
+    "failures": 0,
+    "log": "motion-evidence/coupled-external-after-final.log",
+    "sha256": "6a81c084042e02dca93b41191c7ce29a417c13d0df42f3b60550cae394ee0059"
+  },
+  "schema": "objectshard-m4-coupled-constraint-qualification-v1",
+  "scope": "Main-owned physical bridge and continuous mathematical guard qualification. Native refusals in bridge tests are labelled input fixtures; these results are not a joined native material/actor/Workbench acceptance claim.",
+  "status": {
+    "bridge_local": "Executed and passed",
+    "ci_runs_triggered_by_specialist": 0,
+    "continuous_recorded_pair": "Executed and passed analytical certificate; no replay claim",
+    "full_integrated": "Deferred until owner physical acceptance",
+    "joined_new_native_workbench": "Pending independent C evaluation at this checkpoint",
+    "old_bridge_negative": "Executed and failed as expected; original failure retained",
+    "owner_acceptance": "Not claimed",
+    "windows_source_matched": "Not executed for this new candidate"
+  }
+}

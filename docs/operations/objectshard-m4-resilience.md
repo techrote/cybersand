@@ -62,8 +62,11 @@ Storage-capacity anomalies, stale composition, invalid geometry, inconsistent
 ownership and every other unproved failure remain fail-closed.
 
 Main then applies a real, perfectly inelastic material-exclusion constraint to
-the responsible dynamic body, normally at its previously accepted native pose. Its actual
-linear and angular velocities become zero and it remains awake and dynamic.
+the responsible dynamic body, normally at its previously accepted native pose.
+If another structural body blocks that return, a bounded connected group may
+be constrained together only after the simultaneous path is proved safe.
+Selected bodies' actual linear and angular velocities become zero and they
+remain awake and dynamic; unrelated bodies keep their actual post-step state.
 This is a local dissipative contact approximation, not an assertion that the
 unconstrained trajectory was preserved. Subsequent ordinary physical intervals
 can move the body when destinations become available.
@@ -79,6 +82,44 @@ rectangles enlarged by the conservative arc bound. Exact tangency can be
 excluded by strict swept-AABB interior separation; no penetration tolerance is
 introduced.
 
+The group policy, `previous_native_pose_group`, exists because a moving fragment
+can occupy another fragment's previously accepted position. Returning just one
+body then creates a real collision even when the two previous poses and the two
+actual poses are clear. Discovery starts with the refused body and the specific
+blocking structural RID, adding only further blocking structural owners within
+the existing sixteen-body bound. Every target must match an actually observed
+previous RID pose and unchanged installed geometry. Main certifies simultaneous
+relative paths between members, and keeps the ordinary strict sweep against
+every foreign collider. The current and prior RID matrices, exact rectangle
+shapes and COM references are read directly; scalar-double fixed-axis separation
+uses a second-derivative enclosure and a subtracted arithmetic error allowance.
+At most sixteen subdivisions and 65,536 tested pairs are permitted. Unproved
+paths refuse before any physical write. All selected RIDs are written without
+yielding or advancing physics, then their exact target transforms and stopped,
+awake state must read back before the native continuation is submitted.
+
+The completed solver step can leave a small actual penetration between two
+members. Such a pair may depart only when all current SAT axes prove a positive
+initial overlap, its minimum-depth direction is unambiguous, the previous target
+is strictly clear on that same axis/order, and every ordered corner-pair support
+difference has a nonnegative derivative over the whole return. The derivative
+bound subtracts curvature and arithmetic allowances. This proves a non-deepening
+departure from the actual contact; it introduces no penetration tolerance.
+Initially clear and newly encountered pairs retain the strict clear-path proof.
+Pure axis-aligned translation can also prove exact tangency with error-free
+endpoint sums and unchanged separation order. Rotation, inexact endpoint sums,
+inward departure, uncertain axes and still-overlapping targets cannot borrow
+that exact-arithmetic route.
+
+A previous floor contact can be retained only with an actual earlier physical
+observation, unchanged body geometry and a floor installed before that earlier
+observation. A bounded path certificate must prove that its maximum depth never
+exceeds that previously observed contact depth. Continuous coverage and every
+other collider remain guarded. This handles solver contact jitter without
+lifting a fragment into a neighbor or expanding its native footprint into
+trapped Water. It does not grant a general penetration tolerance or authorize
+an authored initial overlap to masquerade as a completed physical observation.
+
 There is one narrowly proved floor exception. A previous accepted pose can
 already contain Rapier's ordinary floor penetration, or a new solver step can
 rotate a previously clear resting body slightly into the floor. Blindly
@@ -91,6 +132,13 @@ the ordinary sweep against every other collider. A new floor, a foreign
 collider, a changed terrain receipt, a ceiling or an unproved sweep refuses.
 This is an explicit `static_terrain_monotone_upward` constraint, not a general
 penetration allowance or an extension of the motion envelope.
+The actual post-step pose can also be just clear while the previous native
+pose penetrates the same floor. Initial penetration is not a prerequisite:
+the unchanged inequality, upward COM travel at least motion radius times
+absolute angular travel, proves every material point moves monotonically
+away from that plane. A clear point cannot enter it. Bodies wholly below the
+top plane remain ineligible, and every unrelated collider still requires the
+ordinary strict sweep. Diagnostics distinguish the initially clear case.
 Grid clearance must also satisfy the conservative radial rotation bound;
 the repeated resting-contact witness needs one extra upward cell, then remains
 bounded through 96 consecutive physical intervals. The combined native/Water
@@ -99,7 +147,12 @@ witness independently verifies that the selected target preserves ownership.
 Main reads the actual corrected RIDs into a fresh common pose serial. The
 worker's `constrain_motion` command must match the rejected control serial,
 original motion lease, owner generation, geometry and complete pose roster.
-Only the responsible body's pose and velocities may change. An already applied
+Only the responsible body, or the explicitly named connected group, may change.
+For a group, sorted distinct IDs must include the responsible body, and the
+worker's own native snapshot and the native coordinator independently bind
+every target to its previous accepted pose. Cumulative native-authored member
+IDs must match Main and worker records, with no member processed twice.
+An already applied
 ordinary actor sample cannot be submitted again. Native accepts the new
 structural sample without repeating GCR preparation, actor effects, Rapier or
 elapsed time. The original interval advances only after a genuine native
@@ -167,8 +220,25 @@ focused manifest. It does not patch or overwrite the owner's previous evaluator
 or saves. The archive includes ordinary Structures-off launch, intact
 Multi-storey tower, the original eroded Owner Tower, dedicated lava and dense
 Water starts, mixed materials, editing, diagnostic collection and integrity
-verification. Actual packaged commands and physical assertions run again from
-a separate Windows extraction with spaces, parentheses and Unicode in its path.
+verification. A small update archive reuses every byte-identical original file
+and constructs that same complete evaluator in a fresh sibling folder. It reads
+only the hash-pinned original inner ZIP, verifies its original manifest, checks
+every resulting file, invokes the unchanged complete evaluator verifier and
+installs the sibling only after success. The original evaluator, ZIP and saves
+are never written. Complete source history is retained through authenticated
+original Git objects plus a standard successor bundle; the new clean Git
+configuration, ancestry, connectivity and tracked source validators remain
+mandatory. This avoids retransferring the unchanged compiler, engine, assets and
+Git history. A complete fallback archive is independently read back by the
+producer and every member hash is compared with the same full target manifest.
+
+The independent Windows runner authenticates the provider-delivered update and
+the exact target manifest, executes the actual shipped **Apply Update.cmd**, and
+then repeats the existing integrity, launch, loaded-module, physical and
+diagnostic-collection checks from the resulting complete folder. Its paths
+contain spaces, parentheses and Unicode. Earlier base qualification transfers
+no new application credit, and a successful byte-copy unit test grants no
+Windows execution credit.
 
 The bundled five-minute guide explains the distinction between **Restore start**
 (the current authored arrangement, including edits) and reselecting a named

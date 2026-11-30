@@ -234,10 +234,13 @@ func _poll_once() -> bool:
 				_hold("NativeControlRefused:"+kind,last_receipt)
 				return false
 			if kind == "motion":
+				var constrained_members: Array = _segment_constraints.keys()
+				constrained_members.sort()
 				if _constraint_control_serial > 0 and (last_receipt.get("workbench_sample_preserved") != true \
 					or last_receipt.get("resolved_control_serial") != _constraint_control_serial \
 					or last_receipt.get("contact_history",{}).get("committed") != true \
-					or last_receipt.get("contact_history",{}).get("pending") != false):
+					or last_receipt.get("contact_history",{}).get("pending") != false \
+					or last_receipt.get("contact_history",{}).get("constrained_owners") != constrained_members):
 					_hold("UnprovedConstraintContinuation",last_receipt)
 					return false
 				if not bridge._valid_motion_receipt(last_receipt,_pending_poses,_semantic_tick):
@@ -583,7 +586,8 @@ func _recover_displacement(rejected_serial: int, refusal: Dictionary) -> bool:
 		"shard_session":capabilities.get("shard_session",-1),"motion_lease":_motion_lease,
 		"rejected_control_serial":rejected_serial,"main_step_serial":_step_serial,
 		"native_tick_before":_semantic_tick,"elapsed_segment":_pending_delta,
-		"refusal":refusal.duplicate(true),"native_acknowledged":false}
+		"refusal":refusal.duplicate(true),"native_acknowledged":false,
+		"attempted_physical_poses":_pending_poses.duplicate(true)}
 	motion_recovery_attempts += 1
 	recent_motion_recoveries.append(event)
 	if recent_motion_recoveries.size()>MAX_RECOVERY_EVENTS: recent_motion_recoveries.pop_front()
@@ -594,18 +598,35 @@ func _recover_displacement(rejected_serial: int, refusal: Dictionary) -> bool:
 		motion_recovery_failures += 1
 		_hold("ConstraintBoundaryRefused",event)
 		return false
+	var previous_members: Array = _segment_constraints.keys()
+	previous_members.sort()
+	if proof.get("contact_history_constrained_owners",[])!=previous_members:
+		event["outcome"] = "ConstraintMembershipDiffers"
+		motion_recovery_failures += 1
+		_hold("ConstraintMembershipDiffers",event)
+		return false
 	var actual_steps: int = _host.rapier_bridge.manual_step_count()
 	var colliders: Dictionary = _host.rapier_bridge.current_physical_collision_roster()
 	var projected: Dictionary = bridge.constrain_completed_main_motion(refusal,frame,_pending_poses,_step_serial,colliders)
+	event["main_steps_before_constraint"] = actual_steps
+	event["main_steps_after_constraint"] = _host.rapier_bridge.manual_step_count()
 	event["physical_constraint"] = projected.duplicate(true)
 	var policy: String = str(projected.get("constraint",{}).get("target_policy","previous_native_pose"))
+	var owner_ids: Variant = projected.get("constraint",{}).get("owner_ids",[])
+	var members: Array[int] = MotionRecovery.constraint_owner_ids(proof,policy,owner_ids)
+	var membership_valid: bool = not members.is_empty() \
+		and _segment_constraints.size()+members.size()<=MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT
+	for member: int in members:
+		membership_valid=membership_valid and not _segment_constraints.has(member)
 	if not projected.get("ok",false) or _host.rapier_bridge.manual_step_count()!=actual_steps \
-		or not MotionRecovery.constrained_poses(_pending_poses,projected.get("poses",[]),proof,policy):
+		or not membership_valid or not owner_ids is Array \
+		or not MotionRecovery.constrained_poses(_pending_poses,projected.get("poses",[]),proof,policy,owner_ids,frame):
 		event["outcome"] = "PhysicalConstraintRefused"
 		motion_recovery_failures += 1
 		_hold("PhysicalConstraintRefused",event)
 		return false
-	_segment_constraints[id] = true
+	for member: int in members: _segment_constraints[member] = true
+	event["constraint_owner_ids"] = members.duplicate()
 	_segment_recovery_events.append(event)
 	_pending_poses = projected.poses.duplicate(true)
 	_constraint_control_serial = rejected_serial
@@ -613,6 +634,7 @@ func _recover_displacement(rejected_serial: int, refusal: Dictionary) -> bool:
 	event["outcome"] = "ActualConstraintAwaitingNativeReceipt"
 	return _send("constrain_motion",{"poses":_pending_poses,
 		"constraint_policy":policy,
+		"constraint_owner_ids":owner_ids.duplicate(),
 		"rejected_control_serial":rejected_serial,"workbench_sample":{},
 		"final_segment":PHYSICS_DELTA-_interval_completed-_pending_delta<=0.000000001},"motion")
 

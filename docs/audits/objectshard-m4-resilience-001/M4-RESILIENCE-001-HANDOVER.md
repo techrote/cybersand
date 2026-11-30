@@ -10,6 +10,16 @@ owns the recovery and delivery policy. Final hosted results and evaluator
 identities will be recorded here after actual execution; the development
 results below do not claim Windows delivery or owner acceptance.
 
+**Current engineering checkpoint:** both corrective lanes and all ten selected
+development cases have passed at the explicitly captured component identities.
+The fixed ordinary Workbench scene now completes three fresh Worlds with genuine
+native-acknowledged coupled recovery and certified departure from actual solver
+contact. Its independent review recounts the retained raw material bytes.
+The next publication requests fresh pinned Linux/Windows builds and actual
+Windows delivery qualification. No corrected hosted Windows archive exists at
+this checkpoint. The changed native API forbids reusing the historical binaries
+below. The full admission campaign remains deferred until owner retesting.
+
 ## Original witness custody and source reconciliation
 
 | Identity | Original value |
@@ -48,7 +58,7 @@ by refused native application. Neither reached the sixteen-body limit.
 The owner device used Windows 11, Ryzen 5 5600X and TITAN RTX with
 `opengl3/gl_compatibility`; a hosted ANGLE lane does not reproduce that device.
 
-## Corrected application and native runtime identities
+## Historical hosted application and native runtime identities
 
 The application that completed sequence-2 physical qualification is
 `ebbdb88cda89cb86e1b3656abae7466a30ab8d60`, tree
@@ -82,6 +92,8 @@ not promote or replace the repository's production runtime publication.
 | Returning to a previously accepted pose can worsen an existing Rapier floor penetration | Explicit bounded `static_terrain_monotone_upward` policy for unchanged, pre-step, coplanar owned terrain | Actual bridge positives cover initial penetration and 96 repeated resting intervals; executable negatives cover new, foreign or replaced floors, positive-depth blockers and an overhead obstruction. Continuous coverage and radial monotonicity are independently reviewed implementation predicates. Ordinary guarded return remains the default. |
 | A refused, already executed excursion contains real contact that cannot be discarded | Private preallocated native contact journal and dedicated `Coordinator::constrain_motion` continuation | Original-only Fire and Water exposures survive two distinct responsible-body refusals, then commit and consume exactly once. Public queue, World revision and clocks remain unchanged before commit; forced journal capacity remains held. |
 | A broadphase query can miss newly inserted or moved collision blockers | Current Main collider roster plus direct shape sweep in `object_shard_physics_bridge.gd` | `test_object_shard_m4_constraint_bridge.gd` inserts endpoint, mid-path and rotational blockers after a real step. Each must refuse before physical mutation. Exact floor tangency and positive-depth collision are separate controls. |
+| An eroded fragment cannot safely return alone because a moving neighbor occupies its former position | `previous_native_pose_group` authenticates connected members and independently binds each target to native's previous accepted pose; Main proves simultaneous clear or non-deepening departure paths using actual current/prior RID observations | Retained genuine tick-119/tick-127 failures; the unchanged first ordinary Workbench probe passes 116 checks after correction. The portable three-world fixture passes 339 checks and retains six genuine native group ACKs, including three positive existing-contact departures. Native-only reconstructions remain explicitly separate. |
+| Raising an eroded fragment clears the floor but collides with a neighboring fragment or expands its Water footprint | Qualified prior-floor-contact certificate preserves at most previously observed contact depth under unchanged geometry/floor provenance | Exact recorded geometry reconstruction demonstrates the unsafe one-cell-up target. Actual bridge controls require a prior completed physical observation, reject replaced floors/geometry/foreign blockers, and prove the continuous path before mutation. Authored overlap confers no such permission. |
 | Refusal snapshots previously lacked the rejecting predicate/commit state | Native bounded `motion_diagnostic`; runtime bounded recovery journal | Protocol tests reject missing proof, attempted composition, changed revisions, stale lease/serial, unrelated body changes, replayed actor sample and repeated same-body constraints. Success requires native ACK and actual pose echo. |
 
 The Fire validator and avoidable relocation-budget exhaustion are proven
@@ -168,14 +180,81 @@ bridge SHA-256 `22c902ba` (full digest in the physical audit). The independently
 reviewed physical audit preserves original failures and earlier incomplete
 development attempts rather than overwriting them with the successful result.
 
+## Required regression population and limits
+
+The table maps executed evidence to the requested population. The named bundled
+tests use the prefix `godot/tests/test_object_shard_m4_`; the supplemental
+two-cell fixture has its own external source identity and complete independent
+receipt. Sequence-2 original logs are bound to the exact application/runtime
+identified above. A delivery-tooling successor still earns fresh focused
+receipts; this table does not relabel prior execution as a new run.
+
+| Required case | Executed fixture and actual observation |
+|---|---|
+| Thermally released small fragments | `resilience.gd` lava and two thermal-to-Water runs create new mass-one and mass-two bodies, progress to tick 621 and complete without an unsupported-motion hold. Fire on/off collision witnesses independently isolate the stale Fire validator. |
+| Single-cell and two-cell collision | `small_fragment_chain.gd` runs five genuine gravity/ledge collisions with per-segment native ACKs. The supplemental two-cell fixture adds explicit installed-terrain contact RIDs, 2,400 real segments/ACKs, zero initial spin, exact mass/inertia and conserved ownership. |
+| Sparse and irregular geometry | `sparse_parent_motion.gd` and `resilience_fire.gd` exercise tight, eroded-near and eroded-far 26-to-one survivors. COM trajectories agree within 0.005 despite retained-origin travel exceeding four cells. Hollow-frame Water/mixed cases and 96 resting-floor intervals exercise irregular geometry. The original eroded Owner Tower is preserved; preservation alone is not a new long dynamic qualification of that fixture. |
+| Moving structure into dense Water | Native submerged-slab before/after witness closes avoidable probe exhaustion; repeated ordinary Workbench Water cases continue through real native-acknowledged constraints and material motion. |
+| Dense Sand and mixed movable material | Native repeated Sand/Water/mixed tests and actual `resilience.gd` mixed Water/Sand run preserve resident inventory and continue with no final hold. |
+| Deliberate destination exhaustion | Native radius/budget/capacity controls and actual one-body/three-body filled-basin cases exercise bounded recovery. Development one-body and three-body runs execute 100 and 300 acknowledged constraints; complete census and ownership remain valid. |
+| Repeated fragmentation plus liquid | Two thermal-to-Water cases progress through chemical release, actual falling fragments, geometry installation and continuing liquid interaction; original excursion contacts commit exactly once. |
+| Continuous erosion during motion | `resilience.gd::_live_erosion` uses actual press/move/release input while RIDs are moving, checks applied per-owner mutation receipts, exact Wood debits, advancing native ticks, geometry admission and publication. |
+| Pause, resume and restore | Combined cases drain pending controls, pause/resume and restore with fresh owner identity, exact native/body accounting and no leftover transaction. Current authored start and original demonstration recipe remain distinct. |
+| Ordinary Workbench, Structures off | `disabled_input.gd` passes the explicit 11-check Structures-off control. This is focused ordinary input compatibility, not a substitute for the complete accepted-feature admission suite. |
+
+Negative controls deliberately refuse stale leases/serials, replayed actor
+samples, unrelated body changes, missing no-commit proof, geometry/terrain
+replacement, post-step blockers, unsafe sweeps, duplicate motion and forced
+contact-journal capacity. Original excursions are retained rather than erased
+by a correction. Native ownership/invariant errors, unsupported geometry or
+motion outside the existing demonstrated envelope still fail closed. These
+remaining explicit refusals are not reclassified as successful gameplay.
+
 ## Evaluator, usability and five-minute owner route
 
-The focused delivery creates a **new complete archive**. It authenticates the
-sequence-17 base and reuses only its verified portable dependency substrate;
-the new source, native binary, original build receipts, focused assertions and
-manifest are source-bound. The previous evaluator and its portable userdata
-remain intact. A later entry will identify the actual hosted artifact and
-original/extracted qualification outcomes after they exist.
+The primary delivery route is an **authenticated sibling update**. It reads the
+unchanged sequence-17 inner ZIP and creates a new complete evaluator folder;
+the original evaluator, archive and authored saves remain intact. The updater
+authenticates every resulting file against the same manifest as the complete
+fallback archive, then executes the existing full integrity verifier before
+installing the fresh folder. The source history retains authenticated original
+Git objects plus a standard successor bundle; complete ancestry and `fsck`
+verification remain required. This avoids transferring unchanged tools and
+history again. Actual archive sizes and the independent Windows updater result
+remain unclaimed until the fresh hosted run executes.
+
+The updater's negative controls cover wrong base bytes, stale native payload,
+existing output, untracked shadows, altered acceptance scope, incomplete target
+partitions, unsafe paths, links, case collisions and bounded archive limits.
+The independent [delivery review](delivery-update-independent-review.json)
+distinguishes its 21 executed Python controls from later read-only review of
+the UTF-8 and full-archive readback changes. Those local controls do not claim
+execution of the shipped Windows command, portable verifier or physical tests.
+The principal's [delivery control run](delivery-update-final-controls.json) then
+executed all 21 controls at its 16 captured delivery/workflow inputs,
+confirmed those bytes unchanged afterward, and passed actionlint plus the
+repository provider and scheduling policies. Original logs are retained.
+The last independent pre-publication review identified two test processes
+reusing 27 raw-inventory filenames, with 24 different payloads. The harness now
+gives every case a fresh namespace, binds the raw byte counts and hashes, and
+verifies the same retained files after relocation. The complete package retains
+these compressible raw files. The principal's [integrated custody run](inventory-custody-principal-review.json)
+passes **24 controls, zero failures**, including the new collision, missing/
+changed-byte and relocated-copy negatives. No simulation or fixture source
+changed for this evidence correction, and no extra physical pass is inferred.
+The [independent namespace review](independent-inventory-namespace-review.json)
+then verifies 170 retained real payloads (134 ordinary resilience and 36 coupled)
+through the frozen helpers, including Windows-style former paths and moved
+evidence. Reused namespaces, cross-case references and one-byte corruption are
+explicitly rejected.
+The qualification specialist also preserves a historical limitation: the
+original sequence-3 Windows archive already has three of four completed-sample
+raw snapshots overwritten by its later resilience process. Its original
+110-check semantic receipt remains valid, but those three raw snapshots cannot
+be independently replayed from that archive. The repair checks all ten case
+shapes and all 174 retained real blobs, including those four completed-sample
+files, under separate portable namespaces. Historical evidence is not repaired
+or relabeled in place.
 
 The intended owner route is: verify; run the dedicated lava scene; run the
 dedicated moving Water impact; briefly try ordinary erasing/painting and the
@@ -209,6 +288,171 @@ has not been demonstrated; a future unresolved or excessive wait must be
 exported with its bounded diagnostic record.
 
 ## CI expenditure and remaining admission gates
+
+### Post-sequence-3 corrective checkpoint
+
+The [live-edit oracle correction](live-edit-oracle-correction.json) preserves
+the failed Windows receipts and subsequent local failures. A deliberately swept
+held gesture now requires four distinct positive structural transactions plus
+positive terrain mutation. Requested samples and deduplicated coordinates are
+checked against exact receipts, then paused resident census and per-material
+authored debits close the accounting. Water carrier counts are not Water
+quantity: the independent stored/pressure/ballistic quantum ledger remains
+mandatory. Subsequent ordinary Water input is captured inside a genuinely
+unfinished physical/native interval, rather than tested after a census pause.
+The three successful final-oracle probes on the old bridge pass 598, 538 and
+606 checks. These are oracle evidence, not proof that the old bridge is robust.
+
+The strengthened probe also exposed a genuine post-erosion hold at tick 126.
+Its unchanged original log has SHA-256
+`761ba52b4d73fa8f1d76f16d6891dd0c70de05002bff167d2902e749769e31d7`.
+Body 1, geometry 6, reached `DestinationUnavailable` with 33,499 bounded probes
+and ten planned but uncommitted relocations. Native World revision/tick,
+composition and public contacts remained unchanged; the actual excursion's
+private contact journal remained pending. The physical guard then refused
+`NoExistingTopPlanePenetration`. Authenticated baseline material bytes and
+48 acknowledged erasures reconstruct the responsible mass-947 component and
+its mass-637 neighbor. The responsible component's previous native bottom was
+y=464.001067, while its actual post-Rapier bottom was y=463.999951, clear of
+the unchanged floor at y=464. Returning toward the old pose was unsafe, but
+the prior helper unnecessarily required initial floor penetration before
+considering the already proven monotone upward route.
+
+The narrow correction permits an initially clear start under the same upward
+point-motion inequality, floor provenance, continuous coverage, target bounds
+and full collider checks. Four genuine Rapier intervals fail the old guard
+(20 checks, four failures) and pass the corrected guard (20 checks, zero
+failures), independently repeated. No second physical interval or successful
+native receipt is fabricated. Other colliders retain strict sweep rejection.
+The [independent combined local execution](clear-floor-joined-qualification.json)
+on the corrected bridge passes all eight scenarios, **4,689 checks**,
+**1,437 acknowledged local recoveries**, zero recovery failures and no final
+hold, in **86.53 seconds**. Its raw log SHA-256 is
+`3daf1a9aa7522cecc2e107f456d19a1fb33b79aa6f1e88df1b7878565bd365c5`.
+That combined run exercises native/physical compatibility; its retained events
+did not take the initially-clear branch. The separate genuine-interval guard
+witness owns that branch claim. Fresh final hosted execution and packaging
+remain required; these local results are not Windows delivery or owner consent.
+
+The exact reconstructed neighboring-fragment check subsequently refused the
+one-cell upward target. The initial and prior poses are disjoint; the selected
+target introduces real overlap with the mass-637 fragment. The 4,689-check
+combined pass did not exercise that exact state and cannot discharge it.
+A further genuine post-erasure run held at tick 119 because returning only body
+1 collided with moving body 3. The exact retained geometry has clear actual
+and previous pairs, but 17 overlapping rectangle pairs if only body 1 returns.
+See [original coupled failure custody](coupled-motion-negative.json).
+
+The narrow extension retains native ownership and the already executed
+interval. Main discovers only structural owners that actually block the return,
+proves all foreign sweeps and synchronized internal paths, then writes the
+selected actual RIDs without yielding or advancing physics. Each selected
+target must be an independently retained prior physical observation matching
+native's accepted pose and unchanged geometry. Actual stopped/awake readbacks
+form one fresh complete pose packet. Worker and native independently validate
+the sorted group, unchanged outsiders, original lease and contact journal, and
+the existing sixteen-distinct-owner budget. The final native-authored cumulative
+membership must match before any interval can advance. Original excursions,
+ordinary actor effects and their contact history are neither lost nor replayed.
+
+Continuous pair certification uses exact RID matrices and local rectangles,
+scalar-double projections, sixteen subdivisions, fixed separation order within
+each piece, a second-derivative curvature enclosure and a subtracted arithmetic
+error allowance. One 65,536-pair budget covers the entire recovery attempt,
+including floor retries and all group expansions. Prior floor contact is
+eligible only with actual previous observation and unchanged floor/body
+provenance; the certificate cannot increase its previously observed depth.
+No contact epsilon, extra body capacity or unbounded search is introduced.
+
+Current component qualification is explicit:
+
+- [Fresh native qualification](native-coupled-qualification.json): **128,752
+  checks, zero failures**, five ASan/UBSan suites from one frozen source input
+  digest `2bce0c19dc5704f4fb9797524e0679628213a19edc08ca607fdad1feffe64936`,
+  **182.324 seconds** including build/execution. LeakSanitizer remains excluded.
+- [Finite-basin reconstruction](eroded-native-reconstruction.json): **4,933
+  checks, zero failures**, using exact captured structural geometry and poses
+  with an explicitly authored dense Water basin. The original dynamic Water
+  grid was not captured, so this is neither an exact replay nor a Rapier run.
+  A final relink uses all six freshly frozen native objects.
+- [Principal native review](coupled-native-independent-review.json): independent
+  **12,122 coordinator checks plus 4,933 reconstruction checks**, zero failures,
+  with integrated source comparison. The local extension was built in 164.814
+  seconds, SHA-256 `3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e`;
+  it explicitly permits GCC 14 development drift and is not a delivery runtime.
+- [Protocol review](coupled-motion-protocol-review.json): **97 value-only checks**,
+  independently repeated. These establish admission/receipt fences, not actual
+  physical or native material execution.
+- [Physical guard qualification](coupled-constraint-qualification.json): final
+  **674 checks**, independently repeated before the final contact-departure
+  extension, including a shared-budget exhaustion
+  negative that refuses before mutation. The same external actual two-interval
+  driver gives **6 checks/1 failure** on the old bridge and **11 checks/0
+  failures** after correction. Its native proof is a labeled fixture input;
+  the actual native/physical join is established separately below.
+
+The first frozen combined after-run advanced 201 post-erasure ticks without a
+hold or inventory/clock discrepancy, but encountered no native displacement
+refusal and no group correction. It correctly failed its explicit group
+coverage assertion. The next fixture fixes the authored starting geometry;
+the existing separate held-pointer case continues to exercise live erosion.
+The fixed 947/637-cell recipe subsequently reached the actual native/group
+boundary at tick 127 after 32 acknowledged single-body recoveries, and failed
+the strict internal separation certificate. Independent rectangle SAT analysis
+finds five genuine current post-Rapier overlapping pairs, maximum depth
+0.0003162161; the previous pair is clear with minimum separation 0.10757446.
+The original failure capture is SHA-256
+`fbe87076e732047bd7652fecc6cba252121335c2fcd5496acbdbc7c7888b2c9d`.
+Exploratory sampled returns suggested separating departure, but were not a
+continuous proof. The implemented certificate instead proves that every ordered
+corner-pair difference along the unique minimum-depth contact direction has a
+nonnegative derivative for the entire synchronized return, after subtracting
+curvature and rounding bounds. The previous target must be strictly separated
+on that same axis/order. All initially clear/new pairs remain strict. Exact
+axis-aligned pure translation separately permits binary-exact tangency, using
+error-free endpoint sums and unchanged separation order, without any epsilon.
+
+The [final contact qualification](existing-contact-qualification.json) passes
+**710 guard checks**, independently repeated by both other specialists. Its
+negative controls reject inward departure, uncertain axes, a still-overlapped
+target, newly encountered contacts, inexact tangency, changed geometry and
+foreign blockers. The unchanged first fixed Workbench probe changes from the
+actual tick-127 failure to **116 checks, zero failures**, with a genuine native
+group ACK and continuing ticks 27 through 228.
+
+The [three-world joined fixture](coupled-joined-qualification.json) then passes
+**339 checks, zero failures in 47.834 seconds**. Each fresh ordinary Main/worker/
+Rapier World advances **201 semantic ticks**, observes a real acknowledged
+group recovery with certified existing-contact departure, preserves Wood 1,586
+and all **10,444,800 Water quanta**, and verifies full actual outsider state,
+native history, clocks and restore. It retains **six group events**, including
+**three departure events covering fifteen initially overlapping rectangle pairs**.
+The running observation loop sees **2,466** individual acknowledged events;
+the completed recovery counters include **24 additional acknowledgements during
+the final Pause drains**, giving **2,490** through the paused boundary.
+These are actual bounded continuations, not extra elapsed solver intervals.
+The fixed recipe uses ordinary paused authorship and genuine gravity/contact;
+live held-pointer erosion remains separately exercised by the original suite.
+
+The [final nine-case compatibility campaign](coupled-final-nine-qualification.json)
+passes **33,160 checks, zero failures in 161.197 seconds** at final bridge
+`3e193718`, helper `9baaaeaa` and the explicitly local development native binary.
+It includes the 710 guard controls, 97 value-only protocol controls, actual
+completed samples, Fire, eight combined ordinary destruction/material scenarios,
+single-cell collision, sparse geometry, same-World physical ownership and the
+Structures-off control. Its combined scenarios complete **1,423 acknowledged
+recoveries through their paused/drained boundaries** with no hold or recovery
+failure. Ordinary Water painting, captured inside a genuinely pending interval,
+drains in **80.560 ms** in this local run; this is not an owner-hardware guarantee.
+The three-world witness uses a diagnostic-wording predecessor of the final
+bridge; the exact two label-only changes and all file hashes are preserved.
+
+[Independent cross-domain replay](coupled-cross-domain-independent-review.json)
+recounts all 36 raw three-world inventory blobs and authenticates the original
+logs: **1,393 replay checks, zero failures**, including four archive-custody checks
+in addition to the 1,389 scratch replay assertions. A portable replay script and
+the raw archives are committed. No new hosted build, Windows execution, full
+admission or owner acceptance is inferred from these local development results.
 
 First focused run [46359003911](https://github.com/techrote/cybersand/actions/runs/46359003911)
 used application `27e4f4db851d5b970e2110047b1b9cfd26ddff16`, tree
@@ -266,25 +510,79 @@ historical evidence. Both specialists independently reviewed the private module
 loader and reuse predicates. Independent restoration of both original provider
 archives passed all **135 native/build input bindings**, with original receipt
 bytes unchanged; see [retained-wrapper review](retained-wrapper-independent-review.json).
-Request sequence 3 selects that explicit retained route. Its hosted physical,
-package and extraction results remain unclaimed at this checkpoint.
+Request sequence 3 selected that explicit retained route. Its actual outcomes
+follow; the original runtime identity is not attributed to a new build.
+
+Sequence 3 subsequently executed at application
+`bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379`, tree
+`960bdd44d9d21aee2d06fa22c6545a255ffb43cf`,
+[run 46364970907](https://github.com/techrote/cybersand/actions/runs/46364970907).
+Native passed **128,186 sanitizer checks and 15 custody controls**. Both actual
+retained-provider downloads passed; independent replay binds all 135 inputs to
+the new application while preserving the original `ebbdb88c` build and all
+original binary/receipt bytes. Linux passed all nine scripts, **32,879 checks**,
+with **1,461 acknowledged local recoveries** and no final hold in its eight
+combined scenarios. See the [Linux review](hosted-attempt-3-linux-physical.json),
+[native replay](hosted-attempt-3-native.json) and
+[runtime joins](hosted-attempt-3-runtimes.json).
+
+Windows passed eight scripts and completed all eight destruction/material
+scenarios without holds, then failed three assertions in the combined test's
+live-edit oracle. The held-pointer eraser is a swept segment that legitimately
+partitions structural and ordinary-terrain owners. Three receipts erased one
+target-proven Wood cell each; two other receipts correctly erased five and two
+ordinary-terrain cells. The old loop counted every `Applied` receipt toward a
+four-structural-edit quota, demanded structural `source_targets` for terrain
+receipts and subtracted all ten removals from Wood. The terrain cells' former
+material is not established by that failed log. All three specialists and the
+principal independently reconciled the source path and original receipts; see
+the [retained failed oracle evidence](hosted-attempt-3-windows-oracle-failure.json).
+
+This is not a passing Windows campaign. The independently qualified oracle
+correction now continues held input to four structural Wood mutations, validates
+every terrain receipt separately, and reconciles complete before/after resident
+inventories with per-material authored-destruction counters. Later Water-paint/
+restore assertions in that failed hosted fixture, package construction and
+independent extraction did not execute. The oracle repair itself changed no
+production limits; subsequent genuine coupled failures required the separately
+recorded native and physical corrections above.
+
+[Sequence-3 accounting](hosted-attempt-3-accounting.json) totals **1,123 observed
+job seconds (18 min 43 s)**: native 121, retained Linux 28, retained Windows 39,
+Linux physical 391, Windows physical 544, extraction not executed. Focused
+expenditure through the three attempts is **3,657 job seconds (60 min 57 s)**.
 
 [Sequence-2 accounting](hosted-attempt-2-accounting.json): native **155 s**,
 Linux build **467 s**, Windows build **347 s**, Linux physical **293 s**, Windows
 physical plus failed packaging **353 s**, extraction **not executed**. Total
-**1,615 observed job seconds (26 min 55 s)**. The two focused attempts together
-consume **2,534 job seconds (42 min 14 s)**. Automatic PR workflow expenditure
-is separate; the [complete first-publication ledger](hosted-attempt-1-ci-ledger.json)
-records an additional **3,465 job seconds**, including the automatically
-superseded Art Workbench Windows job. None of these values is provider billing.
+**1,615 observed job seconds (26 min 55 s)**. Automatic PR workflows are accounted
+separately in the original [first](hosted-attempt-1-ci-ledger.json),
+[second](hosted-attempt-2-ci-ledger.json) and
+[third](hosted-attempt-3-ci-ledger.json) publication ledgers.
+
+| Publication | Focused job seconds | Automatic PR job seconds | Total job seconds |
+|---|---:|---:|---:|
+| Sequence 1 | 919 | 3,465 | 4,384 |
+| Sequence 2 | 1,615 | 4,840 | 6,455 |
+| Sequence 3 | 1,123 | 5,058 | 6,181 |
+| Through sequence 3 | **3,657** | **13,363** | **17,020** |
+
+These are summed provider job durations, not billing or elapsed wall time.
+Sequence 3's automatic Art Windows job failed its final package custody check
+because the repository production DLL predates nine changed native inputs;
+this is a deferred production-publication boundary, not a corrected evaluator
+or gameplay pass. Its existing trigger has no applicable focused selector or
+Draft deferral. The full five-hour ObjectShard admission campaign was never
+launched. Sequence 4 requests fresh builds because the coupled native API has
+changed; no historical DLL/SO is substituted.
 
 | State | Activity |
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Executed and passed on hosted source | Both focused native sanitizer jobs; sequence-2 Linux/Windows runtime builds and independent custody replay; all nine physical cases on both platforms; sequence-2 Documentation/provenance. |
-| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. Sequence-2 packaging hit the module-name collision after physical assertions had passed. |
-| Not yet executed at this source checkpoint | Complete corrected Windows archive and independent extracted execution; fresh focused receipts at the delivery-tooling successor. |
+| Executed and passed on historical hosted sources | Three focused native sanitizer jobs; sequence-2 Linux/Windows runtime builds and independent custody replay; sequence-2 all nine physical cases on both platforms; sequence-3 Linux all nine and both retained runtime joins. Historical identities are recorded above. |
+| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. Sequence-2 packaging hit the module-name collision after physical assertions passed. Sequence-3 Windows failed the live-edit oracle; packaging/extraction did not execute. |
+| Not yet executed at this source checkpoint | Fresh pinned coupled-API runtimes; all ten hosted physical cases; corrected full/update archives; actual shipped updater and independent extracted execution at the combined candidate. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
 The focused workflow contains

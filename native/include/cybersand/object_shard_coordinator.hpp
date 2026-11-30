@@ -35,7 +35,9 @@ struct PoseSample {
     double x{}, y{}, rotation{}, vx{}, vy{}, angular_velocity{};
     bool sleeping{};
 };
-enum class MotionConstraintPolicy : std::uint8_t { PreviousNativePose, StaticTerrainMonotoneUpward };
+enum class MotionConstraintPolicy : std::uint8_t {
+    PreviousNativePose, StaticTerrainMonotoneUpward, PreviousNativePoseGroup
+};
 // Last motion-call evidence only. Fixed-size values and literal predicates keep
 // refusal diagnosis bounded; this is not a replay checkpoint or a permission to
 // repeat physical time. A precommit refusal permits an explicit physical contact
@@ -46,6 +48,8 @@ struct MotionDiagnostic {
     bool occupancy_unchanged{};
     bool contact_history_pending{}, contact_history_blocked{}, contact_history_committed{};
     std::uint32_t contact_history_exposures{}, contact_history_fences{}, contact_history_segments{};
+    std::uint32_t contact_history_constrained_count{};
+    std::array<std::uint64_t, 16> contact_history_constrained_owners{};
     std::uint64_t contact_history_origin_pose_serial{};
     std::uint64_t material_revision_before{},material_revision_after{},semantic_tick_before{},semantic_tick_after{};
     const char* stage{"none"};
@@ -250,7 +254,8 @@ public:
     // a new actual RID readback; provisional contact from its refused excursion
     // survives and the actual corrective sweep is captured exactly once.
     [[nodiscard]] Result constrain_motion(std::span<const PoseSample> poses,
-        MotionConstraintPolicy policy = MotionConstraintPolicy::PreviousNativePose);
+        MotionConstraintPolicy policy = MotionConstraintPolicy::PreviousNativePose,
+        std::span<const std::uint64_t> owner_ids = {});
     [[nodiscard]] const MotionDiagnostic& motion_diagnostic() const noexcept { return motion_diagnostic_; }
     [[nodiscard]] Result edit(std::int64_t x, std::int64_t y, Payload value);
     [[nodiscard]] Result ignite(std::int64_t x, std::int64_t y);
@@ -397,6 +402,7 @@ private:
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
     [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;
     void clear_motion_contacts() noexcept;
+    void describe_constrained_owners() noexcept;
     void describe_motion_contacts() noexcept;
     [[nodiscard]] Outcome capture_water(Shard& shard, const BodyView& body);
     [[nodiscard]] Outcome capture_fire_ignition(Shard& shard, const BodyView& body);

@@ -368,6 +368,14 @@ void Coordinator::clear_motion_contacts() noexcept {
     motion_contacts_.origin_pose_serial=0;motion_contacts_.responsible={};
     motion_contacts_.exposures.clear();motion_contacts_.fences.clear();motion_contacts_.actual.clear();
 }
+void Coordinator::describe_constrained_owners() noexcept {
+    auto& d=motion_diagnostic_;
+    d.contact_history_constrained_count=motion_contacts_.constrained_count;
+    for (std::uint32_t at=0;at<motion_contacts_.constrained_count;++at)
+        d.contact_history_constrained_owners[at]=motion_contacts_.constrained[at].id;
+    std::sort(d.contact_history_constrained_owners.begin(),
+        d.contact_history_constrained_owners.begin()+d.contact_history_constrained_count);
+}
 void Coordinator::describe_motion_contacts() noexcept {
     auto& d=motion_diagnostic_;
     d.contact_history_pending=motion_contacts_.pending;
@@ -376,6 +384,7 @@ void Coordinator::describe_motion_contacts() noexcept {
     d.contact_history_fences=static_cast<std::uint32_t>(motion_contacts_.fences.size());
     d.contact_history_segments=motion_contacts_.segments;
     d.contact_history_origin_pose_serial=motion_contacts_.origin_pose_serial;
+    describe_constrained_owners();
 }
 PoseSample Coordinator::contact_origin(const BodyView& physical) const noexcept {
     if (motion_contacts_.applying) for (const auto& actual:motion_contacts_.actual)
@@ -1620,6 +1629,7 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         motion_diagnostic_.contact_history_fences=static_cast<std::uint32_t>(ingress_fences_.size());
         motion_diagnostic_.contact_history_segments=motion_contacts_.segments+1;
         motion_diagnostic_.contact_history_origin_pose_serial=motion_contacts_.origin_pose_serial;
+        describe_constrained_owners();
     }
     metrics_.occupancy_ns+=now_ns()-start;
     return result;
@@ -1961,7 +1971,8 @@ Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
         "motion segment occupancy and contact applied; semantic tick unchanged"});
 }
 
-Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionConstraintPolicy policy) {
+Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionConstraintPolicy policy,
+        std::span<const std::uint64_t> owner_ids) {
     const auto reject=[&](const char* predicate) {
         motion_diagnostic_={};motion_diagnostic_.valid=true;
         motion_diagnostic_.stage="contact_continuation";motion_diagnostic_.predicate=predicate;
@@ -1978,17 +1989,41 @@ Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionCo
         accepted_composition_.revision!=motion_contacts_.composition.revision ||
         !world_->transient_composition_current(motion_contacts_.composition))
         return reject("contact_history_authority_changed");
-    if (policy!=MotionConstraintPolicy::PreviousNativePose && policy!=MotionConstraintPolicy::StaticTerrainMonotoneUpward)
+    const bool group=policy==MotionConstraintPolicy::PreviousNativePoseGroup;
+    if (policy!=MotionConstraintPolicy::PreviousNativePose &&
+        policy!=MotionConstraintPolicy::StaticTerrainMonotoneUpward && !group)
         return reject("unknown_constraint_policy");
-    if (poses.empty() || poses.size()!=motion_contacts_.actual.size() ||
-        motion_contacts_.constrained_count>=motion_contacts_.constrained.size())
+    if (poses.empty() || poses.size()>OwnerReadback::kBodySlots || poses.size()!=motion_contacts_.actual.size())
         return reject("bounded_constraint_roster_required");
     const auto responsible=motion_contacts_.responsible;
-    for (std::uint32_t at=0;at<motion_contacts_.constrained_count;++at)
-        if (motion_contacts_.constrained[at]==responsible) return reject("constraint_body_already_resolved");
+    std::array<Handle,OwnerReadback::kBodySlots> selected{};
+    const auto selected_count=group ? owner_ids.size() : std::size_t{1};
+    if ((!group && !owner_ids.empty()) || (group && (selected_count<2 || selected_count>selected.size())) ||
+        selected_count>motion_contacts_.constrained.size()-motion_contacts_.constrained_count)
+        return reject("bounded_constraint_group_required");
+    bool includes_responsible=!group;
+    if (group) {
+        for (std::size_t at=0;at<owner_ids.size();++at) {
+            if (!owner_ids[at] || (at && owner_ids[at]<=owner_ids[at-1]))
+                return reject("sorted_unique_constraint_owners_required");
+            for (const auto& actual:motion_contacts_.actual)
+                if (actual.shard.id==owner_ids[at]) selected[at]=actual.shard;
+            if (!selected[at].id) return reject("current_constraint_owner_required");
+            includes_responsible=includes_responsible || selected[at]==responsible;
+        }
+    } else selected[0]=responsible;
+    if (!includes_responsible) return reject("responsible_constraint_owner_required");
+    for (std::size_t member=0;member<selected_count;++member)
+        for (std::uint32_t at=0;at<motion_contacts_.constrained_count;++at)
+            if (motion_contacts_.constrained[at]==selected[member])
+                return reject("constraint_body_already_resolved");
     std::uint64_t serial=0;
-    bool found=false;
+    std::array<Handle,OwnerReadback::kBodySlots> seen{};
+    std::size_t seen_count=0,found_count=0;
     for (const auto& next:poses) {
+        if (std::find(seen.begin(),seen.begin()+seen_count,next.shard)!=seen.begin()+seen_count)
+            return reject("unique_constraint_roster_required");
+        seen[seen_count++]=next.shard;
         const PoseSample* prior=nullptr;
         for (const auto& actual:motion_contacts_.actual) if (actual.shard==next.shard) {prior=&actual;break;}
         const auto* native=body(next.shard);
@@ -1999,15 +2034,14 @@ Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionCo
             !std::isfinite(next.vx) || !std::isfinite(next.vy) || !std::isfinite(next.angular_velocity))
             return reject("new_actual_constraint_roster_required");
         serial=next.pose_serial;
-        if (next.shard==responsible) {
-            if (found) return reject("unique_constraint_owner_required");
-            found=true;
+        if (std::find(selected.begin(),selected.begin()+selected_count,next.shard)!=selected.begin()+selected_count) {
+            ++found_count;
             const auto& before=native->pose;
             constexpr double epsilon=0.00001;
             if (std::abs(next.x-before.x)>epsilon || std::abs(next.rotation-before.rotation)>epsilon ||
                 next.vx!=0 || next.vy!=0 || next.angular_velocity!=0 || next.sleeping)
                 return reject("bounded_stopped_constraint_required");
-            if (policy==MotionConstraintPolicy::PreviousNativePose) {
+            if (policy==MotionConstraintPolicy::PreviousNativePose || group) {
                 if (std::abs(next.y-before.y)>epsilon) return reject("previous_native_constraint_required");
             } else if (next.y>before.y+epsilon || next.y<before.y-config_.max_translation_per_step-epsilon) {
                 return reject("bounded_upward_terrain_constraint_required");
@@ -2016,10 +2050,11 @@ Result Coordinator::constrain_motion(std::span<const PoseSample> poses, MotionCo
             next.vx!=prior->vx || next.vy!=prior->vy || next.angular_velocity!=prior->angular_velocity ||
             next.sleeping!=prior->sleeping) return reject("unrelated_actual_pose_changed");
     }
-    if (!found) return reject("responsible_constraint_owner_required");
+    if (found_count!=selected_count) return reject("complete_constraint_group_required");
     // The complete caller packet has been fenced before contact/private state
     // changes. The same native owner consumes no ordinary actor sample here.
-    motion_contacts_.constrained[motion_contacts_.constrained_count++]=responsible;
+    for (std::size_t at=0;at<selected_count;++at)
+        motion_contacts_.constrained[motion_contacts_.constrained_count++]=selected[at];
     motion_contacts_.applying=true;
     const auto result=accept_motion(poses);
     motion_contacts_.applying=false;

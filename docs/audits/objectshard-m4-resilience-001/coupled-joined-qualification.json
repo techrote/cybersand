@@ -1,0 +1,499 @@
+{
+  "schema": "objectshard-m4-coupled-joined-qualification-v1",
+  "status": "Executed and passed for the exact local joined fixtures; Windows, final admission and owner acceptance remain unexecuted/deferred.",
+  "correction_map": [
+    {
+      "original_failure": "Actual held-erasure tick119: returning one947-cell fragment to its previous accepted pose intersected its moving637-cell neighbor; full native/actual capture retained in coupled-motion-negative.json.",
+      "change": "Bounded connected structural group uses prior genuinely observed physical poses, validates synchronized paths/current collider roster, reads every actual corrected RID and sends explicit group continuation to native. Native preserves original provisional contact history exactly once.",
+      "witness": "Portable fixed recipe creates those947/637 material components through ordinary paused apply and native promotion, then genuine Main/Rapier intervals. Each fresh run requires actual multi-body native acknowledgement and complete outsider/material/clock joins."
+    },
+    {
+      "original_failure": "Unchanged fixed recipe first group implementation held at tick127:5 actual current solver-contact rectangle pairs overlapped; strict prior sweep could not certify a clear path. Full failed capture retained in fixed-pair-motion-negative.json.",
+      "change": "A bounded continuous certificate permits only already-present actual pair contact proven to separate monotonically on its verified unique minimum-depth axis/order toward a clear prior target. Initially clear/new pairs retain strict nonintersection; ordinary foreign colliders remain guarded. Exact axis-aligned translation tangency requires exact binary arithmetic, not an epsilon.",
+      "witness": "Unchanged external driver and recipe116/0; independent portable three-world fixture339/0, each witnesses an acknowledged event with5 certified actual-contact departures, no extra physical/actor interval, full material conservation and continued200+ticks."
+    }
+  ],
+  "first_after": {
+    "execution": {
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 22.359938755000258,
+      "log_sha256": "e0b8200857160417799becca3b57a661d5fc39fb2e9a76f1a6f612e27b1d9199",
+      "input_files_unchanged": true,
+      "driver_unchanged": true,
+      "checks": 116,
+      "failures": []
+    },
+    "inputs": {
+      "scope": "Investigative unchanged first fixed recipe and unchanged actual Main driver, now with frozen guarded monotone contact departure. No final candidate qualification until adversarial controls and repeated joined fixture pass.",
+      "files_sha256": {
+        "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "godot/main.tscn": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+        "godot/scripts/main.gd": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/scripts/object_shard_physics_bridge.gd": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+        "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+        "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+        "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+        "godot/tests/test_object_shard_m4_coupled_recovery.gd": "c6725f2e982f17144ad54d57c190e97a8660b414a69f5e42f0c07f698c1a90c1",
+        "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "script": "/workspace/scratch/6a8f33b896e6/qualification-evidence/probe_fixed_pair.gd",
+      "external_or_selected_driver_sha256": "d54fffb86559a52747109b4ba7b380a0afdf5b3495b2a025b02de08e6edbfd45",
+      "native_build_source": "ae263285",
+      "toolchain_scope": "Local development GCC14 native runtime; pinned official Godot4.7 and pinned Rapier. Not formal hosted runtime qualification.",
+      "git_head": "523beac16865ad2f3da8091942b63a07541e6807",
+      "started_unix": 1796026337.7424037,
+      "original_external_recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "/workspace/scratch/6a8f33b896e6/qualification-evidence/probe_fixed_pair.gd"
+      ]
+    },
+    "comparison_limit": "The original external driver d54fff and fixed recipe2911d3 are byte-identical to fixed127 failure. The loaded inherited parent test_object_shard_m4_resilience.gd9e608d3c is unchanged. A separately captured future test_object_shard_m4_coupled_recovery.gd changed626921b6 to c6725f2e while portable coverage was prepared; the external driver does not load that file. No complete-working-tree byte identity or exact dynamic snapshot replay is claimed."
+  },
+  "final_three_worlds": {
+    "execution": {
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 47.83419300099922,
+      "log_sha256": "c2047cc2f2a80ab5fe9618a870bb46a889482636645b5540c848a7db2cfa70e0",
+      "input_files_unchanged": true,
+      "driver_unchanged": true,
+      "checks": 339,
+      "failures": []
+    },
+    "inputs": {
+      "scope": "Three fresh ordinary Workbench fixed eroded-pair recipes. Each requires genuine native group ACK with certified actual contact departure, complete independent inventory, exact clocks/outsider state and restore. Development GCC14 native, pinned Godot and Rapier; no final Windows or admission claim.",
+      "files_sha256": {
+        "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+        "godot/main.tscn": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+        "godot/scripts/main.gd": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+        "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+        "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+        "godot/scripts/object_shard_physics_bridge.gd": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+        "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+        "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+        "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+        "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+        "godot/tests/test_object_shard_m4_coupled_recovery.gd": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+        "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+        "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+        "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "script": "res://tests/test_object_shard_m4_coupled_recovery.gd",
+      "external_or_selected_driver_sha256": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+      "native_build_source": "ae263285",
+      "toolchain_scope": "Local development GCC14 native runtime; pinned official Godot4.7 and pinned Rapier. Not formal hosted runtime qualification.",
+      "git_head": "523beac16865ad2f3da8091942b63a07541e6807",
+      "started_unix": 1796026444.820131,
+      "original_external_recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://tests/test_object_shard_m4_coupled_recovery.gd"
+      ]
+    },
+    "rows": [
+      {
+        "attempt": 0,
+        "native_tick_before": 28,
+        "native_tick_after": 229,
+        "recovery_events_in_window": 838,
+        "uniquely_observed_recovery_events": 830,
+        "retained_group_events": 2,
+        "actual_contact_departure_events": 1,
+        "departing_shape_pairs": [
+          5
+        ],
+        "held_reason": "",
+        "recovery_failures_in_window": 0,
+        "wood_carriers_before_after": [
+          1586,
+          1586
+        ],
+        "complete_water_quanta_before_after": [
+          10444800,
+          10444800
+        ],
+        "clocks_before": {
+          "actor_tick": 27,
+          "intervals": 28,
+          "material_steps": 112,
+          "native_tick": 28,
+          "rapier_steps": 109
+        },
+        "clocks_at_pause": {
+          "actor_tick": 227,
+          "intervals": 228,
+          "material_steps": 913,
+          "native_tick": 228,
+          "rapier_steps": 910
+        },
+        "clocks_after": {
+          "actor_tick": 227,
+          "intervals": 229,
+          "material_steps": 916,
+          "native_tick": 229,
+          "rapier_steps": 913
+        },
+        "unrelated_owner": 3,
+        "owner_generation_before_after": [
+          4,
+          4
+        ],
+        "pause_drain_completed_recoveries": 8
+      },
+      {
+        "attempt": 1,
+        "native_tick_before": 26,
+        "native_tick_after": 227,
+        "recovery_events_in_window": 822,
+        "uniquely_observed_recovery_events": 814,
+        "retained_group_events": 2,
+        "actual_contact_departure_events": 1,
+        "departing_shape_pairs": [
+          5
+        ],
+        "held_reason": "",
+        "recovery_failures_in_window": 0,
+        "wood_carriers_before_after": [
+          1586,
+          1586
+        ],
+        "complete_water_quanta_before_after": [
+          10444800,
+          10444800
+        ],
+        "clocks_before": {
+          "actor_tick": 26,
+          "intervals": 254,
+          "material_steps": 1016,
+          "native_tick": 26,
+          "rapier_steps": 101
+        },
+        "clocks_at_pause": {
+          "actor_tick": 226,
+          "intervals": 454,
+          "material_steps": 1817,
+          "native_tick": 226,
+          "rapier_steps": 902
+        },
+        "clocks_after": {
+          "actor_tick": 226,
+          "intervals": 455,
+          "material_steps": 1820,
+          "native_tick": 227,
+          "rapier_steps": 905
+        },
+        "unrelated_owner": 3,
+        "owner_generation_before_after": [
+          6,
+          6
+        ],
+        "pause_drain_completed_recoveries": 8
+      },
+      {
+        "attempt": 2,
+        "native_tick_before": 27,
+        "native_tick_after": 228,
+        "recovery_events_in_window": 830,
+        "uniquely_observed_recovery_events": 822,
+        "retained_group_events": 2,
+        "actual_contact_departure_events": 1,
+        "departing_shape_pairs": [
+          5
+        ],
+        "held_reason": "",
+        "recovery_failures_in_window": 0,
+        "wood_carriers_before_after": [
+          1586,
+          1586
+        ],
+        "complete_water_quanta_before_after": [
+          10444800,
+          10444800
+        ],
+        "clocks_before": {
+          "actor_tick": 26,
+          "intervals": 482,
+          "material_steps": 1928,
+          "native_tick": 27,
+          "rapier_steps": 105
+        },
+        "clocks_at_pause": {
+          "actor_tick": 226,
+          "intervals": 682,
+          "material_steps": 2729,
+          "native_tick": 227,
+          "rapier_steps": 906
+        },
+        "clocks_after": {
+          "actor_tick": 226,
+          "intervals": 683,
+          "material_steps": 2732,
+          "native_tick": 228,
+          "rapier_steps": 909
+        },
+        "unrelated_owner": 3,
+        "owner_generation_before_after": [
+          8,
+          8
+        ],
+        "pause_drain_completed_recoveries": 8
+      }
+    ],
+    "sum_acknowledged_recovery_events_in_measured_windows": 2490,
+    "successful_group_events_retained": 6,
+    "actual_contact_departure_events": 3,
+    "fixture_commit": "a40c4e8c",
+    "fixture_sha256": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+    "recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "recovery_counter_timing_scope": "Initial paused baseline through final paused-and-drained owner boundary, including24 final acknowledgements (8 per World) that finish during Pause drain. This is distinct from individually observed running journal sequence entries.",
+    "sum_individually_observed_running_recovery_events": 2466,
+    "pause_drain_completed_recoveries": 24
+  },
+  "independent_assertion_scope": [
+    "Each of3 freshly authored Worlds must complete200 genuine semantic ticks and exhibit at least one acknowledged coupled event and actual-contact departure. Missing positive coverage fails; no non-reproduction is treated as correction.",
+    "Actual refusal is native-authored/precommit; material revision and semantic tick remain equal; pending journal origin matches committed native history, which is unblocked/not pending and has2..17 original-plus-corrective segments.",
+    "Complete actual physical packet gets fresh serials. Every moved group member matches its certified target, retains identity/geometry, has zero velocity and remains enabled. Every outside-group body retains exact current transform/velocity/sleeping state through projection.",
+    "Actor/native/material/Rapier clocks are joined under the existing Pause fence; the final admitted interval can drain after Pause freezes actor time. No elapsed interval is retried.",
+    "Independent raw resident material census plus grid/pressure/all ballistic parcel Water recount closes against native quantity owners and expected ledger. Wood1586 carriers and Water10,444,800 quanta stay constant in each unedited cold test.",
+    "Separate two-cell owner genuinely travels; every group packet preserves it exactly. Restore retires all old physical owners/transactions and establishes a fresh native generation/session."
+  ],
+  "retained": [
+    {
+      "path": "logs/fixed-pair-departure-first-passed.log.gz",
+      "raw_bytes": 2020992,
+      "raw_sha256": "e0b8200857160417799becca3b57a661d5fc39fb2e9a76f1a6f612e27b1d9199",
+      "compressed_bytes": 89434,
+      "compressed_sha256": "d5dc12fc0b62c2733b917349311a3e45016aa556ec255bda05197c0d6cd4b83c"
+    },
+    {
+      "path": "logs/fixed-pair-three-worlds-passed.log.gz",
+      "raw_bytes": 6899577,
+      "raw_sha256": "c2047cc2f2a80ab5fe9618a870bb46a889482636645b5540c848a7db2cfa70e0",
+      "compressed_bytes": 291349,
+      "compressed_sha256": "886cd9cce24703c31f7cfe440e0186889c9de44ebbfd21788cc66744db666bf5"
+    }
+  ],
+  "raw_inventory": {
+    "path": "logs/fixed-pair-three-worlds-raw-inventory.zip",
+    "bytes": 51003,
+    "sha256": "2db25cd57ac1925bc40f0bfde8d22bb81cfce5ae09ab7083a8db93910d546172",
+    "files": [
+      {
+        "path": "inventory-000-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-000-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-000-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-000-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-000-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+      },
+      {
+        "path": "inventory-000-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+      },
+      {
+        "path": "inventory-001-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-001-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-001-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-001-parcels-float64.bin",
+        "bytes": 11880,
+        "sha256": "55d8ffbf8ab829e7533b85d7aa9a23cc5524b90b901887f163298dfaa035615b"
+      },
+      {
+        "path": "inventory-001-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "914b130bbc3beef53b34f4b0961dcfe9bda8296cbe312b71dffdf9e0dbec454b"
+      },
+      {
+        "path": "inventory-001-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "903f5639036c50607134ac9ec1717e2d7a723e8f7d04be947740b61a890f16bc"
+      },
+      {
+        "path": "inventory-002-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-002-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-002-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-002-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-002-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+      },
+      {
+        "path": "inventory-002-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+      },
+      {
+        "path": "inventory-003-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-003-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-003-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-003-parcels-float64.bin",
+        "bytes": 11240,
+        "sha256": "c117b746d6bd535ec33a75f0726a359950fc2b55c9ebdfc13cbd3196326518e7"
+      },
+      {
+        "path": "inventory-003-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "4ea7608770c8d51295afbbd2b5847b5e07f4ca7a6394988c0304c19ecb268335"
+      },
+      {
+        "path": "inventory-003-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "bb50c5f0e22f58053b39c716685ef13aad18a01707f727cc22f718dae1772674"
+      },
+      {
+        "path": "inventory-004-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-004-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-004-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-004-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-004-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+      },
+      {
+        "path": "inventory-004-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+      },
+      {
+        "path": "inventory-005-owner-1-materials.bin",
+        "bytes": 2200,
+        "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+      },
+      {
+        "path": "inventory-005-owner-2-materials.bin",
+        "bytes": 1598,
+        "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+      },
+      {
+        "path": "inventory-005-owner-3-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-005-parcels-float64.bin",
+        "bytes": 11560,
+        "sha256": "32198c436fa107299345f7ed7100ff69d5c6e8990fc97fcd0a7d72fe3cace351"
+      },
+      {
+        "path": "inventory-005-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "efd30ccb787a2d4d5424da64fbc80547ddf44b4e3ece7253642d53993ab54f11"
+      },
+      {
+        "path": "inventory-005-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "3afaf117c3ff7d02461730172096fbb84504bc1634bf1395ce38ce2513b25ad2"
+      }
+    ],
+    "mapping": "Original receipt paths are absolute scratch paths; each archived basename retains exact bytes and SHA256 for independent recount. No byte payload was regenerated from its reported count."
+  },
+  "limits": [
+    "Local native3b32f810 was built from ae263285 with GCC14 development toolchain drift. Godot4.7 and Rapier are exact pinned binaries. This is actual headless Workbench/native execution, not displayed Windows or official pinned hosted build credit.",
+    "Three-world bridge b0e8ecee and helper9baaaeaa are exact measured inputs. The final bridge3e193718 differs only in truthful success diagnostic wording; its separate original-nine compatibility run and future hosted exact-source receipts are distinct evidence.",
+    "Earlier timed-erasure prototypes can create different fragment geometries and include a165-check coverage failure with201 ticks and no group refusal. Those are not group qualification; fixed paused-authoring removes that input timing variation.",
+    "No owner physical acceptance, full integrated campaign, Ready admission, runtime publication or merge is claimed."
+  ]
+}

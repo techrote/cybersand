@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "expected": "DestinationUnavailable after original refusal and bounded tiny upward correction; journal remains private/pending, material and tick unchanged",
+      "mode": 0
+    },
+    {
+      "expected": "Same initial source189,430 refusal; exact prior body1 pose accepts with no relocation or tick, preserving all Water quantity",
+      "mode": 1
+    },
+    {
+      "expected": "Recorded tick119 source220,461,97 reservations,18587 probes; coupled owners1,3 exact prior native pose accepts, actual outsider2 unchanged,2 conservative relocations and unchanged Water quantity/tick",
+      "mode": 2
+    }
+  ],
+  "executed": {
+    "build_returncode": 0,
+    "build_seconds": 7.786647693999839,
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-I",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/source/native/include",
+      "/workspace/scratch/6a8f33b896e6/cybersand-dense/docs/audits/objectshard-m4-resilience-001/fixtures/test_eroded_native_reconstruction.cpp",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/world.o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/material_rules.o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/scheduler_geometry.o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/settled_world_discovery.o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/object_shard.o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/object_shard_coordinator.o",
+      "-o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_eroded_native_reconstruction_final"
+    ],
+    "elapsed_seconds": 0.8207036090007023,
+    "executable_sha256": "7c1cfce8b1de032f81a373472df2d6da8d19299ae967b0ecfb613b518e02cd4e",
+    "fixture_sha256": "801a1921dfc5ee7b185f918b5cbbfd3f343c4bca5314e03c4b9faaa02ad28f6f",
+    "log_sha256": "32444eb6e43756db82c345f1948555726885b0b5ee79f5a1e17fea839e886cfe",
+    "objects_sha256": {
+      "material_rules.o": "f6c059e5fd9a45842331d8a9878958950aa0ee2b88192bdaedde065271dd0898",
+      "object_shard.o": "212e1072f9f2c0dd78eb898fea3cbe00642bc8885c6eabeeae830befc6c2b7f6",
+      "object_shard_coordinator.o": "bff51789bafac129dc9c8b75b950391721d6602bdac34250c8ded4632b47c590",
+      "scheduler_geometry.o": "1f6b8d27eb3299a9a10ec8c70c185cca1e505d2d627a40614c69f4b4e9b4ab91",
+      "settled_world_discovery.o": "da4c532abf0848edd872fbe221940fa0b2e68951ae261bc9d33fcb1f3315b7d9",
+      "world.o": "4a376a7f17c3ab76a00183fe97b4c382d9bd7b697014bfd92a38fc4a6487e3c1"
+    },
+    "returncode": 0,
+    "source_input_digest": "2bce0c19dc5704f4fb9797524e0679628213a19edc08ca607fdad1feffe64936"
+  },
+  "fixture": "docs/audits/objectshard-m4-resilience-001/fixtures/test_eroded_native_reconstruction.cpp",
+  "fixture_sha256": "801a1921dfc5ee7b185f918b5cbbfd3f343c4bca5314e03c4b9faaa02ad28f6f",
+  "independent_build_command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "native/include",
+    "docs/audits/objectshard-m4-resilience-001/fixtures/test_eroded_native_reconstruction.cpp",
+    "native/src/world.cpp",
+    "native/src/material_rules.cpp",
+    "native/src/scheduler_geometry.cpp",
+    "native/src/settled_world_discovery.cpp",
+    "native/src/object_shard.cpp",
+    "native/src/object_shard_coordinator.cpp",
+    "-o",
+    "/tmp/objectshard-eroded-native-reconstruction"
+  ],
+  "initial_iterative_execution": {
+    "build_elapsed_seconds": 8.550684530999206,
+    "build_returncode": 0,
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-I",
+      "/workspace/scratch/6a8f33b896e6/cybersand-dense/native/include",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_eroded_native_reconstruction.cpp",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-native/object_shard_coordinator.o",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c/objects/material_rules.o",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c/objects/object_shard.o",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c/objects/scheduler_geometry.o",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c/objects/settled_world_discovery.o",
+      "/workspace/scratch/6a8f33b896e6/dense-journal-qualified-native/20261130T045000.882309Z-a0e636be167c/objects/world.o",
+      "-o",
+      "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_eroded_native_reconstruction"
+    ],
+    "elapsed_seconds": 0.7164578739993885,
+    "executable_sha256": "a5421c6bc992d7045894f91fff85ff7fa690f4418c8ab11d6684eccefb019cc6",
+    "fixture_sha256": "801a1921dfc5ee7b185f918b5cbbfd3f343c4bca5314e03c4b9faaa02ad28f6f",
+    "log_sha256": "32444eb6e43756db82c345f1948555726885b0b5ee79f5a1e17fea839e886cfe",
+    "qualification_limit": "The first exploratory link used an object path while the explicit roster-bound rebuild was completing. Its output is retained but not used to qualify final production identity; the final execution below links only verified fresh objects from one frozen source snapshot.",
+    "returncode": 0,
+    "scope": "Native-only exact structural geometry/recorded pose reconstruction against a conservative authored dense basin. Original Water state and other tick126 prior poses were not captured. No actual Rapier replay claim."
+  },
+  "input_evidence": [
+    {
+      "scope": "tick126 retained geometry derived from authored bytes and observed edit targets, seeded at recorded current body poses; body1 before pose recorded",
+      "sha256": "3a06d1fa7e22e605963cddef57860545359a9b294ae5da8e268ee400aa3ea087",
+      "source": "motion-evidence/eroded-geometry-reconstruction.json"
+    },
+    {
+      "scope": "tick119 complete native structural frame plus actual physics body geometry/poses; world_pixels_included=false",
+      "sha256": "dc0a6a1d6f49cfbee8c5bc605d293607fa91f2979ab2375769d4a577fc2dec73",
+      "source": "qualification-evidence/post-erasure-contact-floor-only/failure-geometry.json"
+    }
+  ],
+  "run_command": [
+    "/tmp/objectshard-eroded-native-reconstruction"
+  ],
+  "run_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "schema": "objectshard-native-reconstruction-v1",
+  "scope": "Native-only exact retained structural geometry and pose values with a conservative, explicitly authored finite dense Water basin. Neither retained capture contains the original complete dynamic Water state; the tick126 capture also lacks prior poses for unrelated bodies. This is not a deterministic owner checkpoint or Rapier replay.",
+  "timeout_seconds": 120
+}

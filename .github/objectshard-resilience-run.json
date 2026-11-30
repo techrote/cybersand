@@ -1,27 +1,7 @@
 {
   "schema": "objectshard-m4-resilience-campaign-v1",
-  "request_sequence": 3,
-  "phase": "retained",
-  "runtime_source": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
-  "retained_runtime": {
-    "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8",
-    "run_id": 46361405820,
-    "run_attempt": 1,
-    "artifacts": {
-      "linux": {
-        "id": 15351345671,
-        "job_id": 141657155346,
-        "name": "objectshard-resilience-runtime-linux-46361405820-1",
-        "sha256": "853c13acf2a77a4c421e366dd6f29d64e2e83ecdb64278e2664344ae0a804666"
-      },
-      "windows": {
-        "id": 15350577277,
-        "job_id": 141657155649,
-        "name": "objectshard-resilience-runtime-windows-46361405820-1",
-        "sha256": "d7fbe983fae1d47131f3d3f8f1c90a809aff05816aaeef0cccaa0367a0253114"
-      }
-    }
-  },
+  "request_sequence": 4,
+  "phase": "build",
   "full_integrated_qualification": "deferred until owner physical retest",
   "runtime_publication": false,
   "merge_authorized": false

@@ -102,6 +102,85 @@ func _run() -> void:
 	expect(worker._m4_control_queue.is_empty(),"all negative admissions leave the owner queue untouched")
 	expect(worker.object_shard_submit_owner_control("constrain_motion",values).get("ok",false),"only exact authenticated correction is queued")
 	expect(worker._m4_control_queue.size()==1 and worker._m4_motion_lease==21,"admission retains the original unresolved interval lease")
+	worker._m4_control_queue.clear()
+	# A physical owner may prove a connected structural group. These are still
+	# only protocol values: native material and real simultaneous sweeps have
+	# independent executable witnesses. Old targets come from worker-held native
+	# state, never from a caller's asserted physical target dictionary.
+	var native_other: Dictionary = before.duplicate(true)
+	native_other.id=6; native_other.x=41.5; native_other.y=19.5
+	var native_shards: Array = []
+	for target: Dictionary in [before,native_other]:
+		var shard: Dictionary=target.duplicate(true)
+		shard.position_x=target.x; shard.position_y=target.y
+		shard.geometry_pending=false
+		native_shards.append(shard)
+	var native_frame := {"session":3,"tick":17,"quarantined":false,"shards":native_shards}
+	var outsider: Dictionary=other.duplicate(true)
+	outsider.id=9; outsider.x=75.0
+	var group_original: Array=[attempted,other,outsider]
+	var corrected_other: Dictionary=native_other.duplicate(true)
+	corrected_other.pose_serial=20; corrected_other.vx=0.0; corrected_other.vy=0.0; corrected_other.angular_velocity=0.0
+	var corrected_outsider: Dictionary=outsider.duplicate(true)
+	corrected_outsider.pose_serial=20
+	var group_actual: Array=[corrected,corrected_other,corrected_outsider]
+	var group_ids: Array=[2,6]
+	var group_policy: String="previous_native_pose_group"
+	expect(Recovery.constrained_poses(group_original,group_actual,proof,group_policy,group_ids,native_frame),
+		"explicit pair stops at independently held exact native poses and leaves third body unchanged")
+	for bad_ids: Array in [[],[2],[2,2],[6,2],[2,6,6],[6,9],[2,0],[2,6.0],[2,6,99]]:
+		expect(not Recovery.constrained_poses(group_original,group_actual,proof,group_policy,bad_ids,native_frame),
+			"missing, duplicate, unsorted, noninteger or foreign group identities refuse: "+str(bad_ids))
+	expect(not Recovery.constrained_poses(originals,actual,proof,"previous_native_pose",[2],native_frame),
+		"single-body policy cannot accept an unrecognized group field")
+	for field: String in ["x","y","rotation","vx","vy","angular_velocity"]:
+		var bad: Array=group_actual.duplicate(true)
+		bad[1][field]+=0.01
+		expect(not Recovery.constrained_poses(group_original,bad,proof,group_policy,group_ids,native_frame),
+			"group member cannot choose a different target or retain velocity: "+field)
+	for field: String in ["x","y","rotation","vx","vy","angular_velocity"]:
+		var bad: Array=group_actual.duplicate(true)
+		bad[2][field]+=0.01
+		expect(not Recovery.constrained_poses(group_original,bad,proof,group_policy,group_ids,native_frame),
+			"unrelated third body remains unchanged under group policy: "+field)
+	for field: String in ["position_x","position_y","rotation","geometry_revision","body_generation","pose_serial"]:
+		var bad: Dictionary=native_frame.duplicate(true)
+		bad.shards[1][field]+=1
+		expect(not Recovery.constrained_poses(group_original,group_actual,proof,group_policy,group_ids,bad),
+			"group targets bind independently held native identity and pose: "+field)
+	for field: String in ["session","tick"]:
+		var bad: Dictionary=native_frame.duplicate(true); bad[field]+=1
+		expect(not Recovery.constrained_poses(group_original,group_actual,proof,group_policy,group_ids,bad),
+			"foreign native frame cannot authorize a coupled return: "+field)
+	for field: String in ["quarantined","geometry_pending"]:
+		var bad: Dictionary=native_frame.duplicate(true)
+		if field=="quarantined": bad[field]=true
+		else: bad.shards[1][field]=true
+		expect(not Recovery.constrained_poses(group_original,group_actual,proof,group_policy,group_ids,bad),
+			"native ownership/geometry barriers remain closed for groups: "+field)
+	worker._m4_constraint_rejection.poses=group_original
+	worker._m4_last_frame=native_frame
+	var group_values: Dictionary=values.duplicate(true)
+	group_values.poses=group_actual
+	group_values.constraint_policy=group_policy
+	group_values.constraint_owner_ids=group_ids
+	worker._m4_constrained_bodies[6]=true
+	expect(not worker.object_shard_submit_owner_control("constrain_motion",group_values).get("ok",false),
+		"already constrained neighbor cannot be reprocessed through another group")
+	worker._m4_constrained_bodies.clear()
+	worker._m4_constraint_rejection.result.motion_diagnostic.contact_history_constrained_owners=[9]
+	expect(not worker.object_shard_submit_owner_control("constrain_motion",group_values).get("ok",false),
+		"native and worker cumulative constraint membership must agree")
+	worker._m4_constraint_rejection.result.motion_diagnostic.contact_history_constrained_owners=[]
+	var bad_group: Dictionary=group_values.duplicate(true)
+	bad_group.workbench_sample={"states":PackedFloat64Array([1.0])}
+	expect(not worker.object_shard_submit_owner_control("constrain_motion",bad_group).get("ok",false),
+		"coupled constraint cannot replay the already applied actor sample")
+	expect(worker._m4_control_queue.is_empty(),"group negative admissions preserve empty queue and original lease")
+	expect(worker.object_shard_submit_owner_control("constrain_motion",group_values).get("ok",false),
+		"exact explicit group with independent native target proof is admitted once")
+	expect(worker._m4_control_queue.size()==1 and worker._m4_motion_lease==21,
+		"coupled admission preserves the original unresolved interval rather than retrying it")
 	# This is a value-admission test: no simulated native result, physics step,
 	# semantic tick or material mutation is supplied as a successful witness.
 	worker._m4_live = false

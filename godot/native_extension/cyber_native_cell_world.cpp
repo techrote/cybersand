@@ -174,7 +174,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
     ClassDB::bind_method(D_METHOD("object_shard_acknowledge", "receipt"), &CyberNativeCellWorld::object_shard_acknowledge);
     ClassDB::bind_method(D_METHOD("object_shard_accept_motion", "poses"), &CyberNativeCellWorld::object_shard_accept_motion);
-    ClassDB::bind_method(D_METHOD("object_shard_constrain_motion", "poses", "policy"), &CyberNativeCellWorld::object_shard_constrain_motion);
+    ClassDB::bind_method(D_METHOD("object_shard_constrain_motion", "poses", "policy", "owner_ids"),
+        &CyberNativeCellWorld::object_shard_constrain_motion, DEFVAL(Array()));
     ClassDB::bind_method(D_METHOD("object_shard_accept_workbench_motion", "poses", "states", "geometry", "bodies", "session", "epoch"),
         &CyberNativeCellWorld::object_shard_accept_workbench_motion);
     ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
@@ -698,10 +699,11 @@ Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) 
     if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
     return result;
 }
-Dictionary CyberNativeCellWorld::object_shard_constrain_motion(const Array& poses, const String& policy) {
+Dictionary CyberNativeCellWorld::object_shard_constrain_motion(const Array& poses, const String& policy,
+        const Array& owner_ids) {
     if (!shard_owner()) return {};
     const auto before=shard_lab_->coordinator_->world_material_revision();
-    auto result=shard_lab_->constrain_motion(poses,policy);
+    auto result=shard_lab_->constrain_motion(poses,policy,owner_ids);
     if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
     return result;
 }

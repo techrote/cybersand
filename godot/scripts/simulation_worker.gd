@@ -2059,11 +2059,17 @@ func _m4_constraint_request_valid(values: Dictionary) -> bool:
 	var receipt: Dictionary = _m4_constraint_rejection.get("result", {})
 	if not M4MotionRecovery.reversible_displacement(receipt): return false
 	var proof: Dictionary = receipt.motion_diagnostic
-	var id: int = int(proof.before.id)
-	if _m4_constrained_bodies.has(id) or _m4_constrained_bodies.size() >= M4MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT:
-		return false
+	var policy: String = str(values.get("constraint_policy","previous_native_pose"))
+	var owner_ids: Variant = values.get("constraint_owner_ids",[])
+	var members: Array[int] = M4MotionRecovery.constraint_owner_ids(proof,policy,owner_ids)
+	if members.is_empty() or _m4_constrained_bodies.size()+members.size()>M4MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT: return false
+	for id: int in members:
+		if _m4_constrained_bodies.has(id): return false
+	var previous_members: Array = _m4_constrained_bodies.keys()
+	previous_members.sort()
+	if proof.get("contact_history_constrained_owners",[])!=previous_members: return false
 	return values.get("poses") is Array and M4MotionRecovery.constrained_poses(
-		_m4_constraint_rejection.get("poses", []), values.poses, proof,str(values.get("constraint_policy","previous_native_pose")))
+		_m4_constraint_rejection.get("poses", []), values.poses, proof,policy,owner_ids,_m4_last_frame)
 
 func _m4_drain_controls(segment_only: bool = false) -> void:
 	if not _m4_live:
@@ -2119,9 +2125,13 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 			_mutex.lock()
 			var constraint_valid: bool = _m4_constraint_request_valid(values)
 			var responsible: int = 0
+			var constraint_members: Array[int] = []
 			if constraint_valid:
 				responsible = int(_m4_constraint_rejection.result.motion_diagnostic.before.id)
-				_m4_constrained_bodies[responsible] = true
+				constraint_members = M4MotionRecovery.constraint_owner_ids(
+					_m4_constraint_rejection.result.motion_diagnostic,
+					str(values.get("constraint_policy","previous_native_pose")),values.get("constraint_owner_ids",[]))
+				for id: int in constraint_members: _m4_constrained_bodies[id] = true
 				_m4_constraint_controls += 1
 			_mutex.unlock()
 			if constraint_valid and _world.has_method(&"object_shard_constrain_motion"):
@@ -2130,10 +2140,11 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 				# The dedicated native continuation also preserves the original
 				# actual contact excursion and samples the real correction once.
 				result = _world.object_shard_constrain_motion(values.poses,
-					str(values.get("constraint_policy","previous_native_pose")))
+					str(values.get("constraint_policy","previous_native_pose")),values.get("constraint_owner_ids",[]))
 				result["workbench_sample_preserved"] = true
 				result["resolved_control_serial"] = values.rejected_control_serial
 				result["constraint_body_id"] = responsible
+				result["constraint_owner_ids"] = constraint_members
 		elif command == "retire":
 			_m4_retire_owner("ExplicitM4Retirement")
 			result = {"ok":not _m4_live,"outcome":"M4OwnerRetired" if not _m4_live else "LiveInventoryRetirementRefused"}

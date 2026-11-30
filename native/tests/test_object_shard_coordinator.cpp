@@ -2055,8 +2055,9 @@ void m4_dense_refusal_boundary_is_repeatable_and_conservative() {
 
 void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure() {
     namespace chemistry=material_lifecycle;
-    for (const int mode:{0,1,2}) {
-        const bool fire=mode==1, force_capacity=mode==2;
+    for (const int mode:{0,1,2,3,4,5,6,7}) {
+        const bool fire=mode==1 || mode==4 || mode==7, force_capacity=mode==2 || mode==5;
+        const bool coupled=mode>=3 && mode<6, sequential_group=mode>=6;
         WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
         World owner(wc);const RectI64 domain{0,0,128,96};
         owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
@@ -2091,6 +2092,7 @@ void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure()
         const auto tick=owner.completed_tick_index();const auto revision=attached.world_material_revision();
         const auto baseline=owner.quantity_ledger();const auto sequence=CoordinatorTestAccess::next_exposure(attached);
         auto actual=next_poses(attached);CHECK(actual.size()==3);if (actual.size()!=3) continue;
+        const auto native_before=actual;
         const auto excursion_before=actual[2];
         actual[0].x+=.25;actual[0].y+=.25;actual[1].x+=.25;actual[1].y+=.25;actual[2].x+=4;
         std::printf("M4_CONTACT_EXCURSION_SETUP {\"mode\":%d,\"first\":[%g,%g],\"excursion_body\":[%g,%g],\"fire_cells\":%llu}\n",
@@ -2123,11 +2125,49 @@ void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure()
         auto corrected=actual;for (auto& pose:corrected) ++pose.pose_serial;
         corrected[0].x=proof.before.x;corrected[0].y=proof.before.y;corrected[0].rotation=proof.before.rotation;
         corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;corrected[0].sleeping=false;
+        const std::array<std::uint64_t,2> members{actual[0].shard.id,actual[1].shard.id};
+        if (coupled) {
+            corrected[1].x=native_before[1].x;corrected[1].y=native_before[1].y;
+            corrected[1].rotation=native_before[1].rotation;
+            corrected[1].vx=0;corrected[1].vy=0;corrected[1].angular_velocity=0;corrected[1].sleeping=false;
+            const auto invalid=[&](std::span<const PoseSample> values,std::span<const std::uint64_t> ids) {
+                CHECK(attached.constrain_motion(values,MotionConstraintPolicy::PreviousNativePoseGroup,ids).outcome==Outcome::Fenced);
+                const auto retained=attached.motion_diagnostic();
+                CHECK(retained.contact_history_pending && !retained.contact_history_blocked &&
+                    retained.contact_history_constrained_count==0 && retained.contact_history_segments==1);
+                CHECK(CoordinatorTestAccess::exposures(attached).empty() &&
+                    CoordinatorTestAccess::next_exposure(attached)==sequence);
+                CHECK(owner.quantity_ledger()==baseline && owner.completed_tick_index()==tick &&
+                    attached.world_material_revision()==revision);
+            };
+            const std::array<std::uint64_t,2> reversed{members[1],members[0]};
+            const std::array<std::uint64_t,2> duplicate{members[0],members[0]};
+            const std::array<std::uint64_t,2> missing_responsible{members[1],actual[2].shard.id};
+            const std::array<std::uint64_t,2> foreign{members[0],UINT64_MAX};
+            const std::array<std::uint64_t,1> singleton{members[0]};
+            std::array<std::uint64_t,17> oversized{};
+            for (std::size_t at=0;at<oversized.size();++at) oversized[at]=at+1;
+            invalid(corrected,reversed);invalid(corrected,duplicate);invalid(corrected,missing_responsible);
+            invalid(corrected,foreign);invalid(corrected,singleton);invalid(corrected,oversized);
+            auto malformed=corrected;malformed[1].x+=.01;invalid(malformed,members);
+            malformed=corrected;malformed[1].vx=1;invalid(malformed,members);
+            malformed=corrected;malformed[2].x+=.01;invalid(malformed,members);
+            malformed=corrected;malformed[2]=malformed[1];invalid(malformed,members);
+            malformed=corrected;for (auto& pose:malformed) --pose.pose_serial;invalid(malformed,members);
+            malformed.resize(OwnerReadback::kBodySlots+1);invalid(malformed,members);
+            CHECK(attached.constrain_motion(corrected,MotionConstraintPolicy::PreviousNativePose,members).outcome==Outcome::Fenced);
+            CHECK(attached.motion_diagnostic().contact_history_constrained_count==0);
+        }
+        const auto apply_constraint=[&] {
+            return coupled ? attached.constrain_motion(corrected,MotionConstraintPolicy::PreviousNativePoseGroup,members) :
+                attached.constrain_motion(corrected);
+        };
         if (force_capacity) {
             auto capacity=CoordinatorTestAccess::remove_exposure_capacity(attached);
-            CHECK(attached.constrain_motion(corrected).outcome==Outcome::Capacity);
+            CHECK(apply_constraint().outcome==Outcome::Capacity);
             const auto blocked=attached.motion_diagnostic();
             CHECK(blocked.contact_history_pending && blocked.contact_history_blocked && !blocked.recoverable);
+            CHECK(blocked.contact_history_constrained_count==(coupled ? 2U : 1U));
             CHECK(CoordinatorTestAccess::exposures(attached).empty() && attached.accounting().accepted_exposures==0);
             CHECK(attached.paused() && attached.begin_owner_world_tick().outcome==Outcome::Fenced);
             CHECK(attached.accept_motion(corrected).outcome==Outcome::Fenced);
@@ -2136,22 +2176,37 @@ void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure()
             CHECK(owner.completed_tick_index()==tick && attached.world_material_revision()==revision);
             continue;
         }
-        CHECK(attached.constrain_motion(corrected).outcome==Outcome::Capacity);
-        const auto second=attached.motion_diagnostic();
-        CHECK(second.recoverable && second.shard!=proof.shard && second.contact_history_segments==2);
-        CHECK(second.contact_history_exposures==proof.contact_history_exposures);
-        CHECK(CoordinatorTestAccess::exposures(attached).empty() && CoordinatorTestAccess::next_exposure(attached)==sequence);
-        for (auto& pose:corrected) {
-            ++pose.pose_serial;
-            if (pose.shard==second.shard) {
-                pose.x=second.before.x;pose.y=second.before.y;pose.rotation=second.before.rotation;
-                pose.vx=0;pose.vy=0;pose.angular_velocity=0;pose.sleeping=false;
+        if (coupled) {
+            CHECK(apply_constraint().outcome==Outcome::Accepted);
+        } else {
+            CHECK(attached.constrain_motion(corrected).outcome==Outcome::Capacity);
+            const auto second=attached.motion_diagnostic();
+            CHECK(second.recoverable && second.shard!=proof.shard && second.contact_history_segments==2);
+            CHECK(second.contact_history_exposures==proof.contact_history_exposures);
+            CHECK(CoordinatorTestAccess::exposures(attached).empty() && CoordinatorTestAccess::next_exposure(attached)==sequence);
+            for (auto& pose:corrected) {
+                ++pose.pose_serial;
+                if (pose.shard==second.shard) {
+                    pose.x=second.before.x;pose.y=second.before.y;pose.rotation=second.before.rotation;
+                    pose.vx=0;pose.vy=0;pose.angular_velocity=0;pose.sleeping=false;
+                }
             }
+            if (sequential_group) {
+                corrected[2].x=native_before[2].x;corrected[2].y=native_before[2].y;
+                corrected[2].rotation=native_before[2].rotation;
+                corrected[2].vx=0;corrected[2].vy=0;corrected[2].angular_velocity=0;corrected[2].sleeping=false;
+                const std::array<std::uint64_t,2> final_group{actual[1].shard.id,actual[2].shard.id};
+                CHECK(attached.constrain_motion(corrected,MotionConstraintPolicy::PreviousNativePoseGroup,final_group).outcome==Outcome::Accepted);
+            } else CHECK(attached.constrain_motion(corrected).outcome==Outcome::Accepted);
         }
-        CHECK(attached.constrain_motion(corrected).outcome==Outcome::Accepted);
         const auto committed=attached.motion_diagnostic();
         CHECK(committed.contact_history_committed && !committed.contact_history_pending && !attached.paused());
-        CHECK(committed.contact_history_exposures==proof.contact_history_exposures && committed.contact_history_segments==3);
+        CHECK(committed.contact_history_exposures==proof.contact_history_exposures &&
+            committed.contact_history_segments==(coupled ? 2U : 3U));
+        CHECK(committed.contact_history_constrained_count==(sequential_group ? 3U : 2U) &&
+            committed.contact_history_constrained_owners[0]==members[0] &&
+            committed.contact_history_constrained_owners[1]==members[1]);
+        if (sequential_group) CHECK(committed.contact_history_constrained_owners[2]==actual[2].shard.id);
         CHECK(committed.contact_history_origin_pose_serial==actual[0].pose_serial);
         CHECK(attached.accounting().accepted_exposures==proof.contact_history_exposures);
         CHECK(CoordinatorTestAccess::next_exposure(attached)==sequence+proof.contact_history_exposures);
@@ -2163,6 +2218,7 @@ void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure()
         CHECK(owner.quantity_ledger().material_cells==baseline.material_cells);
         CHECK(owner.completed_tick_index()==tick && attached.world_material_revision()==revision);
         CHECK(attached.constrain_motion(corrected).outcome==Outcome::Fenced);
+        CHECK(attached.constrain_motion(corrected,MotionConstraintPolicy::PreviousNativePoseGroup,members).outcome==Outcome::Fenced);
         for (int n=0;n<(fire ? 1 : 2);++n) {
             CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
             CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
@@ -2194,6 +2250,9 @@ void m4_sequential_constraints_keep_exact_responsible_body_and_one_history() {
     for (int repetition=0;repetition<12;++repetition) {
         auto actual=next_poses(attached);
         for (auto& pose:actual) {pose.x+=.25;pose.y+=.25;}
+        // Alternate the first row-major refusal so cumulative membership must
+        // be serialized in ID order rather than constraint arrival order.
+        if (repetition%2) actual[0].y+=1.0;
         CHECK(attached.accept_motion(actual).outcome==Outcome::DestinationUnavailable);
         auto proof=attached.motion_diagnostic();const auto first=proof.shard;
         CHECK(proof.recoverable && proof.contact_history_segments==1);
@@ -2216,6 +2275,21 @@ void m4_sequential_constraints_keep_exact_responsible_body_and_one_history() {
             CHECK(proof.contact_history_segments==static_cast<unsigned>(correction+2));
             CHECK(proof.contact_history_pending==(correction==0));
             CHECK(proof.contact_history_committed==(correction==1));
+            CHECK(proof.contact_history_constrained_count==static_cast<unsigned>(correction+1));
+            if (correction==0) {
+                CHECK(proof.contact_history_constrained_owners[0]==first.id);
+                const auto second_proof=proof;
+                auto repeated=actual;for (auto& pose:repeated) ++pose.pose_serial;
+                const std::array<std::uint64_t,2> repeated_group{actual[0].shard.id,actual[1].shard.id};
+                CHECK(attached.constrain_motion(repeated,MotionConstraintPolicy::PreviousNativePoseGroup,repeated_group).outcome==Outcome::Fenced);
+                CHECK(attached.motion_diagnostic().contact_history_constrained_count==1 &&
+                    attached.motion_diagnostic().contact_history_constrained_owners[0]==first.id &&
+                    attached.motion_diagnostic().contact_history_segments==2);
+                proof=second_proof;
+            } else {
+                CHECK(proof.contact_history_constrained_owners[0]==actual[0].shard.id &&
+                    proof.contact_history_constrained_owners[1]==actual[1].shard.id);
+            }
         }
         CHECK(!attached.paused() && owner.completed_tick_index()==tick);
         CHECK(owner.quantity_ledger().material_cells==baseline.material_cells);

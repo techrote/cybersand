@@ -1,0 +1,1151 @@
+{
+  "schema": "objectshard-m4-coupled-final-nine-v1",
+  "status": "All9 original focused cases executed and passed locally on final coupled production bytes; explicit10th fixed recipe is qualified separately.",
+  "inputs": {
+    "scope": "Nine original focused cases against final coupled recovery production bytes. Actual pinned Godot4.7/Rapier, GCC14 development native ae263285. Headless local compatibility, not Windows/displayed/final admission. Separate tenth fixed-pair test has its own339/0 exact prior diagnostic-wording input receipt.",
+    "files_sha256": {
+      "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+      "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+      "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+      "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+      "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65",
+      "godot/tests/test_object_shard_m4_motion_recovery.gd": "9cac5f0d9c504c7e4e75368f2fb26ad33faa6654cc6fe8968f956f2693c45733",
+      "godot/tests/test_object_shard_m4_completed_sample.gd": "43e88ce4002e98dbcfa1450b02ebce3073212bc26c1163aba225bf1de50d1272",
+      "godot/tests/test_object_shard_m4_resilience_fire.gd": "38d42243789c7276b28d3446d2155fe963ce55b10feeac7cb0eac53f7ed7d883",
+      "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+      "godot/tests/test_object_shard_m4_small_fragment_chain.gd": "5c5716689acc3c88af81f38936bc6c6d663be0d08f0da9c0a312094206925ef9",
+      "godot/tests/test_object_shard_m4_sparse_parent_motion.gd": "f526c3fad753550ccbbb936cb643960a48b84563ee185e8397dc77e9535dd18d",
+      "godot/tests/test_object_shard_m4_same_world_physical_chain.gd": "6221cb7f0a41cda8eea4fe0dc06a12b326f16cc9b3055b8d5b2398dc04d0e8c1",
+      "godot/tests/test_object_shard_m4_disabled_input.gd": "3e708a0e83820bab798a71fb5d87edd259df2317d3480db9fa67822f96fd2786"
+    },
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_build_source": "ae263285",
+    "started_unix": 1796026715.3814688
+  },
+  "execution": {
+    "cases": [
+      {
+        "name": "test_object_shard_m4_constraint_bridge",
+        "schema": "objectshard-m4-constraint-bridge-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 0.6676201190002757,
+        "log_sha256": "e3132570486e6905bb04ecf9e138d5bb13dcbcbcf3b30d07be09c1734562d164",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_constraint_bridge.gd"
+        ],
+        "passed": true,
+        "checks": 710,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_motion_recovery",
+        "schema": "objectshard-m4-motion-recovery-protocol-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 2.2718764259989257,
+        "log_sha256": "7326dda15ba906f519753de49ddd004f97457e3852342039db7a2f4d3ed6aa03",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_motion_recovery.gd"
+        ],
+        "passed": true,
+        "checks": 97,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_completed_sample",
+        "schema": "objectshard-m4-completed-sample-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 10.253305114998511,
+        "log_sha256": "3ed7cc18df9dd51b53ed1627a0ec95b116a8f1d6d57a46329dd652137bca5992",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_completed_sample.gd"
+        ],
+        "passed": true,
+        "checks": 109,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_resilience_fire",
+        "schema": "objectshard-m4-resilience-fire-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 12.554816719999508,
+        "log_sha256": "221766adde959b9d9d20d92ac9dbddb0b530df6d2a8dd5aed5f58f9196181b1a",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_resilience_fire.gd"
+        ],
+        "passed": true,
+        "checks": 12805,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_resilience",
+        "schema": "objectshard-m4-resilience-workbench-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 108.48905212099999,
+        "log_sha256": "24625dabfd2650561c7620dee7b6d8313e71c6e8332e08a5a98dc601864f6298",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_resilience.gd"
+        ],
+        "passed": true,
+        "checks": 4685,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_small_fragment_chain",
+        "schema": "objectshard-m4-small-fragment-native-chain-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 10.06079956999929,
+        "log_sha256": "416b665900c8292d1dde0cf28ec9520f08fb555d808fd92862e77eecd4098dba",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_small_fragment_chain.gd"
+        ],
+        "passed": true,
+        "checks": 8471,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_sparse_parent_motion",
+        "schema": "objectshard-m4-sparse-parent-motion-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 6.53696897699956,
+        "log_sha256": "52d1d000a2f8aabbac9ed5d06783eb8a9d8b8f391af9d0d76d5fe8588c1b366a",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_sparse_parent_motion.gd"
+        ],
+        "passed": true,
+        "checks": 6223,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_same_world_physical_chain",
+        "schema": "objectshard-m4-sameworld-rapier-physical-chain-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 0.7666566640000383,
+        "log_sha256": "10502ade11695f0a109adb0fa1c80fbfebf5be067212286766980745f7007917",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_same_world_physical_chain.gd"
+        ],
+        "passed": true,
+        "checks": 49,
+        "failures": []
+      },
+      {
+        "name": "test_object_shard_m4_disabled_input",
+        "schema": "objectshard-m4-disabled-input-v1",
+        "returncode": 0,
+        "timed_out": false,
+        "seconds": 9.156373284999063,
+        "log_sha256": "32deb2ab35917365beb05345f59dd5986bf6573f2ae28aa278e67151d26b103c",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+          "--audio-driver",
+          "Dummy",
+          "--script",
+          "res://tests/test_object_shard_m4_disabled_input.gd"
+        ],
+        "passed": true,
+        "checks": 11,
+        "failures": []
+      }
+    ],
+    "seconds": 161.19706086100086,
+    "all_nine_passed": true,
+    "checks": 33160,
+    "inputs_unchanged": true
+  },
+  "case_evidence_scopes": {
+    "test_object_shard_m4_constraint_bridge": "Real Rapier bodies/collisions/readbacks and adversarial guards, with explicitly supplied native proof fixtures; not native/material join by itself.",
+    "test_object_shard_m4_motion_recovery": "Value-only protocol/admission negatives; not physical or native execution.",
+    "remaining_seven": "Real pinned engine/native execution as each source-owned fixture describes; ordinary Workbench/full material join and displayed scope remain distinct."
+  },
+  "ordinary_workbench_cases": [
+    {
+      "kind": "water",
+      "native_ticks": [
+        24,
+        205
+      ],
+      "acknowledged_recovery_events_in_window": 341,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 188.616638183594,
+      "released_thermal_fragments": 0
+    },
+    {
+      "kind": "mixed",
+      "native_ticks": [
+        25,
+        206
+      ],
+      "acknowledged_recovery_events_in_window": 345,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 203.000915527344,
+      "released_thermal_fragments": 0
+    },
+    {
+      "kind": "exhausted",
+      "native_ticks": [
+        25,
+        50
+      ],
+      "acknowledged_recovery_events_in_window": 100,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 0.0,
+      "released_thermal_fragments": 0
+    },
+    {
+      "kind": "exhausted_multiple",
+      "native_ticks": [
+        27,
+        52
+      ],
+      "acknowledged_recovery_events_in_window": 300,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 0.0,
+      "released_thermal_fragments": 0
+    },
+    {
+      "kind": "water",
+      "native_ticks": [
+        24,
+        204
+      ],
+      "acknowledged_recovery_events_in_window": 337,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 188.616638183594,
+      "released_thermal_fragments": 0
+    },
+    {
+      "kind": "lava",
+      "native_ticks": [
+        23,
+        644
+      ],
+      "acknowledged_recovery_events_in_window": 0,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 244.275894165039,
+      "released_thermal_fragments": 7
+    },
+    {
+      "kind": "combined",
+      "native_ticks": [
+        24,
+        645
+      ],
+      "acknowledged_recovery_events_in_window": 0,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 226.052459716797,
+      "released_thermal_fragments": 9
+    },
+    {
+      "kind": "combined",
+      "native_ticks": [
+        24,
+        645
+      ],
+      "acknowledged_recovery_events_in_window": 0,
+      "failed_recovery_events_in_window": 0,
+      "held_reason": "",
+      "maximum_body_travel": 227.855255126953,
+      "released_thermal_fragments": 9
+    }
+  ],
+  "ordinary_workbench_recovery_events_in_windows": 1423,
+  "live_erosion": {
+    "actual_pointer_events": 28,
+    "input_to_publication_usec": 291858,
+    "input_timing_scope": "held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+    "removed_wood": 49,
+    "structural_removed": 49,
+    "terrain_removed": 106,
+    "structural_transactions": [
+      {
+        "geometry_revision": 2,
+        "removed": 1,
+        "source_pose_serial": 0,
+        "source_position": "(174, 232)",
+        "transaction": 2
+      },
+      {
+        "geometry_revision": 3,
+        "removed": 28,
+        "source_pose_serial": 12111,
+        "source_position": "(175, 233)",
+        "transaction": 5
+      },
+      {
+        "geometry_revision": 2,
+        "removed": 19,
+        "source_pose_serial": 12119,
+        "source_position": "(221, 264)",
+        "transaction": 8
+      },
+      {
+        "geometry_revision": 5,
+        "removed": 1,
+        "source_pose_serial": 12127,
+        "source_position": "(174, 234)",
+        "transaction": 9
+      }
+    ],
+    "terrain_transactions": 2,
+    "native_tick_before": 24,
+    "native_tick_at_gesture_completion": 30,
+    "native_tick_after": 30
+  },
+  "ordinary_water_admission": {
+    "actual_interval_at_input": {
+      "admitted": true,
+      "motion_lease": 2674,
+      "native_tick": 31,
+      "pending_serial": 15160,
+      "phase": "RealRapierInterval",
+      "physical_steps": 10697,
+      "physics_ready": false,
+      "started_usec": 106397280
+    },
+    "after_generation": 13,
+    "before_generation": 12,
+    "latency_is_advisory": true,
+    "paint_to_paused_receipt_usec": 80560,
+    "pending": 0,
+    "physical_receipt_wait_observed": true
+  },
+  "retained_logs": [
+    {
+      "case": "test_object_shard_m4_constraint_bridge",
+      "path": "logs/coupled-final-constraint_bridge.log.gz",
+      "raw_bytes": 76133,
+      "raw_sha256": "e3132570486e6905bb04ecf9e138d5bb13dcbcbcf3b30d07be09c1734562d164",
+      "compressed_bytes": 6662,
+      "compressed_sha256": "2cbd13337f84424c41e13aa25b8cf1a1f94ace4ecfdc6d01616c8692ab37e965"
+    },
+    {
+      "case": "test_object_shard_m4_motion_recovery",
+      "path": "logs/coupled-final-motion_recovery.log.gz",
+      "raw_bytes": 409,
+      "raw_sha256": "7326dda15ba906f519753de49ddd004f97457e3852342039db7a2f4d3ed6aa03",
+      "compressed_bytes": 307,
+      "compressed_sha256": "6b2ea8845caa5dcfd9eb3898d0bcc9dc14f488c2a20ddef150fa8321b4eb2d43"
+    },
+    {
+      "case": "test_object_shard_m4_completed_sample",
+      "path": "logs/coupled-final-completed_sample.log.gz",
+      "raw_bytes": 15021,
+      "raw_sha256": "3ed7cc18df9dd51b53ed1627a0ec95b116a8f1d6d57a46329dd652137bca5992",
+      "compressed_bytes": 3397,
+      "compressed_sha256": "2ecdb72b31d748cc66af2d986c771094cd258c66c0bc98fb36a6d7493c9082d3"
+    },
+    {
+      "case": "test_object_shard_m4_resilience_fire",
+      "path": "logs/coupled-final-resilience_fire.log.gz",
+      "raw_bytes": 4430,
+      "raw_sha256": "221766adde959b9d9d20d92ac9dbddb0b530df6d2a8dd5aed5f58f9196181b1a",
+      "compressed_bytes": 979,
+      "compressed_sha256": "b1177312666cc132cf6c1c84534ef172bedddab9c3f925904a4f01111ab09f95"
+    },
+    {
+      "case": "test_object_shard_m4_resilience",
+      "path": "logs/coupled-final-resilience.log.gz",
+      "raw_bytes": 5233011,
+      "raw_sha256": "24625dabfd2650561c7620dee7b6d8313e71c6e8332e08a5a98dc601864f6298",
+      "compressed_bytes": 200010,
+      "compressed_sha256": "72d7cd2e96cc40bc83ebe01e373236c020055019a58964041db5b62dea0fae0d"
+    },
+    {
+      "case": "test_object_shard_m4_small_fragment_chain",
+      "path": "logs/coupled-final-small_fragment_chain.log.gz",
+      "raw_bytes": 1823,
+      "raw_sha256": "416b665900c8292d1dde0cf28ec9520f08fb555d808fd92862e77eecd4098dba",
+      "compressed_bytes": 796,
+      "compressed_sha256": "224762e926f955c93afda9f2f534187d71cc3644d41fa6147160aa876f16dbc0"
+    },
+    {
+      "case": "test_object_shard_m4_sparse_parent_motion",
+      "path": "logs/coupled-final-sparse_parent_motion.log.gz",
+      "raw_bytes": 2578,
+      "raw_sha256": "52d1d000a2f8aabbac9ed5d06783eb8a9d8b8f391af9d0d76d5fe8588c1b366a",
+      "compressed_bytes": 929,
+      "compressed_sha256": "3085660c2158e114c406f17a462b0d6e7b70949fdd02ac561bb4056252b5f626"
+    },
+    {
+      "case": "test_object_shard_m4_same_world_physical_chain",
+      "path": "logs/coupled-final-same_world_physical_chain.log.gz",
+      "raw_bytes": 485,
+      "raw_sha256": "10502ade11695f0a109adb0fa1c80fbfebf5be067212286766980745f7007917",
+      "compressed_bytes": 353,
+      "compressed_sha256": "cfd0eacc4f2a59060903ec5944020034e588b777f671781e53ef1d185b6e3e33"
+    },
+    {
+      "case": "test_object_shard_m4_disabled_input",
+      "path": "logs/coupled-final-disabled_input.log.gz",
+      "raw_bytes": 1357,
+      "raw_sha256": "32deb2ab35917365beb05345f59dd5986bf6573f2ae28aa278e67151d26b103c",
+      "compressed_bytes": 656,
+      "compressed_sha256": "491645f92ddeeb704093addef4cdd7d3c87da5d9a53c1f31930adf6f657c3627"
+    }
+  ],
+  "raw_workbench_inventory": {
+    "path": "logs/coupled-final-workbench-raw-inventory.zip",
+    "bytes": 112460,
+    "sha256": "f42b6936e83d881e3d9601aa2e058e9422285f2a4fad57580255846056b409da",
+    "files": [
+      {
+        "path": "inventory-000-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-000-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-000-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "b765847077e5f87f2b755c3c16bb9dbe96de534806cdff380046f500043b45fe"
+      },
+      {
+        "path": "inventory-000-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "0f439d73346d5b09a48c7acbe9a36bbf953f8ae2a069f6273cf2f4a0e1dc6f3d"
+      },
+      {
+        "path": "inventory-001-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-001-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-001-parcels-float64.bin",
+        "bytes": 3000,
+        "sha256": "af58b75720d6a5c334a48694573696e4a2f18e2de358c9b5561394eabb64a8ef"
+      },
+      {
+        "path": "inventory-001-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "084c6773257cd34c376b6a6bd6731073dc4bde171180e32ff619fceaa89153f4"
+      },
+      {
+        "path": "inventory-001-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "52fb9b1fe9337487269c0b1591f4cff9701454a3f1ff6ee5f6190b6c514f3355"
+      },
+      {
+        "path": "inventory-002-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-002-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-002-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-002-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "9a5801eb8ea1d8e5698194b33b1a39900be3e973881182098ac57d849c526c6b"
+      },
+      {
+        "path": "inventory-002-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "daf87433b296d479eb567803ef60df7d392dc3c0a45cd5dc53445d36c3345b67"
+      },
+      {
+        "path": "inventory-003-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-003-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-003-parcels-float64.bin",
+        "bytes": 6440,
+        "sha256": "b31d4eacfd3ed341a1908d8d4f43681abc2177f6af41f110b4657ed52072bb38"
+      },
+      {
+        "path": "inventory-003-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "1c1fea66f4f3e6f4b1f011e0d4db46afa0d4a4257b1a98338b2c73c2077e725a"
+      },
+      {
+        "path": "inventory-003-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "e517cfe5ab0005e13349ed6addb49bad25a30b372c9aa9b48294bf11a4d0ca5b"
+      },
+      {
+        "path": "inventory-004-owner-1-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-004-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-004-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "3ad6863cd97fefde78b8de349ec42b5420a195d70d9a4c0e839d4245beba8e85"
+      },
+      {
+        "path": "inventory-004-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "184152a33b029a3854893f59a0995cbdc32595cf8103d5443eb96ad20f2fc09e"
+      },
+      {
+        "path": "inventory-005-owner-1-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-005-parcels-float64.bin",
+        "bytes": 80,
+        "sha256": "d097563c9de32aec7c17ae97a789bf8b77de8fd4cba9bea829c26adb54e4a76f"
+      },
+      {
+        "path": "inventory-005-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "5a5f5c9dd8f913bf5e3a3e760351189a333c288236a06b06b6a3773468d59b3d"
+      },
+      {
+        "path": "inventory-005-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "643cf00e74ff3ba9057aea5438902cf729558499ecb892195e9cebc9ba8ff779"
+      },
+      {
+        "path": "inventory-006-owner-1-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-006-owner-2-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-006-owner-3-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-006-parcels-float64.bin",
+        "bytes": 960,
+        "sha256": "1f5f3e707f6c036a329f767cb5fd68386437649201e395e698d6af69292bf803"
+      },
+      {
+        "path": "inventory-006-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "5cfe32220501affc16b94867ca9705a96103e2c7594f7f5815a1324ddbc5c338"
+      },
+      {
+        "path": "inventory-006-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "f5f27cdd651848eb7571c56c7df7b7132f498b58d75405143d6c8d7680363f69"
+      },
+      {
+        "path": "inventory-007-owner-1-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-007-owner-2-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-007-owner-3-materials.bin",
+        "bytes": 25,
+        "sha256": "58aea3f7b4b6fc83ba1344d1ec7afb2ece958d7caad70be7b006fa2f49827fec"
+      },
+      {
+        "path": "inventory-007-parcels-float64.bin",
+        "bytes": 40,
+        "sha256": "c2d1e7c1505505ae6962eb7a3ebb4208df0ad759b500e8e1513ef63a1a38f3d3"
+      },
+      {
+        "path": "inventory-007-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "e96574c7c3bba67a0d8bf4f4d3200e9eb44c4872a2ed9d46ec526a2b200341ed"
+      },
+      {
+        "path": "inventory-007-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "a7b7f6712dd5087a02c7e534f6b9dbe1979f4b435dacad29f45334a8877a739d"
+      },
+      {
+        "path": "inventory-008-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-008-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-008-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "b765847077e5f87f2b755c3c16bb9dbe96de534806cdff380046f500043b45fe"
+      },
+      {
+        "path": "inventory-008-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "0f439d73346d5b09a48c7acbe9a36bbf953f8ae2a069f6273cf2f4a0e1dc6f3d"
+      },
+      {
+        "path": "inventory-009-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-009-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-009-parcels-float64.bin",
+        "bytes": 2840,
+        "sha256": "c40da4cfdfdb156ed50acb4ff23e1c37ba9d941ef957f4a6d4794a28cf96b235"
+      },
+      {
+        "path": "inventory-009-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "8c3ed2b908d07d940616ec2f678a5c740c7e13d1366a661c18c9804b2cc7bda2"
+      },
+      {
+        "path": "inventory-009-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "29a6e240b2dcba49cb2a64d2ae64996e3ba34fb66692ef0166e0a2191608c0eb"
+      },
+      {
+        "path": "inventory-010-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "9789fadc8b870c709e9e8a84e05c5d6467b97817cec2ab72b0459c40c8480b95"
+      },
+      {
+        "path": "inventory-010-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      {
+        "path": "inventory-010-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-010-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "56fb1d15ae8927f5f4f4c0c7fe9856f4aa11ccc8eb0f24a93e5d4ff8ad96e4b6"
+      },
+      {
+        "path": "inventory-010-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "8bd13b61ccd66a5b0324b1001446216c44d2ca35582749ff10fff66c56c69aa8"
+      },
+      {
+        "path": "inventory-011-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      {
+        "path": "inventory-011-owner-10-materials.bin",
+        "bytes": 15,
+        "sha256": "526c6310d9ab29f36286e061e482e8148519f9cb40cf2c57c015fe25e3bbcc27"
+      },
+      {
+        "path": "inventory-011-owner-11-materials.bin",
+        "bytes": 9,
+        "sha256": "73c705c1df1a62acaa0986303d488e85b49435f8f6db38b256dde0e674efa78c"
+      },
+      {
+        "path": "inventory-011-owner-12-materials.bin",
+        "bytes": 16,
+        "sha256": "05af419cafc2334444fa6523c288e2cf84c6f24b9b45fccc9ea9668a93ccfeba"
+      },
+      {
+        "path": "inventory-011-owner-13-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-011-owner-14-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-011-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      {
+        "path": "inventory-011-owner-3-materials.bin",
+        "bytes": 98,
+        "sha256": "ca338e1d317243f654b16935d0f6c44e6eff735c89a7b7eb72b4670aa2478a65"
+      },
+      {
+        "path": "inventory-011-owner-4-materials.bin",
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      {
+        "path": "inventory-011-owner-5-materials.bin",
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      {
+        "path": "inventory-011-owner-6-materials.bin",
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      {
+        "path": "inventory-011-owner-7-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-011-owner-8-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-011-owner-9-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-011-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-011-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "d30670f61004482b8f066481e6970bd5c98be5768e074f7852ca72df5a2ca06f"
+      },
+      {
+        "path": "inventory-011-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "9fc9f2286df60ede96ae8525cf6b9a22c4399babde6d4627c313e7d1371d8340"
+      },
+      {
+        "path": "inventory-012-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "7f6f6077e903dae0ee06ee90670a38963c4871f67309b61838a5f0f28b1db840"
+      },
+      {
+        "path": "inventory-012-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      {
+        "path": "inventory-012-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-012-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "31342eb6d91acb4cc6a9ded24a54a47c7650315c59b5676aa857e00eab7a7560"
+      },
+      {
+        "path": "inventory-012-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "3073778972f6663133afd40196d54dc6358c7c8a7cc715bf771cbc49ff781770"
+      },
+      {
+        "path": "inventory-013-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      {
+        "path": "inventory-013-owner-10-materials.bin",
+        "bytes": 18,
+        "sha256": "520aa4b0cb0b91cc7f0565ca7b8c2bdbf5528ff8f197c0f6bf5594e52a497b94"
+      },
+      {
+        "path": "inventory-013-owner-11-materials.bin",
+        "bytes": 12,
+        "sha256": "3dddb1eee9e3831a9e1c7fa6453eff50bdf0538f7eda65de06b83a57eb7ec2aa"
+      },
+      {
+        "path": "inventory-013-owner-12-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-013-owner-13-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-013-owner-14-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-013-owner-15-materials.bin",
+        "bytes": 12,
+        "sha256": "931f7161a22d42e4087a5e4c41fadc3d889bcfe19a2b33c943001b418a1839d6"
+      },
+      {
+        "path": "inventory-013-owner-16-materials.bin",
+        "bytes": 9,
+        "sha256": "cdb032de4c6cb506da0606e0934e69ad1ae64773ffaa76f9d6e28192067c43cf"
+      },
+      {
+        "path": "inventory-013-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      {
+        "path": "inventory-013-owner-3-materials.bin",
+        "bytes": 98,
+        "sha256": "cacec8e07fd3737b5c1de0ef6e7d058f26d8364f238f98bf5baf59e32fcfb1ec"
+      },
+      {
+        "path": "inventory-013-owner-4-materials.bin",
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      {
+        "path": "inventory-013-owner-5-materials.bin",
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      {
+        "path": "inventory-013-owner-6-materials.bin",
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      {
+        "path": "inventory-013-owner-7-materials.bin",
+        "bytes": 16,
+        "sha256": "29a6c835cad942b92e79e87d6c9cc0b857e1f960e537a5e36abdc3df411a1d95"
+      },
+      {
+        "path": "inventory-013-owner-8-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-013-owner-9-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-013-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-013-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "ea62573129dc3079d27ff15cc3268f039419e414d81e22afef884a026b573827"
+      },
+      {
+        "path": "inventory-013-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "9ba320ec6ead236cfc9cfb227c7cea5e5d98bfdb218927fc206789a617030e96"
+      },
+      {
+        "path": "inventory-014-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "7f6f6077e903dae0ee06ee90670a38963c4871f67309b61838a5f0f28b1db840"
+      },
+      {
+        "path": "inventory-014-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "b5a051773476bb3b8397ebc0b8087045dcb0739189f91a81ebf594aadf9c7a77"
+      },
+      {
+        "path": "inventory-014-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-014-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "31342eb6d91acb4cc6a9ded24a54a47c7650315c59b5676aa857e00eab7a7560"
+      },
+      {
+        "path": "inventory-014-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "3073778972f6663133afd40196d54dc6358c7c8a7cc715bf771cbc49ff781770"
+      },
+      {
+        "path": "inventory-015-owner-1-materials.bin",
+        "bytes": 98,
+        "sha256": "7e78ccbfb74bfc022a85cf50288df2aa691c28e1646771e2ffcc4fa8b2f7f1fd"
+      },
+      {
+        "path": "inventory-015-owner-10-materials.bin",
+        "bytes": 18,
+        "sha256": "520aa4b0cb0b91cc7f0565ca7b8c2bdbf5528ff8f197c0f6bf5594e52a497b94"
+      },
+      {
+        "path": "inventory-015-owner-11-materials.bin",
+        "bytes": 12,
+        "sha256": "3dddb1eee9e3831a9e1c7fa6453eff50bdf0538f7eda65de06b83a57eb7ec2aa"
+      },
+      {
+        "path": "inventory-015-owner-12-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-015-owner-13-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-015-owner-14-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-015-owner-15-materials.bin",
+        "bytes": 12,
+        "sha256": "931f7161a22d42e4087a5e4c41fadc3d889bcfe19a2b33c943001b418a1839d6"
+      },
+      {
+        "path": "inventory-015-owner-16-materials.bin",
+        "bytes": 9,
+        "sha256": "cdb032de4c6cb506da0606e0934e69ad1ae64773ffaa76f9d6e28192067c43cf"
+      },
+      {
+        "path": "inventory-015-owner-2-materials.bin",
+        "bytes": 98,
+        "sha256": "c6fdb38ab90f34075c2f36df3415698f38484afcfa9b2f3c7ef3a57845f2ce62"
+      },
+      {
+        "path": "inventory-015-owner-3-materials.bin",
+        "bytes": 98,
+        "sha256": "cacec8e07fd3737b5c1de0ef6e7d058f26d8364f238f98bf5baf59e32fcfb1ec"
+      },
+      {
+        "path": "inventory-015-owner-4-materials.bin",
+        "bytes": 98,
+        "sha256": "383947eb81bafd7205143785cc2354549568edb75537f5d816eeb1a9327eed0a"
+      },
+      {
+        "path": "inventory-015-owner-5-materials.bin",
+        "bytes": 35,
+        "sha256": "099bd4bacdfaec54240e8e911bda5fef15ed51fb84285aa4c77ec74ad318f1c3"
+      },
+      {
+        "path": "inventory-015-owner-6-materials.bin",
+        "bytes": 21,
+        "sha256": "25c5b80304e60152d1999f495610634ebd07b0635a36ed1f649893468693381c"
+      },
+      {
+        "path": "inventory-015-owner-7-materials.bin",
+        "bytes": 16,
+        "sha256": "29a6c835cad942b92e79e87d6c9cc0b857e1f960e537a5e36abdc3df411a1d95"
+      },
+      {
+        "path": "inventory-015-owner-8-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-015-owner-9-materials.bin",
+        "bytes": 9,
+        "sha256": "fde666df544418c9cc1c2d036f1e0677658e66d56a2c40241290404e61567404"
+      },
+      {
+        "path": "inventory-015-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-015-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "e3518be2f29623b13b296380af0e359df3826759f1fd8079436d511461dd80bd"
+      },
+      {
+        "path": "inventory-015-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "658c872d9eabbbc97d85c89028af8f9a62baa9175ce3ccf3582d942f33be00e3"
+      },
+      {
+        "path": "inventory-016-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd"
+      },
+      {
+        "path": "inventory-016-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-016-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "b765847077e5f87f2b755c3c16bb9dbe96de534806cdff380046f500043b45fe"
+      },
+      {
+        "path": "inventory-016-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "0f439d73346d5b09a48c7acbe9a36bbf953f8ae2a069f6273cf2f4a0e1dc6f3d"
+      },
+      {
+        "path": "inventory-017-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "21e55f7f807bb235dd4a3f02f4b8a4623f3fb3ad309695e93d3fb31dfdaec5c9"
+      },
+      {
+        "path": "inventory-017-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-017-owner-3-materials.bin",
+        "bytes": 1715,
+        "sha256": "b6f9327bd15d4ab5c30e4d3f729403edacbdd81b70e0367c3fb2e0742e1ddaed"
+      },
+      {
+        "path": "inventory-017-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-017-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "d3f4de6f7bf0c8d1192fc82210122dee6e7b39511aaa7bed254bd55905a53771"
+      },
+      {
+        "path": "inventory-017-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "4ad833be4eb7fa3737ec089129b970e42f7fa6e22983222d37b2bff172f9f9b4"
+      },
+      {
+        "path": "inventory-018-owner-1-materials.bin",
+        "bytes": 2300,
+        "sha256": "21e55f7f807bb235dd4a3f02f4b8a4623f3fb3ad309695e93d3fb31dfdaec5c9"
+      },
+      {
+        "path": "inventory-018-owner-2-materials.bin",
+        "bytes": 12,
+        "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+      },
+      {
+        "path": "inventory-018-owner-3-materials.bin",
+        "bytes": 1715,
+        "sha256": "b6f9327bd15d4ab5c30e4d3f729403edacbdd81b70e0367c3fb2e0742e1ddaed"
+      },
+      {
+        "path": "inventory-018-parcels-float64.bin",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "inventory-018-rendered-rg8.bin",
+        "bytes": 524288,
+        "sha256": "f182bda0428543a7d8a242d406ea290cfd647ec0e3126d71b898e5b1002f3d83"
+      },
+      {
+        "path": "inventory-018-stored-materials.bin",
+        "bytes": 262144,
+        "sha256": "1fcb43008a92041ade3ab210ed423a3102361241e04ae24fe3423fa4d645b726"
+      }
+    ],
+    "mapping": "Original log uses absolute paths; archived basenames preserve exact raw bytes and checksums for independent recount."
+  },
+  "remaining_limits": [
+    "This is local headless development qualification using GCC14 native3b32f810 from ae263285, with exact official Godot4.7 and pinned Rapier. Formal source-matched hosted Windows/Linux builds and extracted evaluator are still required.",
+    "Raw integer assertion counts are not all physical tests:97 protocol checks are value-only, and710 bridge checks include supplied native proof controls. Never relabel their sum as33,160 actual native or solver steps.",
+    "Separate portable fixed-pair fixture339/0 ran the same geometry helper9baaaeaa and prior bridgeb0e8ecee. Finalbridge3e193718 changes diagnostic wording only; its entire originalnine population passed here and future hosted all10 tests must run exact published source.",
+    "Full integrated admission, owner physical acceptance, Ready, native production publication and merge remain deferred or unauthorized."
+  ],
+  "ordinary_workbench_recovery_counter_timing_scope": "Each initial paused baseline through final paused-and-drained boundary. Counts include final acknowledged recovery work during the existing Pause drain; they are not a count of every independently retained journal entry."
+}

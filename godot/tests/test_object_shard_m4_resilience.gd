@@ -236,67 +236,203 @@ func _case(kind: String, ticks: int) -> bool:
 		"before_inventory":baseline,"after_inventory":final})
 	return f.failures.is_empty()
 
-func _live_erosion() -> bool:
+func _live_erosion(callback_delay: float = 0.0) -> bool:
 	# Production pointer input gets its edit opportunity before the next
 	# Rapier permit; direct exact-cell actions omit that interactive guarantee.
+	# A held radius-zero cursor still sweeps between moving endpoints. Terrain
+	# groups encountered on that path are separate valid owner transactions.
+	if not f.expect(callback_delay>=0.0 and callback_delay<=0.25,"adverse pointer callback delay is bounded"): return false
+	var before_inventory: Dictionary = await f.validate_quantity_ledger()
+	if before_inventory.is_empty() or not f.failures.is_empty(): return false
+	var before_accounting: Dictionary = f.frame().get("accounting",{}).duplicate(true)
 	input.select_tool(f.bench.STRUCTURAL_ERASER_TOOL,0)
 	var first: int = f.bench.object_shard_m4_port.results.size()
-	var original_wood: int = f.material_count(Setup.WOOD)
-	var start: int = Time.get_ticks_usec()
+	var original_wood: int = int(before_inventory.total_material_counts[Setup.WOOD])
+	var resume_started_usec: int = Time.get_ticks_usec()
+	var start: int = 0
+	var events_before: int = input.events
 	var native_start: int = f.tick()
 	var deadline: int = Time.get_ticks_msec()+15000
 	var pressed: bool = false
 	var applied: int = 0
+	var terrain_applied: int = 0
+	var terrain_sweep_sent: bool = false
+	var terrain_sweep_position := Vector2(330,340)
 	var saw_motion: bool = false
+	var motion_samples: Array = []
 	var waits: Dictionary = {}
-	while applied<4 and Time.get_ticks_msec()<deadline and f.runtime().held_reason.is_empty():
+	if not f.play(): return false
+	while (applied<4 or terrain_applied==0 or not terrain_sweep_sent) \
+		and Time.get_ticks_msec()<deadline and f.runtime().held_reason.is_empty():
 		var target: Dictionary = f.moving_target(Setup.WOOD)
-		if not target.is_empty():
+		if pressed and applied>0 and not terrain_sweep_sent:
+			# Exercise mixed owner input deliberately, without relying on a slow
+			# host to make the moving endpoint's normal sweep cross Water.
+			input.move(terrain_sweep_position)
+			terrain_sweep_sent=true
+		elif not target.is_empty() and (not terrain_sweep_sent or terrain_applied>0):
 			var body: Dictionary = f.runtime().bridge.bodies.get(int(target.owner),{})
 			if not body.is_empty():
 				var velocity: Vector2 = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 				saw_motion=saw_motion or velocity.length()>2.0
+				if velocity.length()>2.0 and motion_samples.size()<16:
+					motion_samples.append({"owner":target.owner,"velocity":velocity,"native_tick":f.tick(),
+						"source_pose_serial":target.get("pose_serial",0),"source_position":target.position})
 			if pressed: input.move(Vector2(target.position))
 			else:
+				start=Time.get_ticks_usec()
 				input.press(Vector2(target.position))
 				pressed=true
 		var reason: String = f.bench._object_shard_wait_reason
 		if not reason.is_empty(): waits[reason]=int(waits.get(reason,0))+1
-		await process_frame
+		if callback_delay>0.0: await create_timer(callback_delay).timeout
+		else: await process_frame
 		applied=0
+		terrain_applied=0
 		for index: int in range(first,f.bench.object_shard_m4_port.results.size()):
-			if f.bench.object_shard_m4_port.results[index].get("outcome")=="Applied": applied+=1
+			var result: Dictionary = f.bench.object_shard_m4_port.results[index]
+			var native: Dictionary = result.get("native_receipt",{})
+			if result.get("outcome")=="Applied" and native.get("domain","")!="terrain" \
+				and not native.get("source_targets",[]).is_empty() and int(native.get("removed_cells",0))>0:
+				applied+=1
+			elif result.get("outcome")=="Applied" and native.get("domain","")=="terrain" \
+				and int(native.get("removed_cells",0))>0: terrain_applied+=1
 	if pressed: input.release()
-	if not f.expect(applied>=4 and saw_motion,"continuous ordinary eraser receives four native mutations while the body physically moves"): return false
+	evidence.live_erosion_attempt={"structural_positive_receipts":applied,"terrain_positive_receipts":terrain_applied,
+		"terrain_sweep_sent":terrain_sweep_sent,"saw_motion":saw_motion,"native_tick":f.tick(),
+		"held_reason":f.runtime().held_reason,"callback_delay_seconds":callback_delay,
+		"elapsed_usec":Time.get_ticks_usec()-resume_started_usec,"last_target":f.moving_target(Setup.WOOD),
+		"editing":f.bench.object_shard_edit_diagnostics(),
+		"receipts":f.bench.object_shard_m4_port.results.slice(first)}
+	if not f.expect(applied>=4 and saw_motion,"continuous ordinary eraser receives four structural native mutations with actual moving-body evidence"): return false
+	if not f.expect(terrain_sweep_sent and terrain_applied>0,"the same held stroke includes actual ordinary-terrain mutation before returning to the moving structure"): return false
 	if not await input.drain(): return false
-	var removed: int = 0
+	var gesture_completed_usec: int = Time.get_ticks_usec()
+	var gesture_completed_tick: int = f.tick()
+	var after_inventory: Dictionary = await f.validate_quantity_ledger()
+	if after_inventory.is_empty() or not f.failures.is_empty(): return false
+	var after_accounting: Dictionary = f.frame().get("accounting",{}).duplicate(true)
+	var structural_removed: int = 0
+	var terrain_removed: int = 0
+	var structural_transactions: Array = []
+	var transactions: Dictionary = {}
 	var records: Array[Dictionary] = []
 	for index: int in range(first,f.bench.object_shard_m4_port.results.size()):
 		var receipt: Dictionary = f.bench.object_shard_m4_port.results[index]
 		var native: Dictionary = receipt.get("native_receipt",{})
+		var transaction: int = int(native.get("transaction_id",0))
+		var removed: int = int(native.get("removed_cells",0))
 		f.expect(receipt.get("outcome")=="Applied" and native.get("atomicity")=="one_owner" \
-			and not native.get("source_targets",[]).is_empty() and int(native.get("transaction_id",0))>0,
-			"production live erosion completes an exact bounded native ownership transaction")
-		removed+=int(native.get("removed_cells",0))
+			and native.get("accepted")==true and native.get("ok")==true and native.get("operation")=="erase" \
+			and native.get("replayed")==false and native.get("partial")==false and transaction>0 \
+			and not transactions.has(transaction) and int(native.get("changed_cells",-1))==removed and removed>=0,
+			"each live erosion receipt proves one distinct atomic native transaction and exact actual mutation count")
+		transactions[transaction]=true
+		if native.get("domain","")=="terrain":
+			var source_cells: Array = native.get("source_terrain_cells",[])
+			var changed_cells: Array = native.get("terrain_changed_cells",[])
+			var unique_source: Dictionary = {}
+			var unique_changed: Dictionary = {}
+			for position: Vector2i in source_cells: unique_source[position]=true
+			for position: Vector2i in changed_cells: unique_changed[position]=true
+			var subset: bool = true
+			for position: Vector2i in changed_cells: subset=subset and unique_source.has(position)
+			f.expect(not source_cells.is_empty() \
+				and unique_changed.size()==changed_cells.size() and changed_cells.size()==removed and subset \
+				and source_cells.size()==int(native.get("requested_cells",-1)) \
+				and unique_source.size()==int(native.get("unique_cells",-1)),
+				"swept ordinary-terrain erosion debits exactly its unique acknowledged coordinate subset")
+			terrain_removed+=removed
+		else:
+			var targets: Array = native.get("source_targets",[])
+			var wood_targets: bool = not targets.is_empty()
+			var unique_targets: Dictionary = {}
+			for target: Dictionary in targets:
+				wood_targets=wood_targets and int(target.get("expected",{}).get("material",-1))==Setup.WOOD \
+					and int(target.get("owner",0))==int(native.get("owner",0)) and int(target.get("cell",-1))>=0
+				unique_targets[Vector2i(int(target.get("owner",0)),int(target.get("cell",-1)))]=true
+			f.expect(wood_targets and int(native.get("owner",0))>0 and targets.size()==int(native.get("requested_cells",-1)) \
+				and unique_targets.size()==int(native.get("unique_cells",-1)) \
+				and removed<=unique_targets.size() and int(native.get("geometry_revision",0))>0,
+				"structural erosion retains exact Wood source cells and the installed geometry revision")
+			structural_removed+=removed
+			if removed>0:
+				structural_transactions.append({"transaction":transaction,"source_pose_serial":native.get("pose_serial",0),
+					"source_position":native.get("position"),"removed":removed,"geometry_revision":native.get("geometry_revision",0)})
 		records.append(receipt.duplicate(true))
-	f.expect(removed>=4 and f.material_count(Setup.WOOD)==original_wood-removed and f.tick()>native_start,
-		"live erosion debits exactly acknowledged material while native time continues")
-	evidence.live_erosion={"receipts":records,"input_to_publication_usec":Time.get_ticks_usec()-start,
-		"waiting_callbacks":waits,"actual_pointer_events":input.events,"removed_wood":removed,
-		"native_tick_before":native_start,"native_tick_after":f.tick()}
+	var accounting_terms: Dictionary = {"setup_created":1,"authored_created":1,"authored_destroyed":-1,
+		"world_tick_delta":1,"created":1,"destroyed":-1,"expired":-1,"reset_disposed":-1}
+	for key: String in accounting_terms:
+		if not f.expect(before_accounting.get(key,PackedInt64Array()).size()==256 \
+			and after_accounting.get(key,PackedInt64Array()).size()==256,"live erosion retains complete per-material "+key): return false
+	var authored_delta := PackedInt64Array()
+	authored_delta.resize(256)
+	var all_removed: int = 0
+	var mismatches: Array = []
+	var water_carrier_delta: Dictionary = {}
+	for material: int in range(1,256):
+		var expected_delta: int = 0
+		for key: String in accounting_terms:
+			expected_delta+=int(accounting_terms[key])*(int(after_accounting[key][material])-int(before_accounting[key][material]))
+		var observed_delta: int = int(after_inventory.total_material_counts[material])-int(before_inventory.total_material_counts[material])
+		authored_delta[material]=int(after_accounting.authored_destroyed[material])-int(before_accounting.authored_destroyed[material])
+		all_removed+=authored_delta[material]
+		if material==Setup.WATER:
+			# Ordinary GCR may transfer stored Water to ballistic parcels before
+			# Coordinator brackets World::tick. Its coarse carrier delta omits
+			# that transfer; the independent complete quantum ledger above
+			# includes stored state, pressure and every ballistic parcel.
+			water_carrier_delta={"observed":observed_delta,"coordinator_accounted":expected_delta,
+				"scope":"carrier comparison only; GCR ballistic transfers may occur outside the coordinator tick bracket; complete Water quantum equality remains mandatory"}
+		if ((material!=Setup.WATER and observed_delta!=expected_delta) or authored_delta[material]<0) and mismatches.size()<8:
+			mismatches.append({"material":material,"observed_delta":observed_delta,"accounted_delta":expected_delta,
+				"authored_removed":authored_delta[material]})
+	f.expect(mismatches.is_empty(),"independent paused raw census closes non-Water materials against native accounting and every authored debit is nonnegative / "+str(mismatches))
+	f.expect(all_removed==structural_removed+terrain_removed and structural_transactions.size()>=4,
+		"four distinct structural edits plus every terrain edit close the complete authored debit")
+	var wood_removed: int = authored_delta[Setup.WOOD]
+	f.expect(wood_removed>=structural_removed and wood_removed-structural_removed<=terrain_removed \
+		and int(after_inventory.total_material_counts[Setup.WOOD])==original_wood-wood_removed \
+		and f.material_count(Setup.WOOD)==original_wood-wood_removed and f.tick()>native_start,
+		"live erosion debits the exact per-material Wood inventory while native time continues")
+	evidence.live_erosion={"receipts":records,"input_to_publication_usec":gesture_completed_usec-start,
+		"resume_to_first_pointer_usec":start-resume_started_usec,
+		"paused_verification_usec":Time.get_ticks_usec()-gesture_completed_usec,
+		"input_timing_scope":"held pointer start through actual last edit geometry/publication drain; excludes later paused census verification",
+		"waiting_callbacks":waits,"actual_pointer_events":input.events-events_before,"removed_wood":wood_removed,
+		"structural_removed":structural_removed,"terrain_removed":terrain_removed,"authored_destroyed_delta":authored_delta,
+		"water_carrier_delta":water_carrier_delta,
+		"terrain_sweep_position":terrain_sweep_position,"terrain_transactions":terrain_applied,
+		"structural_transactions":structural_transactions,"motion_samples":motion_samples,"callback_delay_seconds":callback_delay,
+		"before_inventory":before_inventory,"after_inventory":after_inventory,
+		"before_accounting":before_accounting,"after_accounting":after_accounting,
+		"native_tick_before":native_start,"native_tick_at_gesture_completion":gesture_completed_tick,"native_tick_after":f.tick()}
 	input.select_tool(0,2)
 	return f.failures.is_empty()
 
-func _editing_and_restore() -> bool:
+func _editing_and_restore(callback_delay: float = 0.0) -> bool:
 	# An ordinary paint request may wait while a real interval completes. Record
 	# actual drain time; do not treat the waiting label as a persistent defect.
 	if not await _install("water"): return false
+	if not await _live_erosion(callback_delay): return false
+	# The independent census intentionally pauses. Resume before the ordinary
+	# Water request so this still exercises a real running admission/drain.
 	if not f.play(): return false
-	if not await _live_erosion(): return false
 	f.bench._brush.value = 2
-	var started: int = Time.get_ticks_usec()
-	if not f.expect(f.bench.paint(Vector2i(400,200),Setup.WATER),"ordinary Water painting is admitted while Structures moves"): return false
-	var waited_for_physics: bool = not f.runtime().physics_ready()
+	var paint_witness: Dictionary = {}
+	if not await f.until(func():
+		if not paint_witness.is_empty(): return true
+		if f.host.paused or not f.runtime()._interval_active or f.runtime().physics_ready(): return false
+		var state: Dictionary = f.diagnostics()
+		paint_witness.assign({"started_usec":Time.get_ticks_usec(),"phase":state.get("phase"),
+			"pending_serial":state.get("pending_serial",0),"motion_lease":state.get("motion_lease",0),
+			"native_tick":f.tick(),"physical_steps":f.runtime().physical_steps,"physics_ready":false})
+		paint_witness.admitted=f.bench.paint(Vector2i(400,200),Setup.WATER)
+		return true,
+		"ordinary Water input occurs during an actually unfinished physical/native interval"): return false
+	if not f.expect(paint_witness.get("admitted")==true,"ordinary Water painting is admitted while Structures moves"): return false
+	var started: int = int(paint_witness.started_usec)
+	var waited_for_physics: bool = not bool(paint_witness.physics_ready)
 	if not await f.pause(): return false
 	var elapsed: int = Time.get_ticks_usec()-started
 	f.expect(not f.host.simulation_worker.paint_state().get("legacy_busy",true) \
@@ -314,6 +450,7 @@ func _editing_and_restore() -> bool:
 		and int(f.frame().get("session",0))!=session,"restore uses a fresh owner generation and session"): return false
 	if not await f.pause(): return false
 	evidence.editing = {"paint_to_paused_receipt_usec":elapsed,"physical_receipt_wait_observed":waited_for_physics,
+		"actual_interval_at_input":paint_witness,
 		"pending":f.bench.object_shard_m4_port.pending_count(),"before_generation":generation,
 		"after_generation":f.diagnostics().get("world_generation"),"latency_is_advisory":true}
 	return true

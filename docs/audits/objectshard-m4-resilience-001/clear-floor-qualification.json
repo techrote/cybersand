@@ -1,0 +1,68 @@
+{
+  "schema": "objectshard-m4-clear-floor-qualification-v1",
+  "original_application": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+  "original_bridge_sha256": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+  "patched_bridge_sha256": "9156ddf41c5bfec9967f6833e061abd93dc6198e0874129f9a03fb5da3bb9811",
+  "normal_focused_fixture_sha256": "ecffc2569fb8b0ec9b4c3b828ae3ba9d5554bb8cfd9c3ed393da233c6f16b25c",
+  "external_fixture": {
+    "path": "docs/audits/objectshard-m4-resilience-001/fixtures/test_object_shard_m4_clear_floor.gd",
+    "sha256": "27ec2afe9efb538defd1ca350863341714bca1a007324cf8babcaf413a3ee079"
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "execution": {
+    "four_real_intervals_original": {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/clear-floor-before.log",
+      "sha256": "c8e52c978fa53a1032e3a5620d17f0762f7b883fe42b0fd167b524f9df11a143",
+      "checks": 20,
+      "failures": 4
+    },
+    "four_real_intervals_patched": {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/clear-floor-after-initial.log",
+      "sha256": "e6571c1f4e982c419ac04779602b7ef6ce1c910d65cb543c8b07e7cc07614b7a",
+      "checks": 20,
+      "failures": 0
+    },
+    "full_new_fixture_original": {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/clear-floor-full-guard-before.log",
+      "sha256": "81ebc56dd25611e98d93c97aafde5541997d977f7989b041968fb6633efbc096",
+      "checks": 582,
+      "failures": 4
+    },
+    "full_new_fixture_patched": {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/clear-floor-full-guard-final.log",
+      "sha256": "9d1b8a4587b12fa36e3b4969938be8ce4acaf07f56d4217b22075ea70998756b",
+      "checks": 594,
+      "failures": 0
+    }
+  },
+  "change": "The unchanged monotone outward-point proof may start on the clear side of the same qualified static terrain plane. Existing positive penetration is not a necessary premise. Floor identity/age/coverage, native pose limits, current complete collider sweep and zero-step actual RID readback remain unchanged.",
+  "proof": "For every material point p(s)=COM(s)+R(theta(s))*r, dy/ds <= delta_COM_y + radius*abs(delta_theta). The existing nonnegative outward margin makes y nonincreasing. It both limits existing penetration and prevents new entry from a clear initial side.",
+  "independent_review": [
+    "Specialist B derivative review and independent four-real-interval replay20/0; its pre-comment bridge hash7ca00b5a6589e931b7838728435da831a414f20a8cfc1667e858de2593dffe41 is preserved in dense-clear-floor-independent.",
+    "Specialist C independently reconstructed the exact recorded initially-clear pose and reviewed the guard premise.",
+    "Principal reviewed the same unchanged proof and required ordinary focused-case positive/negative coverage."
+  ],
+  "normal_focused_new_controls": [
+    "Four genuine Rapier intervals: prior tangent or slightly penetrating native frame; actual endpoint already clear; bounded upward target and actual fresh serial without another step.",
+    "A newly inserted overhead blocker still refuses before body/serial mutation.",
+    "A floor replaced after the real completed interval still refuses.",
+    "A foreign floor still refuses."
+  ],
+  "retained_tick126_case": {
+    "original_log": "/workspace/scratch/6a8f33b896e6/qualification-evidence/editor-oracle-final-detail/probe.log",
+    "original_log_sha256": "761ba52b4d73fa8f1d76f16d6891dd0c70de05002bff167d2902e749769e31d7",
+    "reconstruction": "/workspace/scratch/6a8f33b896e6/motion-evidence/eroded-geometry-reconstruction.json",
+    "reconstruction_sha256": "3a06d1fa7e22e605963cddef57860545359a9b294ae5da8e268ee400aa3ea087",
+    "responsible_mass": 947,
+    "nearby_mass": 637,
+    "original_native_bottom": 464.001066985792,
+    "actual_bottom": 463.999950789034,
+    "floor": 464.0,
+    "current_geometry_guard_log": "/workspace/scratch/6a8f33b896e6/motion-evidence/eroded-neighbor-guard.log",
+    "current_geometry_guard_log_sha256": "26057539ae018ef4b70f7a54a58e8d1f2664cf607fa11af1937f0088e8026fdf",
+    "result": "Floor premise is corrected, but the current one-cell upward target is refused by the unchanged guard against neighboring body3 shape4. This original tick126 hold remains unresolved by this narrow change alone.",
+    "scope": "Exact material component/rectangle reconstruction and recorded transforms, not a replay of the original solver/contact manifold or complete Main actor roster."
+  },
+  "disposition": "Isolated corrective checkpoint only. No publication, no owner acceptance, no full admission credit. Principal integration remains pending the concrete nearby-fragment investigation and joined qualification."
+}

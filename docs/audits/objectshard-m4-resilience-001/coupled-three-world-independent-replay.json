@@ -1,0 +1,402 @@
+{
+  "schema": "objectshard-m4-coupled-three-world-independent-replay-v1",
+  "status": "passed",
+  "independent_checks": 1393,
+  "original_checks": 339,
+  "original_failures": 0,
+  "original_engine_seconds": 47.83419300099922,
+  "source_inputs": {
+    "scope": "Three fresh ordinary Workbench fixed eroded-pair recipes. Each requires genuine native group ACK with certified actual contact departure, complete independent inventory, exact clocks/outsider state and restore. Development GCC14 native, pinned Godot and Rapier; no final Windows or admission claim.",
+    "files_sha256": {
+      "godot/project.godot": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+      "godot/main.tscn": "de1039e09ece8ca4bf6a22a995399b897cf8e080f3ac436f33ddd268402aabf1",
+      "godot/scripts/main.gd": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+      "godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "godot/scripts/object_shard_m4_runtime.gd": "f42b3fa5369fb7c86e77397fe03a112d53ac42dcffe2b4d7a0218c7652eab52a",
+      "godot/scripts/simulation_worker.gd": "e87de544c5de3a85aa58c1c1d35cfb183ef67f8a453d58f2879b03464f0b7c2d",
+      "godot/scripts/object_shard_physics_bridge.gd": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+      "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+      "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+      "godot/scripts/workbench_setup.gd": "f88d1fdd7d93a3adc427d2a79e3b782d49111c0aa6c1054a5e4cf09586fabf59",
+      "godot/tests/test_object_shard_m4_resilience.gd": "9e608d3c2017927054e88f44dbef95d0f81257466e5981a9ea76736fd59b72c9",
+      "godot/tests/test_object_shard_m4_coupled_recovery.gd": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+      "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+      "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+      "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "script": "res://tests/test_object_shard_m4_coupled_recovery.gd",
+    "external_or_selected_driver_sha256": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+    "native_build_source": "ae263285",
+    "toolchain_scope": "Local development GCC14 native runtime; pinned official Godot4.7 and pinned Rapier. Not formal hosted runtime qualification.",
+    "git_head": "523beac16865ad2f3da8091942b63a07541e6807",
+    "started_unix": 1796026444.820131,
+    "original_external_recipe_sha256": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "argv": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+      "--audio-driver",
+      "Dummy",
+      "--script",
+      "res://tests/test_object_shard_m4_coupled_recovery.gd"
+    ]
+  },
+  "original_records_sha256": {
+    "probe.log": "c2047cc2f2a80ab5fe9618a870bb46a889482636645b5540c848a7db2cfa70e0",
+    "source_audit": "e40672f42588d5f5a6c0f496692eab9d581075079be8921b35979a58bd7b53dc",
+    "logs/fixed-pair-three-worlds-passed.log.gz": "886cd9cce24703c31f7cfe440e0186889c9de44ebbfd21788cc66744db666bf5",
+    "logs/fixed-pair-three-worlds-raw-inventory.zip": "2db25cd57ac1925bc40f0bfde8d22bb81cfce5ae09ab7083a8db93910d546172"
+  },
+  "raw_blobs": {
+    "inventory-000-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+    },
+    "inventory-000-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+    },
+    "inventory-000-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-000-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-000-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-000-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory-001-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "903f5639036c50607134ac9ec1717e2d7a723e8f7d04be947740b61a890f16bc"
+    },
+    "inventory-001-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "914b130bbc3beef53b34f4b0961dcfe9bda8296cbe312b71dffdf9e0dbec454b"
+    },
+    "inventory-001-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-001-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-001-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-001-parcels-float64.bin": {
+      "bytes": 11880,
+      "sha256": "55d8ffbf8ab829e7533b85d7aa9a23cc5524b90b901887f163298dfaa035615b"
+    },
+    "inventory-002-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+    },
+    "inventory-002-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+    },
+    "inventory-002-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-002-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-002-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-002-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory-003-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "bb50c5f0e22f58053b39c716685ef13aad18a01707f727cc22f718dae1772674"
+    },
+    "inventory-003-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "4ea7608770c8d51295afbbd2b5847b5e07f4ca7a6394988c0304c19ecb268335"
+    },
+    "inventory-003-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-003-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-003-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-003-parcels-float64.bin": {
+      "bytes": 11240,
+      "sha256": "c117b746d6bd535ec33a75f0726a359950fc2b55c9ebdfc13cbd3196326518e7"
+    },
+    "inventory-004-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1"
+    },
+    "inventory-004-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd"
+    },
+    "inventory-004-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-004-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-004-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-004-parcels-float64.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory-005-stored-materials.bin": {
+      "bytes": 262144,
+      "sha256": "3afaf117c3ff7d02461730172096fbb84504bc1634bf1395ce38ce2513b25ad2"
+    },
+    "inventory-005-rendered-rg8.bin": {
+      "bytes": 524288,
+      "sha256": "efd30ccb787a2d4d5424da64fbc80547ddf44b4e3ece7253642d53993ab54f11"
+    },
+    "inventory-005-owner-1-materials.bin": {
+      "bytes": 2200,
+      "sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e"
+    },
+    "inventory-005-owner-2-materials.bin": {
+      "bytes": 1598,
+      "sha256": "eb5266bd3721f6b2ad7f8f0c0f03d521ee2f5fdcf05663cfc97cc2418649cfad"
+    },
+    "inventory-005-owner-3-materials.bin": {
+      "bytes": 12,
+      "sha256": "2d3e456a87821b639cb562ee901f73648ba1f7e19f9b5b6b4cfa8772b4d5fac5"
+    },
+    "inventory-005-parcels-float64.bin": {
+      "bytes": 11560,
+      "sha256": "32198c436fa107299345f7ed7100ff69d5c6e8990fc97fcd0a7d72fe3cace351"
+    }
+  },
+  "worlds": [
+    {
+      "attempt": 0,
+      "world_generation": 4,
+      "session": 2,
+      "native_ticks_advanced": 201,
+      "observed_window_ack_recoveries": 830,
+      "completed_ack_counter_delta_including_pause_drain": 838,
+      "before_inventory": {
+        "tick": 28,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 40960,
+        "water_quanta": 10444800,
+        "parcel_quanta": 0,
+        "parcel_count": 0,
+        "outside_nonempty_cells": 0
+      },
+      "after_inventory": {
+        "tick": 229,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 41172,
+        "water_quanta": 10444800,
+        "parcel_quanta": 24295,
+        "parcel_count": 297,
+        "outside_nonempty_cells": 0
+      },
+      "groups": [
+        {
+          "sequence": 33,
+          "motion_lease": 128,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "charged_pair_queries": 424
+        },
+        {
+          "sequence": 42,
+          "motion_lease": 130,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "charged_pair_queries": 424
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "world_generation": 6,
+      "session": 4,
+      "native_ticks_advanced": 201,
+      "observed_window_ack_recoveries": 814,
+      "completed_ack_counter_delta_including_pause_drain": 822,
+      "before_inventory": {
+        "tick": 26,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 40960,
+        "water_quanta": 10444800,
+        "parcel_quanta": 0,
+        "parcel_count": 0,
+        "outside_nonempty_cells": 0
+      },
+      "after_inventory": {
+        "tick": 227,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 41176,
+        "water_quanta": 10444800,
+        "parcel_quanta": 22821,
+        "parcel_count": 281,
+        "outside_nonempty_cells": 0
+      },
+      "groups": [
+        {
+          "sequence": 871,
+          "motion_lease": 356,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "charged_pair_queries": 424
+        },
+        {
+          "sequence": 880,
+          "motion_lease": 358,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "charged_pair_queries": 424
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "world_generation": 8,
+      "session": 6,
+      "native_ticks_advanced": 201,
+      "observed_window_ack_recoveries": 822,
+      "completed_ack_counter_delta_including_pause_drain": 830,
+      "before_inventory": {
+        "tick": 27,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 40960,
+        "water_quanta": 10444800,
+        "parcel_quanta": 0,
+        "parcel_count": 0,
+        "outside_nonempty_cells": 0
+      },
+      "after_inventory": {
+        "tick": 228,
+        "owners": {
+          "1": 947,
+          "2": 637,
+          "3": 2
+        },
+        "wood_cells": 1586,
+        "world_water_carriers": 41173,
+        "water_quanta": 10444800,
+        "parcel_quanta": 23556,
+        "parcel_count": 289,
+        "outside_nonempty_cells": 0
+      },
+      "groups": [
+        {
+          "sequence": 1693,
+          "motion_lease": 583,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "charged_pair_queries": 424
+        },
+        {
+          "sequence": 1702,
+          "motion_lease": 585,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "charged_pair_queries": 424
+        }
+      ]
+    }
+  ],
+  "observed_window_ack_recoveries": 2466,
+  "completed_ack_counter_delta_including_pause_drain": 2490,
+  "scope": "Independent replay of retained raw bytes and native/physical receipt fields; no new engine execution. Water state and pressure subtotals come from the source-bound explicit native full-state scan record; its raw state bytes were not retained. Material IDs, owned material buffers, full parcel quanta and every RG8 projected pixel are independently recomputed. Continuous collision mathematics reviewed from source separately; reported scalar certificates are checked here, not inferred as new solver samples. Local GCC14 development native only; final pinned hosted Windows/Linux and owner acceptance remain pending.",
+  "reader": {
+    "path": "fixtures/replay_coupled_three_worlds.py",
+    "sha256": "20002d1e87f421c39a755e9740a113d63fc20a4bae91cc343a9a8f84f15c8082",
+    "command": "python3 -B docs/audits/objectshard-m4-resilience-001/fixtures/replay_coupled_three_worlds.py --audit docs/audits/objectshard-m4-resilience-001/coupled-joined-qualification.json --output /tmp/objectshard-coupled-three-worlds-replay.json"
+  },
+  "original_record_paths": {
+    "source_audit": "coupled-joined-qualification.json",
+    "physical_log": "logs/fixed-pair-three-worlds-passed.log.gz",
+    "raw_inventory": "logs/fixed-pair-three-worlds-raw-inventory.zip"
+  }
+}

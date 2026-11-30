@@ -1,0 +1,48 @@
+{
+  "schema": "objectshard-m4-update-independent-review-v1",
+  "scope": "Specialist C independent read-only review of root delivery changes and execution of all21 pure-Python focused custody/update controls. Actual Windows updater/package execution is not claimed by this review.",
+  "source_files_sha256": {
+    ".github/workflows/objectshard-m4-resilience.yml": "430885bb054c39124ff1b8883f2b6e32fdd751dc73ce576702964d57eee67776",
+    "tools/objectshard_resilience/package.py": "2e7cf6fb0e7f99469762a18b7e7d392943e5a6ac9b27fb35d44cbe34ef5b9132",
+    "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+    "tools/objectshard_resilience/evaluator_update.py": "a6ef20ee81113ba33724398e9b87153a2b95aedd32284a6a9f34858d4b5123fd",
+    "tools/objectshard_resilience/test_evaluator_update.py": "c9dca520a9daefc2f1adc1873defb72ccefda4c74315c0a4fcd546320b02d3ca"
+  },
+  "unit_result": {
+    "tests": 21,
+    "failures": 0,
+    "seconds": 1.197,
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tools/objectshard_resilience -p test_*.py -v",
+    "raw_log_sha256": "435ceada44a0c3b89e079c86189ae72c203b429de19d81b538aab1540f339a9a",
+    "retained_log": "logs/update-independent-21-controls.log.gz",
+    "compressed_sha256": "466e21d040fd8ad333aff142651ee82c14a406753fe9653fe8bef79bbb6f40c3",
+    "source_files_sha256": {
+      ".github/workflows/objectshard-m4-resilience.yml": "430885bb054c39124ff1b8883f2b6e32fdd751dc73ce576702964d57eee67776",
+      "tools/objectshard_resilience/package.py": "de3e46714557a65a254dc186bab05adf1fe1256fa46020993193abcf8ba1d198",
+      "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+      "tools/objectshard_resilience/evaluator_update.py": "2af1ac9044fce479f572729d3f16f4d64deebdc9a0102d8a3cd2d3d9ab99e681",
+      "tools/objectshard_resilience/test_evaluator_update.py": "c9dca520a9daefc2f1adc1873defb72ccefda4c74315c0a4fcd546320b02d3ca"
+    }
+  },
+  "findings": [
+    "No blocking workflow/extracted/namespace issue found in the exact reviewed bytes.",
+    "Provider artifact ID/digest/run/head joins precede small archive consumption; inner archive hash and exact complete target manifest independently bind reconstructed output.",
+    "Independent extraction runs the actual shipped Apply Update.cmd with spaces and Unicode, requires real complete evaluator verifier execution and unchanged original archive, then retains existing source/native/dependency verification, shipped launchers, actual module inspection, every10 focused cases and diagnostic collection.",
+    "The new evaluator_update module does not share the legacy run_focus name. Existing private focused_driver loading remains in place; actual import-order regression passes.",
+    "Wrong base, replaced native payload, existing output/sentinel, untracked update payload, incomplete target partition, owner acceptance claims, path aliases/links/budgets and standard Git-history preservation have explicit passing synthetic negative controls.",
+    "User update reconstructs a separate complete sibling from immutable original ZIP and verified changed bytes, with no original evaluator overwrite; the complete evaluator manifest remains the final existing authority."
+  ],
+  "limits": [
+    "Six new update tests use confined synthetic byte inventories; they are not actual Windows command or fulloriginalZIP execution.",
+    "Original sequence17 archive/manifest constants and original single-inner-ZIP layout match the earlier successfully admitted source substrate; actual hosted reconstruction must still execute.",
+    "Windows update size, exact emitted archive/manifest/native hashes, source identity, actual loaded modules and independent all10 physical results remain pending until the hosted candidate completes.",
+    "No owner acceptance, final integrated admission, Ready, runtime production publication or merge is granted."
+  ],
+  "post_unit_read_only_review": {
+    "changes": [
+      "Explicit -X utf8 in updater and complete-verifier child, because isolated Python ignores PYTHONUTF8.",
+      "Full fallback ZIP is reopened and every member SHA256 checked against the same complete target manifest before artifact receipt."
+    ],
+    "review_result": "No blocker in the exact newer top-level source_files_sha256 bytes. The retained21-unit log ran the separately listed prior unit inputs; root final exact-source21-control execution is separate evidence."
+  }
+}

@@ -29,6 +29,7 @@ from pathlib import Path
 import time
 
 import package as evaluator
+import evaluator_update
 from support import focused_driver
 run_focus = focused_driver()
 from support import common, digest, lab, require, write_json
@@ -86,6 +87,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
+    parser.add_argument('--base-archive', type=Path)
+    parser.add_argument('--target-manifest-sha256')
     parser.add_argument('--installation', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
@@ -94,7 +97,45 @@ def main():
     result = {'schema': 'objectshard-m4-resilience-extracted-v1', 'status': 'running', 'failures': [],
               'archive_sha256': args.sha256, 'physical_owner_evaluated': False, 'commands': []}
     try:
-        record = evaluator.extract(args.archive, args.installation, args.sha256)
+        if args.base_archive is None:
+            require(args.target_manifest_sha256 is None, 'Target manifest pin belongs to the explicit update route')
+            record = evaluator.extract(args.archive, args.installation, args.sha256)
+            result['delivery_kind'] = 'complete_archive'
+        else:
+            require(common.HEX64.fullmatch(args.target_manifest_sha256 or ''), 'Missing exact complete target manifest pin')
+            update_folder = args.installation.parent / (args.installation.name + ' Update Ω')
+            evaluator_update.unpack(args.archive, update_folder, args.sha256)
+            initial_update, _ = evaluator_update.read_update(update_folder)
+            require(initial_update['target_manifest_sha256'] == args.target_manifest_sha256,
+                    'Update does not reconstruct the independently pinned complete evaluator')
+            update_environment = common.selected_environment(os.environ)
+            update_environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
+            result['commands'].append(cmd(update_folder, 'Apply Update.cmd',
+                '"' + str(args.base_archive.resolve()) + '" "' + str(args.installation.resolve()) + '" --no-pause',
+                args.output / 'update-materialization.log', update_environment))
+            updater_receipts = []
+            for line in (args.output / 'update-materialization.log').read_text(encoding='utf-8').splitlines():
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(item, dict) and item.get('schema') == evaluator_update.SCHEMA:
+                    updater_receipts.append(item)
+            require(len(updater_receipts) == 1, 'Missing actual shipped updater receipt')
+            updated = updater_receipts[0]
+            require(updated.get('status') == 'passed' and updated.get('actual_complete_verifier_executed') is True
+                    and updated.get('original_archive_unchanged') is True
+                    and updated.get('physical_owner_accepted') is False
+                    and updated.get('source_commit') == initial_update['source_commit']
+                    and updated.get('source_tree') == initial_update['source_tree']
+                    and updated.get('target_manifest_sha256') == args.target_manifest_sha256,
+                    'Actual updater did not authenticate original/result/complete verifier')
+            record = evaluator.verify(args.installation, execute_tools=True)
+            require(digest(args.installation / evaluator.MANIFEST) == args.target_manifest_sha256
+                    and digest(args.base_archive) == evaluator_update.BASE_ARCHIVE_SHA256,
+                    'Result manifest or unchanged original ZIP differs after actual CMD')
+            result.update(delivery_kind='authenticated_sibling_update', actual_updater=updated,
+                          base_archive_sha256=evaluator_update.BASE_ARCHIVE_SHA256)
         result.update(source_commit=record['source_commit'], source_tree=record['source_tree'],
                       manifest_sha256=digest(args.installation / evaluator.MANIFEST))
         environment = common.selected_environment(lab.dependency_environment(args.installation))

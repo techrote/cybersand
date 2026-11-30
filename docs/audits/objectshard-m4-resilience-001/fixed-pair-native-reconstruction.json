@@ -1,0 +1,101 @@
+{
+  "build_returncode": 0,
+  "build_seconds": 7.747413374001553,
+  "capture_sha256": "fbe87076e732047bd7652fecc6cba252121335c2fcd5496acbdbc7c7888b2c9d",
+  "checks": 1631,
+  "command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/source/native/include",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_fixed_pair_native_reconstruction.cpp",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/world.o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/material_rules.o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/scheduler_geometry.o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/settled_world_discovery.o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/object_shard.o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-qualified-native/20261130T073809.544284Z-2bce0c19dc57/objects/object_shard_coordinator.o",
+    "-o",
+    "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_fixed_pair_native_reconstruction"
+  ],
+  "elapsed_seconds": 0.2651039479987958,
+  "executable_sha256": "768d6cf9bc06d35d9885552ba1d036dbd331f86f12ecf0a49e1103bc2479a715",
+  "failures": 0,
+  "fixture": "docs/audits/objectshard-m4-resilience-001/fixtures/test_fixed_pair_native_reconstruction.cpp",
+  "fixture_sha256": "17a4742c1a03ec8bb1c4cf7a44013c59fcabc3a4cb594d912edbc5f728a73782",
+  "independent_build_command": [
+    "g++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I",
+    "native/include",
+    "docs/audits/objectshard-m4-resilience-001/fixtures/test_fixed_pair_native_reconstruction.cpp",
+    "native/src/world.cpp",
+    "native/src/material_rules.cpp",
+    "native/src/scheduler_geometry.cpp",
+    "native/src/settled_world_discovery.cpp",
+    "native/src/object_shard.cpp",
+    "native/src/object_shard_coordinator.cpp",
+    "-o",
+    "/tmp/objectshard-fixed-pair-native-reconstruction"
+  ],
+  "log_sha256": "57f6d768e68bec75d58d98a660d974909d09cf4ce0e63030bcc24157e80ea52c",
+  "observation": {
+    "final_outcome": "Accepted",
+    "final_relocations": 0,
+    "full_basin_planned_relocations": 0,
+    "full_basin_refusal_source": [
+      176,
+      420
+    ],
+    "group_owners": [
+      1,
+      2
+    ],
+    "original_live_planned_relocations": 1,
+    "original_live_refusal_source": [
+      176,
+      421
+    ],
+    "outsider_actual_pose_preserved": 3,
+    "semantic_ticks_consumed": 0,
+    "water_quantity_before_and_after": 10027875
+  },
+  "retained_log": {
+    "gzip_bytes": 272,
+    "gzip_mtime": 0,
+    "gzip_sha256": "8e0dd91d5a4981e9705f9c3d42c3203a5ac68a8926536ca9e93660bb3d4244ab",
+    "path": "docs/audits/objectshard-m4-resilience-001/logs/fixed-pair-native-reconstruction.log.gz",
+    "raw_bytes": 394,
+    "raw_sha256": "57f6d768e68bec75d58d98a660d974909d09cf4ce0e63030bcc24157e80ea52c"
+  },
+  "returncode": 0,
+  "run_command": [
+    "/tmp/objectshard-fixed-pair-native-reconstruction"
+  ],
+  "run_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "schema": "objectshard-fixed-pair-native-reconstruction-v1",
+  "scope": "Native-only reconstruction of the fixed authored-pair tick127 failure, using captured structural geometry and previous/actual poses in a conservative finite full Water basin. This does not replay original evolved Water or certify the physical contact-departure path.",
+  "source_input_digest": "2bce0c19dc5704f4fb9797524e0679628213a19edc08ca607fdad1feffe64936",
+  "timeout_seconds": 120
+}

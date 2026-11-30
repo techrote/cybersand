@@ -1,0 +1,68 @@
+{
+  "schema": "objectshard-coupled-native-independent-review-v1",
+  "scope": "Principal independent rerun of sanitizer executables plus exact integrated source comparison. Native-only; no new LSan, Rapier, hosted compiler or Windows claim.",
+  "application_checkpoint": "a7efe66dddd0057770a32bd956b8c2117db21d4c",
+  "sources": {
+    "native/include/cybersand/object_shard_coordinator.hpp": "39aada99501841e7979c7c414eb0c995c263d5a7d536dacccf5b68a84b48acd4",
+    "native/src/object_shard_coordinator.cpp": "38df482e576538c4a47fa13b7543119fe97224f8e6f75e96f6c1321e79a0c70e",
+    "native/tests/test_object_shard_coordinator.cpp": "1b64876d0354b230e7864429d00164bb98211984b3fb82b6008901de24049bf5",
+    "docs/audits/objectshard-m4-resilience-001/fixtures/test_eroded_native_reconstruction.cpp": "801a1921dfc5ee7b185f918b5cbbfd3f343c4bca5314e03c4b9faaa02ad28f6f"
+  },
+  "runs": [
+    {
+      "binary": "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_coordinator",
+      "binary_sha256": "56685b98259d16a70d8ac0946139b30f4186969387cc42001b7d5938bc461a20",
+      "exit_code": 0,
+      "seconds": 25.66269919200022,
+      "log_sha256": "18e310f0555e09897f79d8aafd0fffafb1a850210c147cf181e99ca074a0590a",
+      "output": "s\":41889,\"batch_geometry_ns\":984065,\"matched\":true}\nM4_BATCH_BENCH {\"radius\":0,\"slice\":true,\"sample\":2,\"body_area\":2500,\"initial_material_cells\":2304,\"removed_cells\":48,\"single_ns\":244994259,\"batch_ns\":4740437,\"single_geometry_rebuilds\":48,\"batch_geometry_rebuilds\":1,\"batch_target_ns\":23003,\"batch_mutation_ns\":42039,\"batch_geometry_ns\":955341,\"matched\":true}\nDiscovery result: PendingEvent (PendingEvent)\nDiscovery result: Capacity (BoundingBox)\nM4_RESILIENCE_NATIVE {\"population\":\"Water\",\"precommit_exhaustions\":12,\"explicit_corrections\":12,\"continued_integer_motions\":12,\"native_ticks_consumed\":0,\"stale_composition_recoverable\":false}\nM4_RESILIENCE_NATIVE {\"population\":\"Sand\",\"precommit_exhaustions\":12,\"explicit_corrections\":12,\"continued_integer_motions\":12,\"native_ticks_consumed\":0,\"stale_composition_recoverable\":false}\nM4_RESILIENCE_NATIVE {\"population\":\"Mixed\",\"precommit_exhaustions\":12,\"explicit_corrections\":12,\"continued_integer_motions\":12,\"native_ticks_consumed\":0,\"stale_composition_recoverable\":false}\nM4_RESILIENCE_VACATED {\"passed\":true,\"segments\":8,\"relocated_water_cells\":256,\"probe_budget\":10000,\"radius\":64}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":0,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":0}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":0,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":1,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":1}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":1,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":2,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":0}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":2,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":3,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":0}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":3,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":4,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":1}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":4,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":5,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":0}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":5,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":6,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":0}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":6,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_CONTACT_EXCURSION_SETUP {\"mode\":7,\"first\":[29.25,29.25],\"excursion_body\":[79,39],\"fire_cells\":1}\nM4_CONTACT_EXCURSION_HISTORY {\"mode\":7,\"pending\":true,\"exposures\":1,\"predicate\":\"relocation_probe_budget\"}\nM4_RESILIENCE_CONTACT_SEQUENCE {\"cycles\":12,\"distinct_constraints\":24,\"original_segments\":12,\"native_ticks_consumed\":0,\"stale_composition_continuation\":false}\nObjectShard coordinator: 12122 checks, 0 failures\n",
+      "lsan_enabled": false
+    },
+    {
+      "binary": "/workspace/scratch/6a8f33b896e6/dense-coupled-native/test_eroded_native_reconstruction",
+      "binary_sha256": "a5421c6bc992d7045894f91fff85ff7fa690f4418c8ab11d6684eccefb019cc6",
+      "exit_code": 0,
+      "seconds": 0.8472716060005041,
+      "log_sha256": "32444eb6e43756db82c345f1948555726885b0b5ee79f5a1e17fea839e886cfe",
+      "output": "ERODED_NATIVE {\"mode\":0,\"initial_outcome\":\"DestinationUnavailable\",\"source\":[189,430],\"initial_planned\":10,\"initial_probes\":38555,\"constraint_outcome\":\"DestinationUnavailable\",\"constraint_predicate\":\"no_destination_within_radius\",\"final_source\":[189,430],\"journal_segments\":2,\"constrained_owners\":1,\"water_cells\":39234,\"water_quantity\":10004670,\"relocated\":0,\"native_ticks_consumed\":0}\nERODED_NATIVE {\"mode\":1,\"initial_outcome\":\"DestinationUnavailable\",\"source\":[189,430],\"initial_planned\":10,\"initial_probes\":38555,\"constraint_outcome\":\"Accepted\",\"constraint_predicate\":\"none\",\"final_source\":[0,0],\"journal_segments\":2,\"constrained_owners\":1,\"water_cells\":39234,\"water_quantity\":10004670,\"relocated\":0,\"native_ticks_consumed\":0}\nERODED_NATIVE {\"mode\":2,\"initial_outcome\":\"DestinationUnavailable\",\"source\":[220,461],\"initial_planned\":97,\"initial_probes\":18587,\"constraint_outcome\":\"Accepted\",\"constraint_predicate\":\"none\",\"final_source\":[0,0],\"journal_segments\":2,\"constrained_owners\":2,\"water_cells\":39223,\"water_quantity\":10001865,\"relocated\":2,\"native_ticks_consumed\":0}\nERODED_NATIVE_SUMMARY {\"checks\":4933,\"failures\":0}\n",
+      "lsan_enabled": false
+    }
+  ],
+  "local_extension_build": {
+    "exit_code": 0,
+    "wall_seconds": 164.81427181300023,
+    "source_commit": "ae263285ead0d14d0ab4ad03860ef97d1ea81e4e",
+    "source_tree": "0efe63b2f6c4abcbe2d585d7807d04b591ab822d",
+    "toolchain_drift": true,
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "input_count": 328,
+    "inputs_unchanged": true,
+    "log_sha256": "0bab6f2345b4ca638ff88002f5734a96f12f3e460b086a979f0f3b9988fa7e7f",
+    "binary_sha256": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+    "binary_bytes": 6114472
+  },
+  "native_runtime_source_unchanged": true,
+  "preserved_original_logs": {
+    "principal-coupled-coordinator": {
+      "file": "logs/principal-coupled-coordinator.log.gz",
+      "raw_sha256": "18e310f0555e09897f79d8aafd0fffafb1a850210c147cf181e99ca074a0590a",
+      "raw_bytes": 7310,
+      "gzip_sha256": "5de517c08b09c681a9a9270dc34b0d34f11bdd9b0c588878deadcf2a464e71ae",
+      "gzip_bytes": 1224
+    },
+    "principal-eroded-native-reconstruction": {
+      "file": "logs/principal-eroded-native-reconstruction.log.gz",
+      "raw_sha256": "32444eb6e43756db82c345f1948555726885b0b5ee79f5a1e17fea839e886cfe",
+      "raw_bytes": 1125,
+      "gzip_sha256": "55cb45603c8256795982ff999cbf6ae9372056cf4cf261ff0d8a56c18a85378b",
+      "gzip_bytes": 343
+    },
+    "coupled-development-runtime-build": {
+      "file": "logs/coupled-development-runtime-build.log.gz",
+      "raw_sha256": "0bab6f2345b4ca638ff88002f5734a96f12f3e460b086a979f0f3b9988fa7e7f",
+      "raw_bytes": 23888,
+      "gzip_sha256": "b71c80f023f9b8af07ef29fcd53dde3351fe148e7f948ccb657f91333b6e8637",
+      "gzip_bytes": 2739
+    }
+  }
+}

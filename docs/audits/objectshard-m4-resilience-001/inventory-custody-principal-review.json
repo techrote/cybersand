@@ -1,0 +1,38 @@
+{
+  "schema": "objectshard-m4-resilience-inventory-custody-principal-v1",
+  "completed_at": "2026-11-30T08:51:06.516625+00:00",
+  "source_commit": "a26fb8aa2bc018d76ace901df4a705d0b1a80369",
+  "scope": "Independent integrated Python custody controls after per-case inventory namespaces and relocatable raw-evidence verification. No physical source changed and no new physical execution is claimed.",
+  "source_inputs_sha256": {
+    ".github/objectshard-resilience-run.json": "74d54922fe9f1bab2b261d8b65295c351accf5e6196cbc0f616ad92164a1a121",
+    ".github/workflows/objectshard-m4-resilience.yml": "430885bb054c39124ff1b8883f2b6e32fdd751dc73ce576702964d57eee67776",
+    "tools/objectshard_resilience/evaluator_update.py": "a6ef20ee81113ba33724398e9b87153a2b95aedd32284a6a9f34858d4b5123fd",
+    "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+    "tools/objectshard_resilience/launcher.py": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+    "tools/objectshard_resilience/package.py": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/support.py": "8ad4d07ad7ba293843db04410095209c1912a003775c47facfed1b994eb955a7",
+    "tools/objectshard_resilience/test_custody.py": "685c1821259a32217c832874231942d0cb793a6bee8787a1a18825ad64affcd2",
+    "tools/objectshard_resilience/test_evaluator_update.py": "c9dca520a9daefc2f1adc1873defb72ccefda4c74315c0a4fcd546320b02d3ca",
+    "tools/objectshard_resilience/test_inventory_custody.py": "a3820e5da345e62b32eec09c6bbc60757e6aaaf9de24632641e78d28cd4bac50",
+    "tools/objectshard_resilience/test_retained_request.py": "ff5087f64fa693855f4bf3acd10ae4d6418071e4d405d823ff523bdbedf703d3",
+    "tools/objectshard_resilience/test_source_custody.py": "797f19edf5246a9388fd84ad00f937b96e227f3aefecc36d82d1cc905d2f3973"
+  },
+  "tests": 24,
+  "failures": 0,
+  "test_seconds": 1.443,
+  "exit_code": 0,
+  "original_log_sha256": "207840d3ac6097011d07a0a082b134bd618fb58c0899b2b5901716afe6f98ee9",
+  "retained_log": "logs/principal-inventory-integrated-24-controls.log.gz",
+  "retained_log_sha256": "7a96d03498dfccebf49cc440a9bf9d466d37d8089799142fa2f3258ade6f2a28",
+  "review": [
+    "Fresh per-case directories prevent process-local inventory counters overwriting another case.",
+    "Original receipt paths remain historical observations; verification resolves inventory/<case>/<basename> inside the current evidence folder.",
+    "Declared raw byte counts and hashes must match, and every extra actual case file is bound into the case receipt.",
+    "The package retains raw inventory so relocated complete and update evaluators can execute the same verification.",
+    "No native, physical, ownership, actor-clock or fixture source changed."
+  ],
+  "physical_owner_accepted": false
+}

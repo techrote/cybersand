@@ -51,7 +51,18 @@ as dependency custody, with no qualification credit transferred. The original
 Owner Tower is retained; the intact Multi-storey tower and dedicated lava/Water
 recipes have separate launchers. Ordinary Workbench still starts Structures off.
 
-`extracted.py` verifies provider-delivered archive bytes, uses a fresh nested
+The primary owner download is an authenticated sibling update. It reuses the
+unchanged original sequence-17 inner ZIP and creates a new complete evaluator;
+no file in the original evaluator, ZIP or authored saves is modified. All
+resulting bytes must match the complete fallback archive's pinned manifest.
+`evaluator_update.py` retains the authenticated base Git objects plus a standard
+successor bundle, then reuses the existing complete source/ancestry/fsck readers.
+This saves transfer of unchanged source history without dropping functional
+assets, portable compiler/tools or source custody. The full fallback archive is
+also read back and every member hash verified before publication.
+
+`extracted.py` verifies provider-delivered update bytes and its target manifest,
+executes the actual shipped updater against the original ZIP, uses a fresh nested
 Unicode installation, executes actual shipped `.cmd` shortcuts, observes actual
 Main startup, runs genuine physics assertions using the shipped Python and engine,
 and verifies diagnostic collection and unchanged original payload bytes afterward.

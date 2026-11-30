@@ -55,6 +55,7 @@ CASES = {
     'test_object_shard_m4_completed_sample': 'objectshard-m4-completed-sample-v1',
     'test_object_shard_m4_resilience_fire': 'objectshard-m4-resilience-fire-v1',
     'test_object_shard_m4_resilience': 'objectshard-m4-resilience-workbench-v1',
+    'test_object_shard_m4_coupled_recovery': 'objectshard-m4-coupled-recovery-v1',
     'test_object_shard_m4_small_fragment_chain': 'objectshard-m4-small-fragment-native-chain-v1',
     'test_object_shard_m4_sparse_parent_motion': 'objectshard-m4-sparse-parent-motion-v1',
     'test_object_shard_m4_same_world_physical_chain': 'objectshard-m4-sameworld-rapier-physical-chain-v1',

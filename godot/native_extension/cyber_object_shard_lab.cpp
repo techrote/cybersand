@@ -161,6 +161,10 @@ Dictionary motion_diagnostic(const os::MotionDiagnostic& value) {
     row["contact_history_fences"]=value.contact_history_fences;
     row["contact_history_segments"]=value.contact_history_segments;
     row["contact_history_origin_pose_serial"]=static_cast<std::int64_t>(value.contact_history_origin_pose_serial);
+    Array constrained_owners;
+    for (std::uint32_t at=0;at<value.contact_history_constrained_count;++at)
+        constrained_owners.push_back(static_cast<std::int64_t>(value.contact_history_constrained_owners[at]));
+    row["contact_history_constrained_owners"]=constrained_owners;
     row["before"]=motion_pose(value.before);row["attempted"]=motion_pose(value.attempted);
 #define MOTION_NUMBER(name) row[#name]=value.name
     MOTION_NUMBER(translation);MOTION_NUMBER(rotation);MOTION_NUMBER(corner_travel);
@@ -365,16 +369,26 @@ Dictionary CyberObjectShardLab::accept_motion(const Array& poses) {
     return advance_native(poses, false);
 }
 
-Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const String& policy) {
-    if (policy!="previous_native_pose" && policy!="static_terrain_monotone_upward")
+Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const String& policy, const Array& owner_ids) {
+    if (policy!="previous_native_pose" && policy!="static_terrain_monotone_upward" &&
+        policy!="previous_native_pose_group")
         return refusal("InvalidConstraintPolicy");
-    return advance_native(poses,false,policy);
+    return advance_native(poses,false,policy,owner_ids);
 }
 
-Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step, const String& constraint_policy) {
+Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step,
+        const String& constraint_policy, const Array& owner_ids) {
     if (!owned()) return refusal("Fenced");
     if (poses.size() > static_cast<std::int64_t>(coordinator_->config().limits.max_shards) ||
         poses.size() > static_cast<std::int64_t>(os::OwnerReadback::kBodySlots)) return refusal("PoseCapacity");
+    if (owner_ids.size()>static_cast<std::int64_t>(os::OwnerReadback::kBodySlots))
+        return refusal("ConstraintOwnerCapacity");
+    std::array<std::uint64_t,os::OwnerReadback::kBodySlots> selected{};
+    for (std::int64_t at=0;at<owner_ids.size();++at) {
+        if (owner_ids[at].get_type()!=Variant::INT || static_cast<std::int64_t>(owner_ids[at])<=0)
+            return refusal("InvalidConstraintOwner");
+        selected[static_cast<std::size_t>(at)]=static_cast<std::uint64_t>(static_cast<std::int64_t>(owner_ids[at]));
+    }
     std::array<os::PoseSample, os::OwnerReadback::kBodySlots> copied{};
     for (std::int64_t index = 0; index < poses.size(); ++index) {
         if (poses[index].get_type() != Variant::DICTIONARY) return refusal("InvalidPose");
@@ -401,7 +415,9 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
         const auto applied = semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
             coordinator_->accept_motion(samples) : coordinator_->constrain_motion(samples,
                 constraint_policy=="previous_native_pose" ? os::MotionConstraintPolicy::PreviousNativePose :
-                    os::MotionConstraintPolicy::StaticTerrainMonotoneUpward);
+                constraint_policy=="previous_native_pose_group" ? os::MotionConstraintPolicy::PreviousNativePoseGroup :
+                    os::MotionConstraintPolicy::StaticTerrainMonotoneUpward,
+                std::span(selected.data(),static_cast<std::size_t>(owner_ids.size())));
         Dictionary receipt = result(applied);
         if (!semantic_step) {
             receipt["applied"] = applied.outcome == os::Outcome::Accepted;
@@ -418,6 +434,10 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
                 history["fences"]=contacts.contact_history_fences;
                 history["segments"]=contacts.contact_history_segments;
                 history["origin_pose_serial"]=static_cast<std::int64_t>(contacts.contact_history_origin_pose_serial);
+                Array constrained_owners;
+                for (std::uint32_t at=0;at<contacts.contact_history_constrained_count;++at)
+                    constrained_owners.push_back(static_cast<std::int64_t>(contacts.contact_history_constrained_owners[at]));
+                history["constrained_owners"]=constrained_owners;
                 receipt["contact_history"]=history;
                 receipt["constraint_policy"]=constraint_policy;
             }
@@ -1004,7 +1024,8 @@ void CyberObjectShardLab::_bind_methods() {
     ClassDB::bind_method(D_METHOD("reset", "scenario", "seed"), &CyberObjectShardLab::reset);
     ClassDB::bind_method(D_METHOD("step", "poses"), &CyberObjectShardLab::step);
     ClassDB::bind_method(D_METHOD("accept_motion", "poses"), &CyberObjectShardLab::accept_motion);
-    ClassDB::bind_method(D_METHOD("constrain_motion", "poses", "policy"), &CyberObjectShardLab::constrain_motion);
+    ClassDB::bind_method(D_METHOD("constrain_motion", "poses", "policy", "owner_ids"),
+        &CyberObjectShardLab::constrain_motion, DEFVAL(Array()));
     ClassDB::bind_method(D_METHOD("edit_cell", "position", "material", "state_a", "state_b", "temperature"), &CyberObjectShardLab::edit_cell);
     ClassDB::bind_method(D_METHOD("erase_shard", "request"), &CyberObjectShardLab::erase_shard);
     ClassDB::bind_method(D_METHOD("ignite", "position"), &CyberObjectShardLab::ignite);

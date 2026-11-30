@@ -151,6 +151,10 @@ jobs:
       archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      update_archive_sha256: ${{ steps.package.outputs.update_archive_sha256 }}
+      target_manifest_sha256: ${{ steps.package.outputs.target_manifest_sha256 }}
+      update_artifact_id: ${{ steps.upload_update.outputs.artifact-id }}
+      update_artifact_digest: ${{ steps.upload_update.outputs.artifact-digest }}
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       with: {persist-credentials: false, fetch-depth: 0}
@@ -191,11 +195,24 @@ jobs:
         $receipt = Get-Content -Raw ($archive + '.json') | ConvertFrom-Json
         if ($receipt.source_commit -ne $env:GITHUB_SHA -or $receipt.archive_sha256 -notmatch '^[a-f0-9]{64}$') { throw 'Package source/archive binding differs' }
         "archive_sha256=$($receipt.archive_sha256)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+        $updateArchive = "$env:RUNNER_TEMP/resilience-delivery/update-archive/CyberSand-M4-Resilience-Update-$($env:GITHUB_SHA.Substring(0,12)).zip"
+        $update = Get-Content -Raw ($updateArchive + '.json') | ConvertFrom-Json
+        if ($update.source_commit -ne $env:GITHUB_SHA -or $update.target_manifest_sha256 -ne $receipt.manifest_sha256 -or $update.archive_sha256 -notmatch '^[a-f0-9]{64}$') { throw 'Update/full evaluator identity differs' }
+        "update_archive_sha256=$($update.archive_sha256)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+        "target_manifest_sha256=$($receipt.manifest_sha256)" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       id: upload
       with:
         name: objectshard-resilience-windows-evaluator-${{ github.run_id }}-${{ github.run_attempt }}
         path: ${{ runner.temp }}/resilience-delivery/archive/
+        compression-level: 0
+        retention-days: 90
+        if-no-files-found: error
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      id: upload_update
+      with:
+        name: objectshard-resilience-windows-update-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/resilience-delivery/update-archive/
         compression-level: 0
         retention-days: 90
         if-no-files-found: error
@@ -226,23 +243,35 @@ jobs:
     - name: Authenticate exact provider artifact metadata
       env:
         GH_TOKEN: ${{ github.token }}
-        ARTIFACT_ID: ${{ needs.windows.outputs.artifact_id }}
-        ARTIFACT_DIGEST: ${{ needs.windows.outputs.artifact_digest }}
+        ARTIFACT_ID: ${{ needs.windows.outputs.update_artifact_id }}
+        ARTIFACT_DIGEST: ${{ needs.windows.outputs.update_artifact_digest }}
       run: |
         $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
         $artifact = Invoke-RestMethod -Headers $headers -Uri "https://api.github.com/repos/techrote/cybersand/actions/artifacts/$env:ARTIFACT_ID"
         if ($artifact.expired -or $artifact.digest -ne "sha256:$env:ARTIFACT_DIGEST" -or $artifact.workflow_run.id -ne [long]$env:GITHUB_RUN_ID -or $artifact.workflow_run.head_sha -ne $env:GITHUB_SHA) { throw 'Independent provider identity mismatch' }
     - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
       with:
-        artifact-ids: ${{ needs.windows.outputs.artifact_id }}
+        artifact-ids: ${{ needs.windows.outputs.update_artifact_id }}
         merge-multiple: true
         path: ${{ runner.temp }}/independent-archive
+    - name: Acquire immutable original ZIP for actual sibling update
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        github-token: ${{ github.token }}
+        run-id: '46302121611'
+        artifact-ids: '15329478878'
+        merge-multiple: true
+        path: ${{ runner.temp }}/independent-original
     - name: Execute actual delivered commands and physical assertions from nested Unicode path
-      env: {ARCHIVE_SHA256: '${{ needs.windows.outputs.archive_sha256 }}'}
+      env:
+        ARCHIVE_SHA256: ${{ needs.windows.outputs.update_archive_sha256 }}
+        TARGET_MANIFEST_SHA256: ${{ needs.windows.outputs.target_manifest_sha256 }}
       run: |
         $archives = @(Get-ChildItem "$env:RUNNER_TEMP/independent-archive" -Filter '*.zip')
         if ($archives.Count -ne 1) { throw 'Independent archive count differs' }
-        python tools/objectshard_resilience/extracted.py --archive $archives[0].FullName --sha256 $env:ARCHIVE_SHA256 --installation "$env:RUNNER_TEMP/Owner (Resilience) Ω/CyberSand" --output "$env:RUNNER_TEMP/resilience-extracted"
+        $bases = @(Get-ChildItem "$env:RUNNER_TEMP/independent-original" -Filter '*.zip')
+        if ($bases.Count -ne 1) { throw 'Original inner ZIP count differs' }
+        python tools/objectshard_resilience/extracted.py --archive $archives[0].FullName --sha256 $env:ARCHIVE_SHA256 --base-archive $bases[0].FullName --target-manifest-sha256 $env:TARGET_MANIFEST_SHA256 --installation "$env:RUNNER_TEMP/Owner (Resilience) Ω/CyberSand" --output "$env:RUNNER_TEMP/resilience-extracted"
         if ($LASTEXITCODE -ne 0) { throw 'Independent actual shipped evaluator failed' }
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()

@@ -59,7 +59,8 @@ public:
     [[nodiscard]] Dictionary object_shard_prepare_next();
     [[nodiscard]] Dictionary object_shard_acknowledge(const Dictionary& receipt);
     [[nodiscard]] Dictionary object_shard_accept_motion(const Array& poses);
-    [[nodiscard]] Dictionary object_shard_constrain_motion(const Array& poses, const String& policy);
+    [[nodiscard]] Dictionary object_shard_constrain_motion(const Array& poses, const String& policy,
+        const Array& owner_ids = Array());
     [[nodiscard]] Dictionary object_shard_accept_workbench_motion(const Array& poses,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& bodies,
         std::int64_t session, std::int64_t epoch);
