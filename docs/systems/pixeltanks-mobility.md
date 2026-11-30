@@ -388,6 +388,75 @@ contact-free supported floating ticks near the free surface, sustained native
 wet propulsion, afloat Pump/Unweight, dry tracked return, and unchanged
 whole-World Water inventory. It also exercises packet replay refusal, Drop
 Weight owner-map reconstruction, two independently addressed amphibious fleet
-members, and fresh continuation reopening. **The e33 evidence above does not
-yet qualify this complete land–water–land sequence.** Retain that explicit
-experimental status until the source-matched full-extension report passes.
+members, and fresh continuation reopening. The full native sequence subsequently passed
+at the source-matched checkpoint below. AMPHIBIAN remains experimental for
+handling calibration and physical owner evaluation.
+
+
+## Native amphibious qualification
+
+At `797d72b4341bec2b1a8e122191d004664a9aba5e`,
+[run 46537128064, Linux job 142265941923](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265941923),
+the ordinary product course and runtime passed **33 assertions over 2,547
+coupled native/Rapier ticks**. The complete original report and bounded
+time-series trace are retained in
+[amphibian-native.json](../audits/2026-11-30-pixeltanks-genesis/amphibian-native.json).
+The containing Linux job failed a separate Physics Lab anchor-load assertion;
+the amphibious case itself passed.
+
+| Integrated measurement | Actual result |
+| --- | ---: |
+| Whole witness wall duration | 11.470 seconds |
+| Initial / final native Water inventory units | 9,720,600 / 9,720,600 |
+| First observed immersion | tick 327 |
+| First qualifying floating state | tick 419 |
+| Partial-immersion ticks | 2,044 |
+| Contact-free, low-vertical-speed near-surface ticks | 588 |
+| Ticks with nonzero native-wet propulsion | 1,928 |
+| First dry-return qualification | tick 2,513 |
+| Final chassis position | (951.843, 343.061) cells |
+| Greatest absolute pitch during the complete course | 0.5173 radians |
+| Native-dry propulsor force peak | exactly zero |
+
+The 588 floating ticks are a cumulative measured criterion, not an assertion of
+588 uninterrupted samples below the vertical-speed threshold. The retained
+trace shows visible vertical bobbing, including a response to the deliberately
+applied Pump/Unweight sequence. Mean height during qualifying floating samples
+was 365.187 cells; the authored Water surface was 370 and basin bottom 450.
+The vehicle completed the route and regained dry support through its ordinary
+suspension. The test never drove its transform, refilled Water, or removed a
+bank to force completion.
+
+Actual Pump and Unweight ran afloat without changing inertial mass; native
+fluid gravity stayed 156. The Water inventory comparison includes the native
+physical-state observation, including stored/pressure inventory, rather than
+counting only visible blue pixels.
+
+The same witness then rejected a consumed propulsion receipt without another
+impulse, rejected a duplicate native packet, released a real ballast body,
+spawned a second AMPHIBIAN, and reopened a fresh native continuation. Each
+current lead body received its own receipt. Session identities progressed
+1 → 2 → 3 → 5, with the unused intermediate identity belonging to staged
+reconstruction. Old and retired owners could not grant fluid authority again.
+Whole-World Water inventory remained unchanged through these operations.
+This establishes the bounded shared ownership and continuation contract; it
+does not qualify arbitrary amphibious assemblies or physical Windows feel.
+
+## Independent dynamic support
+
+The same candidate's
+[fast mechanism job 142265941659](https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659)
+passed **326 assertions and 28,687 actual ticks**, with all five mechanism suites
+in that job green. A sampled suspension contact now applies the opposite
+impulse to an independent supporting rigid body at the same world point.
+All contact commands still sample before any contact impulse is applied.
+
+The movable-platform witness uses a genuine Rapier body with an offset
+collider and automatic COM. Four suspension contacts gave it velocity change
+(-0.280274, +1.485382) cells/s: reaction against propulsion and downward load.
+Across one command before integration, total linear momentum residual was
+2.3842e-7 and angular momentum residual 1.3280e-4 in model units. The external
+point-velocity query uses the actual measured local COM. Static courses and
+the existing linked/CENTIPEDE gates remained green. This closes an otherwise
+incorrect one-sided-force path for traversable girders, payloads and other
+independent dynamic supports.

@@ -175,7 +175,7 @@ func _build_ui() -> void:
 	side.add_child(_trace)
 
 	_label(side,"Parameters apply on rebuild",14)
-	for item: Array in [["chassis_mass","Mass",0.25,40.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
+	for item: Array in [["chassis_mass","Mass",0.25,80.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
 			["spring_damping","Damping",0.0,80.0,1.0],["drive_torque","Motor torque",1.0,8000.0,50.0],
 			["target_speed","Track target",2.0,120.0,1.0]]:
 		var line := HBoxContainer.new()
@@ -611,6 +611,7 @@ func _apply_definition() -> void:
 	_follow = true
 	_rearm = true
 	_experiment_tick = -1
+	_sync_definition_controls()
 	_message = "Built custom definition: "+str(definition.get("name",definition.id))
 	_definition_dialog.hide()
 

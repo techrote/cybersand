@@ -414,7 +414,12 @@ func _actuator_gravity_torque(joint: Dictionary) -> float:
 
 
 static func _local_com(body: RigidBody2D) -> Vector2:
-	return body.center_of_mass if body.center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else Vector2.ZERO
+	if body.center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM:
+		return body.center_of_mass
+	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+	if direct != null and direct.center_of_mass_local.is_finite():
+		return direct.center_of_mass_local
+	return body.center_of_mass
 
 
 func _drive_legs(delta: float) -> void:
@@ -699,6 +704,8 @@ func accept_material_receipt(receipt: Dictionary) -> bool:
 	if serial <= _receipt_serial or serial > _request_serial:
 		return false
 	if receipt.has("remaining"):
+		if str(_spec.kind) != "excavator" and receipt.get("remaining", 0) != 0:
+			return false
 		if not _finite_integer(receipt.remaining, 0, 4096) or not _finite_number(receipt.get("carried_mass")):
 			return false
 		var cargo_mass: float = float(receipt.carried_mass)
@@ -822,6 +829,8 @@ func restore_state(state: Dictionary) -> Error:
 		return ERR_INVALID_DATA
 	if not _finite_number(state.get("bucket_mass")) or float(state.bucket_mass) < 0.0 or float(state.bucket_mass) > 10000.0:
 		return ERR_INVALID_DATA
+	if str(_spec.kind) != "excavator" and int(state.bucket_cells) != 0:
+		return ERR_INVALID_DATA
 	if (int(state.bucket_cells) == 0 and float(state.bucket_mass) != 0.0) or (int(state.bucket_cells) > 0 and float(state.bucket_mass) <= 0.0):
 		return ERR_INVALID_DATA
 	# Validate first. The host must restore the native-owned bucket separately.
@@ -904,7 +913,7 @@ static func _omega(body: RigidBody2D) -> float:
 
 static func _velocity_at(body: RigidBody2D, point: Vector2) -> Vector2:
 	var pose: Transform2D = _pose(body)
-	var local_com: Vector2 = body.center_of_mass if body.center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else Vector2.ZERO
+	var local_com: Vector2 = _local_com(body)
 	var offset: Vector2 = point - pose * local_com
 	return _velocity(body) + Vector2(-offset.y, offset.x) * _omega(body)
 
@@ -940,6 +949,12 @@ func _draw() -> void:
 		# Only the foot has terrain collision; the guide does not lock chassis angle.
 		draw_line(to_local(_pose(_chassis) * hull_edge), to_local(mount), Color("#677d86"), 3.0)
 		draw_line(to_local(mount), to_local(_pose(leg.body).origin), Color("#afc4c7"), 2.0)
+	if not _grapple.is_empty() and _bucket_index >= 0:
+		var target: Variant = _grapple.target.get_ref()
+		if is_instance_valid(target) and target is RigidBody2D and target.is_inside_tree():
+			var attachment: Vector2 = _pose(target) * Vector2(_grapple.anchor_target)
+			draw_line(to_local(_pose(_parts[_bucket_index]).origin), to_local(attachment), Color("#b8e8b4"), 1.2)
+			draw_circle(to_local(attachment), 1.7, Color("#b8e8b4"))
 	if not _tether.is_empty():
 		var color := Color("#e87546") if float(_tether.tension) > float(_spec.tether_max_force) * 0.8 else Color("#d8deb5")
 		draw_line(to_local(_tether_origin()), to_local(Vector2(_tether.point)), color, 0.8)

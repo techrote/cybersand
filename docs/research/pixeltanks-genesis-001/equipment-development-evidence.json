@@ -1,0 +1,2493 @@
+{
+  "schema": 1,
+  "programme": "PIXELTANKS-GENESIS-001",
+  "scope": "Subagent C mechanical and native equipment witnesses. Owner Windows evaluation is separate.",
+  "observations": [
+    {
+      "source_commit": "e33c84417a0311717c87a42405d9c00f6fb985f2",
+      "workflow_run": 46534993369,
+      "workflow_job": 142258446137,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446137",
+      "report": {
+        "name": "equipment",
+        "checks": 103,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 434.344,
+        "source": "e33c84417a0311717c87a42405d9c00f6fb985f2"
+      }
+    },
+    {
+      "source_commit": "e33c84417a0311717c87a42405d9c00f6fb985f2",
+      "workflow_run": 46534993369,
+      "workflow_job": 142258446137,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446137",
+      "report": {
+        "name": "equipment-loaded",
+        "checks": 50,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 411.044,
+        "source": "e33c84417a0311717c87a42405d9c00f6fb985f2"
+      }
+    },
+    {
+      "source_commit": "e33c84417a0311717c87a42405d9c00f6fb985f2",
+      "workflow_run": 46534993369,
+      "workflow_job": 142258446137,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446137",
+      "report": {
+        "name": "equipment-recovery",
+        "checks": 51,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 27.238,
+        "source": "e33c84417a0311717c87a42405d9c00f6fb985f2"
+      }
+    },
+    {
+      "source_commit": "e33c84417a0311717c87a42405d9c00f6fb985f2",
+      "workflow_run": 46534993369,
+      "workflow_job": 142258446137,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446137",
+      "report": {
+        "name": "equipment-outriggers",
+        "checks": 24,
+        "failures": [
+          "retracted: real independent load attached after support preparation",
+          "retracted: lifting constraint survives load transfer",
+          "deployed: loaded chassis remains within twenty degrees",
+          "deployed outriggers reduce loaded chassis tilt"
+        ],
+        "semantic_ticks": null,
+        "wall_ms": 489.837,
+        "source": "e33c84417a0311717c87a42405d9c00f6fb985f2"
+      }
+    },
+    {
+      "source_commit": "d49069896560f245ce54fa89461550f4afffbe5d",
+      "workflow_run": 46533249856,
+      "workflow_job": 142252420673,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252420673",
+      "report": {
+        "checks": 53,
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "physics_engine": "Rapier2D",
+        "records": [
+          {
+            "equipment": {
+              "actuators": [
+                {
+                  "angle": 0,
+                  "applied_torque": 0,
+                  "error": 0,
+                  "gravity_feedforward_torque": 0,
+                  "max_torque": 24000,
+                  "name": "blade",
+                  "relative_angular_velocity": 0,
+                  "saturated": false,
+                  "target": 0
+                }
+              ],
+              "body_count": 1,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grapple_attached": false,
+              "joint_count": 1,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "blade",
+              "last_material_receipt": {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 2,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 24,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 3,
+                "revision": 5,
+                "scanned": 66,
+                "tick": 0,
+                "unsupported": 0
+              },
+              "outriggers": [],
+              "outriggers_deployed": false,
+              "pending_material_requests": 0,
+              "tether": {
+                "active": false,
+                "reason": "not_deployed"
+              },
+              "version": 1
+            },
+            "initial_sand_cells": 29,
+            "kind": "blade",
+            "native_tick": 0,
+            "physical_steps": 20,
+            "receipts": [
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 1,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 24,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 2,
+                "revision": 4,
+                "scanned": 78,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 2,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 24,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 3,
+                "revision": 5,
+                "scanned": 66,
+                "tick": 0,
+                "unsupported": 0
+              }
+            ],
+            "scope": "native transfer custody with paused cellular clock; actual articulated Rapier transport"
+          },
+          {
+            "equipment": {
+              "actuators": [
+                {
+                  "angle": -1.42184686660767,
+                  "applied_torque": 205.834224153165,
+                  "error": 0.0218468666076654,
+                  "gravity_feedforward_torque": 0,
+                  "max_torque": 24000,
+                  "name": "boom",
+                  "relative_angular_velocity": 0.0127912722527981,
+                  "saturated": false,
+                  "target": -1.4
+                },
+                {
+                  "angle": 1.57071529328823,
+                  "applied_torque": 113.211020788492,
+                  "error": 0.0292847111821102,
+                  "gravity_feedforward_torque": 0,
+                  "max_torque": 24000,
+                  "name": "stick",
+                  "relative_angular_velocity": 0.0228734314441681,
+                  "saturated": false,
+                  "target": 1.60000000447034
+                },
+                {
+                  "angle": -0.693365320563316,
+                  "applied_torque": 17.6606982929383,
+                  "error": 0.018365311622618,
+                  "gravity_feedforward_torque": 0,
+                  "max_torque": 24000,
+                  "name": "bucket",
+                  "relative_angular_velocity": 0.0141974687576294,
+                  "saturated": false,
+                  "target": -0.675000008940698
+                }
+              ],
+              "body_count": 3,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grapple_attached": false,
+              "joint_count": 3,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "excavator",
+              "last_material_receipt": {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 27,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 28,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              "outriggers": [],
+              "outriggers_deployed": false,
+              "pending_material_requests": 0,
+              "tether": {
+                "active": false,
+                "reason": "not_deployed"
+              },
+              "version": 1
+            },
+            "initial_sand_cells": 29,
+            "kind": "excavator",
+            "native_tick": 0,
+            "physical_steps": 350,
+            "receipts": [
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 25600,
+                "carried_mass": 0.4,
+                "collected": 16,
+                "equipment_request_id": 1,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 16,
+                "request_id": 2,
+                "revision": 4,
+                "scanned": 26,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 46400,
+                "carried_mass": 0.725,
+                "collected": 13,
+                "equipment_request_id": 2,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 29,
+                "request_id": 3,
+                "revision": 5,
+                "scanned": 49,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 20800,
+                "carried_mass": 0.325,
+                "collected": 0,
+                "equipment_request_id": 3,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 16,
+                "remaining": 13,
+                "request_id": 4,
+                "revision": 6,
+                "scanned": 16,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 15,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 4,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 13,
+                "remaining": 0,
+                "request_id": 5,
+                "revision": 7,
+                "scanned": 33,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 5,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 6,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 6,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 7,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 7,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 8,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 8,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 9,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 9,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 10,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 10,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 11,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 11,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 12,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 12,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 13,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 13,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 14,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 14,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 15,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 15,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 16,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 16,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 17,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 17,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 18,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 18,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 19,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 19,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 20,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 20,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 21,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 21,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 22,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 22,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 23,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 23,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 24,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 24,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 25,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 25,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 26,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 26,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 27,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              },
+              {
+                "accepted": true,
+                "blocked": 0,
+                "bucket_id": 1,
+                "carried_density": 0,
+                "carried_mass": 0,
+                "collected": 0,
+                "equipment_request_id": 27,
+                "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+                "moved": 0,
+                "ok": true,
+                "reason": "applied",
+                "released": 0,
+                "remaining": 0,
+                "request_id": 28,
+                "revision": 7,
+                "scanned": 9,
+                "tick": 0,
+                "unsupported": 0
+              }
+            ],
+            "scope": "native transfer custody with paused cellular clock; actual articulated Rapier transport"
+          }
+        ],
+        "suite": "pixeltanks-equipment-native-v1"
+      }
+    },
+    {
+      "source_commit": "d49069896560f245ce54fa89461550f4afffbe5d",
+      "workflow_run": 46533249856,
+      "workflow_job": 142252420673,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252420673",
+      "report": {
+        "actual_native_rapier_ticks": 545,
+        "checks": 14,
+        "data": {
+          "after_reopen_cargo": 11,
+          "collected": 11,
+          "final_cargo": 0,
+          "final_equipment": {
+            "actuators": [
+              {
+                "angle": -1.3119452483952,
+                "applied_torque": -8668.87517602186,
+                "error": -0.0380547754466534,
+                "gravity_feedforward_torque": -7996.71838378906,
+                "max_torque": 24000,
+                "name": "boom",
+                "relative_angular_velocity": 0.0457468111999333,
+                "saturated": false,
+                "target": -1.35000002384186
+              },
+              {
+                "angle": 1.54639360308647,
+                "applied_torque": -5656.47740844609,
+                "error": -0.0463936030864716,
+                "gravity_feedforward_torque": -5300.58032226562,
+                "max_torque": 24000,
+                "name": "stick",
+                "relative_angular_velocity": 0.053180206567049,
+                "saturated": false,
+                "target": 1.5
+              },
+              {
+                "angle": -0.769621729850769,
+                "applied_torque": -717.529330340325,
+                "error": -0.0303782820701599,
+                "gravity_feedforward_torque": -658.577697753906,
+                "max_torque": 24000,
+                "name": "bucket",
+                "relative_angular_velocity": 0.246698662638664,
+                "saturated": false,
+                "target": -0.800000011920929
+              }
+            ],
+            "body_count": 5,
+            "bucket_cells": 0,
+            "bucket_id": 1,
+            "bucket_mass_estimate": 0,
+            "bucket_mass_units": "native density-model mass; not SI",
+            "configured": true,
+            "fault": "",
+            "force_units": "model mass * cells / second squared",
+            "grapple_attached": false,
+            "joint_count": 7,
+            "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+            "kind": "excavator",
+            "last_material_receipt": {
+              "accepted": true,
+              "blocked": 0,
+              "bucket_id": 1,
+              "carried_density": 0,
+              "carried_mass": 0,
+              "collected": 0,
+              "equipment_request_id": 1,
+              "mass_semantics": "model_units_density_scaled_sand_cell_0.025",
+              "moved": 0,
+              "ok": true,
+              "reason": "applied",
+              "released": 11,
+              "remaining": 0,
+              "request_id": 9,
+              "revision": 11,
+              "scanned": 18,
+              "tick": 544,
+              "unsupported": 0
+            },
+            "outriggers": [
+              {
+                "applied_force": 478.098021588154,
+                "extension": 13.2998294830322,
+                "target": 14
+              },
+              {
+                "applied_force": 1497.6054369292,
+                "extension": 11.708438873291,
+                "target": 14
+              }
+            ],
+            "outriggers_deployed": true,
+            "pending_material_requests": 0,
+            "tether": {
+              "active": false,
+              "reason": "released_on_restore"
+            },
+            "version": 1
+          },
+          "final_sand": 1255,
+          "initial_mouth": "(140.7619, 335.0016)",
+          "initial_sand": 1255,
+          "raised_equipment": {
+            "actuators": [
+              {
+                "angle": -1.31707666069269,
+                "applied_torque": -8619.75454698549,
+                "error": -0.0329233631491661,
+                "gravity_feedforward_torque": -7965.69097900391,
+                "max_torque": 24000,
+                "name": "boom",
+                "relative_angular_velocity": 0.0713016306981444,
+                "saturated": false,
+                "target": -1.35000002384186
+              },
+              {
+                "angle": 1.53800120949745,
+                "applied_torque": -5650.98471396828,
+                "error": -0.0380012094974518,
+                "gravity_feedforward_torque": -5320.61572265625,
+                "max_torque": 24000,
+                "name": "stick",
+                "relative_angular_velocity": 0.121256500482559,
+                "saturated": false,
+                "target": 1.5
+              },
+              {
+                "angle": -0.77770671248436,
+                "applied_torque": -714.690428827841,
+                "error": -0.0222932994365692,
+                "gravity_feedforward_torque": -659.556640625,
+                "max_torque": 24000,
+                "name": "bucket",
+                "relative_angular_velocity": 0.0575172454118729,
+                "saturated": false,
+                "target": -0.800000011920929
+              }
+            ],
+            "body_count": 5,
+            "bucket_cells": 11,
+            "bucket_id": 1,
+            "bucket_mass_estimate": 0.275,
+            "bucket_mass_units": "native density-model mass; not SI",
+            "configured": true,
+            "fault": "",
+            "force_units": "model mass * cells / second squared",
+            "grapple_attached": false,
+            "joint_count": 7,
+            "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+            "kind": "excavator",
+            "last_material_receipt": {},
+            "outriggers": [
+              {
+                "applied_force": 478.707440265612,
+                "extension": 13.297999382019,
+                "target": 14
+              },
+              {
+                "applied_force": 1494.56323850572,
+                "extension": 11.7146215438843,
+                "target": 14
+              }
+            ],
+            "outriggers_deployed": true,
+            "pending_material_requests": 0,
+            "tether": {
+              "active": false,
+              "reason": "released_on_restore"
+            },
+            "version": 1
+          },
+          "raised_mouth": "(134.0662, 323.8106)",
+          "unload_ticks": 5
+        },
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "suite": "pixeltanks-equipment-runtime-excavation-v1",
+        "wall_ms": 921.267
+      }
+    },
+    {
+      "source_commit": "797d72b4341bec2b1a8e122191d004664a9aba5e",
+      "workflow_run": 46537128088,
+      "workflow_job": 142265941659,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659",
+      "report": {
+        "name": "equipment",
+        "checks": 109,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 441.007,
+        "source": "797d72b4341bec2b1a8e122191d004664a9aba5e"
+      }
+    },
+    {
+      "source_commit": "797d72b4341bec2b1a8e122191d004664a9aba5e",
+      "workflow_run": 46537128088,
+      "workflow_job": 142265941659,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659",
+      "report": {
+        "name": "equipment-loaded",
+        "checks": 50,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 459.738,
+        "source": "797d72b4341bec2b1a8e122191d004664a9aba5e"
+      }
+    },
+    {
+      "source_commit": "797d72b4341bec2b1a8e122191d004664a9aba5e",
+      "workflow_run": 46537128088,
+      "workflow_job": 142265941659,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659",
+      "report": {
+        "name": "equipment-recovery",
+        "checks": 51,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 34.736,
+        "source": "797d72b4341bec2b1a8e122191d004664a9aba5e"
+      }
+    },
+    {
+      "source_commit": "797d72b4341bec2b1a8e122191d004664a9aba5e",
+      "workflow_run": 46537128088,
+      "workflow_job": 142265941659,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659",
+      "report": {
+        "name": "equipment-outriggers",
+        "checks": 26,
+        "failures": [],
+        "semantic_ticks": null,
+        "wall_ms": 571.813,
+        "source": "797d72b4341bec2b1a8e122191d004664a9aba5e"
+      }
+    },
+    {
+      "source_commit": "797d72b4341bec2b1a8e122191d004664a9aba5e",
+      "workflow_run": 46537128088,
+      "workflow_job": 142265941659,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659",
+      "report": {
+        "checks": 26,
+        "failures": [],
+        "godot": "4.7-stable (official)",
+        "owner_physically_qualified": false,
+        "rows": [
+          {
+            "before_loading": {
+              "equipment": {
+                "actuators": [
+                  {
+                    "angle": -1.37519590556622,
+                    "applied_torque": -10495.6085302692,
+                    "error": 0.0251958817243576,
+                    "gravity_feedforward_torque": -10375.7066650391,
+                    "max_torque": 60000,
+                    "name": "boom",
+                    "relative_angular_velocity": -0.0107173954020254,
+                    "saturated": false,
+                    "target": -1.35000002384186
+                  },
+                  {
+                    "angle": 1.90424865484238,
+                    "applied_torque": -4988.56432774239,
+                    "error": -0.00424867868423462,
+                    "gravity_feedforward_torque": -4979.98901367188,
+                    "max_torque": 60000,
+                    "name": "jib",
+                    "relative_angular_velocity": -0.0151812167023309,
+                    "saturated": false,
+                    "target": 1.89999997615814
+                  },
+                  {
+                    "angle": -0.794238623231649,
+                    "applied_torque": -580.590368095096,
+                    "error": -0.00576138868927956,
+                    "gravity_feedforward_torque": -579.012878417969,
+                    "max_torque": 60000,
+                    "name": "hook",
+                    "relative_angular_velocity": -0.0209277682006359,
+                    "saturated": false,
+                    "target": -0.800000011920929
+                  }
+                ],
+                "body_count": 5,
+                "bucket_cells": 0,
+                "bucket_id": 1,
+                "bucket_mass_estimate": 0,
+                "bucket_mass_units": "native density-model mass; not SI",
+                "configured": true,
+                "fault": "",
+                "force_units": "model mass * cells / second squared",
+                "grapple_anchor_error_cells": -1,
+                "grapple_attached": false,
+                "joint_count": 7,
+                "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+                "kind": "crane",
+                "last_material_receipt": {},
+                "outrigger_mount_outset": 8,
+                "outriggers": [
+                  {
+                    "applied_force": -108.727287796707,
+                    "contact_count": 0,
+                    "extension": 0.183983415365219,
+                    "foot_position": "(62.8238, 278.2408)",
+                    "mount": "(62.86226, 278.0609)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": -110.313339325869,
+                    "contact_count": 1,
+                    "extension": -0.270884186029434,
+                    "foot_position": "(133.2431, 293.2507)",
+                    "mount": "(133.1842, 293.515)",
+                    "target": 0
+                  }
+                ],
+                "outriggers_deployed": false,
+                "pending_material_requests": 0,
+                "tether": {
+                  "active": false,
+                  "reason": "not_deployed"
+                },
+                "version": 1
+              },
+              "support_geometry": {
+                "combined_center_of_mass": "(109.3078, 277.9348)",
+                "foot_contacts": 1,
+                "foot_sole_span": [
+                  59.1842231750488,
+                  136.512969970703
+                ],
+                "mass": 18.0000001192093,
+                "projected_com_margin": 27.2051544189453,
+                "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+              },
+              "vehicle": {
+                "acceleration_estimate": "(-0.347714, 0.152829)",
+                "angular_velocity": 0.0116035705432296,
+                "architecture": "sampled",
+                "ballast_mass": 0,
+                "body_count": 6,
+                "center_of_mass": "(99.31106, 279.9278)",
+                "chassis_inertia": 3361,
+                "chassis_mass": 12,
+                "chassis_speed": 0.559509098529816,
+                "contact_count": 4,
+                "effective_gravity_multiplier": 1,
+                "effective_weight": 2808.00001859665,
+                "fault": "",
+                "joint_count": 0,
+                "kick_active": false,
+                "linear_velocity": "(0.378183, 0.885856)",
+                "mass": 18.0000001192093,
+                "measurement_notes": "spring/traction/load/pressure are model outputs; RID poses/velocities measured; physical-wheel traction impulse unavailable",
+                "mechanics_usec": 108,
+                "motor_torque": -45.1439389036228,
+                "normal_load_estimate": 2810.04102683067,
+                "position": "(99.31106, 279.9278)",
+                "ray_queries": 4,
+                "ride_offset": 0,
+                "rotation": 0.216323301196098,
+                "schema_version": 1,
+                "slip_ratio": 0.0637423372803657,
+                "submitted_step": 300,
+                "tick": 300,
+                "track_lab": {},
+                "track_speed": 0.12743299491637,
+                "traction_force_model": -8.1590191718868,
+                "trim": 0,
+                "units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
+                "vehicle_id": "atlas",
+                "water": {},
+                "wheels": [
+                  {
+                    "center": "(75.13581, 290.0)",
+                    "compression": 0,
+                    "contact": true,
+                    "damping_force": 16.5281536579132,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 11.1298828125,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(78.80946, 279.2687)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 16.5281536579132,
+                    "point": "(75.13581, 296.0)",
+                    "pressure_estimate": 1.63969778352314,
+                    "slip_ratio": -0.0637423372803657,
+                    "source": "rapier",
+                    "spring_force": 0,
+                    "traction_force": -2.0397547929717
+                  },
+                  {
+                    "center": "(88.89597, 290.0)",
+                    "compression": 0.821102142333984,
+                    "contact": true,
+                    "damping_force": 21.1992568969727,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 8.17889785766602,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(91.93675, 282.151)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 218.263771057129,
+                    "point": "(88.89597, 296.0)",
+                    "pressure_estimate": 21.6531518905882,
+                    "slip_ratio": -0.0637423372803657,
+                    "source": "rapier",
+                    "spring_force": 197.064514160156,
+                    "traction_force": -2.0397547929717
+                  },
+                  {
+                    "center": "(102.6561, 290.0)",
+                    "compression": 3.77208614349365,
+                    "contact": true,
+                    "damping_force": 25.8703584671021,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 5.22791385650635,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(105.064, 285.0333)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 931.171032905579,
+                    "point": "(102.6561, 296.0)",
+                    "pressure_estimate": 92.3780786612677,
+                    "slip_ratio": -0.0637423372803657,
+                    "source": "rapier",
+                    "spring_force": 905.300674438477,
+                    "traction_force": -2.0397547929717
+                  },
+                  {
+                    "center": "(116.4163, 290.0)",
+                    "compression": 6.723069190979,
+                    "contact": true,
+                    "damping_force": 30.5414633750916,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 2.276930809021,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(118.1913, 287.9156)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 1644.07806921005,
+                    "point": "(116.4163, 296.0)",
+                    "pressure_estimate": 163.102983056553,
+                    "slip_ratio": -0.0637423372803657,
+                    "source": "rapier",
+                    "spring_force": 1613.53660583496,
+                    "traction_force": -2.0397547929717
+                  }
+                ]
+              }
+            },
+            "deployed": false,
+            "equipment": {
+              "actuators": [
+                {
+                  "angle": -1.3830429315567,
+                  "applied_torque": -37022.319564902,
+                  "error": 0.0330429077148438,
+                  "gravity_feedforward_torque": -37083.1392822266,
+                  "max_torque": 60000,
+                  "name": "boom",
+                  "relative_angular_velocity": 0.0322312782518566,
+                  "saturated": false,
+                  "target": -1.35000002384186
+                },
+                {
+                  "angle": 1.88301283121109,
+                  "applied_torque": -18092.8500640609,
+                  "error": 0.016987144947052,
+                  "gravity_feedforward_torque": -18096.4093017578,
+                  "max_torque": 60000,
+                  "name": "jib",
+                  "relative_angular_velocity": 0.0827698484063148,
+                  "saturated": false,
+                  "target": 1.89999997615814
+                },
+                {
+                  "angle": -0.767884656786919,
+                  "applied_torque": -2138.46794567132,
+                  "error": -0.0321153551340103,
+                  "gravity_feedforward_torque": -2139.94012451172,
+                  "max_torque": 60000,
+                  "name": "hook",
+                  "relative_angular_velocity": -0.170500501990318,
+                  "saturated": false,
+                  "target": -0.800000011920929
+                }
+              ],
+              "body_count": 5,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grapple_anchor_error_cells": 0.0000341196900990326,
+              "grapple_attached": true,
+              "joint_count": 8,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "crane",
+              "last_material_receipt": {},
+              "outrigger_mount_outset": 8,
+              "outriggers": [
+                {
+                  "applied_force": -120.045169337841,
+                  "contact_count": 0,
+                  "extension": 0.197884306311607,
+                  "foot_position": "(74.14806, 270.5699)",
+                  "mount": "(74.21693, 270.391)",
+                  "target": 0
+                },
+                {
+                  "applied_force": 1425.10780583887,
+                  "contact_count": 2,
+                  "extension": -1.53649234771729,
+                  "foot_position": "(141.972, 294.9709)",
+                  "mount": "(141.373, 296.3537)",
+                  "target": 0
+                }
+              ],
+              "outriggers_deployed": false,
+              "pending_material_requests": 0,
+              "tether": {
+                "active": false,
+                "reason": "not_deployed"
+              },
+              "version": 1
+            },
+            "finite": true,
+            "foot_contact_ticks": 120,
+            "loading_trace": [
+              {
+                "feet": [
+                  {
+                    "applied_force": -131.410524942249,
+                    "contact_count": 0,
+                    "extension": 0.18388344347477,
+                    "foot_position": "(62.82753, 278.2999)",
+                    "mount": "(62.88742, 278.0277)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": -121.772415586834,
+                    "contact_count": 1,
+                    "extension": -0.270671874284744,
+                    "foot_position": "(133.2424, 293.3402)",
+                    "mount": "(133.1584, 293.7117)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0,
+                "payload": "(151.9891, 284.8105)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(119.9878, 279.7206)",
+                  "foot_contacts": 1,
+                  "foot_sole_span": [
+                    59.1880645751953,
+                    136.518661499023
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 16.5308303833008,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 0,
+                "tilt": 0.219594120979309
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -83.6856385197052,
+                    "contact_count": 0,
+                    "extension": 0.189184352755547,
+                    "foot_position": "(63.70975, 274.9314)",
+                    "mount": "(63.76701, 274.747)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1266.44520680734,
+                    "contact_count": 2,
+                    "extension": -1.69618988037109,
+                    "foot_position": "(132.933, 294.9688)",
+                    "mount": "(132.3934, 296.528)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(152.3544, 285.349)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(120.4271, 280.0122)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    60.0705795288086,
+                    136.416061401367
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 15.9889755249023,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 15,
+                "tilt": 0.30732849240303
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -112.078121869023,
+                    "contact_count": 0,
+                    "extension": 0.217402368783951,
+                    "foot_position": "(64.77181, 272.0445)",
+                    "mount": "(64.84148, 271.8487)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1233.74832376618,
+                    "contact_count": 2,
+                    "extension": -1.36348187923431,
+                    "foot_position": "(133.0965, 294.9748)",
+                    "mount": "(132.5858, 296.2353)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(152.9768, 286.6141)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(121.3155, 279.5552)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    61.1498565673828,
+                    136.579971313477
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 15.2645111083984,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 30,
+                "tilt": 0.345538139343262
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -100.961143567497,
+                    "contact_count": 0,
+                    "extension": 0.181797325611115,
+                    "foot_position": "(66.32636, 268.7687)",
+                    "mount": "(66.39426, 268.6043)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1588.86027607719,
+                    "contact_count": 2,
+                    "extension": -1.65432715415955,
+                    "foot_position": "(133.4897, 294.9628)",
+                    "mount": "(132.7927, 296.4474)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(154.8509, 290.1765)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(122.8754, 280.032)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    62.7002639770508,
+                    136.964385986328
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 14.0890121459961,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 60,
+                "tilt": 0.397061258554459
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -86.973126895171,
+                    "contact_count": 0,
+                    "extension": 0.187601923942566,
+                    "foot_position": "(66.84196, 269.8271)",
+                    "mount": "(66.91304, 269.6472)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1389.48399646855,
+                    "contact_count": 2,
+                    "extension": -1.60257458686829,
+                    "foot_position": "(134.4088, 294.9422)",
+                    "mount": "(133.7458, 296.4312)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0,
+                "payload": "(155.2029, 291.8828)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(123.487, 280.9142)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    63.2108192443848,
+                    137.878448486328
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 14.3914566040039,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 120,
+                "tilt": 0.381163269281387
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -90.2049554382981,
+                    "contact_count": 0,
+                    "extension": 0.196828350424767,
+                    "foot_position": "(67.81799, 271.1229)",
+                    "mount": "(67.88931, 270.9328)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1222.10629411839,
+                    "contact_count": 2,
+                    "extension": -1.46842730045319,
+                    "foot_position": "(135.8421, 294.9467)",
+                    "mount": "(135.2607, 296.3316)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(154.8573, 290.1198)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(124.1046, 280.5744)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    64.1874313354492,
+                    139.315216064453
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 15.2105941772461,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 240,
+                "tilt": 0.360520958900452
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -89.7545050945672,
+                    "contact_count": 0,
+                    "extension": 0.190305516123772,
+                    "foot_position": "(71.17964, 270.3476)",
+                    "mount": "(71.25063, 270.1645)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1308.08142184907,
+                    "contact_count": 2,
+                    "extension": -1.52703416347504,
+                    "foot_position": "(138.9329, 294.9445)",
+                    "mount": "(138.3111, 296.3732)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(159.5726, 289.9991)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(127.7985, 280.3519)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    67.5502090454102,
+                    142.404205322266
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 14.6057357788086,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 480,
+                "tilt": 0.372568607330322
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": -120.045169337841,
+                    "contact_count": 0,
+                    "extension": 0.197884306311607,
+                    "foot_position": "(74.14806, 270.5699)",
+                    "mount": "(74.21693, 270.391)",
+                    "target": 0
+                  },
+                  {
+                    "applied_force": 1425.10780583887,
+                    "contact_count": 2,
+                    "extension": -1.53649234771729,
+                    "foot_position": "(141.972, 294.9709)",
+                    "mount": "(141.373, 296.3537)",
+                    "target": 0
+                  }
+                ],
+                "hook_gap": 0.0000341196900990326,
+                "payload": "(162.0471, 290.1357)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(130.6452, 280.4498)",
+                  "foot_contacts": 2,
+                  "foot_sole_span": [
+                    70.5175018310547,
+                    145.451797485352
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 14.8065490722656,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 719,
+                "tilt": 0.368903636932373
+              }
+            ],
+            "max_abs_tilt": 0.397853374481201,
+            "mean_abs_tilt": 0.368127032617728,
+            "mean_support_force": 1344.17759910925,
+            "mean_wheel_support": 2201.2892090102,
+            "scope": "actual production crawler and six-mass payload; actuator-positioned loading pose; floor collider only, no native terrain",
+            "settling_ticks": 300,
+            "steady_ticks": 120,
+            "support_geometry": {
+              "combined_center_of_mass": "(130.6452, 280.4498)",
+              "foot_contacts": 2,
+              "foot_sole_span": [
+                70.5175018310547,
+                145.451797485352
+              ],
+              "mass": 24.0000001192093,
+              "projected_com_margin": 14.8065490722656,
+              "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+            },
+            "ticks": 720,
+            "vehicle": {
+              "acceleration_estimate": "(-3.424734, -3.192379)",
+              "angular_velocity": -0.00669953925535083,
+              "architecture": "sampled",
+              "ballast_mass": 0,
+              "body_count": 7,
+              "center_of_mass": "(109.9585, 277.776)",
+              "chassis_inertia": 3361,
+              "chassis_mass": 12,
+              "chassis_speed": 0.849730610847473,
+              "contact_count": 3,
+              "effective_gravity_multiplier": 1,
+              "effective_weight": 3744.00001859665,
+              "fault": "",
+              "joint_count": 0,
+              "kick_active": false,
+              "linear_velocity": "(0.576292, 0.865822)",
+              "mass": 24.0000001192093,
+              "measurement_notes": "spring/traction/load/pressure are model outputs; RID poses/velocities measured; physical-wheel traction impulse unavailable",
+              "mechanics_usec": 70,
+              "motor_torque": -144.631886893997,
+              "normal_load_estimate": 2193.60174131393,
+              "position": "(109.9585, 277.776)",
+              "ray_queries": 4,
+              "ride_offset": 0,
+              "rotation": 0.368903636932373,
+              "schema_version": 1,
+              "slip_ratio": 0.156973870776072,
+              "submitted_step": 1020,
+              "tick": 1020,
+              "track_lab": {},
+              "track_speed": 0.371367994918532,
+              "traction_force_model": -15.0694915945029,
+              "trim": 0,
+              "units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
+              "vehicle_id": "atlas",
+              "water": {},
+              "wheels": [
+                {
+                  "center": "(85.10114, 286.1287)",
+                  "compression": 0,
+                  "contact": false,
+                  "damping_force": 0,
+                  "displaceable": false,
+                  "extension": 13,
+                  "material_id": -1,
+                  "mount": "(89.78976, 274.0036)",
+                  "normal": "(0.360663, -0.932696)",
+                  "normal_load": 0,
+                  "point": "(82.93716, 291.7248)",
+                  "pressure_estimate": 0,
+                  "slip_ratio": 0,
+                  "source": "none",
+                  "spring_force": 0,
+                  "traction_force": 0
+                },
+                {
+                  "center": "(95.69382, 290.0)",
+                  "compression": 0,
+                  "contact": true,
+                  "damping_force": 24.098296880722,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 12.3865985870361,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(102.3252, 278.8509)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 24.098296880722,
+                  "point": "(95.69382, 296.0)",
+                  "pressure_estimate": 2.39070405562719,
+                  "slip_ratio": -0.156973870776072,
+                  "source": "rapier",
+                  "spring_force": 0,
+                  "traction_force": -5.02316386483431
+                },
+                {
+                  "center": "(110.1037, 290.0)",
+                  "compression": 1.81050682067871,
+                  "contact": true,
+                  "damping_force": 25.7509415149689,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 7.18949317932129,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(114.8606, 283.6982)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 460.272578477859,
+                  "point": "(110.1037, 296.0)",
+                  "pressure_estimate": 45.6619621505813,
+                  "slip_ratio": -0.156973870776072,
+                  "source": "rapier",
+                  "spring_force": 434.521636962891,
+                  "traction_force": -5.02316386483431
+                },
+                {
+                  "center": "(124.5135, 290.0)",
+                  "compression": 7.00761365890503,
+                  "contact": true,
+                  "damping_force": 27.4035878181458,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 1.99238634109497,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(127.3961, 288.5455)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 1709.23086595535,
+                  "point": "(124.5135, 296.0)",
+                  "pressure_estimate": 169.566554162237,
+                  "slip_ratio": -0.156973870776072,
+                  "source": "rapier",
+                  "spring_force": 1681.82727813721,
+                  "traction_force": -5.02316386483431
+                }
+              ]
+            },
+            "wall_ms": 196.628
+          },
+          {
+            "before_loading": {
+              "equipment": {
+                "actuators": [
+                  {
+                    "angle": -1.35924500972033,
+                    "applied_torque": -8543.48460570693,
+                    "error": 0.00924498587846756,
+                    "gravity_feedforward_torque": -8799.12756347656,
+                    "max_torque": 60000,
+                    "name": "boom",
+                    "relative_angular_velocity": -0.00299660098971799,
+                    "saturated": false,
+                    "target": -1.35000002384186
+                  },
+                  {
+                    "angle": 1.87843769788742,
+                    "applied_torque": -5617.06397497252,
+                    "error": 0.0215622782707214,
+                    "gravity_feedforward_torque": -5808.87280273438,
+                    "max_torque": 60000,
+                    "name": "jib",
+                    "relative_angular_velocity": 0.00257632654393092,
+                    "saturated": false,
+                    "target": 1.89999997615814
+                  },
+                  {
+                    "angle": -0.8174789249897,
+                    "applied_torque": -617.339666577433,
+                    "error": 0.0174789130687714,
+                    "gravity_feedforward_torque": -644.419738769531,
+                    "max_torque": 60000,
+                    "name": "hook",
+                    "relative_angular_velocity": -0.00762874918291345,
+                    "saturated": false,
+                    "target": -0.800000011920929
+                  }
+                ],
+                "body_count": 5,
+                "bucket_cells": 0,
+                "bucket_id": 1,
+                "bucket_mass_estimate": 0,
+                "bucket_mass_units": "native density-model mass; not SI",
+                "configured": true,
+                "fault": "",
+                "force_units": "model mass * cells / second squared",
+                "grapple_anchor_error_cells": -1,
+                "grapple_attached": false,
+                "joint_count": 7,
+                "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+                "kind": "crane",
+                "last_material_receipt": {},
+                "outrigger_mount_outset": 8,
+                "outriggers": [
+                  {
+                    "applied_force": 860.478498155103,
+                    "contact_count": 2,
+                    "extension": 13.0312976837158,
+                    "foot_position": "(62.33123, 295.0163)",
+                    "mount": "(62.48969, 281.9859)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 1600.52109540806,
+                    "contact_count": 2,
+                    "extension": 12.1684703826904,
+                    "foot_position": "(134.3365, 295.0286)",
+                    "mount": "(134.4844, 282.8613)",
+                    "target": 14
+                  }
+                ],
+                "outriggers_deployed": true,
+                "pending_material_requests": 0,
+                "tether": {
+                  "active": false,
+                  "reason": "not_deployed"
+                },
+                "version": 1
+              },
+              "support_geometry": {
+                "combined_center_of_mass": "(108.0207, 273.4477)",
+                "foot_contacts": 4,
+                "foot_sole_span": [
+                  58.8312034606934,
+                  137.836486816406
+                ],
+                "mass": 18.0000001192093,
+                "projected_com_margin": 29.8158264160156,
+                "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+              },
+              "vehicle": {
+                "acceleration_estimate": "(0.030842, 0.031972)",
+                "angular_velocity": 0.00054350943537429,
+                "architecture": "sampled",
+                "ballast_mass": 0,
+                "body_count": 6,
+                "center_of_mass": "(98.55998, 276.424)",
+                "chassis_inertia": 3361,
+                "chassis_mass": 12,
+                "chassis_speed": 0.0159890688955784,
+                "contact_count": 4,
+                "effective_gravity_multiplier": 1,
+                "effective_weight": 2808.00001859665,
+                "fault": "",
+                "joint_count": 0,
+                "kick_active": false,
+                "linear_velocity": "(0.003959, 0.989414)",
+                "mass": 18.0000001192093,
+                "measurement_notes": "spring/traction/load/pressure are model outputs; RID poses/velocities measured; physical-wheel traction impulse unavailable",
+                "mechanics_usec": 103,
+                "motor_torque": 1.63561238183234,
+                "normal_load_estimate": 110.740234851837,
+                "position": "(98.55998, 276.424)",
+                "ray_queries": 4,
+                "ride_offset": 0,
+                "rotation": 0.012159176170826,
+                "schema_version": 1,
+                "slip_ratio": 0.00266396072634795,
+                "submitted_step": 300,
+                "tick": 300,
+                "track_lab": {},
+                "track_speed": -0.00476828851327323,
+                "traction_force_model": 0.340986972972537,
+                "trim": 0,
+                "units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
+                "vehicle_id": "atlas",
+                "water": {},
+                "wheels": [
+                  {
+                    "center": "(78.16045, 290.0)",
+                    "compression": 0,
+                    "contact": true,
+                    "damping_force": 27.3778696060181,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 10.0725364685059,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(78.3558, 279.9286)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 27.3778696060181,
+                    "point": "(78.16045, 296.0)",
+                    "pressure_estimate": 2.71605849266052,
+                    "slip_ratio": 0.00266396072634795,
+                    "source": "rapier",
+                    "spring_force": 0,
+                    "traction_force": 0.0852467432431343
+                  },
+                  {
+                    "center": "(91.60145, 290.0)",
+                    "compression": 0,
+                    "contact": true,
+                    "damping_force": 27.5826623439789,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 9.90916442871094,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(91.79482, 280.092)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 27.5826623439789,
+                    "point": "(91.60145, 296.0)",
+                    "pressure_estimate": 2.73637523253759,
+                    "slip_ratio": 0.00266396072634795,
+                    "source": "rapier",
+                    "spring_force": 0,
+                    "traction_force": 0.0852467432431343
+                  },
+                  {
+                    "center": "(105.0424, 290.0)",
+                    "compression": 0,
+                    "contact": true,
+                    "damping_force": 27.7874550819397,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 9.74582195281982,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(105.2338, 280.2553)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 27.7874550819397,
+                    "point": "(105.0424, 296.0)",
+                    "pressure_estimate": 2.75669197241465,
+                    "slip_ratio": 0.00266396072634795,
+                    "source": "rapier",
+                    "spring_force": 0,
+                    "traction_force": 0.0852467432431343
+                  },
+                  {
+                    "center": "(118.4834, 290.0)",
+                    "compression": 0,
+                    "contact": true,
+                    "damping_force": 27.9922478199005,
+                    "displaceable": false,
+                    "dynamic_support": false,
+                    "extension": 9.5824499130249,
+                    "hull_penetration": false,
+                    "material_id": -1,
+                    "mount": "(118.6728, 280.4187)",
+                    "normal": "(0.0, -1.0)",
+                    "normal_load": 27.9922478199005,
+                    "point": "(118.4834, 296.0)",
+                    "pressure_estimate": 2.77700871229172,
+                    "slip_ratio": 0.00266396072634795,
+                    "source": "rapier",
+                    "spring_force": 0,
+                    "traction_force": 0.0852467432431343
+                  }
+                ]
+              }
+            },
+            "deployed": true,
+            "equipment": {
+              "actuators": [
+                {
+                  "angle": -1.35291317850351,
+                  "applied_torque": -33131.3286079336,
+                  "error": 0.00291315466165543,
+                  "gravity_feedforward_torque": -33167.2225952148,
+                  "max_torque": 60000,
+                  "name": "boom",
+                  "relative_angular_velocity": -0.00214325950946659,
+                  "saturated": false,
+                  "target": -1.35000002384186
+                },
+                {
+                  "angle": 1.88757091760635,
+                  "applied_torque": -24150.3883002906,
+                  "error": 0.0124290585517883,
+                  "gravity_feedforward_torque": -24188.7010498047,
+                  "max_torque": 60000,
+                  "name": "jib",
+                  "relative_angular_velocity": 0.0351482002297416,
+                  "saturated": false,
+                  "target": 1.89999997615814
+                },
+                {
+                  "angle": -0.792938113212585,
+                  "applied_torque": -3360.53570915393,
+                  "error": -0.00706189870834351,
+                  "gravity_feedforward_torque": -3376.06402587891,
+                  "max_torque": 60000,
+                  "name": "hook",
+                  "relative_angular_velocity": -0.0809613317251205,
+                  "saturated": false,
+                  "target": -0.800000011920929
+                }
+              ],
+              "body_count": 5,
+              "bucket_cells": 0,
+              "bucket_id": 1,
+              "bucket_mass_estimate": 0,
+              "bucket_mass_units": "native density-model mass; not SI",
+              "configured": true,
+              "fault": "",
+              "force_units": "model mass * cells / second squared",
+              "grapple_anchor_error_cells": 0.0000152587890625,
+              "grapple_attached": true,
+              "joint_count": 8,
+              "joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
+              "kind": "crane",
+              "last_material_receipt": {},
+              "outrigger_mount_outset": 8,
+              "outriggers": [
+                {
+                  "applied_force": 616.518130695909,
+                  "contact_count": 2,
+                  "extension": 13.325005531311,
+                  "foot_position": "(62.19216, 295.0122)",
+                  "mount": "(62.6526, 281.6951)",
+                  "target": 14
+                },
+                {
+                  "applied_force": 2696.47630439337,
+                  "contact_count": 2,
+                  "extension": 10.8684215545654,
+                  "foot_position": "(134.2343, 295.0466)",
+                  "mount": "(134.6096, 284.1847)",
+                  "target": 14
+                }
+              ],
+              "outriggers_deployed": true,
+              "pending_material_requests": 0,
+              "tether": {
+                "active": false,
+                "reason": "not_deployed"
+              },
+              "version": 1
+            },
+            "finite": true,
+            "foot_contact_ticks": 120,
+            "loading_trace": [
+              {
+                "feet": [
+                  {
+                    "applied_force": 984.059570020502,
+                    "contact_count": 2,
+                    "extension": 12.9846639633179,
+                    "foot_position": "(62.2958, 295.0138)",
+                    "mount": "(62.48636, 281.9824)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 1728.68124810382,
+                    "contact_count": 2,
+                    "extension": 12.1179304122925,
+                    "foot_position": "(134.3033, 295.0241)",
+                    "mount": "(134.4787, 283.0356)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(149.6178, 270.5301)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.4219, 272.7793)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.7959022521973,
+                    137.803405761719
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 19.3815078735352,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 0,
+                "tilt": 0.0146282091736794
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 660.668742774055,
+                    "contact_count": 2,
+                    "extension": 13.2967758178711,
+                    "foot_position": "(62.19055, 295.0125)",
+                    "mount": "(62.65566, 281.7333)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2764.19135954249,
+                    "contact_count": 2,
+                    "extension": 10.7942161560059,
+                    "foot_position": "(134.2336, 295.0473)",
+                    "mount": "(134.6115, 284.256)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.0000152587890625,
+                "payload": "(149.816, 270.7707)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.6474, 273.2085)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6904983520508,
+                    137.73356628418
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 19.0862045288086,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 15,
+                "tilt": 0.0350441932678223
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 606.537769689155,
+                    "contact_count": 2,
+                    "extension": 13.3250904083252,
+                    "foot_position": "(62.19131, 295.0123)",
+                    "mount": "(62.64711, 281.6913)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2671.73760466167,
+                    "contact_count": 2,
+                    "extension": 10.8977937698364,
+                    "foot_position": "(134.2325, 295.0462)",
+                    "mount": "(134.605, 284.1551)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.0000341196900990326,
+                "payload": "(150.1131, 271.3198)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.7713, 273.3494)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.691234588623,
+                    137.732604980469
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 18.961296081543,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 30,
+                "tilt": 0.0342258810997009
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 589.469342977269,
+                    "contact_count": 2,
+                    "extension": 13.3540258407593,
+                    "foot_position": "(62.18998, 295.0118)",
+                    "mount": "(62.66517, 281.6653)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2734.70135931275,
+                    "contact_count": 2,
+                    "extension": 10.824743270874,
+                    "foot_position": "(134.2345, 295.0471)",
+                    "mount": "(134.6195, 284.2299)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.0000341196900990326,
+                "payload": "(150.6156, 272.4624)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.9885, 273.763)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6899604797363,
+                    137.734436035156
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 18.7459716796875,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 60,
+                "tilt": 0.035628005862236
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 610.316826791986,
+                    "contact_count": 2,
+                    "extension": 13.3349914550781,
+                    "foot_position": "(62.19053, 295.0121)",
+                    "mount": "(62.65618, 281.6862)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2709.44377898137,
+                    "contact_count": 2,
+                    "extension": 10.8495807647705,
+                    "foot_position": "(134.2335, 295.0469)",
+                    "mount": "(134.6122, 284.2027)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(149.834, 273.1007)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.774, 273.9654)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6904983520508,
+                    137.733489990234
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 18.9594421386719,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 120,
+                "tilt": 0.0349573567509651
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 624.756539837791,
+                    "contact_count": 2,
+                    "extension": 13.3148078918457,
+                    "foot_position": "(62.19119, 295.0125)",
+                    "mount": "(62.64885, 281.7052)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2694.15160280016,
+                    "contact_count": 2,
+                    "extension": 10.8718900680542,
+                    "foot_position": "(134.2328, 295.0465)",
+                    "mount": "(134.6063, 284.1815)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.000030517578125,
+                "payload": "(149.1316, 273.0326)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.5492, 273.9324)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6911277770996,
+                    137.732894897461
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 19.1836471557617,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 240,
+                "tilt": 0.0344004891812801
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 614.527106099731,
+                    "contact_count": 2,
+                    "extension": 13.3276386260986,
+                    "foot_position": "(62.19145, 295.0122)",
+                    "mount": "(62.65306, 281.6927)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2699.24109115266,
+                    "contact_count": 2,
+                    "extension": 10.8649101257324,
+                    "foot_position": "(134.2337, 295.0467)",
+                    "mount": "(134.6098, 284.1882)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.00006103515625,
+                "payload": "(149.8312, 272.562)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.7423, 273.7787)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6913948059082,
+                    137.733795166016
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 18.9915390014648,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 480,
+                "tilt": 0.0346672497689724
+              },
+              {
+                "feet": [
+                  {
+                    "applied_force": 616.518130695909,
+                    "contact_count": 2,
+                    "extension": 13.325005531311,
+                    "foot_position": "(62.19216, 295.0122)",
+                    "mount": "(62.6526, 281.6951)",
+                    "target": 14
+                  },
+                  {
+                    "applied_force": 2696.47630439337,
+                    "contact_count": 2,
+                    "extension": 10.8684215545654,
+                    "foot_position": "(134.2343, 295.0466)",
+                    "mount": "(134.6096, 284.1847)",
+                    "target": 14
+                  }
+                ],
+                "hook_gap": 0.0000152587890625,
+                "payload": "(149.7383, 272.5822)",
+                "support_geometry": {
+                  "combined_center_of_mass": "(118.7147, 273.7839)",
+                  "foot_contacts": 4,
+                  "foot_sole_span": [
+                    58.6920928955078,
+                    137.734329223633
+                  ],
+                  "mass": 24.0000001192093,
+                  "projected_com_margin": 19.0196075439453,
+                  "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+                },
+                "tick": 719,
+                "tilt": 0.0345833674073219
+              }
+            ],
+            "max_abs_tilt": 0.0357843302190304,
+            "mean_abs_tilt": 0.0345232742528121,
+            "mean_support_force": 3314.40666155318,
+            "mean_wheel_support": 202.421032847961,
+            "scope": "actual production crawler and six-mass payload; actuator-positioned loading pose; floor collider only, no native terrain",
+            "settling_ticks": 300,
+            "steady_ticks": 120,
+            "support_geometry": {
+              "combined_center_of_mass": "(118.7147, 273.7839)",
+              "foot_contacts": 4,
+              "foot_sole_span": [
+                58.6920928955078,
+                137.734329223633
+              ],
+              "mass": 24.0000001192093,
+              "projected_com_margin": 19.0196075439453,
+              "semantics": "mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"
+            },
+            "ticks": 720,
+            "vehicle": {
+              "acceleration_estimate": "(0.007562, 0.003608)",
+              "angular_velocity": 0.000500823138281703,
+              "architecture": "sampled",
+              "ballast_mass": 0,
+              "body_count": 7,
+              "center_of_mass": "(98.83854, 276.9435)",
+              "chassis_inertia": 3361,
+              "chassis_mass": 12,
+              "chassis_speed": 0.0182958524674177,
+              "contact_count": 4,
+              "effective_gravity_multiplier": 1,
+              "effective_weight": 3744.00001859665,
+              "fault": "",
+              "joint_count": 0,
+              "kick_active": false,
+              "linear_velocity": "(-0.016146, 0.995813)",
+              "mass": 24.0000001192093,
+              "measurement_notes": "spring/traction/load/pressure are model outputs; RID poses/velocities measured; physical-wheel traction impulse unavailable",
+              "mechanics_usec": 81,
+              "motor_torque": 6.30703749365967,
+              "normal_load_estimate": 202.574532747269,
+              "position": "(98.83854, 276.9435)",
+              "ray_queries": 4,
+              "ride_offset": 0,
+              "rotation": 0.0345833674073219,
+              "schema_version": 1,
+              "slip_ratio": 0.00854291388537703,
+              "submitted_step": 1020,
+              "tick": 1020,
+              "track_lab": {},
+              "track_speed": -0.0176489357668311,
+              "traction_force_model": 1.09349297732826,
+              "trim": 0,
+              "units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
+              "vehicle_id": "atlas",
+              "water": {},
+              "wheels": [
+                {
+                  "center": "(78.00717, 290.0)",
+                  "compression": 0,
+                  "contact": true,
+                  "damping_force": 27.5814139842987,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 10.0153751373291,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(78.56091, 279.9942)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 27.5814139842987,
+                  "point": "(78.00717, 296.0)",
+                  "pressure_estimate": 2.73625138733122,
+                  "slip_ratio": 0.00854291388537703,
+                  "source": "rapier",
+                  "spring_force": 0,
+                  "traction_force": 0.273373244332065
+                },
+                {
+                  "center": "(91.45522, 290.0)",
+                  "compression": 0,
+                  "contact": true,
+                  "damping_force": 27.7748763561249,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 9.55040454864502,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(91.99288, 280.4589)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 27.7748763561249,
+                  "point": "(91.45522, 296.0)",
+                  "pressure_estimate": 2.7554440829489,
+                  "slip_ratio": 0.00854291388537703,
+                  "source": "rapier",
+                  "spring_force": 0,
+                  "traction_force": 0.273373244332065
+                },
+                {
+                  "center": "(104.9033, 290.0)",
+                  "compression": 0,
+                  "contact": true,
+                  "damping_force": 27.968338727951,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 9.08543586730957,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(105.4249, 280.9236)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 27.968338727951,
+                  "point": "(104.9033, 296.0)",
+                  "pressure_estimate": 2.77463677856657,
+                  "slip_ratio": 0.00854291388537703,
+                  "source": "rapier",
+                  "spring_force": 0,
+                  "traction_force": 0.273373244332065
+                },
+                {
+                  "center": "(118.3513, 290.0)",
+                  "compression": 0.379533767700195,
+                  "contact": true,
+                  "damping_force": 28.1617994308472,
+                  "displaceable": false,
+                  "dynamic_support": false,
+                  "extension": 8.6204662322998,
+                  "hull_penetration": false,
+                  "material_id": -1,
+                  "mount": "(118.8568, 281.3883)",
+                  "normal": "(0.0, -1.0)",
+                  "normal_load": 119.249903678894,
+                  "point": "(118.3513, 296.0)",
+                  "pressure_estimate": 11.8303475871919,
+                  "slip_ratio": 0.00854291388537703,
+                  "source": "rapier",
+                  "spring_force": 91.0881042480469,
+                  "traction_force": 0.273373244332065
+                }
+              ]
+            },
+            "wall_ms": 207.938
+          }
+        ],
+        "suite": "pixeltanks-equipment-outriggers-v1",
+        "wall_ms": 571.813
+      }
+    }
+  ]
+}

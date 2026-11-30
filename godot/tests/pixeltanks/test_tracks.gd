@@ -264,6 +264,22 @@ func _mass_and_lifecycle() -> void:
 	var before: Transform2D = PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
 	check(not vehicle.restore_state(bad), "nonfinite persisted pose refused")
 	check(PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM) == before, "invalid restore performs no partial mutation")
+	var wrong_mass: Dictionary = vehicle.capture_state()
+	wrong_mass.parts[0].mass = float(wrong_mass.parts[0].mass) + 1.0
+	check(not vehicle.restore_state(wrong_mass), "persisted retained mass must agree with authored ballast properties")
+	var wrong_owner: Dictionary = vehicle.capture_state()
+	wrong_owner.parts[0].released = true
+	check(not vehicle.restore_state(wrong_owner), "persisted part cannot change retained versus released ownership")
+	var wrong_payload: Dictionary = vehicle.capture_state()
+	wrong_payload.parts[-1].mass = float(wrong_payload.parts[-1].mass) + 0.5
+	check(not vehicle.restore_state(wrong_payload), "in-place restore cannot silently change existing payload mass")
+	var too_many: Dictionary = vehicle.capture_state()
+	while too_many.parts.size() <= 1 + Vehicle.MAX_RELEASED_PAYLOADS:
+		too_many.parts.append(too_many.parts[-1].duplicate(true))
+	check(not vehicle.restore_state(too_many), "restoration enforces total four-payload bound across repeated calls")
+	check(vehicle.bodies().size() == bodies.size(), "refused payload reconstruction leaves population unchanged")
+	check(PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM) == before, "all malformed ownership/mass restores are atomic")
+	_maximum_authored_mass_restore(fixture.fixture)
 	_destroy(fixture)
 	await process_frame
 	for cycle: int in range(8):
@@ -625,3 +641,30 @@ func _pair_momentum(parts: Array[RigidBody2D], origin: Vector2) -> Dictionary:
 		linear += momentum
 		angular += inertia * omega + (pose * direct.center_of_mass_local - origin).cross(momentum)
 	return {"linear": linear, "angular": angular}
+
+func _maximum_authored_mass_restore(owner: Node2D) -> void:
+	# Configuration and persistence witness, not a claim that every spring
+	# configuration supports the maximum allowed mass during traversal.
+	var definition: Dictionary = Definitions.entry("scout")
+	definition.chassis_mass = float(Definitions.BOUNDS.chassis_mass.y)
+	definition.ballast_capacity = float(Definitions.BOUNDS.ballast_capacity.y)
+	var heavy: Node2D = Vehicle.new()
+	owner.add_child(heavy)
+	check(heavy.configure(definition, Vector2(200, 100), owner.get_world_2d().space) == OK, "maximum authored dry mass configures")
+	check(heavy.set_ballast(float(definition.ballast_capacity)), "maximum allowed ballast changes actual mass")
+	var saved: Variant = JSON.parse_string(JSON.stringify(heavy.capture_state()))
+	var restored: Node2D = Vehicle.new()
+	owner.add_child(restored)
+	check(restored.configure(definition, Vector2(200, 100), owner.get_world_2d().space) == OK, "fresh maximum-mass owner configures")
+	check(saved is Dictionary and restored.restore_state(saved), "valid maximum dry plus ballast mass roundtrips")
+	var expected: float = float(definition.chassis_mass) + float(definition.ballast_capacity)
+	check(is_equal_approx(restored.chassis_body().mass, expected) and is_finite(restored.chassis_body().inertia), "restored actual mass and inertia retain maximum authored configuration")
+	rows.append({"architecture": "sampled", "fixture": "maximum_mass_persistence",
+		"dry_mass": definition.chassis_mass, "ballast": definition.ballast_capacity,
+		"restored_mass": restored.chassis_body().mass, "expected_mass": expected,
+		"scope": "actual Rapier mass properties and fresh JSON restoration; no traversal stability claim"})
+	heavy.shutdown()
+	restored.shutdown()
+	check(heavy.bodies().is_empty() and restored.bodies().is_empty(), "maximum-mass owners fully destroy")
+	heavy.free()
+	restored.free()

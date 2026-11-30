@@ -36,11 +36,15 @@ func _run() -> void:
 			"deployed support feet carry more positive actuator load")
 		_check(float(deployed.mean_abs_tilt)<float(retracted.mean_abs_tilt),
 			"deployed outriggers reduce loaded chassis tilt")
+	var lost_support: Dictionary = await _case(true,true)
+	if not lost_support.is_empty() and not deployed.is_empty():
+		_check(float(lost_support.max_abs_tilt)>float(deployed.max_abs_tilt)+0.03,
+			"removing a loaded support produces a measured mechanical attitude response")
 	_finish(started)
 
 
-func _case(deployed: bool) -> Dictionary:
-	var label: String = "deployed" if deployed else "retracted"
+func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
+	var label: String = "deployed_then_support_removed" if remove_support else ("deployed" if deployed else "retracted")
 	var owner := Node2D.new()
 	root.add_child(owner)
 	var floor_body := StaticBody2D.new()
@@ -51,6 +55,14 @@ func _case(deployed: bool) -> Dictionary:
 	floor_body.position = Vector2(220.0,300.0)
 	floor_body.add_child(floor_shape)
 	owner.add_child(floor_body)
+	var support_plate: StaticBody2D = null
+	if remove_support:
+		# A separate real ground plate supports the front foot at x~134.
+		# Removing it later leaves a 32-cell opening beside the track support.
+		floor_rectangle.size = Vector2(258.0,8.0)
+		floor_body.position = Vector2(-1.0,300.0)
+		support_plate = _ground_plate(owner,Vector2(144.0,300.0),Vector2(32.0,8.0))
+		_ground_plate(owner,Vector2(365.0,300.0),Vector2(410.0,8.0))
 	var vehicle = Vehicle.new()
 	owner.add_child(vehicle)
 	var definition: Dictionary = Definitions.entry("atlas","sampled")
@@ -125,6 +137,7 @@ func _case(deployed: bool) -> Dictionary:
 	vehicle.register_equipment_bodies(assembly)
 	var finite: bool = true
 	var max_tilt: float = 0.0
+	var maximum_hook_error: float = 0.0
 	var tilt_sum: float = 0.0
 	var support_sum: float = 0.0
 	var wheel_sum: float = 0.0
@@ -132,7 +145,12 @@ func _case(deployed: bool) -> Dictionary:
 	var steady_count: int = 0
 	var started: int = Time.get_ticks_usec()
 	var loading_trace: Array[Dictionary] = []
+	var support_removed: bool = false
+	var post_removal_no_front_contact: int = 0
 	for tick: int in range(720):
+		if remove_support and tick==360:
+			support_plate.free()
+			support_removed = true
 		vehicle.advance({"brake":true},DT)
 		equipment.advance({},DT)
 		bridge.step()
@@ -141,7 +159,12 @@ func _case(deployed: bool) -> Dictionary:
 			finite = finite and Equipment._pose(body).is_finite() and Equipment._velocity(body).is_finite()
 		var tilt: float = absf(wrapf(Equipment._pose(vehicle.chassis_body()).get_rotation(),-PI,PI))
 		max_tilt = maxf(max_tilt,tilt)
-		if tick in [0,15,30,60,120,240,480,719]:
+		maximum_hook_error = maxf(maximum_hook_error,float(equipment.refresh_observation().get("grapple_anchor_error_cells",-1.0)))
+		if remove_support and tick>361:
+			var front_state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(equipment._legs[1].body.get_rid())
+			if front_state != null and front_state.get_contact_count()==0:
+				post_removal_no_front_contact += 1
+		if tick in [0,15,30,60,120,240,359,361,390,480,719]:
 			loading_trace.append({"tick":tick,"tilt":tilt,"feet":equipment.refresh_observation().outriggers,
 				"payload":Equipment._pose(payload).origin,"hook_gap":equipment.refresh_observation().get("grapple_anchor_error_cells",-1.0),
 				"support_geometry":_support_geometry(vehicle,equipment,payload)})
@@ -156,8 +179,9 @@ func _case(deployed: bool) -> Dictionary:
 				contacts += count
 				if count>0: support_sum += maxf(0.0,float(leg.force))
 			if contacts>0: foot_contact_ticks += 1
-	var row: Dictionary = {"deployed":deployed,"settling_ticks":300,"ticks":720,"before_loading":before_loading,"loading_trace":loading_trace,"wall_ms":(Time.get_ticks_usec()-started)/1000.0,
-		"mean_abs_tilt":tilt_sum/maxi(1,steady_count),"max_abs_tilt":max_tilt,
+	var row: Dictionary = {"deployed":deployed,"support_removed":support_removed,
+		"post_removal_no_front_contact":post_removal_no_front_contact,"settling_ticks":300,"ticks":720,"before_loading":before_loading,"loading_trace":loading_trace,"wall_ms":(Time.get_ticks_usec()-started)/1000.0,
+		"mean_abs_tilt":tilt_sum/maxi(1,steady_count),"max_abs_tilt":max_tilt,"maximum_hook_error":maximum_hook_error,
 		"mean_support_force":support_sum/maxi(1,steady_count),
 		"mean_wheel_support":wheel_sum/maxi(1,steady_count),
 		"foot_contact_ticks":foot_contact_ticks,"steady_ticks":steady_count,
@@ -166,9 +190,13 @@ func _case(deployed: bool) -> Dictionary:
 		"scope":"actual production crawler and six-mass payload; actuator-positioned loading pose; floor collider only, no native terrain"}
 	rows.append(row)
 	_check(finite,label+": loaded mechanism remains finite")
+	_check(maximum_hook_error<2.0,label+": lifting pin remains geometrically bounded")
 	_check(not vehicle.chassis_body().freeze,label+": supports do not freeze chassis")
 	_check(bool(equipment.refresh_observation().grapple_attached),label+": lifting constraint survives load transfer")
-	if deployed:
+	if remove_support:
+		_check(support_removed and not is_instance_valid(support_plate),label+": physical support collider is destroyed")
+		_check(post_removal_no_front_contact>0,label+": loaded foot experiences actual contact loss")
+	if deployed and not remove_support:
 		_check(foot_contact_ticks>60,label+": actual support feet sustain contact")
 		_check(float(row.mean_support_force)>100.0,label+": supports carry positive load")
 		_check(float(row.mean_abs_tilt)<0.35,label+": loaded chassis remains within twenty degrees")
@@ -180,6 +208,19 @@ func _case(deployed: bool) -> Dictionary:
 	await process_frame
 	return row
 
+
+
+
+func _ground_plate(owner: Node2D, center: Vector2, size: Vector2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.position = center
+	var collider := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = size
+	collider.shape = shape
+	body.add_child(collider)
+	owner.add_child(body)
+	return body
 
 
 func _support_geometry(vehicle: Node, equipment: Node, payload: RigidBody2D = null) -> Dictionary:

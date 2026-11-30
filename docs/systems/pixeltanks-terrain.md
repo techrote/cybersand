@@ -114,9 +114,9 @@ authorized to erase a foreign body footprint.
 The optional track facade requests a small rearward/upward displacement only
 for a displaceable contact with positive load and nontrivial slip. It acts every
 six native ticks, with at most four commands and one to three cells per contact.
-Effective loading changes this finite displacement budget. Actual grains form
-the resulting depression and berm, and the native simulator can redistribute
-or collapse them later.
+Effective loading changes this finite displacement budget. Displaced grains
+remain in the native World; any resulting depression and accumulation continue
+to evolve under the same cellular rules.
 
 This model does not assign a downward chassis teleport, preserve a fictitious
 soil depression texture, or alter global gravity. Support changes feed the same
@@ -404,6 +404,34 @@ seconds (525.115 steps/s). These are isolated native timings. The
 SHA-256 is
 `1e74c77cb589e901c94ad4e0a6265f8e087b591618c54a09eaecfce6581182aa`.
 
+
+### Hosted Windows comparison
+
+The source-matched [Windows job 142261393241](https://github.com/techrote/cybersand/actions/runs/46533249856/job/142261393241)
+also passes all 67 terrain-binding and all 44 population/surface assertions.
+Its 2,880 coupled ticks complete in 5.236941 seconds on GitHub's Windows Server
+2022 image `20261123.376.1`. This is automated Windows execution, separate from
+physical evaluation on the owner's Ryzen 5 5600X and TITAN RTX.
+
+| Windows shared population measurement | One TERRAFORMER | Four TERRAFORMERs |
+| --- | ---: | ---: |
+| Explicit blade / native displacement events | 305 / 31 | 1,066 / 170 |
+| Initial / final World plus cargo Sand | 5,120 / 5,120 | 5,120 / 5,120 |
+| Complete semantic-step p50 | 1.348 ms | 3.145 ms |
+| Complete semantic-step p95 | 1.512 ms | 3.500 ms |
+| Complete semantic-step p99 | 1.846 ms | 3.625 ms |
+
+The four matched surface distances equal the Linux results to the reported
+precision. The machine-contact workloads have small trajectory/event differences,
+so these observations do not establish general cross-platform trajectory
+determinism. Each platform independently retains exact material custody and
+passes the same assertions. The [Windows source evidence artifact](https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15435615053)
+has SHA-256
+`9a1032664423c7fab1d0b10edfd2a28abfa6a9939a13778e9da7402d8395f5c0`.
+That broader Windows job has the same two root runtime failures and four
+outrigger failures retained by the Linux run. Package sealing did not execute;
+this artifact is execution evidence, not an owner evaluator.
+
 ## Experimental amphibious component
 
 Mechanical owners may opt into the retained Pixelboats displaced-volume and
@@ -447,5 +475,62 @@ Ordinary Workbench owners cannot silently enable this experimental component.
 The binding witness constructs dry, partly immersed, fully immersed and Pump
 cases from actual native Water, checks exact unchanged Water ownership, compares
 the declared full-volume force, validates COM-relative probe continuity and
-preserves ordinary Workbench refusal. Exact-source execution and integrated
-land–water traversal must be recorded independently before claiming qualification.
+preserves ordinary Workbench refusal.
+
+
+## Executed hydromechanics and fleet custody
+
+Source
+[797d72b4341bec2b1a8e122191d004664a9aba5e](https://github.com/techrote/cybersand/commit/797d72b4341bec2b1a8e122191d004664a9aba5e)
+passes all 117 terrain-binding assertions in
+[Linux job 142265941923](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265941923).
+The actual native Water fixtures report displaced areas 0, 32 and 64 for dry,
+partial and full immersion. A fully immersed 8×8 test hull receives the declared
+upward buoyancy impulse 3.328 model units at density 0.02, fluid gravity 156 and
+one-sixtieth-second timestep. Pump produces the same buoyancy while changing
+vehicle loading. Water counts remain exact and no second legacy Water wrench is
+added. These validate this implemented model, not a calibrated fluid solver.
+
+The real runtime AMPHIBIAN course passes 33 assertions across 2,547 native/Rapier
+ticks in 11.469881 seconds. The vehicle enters Water at tick 327, becomes
+buoyancy-supported at tick 419, and returns to dry terrain at tick 2,513.
+The witness records 588 supported-floating ticks, 1,928 wet-thrust ticks, zero
+dry thrust, final position approximately (951.84, 343.06), and unchanged native
+Water quantity 9,720,600. It also exercises ballast release, adding another
+machine and reopening without changing that Water quantity. The complete
+trajectory and final state remain in the original execution artifact.
+
+The [loaded fleet witness](../../godot/tests/pixeltanks/test_fleet_cargo.gd)
+passes 74 assertions across 720 actual shared-world ticks in 2.134981 seconds.
+Both excavators use production articulated equipment and the same global native
+terrain facade.
+
+| Loaded fleet custody | First excavator | Second excavator | Combined World plus cargo |
+| --- | ---: | ---: | ---: |
+| Collected Sand cells | 52 | 50 | 1,413 cells |
+| Loaded model mass | 1.300 | 1.250 | Not an SI measure |
+| Cells retained through save/reopen | 52 | 50 | 1,413 cells |
+| Cargo after both native releases | 0 | 0 | 1,413 cells |
+
+The 12 physical bodies are reconstructed once and retired at teardown. The
+test refuses an actual equipment-local request replay before material mutation.
+It also rejects a corrupted secondary equipment mass transactionally, preserving
+the live native bytes, all parcels and prior ownership. Selecting one excavator
+never spends the parked peer's cargo. The final World contains all 1,413 Sand
+cells after both buckets release.
+
+[Native job 142265942473](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265942473)
+passes 4,328 terrain assertions in release and ASan/UBSan, all 192 retained core
+tests and 117 pure hydromechanics checks. The observer, nine-Powder custody and
+paired drainage results remain exact. The full
+[Documentation and provenance job](https://github.com/techrote/cybersand/actions/runs/46537134280/job/142265966019)
+passes, including the explicit reviewed observer-restoration source transition.
+
+The [source-specific evidence record](../../evidence/pixeltanks/genesis-terrain-hydro-cargo-797d72b.json)
+retains numerical results and artifact identities. Its
+[Linux archive](https://github.com/techrote/cybersand/actions/runs/46537128064/artifacts/15435129940)
+has SHA-256
+`abce0dbb893953b6cd4efbe181912a575ccd36b07e6f73bad9f58da48296eaf4`.
+The broader Linux qualifier still fails a Physics Lab anchor-load witness;
+these passing material and hydromechanics gates do not override that failure
+or the owner physical Windows requirement.

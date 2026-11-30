@@ -116,6 +116,12 @@ func _run_kind(kind: String) -> void:
 	var before_refusal: Dictionary = apparatus.export_state()
 	_check(apparatus.restore_state(corrupt) == ERR_INVALID_DATA, kind + ": fractional inventory count is refused")
 	_check(apparatus.export_state() == before_refusal, kind + ": refused restore does not mutate equipment")
+	if kind != "excavator":
+		var impossible_cargo: Dictionary = saved.duplicate(true)
+		impossible_cargo.bucket_cells = 1
+		impossible_cargo.bucket_mass = Equipment.CELL_PAYLOAD_MASS
+		_check(apparatus.restore_state(impossible_cargo)==ERR_INVALID_DATA,kind+": native cargo requires a real excavation carrier")
+		_check(apparatus.export_state()==before_refusal,kind+": cargo refusal preserves physical state")
 	if kind in ["excavator","crane"]:
 		var altered_geometry: Dictionary = saved.duplicate(true)
 		altered_geometry.outrigger_mount_outset = float(saved.outrigger_mount_outset)+1.0
@@ -130,6 +136,10 @@ func _run_kind(kind: String) -> void:
 		if not requests.is_empty():
 			_check(requests[0].kind == ("push" if kind == "blade" else "collect"), kind + ": material operation identity")
 			_check(int(requests[0].max_cells) <= 24 and int(requests[0].radius) <= 6, kind + ": material work bounded")
+			if kind == "blade":
+				_check(not apparatus.accept_material_receipt({"equipment_request_id":requests[0].request_id,
+					"bucket_id":1,"remaining":1,"carried_mass":Equipment.CELL_PAYLOAD_MASS}),
+					"blade: receipts cannot create massless carried cargo")
 			if kind == "excavator":
 				var bucket: RigidBody2D = apparatus.bodies()[apparatus._bucket_index]
 				var mass_before: float = bucket.mass

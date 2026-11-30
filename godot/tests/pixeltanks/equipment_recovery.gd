@@ -89,6 +89,7 @@ func _run() -> void:
 		_finish(start)
 		return
 	await _dynamic_winch()
+	await _offset_center_winch()
 	await _ground_anchor()
 	await _overload()
 	await _hook_lifecycle()
@@ -140,6 +141,45 @@ func _dynamic_winch() -> void:
 	_check(not bool(e.refresh_observation().tether.active) and e.refresh_observation().tether.reason=="attachment_destroyed",
 		"destroyed moving attachment releases weak target")
 	await _retire(f)
+
+
+
+func _offset_center_winch() -> void:
+	var owner := Node2D.new()
+	root.add_child(owner)
+	var chassis: RigidBody2D = _body(owner,Vector2(80.0,100.0),Vector2(24.0,8.0),8.0)
+	var target: RigidBody2D = _body(owner,Vector2(160.0,92.0),Vector2(8.0,8.0),4.0)
+	# Authored collider offset produces a real AUTO centre of mass at (0,6).
+	(target.get_child(0) as CollisionShape2D).position = Vector2(0.0,6.0)
+	var equipment = Equipment.new()
+	owner.add_child(equipment)
+	var spec: Dictionary = Equipment.default_spec("none")
+	spec.gravity = 0.0
+	_check(equipment.configure(chassis,spec,owner.get_world_2d().space,1)==OK,"offset-body recovery equipment admitted")
+	var bridge = Bridge.new()
+	var bodies: Array[RigidBody2D] = [chassis,target]
+	_check(bridge.initialize(owner.get_world_2d().space,bodies,PackedVector2Array([Vector2(24.0,8.0),Vector2(8.0,8.0)]))==OK,"offset-body actual physics admitted")
+	bridge.step()
+	var measured_com: Vector2 = Equipment._local_com(target)
+	_check(measured_com.distance_to(Vector2(0.0,6.0))<0.001,"AUTO COM follows the actual offset collider")
+	PhysicsServer2D.body_set_state(target.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,1.5)
+	var world_com: Vector2 = Equipment._pose(target)*measured_com
+	_check(Equipment._velocity_at(target,world_com).length()<0.001,"pure spinning body has zero point velocity at its actual COM")
+	_check(equipment.attach_tether(Vector2.RIGHT,true),"winch reaches offset-body surface through its true COM height")
+	equipment.advance({"reel":1.0},DT)
+	var observed: Dictionary = equipment.refresh_observation().tether
+	# The initial left-face contact has zero velocity along the horizontal
+	# cable. Tension comes only from the known 16-cell/s reel extension.
+	var expected: float = chassis.mass*45.0*16.0*DT
+	_check(absf(float(observed.get("requested_tension",-1.0))-expected)<0.02,
+		"offset-body damping uses physical contact velocity without false axial tension")
+	rows.append({"case":"offset_auto_com","local_com":measured_com,"world_com":world_com,
+		"expected_reel_tension":expected,"measured_tension":observed.get("requested_tension",-1.0),
+		"angular_velocity":Equipment._omega(target),"physical_steps":1})
+	bridge.shutdown()
+	equipment.shutdown()
+	owner.queue_free()
+	await process_frame
 
 
 func _ground_anchor() -> void:

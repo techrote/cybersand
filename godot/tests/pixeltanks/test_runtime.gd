@@ -1,6 +1,7 @@
 extends SceneTree
 const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
 const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
+const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 var checks: int = 0
 var failures: Array[String] = []
 var rows: Array[Dictionary] = []
@@ -96,6 +97,16 @@ func _run() -> void:
 	runtime.set_paused(true)
 	var invalid: Dictionary = runtime.capture_state()
 	if invalid.get("ok",false):
+		var retained_world: Object = runtime.world
+		var retained_chassis: RigidBody2D = runtime.vehicle.chassis_body()
+		for malformed_key: String in ["view","vehicle","equipment","cargo","objects","fleet_extra","selected_vehicle"]:
+			var malformed: Dictionary = invalid.duplicate(true)
+			malformed[malformed_key] = "invalid typed field"
+			expect(not runtime.restore_state(malformed),"malformed "+malformed_key+" refuses before adoption")
+			var after_refusal: Dictionary = runtime.capture_state()
+			expect(runtime.world==retained_world and runtime.vehicle.chassis_body()==retained_chassis \
+				and after_refusal.native==invalid.native and after_refusal.cargo==invalid.cargo,
+				"malformed "+malformed_key+" retains exact native/cargo/body ownership")
 		var bad_clock: Dictionary = invalid.duplicate(true)
 		bad_clock.tick = int(bad_clock.tick)+1
 		expect(not runtime.restore_state(bad_clock),"outer semantic tick mismatch refused")
@@ -218,7 +229,13 @@ func _run() -> void:
 		var world_start: int = Time.get_ticks_usec()
 		runtime = make_runtime("scout","sampled","traverse" if extent.x==8192 else "ascent",extent)
 		if runtime.active():
+			var far_spawn := Vector2(extent.x-96,extent.y*0.70-120.0) if extent.x==8192 else Vector2(extent.x-96,64)
+			expect(runtime.spawn_vehicle(Definitions.entry("mammoth"),far_spawn),"principal World admits distant independent machine")
+			runtime.select_vehicle(0)
 			advance(runtime,180)
+			if runtime.fleet.size()==2:
+				var far: Dictionary = runtime.fleet[1].vehicle.refresh_observation()
+				expect(Vector2(far.position).y>far_spawn.y+10.0 and int(far.contact_count)>0,"offscreen machine settles on actual remote terrain")
 			var drive_origin: Vector2 = runtime.observation().position
 			var timings: Array[float] = []
 			for step_index: int in range(2400):
@@ -238,7 +255,24 @@ func _run() -> void:
 			expect(runtime.refresh_render(true),"far-edge large-world render crop succeeds")
 			expect(runtime.view.end == extent,"camera reaches principal canvas far boundary")
 			expect(runtime.observation().collider_count<=32768,"large-world terrain collider cap respected")
-			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2580 actual coupled ticks, unassisted progress and distant crop; not complete traversal"})
+			runtime.set_paused(true)
+			var continuation_start: int = Time.get_ticks_usec()
+			var large_save: Dictionary = Persistence.save(runtime,path)
+			var save_ms: float = (Time.get_ticks_usec()-continuation_start)/1000.0
+			expect(bool(large_save.get("ok",false)),"principal World with remote machine serializes completely")
+			continuation_start = Time.get_ticks_usec()
+			var large_restore: Dictionary = Persistence.restore(runtime,path)
+			var restore_ms: float = (Time.get_ticks_usec()-continuation_start)/1000.0
+			expect(bool(large_restore.get("ok",false)),"principal World continuation reopens: "+str(large_restore.get("reason","accepted")))
+			expect(runtime.fleet.size()==2 and runtime.config.extent==extent,"large continuation preserves both machines and exact canvas")
+			advance(runtime,60)
+			timing_summary["save_ms"] = save_ms
+			timing_summary["restore_ms"] = restore_ms
+			var saved_file := FileAccess.open(path,FileAccess.READ)
+			if saved_file != null:
+				timing_summary["continuation_bytes"] = saved_file.get_length()
+				saved_file.close()
+			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2640 actual coupled ticks, selected drive, remote support, distant crop and complete continuation; not complete traversal"})
 		runtime.close()
 		runtime.free()
 		await process_frame

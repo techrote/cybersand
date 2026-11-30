@@ -618,6 +618,15 @@ func restore_state(state: Dictionary) -> bool:
 	if state.get("schema") != 1 or state.get("kind") != "pixeltanks-continuation" or not state.get("extent") is Vector2i \
 		or not state.get("definition") is Dictionary or not state.get("native") is PackedByteArray:
 		return _refuse("Unsupported continuation.")
+	# Validate every typed continuation argument before constructing a candidate.
+	# A valid checksum does not imply a well-formed semantic envelope.
+	if not state.get("tick") is int or int(state.tick)<0 \
+		or not state.get("vehicle",{}) is Dictionary or not state.get("equipment",{}) is Dictionary \
+		or not state.get("cargo",{}) is Dictionary or not state.get("objects",{}) is Dictionary \
+		or not state.get("fleet_extra",[]) is Array or not state.get("selected_vehicle",0) is int \
+		or not state.get("view",Rect2i(0,0,512,288)) is Rect2i:
+		return _refuse("Malformed continuation fields; running workshop retained.")
+	var restored_view: Rect2i = state.get("view",Rect2i(0,0,512,288))
 	var definition: Dictionary = state.definition
 	var candidate := CyberPixelTanksRuntime.new()
 	add_child(candidate)
@@ -717,7 +726,7 @@ func restore_state(state: Dictionary) -> bool:
 	candidate.bridge = null
 	candidate._bodies = []
 	_render_revision = -1
-	set_view(state.get("view",Rect2i(0,0,512,288)))
+	set_view(restored_view)
 	refresh_render(true)
 	return true
 

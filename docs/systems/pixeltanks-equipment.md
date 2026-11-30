@@ -293,5 +293,21 @@ and retracted cases. It explicitly refuses loading below the floor and records
 mass-weighted actual body centres of mass, projected foot-sole bounds and foot
 contacts. The projected geometric span is labelled separately from a solver
 support polygon. The original tilt/force/load thresholds remain unchanged.
-This correction requires a later retained passing run before the platform is
-called qualified.
+At [source 797d72b](https://github.com/techrote/cybersand/commit/797d72b4341bec2b1a8e122191d004664a9aba5e),
+[development job 142265941659](https://github.com/techrote/cybersand/actions/runs/46537128088/job/142265941659)
+passed all 26 coupled outrigger checks, alongside 109 focused equipment,
+50 loaded-actuator and 51 recovery checks. With the same six-mass independent
+load, deployed supports reduced mean absolute chassis tilt from 0.36813 to
+0.03452 radians (approximately 21.09 to 1.98 degrees). Mean positive axial
+support force increased from 1,344 to 3,314 model units, while estimated wheel
+support decreased from 2,201 to 202. The deployed feet both retained actual
+contacts, and the final mass-weighted COM had a 19.02-cell margin inside the
+projected sole span. Both lifting attachments survived, with maximum sampled
+hook-anchor separation below 0.000062 cell.
+
+These are coupled production-mechanism results on a static floor with an
+actuator-positioned loading pose. They establish useful load transfer and
+stability assistance, not unlimited payload capacity, every terrain condition,
+or native-world Crane Load completion. The latter has its own evolving-runtime
+gate. Structured source/run-bound records are retained in
+[equipment development evidence](../research/pixeltanks-genesis-001/equipment-development-evidence.json).

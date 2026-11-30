@@ -43,6 +43,16 @@
       "programme": "ObjectShard M4",
       "pr": 797,
       "role": "not a dependency"
+    },
+    {
+      "programme": "Pixelboats bounded hydro accumulator",
+      "source_commit": "13b63bd868f63c13fa109b9868dae105249ae80e",
+      "role": "Narrow stateless accumulator and bounded sampling reuse; local source-built native hydro binding, replay receipt, mass/COM and native Water conservation witnesses. No vehicle framework or unqualified branch import.",
+      "paths": [
+        "native/include/cybersand/hydromechanics.hpp",
+        "godot/native_extension/workbench_hydromechanics.inc",
+        "native/tests/test_hydromechanics.cpp"
+      ]
     }
   ],
   "inherited": [
@@ -61,5 +71,29 @@
     "no per-cell physics objects",
     "no mainline merge"
   ],
-  "execution_incident": "Workspace disk 108 MiB free; local checkout process killed; executor unavailable before implementation. Continue connector-backed source and GitHub-hosted qualification."
+  "execution_incident": "Workspace disk 108 MiB free; local checkout process killed; executor unavailable before implementation. Continue connector-backed source and GitHub-hosted qualification.",
+  "capabilities": {
+    "inherited": [
+      "authoritative native cellular World and material catalogue",
+      "regional collider rectangles and invalidation",
+      "Rapier private-space/manual-step support",
+      "existing physical actor rig for independent objects",
+      "native physical-state codec",
+      "launch/menu/Workbench entry and existing regression harness"
+    ],
+    "added": [
+      "bounded per-assembly native material displacement and banked cargo",
+      "component-owned sampled, wheel and linked-track configurations",
+      "powered equipment and load-bearing recovery constraints",
+      "four-machine fleet, independent payloads and fresh-owner continuation",
+      "native Water occupancy-driven bounded hydro adapter"
+    ],
+    "limits": [
+      "FreeMass Water required for continuation; no Wave codec migration",
+      "no native granular density/compaction state",
+      "no stable public solver reaction-force receipt",
+      "no direct tracked drivetrain or machine composer inherited",
+      "ordinary asynchronous Workbench world is not migrated into the exclusive mechanical host"
+    ]
+  }
 }

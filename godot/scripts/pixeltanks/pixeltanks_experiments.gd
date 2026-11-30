@@ -24,7 +24,7 @@ const DESCRIPTIONS: Array[String] = [
 	"Run three forward/reverse passes with the heavy crawler over loose terrain.",
 	"Increase effective loading on loose terrain, then release it without changing inertial mass.",
 	"Ballast the heavy crawler, engage loose terrain, then reduce effective loading.",
-	"Attach to a raised native column, then apply full drive, a torque burst and increased loading.",
+	"Attach to a raised native column, drive away to tension the cable, then apply a torque burst and increased loading.",
 	"Reel toward a raised native column under normal and reduced effective loading.",
 	"Change actual ballast, sweep fore/aft trim and briefly increase effective loading.",
 	"Accelerate a ballasted crawler and release an independent physical weight in motion.",
@@ -82,7 +82,7 @@ static func input_for(id: String, tick: int, observation: Dictionary = {}) -> Di
 			return {"ballast":t==60,"drive":0.7 if t>=120 and t<780 else 0.0,
 				"unweight":t>=360 and t<660,"brake":t>=780}
 		"anchor":
-			input = {"anchor":t==120,"drive":1.0 if t>=150 and t<720 else 0.0,
+			input = {"anchor":t==120,"drive":-1.0 if t>=150 and t<720 else 0.0,
 				"kick":t==300,"pump":t>=420 and t<600,"brake":t>=720}
 		"winch":
 			input = {"winch":t==120,"reel":1.0 if t>=150 and t<780 else 0.0,

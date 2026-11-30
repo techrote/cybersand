@@ -17,11 +17,11 @@ import run_workbench_actor_qualification as custody
 import windows_observation
 
 FOCUSED = ("pixeltanks_tracks", "pixeltanks_equipment", "pixeltanks_terrain",
-           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded", "pixeltanks_recovery", "pixeltanks_population", "pixeltanks_outriggers", "pixeltanks_excavation", "pixeltanks_fleet", "pixeltanks_experiments", "pixeltanks_amphibian", "pixeltanks_crane", "pixeltanks_fleet_cargo")
+           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded", "pixeltanks_recovery", "pixeltanks_population", "pixeltanks_outriggers", "pixeltanks_excavation", "pixeltanks_fleet", "pixeltanks_experiments", "pixeltanks_amphibian", "pixeltanks_crane", "pixeltanks_fleet_cargo", "pixeltanks_terramechanics")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_actor_composition_native")
 SCRIPTS = dict(zip(FOCUSED, ("test_tracks.gd", "equipment_mechanics.gd", "test_terrain.gd",
-                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd", "equipment_recovery.gd", "test_population.gd", "equipment_outriggers.gd", "equipment_runtime_excavation.gd", "test_fleet.gd", "test_experiments.gd", "test_amphibian.gd", "equipment_runtime_crane.gd", "test_fleet_cargo.gd")))
+                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd", "equipment_recovery.gd", "test_population.gd", "equipment_outriggers.gd", "equipment_runtime_excavation.gd", "test_fleet.gd", "test_experiments.gd", "test_amphibian.gd", "equipment_runtime_crane.gd", "test_fleet_cargo.gd", "test_terramechanics.gd")))
 MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
            "pixeltanks_equipment": "PIXELTANKS_EQUIPMENT_RESULT ",
            "pixeltanks_runtime": "PIXELTANKS_RUNTIME_RESULT ",
@@ -36,7 +36,8 @@ MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
            "pixeltanks_experiments": "PIXELTANKS_EXPERIMENTS_RESULT ",
            "pixeltanks_amphibian": "PIXELTANKS_AMPHIBIAN_RESULT ",
            "pixeltanks_crane": "PIXELTANKS_EQUIPMENT_RUNTIME_CRANE_RESULT ",
-           "pixeltanks_fleet_cargo": "PIXELTANKS_FLEET_CARGO_RESULT "}
+           "pixeltanks_fleet_cargo": "PIXELTANKS_FLEET_CARGO_RESULT ",
+           "pixeltanks_terramechanics": "PIXELTANKS_TERRAMECHANICS_RESULT "}
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()

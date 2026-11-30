@@ -26,7 +26,14 @@
       "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433747042",
       "archive_sha256": "270c14907d76c68f09332cdbb471f58538228ae39ed29438dd70e278ee102e4a"
     },
-    "overall_linux_job": "failed in other tests; not an overall programme pass"
+    "overall_linux_job": "failed in other tests; not an overall programme pass",
+    "windows_job": "https://github.com/techrote/cybersand/actions/runs/46533249856/job/142261393241",
+    "windows_artifact": {
+      "id": 15435615053,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15435615053",
+      "archive_sha256": "9a1032664423c7fab1d0b10edfd2a28abfa6a9939a13778e9da7402d8395f5c0"
+    },
+    "overall_windows_job": "failed in root runtime and outrigger tests; evaluator sealing skipped"
   },
   "native": {
     "release_assertions": 4328,
@@ -462,5 +469,362 @@
     "Native contact observations and material transfer events are cumulative observations, not unique contacts or unique grains.",
     "Surface cases use actual sampled suspension forces on a Rapier chassis; hard native contact counters can be zero while suspension support is active.",
     "Linux runtime source also retained failures for immediate overlapping loose-object admission, early Ascent progress, and outrigger apparatus; this evidence does not override them."
-  ]
+  ],
+  "windows_execution": {
+    "platform": "GitHub-hosted Windows Server 2022 10.0.20348 (image windows-2022 / 20261123.376.1)",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "rapier": "2D 0.35.2",
+    "native_workers": 1,
+    "owner_hardware": false,
+    "physical_windows_evaluation": false,
+    "terrain_assertions": 67,
+    "terrain_failures": 0,
+    "population_and_surfaces": {
+      "checks": 44,
+      "failures": [],
+      "wall_seconds": 5.236941,
+      "semantic_ticks": 2880,
+      "rows": [
+        {
+          "case": "surface_1",
+          "ticks": 360,
+          "extent": "(512, 512)",
+          "body_count": 1,
+          "joint_count": 0,
+          "hard_collider_count": 26,
+          "drive_distance": 115.310211181641,
+          "contact_model": {
+            "density": 65535,
+            "displaceable": false,
+            "friction": 0.9,
+            "hit": true,
+            "material_id": 1,
+            "normal": "(0.0, -1.0)",
+            "position": "(200.0, 312.0)",
+            "samples": 65,
+            "semantics": "native_support_witness_model_friction_and_support",
+            "support": 1
+          },
+          "final_slip": 0.00160918074070517,
+          "step_ms": {
+            "count": 360,
+            "maximum": 2.341,
+            "p50": 1.145,
+            "p95": 1.241,
+            "p99": 1.42
+          },
+          "native_ms": {
+            "count": 360,
+            "maximum": 0.4329,
+            "p50": 0.0167,
+            "p95": 0.0329,
+            "p99": 0.0797
+          },
+          "material_ms": {
+            "count": 360,
+            "maximum": 0.046,
+            "p50": 0.021,
+            "p95": 0.027,
+            "p99": 0.038
+          },
+          "physics_ms": {
+            "count": 360,
+            "maximum": 0.386,
+            "p50": 0.087,
+            "p95": 0.115,
+            "p99": 0.158
+          },
+          "tool_transfer_totals": {
+            "blocked": 0,
+            "collected": 0,
+            "moved": 0,
+            "released": 0,
+            "unsupported": 0
+          },
+          "native_contacts": 0,
+          "native_overlap_displaced": 0,
+          "maximum_tool_commands": 0
+        },
+        {
+          "case": "surface_2",
+          "ticks": 360,
+          "extent": "(512, 512)",
+          "body_count": 1,
+          "joint_count": 0,
+          "hard_collider_count": 18,
+          "drive_distance": 109.760772705078,
+          "contact_model": {
+            "density": 1600,
+            "displaceable": true,
+            "friction": 0.62,
+            "hit": true,
+            "material_id": 2,
+            "normal": "(0.0, -1.0)",
+            "position": "(200.0, 312.0)",
+            "samples": 65,
+            "semantics": "native_support_witness_model_friction_and_support",
+            "support": 0.72
+          },
+          "final_slip": 0.00157655131002167,
+          "step_ms": {
+            "count": 360,
+            "maximum": 2.246,
+            "p50": 1.15,
+            "p95": 1.31,
+            "p99": 1.66
+          },
+          "native_ms": {
+            "count": 360,
+            "maximum": 0.7043,
+            "p50": 0.048,
+            "p95": 0.1115,
+            "p99": 0.2584
+          },
+          "material_ms": {
+            "count": 360,
+            "maximum": 0.196,
+            "p50": 0.021,
+            "p95": 0.029,
+            "p99": 0.094
+          },
+          "physics_ms": {
+            "count": 360,
+            "maximum": 0.386,
+            "p50": 0.085,
+            "p95": 0.102,
+            "p99": 0.115
+          },
+          "tool_transfer_totals": {
+            "blocked": 0,
+            "collected": 0,
+            "moved": 16,
+            "released": 0,
+            "unsupported": 0
+          },
+          "native_contacts": 0,
+          "native_overlap_displaced": 0,
+          "maximum_tool_commands": 0
+        },
+        {
+          "case": "surface_9",
+          "ticks": 360,
+          "extent": "(512, 512)",
+          "body_count": 1,
+          "joint_count": 0,
+          "hard_collider_count": 26,
+          "drive_distance": 51.5068054199219,
+          "contact_model": {
+            "density": 920,
+            "displaceable": false,
+            "friction": 0.08,
+            "hit": true,
+            "material_id": 9,
+            "normal": "(0.0, -1.0)",
+            "position": "(200.0, 312.0)",
+            "samples": 65,
+            "semantics": "native_support_witness_model_friction_and_support",
+            "support": 1
+          },
+          "final_slip": 0.235102469467258,
+          "step_ms": {
+            "count": 360,
+            "maximum": 2.31,
+            "p50": 1.188,
+            "p95": 1.294,
+            "p99": 1.476
+          },
+          "native_ms": {
+            "count": 360,
+            "maximum": 0.8213,
+            "p50": 0.0686,
+            "p95": 0.1461,
+            "p99": 0.1805
+          },
+          "material_ms": {
+            "count": 360,
+            "maximum": 0.061,
+            "p50": 0.021,
+            "p95": 0.028,
+            "p99": 0.045
+          },
+          "physics_ms": {
+            "count": 360,
+            "maximum": 0.178,
+            "p50": 0.082,
+            "p95": 0.1,
+            "p99": 0.121
+          },
+          "tool_transfer_totals": {
+            "blocked": 0,
+            "collected": 0,
+            "moved": 0,
+            "released": 0,
+            "unsupported": 0
+          },
+          "native_contacts": 0,
+          "native_overlap_displaced": 0,
+          "maximum_tool_commands": 0
+        },
+        {
+          "case": "surface_103",
+          "ticks": 360,
+          "extent": "(512, 512)",
+          "body_count": 1,
+          "joint_count": 0,
+          "hard_collider_count": 26,
+          "drive_distance": 115.310211181641,
+          "contact_model": {
+            "density": 1800,
+            "displaceable": false,
+            "friction": 0.9,
+            "hit": true,
+            "material_id": 103,
+            "normal": "(0.0, -1.0)",
+            "position": "(200.0, 312.0)",
+            "samples": 65,
+            "semantics": "native_support_witness_model_friction_and_support",
+            "support": 1
+          },
+          "final_slip": 0.00160918074070517,
+          "step_ms": {
+            "count": 360,
+            "maximum": 1.8,
+            "p50": 1.125,
+            "p95": 1.184,
+            "p99": 1.454
+          },
+          "native_ms": {
+            "count": 360,
+            "maximum": 0.3699,
+            "p50": 0.0162,
+            "p95": 0.0288,
+            "p99": 0.0573
+          },
+          "material_ms": {
+            "count": 360,
+            "maximum": 0.043,
+            "p50": 0.021,
+            "p95": 0.027,
+            "p99": 0.031
+          },
+          "physics_ms": {
+            "count": 360,
+            "maximum": 0.218,
+            "p50": 0.081,
+            "p95": 0.104,
+            "p99": 0.131
+          },
+          "tool_transfer_totals": {
+            "blocked": 0,
+            "collected": 0,
+            "moved": 0,
+            "released": 0,
+            "unsupported": 0
+          },
+          "native_contacts": 0,
+          "native_overlap_displaced": 0,
+          "maximum_tool_commands": 0
+        },
+        {
+          "case": "population_1",
+          "ticks": 720,
+          "extent": "(1024, 512)",
+          "body_count": 2,
+          "joint_count": 1,
+          "hard_collider_count": 26,
+          "final_slip": 1.00844732334942,
+          "step_ms": {
+            "count": 720,
+            "maximum": 2.976,
+            "p50": 1.348,
+            "p95": 1.512,
+            "p99": 1.846
+          },
+          "native_ms": {
+            "count": 720,
+            "maximum": 0.965,
+            "p50": 0.0815,
+            "p95": 0.1877,
+            "p99": 0.6632
+          },
+          "material_ms": {
+            "count": 720,
+            "maximum": 0.107,
+            "p50": 0.006,
+            "p95": 0.069,
+            "p99": 0.076
+          },
+          "physics_ms": {
+            "count": 720,
+            "maximum": 0.428,
+            "p50": 0.093,
+            "p95": 0.127,
+            "p99": 0.145
+          },
+          "tool_transfer_totals": {
+            "blocked": 1715,
+            "collected": 0,
+            "moved": 305,
+            "released": 0,
+            "unsupported": 2957
+          },
+          "native_contacts": 3902,
+          "native_overlap_displaced": 31,
+          "initial_sand": 5120,
+          "final_sand_plus_cargo": 5120,
+          "maximum_tool_commands": 1
+        },
+        {
+          "case": "population_4",
+          "ticks": 720,
+          "extent": "(1024, 512)",
+          "body_count": 8,
+          "joint_count": 4,
+          "hard_collider_count": 26,
+          "final_slip": 1.00844732334942,
+          "step_ms": {
+            "count": 720,
+            "maximum": 4.525,
+            "p50": 3.145,
+            "p95": 3.5,
+            "p99": 3.625
+          },
+          "native_ms": {
+            "count": 720,
+            "maximum": 1.0135,
+            "p50": 0.2678,
+            "p95": 0.4727,
+            "p99": 0.6675
+          },
+          "material_ms": {
+            "count": 720,
+            "maximum": 0.292,
+            "p50": 0.012,
+            "p95": 0.219,
+            "p99": 0.254
+          },
+          "physics_ms": {
+            "count": 720,
+            "maximum": 0.323,
+            "p50": 0.098,
+            "p95": 0.146,
+            "p99": 0.17
+          },
+          "tool_transfer_totals": {
+            "blocked": 7117,
+            "collected": 0,
+            "moved": 1066,
+            "released": 0,
+            "unsupported": 11784
+          },
+          "native_contacts": 16890,
+          "native_overlap_displaced": 170,
+          "initial_sand": 5120,
+          "final_sand_plus_cargo": 5120,
+          "maximum_tool_commands": 4
+        }
+      ]
+    },
+    "comparison_scope": "Material custody and bounded observations pass independently. Identical surface distances in this run do not establish general cross-platform trajectory determinism."
+  }
 }

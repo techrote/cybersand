@@ -42,7 +42,7 @@ func inventory(world: Variant, extent: Vector2i, material: int) -> int:
 	var snapshot: Dictionary = world.mechanical_terrain_snapshot(Vector2i.ZERO,extent)
 	return PackedByteArray(snapshot.get("cells",PackedByteArray())).count(material)
 
-func create_case(population: int, material: int, machinery: bool) -> Dictionary:
+func create_case(population: int, material: int, machinery: bool, model: String = "") -> Dictionary:
 	var extent := Vector2i(1024,512) if machinery else Vector2i(512,512)
 	var world: Variant = ClassDB.instantiate("CyberNativeCellWorld")
 	if not world.diagnostic_reset({"mechanical_world":true,"workbench":true,
@@ -72,7 +72,8 @@ func create_case(population: int, material: int, machinery: bool) -> Dictionary:
 	for actor: int in range(population):
 		var vehicle: Node2D = Vehicle.new()
 		viewport.add_child(vehicle)
-		var definition: Dictionary = Definitions.entry("terraformer" if machinery else "scout","sampled")
+		var model_id: String = model if not model.is_empty() else ("terraformer" if machinery else "scout")
+		var definition: Dictionary = Definitions.entry(model_id,"sampled")
 		var position := Vector2(100+actor*220,280)
 		if vehicle.configure(definition,position,viewport.world_2d.space) != OK:
 			viewport.free()
@@ -157,8 +158,9 @@ func advance_case(value: Dictionary, count: int, action: Dictionary, track_ruts:
 		value.maximum_tool_commands = maxi(int(value.maximum_tool_commands),commands)
 		if track_ruts:
 			# Matched single-machine surface cases only.
+			var observation: Dictionary = value.vehicles[0].refresh_observation()
 			value.terrain.apply_track_contacts(value.vehicles[0].wheel_contacts(),
-				float(action.get("drive",0.0)),1.0)
+				float(action.get("drive",0.0)),float(observation.get("effective_gravity_multiplier",1.0)))
 		var material_ms: float = float(Time.get_ticks_usec()-material_start)/1000.0
 		var sample: Dictionary = value.bridge.pack_sample(drives)
 		if sample.is_empty() or not value.world.prepare_workbench_coupling(

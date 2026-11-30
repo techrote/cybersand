@@ -636,7 +636,11 @@ func can_restore_state(value: Dictionary) -> bool:
 	if not configured or value.get("schema_version") != 1 or not value.get("parts") is Array: return false
 	if not value.get("definition") is Dictionary or Definitions.from_portable(value.definition) != definition: return false
 	var parts: Array = value.parts
-	if parts.size() < _bodies.size() or parts.size() > _bodies.size() + MAX_RELEASED_PAYLOADS: return false
+	var fixed_parts: int = _bodies.size() - _released.size()
+	# In-place restoration cannot remove live owned payloads; the runtime
+	# reconstructs a fresh candidate when topology shrinks. The total payload
+	# population, rather than just this call's appended bodies, remains bounded.
+	if parts.size() < _bodies.size() or parts.size() > fixed_parts + MAX_RELEASED_PAYLOADS: return false
 	for key: String in ["ballast_mass", "trim", "ride_offset", "belt_omega"]:
 		if typeof(value.get(key)) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value[key])): return false
 	if float(value.ballast_mass) < 0.0 or float(value.ballast_mass) > float(definition.ballast_capacity) or absf(float(value.trim)) > 1.0 or float(value.ride_offset) < -3.0 or float(value.ride_offset) > 4.0 or absf(float(value.belt_omega)) > 10000.0: return false
@@ -647,7 +651,15 @@ func can_restore_state(value: Dictionary) -> bool:
 			if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)) or absf(float(number)) > 1000000.0: return false
 		for number: Variant in row["size"]:
 			if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)): return false
-		if typeof(row.get("mass")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(row.mass)) or float(row.mass) <= 0.0 or float(row.mass) > 80.0: return false
+		if typeof(row.get("mass")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(row.mass)) or float(row.mass) <= 0.0: return false
+		if not row.get("released") is bool or bool(row.released) != (index >= fixed_parts): return false
+		if index < fixed_parts:
+			var expected_mass: float = float(definition.chassis_mass) + float(value.ballast_mass) if index == 0 else _bodies[index].mass
+			if not is_equal_approx(float(row.mass), expected_mass): return false
+		elif float(row.mass) > float(definition.ballast_capacity):
+			return false
+		elif index < _bodies.size() and not is_equal_approx(float(row.mass), _bodies[index].mass):
+			return false
 		if index < _sizes.size():
 			if Vector2(float(row["size"][0]), float(row["size"][1])) != _sizes[index]: return false
 		elif not bool(row.get("released", false)) or Vector2(float(row["size"][0]), float(row["size"][1])) != Vector2(4, 4): return false
