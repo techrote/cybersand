@@ -9,7 +9,7 @@ const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constra
 	"excavation","articulation","traverse","ascent"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
 	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent"]
-const WALL: int = 58
+const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
 
@@ -25,9 +25,9 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 	var landmarks: Array[Dictionary] = []
 	var floor_y: int = int(extent.y * 0.70)
 	var spawn := Vector2(84,floor_y - 30)
-	_add(rows,extent,0,extent.y-8,extent.x,8,WALL)
-	_add(rows,extent,0,0,4,extent.y,WALL)
-	_add(rows,extent,extent.x-4,0,4,extent.y,WALL)
+	_add(rows,extent,0,extent.y-8,extent.x,8,CONCRETE)
+	_add(rows,extent,0,0,4,extent.y,CONCRETE)
+	_add(rows,extent,extent.x-4,0,4,extent.y,CONCRETE)
 	if id == "traverse":
 		var names: Array[String] = ["Depot","Sand beds","Rock garden","Sediment marsh",
 			"Granular slopes","Quarry","River crossing","Industrial yard",
@@ -44,7 +44,7 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 				if i in [4,8,10]: rise = int((sx-x)*float(floor_y-y)/maxi(span,1))
 				elif i in [6,9]: rise = -int((sx-x)*float(y-floor_y)/maxi(span,1))
 				var ground: int = floor_y-rise
-				_add(rows,extent,sx,ground,8,extent.y-ground-8,WALL)
+				_add(rows,extent,sx,ground,8,extent.y-ground-8,CONCRETE)
 			if i in [1,4,5]: _add(rows,extent,x+span/5,y-20,span*3/5,20,SAND)
 			if i == 3:
 				_add(rows,extent,x+span/5,y-16,span*3/5,16,103)
@@ -52,45 +52,49 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 			if i == 6: _add(rows,extent,x+span/4,floor_y+4,span/2,maxi(4,y-floor_y-8),WATER)
 			if i in [2,7]:
 				for k: int in range(5):
-					_add(rows,extent,x+span/5+k*maxi(18,span/8),floor_y-8-k*4,12,8+k*4,WALL)
-		_add(rows,extent,4,floor_y,mini(180,extent.x-8),extent.y-floor_y-8,WALL)
+					_add(rows,extent,x+span/5+k*maxi(18,span/8),floor_y-8-k*4,12,8+k*4,CONCRETE)
+		_add(rows,extent,4,floor_y,mini(180,extent.x-8),extent.y-floor_y-8,CONCRETE)
 	elif id == "ascent":
 		var low: int = extent.y-96
 		spawn = Vector2(84,low-30)
 		for x: int in range(4,extent.x-4,8):
 			var normalized: float = clampf(float(x-180)/maxf(1.0,extent.x-360.0),0.0,1.0)
 			var y: int = low-int(normalized*(extent.y-240))
-			_add(rows,extent,x,y,8,extent.y-y-8,WALL)
+			_add(rows,extent,x,y,8,extent.y-y-8,CONCRETE)
 			if x > 240 and x % 192 == 4: _add(rows,extent,x,y-10,56,10,SAND)
 		for i: int in range(8):
 			var x: int = 80+i*(extent.x-160)/7
 			var y: int = low-int(clampf(float(x-180)/maxf(1.0,extent.x-360.0),0.0,1.0)*(extent.y-240))
 			landmarks.append({"name":"Ascent terrace %d" % (i+1),"position":Vector2(x,y)})
 	else:
-		_add(rows,extent,4,floor_y,extent.x-8,extent.y-floor_y-8,WALL)
+		_add(rows,extent,4,floor_y,extent.x-8,extent.y-floor_y-8,CONCRETE)
 		landmarks.append({"name":"Start","position":spawn})
 		match id:
 			"suspension":
-				for k: int in range(7): _add(rows,extent,180+k*24,floor_y-4*(k+1),24,4*(k+1),WALL)
-				_add(rows,extent,420,floor_y-50,42,8,WALL)
+				for k: int in range(7): _add(rows,extent,180+k*24,floor_y-4*(k+1),24,4*(k+1),CONCRETE)
+				_add(rows,extent,420,floor_y-50,42,8,CONCRETE)
 			"traction":
-				for k: int in range(20): _add(rows,extent,210+k*10,floor_y-2*(k+1),10,2*(k+1),WALL)
+				for k: int in range(20): _add(rows,extent,210+k*10,floor_y-2*(k+1),10,2*(k+1),CONCRETE)
 				_add(rows,extent,120,floor_y-3,64,3,9)
 			"granular":
 				_add(rows,extent,150,floor_y-18,mini(300,extent.x-174),18,SAND)
 				_add(rows,extent,220,floor_y-35,84,17,SAND)
 			"constraints":
-				_add(rows,extent,190,floor_y-44,20,44,WALL)
-				_add(rows,extent,330,floor_y-72,16,72,WALL)
+				_add(rows,extent,190,floor_y-44,20,44,CONCRETE)
+				_add(rows,extent,330,floor_y-72,16,72,CONCRETE)
 				_add(rows,extent,260,floor_y-6,40,6,SAND)
 			"excavation":
 				_add(rows,extent,155,floor_y-42,170,42,SAND)
 				_add(rows,extent,350,floor_y-24,80,24,WATER)
-				_add(rows,extent,340,floor_y-28,6,28,WALL)
-				_add(rows,extent,430,floor_y-28,6,28,WALL)
+				_add(rows,extent,340,floor_y-28,6,28,CONCRETE)
+				_add(rows,extent,430,floor_y-28,6,28,CONCRETE)
+				# A conserved powder gate can be collected to drain the reservoir.
+				_add(rows,extent,338,floor_y-11,12,1,CONCRETE)
+				_add(rows,extent,340,floor_y-12,6,1,SAND)
+				landmarks.append({"name":"Excavatable drainage gate","position":Vector2(343,floor_y-12)})
 			"articulation":
-				_add(rows,extent,220,floor_y-16,40,16,WALL)
-				_add(rows,extent,310,floor_y-32,40,32,WALL)
+				_add(rows,extent,220,floor_y-16,40,16,CONCRETE)
+				_add(rows,extent,310,floor_y-32,40,32,CONCRETE)
 				_add(rows,extent,390,floor_y-24,48,24,SAND)
 		landmarks.append({"name":"Experiment bed","position":Vector2(240,floor_y-24)})
 	return {"id":id,"extent":extent,"spawn":spawn,"rectangles":rows,"landmarks":landmarks,

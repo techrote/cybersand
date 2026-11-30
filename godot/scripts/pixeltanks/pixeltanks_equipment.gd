@@ -322,6 +322,13 @@ func advance(input: Dictionary, delta: float) -> void:
 	if _pressed(input, "outriggers"):
 		_outriggers_deployed = not _outriggers_deployed
 	_drive_legs(delta)
+	# Every rotary controller samples before any rotary impulse is applied.
+	# Otherwise an upstream torque becomes a false same-step velocity error
+	# for the next actuator in the chain.
+	for joint: Dictionary in _rotary:
+		var impulse: float = float(joint.torque) * delta
+		PhysicsServer2D.body_apply_torque_impulse(joint.a.get_rid(), -impulse)
+		PhysicsServer2D.body_apply_torque_impulse(joint.b.get_rid(), impulse)
 	var aim: Vector2 = _input_aim(input)
 	if _pressed(input, "anchor"):
 		if not _tether.is_empty():
@@ -361,7 +368,7 @@ func _pressed(input: Dictionary, key: String) -> bool:
 	return input.get(key, false) == true and not bool(_previous.get(key, false))
 
 
-func _drive_rotary(joint: Dictionary, delta: float) -> void:
+func _drive_rotary(joint: Dictionary, _delta: float) -> void:
 	var a: RigidBody2D = joint.a
 	var b: RigidBody2D = joint.b
 	var angle: float = wrapf(_pose(b).get_rotation() - _pose(a).get_rotation(), -PI, PI)
@@ -379,8 +386,6 @@ func _drive_rotary(joint: Dictionary, delta: float) -> void:
 	torque = clampf(torque, -float(_spec.max_torque), float(_spec.max_torque))
 	joint.torque = torque
 	joint.error = error
-	PhysicsServer2D.body_apply_torque_impulse(a.get_rid(), -torque * delta)
-	PhysicsServer2D.body_apply_torque_impulse(b.get_rid(), torque * delta)
 
 
 
@@ -427,7 +432,11 @@ func _drive_legs(delta: float) -> void:
 		force = clampf(force, -limit, limit)
 		leg.extension = extension
 		leg.force = force
-		var impulse: Vector2 = axis * force * delta
+	# Sample both support-leg controllers before applying either reaction.
+	for leg: Dictionary in _legs:
+		var foot: RigidBody2D = leg.body
+		var mount: Vector2 = chassis_pose * Vector2(leg.mount)
+		var impulse: Vector2 = axis * float(leg.force) * delta
 		PhysicsServer2D.body_apply_central_impulse(foot.get_rid(), impulse)
 		PhysicsServer2D.body_apply_impulse(_chassis.get_rid(), -impulse, mount - chassis_pose.origin)
 

@@ -222,10 +222,37 @@ is claimed by the present sampled support model.
 
 A physical sliding ballast carriage would add actuator work, internal momentum
 transfer and carriage constraints beyond the current consistent mass-property
-configuration. Articulated multi-chassis vehicles and amphibious buoyancy are
-not implemented by this mobility owner. They should reuse the same definition,
-assembly loading, bridge and equipment ownership boundaries when introduced.
+configuration. The CENTIPEDE composition below establishes articulated multi-chassis ownership.
+Amphibious buoyancy remains outside this mobility owner and should reuse these
+definition, assembly loading, bridge and equipment ownership boundaries.
 
 Any revision must retain the existing semantic-step boundary, bounded histories,
 single response owner per physical body, live mass/COM geometry alignment,
 held-control release and strict refusal of nonfinite configuration or state.
+
+## CENTIPEDE composition candidate
+
+[CENTIPEDE](../../godot/scripts/pixeltanks/pixeltanks_articulated_vehicle.gd)
+composes two ordinary drive/suspension sections through one limited physical
+PinJoint2D. It appends to the catalogue without changing existing vehicle
+indices. The ordinary runtime APIs still report one flattened body/shape map.
+Sampled suspension uses two bodies and one hinge; physical wheels use ten bodies
+and nine joints; the optional laboratory belts use 58 bodies and 57 joints.
+
+Both sections receive drive, braking, Brace, Kick, ride adjustment, Pump and
+Unweight. Ballast, trim and Drop Weight act on the lead section, as stated by
+telemetry. The configured drivetrain torque is a per-section budget. All section
+and equipment bodies share coherent effective loading. Query and collision
+exclusions prevent one section from treating its own coupled section as terrain.
+
+Each section retains its own transient belt state and body ownership. The hinge
+has finite angular limits; the apparatus reports measured relative angle and
+anchor separation. Persistence preflights both complete sections before changing
+either, reconstructs the hinge from authored local anchors, and restores dropped
+payloads. Rear-state corruption cannot partially mutate the lead chassis.
+
+The same production runtime physics is exercised on a twenty-cell descent.
+Qualification includes all-body finiteness, hinge error, angular limits, actual
+terrain conformity, shared loading, fresh JSON reconstruction and complete
+teardown. Source construction alone does not qualify this candidate; its exact
+hosted report must accompany any later acceptance statement.

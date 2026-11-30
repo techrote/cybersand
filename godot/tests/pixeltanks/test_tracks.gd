@@ -1,5 +1,6 @@
 extends SceneTree
 const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
+const ArticulatedVehicle = preload("res://scripts/pixeltanks/pixeltanks_articulated_vehicle.gd")
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
 const MechanicalBridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
@@ -51,6 +52,8 @@ func _run() -> void:
 		await _coupling_geometry()
 		await _drivetrain_budget()
 		await _linked_track_lab()
+		for architecture: String in Definitions.ARCHITECTURES:
+			await _centipede(architecture)
 	var report: Dictionary = {"schema_version": 1, "checks": checks, "failures": failures,
 		"semantic_ticks": total_ticks, "wall_seconds": float(Time.get_ticks_usec() - start_usec) / 1000000.0,
 		"architectures": rows, "backend": str(ProjectSettings.get_setting("physics/2d/physics_engine", "")),
@@ -142,6 +145,7 @@ func _mobility(architecture: String) -> void:
 	check(vehicle.observation().acceleration_estimate == retained_acceleration and vehicle.history().size() == retained_history_count, architecture + " UI reads preserve step observations")
 	rows.append({"architecture": architecture, "fixture": "flat",
 		"forward_distance": float(forward.position.x) - float(settled.position.x),
+		"settled_x_drift": float(settled.position.x) - 100.0, "settled_angle": settled.rotation,
 		"forward_speed": forward.chassis_speed, "braked_speed": stopped.chassis_speed,
 		"reverse_distance": float(reversed.position.x) - float(stopped.position.x),
 		"pump_sag": float(loaded.position.y) - float(neutral.position.y),
@@ -243,6 +247,16 @@ func _mass_and_lifecycle() -> void:
 	var roundtrip: Variant = JSON.parse_string(JSON.stringify(saved))
 	check(roundtrip is Dictionary and vehicle.restore_state(roundtrip), "mechanical state JSON restores")
 	check(is_equal_approx(vehicle.effective_gravity_multiplier, 1.0), "restore clears held gravity controls")
+	var fresh: Node2D = Vehicle.new()
+	fixture.fixture.add_child(fresh)
+	check(fresh.configure(vehicle.definition, Vector2(100, 100), fixture.fixture.get_world_2d().space) == OK, "fresh payload restore owner configures")
+	check(fresh.restore_state(roundtrip), "released payload reconstructs into fresh owner")
+	check(fresh.bodies().size() == vehicle.bodies().size(), "fresh payload restore creates exact owned body population")
+	if fresh.bodies().size() == vehicle.bodies().size():
+		check(is_equal_approx(fresh.bodies()[-1].mass, released.mass), "fresh payload restores actual released mass")
+	fresh.shutdown()
+	check(fresh.bodies().is_empty(), "fresh payload restore shutdown releases every body")
+	fresh.free()
 	var bad: Dictionary = vehicle.capture_state()
 	bad.parts[0].state[0] = INF
 	var before: Transform2D = PhysicsServer2D.body_get_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
@@ -405,5 +419,87 @@ func _drivetrain_budget() -> void:
 	rows.append({"architecture": "suspended_wheels", "fixture": "shared_drivetrain",
 		"maximum_budget_ratio": greatest_ratio, "ordinary_torque_limit": limit,
 		"allocation": "speed-error demand, normalized absolute total"})
+	_destroy(fixture)
+	await process_frame
+
+func _centipede(architecture: String) -> void:
+	var ticks_before: int = total_ticks
+	var fixture_node := Node2D.new()
+	root.add_child(fixture_node)
+	var vehicle: Node2D = ArticulatedVehicle.new()
+	fixture_node.add_child(vehicle)
+	var definition: Dictionary = Definitions.entry("centipede", architecture)
+	var configured: Error = vehicle.configure(definition, Vector2(100, 140), fixture_node.get_world_2d().space)
+	check(configured == OK, architecture + " articulated two-section vehicle configures")
+	var bridge: RefCounted = Bridge.new()
+	var admitted: Error = bridge.initialize(fixture_node.get_world_2d().space, vehicle.bodies(), vehicle.body_sizes()) if configured == OK else configured
+	check(admitted == OK, architecture + " articulated flattened body map initializes")
+	var fixture: Dictionary = {"fixture": fixture_node, "vehicle": vehicle, "bridge": bridge, "ready": admitted == OK}
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	check(bridge.rebuild_hard_surface_colliders_from_rectangles(PackedInt32Array([-1000,200,4000,64,-1000,180,1160,20])) > 0, "articulated descent terrain installs")
+	await process_frame
+	var settled: Dictionary = _step(fixture, {}, 240)
+	var expected_bodies: int = 2 if architecture == "sampled" else 10 if architecture == "suspended_wheels" else 58
+	var expected_joints: int = 1 if architecture == "sampled" else 9 if architecture == "suspended_wheels" else 57
+	check(vehicle.bodies().size() == expected_bodies and int(settled.joint_count) == expected_joints, architecture + " articulated exact bodies and constraints")
+	var start_x: float = float(settled.position.x)
+	var maximum_angle: float = 0.0
+	var maximum_anchor_error: float = 0.0
+	var all_finite: bool = true
+	var final: Dictionary = settled
+	var started: int = Time.get_ticks_usec()
+
+	for tick: int in range(720):
+		final = _step(fixture, {"drive": 0.7}, 1)
+		var joint: Dictionary = vehicle.articulation_observation()
+		maximum_angle = maxf(maximum_angle, absf(float(joint.angle)))
+		maximum_anchor_error = maxf(maximum_anchor_error, float(joint.anchor_error))
+		for body: RigidBody2D in vehicle.bodies():
+			var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var speed: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			if not pose.is_finite() or not speed.is_finite() or speed.length() > 5000.0:
+				all_finite = false
+				break
+		if not all_finite: break
+	check(all_finite, architecture + " all articulated bodies remain finite")
+	check(float(final.position.x) > start_x + 20.0, architecture + " two-section propulsion makes progress")
+	check(maximum_anchor_error < 3.0, architecture + " articulation hinge retains bounded anchor error")
+	check(maximum_angle <= float(definition.articulation_limit) + 0.20, architecture + " articulation respects finite angular limits")
+	if architecture == "sampled": check(maximum_angle > 0.05, "production articulated chassis visibly conforms to descent")
+	var mass_before: float = float(final.mass)
+	var loaded: Dictionary = _step(fixture, {"pump": true, "brake": true, "brace": true}, 180)
+	var loading_shared: bool = true
+	for body: RigidBody2D in vehicle.assembly_bodies():
+		loading_shared = loading_shared and is_equal_approx(body.gravity_scale, vehicle.chassis_body().gravity_scale)
+	check(loading_shared and is_equal_approx(float(loaded.mass), mass_before), architecture + " Pump loads complete articulated assembly without inertial mass change")
+	_step(fixture, {"unweight": true, "brake": true}, 120)
+	var neutral: Dictionary = _step(fixture, {"pump": true, "unweight": true, "brake": true}, 60)
+	check(is_equal_approx(float(neutral.effective_gravity_multiplier), 1.0), architecture + " articulated simultaneous loading neutral")
+
+	check(vehicle.set_ballast(1.0) and vehicle.set_trim(0.5), architecture + " articulated lead ballast and trim admitted")
+	check(vehicle.release_ballast(), architecture + " articulated payload releases as independent body")
+	check(vehicle.bodies().size() == expected_bodies + 1, architecture + " articulation retains exact released payload ownership")
+	var saved: Variant = JSON.parse_string(JSON.stringify(vehicle.capture_state()))
+	var fresh: Node2D = ArticulatedVehicle.new()
+	fixture_node.add_child(fresh)
+	check(fresh.configure(definition, Vector2(100, 140), fixture_node.get_world_2d().space) == OK, architecture + " fresh articulated restore owner configures")
+	check(saved is Dictionary and fresh.restore_state(saved), architecture + " complete articulated assembly JSON restores")
+	check(fresh.bodies().size() == expected_bodies + 1, architecture + " restored articulation includes released payload")
+	var before: Transform2D = PhysicsServer2D.body_get_state(fresh.chassis_body().get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var invalid: Dictionary = fresh.capture_state()
+	invalid.rear_section.parts[0].state[0] = NAN
+	check(not fresh.restore_state(invalid), "invalid rear section refuses complete restore")
+	check(PhysicsServer2D.body_get_state(fresh.chassis_body().get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM) == before, "invalid rear section cannot partially mutate lead chassis")
+	fresh.shutdown()
+	check(fresh.bodies().is_empty(), architecture + " restored two-section shutdown retires all bodies")
+	fresh.free()
+	rows.append({"architecture": architecture, "fixture": "centipede_descent",
+		"body_count": expected_bodies, "joint_count": expected_joints,
+		"distance": float(final.position.x) - start_x, "max_articulation_angle": maximum_angle,
+		"maximum_anchor_error": maximum_anchor_error, "all_bodies_finite": all_finite,
+		"wall_seconds": float(Time.get_ticks_usec() - started)/1000000.0,
+		"ballast_scope": "lead section", "semantic_ticks": total_ticks - ticks_before})
 	_destroy(fixture)
 	await process_frame

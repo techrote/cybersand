@@ -5,10 +5,12 @@ extends RefCounted
 # Entries describe real mechanical differences; equipment is constructed by
 # PixelTanksEquipment before the shared Rapier bridge is admitted.
 const VERSION: int = 1
-const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus"]
+const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus", "centipede"]
 const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks"]
 const BOUNDS: Dictionary = {
 	"chassis_mass": Vector2(0.25, 80.0),
+	"section_gap": Vector2(4.0, 16.0),
+	"articulation_limit": Vector2(0.1, 1.1),
 	"wheel_radius": Vector2(2.0, 12.0),
 	"wheel_mass": Vector2(0.05, 4.0),
 	"suspension_rest": Vector2(2.0, 20.0),
@@ -37,6 +39,7 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 		"track_architecture": architecture, "fidelity": "laboratory" if architecture == "linked_tracks" else "production" if architecture == "sampled" else "advanced",
 		"chassis_size": Vector2(40, 10),
 		"chassis_mass": 3.0, "wheel_count": 4, "wheel_radius": 4.5,
+		"section_count": 1, "section_gap": 8.0, "articulation_limit": 0.65,
 		"wheel_mass": 0.28, "suspension_rest": 7.0, "suspension_travel": 10.0,
 		"spring_stiffness": 70.0, "spring_damping": 10.0,
 		"drive_torque": 1100.0, "target_speed": 46.0, "track_inertia": 32.0,
@@ -87,6 +90,15 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 				"track_inertia": 70.0, "traction_stiffness": 20.0,
 				"ballast_capacity": 8.0, "tint": Color(0.77, 0.49, 0.89),
 				"description": "Long-travel active-suspension laboratory crawler"}, true)
+		"centipede":
+			result.merge({"chassis_size": Vector2(36, 10), "chassis_mass": 3.3,
+				"section_count": 2, "wheel_mass": 0.25, "suspension_rest": 8.0,
+				"suspension_travel": 12.0, "spring_stiffness": 80.0,
+				"spring_damping": 12.0, "drive_torque": 1600.0,
+				"target_speed": 35.0, "track_inertia": 48.0,
+				"traction_stiffness": 18.0, "ballast_capacity": 5.0,
+				"tint": Color(0.48, 0.73, 0.32),
+				"description": "Two driven suspended chassis sections with a limited mechanical hinge"}, true)
 	return result
 
 static func validate(value: Variant) -> String:
@@ -104,6 +116,8 @@ static func validate(value: Variant) -> String:
 		return "invalid chassis geometry"
 	if typeof(definition.get("wheel_count")) != TYPE_INT or int(definition.wheel_count) < 2 or int(definition.wheel_count) > 6:
 		return "wheel count outside 2..6"
+	if typeof(definition.get("section_count", 1)) != TYPE_INT or int(definition.get("section_count", 1)) not in [1, 2]:
+		return "section count outside 1..2"
 	for key: String in BOUNDS:
 		var number: Variant = definition.get(key)
 		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
@@ -127,7 +141,9 @@ static func portable(definition: Dictionary) -> Dictionary:
 
 static func from_portable(value: Dictionary) -> Dictionary:
 	var result: Dictionary = value.duplicate(true)
-	for key: String in ["schema_version", "wheel_count"]:
+	for key: String in ["section_count", "section_gap", "articulation_limit"]:
+		if not result.has(key): result[key] = {"section_count": 1, "section_gap": 8.0, "articulation_limit": 0.65}[key]
+	for key: String in ["schema_version", "wheel_count", "section_count"]:
 		var number: Variant = result.get(key)
 		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)) or float(number) != floorf(float(number)):
 			return {}

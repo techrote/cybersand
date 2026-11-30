@@ -383,6 +383,8 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 	var wheel_load_limit: float = _assembly_mass() * float(definition.gravity) * 6.0 / float(count)
 	var reaction_torque: float = 0.0
 	var belt_speed: float = _belt_omega * radius
+	var support_points := PackedVector2Array()
+	var support_impulses := PackedVector2Array()
 	for index: int in range(count):
 		var mount: Vector2 = pose * _mounts[index]
 		var hit: Dictionary = _contact(mount, mount + down * (travel + radius), material_probe)
@@ -412,7 +414,8 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 			var slip_speed: float = belt_speed - contact_speed
 			var mu: float = float(definition.traction) * float(hit.friction)
 			var traction: float = clampf(slip_speed * float(definition.traction_stiffness), -mu * load, mu * load)
-			_impulse(_chassis, (normal * load + tangent * traction) * delta, point)
+			support_points.append(point)
+			support_impulses.append((normal * load + tangent * traction) * delta)
 			reaction_torque += traction * radius
 			_applied_traction += traction
 			row.merge({"contact": load > 0.001, "point": point, "normal": normal,
@@ -425,6 +428,9 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 				"displaceable": bool(hit.get("displaceable", false)),
 				"source": str(hit.get("source", "")), "hull_penetration": hull_penetration}, true)
 		_wheel_rows[index] = row
+	# Every contact samples the same pre-command chassis state.
+	for index: int in range(support_impulses.size()):
+		_impulse(_chassis, support_impulses[index], support_points[index])
 	_motor_torque = _desired_motor_torque(drive, brake, _belt_omega)
 	var drag_torque: float = _belt_omega * float(definition.track_inertia) * 0.04
 	_belt_omega += (_motor_torque - reaction_torque - drag_torque) / float(definition.track_inertia) * delta
@@ -449,6 +455,9 @@ func _physical_wheel_tick(drive: float, brake: bool, delta: float, material_prob
 		requested_total += absf(request)
 	var torque_budget: float = float(definition.drive_torque) * (1.8 if _kick_time > 0.0 else 1.0) * (1.6 if brake else 1.0)
 	var torque_scale: float = minf(1.0, torque_budget / maxf(requested_total, 0.000001))
+	var spring_impulses := PackedVector2Array()
+	var mount_points := PackedVector2Array()
+	var wheel_points := PackedVector2Array()
 	for index: int in range(_wheels.size()):
 		var wheel: RigidBody2D = _wheels[index]
 		var pose: Transform2D = _pose(wheel)
@@ -458,12 +467,11 @@ func _physical_wheel_tick(drive: float, brake: bool, delta: float, material_prob
 		var spring: float = float(definition.spring_stiffness) * (rest - extension)
 		var damping: float = -float(definition.spring_damping) * (3.0 if _brace else 1.0) * relative_velocity
 		var spring_force: float = clampf(spring + damping, -maximum, maximum)
-		_impulse(wheel, down * spring_force * delta, pose.origin)
-		_impulse(_chassis, -down * spring_force * delta, mount)
+		spring_impulses.append(down * spring_force * delta)
+		wheel_points.append(pose.origin)
+		mount_points.append(mount)
 		var relative_omega: float = _omega(wheel) - _omega(_chassis)
 		var torque: float = torque_requests[index] * torque_scale
-		PhysicsServer2D.body_apply_torque_impulse(wheel.get_rid(), torque * delta)
-		PhysicsServer2D.body_apply_torque_impulse(_chassis.get_rid(), -torque * delta)
 		_motor_torque += torque
 		total_omega += relative_omega
 		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(wheel.get_rid())
@@ -485,6 +493,13 @@ func _physical_wheel_tick(drive: float, brake: bool, delta: float, material_prob
 			"slip_ratio": (belt_speed - speed) / maxf(1.0, maxf(absf(belt_speed), absf(speed))),
 			"material_id": int(hit.get("material_id", -1)), "displaceable": bool(hit.get("displaceable", false)),
 			"pressure_estimate": load / maxf(1.0, radius * 2.0), "source": "physical_wheel"}
+	# Apply only after all suspension and motor commands have been measured.
+	for index: int in range(_wheels.size()):
+		_impulse(_wheels[index], spring_impulses[index], wheel_points[index])
+		_impulse(_chassis, -spring_impulses[index], mount_points[index])
+		var torque: float = torque_requests[index] * torque_scale
+		PhysicsServer2D.body_apply_torque_impulse(_wheels[index].get_rid(), torque * delta)
+		PhysicsServer2D.body_apply_torque_impulse(_chassis.get_rid(), -torque * delta)
 	_belt_omega = total_omega / float(_wheels.size())
 
 func _assembly_mass() -> float:
@@ -598,7 +613,7 @@ func capture_state() -> Dictionary:
 		"ballast_mass": ballast_mass, "trim": trim, "ride_offset": ride_offset,
 		"belt_omega": _belt_omega, "parts": parts}
 
-func restore_state(value: Dictionary) -> bool:
+func can_restore_state(value: Dictionary) -> bool:
 	if not configured or value.get("schema_version") != 1 or not value.get("parts") is Array: return false
 	if not value.get("definition") is Dictionary or Definitions.from_portable(value.definition) != definition: return false
 	var parts: Array = value.parts
@@ -616,7 +631,12 @@ func restore_state(value: Dictionary) -> bool:
 		if typeof(row.get("mass")) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(row.mass)) or float(row.mass) <= 0.0 or float(row.mass) > 80.0: return false
 		if index < _sizes.size():
 			if Vector2(float(row["size"][0]), float(row["size"][1])) != _sizes[index]: return false
-		elif not bool(row.get("released", false)) or row["size"] != [4, 4]: return false
+		elif not bool(row.get("released", false)) or Vector2(float(row["size"][0]), float(row["size"][1])) != Vector2(4, 4): return false
+	return true
+
+func restore_state(value: Dictionary) -> bool:
+	if not can_restore_state(value): return false
+	var parts: Array = value.parts
 	ballast_mass = float(value.ballast_mass)
 	trim = float(value.trim)
 	ride_offset = float(value.ride_offset)

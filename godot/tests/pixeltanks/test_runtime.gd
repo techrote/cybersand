@@ -79,7 +79,7 @@ func _run() -> void:
 	var pose: Vector2 = runtime.observation().position
 	var saved_tick: int = runtime.tick
 	var reopened: Dictionary = Persistence.restore(runtime,path)
-	expect(bool(reopened.get("ok",false)),"saved assembly reopens without exit-tree destruction")
+	expect(bool(reopened.get("ok",false)),"saved assembly reopens without exit-tree destruction: "+str(reopened.get("reason","accepted")))
 	expect(runtime.active() and not runtime.failed,"restored mechanical owner remains live")
 	expect(runtime.tick == saved_tick and runtime.observation().position.distance_to(pose)<0.01,"restored tick and pose exact")
 	advance(runtime,30,{"drive":-1.0})
@@ -107,7 +107,7 @@ func _run() -> void:
 	await process_frame
 
 	# All published presets own distinguishable mass/equipment, with real joints.
-	for model: String in ["mammoth","terraformer","excavator","atlas","proteus"]:
+	for model: String in ["mammoth","terraformer","excavator","atlas","proteus","centipede"]:
 		runtime = make_runtime(model)
 		if runtime.active():
 			advance(runtime,180)
@@ -115,7 +115,14 @@ func _run() -> void:
 			expect(not runtime.failed and state.position.is_finite(),model+" integrated support stays finite")
 			if model in ["terraformer","excavator","atlas"]:
 				expect(int(state.equipment.joint_count)>0,model+" owns actual articulated constraints")
-			rows.append({"case":"population","model":model,"state":state})
+			if model=="centipede":
+				expect(int(state.vehicle.get("section_count",0))==2 and int(state.vehicle.joint_count)>0,"CENTIPEDE owns two hinge-connected sections")
+				advance(runtime,600,{"drive":0.65,"brace":true})
+				runtime.set_paused(true)
+				var articulated_saved: Dictionary = Persistence.save(runtime,path)
+				expect(bool(articulated_saved.get("ok",false)) and bool(Persistence.restore(runtime,path).get("ok",false)),"articulated native assembly reopens into fresh owners")
+				advance(runtime,60,{"drive":-0.4})
+			rows.append({"case":"population","model":model,"state":runtime.observation()})
 		runtime.close()
 		runtime.free()
 		await process_frame
@@ -124,6 +131,17 @@ func _run() -> void:
 		advance(runtime,240,{"drive":0.6})
 		expect(int(runtime.observation().vehicle.joint_count)>0,"alternative wheel architecture has real constraints")
 		rows.append({"case":"physical_wheels_native","state":runtime.observation()})
+	runtime.close()
+	runtime.free()
+	await process_frame
+
+	runtime = make_runtime("proteus","linked_tracks","granular")
+	if runtime.active():
+		advance(runtime,1200,{"drive":0.5,"brace":true})
+		var linked: Dictionary = runtime.observation()
+		expect(int(linked.body_count)>=29 and int(linked.vehicle.joint_count)>=28,"native laboratory retains individual physical track links and joints")
+		expect(not runtime.failed,"linked tracks remain finite under actual granular coupling")
+		rows.append({"case":"linked_tracks_native","state":linked})
 	runtime.close()
 	runtime.free()
 	await process_frame
@@ -179,12 +197,26 @@ func _run() -> void:
 		var world_start: int = Time.get_ticks_usec()
 		runtime = make_runtime("scout","sampled","traverse" if extent.x==8192 else "ascent",extent)
 		if runtime.active():
-			advance(runtime,24)
+			advance(runtime,180)
+			var drive_origin: Vector2 = runtime.observation().position
+			var timings: Array[float] = []
+			for step_index: int in range(2400):
+				var observation: Dictionary = runtime.step({"drive":0.8,"brace":true},true)
+				if runtime.failed: break
+				semantic_ticks += 1
+				timings.append(float(observation.step_ms))
+				if step_index%600==599: print("PIXELTANKS_LARGE_PROGRESS ",extent," tick=",runtime.tick," position=",observation.position)
+			expect(timings.size()==2400 and not runtime.failed,"principal world completes sustained coupled drive")
+			expect(runtime.observation().position.x>drive_origin.x+200.0,"principal world makes substantial unassisted progress")
+			timings.sort()
+			var timing_summary: Dictionary = {}
+			if not timings.is_empty():
+				timing_summary = {"samples":timings.size(),"p50_ms":timings[int((timings.size()-1)*0.50)],"p95_ms":timings[int((timings.size()-1)*0.95)],"p99_ms":timings[int((timings.size()-1)*0.99)]}
 			runtime.set_view(Rect2i(extent-Vector2i(512,288),Vector2i(512,288)))
 			expect(runtime.refresh_render(true),"far-edge large-world render crop succeeds")
 			expect(runtime.view.end == extent,"camera reaches principal canvas far boundary")
 			expect(runtime.observation().collider_count<=32768,"large-world terrain collider cap respected")
-			rows.append({"case":"principal_world","extent":str(extent),"initial_24_ticks_ms":(Time.get_ticks_usec()-world_start)/1000.0,"state":runtime.observation(),"scope":"construction, actual coupled ticks and distant crop; not full traversal"})
+			rows.append({"case":"principal_world","extent":str(extent),"construction_and_drive_ms":(Time.get_ticks_usec()-world_start)/1000.0,"timings":timing_summary,"distance":runtime.observation().position.x-drive_origin.x,"state":runtime.observation(),"scope":"construction, 2580 actual coupled ticks, unassisted progress and distant crop; not complete traversal"})
 		runtime.close()
 		runtime.free()
 		await process_frame

@@ -3,6 +3,7 @@ const Runtime = preload("res://scripts/pixeltanks/pixeltanks_runtime.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Persistence = preload("res://scripts/pixeltanks/pixeltanks_persistence.gd")
+const Experiments = preload("res://scripts/pixeltanks/pixeltanks_experiments.gd")
 var runtime: Node
 var _canvas: TextureRect
 var _vehicles: OptionButton
@@ -105,7 +106,7 @@ func _build_ui() -> void:
 	_canvases.select(1)
 	_button(row,"Build selected world",_open)
 	_pause = _button(row,"Play · P",_toggle_pause)
-	_button(row,"Step · .",func() -> void: runtime.step({},true))
+	_button(row,"Step · .",_single_step)
 	_button(row,"Reset",_open)
 	_button(row,"Slow ¼",func() -> void: _slow = not _slow)
 	_button(row,"Save continuation",_save)
@@ -121,12 +122,10 @@ func _build_ui() -> void:
 	_button(tools,"Paint terrain",func() -> void:
 		_painting = not _painting
 		runtime.clear_actions())
-	_materials = _picker(tools,["Sand","Hard wall","Stone","Water","Ice","Clay","Erase"])
+	_materials = _picker(tools,["Sand","Concrete","Stone","Water","Ice","Raw clay","Erase"])
 	_button(tools,"Overlays",func() -> void:
 		if runtime.active(): runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
-	_experiment = _picker(tools,["Suspension Drop","Stair Climb","Slope Ascent","Granular Traverse",
-		"Repeated Ruts","Pump Loading","Unweight Recovery","Anchored Full Torque","Winch Recovery",
-		"Dynamic Ballast","Payload Release","Excavation","Compound Excitation"])
+	_experiment = _picker(tools,Experiments.labels())
 	_button(tools,"Run experiment",_run_experiment)
 	var split := HBoxContainer.new()
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -198,6 +197,12 @@ func _open(custom: bool = false) -> void:
 	for key: String in _tuning: _tuning[key].value = definition[key]
 	_message = "%s / %s / %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
 	_follow = true
+
+func _single_step() -> void:
+	_experiment_tick = -1
+	_rearm = true
+	runtime.set_paused(true)
+	runtime.step({},true)
 
 func _toggle_pause() -> void:
 	_experiment_tick = -1
@@ -302,10 +307,10 @@ func _physics_process(_delta: float) -> void:
 	runtime.step(action)
 	if _experiment_tick >= 0:
 		_experiment_tick += 1
-		if _experiment_tick >= 900:
+		if _experiment_tick >= Experiments.duration(_experiment_name):
 			runtime.set_paused(true)
 			_experiment_tick = -1
-			_message = "Experiment finished: 900 semantic steps. Export the bounded session log."
+			_message = "Experiment finished: %d semantic steps. Inspect results and export the bounded session log." % Experiments.duration(_experiment_name)
 	if _smoke_frames > 0:
 		_smoke_frames -= 1
 		if _smoke_frames == 0:
@@ -404,19 +409,29 @@ func _map_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and runtime.active():
 		_follow = false
 		_camera_center.x = event.position.x/maxf(1.0,_map.size.x)*runtime.config.extent.x
+		var nearest_distance: float = INF
+		for marker: Dictionary in runtime.environment.landmarks:
+			var distance: float = absf(float(marker.position.x)-_camera_center.x)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				_camera_center.y = float(marker.position.y)-70.0
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if runtime == null: return
 	if is_instance_valid(_definition_dialog) and _definition_dialog.visible: return
 	if not event is InputEventKey or not event.pressed or event.echo: return
+	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit: return
+	var used: bool = true
 	match event.physical_keycode:
 		KEY_P: _toggle_pause()
-		KEY_PERIOD: runtime.step({},true)
+		KEY_PERIOD: _single_step()
 		KEY_TAB: _toggle_equipment()
 		KEY_ESCAPE:
 			_experiment_tick = -1
 			runtime.set_paused(true)
 			_rearm = true
-		KEY_F2: get_tree().change_scene_to_file("res://feature_launcher.tscn")
+		_: used = false
+	if used: get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -429,37 +444,30 @@ func _notification(what: int) -> void:
 		_rearm = true
 
 func _run_experiment() -> void:
-	var names: Array[String] = ["drop","stairs","slope","granular","ruts","pump","unweight",
-		"anchor","winch","ballast","payload","excavation","compound"]
-	var env_indices: Array[int] = [0,0,1,2,2,2,2,3,3,0,0,4,3]
-	var experiment_index: int = _experiment.selected
-	_worlds.select(env_indices[experiment_index])
-	if experiment_index == 11: _vehicles.select(3)
+	var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
+	var id: String = Experiments.IDS[_experiment.selected]
+	var preset: Dictionary = Experiments.preset(id,architecture)
+	var fallback: bool = preset.is_empty() and architecture=="linked_tracks"
+	if fallback:
+		preset = Experiments.preset(id,"sampled")
+		_architecture.select(0)
+	if preset.is_empty():
+		_message = "Experiment configuration is unavailable."
+		return
+	var settings: Dictionary = preset.settings
+	_worlds.select(Worlds.ENVIRONMENTS.find(str(settings.environment)))
+	_vehicles.select(Definitions.ids().find(str(settings.vehicle)))
+	_canvases.select(Worlds.CANVASES.find(settings.extent))
 	_open()
-	if runtime.failed or not runtime.active(): return
-	_experiment_name = names[experiment_index]
+	if runtime.failed or not runtime.active() or not runtime.last_error.is_empty(): return
+	_experiment_name = id
 	_experiment_tick = 0
 	runtime.set_paused(false)
-	_message = "Running "+_experiment.get_item_text(experiment_index)+" / 900 semantic steps; Esc cancels."
+	_message = "Running %s / %d semantic steps. %s Esc cancels." % [preset.label,preset.duration_ticks,preset.description]
+	if fallback: _message += " This preset uses sampled suspension."
 
 func _experiment_action() -> Dictionary:
-	var t: int = _experiment_tick
-	match _experiment_name:
-		"drop": return {}
-		"stairs","slope","granular": return {"drive":1.0 if t > 120 else 0.0}
-		"ruts": return {"drive":1.0 if t%480 < 240 else -1.0}
-		"pump": return {"drive":0.8,"pump":t>120 and t<600}
-		"unweight": return {"drive":0.8,"ballast":t==20,"unweight":t>300 and t<650}
-		"anchor": return {"anchor":t==30,"drive":1.0 if t>60 else 0.0,"kick":t==300}
-		"winch": return {"winch":t==30,"reel":1.0 if t>60 else 0.0,"unweight":t>300}
-		"ballast": return {"ballast":t in [60,180,300],"trim":sin(t*0.01),"pump":t>480 and t<600}
-		"payload": return {"ballast":t==30,"drive":0.7 if t>90 else 0.0,"drop_weight":t==300}
-		"excavation": return {"equipment_axis":Vector3(0.2,-0.25,0.3) if t<300 else Vector3(-0.2,0.2,-0.3),
-			"tool":t>150 and t<420,"dump":t>600,"outriggers":t==5}
-		"compound": return {"drive":sin(t*0.008),"pump":t%180<60,"unweight":t%180>120,
-			"brace":t%90<30,"ballast":t==40,"trim":sin(t*0.01),"ride":sin(t*0.02),
-			"kick":t%180==90,"anchor":t in [200,400],"drop_weight":t==600}
-	return {}
+	return Experiments.input_for(_experiment_name,_experiment_tick,runtime.observation())
 
 func _exit_tree() -> void:
 	_closed = true

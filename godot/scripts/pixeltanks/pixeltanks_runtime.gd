@@ -2,6 +2,7 @@ class_name CyberPixelTanksRuntime
 extends Node
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
+const ArticulatedVehicle = preload("res://scripts/pixeltanks/pixeltanks_articulated_vehicle.gd")
 const Equipment = preload("res://scripts/pixeltanks/pixeltanks_equipment.gd")
 const Terrain = preload("res://scripts/pixeltanks/pixeltanks_terrain.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
@@ -82,7 +83,7 @@ func configure(value: Dictionary) -> bool:
 	next_viewport.transparent_bg = false
 	next_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(next_viewport)
-	var next_vehicle: Node2D = Vehicle.new()
+	var next_vehicle: Node2D = ArticulatedVehicle.new() if int(definition.get("section_count",1))==2 else Vehicle.new()
 	next_viewport.add_child(next_vehicle)
 	if next_vehicle.configure(definition,layout.spawn,next_viewport.world_2d.space) != OK:
 		next_viewport.free()
@@ -370,6 +371,7 @@ func restore_state(state: Dictionary) -> bool:
 		candidate.free()
 		return false
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
+	var stage: String = "native physical state"
 	var admitted: bool = persistence.import_physical_state(candidate.world,state.native)
 	if admitted: admitted = state.get("tick") is int and int(state.tick) >= 0 and int(state.tick) == int(candidate.world.get_tick_index())
 	if admitted:
@@ -379,9 +381,14 @@ func restore_state(state: Dictionary) -> bool:
 			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(0,saved_extent.y),Vector2i.ONE).get("ok",false))
 	if admitted: admitted = candidate.world.mechanical_refresh_coupling()
 	if admitted: admitted = candidate.world.mechanical_restore_cargo(state.get("cargo",{}))
-	if admitted: admitted = candidate.vehicle.restore_state(state.get("vehicle",{}))
-	if admitted: admitted = candidate.equipment.restore_state(state.get("equipment",{})) == OK
 	if admitted:
+		stage = "vehicle bodies and detached payload"
+		admitted = candidate.vehicle.restore_state(state.get("vehicle",{}))
+	if admitted:
+		stage = "equipment bodies and targets"
+		admitted = candidate.equipment.restore_state(state.get("equipment",{})) == OK
+	if admitted:
+		stage = "native/equipment cargo agreement"
 		var cargo: Dictionary = candidate.world.mechanical_cargo_state()
 		var bucket: Dictionary = candidate.equipment.export_state()
 		var stored_count: int = -1
@@ -396,7 +403,7 @@ func restore_state(state: Dictionary) -> bool:
 	if not admitted:
 		candidate.close()
 		candidate.free()
-		return _refuse("Continuation validation refused; running workshop retained.")
+		return _refuse("Continuation refused at "+stage+"; running workshop retained.")
 	candidate.bridge.refresh_all_states()
 	candidate.terrain.configure(candidate.world,state.extent)
 	candidate._terrain_revision = -1

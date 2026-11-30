@@ -106,6 +106,7 @@ func _case(kind: String, compensated: bool) -> Dictionary:
 	var before_lift: float = 0.0
 	var after_lift: float = 0.0
 	var start: int = Time.get_ticks_usec()
+	var checkpoints: Array[Dictionary] = []
 	for tick: int in range(900):
 		var multiplier: float = 2.0 if tick>=540 and tick<720 else (0.2 if tick>=720 else 1.0)
 		for index: int in range(bodies.size()):
@@ -116,6 +117,8 @@ func _case(kind: String, compensated: bool) -> Dictionary:
 		for body: RigidBody2D in bodies:
 			finite = finite and Equipment._pose(body).is_finite() and Equipment._velocity(body).is_finite() and is_finite(Equipment._omega(body))
 		var observed: Dictionary = equipment.refresh_observation()
+		if tick in [0,1,2,10,60,299,539,719,899]:
+			checkpoints.append({"tick":tick,"actuators":observed.actuators})
 		var joint_error: float = 0.0
 		for actuator: Dictionary in observed.actuators:
 			joint_error = maxf(joint_error,absf(float(actuator.error)))
@@ -142,7 +145,7 @@ func _case(kind: String, compensated: bool) -> Dictionary:
 		"max_pin_anchor_error_cells":max_anchor_error,"max_applied_torque":max_torque,
 		"boom_angle_change":after_angle-before_angle,"payload_lift_cells":before_lift-after_lift,
 		"body_count":bodies.size(),"joint_count":int(equipment.refresh_observation().joint_count),
-		"finite":finite,"final":equipment.refresh_observation(),
+		"finite":finite,"checkpoints":checkpoints,"final":equipment.refresh_observation(),
 		"scope":"fixed laboratory reaction frame; moving gravity-loaded links and crane payload"}
 	rows.append(row)
 	_check(finite,label+": every loaded body remains finite")

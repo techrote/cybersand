@@ -24,6 +24,7 @@ func key(code: Key, pressed: bool) -> void:
 	event.keycode = code
 	event.pressed = pressed
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 func _run() -> void:
 	var started: int = Time.get_ticks_usec()
@@ -78,7 +79,7 @@ func _run() -> void:
 	key(KEY_PERIOD,true)
 	key(KEY_PERIOD,false)
 	await physics_frame
-	expect(runtime.tick==before+1,"single-step advances exactly one semantic tick")
+	expect(runtime.tick==before+1,"single-step advances exactly one semantic tick / before=%d after=%d" % [before,runtime.tick])
 	expect(runtime.paint(Vector2i(125,290),2,4),"Workshop authors real native sand")
 	var crop: Dictionary = runtime.terrain.crop(Vector2i(120,285),Vector2i(12,12))
 	expect(PackedByteArray(crop.get("cells",PackedByteArray())).count(2)>0,"painted cells exist in native state")
