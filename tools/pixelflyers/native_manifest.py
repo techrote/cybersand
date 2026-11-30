@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Bind fresh PixelFlyers native build inputs and bytes without inheriting old gates.
+
+Capture the clean committed source before invoking the pinned native builder.
+Create the runtime manifest only after that build completes, then verify before
+packaging. Build custody and qualification remain the caller's CI evidence.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/ci"))
+import native_candidate_identity as native
+
+GODOT = "4.7.stable.official.5b4e0cb0f"
+GODOT_CPP = "101ae38034304346a46ea9ea84ae156d3e860496"
+ARTIFACTS = {
+    "linux": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+    "windows": native.NATIVE,
+}
+CAPTURE_SCHEMA = "pixelflyers-native-build-inputs-v1"
+KIND = "source-built-pixelflyers-draft-runtime"
+
+
+def canonical_sha(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def capture(root, platform):
+    commit, tree, inputs = native.source(root)
+    required = {"native/include/cybersand/aircraft_structure.hpp",
+                "godot/native_extension/cyber_aircraft_structure.hpp"}
+    if not required.issubset(inputs):
+        raise ValueError("PixelFlyers native material structure inputs are missing")
+    builder = "tools/build_native_extension.sh" if platform == "linux" else "tools/build_native_extension_windows.sh"
+    # Both tool scripts are source controlled and separately bound from native
+    # compiler inputs. This does not assert that a host actually ran the builder.
+    extras = [builder, "tools/build_pinned_godot_cpp.sh", "third_party/native-toolchain.lock.json"]
+    builder_inputs = {name: canonical_sha(root / name) for name in sorted(extras)}
+    for name, expected in builder_inputs.items():
+        committed = subprocess.check_output(["git","-C",str(root),"show","HEAD:"+name],timeout=60)
+        if hashlib.sha256(committed.replace(b"\r\n",b"\n")).hexdigest() != expected:
+            raise ValueError("Native builder input differs from committed source: " + name)
+    return {"schema": CAPTURE_SCHEMA, "platform": platform,
+            "source_commit": commit, "source_tree": tree,
+            "source_inputs": inputs, "builder_inputs": builder_inputs}
+
+
+def validate_binary(binary, platform):
+    data = binary.read_bytes()
+    if len(data) < 64:
+        raise ValueError("Native build output is missing or truncated")
+    if platform == "linux":
+        if data[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<H",data,18)[0] != 62:
+            raise ValueError("Expected an x86_64 little-endian ELF runtime")
+    else:
+        if data[:2] != b"MZ":
+            raise ValueError("Expected an x86_64 Windows PE runtime")
+        offset = struct.unpack_from("<I",data,0x3c)[0]
+        if offset + 6 > len(data) or data[offset:offset+6] != b"PE\0\0\x64\x86":
+            raise ValueError("Expected an x86_64 Windows PE runtime")
+    return hashlib.sha256(data).hexdigest(), len(data)
+
+
+def sourcebuild(root, platform, binary, captured, *, toolchain=None, build_log=None):
+    current = capture(root, platform)
+    if captured != current:
+        raise ValueError("Native source/build inputs changed after pre-build capture")
+    digest, size = validate_binary(binary, platform)
+    # A complete source roster is required, never a narrowed subset selected to
+    # make an older DLL appear current. No old acceptance metadata is copied.
+    record = {"schema_version": 1, "kind": KIND,
+              "artifact": ARTIFACTS[platform], "platform": platform + " x86_64",
+              "source_commit": current["source_commit"], "build_commit": current["source_commit"],
+              "source_tree": current["source_tree"], "source_inputs": current["source_inputs"],
+              "source_input_hash_kind": "sha256-canonical-lf", "build_inputs": current["source_inputs"],
+              "builder_inputs": current["builder_inputs"], "build_capture": captured,
+              "sha256": digest, "size": size, "godot_version": GODOT, "godot_cpp_commit": GODOT_CPP,
+              "status": "source-built-development-candidate",
+              "acceptance": "Draft/HOLD pending owner physical Windows evaluation; no runtime promotion.",
+              "qualification": {"claimed_by_this_manifest": False,
+                                "scope": "Source and output identity only; use separately recorded executed gates."},
+              "manifest_created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    if toolchain is not None:
+        record["toolchain"] = toolchain.read_text(encoding="utf-8")
+        record["toolchain_record_sha256"] = native.sha(toolchain)
+    if build_log is not None:
+        if not build_log.is_file() or build_log.stat().st_size == 0:
+            raise ValueError("Missing actual native build log")
+        record["build_log_sha256"] = native.sha(build_log)
+    # Same-run workflow IDs are observations, not authenticated success claims.
+    record["workflow_observation"] = {key: os.environ.get(key, "") for key in
+        ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA")}
+    return record
+
+
+def verify(root, platform, binary, manifest):
+    current = capture(root, platform)
+    digest, size = validate_binary(binary, platform)
+    expected = {"schema_version": 1, "kind": KIND, "artifact": ARTIFACTS[platform],
+                "platform": platform + " x86_64", "source_commit": current["source_commit"],
+                "build_commit": current["source_commit"], "source_tree": current["source_tree"],
+                "source_inputs": current["source_inputs"], "build_inputs": current["source_inputs"],
+                "builder_inputs": current["builder_inputs"], "build_capture": current,
+                "source_input_hash_kind": "sha256-canonical-lf", "sha256": digest, "size": size,
+                "godot_version": GODOT, "godot_cpp_commit": GODOT_CPP}
+    for key, value in expected.items():
+        if manifest.get(key) != value:
+            raise ValueError("PixelFlyers native manifest mismatch: " + key)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("capture", "sourcebuild", "verify"))
+    parser.add_argument("--platform", choices=tuple(ARTIFACTS), required=True)
+    parser.add_argument("--binary", type=Path)
+    parser.add_argument("--capture", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--toolchain", type=Path)
+    parser.add_argument("--build-log", type=Path)
+    args = parser.parse_args()
+    if args.command == "capture":
+        if args.output is None: parser.error("capture requires --output")
+        result = capture(ROOT,args.platform)
+    elif args.command == "sourcebuild":
+        if args.binary is None or args.capture is None or args.output is None:
+            parser.error("sourcebuild requires --binary, --capture and --output")
+        result = sourcebuild(ROOT,args.platform,args.binary,json.loads(args.capture.read_text(encoding="utf-8")),
+                             toolchain=args.toolchain,build_log=args.build_log)
+    else:
+        if args.binary is None or args.manifest is None: parser.error("verify requires --binary and --manifest")
+        result = verify(ROOT,args.platform,args.binary,json.loads(args.manifest.read_text(encoding="utf-8")))
+    if args.output is not None:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+    print(json.dumps({"command":args.command,"platform":args.platform,"source_commit":result["source_commit"],
+                      "sha256":result.get("sha256"),"native_inputs":len(result["source_inputs"])},sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

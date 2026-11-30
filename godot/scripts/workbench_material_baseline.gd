@@ -12,7 +12,7 @@ const VERSION := 1
 const MAGIC := [67,89,83,70,76,65,84,0] # CYSFLAT\0
 const HEADER_SIZE := 52 # magic[8], version/u32, manifest/u32, plane/u32, SHA-256[32]
 const MANIFEST_LIMIT := 1024*1024
-const PLANE_LIMIT := 2048*2048*2
+const PLANE_LIMIT := 16777216*2
 const FILE_LIMIT := HEADER_SIZE+MANIFEST_LIMIT+PLANE_LIMIT
 const BASELINE_KEYS := ["schema","extent","cells","sha256"]
 const MANIFEST_KEYS := ["format","version","encoding","width","height","byte_count","sha256","starting_setup"]
@@ -23,9 +23,9 @@ static func _error(message: String) -> Dictionary:
 
 
 static func _extent_error(extent: Vector2i) -> String:
-	if extent.x < 512 or extent.y < 512 or extent.x > 2048 or extent.y > 2048 \
-			or extent.x%64 != 0 or extent.y%64 != 0:
-		return "Material baseline dimensions must be 512–2048 cells in multiples of 64."
+	if extent.x < 512 or extent.y < 512 or extent.x > 8192 or extent.y > 8192 \
+			or extent.x%64 != 0 or extent.y%64 != 0 or int(extent.x)*int(extent.y)>16777216:
+		return "Material baseline dimensions must be 512–8192 cells, at most 16,777,216 positions, in multiples of 64."
 	return ""
 
 

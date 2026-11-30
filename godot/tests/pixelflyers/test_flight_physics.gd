@@ -1,0 +1,265 @@
+extends SceneTree
+
+# Actual retained Rapier integration. Native-world/material qualification is
+# separately owned; these scenarios qualify force semantics and flight response.
+const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
+const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
+const DT: float = 1.0 / 60.0
+const SERVER: StringName = &"RapierPhysicsServer2D"
+var assertions: int = 0
+var failures: Array[String] = []
+var cases: Array = []
+var owner: Node2D
+var body: RigidBody2D
+var space: RID
+var flight: RefCounted
+var atmosphere: RefCounted
+var semantic_tick: int = 0
+var receipt: Dictionary = {}
+var maximum_speed: float = 0.0
+var maximum_angular_speed: float = 0.0
+var cost_samples: Array[int] = []
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(condition: bool, message: String) -> void:
+	assertions += 1
+	if not condition:
+		failures.append(message)
+		push_error("PIXELFLYERS_FLIGHT_PHYSICS: " + message)
+
+func setup(profile: Dictionary = {}, velocity: Vector2 = Vector2.ZERO, angle: float = 0.0,
+		atmosphere_config: Dictionary = {}) -> bool:
+	owner = Node2D.new()
+	root.add_child(owner)
+	space = owner.get_world_2d().space
+	PhysicsServer2D.space_set_active(space, false)
+	body = RigidBody2D.new()
+	body.mass = 2.0
+	body.inertia = 200.0
+	body.position = Vector2(100.0, 100.0)
+	body.rotation = angle
+	body.gravity_scale = float(profile.get("gravity", 156.0)) / 980.0
+	body.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.continuous_cd = RigidBody2D.CCD_MODE_CAST_SHAPE
+	body.can_sleep = false
+	body.max_contacts_reported = 8
+	body.contact_monitor = true
+	var collider := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(16.0, 6.0)
+	collider.shape = shape
+	body.add_child(collider)
+	owner.add_child(body)
+	PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, velocity)
+	flight = Flight.new()
+	atmosphere = Atmosphere.new()
+	var accepted: bool = flight.configure(profile)
+	check(accepted, "flight fixture configures")
+	var field: Dictionary = {"density": 1.0, "minimum_density": 1.0, "reference_y": 100.0, "density_scale_height": 1000000.0}
+	field.merge(atmosphere_config, true)
+	check(atmosphere.configure(field), "atmospheric fixture configures")
+	semantic_tick = 0
+	maximum_speed = velocity.length()
+	maximum_angular_speed = 0.0
+	cost_samples.clear()
+	return accepted
+
+func state() -> Dictionary:
+	var transform: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	return {"position": transform.origin, "velocity": PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),
+		"angle": transform.get_rotation(), "angular_velocity": PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
+		"mass": body.mass, "inertia": body.inertia, "center_of_mass": body.center_of_mass}
+
+func step(controls: Dictionary = {}, material: Dictionary = {}) -> Dictionary:
+	var before: Dictionary = state()
+	var field: Dictionary = atmosphere.sample(before.position, semantic_tick * DT)
+	receipt = flight.advance(before, controls, field, DT, material)
+	if not receipt.valid:
+		check(false, "valid runtime forces: " + str(receipt.reason))
+		return before
+	PhysicsServer2D.body_set_constant_force(body.get_rid(), receipt.total_force)
+	PhysicsServer2D.body_set_constant_torque(body.get_rid(), receipt.total_torque)
+	var started: int = Time.get_ticks_usec()
+	ClassDB.class_call_static(SERVER, &"space_step", space, DT)
+	ClassDB.class_call_static(SERVER, &"space_flush_queries", space)
+	cost_samples.append(Time.get_ticks_usec() - started)
+	PhysicsServer2D.body_set_constant_force(body.get_rid(), Vector2.ZERO)
+	PhysicsServer2D.body_set_constant_torque(body.get_rid(), 0.0)
+	semantic_tick += 1
+	var after: Dictionary = state()
+	maximum_speed = maxf(maximum_speed, Vector2(after.velocity).length())
+	maximum_angular_speed = maxf(maximum_angular_speed, absf(float(after.angular_velocity)))
+	check(Vector2(after.position).is_finite() and Vector2(after.velocity).is_finite()
+		and is_finite(float(after.angle)) and is_finite(float(after.angular_velocity)), "finite actual body state")
+	return after
+
+func close_fixture() -> void:
+	flight.cancel()
+	owner.free()
+	body = null
+	owner = null
+	await process_frame
+
+func test_force_and_torque() -> void:
+	setup({"model": "thrust", "gravity": 0.0, "max_thrust": 120.0, "thrust_axis": [1.0, 0.0],
+		"thrust_response_seconds": 0.001, "body_drag_area": 0.0, "angular_damping": 0.0, "torque": 1200.0})
+	var result: Dictionary = step({"thrust": 1.0, "torque": 1.0})
+	check(absf(Vector2(result.velocity).x - 1.0) < 0.002, "one real force step agrees with F*dt/m")
+	check(absf(float(result.angular_velocity) - 0.1) < 0.001, "one real torque step agrees with tau*dt/I")
+	cases.append({"name": "force_torque_oracle", "steps": semantic_tick, "state": result, "force": receipt.total_force, "torque": receipt.total_torque})
+	await close_fixture()
+
+func test_gravity_controls() -> void:
+	for mode: String in ["ordinary", "pump", "unweight", "both"]:
+		setup({"model": "thrust", "max_thrust": 0.0, "body_drag_area": 0.0})
+		var controls: Dictionary = {"pump": mode in ["pump", "both"], "unweight": mode in ["unweight", "both"]}
+		var result: Dictionary
+		for _tick: int in range(60):
+			result = step(controls)
+		var multiplier: float = 2.0 if mode == "pump" else (0.2 if mode == "unweight" else 1.0)
+		check(absf(Vector2(result.velocity).y - 156.0 * multiplier) < 0.03, "actual " + mode + " acceleration matches gravity oracle")
+		check(result.mass == 2.0 and result.inertia == 200.0, "actual modifier retains mass properties")
+		cases.append({"name": "gravity_" + mode, "steps": semantic_tick, "state": result, "expected_velocity_y": 156.0 * multiplier})
+		await close_fixture()
+
+func test_model_comparison_and_glide() -> void:
+	var endpoints: Dictionary = {}
+	for model: String in Flight.MODELS:
+		setup({"model": model, "max_thrust": 0.0}, Vector2(160.0, 0.0), -0.1)
+		var trace: Array = []
+		var result: Dictionary
+		for tick: int in range(1200):
+			result = step({"glide": true})
+			if tick % 120 == 119:
+				trace.append({"tick": tick + 1, "position": result.position, "velocity": result.velocity,
+					"angle": result.angle, "lift": receipt.lift, "drag": receipt.drag})
+		endpoints[model] = result
+		check(maximum_speed < 1000.0 and maximum_angular_speed < 80.0, "bounded unpowered " + model + " motion")
+		cases.append({"name": "unpowered_" + model, "steps": semantic_tick, "duration_seconds": semantic_tick * DT,
+			"end": result, "max_speed": maximum_speed, "max_angular_speed": maximum_angular_speed,
+			"trace": trace, "scope": "actual Rapier flight; no native cellular world"})
+		await close_fixture()
+	var bare_descent: float = Vector2(endpoints.thrust.position).y - 100.0
+	for model: String in ["lumped", "surfaces"]:
+		var displacement: Vector2 = Vector2(endpoints[model].position) - Vector2(100, 100)
+		check(displacement.x > 1200.0, model + " sustains meaningful unpowered forward glide")
+		check(displacement.y < bare_descent * 0.35, model + " reduces descent relative to no-lift control")
+		check(Vector2(endpoints[model].velocity).x > 20.0, model + " retains forward motion at 20 seconds")
+
+func test_thermal_and_airbrake() -> void:
+	var endpoints: Dictionary = {}
+	for fixture: String in ["clear", "updraft", "airbrake"]:
+		var atmosphere_config: Dictionary = {"wind": [0.0, -75.0]} if fixture == "updraft" else {}
+		setup({"model": "lumped", "max_thrust": 0.0}, Vector2(160.0, 0.0), -0.1, atmosphere_config)
+		var result: Dictionary
+		for _tick: int in range(600):
+			result = step({"glide": true, "airbrake": fixture == "airbrake"})
+		endpoints[fixture] = result
+		cases.append({"name": "environment_" + fixture, "steps": semantic_tick, "end": result,
+			"max_speed": maximum_speed, "lift": receipt.lift, "drag": receipt.drag})
+		await close_fixture()
+	check(Vector2(endpoints.updraft.position).y < Vector2(endpoints.clear.position).y - 200.0,
+		"rising air physically supports glider versus identical calm start")
+	check(Vector2(endpoints.airbrake.position).x < Vector2(endpoints.clear.position).x * 0.7,
+		"airbrake reduces forward travel through aerodynamic forces")
+
+func test_thin_wall_ccd() -> void:
+	setup({"model": "thrust", "gravity": 0.0, "max_thrust": 0.0, "body_drag_area": 0.0}, Vector2(1000.0, 0.0))
+	var wall := StaticBody2D.new()
+	wall.position = Vector2(256.0, 100.0)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(1.0, 400.0)
+	var collider := CollisionShape2D.new()
+	collider.shape = shape
+	wall.add_child(collider)
+	owner.add_child(wall)
+	var result: Dictionary
+	var peak_x: float = 100.0
+	var contacts: int = 0
+	for _tick: int in range(60):
+		result = step()
+		peak_x = maxf(peak_x, Vector2(result.position).x)
+		contacts = maxi(contacts, body.get_contact_count())
+	check(peak_x <= 248.1, "1000-cell/s CAST_SHAPE body cannot tunnel through one-cell wall")
+	check(contacts > 0 and absf(Vector2(result.velocity).x) < 0.5, "actual hard contact arrests forward velocity")
+	cases.append({"name": "thin_wall_ccd", "steps": semantic_tick, "initial_speed": 1000.0,
+		"wall_thickness": 1.0, "peak_body_center_x": peak_x, "max_contacts": contacts, "end": result})
+	await close_fixture()
+
+func test_sustained_flight() -> void:
+	setup({"model": "thrust", "assistance": "hover"}, Vector2.ZERO, 0.0,
+		{"wind": [20.0, 0.0], "gust_amplitude": 12.0, "turbulence": 9.0})
+	var started: int = Time.get_ticks_usec()
+	var initial_memory: int = OS.get_static_memory_usage()
+	var result: Dictionary
+	var trace: Array = []
+	for tick: int in range(18000):
+		result = step({"pump": tick % 1800 < 120, "unweight": tick % 1800 >= 900 and tick % 1800 < 1020,
+			"brace": tick % 600 < 120})
+		if tick % 1800 == 1799:
+			trace.append({"tick": tick + 1, "position": result.position, "velocity": result.velocity,
+				"mass": result.mass, "memory_bytes": OS.get_static_memory_usage()})
+	var wall_seconds: float = float(Time.get_ticks_usec() - started) / 1000000.0
+	check(maximum_speed < 12.0 and maximum_angular_speed < 1.0, "five-minute assisted hover remains bounded through loading/gusts")
+	check(Vector2(result.position).distance_to(Vector2(100, 100)) < 160.0, "hover drifts physically without position snaps")
+	cost_samples.sort()
+	cases.append({"name": "sustained_hover", "steps": semantic_tick, "duration_seconds": semantic_tick * DT,
+		"wall_seconds": wall_seconds, "semantic_steps_per_wall_second": semantic_tick / wall_seconds,
+		"max_speed": maximum_speed, "max_angular_speed": maximum_angular_speed, "body_count": 1, "collider_count": 1,
+		"initial_memory_bytes": initial_memory, "final_memory_bytes": OS.get_static_memory_usage(),
+		"physics_median_usec": cost_samples[cost_samples.size() / 2], "physics_p95_usec": cost_samples[int(cost_samples.size() * 0.95)],
+		"trace": trace, "end": result, "scope": "actual Rapier single-body flight; no native World/rendering"})
+	await close_fixture()
+
+func json_value(value: Variant) -> Variant:
+	if value is Vector2:
+		return [float(value.x), float(value.y)]
+	if value is Dictionary:
+		var output: Dictionary = {}
+		for key: Variant in value:
+			output[str(key)] = json_value(value[key])
+		return output
+	if value is Array:
+		var output: Array = []
+		for item: Variant in value:
+			output.append(json_value(item))
+		return output
+	return value
+
+func rapier_runtime_path() -> String:
+	var name: String = "libgodot_rapier.windows.x86_64-pc-windows-msvc.dll" if OS.get_name() == "Windows" else "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+	return "res://addons/godot-rapier2d/bin/" + name
+
+func run() -> void:
+	var started: int = Time.get_ticks_usec()
+	if not ClassDB.class_exists(SERVER) or str(ProjectSettings.get_setting("physics/2d/physics_engine")) != "Rapier2D":
+		push_error("Actual Rapier2D runtime required; no fallback physics qualification")
+		quit(2)
+		return
+	check(FileAccess.file_exists(rapier_runtime_path()) and FileAccess.get_sha256(rapier_runtime_path()).length() == 64, "actual platform runtime hash is available")
+	await test_force_and_torque()
+	await test_gravity_controls()
+	await test_model_comparison_and_glide()
+	await test_thermal_and_airbrake()
+	await test_thin_wall_ccd()
+	await test_sustained_flight()
+	var report: Dictionary = {"suite": "pixelflyers_flight_physics", "engine": Engine.get_version_info().string,
+		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(),
+		"wall_seconds": float(Time.get_ticks_usec() - started) / 1000000.0, "cases": cases,
+		"flight_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/flight_model.gd"),
+		"atmosphere_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/atmosphere.gd"),
+		"rapier_runtime_path": rapier_runtime_path(),
+		"rapier_runtime_sha256": FileAccess.get_sha256(rapier_runtime_path())}
+	report = json_value(report)
+	var output_path: String = OS.get_environment("PIXELFLYERS_FLIGHT_REPORT")
+	if not output_path.is_empty():
+		var file = FileAccess.open(output_path, FileAccess.WRITE)
+		if file != null:
+			file.store_string(JSON.stringify(report, "\t"))
+	print("PIXELFLYERS_FLIGHT_PHYSICS_REPORT=" + JSON.stringify(report))
+	quit(0 if failures.is_empty() else 1)

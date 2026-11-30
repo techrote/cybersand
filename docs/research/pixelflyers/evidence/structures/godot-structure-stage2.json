@@ -1,0 +1,48 @@
+{
+  "assertions": 51,
+  "build_log_sha256": "f868073a4bb48c584602fca5e42cdf009c994c6b8c3781b3b757be0f12c304b4",
+  "engine": "Godot 4.7.stable.official.5b4e0cb0f",
+  "failures": 0,
+  "limitations": [
+    "No owner physical Windows acceptance",
+    "Not the final integrated delivery commit",
+    "No LSan leak-clean claim"
+  ],
+  "metrics": {
+    "fragment_cells": 28,
+    "fragment_count": 1,
+    "geometry_after": {
+      "aerodynamic_area_fraction": 0.619047619047619,
+      "cells": 207,
+      "inertia": 680.427633962263,
+      "mass": 4.77000000000001
+    },
+    "geometry_before": {
+      "cells": 231,
+      "inertia": 692.074384615384,
+      "mass": 4.91400000000001
+    },
+    "material_flight": {
+      "lift_after": "(0.0, -85.8)",
+      "lift_before": "(0.0, -138.6)",
+      "remaining_area_fraction": 0.619047619047619,
+      "torque_after": 202.371036529541,
+      "torque_before": -197.505485534668
+    },
+    "rapier_backend": "Rapier2D",
+    "rapier_impulse_after_speed": 2.09643602371216,
+    "rapier_impulse_before_speed": 2.03500199317932
+  },
+  "native_sha256": "3765aa9dc806eb9fe5722f4ab0ae5517c5659ab509f43fba78549be4d59a345f",
+  "native_source_sha256": {
+    "godot/native_extension/cyber_aircraft_structure.hpp": "2e69673917426eee80544ce71c4177b03243ef01a90c0c02fe230c51f9bb3dc9",
+    "godot/scripts/pixelflyers/aircraft_structure.gd": "bf9185e6e221ec2248f482dedb5364cd5864f802657bc2a0f15b26fd72966a48",
+    "godot/tests/pixelflyers/test_aircraft_structure.gd": "7beb258955ebd74bcd15ddce5109574e462b2c5c8131cda106bbba5e9e759953",
+    "native/include/cybersand/aircraft_structure.hpp": "4204e1aff462c5bd614acccd3faf1766ee1997ed92181df9c32f52acc998f27d"
+  },
+  "passed": true,
+  "qualification": "automatic native/Godot/Rapier adapter witness; Linux diagnostic build with toolchain drift allowed",
+  "source_commit_at_test": "ed997a760d1340e2d9a3ff0ad454921ce2bdc0ef",
+  "source_has_uncommitted_integration_changes": true,
+  "suite": "pixelflyers_structure_runtime"
+}

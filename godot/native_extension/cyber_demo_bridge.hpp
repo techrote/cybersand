@@ -466,6 +466,7 @@ public:
     // support 4096, so authored paint must not report a save as replayable
     // until this exact native constructor is present.
     [[nodiscard]] std::int64_t workbench_start_rectangle_capacity() const { return 32768; }
+    [[nodiscard]] std::int64_t workbench_canvas_cell_capacity() const { return 16777216; }
 
     [[nodiscard]] Dictionary replace_material_baseline_file(const String& temporary, const String& target) const {
         Dictionary out;
@@ -1213,6 +1214,7 @@ protected:
                              &CyberDemoBridge::liquid_policy_with_inertial_damping);
         ClassDB::bind_method(D_METHOD("liquid_policy_with_pressure_gas", "request", "gas_enabled"),
                              &CyberDemoBridge::liquid_policy_with_pressure_gas);
+        ClassDB::bind_method(D_METHOD("workbench_canvas_cell_capacity"), &CyberDemoBridge::workbench_canvas_cell_capacity);
         ClassDB::bind_method(D_METHOD("workbench_start_rectangle_capacity"),
             &CyberDemoBridge::workbench_start_rectangle_capacity);
         ClassDB::bind_method(D_METHOD("replace_material_baseline_file", "temporary", "target"),

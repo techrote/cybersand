@@ -68,6 +68,13 @@ func test_aerodynamic_invariants() -> void:
 	check(Vector2(stall.lift).length() < Vector2(ordinary.lift).length(), "broadside stall loses useful lift")
 	var recovered: Dictionary = flight.advance(motion(), {}, air(), DT)
 	check(not recovered.surfaces[0].stalled and Vector2(recovered.lift).is_equal_approx(ordinary.lift), "recovery restores response without sticky state")
+	var shifted: Dictionary = motion()
+	shifted.center_of_mass = Vector2(7.0, -1.0)
+	var central: Dictionary = flight.advance(shifted, {}, air(), DT, {"aerodynamic_surfaces": [{"id": "main_wing", "area_fraction": 1.0, "center": Vector2(-1.0, -2.0)}]})
+	check(absf(float(central.aerodynamic_torque)) < 0.001, "lumped approximation applies force centrally despite shifted actual COM")
+	flight.configure({"model": "lumped", "max_thrust": 0.0, "lumped_at_center_of_mass": false})
+	var offset: Dictionary = flight.advance(shifted, {}, air(), DT, {"aerodynamic_surfaces": [{"id": "main_wing", "area_fraction": 1.0, "center": Vector2(-1.0, -2.0)}]})
+	check(absf(float(offset.aerodynamic_torque)) > 10.0, "optional off-center region retains material centroid torque")
 	measurements.aerodynamics = {"ordinary_lift": ordinary.lift, "ordinary_drag": ordinary.drag,
 		"tailwind_lift": tailwind.lift, "half_density_lift": half_density.lift,
 		"stall_lift": stall.lift, "stall_drag": stall.drag, "airbrake_drag": braked.drag}
@@ -136,6 +143,13 @@ func test_controls() -> void:
 	var saturated: Dictionary = flight.advance(state, {"thrust": 1.0, "pump": true}, air(), DT)
 	check(saturated.force_scale < 1.0 and Vector2(saturated.gravity_modifier).y == 312.0, "saturation cannot weaken gravity modifier")
 
+	flight.configure({"model": "thrust", "assistance": "hover"})
+	var damaged_hover: Dictionary = flight.advance(state, {}, air(), DT, {"propulsion_fraction": 0.1})
+	check((Vector2(damaged_hover.thrust) + Vector2(damaged_hover.assistance_force)).length() <= 64.001, "assistance shares actual damaged propulsion capacity")
+	var huge_motion: Dictionary = motion(Vector2(1.0e30, -1.0e30), 0.0)
+	var extreme: Dictionary = flight.advance(huge_motion, {"assistance": "altitude"}, air(), DT)
+	check(extreme.valid and Vector2(extreme.total_force).is_finite(), "finite overspeed cannot overflow assisted-force arithmetic")
+
 func test_atmosphere() -> void:
 	var atmosphere = Atmosphere.new()
 	check(atmosphere.configure({"density": 1.0, "reference_y": 1024.0, "density_scale_height": 1024.0}), "altitude atmosphere configures")
@@ -186,6 +200,21 @@ func test_bounded_stress() -> void:
 		"median_usec": timing[timing.size() / 2], "p95_usec": timing[int(timing.size() * 0.95)],
 		"max_usec": timing[-1], "scope": "force-helper stress; not actual-body or native-world soak"}
 
+func json_value(value: Variant) -> Variant:
+	if value is Vector2:
+		return [float(value.x), float(value.y)]
+	if value is Dictionary:
+		var output: Dictionary = {}
+		for key: Variant in value:
+			output[str(key)] = json_value(value[key])
+		return output
+	if value is Array:
+		var output: Array = []
+		for item: Variant in value:
+			output.append(json_value(item))
+		return output
+	return value
+
 func run() -> void:
 	var started: int = Time.get_ticks_usec()
 	test_configuration()
@@ -197,6 +226,9 @@ func run() -> void:
 	var report: Dictionary = {"suite": "pixelflyers_flight_model", "engine": Engine.get_version_info().string,
 		"assertions": assertions, "failures": failures, "passed": failures.is_empty(),
 		"wall_seconds": float(Time.get_ticks_usec() - started) / 1000000.0, "measurements": measurements}
+	report["flight_source_sha256"] = FileAccess.get_sha256("res://scripts/pixelflyers/flight_model.gd")
+	report["atmosphere_source_sha256"] = FileAccess.get_sha256("res://scripts/pixelflyers/atmosphere.gd")
+	report = json_value(report)
 	var output_path: String = OS.get_environment("PIXELFLYERS_FLIGHT_REPORT")
 	if not output_path.is_empty():
 		var file = FileAccess.open(output_path, FileAccess.WRITE)

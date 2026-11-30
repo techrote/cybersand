@@ -38,16 +38,21 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         const auto id = integer(row,"id"), first = integer(row,"first_proxy"), count = integer(row,"count");
         const auto instance = integer(row,"instance_id"), generation = integer(row,"generation");
         const double budget = number(row,"budget"), gravity = number(row,"gravity");
+        const Variant material_flag = row.get("material_geometry",false);
+        if (material_flag.get_type() != Variant::BOOL) return false;
+        const bool material_geometry = material_flag;
+        const auto maximum_rectangles = material_geometry ? kWorkbenchMaterialRectangles : 8U;
         if (id < 1 || id > static_cast<int>(kWorkbenchBodies) || next.owners[id].instance ||
-            instance < 1 || generation < 1 || first < 1 || count < 1 || count > 8 ||
+            instance < 1 || generation < 1 || first < 1 || count < 1 || count > static_cast<std::int64_t>(maximum_rectangles) ||
             first > proxy_count - count + 1 || !std::isfinite(budget) || budget < 5 || budget > 80 ||
             (retained.response == "RFT" && budget != 20) || !std::isfinite(gravity) || gravity < 0 ||
             row.get("external_drive",Variant()).get_type() != Variant::BOOL) return false;
         for (const auto& owner : next.owners) if (owner.instance == instance) return false;
-        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"]};
+        next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"],material_geometry};
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
-            previous.first != first || previous.count != count || previous.budget != budget)) return false;
+            previous.first != first || previous.count != count || previous.budget != budget ||
+            previous.material_geometry != material_geometry)) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
@@ -81,16 +86,29 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         b.half_size = sampled_vec(v[4]*.5,v[5]*.5); b.velocity = sampled_vec(v[6],v[7]); b.angular_velocity=v[8];
         b.mass=v[9]; b.sample_serial=static_cast<int>(v[10]); b.inertia=v[11]; b.friction=v[14]; b.dt=v[15];
         const auto& previous = old.proxies[proxy];
-        if (old.session && (!previous.valid || previous.mass != b.mass || previous.inertia != b.inertia ||
-            previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
+        const bool material_geometry = next.owners[next.owner_of[proxy]].material_geometry;
+        if (material_geometry && (b.mass > 1000.0 || b.inertia > 1e9 || std::abs(shape[0]) > 64.0 || std::abs(shape[1]) > 64.0)) return false;
+        if (old.session && (!previous.valid || previous.friction != b.friction)) return false;
+        if (old.session && !material_geometry && (previous.mass != b.mass || previous.inertia != b.inertia || old.geometry[proxy] != shape)) return false;
+        if (old.session && material_geometry && (old.geometry[proxy][2] != shape[2] || old.geometry[proxy][3] != shape[3])) return false;
         if (retained.sampled) {
             const int advance = (b.sample_serial - previous.sample_serial + 1'000'000) % 1'000'000;
             if (advance == 0 || advance >= 500'000) return false;
+        }
+        if (old.session && material_geometry) {
+            // The prepared initial roster already establishes the previous
+            // pose, including before the first advancing live sample.
+            const double translation = b.center.distance_to(previous.center);
+            const double rotation = std::abs(std::remainder(b.rotation - previous.rotation, 2.0 * std::numbers::pi));
+            const double corner_travel = translation + rotation * std::max(b.half_size.length(), previous.half_size.length());
+            if (corner_travel > kWorkbenchMaterialSweepExtent) return false;
         }
     }
     for (const auto& owner : next.owners) {
         if (!owner.instance) continue;
         const auto& first = next.proxies[owner.first];
+        const auto& first_geometry = next.geometry[owner.first];
+        const auto& previous_first_geometry = old.geometry[owner.first];
         double area=0, mx=0, my=0, min_x=128, min_y=128, max_x=-128, max_y=-128;
         constexpr double tolerance = 4. * std::numeric_limits<real_t>::epsilon() * 128.;
         for (int i=owner.first; i<owner.first+owner.count; ++i) {
@@ -99,6 +117,13 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 b.angular_velocity != first.angular_velocity || b.mass != first.mass ||
                 b.inertia != first.inertia || b.sample_serial != first.sample_serial ||
                 b.com != first.com || b.friction != first.friction || b.dt != first.dt) return false;
+            if (old.session && owner.material_geometry) {
+                const auto& old_rect = old.geometry[i];
+                // COM may move, but all pieces must retain their body-local
+                // relative placement. Shape changes require a fresh session.
+                for (int axis = 0; axis < 2; ++axis)
+                    if (std::abs((r[axis] - first_geometry[axis]) - (old_rect[axis] - previous_first_geometry[axis])) > tolerance) return false;
+            }
             const auto a=r[2]*r[3];
             area+=a; mx+=a*r[0]; my+=a*r[1];
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
@@ -110,7 +135,7 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             }
         }
         if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance ||
-            (owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
+            (!owner.material_geometry && owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
     }
     return true;
 }
@@ -274,7 +299,8 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     std::int64_t gx_sum=0, gy_sum=0, ax_sum=0, ay_sum=0, event_moment=0, arrival_moment=0;
     double legacy_moment=0, legacy_cost=0, area=0, radius=0;
     std::int64_t arrivals=0, missing=0, misaligned=0, contacts=0, displaced=0, unresolved=0;
-    std::array<const cybersand::gcr::Bin*,8*8> bins{};
+    static_assert(kWorkbenchMaterialRectangles <= cybersand::gcr::kCompoundShapes);
+    std::array<const cybersand::gcr::Bin*,cybersand::gcr::kCompoundBins> bins{};
     std::size_t bin_count=0;
     for (int i=owner.first; i<owner.first+owner.count; ++i) {
         const auto proxy=static_cast<std::uint16_t>(i);
@@ -298,7 +324,10 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         area+=shape_area; correction=correction+Vec{obs.correction.x*shape_area,obs.correction.y*shape_area};
         contacts+=obs.contacts+world_->transient_contact_count(proxy);
         displaced+=obs.displaced; unresolved+=obs.unresolved;
-        for (const auto& bin : workbench_->bins[proxy]) bins[bin_count++]=&bin;
+        for (const auto& bin : workbench_->bins[proxy]) {
+            if (bin_count >= bins.size()) return {};
+            bins[bin_count++]=&bin;
+        }
         const double c=std::cos(b.rotation), s=std::sin(b.rotation);
         for (double x : {-static_cast<double>(b.half_size.x),static_cast<double>(b.half_size.x)})
             for (double y : {-static_cast<double>(b.half_size.y),static_cast<double>(b.half_size.y)})
@@ -359,6 +388,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["correction"]=sampled_vec(correction.x,correction.y); row["budget"]=owner.budget;
     row["mass"]=body.mass; row["inertia"]=body.inertia; row["gravity"]=owner.gravity;
     row["external_drive"]=owner.external_drive; row["proxy_count"]=owner.count;
+    if (owner.material_geometry) row["material_geometry"]=true;
     row["contacts"]=contacts; row["displaced"]=displaced; row["unresolved"]=unresolved;
     row["normal_accepted"]=passive.normal; row["tangent_accepted"]=passive.tangent;
     row["event_accepted"]=sampled_vec(event.x,event.y); row["event_torque"]=event_torque; row["arrival_count"]=arrivals;
@@ -376,6 +406,9 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["response"]=workbench_->response; result["extent"]=extent_;
     result["proxy_limit"]=cybersand::World::kMaximumTransientBodies;
     result["body_limit"]=static_cast<std::int64_t>(kWorkbenchBodies);
+    result["material_rectangle_limit"]=static_cast<std::int64_t>(kWorkbenchMaterialRectangles);
+    result["material_sweep_extent_limit"]=kWorkbenchMaterialSweepExtent;
+    result["material_sweep_spacing"]=kWorkbenchMaterialSweepSpacing;
     std::int64_t active_bodies = 0, active_proxies = 0;
     for (const auto& owner : workbench_->sample.owners) if (owner.instance) ++active_bodies;
     for (const auto& proxy : workbench_->sample.proxies) if (proxy.valid) ++active_proxies;

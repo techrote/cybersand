@@ -30,6 +30,9 @@ func _ready() -> void:
 	if first_launch and "--persistent-areas" in OS.get_cmdline_user_args():
 		launch.call_deferred("persistent_areas")
 		return
+	if first_launch and "--pixelflyers" in OS.get_cmdline_user_args():
+		launch.call_deferred("pixelflyers")
+		return
 	if first_launch and "--workbench" in OS.get_cmdline_user_args():
 		# Retain the existing argument-routing receipt for its current consumers.
 		# Strata qualification separately requires actual native World admission.
@@ -72,6 +75,7 @@ func _ready() -> void:
 	scroll.add_child(column)
 	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	_button(column, "PixelFlyers — flight, atmosphere, material aircraft and Flight Physics Lab", "pixelflyers")
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
 	_button(column, "Materials Lab — native inspector, candidate authoring and reproducible tests", "materials_lab")
@@ -111,6 +115,8 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	parent.add_child(button)
 
 func launch(destination: String) -> void:
+	get_tree().set_meta("pixelflyers_requested",destination == "pixelflyers")
+	if destination == "pixelflyers": destination = "shared_workbench"
 	var scene: String = "res://main.tscn"
 	if destination == "materials_lab": scene = "res://materials_lab.tscn"
 	elif destination == "persistent_areas": scene = "res://persistent_areas.tscn"

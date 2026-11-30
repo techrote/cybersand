@@ -6,7 +6,8 @@ extends RefCounted
 const VERSION: int = 2
 const SIDE: int = 1024
 const WORKBENCH_ID := "workbench/blank"
-const WORKBENCH_MAX_SIDE := 2048
+const WORKBENCH_MAX_SIDE := 8192
+const WORKBENCH_MAX_CELLS := 16777216
 const MATERIAL_COUNT: int = 132
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
@@ -57,6 +58,8 @@ static func validate(value: Variant) -> Dictionary:
 		if version != 2 or not _integers(value.get("extent"),2,256,WORKBENCH_MAX_SIDE):
 			return _error("Invalid finite workbench extent")
 		extent = Vector2i(int(value.extent[0]),int(value.extent[1]))
+		if int(extent.x) * int(extent.y) > WORKBENCH_MAX_CELLS:
+			return _error("Workbench cell capacity exceeded")
 		if extent.x % 64 or extent.y % 64:
 			return _error("Workbench extent must be aligned to 64 cells")
 	if not _keys(value, keys):

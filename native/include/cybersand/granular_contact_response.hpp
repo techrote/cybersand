@@ -82,7 +82,7 @@ struct Result {
 inline double kinetic(const Body& b, Vec v, double w) {
     return .5*b.mass*dot(v,v)+.5*b.inertia*w*w;
 }
-inline constexpr std::size_t kCompoundShapes=64,kCompoundBins=kCompoundShapes*8,kCompoundNodes=kCompoundBins*2;
+inline constexpr std::size_t kCompoundShapes=128,kCompoundBins=kCompoundShapes*8,kCompoundNodes=kCompoundBins*2;
 struct CompoundWorkspace {
     using Contact=ContactNode;
     std::array<Contact,kCompoundNodes> contacts{};

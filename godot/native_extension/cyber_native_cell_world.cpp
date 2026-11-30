@@ -725,6 +725,31 @@ void CyberNativeCellWorld::rasterize_body(const BodyState& body) {
 void CyberNativeCellWorld::rasterize_body_sweep(const BodyState& body,
                                                 const BodyState& previous) {
     const auto travel = static_cast<double>(body.center.distance_to(previous.center));
+    const bool material_geometry = workbench_ &&
+        workbench_->sample.owners[workbench_->sample.owner_of[body.id]].material_geometry;
+    if (material_geometry) {
+        // Material samples are rejected before publication when the sum of
+        // translation and rotational corner travel exceeds this finite bound.
+        // Keep at most half-cell spacing; never silently replace a fast sweep
+        // by its endpoint. This is bounded cellular sampling, separate from
+        // Rapier's continuous hard-body collision detection.
+        const double rotation_delta = std::remainder(body.rotation - previous.rotation, 2.0 * std::numbers::pi);
+        const double corner_travel = travel + std::abs(rotation_delta) *
+            std::max(body.half_size.length(), previous.half_size.length());
+        if (corner_travel > kWorkbenchMaterialSweepExtent)
+            throw std::invalid_argument("Material aircraft sweep exceeds the admitted 128-cell extent");
+        if (corner_travel == 0.0) {
+            rasterize_body(body);
+            return;
+        }
+        const auto steps = std::max(1, static_cast<int>(std::ceil(corner_travel / kWorkbenchMaterialSweepSpacing)));
+        for (int step = 0; step <= steps; ++step) {
+            const double weight = double(step) / steps;
+            rasterize_transform(body.id, previous.center.lerp(body.center, weight),
+                previous.rotation + rotation_delta * weight, body.half_size);
+        }
+        return;
+    }
     if (travel > kMaximumBodySweepDistance) {
         rasterize_body(body);
         return;

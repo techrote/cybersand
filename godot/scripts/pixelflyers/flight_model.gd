@@ -46,7 +46,7 @@ static func default_profile(model: String = "thrust") -> Dictionary:
 		"torque": 600.0, "max_acceleration": 900.0, "max_angular_acceleration": 60.0,
 		"thrust_response_seconds": 0.07, "angular_damping": 0.3,
 		"body_drag_area": 8.0, "body_drag_coefficient": 0.20, "aero_scale": 0.002,
-		"wing_area": 32.0, "wing_offset": [0.0, 0.0], "lift_slope": 4.5, "camber": 0.18,
+		"wing_area": 32.0, "wing_offset": [0.0, 0.0], "lumped_at_center_of_mass": true, "lift_slope": 4.5, "camber": 0.18,
 		"drag_coefficient": 0.035, "induced_drag": 0.08,
 		"stall_angle": 0.29, "stall_transition": 0.22, "post_stall_drag": 1.6,
 		"pump_multiplier": 2.0, "unweight_multiplier": 0.2, "brace_damping": 5.0,
@@ -109,6 +109,8 @@ static func validate(value: Dictionary) -> String:
 			return "flight vector: " + key
 	if _vector(value.thrust_axis).length() < 0.01:
 		return "flight thrust axis is zero"
+	if not value.lumped_at_center_of_mass is bool:
+		return "lumped force-center policy"
 	if value.assistance not in ASSISTANCE:
 		return "flight assistance"
 	if not value.surfaces is Array or value.surfaces.size() > MAX_SURFACES or (value.model == "surfaces" and value.surfaces.is_empty()):
@@ -215,6 +217,11 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		if material_surfaces.has(id):
 			fraction = float(material_surfaces[id].area_fraction)
 			local_offset = material_surfaces[id].center
+		var material_center: Vector2 = local_offset
+		if _profile.model == "lumped" and bool(_profile.lumped_at_center_of_mass):
+			# Tier-B whole-aircraft force approximation. Distributed surfaces keep
+			# occupied centroids and their emergent aerodynamic torque.
+			local_offset = motion.get("center_of_mass", Vector2.ZERO)
 		var offset: Vector2 = local_offset.rotated(angle)
 		var lever: Vector2 = offset - com
 		var rotational_velocity := Vector2(-lever.y, lever.x) * angular_velocity
@@ -236,7 +243,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		drag_force += drag
 		force_entries.append({"force": lift, "offset": offset, "kind": "lift", "id": id})
 		force_entries.append({"force": drag, "offset": offset, "kind": "drag", "id": id})
-		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "center": local_offset,
+		surface_receipts.append({"id": id, "area": area, "area_fraction": fraction, "center": local_offset, "material_center": material_center,
 			"alpha": alpha, "stalled": bool(coefficients.stalled), "stall_blend": coefficients.stall_blend,
 			"lift_coefficient": coefficients.lift, "drag_coefficient": coefficients.drag,
 			"airspeed": speed, "lift": lift, "drag": drag, "offset": offset})
@@ -253,6 +260,14 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 	var damping: float = float(_profile.angular_damping) + (float(_profile.brace_damping) if bool(controls.get("brace", false)) else 0.0)
 	var damping_torque: float = -angular_velocity * inertia * minf(damping, 0.8 / dt)
 	var assist: Dictionary = _assistance(motion, controls, weight, dt, powered)
+	# Manual propulsion and optional game assistance share one available engine
+	# envelope, including material degradation. Assistance cannot bypass a
+	# damaged propulsion region or double the available thrust budget.
+	var propulsion_budget: float = float(_profile.max_thrust) * boost_factor * propulsion_fraction
+	var propulsion_scale: float = minf(1.0, propulsion_budget / maxf(0.000001, _length(thrust + Vector2(assist.force))))
+	thrust *= propulsion_scale
+	force_entries[0].force = thrust
+	assist.force = Vector2(assist.force) * propulsion_scale
 	force_entries.append({"force": assist.force, "offset": com, "kind": "assistance", "id": "assistance"})
 	var requested_control_torque: float = commanded_torque + damping_torque + float(assist.torque)
 	for entry: Dictionary in force_entries:
@@ -284,6 +299,7 @@ func advance(motion: Dictionary, controls: Dictionary, atmosphere: Dictionary,
 		"aerodynamic_torque": _aerodynamic_torque(force_entries, com), "offset_torque": offset_torque,
 		"steering_torque": commanded_torque, "damping_torque": damping_torque, "stabilisation_torque": assist.torque,
 		"torque_limited": not is_equal_approx(control_torque, requested_control_torque), "force_scale": scale,
+		"propulsion_force_scale": propulsion_scale,
 		"lift": lift_force, "drag": drag_force, "thrust": thrust, "effective_weight": weight,
 		"gravity_modifier": gravity_adjustment, "gravity_multiplier": gravity_multiplier,
 		"relative_velocity": relative, "airspeed": _length(relative), "density": density, "wind": wind,
@@ -329,8 +345,8 @@ func _assistance(motion: Dictionary, controls: Dictionary, weight: Vector2, dt: 
 		if mode == "altitude":
 			var target_altitude: float = float(controls.get("target_altitude", _assist_altitude))
 			target.y = clampf((-target_altitude - position.y) / float(_profile.assist_altitude_response), -80.0, 80.0)
-			target.x = Vector2(motion.velocity).x
-		force = (target - Vector2(motion.velocity)) * float(motion.mass) / float(_profile.assist_velocity_response) - weight
+			target.x = _limited(Vector2(motion.velocity), 10000.0).x
+		force = (target - _limited(Vector2(motion.velocity), 10000.0)) * float(motion.mass) / float(_profile.assist_velocity_response) - weight
 		# Assistance is an explicitly measured game force. It shares the final
 		# envelope with manual propulsion, and never writes velocity/position.
 		force = _limited(force, float(_profile.max_thrust))

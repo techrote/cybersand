@@ -3,6 +3,7 @@ extends "res://scripts/rapier_physics_bridge.gd"
 # Each physical part has one response owner; authored actors retain independent
 # stable identity above this bounded body map. Compound proxies own occupancy
 # only, never duplicate inertia, drive, history or impulse authority.
+const MaterialAircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
@@ -45,18 +46,20 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 		var rig_bodies: Array = rigs[actor_slot].bodies()
 		if rig_bodies.is_empty() or rig_bodies.size() > 8: return ERR_INVALID_DATA
 		var definition: Dictionary = definitions[actor_slot]
+		var material_geometry: bool = rigs[actor_slot] is MaterialAircraftRig
 		_actor_body_offsets.append(body_index)
 		_actor_body_counts.append(rig_bodies.size())
 		_actor_instance_ids.append(int(definition.instance_id))
 		for part: int in range(rig_bodies.size()):
 			var rectangles: Array = rigs[actor_slot].collision_rects(part)
 			if body_index >= _body_rids.size() or rig_bodies[part].get_rid() != _body_rids[body_index] \
-				or rectangles.is_empty() or rectangles.size() > 8 or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
+				or rectangles.is_empty() or rectangles.size() > (128 if rigs[actor_slot] is MaterialAircraftRig else 8) or first + rectangles.size() - 1 > Capacity.MAX_BODIES: return ERR_INVALID_DATA
 			_members.append({"id":body_index + 1,
 				"instance_id":int(definition.instance_id) if legacy_identity else body_index + 1,
 				"actor_instance_id":int(definition.instance_id), "actor_slot":actor_slot, "part_index":part,
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
 				"budget":float(definition.workbench_options.budget)})
+			if material_geometry: _members[-1]["material_geometry"] = true
 			_rects.append(rectangles)
 			for rect: Dictionary in rectangles:
 				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))
@@ -121,6 +124,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0 or drives.size() != _members.size(): return {}
 	var serial: int = (_serial + 1) % SAMPLE_SERIAL_LIMIT
 	var states := PackedFloat64Array()
+	var sampled_geometry := PackedFloat64Array()
 	var bodies: Array[Dictionary] = []
 	var history: Array[Dictionary] = []
 	var display_poses: Array[Transform2D] = []
@@ -145,6 +149,8 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 		history.append({"pose":pose, "com":com, "mass":mass, "inertia":inertia, "gravity":gravity, "external_drive":drives[slot]})
 		var proxy_id: int = member.first_proxy
 		for rectangle: Dictionary in _rects[slot]:
+			var local_center: Vector2 = Vector2(rectangle.center) - direct.center_of_mass_local if bool(member.get("material_geometry",false)) else Vector2(rectangle.center)
+			sampled_geometry.append_array(PackedFloat64Array([local_center.x,local_center.y,rectangle.size.x,rectangle.size.y]))
 			var center: Vector2 = pose * Vector2(rectangle.center)
 			states.append_array(PackedFloat64Array([proxy_id, center.x, center.y, pose.get_rotation(),
 				rectangle.size.x, rectangle.size.y, direct.linear_velocity.x, direct.linear_velocity.y,
@@ -152,7 +158,7 @@ func pack_sample(drives: Array[bool]) -> Dictionary:
 			proxy_id += 1
 	_serial = serial
 	_history[serial % _history.size()] = {"serial":serial, "bodies":history, "step":manual_step_count()}
-	return {"session":_session, "epoch":_epoch, "states":states, "geometry":_geometry.duplicate(), "bodies":bodies, "display_poses":display_poses}
+	return {"session":_session, "epoch":_epoch, "states":states, "geometry":sampled_geometry, "bodies":bodies, "display_poses":display_poses}
 
 
 # Copied sample geometry for comparing a published result with the actual
@@ -287,3 +293,23 @@ func shutdown() -> void:
 	_actor_body_counts.clear()
 	_actor_instance_ids.clear()
 	super.shutdown()
+
+# The generic startup packet historically used origin==COM. Material aircraft
+# explicitly publish the real COM; their exact proxy positions remain body-local
+# cell geometry in pack_sample(). This changes no legacy owner's bytes.
+func pack_body_states() -> PackedFloat32Array:
+	var states := super.pack_body_states()
+	for slot: int in range(_members.size()):
+		if not bool(_members[slot].get("material_geometry",false)): continue
+		var direct := PhysicsServer2D.body_get_direct_state(_body_rids[slot])
+		if direct==null: return PackedFloat32Array()
+		var com: Vector2 = direct.transform*direct.center_of_mass_local
+		var offset := slot*11
+		states[offset+1] = com.x
+		states[offset+2] = com.y
+		states[offset+3] = direct.transform.get_rotation()
+		states[offset+6] = direct.linear_velocity.x
+		states[offset+7] = direct.linear_velocity.y
+		states[offset+8] = direct.angular_velocity
+		states[offset+9] = PhysicsServer2D.body_get_param(_body_rids[slot],PhysicsServer2D.BODY_PARAM_MASS)
+	return states

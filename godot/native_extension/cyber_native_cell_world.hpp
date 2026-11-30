@@ -275,11 +275,17 @@ private:
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
     static constexpr std::size_t kWorkbenchBodies = cybersand::World::kMaximumTransientBodies;
+    // Material aircraft alone admit larger exact unions and bounded dynamic
+    // mass/COM. Legacy authored owners retain their original eight proxies.
+    static constexpr std::size_t kWorkbenchMaterialRectangles = 128;
+    static constexpr double kWorkbenchMaterialSweepExtent = 128.0;
+    static constexpr double kWorkbenchMaterialSweepSpacing = 0.5;
     struct WorkbenchBody {
         std::int64_t instance = 0, generation = 0;
         std::int32_t first = 0, count = 0;
         double budget = 20, gravity = 0;
         bool external_drive = false;
+        bool material_geometry = false;
     };
     struct WorkbenchSample {
         BodyStates proxies{};

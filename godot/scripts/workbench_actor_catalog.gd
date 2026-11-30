@@ -5,6 +5,7 @@ extends RefCounted
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const Physical = preload("res://scripts/physical_actor_catalog.gd")
 const Player = preload("res://scripts/player_actor_catalog.gd")
+const PixelFlyers = preload("res://scripts/pixelflyers/catalogue.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
 const Loadouts = preload("res://scripts/physical_usable_loadouts.gd")
@@ -34,17 +35,19 @@ static func ids() -> Array[String]:
 	result.append(BARREL)
 	for model: StringName in Physical.RIG_IDS: result.append(str(model))
 	for model: StringName in Flight.IDS: result.append(str(model))
+	result.append_array(PixelFlyers.ids())
 	return result
 
 
 static func has_model(model: String) -> bool:
-	return Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
+	return PixelFlyers.has_model(model) or Fleet.index_for_id(model) >= 0 or Physical.has_rig(StringName(model))
 
 
 # Prepared topology includes the permanent equipment chassis. Released equipment
 # keeps this same part and mask slot; admission never assumes dropping it frees a
 # slot. The fleet's rectangle-union proxies are counted separately below.
-static func definition(model: String) -> Dictionary:
+static func definition(model: String, aircraft_state: Dictionary = {}) -> Dictionary:
+	if PixelFlyers.has_model(model): return PixelFlyers.definition(model,aircraft_state)
 	var index := Fleet.index_for_id(model)
 	if index >= 0: return Equipment.definition(Fleet.definition(index))
 	if not Physical.has_rig(StringName(model)): return {}
@@ -68,6 +71,7 @@ static func _json_value(value: Variant) -> Variant:
 
 
 static func definition_hash(model: String) -> String:
+	if PixelFlyers.has_model(model): return PixelFlyers.definition_hash(model)
 	var index := Fleet.index_for_id(model)
 	if index >= 0: return Fleet.definition_hash(index)
 	# Preserve exact old Setup-v2 definition identities.
@@ -84,14 +88,18 @@ static func part_count(model: String) -> int:
 	return definition(model).get("parts", []).size()
 
 
-static func proxy_count(model: String) -> int:
+static func proxy_count(model: String, aircraft_state: Dictionary = {}) -> int:
+	if PixelFlyers.has_model(model):
+		var data := PixelFlyers.definition(model,aircraft_state)
+		return data.parts[0].collision_rects.size() if not data.is_empty() else 0
 	var index := Fleet.index_for_id(model)
 	return Fleet.collision_rects(index).size() if index >= 0 else part_count(model)
 
 
 static func supports(model: String, source: String) -> bool:
 	if not has_model(model) or source not in SOURCES: return false
-	if model == BARREL: return source == "passive"
+	if model == BARREL or model == PixelFlyers.FRAGMENT: return source == "passive"
+	if PixelFlyers.has_model(model): return source in ["human","passive","policy"]
 	return not definition(model).is_empty()
 
 
@@ -105,7 +113,8 @@ static func supports_producer(model: String, producer: String) -> bool:
 
 static func default_control(model: String) -> Dictionary:
 	var source := "scripted"
-	if model == BARREL: source = "passive"
+	if model == BARREL or model == PixelFlyers.FRAGMENT: source = "passive"
+	elif PixelFlyers.has_model(model): source = "human"
 	elif Fleet.index_for_id(model) >= 0 or Player.has_rig(StringName(model)): source = "human"
 	return {"version":VERSION, "source":source, "enabled":true, "decision_ticks":6,
 		"policy":"fixture", "usable_index":int(Loadouts.entry(StringName(model)).get("usable_index", -1))}
@@ -123,6 +132,7 @@ static func _integer(value: Variant, low: int, high: int) -> bool:
 
 static func equipment_error(model: String, usable_index: Variant) -> String:
 	if not _integer(usable_index, -1, Usables.count() - 1): return "Unknown equipment selection."
+	if model == PixelFlyers.FRAGMENT: return "" if int(usable_index) == -1 else "Fragments have no equipment."
 	var data := definition(model)
 	if data.is_empty(): return "Unavailable physical actor: " + model
 	if str(data.get("equipment_preparation", "mounted")) == "none" and int(usable_index) != -1:
@@ -163,8 +173,8 @@ static func resource_usage(actors: Array) -> Dictionary:
 		var control: Variant = actor.get("control", {})
 		if control is Dictionary and control.get("policy") == "ambient": result.ambient_controllers += 1
 		var model := str(actor.model)
-		if not counts.has(model):
-			var data := definition(model)
+		if not counts.has(model) or PixelFlyers.has_model(model):
+			var data := definition(model,actor.get("pixelflyers",{}))
 			if data.is_empty():
 				result.error = "Unavailable physical actor definition: " + model
 				return result
@@ -175,7 +185,7 @@ static func resource_usage(actors: Array) -> Dictionary:
 			var joints := 0
 			for joint: Dictionary in data.get("joints", []):
 				joints += 3 if joint.type == "spring" else (2 if joint.type == "slide" else 1)
-			counts[model] = {"bodies":count, "proxies":proxy_count(model), "joints":joints,
+			counts[model] = {"bodies":count, "proxies":proxy_count(model,actor.get("pixelflyers",{})), "joints":joints,
 				"authored_links":data.get("joints", []).size()}
 		for key: String in ["bodies", "proxies", "joints", "authored_links"]:
 			result[key] += int(counts[model][key])
@@ -202,6 +212,7 @@ static func entry(model: String) -> Dictionary:
 	var index := Fleet.index_for_id(model)
 	var family := "Workbench flyers" if index >= 0 else str(FAMILY_NAMES.get(str(Physical.set_for(StringName(model))), "Passive bodies"))
 	if model == BARREL: family = "Passive bodies"
+	if PixelFlyers.has_model(model): family = "PixelFlyers"
 	var controllers: Array[String] = []
 	for source: String in SOURCES:
 		if supports(model, source): controllers.append(source)

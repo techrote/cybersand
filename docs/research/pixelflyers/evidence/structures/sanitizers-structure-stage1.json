@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-11-30T22:43:22.887587+00:00",
+  "source_sha256": {
+    "native/include/cybersand/aircraft_structure.hpp": "4204e1aff462c5bd614acccd3faf1766ee1997ed92181df9c32f52acc998f27d",
+    "native/tests/pixelflyers/test_aircraft_structure.cpp": "e5424a312ed8c76f326b2ad71e0ab35914e2d7bc63744887a218b6a6594265bd"
+  },
+  "command": "ASAN_OPTIONS=detect_leaks=0 /tmp/pixelflyers-structure-tests/structure-sanitized",
+  "compile_flags": "-std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined",
+  "exit_code": 0,
+  "results": [
+    {
+      "fixture": "native_structure_edit_stress",
+      "operations": 4096,
+      "mutating_operations": 1306,
+      "capacity_refusals": 0,
+      "wall_seconds": 0.56582,
+      "semantic_flight_steps": 0
+    },
+    {
+      "suite": "aircraft_structure",
+      "passed": true,
+      "assertions": 5730544
+    }
+  ],
+  "stderr": "",
+  "leak_sanitizer": {
+    "status": "unavailable_in_host",
+    "attempt": "detect_leaks=1",
+    "reason": "LeakSanitizer fatal error: does not work under ptrace; leak detection is not qualified by this result"
+  }
+}

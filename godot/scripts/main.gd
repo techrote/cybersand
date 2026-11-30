@@ -2975,6 +2975,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
+		if shared_workbench.pixelflyers_key(event):
+			get_viewport().set_input_as_handled()
+			return
 		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
@@ -3848,6 +3851,7 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 	if shared_workbench != null:
 		if physical_actor_session != null:
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
+			physical_actor_session.ingest_pixelflyers_payload(snapshot.lab_context.get("pixelflyers_payload",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
 		return
 	rapier_bridge.apply_cellular_results(
@@ -7047,6 +7051,15 @@ func _publish_workbench_keyboard() -> void:
 	var slot: int = shared_workbench.pilot_slot
 	var observed: Dictionary = physical_actor_session._view(slot,false)
 	var model: String = str(observed.get("model",""))
+	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
+		var input = preload("res://scripts/pixelflyers/input.gd")
+		if _actor_input_rearm:
+			if input.active(): return
+			_actor_input_rearm = false
+		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if bool(shared_workbench.pixel_flight.experiment.running) else input.sample()
+		if paused: return
+		physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		return
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
 	var action := CyberPlayerPlaygroundInput.sample(true,true)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
