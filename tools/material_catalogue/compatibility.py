@@ -625,6 +625,27 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
     "issue": 717, "pr": 800},)
 
+
+# WB800-06A: evaluate the unchanged physical-state stream with exact zero-run FNV-1a.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "d1652272d189640aa7af647a9bb2f521746a6f94edc4aec99616a36c68ce4dc3",
+    "to_lf_sha256": "ef6923075e79557dee0d070d75acf6ef2406b12a72c5d4a90152067d7974327a",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},
+    {"path": "native/src/world_pressure.inc",
+    "from_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+    "to_lf_sha256": "96a5a9b0de19509d0719dfc831131fb515835e0001852d57854ab1a95d022a85",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},
+    {"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
