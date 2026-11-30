@@ -35,15 +35,16 @@ jobs:
       TARGET: wasm32-unknown-emscripten
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Install exact Godot 4.7 runtime for api-custom generation
-        uses: appsinacup/setup-godot-action@main
+        uses: appsinacup/action_setup_godot@8eeed21ba847d6ace719525581d2ac4e398f117b
         with:
           version: 4.7-stable
+          enable_cache: "false"
 
       - name: Install CyberSand Web Emscripten revision
-        uses: mymindstorm/setup-emsdk@v14
+        uses: emscripten-core/setup-emsdk@6ab9eb1bda2574c4ddb79809fc9247783eaf9021
         with:
           version: ${{ env.EMSDK_VERSION }}
 
@@ -84,11 +85,11 @@ jobs:
           cd upstream
           BASE_FEATURES="serde-serialize,single-dim2,${{ matrix.web_feature }},api-custom"
           export GDRUST_GODOT_BIN="${GODOT4:-godot}"
-          cargo +"$RUST_TOOLCHAIN" tree --target "$TARGET" -e features --features "$BASE_FEATURES" > "../probe/${{ matrix.profile }}/feature-tree.txt"
-          cargo +"$RUST_TOOLCHAIN" build --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES" -Zbuild-std
+          cargo +"$RUST_TOOLCHAIN" tree --locked --target "$TARGET" -e features --features "$BASE_FEATURES" > "../probe/${{ matrix.profile }}/feature-tree.txt"
+          cargo +"$RUST_TOOLCHAIN" build --locked --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES" -Zbuild-std
           cp "target/$TARGET/release-wasm/godot_rapier.wasm" "../probe/${{ matrix.profile }}/export/godot_rapier.wasm"
           cp "target/$TARGET/release-wasm/libgodot_rapier.a" "../probe/${{ matrix.profile }}/export/libgodot_rapier.a"
-          cargo +"$RUST_TOOLCHAIN" build --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES,register-docs" -Zbuild-std
+          cargo +"$RUST_TOOLCHAIN" build --locked --target "$TARGET" --profile release-wasm --features "$BASE_FEATURES,register-docs" -Zbuild-std
           cp "target/$TARGET/release-wasm/godot_rapier.wasm" "../probe/${{ matrix.profile }}/editor/godot_rapier.wasm"
           cp "target/$TARGET/release-wasm/libgodot_rapier.a" "../probe/${{ matrix.profile }}/editor/libgodot_rapier.a"
 
@@ -134,7 +135,7 @@ jobs:
           sha256sum             "probe/${{ matrix.profile }}/export/godot_rapier.wasm"             "probe/${{ matrix.profile }}/editor/godot_rapier.wasm"             "probe/${{ matrix.profile }}/export/libgodot_rapier.a"             "probe/${{ matrix.profile }}/editor/libgodot_rapier.a"             > "probe/${{ matrix.profile }}/SHA256SUMS"
 
       - name: Upload research evidence
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rapier-r03-web-${{ matrix.profile }}-${{ github.sha }}
           path: probe/${{ matrix.profile }}
