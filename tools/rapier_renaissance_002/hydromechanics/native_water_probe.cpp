@@ -50,14 +50,29 @@ static std::size_t mask(World& world,const std::string& mode,int tick) {
 static void array(std::ostream& out,const std::vector<double>& values) {
     out<<'[';for(std::size_t i=0;i<values.size();++i){if(i)out<<',';out<<values[i];}out<<']';
 }
+using CellValue=std::array<int,4>;
+static CellValue cell_value(const World& world,int x,int y) {
+    return {static_cast<int>(world.stored_material(x,y)),world.stored_state_a(x,y),
+            world.stored_state_b(x,y),world.stored_temperature(x,y)};
+}
 int main(int argc,char** argv) {
     try {
-        need(argc==6,"usage: probe SCENARIO MASK WORKERS WARMUP MEASURED");
+        need(argc==6||argc==7,"usage: probe SCENARIO MASK WORKERS WARMUP MEASURED [RESEARCH_PHASE_RESET]");
         const std::string scenario=argv[1],mode=argv[2];
         const int workers=std::stoi(argv[3]),warmup=std::stoi(argv[4]),measured=std::stoi(argv[5]);
+        const std::int64_t phase_reset=argc==7?std::stoll(argv[6]):-1;
+#ifndef CYBERSAND_RR002_WAVE_PHASE
+        need(phase_reset==-1,"phase reset requires explicitly patched research build");
+        const char* classification="accepted-main native source rebuilt as diagnostic standalone; prescribed mask; no Rapier";
+#else
+        const char* classification="explicit diagnostic native variant; research Wave round control; no production qualification";
+#endif
         need(workers>=1&&workers<=12&&warmup>=0&&measured>=1&&measured<=2400,"bounded arguments");
-        need(scenario=="flat"||scenario=="stone"||scenario=="quench"||scenario=="reactive","known scenario");
-        need(mode=="none"||mode=="static"||mode=="moving"||mode=="static_retained","known mask protocol");
+        need(scenario=="flat"||scenario=="dry_clearance"||scenario=="dry_reactivation"||scenario=="stone"||scenario=="quench"||scenario=="reactive","known scenario");
+        need(mode=="none"||mode=="static"||mode=="moving"||mode=="static_retained"||mode=="static_to_retained"||mode=="retained_to_static","known mask protocol");
+        const bool continuation=scenario=="dry_reactivation";
+        const int activation=warmup+measured/2;
+        need((mode!="static_to_retained"&&mode!="retained_to_static")||continuation,"common-suffix modes require reactivation");
         WorldConfig cfg;
         cfg.worker_threads=static_cast<std::uint32_t>(workers);cfg.parallel_job_threshold=2;
         cfg.initial_chunk_reserve=64;cfg.maximum_chunk_count=64;cfg.active_chunk_capacity=64;cfg.active_core_capacity=64;
@@ -69,7 +84,8 @@ int main(int argc,char** argv) {
         world.reserve_region({0,0,256,256});world.reserve_temperature_region({0,0,256,256});
         world.configure_transient_obstacles({0,0,256,256},true);world.set_simulation_region(RectI64{0,0,256,256});
         fill(world,0,252,256,4,Material::Wall);fill(world,0,0,256,4,Material::Wall);fill(world,0,0,4,252,Material::Wall);fill(world,252,0,4,252,Material::Wall);
-        fill(world,4,128,248,124,Material::Water);
+        const int waterline=scenario.starts_with("dry_")?160:128;
+        fill(world,4,waterline,248,252-waterline,Material::Water);
         if(scenario=="stone")fill(world,112,110,32,8,Material::Stone);
         if(scenario=="quench"||scenario=="reactive")fill(world,112,110,32,8,Material::Lava);
         if(scenario=="reactive") {
@@ -77,16 +93,36 @@ int main(int argc,char** argv) {
             fill(world,96,216,16,4,Material::Rocket);fill(world,48,176,160,4,Material::Wood);fill(world,200,100,12,8,Material::Acid);
         }
         const auto initial=world.quantity_ledger();
+        std::vector<CellValue> initial_cells;
+        if(continuation)for(int y=0;y<256;++y)for(int x=0;x<256;++x)initial_cells.push_back(cell_value(world,x,y));
         std::uint64_t visits=0,moves=0,contacts=0,chunk_alloc=0,temp_alloc=0,revision_changes=0,mask_cells=0;
         std::int64_t contact_x=0,contact_y=0,ballistic_x=0,ballistic_y=0;
         std::uint32_t maximum_workers=0;
         std::uint64_t peak_steam=0,peak_fire=0,peak_ballistic=0;
         std::vector<double> tick_ms,mask_ms,contacts_per_tick,impulse_x_per_tick,impulse_y_per_tick,water_per_tick,steam_per_tick;
+        std::vector<double> rounds_per_tick;
+        std::vector<std::uint64_t> content_per_tick;
+        std::uint64_t prefix_rounds=0,prefix_content=0,prefix_physical=0;
+        std::int64_t actual_phase_before=-1,actual_phase_after=-1,actual_phase_final=-1;
         WaveFlowDiagnostics before{};
         std::uint64_t revision=world.hard_surface_revision();
         for(int tick=0;tick<warmup+measured;++tick) {
+            // Identical actual material event after an idle prefix tests whether
+            // retained-mask sleep changes future Water behaviour, not only rest.
+            if(continuation&&tick==activation) {
+                prefix_rounds=world.wave_flow_diagnostics().rounds;
+                prefix_content=world.content_hash();prefix_physical=world.physical_state_hash();
+#ifdef CYBERSAND_RR002_WAVE_PHASE
+                actual_phase_before=world.rr002_research_wave_round();
+                if(phase_reset>=0)world.rr002_research_set_wave_round(static_cast<std::uint32_t>(phase_reset));
+                actual_phase_after=world.rr002_research_wave_round();
+#endif
+                fill(world,80,159,4,1,Material::Water);
+            }
             if(tick==warmup)before=world.wave_flow_diagnostics();
-            const auto a=Clock::now();const auto occupied=mask(world,mode,tick);const auto b=Clock::now();
+            const std::string effective_mode=mode=="static_to_retained"?(tick<activation?"static":"static_retained"):
+                mode=="retained_to_static"?(tick<activation?"static_retained":"static"):mode;
+            const auto a=Clock::now();const auto occupied=mask(world,effective_mode,tick);const auto b=Clock::now();
             const auto stats=world.tick();const auto end=Clock::now();
             const auto ledger=world.quantity_ledger();need(closure(ledger),"Water ledger closure");
             peak_steam=std::max(peak_steam,ledger.material_cells[static_cast<unsigned>(Material::Steam)]);
@@ -104,16 +140,28 @@ int main(int argc,char** argv) {
                 water_per_tick.push_back(static_cast<double>(ledger.water_visible+ledger.water_ballistic));
                 steam_per_tick.push_back(static_cast<double>(ledger.material_cells[static_cast<unsigned>(Material::Steam)]));
                 revision_changes+=world.hard_surface_revision()!=revision;
+                if(continuation) {
+                    rounds_per_tick.push_back(static_cast<double>(world.wave_flow_diagnostics().rounds));
+                    content_per_tick.push_back(world.content_hash());
+                }
             }
             revision=world.hard_surface_revision();
         }
         const auto ledger=world.quantity_ledger();const auto after=world.wave_flow_diagnostics();
+#ifdef CYBERSAND_RR002_WAVE_PHASE
+        actual_phase_final=world.rr002_research_wave_round();
+#endif
         std::uint64_t census_water=0;std::array<std::uint64_t,256> census{};
         for(int y=0;y<256;++y)for(int x=0;x<256;++x){const auto m=world.stored_material(x,y);if(m!=Material::Empty)++census[static_cast<unsigned>(m)];if(m==Material::Water)census_water+=world.stored_state_a(x,y);}
         need(census_water==ledger.water_visible,"independent Water census");need(census==ledger.material_cells,"independent material census");
         const auto events=std::accumulate(ledger.pair_events.begin(),ledger.pair_events.end(),std::uint64_t{});
         std::cout<<std::setprecision(10)<<"{\"scenario\":\""<<scenario<<"\",\"mask\":\""<<mode<<"\",\"workers\":"<<workers<<",\"warmup\":"<<warmup<<",\"measured\":"<<measured
-            <<",\"classification\":\"accepted-main native source rebuilt as diagnostic standalone; prescribed mask; no Rapier\""
+            <<",\"classification\":\""<<classification<<"\""
+            <<",\"reactivation_tick\":"<<(scenario=="dry_reactivation"?warmup+measured/2:-1)
+            <<",\"research_phase_reset\":"<<phase_reset
+            <<",\"actual_phase_before\":"<<actual_phase_before<<",\"actual_phase_after\":"<<actual_phase_after<<",\"actual_phase_final\":"<<actual_phase_final
+            <<",\"prefix_rounds\":"<<prefix_rounds<<",\"prefix_content_hash\":\""<<std::hex<<prefix_content
+            <<"\",\"prefix_physical_hash\":\""<<prefix_physical<<std::dec<<"\""
             <<",\"tick_p50_ms\":"<<percentile(tick_ms,.5)<<",\"tick_p95_ms\":"<<percentile(tick_ms,.95)
             <<",\"tick_mean_ms\":"<<std::accumulate(tick_ms.begin(),tick_ms.end(),0.)/measured<<",\"mask_p50_ms\":"<<percentile(mask_ms,.5)
             <<",\"visited_cells\":"<<visits<<",\"moved_cells\":"<<moves<<",\"mask_cell_sum\":"<<mask_cells<<",\"contacts\":"<<contacts
@@ -127,10 +175,33 @@ int main(int argc,char** argv) {
             <<",\"flux_ns\":"<<after.flux_nanoseconds-before.flux_nanoseconds<<",\"apply_ns\":"<<after.apply_nanoseconds-before.apply_nanoseconds
             <<",\"merge_ns\":"<<after.merge_nanoseconds-before.merge_nanoseconds<<",\"launch_ns\":"<<after.launch_nanoseconds-before.launch_nanoseconds
             <<",\"solved_chunks\":"<<after.solved_chunks-before.solved_chunks<<",\"tasks\":"<<after.tasks-before.tasks<<",\"moved_units\":"<<after.moved_units-before.moved_units
+            <<",\"rounds_before\":"<<before.rounds<<",\"rounds_after\":"<<after.rounds
             <<",\"launched_parcels\":"<<after.launched_parcels-before.launched_parcels<<",\"launch_refusals\":"<<after.launch_refusals-before.launch_refusals<<"},\"tick_ms\":";
         array(std::cout,tick_ms);std::cout<<",\"mask_ms\":";array(std::cout,mask_ms);std::cout<<",\"contacts_per_tick\":";array(std::cout,contacts_per_tick);
         std::cout<<",\"contact_x_per_tick\":";array(std::cout,impulse_x_per_tick);std::cout<<",\"contact_y_per_tick\":";array(std::cout,impulse_y_per_tick);
-        std::cout<<",\"water_per_tick\":";array(std::cout,water_per_tick);std::cout<<",\"steam_per_tick\":";array(std::cout,steam_per_tick);std::cout<<"}\n";
+        std::cout<<",\"water_per_tick\":";array(std::cout,water_per_tick);std::cout<<",\"steam_per_tick\":";array(std::cout,steam_per_tick);
+        std::cout<<",\"rounds_per_tick\":";array(std::cout,rounds_per_tick);
+        std::cout<<",\"content_hash_per_tick\":[";
+        for(std::size_t i=0;i<content_per_tick.size();++i){if(i)std::cout<<',';std::cout<<'\"'<<std::hex<<content_per_tick[i]<<std::dec<<'\"';}
+        std::cout<<"],\"cell_changes_from_initial\":[";
+        bool comma=false;
+        if(continuation)for(int y=0;y<256;++y)for(int x=0;x<256;++x) {
+            const auto value=cell_value(world,x,y);const auto original=initial_cells[static_cast<std::size_t>(y*256+x)];
+            if(value==original)continue;
+            if(comma)std::cout<<',';
+            comma=true;
+            std::cout<<'['<<x<<','<<y;
+            for(const auto v:original)std::cout<<','<<v;
+            for(const auto v:value)std::cout<<','<<v;
+            std::cout<<']';
+        }
+        std::cout<<"],\"nonzero_final_flux\":[";comma=false;
+        if(continuation)for(int y=0;y<256;++y)for(int x=0;x<256;++x) {
+            const auto flux=world.wave_flow_flux(x,y);if(flux==0)continue;
+            if(comma)std::cout<<',';
+            comma=true;std::cout<<'['<<x<<','<<y<<','<<flux<<']';
+        }
+        std::cout<<"]}\n";
         return 0;
     } catch(const std::exception& e) {std::cerr<<"RR002_NATIVE_FAILURE: "<<e.what()<<'\n';return 1;}
 }

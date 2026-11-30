@@ -1,0 +1,396 @@
+{
+  "analysis": {
+    "limitations": [
+      "Last-window descriptive statistics are not a universal settling threshold",
+      "Short ten-step obstacle controls are not equilibrium estimates",
+      "Body kinetic energy alone is not total fluid/body energy",
+      "The flat-plane oracle is a research comparison with known reservoir geometry"
+    ],
+    "native_cover_equilibrium_range": 0.6446423848470033,
+    "oracle_cover_equilibrium_range": null,
+    "trajectories": [
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": 2.11471060384412e-18,
+        "first_omega_impulse_prediction_error": 8.074858187486426e-26,
+        "first_velocity": [
+          0.0,
+          0.460571587085724
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.3453619840397835e-07
+        ],
+        "fixture": "frozen_float_single",
+        "mean_peak_interval_seconds": 0.9594400844644786,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [
+          0.9595523646229549,
+          0.9594702629053704,
+          0.9594687833053177,
+          0.9594201832364426,
+          0.9594251965990308,
+          0.9594037483362614,
+          0.9593400522459721
+        ],
+        "steps": 600,
+        "tail_angle_range": 3.31090144246893e-16,
+        "tail_mean_minus_plane": -0.1452695210774806,
+        "tail_mean_vy": 0.0229879206046462,
+        "tail_mean_y": 97.14639714558919,
+        "tail_rms_angle": 4.977368480239375e-16,
+        "tail_rms_y_about_mean": 0.07674332623326853,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": 4.22942120768824e-18,
+        "first_omega_impulse_prediction_error": 1.6149716837196038e-25,
+        "first_velocity": [
+          0.0,
+          0.257523953914642
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.17506299468495e-07
+        ],
+        "fixture": "frozen_float_horizontal_1_11",
+        "mean_peak_interval_seconds": 2.371972885407499,
+        "midpoint_model_equilibrium_y": 96.89393939393939,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [
+          2.6054132259759757,
+          2.1385325448390216
+        ],
+        "steps": 600,
+        "tail_angle_range": 1.5046190349212996e-17,
+        "tail_mean_minus_plane": -0.2978777567545592,
+        "tail_mean_vy": -0.027323392832962184,
+        "tail_mean_y": 96.99378890991211,
+        "tail_rms_angle": 4.542516700510356e-17,
+        "tail_rms_y_about_mean": 0.11700024027556231,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": 4.22942120768824e-18,
+        "first_omega_impulse_prediction_error": 1.6149716837196038e-25,
+        "first_velocity": [
+          0.0,
+          0.22523444890976
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.175063002734067e-07
+        ],
+        "fixture": "frozen_float_horizontal_3_9",
+        "mean_peak_interval_seconds": 1.5684759976886686,
+        "midpoint_model_equilibrium_y": 97.65092592592593,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [
+          1.9433858748959265,
+          1.6237103256178118,
+          1.422840072152753,
+          1.2839677180881832
+        ],
+        "steps": 600,
+        "tail_angle_range": 1.7802859076052005e-17,
+        "tail_mean_minus_plane": 0.3467646280924441,
+        "tail_mean_vy": -0.05664983838796617,
+        "tail_mean_y": 97.63843129475912,
+        "tail_rms_angle": 7.372760507391927e-17,
+        "tail_rms_y_about_mean": 0.08513427051017636,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": 2.11471056248509e-17,
+        "first_omega_impulse_prediction_error": 3.9389551863510455e-25,
+        "first_velocity": [
+          0.0,
+          0.460571587085724
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.3453619840397835e-07
+        ],
+        "fixture": "frozen_float_vertical_1_23",
+        "mean_peak_interval_seconds": 0.9594400844644786,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [
+          0.9595523646229549,
+          0.9594702629053704,
+          0.9594687833053177,
+          0.9594201832364426,
+          0.9594251965990308,
+          0.9594037483362614,
+          0.9593400522459721
+        ],
+        "steps": 600,
+        "tail_angle_range": 2.1815566490595e-16,
+        "tail_mean_minus_plane": -0.1452695210774806,
+        "tail_mean_vy": 0.0229879206046462,
+        "tail_mean_y": 97.14639714558919,
+        "tail_rms_angle": 5.64527725790953e-16,
+        "tail_rms_y_about_mean": 0.07674332623326853,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": -0.0179954189807177,
+        "first_omega_impulse_prediction_error": -6.149205103445077e-10,
+        "first_velocity": [
+          0.0,
+          0.257465362548828
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.089913509444429e-07
+        ],
+        "fixture": "frozen_pitched_single",
+        "mean_peak_interval_seconds": 0.9757345280753604,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [
+          1.0430713224887094,
+          0.9806466574773363,
+          0.9618175666729396,
+          0.9656937868847288,
+          0.9544652189791272,
+          0.9603762901165274,
+          0.9640708539081544
+        ],
+        "steps": 600,
+        "tail_angle_range": 0.0379017069935799,
+        "tail_mean_minus_plane": -0.15096689860025947,
+        "tail_mean_vy": -0.014760005753487364,
+        "tail_mean_y": 97.14069976806641,
+        "tail_rms_angle": 0.012235866681745235,
+        "tail_rms_y_about_mean": 0.043091384021288856,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 0.16666666666666702,
+        "first_omega": 2.11471060384412e-18,
+        "first_omega_impulse_prediction_error": 8.074858187486426e-26,
+        "first_velocity": [
+          0.0,
+          -1.67885708808899
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          6.811953223717637e-09
+        ],
+        "fixture": "frozen_submerged_open",
+        "mean_peak_interval_seconds": null,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [],
+        "steps": 10,
+        "tail_angle_range": 2.0663432402401697e-18,
+        "tail_mean_minus_plane": 22.116264851888033,
+        "tail_mean_vy": -8.727625107765192,
+        "tail_mean_y": 119.4079315185547,
+        "tail_rms_angle": 1.0579487284633876e-18,
+        "tail_rms_y_about_mean": 0.466219033523363,
+        "tail_seconds": 0.16666666666666702,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 0.16666666666666702,
+        "first_omega": 0.130742862820625,
+        "first_omega_impulse_prediction_error": 5.677767866973937e-09,
+        "first_velocity": [
+          0.0,
+          0.460571587085724
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          1.3453619840397835e-07
+        ],
+        "fixture": "frozen_submerged_wall141",
+        "mean_peak_interval_seconds": null,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [],
+        "steps": 10,
+        "tail_angle_range": 0.0637540381867439,
+        "tail_mean_minus_plane": 22.597157796223925,
+        "tail_mean_vy": -2.0329858422279363,
+        "tail_mean_y": 119.8888244628906,
+        "tail_rms_angle": 0.03518150766898384,
+        "tail_rms_y_about_mean": 0.115558814102069,
+        "tail_seconds": 0.16666666666666702,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 0.16666666666666702,
+        "first_omega": 2.11471060384412e-18,
+        "first_omega_impulse_prediction_error": 8.074858187486426e-26,
+        "first_velocity": [
+          0.0,
+          -1.67885708808899
+        ],
+        "first_velocity_impulse_prediction_error": [
+          0.0,
+          6.811953223717637e-09
+        ],
+        "fixture": "frozen_submerged_wall142",
+        "mean_peak_interval_seconds": null,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "frozen_reservoir_hydro_only",
+        "oscillation_peak_intervals_seconds": [],
+        "steps": 10,
+        "tail_angle_range": 2.0663432402401697e-18,
+        "tail_mean_minus_plane": 22.116264851888033,
+        "tail_mean_vy": -8.727625107765192,
+        "tail_mean_y": 119.4079315185547,
+        "tail_rms_angle": 1.0579487284633876e-18,
+        "tail_rms_y_about_mean": 0.466219033523363,
+        "tail_seconds": 0.16666666666666702,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": -0.000854629324749112,
+        "first_omega_impulse_prediction_error": -2.8528207248780524e-11,
+        "first_velocity": [
+          -0.0173254478722811,
+          -1.80869877338409
+        ],
+        "first_velocity_impulse_prediction_error": [
+          -7.982765282132931e-10,
+          -1.0217946933011035e-08
+        ],
+        "fixture": "live_float_single",
+        "mean_peak_interval_seconds": 1.2774345012660693,
+        "midpoint_model_equilibrium_y": 97.14583333333333,
+        "mode": "native_live_total_response",
+        "oscillation_peak_intervals_seconds": [
+          1.8409265023478252,
+          1.1874805739579868,
+          1.2351786440330148,
+          0.6664454883195985,
+          1.457141297671921
+        ],
+        "steps": 600,
+        "tail_angle_range": 0.916067779064179,
+        "tail_mean_minus_plane": -2.2600624084472685,
+        "tail_mean_vy": 0.40091171848277535,
+        "tail_mean_y": 95.0316042582194,
+        "tail_rms_angle": 0.31783848099800355,
+        "tail_rms_y_about_mean": 2.4968466417377857,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      },
+      {
+        "analytic_flat_plane_equilibrium_y": 97.29166666666667,
+        "buoyancy_oracle": false,
+        "capacity_limited_steps": 0,
+        "correction_steps": 0,
+        "duration_seconds": 10.000000000000021,
+        "first_omega": 0.000800443172920495,
+        "first_omega_impulse_prediction_error": 1.8424561572596976e-11,
+        "first_velocity": [
+          1.87230452866061e-05,
+          -1.58689069747925
+        ],
+        "first_velocity_impulse_prediction_error": [
+          2.5985567118761745e-13,
+          4.08717499844613e-08
+        ],
+        "fixture": "live_float_horizontal_3_9",
+        "mean_peak_interval_seconds": 1.0190256231460038,
+        "midpoint_model_equilibrium_y": 97.65092592592593,
+        "mode": "native_live_total_response",
+        "oscillation_peak_intervals_seconds": [
+          1.8075667561279203,
+          0.4967863747023973,
+          0.3184775760443195,
+          1.3210369785865748,
+          1.221254941739101,
+          0.9490311116757102
+        ],
+        "steps": 600,
+        "tail_angle_range": 0.768179923295975,
+        "tail_mean_minus_plane": -2.5922220865885492,
+        "tail_mean_vy": 0.44481716454029063,
+        "tail_mean_y": 94.69944458007812,
+        "tail_rms_angle": 0.25196131875365263,
+        "tail_rms_y_about_mean": 0.8554257883827064,
+        "tail_seconds": 2.000000000000004,
+        "wake_changed_faces": null,
+        "water_law": "Wave (initial control)",
+        "water_quantity_preserved": true
+      }
+    ]
+  },
+  "analysis_source_sha256": "6ff27d2595b4953508d5a95d2f8497a3d6b8567de678d55bc89410ef4d881000",
+  "classification": "reduction of retained raw evidence",
+  "input_name": "adapter-results.jsonl",
+  "input_uncompressed_sha256": "6b4fb79d91f9d240b3aa52a0310a56b15171aad9a751f2d919f5317e4e46de32",
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "kind": "dynamics",
+  "schema": "rr002.hydro-analysis.v1"
+}

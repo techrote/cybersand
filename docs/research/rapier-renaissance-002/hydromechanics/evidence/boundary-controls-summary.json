@@ -1,0 +1,659 @@
+{
+  "analysis_source_sha256": "0edc6dd4fc6ba865893591a3c9b7941549226a6ff8a1ad158e3ab5d7bdf5c550",
+  "cavity": {
+    "dry_cavity_cells": 160,
+    "hydro_wrench_equal": true,
+    "interpretation": "Reconstructed solid-volume/wet-surface model does not distinguish these interior fluid states; no trapped-air model is claimed",
+    "resistance_impulse": [
+      -2.27733325958252,
+      0.0
+    ],
+    "wet_cavity_cells": 160,
+    "wetted_surface": 128.0
+  },
+  "classification": "actual native/accepted-Rapier records reduced without a new runtime",
+  "common_backend_properties": {
+    "angular_damp": 0.0,
+    "can_sleep": false,
+    "direct_local_com": [
+      0.0,
+      0.0
+    ],
+    "direct_total_gravity": [
+      0.0,
+      0.0
+    ],
+    "gravity_scale": 0.0,
+    "inertia": 210.0,
+    "inverse_inertia": 0.00476190494373441,
+    "inverse_mass": 0.28571429848671,
+    "is_sleeping": false,
+    "linear_damp": 0.0,
+    "local_com": [
+      0.0,
+      0.0
+    ],
+    "mass": 3.5
+  },
+  "identities": {
+    "dynamics-readback-01": {
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "metadata_sha256": "b07c595698cd887b4ec5988d33611c61832811f810d9cb4fc6a9aee9684f6fa0",
+      "native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+      "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "raw_sha256": "15a1df0a71f22bcbddbdf413c9ce30aef3fcf614f4872b775e0bd8bc437c9c8e",
+      "snapshot_sha256": {
+        "adapter-common.gd": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+        "adapter-probe.gd": "3cdc1be0386877b2c3e2ce6c89fa7c65d21d5bf433d62e772c857353e02d9776",
+        "adapter-runner.py": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+      },
+      "terminal": {
+        "checks": 33,
+        "failures": 0,
+        "fixtures": 4,
+        "schema": "rr002.hydro-dynamics-readback.v1"
+      }
+    },
+    "surface-controls-01": {
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "metadata_sha256": "4ac183aa0bedb90260729a0523d7a6912e7ef9a757860cce5bc259775bbf0108",
+      "native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+      "rapier_sha256": null,
+      "raw_sha256": "5f0f314d93cab025510c3d6ce8b1167a668d0fe29a82c10500caa8ff7e327851",
+      "snapshot_sha256": {
+        "adapter-common.gd": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+        "adapter-probe.gd": "78e57097b23804485aca575e94dbaa4448c9cbbcc7a91aa09b5ba25db7fbfa9f",
+        "adapter-runner.py": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+      },
+      "terminal": {
+        "checks": 116,
+        "failures": 0,
+        "fixtures": 19,
+        "schema": "rr002.hydro-surface.v1"
+      }
+    },
+    "wake-order-01": {
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "metadata_sha256": "8ad6db9da55a4246fb641fdc5e76cd6808d9405ae28e5291463ac412926f7233",
+      "native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+      "rapier_sha256": null,
+      "raw_sha256": "5c2085d8880cbe609d6975448e91780356407939533f73533be09a77599b88b4",
+      "snapshot_sha256": {
+        "adapter-common.gd": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+        "adapter-probe.gd": "6f918640eddb4b772d955c14c6d88f982a2720a9a1fe50e12830c8b754b23923",
+        "adapter-runner.py": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+      },
+      "terminal": {
+        "checks": 44,
+        "failures": 0,
+        "fixtures": 6,
+        "schema": "rr002.hydro-wake-order.v1"
+      }
+    },
+    "wake-order-02": {
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "metadata_sha256": "b2e23db8cbfabf89a54548f42966a214d0a333f134fd61096be7c37bd911512d",
+      "native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+      "rapier_sha256": null,
+      "raw_sha256": "f144c55f29c5ad128c9e2b41a4e5fafe1e7b862918c949e5f05b4ac15c6d3878",
+      "snapshot_sha256": {
+        "adapter-common.gd": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+        "adapter-probe.gd": "a5aff57087b0928d2668ca57093eadb73a1cdea18bc753767b8a54af323ac337",
+        "adapter-runner.py": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+      },
+      "terminal": {
+        "checks": 62,
+        "failures": 0,
+        "fixtures": 6,
+        "schema": "rr002.hydro-wake-order.v1"
+      }
+    },
+    "wake-order-03": {
+      "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "metadata_sha256": "d8488f7d7e49df092b57df309fd7a03f0a4a35ddf0a29ec73dae2c529d6bed3c",
+      "native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+      "rapier_sha256": null,
+      "raw_sha256": "507adf85f7063f80b55791d20c75cdf752a2cedeb88a6a1e92af5dfeb9a26e28",
+      "snapshot_sha256": {
+        "adapter-common.gd": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+        "adapter-probe.gd": "61e4134be628a98bc143da9855ba25ca64057d577400eb087e74bd4614d907c2",
+        "adapter-runner.py": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+      },
+      "terminal": {
+        "checks": 122,
+        "failures": 0,
+        "fixtures": 12,
+        "schema": "rr002.hydro-wake-order.v1"
+      }
+    }
+  },
+  "limitations": [
+    "Supplementary donor native, not accepted-main coupling",
+    "Wake-order-01 has resolve_overlaps=false, so feedback is gated off and the wake hypothesis was not exercised",
+    "Corrected wake controls empty the initial solid footprint; no overlap displacement/correction occurs",
+    "Small-control total torque differs only at ~1e-15 due to summation order; do not claim whole-dictionary bitwise identity",
+    "Static native witnesses do not establish actual Pixelboats handling, a live mutable-hull defect or production improvement"
+  ],
+  "moving_equivalent_covers": {
+    "moving_cover_horizontal_1_11": {
+      "resistance_impulse": [
+        -1.24334561824799,
+        -0.445024251937866
+      ],
+      "resistance_torque": 0.272304549038486,
+      "wet_area": 156.990346983807,
+      "wetted_surface": 37.2071267063092
+    },
+    "moving_cover_horizontal_3_9": {
+      "resistance_impulse": [
+        -1.22539222240448,
+        -0.439411491155624
+      ],
+      "resistance_torque": 0.395462723671048,
+      "wet_area": 157.435529342409,
+      "wetted_surface": 37.1254968908048
+    },
+    "moving_cover_single": {
+      "resistance_impulse": [
+        -1.15769803524017,
+        -0.41850158572197
+      ],
+      "resistance_torque": 0.703209719142285,
+      "wet_area": 157.442939480572,
+      "wetted_surface": 36.3440137682202
+    },
+    "moving_cover_vertical_1_23": {
+      "resistance_impulse": [
+        -1.15768373012543,
+        -0.418547689914703
+      ],
+      "resistance_torque": 0.702527760033225,
+      "wet_area": 157.328826539624,
+      "wetted_surface": 36.3440119686966
+    }
+  },
+  "passed": true,
+  "saturated_timestep_controls": [
+    {
+      "capacity_scale": 0.00267094017094017,
+      "dt": 0.0333333333333333,
+      "hz": 30,
+      "mass": 0.01,
+      "upward_force_equivalent": 9.5999997854233,
+      "upward_impulse": 0.319999992847443
+    },
+    {
+      "capacity_scale": 0.00534188034188034,
+      "dt": 0.0166666666666667,
+      "hz": 60,
+      "mass": 0.01,
+      "upward_force_equivalent": 19.19999957084654,
+      "upward_impulse": 0.319999992847443
+    },
+    {
+      "capacity_scale": 0.0106837606837607,
+      "dt": 0.00833333333333333,
+      "hz": 120,
+      "mass": 0.01,
+      "upward_force_equivalent": 38.39999914169318,
+      "upward_impulse": 0.319999992847443
+    }
+  ],
+  "schema": "rr002.hydro-boundary-controls.v1",
+  "submerged_vertical_resistance": {
+    "fully_submerged_down_slam_0.0": {
+      "resistance": [
+        0.0,
+        -2.35199999809265
+      ],
+      "slam": 0.0,
+      "velocity": [
+        0.0,
+        20.0
+      ]
+    },
+    "fully_submerged_down_slam_1.0": {
+      "resistance": [
+        0.0,
+        -3.95199990272522
+      ],
+      "slam": 1.0,
+      "velocity": [
+        0.0,
+        20.0
+      ]
+    },
+    "fully_submerged_up_slam_0.0": {
+      "resistance": [
+        0.0,
+        2.35199999809265
+      ],
+      "slam": 0.0,
+      "velocity": [
+        0.0,
+        -20.0
+      ]
+    },
+    "fully_submerged_up_slam_1.0": {
+      "resistance": [
+        0.0,
+        2.35199999809265
+      ],
+      "slam": 1.0,
+      "velocity": [
+        0.0,
+        -20.0
+      ]
+    }
+  },
+  "wake_order": {
+    "current_columns_ascending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": -1.66533453693773e-15,
+      "sum_flux": 0,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 0,
+        "capacity_hits": 0,
+        "changed_faces": 0,
+        "last_changed_faces": 0,
+        "last_sample_points": 0,
+        "samples": 0,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "12868320"
+    },
+    "current_columns_descending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": -1.66533453693773e-15,
+      "sum_flux": 0,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 0,
+        "capacity_hits": 0,
+        "changed_faces": 0,
+        "last_changed_faces": 0,
+        "last_sample_points": 0,
+        "samples": 0,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "12868320"
+    },
+    "current_single": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": 9.99200722162641e-16,
+      "sum_flux": 0,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 0,
+        "capacity_hits": 0,
+        "changed_faces": 0,
+        "last_changed_faces": 0,
+        "last_sample_points": 0,
+        "samples": 0,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "12868320"
+    },
+    "current_small_columns_ascending": {
+      "area": 512.0,
+      "mask": {
+        "occupied_cells": 512,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "6824439d1043937551869d20750c8badebb3177e8d5e8f7d4be1dc1381d2c72d"
+      },
+      "resistance_impulse": [
+        -1.79200005531311,
+        0.0
+      ],
+      "resistance_torque": 2.4980018054066e-16,
+      "sum_flux": 0,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 0,
+        "capacity_hits": 0,
+        "changed_faces": 0,
+        "last_changed_faces": 0,
+        "last_sample_points": 0,
+        "samples": 0,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "14826720"
+    },
+    "current_small_columns_descending": {
+      "area": 512.0,
+      "mask": {
+        "occupied_cells": 512,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "6824439d1043937551869d20750c8badebb3177e8d5e8f7d4be1dc1381d2c72d"
+      },
+      "resistance_impulse": [
+        -1.79200005531311,
+        0.0
+      ],
+      "resistance_torque": 2.4980018054066e-16,
+      "sum_flux": 0,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 0,
+        "capacity_hits": 0,
+        "changed_faces": 0,
+        "last_changed_faces": 0,
+        "last_sample_points": 0,
+        "samples": 0,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "14826720"
+    },
+    "wave_columns_ascending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": -1.66533453693773e-15,
+      "sum_flux": 2275424,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 2275424,
+        "capacity_hits": 25,
+        "changed_faces": 64,
+        "last_changed_faces": 64,
+        "last_sample_points": 128,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 64
+      },
+      "water_quantity": "12868320"
+    },
+    "wave_columns_descending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -6.69734716415405,
+        0.0
+      ],
+      "resistance_torque": -4.32986979603811e-15,
+      "sum_flux": 2275424,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 2275424,
+        "capacity_hits": 25,
+        "changed_faces": 64,
+        "last_changed_faces": 64,
+        "last_sample_points": 128,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 64
+      },
+      "water_quantity": "12868320"
+    },
+    "wave_reverse_columns_ascending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": 2.1094237467878e-15,
+      "sum_flux": -2275424,
+      "velocity": [
+        -20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": -2275424,
+        "capacity_hits": 25,
+        "changed_faces": 64,
+        "last_changed_faces": 64,
+        "last_sample_points": 128,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 64
+      },
+      "water_quantity": "12868320"
+    },
+    "wave_reverse_columns_descending": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        7.16614675521851,
+        0.0
+      ],
+      "resistance_torque": 0.0,
+      "sum_flux": -2275424,
+      "velocity": [
+        -20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": -2275424,
+        "capacity_hits": 25,
+        "changed_faces": 64,
+        "last_changed_faces": 64,
+        "last_sample_points": 128,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 64
+      },
+      "water_quantity": "12868320"
+    },
+    "wave_single": {
+      "area": 8192.0,
+      "mask": {
+        "occupied_cells": 8192,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "1ec9db25543f47b6127110f2596aae1cc14c416abb4f76c238125b6bd9243c98"
+      },
+      "resistance_impulse": [
+        -7.16800022125244,
+        0.0
+      ],
+      "resistance_torque": 9.99200722162641e-16,
+      "sum_flux": 2275424,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 2275424,
+        "capacity_hits": 2,
+        "changed_faces": 64,
+        "last_changed_faces": 64,
+        "last_sample_points": 64,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 0
+      },
+      "water_quantity": "12868320"
+    },
+    "wave_small_columns_ascending": {
+      "area": 512.0,
+      "mask": {
+        "occupied_cells": 512,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "6824439d1043937551869d20750c8badebb3177e8d5e8f7d4be1dc1381d2c72d"
+      },
+      "resistance_impulse": [
+        -1.67559421062469,
+        0.0
+      ],
+      "resistance_torque": -1.94289029309402e-16,
+      "sum_flux": 1226848,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 1226848,
+        "capacity_hits": 0,
+        "changed_faces": 48,
+        "last_changed_faces": 48,
+        "last_sample_points": 160,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 112
+      },
+      "water_quantity": "14826720"
+    },
+    "wave_small_columns_descending": {
+      "area": 512.0,
+      "mask": {
+        "occupied_cells": 512,
+        "region": [
+          48,
+          120,
+          160,
+          96
+        ],
+        "sha256": "6824439d1043937551869d20750c8badebb3177e8d5e8f7d4be1dc1381d2c72d"
+      },
+      "resistance_impulse": [
+        -1.67559421062469,
+        0.0
+      ],
+      "resistance_torque": -1.94289029309402e-16,
+      "sum_flux": 1226848,
+      "velocity": [
+        20.0,
+        0
+      ],
+      "wake": {
+        "applied_flux": 1226848,
+        "capacity_hits": 0,
+        "changed_faces": 48,
+        "last_changed_faces": 48,
+        "last_sample_points": 160,
+        "samples": 1,
+        "schema": "wet-surface-horizontal-transfer-v1",
+        "skipped_faces": 112
+      },
+      "water_quantity": "14826720"
+    }
+  }
+}

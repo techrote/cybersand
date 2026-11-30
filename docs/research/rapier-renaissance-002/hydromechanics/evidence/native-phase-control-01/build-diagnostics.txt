@@ -1,0 +1,7 @@
+In file included from /tmp/rr002-hydro-native-build/phase-source/native/src/world.cpp:659:
+/tmp/rr002-hydro-native-build/phase-source/native/src/world_wave.inc:187:64: error: definition of ‘void cybersand::World::rr002_research_set_wave_round(uint32_t)’ is not in namespace enclosing ‘cybersand::World’ [-fpermissive]
+  187 | void World::rr002_research_set_wave_round(std::uint32_t value) noexcept {
+      |                                                                ^~~~~~~~
+/tmp/rr002-hydro-native-build/phase-source/native/src/world_wave.inc:190:56: error: definition of ‘uint32_t cybersand::World::rr002_research_wave_round() const’ is not in namespace enclosing ‘cybersand::World’ [-fpermissive]
+  190 | std::uint32_t World::rr002_research_wave_round() const noexcept {
+      |                                                        ^~~~~~~~

@@ -1,0 +1,70 @@
+{
+  "archiver_sha256": "52daec7a339632476fd930bb5ab8e117ae03319f158d11f04e97fc7010d6a08d",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 11170,
+      "original_name": "analysis.json",
+      "original_sha256": "17a053ee4fe6fb836f94fef9922f411b38f9b2049c883547d8be9c62e82467f5",
+      "stored_bytes": 11170,
+      "stored_name": "analysis.json",
+      "stored_sha256": "17a053ee4fe6fb836f94fef9922f411b38f9b2049c883547d8be9c62e82467f5"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 0,
+      "original_name": "build-diagnostics.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 0,
+      "stored_name": "build-diagnostics.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 3,
+      "original_name": "native-failures.json",
+      "original_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stored_bytes": 3,
+      "stored_name": "native-failures.json",
+      "stored_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 13459,
+      "original_name": "native-metadata.json",
+      "original_sha256": "018fc7673dbc49923e07a099305410e1dba0c45afe7465b4ecba5cca0ca3dcdf",
+      "stored_bytes": 13459,
+      "stored_name": "native-metadata.json",
+      "stored_sha256": "018fc7673dbc49923e07a099305410e1dba0c45afe7465b4ecba5cca0ca3dcdf"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 137358,
+      "original_name": "native-results.jsonl",
+      "original_sha256": "cd08d6b615f044c3ebdac79661f9f3a1ee1ef59af0bbf79bfa7cb725462355ce",
+      "stored_bytes": 18569,
+      "stored_name": "native-results.jsonl.gz",
+      "stored_sha256": "9dda59692cf1f50a1f1628060b9de77ca2067233de2298aec0373104ce8c546b"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 11418,
+      "original_name": "native-water-probe.cpp",
+      "original_sha256": "c5d3492b78c648d1e14b54bc5d98ae9932fe18824eb6c07943927e550da72dea",
+      "stored_bytes": 11418,
+      "stored_name": "native-water-probe.cpp",
+      "stored_sha256": "c5d3492b78c648d1e14b54bc5d98ae9932fe18824eb6c07943927e550da72dea"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 7321,
+      "original_name": "native-water-runner.py",
+      "original_sha256": "290711db5fd9e6a2c429ef0c91277e53192fbd780448c6178296ca6efabfeb0d",
+      "stored_bytes": 7321,
+      "stored_name": "native-water-runner.py",
+      "stored_sha256": "290711db5fd9e6a2c429ef0c91277e53192fbd780448c6178296ca6efabfeb0d"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "native-reactivation-01"
+}

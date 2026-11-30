@@ -1,0 +1,70 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 0,
+      "original_name": "build-diagnostics.txt",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 0,
+      "stored_name": "build-diagnostics.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 3,
+      "original_name": "native-failures.json",
+      "original_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "stored_bytes": 3,
+      "stored_name": "native-failures.json",
+      "stored_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 15685,
+      "original_name": "native-metadata.json",
+      "original_sha256": "a7dc89d88f26b642a7e7e02d9ff32088a3f98097e5f14ef32e84ed5576b65db4",
+      "stored_bytes": 15685,
+      "stored_name": "native-metadata.json",
+      "stored_sha256": "a7dc89d88f26b642a7e7e02d9ff32088a3f98097e5f14ef32e84ed5576b65db4"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 254625,
+      "original_name": "native-results.jsonl",
+      "original_sha256": "1dfa39379b9b56f586b1cbf4e5bf052c24f29192c10e74048d524dd90a5f85fd",
+      "stored_bytes": 41063,
+      "stored_name": "native-results.jsonl.gz",
+      "stored_sha256": "a2d6a3644ec667c4748550482378b8574690469513271ea31a1d49f6c9df695d"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 15480,
+      "original_name": "native-water-probe.cpp",
+      "original_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "stored_bytes": 15480,
+      "stored_name": "native-water-probe.cpp",
+      "stored_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 8749,
+      "original_name": "native-water-runner.py",
+      "original_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "stored_bytes": 8749,
+      "stored_name": "native-water-runner.py",
+      "stored_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 2606,
+      "original_name": "wave-phase-intervention.py",
+      "original_sha256": "e00fc95f545747e5ef921cc41dc1882b60bcbc8d93b05769b95d13ebcf4e5ada",
+      "stored_bytes": 2606,
+      "stored_name": "wave-phase-intervention.py",
+      "stored_sha256": "e00fc95f545747e5ef921cc41dc1882b60bcbc8d93b05769b95d13ebcf4e5ada"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "native-phase-control-02"
+}

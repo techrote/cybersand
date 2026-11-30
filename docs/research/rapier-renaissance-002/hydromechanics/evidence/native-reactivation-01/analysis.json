@@ -1,0 +1,392 @@
+{
+  "analysis": {
+    "failed_entries": [],
+    "groups": [
+      {
+        "content_hashes": [
+          "73f5ba67bc26a7d7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 155705,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.001072,
+        "physical_hashes": [
+          "e1970e09ef58eef0"
+        ],
+        "quiescent_hashes": [
+          "efce0cf653d615c0"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 480,
+        "tick_p50_ms_mean": 2.6714909999999996,
+        "tick_p50_ms_runs": [
+          2.704137,
+          2.638845
+        ],
+        "tick_p95_ms_runs": [
+          4.909049,
+          2.946822
+        ],
+        "tick_total_ms_mean": 377.47165900000005,
+        "wave_phase_ms": {
+          "apply_ns": 36.5206,
+          "column_ns": 215.945186,
+          "flux_ns": 109.810314,
+          "launch_ns": 0.010349,
+          "merge_ns": 0.3203555,
+          "prepare_ns": 0.39749799999999996
+        },
+        "wave_tasks": 2880,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "73f5ba67bc26a7d7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 155705,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "none",
+        "mask_p50_ms_mean": 0.001152,
+        "physical_hashes": [
+          "e1970e09ef58eef0"
+        ],
+        "quiescent_hashes": [
+          "efce0cf653d615c0"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 480,
+        "tick_p50_ms_mean": 1.52615,
+        "tick_p50_ms_runs": [
+          1.443405,
+          1.608895
+        ],
+        "tick_p95_ms_runs": [
+          2.468105,
+          2.471983
+        ],
+        "tick_total_ms_mean": 247.669354,
+        "wave_phase_ms": {
+          "apply_ns": 28.81516,
+          "column_ns": 120.798861,
+          "flux_ns": 77.21399149999999,
+          "launch_ns": 0.0339855,
+          "merge_ns": 0.2683025,
+          "prepare_ns": 0.3857975
+        },
+        "wave_tasks": 2880,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "eaa93ed3047a0649"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 152152,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.0252125,
+        "physical_hashes": [
+          "9c4de0da9c4c8f68"
+        ],
+        "quiescent_hashes": [
+          "4f7a6e18016decc4"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 3.0637815,
+        "tick_p50_ms_runs": [
+          3.084761,
+          3.042802
+        ],
+        "tick_p95_ms_runs": [
+          5.041067,
+          5.081893
+        ],
+        "tick_total_ms_mean": 805.6221015,
+        "wave_phase_ms": {
+          "apply_ns": 62.414567,
+          "column_ns": 453.95439050000004,
+          "flux_ns": 256.128304,
+          "launch_ns": 0.0379265,
+          "merge_ns": 0.2471055,
+          "prepare_ns": 1.6186019999999999
+        },
+        "wave_tasks": 5760,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "eaa93ed3047a0649"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 152152,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static",
+        "mask_p50_ms_mean": 0.028914500000000003,
+        "physical_hashes": [
+          "9c4de0da9c4c8f68"
+        ],
+        "quiescent_hashes": [
+          "4f7a6e18016decc4"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 960,
+        "tick_p50_ms_mean": 1.8968145,
+        "tick_p50_ms_runs": [
+          1.996982,
+          1.796647
+        ],
+        "tick_p95_ms_runs": [
+          2.792504,
+          2.267499
+        ],
+        "tick_total_ms_mean": 464.3071365,
+        "wave_phase_ms": {
+          "apply_ns": 55.5262725,
+          "column_ns": 215.9769005,
+          "flux_ns": 149.7636695,
+          "launch_ns": 0.0546705,
+          "merge_ns": 0.32753750000000004,
+          "prepare_ns": 1.1848585
+        },
+        "wave_tasks": 5760,
+        "workers": 4
+      },
+      {
+        "content_hashes": [
+          "73f5ba67bc26a7d7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 155705,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static_retained",
+        "mask_p50_ms_mean": 0.001222,
+        "physical_hashes": [
+          "4070827be471b2c8"
+        ],
+        "quiescent_hashes": [
+          "b38091b72e0232d0"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 480,
+        "tick_p50_ms_mean": 2.8516335,
+        "tick_p50_ms_runs": [
+          2.818712,
+          2.884555
+        ],
+        "tick_p95_ms_runs": [
+          3.122351,
+          3.435117
+        ],
+        "tick_total_ms_mean": 369.944384,
+        "wave_phase_ms": {
+          "apply_ns": 30.365807,
+          "column_ns": 203.83548050000002,
+          "flux_ns": 123.01725350000001,
+          "launch_ns": 0.011065,
+          "merge_ns": 0.0967205,
+          "prepare_ns": 0.3772295
+        },
+        "wave_tasks": 2880,
+        "workers": 1
+      },
+      {
+        "content_hashes": [
+          "73f5ba67bc26a7d7"
+        ],
+        "deterministic_counts": {
+          "chunk_allocations": 0,
+          "contact_impulse_x": 0,
+          "contact_impulse_y": 0,
+          "contacts": 0,
+          "hard_revision_changed_ticks": 0,
+          "moved_cells": 155705,
+          "pair_events": 0,
+          "peak_fire_cells": 0,
+          "peak_steam_cells": 0,
+          "temperature_allocations": 0,
+          "visited_cells": 0
+        },
+        "mask": "static_retained",
+        "mask_p50_ms_mean": 0.001042,
+        "physical_hashes": [
+          "4070827be471b2c8"
+        ],
+        "quiescent_hashes": [
+          "b38091b72e0232d0"
+        ],
+        "repeats": 2,
+        "scenario": "dry_reactivation",
+        "solved_chunks": 480,
+        "tick_p50_ms_mean": 1.6426379999999998,
+        "tick_p50_ms_runs": [
+          1.796376,
+          1.4889
+        ],
+        "tick_p95_ms_runs": [
+          2.401189,
+          2.902129
+        ],
+        "tick_total_ms_mean": 276.69231149999996,
+        "wave_phase_ms": {
+          "apply_ns": 31.732543,
+          "column_ns": 131.6638565,
+          "flux_ns": 88.90811,
+          "launch_ns": 0.064491,
+          "merge_ns": 0.5432135,
+          "prepare_ns": 0.748947
+        },
+        "wave_tasks": 2880,
+        "workers": 4
+      }
+    ],
+    "limitations": [
+      "Hosted standalone native timings, not owner or whole-application performance",
+      "Different mask scenarios change workload and are not optimization pairs",
+      "Equal cell content is weaker than equal full future-affecting state",
+      "Physical and quiescent hashes include Wave sleep/cache continuation state"
+    ],
+    "retained_mask_pairs": [
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": false,
+          "moved_cells": false,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 0,
+        "scenario": "dry_reactivation",
+        "workers": 1
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": false,
+          "moved_cells": false,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 0,
+        "scenario": "dry_reactivation",
+        "workers": 4
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": false,
+          "moved_cells": false,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 1,
+        "scenario": "dry_reactivation",
+        "workers": 4
+      },
+      {
+        "equality": {
+          "ballistic_impulse_x": true,
+          "ballistic_impulse_y": true,
+          "contact_x_per_tick": true,
+          "contact_y_per_tick": true,
+          "contacts_per_tick": true,
+          "content_hash": false,
+          "moved_cells": false,
+          "pair_events": true,
+          "physical_hash": false,
+          "quiescent_hash": false,
+          "steam_per_tick": true,
+          "water_per_tick": true
+        },
+        "repeat": 1,
+        "scenario": "dry_reactivation",
+        "workers": 1
+      }
+    ]
+  },
+  "analysis_source_sha256": "6ff27d2595b4953508d5a95d2f8497a3d6b8567de678d55bc89410ef4d881000",
+  "classification": "reduction of retained raw evidence",
+  "input_name": "native-results.jsonl",
+  "input_uncompressed_sha256": "cd08d6b615f044c3ebdac79661f9f3a1ee1ef59af0bbf79bfa7cb725462355ce",
+  "integration_model_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+  "kind": "native",
+  "schema": "rr002.hydro-analysis.v1"
+}
