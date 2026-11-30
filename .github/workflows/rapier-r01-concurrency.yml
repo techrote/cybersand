@@ -1,0 +1,54 @@
+name: RAPIER R01 concurrency research
+
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r01-concurrency-review
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scheduler-witness:
+    name: Scheduler witnesses (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Rust
+        shell: bash
+        run: |
+          rustup toolchain install 1.98.0 --profile minimal
+          rustc +1.98.0 -Vv
+
+      - name: Verify pinned dependency graph
+        shell: bash
+        run: |
+          cargo +1.98.0 tree --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml
+
+      - name: Run bounded scheduler witnesses
+        shell: bash
+        run: |
+          cargo +1.98.0 run --locked --manifest-path research/rapier-renaissance-r01/Cargo.toml --bin scheduler_witness -- suite
+
+      - name: Re-run abstract state exploration
+        shell: bash
+        run: |
+          node research/rapier-renaissance-r01/model.js > r01-model-current.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          expected = json.loads(Path("research/rapier-renaissance-r01/model-results.json").read_text())
+          actual = json.loads(Path("r01-model-current.json").read_text())
+          assert actual == expected, "abstract model output drifted"
+          print("R01_MODEL_PASS")
+          PY
