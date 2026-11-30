@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
-import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios,runMaterialAuditionScenario,runEngineCaptureScenario} from './modern_feature_scenarios.mjs';
+import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios,runMaterialAuditionScenario,runEngineCaptureScenario,runWaveVisualScenario} from './modern_feature_scenarios.mjs';
 import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
 import {runPersistentBackupScenarios} from './persistent_backup_scenarios.mjs';
 import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
@@ -28,8 +28,8 @@ mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
-  checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
+  checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
@@ -43,6 +43,7 @@ report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_s
 report.cold_startup_scope=nativeProbeRequested||args.get('--residency-probe')==='true'||args.get('--memory-probe')==='true'
   ?'Observer plus explicitly requested private qualification probes; not ordinary owner startup'
   :'Read-only observer, with no private qualification Worlds';
+let closingBrowser=false;
 let browser, context, page, phase='startup';
 const deadline = () => Math.max(1,timeout-(performance.now()-started));
 const save = () => writeFileSync(output+'/report.json',JSON.stringify(report,null,2)+'\n');
@@ -199,8 +200,20 @@ try {
   report.launch_options=launch;
   browser=await ({chromium,firefox}[browserName]).launch(launch);
   report.browser_version=browser.version();
+  if(browserName==='chromium'){
+    const diagnosticSession=await browser.newBrowserCDPSession();
+    diagnosticSession.on('Target.targetCrashed',event=>{report.browser_process_events.push({event:'cdp-target-crashed',...event,phase,elapsed_ms:performance.now()-started});save();});
+    await diagnosticSession.send('Target.setDiscoverTargets',{discover:true});
+  }
+  browser.on('disconnected',()=>{if(!closingBrowser){report.browser_process_events.push({event:'browser-disconnected',phase,elapsed_ms:performance.now()-started});save();}});
   context=await browser.newContext({viewport:{width:1600,height:1000},deviceScaleFactor:1,acceptDownloads:true});
   page=await context.newPage();
+  for(const event of ['crash','close'])page.on(event,()=>{if(!closingBrowser){
+    report.browser_process_events.push({event:'page-'+event,phase,elapsed_ms:performance.now()-started});save();
+    // A dead renderer cannot satisfy another observer wait. Close only the
+    // already-crashed page so the existing failure path records it promptly.
+    if(event==='crash')page.close().catch(()=>{});
+  }});
   page.on('console',message=>{report.console.push({type:message.type(),text:message.text(),phase,elapsed_ms:performance.now()-started});if(message.type()==='error')save();});
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
@@ -560,6 +573,8 @@ try {
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='engine-capture')await runEngineCaptureScenario({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='wave-visual')await runWaveVisualScenario({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='advanced-tools')await runAdvancedFeatureScenarios({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='envelopes')await runWorldEnvelopeScenarios({page,report,output,deadline,
@@ -602,6 +617,7 @@ try {
   if(page){try{await snapshot('failure');await capture('failure');}catch(captureError){report.failure_capture=String(captureError);}}
 } finally {
   report.elapsed_ms=performance.now()-started;save();
+  closingBrowser=true;
   if(browser)await browser.close();
 }
 console.log(JSON.stringify({status:report.status,browser:browserName,checks:report.checks.map(x=>({name:x.name,ok:x.ok})),

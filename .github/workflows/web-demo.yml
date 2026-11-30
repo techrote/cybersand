@@ -87,6 +87,7 @@ jobs:
         run: |
           mkdir -p build/qualification
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -112,6 +113,7 @@ jobs:
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
             build/web-libs/*.build.json
             build/qualification/web-profile-archive.log
+            build/qualification/web-generator-preview-budget.log
           retention-days: 90
           if-no-files-found: warn
 
@@ -257,7 +259,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -281,7 +283,7 @@ jobs:
           python -m zipfile -e downloaded/CyberSand-Web-compat.zip extracted
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $scenarioArguments = @('--directory', 'extracted/CyberSand-Web-compat', '--browser', 'firefox', '--headed', '--scenario', $env:WEB_SCENARIO, '--skip-native-probe', '--timeout-seconds', '1200', '--output', "evidence/extended-firefox-compat-$env:WEB_SCENARIO", '--observation-note', 'Independent ordinary feature route; exact-source native probes and basic brush/file coverage are supplied by the separate core browser jobs.')
-          if ($env:WEB_SCENARIO -in @('tools', 'advanced-tools', 'envelopes')) { $scenarioArguments += '--skip-core-interaction' }
+          if ($env:WEB_SCENARIO -in @('tools', 'advanced-tools', 'envelopes', 'engine-capture', 'wave-visual')) { $scenarioArguments += '--skip-core-interaction' }
           python tools/web_browser_smoke.py @scenarioArguments
       - name: Retain exact source, original feature results and screenshots
         if: always()
@@ -299,9 +301,9 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -324,7 +326,7 @@ jobs:
         run: |
           python3 -m zipfile -e downloaded/CyberSand-Web-threaded.zip extracted
           scenario_args=()
-          case "$WEB_SCENARIO" in tools|advanced-tools|envelopes) scenario_args+=(--skip-core-interaction);; esac
+          case "$WEB_SCENARIO" in tools|advanced-tools|envelopes|engine-capture|wave-visual) scenario_args+=(--skip-core-interaction);; esac
           python3 tools/web_browser_smoke.py --directory extracted/CyberSand-Web-threaded --browser chromium \
             --scenario "$WEB_SCENARIO" --skip-native-probe --timeout-seconds 1200 \
             --output "evidence/extended-chromium-threaded-$WEB_SCENARIO" \
