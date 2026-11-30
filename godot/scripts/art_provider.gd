@@ -1746,6 +1746,8 @@ static func bounded_json_values(value: Variant, budget: Dictionary, depth: int =
 	return int(budget.bytes) >= 0
 
 func _send(provider: String, endpoint: String, model: String, key: String, prompt: String, instructions: String, tokens: int, seconds: float, png: String, context: Array, pre_dispatch_guard: Callable, response_owner: Dictionary) -> String:
+	if OS.has_feature("web"):
+		return preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	if active: return "A model request is already active."
 	if _preparation_active(): return "Previous provider preparation is stopping. Retry Send shortly."
 	if model.strip_edges().is_empty(): return "Enter a model ID (discovery is optional)."

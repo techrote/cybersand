@@ -106,6 +106,9 @@ func _button(parent: Node, text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.pressed.connect(action)
+	if OS.has_feature("web") and text in ["Validate", "Build + check definition", "Export built definition…", "Cancel build", "Import preset…", "Save material preset…", "Save World recipe…", "Import World recipe…"]:
+		button.disabled = true
+		button.tooltip_text = preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()
 	parent.add_child(button)
 	return button
 
@@ -158,6 +161,8 @@ func _build() -> void:
 		_pause_experiment()
 		close_requested.emit())
 	_label(self,"Inspect built-in definitions, compare an isolated edit, or deliberately audition admitted changes in your current Workbench scene.",true)
+	if OS.has_feature("web"):
+		_label(self,preload("res://scripts/web_execution_policy.gd").source_authoring_refusal(),true)
 	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_summary)
 	var split := HSplitContainer.new()
@@ -245,6 +250,7 @@ func _build_candidate(page: VBoxContainer) -> void:
 	var environment := _row(page)
 	var tools := CheckButton.new()
 	tools.text = "Choose build tools…"
+	tools.disabled = OS.has_feature("web")
 	tools.tooltip_text = "The launcher supplies these tools automatically. Open only to choose a different Python or C++ compiler."
 	page.add_child(tools)
 	page.move_child(tools,page.get_child_count()-2)
@@ -1163,7 +1169,32 @@ func _process(_delta: float) -> void:
 			_status.text = "Prepared native window completed. Readback belongs to the definition shown above."
 		if not _running or experiment.completed_tick() % 4 == 0: _refresh_experiment()
 
+func _browser_test_selected(_filename: String, bytes: PackedByteArray) -> void:
+	_running = false
+	if not experiment.start_case_json(bytes.get_string_from_utf8()):
+		_status.text = "Test case rejected: " + experiment.last_error
+		return
+	_status.text = "Browser test case loaded with its native policy and source-bound configuration."
+	_sync_experiment_controls()
+	_tabs.current_tab = 3
+	_refresh_experiment()
+
 func _open_file(action: String, saving: bool) -> void:
+	if OS.has_feature("web"):
+		if action == "export_test":
+			var data := experiment.case_json()
+			if data.is_empty():
+				_status.text = "Prepare a valid native test before downloading."
+				return
+			var platform: Node = preload("res://scripts/web_platform.gd").ensure(get_tree())
+			var error: Error = platform.download_bytes((data+"\n").to_utf8_buffer(),"material-test.json","application/json")
+			_status.text = "Native test download requested." if error == OK else "Could not download native test: " + error_string(error)
+		elif action == "import_test":
+			var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",1024*1024,_browser_test_selected,func(reason: String) -> void: _status.text = reason)
+			if error != OK: _status.text = "Could not open the browser file picker: " + error_string(error)
+		else:
+			_status.text = preload("res://scripts/web_execution_policy.gd").source_authoring_refusal()
+		return
 	_commit_candidate_fields()
 	world_panel.commit_fields()
 	if action in ["export_preset","compile_bundle","world_bundle","export_world_case"] and candidate.is_empty():

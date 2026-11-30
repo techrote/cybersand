@@ -1,0 +1,277 @@
+class_name CyberWebPlatform
+extends Node
+## Browser integration only. Native cells and shared Workbench remain authoritative.
+## File selection is explicitly user initiated; no paths or provider credentials
+## are exposed to JavaScript. user:// sync requests are not durable acknowledgments.
+
+signal file_imported(file_name: String, data: PackedByteArray)
+signal import_failed(message: String)
+signal storage_sync_requested
+signal storage_capabilities_changed(capabilities: Dictionary)
+
+const MAX_IMPORT_BYTES := 64 * 1024 * 1024
+const BRIDGE_SCRIPT := """
+(() => {
+  if (window.CyberSandPlatform) return;
+  const api = { pending: null, sequence: 0, storage: {available: false, persisted: false, usage: null, quota: null} };
+  api.bind = (imported, failed, storage) => { api.imported = imported; api.failed = failed; api.storageChanged = storage; };
+  api.capabilities = () => JSON.stringify({
+    web: true, secure_context: !!window.isSecureContext,
+    cross_origin_isolated: !!window.crossOriginIsolated,
+    shared_array_buffer: typeof SharedArrayBuffer !== 'undefined',
+    logical_threads: navigator.hardwareConcurrency || 1,
+    indexed_db: typeof indexedDB !== 'undefined',
+    web_locks: !!navigator.locks, storage: api.storage,
+    native_process: false, local_file_paths: false,
+    model_service: false, durable_profile: false
+  });
+  api.refreshStorage = async (requestPersistent = false) => {
+    try {
+      const manager = navigator.storage;
+      if (manager) {
+        const persisted = requestPersistent && manager.persist ? await manager.persist() : (manager.persisted ? await manager.persisted() : false);
+        const estimate = manager.estimate ? await manager.estimate() : {};
+        api.storage = {available: typeof indexedDB !== 'undefined', persisted: !!persisted, usage: estimate.usage ?? null, quota: estimate.quota ?? null};
+      }
+    } catch (error) { api.storage = {available: false, persisted: false, error: String(error)}; }
+    if (api.storageChanged) api.storageChanged(api.capabilities());
+  };
+  api.cancelImport = () => {
+    const request = api.pending;
+    if (!request) return;
+    api.pending = null; request.element.remove();
+    api.failed('File selection cancelled.');
+  };
+  api.chooseFile = (accept, maximum) => {
+    if (api.pending) return false;
+    const element = document.createElement('input');
+    element.type = 'file'; element.accept = accept; element.style.display = 'none';
+    const request = {id: ++api.sequence, element}; api.pending = request;
+    const finish = () => { if (api.pending !== request) return false; api.pending = null; element.remove(); return true; };
+    element.addEventListener('cancel', () => { if (finish()) api.failed('File selection cancelled.'); });
+    element.addEventListener('change', async () => {
+      const file = element.files && element.files[0];
+      if (!file) { if (finish()) api.failed('No file selected.'); return; }
+      if (file.size > maximum) { if (finish()) api.failed('Selected file exceeds the ' + maximum + ' byte limit.'); return; }
+      try {
+        const bytes = await file.arrayBuffer();
+        if (bytes.byteLength > maximum) throw new Error('Selected file exceeds the import limit.');
+        if (finish()) api.imported(file.name, bytes);
+      } catch (error) { if (finish()) api.failed('Could not read selected file: ' + String(error)); }
+    });
+    document.body.appendChild(element); element.click(); return true;
+  };
+  api.publish = (json) => { window.cybersand = JSON.parse(json); };
+  window.CyberSandPlatform = api;
+  api.refreshStorage();
+})();
+"""
+
+var _bridge: JavaScriptObject
+var _import_callback: JavaScriptObject
+var _failure_callback: JavaScriptObject
+var _storage_callback: JavaScriptObject
+var _import_pending := false
+var _capabilities: Dictionary = {}
+var _sample_elapsed := 0.0
+var _frame_intervals := PackedFloat64Array()
+var _sample_tick := -1
+var _sample_tick_usec := 0
+var _sample_generation := -1
+var _started_usec := 0
+var _test_mode := false
+var _first_runtime_usec := 0
+
+
+static func ensure(tree: SceneTree) -> Node:
+	if tree == null or not OS.has_feature("web"): return null
+	var existing := tree.root.get_node_or_null("CyberWebPlatform")
+	if existing != null: return existing
+	if tree.has_meta("cybersand_web_platform_pending"):
+		return tree.get_meta("cybersand_web_platform_pending")
+	var platform := new()
+	platform.name = "CyberWebPlatform"
+	tree.set_meta("cybersand_web_platform_pending", platform)
+	tree.root.add_child.call_deferred(platform)
+	return platform
+
+
+func _ready() -> void:
+	if not OS.has_feature("web"):
+		set_process(false)
+		return
+	_started_usec = Time.get_ticks_usec()
+	get_tree().remove_meta("cybersand_web_platform_pending")
+	JavaScriptBridge.eval(BRIDGE_SCRIPT, true)
+	_bridge = JavaScriptBridge.get_interface("CyberSandPlatform")
+	_import_callback = JavaScriptBridge.create_callback(_on_import)
+	_failure_callback = JavaScriptBridge.create_callback(_on_import_failure)
+	_storage_callback = JavaScriptBridge.create_callback(_on_storage)
+	_bridge.bind(_import_callback, _failure_callback, _storage_callback)
+	_test_mode = bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_test') === '1'", true))
+	_refresh_capabilities()
+	_publish_snapshot()
+
+
+func get_capabilities() -> Dictionary:
+	if not OS.has_feature("web"):
+		return {"web":false,"native_process":true,"local_file_paths":true,"durable_profile":true}
+	_refresh_capabilities()
+	return _capabilities.duplicate(true)
+
+
+func _refresh_capabilities() -> void:
+	if _bridge == null: return
+	var decoded: Variant = JSON.parse_string(str(_bridge.capabilities()))
+	if decoded is Dictionary:
+		_capabilities = decoded
+		_capabilities["threads"] = OS.has_feature("threads")
+		_capabilities["native_available"] = ClassDB.class_exists("CyberNativeCellWorld")
+
+
+func request_file_import(accept: String = ".json", max_bytes: int = 33554432) -> Error:
+	if _bridge == null: return ERR_UNAVAILABLE
+	if _import_pending: return ERR_BUSY
+	if max_bytes < 1 or max_bytes > MAX_IMPORT_BYTES: return ERR_INVALID_PARAMETER
+	_import_pending = true
+	if not bool(_bridge.chooseFile(accept, max_bytes)):
+		_import_pending = false
+		return ERR_BUSY
+	return OK
+
+
+func cancel_file_import() -> void:
+	if _bridge != null and _import_pending: _bridge.cancelImport()
+
+
+func _on_import(arguments: Array) -> void:
+	if not _import_pending: return
+	_import_pending = false
+	if arguments.size() != 2 or not JavaScriptBridge.is_js_buffer(arguments[1]):
+		import_failed.emit("Browser returned an invalid file buffer.")
+		return
+	var data := JavaScriptBridge.js_buffer_to_packed_byte_array(arguments[1])
+	if data.size() > MAX_IMPORT_BYTES:
+		import_failed.emit("Selected file exceeds the browser import limit.")
+		return
+	file_imported.emit(str(arguments[0]).get_file(), data)
+
+
+func _on_import_failure(arguments: Array) -> void:
+	if not _import_pending: return
+	_import_pending = false
+	import_failed.emit(str(arguments[0]) if not arguments.is_empty() else "File import failed.")
+
+
+func download_bytes(data: PackedByteArray, filename: String, mime: String = "application/octet-stream") -> Error:
+	if not OS.has_feature("web"): return ERR_UNAVAILABLE
+	if filename.is_empty() or filename != filename.get_file() or data.size() > MAX_IMPORT_BYTES:
+		return ERR_INVALID_PARAMETER
+	JavaScriptBridge.download_buffer(data, filename, mime)
+	return OK
+
+
+func flush_user_storage() -> Error:
+	if not OS.has_feature("web"): return ERR_UNAVAILABLE
+	# The engine queues IDBFS synchronization. This API has no completion callback;
+	# callers must not turn this request into an acknowledged durable publication.
+	JavaScriptBridge.force_fs_sync()
+	storage_sync_requested.emit()
+	return OK
+
+
+func request_persistent_storage() -> Error:
+	if _bridge == null: return ERR_UNAVAILABLE
+	_bridge.refreshStorage(true)
+	return OK
+
+
+func _on_storage(arguments: Array) -> void:
+	if arguments.is_empty(): return
+	var decoded: Variant = JSON.parse_string(str(arguments[0]))
+	if decoded is Dictionary:
+		_capabilities = decoded
+		storage_capabilities_changed.emit(get_capabilities())
+
+
+func _process(delta: float) -> void:
+	_frame_intervals.append(delta * 1000.0)
+	if _frame_intervals.size() > 600: _frame_intervals.remove_at(0)
+	_sample_elapsed += delta
+	if _sample_elapsed >= 0.5:
+		_sample_elapsed = 0.0
+		_publish_snapshot()
+
+
+func _publish_snapshot() -> void:
+	if _bridge == null: return
+	var state := {"schema":"cybersand-web-observation-v1", "web":true,
+		"uptime_ms":(Time.get_ticks_usec()-_started_usec)/1000.0,
+		"engine":Engine.get_version_info().string, "capabilities":get_capabilities(),
+		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
+		"godot_static_memory_bytes":OS.get_static_memory_usage(),
+		"frame_intervals_ms":_frame_intervals, "test_mode":_test_mode}
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+	state["viewport"] = [viewport_size.x, viewport_size.y]
+	var scene := get_tree().current_scene
+	if scene != null:
+		state["scene"] = scene.scene_file_path
+		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
+		var properties: Dictionary = {}
+		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision"]:
+			if properties.has(field): state[field] = scene.get(field)
+		if properties.has("simulation_worker"):
+			var worker: Variant = scene.get("simulation_worker")
+			if worker != null and worker.has_method("execution_owner_status"):
+				state["owner_status"] = worker.execution_owner_status()
+		if properties.has("world_extent"):
+			var extent: Vector2i = scene.get("world_extent")
+			state["extent"] = [extent.x, extent.y]
+		if properties.has("paused"): state["main_paused"] = scene.get("paused")
+		if properties.has("shared_workbench"):
+			var bench: Variant = scene.get("shared_workbench")
+			if bench != null:
+				state["workbench"] = {"ready":not bench.applied.is_empty() and not bench.busy(),
+					"message":bench.message,"paint_actions":bench.paint_editor.completed_actions if bench.paint_editor != null else 0,
+					"brush_material":bench.paint_editor.material_id if bench.paint_editor != null else -1}
+		if properties.has("world_view"):
+			var view: Variant = scene.get("world_view")
+			if view is Control:
+				var box: Rect2 = view.get_global_rect()
+				state["world_view_rect"] = [box.position.x,box.position.y,box.size.x,box.size.y]
+		if properties.has("latest_snapshot"):
+			var snapshot: Variant = scene.get("latest_snapshot")
+			if snapshot != null:
+				if _first_runtime_usec == 0: _first_runtime_usec = Time.get_ticks_usec()
+				state["first_runtime_ms"] = (_first_runtime_usec-_started_usec)/1000.0
+				state["native"] = {"backend":snapshot.backend_name,"tick":snapshot.tick_index,
+					"generation":snapshot.render_world_generation,"paused":snapshot.paused,
+					"worker_capacity":snapshot.scheduler_thread_capacity_hint,
+					"workers_requested":snapshot.native_worker_request,
+					"tick_ms":snapshot.simulation_time_ms,"moves":snapshot.moves_last_tick,
+					"failed":snapshot.simulation_failed,"error":snapshot.last_tick_error,
+					"render_revision":snapshot.world_revision,
+					"simulation_revision":snapshot.simulation_world_revision,
+					"render_tick":snapshot.render_tick_index}
+				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
+					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
+				_sample_tick = snapshot.tick_index
+				_sample_tick_usec = Time.get_ticks_usec()
+				_sample_generation = snapshot.render_world_generation
+		if _test_mode:
+			var controls: Array = []
+			_collect_controls(scene, controls)
+			state["controls"] = controls
+	_bridge.publish(JSON.stringify(state))
+
+
+func _collect_controls(node: Node, result: Array) -> void:
+	if result.size() >= 512: return
+	if node is Control and not node.is_visible_in_tree(): return
+	if node is BaseButton:
+		var box: Rect2 = node.get_global_rect()
+		result.append({"text":str(node.get("text")) if node is Button else str(node.name),
+			"path":str(node.get_path()),"disabled":node.disabled,
+			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]})
+	for child: Node in node.get_children(): _collect_controls(child, result)

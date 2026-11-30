@@ -513,7 +513,26 @@ func load_profile(path: String) -> Dictionary:
 	_set_status("Named profile loaded as a draft. Review the values, then Apply to change this World.")
 	return result
 
+func _browser_profile_selected(_filename: String, bytes: PackedByteArray) -> void:
+	var staged: Dictionary = preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"):
+		_set_status(str(staged.error))
+		return
+	load_profile(staged.path)
+	DirAccess.remove_absolute(staged.path)
+
 func _open_file(saving: bool) -> void:
+	if OS.has_feature("web"):
+		if saving:
+			DirAccess.make_dir_recursive_absolute("user://materials_lab/profiles")
+			var path := "user://materials_lab/profiles/browser-download.json"
+			if not save_profile(path).get("ok", false): return
+			var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,path,"material-audition-profile.json","application/json")
+			if error != OK: _set_status("Could not download material profile: " + error_string(error))
+		else:
+			var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",Profiles.MAX_BYTES,_browser_profile_selected,_set_status)
+			if error != OK: _set_status("Could not open the browser file picker: " + error_string(error))
+		return
 	_file_action = "save" if saving else "load"
 	_file.file_mode = FileDialog.FILE_MODE_SAVE_FILE if saving else FileDialog.FILE_MODE_OPEN_FILE
 	_file.title = "Save named material profile" if saving else "Load material profile as draft"

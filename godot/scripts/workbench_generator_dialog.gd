@@ -30,6 +30,7 @@ var _y := SpinBox.new()
 var _extent := OptionButton.new()
 var _preview_button := Button.new()
 var _browse := FileDialog.new()
+var _browser_profile_path := ""
 var _status := Label.new()
 var _composition := Label.new()
 var _preview := TextureRect.new()
@@ -93,6 +94,30 @@ func _reload_profiles() -> void:
 				_profile.select(i)
 				break
 	_preview_button.disabled = _profile.item_count == 0
+
+func _choose_profile_file() -> void:
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self,".json",PROFILE_MAX_BYTES,_browser_profile_selected,_fail)
+		if error != OK: _fail("Could not open the browser file picker: " + error_string(error))
+		return
+	_browse.popup_centered(Vector2i(840,600))
+
+func _browser_profile_selected(filename: String, bytes: PackedByteArray) -> void:
+	var staged: Dictionary = preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"):
+		_fail(str(staged.error))
+		return
+	if not _browser_profile_path.is_empty():
+		for index: int in range(_profile.item_count-1,-1,-1):
+			if str(_profile.get_item_metadata(index)) == _browser_profile_path: _profile.remove_item(index)
+		DirAccess.remove_absolute(_browser_profile_path)
+	_browser_profile_path = staged.path
+	_select_profile_file(_browser_profile_path)
+	_profile.set_item_text(_profile.selected,filename)
+	_status.text = "Imported " + filename + ". Generate preview validates it before any installation."
+
+func _exit_tree() -> void:
+	if not _browser_profile_path.is_empty(): DirAccess.remove_absolute(_browser_profile_path)
 
 func _select_profile_file(path: String) -> void:
 	_architecture_active = false
@@ -184,7 +209,7 @@ func mount(workbench: Control) -> void:
 	var choose := Button.new()
 	choose.text = "Choose profile file…"
 	row.add_child(choose)
-	choose.pressed.connect(func() -> void: _browse.popup_centered(Vector2i(840,600)))
+	choose.pressed.connect(_choose_profile_file)
 	_browse.access = FileDialog.ACCESS_FILESYSTEM
 	_browse.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	_browse.add_filter("*.json", "GEN-007 recipe JSON")

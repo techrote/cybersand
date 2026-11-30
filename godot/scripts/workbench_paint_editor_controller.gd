@@ -619,6 +619,9 @@ func _begin_plan(job: Dictionary, label: String) -> bool:
 func _start_planner(job: Dictionary) -> bool:
 	_planning_job = job
 	_planning_cancelled = false
+	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
+		_admit_plan(_plan(job))
+		return true
 	_planner = Thread.new()
 	var error: Error = _planner.start(_plan.bind(job))
 	if error != OK:
@@ -719,6 +722,9 @@ func _consume_plan() -> void:
 	if _planner == null or _planner.is_alive(): return
 	var planned: Variant = _planner.wait_to_finish()
 	_planner = null
+	_admit_plan(planned)
+
+func _admit_plan(planned: Variant) -> void:
 	var job := _planning_job
 	_planning_job = {}
 	if _planning_cancelled:

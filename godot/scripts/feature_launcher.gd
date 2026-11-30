@@ -1,8 +1,15 @@
 extends Control
 
 const Trial = preload("res://scripts/physical_actor_trial.gd")
+const WebPlatform = preload("res://scripts/web_platform.gd")
+
+var _launch_status: Label
+
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		WebPlatform.ensure(get_tree())
+		get_window().gui_embed_subwindows = true
 	# A worker-count request only applies at the next new Workbench process.
 	# Read before Main constructs its SimulationWorker; defaults are unchanged.
 	var lab_path: String = "user://cybersand-engine-lab-workers.json"
@@ -18,6 +25,9 @@ func _ready() -> void:
 				if is_finite(requested) and requested >= 0.0 and requested <= 32.0 \
 						and requested == floor(requested):
 					ProjectSettings.set_setting("cybersand/native_worker_threads",int(requested))
+	# The compatibility export must not inherit a desktop worker preference.
+	if OS.has_feature("web") and not OS.has_feature("threads"):
+		ProjectSettings.set_setting("cybersand/native_worker_threads", 1)
 	# Keep existing direct-launch arguments compatible with the desktop wrapper.
 	var first_launch: bool = not get_tree().has_meta("cybersand_launch_args_consumed")
 	get_tree().set_meta("cybersand_launch_args_consumed", true)
@@ -70,7 +80,14 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 10)
 	scroll.add_child(column)
-	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
+	_label(column, "CYBERSAND / WEB WORKBENCH" if OS.has_feature("web") else "CYBERSAND / PLAY & EXPERIMENT", 30)
+	if OS.has_feature("web"):
+		_label(column, "The shared CyberSand Workbench in your browser. Begin with a 512 × 512 canvas; 1024 and 2048 are available in Details. Use Save start for this browser and Download start for a portable copy.", 18)
+		_label(column, "Threaded browser runtime" if OS.has_feature("threads") else "Compatibility browser runtime · one native cellular worker", 16)
+		_label(column, "Native inspection, painting, generation, actors and local Art JSON use the current engine. Material compilation, external reciprocal executables and model-service requests require the desktop Workbench.", 16)
+	_launch_status = Label.new()
+	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_launch_status)
 	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
 	_button(column, "Development workbench — blank canvas, flyer fleet, materials and solver controls", "shared_workbench")
 	_button(column, "Persistent areas — experimental three-area Workbench, saved dynamics and bounded catch-up", "persistent_areas")
@@ -107,10 +124,28 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size.y = 44
+	button.tooltip_text = text
+	var reason := capability_refusal(destination)
+	button.disabled = not reason.is_empty()
+	if not reason.is_empty(): button.tooltip_text = reason
 	button.pressed.connect(func() -> void: launch(destination))
 	parent.add_child(button)
 
+func capability_refusal(destination: String) -> String:
+	if not OS.has_feature("web"): return ""
+	if not ClassDB.class_exists(&"CyberNativeCellWorld") or not ClassDB.class_exists(&"CyberDemoBridge"):
+		return "The native Web runtime did not load. Reload this complete export from its preview server; a script-only simulation is not substituted."
+	if destination in ["worldgen", "semantic_depth"] and not ClassDB.class_exists(&"CyberWorldGenerator"):
+		return "This export is missing the current native generator."
+	if destination not in ["worldgen", "materials_lab", "semantic_depth", "deepworks", "depth"] and not ClassDB.class_exists(&"RapierPhysicsServer2D"):
+		return "This feature requires the packaged Rapier2D Web runtime, which did not load."
+	return ""
+
 func launch(destination: String) -> void:
+	var reason := capability_refusal(destination)
+	if not reason.is_empty():
+		if _launch_status != null: _launch_status.text = reason
+		return
 	var scene: String = "res://main.tscn"
 	if destination == "materials_lab": scene = "res://materials_lab.tscn"
 	elif destination == "persistent_areas": scene = "res://persistent_areas.tscn"

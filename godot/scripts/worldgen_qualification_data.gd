@@ -1,5 +1,7 @@
 extends RefCounted
 
+const WebPolicy = preload("res://scripts/web_execution_policy.gd")
+
 # Finite recipe metadata and an independent post-raster clearance oracle. This
 # helper never changes generated material, fixtures or their native decisions.
 const RECIPE: String = "res://../examples/worldgen/gen007-deepworks.json"
@@ -9,13 +11,13 @@ const PLANES: Array[String] = ["play", "scripted", "effects", "background"]
 const SIDE: int = 1024
 
 static func recipe(seed: int = 19301) -> Dictionary:
-	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
+	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(WebPolicy.worldgen_profile(RECIPE.get_file())))
 	if not value is Dictionary: return {}
 	value.seed = seed
 	return value
 
 static func manifest() -> Dictionary:
-	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(WebPolicy.worldgen_profile(MANIFEST.get_file())))
 	return value if value is Dictionary else {}
 
 static func vessel_bounds(feature: Dictionary, plane: String) -> Rect2i:

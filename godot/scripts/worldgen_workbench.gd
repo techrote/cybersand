@@ -6,6 +6,7 @@ extends Control
 const Preview = preload("res://scripts/worldgen_preview.gd")
 const Palette = preload("res://scripts/material_appearance_lut.gd")
 const WorkbenchTools = preload("res://scripts/worldgen_workbench_tools.gd")
+const WebPolicy = preload("res://scripts/web_execution_policy.gd")
 const MAX_CACHE_CHUNKS: int = 32
 const MAX_QUEUED_CHUNKS: int = 24
 const MAX_UNDO: int = 16
@@ -500,7 +501,7 @@ func load_spatial_example(name: String) -> bool:
 	if not name in SPATIAL_EXAMPLES:
 		_set_error("Unknown typed spatial example.")
 		return false
-	var path: String = ProjectSettings.globalize_path("res://../examples/worldgen/" + name + ".json")
+	var path: String = WebPolicy.worldgen_profile(name + ".json")
 	var parser := JSON.new()
 	if parser.parse(FileAccess.get_file_as_string(path)) != OK or not parser.data is Dictionary:
 		_set_error("Cannot read typed spatial example: " + name)
@@ -508,7 +509,7 @@ func load_spatial_example(name: String) -> bool:
 	return apply_recipe(parser.data)
 
 func load_hierarchy_example() -> bool:
-	var path: String = ProjectSettings.globalize_path("res://../examples/worldgen/hierarchy-multi-district.json")
+	var path: String = WebPolicy.worldgen_profile("hierarchy-multi-district.json")
 	var parser := JSON.new()
 	if parser.parse(FileAccess.get_file_as_string(path)) != OK or not parser.data is Dictionary:
 		_set_error("Cannot read the four foundries hierarchy example.")
@@ -1104,21 +1105,7 @@ func service_editor_transaction() -> void:
 		if _edit_thread.is_alive(): return
 		var prepared: Dictionary = _edit_thread.wait_to_finish()
 		_edit_thread = null
-		var job: Dictionary = _active_edit
-		_active_edit = {}
-		if int(job.get("serial", -1)) == _edit_serial and int(job.get("base_revision", -1)) == active_revision:
-			if not prepared.get("ok", false):
-				_set_error(str(prepared.get("error", "Candidate validation failed.")))
-			elif _commit_prepared(job.owner, prepared, bool(job.record_undo)):
-				if str(job.history) == "undo":
-					_undo.pop_back()
-					_redo.append(job.before)
-				elif str(job.history) == "redo":
-					_redo.pop_back()
-					_undo.append(job.before)
-				while _undo.size() > MAX_UNDO: _undo.pop_front()
-				while _redo.size() > MAX_UNDO: _redo.pop_front()
-		_refresh_status()
+		_finish_editor_transaction(prepared)
 	if _pending_edit.is_empty(): return
 	_active_edit = _pending_edit
 	_pending_edit = {}
@@ -1130,12 +1117,32 @@ func service_editor_transaction() -> void:
 	var recipe: Dictionary = _active_edit.recipe
 	var size: int = maxi(int(recipe.get("chunk_size", 128)), 1)
 	var coordinate := Vector2i(floori(camera_origin.x / size), floori(camera_origin.y / size))
+	if WebPolicy.inline_jobs():
+		_finish_editor_transaction(_prepare_candidate(candidate, recipe, coordinate))
+		return
 	_edit_thread = Thread.new()
 	var error: Error = _edit_thread.start(_prepare_candidate.bind(candidate, recipe, coordinate))
 	if error != OK:
 		_edit_thread = null
 		_active_edit.clear()
 		_set_error("Could not start the private recipe validator: " + error_string(error))
+
+func _finish_editor_transaction(prepared: Dictionary) -> void:
+	var job: Dictionary = _active_edit
+	_active_edit = {}
+	if int(job.get("serial", -1)) == _edit_serial and int(job.get("base_revision", -1)) == active_revision:
+		if not prepared.get("ok", false):
+			_set_error(str(prepared.get("error", "Candidate validation failed.")))
+		elif _commit_prepared(job.owner, prepared, bool(job.record_undo)):
+			if str(job.history) == "undo":
+				_undo.pop_back()
+				_redo.append(job.before)
+			elif str(job.history) == "redo":
+				_redo.pop_back()
+				_undo.append(job.before)
+			while _undo.size() > MAX_UNDO: _undo.pop_front()
+			while _redo.size() > MAX_UNDO: _redo.pop_front()
+	_refresh_status()
 
 func _exit_tree() -> void:
 	cancel_pending_edit()
@@ -1828,13 +1835,18 @@ func apply_json() -> void:
 	apply_recipe(parsed.data)
 
 func _choose_load_profile(examples: bool = false) -> void:
+	if OS.has_feature("web") and not examples:
+		var error: Error = preload("res://scripts/web_file_transfer.gd").request(self, ".json", MAX_PROFILE_BYTES, _browser_profile_selected, _set_error)
+		if error != OK: _set_error("Could not open the browser file picker: " + error_string(error))
+		return
 	var dialog := FileDialog.new()
 	dialog.title = "Load generation profile"
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.filters = PackedStringArray(["*.json ; Generation profile"])
 	if examples:
-		var directory: String = ProjectSettings.globalize_path("res://../examples/worldgen")
+		var directory: String = WebPolicy.worldgen_profile("gen007-deepworks.json").get_base_dir()
+		if OS.has_feature("web"): dialog.access = FileDialog.ACCESS_RESOURCES
 		if DirAccess.dir_exists_absolute(directory): dialog.current_dir = directory
 		profile_status.text = "Choose hilbert-seams.json, weathered-aggregate.json or sidechained-arcology.json from examples/worldgen, then Apply JSON."
 	profile_dialog.add_child(dialog)
@@ -1842,7 +1854,19 @@ func _choose_load_profile(examples: bool = false) -> void:
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered_ratio(0.8)
 
+func _browser_profile_selected(filename: String, bytes: PackedByteArray) -> void:
+	profile_editor.text = bytes.get_string_from_utf8()
+	profile_status.text = "Imported %s. Apply JSON to validate and generate." % filename
+
 func _choose_save_profile() -> void:
+	if OS.has_feature("web"):
+		if active_revision < 0:
+			_set_error("There is no accepted generation profile to download.")
+			return
+		var platform: Node = preload("res://scripts/web_platform.gd").ensure(get_tree())
+		var error: Error = platform.download_bytes((JSON.stringify(active_recipe, "  ", true, true) + "\n").to_utf8_buffer(), "cybersand-worldgen.json", "application/json")
+		profile_status.text = "Download requested for accepted revision %d." % active_revision if error == OK else "Could not download profile: " + error_string(error)
+		return
 	var dialog := FileDialog.new()
 	dialog.title = "Save accepted generation profile"
 	dialog.access = FileDialog.ACCESS_FILESYSTEM

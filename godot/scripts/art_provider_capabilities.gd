@@ -28,6 +28,11 @@ static func endpoint_category(endpoint: String) -> String:
 	return "external-or-custom"
 
 static func summary(provider: String, endpoint: String) -> Dictionary:
+	if OS.has_feature("web"):
+		return {"provider":provider,"protocol":"unavailable","endpoint_category":"disabled-in-browser",
+			"text_wire":false,"image_wire":false,"structured_text_wire":false,"streaming":false,
+			"model_availability":"unavailable","entitlement":"not-requested",
+			"notes":preload("res://scripts/web_execution_policy.gd").model_service_refusal()}
 	var known := provider in ["OpenAI","NVIDIA","LM Studio"]
 	return {"provider":provider if known else "Unknown",
 		"protocol":"Responses" if provider=="OpenAI" else "Chat Completions" if known else "unsupported",

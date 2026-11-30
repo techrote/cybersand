@@ -1,73 +1,180 @@
-name: Web demonstrator
+name: Web Workbench build and browser qualification
 
 on:
   workflow_dispatch:
   push:
-    branches: [web-demo-m11]
+    branches: [main, integration/web-renaissance-001]
     paths:
       - .github/workflows/web-demo.yml
-      - tools/web/ci-trigger.txt
+      - .github/web-renaissance-run.json
+      - tools/build_web.py
+      - tools/web/**
+      - tools/package_web.py
+      - tools/serve_web.py
+      - godot/**
+      - native/**
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/web-demo.yml
+      - tools/build_web.py
+      - tools/web/**
+      - tools/package_web.py
+      - tools/serve_web.py
+      - godot/**
+      - native/**
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
-  group: web-demo-${{ github.event_name == 'push' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  group: web-renaissance-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compat, threaded]
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+      SCONS_JOBS: '2'
     steps:
-      - name: Check out source
+      - name: Check out exact source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: Read source identity and run native baseline
-        run: |
-          git status --short --branch
-          git rev-parse HEAD
-          git tag --list
-          git lfs ls-files
-          timeout 300 make test
-      - name: Restore prepared Web toolchain
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - name: Restore pinned compiler and templates
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
-          name: web-toolchain-4.7-emscripten-4.0.11
-          run-id: 34034700056
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/web-input
-      - name: Prepare pinned tools
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt') }}
+      - name: Prepare and verify pinned build dependencies
         run: |
-          tar -xJf "$RUNNER_TEMP/web-input/emsdk-4.0.11-linux.tar.xz" -C "$RUNNER_TEMP"
-          tar -xJf "$RUNNER_TEMP/web-input/godot-4.7-web-templates.tar.xz" -C "$RUNNER_TEMP"
+          python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
           python3 -m venv "$RUNNER_TEMP/web-python"
           "$RUNNER_TEMP/web-python/bin/pip" install --require-hashes -r tools/requirements-build.txt
-          git init "$RUNNER_TEMP/godot-cpp"
-          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
-          git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin 101ae38034304346a46ea9ea84ae156d3e860496
-          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
-          curl -fL --retry 3 'https://downloads.godotengine.org/?flavor=stable&platform=linux.64&slug=linux.x86_64.zip&version=4.7' -o "$RUNNER_TEMP/godot.zip"
-          echo "0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c  $RUNNER_TEMP/godot.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
-          GODOT_BIN="$(find "$RUNNER_TEMP/godot" -type f -name 'Godot*' -print -quit)"
-          chmod +x "$GODOT_BIN"
-          echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
-      - name: Build Web and Linux adapters
-        env:
-          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
-          WEB_TEMPLATE_ROOT: ${{ runner.temp }}/web-templates
-          SCONS_JOBS: "2"
+      - name: Materialize exact editor and Web extension inputs
         run: |
-          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
-          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --compile-only --native-tests
-      - name: Retain build output
+          python3 tools/ci/materialize_lfs.py --expected-source "$(git rev-parse HEAD)" \
+            --output "$RUNNER_TEMP/web-lfs" --allowance-seconds 1200 \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/godot-rapier2d/bin/godot_rapier.wasm \
+            --include godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm
+      - name: Verify build and packaging refusal contracts
+        run: |
+          python3 tools/ci/check_ci_provider_policy.py
+          python3 -m unittest discover -s tools/web -p 'test_*.py'
+      - name: Compile and export exact modern application
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE"
+      - name: Package portable evaluator
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          if [ "$WEB_PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
+          python3 tools/package_web.py --directory "$export_dir" --output "build/evaluators/CyberSand-Web-$WEB_PROFILE.zip"
+      - name: Retain source-matched evaluator and manifests
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
+          path: build/evaluators/*
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Retain toolchain and dependency receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: web-demo-m11-build-${{ github.run_number }}
-          path: build/web-libs
+          name: web-build-evidence-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/web-lfs
+            ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
+            build/web-libs/*.build.json
           retention-days: 30
           if-no-files-found: warn
+
+  chromium-linux:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compat, threaded]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Execute actual extracted Chromium evaluator
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          python3 -m zipfile -e "downloaded/CyberSand-Web-$WEB_PROFILE.zip" extracted
+          python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --output "evidence/chromium-$WEB_PROFILE" --timeout-seconds 600
+      - name: Retain original browser reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-chromium-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error
+
+  firefox-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [compat, threaded]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
+          path: downloaded
+      - name: Execute actual extracted Windows Firefox evaluator
+        env:
+          WEB_PROFILE: ${{ matrix.profile }}
+        run: |
+          python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed
+      - name: Retain original browser reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-firefox-windows-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
+          if-no-files-found: error

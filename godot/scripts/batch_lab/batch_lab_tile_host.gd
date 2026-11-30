@@ -193,6 +193,8 @@ func _begin_drawing() -> void:
 	phase_ms = Time.get_ticks_msec()
 
 func poll() -> void:
+	if simulation_worker != null and simulation_worker.has_method("advance_synchronous"):
+		simulation_worker.advance_synchronous()
 	if phase in ["idle","finished"] or simulation_worker == null: return
 	var update: RefCounted = simulation_worker.take_latest_snapshot(snapshot_serial)
 	if update != null:

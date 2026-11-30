@@ -390,6 +390,21 @@ func _apply() -> void:
 	hide()
 
 func _choose_file(action: String) -> void:
+	if OS.has_feature("web"):
+		var transfer := preload("res://scripts/web_file_transfer.gd")
+		if action == "save":
+			var staged := transfer.temporary_path()
+			if staged.has("error"): _status.text = str(staged.error); return
+			if save_project(staged.path):
+				var error: Error = transfer.download_file(self,staged.path,"architectural-project.json","application/json")
+				_status.text = "Downloaded the complete embedded architectural project." if error == OK else "Browser download failed: " + error_string(error)
+			DirAccess.remove_absolute(staged.path)
+		else:
+			var slot := _import_slot.get_selected_id()
+			var error: Error = transfer.request(self,".json,application/json",MAX_FILE_BYTES,
+				_browser_file_selected.bind(action,slot),func(reason: String) -> void: _status.text = reason)
+			if error != OK: _status.text = "Browser file selection unavailable: " + error_string(error)
+		return
 	_file_action = action
 	_files.file_mode = FileDialog.FILE_MODE_SAVE_FILE if action == "save" else FileDialog.FILE_MODE_OPEN_FILE
 	_files.title = {"save": "Save embedded architectural project", "load": "Load architectural project", "style": "Import declarative architectural style"}[action]
@@ -401,6 +416,14 @@ func _file_selected(path: String) -> void:
 		"save": save_project(path)
 		"load": load_project(path)
 		"style": import_style(path, _import_slot.get_selected_id())
+
+func _browser_file_selected(_filename: String, bytes: PackedByteArray, action: String, slot: int) -> void:
+	var staged := preload("res://scripts/web_file_transfer.gd").stage_bytes(bytes)
+	if staged.has("error"): _status.text = str(staged.error); return
+	match action:
+		"load": load_project(staged.path)
+		"style": import_style(staged.path,slot)
+	DirAccess.remove_absolute(staged.path)
 
 func _read_json(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)

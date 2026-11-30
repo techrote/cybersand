@@ -214,7 +214,11 @@ func _ready() -> void:
 	input_mode.add_item("Direct JSON")
 	input_mode.add_item("Model prompt")
 	input_mode.add_item("Scanline")
-	input_mode.select(1)
+	input_mode.select(0 if OS.has_feature("web") else 1)
+	if OS.has_feature("web"):
+		input_mode.set_item_disabled(1,true)
+		input_mode.set_item_disabled(2,true)
+		input_mode.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	input_mode.item_selected.connect(change_mode)
 	actions.add_child(input_mode)
 	mount_tools(actions)
@@ -265,7 +269,8 @@ func _ready() -> void:
 	protected_row.hide()
 	input.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	input.text = prompt_text
+	input.text = json_text if OS.has_feature("web") else prompt_text
+	if OS.has_feature("web"): previous_mode = 0
 	input.custom_minimum_size.y = 64
 	column.add_child(input)
 	column.add_child(state)
@@ -877,6 +882,8 @@ func mount_provider_controls(column: VBoxContainer) -> void:
 		history.select(0))
 	row.add_child(history)
 	key_button.text = "Key…"
+	key_button.disabled = OS.has_feature("web")
+	if OS.has_feature("web"): key_button.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	key_button.pressed.connect(_open_key_dialog)
 	row.add_child(key_button)
 	var traffic_button := Button.new()
@@ -1067,6 +1074,9 @@ func _show_scaled_window(window: Window, logical_size: Vector2i) -> void:
 	window.popup_centered(preferred)
 
 func _open_key_dialog() -> void:
+	if OS.has_feature("web"):
+		input_error = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
+		return
 	# A nonexclusive dialog can outlive a provider switch. Bind the credential
 	# to the provider named in its title, never to the later menu selection.
 	key_dialog_provider = current_provider
@@ -1076,6 +1086,9 @@ func _open_key_dialog() -> void:
 	key_field.grab_focus()
 
 func _apply_provider_key() -> void:
+	if OS.has_feature("web"):
+		key_field.clear()
+		return
 	if key_dialog_provider.is_empty(): return
 	keys[key_dialog_provider] = key_field.text.strip_edges()
 	provider_credentials_revision += 1
