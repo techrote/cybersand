@@ -11,7 +11,7 @@ $listener.Start()
 Write-Host "CyberSand Web preview: $url"
 Write-Host 'Leave this window open. Press Ctrl+C to stop.'
 if (-not $NoOpen) { Start-Process $url }
-$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.json'='application/json'; '.wasm'='application/wasm'; '.pck'='application/octet-stream'; '.png'='image/png'; '.svg'='image/svg+xml'; '.ico'='image/x-icon'; '.txt'='text/plain'; '.md'='text/plain; charset=utf-8' }
+$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css; charset=utf-8'; '.json'='application/json'; '.wasm'='application/wasm'; '.pck'='application/octet-stream'; '.png'='image/png'; '.svg'='image/svg+xml'; '.ico'='image/x-icon'; '.txt'='text/plain'; '.md'='text/plain; charset=utf-8' }
 try {
     while ($listener.IsListening) {
         $context = $listener.GetContext()

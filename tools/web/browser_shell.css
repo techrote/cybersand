@@ -1,0 +1,71 @@
+/* Browser controls are outside the Godot canvas and do not resize its viewport. */
+#cybersand-browser-tools {
+  position: fixed;
+  z-index: 100;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 24px);
+  color: #e8eff2;
+  font: 13px/1.5 system-ui, sans-serif;
+  color-scheme: dark;
+  text-align: left;
+}
+#cybersand-browser-tools > summary {
+  cursor: pointer;
+  width: max-content;
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 1px solid #477078;
+  border-radius: 5px;
+  background: #142129;
+  color: #b7e8ed;
+  user-select: none;
+}
+#cybersand-browser-tools[open] > summary { margin-bottom: 8px; }
+#cybersand-browser-panel {
+  box-sizing: border-box;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  max-height: min(680px, calc(100dvh - 86px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border: 1px solid #477078;
+  border-radius: 7px;
+  background: #111c24;
+  box-shadow: 0 6px 28px #0008;
+}
+#cybersand-browser-panel h2 { font-size: 17px; margin: 0 0 4px; color: #edf8fa; }
+#cybersand-browser-panel h3 { font-size: 13px; margin: 14px 0 5px; color: #8bd0d8; }
+#cybersand-browser-panel p { margin: 5px 0; }
+#cybersand-browser-panel .cybersand-browser-muted { color: #a5b6bf; }
+#cybersand-browser-panel .cybersand-browser-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#cybersand-browser-panel button, #cybersand-browser-panel select {
+  font: inherit;
+  color: #edf8fa;
+  background: #23343f;
+  border: 1px solid #526e7b;
+  border-radius: 4px;
+  padding: 7px 10px;
+  cursor: pointer;
+  min-height: 34px;
+}
+#cybersand-browser-panel button:hover:not(:disabled) { background: #304a56; }
+#cybersand-browser-panel button:disabled { opacity: .5; cursor: default; }
+#cybersand-browser-tools :focus-visible { outline: 2px solid #a8f1ef; outline-offset: 3px; }
+#cybersand-browser-panel label { display: block; }
+#cybersand-browser-panel select { width: 100%; margin: 5px 0; }
+#cybersand-browser-panel code { font: 11px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+#cybersand-browser-panel details { margin-top: 12px; }
+#cybersand-browser-panel details > summary { cursor: pointer; color: #a5d8df; }
+#cybersand-browser-message { min-height: 1.5em; color: #f4cf8d; }
+#cybersand-browser-profile-message { overflow-wrap: anywhere; }
+#cybersand-browser-panel a { color: #a5e1ea; }
+@media (pointer: coarse) {
+  #cybersand-browser-tools > summary,
+  #cybersand-browser-panel button,
+  #cybersand-browser-panel select { min-height: 44px; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cybersand-browser-tools * { scroll-behavior: auto; }
+}

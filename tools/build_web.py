@@ -15,6 +15,11 @@ import shutil
 import subprocess
 import sys
 
+try:
+    from web.browser_shell import install_browser_shell
+except ModuleNotFoundError:
+    from tools.web.browser_shell import install_browser_shell
+
 ROOT = Path(__file__).resolve().parents[1]
 CPP_REV = "101ae38034304346a46ea9ea84ae156d3e860496"
 GODOT_VERSION = "4.7.stable.official.5b4e0cb0f"
@@ -180,6 +185,8 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
     status = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain=v1",
                              "--untracked-files=all", "--", "godot", "examples/worldgen",
                              "tools/build_web.py", "tools/web/build_profile.json",
+                             "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
+                             "tools/web/browser_shell.css",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
     # New UID sidecars are generated during editor scans. A changed tracked
@@ -493,6 +500,7 @@ def main() -> None:
                 "rapier": "disabled" if args.cellular_only else "0.35.2",
                 "rapier_sha256": None if args.cellular_only else artifact["sha256"],
                 "water_runtime": web_runtime_identity}
+    identity["browser_shell"] = install_browser_shell(output_dir, identity)
     write_goblin_entry(output_dir, identity, exported_native)
     (output_dir / "build-info.json").write_text(json.dumps(identity, indent=2) + "\n")
     (output_dir / "SHA256SUMS").write_text("".join(
