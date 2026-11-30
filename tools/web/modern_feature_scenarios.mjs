@@ -50,13 +50,14 @@ function largestPoseDisplacement(before,after,identity) {
  * The host harness owns browser/process custody, source seals and console gates.
  */
 export async function runModernFeatureScenarios({page,report,output,deadline,
-  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,materialOnly=false}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
   const current = () => page.evaluate(()=>window.cybersand);
   const phase = name => setPhase?.(name);
   report.modern_features ||= [];
   report.modern_scenario={schema:'cybersand-modern-feature-ui-v1',
+    feature_scope:materialOnly?'material-audition-only':'generator-strata-material-audition',
     sha256:scenarioSourceSha256,
     input_scope:'Ordinary mouse, keyboard, browser file chooser and download; page evaluation reads telemetry only'};
 
@@ -106,7 +107,9 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   async function typeField(item,text) {
     await clickItem(item);
     await page.keyboard.press('Control+A');
-    await page.keyboard.insertText(String(text));
+    // Godot's canvas input consumes ordinary key events. Chromium's direct
+    // text insertion does not supply that same keydown/keypress sequence.
+    await page.keyboard.type(String(text));
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     // Filtering is synchronous in Godot, but the read-only observer is sampled.
@@ -150,138 +153,142 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     await page.mouse.move(b.x,b.y,{steps:8});await page.mouse.up();
   }
 
-  // Native generation is accepted only after its real preview, source fence,
-  // installation acknowledgement and subsequent simulation progression.
-  phase('modern-native-generation');
   await setPaused(true);
-  await clickControl(/^New from generator/);
-  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Generate preview'&&!item.disabled));
-  await selectOption(item=>item.options.includes('512 × 512'),text=>text==='512 × 512');
-  await selectOption(item=>item.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
-  await snapshot('modern-generator-form');
-  await clickControl(/^Generate preview$/);
-  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Install into workbench'&&!item.disabled));
-  await snapshot('modern-generator-verified-preview');await capture('07-modern-generator-preview');
-  const generationBefore=(await current()).native.generation;
-  await clickControl(/^Install into workbench$/);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
-    window.cybersand.native.generation>generation,generationBefore,limit(120000));
-  await setPaused(true);
-  const generated=await snapshot('modern-generated-native-world');
-  check('modern-generated-world-source-qualified',generated.extent[0]===512&&generated.extent[1]===512&&
-    generated.generated_map?.sha256?.length===64&&!!generated.generated_map.generator_fingerprint,
-    {extent:generated.extent,provenance:generated.generated_map});
-  await capture('08-modern-generated-world');
-  await setPaused(false);
-  const generatedTick=(await current()).native.tick;
-  await page.waitForFunction(tick=>window.cybersand.native.tick>tick+8,generatedTick,limit(60000));
-  await setPaused(true);
-  const generatedRun=await snapshot('modern-generated-native-progression');
-  check('modern-generated-world-simulates',generatedRun.native.tick>generatedTick+8&&!generatedRun.native.failed);
-  report.modern_features.push({feature:'GEN-007 Deepworks',status:'passed',source:generated.generated_map,
-    scope:'Native preview, source-qualified 512 installation and actual simulation; no broader Gentek parity claim'});
+  if(!materialOnly) {
+    // Native generation is accepted only after its real preview, source fence,
+    // installation acknowledgement and subsequent simulation progression.
+    phase('modern-native-generation');
+    await setPaused(true);
+    await clickControl(/^New from generator/);
+    await waitState(()=>window.cybersand.controls.some(item=>item.text==='Generate preview'&&!item.disabled));
+    await selectOption(item=>item.options.includes('512 × 512'),text=>text==='512 × 512');
+    await selectOption(item=>item.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
+    await snapshot('modern-generator-form');
+    await clickControl(/^Generate preview$/);
+    await waitState(()=>window.cybersand.controls.some(item=>item.text==='Install into workbench'&&!item.disabled));
+    await snapshot('modern-generator-verified-preview');await capture('07-modern-generator-preview');
+    const generationBefore=(await current()).native.generation;
+    await clickControl(/^Install into workbench$/);
+    await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+      window.cybersand.native.generation>generation,generationBefore,limit(120000));
+    await setPaused(true);
+    const generated=await snapshot('modern-generated-native-world');
+    check('modern-generated-world-source-qualified',generated.extent[0]===512&&generated.extent[1]===512&&
+      generated.generated_map?.sha256?.length===64&&!!generated.generated_map.generator_fingerprint,
+      {extent:generated.extent,provenance:generated.generated_map});
+    await capture('08-modern-generated-world');
+    await setPaused(false);
+    const generatedTick=(await current()).native.tick;
+    await page.waitForFunction(tick=>window.cybersand.native.tick>tick+8,generatedTick,limit(60000));
+    await setPaused(true);
+    const generatedRun=await snapshot('modern-generated-native-progression');
+    check('modern-generated-world-simulates',generatedRun.native.tick>generatedTick+8&&!generatedRun.native.failed);
+    report.modern_features.push({feature:'GEN-007 Deepworks',status:'passed',source:generated.generated_map,
+      scope:'Native preview, source-qualified 512 installation and actual simulation; no broader Gentek parity claim'});
 
-  // Keep a portable four-plane authored start, edit only the rear native plane,
-  // advance the actual Play owner, then reopen the exact downloaded scene.
-  phase('modern-strata-authoring');
-  await clickControl(/^Strata Theatre/);
-  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
-  await clickControl(/^Scenes$/);
-  await waitState(()=>window.cybersand.controls.some(item=>/^Load selected example/.test(item.text)&&!item.disabled));
-  await selectOption(item=>item.options.some(text=>text.startsWith('Industrial assembly hall')),
-    text=>text.startsWith('Industrial assembly hall'));
-  const beforeStrata=(await current()).native.generation;
-  await clickControl(/^Load selected example/);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
-    window.cybersand.native.generation>generation&&window.cybersand.strata?.ready,beforeStrata,limit(120000));
-  await clickControl(/^Fit loaded scene$/);
-  await clickControl(/^Close Strata Theatre$/);
-  await setPaused(true);
-  const strataStart=await snapshot('modern-strata-native-scene');
-  check('modern-strata-three-independent-native-decorative-owners',strataStart.strata.enabled&&
-    strataStart.strata.owner.native_world_count===3&&!strataStart.strata.owner.owns_play_world&&
-    strataStart.extent[0]===1024&&strataStart.extent[1]===768,{strata:strataStart.strata,extent:strataStart.extent});
-  await capture('10-modern-strata-scene');
-  const originalScene=await downloadFrom(/^Download start/,'modern-strata-start.cybersand');
-  await clickControl(/^Strata Theatre/);
-  await clickControl(/^Layers$/);
-  await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
-  await clickControl(/^Close Strata Theatre$/);
-  await waitState(()=>window.cybersand.strata?.active==='scripted');
-  await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
-  const beforeRear=await snapshot('modern-strata-before-rear-brush');
-  await canvasStroke();
-  await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
-    beforeRear.strata.owner.layers.scripted.native_revision,limit(60000));
-  const rear=await snapshot('modern-strata-rear-native-edit');
-  check('modern-strata-pointer-edits-native-rear-plane',rear.strata.last_edit_receipt.ok===true&&
-    rear.strata.last_edit_receipt.changed>0&&
-    rear.strata.owner.layers.scripted.revision>beforeRear.strata.owner.layers.scripted.revision,
-    {receipt:rear.strata.last_edit_receipt,owner:rear.strata.owner});
-  check('modern-strata-rear-edit-preserves-play-and-other-planes',
-    rear.native.generation===beforeRear.native.generation&&
-    rear.native.simulation_revision===beforeRear.native.simulation_revision&&
-    ['effects','background'].every(id=>rear.strata.owner.layers[id].native_revision===
-      beforeRear.strata.owner.layers[id].native_revision));
-  await capture('11-modern-strata-rear-painted');
-  await clickControl(/^Strata Theatre/);
-  await clickControl(/^Layers$/);
-  await selectOption(item=>item.options.includes('Rear architecture'),text=>text.startsWith('Play ·'));
-  await clickControl(/^Close Strata Theatre$/);
-  await selectOption(item=>item.options[0]==='Observer / no human pilot',1);
-  await waitState(()=>window.cybersand.workbench.ready);
-  await setPaused(false);
-  const actorBefore=await snapshot('modern-strata-pilot-before-input');
-  const beforeBody=actorBefore.actors?.workbench_bodies?.find(body=>body.instance_id===1);
-  check('modern-strata-actual-physical-body-published',beforeBody?.model==='midge',
-    {body:beforeBody,consumed_sample:actorBefore.actors?.workbench_completed_sample});
-  // The admitted Midge keyboard contract is W/Space propulsion and A/D yaw.
-  // Exercise real upward thrust; never reinterpret yaw as lateral force.
-  await page.keyboard.down('w');
-  try {
-    await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
-  } finally { await page.keyboard.up('w'); }
-  await setPaused(true);
-  await page.waitForFunction(({sample,step})=>
-    window.cybersand.actors.workbench_completed_sample>sample&&
-    window.cybersand.actors.workbench_presentation?.valid&&
-    window.cybersand.actors.workbench_presentation.rapier_step>step,
-    {sample:actorBefore.actors.workbench_completed_sample,step:actorBefore.actors.physical_tick},limit(30000));
-  const moved=await snapshot('modern-strata-pilot-after-input');
-  const afterBody=moved.actors.workbench_bodies.find(body=>body.instance_id===beforeBody.instance_id);
-  const deltaX=afterBody?afterBody.position[0]-beforeBody.position[0]:0;
-  const deltaY=afterBody?afterBody.position[1]-beforeBody.position[1]:0;
-  const displacement=Math.hypot(deltaX,deltaY);
-  check('modern-strata-piloted-rapier-body-progresses',!!afterBody&&deltaY<-.25&&
-    moved.native.tick>actorBefore.native.tick+32&&moved.native.generation===actorBefore.native.generation&&
-    moved.actors.workbench_display.session===actorBefore.actors.workbench_display.session&&
-    moved.actors.workbench_display.epoch===actorBefore.actors.workbench_display.epoch,
-    {instance_id:beforeBody.instance_id,delta_x:deltaX,delta_y:deltaY,displacement,
-      ticks:moved.native.tick-actorBefore.native.tick,input:'W: existing Midge body-axis thrust'});
-  const consumedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_display.instances,
-    moved.actors.workbench_display.instances,'native_instance_id');
-  const presentedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_presentation.poses,
-    moved.actors.workbench_presentation.poses,'slot');
-  check('modern-strata-native-consumed-and-presented-body-progresses',consumedDisplacement>.25&&
-    presentedDisplacement>.25&&moved.actors.workbench_presentation.world_generation===moved.native.generation&&
-    moved.actors.workbench_presentation.poses.some(pose=>pose.selected_step>actorBefore.actors.physical_tick),
-    {consumed_displacement:consumedDisplacement,presented_displacement:presentedDisplacement,
-      consumed_before:actorBefore.actors.workbench_completed_sample,consumed_after:moved.actors.workbench_completed_sample,
-      presentation:moved.actors.workbench_presentation});
-  check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
-  await capture('12-modern-strata-physical-progression');
-  await importFrom(/^Import start/,originalScene.path);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.strata?.ready&&
-    window.cybersand.native.generation>generation,moved.native.generation,limit(120000));
-  await setPaused(true);
-  const restored=await snapshot('modern-strata-original-authored-scene-restored');
-  check('modern-strata-original-four-plane-scene-restored',restored.extent.join(',')===strataStart.extent.join(',')&&
-    restored.strata.planes.every(plane=>{const original=strataStart.strata.planes.find(row=>row.id===plane.id);
-      return original&&plane.revision===original.revision&&plane.rectangles===original.rectangles;}),
-    {before:strataStart.strata.planes,restored:restored.strata.planes});
-  await capture('13-modern-strata-restored');
-  report.modern_features.push({feature:'Strata Theatre and physical actor',status:'passed',
-    scope:'Complete four-plane native scene, actual rear-plane brush, unchanged Play authority during decorative edit, static rear ticks, real keyboard-driven Rapier progression, original authored scene download/import'});
+    // Keep a portable four-plane authored start, edit only the rear native plane,
+    // advance the actual Play owner, then reopen the exact downloaded scene.
+    phase('modern-strata-authoring');
+    await clickControl(/^Strata Theatre/);
+    await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
+    await clickControl(/^Scenes$/);
+    await waitState(()=>window.cybersand.controls.some(item=>/^Load selected example/.test(item.text)&&!item.disabled));
+    await selectOption(item=>item.options.some(text=>text.startsWith('Industrial assembly hall')),
+      text=>text.startsWith('Industrial assembly hall'));
+    const beforeStrata=(await current()).native.generation;
+    await clickControl(/^Load selected example/);
+    await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+      window.cybersand.native.generation>generation&&window.cybersand.strata?.ready,beforeStrata,limit(120000));
+    await clickControl(/^Fit loaded scene$/);
+    await clickControl(/^Close Strata Theatre$/);
+    await setPaused(true);
+    const strataStart=await snapshot('modern-strata-native-scene');
+    check('modern-strata-three-independent-native-decorative-owners',strataStart.strata.enabled&&
+      strataStart.strata.owner.native_world_count===3&&!strataStart.strata.owner.owns_play_world&&
+      strataStart.extent[0]===1024&&strataStart.extent[1]===768,{strata:strataStart.strata,extent:strataStart.extent});
+    await capture('10-modern-strata-scene');
+    const originalScene=await downloadFrom(/^Download start/,'modern-strata-start.cybersand');
+    await clickControl(/^Strata Theatre/);
+    await clickControl(/^Layers$/);
+    await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
+    await clickControl(/^Close Strata Theatre$/);
+    await waitState(()=>window.cybersand.strata?.active==='scripted');
+    await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+    const beforeRear=await snapshot('modern-strata-before-rear-brush');
+    await canvasStroke();
+    await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
+      beforeRear.strata.owner.layers.scripted.native_revision,limit(60000));
+    const rear=await snapshot('modern-strata-rear-native-edit');
+    check('modern-strata-pointer-edits-native-rear-plane',rear.strata.last_edit_receipt.ok===true&&
+      rear.strata.last_edit_receipt.changed>0&&
+      rear.strata.owner.layers.scripted.revision>beforeRear.strata.owner.layers.scripted.revision,
+      {receipt:rear.strata.last_edit_receipt,owner:rear.strata.owner});
+    check('modern-strata-rear-edit-preserves-play-and-other-planes',
+      rear.native.generation===beforeRear.native.generation&&
+      rear.native.simulation_revision===beforeRear.native.simulation_revision&&
+      ['effects','background'].every(id=>rear.strata.owner.layers[id].native_revision===
+        beforeRear.strata.owner.layers[id].native_revision));
+    await capture('11-modern-strata-rear-painted');
+    await clickControl(/^Strata Theatre/);
+    await clickControl(/^Layers$/);
+    await selectOption(item=>item.options.includes('Rear architecture'),text=>text.startsWith('Play ·'));
+    await clickControl(/^Close Strata Theatre$/);
+    await selectOption(item=>item.options[0]==='Observer / no human pilot',1);
+    await waitState(()=>window.cybersand.workbench.ready);
+    await setPaused(false);
+    const actorBefore=await snapshot('modern-strata-pilot-before-input');
+    const beforeBody=actorBefore.actors?.workbench_bodies?.find(body=>body.instance_id===1);
+    check('modern-strata-actual-physical-body-published',beforeBody?.model==='midge',
+      {body:beforeBody,consumed_sample:actorBefore.actors?.workbench_completed_sample});
+    // The admitted Midge keyboard contract is W/Space propulsion and A/D yaw.
+    // Exercise real upward thrust; never reinterpret yaw as lateral force.
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
+    } finally { await page.keyboard.up('w'); }
+    await setPaused(true);
+    await page.waitForFunction(({sample,step})=>
+      window.cybersand.actors.workbench_completed_sample>sample&&
+      window.cybersand.actors.workbench_presentation?.valid&&
+      window.cybersand.actors.workbench_presentation.rapier_step>step,
+      {sample:actorBefore.actors.workbench_completed_sample,step:actorBefore.actors.physical_tick},limit(30000));
+    const moved=await snapshot('modern-strata-pilot-after-input');
+    const afterBody=moved.actors.workbench_bodies.find(body=>body.instance_id===beforeBody.instance_id);
+    const deltaX=afterBody?afterBody.position[0]-beforeBody.position[0]:0;
+    const deltaY=afterBody?afterBody.position[1]-beforeBody.position[1]:0;
+    const displacement=Math.hypot(deltaX,deltaY);
+    check('modern-strata-piloted-rapier-body-progresses',!!afterBody&&deltaY<-.25&&
+      moved.native.tick>actorBefore.native.tick+32&&moved.native.generation===actorBefore.native.generation&&
+      moved.actors.workbench_display.session===actorBefore.actors.workbench_display.session&&
+      moved.actors.workbench_display.epoch===actorBefore.actors.workbench_display.epoch,
+      {instance_id:beforeBody.instance_id,delta_x:deltaX,delta_y:deltaY,displacement,
+        ticks:moved.native.tick-actorBefore.native.tick,input:'W: existing Midge body-axis thrust'});
+    const consumedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_display.instances,
+      moved.actors.workbench_display.instances,'native_instance_id');
+    const presentedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_presentation.poses,
+      moved.actors.workbench_presentation.poses,'slot');
+    check('modern-strata-native-consumed-and-presented-body-progresses',consumedDisplacement>.25&&
+      presentedDisplacement>.25&&moved.actors.workbench_presentation.world_generation===moved.native.generation&&
+      moved.actors.workbench_presentation.poses.some(pose=>pose.selected_step>actorBefore.actors.physical_tick),
+      {consumed_displacement:consumedDisplacement,presented_displacement:presentedDisplacement,
+        consumed_before:actorBefore.actors.workbench_completed_sample,consumed_after:moved.actors.workbench_completed_sample,
+        presentation:moved.actors.workbench_presentation});
+    check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
+    await capture('12-modern-strata-physical-progression');
+    await importFrom(/^Import start/,originalScene.path);
+    await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.strata?.ready&&
+      window.cybersand.native.generation>generation,moved.native.generation,limit(120000));
+    await setPaused(true);
+    const restored=await snapshot('modern-strata-original-authored-scene-restored');
+    check('modern-strata-original-four-plane-scene-restored',restored.extent.join(',')===strataStart.extent.join(',')&&
+      restored.strata.planes.every(plane=>{const original=strataStart.strata.planes.find(row=>row.id===plane.id);
+        return original&&plane.revision===original.revision&&plane.rectangles===original.rectangles;}),
+      {before:strataStart.strata.planes,restored:restored.strata.planes});
+    await capture('13-modern-strata-restored');
+    report.modern_features.push({feature:'Strata Theatre and physical actor',status:'passed',
+      scope:'Complete four-plane native scene, actual rear-plane brush, unchanged Play authority during decorative edit, static rear ticks, real keyboard-driven Rapier progression, original authored scene download/import'});
+
+  }
 
   // Change one actually admitted property, inspect the native effective value,
   // and exercise the original same-runtime profile import/export contract.
@@ -353,6 +360,73 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Material Audition',status:'passed',material:capability.material_id,
     property:capability.property,effective_before:capability.effective,effective_after:desired,
     scope:'Existing native World configuration readback plus same-runtime profile download/import and explicit reapplication'});
+}
+
+/** Focused rerun of the identical Material Audition section after an ordinary
+ * fresh Workbench launch. The default tools route still executes every section.
+ */
+export async function runMaterialAuditionScenario(context) {
+  context.report.qualification_scope='ordinary-material-audition-only; generator and Strata deliberately omitted';
+  return runModernFeatureScenarios({...context,materialOnly:true});
+}
+
+/** Owner diagnostic export through the existing ten-second Engine Lab capture.
+ * This checks original report transport and actual counters, not hardware speed.
+ */
+export async function runEngineCaptureScenario({page,report,output,deadline,
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
+  const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
+  report.qualification_scope='ordinary-engine-lab-capture-and-download; diagnostic correctness, not a performance acceptance threshold';
+  report.engine_capture_scenario={sha256:scenarioSourceSha256,
+    input_scope:'Ordinary mouse, keyboard and original browser download; read-only telemetry'};
+  setPhase?.('engine-lab-original-capture-download');
+  await setPaused(true);
+  await clickControl(/^Place at X\/Y$/);
+  await waitState(()=>window.cybersand.actors?.workbench_bodies?.length>0);
+  await setPaused(false);
+  const before=await snapshot('engine-capture-running-native-world');
+  await clickControl(/^Engine Lab/);
+  await clickControl(/^Measure while I fly$/);
+  await waitState(()=>window.cybersand.controls.some(row=>
+    row.text==='Download latest capture'&&!row.disabled));
+  await capture('engine-lab-capture-ready');
+  const pending=page.waitForEvent('download',limit(30000));
+  await clickControl(/^Download latest capture$/);
+  const event=await pending,path=join(output,'engine-lab-original-capture.json');
+  await event.saveAs(path);
+  const bytes=readFileSync(path),value=JSON.parse(bytes.toString('utf8'));
+  const artifact={file:'engine-lab-original-capture.json',suggested_filename:event.suggestedFilename(),
+    bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+  report.modern_downloads ||= [];report.modern_downloads.push(artifact);
+  check('engine-capture-original-report-downloaded',bytes.length>64&&bytes.length<=64*1024*1024&&
+    value.schema==='engine-lab-001-actual-clock-v1'&&value.input_mode==='manual',artifact);
+  check('engine-capture-measures-completed-native-and-physical-work',
+    value.elapsed_seconds>=8&&value.counts.native_ticks>0&&value.counts.rapier_steps>0&&
+    value.counts.process_frames>0&&value.native_actual_hz>0&&value.rapier_actual_hz>0&&
+    value.after.native_ticks-value.before.native_ticks===value.counts.native_ticks&&
+    value.after.rapier_steps-value.before.rapier_steps===value.counts.rapier_steps,
+    {elapsed_seconds:value.elapsed_seconds,counts:value.counts,
+      scope:'Ten-second diagnostic with the browser UI open; no hardware performance acceptance claim'});
+  const identity=value.settings.web_capture_identity,build=report.build_info;
+  check('engine-capture-preserves-declared-source-and-native-identities',
+    identity?.status==='manifest-declared'&&identity.profile===build.profile&&
+    identity.native.wasm_sha256===build.water_runtime.sha256&&
+    identity.application.inputs_sha256===build.application_inputs_sha256&&
+    identity.application.source_commit===build.source_commit&&
+    identity.application.has_local_changes===build.has_local_changes,
+    {capture_identity:identity,source_commit:build.source_commit,
+      scope:'Original packaged declarations matched independently retained export identities'});
+  const after=await snapshot('engine-capture-native-world-after-download');
+  check('engine-capture-keeps-original-world-and-actor-owner',
+    after.native.generation===before.native.generation&&after.native.tick>before.native.tick&&
+    before.actors.workbench_bodies.every(body=>after.actors.workbench_bodies.some(
+      candidate=>candidate.instance_id===body.instance_id)),
+    {generation:after.native.generation,before_tick:before.native.tick,after_tick:after.native.tick});
+  report.engine_capture={artifact,report:value};
+  await page.keyboard.press('F2');
+  await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
+  check('engine-capture-focused-dialog-returns-to-launcher',true);
 }
 
 /** Optional second route: actual native Gentek composition and staged Architecture.
@@ -737,7 +811,7 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
   report.world_envelopes ||= [];
   report.envelope_scenario={schema:'cybersand-ordinary-world-envelopes-v1',
     sha256:scenarioSourceSha256,
-    scope:'Real GEN-007 preview, installation, pointer painting and simulation in 1024/2048; read-only telemetry'};
+    scope:'Real GEN-007 Deepworks 1024 and native strata-natural 2048 previews, installation, pointer painting and simulation; read-only telemetry'};
 
   async function select(predicate,wanted) {
     const {state,item}=await observedOption(page,deadline,predicate);
@@ -756,15 +830,22 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
   }
 
   for(const side of [1024,2048]) {
+    // Deepworks declares one finite 1024 semantic region. The admitted natural
+    // profile samples global chunks and supports the full 2048 canvas without
+    // enlarging an authored grammar or weakening its bounds fence.
+    const profile=side===2048?'strata-natural':'gen007-deepworks';
     setPhase?.('ordinary-world-envelope-'+side);
     await setPaused(true);await clickControl(/^New from generator/);
     await waitState(()=>window.cybersand.controls.some(row=>row.text==='Generate preview'&&!row.disabled));
     await select(row=>row.options.includes('512 × 512'),text=>text===`${side} × ${side}`);
-    await select(row=>row.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
+    await select(row=>row.options.includes(profile),text=>text===profile);
     const started=Date.now();
     await snapshot(`envelope-${side}-generator-form`);await clickControl(/^Generate preview$/);
     await page.waitForFunction(()=>window.cybersand.controls.some(row=>
-      row.text==='Install into workbench'&&!row.disabled),null,limit(600000));
+      (row.text==='Install into workbench'&&!row.disabled)||
+      (row.type==='Label'&&row.text.startsWith('Refused · '))),null,limit(600000));
+    const refusal=(await current()).controls.find(row=>row.type==='Label'&&row.text.startsWith('Refused · '));
+    if(refusal)throw new Error(`Native ${profile} ${side} preview refused: ${refusal.text}`);
     await snapshot(`envelope-${side}-verified-native-preview`);
     await capture(`envelope-${side}-preview`);
     const beforeInstall=await current(),generation=beforeInstall.native.generation;
@@ -783,7 +864,7 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     const installed=await snapshot(`envelope-${side}-installed`);
     check(`ordinary-${side}-native-generator-installed`,installed.generated_map?.sha256?.length===64&&
       installed.generated_map.receipt_hashes.length>0&&!installed.native.failed,
-      {extent:installed.extent,sha256:installed.generated_map.sha256,
+      {extent:installed.extent,profile,sha256:installed.generated_map.sha256,
         generator_fingerprint:installed.generated_map.generator_fingerprint});
     await select(row=>row.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
     const before=await snapshot(`envelope-${side}-before-brush`),canvas=await page.locator('canvas').boundingBox();
@@ -811,7 +892,7 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     check(`ordinary-${side}-native-simulation-progresses`,progressed.native.tick>tick+16&&!progressed.native.failed);
     await capture(`envelope-${side}-running`);
     const browser=report.observations.at(-1)?.browser||{};
-    report.world_envelopes.push({side,status:'passed',total_ui_ms:Date.now()-started,
+    report.world_envelopes.push({side,profile,status:'passed',total_ui_ms:Date.now()-started,
       brush_acknowledgement_ms:brushAcknowledgementMs,paint_actions:painted.workbench.paint_actions-before.workbench.paint_actions,
       ticks:progressed.native.tick-tick,wasm_linear_memory_bytes:browser.wasm_linear_memory_bytes,
       memory_scope:browser.memory_scope,frame_time_ms:browser.frame_time_ms,

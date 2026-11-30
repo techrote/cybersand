@@ -203,6 +203,21 @@ comparison passed. This is a positive hosted/local comparison; the retained
 independent-path threaded counterexample still prevents a universal deterministic
 byte claim. See [the hosted receipt](checkpoint6-browser-summary.json).
 
+The [checkpoint 028 runtime-delivery ledger](runtime-delivery-028.json)
+independently verifies both successful hosted build artifacts from
+[run 46425586718](https://github.com/techrote/cybersand/actions/runs/46425586718).
+Both native modules, engine modules and Rapier modules exactly match the clean
+local exports; all 118 native compiler inputs also match. Of 1,574 staged
+application inputs, 1,573 match exactly. The sole difference is the generated
+native provenance document: the hosted build records a fresh compile at
+`028f378c4bad681da10eee1bc22a1b1c4dfaa200`, while the local export truthfully
+retains its verified compile at `6cd7c9f2a7090bde8a98e82c2bf2a1f682344cdd`
+and explicit snapshot identity kind. Both source inventories are clean and
+identify the same commit and tree. Their distinct application digests remain
+separate; no browser receipt is relabeled. The ledger records downloaded
+outer-archive and evaluator hashes, package-integrity checks, checksum seals
+and the retained full source inventories.
+
 The [focused desktop regression receipt](desktop-focused-f09.md) adds 14 passing
 existing cases with 1,381 successful checks under the canonical runner. The
 [subsequent profile namespace receipt](desktop-profile-namespaces.json) records

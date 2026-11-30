@@ -32,7 +32,8 @@ def main() -> int:
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','envelopes','goblin','launcher-features'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','engine-capture','envelopes','goblin','launcher-features'),default='workbench')
+    parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
     parser.add_argument('--skip-native-probe',action='store_true',help='Observe ordinary startup without constructing private qualification Worlds')
@@ -45,12 +46,14 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
         parser.error('Browser deadline must be between 30 and 1800 seconds')
-    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','envelopes'):
-        parser.error('--skip-core-interaction applies only to tools, advanced-tools, or envelopes')
+    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','materials','engine-capture','envelopes'):
+        parser.error('--skip-core-interaction applies only to tools, advanced-tools, materials, engine-capture, or envelopes')
     directory, output = args.directory.resolve(), args.output.resolve()
     if (output/'report.json').exists(): parser.error('Use a fresh evidence output directory')
     output.mkdir(parents=True,exist_ok=True)
     identity = verify_export(directory)
+    if args.engine_filesystem_probe and (identity['profile'] != 'compat' or args.without_isolation or args.scenario != 'workbench' or args.observe_only or args.residency_probe or args.memory_probe):
+        parser.error('The isolated engine filesystem regression requires the compatibility export and no application scenario or private probes')
     if args.expect_isolation_refusal and (not args.without_isolation or identity['profile'] != 'threaded'
             or args.scenario != 'workbench' or args.observe_only or args.residency_probe or args.memory_probe):
         parser.error('Isolation refusal requires a threaded export, --without-isolation, and no application scenario/private probe')
@@ -82,7 +85,8 @@ def main() -> int:
     server = ThreadingHTTPServer(('127.0.0.1',0),partial(LoggedHandler,directory=str(served)))
     thread = threading.Thread(target=server.serve_forever,daemon=True)
     thread.start()
-    command = [shutil.which('node') or 'node',str(ROOT/'tools/web/browser_smoke.mjs'),
+    browser_script = 'idbfs_probe.mjs' if args.engine_filesystem_probe else 'browser_smoke.mjs'
+    command = [shutil.which('node') or 'node',str(ROOT/'tools/web'/browser_script),
                '--url',f'http://127.0.0.1:{server.server_port}/','--output',str(output),
                '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
     if args.executable: command += ['--executable',str(args.executable.resolve())]

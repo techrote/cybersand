@@ -191,6 +191,8 @@ func _ready() -> void:
 	size_changed.connect(_sync_window_minimum.bind(self,Vector2i(520,320)))
 	transient = true
 	exclusive = false
+	if OS.has_feature("web"):
+		window_input.connect(_on_browser_window_input.bind(self))
 	close_requested.connect(_close_art_window)
 	visibility_changed.connect(_selection_visibility_changed)
 	var dense := Theme.new()
@@ -1066,6 +1068,10 @@ func _sync_window_minimum(window: Window, logical_minimum: Vector2i) -> void:
 	if window.min_size != scaled: window.min_size = scaled
 
 func _show_scaled_window(window: Window, logical_size: Vector2i) -> void:
+	if OS.has_feature("web"):
+		var navigation := _on_browser_window_input.bind(window)
+		if not window.window_input.is_connected(navigation):
+			window.window_input.connect(navigation)
 	# Traffic and guidance are independently useful windows, often larger than
 	# compact Art. Preserve their preferred size when the actual host can fit
 	# it; clamp to the embedding viewport or native screen, not Art's own box.
@@ -1082,6 +1088,11 @@ func _show_scaled_window(window: Window, logical_size: Vector2i) -> void:
 	if available.x > 0 and available.y > 0:
 		preferred = preferred.min(Vector2i((Vector2(available)*0.9).floor()))
 	window.popup_centered(preferred)
+
+func _on_browser_window_input(event: InputEvent, window: Window) -> void:
+	# Embedded dialogs receive keyboard events in their own viewport. Keep F2
+	# on the shared navigation owner, including persistent-session exit rules.
+	get_node("/root/FeatureNavigation").handle_navigation_input(event,window)
 
 func _open_key_dialog() -> void:
 	if OS.has_feature("web"):

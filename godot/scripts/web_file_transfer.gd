@@ -4,6 +4,7 @@ extends Node
 # closing that owner cancels the request; stale file bytes cannot enter a new
 # scene. Validators remain the existing desktop file readers.
 const Platform = preload("res://scripts/web_platform.gd")
+const WEB_IMPORT_DIRECTORY := "/tmp/cybersand-browser-import"
 var _platform: Node
 var _complete: Callable
 var _failed: Callable
@@ -77,7 +78,11 @@ static func stage_bytes(bytes: PackedByteArray, suffix: String = ".json") -> Dic
 
 static func temporary_path(suffix: String = ".json") -> Dictionary:
 	if suffix not in [".json", ".cybersand", ".png", ".zip", ".jsonl"]: return {"error":"Unsupported browser file suffix."}
-	var directory := "user://browser-import"
+	# IDBFS enumerates user:// before asynchronously reading its remote index.
+	# Deleting a transient chooser/export file during that gap invalidates the
+	# pending sync. Scratch bytes belong to plain MEMFS, outside /userfs; actual
+	# authored files and native persistent profiles retain their existing stores.
+	var directory := WEB_IMPORT_DIRECTORY if OS.has_feature("web") else "user://browser-import"
 	if DirAccess.make_dir_recursive_absolute(directory) != OK:
 		return {"error":"Cannot prepare the selected browser file."}
 	var path := directory.path_join("selected-%d-%s%s" % [Time.get_ticks_usec(), Crypto.new().generate_random_bytes(8).hex_encode(), suffix])

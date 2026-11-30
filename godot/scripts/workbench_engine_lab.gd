@@ -21,6 +21,9 @@ var _default_vsync: int = 1
 var _default_rapier_hz: int = 60
 var _publication_status: Label
 var _single_worker_only: bool = OS.has_feature("web") and not OS.has_feature("threads")
+var _capture_download: Button
+var _capture_download_path := ""
+var _capture_download_mime := "application/json"
 
 # Short field labels must retain a horizontal minimum width. The original
 # HFlowContainer let the label shrink to one glyph and then expanded its
@@ -109,6 +112,8 @@ func mount(controller: Control,wb: Control) -> void:
 	handle_input_locally = true
 	hide()
 	close_requested.connect(hide)
+	if OS.has_feature("web"):
+		window_input.connect(_on_browser_window_input)
 	_default_fps = Engine.max_fps
 	_default_vsync = DisplayServer.window_get_vsync_mode()
 	_default_rapier_hz = Engine.physics_ticks_per_second
@@ -250,12 +255,16 @@ func mount(controller: Control,wb: Control) -> void:
 	_button(pose_trace_buttons,"Trace poses: scripted",func() -> void: start_pose_trace(true))
 	_button(pose_trace_buttons,"Stop trace",finish_pose_trace)
 	_button(controls,"TEST IT → ZIP (automated 2048 Needle / Free & Follow A/B)",launch_test_it)
-	_note(controls,"Writes JSON Lines to the local Godot user-data directory. Captures each Main overlay frame, up to the explicit 12,000-frame buffer; dropped frames are counted.")
+	_note(controls,"Finished captures are available through Download latest capture. Pose traces retain each Main overlay frame up to the explicit 12,000-frame buffer; dropped frames are counted." if OS.has_feature("web") \
+		else "Writes JSON Lines to the local Godot user-data directory. Captures each Main overlay frame, up to the explicit 12,000-frame buffer; dropped frames are counted.")
 	_output = TextEdit.new()
 	_output.editable = false
 	_output.custom_minimum_size.y = 105
 	_output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controls.add_child(_output)
+	if OS.has_feature("web"):
+		_capture_download = _button(controls,"Download latest capture",_download_latest_capture)
+		_capture_download.disabled = true
 	_status = _note(full,"Ready.")
 	var timer := Timer.new()
 	timer.wait_time = 0.5
@@ -326,7 +335,7 @@ func _sample() -> Dictionary:
 
 func configuration() -> Dictionary:
 	var pacing: Dictionary = host.simulation_worker.engine_lab_pixel_pacing()
-	return {"fps_cap":Engine.max_fps,"vsync":int(DisplayServer.window_get_vsync_mode()),
+	var result := {"fps_cap":Engine.max_fps,"vsync":int(DisplayServer.window_get_vsync_mode()),
 		"rapier_target_hz":Engine.physics_ticks_per_second,
 		"pixel_target_hz":pacing.target_hz,"native_wake_on_sample":pacing.sample_wake,
 		"render_target_hz":host.render_snapshot_hz,
@@ -335,6 +344,33 @@ func configuration() -> Dictionary:
 		"rapier_waits_for_native_sample":host.engine_lab_wait_native_sample,
 		"native_workers_current_request":int(ProjectSettings.get_setting("cybersand/native_worker_threads",0)),
 		"native_workers_next_launch":int((_widgets["workers"] as SpinBox).value)}
+	if OS.has_feature("web"):
+		# Included in the clock report's settings and the original pose-trace
+		# header before measurement begins; no manifest reads during tracing.
+		result["web_capture_identity"] = preload("res://scripts/web_capture_identity.gd").read()
+	return result
+
+
+func _offer_capture_download(path: String, mime: String) -> void:
+	if not OS.has_feature("web") or _capture_download == null: return
+	if path.is_empty() or not FileAccess.file_exists(path):
+		_status.text = "Capture completed, but its downloadable file is unavailable."
+		return
+	_capture_download_path = path
+	_capture_download_mime = mime
+	_capture_download.disabled = false
+	_status.text = "Capture ready. Use Download latest capture to keep the original report."
+
+
+func _download_latest_capture() -> void:
+	if not OS.has_feature("web") or _capture_download_path.is_empty(): return
+	var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,
+		_capture_download_path,_capture_download_path.get_file(),_capture_download_mime)
+	_status.text = "Capture download requested." if error == OK \
+		else "Capture download unavailable: " + error_string(error) + ". Try a shorter pose trace if the file exceeds 64 MiB."
+
+func _on_browser_window_input(event: InputEvent) -> void:
+	get_node("/root/FeatureNavigation").handle_navigation_input(event,self)
 
 func start_benchmark(scripted: bool) -> void:
 	if _capturing: return
@@ -378,6 +414,7 @@ func start_benchmark(scripted: bool) -> void:
 		"native_hz":report.native_actual_hz,"rapier_hz":report.rapier_actual_hz,
 		"guard":guard},"  ")
 	_status.text = "Saved "+ProjectSettings.globalize_path(filename) if file != null else "Capture completed, file could not be saved"
+	if OS.has_feature("web") and file != null: _offer_capture_download(filename,"application/json")
 	_capturing = false
 
 # Launch a fresh-proc deterministic suite. This is deliberately separate from
@@ -436,6 +473,8 @@ func finish_pose_trace() -> void:
 		" | frames "+str(report.get("frames",0)) +
 		" | dropped "+str(report.get("dropped",0))) \
 		if report.get("status","")=="saved" else "Pose trace failed: "+JSON.stringify(report)
+	if OS.has_feature("web") and report.get("status","") == "saved":
+		_offer_capture_download(str(report.get("path","")),"application/x-ndjson")
 
 
 func _refresh_publication() -> void:

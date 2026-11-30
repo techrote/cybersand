@@ -19,6 +19,51 @@ has passed automated Windows Firefox and Linux Chromium execution in both
 profiles. The mission continues into advanced feature and performance work;
 an implementation, export or automated pass is not owner acceptance.
 
+## Current delivery checkpoint
+
+At 13:40 UTC the published source is
+`028f378c4bad681da10eee1bc22a1b1c4dfaa200`, tree
+`6b6850e137555fb8bcefd89f3dae61e622be1309`. Both source-matched builds,
+all four core browser/profile jobs and cross-browser native-authority comparison
+passed in [run 46425586718](https://github.com/techrote/cybersand/actions/runs/46425586718).
+Each profile reports `has_local_changes: false`. Each core combination passed
+22 Workbench, 16 persistent-area and 12 isolated Goblin checks. The
+[checkpoint ledger](docs/audits/2026-11-30-web-renaissance/checkpoint9-browser-summary.json)
+retains original report/artifact hashes and explicit failed extended routes;
+the complete workflow is not an all-green aggregate at this checkpoint.
+
+Clean-source Windows Firefox modern tools passed 34 checks: GEN-007 native
+installation, Strata independent-plane authoring and original document restore,
+actual Midge input with live/consumed/presented movement, and Material Audition
+apply/download/reset/import/reapply. The
+[modern-tools record](docs/audits/2026-11-30-web-renaissance/browser-modern-tools.md)
+also contains the independently sealed local Firefox run. Separately,
+[launcher gameplay](docs/audits/2026-11-30-web-renaissance/launcher-gameplay.md)
+passed 35 Chromium compatibility checks and
+[checkpoint transport](docs/audits/2026-11-30-web-renaissance/browser-checkpoint-transport.md)
+passed 29 Firefox compatibility checks on their declared local manifests.
+These local results are not relabeled as hosted clean-source qualification.
+The same clean028 hosted Windows Firefox checkpoint subsequently passed the
+complete 29-check native backup route and 24-check two-tab ownership route.
+Its 1024 generated world installed, accepted an ordinary 2,629-cell material131
+brush and progressed; its 2048 attempt was correctly refused because the
+selected GEN-007 recipe declares a 1024 semantic region. The corrected envelope
+route selects the existing global `strata-natural` profile for 2048.
+
+Extended runs exposed an Art Traffic F2 trap, an actual IDBFS transient-file
+race, Chromium text-entry delivery and Actor initial-terrain readiness timing.
+Corrections and new qualification are in progress. The
+[filesystem causal proof](docs/audits/2026-11-30-web-renaissance/browser-idbfs-scratch.md)
+reproduces the exact legacy ENOENT error and verifies the MEMFS correction in
+both actual browsers. Positive checks within an otherwise failed route remain
+partial evidence, with the original failure retained.
+
+The [runtime delivery ledger](docs/audits/2026-11-30-web-renaissance/runtime-delivery-028.json)
+binds local and hosted packages. Engine, native and Rapier bytes match; all 118
+native compiler inputs and 1,573 of 1,574 application inputs match. The one
+application difference is the truthful compilation/reuse provenance record.
+The compilation commit is never rewritten to imply a rebuild of reused bytes.
+
 ## Accepted baseline and admission
 
 The mission starts from accepted `main` at
@@ -30,7 +75,7 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and at the 13:04 UTC recheck and are not imported. Recheck live
+at mission start and at the 13:30 UTC recheck and are not imported. Recheck live
 main before the final freeze and admit newly accepted changes. Source presence
 is not inferred from a plan or an unresolved donor branch.
 
@@ -83,8 +128,9 @@ The old `web-demo-m11` branch is not the baseline.
   an independent atomic profile; Continue imported profile reopens that copy.
   Existing profiles are retained and missing imports refuse seed regeneration.
   The native transport control passed 61 checks including all-area exact native
-  restoration; ordinary browser transfer qualification is still pending at this
-  implementation checkpoint.
+  restoration. Ordinary Firefox transfer passed 29 checks: original native bytes,
+  corrupt archive refusal, independent-copy restoration, copy evolution/save,
+  fresh-VM continuation and preservation of the default profile.
 - Goblin is a separate, explicit developer entry, `goblin.html`, with a fresh
   in-memory filesystem and checked source/runtime bootstrap. It cannot open a
   normal durable profile. Returning to the product reloads `index.html`.
@@ -241,23 +287,24 @@ modified-source Linux observations, not a substitute for final-source gates.
 
 | Subsystem | Implemented Web path | Strongest completed evidence | Remaining qualification |
 |---|---|---|---|
-| Launcher, shared Workbench, navigation | Current accepted scenes and controls | Clean-source f09 checkpoint in both browser profiles on Windows Firefox and Linux Chromium, including Efficient/Responsive defaults | Owner evaluation and advanced-route final freeze |
+| Launcher, shared Workbench, navigation | Current accepted scenes and controls | Clean-source 028 checkpoint, all four browser/profile core jobs, Efficient/Responsive defaults | Owner evaluation and corrected advanced-route final freeze |
 | Native cellular authority and Wave Flow | Shared synchronous owner; actual C++ WASM | Exact in-browser Current/Wave probes and ordinary painting/ticks | Extended dense-world performance |
 | Native worker pool | Compatibility single worker; threaded native pool | Actual threaded task participation and shutdown; resident restore/cancel/retire returns native owners to baseline | Dense resident-world peak load on owner hardware |
-| Rapier and physical actors | Accepted Rapier WASM; shared main-thread physics | In-browser Rapier probe; 61 native application controls | Ordinary browser actor placement, driving and progression |
-| PUBPRES | Shared immutable publication, fences and submitted mapping | Ordinary browser paint/ticks; desktop pacing/publication/history controls | Browser actor presentation and interaction witnesses |
-| Current materials and editing | Shared material catalogue and native edit transactions | Ordinary browser Sand stroke; 64 native controls including material 131 | Multi-material browser witness, undo and large edits |
-| Material Audition | Shared native prepare/apply and browser profile transport, actual Web runtime identity | 86 native controls and 11 runtime-identity checks; actual Firefox effective-density change and profile download | Complete browser reset/import/reapply and final-source route |
-| Generation and Genteks | Shared generator; inline private preparation on compatibility | Native install/trace/seed controls; actual Firefox GEN-007 preview/install/tick progression | Broader Gentek composition and final-source browser gate |
-| Architecture | Shared native construction, project/style/plan/history transport | 178 native controls across six examples | Actual browser construction and document roundtrip |
-| Strata Theatre | Shared four-plane authoring and presentation | 431 native controls | Browser scene import, play, restore and visual inspection |
-| Exploration | Accepted scenes, native generation and ordinary editing | 77 native controls at 512/1024/2048 | Actual browser route and large-world responsiveness |
-| Ambient | Accepted inhabitants and shared physical integration | 43 actual native behavior checks | Browser inhabitants and gameplay witness |
+| Rapier and physical actors | Accepted Rapier WASM; shared main-thread physics | Rapier probe; 61 native controls; Chromium Needle thrust, buggy/Water, Acrobat and Runner movement | Firefox Runner initial-terrain readiness correction; final-source route |
+| PUBPRES | Shared immutable publication, fences and submitted mapping | Real Firefox Midge input advances live Rapier, consumed sample and presented pose; desktop pacing/publication/history controls | Broader owner-machine responsiveness and final-source route |
+| Current materials and editing | Shared current catalogue and native edit transactions | Ordinary browser Sand/water strokes; 64 native controls including material 131; native effective-density apply/readback | Larger-world ordinary brush envelope and owner visual evaluation |
+| Material Audition | Shared native prepare/apply and browser profile transport, actual Web runtime identity | 86 native controls; clean028 Firefox full apply/download/reset/import/reapply | Chromium ordinary text-entry correction and final-source route |
+| Generation and Genteks | Shared generator; inline private preparation on compatibility | Clean028 Firefox GEN-007 install/progression; advanced route three-Gentek native composition/download positives | Complete corrected advanced route and larger extents |
+| Architecture | Shared native construction, project/style/plan/history transport | 178 native controls; advanced browser route preview/no-write, accepted construction/readback and historical-session import positives | Complete corrected advanced route; imported history never claims fresh native admission |
+| Strata Theatre | Shared four-plane authoring and presentation | 431 native controls; clean028 Firefox independent rear edit, physical progression, original four-plane roundtrip and screenshot witnesses | Broader scenes and owner visual acceptance |
+| Exploration | Accepted scenes, native generation and ordinary editing | 77 native controls at 512/1024/2048; Chromium Deepworks four-plane native progression and district navigation | Ordinary generated 1024/2048 world envelopes and responsiveness |
+| Ambient | Accepted inhabitants and shared physical integration | 43 native checks; advanced browser three-actor handoff preserves IDs/World and executes procedural control/movement | Complete corrected advanced route and broader inhabitant workloads |
 | Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls; clean-source all-four-browser/profile 16-action CONTROL and verified original transcripts | Broader campaigns and owner evaluation |
-| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Clean-source all-four-browser/profile 14-check save/travel/fresh-VM restore with exact all-area hashes/ticks; both engines' storage primitives | Real two-tab application refusal/ownership transfer and dense larger profiles |
+| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Clean028 all-four-browser/profile16; clean028 Windows Firefox two-tab ownership24; both engines' storage primitives | Final-source rerun and dense larger profiles |
+| Evolved checkpoint portability | Original native capsules, bounded CYSPBACK transport, strict validation and independent import profile | Native61, Store156, Workbench265; clean028 Windows Firefox29 including corrupt refusal, exact restore and fresh-VM imported continuation | Final-source rerun and profile-management UI |
 | RAMCACHE | Accepted shared residency, synchronous prefetch where required | Actual 28-check WASM probe in both profiles, six-worker threaded transient ownership; ordinary Firefox area travel | Dense large-area workloads and final-source matrix |
-| Browser files | User-selected imports; validated browser downloads | Actual authored start download and file-chooser import locally | Advanced document formats in browser |
-| Art interfaces | Shared local authoring and native construction; redacted traffic export | Native application controls | Browser dialog/transport witnesses; direct model-service credentials remain unavailable |
+| Browser files | User-selected imports; original validated downloads; temporary files in MEMFS | Clean028 authored-start/malformed refusal; Firefox material and Strata roundtrips; exact IDBFS race proof/correction in both engines | Corrected full advanced import/download run and Engine Lab capture download |
+| Art interfaces | Shared local authoring and native construction; redacted traffic export | Native739 and mounted307 controls; browser local JSON/native edit, offline preview/no-write, explicit native approval and original redacted JSONL positives | Traffic focused-window F2 and transient-file correction require complete rerun; model credentials remain unavailable |
 | ObjectShard M4 | Not admitted: PR #797 is unresolved Draft/HOLD | Live source admission check | Recheck main; include only after acceptance |
 
 ## Reproduction and owner route

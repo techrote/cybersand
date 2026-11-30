@@ -59,6 +59,9 @@ overlapping controls are not combined into an artificial coverage total.
 | `test_web_owner_material_audition` | 86 | Same native/Rapier owners while effective Sand/Oil density changes actual exchange; ambient and manual actor coexistence, explicit reset, saved-start defaults and stale identity refusal |
 | `test_web_owner_art` | 739 | All nine accepted native Art fixtures on the original 2048 atlas, zero-write prediction, separately approved stages, direct/staged native-plane equality, protected regions and exact save/reopen readback; no model requests |
 | Unchanged desktop `test_art_panel_ui` | 307 | Shared Art actions, 520/640 window widths, 1/1.25/1.5 UI scales, collaboration layout, actual native history and cancellation boundaries after the Traffic action move |
+| Unchanged graphical `test_workbench_engine_lab` | 112 | Actual GL framebuffer/client bounds, input marker, native controls and render-owner VSync dispatch after the browser capture adaptation; Linux native display, not browser download acceptance |
+| Unchanged `test_workbench_pose_trace` | 24 | Existing real Main/Rapier pose capture, projected frame payload and original report export after the browser capture adaptation |
+| `test_web_capture_identity` | 14 | Bounded source/runtime declarations, separate native and application identities, dirty/unknown preservation and wrong-profile/malformed refusal; no executing-byte rehash claim |
 | `test_web_native_identity` | 11 | Bounded sealed Web manifest identity; wrong schema, profile or digest refused without a desktop binary fallback |
 | `test_web_goblin_profile` | 13 | Pure bootstrap identity validation and failure without an isolated browser profile |
 | Isolated `goblin_web_owner` | 1,108 | 52 actual adapter actions with synchronous owner and inline private planning |
@@ -99,8 +102,10 @@ That 11-assertion control is retained as
 SHA-256 is `925f1c5d800e268666e398818c1c0e73fc2c8fa8b6f0ad54a56a654c4b7d220d`;
 the executed script SHA-256 is
 `f08105f9c830b164b4da5f41c53c1ae1422e5a6a3a02b6745ef15b91539c30dc`.
-The failed r9 browser record remains failed; the corrected route needs its own
-source-matched browser result.
+The failed r9 browser record remains failed. The later, separately recorded
+[modern tools r10 browser qualification](2026-11-30-web-renaissance/browser-modern-tools.md)
+passed all 34 checks on clean source `028f378c4bad681da10eee1bc22a1b1c4dfaa200`,
+including real W input and independent live, consumed and presented movement.
 
 Engine Lab now shows one read-only native worker in the compatibility browser
 profile, with a visible explanation directing adjustable worker requests to the
@@ -112,6 +117,27 @@ The Water Lab's separate Pool workers field follows the same compatibility
 capability: it visibly stages one worker, remains read-only and leaves actual
 native adoption to the existing Apply transaction. Its threaded and desktop
 controls remain adjustable.
+
+Browser Engine Lab captures now offer an explicit **Download latest capture**
+button after the existing real clock report or pose trace finishes. The original
+JSON/JSONL bytes go through the shared bounded browser download helper. Missing
+files and the 64 MiB transport bound produce visible failure; a browser-local
+path is not presented as an owner-download success. Before measurement starts,
+the report settings record bounded packaged native and application provenance
+declarations, including the native manifest's actual WASM SHA-256 and separate
+application input digest/commit/dirty state. The envelope explicitly does not
+claim to rehash executing WASM bytes. Desktop capture controls and report
+settings remain unchanged. The native controls above are prerequisites; the
+optional `engine-capture` browser scenario separately checks the actual download,
+completed counters, retained identities and focused-window F2 navigation.
+Those three native controls used checkpoint `028f378c4bad681da10eee1bc22a1b1c4dfaa200`
+with the explicit capture changes above. Their retained terminal-log SHA-256
+values are `b1a28102af3f7afe029596ccbaf549c7583dd55abe1dad2383101fd5c5c1149d`
+(graphical layout), `2ff2aa799deb24d469c5864ddf05363fb80b006c5758098f5ffa1b1afcb8de69`
+(pose trace) and `90ed9bba9ff767e6fe02e298a380dfc4c27a9b9e923f3709f58bf585166799b5`
+(declaration validation). The graphical control used Xvfb and the pinned native
+GL renderer; its original log retains the host's missing-ALSA-device startup
+failure and dummy-audio fallback. All 112 application assertions passed.
 
 The Material Audition controller previously attempted to identify every
 non-Windows native library through the Linux `.so` path. A Web export has no
@@ -135,6 +161,12 @@ The first action-row relocation exceeded the existing 520px window inset by
 eight pixels. The unchanged mounted UI control exposed that regression; removing
 only extra action-row gaps retained the buttons' theme padding and passed all
 307 checks. The failed preliminary layout result is retained separately.
+Later actual browser advanced-tool execution completed all 36 positive feature
+checks but failed its final F2 return while Traffic owned the focused embedded
+viewport. Art now explicitly forwards browser input from its own window and
+shown child windows to the existing FeatureNavigation owner, retaining the
+ordinary persistent-session exit rules. The original failed browser records
+remain failed until a separate fresh-source run qualifies that correction.
 
 Goblin shape gestures reconstructed requested camera coordinates, while ordinary
 input uses the last submitted PUBPRES mapping. They now invert that exact
@@ -196,6 +228,10 @@ receipt and source-fingerprint fence as desktop. For a complete four-plane
 scene: **Strata Theatre… → Scenes → Industrial assembly hall → Load selected
 example…**, then **Fit loaded scene**. For actors: select **Place model**, set
 X/Y, and click **Place at X/Y**; **Play / Pause** advances the ordinary owner.
+For an owner-created diagnostic, start Play, open **Engine Lab…**, choose
+**Measure while I fly** or an admitted pose trace, and wait for **Download latest
+capture**. The download contains the original measurement and its declared Web
+source/runtime envelope; benchmark controls remain explicitly experimental.
 
 Browser import/export adapters retain original validated formats for authored
 starts, material baselines, Strata scenes, generation profiles, Architecture

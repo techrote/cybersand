@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
-import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios} from './modern_feature_scenarios.mjs';
+import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios,runMaterialAuditionScenario,runEngineCaptureScenario} from './modern_feature_scenarios.mjs';
 import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
 import {runPersistentBackupScenarios} from './persistent_backup_scenarios.mjs';
 import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
@@ -28,7 +28,7 @@ mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
@@ -541,6 +541,10 @@ try {
     await capture('05-imported-start');
     }
     if(scenario==='tools')await runModernFeatureScenarios({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='materials')await runMaterialAuditionScenario({page,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='engine-capture')await runEngineCaptureScenario({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='advanced-tools')await runAdvancedFeatureScenarios({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});

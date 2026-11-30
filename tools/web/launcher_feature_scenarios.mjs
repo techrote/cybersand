@@ -78,6 +78,28 @@ export async function runLauncherFeatureScenarios({
       window.cybersand.main_paused === wanted && window.cybersand.native?.paused === wanted,
     {frame: state.process_frames, wanted}, 60000);
   };
+  const awaitPhysicalAdmission = async label => {
+    const requested = await snapshot(label + '-physical-admission-requested');
+    // Native reset acknowledgement precedes the budgeted initial collider
+    // install. Ordinary Play may run during that fence, but a native tick is
+    // not proof that a newly created Rapier owner has completed any step.
+    await wait(() => {
+      const state = window.cybersand, actor = state?.actors;
+      return !state.main_paused && !state.native?.paused && !state.native?.failed &&
+        actor?.terrain_ready === true && actor.actor_reset_receipt === 0 &&
+        actor.pending_hard_surface_chunks === 0 && actor.suspended === false &&
+        actor.physical_tick >= 2 && actor.accepted_commands >= 2;
+    });
+    const admitted = await snapshot(label + '-physical-admission-completed');
+    check(label + '-physical-owner-admitted-before-input',
+      admitted.actors.physical_tick >= 2 && admitted.actors.accepted_commands >= 2,
+      {requested: {native: requested.native, actors: requested.actors},
+        admitted: {native: admitted.native, actors: admitted.actors},
+        early_rejected_commands: admitted.actors.rejected_commands,
+        early_last_error: admitted.actors.last_error,
+        scope: 'Absolute early counters/reason are retained. No counter is reset; the following input window requires no additional rejection after actual terrain and physical admission.'});
+    return admitted;
+  };
   const bodyDisplacement = (before, after) => {
     let maximum = 0, matched = 0;
     for (let start = 0; start + 10 < before.length; start += 11) {
@@ -197,8 +219,10 @@ export async function runLauncherFeatureScenarios({
     {native: built.native, bodies: built.actors.body_states});
     await clickControl(/^Play \/ resume$/);
     await wait(() => window.cybersand.main_paused === false && window.cybersand.native?.paused === false);
-    const before = await snapshot('launcher-play-session-before-input');
-    await withKeyUntil('d', tick => window.cybersand.native.tick > tick + 24, before.native.tick);
+    const before = await awaitPhysicalAdmission('launcher-play-session');
+    await withKeyUntil('d', ticks => window.cybersand.native.tick > ticks.native + 24 &&
+      window.cybersand.actors.physical_tick > ticks.physical + 24,
+    {native: before.native.tick, physical: before.actors.physical_tick});
     await pauseMain(true);
     const after = await snapshot('launcher-play-session-after-input');
     const displacement = bodyDisplacement(before.actors.body_states, after.actors.body_states);
@@ -234,8 +258,10 @@ export async function runLauncherFeatureScenarios({
       beforeApply.native.generation);
     // The ordinary Apply action closes its popup after successful admission.
     await pauseMain(false);
-    const before = await snapshot('launcher-actor-before-input');
-    await withKeyUntil('d', tick => window.cybersand.native.tick > tick + 24, before.native.tick);
+    const before = await awaitPhysicalAdmission('launcher-actor');
+    await withKeyUntil('d', ticks => window.cybersand.native.tick > ticks.native + 24 &&
+      window.cybersand.actors.physical_tick > ticks.physical + 24,
+    {native: before.native.tick, physical: before.actors.physical_tick});
     await pauseMain(true);
     const after = await snapshot('launcher-actor-after-input');
     const displacement = bodyDisplacement(before.actors.body_states, after.actors.body_states);

@@ -323,6 +323,16 @@ func _publish_snapshot() -> void:
 							state.actors["physical_tick"] = actor_session.tick
 							state.actors["accepted_commands"] = actor_session.accepted_commands
 							state.actors["rejected_commands"] = actor_session.rejected_commands
+							state.actors["last_error"] = actor_session.last_error
+							state.actors["suspended"] = actor_session._suspended
+							if properties.has("_physical_terrain_ready"):
+								state.actors["terrain_ready"] = scene.get("_physical_terrain_ready")
+							if properties.has("_actor_reset_receipt"):
+								state.actors["actor_reset_receipt"] = scene.get("_actor_reset_receipt")
+							if properties.has("rapier_bridge"):
+								var rapier: Variant = scene.get("rapier_bridge")
+								if is_instance_valid(rapier) and rapier.has_method("pending_hard_surface_chunks"):
+									state.actors["pending_hard_surface_chunks"] = rapier.pending_hard_surface_chunks()
 							if actor_session.bridge is WorkbenchPhysicsBridge:
 								state.actors.merge(_workbench_actor_observation(actor_session,snapshot,scene))
 				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:

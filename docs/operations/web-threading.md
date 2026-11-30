@@ -214,6 +214,22 @@ integration branch push is an explicit qualification trigger. The separate
 [toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
 verified cache rather than publishing an expiring compiler artifact dependency.
 
+Four core browser/profile jobs are complemented by twelve independent feature
+jobs: Windows Firefox compatibility and Linux Chromium threaded each run
+`tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`
+and `persistence-adversarial`. Each job retains original outcomes, screenshots,
+harness sources and export seals even on failure. The three longer authoring
+routes explicitly omit duplicated core interaction; the separate core jobs
+remain required. The Firefox matrix allows two simultaneous feature jobs and
+Chromium one. A positive subset is not an aggregate pass.
+
+The compatibility storage gates also execute `--engine-filesystem-probe` in
+both browsers. That isolated real-engine regression deliberately reproduces the
+old disposable-file IDBFS race, then checks eight MEMFS operations and exact
+durable-file remount. It is not a gameplay or rendering test. Browser chooser
+and transient download staging live outside `/userfs`; native persistent-area
+acknowledgement still uses its separate atomic IndexedDB protocol.
+
 For local execution:
 
 ```sh
@@ -254,6 +270,22 @@ able to advance/save. Only after ordinary Save & Menu releases ownership may
 Retry safely restore the last acknowledged native checkpoint identities. This
 route changes product state through visible controls; it does not modify
 IndexedDB, lock state or native authority through test hooks.
+
+`--scenario persistent-backup` uses the ordinary download/file-picker route to
+refuse a corrupt native archive, restore an exact independent copy, advance and
+save it, resume it in a fresh VM, and verify the original profile is retained.
+The optional focused `materials` and `engine-capture` routes reuse their full
+feature assertions with explicit scope; they do not establish a complete core
+or modern-tools pass.
+
+For an owner-created performance report, start ordinary Workbench Play, open
+**Engine Lab**, run the ten-second capture and select **Download latest capture**.
+A completed pose trace uses the same download control. The original report
+contains measured clock deltas and bounded packaged source/native identity
+declarations. Those declarations do not independently hash the executing module
+or turn a dirty-source run into clean-source qualification. Retain the matching
+`build-info.json`, evaluator and original report. Downloads are user initiated;
+no model-service credentials or telemetry upload is involved.
 
 Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
 time, browser animation-frame intervals, JavaScript heap and allocated WASM
@@ -302,8 +334,9 @@ Rapier trajectory equivalence, or all-platform equality.
 
 ## Acceptance and unresolved limits
 
-Use the [local validation procedure](local-build-and-validation.md) and the
-host guide at `C:/kybersand/docs/BROWSER_VALIDATION.md`, then verify
+Use the [local validation procedure](local-build-and-validation.md), the
+evaluator's `OWNER-TESTING.txt` and the
+[mission handover](../../WEB-RENAISSANCE-001-HANDOVER.md), then verify
 both profiles: actual worker count, native exception rejection, render patches,
 input/menu/pause/reset, level import and replacement-world lifecycle. Physics
 Pit has separate [Rapier acceptance](rapier-2d-migration-runbook.md).

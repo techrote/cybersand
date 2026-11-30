@@ -148,7 +148,11 @@ jobs:
       - name: Verify browser storage ownership and atomic publication
         env:
           WEB_PROFILE: ${{ matrix.profile }}
-        run: node tools/web/storage_probe.mjs --browser chromium --output "evidence/storage-chromium-$WEB_PROFILE.json"
+        run: |
+          node tools/web/storage_probe.mjs --browser chromium --output "evidence/storage-chromium-$WEB_PROFILE.json"
+          if [ "$WEB_PROFILE" = compat ]; then
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$WEB_PROFILE" --browser chromium --engine-filesystem-probe --output "evidence/idbfs-chromium-$WEB_PROFILE" --timeout-seconds 120
+          fi
       - name: Restore exact native persistent areas in a fresh Chromium session
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -194,6 +198,7 @@ jobs:
       - name: Prepare pinned Firefox
         run: |
           npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/web/node_modules/playwright/cli.js install firefox
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -204,12 +209,20 @@ jobs:
           WEB_PROFILE: ${{ matrix.profile }}
         run: |
           python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed
       - name: Verify browser storage ownership and atomic publication
         env:
           WEB_PROFILE: ${{ matrix.profile }}
-        run: node tools/web/storage_probe.mjs --browser firefox --headed true --output "evidence/storage-firefox-$env:WEB_PROFILE.json"
+        run: |
+          node tools/web/storage_probe.mjs --browser firefox --headed true --output "evidence/storage-firefox-$env:WEB_PROFILE.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($env:WEB_PROFILE -eq 'compat') {
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --headed --engine-filesystem-probe --output "evidence/idbfs-firefox-$env:WEB_PROFILE" --timeout-seconds 120
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - name: Restore exact native persistent areas in a fresh Windows Firefox session
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -255,6 +268,7 @@ jobs:
       - name: Prepare pinned Firefox
         run: |
           npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/web/node_modules/playwright/cli.js install firefox
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
