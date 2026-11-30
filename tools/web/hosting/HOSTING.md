@@ -77,7 +77,18 @@ compatibility and threaded failure contracts separately.
 Browser profiles belong to the origin, browser profile, and site-data lifetime.
 A successful Save acknowledges an atomic browser database transaction; eviction
 protection is a separate browser capability. Keep downloaded authored starts for
-portable work. A profile already open in another tab is refused rather than
+portable authoring. **Save & download checkpoint** in Persistent areas downloads
+the original evolved native A/B/C checkpoints. **Open persistent checkpoint** in
+the launcher restores those bytes into a separate profile, preserving the default
+and any earlier imports. **Continue imported profile** resumes the latest imported
+copy after a browser reload. Checkpoints require their exact native runtime, so
+retain the corresponding evaluator ZIP with the download; they are not a
+cross-version migration format.
+
+Compatibility and threaded evaluators keep separate default persistent profiles.
+Continue with the same browser/evaluator and exact origin: `localhost` and
+`127.0.0.1`, or different ports, have different browser storage. A profile already
+open in another tab is refused rather than
 allowing concurrent writers. Private browsing or cleared site data can remove
 the origin's files.
 

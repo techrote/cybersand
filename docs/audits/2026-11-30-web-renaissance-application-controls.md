@@ -49,6 +49,7 @@ overlapping controls are not combined into an artificial coverage total.
 | `test_web_inline_generation` | 159 | GEN-007 graph, planes, hierarchy, seed comparisons, trace and transactional adoption with inline private preparation |
 | Unchanged desktop `test_gen007_workbench` | 166 | Ordinary threaded preparation and responsive transaction controls |
 | `test_web_owner_strata` | 431 | Four-plane native authoring, readback, history, cancellation and read-only fences; original Play material identity retained |
+| `test_web_owner_strata_input` | 11 | Complete Industrial assembly 1024×768 scene, real sampled W thrust on its existing Midge, unchanged owner, native/Rapier progression and modern consumed/presentation progress; legacy body publication remains initial as designed |
 | `test_web_owner_batch` | 272 | 75 native isolated attempts, bounded two active owners and ordinary batch lifecycle |
 | `test_web_owner_architecture` | 178 | Six representative construction examples, native plan application, history and saves |
 | `test_web_owner_ambient` | 43 | Five actual inhabitant phases, material perception, Oil seeking, Water avoidance, ledge timing and population behavior |
@@ -79,6 +80,38 @@ privately, retains the result, and admits it only through the next ordinary
 `_consume_plan()` turn. Busy, cancellation, replacement, source fences and
 close-time cleanup include that pending inline result. Both 1,108-assertion
 Goblin controls and the 64-assertion ordinary paint control passed afterward.
+
+The browser tools r9 actor assertion used the legacy
+`snapshot.current_rigid_body_states` array, which remains at its initial value
+when the modern Workbench publishes through `set_workbench_sample`. It also
+held D while expecting translation, although the accepted Midge controls use
+A/D for yaw and W/Space for body-axis thrust. The full Industrial scene control
+then sampled actual W keyboard input: its same Midge moved from
+`(534, 624.535)` to `(534, 579.463)`, native ticks advanced 5→66, Rapier steps
+10→66, completed modern samples 6→67 and presentation steps 5→66. The legacy
+body array and publication counter stayed unchanged. These observations support
+correcting the browser harness to read live admitted Workbench body identities,
+independent consumed native poses and submitted presentation poses, and to
+exercise the existing thrust input. They do not warrant changing owner semantics.
+
+That 11-assertion control is retained as
+`godot/tests/test_web_owner_strata_input.gd`. Its first recorded terminal log
+SHA-256 is `925f1c5d800e268666e398818c1c0e73fc2c8fa8b6f0ad54a56a654c4b7d220d`;
+the executed script SHA-256 is
+`f08105f9c830b164b4da5f41c53c1ae1422e5a6a3a02b6745ef15b91539c30dc`.
+The failed r9 browser record remains failed; the corrected route needs its own
+source-matched browser result.
+
+Engine Lab now shows one read-only native worker in the compatibility browser
+profile, with a visible explanation directing adjustable worker requests to the
+threaded export. Its disabled Save action also refuses at the callback boundary,
+before creating a preference file. Advanced frequency controls retain their
+existing range; they cannot unlock unsupported compatibility workers. The
+threaded and desktop worker controls retain their existing behavior.
+The Water Lab's separate Pool workers field follows the same compatibility
+capability: it visibly stages one worker, remains read-only and leaves actual
+native adoption to the existing Apply transaction. Its threaded and desktop
+controls remain adjustable.
 
 The Material Audition controller previously attempted to identify every
 non-Windows native library through the Linux `.so` path. A Web export has no
@@ -127,6 +160,7 @@ control and configures `tests/support/web_owner_controls.gd`:
 godot --headless --path godot --script res://tests/test_web_owner_paint.gd
 godot --headless --path godot --script res://tests/test_web_owner_generation.gd
 godot --headless --path godot --script res://tests/test_web_owner_strata.gd
+godot --headless --path godot --script res://tests/test_web_owner_strata_input.gd
 godot --headless --path godot --script res://tests/test_web_owner_ambient.gd
 godot --headless --path godot --script res://tests/test_web_owner_exploration.gd
 godot --headless --path godot --script res://tests/test_web_owner_material_audition.gd

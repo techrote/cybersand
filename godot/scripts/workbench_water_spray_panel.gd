@@ -20,6 +20,7 @@ var _wave := CheckButton.new()
 var _studio_solver := OptionButton.new()
 var _wave_preset := OptionButton.new()
 var _worker_threads := SpinBox.new()
+var _single_worker_only := OS.has_feature("web") and not OS.has_feature("threads")
 var _wave_status := Label.new()
 var _wave_dialog_status := Label.new()
 var _wave_notice := Label.new()
@@ -213,14 +214,25 @@ func build(owner: Control, parent: Control, row_factory: Callable, jet_point: Ca
 	workers_label.text = "Pool workers"
 	row.add_child(workers_label)
 	_worker_threads.min_value = 1
-	_worker_threads.max_value = 32
+	_worker_threads.max_value = 1 if _single_worker_only else 32
+	_worker_threads.editable = not _single_worker_only
 	_worker_threads.step = 1
 	_worker_threads.custom_minimum_size.x = 66
+	if _single_worker_only:
+		# This stages the declared compatibility profile; the ordinary Apply
+		# transaction remains responsible for native owner adoption.
+		host.workbench_water_options["workbench_worker_threads"] = 1
 	_worker_threads.value = int(host.workbench_water_options.get("workbench_worker_threads",1))
-	_worker_threads.tooltip_text = "Requested native pool size for Apply solver / tuning or an explicit Load (1–32). Native status reports useful participants separately. This setting applies to every solver."
+	_worker_threads.tooltip_text = "The compatibility export uses one native worker. Open the threaded export to choose another pool size." if _single_worker_only \
+		else "Requested native pool size for Apply solver / tuning or an explicit Load (1–32). Native status reports useful participants separately. This setting applies to every solver."
 	_worker_threads.value_changed.connect(func(value: float) -> void:
 		host.workbench_water_options["workbench_worker_threads"] = int(value))
 	row.add_child(_worker_threads)
+	if _single_worker_only:
+		var capability := Label.new()
+		capability.text = "Compatibility profile: one native worker. The threaded export supports configurable pools."
+		capability.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		solver_surface.add_child(capability)
 	_wave_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_wave_status.max_lines_visible = 3
 	status_surface.add_child(_wave_status)

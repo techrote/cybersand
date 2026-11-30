@@ -5,7 +5,7 @@ profiles compile the accepted current C++ source inventory. Actual Chromium
 execution passed the bounded authority, worker, continuation and memory
 envelope probes below. This audit does not claim ordinary gameplay performance,
 complete visual acceptance, or the owner's Windows/GPU acceptance. The main
-browser campaign qualifies ordinary interaction separately.
+browser campaign qualifies ordinary interaction separately. The [launcher gameplay receipt](launcher-gameplay.md) additionally qualifies five actual launcher routes with 35 successful checks on Chromium compatibility.
 
 ## Source and runtime identity
 

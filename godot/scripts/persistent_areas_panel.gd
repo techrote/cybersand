@@ -5,6 +5,7 @@ signal travel_requested(area_id: String)
 signal ahead_requested(ticks: int)
 signal catch_up_requested
 signal save_requested
+signal checkpoint_download_requested
 signal exit_requested
 signal cancel_requested
 signal retry_requested
@@ -27,6 +28,7 @@ var _preset := OptionButton.new()
 var _ahead: Button
 var _catch_up: Button
 var _save: Button
+var _download: Button
 var _retry: Button
 var _recovery: Button
 var _recoverable_save: Button
@@ -95,6 +97,9 @@ func _ready() -> void:
 	_ahead.name = "SimulateAhead"
 	_catch_up = _button(controls,"Pay catch-up debt",func() -> void: catch_up_requested.emit())
 	_save = _button(controls,"Save all areas",func() -> void: save_requested.emit())
+	if OS.has_feature("web"):
+		_download = _button(controls,"Save & download checkpoint",func() -> void: checkpoint_download_requested.emit())
+		_download.tooltip_text = "Waits for all native areas to be durably saved, then downloads their original checkpoint bytes. Open from the launcher as a separate copy with the exact same native runtime. Maximum 64 MiB."
 	_retry = _button(controls,"Retry safely",func() -> void: retry_requested.emit())
 	_recovery = _button(controls,"Recover previous save",func() -> void: recovery_requested.emit())
 	_recoverable_save = _button(controls,"Save recoverable areas",func() -> void: recoverable_save_requested.emit())
@@ -278,6 +283,7 @@ func update_state(state: Dictionary) -> void:
 	var browser_profile := str(state.get("browser_profile",""))
 	if not browser_profile.is_empty():
 		_identity.text += " · Web " + ("threaded" if browser_profile=="threaded" else "compatibility")
+		if bool(state.get("imported_profile",false)): _identity.text += " · Imported copy"
 	for id: String in _area_buttons:
 		_area_buttons[id].disabled = busy or not ready or id == area_id
 	_clock.text = "Game %.2f s · Area %.2f s · Debt %.2f s" % [
@@ -288,6 +294,7 @@ func update_state(state: Dictionary) -> void:
 	_preset.disabled = busy or not ready
 	_catch_up.disabled = busy or not ready or int(state.get("debt_ticks",0)) == 0
 	_save.disabled = busy or not ready
+	if _download!=null: _download.disabled = busy or not ready
 	_retry.visible = not ready and not busy
 	_recovery.visible = not ready and not busy and bool(state.get("recovery_available",false))
 	_recoverable_save.visible = not busy and bool(state.get("recoverable_save_available",false))
@@ -348,7 +355,8 @@ func _refresh_details() -> void:
 	])
 	if not str(state.get("browser_profile","")).is_empty():
 		lines.append("The default browser compatibility and threaded profiles keep separate saved worlds at the same website address. Reopen the same evaluator and address to continue its saved world. Exact runtime compatibility is still required; another runtime's checkpoint is never translated or replaced.")
-		lines.append("Changing the hostname or port opens a different browser storage origin. Clearing site data removes its stored profiles. Keep portable authored-start downloads for the formats they support.")
+		lines.append("Changing the hostname or port opens a different browser storage origin. Clearing site data removes its stored profiles. Save & download checkpoint copies the acknowledged native state of all three areas (maximum 64 MiB). Open that file from the launcher as an independent copy using this exact native runtime; existing profiles are retained.")
+		lines.append("Continue imported profile reopens the latest imported copy in this browser. The ordinary Persistent areas button still opens its original default profile. Authored-start downloads retain their separate starting-layout meaning.")
 	var areas: Dictionary = state.get("areas",{})
 	for area: Dictionary in Fixtures.AREAS:
 		var record: Dictionary = areas.get(area.id,{})

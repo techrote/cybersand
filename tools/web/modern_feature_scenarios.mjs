@@ -35,6 +35,17 @@ async function observedOption(page,deadline,predicate) {
   throw new Error('Required enabled option control did not appear in the observed UI');
 }
 
+function largestPoseDisplacement(before,after,identity) {
+  let maximum=0;
+  for(const previous of before||[]) {
+    const next=after?.find(row=>String(row[identity])===String(previous[identity]));
+    if(next&&previous.position?.length===2&&next.position?.length===2)
+      maximum=Math.max(maximum,Math.hypot(next.position[0]-previous.position[0],
+        next.position[1]-previous.position[1]));
+  }
+  return maximum;
+}
+
 /** Ordinary Godot UI scenarios. All page evaluation is read-only telemetry.
  * The host harness owns browser/process custody, source seals and console gates.
  */
@@ -221,21 +232,42 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   await waitState(()=>window.cybersand.workbench.ready);
   await setPaused(false);
   const actorBefore=await snapshot('modern-strata-pilot-before-input');
-  check('modern-strata-actual-physical-body-published',actorBefore.actors?.body_states?.length>=11);
-  await page.keyboard.down('d');
+  const beforeBody=actorBefore.actors?.workbench_bodies?.find(body=>body.instance_id===1);
+  check('modern-strata-actual-physical-body-published',beforeBody?.model==='midge',
+    {body:beforeBody,consumed_sample:actorBefore.actors?.workbench_completed_sample});
+  // The admitted Midge keyboard contract is W/Space propulsion and A/D yaw.
+  // Exercise real upward thrust; never reinterpret yaw as lateral force.
+  await page.keyboard.down('w');
   try {
     await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
-  } finally { await page.keyboard.up('d'); }
+  } finally { await page.keyboard.up('w'); }
   await setPaused(true);
+  await page.waitForFunction(({sample,step})=>
+    window.cybersand.actors.workbench_completed_sample>sample&&
+    window.cybersand.actors.workbench_presentation?.valid&&
+    window.cybersand.actors.workbench_presentation.rapier_step>step,
+    {sample:actorBefore.actors.workbench_completed_sample,step:actorBefore.actors.physical_tick},limit(30000));
   const moved=await snapshot('modern-strata-pilot-after-input');
-  const beforeBodies=actorBefore.actors.body_states,afterBodies=moved.actors.body_states;
-  const firstId=beforeBodies[0];let bodyAt=-1;
-  for(let i=0;i<afterBodies.length;i+=11)if(afterBodies[i]===firstId){bodyAt=i;break;}
-  const deltaX=bodyAt<0?0:afterBodies[bodyAt+1]-beforeBodies[1];
-  const deltaY=bodyAt<0?0:afterBodies[bodyAt+2]-beforeBodies[2];
+  const afterBody=moved.actors.workbench_bodies.find(body=>body.instance_id===beforeBody.instance_id);
+  const deltaX=afterBody?afterBody.position[0]-beforeBody.position[0]:0;
+  const deltaY=afterBody?afterBody.position[1]-beforeBody.position[1]:0;
   const displacement=Math.hypot(deltaX,deltaY);
-  check('modern-strata-piloted-rapier-body-progresses',bodyAt>=0&&deltaX>.25&&moved.native.tick>actorBefore.native.tick+32,
-    {body_id:firstId,delta_x:deltaX,delta_y:deltaY,displacement,ticks:moved.native.tick-actorBefore.native.tick});
+  check('modern-strata-piloted-rapier-body-progresses',!!afterBody&&deltaY<-.25&&
+    moved.native.tick>actorBefore.native.tick+32&&moved.native.generation===actorBefore.native.generation&&
+    moved.actors.workbench_display.session===actorBefore.actors.workbench_display.session&&
+    moved.actors.workbench_display.epoch===actorBefore.actors.workbench_display.epoch,
+    {instance_id:beforeBody.instance_id,delta_x:deltaX,delta_y:deltaY,displacement,
+      ticks:moved.native.tick-actorBefore.native.tick,input:'W: existing Midge body-axis thrust'});
+  const consumedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_display.instances,
+    moved.actors.workbench_display.instances,'native_instance_id');
+  const presentedDisplacement=largestPoseDisplacement(actorBefore.actors.workbench_presentation.poses,
+    moved.actors.workbench_presentation.poses,'slot');
+  check('modern-strata-native-consumed-and-presented-body-progresses',consumedDisplacement>.25&&
+    presentedDisplacement>.25&&moved.actors.workbench_presentation.world_generation===moved.native.generation&&
+    moved.actors.workbench_presentation.poses.some(pose=>pose.selected_step>actorBefore.actors.physical_tick),
+    {consumed_displacement:consumedDisplacement,presented_displacement:presentedDisplacement,
+      consumed_before:actorBefore.actors.workbench_completed_sample,consumed_after:moved.actors.workbench_completed_sample,
+      presentation:moved.actors.workbench_presentation});
   check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
   await capture('12-modern-strata-physical-progression');
   await importFrom(/^Import start/,originalScene.path);
@@ -570,30 +602,32 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   await snapshot('advanced-actor-passive-controller-selected');
   await option(controllerChoice,'Procedural NPC / Ambient');
   const handoffAfter=await snapshot('advanced-actor-ambient-controller-restored');
-  const bodyIds=state=>state.actors.body_states.filter((_value,index)=>index%11===0);
+  const bodyIds=state=>state.actors.workbench_bodies.map(body=>body.instance_id);
   check('advanced-actor-live-controller-handoff-preserves-native-bodies',
     handoffAfter.native.generation===handoffBefore.native.generation&&
-    JSON.stringify(bodyIds(handoffAfter))===JSON.stringify(bodyIds(handoffBefore)),
+    JSON.stringify(bodyIds(handoffAfter))===JSON.stringify(bodyIds(handoffBefore))&&
+    handoffAfter.actors.workbench_display.session===handoffBefore.actors.workbench_display.session&&
+    handoffAfter.actors.workbench_display.epoch===handoffBefore.actors.workbench_display.epoch,
     {generation:handoffAfter.native.generation,bodies:bodyIds(handoffAfter)});
   const ambientBefore=await snapshot('advanced-ambient-policy-before-play');
   const beforeStatus=ambientBefore.controls.find(row=>row.type==='Label'&&/Accepted \d+ \/ refused \d+/.test(row.text));
   const acceptedBefore=Number(beforeStatus?.text.match(/Accepted (\d+)/)?.[1]??0);
-  check('advanced-ambient-native-physical-bodies-published',ambientBefore.actors?.body_states?.length>=33);
+  check('advanced-ambient-native-physical-bodies-published',ambientBefore.actors?.workbench_bodies?.length===3);
   await clickControl(/^Close$/);await setPaused(false);
   const ambientTick=(await current()).native.tick;
   await page.waitForFunction(tick=>window.cybersand.native.tick>tick+48,ambientTick,limit(120000));
   await setPaused(true);
   const ambientMoved=await snapshot('advanced-ambient-native-progression');
-  let displacement=0;
-  for(let beforeAt=0;beforeAt<ambientBefore.actors.body_states.length;beforeAt+=11) {
-    const previous=ambientBefore.actors.body_states;
-    const after=ambientMoved.actors.body_states;
-    for(let afterAt=0;afterAt<after.length;afterAt+=11)if(previous[beforeAt]===after[afterAt])
-      displacement=Math.max(displacement,Math.hypot(after[afterAt+1]-previous[beforeAt+1],
-        after[afterAt+2]-previous[beforeAt+2]));
-  }
-  check('advanced-ambient-actual-rapier-progression',displacement>.25&&ambientMoved.native.tick>ambientTick+48,
-    {maximum_body_displacement:displacement,ticks:ambientMoved.native.tick-ambientTick});
+  const displacement=largestPoseDisplacement(ambientBefore.actors.workbench_bodies,
+    ambientMoved.actors.workbench_bodies,'instance_id');
+  const ambientPresented=largestPoseDisplacement(ambientBefore.actors.workbench_presentation.poses,
+    ambientMoved.actors.workbench_presentation.poses,'slot');
+  check('advanced-ambient-actual-rapier-progression',displacement>.25&&ambientMoved.native.tick>ambientTick+48&&
+    ambientMoved.actors.workbench_completed_sample>ambientBefore.actors.workbench_completed_sample&&
+    ambientMoved.actors.workbench_presentation.valid&&ambientPresented>.25,
+    {maximum_body_displacement:displacement,maximum_presented_displacement:ambientPresented,
+      ticks:ambientMoved.native.tick-ambientTick,
+      consumed_samples:ambientMoved.actors.workbench_completed_sample-ambientBefore.actors.workbench_completed_sample});
   await clickControl(/^Configuration/);await clickControl(/^Controllers$/);
   await page.waitForFunction(before=>window.cybersand.controls.some(row=>row.type==='Label'&&
     Number(row.text.match(/Accepted (\d+) \/ refused 0/)?.[1]??0)>before),acceptedBefore,limit(30000));
@@ -733,16 +767,19 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
       row.text==='Install into workbench'&&!row.disabled),null,limit(600000));
     await snapshot(`envelope-${side}-verified-native-preview`);
     await capture(`envelope-${side}-preview`);
-    const generation=(await current()).native.generation;
+    const beforeInstall=await current(),generation=beforeInstall.native.generation;
     await clickControl(/^Install into workbench$/);
     await page.waitForFunction(({generation,side})=>window.cybersand.workbench.ready&&
       window.cybersand.native.generation>generation&&window.cybersand.extent[0]===side&&
       window.cybersand.extent[1]===side,{generation,side},limit(180000));
     await setPaused(true);
-    const beforeOverview=(await current()).last_uploaded_render_snapshot_serial;
-    await select(row=>row.options.includes('Overview'),text=>text==='Overview');
+    // World replacement forces a new render publication and the shared owner
+    // keeps its serial monotonic across replacements. Camera changes only
+    // transform that existing full-canvas texture (shared_workbench._set_view);
+    // a paused Overview selection must not demand another native publication.
     await page.waitForFunction(serial=>window.cybersand.last_uploaded_render_snapshot_serial>serial,
-      beforeOverview,limit(120000));
+      beforeInstall.last_uploaded_render_snapshot_serial,limit(120000));
+    await select(row=>row.options.includes('Overview'),text=>text==='Overview');
     const installed=await snapshot(`envelope-${side}-installed`);
     check(`ordinary-${side}-native-generator-installed`,installed.generated_map?.sha256?.length===64&&
       installed.generated_map.receipt_hashes.length>0&&!installed.native.failed,

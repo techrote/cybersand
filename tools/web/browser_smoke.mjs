@@ -9,6 +9,7 @@ import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
 import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios} from './modern_feature_scenarios.mjs';
 import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
+import {runPersistentBackupScenarios} from './persistent_backup_scenarios.mjs';
 import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
 
 const args = new Map();
@@ -27,14 +28,14 @@ mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','launcher_feature_scenarios.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -342,6 +343,18 @@ try {
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
     const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);
+    check('no-engine-browser-console-errors',errors.length===0,{errors});
+    report.status='passed';
+  }
+  else if(scenario==='persistent-backup') {
+    report.core_interaction={omitted:true,reason:'Separate evolved native checkpoint transport campaign; no ordinary Workbench authored-start roundtrip claim'};
+    await runPersistentBackupScenarios({page,report,output,deadline,
+      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
+    const isTeardown=item=>browserName==='firefox'&&item.phase==='intentional-reload'&&
+      item.text==='[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+    report.navigation_teardown_messages=report.console.filter(isTeardown);
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&!isTeardown(item));
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }

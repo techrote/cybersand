@@ -8,6 +8,7 @@ on:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
       - tools/build_web.py
+      - tools/web_browser_smoke.py
       - tools/web/**
       - tools/package_web.py
       - tools/serve_web.py
@@ -19,6 +20,7 @@ on:
     paths:
       - .github/workflows/web-demo.yml
       - tools/build_web.py
+      - tools/web_browser_smoke.py
       - tools/web/**
       - tools/package_web.py
       - tools/serve_web.py
@@ -79,6 +81,12 @@ jobs:
         run: |
           source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
           "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE"
+      - name: Verify original native checkpoint archive contracts
+        if: matrix.profile == 'compat'
+        shell: bash
+        run: |
+          mkdir -p build/qualification
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -103,6 +111,7 @@ jobs:
             ${{ runner.temp }}/web-lfs
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
             build/web-libs/*.build.json
+            build/qualification/web-profile-archive.log
           retention-days: 90
           if-no-files-found: warn
 
@@ -227,6 +236,96 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+  extended-firefox-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-compat-${{ github.sha }}
+          path: downloaded
+      - name: Execute independent ordinary feature route in Windows Firefox
+        env:
+          WEB_SCENARIO: ${{ matrix.scenario }}
+        run: |
+          python -m zipfile -e downloaded/CyberSand-Web-compat.zip extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $scenarioArguments = @('--directory', 'extracted/CyberSand-Web-compat', '--browser', 'firefox', '--headed', '--scenario', $env:WEB_SCENARIO, '--skip-native-probe', '--timeout-seconds', '1200', '--output', "evidence/extended-firefox-compat-$env:WEB_SCENARIO", '--observation-note', 'Independent ordinary feature route; exact-source native probes and basic brush/file coverage are supplied by the separate core browser jobs.')
+          if ($env:WEB_SCENARIO -in @('tools', 'advanced-tools', 'envelopes')) { $scenarioArguments += '--skip-core-interaction' }
+          python tools/web_browser_smoke.py @scenarioArguments
+      - name: Retain exact source, original feature results and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-extended-firefox-compat-${{ matrix.scenario }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  extended-chromium-linux:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cybersand-web-threaded-${{ github.sha }}
+          path: downloaded
+      - name: Execute independent ordinary feature route in Linux Chromium
+        env:
+          WEB_SCENARIO: ${{ matrix.scenario }}
+        shell: bash
+        run: |
+          python3 -m zipfile -e downloaded/CyberSand-Web-threaded.zip extracted
+          scenario_args=()
+          case "$WEB_SCENARIO" in tools|advanced-tools|envelopes) scenario_args+=(--skip-core-interaction);; esac
+          python3 tools/web_browser_smoke.py --directory extracted/CyberSand-Web-threaded --browser chromium \
+            --scenario "$WEB_SCENARIO" --skip-native-probe --timeout-seconds 1200 \
+            --output "evidence/extended-chromium-threaded-$WEB_SCENARIO" \
+            --observation-note 'Independent ordinary feature route; exact-source native probes and basic brush/file coverage are supplied by the separate core browser jobs.' \
+            "${scenario_args[@]}"
+      - name: Retain exact source, original feature results and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-extended-chromium-threaded-${{ matrix.scenario }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
   native-authority-parity:
     needs: [chromium-linux, firefox-windows]
     runs-on: ubuntu-24.04
@@ -235,7 +334,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: web-*-${{ github.run_attempt }}
+          pattern: web-chromium-*-${{ github.run_attempt }}
+          path: browser-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: web-firefox-windows-*-${{ github.run_attempt }}
           path: browser-evidence
       - name: Compare exact native authority across both engines and profiles
         run: |

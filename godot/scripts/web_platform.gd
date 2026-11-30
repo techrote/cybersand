@@ -10,6 +10,8 @@ signal storage_sync_requested
 signal storage_capabilities_changed(capabilities: Dictionary)
 
 const MAX_IMPORT_BYTES := 64 * 1024 * 1024
+const MAX_OBSERVED_ACTORS := 64
+const WorkbenchPhysicsBridge = preload("res://scripts/workbench_physics_bridge.gd")
 const BRIDGE_SCRIPT := """
 (() => {
   if (window.CyberSandPlatform) return;
@@ -243,7 +245,7 @@ func _publish_snapshot() -> void:
 			state["launcher_feature"] = scene.call("web_feature_observation")
 		var properties: Dictionary = {}
 		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
-		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_world_generation", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
 			if properties.has(field): state[field] = scene.get(field)
 		if _test_mode and properties.has("pending_microscenario_apply"):
 			var pending: Variant = scene.get("pending_microscenario_apply")
@@ -321,6 +323,8 @@ func _publish_snapshot() -> void:
 							state.actors["physical_tick"] = actor_session.tick
 							state.actors["accepted_commands"] = actor_session.accepted_commands
 							state.actors["rejected_commands"] = actor_session.rejected_commands
+							if actor_session.bridge is WorkbenchPhysicsBridge:
+								state.actors.merge(_workbench_actor_observation(actor_session,snapshot,scene))
 				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
 					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
 				_sample_tick = snapshot.tick_index
@@ -331,6 +335,50 @@ func _publish_snapshot() -> void:
 			_collect_controls(scene, controls)
 			state["controls"] = controls
 	_bridge.publish(JSON.stringify(state))
+
+
+static func _workbench_actor_observation(session: Variant, snapshot: Variant, host: Node) -> Dictionary:
+	# Modern Workbench publishes completed samples independently of the legacy
+	# current_rigid_body_states array. Observe each boundary separately; never
+	# request a new sample or issue an input lease to make a test progress.
+	var bodies: Array = []
+	for definition: Dictionary in session._definitions:
+		if bodies.size() >= MAX_OBSERVED_ACTORS: break
+		var observed: Dictionary = session.workbench_actor_state(int(definition.instance_id))
+		if observed.is_empty(): continue
+		var position: Vector2 = observed.position
+		var velocity: Vector2 = observed.linear_velocity
+		bodies.append({"instance_id":observed.instance_id,"model":observed.model,
+			"position":[position.x,position.y],"linear_velocity":[velocity.x,velocity.y],
+			"rotation":observed.rotation,"control_generation":observed.control_generation})
+	var source: Dictionary = snapshot.lab_context.get("workbench_display",{})
+	var display: Dictionary = {}
+	for key: String in ["session","epoch","sample_tick","tick","revision","world_generation"]:
+		if source.has(key): display[key] = source[key]
+	var instances: Array = []
+	for id: Variant in source.get("instances",{}):
+		if instances.size() >= MAX_OBSERVED_ACTORS: break
+		var row: Dictionary = source.instances[id]
+		var pose: Transform2D = row.pose
+		instances.append({"native_instance_id":id,"position":[pose.origin.x,pose.origin.y],
+			"rotation":pose.get_rotation(),"sample":row.sample,"generation":row.generation})
+	display["instances"] = instances
+	var frame: Dictionary = host.workbench_presentation_frame
+	var presentation: Dictionary = {}
+	for key: String in ["policy","valid","world_generation","rapier_step","native_tick","material_revision","upload_serial","actor_authority"]:
+		if frame.has(key): presentation[key] = frame[key]
+	var presented: Array = []
+	for slot: Variant in frame.get("poses",{}):
+		if presented.size() >= MAX_OBSERVED_ACTORS: break
+		var pose: Transform2D = frame.poses[slot]
+		presented.append({"slot":slot,"position":[pose.origin.x,pose.origin.y],"rotation":pose.get_rotation(),
+			"selected_step":frame.get("selected_steps",{}).get(slot,-1),
+			"source":frame.get("sources",{}).get(slot,""),"reason":frame.get("reasons",{}).get(slot,"")})
+	presentation["poses"] = presented
+	return {"workbench_bodies":bodies,"workbench_sample_serial":session.bridge._serial,
+		"workbench_completed_sample":snapshot.lab_context.get("workbench_completed_sample",-1),
+		"workbench_display":display,"workbench_presentation":presentation,
+		"body_states_scope":"Legacy rigid-body publication; use workbench_bodies/display/presentation for the modern Workbench"}
 
 
 static func control_root_rect(control: Control, local: Rect2) -> Rect2:

@@ -30,7 +30,7 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and at the 12:10 UTC recheck and are not imported. Recheck live
+at mission start and at the 13:04 UTC recheck and are not imported. Recheck live
 main before the final freeze and admit newly accepted changes. Source presence
 is not inferred from a plan or an unresolved donor branch.
 
@@ -78,6 +78,13 @@ The old `web-demo-m11` branch is not the baseline.
   persistent profile keys at the same browser origin. Exact native checkpoint
   compatibility remains strict. Desktop paths and explicit profile overrides
   retain their behavior; no old checkpoint is translated or deleted.
+- Evolved persistent worlds can be saved and downloaded as bounded original-byte
+  checkpoint archives. Launcher import validates exact compatibility and writes
+  an independent atomic profile; Continue imported profile reopens that copy.
+  Existing profiles are retained and missing imports refuse seed regeneration.
+  The native transport control passed 61 checks including all-area exact native
+  restoration; ordinary browser transfer qualification is still pending at this
+  implementation checkpoint.
 - Goblin is a separate, explicit developer entry, `goblin.html`, with a fresh
   in-memory filesystem and checked source/runtime bootstrap. It cannot open a
   normal durable profile. Returning to the product reloads `index.html`.
@@ -198,6 +205,19 @@ capacity, not live native allocation or process RSS. True native threaded
 participation and correct authority do not establish a speedup on every fixture.
 
 ## Shared application and desktop controls
+
+The later clean checkpoint `a2fff4b7abf64dc78a06dd1822f674e71c8eac6c`
+passed all seven jobs in
+[run 46421827977](https://github.com/techrote/cybersand/actions/runs/46421827977).
+All four browser/profile combinations passed 22 core checks, 16 persistent-area
+checks and 12 isolated Goblin checks. This adds real malformed-file refusal with
+unchanged native owner and byte-identical authored-start re-download, plus visible
+profile-namespace checks. Compatibility passed 21 plain-host checks; threaded
+correctly refused missing isolation in three checks. The source-bound
+[checkpoint summary](docs/audits/2026-11-30-web-renaissance/checkpoint8-browser-summary.json)
+retains all original report and artifact identities. The preceding `f4502f3`
+checkpoint's aggregate console gate failed on an absent launcher metadata read;
+that defect was corrected without suppressing its original failed reports.
 
 The [application control record](docs/audits/2026-11-30-web-renaissance-application-controls.md)
 records actual native execution of the shared application with browser owner

@@ -12,6 +12,7 @@ const AreaCache = preload("res://scripts/persistent_area_cache.gd")
 const AreaWriteback = preload("res://scripts/persistent_area_writeback.gd")
 const Connectivity = preload("res://scripts/persistent_area_connectivity.gd")
 const AreaRecovery = preload("res://scripts/persistent_area_recovery.gd")
+const WebArchive = preload("res://scripts/web_profile_archive.gd")
 const PROFILE_ID := "gen006-three-areas-v1"
 const DOMAIN_ID := "gen006-current-freemass-512-cyps2-v1"
 const MAX_OPERATION_TICKS := 600
@@ -68,6 +69,10 @@ var _measurement_slice_sequence := 0
 var _native_library := ""
 var _exit_destination := ""
 var _profile_open := false
+var _requires_existing_profile := false
+var _restore_selection_error := ""
+var _download_after_save := false
+var _last_checkpoint_download: Dictionary = {}
 var _lease_held := false
 var _start_paused := false
 var _publication_uncertain := false
@@ -136,6 +141,7 @@ func setup(controller: Control) -> void:
 	panel.ahead_requested.connect(request_ahead)
 	panel.catch_up_requested.connect(request_catch_up)
 	panel.save_requested.connect(request_save)
+	panel.checkpoint_download_requested.connect(request_checkpoint_download)
 	panel.exit_requested.connect(func() -> void: request_exit("launcher"))
 	panel.cancel_requested.connect(request_cancel)
 	panel.retry_requested.connect(request_retry)
@@ -149,6 +155,14 @@ func setup(controller: Control) -> void:
 	_configure_profile_controls()
 	profile_path = ProjectSettings.globalize_path(profile_uri_for_platform(
 		OS.has_feature("web"),OS.has_feature("threads"),OS.get_cmdline_user_args()))
+	if OS.has_feature("web") and str(get_tree().get_meta("cybersand_feature",""))=="persistent_restored":
+		_requires_existing_profile = true
+		var selection: Variant = get_tree().get_meta("cybersand_web_restored_profile",{})
+		var identity := WebArchive.runtime_identity()
+		if identity.get("ok",false) and WebArchive.valid_bookmark(selection,identity):
+			profile_path = ProjectSettings.globalize_path(str(selection.uri))
+		else:
+			_restore_selection_error = "The imported checkpoint selection does not identify this exact native runtime. Reopen its download from the launcher."
 	_start_paused = "--persistent-start-paused" in OS.get_cmdline_user_args()
 	for argument: String in OS.get_cmdline_user_args():
 		if argument == "--persistent-cache-off": _cache_configuration.enabled = false
@@ -262,6 +276,7 @@ func status() -> Dictionary:
 	return {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
 		"profile":profile_path,"session_id":manifest.get("session_id",""),
 		"browser_profile":("threaded" if OS.has_feature("threads") else "compat") if OS.has_feature("web") else "",
+		"imported_profile":_requires_existing_profile,"checkpoint_download":_last_checkpoint_download.duplicate(true),
 		"durable_generation":int(manifest.get("revision",0)),"game_tick":int(clock.game_ticks),
 		"accounted_tick":int(clock.areas.get(active_area,{}).get("accounted_ticks",0)),
 		"debt_ticks":maxi(0,AreaClock.debt(clock,active_area)),"areas":areas,
@@ -381,6 +396,13 @@ func request_save() -> bool:
 	if not blocked.is_empty(): return _refuse(blocked)
 	_begin("save",active_area)
 	(_run_cached_operation if _cache_open and _cache_configuration.enabled else _run_operation).call_deferred(0)
+	return true
+
+
+func request_checkpoint_download() -> bool:
+	if not OS.has_feature("web"): return _refuse("Use the desktop profile directory for original checkpoint files.")
+	if not request_save(): return false
+	_download_after_save = true
 	return true
 
 
@@ -657,6 +679,7 @@ func request_recovery_exit(destination: String, expected_revision: int = 0) -> b
 
 func _begin(kind: String, target: String) -> void:
 	busy = true
+	_download_after_save = false
 	_cancel_requested = false
 	_candidate_durable = false
 	_candidate_committed = false
@@ -688,6 +711,9 @@ func _begin(kind: String, target: String) -> void:
 
 func _open_profile() -> void:
 	_set_phase("Loading","Opening the isolated profile and verifying its runtime and storage identities…")
+	if not _restore_selection_error.is_empty():
+		await _fail(_restore_selection_error,true)
+		return
 	var opened := await _io("_open_with_identity",[profile_path,_native_library])
 	if not opened.get("ok",false):
 		_recovery_available = bool(opened.get("recovery_available",false))
@@ -700,6 +726,9 @@ func _open_profile() -> void:
 	_accept_manifest(opened.manifest)
 	_recovery_available = bool(opened.get("recovery_available",false))
 	if opened.get("fresh",false):
+		if _requires_existing_profile:
+			await _fail("The imported browser checkpoint is missing. Seed regeneration is refused; reopen the downloaded checkpoint from the launcher.",true)
+			return
 		var seeded := await _seed_profile()
 		if not seeded.get("ok",false):
 			await _fail(str(seeded.error),true)
@@ -2352,6 +2381,23 @@ func _finish(detail: String) -> void:
 	if not _resident_advancement.get("pending",{}).is_empty():
 		await _fail("The resident native tick interval still needs its original completion acknowledgement.",true,false)
 		return
+	if _download_after_save:
+		_download_after_save = false
+		if not _cancel_requested and operation.kind=="save":
+			_set_phase("Preparing download","The save is acknowledged. Copying the original native checkpoint envelopes…")
+			var exported := await _io("export_profile_files",[])
+			if exported.get("ok",false): exported = WebArchive.encode(exported.files,str(manifest.compatibility))
+			if exported.get("ok",false):
+				var platform := preload("res://scripts/web_platform.gd").ensure(get_tree())
+				var profile := "threaded" if OS.has_feature("threads") else "compat"
+				var filename := "cybersand-areas-%s-r%d.cyspbackup" % [profile,int(manifest.revision)]
+				var downloaded: Error = platform.download_bytes(exported.bytes,filename)
+				if downloaded==OK:
+					_last_checkpoint_download = {"sha256":exported.sha256,"bytes":exported.bytes.size(),
+						"revision":manifest.revision,"compatibility":manifest.compatibility}
+					detail = "All areas are saved; checkpoint download requested. Open it from the launcher as an independent copy using this exact native runtime."
+				else: detail = "All areas are saved, but the checkpoint download was refused: "+error_string(downloaded)
+			else: detail = "All areas are saved, but checkpoint download was refused: "+str(exported.get("error","Unknown archive failure"))
 	if _lease_held:
 		if _cache_open: _cache.release_reservation(str(operation.operation_id))
 		var released := await _worker({"kind":"release","operation_id":operation.operation_id})

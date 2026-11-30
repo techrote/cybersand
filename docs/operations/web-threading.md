@@ -166,6 +166,30 @@ strict compatibility checks. Older mission checkpoints used the unqualified
 silently migrated or replaced by the new profile defaults. Use the original
 evaluator or an explicit matching profile override to inspect that checkpoint.
 
+**Save & download checkpoint** first performs the ordinary acknowledged save
+of every resident area and the game clock. It then copies the original current
+and previous `.cypm` manifests and their referenced `.cypa` native envelopes into
+a bounded `.cyspbackup` file. The complete transport is limited to 64 MiB; an
+oversized download is refused while the acknowledged browser save is retained.
+This transport contains evolved native state, unlike an authored starting layout.
+
+From the launcher, **Open persistent checkpoint…** verifies the bounded header,
+whole-file and per-entry checksums, exact runtime identity, original manifests,
+native envelope metadata, references and complete byte inventory before staging
+storage. There is no decompression or seed reconstruction. Import writes one
+atomic new profile under a unique key; it never replaces the default or another
+import. Native activation then runs through the ordinary validated owner restore
+path. A missing imported profile refuses to regenerate seed data.
+
+**Continue imported profile** reopens the latest imported copy for this browser,
+origin and exact runtime. The ordinary **Persistent areas** entry still opens
+the original default. A small localStorage bookmark selects that copy; it is not
+authority or a checkpoint. If that bookmark is unavailable, the downloaded file
+can be opened again as another independent copy. Keep the matching evaluator:
+compatibility/threaded and changed native binaries are deliberately not
+interchangeable. Profile-copy management and deletion remain browser-origin
+storage operations; imported copies are not silently garbage-collected.
+
 `goblin.html` is an explicit isolated developer entry. Its bootstrap binds
 source/runtime identity and starts a fresh memory filesystem without ordinary
 persistent profile access. Transcript/corpus downloads are user initiated.

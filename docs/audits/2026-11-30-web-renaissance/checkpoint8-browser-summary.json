@@ -1,0 +1,1407 @@
+{
+  "schema": "cybersand-web-checkpoint-summary-v1",
+  "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+  "source_tree": "3925288b8a8ec768a4b2cf89616ff60a31a1aa43",
+  "run": 46421827977,
+  "status": "passed",
+  "jobs": 7,
+  "reports": [
+    {
+      "path": "checkpoint8-15379488357/firefox-threaded/report.json",
+      "sha256": "f3a538342fa0a44c0d9ce29b6b571a1a86ca3a88077874a22249daf69e543672",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 17275.704299999998,
+      "warm_launcher_ms": 15657.9709,
+      "launcher_to_workbench_ms": 12867.929600000003,
+      "elapsed_ms": 103008.07089999999
+    },
+    {
+      "path": "checkpoint8-15379488357/goblin-firefox-threaded/report.json",
+      "sha256": "19c5ef41e933010792615876c2be52738afd38a0dd9104ae39e31805b622153f",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 56229.6489
+    },
+    {
+      "path": "checkpoint8-15379488357/persistence-firefox-threaded/report.json",
+      "sha256": "415621d37ae647f66a55342da16763fe62b70d1538ee35198992ffbd58c20fb9",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 13836.5072,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 153385.3233
+    },
+    {
+      "path": "checkpoint8-15379488357/plain-host-firefox-threaded/report.json",
+      "sha256": "aed2078ab32f45df76fa623cbab3e58d487de0822c4962bda107ca5e007738e0",
+      "status": "expected-refusal",
+      "scope": "threaded-required-isolation-refusal",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "threaded-required-isolation-refused-before-application",
+          "ok": true
+        },
+        {
+          "name": "no-unhandled-browser-exception-on-expected-refusal",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 3446.4392
+    },
+    {
+      "path": "checkpoint8-15379498852/chromium-compat/report.json",
+      "sha256": "f04f377db87b4219606f1774ef092d3adbc8b856de21f8af5d6fc4c9c3a50b5f",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 3541.822072,
+      "warm_launcher_ms": 4116.982307000013,
+      "launcher_to_workbench_ms": 5961.939801999999,
+      "elapsed_ms": 131710.48295799998
+    },
+    {
+      "path": "checkpoint8-15379498852/goblin-chromium-compat/report.json",
+      "sha256": "c3c439221e43b29a31d7fa86965bc4068ba55a06ca60d014f2c6088d29147027",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 42577.739453
+    },
+    {
+      "path": "checkpoint8-15379498852/persistence-chromium-compat/report.json",
+      "sha256": "b6aced96153f06a6664ee82ff629d89c46e977869b2a2382e9bac8c92528d48c",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 2871.11962,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 138665.869984
+    },
+    {
+      "path": "checkpoint8-15379498852/plain-host-chromium-compat/report.json",
+      "sha256": "c9039fab3bee06e1e19b9ed2dd7e22aa5d6d11cf9b197236e3c3eb37030e360a",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "compatibility-works-without-isolation-headers",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 3000.776719,
+      "warm_launcher_ms": 4234.815717999998,
+      "launcher_to_workbench_ms": 5332.197029000001,
+      "elapsed_ms": 119615.833192
+    },
+    {
+      "path": "checkpoint8-15379762895/firefox-compat/report.json",
+      "sha256": "38ee39532d6bb934ac613614896449b001f0e2d04d8d383913da3094d171e9bb",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 17690.0925,
+      "warm_launcher_ms": 12280.906399999993,
+      "launcher_to_workbench_ms": 18069.645000000004,
+      "elapsed_ms": 113265.8863
+    },
+    {
+      "path": "checkpoint8-15379762895/goblin-firefox-compat/report.json",
+      "sha256": "d94383de80524796da16beb0daa99fe44d2b88c9c2447ee3986237ed152258b8",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 59572.7995
+    },
+    {
+      "path": "checkpoint8-15379762895/persistence-firefox-compat/report.json",
+      "sha256": "42bba69b06c4972087432bea522561c35616f654f8efbc6e937cf65a36737005",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 13403.143,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 188828.8478
+    },
+    {
+      "path": "checkpoint8-15379762895/plain-host-firefox-compat/report.json",
+      "sha256": "2090b8067bf503830ab9098122ebc95e9bf82cac39b127aa512bb73be04071be",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "142.0.1",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": false,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "02030acdd02dc8fce027692e08207fc7817de56866b8830ab682de761e32efd9",
+      "profile": "compat",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "compatibility-works-without-isolation-headers",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 14054.9386,
+      "warm_launcher_ms": 12259.007800000007,
+      "launcher_to_workbench_ms": 18783.589500000002,
+      "elapsed_ms": 78039.76190000001
+    },
+    {
+      "path": "checkpoint8-15379987631/chromium-threaded/report.json",
+      "sha256": "72242e37492eb6acebfbf69c46ec92247ee5172603860fc68b567a3131cfdda6",
+      "status": "passed",
+      "scope": "ordinary-modern-workbench",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "single-click-native-and-render-submission-observed",
+          "ok": true
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-paint-visible-in-world-pixels",
+          "ok": true
+        },
+        {
+          "name": "ordinary-authored-start-download",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-preserves-live-owner",
+          "ok": true
+        },
+        {
+          "name": "ordinary-malformed-import-retains-original-authored-bytes",
+          "ok": true
+        },
+        {
+          "name": "ordinary-file-chooser-restores-authored-start",
+          "ok": true
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 9023.462120999999,
+      "warm_launcher_ms": 9391.938002999988,
+      "launcher_to_workbench_ms": 7312.666642,
+      "elapsed_ms": 223159.421342
+    },
+    {
+      "path": "checkpoint8-15379987631/goblin-chromium-threaded/report.json",
+      "sha256": "f254e0d522f7e43447f03a52fceeffe3ddeeef9329ae05b30f21b75b81465cf0",
+      "status": "passed",
+      "scope": "isolated-goblin-control-campaign",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "isolated-goblin-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "goblin-exclusive-disposable-filesystem-admitted",
+          "ok": true
+        },
+        {
+          "name": "goblin-control-budget-completed",
+          "ok": true
+        },
+        {
+          "name": "goblin-original-browser-transcript-downloaded",
+          "ok": true
+        },
+        {
+          "name": "goblin-independent-original-transcript-verifier",
+          "ok": true
+        },
+        {
+          "name": "goblin-no-persistent-area-database-opened",
+          "ok": true
+        },
+        {
+          "name": "goblin-exit-recreates-normal-product-page",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 82743.529644
+    },
+    {
+      "path": "checkpoint8-15379987631/persistence-chromium-threaded/report.json",
+      "sha256": "94dbf9693e2504f12cb7f95f6137484f7d9aded9f63aff5c3d46208919b79dbb",
+      "status": "passed",
+      "scope": "ordinary-persistent-areas",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true
+        },
+        {
+          "name": "three-native-areas-opened-from-durable-profile",
+          "ok": true
+        },
+        {
+          "name": "persistent-profile-is-separated-by-runtime",
+          "ok": true
+        },
+        {
+          "name": "persistent-canvas-visible",
+          "ok": true
+        },
+        {
+          "name": "persistent-native-game-time-progresses",
+          "ok": true
+        },
+        {
+          "name": "native-profile-acknowledges-durable-generation",
+          "ok": true
+        },
+        {
+          "name": "resident-area-travel-retains-authoritative-time",
+          "ok": true
+        },
+        {
+          "name": "fresh-wasm-session-restores-native-profile",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-a",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-b",
+          "ok": true
+        },
+        {
+          "name": "restored-native-checkpoint-identity-c",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": 8028.974776999999,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 254103.396187
+    },
+    {
+      "path": "checkpoint8-15379987631/plain-host-chromium-threaded/report.json",
+      "sha256": "5dcea19c4f23f225ae29d3ec878ecc02d06f2d58883d48798dfc8801a9a41dc5",
+      "status": "expected-refusal",
+      "scope": "threaded-required-isolation-refusal",
+      "browser_version": "141.0.7390.37",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "headless": true,
+      "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+      "has_local_changes": false,
+      "application_inputs_sha256": "b936e6428906c323470749200117a06bfe345dc9fea267ebf132a627b4edb412",
+      "profile": "threaded",
+      "checks": [
+        {
+          "name": "server-isolation-header-contract",
+          "ok": true
+        },
+        {
+          "name": "threaded-required-isolation-refused-before-application",
+          "ok": true
+        },
+        {
+          "name": "no-unhandled-browser-exception-on-expected-refusal",
+          "ok": true
+        }
+      ],
+      "cold_launcher_ms": null,
+      "warm_launcher_ms": null,
+      "launcher_to_workbench_ms": null,
+      "elapsed_ms": 574.775674
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 15378498652,
+      "archive_sha256": "100cf281c12c058e0596c37cf39c6f0315d6e4bf0a72705b11803304bd954b76",
+      "bytes": 25948898
+    },
+    {
+      "artifact_id": 15379488357,
+      "archive_sha256": "b5ba6e29b36ddc935d3cd5f04738a04704fff7e9bd8e278139b2cca3ce4ea9fa",
+      "bytes": 3726710
+    },
+    {
+      "artifact_id": 15379498852,
+      "archive_sha256": "116667d1760b42769d8264ba1480dbbdd9f021f47cf174f7b9ced27c6bc8dfda",
+      "bytes": 3841603
+    },
+    {
+      "artifact_id": 15379677055,
+      "archive_sha256": "f202897a2733e2c5670bc5616ab24eca87534f806af1a9e7f3d153ef0bf641b8",
+      "bytes": 25929591
+    },
+    {
+      "artifact_id": 15379762895,
+      "archive_sha256": "8a42bce71ac4468071cbf2d2042e4d78dda94589a377131081ea26e6fa74ec0c",
+      "bytes": 4673471
+    },
+    {
+      "artifact_id": 15379987631,
+      "archive_sha256": "af55a6ff97abe32a43e6f3d1a701426c4a15840a7f116e76dabb43f653459004",
+      "bytes": 3127167
+    },
+    {
+      "artifact_id": 15380525470,
+      "archive_sha256": "e6759c0f0ff10b1a294e80c6245d268af57eb7a197964d4573436586853dd1cd",
+      "bytes": 11434
+    }
+  ]
+}

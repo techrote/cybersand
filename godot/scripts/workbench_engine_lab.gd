@@ -20,6 +20,7 @@ var _default_fps: int = 0
 var _default_vsync: int = 1
 var _default_rapier_hz: int = 60
 var _publication_status: Label
+var _single_worker_only: bool = OS.has_feature("web") and not OS.has_feature("threads")
 
 # Short field labels must retain a horizontal minimum width. The original
 # HFlowContainer let the label shrink to one glyph and then expanded its
@@ -204,16 +205,24 @@ func mount(controller: Control,wb: Control) -> void:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(WORKER_PATH))
 		if parsed is Dictionary:
 			saved = clampi(int(parsed.get("native_threads",saved)),0,32)
-	_spin(controls,"workers","Native worker count (0 = automatic)",
-		0,16,saved,func(_value: int) -> void: pass)
-	_button(controls,"Save worker request for next launch",_save_workers)
+	var worker_count: SpinBox = _spin(controls,"workers",
+		"Native worker count" if _single_worker_only else "Native worker count (0 = automatic)",
+		1 if _single_worker_only else 0,1 if _single_worker_only else 16,
+		1 if _single_worker_only else saved,func(_value: int) -> void: pass)
+	worker_count.editable = not _single_worker_only
+	var save_workers: Button = _button(controls,"Save worker request for next launch",_save_workers)
+	save_workers.disabled = _single_worker_only
+	if _single_worker_only:
+		_note(controls,"The compatibility export uses one native worker. Open the threaded export to choose another worker count.")
 
 	_section(controls,"OVERRIDES / QUICK PRESETS")
-	_check(controls,"advanced","Advanced override — unlock up to 1000 Hz and 32 workers",
+	_check(controls,"advanced","Advanced override — unlock up to 1000 Hz" if _single_worker_only \
+		else "Advanced override — unlock up to 1000 Hz and 32 workers",
 		false,func(value: bool) -> void:
 			for key: String in ["fps","render","pixel","rapier"]:
 				(_widgets[key] as SpinBox).max_value = 1000 if value else 240
-			(_widgets["workers"] as SpinBox).max_value = 32 if value else 16)
+			if not _single_worker_only:
+				(_widgets["workers"] as SpinBox).max_value = 32 if value else 16)
 	var actions: HBoxContainer = _row(controls)
 	_button(actions,"Restore baseline",reset_baseline)
 	_button(actions,"Uncouple Pixel + Rapier",func() -> void:
@@ -266,6 +275,9 @@ func _set_toggle(key: String,value: bool) -> void:
 	_syncing = false
 
 func _save_workers() -> void:
+	if _single_worker_only:
+		_status.text = "The compatibility export uses one native worker. Open the threaded export to choose another worker count."
+		return
 	var file: FileAccess = FileAccess.open(WORKER_PATH,FileAccess.WRITE)
 	if file == null:
 		_status.text = "Could not save worker setting."

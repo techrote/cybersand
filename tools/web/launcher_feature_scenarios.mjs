@@ -219,6 +219,15 @@ export async function runLauncherFeatureScenarios({
     await wait(() => window.cybersand.controls.some(item => item.options?.some(text => text.startsWith('Articulated Rapier —'))));
     await selectOption(item => item.options.some(text => text.startsWith('Articulated Rapier —')),
       text => text.startsWith('Articulated Rapier —'));
+    await snapshot('launcher-actor-popup-selected');
+    await capture('25a-launcher-actor-popup');
+    // The embedded actor form owns a separate input viewport. Exercise F2
+    // with an actual focused selection before rebuilding and applying it.
+    await returnMenu('actor-sandbox-popup');
+    await launch('actor-sandbox', /^Actor sandbox —/, 'main.tscn');
+    await wait(() => window.cybersand.controls.some(item => item.options?.some(text => text.startsWith('Articulated Rapier —'))));
+    await selectOption(item => item.options.some(text => text.startsWith('Articulated Rapier —')),
+      text => text.startsWith('Articulated Rapier —'));
     const beforeApply = await snapshot('launcher-actor-selection');
     await clickControl(/^Apply \+ restore this map$/);
     await wait(generation => window.cybersand.native?.generation > generation && window.cybersand.actors?.body_states?.length >= 11,

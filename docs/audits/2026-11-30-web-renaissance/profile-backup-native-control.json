@@ -1,0 +1,32 @@
+{
+  "schema": "cybersand-web-profile-backup-control-v1",
+  "observed_utc": "2026-11-30T12:57:26Z",
+  "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+  "has_local_changes": true,
+  "scope": "Real native evolution, original envelope/transport refusal, independent copy and all-area native restore; browser file/IndexedDB paths qualified separately",
+  "runtime": "Godot 4.7.stable.official.5b4e0cb0f / Linux x86_64 / materialized native GDExtension",
+  "command": "godot --headless --path godot --script res://tests/test_web_profile_archive.gd",
+  "result": {
+    "checks": 61,
+    "failures": 0,
+    "bytes": 19593106,
+    "archive_sha256": "0ed2099a12a96da796490220dabe848e5faaff935b44b95e46040419120440ed"
+  },
+  "inputs": {
+    "godot/scripts/web_profile_archive.gd": "cac5572db10c1a25baafad1ae717ff18f74a04c5d455909d54c23c0d90124c85",
+    "godot/scripts/persistent_area_store.gd": "c4d8112a98179fe83625bcb8678b367d8909e1201cc6543e0bfdae933a108372",
+    "godot/scripts/persistent_areas_controller.gd": "0b7cad6fa060e28f4dde596d1bcbd04db7864f2dab6b18f0af4a24e4b9ca018b",
+    "godot/scripts/persistent_areas_main.gd": "7ee1345e853587ddc02d9f55a888945d00593c6e01436001229946df9e1a0c0c",
+    "godot/scripts/persistent_areas_panel.gd": "c886d3462caa34f61cafe168f4cc51b5a8c353e6b7e562b3d1492895f0066139",
+    "godot/scripts/feature_launcher.gd": "9d2c48d8331e59b09d8e6886f5cfefba8c7177f007b2c1acce9a1c816451eee4",
+    "godot/tests/test_web_profile_archive.gd": "d2901688be6198743f3e5d7b39115f8214ff6ad5c7612d39106e42d214eae32f"
+  },
+  "limits": [
+    "The fixture uses an explicit synthetic compatibility label to exercise exact-label refusal; actual native capsules are captured and restored by the installed real native runtime.",
+    "Browser chooser, download, IndexedDB copy acknowledgement and fresh-VM bookmark are separate pending ordinary browser checks.",
+    "Native copy inspection validates original envelopes before storage; actual native authority is only adopted by the existing restore path."
+  ],
+  "later_input_notes": [
+    "persistent_areas_main.gd imported-selection preservation and panel help were added after the recorded native codec control; that control depends on Store/archive/test inputs, which are unchanged."
+  ]
+}

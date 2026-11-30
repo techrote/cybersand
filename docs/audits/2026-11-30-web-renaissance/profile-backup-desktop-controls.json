@@ -1,0 +1,95 @@
+{
+  "schema": "cybersand-web-backup-desktop-controls-v1",
+  "source_commit": "a2fff4b7abf64dc78a06dd1822f674e71c8eac6c",
+  "has_local_changes": true,
+  "scope": "Existing desktop native Store and asynchronous Workbench controls after additive Web checkpoint transport; headless, not rendered/browser acceptance",
+  "inputs": {
+    "godot/scripts/persistent_area_store.gd": "c4d8112a98179fe83625bcb8678b367d8909e1201cc6543e0bfdae933a108372",
+    "godot/scripts/persistent_areas_controller.gd": "0b7cad6fa060e28f4dde596d1bcbd04db7864f2dab6b18f0af4a24e4b9ca018b",
+    "godot/scripts/persistent_areas_panel.gd": "c886d3462caa34f61cafe168f4cc51b5a8c353e6b7e562b3d1492895f0066139",
+    "godot/scripts/persistent_areas_main.gd": "7ee1345e853587ddc02d9f55a888945d00593c6e01436001229946df9e1a0c0c",
+    "godot/scripts/feature_launcher.gd": "9d2c48d8331e59b09d8e6886f5cfefba8c7177f007b2c1acce9a1c816451eee4",
+    "godot/scripts/web_profile_archive.gd": "cac5572db10c1a25baafad1ae717ff18f74a04c5d455909d54c23c0d90124c85",
+    "godot/tests/test_web_profile_archive.gd": "d2901688be6198743f3e5d7b39115f8214ff6ad5c7612d39106e42d214eae32f"
+  },
+  "cases": [
+    {
+      "case": "test_persistent_area_store.gd",
+      "exit_code": 0,
+      "seconds": 13.351592213002732,
+      "tail": [
+        "GEN006_STORE checks=156 failures=0 mode=unit profile=/home/agent/.local/share/godot/app_userdata/Cyber Sand Reference Sandbox/gen006-store-tests-fae016798f42b6d68d780a48b9bb1874"
+      ],
+      "log_sha256": "2ba7a4523a5127463fcd8184ae10eade8933f328772e82ef076ee62e6250713c"
+    },
+    {
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "godot",
+        "--script",
+        "res://tests/test_persistent_areas_workbench.gd",
+        "--",
+        "--persistent-evidence=/workspace/scratch/bdfd5a08f962/evidence/profile-backup-controls/workbench-cache-off",
+        "--persistent-profile=/workspace/scratch/bdfd5a08f962/evidence/profile-backup-controls/isolated-profile-cache-off",
+        "--persistent-start-paused",
+        "--persistent-test-mode=write",
+        "--persistent-cache-off"
+      ],
+      "exit_code": 0,
+      "seconds": 60.16151828500006,
+      "log_sha256": "85b0e5b3bff3f1b203539f0dbd60f717606591b35f4d40d68903f3ddfb28e8db",
+      "tail": [
+        "PERSISTENT_AREAS_WORKBENCH {\"checks\":265,\"failures\":[],\"graphical\":false,\"mode\":\"write\",\"pid\":6}"
+      ]
+    }
+  ],
+  "observed_assertions": {
+    "native_store": 156,
+    "ordinary_workbench_cache_off": 265,
+    "total": 421
+  },
+  "failed_invocations_retained": [
+    {
+      "log": "test_persistent_areas_workbench.gd.log",
+      "reason": "First invocation omitted the required explicit evidence directory; refused before application work.",
+      "original_result": {
+        "case": "test_persistent_areas_workbench.gd",
+        "exit_code": 1,
+        "seconds": 4.895828505999816,
+        "tail": [
+          "ERROR: PERSISTENT_AREAS_WORKBENCH: explicit evidence directory required",
+          "PERSISTENT_AREAS_WORKBENCH {\"checks\":2,\"failures\":[\"explicit evidence directory required\"],\"graphical\":false,\"mode\":\"write\",\"pid\":36}"
+        ],
+        "log_sha256": "fbff5cf4c9435f673d2349efcf8f99afca43ba31532c703e03edad3e70f4089b"
+      }
+    },
+    {
+      "log": "workbench-write-with-required-arguments.log",
+      "reason": "Second invocation omitted the documented cache-off configuration used by this original storage-fault control. RAMCACHE skipped unchanged-state publication, so the before_publish fault was not reached and its expected-refusal assertion failed. The proper cache-off control passed without product/test mutation.",
+      "original_result": {
+        "command": [
+          "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "godot",
+          "--script",
+          "res://tests/test_persistent_areas_workbench.gd",
+          "--",
+          "--persistent-evidence=/workspace/scratch/bdfd5a08f962/evidence/profile-backup-controls/workbench",
+          "--persistent-profile=/workspace/scratch/bdfd5a08f962/evidence/profile-backup-controls/isolated-profile",
+          "--persistent-start-paused",
+          "--persistent-test-mode=write"
+        ],
+        "exit_code": 1,
+        "seconds": 44.342974970000796,
+        "log_sha256": "1dc5589ee0757d71961f20e0ba543054616b7690485050d31ebec852505718f4",
+        "tail": [
+          "ERROR: PERSISTENT_AREAS_WORKBENCH: definitely unpublished checkpoint failure retains an active, retryable old World",
+          "PERSISTENT_AREAS_WORKBENCH {\"checks\":265,\"failures\":[\"definitely unpublished checkpoint failure retains an active, retryable old World\"],\"graphical\":false,\"mode\":\"write\",\"pid\":6}"
+        ]
+      }
+    }
+  ]
+}
