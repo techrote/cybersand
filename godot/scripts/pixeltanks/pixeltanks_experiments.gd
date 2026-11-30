@@ -5,17 +5,17 @@ extends RefCounted
 # native World/vehicle and calls input_for once per semantic tick.
 const VERSION: int = 1
 const IDS: Array[String] = ["drop","stairs","slope","granular","ruts","pump","unweight",
-	"anchor","winch","ballast","payload","excavation","compound","bulldoze"]
+	"anchor","winch","ballast","payload","excavation","compound","bulldoze","crane_load","physical_tracks"]
 const LABELS: Array[String] = ["Suspension Drop","Stair Climb","Slope Ascent","Granular Traverse",
 	"Repeated Rut Formation","Pump Loading","Unweight Recovery","Anchored Full Torque",
 	"Winch Recovery","Dynamic Ballast","Payload Release","Excavation",
-	"Compound Mechanical Excitation","Bulldozing"]
+	"Compound Mechanical Excitation","Bulldozing","Crane Load","Articulated Track Stress"]
 const VEHICLES: Array[String] = ["scout","scout","scout","scout","mammoth","mammoth",
-	"mammoth","mammoth","atlas","proteus","mammoth","excavator","excavator","terraformer"]
+	"mammoth","mammoth","atlas","proteus","mammoth","excavator","excavator","terraformer","atlas","proteus"]
 const ENVIRONMENTS: Array[String] = ["suspension","suspension","traction","granular","granular",
 	"granular","granular","constraints","constraints","suspension","suspension",
-	"excavation","excavation","granular"]
-const DURATIONS: Array[int] = [360,900,900,900,1440,900,900,900,900,900,900,1200,1800,900]
+	"excavation","excavation","granular","articulation","suspension"]
+const DURATIONS: Array[int] = [360,900,900,900,1440,900,900,900,900,900,900,1200,1800,900,1080,1200]
 const DESCRIPTIONS: Array[String] = [
 	"Settle from the authored clearance and measure compression, rebound and support.",
 	"Drive into ascending native steps and compare suspension architectures.",
@@ -30,7 +30,9 @@ const DESCRIPTIONS: Array[String] = [
 	"Accelerate a ballasted crawler and release an independent physical weight in motion.",
 	"Approach the bank, deploy supports, collect at the bucket mouth, lift and release.",
 	"Combine drive, loading, ballast, trim, suspension, equipment and payload transitions.",
-	"Lower the blade toward the loose bed, drive through it, then raise it and reverse."
+	"Lower the blade toward the loose bed, drive through it, then raise it and reverse.",
+	"Settle supports, lower the hook to an authored independent load, lift it with powered joints, then release.",
+	"Exercise the articulated belt with drive reversals, torque bursts and changing effective loading."
 ]
 
 
@@ -40,17 +42,18 @@ static func labels() -> Array[String]:
 
 static func preset(id: String, architecture: String = "sampled") -> Dictionary:
 	var index: int = IDS.find(id)
-	if index < 0 or architecture not in ["sampled","suspended_wheels"]:
+	if index < 0 or architecture not in ["sampled","suspended_wheels","linked_tracks"]:
 		return {}
 	return {"schema":VERSION,"id":id,"label":LABELS[index],"description":DESCRIPTIONS[index],
 		"duration_ticks":DURATIONS[index],"dt":1.0/60.0,
-		"settings":{"vehicle":VEHICLES[index],"architecture":architecture,
+		"settings":{"vehicle":VEHICLES[index],"architecture":"linked_tracks" if id=="physical_tracks" else architecture,
 			"environment":ENVIRONMENTS[index],"extent":Vector2i(1024,512),"workers":1},
 		"measurements":["position","velocity","vehicle.contact_count","vehicle.slip_ratio",
 			"equipment.actuators","equipment.tether","equipment.bucket_cells",
 			"material","step_ms","native_ms","physics_ms"],
 		"initialization":"fresh prescribed native world and vehicle; selected architecture retained",
-		"evidence":"repeatable workload; completion alone is not a physical pass"}
+		"evidence":"repeatable workload; completion alone is not a physical pass",
+		"fidelity":"laboratory: explicit track links and joints; inspect body/joint cost" if architecture=="linked_tracks" or id=="physical_tracks" else "production or physical-wheel comparison"}
 
 
 static func duration(id: String) -> int:
@@ -108,6 +111,17 @@ static func input_for(id: String, tick: int, observation: Dictionary = {}) -> Di
 				"equipment_axis":Vector3(0.12*sin(active*0.008),-0.1*sin(active*0.009),0.15*sin(active*0.012)),
 				"tool":active%600>=120 and active%600<300,
 				"dump":active%600>=420}
+		"crane_load":
+			var axes := Vector3.ZERO
+			if t>=120 and t<180: axes = Vector3(0.08,0.0,0.0)
+			elif t>=360 and t<480: axes = Vector3(-0.25,0.08,-0.05)
+			elif t>=780 and t<900: axes = Vector3(0.20,-0.08,0.05)
+			return {"brake":true,"brace":true,"outriggers":t==0,"tool":t==300,
+				"equipment_axis":axes,"dump":t==720}
+		"physical_tracks":
+			return {"drive":0.75 if t>=120 and t<600 else (-0.65 if t>=660 and t<1080 else 0.0),
+				"brake":(t>=600 and t<660) or t>=1080,"kick":t in [300,780],
+				"pump":t>=360 and t<480,"unweight":t>=840 and t<960}
 		"bulldoze":
 			return {"drive":0.75 if t>=120 and t<720 else (-0.5 if t>=780 else 0.0),
 				"equipment_axis":Vector3(0.03,0.0,0.0) if t>=120 and t<240 else
@@ -121,3 +135,26 @@ static func input_for(id: String, tick: int, observation: Dictionary = {}) -> Di
 			position = Vector2(84.0,328.0)
 		input["aim"] = (Vector2(194.0,318.0)-Vector2(position)).normalized()
 	return input
+
+
+static func prepare(runtime: Node, id: String) -> bool:
+	# Authoring boundary: only a fresh paused runtime may receive fixtures.
+	# Physical motion, hooking and lifting subsequently use normal controls.
+	if runtime == null or not runtime.has_method("active") or not runtime.active():
+		return false
+	if runtime.tick != 0 or not runtime.paused or preset(id).is_empty():
+		return false
+	if id != "crane_load":
+		return true
+	if not runtime.has_method("spawn_object") or str(runtime.equipment.refresh_observation().kind)!="crane":
+		return false
+	if runtime.objects == null or not runtime.objects.bodies().is_empty():
+		return false
+	var index: int = int(runtime.equipment._bucket_index)
+	var bodies: Array[RigidBody2D] = runtime.equipment.bodies()
+	if index<0 or index>=bodies.size():
+		return false
+	var pose: Transform2D = PhysicsServer2D.body_get_state(bodies[index].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	# Existing heavy_crate: mass6, rectangle14x10. Its top is seven cells
+	# below the hook, inside the bounded fourteen-cell pickup query.
+	return runtime.spawn_object("heavy_crate",pose.origin+Vector2(0.0,12.0))

@@ -617,6 +617,17 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# PIXELTANKS-GENESIS-001: opt-in transient contact observation is rebuilt on
+# the unexposed restored World. Catalogue identities, CYPS bytes and default
+# restoration behavior are unchanged; the exact retained source is reviewed.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_pressure.inc",
+    "from_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+    "to_lf_sha256": "ef7a2685ab689b2068b1110eedef2a40bb9a68a8e655368b7202e18bc267c8dc",
+    "source_commit": "6a31959a36bd1ca06c203bd30eac463cc70a929a",
+    "record": "docs/audits/2026-11-30-pixeltanks-observer-restoration-transition.md",
+    "issue": 817, "pr": 818},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

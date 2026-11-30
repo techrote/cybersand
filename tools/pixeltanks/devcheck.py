@@ -40,6 +40,17 @@ def main() -> int:
         report["cases"].append({"name": name, "pass": passed, "exit": returncode, "seconds": round(time.monotonic() - start, 3)})
         print(json.dumps(report["cases"][-1]), flush=True)
         print(output[-18000:], flush=True)
+        if marker:
+            for line in output.splitlines():
+                if line.startswith(marker + " "):
+                    try:
+                        data = json.loads(line[len(marker) + 1:])
+                        print("PIXELTANKS_DEVELOPMENT_SUMMARY " + json.dumps({
+                            "name": name, "checks": data.get("checks"),
+                            "failures": data.get("failures"), "semantic_ticks": data.get("semantic_ticks"),
+                            "wall_ms": data.get("wall_ms"), "source": report["source"]}), flush=True)
+                    except (ValueError, TypeError):
+                        pass
     report["pass"] = all(case["pass"] for case in report["cases"])
     (evidence / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return 0 if report["pass"] else 1

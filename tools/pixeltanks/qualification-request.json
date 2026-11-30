@@ -1,7 +1,7 @@
 {
-  "schema": 1,
   "mission": "PIXELTANKS-GENESIS-001",
-  "sequence": 1,
-  "scope": "source-matched native mechanics, integrated Workshop, Windows evaluator and extraction",
-  "disposition": "Draft/HOLD; owner physical evaluation required"
+  "sequence": 2,
+  "requested_at": "2026-11-30T23:05:00Z",
+  "scope": "Centipede, all three track tiers in native terrain, synchronous controllers, full excavation, prepared outriggers, independent cargo, 8M-cell traversal and graphical input/persistence fixes",
+  "disposition": "Draft/HOLD; owner physical evaluation pending"
 }

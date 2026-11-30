@@ -474,11 +474,15 @@ func _run_experiment() -> void:
 		_message = "Experiment configuration is unavailable."
 		return
 	var settings: Dictionary = preset.settings
+	_architecture.select(["sampled","suspended_wheels","linked_tracks"].find(str(settings.architecture)))
 	_worlds.select(Worlds.ENVIRONMENTS.find(str(settings.environment)))
 	_vehicles.select(Definitions.ids().find(str(settings.vehicle)))
 	_canvases.select(Worlds.CANVASES.find(settings.extent))
 	_open()
 	if runtime.failed or not runtime.active() or not runtime.last_error.is_empty(): return
+	if not Experiments.prepare(runtime,id):
+		_message = "Experiment setup refused: "+runtime.last_error
+		return
 	_experiment_name = id
 	_experiment_tick = 0
 	runtime.set_paused(false)

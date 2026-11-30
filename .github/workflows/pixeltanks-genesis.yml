@@ -151,6 +151,9 @@ jobs:
           make CXX=g++-13 pixeltanks-terrain-sanitize > evidence/terrain-sanitize.log 2>&1
           make CXX=g++-13 build/tests > evidence/build-native.log 2>&1
           timeout 3600 build/tests > evidence/native.log 2>&1
+          tail -n 12 evidence/terrain-native.log
+          tail -n 12 evidence/terrain-sanitize.log
+          tail -n 12 evidence/native.log
       - name: Retain original native results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

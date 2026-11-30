@@ -158,6 +158,82 @@ void capacity_and_reconstruction() {
     require(terrain->empty(),"all cargo returned");
     require(count(*world,Material::Sand)==before,"full unload conservation");
 }
+void restored_observer_preserves_physical_continuation() {
+    auto source=fresh();
+    for(int x=1;x<255;++x) source->set(x,120,Material::Wall);
+    for(int y=0;y<=120;++y) { source->set(1,y,Material::Wall); source->set(254,y,Material::Wall); }
+    for(int y=75;y<90;++y) for(int x=40;x<80;++x) source->set(x,y,Material::Sand);
+    for(unsigned tick=0;tick<30;++tick) (void)source->tick();
+    const auto bytes=source->save_physical_state();
+    auto ordinary=World::restore_physical_state(source->config(),bytes);
+    auto observed=World::restore_physical_state(source->config(),bytes,true);
+    require(ordinary->completed_tick_index()==30 && observed->completed_tick_index()==30,
+        "restoration retains the completed nonzero native tick");
+    require(ordinary->granular_arrival_storage_bytes()==0,
+        "ordinary restoration retains opt-out arrival observation");
+    require(observed->granular_arrival_storage_bytes()>0,
+        "mechanical restoration rebuilds transient arrival observers before native time");
+    require(ordinary->physical_state_hash()==observed->physical_state_hash() &&
+        source->physical_state_hash()==observed->physical_state_hash(),
+        "transient observer reconstruction leaves authoritative physical identity unchanged");
+    require(ordinary->save_physical_state()==bytes && observed->save_physical_state()==bytes,
+        "observer option changes no CYPS bytes or retained codec semantics");
+    for(unsigned tick=0;tick<24;++tick) {
+        (void)ordinary->tick(); (void)observed->tick();
+        require(!ordinary->has_failed() && !observed->has_failed(),"paired continuations remain healthy");
+        require(ordinary->physical_state_hash()==observed->physical_state_hash(),
+            "observer-only continuation preserves actual cellular trajectory without bodies");
+    }
+    std::cout<<"MECHANICAL_TERRAIN_OBSERVER saved_tick=30 paired_continuation_ticks=24"
+             <<" physical_hash_equal=1 cyps_bytes_equal=1 observation_storage="
+             <<observed->granular_arrival_storage_bytes()<<'\n';
+}
+
+void complete_powder_catalog_custody() {
+    auto world=fresh(); auto terrain=std::make_unique<Terrain>();
+    std::size_t admitted=0;
+    std::uint64_t density_total=0;
+    const auto initial_hard_revision=world->hard_surface_revision();
+    for(std::size_t id=0;id<kMaterialDefinitions.size();++id) {
+        const auto material=static_cast<Material>(id);
+        if(!Terrain::cargo_material(material)) continue;
+        const auto x=10+static_cast<int>(admitted%20U)*10;
+        const auto y=20+static_cast<int>(admitted/20U)*10;
+        const auto state_a=static_cast<std::uint16_t>((id*17U)&255U);
+        const auto state_b=static_cast<std::uint8_t>((id*29U)&255U);
+        const auto temperature=static_cast<std::int16_t>(200+id*7U);
+        require(world->set_cell_state(x,y,material,state_a,state_b),"catalog source tuple admitted");
+        world->set_temperature(x,y,temperature);
+        require(terrain->apply(*world,bounds,command(Terrain::Kind::Push,x,y)).moved==1,
+            "every admitted Powder uses native relocation");
+        require(world->stored_material(x,y)==Material::Empty &&
+            world->stored_material(x+1,y)==material,"catalog push has one material owner");
+        const auto collected=terrain->apply(*world,bounds,command(Terrain::Kind::Collect,x+1,y));
+        require(collected.collected==1 && collected.remaining==1,"catalog tuple collected once");
+        const auto& parcel=terrain->cargo(0).cells[0];
+        require(parcel.material==material && parcel.state_a==state_a &&
+            parcel.state_b==state_b && parcel.temperature==temperature,
+            "all admitted Powder cargo preserves every authoritative tuple field");
+        require(collected.carried_density==MaterialRules::descriptor(material).density,
+            "cargo mass response uses actual material density descriptor");
+        const auto released=terrain->apply(*world,bounds,command(Terrain::Kind::Release,x+4,y));
+        require(released.released==1 && terrain->empty(),"catalog tuple released once");
+        require(world->stored_material(x+4,y)==material &&
+            world->stored_state_a(x+4,y)==state_a &&
+            world->stored_state_b(x+4,y)==state_b &&
+            world->stored_temperature(x+4,y)==temperature,
+            "catalog tuple metadata resumes unchanged after release");
+        require(count(*world,material)==1,"catalog operation preserves per-material count");
+        density_total+=MaterialRules::descriptor(material).density;
+        ++admitted;
+    }
+    require(admitted>=3,"catalog covers distinct native Powder families");
+    require(world->hard_surface_revision()==initial_hard_revision,
+        "catalog Powder edits never rebuild immutable hard terrain");
+    std::cout<<"MECHANICAL_TERRAIN_CATALOG powder_species="<<admitted
+             <<" tuple_transfers="<<admitted*3U<<" descriptor_density_sum="<<density_total<<'\n';
+}
+
 void excavation_changes_water_flow() {
     auto control=fresh();
     for(int x=1;x<255;++x) control->set(x,120,Material::Wall);
@@ -233,7 +309,9 @@ void repeated_deformation_and_ticks() {
 int main() {
     try {
         tuple_transport(); obstacles_and_boundaries(); bucket_custody();
-        mixed_and_wet_refusal(); capacity_and_reconstruction(); excavation_changes_water_flow();
+        mixed_and_wet_refusal(); capacity_and_reconstruction();
+        restored_observer_preserves_physical_continuation(); complete_powder_catalog_custody();
+        excavation_changes_water_flow();
         repeated_deformation_and_ticks();
         std::cout<<"MECHANICAL_TERRAIN_PASS checks="<<checks<<'\n';
         return 0;

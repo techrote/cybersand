@@ -60,7 +60,7 @@ func _case(deployed: bool) -> Dictionary:
 	_check(equipment.configure(vehicle.chassis_body(),definition.equipment,owner.get_world_2d().space,1)==OK,label+": crane and feet admitted")
 	var hook: RigidBody2D = equipment.bodies()[equipment._bucket_index]
 	var payload := RigidBody2D.new()
-	payload.position = Equipment._pose(hook).origin+Vector2(0.0,10.0)
+	payload.position = Vector2(650.0,100.0) # Inert fixture storage until loading begins.
 	payload.mass = 6.0
 	payload.inertia = 36.0
 	payload.gravity_scale = float(definition.gravity)/float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))
@@ -90,7 +90,25 @@ func _case(deployed: bool) -> Dictionary:
 		await process_frame
 		return {}
 	bridge.step()
-	_check(equipment.attach_grapple(),label+": real independent load attached to hook")
+	var equipment_bodies: Array[RigidBody2D] = equipment.bodies()
+	vehicle.register_equipment_bodies(equipment_bodies)
+	# Establish support before loading. The earlier airborne-load witness
+	# tipped during the leg stroke; that is a distinct recovery workload.
+	for tick: int in range(300):
+		vehicle.advance({"brake":true},DT)
+		equipment.advance({"outriggers":deployed and tick==0},DT)
+		bridge.step()
+		vehicle.complete_step()
+	var before_loading: Dictionary = {"vehicle":vehicle.refresh_observation(),
+		"equipment":equipment.refresh_observation()}
+	# Explicit paused apparatus placement of the independent load, before
+	# attachment. No transforms are assigned while the payload is operated.
+	var initial_load_position: Vector2 = Equipment._pose(hook).origin+Vector2(0.0,10.0)
+	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(0.0,initial_load_position))
+	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2.ZERO)
+	PhysicsServer2D.body_set_state(payload.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,0.0)
+	bridge.step()
+	_check(equipment.attach_grapple(),label+": real independent load attached after support preparation")
 	payload.freeze = false
 	var assembly: Array[RigidBody2D] = equipment.bodies()
 	assembly.append_array(equipment.attached_payload_bodies())
@@ -103,15 +121,18 @@ func _case(deployed: bool) -> Dictionary:
 	var foot_contact_ticks: int = 0
 	var steady_count: int = 0
 	var started: int = Time.get_ticks_usec()
+	var loading_trace: Array[Dictionary] = []
 	for tick: int in range(720):
 		vehicle.advance({"brake":true},DT)
-		equipment.advance({"outriggers":deployed and tick==0},DT)
+		equipment.advance({},DT)
 		bridge.step()
 		vehicle.complete_step()
 		for body: RigidBody2D in bodies:
 			finite = finite and Equipment._pose(body).is_finite() and Equipment._velocity(body).is_finite()
 		var tilt: float = absf(wrapf(Equipment._pose(vehicle.chassis_body()).get_rotation(),-PI,PI))
 		max_tilt = maxf(max_tilt,tilt)
+		if tick in [0,15,30,60,120,240,480,719]:
+			loading_trace.append({"tick":tick,"tilt":tilt,"feet":equipment.refresh_observation().outriggers})
 		if tick>=600:
 			steady_count += 1
 			tilt_sum += tilt
@@ -123,7 +144,7 @@ func _case(deployed: bool) -> Dictionary:
 				contacts += count
 				if count>0: support_sum += maxf(0.0,float(leg.force))
 			if contacts>0: foot_contact_ticks += 1
-	var row: Dictionary = {"deployed":deployed,"ticks":720,"wall_ms":(Time.get_ticks_usec()-started)/1000.0,
+	var row: Dictionary = {"deployed":deployed,"settling_ticks":300,"ticks":720,"before_loading":before_loading,"loading_trace":loading_trace,"wall_ms":(Time.get_ticks_usec()-started)/1000.0,
 		"mean_abs_tilt":tilt_sum/maxi(1,steady_count),"max_abs_tilt":max_tilt,
 		"mean_support_force":support_sum/maxi(1,steady_count),
 		"mean_wheel_support":wheel_sum/maxi(1,steady_count),
