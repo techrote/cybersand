@@ -23,6 +23,7 @@ separates actual source facts, isolated measurements and proposed experiments.
 | This dossier | Execution ownership, real worker controls, instrumentation boundaries and reproduction |
 | [Measured baseline results](measured-results.md) | Initial 165 retained runs, negative controls, causal interpretation and limits |
 | [Advanced measured results](advanced-results.md) | 123 additional runs: energy versus anchor quality, constraint topology, exact Workbench packing and multi-world resources |
+| [Computational attribution](bottleneck-attribution.md) | Which findings concern scheduling, native work, wrapper mutation, solver quality, interface transfer or lifecycle; explicit whole-app latency limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
 | [Independent contact/COM review](evidence/structural-contacts-independent-review.json) | 81 retained structural countercontrols plus native Cargo oracle: actual joints, COM-only updates, queries and contact recycling |
 | [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |

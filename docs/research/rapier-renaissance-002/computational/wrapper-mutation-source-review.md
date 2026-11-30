@@ -25,6 +25,21 @@ methods. Inspection of a newer addon checkout must use this exact source identit
 The structural control additionally identifies its supplementary ObjectShard
 bridge revision; it is not presumed to have landed on accepted main.
 
+The later contact/joint review also verifies its upstream source against the
+**actual provenance-pinned crate**, rather than assuming a tag is sufficient.
+The 464,854-byte `rapier2d-0.35.1.crate` has accepted SHA-256
+`74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065`.
+All six reviewed collider, body, joint-removal, user-change, integration-parameter
+and pair-update files are byte-identical to the cited v0.35.1 tag files, and none
+is touched by CyberSand's separately hashed cooperative-join patch.
+`pair_update.rs` has Git blob `b1f626c32235e9661828c8c80ec3f24254eafbef`.
+The crate's VCS metadata declares commit
+`3e12c2679cb1940a876bde93af9cec0cf2f57944` with `dirty=true`; this review therefore
+uses the exact package checksum and member bytes, not a pristine-commit claim.
+[Reproducible source-identity receipt](evidence/rapier-reviewed-source-identity.json)
+and [reader](../../../../tools/rapier_renaissance_002/computational/review_rapier_source_identity.py)
+perform source reads only, with no backend rebuild or runtime execution.
+
 | Exact addon source | Behavior relevant to replacement |
 |---|---|
 | [`body_clear_shapes`, server implementation 1024–1036](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_physics_server_impl.rs#L1024-L1036) | Repeats removal of index zero until no shapes remain |

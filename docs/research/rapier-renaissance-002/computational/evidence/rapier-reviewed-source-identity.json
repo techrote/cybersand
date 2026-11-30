@@ -1,0 +1,85 @@
+{
+  "schema": "rr002-rapier-reviewed-source-identity-v1",
+  "passed": true,
+  "archive_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+  "archive_bytes": 464854,
+  "archive_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+  "crate_vcs_declaration": {
+    "git": {
+      "sha1": "3e12c2679cb1940a876bde93af9cec0cf2f57944",
+      "dirty": true
+    },
+    "path_in_vcs": "crates/rapier2d"
+  },
+  "accepted_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+  "accepted_patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+  "accepted_patch_changed_paths": [
+    "src/pipeline/physics_pipeline/mod.rs"
+  ],
+  "reviewed_paths_unmodified_by_patch": true,
+  "files": [
+    {
+      "path": "src/geometry/narrow_phase/pair_update.rs",
+      "bytes": 31387,
+      "crate_file_sha256": "4d92ea490e509cfe850801d2799b6e06b0f24fcde51441f42ec148d6507d3de1",
+      "crate_file_git_blob": "b1f626c32235e9661828c8c80ec3f24254eafbef",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/geometry/narrow_phase/pair_update.rs",
+      "tag_file_sha256": "4d92ea490e509cfe850801d2799b6e06b0f24fcde51441f42ec148d6507d3de1",
+      "tag_file_git_blob": "b1f626c32235e9661828c8c80ec3f24254eafbef",
+      "equal": true
+    },
+    {
+      "path": "src/geometry/collider.rs",
+      "bytes": 57448,
+      "crate_file_sha256": "7118e443bce797882f698c138f220be2f76b8392f7b0dec7a57ce4f74bb982a2",
+      "crate_file_git_blob": "8f884fe4ace98c4b4c94dbc6cf1eda648784aa50",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/geometry/collider.rs",
+      "tag_file_sha256": "7118e443bce797882f698c138f220be2f76b8392f7b0dec7a57ce4f74bb982a2",
+      "tag_file_git_blob": "8f884fe4ace98c4b4c94dbc6cf1eda648784aa50",
+      "equal": true
+    },
+    {
+      "path": "src/pipeline/user_changes.rs",
+      "bytes": 11240,
+      "crate_file_sha256": "18b9c3ef0541094c7f2b82abdc702e54220d6f48764e20d3628a03e8230390a0",
+      "crate_file_git_blob": "ccc05ad36a50346c2027daca1be552162cc5c23d",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/pipeline/user_changes.rs",
+      "tag_file_sha256": "18b9c3ef0541094c7f2b82abdc702e54220d6f48764e20d3628a03e8230390a0",
+      "tag_file_git_blob": "ccc05ad36a50346c2027daca1be552162cc5c23d",
+      "equal": true
+    },
+    {
+      "path": "src/dynamics/rigid_body.rs",
+      "bytes": 80403,
+      "crate_file_sha256": "8fb30500fb4c0b190cb8142a5f164c15cd0a5c236be596de5fe8ba9172dd9f57",
+      "crate_file_git_blob": "868167a0f90fd7c16a38d1aa5bb27f35c1b40cc0",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/dynamics/rigid_body.rs",
+      "tag_file_sha256": "8fb30500fb4c0b190cb8142a5f164c15cd0a5c236be596de5fe8ba9172dd9f57",
+      "tag_file_git_blob": "868167a0f90fd7c16a38d1aa5bb27f35c1b40cc0",
+      "equal": true
+    },
+    {
+      "path": "src/dynamics/rigid_body_set.rs",
+      "bytes": 17041,
+      "crate_file_sha256": "b7a553d3357d622bb2b42e1625978fff35de9aca678dae7721db8a6a568e61f9",
+      "crate_file_git_blob": "19d4c2543acff523f628b5c9aac942cbd1993966",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/dynamics/rigid_body_set.rs",
+      "tag_file_sha256": "b7a553d3357d622bb2b42e1625978fff35de9aca678dae7721db8a6a568e61f9",
+      "tag_file_git_blob": "19d4c2543acff523f628b5c9aac942cbd1993966",
+      "equal": true
+    },
+    {
+      "path": "src/dynamics/integration_parameters.rs",
+      "bytes": 19642,
+      "crate_file_sha256": "7c4fb56ad1e7e87dfdb240823d2d5695aa51c7953ada9e5881ffd4df88eec282",
+      "crate_file_git_blob": "1be1ee01e707fc6050714f376107980d1e377615",
+      "tag_url": "https://raw.githubusercontent.com/dimforge/rapier/v0.35.1/src/dynamics/integration_parameters.rs",
+      "tag_file_sha256": "7c4fb56ad1e7e87dfdb240823d2d5695aa51c7953ada9e5881ffd4df88eec282",
+      "tag_file_git_blob": "1be1ee01e707fc6050714f376107980d1e377615",
+      "equal": true
+    }
+  ],
+  "scope": "Source-byte custody only; no backend build, execution or repair",
+  "limitation": "Crate VCS metadata reports dirty=true; exact package checksum and member bytes are the authority, not a pristine-commit assumption",
+  "reducer_sha256": "739cd7073693063878011572ac7b59fca5742b68835e5f9278fbecf2433b2f5f"
+}
