@@ -82,8 +82,11 @@ evaluation is recomputed by the oracle, and any difference aborts. The new
 | `test_wave_flow`, `test_wave_spill` with the oracle | 34 / 47 tests, 0 failures |
 | 32-bit i686 Windows (llvm-mingw clang 23.1, PE32 under WoW64, oracle on) | 197 tests passed, same counts |
 
-The 39,890-comparison dual-check of the WB800-05 prototype remains as prior
-evidence.
+Re-run from the committed review head (`git archive` of the transition commit,
+including the exit-time total report): `build/tests` and `build/tests_sanitized` each
+pass 197 tests and report **40,019 production hashes compared with the per-byte
+oracle in the run, 0 differences**. The 39,890-comparison dual-check of the WB800-05
+prototype remains as prior evidence.
 
 **Godot (headless Godot 4.7 stable).** The local GDExtension was built from
 `e59960aae` with llvm-mingw clang 23.1 and a local godot-cpp, so it is not CI

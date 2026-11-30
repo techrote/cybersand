@@ -545,6 +545,12 @@ Every Mixed2048 Place, Reset and Restore now freezes physics for about 0.53–0.
 
 The ranked follow-up research (exact hash acceleration, evidence file hashing and
 retired-World release) is in [WB800-05 research](2026-11-29-wb800-05-fingerprint-admission-research.md).
+Its first item, exact zero-run FNV-1a for the physical fingerprint, landed in WB800-06A
+(`6fedc4f44`, [transition and qualification](2026-11-30-world-physical-hash-zero-run-transition.md)).
+That record has identical digests, a permanent per-byte oracle in every native test
+build, and 57.6 → 18.0 ms per Wave Mixed2048 hash under the production clang
+toolchain. Its physical spawn effect is not yet measured; that waits for the combined
+B-C-C-B.
 
 - Mixed2048 owner admission is about 0.57–0.60 s per spawn (from 0.93–1.05 s), against
   the 250 ms maximum objective. Latest measured build (`db31294df`, W1/W2 medians,
