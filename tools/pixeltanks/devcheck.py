@@ -21,6 +21,7 @@ def main() -> int:
         ("workshop-parser", ["--headless", "--path", "godot", "--script", "res://scripts/pixeltanks/pixeltanks_workshop.gd", "--check-only"], "", 120),
         ("tracks", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_tracks.gd"], "PIXELTANKS_TRACK_REPORT", 900),
         ("equipment", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/equipment_mechanics.gd"], "PIXELTANKS_EQUIPMENT_RESULT", 900),
+        ("equipment-loaded", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/equipment_loaded.gd"], "PIXELTANKS_EQUIPMENT_LOADED_RESULT", 900),
     ]
     report = {"qualification": "parser and bare Rapier only", "source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "cases": []}
     for name, command, marker, timeout in cases:

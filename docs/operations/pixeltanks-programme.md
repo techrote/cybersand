@@ -1,7 +1,7 @@
 ---
 title: PixelTanks programme
 status: Approved design
-document-kind: programme
+document-kind: design
 scope: PIXELTANKS-GENESIS-001 and evidence-backed continuation
 canonical-for: [pixeltanks-programme]
 last-reviewed: 2026-11-30

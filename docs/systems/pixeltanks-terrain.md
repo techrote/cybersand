@@ -202,9 +202,10 @@ claims require the integrated Workshop and packaged Windows evaluator.
 ## Mechanical body sampling
 
 The ordinary Workbench roster remains immutable. Only a World explicitly
-constructed with `mechanical_world=true` accepts changes to mass, inertia and
-COM-relative proxy centers at a native tick boundary. Dimensions, body ownership,
-proxy count, friction and relative physical proxy placement stay fixed. A roster
+constructed with `mechanical_world=true` accepts changes to mass, inertia,
+bounded material-dependent friction and COM-relative proxy centers at a native
+tick boundary. Dimensions, body ownership, proxy count and relative physical
+proxy placement stay fixed. A roster
 rebuild still requires `mechanical_refresh_coupling()` before publishing the new
 session.
 
@@ -236,3 +237,35 @@ observation on the unexposed candidate before its saved tick is restored. This
 keeps LA-SELECTIVE event sampling active after reopen. Transient contact history
 starts cold; it is not a claim of bit-identical Rapier continuation. Ordinary
 native imports retain their previous observer configuration by default.
+
+
+## Executed native evidence
+
+The compact native suite passed on source
+[6a31959a36bd1ca06c203bd30eac463cc70a929a](https://github.com/techrote/cybersand/commit/6a31959a36bd1ca06c203bd30eac463cc70a929a)
+in [GitHub Actions job 142233678668](https://github.com/techrote/cybersand/actions/runs/46527883219/job/142233678668).
+Both release and AddressSanitizer/UndefinedBehaviorSanitizer builds passed
+4,183 assertions, including the 3,600 successful-tick checks.
+
+| Native fixture | Release | ASan/UBSan |
+| --- | ---: | ---: |
+| Successful semantic ticks | 3,600 | 3,600 |
+| Stress elapsed time | 0.591880 s | 4.50119 s |
+| Semantic steps per second | 6,082.31 | 799.788 |
+| Actual material transfer events | 1,477 | 1,477 |
+| Initial / final World plus cargo Sand | 3,000 / 3,000 | 3,000 / 3,000 |
+| Resident storage chunks | 2 | 2 |
+| Assertions passed | 4,183 | 4,183 |
+
+The fixture uses one native worker and a 256×128 domain. Transfer events count
+operations, so a grain moved on different ticks contributes more than once.
+No sanitizer finding was emitted. These numbers measure the isolated cellular
+workload on the hosted Linux runner; they do not measure rendering, articulated
+bodies, a large-world traverse, Windows, or the owner's Ryzen/TITAN hardware.
+
+The [machine-readable record](../../evidence/pixeltanks/genesis-native-terrain-6a31959.json)
+pins source, commands, job, limits and the
+[original log artifact](https://github.com/techrote/cybersand/actions/runs/46527883219/artifacts/15430042662).
+Its archive SHA-256 is
+`40de0d5ca4917accaa98399a4719e13f92afd4ad8e15e8e30680f0e32a4c763e`.
+GDExtension integration and physical owner qualification are separate gates.

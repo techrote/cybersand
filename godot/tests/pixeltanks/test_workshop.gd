@@ -82,6 +82,19 @@ func _run() -> void:
 	expect(runtime.paint(Vector2i(125,290),2,4),"Workshop authors real native sand")
 	var crop: Dictionary = runtime.terrain.crop(Vector2i(120,285),Vector2i(12,12))
 	expect(PackedByteArray(crop.get("cells",PackedByteArray())).count(2)>0,"painted cells exist in native state")
+	workshop._open_definition()
+	var authored: Dictionary = JSON.parse_string(workshop._definition_text.text)
+	var old_world: Object = runtime.world
+	authored.chassis_mass = -1.0
+	workshop._definition_text.text = JSON.stringify(authored)
+	workshop._apply_definition()
+	expect(runtime.world == old_world,"invalid authored mass retains current World")
+	authored.chassis_mass = 6.0
+	workshop._definition_text.text = JSON.stringify(authored)
+	workshop._save_definition()
+	expect(FileAccess.file_exists("user://pixeltanks/definitions/custom.json"),"validated definition JSON saved")
+	workshop._apply_definition()
+	expect(runtime.active() and runtime.paused and is_equal_approx(runtime.vehicle.chassis_body().mass,6.0),"authored chassis mass reconstructs actual paused vehicle")
 	runtime.refresh_render(true)
 	for i: int in range(3): await process_frame
 	await RenderingServer.frame_post_draw

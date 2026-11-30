@@ -16,16 +16,17 @@ import run_godot_regressions as runner
 import run_workbench_actor_qualification as custody
 
 FOCUSED = ("pixeltanks_tracks", "pixeltanks_equipment", "pixeltanks_terrain",
-           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native")
+           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native", "pixeltanks_equipment_loaded")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_actor_composition_native")
 SCRIPTS = dict(zip(FOCUSED, ("test_tracks.gd", "equipment_mechanics.gd", "test_terrain.gd",
-                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd")))
+                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd", "equipment_loaded.gd")))
 MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
            "pixeltanks_equipment": "PIXELTANKS_EQUIPMENT_RESULT ",
            "pixeltanks_runtime": "PIXELTANKS_RUNTIME_RESULT ",
            "pixeltanks_workshop": "PIXELTANKS_WORKSHOP_RESULT ",
-           "pixeltanks_equipment_native": "PIXELTANKS_EQUIPMENT_NATIVE_RESULT "}
+           "pixeltanks_equipment_native": "PIXELTANKS_EQUIPMENT_NATIVE_RESULT ",
+           "pixeltanks_equipment_loaded": "PIXELTANKS_EQUIPMENT_LOADED_RESULT "}
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()

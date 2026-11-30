@@ -33,6 +33,10 @@ var _closed: bool = false
 var _tuning: Dictionary = {}
 var _smoke_frames: int = 0
 var _trace: Control
+var _definition_dialog: Window
+var _definition_text: CodeEdit
+var _definition_status: Label
+var _definition_file: FileDialog
 
 func _ready() -> void:
 	runtime = Runtime.new()
@@ -113,12 +117,13 @@ func _build_ui() -> void:
 	_button(tools,"Follow / free camera",func() -> void: _follow = not _follow)
 	_button(tools,"Zoom −",func() -> void: _zoom = mini(2,_zoom+1))
 	_button(tools,"Zoom +",func() -> void: _zoom = maxi(0,_zoom-1))
+	_button(tools,"Vehicle definition…",_open_definition)
 	_button(tools,"Paint terrain",func() -> void:
 		_painting = not _painting
 		runtime.clear_actions())
 	_materials = _picker(tools,["Sand","Hard wall","Stone","Water","Ice","Clay","Erase"])
 	_button(tools,"Overlays",func() -> void:
-		runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
+		if runtime.active(): runtime.vehicle.show_overlay = not runtime.vehicle.show_overlay)
 	_experiment = _picker(tools,["Suspension Drop","Stair Climb","Slope Ascent","Granular Traverse",
 		"Repeated Ruts","Pump Loading","Unweight Recovery","Anchored Full Torque","Winch Recovery",
 		"Dynamic Ballast","Payload Release","Excavation","Compound Excitation"])
@@ -220,6 +225,9 @@ func _load() -> void:
 	else: _message = str(result.get("reason","Load failed."))
 
 func _export() -> void:
+	if not runtime.active():
+		_message = "Build a Workshop before exporting telemetry."
+		return
 	var directory: String = "user://pixeltanks/logs"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 	var path: String = directory+"/session-"+str(Time.get_unix_time_from_system()).replace(".","-")+".json"
@@ -227,20 +235,35 @@ func _export() -> void:
 	if file == null:
 		_message = "Cannot write session log."
 		return
-	file.store_string(JSON.stringify({"schema":1,"source":ProjectSettings.get_setting("cybersand/pixeltanks_source","development"),
+	file.store_string(JSON.stringify(_json_value({"schema":1,"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"config":Definitions.portable(runtime.config.get("definition",{})),
 		"extent":str(runtime.config.get("extent")),"state":runtime.observation(),
 		"bounded_history":runtime.history,"terrain":runtime.terrain.history(),
-		"scope":"per-session model and measured values; no SI pressure or exact replay claim"},"\t"))
+		"scope":"per-session model and measured values; no SI pressure or exact replay claim"}),"\t"))
 	file.close()
 	_message = "Session log: "+ProjectSettings.globalize_path(path)
+
+func _json_value(value: Variant) -> Variant:
+	if value is Vector2 or value is Vector2i: return [value.x,value.y]
+	if value is Vector3: return [value.x,value.y,value.z]
+	if value is Rect2i or value is Rect2: return {"origin":_json_value(value.position),"size":_json_value(value.size)}
+	if value is Dictionary:
+		var result: Dictionary = {}
+		for key: Variant in value: result[str(key)] = _json_value(value[key])
+		return result
+	if value is Array:
+		var result: Array = []
+		for item: Variant in value: result.append(_json_value(item))
+		return result
+	if value is Color: return value.to_html()
+	return value
 
 func _axis(negative: Key, positive: Key) -> float:
 	return float(Input.is_physical_key_pressed(positive))-float(Input.is_physical_key_pressed(negative))
 
 func _input_state() -> Dictionary:
-	if not _focused or _painting: return {}
-	if get_viewport().gui_get_focus_owner() is LineEdit: return {}
+	if not _focused or _painting or (is_instance_valid(_definition_dialog) and _definition_dialog.visible): return {}
+	if get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit: return {}
 	if _rearm:
 		if not Input.is_anything_pressed(): _rearm = false
 		return {}
@@ -257,6 +280,11 @@ func _input_state() -> Dictionary:
 		"winch":Input.is_physical_key_pressed(KEY_C),"outriggers":Input.is_physical_key_pressed(KEY_O),
 		"reel":_axis(KEY_Z,KEY_V),"tool":Input.is_physical_key_pressed(KEY_M),
 		"dump":Input.is_physical_key_pressed(KEY_N)}
+	var content: Rect2 = _content_rect()
+	var mouse: Vector2 = _canvas.get_local_mouse_position()
+	if content.has_point(mouse) and content.size.x > 0.0 and content.size.y > 0.0:
+		var target: Vector2 = Vector2(runtime.view.position)+(mouse-content.position)/content.size*Vector2(runtime.view.size)
+		action["aim"] = target-Vector2(runtime.observation().position)
 	if _equipment_mode:
 		action["equipment_axis"] = Vector3(_axis(KEY_S,KEY_W),_axis(KEY_A,KEY_D),_axis(KEY_Q,KEY_E))
 	return action
@@ -304,7 +332,7 @@ func _process(delta: float) -> void:
 	var v: Dictionary = state.vehicle
 	var e: Dictionary = state.equipment
 	var totals: Dictionary = state.material.get("totals",{})
-	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\ncontacts %d | slip %.2f\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nX anchor · C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
+	_telemetry.text = "[b]%s · %s[/b]\nstep %d | %.1f semantic/s\n%.1f rendered FPS\nposition %.1f, %.1f\nvelocity %.2f, %.2f\nmass %.2f | ballast %.2f\ngravity × %.2f | trim %.2f\ncontacts %d | slip %.2f\nmotor %.1f | load model %.1f\nbodies %d | terrain shapes %d\nstep %.2f ms | native %.2f ms\nRapier %.2f ms | terrain %.2f ms\npushed %d | collected %d | released %d\n\n[font_size=12]Spring force, slip, pressure and traction are model estimates. Body poses and velocities come from Rapier. Cargo is native-owned.\n\nAim mouse + X anchor / C winch · Z/V cable\nO outriggers · P pause · . step\nMiddle drag free camera; strip map to inspect distant regions. Camera never sleeps the simulation.[/font_size]" % [
 		str(v.get("vehicle_id","")),str(v.get("architecture","")),state.tick,state.semantic_steps_per_second,
 		Engine.get_frames_per_second(),state.position.x,state.position.y,state.velocity.x,state.velocity.y,
 		float(v.get("mass",0.0)),float(v.get("ballast_mass",0.0)),float(v.get("effective_gravity_multiplier",1.0)),
@@ -378,6 +406,7 @@ func _map_input(event: InputEvent) -> void:
 		_camera_center.x = event.position.x/maxf(1.0,_map.size.x)*runtime.config.extent.x
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if is_instance_valid(_definition_dialog) and _definition_dialog.visible: return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	match event.physical_keycode:
 		KEY_P: _toggle_pause()
@@ -435,3 +464,102 @@ func _experiment_action() -> Dictionary:
 func _exit_tree() -> void:
 	_closed = true
 	if is_instance_valid(runtime): runtime.close()
+
+
+func _open_definition() -> void:
+	runtime.set_paused(true)
+	_rearm = true
+	if not is_instance_valid(_definition_dialog):
+		_definition_dialog = Window.new()
+		_definition_dialog.title = "PixelTanks vehicle definition"
+		_definition_dialog.size = Vector2i(920,760)
+		_definition_dialog.transient = true
+		_definition_dialog.close_requested.connect(func() -> void: _definition_dialog.hide())
+		add_child(_definition_dialog)
+		var layout := VBoxContainer.new()
+		layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_definition_dialog.add_child(layout)
+		_label(layout,"Edit chassis, suspension, drivetrain and equipment. Apply constructs a new paused world.",15)
+		_definition_text = CodeEdit.new()
+		_definition_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_definition_text.gutters_draw_line_numbers = true
+		_definition_text.add_theme_font_size_override("font_size",15)
+		layout.add_child(_definition_text)
+		var row := HBoxContainer.new()
+		layout.add_child(row)
+		_button(row,"Validate and build",_apply_definition)
+		_button(row,"Save validated JSON",_save_definition)
+		_button(row,"Open JSON…",func() -> void: _definition_file.popup_centered_ratio(0.65))
+		_button(row,"Close",func() -> void: _definition_dialog.hide())
+		_definition_status = _label(layout,"No live body handles or held controls are part of a definition.",13)
+		_definition_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_definition_file = FileDialog.new()
+		_definition_file.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+		_definition_file.access = FileDialog.ACCESS_FILESYSTEM
+		_definition_file.filters = PackedStringArray(["*.json ; Vehicle definitions"])
+		_definition_file.file_selected.connect(_read_definition)
+		_definition_dialog.add_child(_definition_file)
+	var definition: Dictionary = runtime.config.get("definition",Definitions.entry("scout"))
+	_definition_text.text = JSON.stringify(Definitions.portable(definition),"\t")
+	_definition_dialog.popup_centered()
+
+func _decode_definition() -> Dictionary:
+	if _definition_text.text.length()>65536:
+		_definition_status.text = "Definition exceeds the 64 KiB authoring bound."
+		return {}
+	var parser := JSON.new()
+	if parser.parse(_definition_text.text) != OK:
+		_definition_status.text = "JSON line %d: %s" % [parser.get_error_line(),parser.get_error_message()]
+		return {}
+	if not parser.data is Dictionary:
+		_definition_status.text = "A vehicle definition must be one JSON object."
+		return {}
+	var definition: Dictionary = Definitions.from_portable(parser.data)
+	if definition.is_empty():
+		_definition_status.text = "Definition refused: schema, geometry, motor, suspension or equipment bounds are invalid."
+	return definition
+
+func _apply_definition() -> void:
+	var definition: Dictionary = _decode_definition()
+	if definition.is_empty(): return
+	var settings := {"extent":Worlds.CANVASES[_canvases.selected],
+		"environment":Worlds.ENVIRONMENTS[_worlds.selected],"vehicle":str(definition.id),
+		"architecture":str(definition.track_architecture),"definition":definition}
+	if not runtime.configure(settings):
+		_definition_status.text = runtime.last_error
+		return
+	_canvas.texture = runtime.viewport.get_texture()
+	_camera_center = runtime.observation().position
+	_follow = true
+	_rearm = true
+	_experiment_tick = -1
+	_message = "Built custom definition: "+str(definition.get("name",definition.id))
+	_definition_dialog.hide()
+
+func _save_definition() -> void:
+	var definition: Dictionary = _decode_definition()
+	if definition.is_empty(): return
+	var path: String = "user://pixeltanks/definitions/custom.json"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
+	var file := FileAccess.open(path,FileAccess.WRITE)
+	if file == null:
+		_definition_status.text = "Cannot open the definition file for writing."
+		return
+	file.store_string(JSON.stringify(Definitions.portable(definition),"\t")+"\n")
+	file.flush()
+	var result: Error = file.get_error()
+	file.close()
+	_definition_status.text = "Saved: "+ProjectSettings.globalize_path(path) if result==OK else "Definition write failed."
+
+func _read_definition(path: String) -> void:
+	var file := FileAccess.open(path,FileAccess.READ)
+	if file == null:
+		_definition_status.text = "Cannot read selected definition."
+		return
+	if file.get_length()>65536:
+		file.close()
+		_definition_status.text = "Definition exceeds the 64 KiB authoring bound."
+		return
+	_definition_text.text = file.get_as_text()
+	file.close()
+	_definition_status.text = "Opened for review. Validate and build to apply."

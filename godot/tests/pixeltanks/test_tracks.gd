@@ -43,7 +43,7 @@ func _run() -> void:
 	if not ClassDB.class_exists("RapierPhysicsServer2D"):
 		check(false, "selected Rapier backend unavailable; no substitute physics qualification")
 	else:
-		for architecture: String in ["sampled", "suspended_wheels"]:
+		for architecture: String in ["sampled", "suspended_wheels", "linked_tracks"]:
 			await _mobility(architecture)
 			await _obstacles(architecture, "stairs")
 			await _obstacles(architecture, "slope")

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "programme": "PIXELTANKS",
+  "mission": "PIXELTANKS-GENESIS-001",
+  "scope": "native terrain primitive and cargo custody; no Rapier/rendered/owner-hardware qualification",
+  "source": {
+    "repository": "techrote/cybersand",
+    "commit": "6a31959a36bd1ca06c203bd30eac463cc70a929a",
+    "branch": "integration/pixeltanks-genesis-001"
+  },
+  "execution": {
+    "provider": "GitHub Actions",
+    "runner": "ubuntu-24.04",
+    "run_id": 46527883219,
+    "job_id": 142233678668,
+    "job_url": "https://github.com/techrote/cybersand/actions/runs/46527883219/job/142233678668",
+    "compiler": "g++-13",
+    "native_workers": 1,
+    "owner_hardware": false
+  },
+  "commands": [
+    "make CXX=g++-13 pixeltanks-terrain-test",
+    "make CXX=g++-13 pixeltanks-terrain-sanitize"
+  ],
+  "results": [
+    {
+      "variant": "release",
+      "flags": "-O2 -g",
+      "checks": 4183,
+      "conclusion": "pass",
+      "sustained": {
+        "successful_semantic_ticks": 3600,
+        "wall_seconds": 0.59188,
+        "semantic_steps_per_second": 6082.31,
+        "transfer_events": 1477,
+        "initial_sand_cells": 3000,
+        "final_world_plus_cargo_sand_cells": 3000,
+        "resident_chunks": 2
+      }
+    },
+    {
+      "variant": "asan_ubsan",
+      "flags": "-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined",
+      "checks": 4183,
+      "conclusion": "pass",
+      "sanitizer_findings": 0,
+      "sustained": {
+        "successful_semantic_ticks": 3600,
+        "wall_seconds": 4.50119,
+        "semantic_steps_per_second": 799.788,
+        "transfer_events": 1477,
+        "initial_sand_cells": 3000,
+        "final_world_plus_cargo_sand_cells": 3000,
+        "resident_chunks": 2
+      }
+    }
+  ],
+  "original_artifact": {
+    "id": 15430042662,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46527883219/artifacts/15430042662",
+    "archive_sha256": "40de0d5ca4917accaa98399a4719e13f92afd4ad8e15e8e30680f0e32a4c763e",
+    "contents": [
+      "provider.json",
+      "terrain-native.log",
+      "terrain-sanitize.log"
+    ]
+  },
+  "exercised": [
+    "exact material/state_a/state_b/temperature relocation",
+    "source and destination mask protection",
+    "hard-wall and diagonal-corner path refusal",
+    "world boundary refusal",
+    "invalid command no mutation",
+    "single native cargo custody",
+    "blocked release retention",
+    "fractional Water preservation",
+    "hard material collect refusal",
+    "512-cell bucket capacity",
+    "cargo reconstruction",
+    "native physical-state codec with externally held cargo",
+    "optional arrival observation reconstructed before restore tick",
+    "physical-state hash preservation",
+    "3600 semantic ticks with actual repeated transfers and exact final conservation"
+  ],
+  "observed_limits": {
+    "canvas_cells": 32768,
+    "canvas_width": 256,
+    "canvas_height": 128,
+    "rigid_bodies_in_sustained_case": 0,
+    "peak_rss_bytes": null,
+    "render_fps": null,
+    "large_world_traversal": false,
+    "windows_packaged_application": false,
+    "physical_owner_evaluation": false
+  },
+  "qualification": "native primitive automatically qualified on named commit; integrated GDExtension and owner evaluation remain separate gates"
+}

@@ -82,9 +82,9 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         b.mass=v[9]; b.sample_serial=static_cast<int>(v[10]); b.inertia=v[11]; b.friction=v[14]; b.dt=v[15];
         const auto& previous = old.proxies[proxy];
         if (old.session) {
-            if (!previous.valid || previous.friction != b.friction) return false;
+            if (!previous.valid) return false;
             if (!mechanical_mass_updates && (previous.mass != b.mass || previous.inertia != b.inertia ||
-                old.geometry[proxy] != shape)) return false;
+                previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
             // Mechanical owners may change actual mass and COM at a tick boundary,
             // but proxy topology and physical dimensions remain immutable.
             if (mechanical_mass_updates && (old.geometry[proxy][2] != shape[2] ||

@@ -47,7 +47,8 @@ var _shutting_down: bool = false
 
 static func default_spec(kind: String = "none") -> Dictionary:
 	return {"version": VERSION, "kind": kind, "outriggers": kind in ["excavator", "crane"],
-		"max_torque": 24000.0, "actuator_stiffness": 70.0, "actuator_damping": 16.0,
+		"max_torque": 60000.0 if kind == "crane" else 24000.0,
+		"actuator_stiffness": 70.0, "actuator_damping": 16.0, "gravity_compensation": true,
 		"actuator_speed": 1.2, "tool_enabled": true, "tether_max_force": 12000.0,
 		"tether_break_force": 18000.0, "gravity": 156.0}
 
@@ -57,7 +58,7 @@ static func validate_spec(specification: Dictionary) -> String:
 		return "Unsupported equipment version."
 	if str(specification.get("kind", "none")) not in KINDS:
 		return "Unknown equipment kind."
-	for key: String in ["outriggers", "tool_enabled"]:
+	for key: String in ["outriggers", "tool_enabled", "gravity_compensation"]:
 		if specification.has(key) and not specification[key] is bool:
 			return key + " must be a boolean."
 	var bounds: Dictionary = {
@@ -88,7 +89,7 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 		return ERR_ALREADY_IN_USE
 	if _shutting_down:
 		return ERR_UNAVAILABLE
-	if not is_inside_tree() or not is_instance_valid(chassis) or not chassis.is_inside_tree() or bucket_id < 1 or bucket_id > 64:
+	if not is_inside_tree() or not is_instance_valid(chassis) or not chassis.is_inside_tree() or bucket_id < 1 or bucket_id > 7:
 		return ERR_INVALID_PARAMETER
 	fault = validate_spec(specification)
 	if not fault.is_empty():
@@ -115,6 +116,7 @@ func configure(chassis: RigidBody2D, specification: Dictionary, space: RID = RID
 			_build_arm(origin, str(_spec.kind) == "crane")
 	if bool(_spec.outriggers):
 		_build_outriggers(origin)
+	_cache_actuator_subtrees()
 	for part: RigidBody2D in _parts:
 		chassis.add_collision_exception_with(part)
 		part.add_collision_exception_with(chassis)
@@ -206,7 +208,20 @@ func _make_pin(joint_name: String, a: RigidBody2D, b: RigidBody2D,
 	_rotary.append({"name": joint_name, "a": a, "b": b, "node": pin,
 		"anchor_a": _pose(a).affine_inverse() * pivot,
 		"anchor_b": _pose(b).affine_inverse() * pivot,
-		"limits": limits, "target": target, "torque": 0.0, "error": 0.0})
+		"limits": limits, "target": target, "torque": 0.0, "error": 0.0,
+		"gravity_torque": 0.0, "saturated": false, "subtree": []})
+
+
+
+func _cache_actuator_subtrees() -> void:
+	# A bounded three-link tree; no discovery or topology allocation per step.
+	for joint: Dictionary in _rotary:
+		var downstream: Array[RigidBody2D] = [joint.b]
+		for _pass: int in range(_rotary.size()):
+			for child: Dictionary in _rotary:
+				if child.a in downstream and child.b not in downstream:
+					downstream.append(child.b)
+		joint.subtree = downstream
 
 
 func _attach_constraint(node: Joint2D, a: RigidBody2D, b: RigidBody2D) -> void:
@@ -352,16 +367,45 @@ func _drive_rotary(joint: Dictionary, delta: float) -> void:
 	var angle: float = wrapf(_pose(b).get_rotation() - _pose(a).get_rotation(), -PI, PI)
 	var error: float = wrapf(float(joint.target) - angle, -PI, PI)
 	var relative_speed: float = _omega(b) - _omega(a)
-	var ia: float = a.inertia + a.mass * Vector2(joint.anchor_a).length_squared()
-	var ib: float = b.inertia + b.mass * Vector2(joint.anchor_b).length_squared()
+	var ia: float = a.inertia + a.mass * (Vector2(joint.anchor_a) - _local_com(a)).length_squared()
+	var ib: float = b.inertia + b.mass * (Vector2(joint.anchor_b) - _local_com(b)).length_squared()
 	var reduced_inertia: float = 1.0 / (1.0 / maxf(ia, 0.01) + 1.0 / maxf(ib, 0.01))
 	var torque: float = reduced_inertia * (float(_spec.actuator_stiffness) * error -
 		float(_spec.actuator_damping) * relative_speed)
+	var gravity_torque: float = _actuator_gravity_torque(joint) if bool(_spec.gravity_compensation) else 0.0
+	torque += gravity_torque
+	joint.gravity_torque = gravity_torque
+	joint.saturated = absf(torque) > float(_spec.max_torque)
 	torque = clampf(torque, -float(_spec.max_torque), float(_spec.max_torque))
 	joint.torque = torque
 	joint.error = error
 	PhysicsServer2D.body_apply_torque_impulse(a.get_rid(), -torque * delta)
 	PhysicsServer2D.body_apply_torque_impulse(b.get_rid(), torque * delta)
+
+
+
+func _actuator_gravity_torque(joint: Dictionary) -> float:
+	# Static inverse dynamics for the downstream tree, including native cargo
+	# through actual bucket mass and an attached external payload when present.
+	# This remains an internal capped actuator effort, never a gravity override.
+	var pivot: Vector2 = _pose(joint.a) * Vector2(joint.anchor_a)
+	var project_gravity: float = float(ProjectSettings.get_setting("physics/2d/default_gravity", 980.0))
+	var direction: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector", Vector2.DOWN)
+	var acceleration: Vector2 = direction.normalized() * project_gravity
+	var torque: float = 0.0
+	for body: RigidBody2D in joint.subtree:
+		var centre: Vector2 = _pose(body) * _local_com(body)
+		torque -= (centre - pivot).cross(acceleration * body.mass * body.gravity_scale)
+	if not _grapple.is_empty() and _bucket_index >= 0 and _parts[_bucket_index] in joint.subtree:
+		var payload: Variant = _grapple.target.get_ref()
+		if is_instance_valid(payload) and payload is RigidBody2D:
+			var centre: Vector2 = _pose(payload) * _local_com(payload)
+			torque -= (centre - pivot).cross(acceleration * payload.mass * payload.gravity_scale)
+	return torque
+
+
+static func _local_com(body: RigidBody2D) -> Vector2:
+	return body.center_of_mass if body.center_of_mass_mode == RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else Vector2.ZERO
 
 
 func _drive_legs(delta: float) -> void:
@@ -638,6 +682,7 @@ func refresh_observation() -> Dictionary:
 		actuators.append({"name": joint.name, "angle": angle, "target": float(joint.target),
 			"error": wrapf(float(joint.target) - angle, -PI, PI), "applied_torque": float(joint.torque),
 			"max_torque": float(_spec.get("max_torque", 0.0)),
+			"gravity_feedforward_torque": float(joint.gravity_torque), "saturated": bool(joint.saturated),
 			"relative_angular_velocity": _omega(joint.b) - _omega(joint.a)})
 	var legs: Array[Dictionary] = []
 	for leg: Dictionary in _legs:

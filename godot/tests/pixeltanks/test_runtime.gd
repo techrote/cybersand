@@ -96,6 +96,9 @@ func _run() -> void:
 	runtime.set_paused(true)
 	var invalid: Dictionary = runtime.capture_state()
 	if invalid.get("ok",false):
+		var bad_clock: Dictionary = invalid.duplicate(true)
+		bad_clock.tick = int(bad_clock.tick)+1
+		expect(not runtime.restore_state(bad_clock),"outer semantic tick mismatch refused")
 		invalid.equipment.bucket_cells = int(invalid.equipment.bucket_cells)+1
 		expect(not runtime.restore_state(invalid),"equipment/native cargo mismatch refused before adoption")
 		expect(runtime.active() and runtime.observation().position == before_bad,"invalid cargo restore retains prior World")

@@ -371,6 +371,12 @@ func restore_state(state: Dictionary) -> bool:
 		return false
 	var persistence: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var admitted: bool = persistence.import_physical_state(candidate.world,state.native)
+	if admitted: admitted = state.get("tick") is int and int(state.tick) >= 0 and int(state.tick) == int(candidate.world.get_tick_index())
+	if admitted:
+		var saved_extent: Vector2i = state.extent
+		admitted = bool(candidate.world.mechanical_terrain_snapshot(saved_extent-Vector2i.ONE,Vector2i.ONE).get("ok",false)) \
+			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(saved_extent.x,0),Vector2i.ONE).get("ok",false)) \
+			and not bool(candidate.world.mechanical_terrain_snapshot(Vector2i(0,saved_extent.y),Vector2i.ONE).get("ok",false))
 	if admitted: admitted = candidate.world.mechanical_refresh_coupling()
 	if admitted: admitted = candidate.world.mechanical_restore_cargo(state.get("cargo",{}))
 	if admitted: admitted = candidate.vehicle.restore_state(state.get("vehicle",{}))

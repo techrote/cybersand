@@ -1,3 +1,13 @@
+---
+title: PixelTanks Windows owner evaluation
+status: Approved design
+document-kind: guide
+scope: PixelTanks Draft/HOLD evaluator and physical owner acceptance
+canonical-for: [pixeltanks-owner-evaluation]
+last-reviewed: 2026-11-30
+related-documents: [pixeltanks-programme.md, ../systems/pixeltanks.md]
+---
+
 # PixelTanks Windows owner evaluation
 
 **Disposition: Draft / HOLD. Owner physical evaluation is required.**
@@ -40,7 +50,7 @@ left/right yaw in the two-dimensional plane.
 | Brace / torque burst | Left Shift / F |
 | Drop physical ballast | G |
 | Suspension height | R / T |
-| Anchor / winch | X / C |
+| Anchor / winch (aim mouse) | X / C |
 | Pay out / reel cable | Z / V |
 | Outriggers | O |
 | Driving / equipment mode | Tab |
@@ -100,6 +110,15 @@ and model estimates such as slip and support load. Unavailable solver reaction
 impulses are not invented. Render FPS and completed semantic steps per wall-clock
 second are shown separately. The speed/slip plot retains at most 600 samples;
 material history is also bounded. **Export log** writes a per-session JSON report.
+
+## Author a vehicle
+
+**Vehicle definition…** opens the versioned JSON configuration. Edit chassis,
+wheel count, suspension, drivetrain and equipment parameters; validate and build
+constructs a new paused world. Invalid definitions retain the current world.
+Save validated JSON retains a reusable configuration in the profile’s PixelTanks
+definitions folder; Open JSON imports it for review. This is configuration
+authoring, not a free-form visual component graph editor.
 
 ## Saves and lifecycle
 

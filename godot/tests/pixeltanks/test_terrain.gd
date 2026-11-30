@@ -21,8 +21,8 @@ func count_material(world: Variant, material: int) -> int:
 		if value == material: count += 1
 	return count
 
-func sample(serial: int, mass: float = 2.0, offset: float = 0.0) -> Dictionary:
-	return {"states":PackedFloat64Array([1,50,50,0,8,8,0,0,0,mass,serial,64,50+offset,50,0.6,1.0/60.0,1]),
+func sample(serial: int, mass: float = 2.0, offset: float = 0.0, friction: float = 0.6) -> Dictionary:
+	return {"states":PackedFloat64Array([1,50,50,0,8,8,0,0,0,mass,serial,64,50+offset,50,friction,1.0/60.0,1]),
 		"geometry":PackedFloat64Array([-offset,0,8,8]),
 		"bodies":[{"id":1,"first_proxy":1,"count":1,"instance_id":1,"generation":1,
 			"budget":20.0,"gravity":40.0,"external_drive":false}]}
@@ -51,9 +51,9 @@ func qualify_dynamic_coupling(options: Dictionary) -> void:
 	expect(not target.mechanical_prepare_occupancy(loaded.states,loaded.geometry,loaded.bodies,1,1),
 		"tools cannot restage after physical preparation in same native tick")
 	expect(target.simulation_tick(),"dynamic mass semantic tick")
-	var trimmed := sample(2,5.0,-3.0)
+	var trimmed := sample(2,5.0,-3.0,0.08)
 	expect(target.mechanical_prepare_occupancy(trimmed.states,trimmed.geometry,trimmed.bodies,1,1),
-		"next tick admits changed ballast and COM")
+		"next tick admits changed ballast, COM and actual terrain friction")
 	expect(prepare(target,trimmed),"COM-relative geometry republished with unchanged physical shape")
 	var wrong := sample(3,5.0,-3.0)
 	wrong.geometry[0] = 0.0
@@ -65,6 +65,7 @@ func qualify_dynamic_coupling(options: Dictionary) -> void:
 	expect(prepare(ordinary,sample(1)),"ordinary immutable physical roster admitted")
 	expect(ordinary.simulation_tick(),"ordinary semantic tick")
 	expect(not prepare(ordinary,sample(2,4.0)),"ordinary Workbench mass immutability retained")
+	expect(not prepare(ordinary,sample(2,2.0,0.0,0.08)),"ordinary Workbench friction immutability retained")
 
 func _run() -> void:
 	if not ClassDB.class_exists("CyberNativeCellWorld"):

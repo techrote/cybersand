@@ -158,6 +158,46 @@ void capacity_and_reconstruction() {
     require(terrain->empty(),"all cargo returned");
     require(count(*world,Material::Sand)==before,"full unload conservation");
 }
+void excavation_changes_water_flow() {
+    auto control=fresh();
+    for(int x=1;x<255;++x) control->set(x,120,Material::Wall);
+    for(int y=0;y<=120;++y) {
+        control->set(1,y,Material::Wall); control->set(254,y,Material::Wall);
+    }
+    // A supported one-cell-high sediment gate isolates tool opening from
+    // spontaneous bank collapse. Water can drain through the actual cut.
+    for(int y=30;y<120;++y)
+        for(int x=100;x<110;++x) control->set(x,y,Material::Wall);
+    for(int x=98;x<=112;++x) control->set(x,91,Material::Wall);
+    for(int x=100;x<110;++x) control->set(x,90,Material::Sand);
+    for(int y=50;y<120;++y) for(int x=40;x<100;++x)
+        if(control->stored_material(x,y)==Material::Empty) control->set(x,y,Material::Water);
+    const auto total_water=control->water_quantity(bounds);
+    const auto total_sand=count(*control,Material::Sand);
+    for(unsigned tick=0;tick<60;++tick) (void)control->tick();
+    require(count(*control,Material::Sand)==10,"sediment gate remains supported before digging");
+    require(control->water_quantity({113,0,141,120})==0,"closed sediment gate retains reservoir");
+    auto opened=World::restore_physical_state(control->config(),control->save_physical_state());
+    auto bucket=std::make_unique<Terrain>();
+    const auto receipt=bucket->apply(*opened,bounds,command(Terrain::Kind::Collect,104,90,6,16));
+    require(receipt.collected==10,"bounded tool collects complete sediment gate");
+    for(unsigned tick=0;tick<240;++tick) { (void)control->tick(); (void)opened->tick(); }
+    const auto closed_right=control->water_quantity({113,0,141,120});
+    const auto opened_right=opened->water_quantity({113,0,141,120});
+    require(closed_right==0,"unedited paired reservoir remains closed");
+    require(opened_right>0,"actual Water drains through excavated cellular channel");
+    require(control->water_quantity(bounds)==total_water && opened->water_quantity(bounds)==total_water,
+        "channel operation preserves exact fixed-point Water quantity");
+    require(count(*opened,Material::Sand)+cargo_count(*bucket,Material::Sand)==total_sand,
+        "excavated gate retains all sediment custody");
+    const auto released=bucket->apply(*opened,bounds,command(Terrain::Kind::Release,150,40,3,16));
+    require(released.released==10 && bucket->empty(),"excavated gate can be deposited elsewhere");
+    require(count(*opened,Material::Sand)==total_sand,"deposited sediment count exact");
+    std::cout<<"MECHANICAL_TERRAIN_DRAINAGE paired_ticks=240 total_water="<<total_water
+             <<" closed_downstream_water="<<closed_right<<" excavated_downstream_water="<<opened_right
+             <<" sediment_collected="<<receipt.collected<<" sediment_released="<<released.released<<'\n';
+}
+
 void repeated_deformation_and_ticks() {
     auto world=fresh(); auto terrain=std::make_unique<Terrain>();
     for(int x=1;x<255;++x) world->set(x,120,Material::Wall);
@@ -193,7 +233,8 @@ void repeated_deformation_and_ticks() {
 int main() {
     try {
         tuple_transport(); obstacles_and_boundaries(); bucket_custody();
-        mixed_and_wet_refusal(); capacity_and_reconstruction(); repeated_deformation_and_ticks();
+        mixed_and_wet_refusal(); capacity_and_reconstruction(); excavation_changes_water_flow();
+        repeated_deformation_and_ticks();
         std::cout<<"MECHANICAL_TERRAIN_PASS checks="<<checks<<'\n';
         return 0;
     } catch(const std::exception& error) {

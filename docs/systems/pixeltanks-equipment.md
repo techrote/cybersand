@@ -66,6 +66,12 @@ it does not create an infinitely rigid hydraulic lock.
 The controller uses the bodies' authoritative server angles and angular
 velocities. The proportional and damping response uses a reduced rotational
 inertia approximation about the attachment points and a configured torque cap.
+The default controller adds the computed gravitational moment of the downstream
+links and any hooked payload before applying that same finite torque cap. It
+uses current actual body mass and gravity scale, so native cargo, Pump and
+Unweight change the required actuator effort. Gravity compensation can be
+disabled for a direct feedback-only comparison. It applies internal equal and
+opposite torques; it does not cancel external gravity on the assembly.
 Reported applied_torque is the actual actuator impulse divided by the step
 duration. It is **not** the backend's full joint reaction load. Solver reaction
 load is unavailable through this contract.
@@ -113,8 +119,11 @@ equal/opposite impulses at the moving attachment point. Cable retraction changes
 the target length at 16 cells per second, with an eight-cell minimum.
 
 The cable has slack, an applied-force cap and a three-step overload break
-threshold. Static attachment support is checked at every mechanical step;
-removing the terrain collider releases it. Dynamic targets are weakly held and
+threshold. Static attachment support is checked at every mechanical step with a bounded
+three-cell ray crossing the original surface. The retained surface must remain
+within 0.75 cell of the original attachment and belong to a static body. An
+identical replacement collider may retain the anchor; removing the supporting
+surface releases it. Dynamic targets are weakly held and
 their destruction releases the attachment. The vehicle remains mechanically
 active while attached.
 
@@ -148,8 +157,11 @@ The focused actual-Rapier apparatus exercises all four equipment kinds,
 bounded torque, pin-anchor error, target motion, JSON persistence/refusal,
 request bounds and receipt mass admission, real hook lifting, cable retraction,
 support destruction, and owned-body/joint retirement. The excavator stress arm
-requests 3,000 semantic steps. These are prospective test definitions until an
-actual run result is retained.
+executes 3,000 semantic steps. The separate
+[loaded actuator apparatus](../../godot/tests/pixeltanks/equipment_loaded.gd)
+compares the same real mechanisms with gravity compensation enabled and
+disabled. Its reaction frame is fixed, while links and the crane payload remain
+moving bodies under normal, doubled and reduced effective loading.
 
 The equipment apparatus's synthetic receipt rows only test the receipt/mass
 interface. They cannot establish native material conservation. Integrated
@@ -160,3 +172,28 @@ Windows package execution and physical usability remain separate gates.
 Further work includes force-aware cutting, continuous momentum transfer where the native material representation supports
 it, flexible lifting cables, opposed-jaw grapples, and persisted external
 attachments with stable object/terrain identities.
+
+## Recorded development evidence
+
+At [source 6a31959](https://github.com/techrote/cybersand/commit/6a31959a36bd1ca06c203bd30eac463cc70a929a),
+[development run 46527883219](https://github.com/techrote/cybersand/actions/runs/46527883219)
+executed Godot 4.7 and the selected Rapier backend. The focused equipment
+apparatus completed 87 checks with four failures: the winch detached immediately
+because the point-containment query failed to recognize retained support.
+The bounded trace showed terrain_support_removed at the first update, before
+any tension was applied. This evidence motivated the local surface-ray repair;
+the original failures remain part of the qualification history.
+
+The same run completed the 3,000-step excavator stability arm with finite
+states and maximum pin-anchor separation of approximately 0.000139 cell.
+Powered joint targets, bounded torque, JSON state/refusal, bounded receipt
+admission, independent hook attachment/lifting and owned lifecycle checks
+passed. These results concern the focused apparatus with gravity disabled;
+they do not establish load holding, evolving native excavation, Windows
+usability or whole-product performance.
+
+The gravity-loaded apparatus and surface-ray correction require retained
+results from their own later source revision before they can be called
+qualified. The actual-native custody apparatus separately isolates cell
+collection, powered transport and release while the cellular clock is paused.
+The Workshop gate exercises the combined evolving cellular/Rapier runtime.
