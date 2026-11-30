@@ -18,9 +18,21 @@ Production deviations include domain-specific names, admission-time reservation 
 
 ## Qualification at this checkpoint
 
-L1 focused Linux execution passed 3 checks including 2,000 thread lifetimes; the Win32 API-stub test passed 23 checks. The stub does not establish real Windows timer behaviour. Early local compiler invocations were killed by environment memory pressure without C++ diagnostics; freeing completed package-download cache permitted subsequent bounded compilation. The installed development compiler is GCC 14.2, distinct from hosted GCC 13.3. Permanent source fixtures and oracle negative controls are being qualified.
+The combined production source is committed in `06807a3a484738f612015458c3f61bd2a154814a`. The first hosted qualification source is `c6c0335bd793d0b14a6966daa10e769eab670e3e`; subsequent apparatus and delivery preparation changes preserve its native, application and focused-test source files.
 
-Combined native, sanitizer, eight-channel, Windows/Linux application, hosted CI and runtime publication results are pending. No physical performance or memory gain is claimed for this candidate yet. The historical graphical and 24,576-square native figures remain research references only.
+| Gate | Observed result on the first hosted source |
+|---|---|
+| [Native families](https://github.com/techrote/cybersand/actions/runs/46521557111) | Normal, ASan/UBSan and TSan each passed 192 recorded test commands; soliding normal and ASan passed. World-generation family remained running at this checkpoint. |
+| [Focused combined campaign](https://github.com/techrote/cybersand/actions/runs/46521557200) | Normal, diagnostic, rectangular-mask fallback and ASan/UBSan each passed all 24 cases. Focused diagnostic TSan completed 23/24; spill reached its 600-second allowance and is being rerun unchanged with a bounded 1,200-second allowance. Both eight-channel differential populations remained running. The passing ASan job uses the full-law Wave diagnostic control; follow-up sanitizer modes also cover optimized Wave paths. |
+| [Windows/Linux Godot](https://github.com/techrote/cybersand/actions/runs/46521557117) | Complete success: 565 Linux cases across 36 shards and 533 actual Windows cases across 34 shards; both builds, graphical Workbench smoke, coverage aggregation and retained timing history passed. 77 jobs succeeded; two Draft-only gates were intentionally skipped. |
+| Actual Windows polling | 2,000 worker lifetimes with no handle increase; all high-resolution availability probes true. Idle helper medians were 0.625% of one core at 100 microseconds and 0.312% at 250 microseconds. Synthetic active-work CPU is separately reported and is not helper overhead. |
+| Native lifecycle | All 120 matched lifecycle trials completed. Windows 16,384-square, full-temperature teardown medians were about 1.39 seconds for baseline and 0.39 seconds for candidate. These are hosted native measurements, not graphical owner measurements. |
+| Documentation/provenance | Original synthetic Make fixture failure is preserved and corrected by including its new parse-time dependency. All 12 original fixture tests passed locally before the executor interruption; hosted rerun is required. |
+| Runtime/evaluator | Publisher and extracted-package qualification are prepared but remain unarmed until the remaining source gates pass. No runtime publication or owner acceptance is claimed. |
+
+Detailed bounded records: [Wave/native review](wave-native-review.md), [Wave/native results](wave-native-results.json), [World lifecycle review](world-lifecycle.md), [World lifecycle results](world-lifecycle-results.json), [first native performance campaign](native-performance-initial.json), [Windows polling qualification](../production-convergence-closeout-001/worker-poll-qualification.md), and [apparatus corrections](apparatus-corrections.md). Hosted raw logs/artifacts are authoritative where local logs became unavailable during the executor interruption.
+
+The follow-up measurement request emits explicit completed-tick receipts and complete bounded JSON rows, reruns eight-channel comparisons, executes optimized Wave paths under both focused sanitizers, and validates actual Windows polling evidence. Existing World failures already throw into the original harness's failure handler; no false-success timing or production failure was found. Full graphical comparative timings, equal-wall/equal-tick graphical memory analysis, naturally occurring timer-lapse capture, and owner physical acceptance remain separate outstanding work. Historical research figures are references only.
 
 ## Integration seams
 

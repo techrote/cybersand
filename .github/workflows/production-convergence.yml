@@ -5,6 +5,7 @@ on:
     paths: ['.github/production-convergence-run.json']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: production-convergence-${{ github.run_id }}
   cancel-in-progress: false
@@ -16,38 +17,56 @@ env:
   TSAN_OPTIONS: halt_on_error=1
 jobs:
   admission:
+    outputs:
+      scope: ${{ steps.request.outputs.scope }}
+      modes: ${{ steps.request.outputs.modes }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with: {fetch-depth: 0, persist-credentials: false}
       - name: Authenticate source, request and protected history
+        id: request
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor "$BASELINE" HEAD
           python3 - <<'PY'
-          import json, os
+          import json, os, subprocess
           from pathlib import Path
           request=json.loads(Path('.github/production-convergence-run.json').read_text())
-          assert set(request)=={'schema','sequence','baseline'}
+          assert set(request) in ({'schema','sequence','baseline'}, {'schema','sequence','baseline','scope','qualified_source'})
           assert request['schema']=='production-convergence-qualification-v1'
           assert type(request['sequence']) is int and request['sequence']>0
           assert request['baseline']==os.environ['BASELINE']
+          scope=request.get('scope','full')
+          assert scope in {'full','followup'}
+          if scope=='followup':
+              prior=request['qualified_source']
+              assert len(prior)==40 and all(c in '0123456789abcdef' for c in prior)
+              subprocess.run(['git','merge-base','--is-ancestor',prior,'HEAD'],check=True)
+              subprocess.run(['git','diff','--exit-code',prior,'HEAD','--',
+                              'native/include','native/src','native/tests',
+                              'godot/native_extension','godot/scripts'],check=True)
+              print('Follow-up apparatus; production and focused test inputs are byte-identical to',prior)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('scope='+scope+'\n')
+              output.write('modes='+json.dumps(['normal','verify','asan','tsan','fallback'] if scope=='full' else ['asan','tsan'])+'\n')
           PY
           python3 tools/ci/check_ci_provider_policy.py
           python3 tools/material_catalogue/compatibility.py --check
           python3 -m unittest discover -s tools/simulation_qualification -p 'test_*.py'
+          python3 tools/ci/test_validate_worker_poll_evidence.py
   focused-native:
     needs: admission
     runs-on: ubuntu-24.04
-    # One hour compilation + 24 bounded ten-minute cases + capture headroom.
+    # One hour compilation + 250 minutes of bounded cases + capture headroom.
     timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        mode: [normal, verify, asan, tsan, fallback]
+        mode: ${{ fromJSON(needs.admission.outputs.modes) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with: {persist-credentials: false}
@@ -63,6 +82,32 @@ jobs:
         if: always()
         with:
           name: convergence-native-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/convergence/build.log
+            build/convergence/bin/build.json
+            build/convergence/results/
+          if-no-files-found: error
+          retention-days: 90
+  diagnostic-spill:
+    needs: admission
+    runs-on: ubuntu-24.04
+    # Preserve the original full-law TSan control; only its measured spill
+    # allowance changes from ten to twenty minutes. No assertion is changed.
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Rebuild the original full-law TSan spill control
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence
+          timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --mode tsan-verify --out build/convergence/bin --targets test_wave_spill > build/convergence/build.log 2>&1
+      - name: Execute the unchanged spill test with its bounded allowance
+        run: python3 tools/simulation_qualification/run_suite.py build/convergence/bin --only test_wave_spill --out build/convergence/results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: convergence-native-tsan-control-spill-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             build/convergence/build.log
             build/convergence/bin/build.json
@@ -93,7 +138,7 @@ jobs:
         env: {POPULATION: '${{ matrix.population }}'}
         run: |
           set -euo pipefail
-          python3 tools/simulation_qualification/differential.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --verify build/convergence/verify/engine_bench --jobs 1 --set "$POPULATION" --out build/convergence/oracle.jsonl --trace-dir build/convergence/traces | tee build/convergence/oracle.log
+          python3 tools/simulation_qualification/differential.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --verify build/convergence/verify/engine_bench --jobs 2 --set "$POPULATION" --out build/convergence/oracle.jsonl --trace-dir build/convergence/traces | tee build/convergence/oracle.log
       - name: Compare coordinate extremes and epoch wraps against accepted baseline
         if: matrix.population == 'wave'
         run: python3 tools/simulation_qualification/boundaries.py build/convergence/baseline build/convergence/candidate build/convergence/verify --out build/convergence/boundaries.jsonl
@@ -125,6 +170,43 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/convergence-baseline" "$BASELINE"
           timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --source-root "$RUNNER_TEMP/convergence-baseline" --out build/convergence/baseline --mode release --targets engine_bench world_lifecycle > build/convergence/baseline-build.log 2>&1
           timeout 3600 python3 tools/simulation_qualification/build.py --cxx g++-13 --out build/convergence/candidate --mode release --targets engine_bench world_lifecycle > build/convergence/candidate-build.log 2>&1
+      - name: Prove incomplete World refusal and completed semantic work
+        run: |
+          set -euo pipefail
+          mkdir -p build/convergence/completion-witness
+          for role in baseline candidate; do
+            binary="build/convergence/$role/engine_bench"
+            prefix="build/convergence/completion-witness/$role"
+            status=0
+            ENGINE_BENCH_CORES=1 timeout 60 "$binary" game_mixed 512 1 0 1 > "$prefix-refused.stdout" 2> "$prefix-refused.stderr" || status=$?
+            if [ "$status" -ne 1 ]; then
+              cat "$prefix-refused.stderr"
+              echo "Expected process refusal code 1; observed $status" >&2
+              exit 1
+            fi
+            if ! rg --quiet --fixed-strings --line-regexp 'engine_bench game_mixed failed: active scheduling-core capacity exhausted' "$prefix-refused.stderr"; then
+              cat "$prefix-refused.stderr"
+              echo 'Missing scheduling-capacity refusal marker' >&2
+              exit 1
+            fi
+            if [ -s "$prefix-refused.stdout" ]; then
+              cat "$prefix-refused.stdout"
+              echo 'A refused World emitted a success measurement' >&2
+              exit 1
+            fi
+            ENGINE_BENCH_CORES=8192 timeout 60 "$binary" game_mixed 512 1 0 1 > "$prefix-completed.jsonl" 2> "$prefix-completed.stderr"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for role in ('baseline', 'candidate'):
+              path = Path('build/convergence/completion-witness') / f'{role}-completed.jsonl'
+              rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+              assert len(rows) == 1, (role, 'expected one completed measurement')
+              row = rows[0]
+              assert row['completed_ticks'] == row['warmup'] + row['ticks'] == 1, (role, row)
+              print(json.dumps({'variant': role, 'capacity_refusal_exit': 1, 'refused_measurement_emitted': False, 'control_completed_ticks': 1, 'passed': True}), flush=True)
+          PY
       - name: Run alternating native timing and equal-tick memory measurements
         run: python3 tools/simulation_qualification/performance.py build/convergence/baseline/engine_bench build/convergence/candidate/engine_bench --plan all --max-side 8192 --reps 3 --out build/convergence/performance.jsonl
       - name: Run Linux lifecycle and retained memory comparison
@@ -139,6 +221,7 @@ jobs:
             build/convergence/*/build.json
             build/convergence/performance.jsonl
             build/convergence/lifecycle.jsonl
+            build/convergence/completion-witness/
           if-no-files-found: error
           retention-days: 90
   windows-poll:
@@ -154,6 +237,7 @@ jobs:
           call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           if errorlevel 1 exit /b %errorlevel%
           mkdir build\convergence
+          cl 2> build\convergence\worker-poll-toolchain.txt
           cl /nologo /std:c++20 /O2 /EHsc /W4 native\tests\test_worker_poll_wait.cpp /Fe:build\convergence\worker_poll_test.exe
           if errorlevel 1 exit /b %errorlevel%
           cl /nologo /std:c++20 /O2 /EHsc /W4 native\bench\worker_poll_wait.cpp /Fe:build\convergence\worker_poll_probe.exe
@@ -176,6 +260,8 @@ jobs:
               }
             }
           }
+      - name: Verify complete Windows polling evidence and source identities
+        run: python tools/ci/validate_worker_poll_evidence.py --directory build/convergence --source-sha "${{ github.sha }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

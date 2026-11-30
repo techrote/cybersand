@@ -20,6 +20,18 @@ for name in ("wave_flow", "wave_spill", "wave_empty_derived", "wave_body_boundar
     TARGETS["test_" + name] = ["native/tests/test_" + name + ".cpp"]
 
 
+def verification_defines(mode):
+    """Keep sanitizers on production Wave paths, with derived-state checks."""
+    if mode in ("release", "normal"):
+        return []
+    if mode not in ("verify", "fallback", "asan", "tsan", "tsan-verify"):
+        raise ValueError("unknown build mode: " + mode)
+    # NOWET deliberately executes the original Wave loops instead of the
+    # skips and prefix trimming. Reserve it for independent control builds.
+    return [define for define in VERIFY
+            if mode in ("verify", "fallback", "tsan-verify") or
+            define != "CYBERSAND_WAVE_VERIFY_NOWET"]
+
 def sha(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
@@ -31,7 +43,7 @@ def main():
     parser.add_argument("--cxx", default="g++")
     parser.add_argument("--target-platform", choices=("linux", "windows"),
                         default="windows" if sys.platform == "win32" else "linux")
-    parser.add_argument("--mode", choices=("release", "normal", "verify", "asan", "tsan", "fallback"), default="release")
+    parser.add_argument("--mode", choices=("release", "normal", "verify", "asan", "tsan", "tsan-verify", "fallback"), default="release")
     parser.add_argument("--targets", nargs="+", choices=sorted(TARGETS), default=["engine_bench"])
     args = parser.parse_args()
     source = args.source_root.resolve()
@@ -40,15 +52,14 @@ def main():
     flags = ["-std=c++20", "-pthread", "-Wall", "-Wextra", "-I" + str(source / "native/include")]
     suffix = ".exe" if args.target_platform == "windows" else ""
     link_flags = ["-static"] if args.target_platform == "windows" else []
-    if args.mode in ("asan", "tsan"):
+    if args.mode in ("asan", "tsan", "tsan-verify"):
         flags += ["-O1", "-g1", "-fno-omit-frame-pointer",
                   "-fsanitize=" + ("address,undefined" if args.mode == "asan" else "thread")]
     elif args.mode == "release":
         flags += ["-O3", "-DNDEBUG"]
     else:
         flags += ["-O2", "-g1"]
-    if args.mode not in ("release", "normal"):
-        flags += ["-D" + define for define in VERIFY]
+    flags += ["-D" + define for define in verification_defines(args.mode)]
     if args.mode == "fallback":
         flags += ["-DCYBERSAND_WAVE_FORCE_RECTANGULAR_MASK"]
     def input_hashes():

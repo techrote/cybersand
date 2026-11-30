@@ -1,5 +1,7 @@
 {
   "schema": "production-convergence-qualification-v1",
-  "sequence": 1,
-  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+  "sequence": 2,
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "scope": "followup",
+  "qualified_source": "c6c0335bd793d0b14a6966daa10e769eab670e3e"
 }

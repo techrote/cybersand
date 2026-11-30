@@ -575,6 +575,12 @@ int main(int argc, char** argv) {
         };
         const auto after_tick = [&](const TickStats& st) {
             ++tick_index;
+            // Require one completed semantic tick per call, including warm-up,
+            // before accepting timing or differential observations. Tick
+            // exceptions are also refused by the process-level error handler.
+            if (world->has_failed() ||
+                world->completed_tick_index() != static_cast<std::uint64_t>(tick_index))
+                throw std::runtime_error("World failed or did not complete the requested semantic tick");
             if (!trace) return;
             std::uint64_t bodies_digest = 14695981039346656037ULL;
             for (std::uint16_t b = 1; b <= 16; ++b) {
@@ -648,6 +654,7 @@ int main(int argc, char** argv) {
             wd(wave0.flux_nanoseconds, wave1.flux_nanoseconds), wd(wave0.apply_nanoseconds, wave1.apply_nanoseconds),
             wd(wave0.merge_nanoseconds, wave1.merge_nanoseconds), wd(wave0.launch_nanoseconds, wave1.launch_nanoseconds), wave1.last_tasks);
         const auto mem = memory();
+        const auto completed_ticks = world->completed_tick_index();
         double total = 0;
         for (auto d : durations) total += d;
         const auto t4 = Clock::now();
@@ -664,12 +671,12 @@ int main(int argc, char** argv) {
                     "\"ticks_per_s\":%.2f,\"tick_mean_ms\":%.3f,\"tick_p50_ms\":%.3f,\"tick_p95_ms\":%.3f,\"tick_p99_ms\":%.3f,\"tick_max_ms\":%.3f,"
                     "\"visited_per_tick\":%.0f,\"moved_per_tick\":%.0f,\"cores_per_tick\":%.1f,\"active_chunks\":%.1f,\"active_blocks\":%.1f,\"deferred_per_tick\":%.1f,\"dirty_chunks_per_tick\":%.1f,\"allocations\":%.0f,\"blasts_per_tick\":%d,\"blasts_refused\":%lld,"
                     "\"workers_observed\":%.0f,\"build_ms\":%.1f,\"warmup_ms\":%.1f,\"hash_ms\":%.1f,\"destroy_ms\":%.1f,"
-                    "\"process_cpu_seconds\":%.6f,\"measured_elapsed_seconds\":%.6f,\"rss_after_destroy_mb\":%.1f,\"rss_mb\":%.1f,\"peak_mb\":%.1f,\"rss_before_mb\":%.1f,\"physical_hash\":\"%016llx\"}\n",
+                    "\"process_cpu_seconds\":%.6f,\"measured_elapsed_seconds\":%.6f,\"rss_after_destroy_mb\":%.1f,\"rss_mb\":%.1f,\"peak_mb\":%.1f,\"rss_before_mb\":%.1f,\"completed_ticks\":%llu,\"physical_hash\":\"%016llx\"}\n",
                     name.c_str(), diag ? 1 : 0, gap_us, task_barrier ? 1 : 0, static_cast<long long>(side), workers, fine ? 1 : 0, serial ? 1 : 0, warmup, ticks,
                     1000.0 * ticks / std::max(total, 1e-9), total / n, pct(durations, 0.5), pct(durations, 0.95),
                     pct(durations, 0.99), pct(durations, 1.0), visited / n, moved / n, cores / n, chunks / n, blocks / n, deferred / n, dirty / n, allocations, blasts, blasts_refused,
                     seen, ms(t0, t1), ms(t1, t2), ms(t4, t5), ms(t5, t6), cpu_seconds, elapsed_seconds, after_destroy.rss_mb, mem.rss_mb, mem.peak_mb, before.rss_mb,
-                    static_cast<unsigned long long>(digest));
+                    static_cast<unsigned long long>(completed_ticks), static_cast<unsigned long long>(digest));
     } catch (const std::exception& error) {
         std::fprintf(stderr, "engine_bench %s failed: %s\n", name.c_str(), error.what());
         return 1;

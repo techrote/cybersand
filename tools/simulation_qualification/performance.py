@@ -51,11 +51,17 @@ def main():
                             rows=[json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
                             if result.returncode!=0 or len(rows)!=1:
                                 raise ValueError(f"exit={result.returncode}; JSON rows={len(rows)}; {result.stderr[-1200:]}")
-                            row.update(rows[0]);row["passed"]=True
+                            row.update(rows[0])
+                            # Completion covers both warm-up and measured ticks.
+                            # A successful process exit alone cannot certify that
+                            # a quarantined World advanced through the campaign.
+                            if row.get("completed_ticks") != warmup + ticks:
+                                raise ValueError("World did not complete its requested semantic ticks")
+                            row["passed"]=True
                         except (OSError,ValueError,subprocess.TimeoutExpired) as error:
                             row.update(passed=False,error=str(error));failed=True
                         stream.write(json.dumps(row,sort_keys=True)+'\n');stream.flush()
-                        print(role,plan,workload,side,extra,row.get("tick_p50_ms"),row.get("passed"),flush=True)
+                        print(json.dumps(row,sort_keys=True),flush=True)
     for role,path in binaries.items():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=identities[role]:
             raise RuntimeError("executable changed during measurement")

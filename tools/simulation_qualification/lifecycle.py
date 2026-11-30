@@ -50,7 +50,7 @@ def main():
                                 failed = True
                             stream.write(json.dumps(row, sort_keys=True) + "\n")
                             stream.flush()
-                            print(role, side, temperature, active, row.get("destroy_ms"), row["passed"], flush=True)
+                            print(json.dumps(row, sort_keys=True), flush=True)
     for role, path in binaries.items():
         if hashlib.sha256(path.read_bytes()).hexdigest() != identities[role]:
             raise RuntimeError("binary changed during lifecycle measurement")
