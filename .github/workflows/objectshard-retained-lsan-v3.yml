@@ -1,0 +1,121 @@
+name: Retained ObjectShard native LeakSanitizer observation v3
+on:
+  push:
+    branches:
+      - integration/objectshard-m4-convergence-20261129
+    paths:
+      - .github/workflows/objectshard-retained-lsan-v3/request.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: objectshard-retained-lsan-v3-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUTF8: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+
+jobs:
+  observe:
+    name: Exact retained native LSan with genuine controls
+    if: github.repository == 'techrote/cybersand'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Exact evidence-only observer source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Static source identity, syntax and accepted provider policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LSAN_OBSERVER_OUTPUT="$RUNNER_TEMP/objectshard-retained-lsan-v3"
+          mkdir "$LSAN_OBSERVER_OUTPUT"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          root = pathlib.Path.cwd()
+          out = pathlib.Path(os.environ["LSAN_OBSERVER_OUTPUT"])
+          base = ".github/workflows/objectshard-retained-lsan-v3"
+          request_path = root / base / "request.json"
+          request = json.loads(request_path.read_bytes())
+          paths = {
+              base + "/verify.py": request["reviewed_files"]["verifier_sha256"],
+              ".github/workflows/objectshard-retained-lsan-v3.yml":
+                  request["reviewed_files"]["workflow_sha256"],
+          }
+          record = {"status": "failed", "scope": "static source/policy only", "files": {}}
+          try:
+              for name, expected in paths.items():
+                  raw = (root / name).read_bytes()
+                  assert raw.isascii() and b"\r" not in raw, "source must be ASCII/LF"
+                  actual = hashlib.sha256(raw).hexdigest()
+                  record["files"][name] = {"bytes": len(raw), "sha256": actual}
+                  assert actual == expected, "reviewed source SHA-256 mismatch"
+                  committed = subprocess.run(
+                      ["git", "--no-optional-locks", "cat-file", "blob", "HEAD:" + name],
+                      check=True, stdout=subprocess.PIPE).stdout
+                  assert committed == raw, "source differs from checked-out observer commit"
+              compile((root / base / "verify.py").read_bytes(), base + "/verify.py", "exec")
+              provider = root / "tools/ci/check_ci_provider_policy.py"
+              raw = provider.read_bytes()
+              oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert oid == "a34b78bec898939a1d2382eebf12987bb820c41f", "provider reader changed"
+              with (out / "provider-policy.stdout.log").open("xb") as stdout, \
+                      (out / "provider-policy.stderr.log").open("xb") as stderr:
+                  result = subprocess.run(
+                      ["python3", str(provider), "--root", str(root)],
+                      stdout=stdout, stderr=stderr, check=False)
+              record["provider_exit_code"] = result.returncode
+              assert result.returncode == 0, "accepted provider policy refused"
+              record["request_sha256"] = hashlib.sha256(request_path.read_bytes()).hexdigest()
+              record["status"] = "passed"
+          finally:
+              (out / "static-source-policy.json").write_text(
+                  json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="ascii")
+          PY
+
+      - name: Observer-only timeout and failed-reap receipt self-check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/workflows/objectshard-retained-lsan-v3/verify.py \
+            --self-check \
+            --output "$RUNNER_TEMP/objectshard-retained-lsan-v3/observer-self-check"
+
+      - name: Admit original successful delivery and observe exact retained binaries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 .github/workflows/objectshard-retained-lsan-v3/verify.py \
+            --repository "$GITHUB_WORKSPACE" \
+            --output "$RUNNER_TEMP/objectshard-retained-lsan-v3"
+
+      - name: Preserve actual outputs, refusals and source identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: objectshard-retained-lsan-v3-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/objectshard-retained-lsan-v3/
+            !${{ runner.temp }}/objectshard-retained-lsan-v3/run/original-native.zip
+            !${{ runner.temp }}/objectshard-retained-lsan-v3/run/original-native.zip.partial
+            !${{ runner.temp }}/objectshard-retained-lsan-v3/run/retained-binaries/
+            !${{ runner.temp }}/objectshard-retained-lsan-v3/run/tmp/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
