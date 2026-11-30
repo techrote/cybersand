@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "mission": "PIXELTANKS-GENESIS-001",
+  "epic": 817,
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904",
+  "branch": "integration/pixeltanks-genesis-001",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "references": [
+    {
+      "programme": "Pixelboats",
+      "pr": 814,
+      "head": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+      "role": "read-only interface and packaging reference"
+    },
+    {
+      "programme": "Pixelboats Renaissance",
+      "pr": 816,
+      "role": "concurrent; no branch mutation or wholesale import"
+    },
+    {
+      "programme": "Production performance",
+      "pr": 815,
+      "role": "concurrent; not inherited"
+    },
+    {
+      "programme": "Material Renaissance",
+      "pr": 813,
+      "head": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "role": "not inherited"
+    },
+    {
+      "programme": "Rapier Renaissance",
+      "prs": [
+        810,
+        811,
+        812
+      ],
+      "role": "independent research; selected dependency retained"
+    },
+    {
+      "programme": "ObjectShard M4",
+      "pr": 797,
+      "role": "not a dependency"
+    }
+  ],
+  "inherited": [
+    "godot/scripts/rapier_physics_bridge.gd",
+    "godot/scripts/workbench_physics_bridge.gd",
+    "godot/scripts/physical_actor_arena.gd",
+    "godot/native_extension/cyber_native_cell_world.cpp",
+    "godot/native_extension/cyber_demo_bridge.hpp",
+    "native/src/world.cpp"
+  ],
+  "constraints": [
+    "native cell authority",
+    "main-thread Rapier ownership",
+    "immutable copied snapshots",
+    "rectangle cap 32768",
+    "no per-cell physics objects",
+    "no mainline merge"
+  ],
+  "execution_incident": "Workspace disk 108 MiB free; local checkout process killed; executor unavailable before implementation. Continue connector-backed source and GitHub-hosted qualification."
+}
