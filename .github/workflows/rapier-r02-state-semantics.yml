@@ -1,0 +1,241 @@
+name: R02 Rapier state semantics research
+
+on:
+  push:
+    branches:
+      - research/rapier-renaissance-r02-state-semantics
+    paths:
+      - '.github/workflows/rapier-r02-state-semantics.yml'
+      - 'godot/tools/rapier_renaissance/**'
+      - 'tools/rapier_renaissance/**'
+      - 'docs/research/rapier-renaissance-r02/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rapier-r02-state-semantics-${{ github.ref }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  GODOT_RAPIER_036_COMMIT: 7bd25b62de20078419f059e6a157df5ded350902
+  CURRENT_RAPIER_SHA256: 566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a
+
+jobs:
+  linux-state-semantics:
+    name: Linux current vs isolated v0.36.1 state semantics
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out exact R02 source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          lfs: false
+
+      - name: Validate research tooling
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/rapier_renaissance/run_r02_state_semantics.py tools/rapier_renaissance/run_r02_cross_version.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("tools/rapier_renaissance/r02_matrix.json").read_text())
+          assert m["registration"]=="RAPIER-RENAISSANCE-R02"
+          assert len(m["micro_scenarios"])==5
+          print("R02 matrix OK")
+          PY
+
+      - name: Prepare pinned Godot and build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y libclang-dev clang git-lfs
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 600 --output "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" --version
+
+      - name: Materialize exact current CyberSand Rapier runtime
+        run: |
+          set -euo pipefail
+          python3 tools/ci/materialize_lfs.py \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --expected-source "$GITHUB_SHA" --output build/r02/lfs-acquisition
+          echo "$CURRENT_RAPIER_SHA256  godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" | sha256sum --check --strict
+
+      - name: Prepare minimal current-runtime project
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/r02-current"
+          mkdir -p "$project/addons" "$project/tools/rapier_renaissance" build/r02/current
+          cp -a godot/addons/godot-rapier2d "$project/addons/"
+          cp godot/tools/rapier_renaissance/state_semantics_fixture.gd "$project/tools/rapier_renaissance/"
+          cat > "$project/project.godot" <<'EOF'
+          [application]
+          config/name="CyberSand R02 current Rapier"
+          [physics]
+          2d/physics_engine="Rapier2D"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          EOF
+          echo "CURRENT_PROJECT=$project" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --headless --editor --path "$project" --quit-after 2 > build/r02/current/import.log 2>&1
+          cat build/r02/current/import.log
+
+      - name: Execute current v0.35.2 patched suite
+        id: current
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/rapier_renaissance/run_r02_state_semantics.py \
+            --godot "$GODOT_BIN" --project "$CURRENT_PROJECT" --suite --keep-going \
+            --out build/r02/current 2>&1 | tee build/r02/current/runner.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Build isolated Godot Rapier v0.36.1
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.94.0 --profile minimal
+          src="$RUNNER_TEMP/godot-rapier-036"
+          git init "$src"
+          git -C "$src" remote add origin https://github.com/appsinacup/godot-rapier-physics.git
+          git -C "$src" fetch --depth=1 origin "$GODOT_RAPIER_036_COMMIT"
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$GODOT_RAPIER_036_COMMIT"
+          export GDRUST_GODOT_BIN="$GODOT_BIN"
+          export CARGO_BUILD_JOBS=2
+          cargo +1.94.0 build --manifest-path "$src/Cargo.toml" --locked --release \
+            --features serde-serialize,parallel,register-docs,single-dim2,api-custom \
+            2>&1 | tee build/r02/candidate-build.log
+          test -f "$src/target/release/libgodot_rapier.so"
+          sha256sum "$src/target/release/libgodot_rapier.so" | tee build/r02/candidate-runtime.sha256
+          echo "CANDIDATE_SOURCE=$src" >> "$GITHUB_ENV"
+
+      - name: Prepare minimal v0.36.1 candidate project
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/r02-candidate"
+          mkdir -p "$project/addons" "$project/tools/rapier_renaissance" build/r02/candidate-default
+          cp -a "$CANDIDATE_SOURCE/bin2d/addons/godot-rapier2d" "$project/addons/"
+          mkdir -p "$project/addons/godot-rapier2d/bin"
+          cp "$CANDIDATE_SOURCE/target/release/libgodot_rapier.so" "$project/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"
+          cp godot/tools/rapier_renaissance/state_semantics_fixture.gd "$project/tools/rapier_renaissance/"
+          cat > "$project/project.godot" <<'EOF'
+          [application]
+          config/name="CyberSand R02 candidate Rapier"
+          [physics]
+          2d/physics_engine="Rapier2D"
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          EOF
+          echo "CANDIDATE_PROJECT=$project" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --headless --editor --path "$project" --quit-after 2 > build/r02/candidate-import.log 2>&1
+          cat build/r02/candidate-import.log
+
+      - name: Execute v0.36.1 default worker suite
+        id: candidate_default
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/rapier_renaissance/run_r02_state_semantics.py \
+            --godot "$GODOT_BIN" --project "$CANDIDATE_PROJECT" --suite --keep-going \
+            --out build/r02/candidate-default 2>&1 | tee build/r02/candidate-default/runner.log
+          echo "exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Execute v0.36.1 worker-count matrix
+        id: candidate_workers
+        continue-on-error: true
+        run: |
+          set +e
+          overall=0
+          for workers in 1 2 4; do
+            mkdir -p "build/r02/candidate-w${workers}"
+            python3 tools/rapier_renaissance/run_r02_state_semantics.py \
+              --godot "$GODOT_BIN" --project "$CANDIDATE_PROJECT" --suite --keep-going \
+              --rapier-threads "$workers" --out "build/r02/candidate-w${workers}" \
+              > "build/r02/candidate-w${workers}/runner.log" 2>&1
+            code=$?
+            echo "$code" > "build/r02/candidate-w${workers}/runner.exit"
+            cat "build/r02/candidate-w${workers}/runner.log"
+            if [ "$code" -ne 0 ]; then overall=1; fi
+          done
+          echo "exit=$overall" >> "$GITHUB_OUTPUT"
+          exit "$overall"
+
+      - name: Attempt old snapshots in v0.36.1
+        continue-on-error: true
+        run: |
+          python3 tools/rapier_renaissance/run_r02_cross_version.py \
+            --source-dir build/r02/current --target-godot "$GODOT_BIN" --target-project "$CANDIDATE_PROJECT" \
+            --target-rapier-threads 1 --label "0.35.2-patched-to-0.36.1" --out build/r02/cross-035-to-036
+
+      - name: Attempt v0.36.1 snapshots in current runtime
+        continue-on-error: true
+        run: |
+          python3 tools/rapier_renaissance/run_r02_cross_version.py \
+            --source-dir build/r02/candidate-default --target-godot "$GODOT_BIN" --target-project "$CURRENT_PROJECT" \
+            --label "0.36.1-to-0.35.2-patched" --out build/r02/cross-036-to-035
+
+      - name: Build evidence ledger
+        if: always()
+        env:
+          CURRENT_SUITE_EXIT: ${{ steps.current.outputs.exit }}
+          CANDIDATE_DEFAULT_EXIT: ${{ steps.candidate_default.outputs.exit }}
+          CANDIDATE_WORKERS_EXIT: ${{ steps.candidate_workers.outputs.exit }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path("build/r02")
+          def sha(p):
+              h=hashlib.sha256()
+              with Path(p).open("rb") as f:
+                  for b in iter(lambda:f.read(1048576),b""):h.update(b)
+              return h.hexdigest()
+          def read(p):
+              p=Path(p);return json.loads(p.read_text()) if p.exists() else None
+          ledger={
+            "schema":"cybersand-r02-runtime-ledger-v1",
+            "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+            "source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),
+            "godot_version":subprocess.check_output([os.environ["GODOT_BIN"],"--version"],text=True).strip(),
+            "current":{"godot_rapier":"0.35.2","rapier2d":"0.35.1",
+              "runtime_sha256":sha("godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so"),
+              "suite_exit":os.environ.get("CURRENT_SUITE_EXIT",""),"summary":read(root/"current/r02-suite-summary.json")},
+            "candidate":{"godot_rapier":"0.36.1","upstream_commit":os.environ["GODOT_RAPIER_036_COMMIT"],
+              "runtime_sha256":(root/"candidate-runtime.sha256").read_text().split()[0] if (root/"candidate-runtime.sha256").exists() else "",
+              "default_suite_exit":os.environ.get("CANDIDATE_DEFAULT_EXIT",""),
+              "worker_matrix_exit":os.environ.get("CANDIDATE_WORKERS_EXIT",""),
+              "default_summary":read(root/"candidate-default/r02-suite-summary.json"),
+              "w1_summary":read(root/"candidate-w1/r02-suite-summary.json"),
+              "w2_summary":read(root/"candidate-w2/r02-suite-summary.json"),
+              "w4_summary":read(root/"candidate-w4/r02-suite-summary.json")},
+            "cross_version":{"035_to_036":read(root/"cross-035-to-036/cross-version-summary.json"),
+              "036_to_035":read(root/"cross-036-to-035/cross-version-summary.json")},
+            "qualification":"research evidence only; no production migration or dependency replacement"}
+          (root/"runtime-ledger.json").write_text(json.dumps(ledger,indent=2,sort_keys=True)+"\n")
+          print(json.dumps({"current":ledger["current"]["suite_exit"],"candidate":ledger["candidate"]["default_suite_exit"],
+            "workers":ledger["candidate"]["worker_matrix_exit"],
+            "035_to_036":(ledger["cross_version"]["035_to_036"] or {}).get("counts"),
+            "036_to_035":(ledger["cross_version"]["036_to_035"] or {}).get("counts")},indent=2))
+          PY
+
+      - name: Retain complete R02 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r02-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/r02/
+          if-no-files-found: error
+          retention-days: 90
