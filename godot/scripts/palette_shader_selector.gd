@@ -24,8 +24,12 @@ static func requested_quality() -> String:
 		var requested: Variant = JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('render_quality')")
 		if requested is String and requested in ["detailed", "efficient"]:
 			ProjectSettings.set_setting(QUALITY_SETTING, requested)
-	var selected: String = str(ProjectSettings.get_setting(QUALITY_SETTING, "detailed"))
-	return selected if selected in ["detailed", "efficient"] else "detailed"
+	# Software WebGL implementations measured multi-second input stalls with
+	# the full finish. Keep the explicit shared choice, but start browsers in
+	# the bounded appearance mode. The accepted desktop default is unchanged.
+	var default_quality: String = "efficient" if OS.has_feature("web") else "detailed"
+	var selected: String = str(ProjectSettings.get_setting(QUALITY_SETTING, default_quality))
+	return selected if selected in ["detailed", "efficient"] else default_quality
 
 
 static func set_quality(quality: String) -> bool:

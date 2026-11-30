@@ -2207,6 +2207,8 @@ func _ready() -> void:
 		# but bound work per rendered frame, as the reference Web host does.
 		set_browser_catchup_budget(int(ProjectSettings.get_setting("cybersand/web_catchup_budget", 2)))
 	if material_presentation_quality == "efficient":
+		_detailed_glow_preference = glow_enabled
+		_detailed_vapour_preference = vapour_trail_enabled
 		glow_enabled = false
 		vapour_trail_enabled = false
 	world_shader.shader = CyberPaletteShader.for_current_renderer(world_shader.shader)
@@ -8471,7 +8473,7 @@ func install_material_presentation_quality_control(parent: Container) -> void:
 	choice.add_item("Appearance · Detailed")
 	choice.add_item("Appearance · Efficient")
 	choice.select(1 if material_presentation_quality == "efficient" else 0)
-	choice.tooltip_text = "Efficient keeps every native material, condition response, liquid coverage and cell mapping. It omits procedural surface finishes, glow and decorative particles. Simulation is unchanged."
+	choice.tooltip_text = "Efficient keeps every native material, condition response, liquid coverage and cell mapping. It omits procedural surface finishes, vapour afterimages and decorative particles. Glow starts off and may be enabled separately. Simulation is unchanged."
 	choice.item_selected.connect(func(index: int) -> void:
 		set_material_presentation_quality("efficient" if index == 1 else "detailed"))
 	parent.add_child(choice)

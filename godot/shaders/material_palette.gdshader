@@ -304,6 +304,12 @@ vec4 apply_volume_and_contact(
 	bool previous_snapshot,
 	float condition
 ) {
+#ifdef CYBER_EFFICIENT_PALETTE
+	// Empty has no volume, reaction or emitter response in this function.
+	// Preserve its material-program colour; neighbour relief still runs in
+	// material_colour. Avoid evaluating unused animated noise on empty pixels.
+	if (material_id == 0) return colour;
+#endif
 	float t = presentation_time();
 	int above_id = neighbours.x;
 	float flick = step(0.55, value_noise(pixel * 0.8 + vec2(t * 7.0, -t * 5.0)));
@@ -1960,6 +1966,12 @@ vec4 apply_ambient_particles(vec4 colour, vec2 pixel) {
 
 bool inside_rigid_body(vec2 world_pixel, vec4 body_data, float body_rotation) {
 	vec2 delta = world_pixel + vec2(0.5) - body_data.xy;
+#ifdef CYBER_EFFICIENT_PALETTE
+	// Conservative rotation-independent rejection. The extra world cell keeps
+	// boundary rounding away from the exact rotated-box test below.
+	float bound = (abs(body_data.z) + abs(body_data.w)) * 0.5 + 1.0;
+	if (any(greaterThan(abs(delta), vec2(bound)))) return false;
+#endif
 	float cosine = cos(body_rotation);
 	float sine = sin(body_rotation);
 	vec2 local_position = vec2(

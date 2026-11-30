@@ -19,9 +19,11 @@ func check(ok: bool, message: String) -> void:
 
 func _run() -> void:
 	Controls.configure(self)
-	Selector.set_quality("detailed")
+	Selector.set_quality("efficient")
 	set_meta("cybersand_feature", "shared_workbench")
 	var host: Control = load("res://main.tscn").instantiate()
+	host.glow_enabled = false
+	host.vapour_trail_enabled = false
 	var original_budget: int = Engine.max_physics_steps_per_frame
 	var original_tick_rate: int = Engine.physics_ticks_per_second
 	root.add_child(host)
@@ -30,6 +32,11 @@ func _run() -> void:
 		await process_frame
 	check(host.shared_workbench != null and not host.shared_workbench.applied.is_empty(), "ordinary native Workbench ready")
 	check(host.worker_start_error == OK and host.simulation_worker.is_synchronous_owner(), "real synchronous native owner")
+	check(host.material_presentation_quality == "efficient" and not host.glow_enabled and not host.vapour_trail_enabled,
+		"initial Efficient mode has explicit effect state")
+	check(host.set_material_presentation_quality("detailed") and not host.glow_enabled and not host.vapour_trail_enabled,
+		"first Detailed selection preserves pre-ready effect preferences")
+	host.set_vapour_trail_enabled(true)
 	host.set_process(false)
 	host.set_physics_process(false)
 	var worker: RefCounted = host.simulation_worker
