@@ -12,8 +12,9 @@ concurrency:
   group: material-renaissance-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
-# Draft/HOLD evaluator only. Native source tests precede target runtime builds.
-# Artifacts require actual target-OS and delivered-ZIP graphical execution.
+# Draft/HOLD evaluator only. Source gates and target builds may run concurrently.
+# Owner artifacts still require successful source gates, actual target-OS and
+# delivered-ZIP graphical execution; a failed gate cannot be bypassed by a build.
 # Optional four-path runtime publication requires explicit intent, every gate
 # and an unchanged source lease. No Ready promotion or main merge.
 env:
@@ -51,13 +52,18 @@ jobs:
           python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
           python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
           python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
+          python3 tools/lcb/inertial_parameter_contract.py --check > evidence/inertial-parameter-vectors.log 2>&1
+          python3 -m unittest discover -s tools/lcb -p 'test_inertial_parameter_contract.py' -q > evidence/inertial-parameter-tests.log 2>&1
+          python3 tools/lcb/liquid_run_receipt_contract.py --check > evidence/liquid-receipt-generations.log 2>&1
+          python3 tools/lcb/test_liquid_run_receipt_contract.py > evidence/liquid-receipt-guards.log 2>&1
           python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
           python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
           python3 tools/ci/test_material_audition_texture_imports.py > evidence/texture-import-guards.log 2>&1
           python3 tools/material_renaissance/test_publication.py > evidence/publication-guards.log 2>&1
           CYBERSAND_LAB_CXX=/usr/bin/g++-13 python3 -m unittest discover -s tools/material_catalogue -p 'test_lab.py' -q > evidence/materials-lab-source.log 2>&1
           make -j2 CXX=g++-13 build/tests > evidence/core-build.log 2>&1
-          timeout 15m ./build/tests > evidence/core-execution.log 2>&1
+          CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT="$PWD/evidence/liquid-receipts" timeout 15m ./build/tests > evidence/core-execution.log 2>&1
+          python3 tools/lcb/liquid_run_receipt_contract.py --check --native-dir evidence/liquid-receipts > evidence/liquid-receipt-native-bytes.log 2>&1
           python3 tools/material_renaissance/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-native
           python3 tools/material_renaissance/qualification.py native-run --suite build/renaissance-native --evidence evidence/native
           python3 tools/material_renaissance/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-sanitized --sanitizers
@@ -78,7 +84,6 @@ jobs:
 
   performance:
     name: Registered baseline and candidate material performance
-    needs: [source]
     if: github.ref == 'refs/heads/integration/material-renaissance-001'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -127,7 +132,6 @@ jobs:
           retention-days: 90
 
   linux:
-    needs: [source]
     name: Native parity, sanitizers and Linux current-scene audition
     if: github.ref == 'refs/heads/integration/material-renaissance-001'
     runs-on: ubuntu-24.04
@@ -220,7 +224,6 @@ jobs:
           retention-days: 90
 
   windows-build:
-    needs: [source]
     name: Pinned Windows native cross-build
     if: github.ref == 'refs/heads/integration/material-renaissance-001'
     runs-on: ubuntu-24.04
@@ -292,11 +295,12 @@ jobs:
 
   windows:
     name: Windows native, graphical and relocated offline evaluator
-    needs: [windows-build, linux, performance]
+    needs: [source, windows-build, linux, performance]
     # Preserve real graphical/ZIP evidence during a separate performance HOLD.
     # The failed gate travels in the evaluator and still blocks publication.
     if: >-
       ${{ always() && !cancelled() && github.ref == 'refs/heads/integration/material-renaissance-001'
+          && needs.source.result == 'success'
           && needs.windows-build.result == 'success' && needs.linux.result == 'success' }}
     runs-on: windows-2022
     timeout-minutes: 150

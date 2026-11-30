@@ -71,6 +71,10 @@ strip supports the daughter. Other timber types are not all fertile: Wood and
 Oak Timber are the admitted woods. Mycelium can build short stems and caps and
 release its own finite spores on compost.
 
+Pause and zoom into the covered donor before the first Play. Use Step to follow
+the early pollen collection, delivery and germination; a late mature view can
+hide that sequence.
+
 **Close a small resource loop.** Nibblebyte eats vegetation into Waste;
 Lanternsnail recycles Ash/Dust/Waste into Feed; Feed pays for nano growth or
 repair. Coilviper eats Nibblebytes and legacy Mites. Critters have finite lives

@@ -131,7 +131,8 @@ class RenaissanceNativeEvidenceGuards(unittest.TestCase):
         markers = (
             "MATERIAL-RENAISSANCE-001 quality controls PASS",
             "PASS MATERIAL-RENAISSANCE-001 exotic contracts assertions=72",
-            "MATERIAL_RENAISSANCE_LIVING: PASS assertions=91")
+            "MATERIAL_RENAISSANCE_LIVING: PASS assertions=91",
+            "RENAISSANCE_PERSISTENCE_PASS assertions=2262")
         for name, marker in zip(publication.renaissance.NATIVE_TESTS, markers):
             source = root / "native/tests" / (name + ".cpp")
             source.write_text("// synthetic source custody fixture\n")

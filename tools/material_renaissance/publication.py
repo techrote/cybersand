@@ -112,6 +112,7 @@ def verify_native(build_directory: Path, evidence: Path, candidate: dict, *, san
         "test_material_renaissance_quality": r"^MATERIAL-RENAISSANCE-001 quality controls PASS$",
         "test_material_renaissance_exotic": r"^PASS MATERIAL-RENAISSANCE-001 exotic contracts assertions=[1-9][0-9]*$",
         "test_material_renaissance_living": r"^MATERIAL_RENAISSANCE_LIVING: PASS assertions=[1-9][0-9]*$",
+        "test_material_renaissance_persistence": r"^RENAISSANCE_PERSISTENCE_PASS assertions=[1-9][0-9]*$",
     }
     for row in executed:
         name = row["name"]

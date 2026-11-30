@@ -229,7 +229,7 @@ material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
 
 # Focused bounded-material suites, each retaining its own native entry point.
-RENAISSANCE_TESTS := quality exotic living
+RENAISSANCE_TESTS := quality exotic living persistence
 RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
 RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
 .PHONY: material-renaissance-test material-renaissance-sanitize

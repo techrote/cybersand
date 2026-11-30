@@ -26,12 +26,13 @@ import package_material_audition_candidate as audition_package
 
 SCHEMA = "cybersand.material-renaissance.execution"
 MARKER = "MATERIAL_RENAISSANCE_RESULT"
+RAMCACHE_MARKER = "MATERIAL_RENAISSANCE_RAMCACHE_RESULT"
 PRESENTATION_ATLAS = "material-id-slots-000-160.png"
 PRESENTATION_MARKER = re.compile(r"^MATERIAL_PRESENTATION_RENDER: actual pixels passed \([^\n]*all 161 ID slots,[^\n]*\)$", re.M)
 SCENES = ("material-industrial-bench", "material-programmable-garden",
           "material-living-terrarium", "material-mixed-playground")
 NATIVE_TESTS = ("test_material_renaissance_quality", "test_material_renaissance_exotic",
-                "test_material_renaissance_living")
+                "test_material_renaissance_living", "test_material_renaissance_persistence")
 SUPPORT = ("native/src/material_rules.cpp", "native/src/scheduler_geometry.cpp",
            "native/src/settled_world_discovery.cpp")
 
@@ -97,7 +98,8 @@ def verify_execution(directory: Path, candidate: dict, graphical: bool,
                     "Renaissance engine identity mismatch")
     verify_inventory(directory, report.get("files_sha256"))
     rows = report.get("cases", [])
-    custody.require(len(rows) == 2 and {r.get("name") for r in rows} == {"import", "material_renaissance_test"},
+    custody.require(len(rows) == 3 and {r.get("name") for r in rows} == {
+                        "import", "material_renaissance_ramcache_test", "material_renaissance_test"},
                     "Renaissance execution omitted or duplicated a required process")
     for row in rows:
         name = row["name"]
@@ -113,6 +115,11 @@ def verify_execution(directory: Path, candidate: dict, graphical: bool,
             value = custody.completion(text, MARKER)
             custody.require(value == receipt.get("completion"), "Renaissance completion changed")
             verify_completion(directory, value, graphical)
+        elif name == "material_renaissance_ramcache_test":
+            value = custody.completion(text, RAMCACHE_MARKER)
+            custody.require(value == receipt.get("completion") and value.get("native_backend") is True and
+                            value.get("native_sha256") == candidate["native_sha256"],
+                            "RAMCACHE completion lacks the authenticated native owner")
     return report
 
 
@@ -130,7 +137,8 @@ def execute_scene(root: Path, candidate_directory: Path, godot: Path, evidence: 
     environment = dict(inherited_environment or os.environ)
     environment.update(APPDATA=str(evidence / "userdata"), XDG_DATA_HOME=str(evidence / "userdata"),
                        CYBERSAND_SOURCE_REVISION=candidate["source_commit"],
-                       MATERIAL_RENAISSANCE_EVIDENCE_DIR=str(evidence / "frames"))
+                       MATERIAL_RENAISSANCE_EVIDENCE_DIR=str(evidence / "frames"),
+                       MATERIAL_RENAISSANCE_EXPECTED_NATIVE_SHA256=candidate["native_sha256"])
     for key in ("MATERIAL_LAB_CACHED_ONLY", "MATERIAL_LAB_SKIP_COMPILE"):
         environment.pop(key, None)
     report = {"schema": SCHEMA, "schema_version": 1, "status": "running", "cases": [],
@@ -143,6 +151,9 @@ def execute_scene(root: Path, candidate_directory: Path, godot: Path, evidence: 
     try:
         report["cases"].append({"name": "import", **custody.run_process(
             prefix + ["--headless", "--editor", "--quit"], evidence / "import.log", environment, 900)})
+        report["cases"].append({"name": "material_renaissance_ramcache_test", **custody.run_process(
+            prefix + ["--headless", "--script", "res://tests/material_renaissance_ramcache_test.gd"],
+            evidence / "material_renaissance_ramcache_test.log", environment, 300, RAMCACHE_MARKER)})
         args = prefix + (["--rendering-method", "gl_compatibility", "--max-fps", "30"] if graphical else ["--headless"])
         if graphical and target == "windows":
             args += ["--rendering-driver", "opengl3_angle"]

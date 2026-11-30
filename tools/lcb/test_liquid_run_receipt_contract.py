@@ -1,0 +1,74 @@
+"""Current receipt positives and frozen historical/refusal boundaries."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+import liquid_run_receipt_contract as contract
+
+
+class LiquidReceiptSuccessor(unittest.TestCase):
+    def test_historical_bytes_and_measured_provenance_remain_frozen(self):
+        self.assertEqual(contract.historical_errors(), [])
+        self.assertEqual(contract.PHYSICAL_FACTS["captured_date"], "2026-10-25")
+        self.assertEqual(contract.PHYSICAL_FACTS["platform"], "Windows x86_64")
+        self.assertEqual(len(contract.LIQUIDS), 11)
+        for relative, digest in contract.HISTORICAL_ARTIFACT_SHA256.items():
+            self.assertEqual(hashlib.sha256((contract.ROOT / relative).read_bytes()).hexdigest(), digest)
+
+    def test_current_artifacts_bind_explicit_successor_and_unchanged_transport(self):
+        identity = contract.current_identities()
+        expected = contract.render_current(identity)
+        self.assertEqual(contract.CURRENT_VECTORS.read_text(), expected[0])
+        self.assertEqual(contract.CURRENT_NATIVE.read_text(), expected[1])
+        document = json.loads(expected[0])
+        self.assertEqual(document["fixture_inputs"]["liquids"][-4:], [[135, 2], [142, 2], [144, 2], [149, 2]])
+        self.assertEqual(document["fixture_inputs"]["config"]["transport"]["materials"], 81)
+        self.assertEqual(len(contract.policy_request(identity, liquids=contract.CURRENT_LIQUIDS)), 67)
+        self.assertEqual(contract.CURRENT_PHYSICAL_FACTS["platform"], "Linux x86_64")
+        for name in contract.CASES:
+            self.assertNotEqual(contract.canonical(name, contract.HISTORICAL_IDENTITY),
+                                contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
+                                                   contract.CURRENT_PHYSICAL_FACTS))
+
+    def write_vectors(self, directory, identity, liquids, facts):
+        for name in contract.CASES:
+            (directory / (name + ".bin")).write_bytes(contract.canonical(name, identity, liquids, facts))
+
+    def test_full_byte_comparison_refuses_historical_corrupt_and_incomplete_sets(self):
+        identity = contract.current_identities()
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            check = lambda: contract.native_directory_error(directory, identity,
+                contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            self.assertIsNone(check())
+            self.write_vectors(directory, contract.HISTORICAL_IDENTITY, contract.LIQUIDS, contract.PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
+            self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            target = directory / (contract.CASES[0] + ".bin")
+            altered = bytearray(target.read_bytes())
+            altered[len(altered) // 2] ^= 1
+            target.write_bytes(altered)
+            self.assertIn("complete bytes differ", check())
+            target.unlink()
+            self.assertEqual(check(), "native receipt fixture inventory mismatch")
+
+    def test_missing_current_assignment_and_wrong_measured_fact_cannot_match(self):
+        identity = contract.current_identities()
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            check = lambda: contract.native_directory_error(directory, identity,
+                contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            self.write_vectors(directory, identity, contract.LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
+            changed = copy.deepcopy(contract.CURRENT_PHYSICAL_FACTS)
+            changed["hashes"]["empty"] ^= 1
+            self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, changed)
+            self.assertIn("complete bytes differ", check())
+
+
+if __name__ == "__main__":
+    unittest.main()

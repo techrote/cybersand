@@ -25,13 +25,17 @@ class DeliveryGuards(unittest.TestCase):
             path.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 640, 400))
             frames.append({"name": name, "file": path.name, "sha256": q.custody.sha(path), "width": 640, "height": 400})
         self.completion = {"checks": 12, "failures": 0, "display": "windows", "native_backend": True, "frames": frames}
+        self.ramcache_completion = {"checks": 387, "failures": 0, "native_backend": True,
+                                   "native_sha256": self.candidate["native_sha256"]}
         rows = []
-        for name in ("import", "material_renaissance_test"):
+        for name in ("import", "material_renaissance_ramcache_test", "material_renaissance_test"):
             log = self.root / (name + ".log")
-            log.write_text("synthetic import\n" if name == "import" else q.MARKER + " " + json.dumps(self.completion) + "\n")
+            value = self.ramcache_completion if name == "material_renaissance_ramcache_test" else self.completion
+            marker = q.RAMCACHE_MARKER if name == "material_renaissance_ramcache_test" else q.MARKER
+            log.write_text("synthetic import\n" if name == "import" else marker + " " + json.dumps(value) + "\n")
             receipt = {"status": "passed", "exit_code": 0, "log_sha256": q.custody.sha(log)}
             if name != "import":
-                receipt["completion"] = self.completion
+                receipt["completion"] = value
             q.custody.write(self.root / (name + ".receipt.json"), receipt)
             rows.append({"name": name, **receipt})
         self.report = {"schema": q.SCHEMA, "status": "passed", "graphical": True,
@@ -81,6 +85,23 @@ class DeliveryGuards(unittest.TestCase):
     def test_incomplete_process_set_refused(self):
         self.report["cases"] = self.report["cases"][:1]; self.save_report()
         with self.assertRaises(ValueError): q.verify_execution(self.root, self.candidate, True)
+
+    def test_ramcache_process_is_required_with_complete_showcase_evidence(self):
+        self.report["cases"] = [row for row in self.report["cases"] if row["name"] != "material_renaissance_ramcache_test"]
+        self.save_report()
+        with self.assertRaises(ValueError): q.verify_execution(self.root, self.candidate, True)
+
+    def test_ramcache_fallback_and_other_runtime_are_refused(self):
+        name = "material_renaissance_ramcache_test"
+        for changed in ({"native_backend": False}, {"native_sha256": "f" * 64}):
+            value = self.ramcache_completion | changed
+            log = self.root / (name + ".log")
+            log.write_text(q.RAMCACHE_MARKER + " " + json.dumps(value) + "\n")
+            receipt = {"status": "passed", "exit_code": 0, "log_sha256": q.custody.sha(log), "completion": value}
+            q.custody.write(self.root / (name + ".receipt.json"), receipt)
+            self.report["cases"][1] = {"name": name, **receipt}
+            self.save_report()
+            with self.assertRaises(ValueError): q.verify_execution(self.root, self.candidate, True)
 
     def test_receipt_disagreement_refused_even_with_new_inventory(self):
         p = self.root / "import.receipt.json"

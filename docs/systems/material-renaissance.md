@@ -132,7 +132,11 @@ specialized records are protected. Four-word capability masks, source schemas,
 policy identities and presentation consumers are qualified together.
 
 No save format is widened or migrated. New-material authored round trips and
-supported same-source native continuation are tested. Changed catalogue/policy
+supported same-source native continuation are tested. The
+[persistence qualification](../operations/material-renaissance/persistence-qualification.md)
+separates authored starts, complete native checkpoints, area reentry and actual
+fresh-process continuation, and records the untested host-registry boundaries.
+Changed catalogue/policy
 identity is explicit: an old source-bound profile, preset or full native snapshot
 is not promised cross-version admission. Existing unsupported full-save families
 and nondefault-profile refusals remain. Fallback recognizes the appended IDs
