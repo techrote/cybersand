@@ -89,7 +89,7 @@ jobs:
           renderer/rendering_method.mobile="gl_compatibility"
           EOF
           echo "CURRENT_PROJECT=$project" >> "$GITHUB_ENV"
-          "$GODOT_BIN" --headless --editor --path "$project" --quit-after 2 > build/r02/current/import.log 2>&1
+          "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02/current/import.log 2>&1
           cat build/r02/current/import.log
 
       - name: Execute current v0.35.2 patched suite
@@ -140,7 +140,7 @@ jobs:
           renderer/rendering_method.mobile="gl_compatibility"
           EOF
           echo "CANDIDATE_PROJECT=$project" >> "$GITHUB_ENV"
-          "$GODOT_BIN" --headless --editor --path "$project" --quit-after 2 > build/r02/candidate-import.log 2>&1
+          "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02/candidate-import.log 2>&1
           cat build/r02/candidate-import.log
 
       - name: Execute v0.36.1 default worker suite
