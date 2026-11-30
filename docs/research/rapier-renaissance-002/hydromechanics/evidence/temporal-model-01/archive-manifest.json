@@ -1,0 +1,61 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7693,
+      "original_name": "integration_model.py",
+      "original_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+      "stored_bytes": 7693,
+      "stored_name": "integration_model.py",
+      "stored_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 4549,
+      "original_name": "temporal-checks.json",
+      "original_sha256": "afe0960d73be5ddc89f286fa0078ab804f84e6b687895355e12a7df4f22fe8c5",
+      "stored_bytes": 4549,
+      "stored_name": "temporal-checks.json",
+      "stored_sha256": "afe0960d73be5ddc89f286fa0078ab804f84e6b687895355e12a7df4f22fe8c5"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 1507,
+      "original_name": "temporal-metadata.json",
+      "original_sha256": "b857b0adda35a8c390e4008b02a1e7e308a367cb0f3159f8e993c287696bfda9",
+      "stored_bytes": 1507,
+      "stored_name": "temporal-metadata.json",
+      "stored_sha256": "b857b0adda35a8c390e4008b02a1e7e308a367cb0f3159f8e993c287696bfda9"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 1986327,
+      "original_name": "temporal-results.json",
+      "original_sha256": "5124fcd533c95490a7eb87dc09e735c0062284e2991f7497e3be65ca64eb9717",
+      "stored_bytes": 417557,
+      "stored_name": "temporal-results.json.gz",
+      "stored_sha256": "74910e69ea6ebf419f9b875d5c96a52a8ddbf30043d6147240fcc4fde527039e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 19697,
+      "original_name": "temporal-summary.json",
+      "original_sha256": "368a443fd207b5cd9de8203e8f41c25730d064552126d9feefa9d7dff668365e",
+      "stored_bytes": 19697,
+      "stored_name": "temporal-summary.json",
+      "stored_sha256": "368a443fd207b5cd9de8203e8f41c25730d064552126d9feefa9d7dff668365e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 9253,
+      "original_name": "temporal_coupling_model.py",
+      "original_sha256": "c1c9903898f13af4f56b7b57ba81073887f55a77997e6e1ba4a8e2516531efd5",
+      "stored_bytes": 9253,
+      "stored_name": "temporal_coupling_model.py",
+      "stored_sha256": "c1c9903898f13af4f56b7b57ba81073887f55a77997e6e1ba4a8e2516531efd5"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "temporal-model-01"
+}

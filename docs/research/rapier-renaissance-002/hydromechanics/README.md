@@ -31,6 +31,7 @@ The accepted-main application control is `2e8d81dd9510657e537e52a6e9e493e9576bf8
 | [Pixelboats as a research instrument](pixelboats-research-instrument.md) | Source-pinned controller/representation analysis and executed ideal hydrostatic references |
 | [Vehicle loading and future ships](vehicles-and-ships.md) | Mass/COM authoring constraints, executed cargo/trim references and staged prospective hydraulic instruments |
 | [Accepted Water resting load](accepted-water-resting-load.md) | Independent reduction of a principal application record, legacy load derivation and explicit wake policy |
+| [Sample-age and delayed-heave model](temporal-model.md) | Executed mathematical delay/gain controls and a separately declared actual-dynamics protocol |
 | [Quality and owner procedures](quality-and-owner-procedures.md) | Defined physical measures, portable mathematical apparatus and concise owner observations |
 | [Requirements and opportunities](requirements-and-opportunities.md) | Mandatory contracts, physical-quality expectations, architecture tradeoffs and successor missions |
 | [Continuation experiment protocol](continuation-experiment-protocol.md) | Pre-execution common-suffix, phase-intervention, surface/wake and backend-property controls |

@@ -1,0 +1,85 @@
+{
+  "schema": "rr002.verified-duplicate-reclamation.v1",
+  "cause": "shared filesystem ENOSPC reported by principal investigator",
+  "retained_commit": "42cb2a672ad20ff41e15c84ab9a47bf17f337e1a",
+  "removed_files": [
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/multi-owner-prediction-02/multi-owner-predictions.json",
+      "original_bytes": 135572,
+      "original_sha256": "e0c31f47c25b342d6fa3035e788c73df443a2805f3b21cca26bda001c8518240",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/multi-owner-prediction-02/multi-owner-predictions.json.gz",
+      "retained_sha256": "31aa6ebc272084381edd122d4affff7db216fa41f350a0dbfaf6c6912ba14c8d"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-common-suffix-01/continuation-analysis.json",
+      "original_bytes": 4016861,
+      "original_sha256": "42542aa12d0f8b2f1b0dac6fcaa3d3879d123d2b055631e7b1fe848d3dc32f39",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-common-suffix-01/continuation-analysis.json.gz",
+      "retained_sha256": "4a92eebcc1c39b11c111a8daa850a6d06d70205296536a2332ce61a60addda09"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-common-suffix-01/native-results.jsonl",
+      "original_bytes": 1018002,
+      "original_sha256": "3f0c5ce7ad58cc5899ecc43cbe99be5e199ef3a2c11fe9f99540ac8e365f4b8a",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-common-suffix-01/native-results.jsonl.gz",
+      "retained_sha256": "d81dd35b04b80d04e82f5d2e663f4d268c2a0650deaa2451684637a9c02f7631"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-dry-clearance-01/native-results.jsonl",
+      "original_bytes": 204910,
+      "original_sha256": "aade06ecb904bbeaa311da7fd4110b76f91ec9ec9b4306e1f132471cf2efc70c",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-dry-clearance-01/native-results.jsonl.gz",
+      "retained_sha256": "f80e9d4352abe9e0f432c0b3cc04dd318120c6c769284173b950ca393cdbd156"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-mixed-01/native-results.jsonl",
+      "original_bytes": 600551,
+      "original_sha256": "c20ba7d30a9e56b53f79c2f9828a17bc2ee9c9e80c2aee9624753580d3e010db",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-mixed-01/native-results.jsonl.gz",
+      "retained_sha256": "a7090e2c48f50c45acfadd4ae5ea02063ae6b4b41b512f4bcd2b520eeb94c7b9"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-phase-480-01/native-results.jsonl",
+      "original_bytes": 1013521,
+      "original_sha256": "36ee6cc61d690c19b3e656d60f93779cc4133ba0d0e68dec0643432de8a955f7",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-phase-480-01/native-results.jsonl.gz",
+      "retained_sha256": "cc27fe28a9c8118036649486edec39aaf1ec01ef5a2580599ae42e0d9ee2b370"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-phase-control-02/native-results.jsonl",
+      "original_bytes": 254625,
+      "original_sha256": "1dfa39379b9b56f586b1cbf4e5bf052c24f29192c10e74048d524dd90a5f85fd",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-phase-control-02/native-results.jsonl.gz",
+      "retained_sha256": "a2d6a3644ec667c4748550482378b8574690469513271ea31a1d49f6c9df695d"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-phase-zero-01/native-results.jsonl",
+      "original_bytes": 1072458,
+      "original_sha256": "940b295d4f2b073daef0633b57d7eaeb5fe34877d00ab3eb7cbfeabd73db7961",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-phase-zero-01/native-results.jsonl.gz",
+      "retained_sha256": "351eebd9b3056e8db0413961a6ef9d811b8affcfda8b3506611f4fc8e4654849"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-reactivation-01/native-results.jsonl",
+      "original_bytes": 137358,
+      "original_sha256": "cd08d6b615f044c3ebdac79661f9f3a1ee1ef59af0bbf79bfa7cb725462355ce",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-reactivation-01/native-results.jsonl.gz",
+      "retained_sha256": "9dda59692cf1f50a1f1628060b9de77ca2067233de2298aec0373104ce8c546b"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/native-retained-01/native-results.jsonl",
+      "original_bytes": 297313,
+      "original_sha256": "27d4b161bf59ca6bdf40eb3b6417888f38698aea2e43bd7ca7de173b4d3a5282",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/native-retained-01/native-results.jsonl.gz",
+      "retained_sha256": "b9267e0d2f2fb6574dc81f09b3c40715da166a22f4bdcec79bc3b7ab6105953e"
+    },
+    {
+      "path": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/hydromechanics/temporal-model-01/temporal-results.json",
+      "original_bytes": 1986327,
+      "original_sha256": "5124fcd533c95490a7eb87dc09e735c0062284e2991f7497e3be65ca64eb9717",
+      "retained_git_path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/temporal-model-01/temporal-results.json.gz",
+      "retained_sha256": "74910e69ea6ebf419f9b875d5c96a52a8ddbf30043d6147240fcc4fde527039e"
+    }
+  ],
+  "reclaimed_bytes": 10737498
+}

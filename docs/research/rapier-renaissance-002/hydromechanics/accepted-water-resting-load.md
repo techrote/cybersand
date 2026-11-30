@@ -48,3 +48,20 @@ python3 tools/rapier_renaissance_002/hydromechanics/review_accepted_water_load.p
 ```
 
 This selected record is evidence about one settled state of one source-pinned application workload. It does not replace the principal investigator's eventual whole-run analysis, demonstrate the frequency of the same condition in all scenes, or quantify the performance benefit of a different activation policy.
+
+## Prospective accepted-native component control
+
+The [prepared diagnostic](../../../../tools/rapier_renaissance_002/hydromechanics/accepted_water_load_probe.gd) uses public `diagnostic_reset`, `diagnostic_fill_rect`, `prepare_workbench_coupling`, `simulation_tick` and `diagnostic_body_metrics` on a newly created private World. It does not borrow an application World, touch a live owner or load Rapier. The [runner](../../../../tools/rapier_renaissance_002/hydromechanics/run_accepted_native.py) admits only the recorded accepted Linux native SHA-256 `c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d`, verifies all 123 accepted-manifest source inputs and retains the original binary provenance.
+
+The pre-execution protocol prescribes the 8×14 barrel at `(108,431)` against a hard floor at y=438, full Water above and beside it, and zero mechanical velocity. It records preparation-time and post-tick diagnostic components for three native ticks. Six arms distinguish two versus one Wave substeps, cleared versus retained authoritative Water inside the body mask, and separate boundary/contact coefficient zero controls; a Current Water arm supplies a different-law comparison. These are explicit diagnostic configurations. In particular, the public diagnostic Wave default uses per-cell push while gameplay enables mass-weighted push; the two give the same push for full cells, which the local quantity census must verify. A three-tick fixed-pose diagnostic is not the application's settling trajectory.
+
+The expected full-cell, two-substep decomposition is boundary `(0,+1.52)` plus pixel contact `(0,+0.40)`, with zero net displacement contribution and zero granular event/passive contribution. The one-substep control predicts pixel `+0.20`. Coefficient-zero arms test each contribution independently. These are predictions recorded before execution. Actual results, refusals or failed apparatus will be retained separately after the principal's shared runtime window opens.
+
+```sh
+python3 tools/rapier_renaissance_002/hydromechanics/run_accepted_native.py \
+  --godot /absolute/path/to/recorded-Godot-linux \
+  --library /absolute/path/to/accepted-native-linux.so \
+  --output /absolute/path/to/new-accepted-water-components
+```
+
+This runner's strict Linux binary guard is intentional. A Windows port must bind its own accepted binary, source manifest and platform evidence; the Linux observation would not establish platform equivalence.
