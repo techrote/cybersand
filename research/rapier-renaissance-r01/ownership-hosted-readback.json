@@ -1,0 +1,927 @@
+{
+  "schema": "r01-ownership-hosted-readback-v1",
+  "scope": "Standalone Rayon experiments; original job log records, not an independent ZIP-byte readback or physical application qualification.",
+  "campaigns": [
+    {
+      "run_id": 46439611703,
+      "source": "9d9623e923a169d626cb9ba40e84467f7d7350f1",
+      "jobs": [
+        {
+          "platform": "windows",
+          "job_id": 141920796508,
+          "records": [
+            {
+              "case": "structured-clean",
+              "parameter": 1,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.01599999999996271,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 8,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.014999999999986358,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "join-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.016000000000076,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "scope-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-panic",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.01599999999996271,
+              "stdout": "ARMED\nJOIN_PEER_FINISHED\nSCOPE_PEER_FINISHED\nRETURNED\n",
+              "stderr": "\nthread '<unnamed>' (8492) panicked at src\\bin\\ownership_witness.rs:102:16:\njoin branch witness\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread '<unnamed>' (8492) panicked at src\\bin\\ownership_witness.rs:109:25:\nscope branch witness\n",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-race",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.014999999999986358,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=512 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-blocking",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5,
+              "stdout": "BOTH_INSTALLS_ARMED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-cooperative",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.01599999999996271,
+              "stdout": "BOTH_INSTALLS_ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "serial-worlds",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nWORLD_STEP_RESULTS=4096\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "outside-global",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.015000000000100044,
+              "stdout": "NONWORKER_GLOBAL_SPAWN\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "completion-not-quiescence",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "RESULT_READY_JOB_NOT_DONE\nDETACHED_JOB_FINISHED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "first-use-pool",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "FIRST_USE_COUNT=2\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            }
+          ],
+          "artifact_markers": [
+            "2026-11-30T14:30:59.1339408Z Artifact r01-ownership-windows.zip successfully finalized. Artifact ID 15388052904",
+            "2026-11-30T14:30:59.1340298Z Artifact r01-ownership-windows has been successfully uploaded! Final size is 1075 bytes. Artifact ID is 15388052904"
+          ]
+        },
+        {
+          "platform": "ubuntu",
+          "job_id": 141920797178,
+          "records": [
+            {
+              "case": "structured-clean",
+              "parameter": 1,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0012847359999952346,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0020724979999968696,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0012224799999955849,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 8,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0014111460000023612,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "join-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.0070159439999955,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "scope-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.00690402,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-panic",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0016106780000058052,
+              "stdout": "ARMED\nJOIN_PEER_FINISHED\nSCOPE_PEER_FINISHED\nRETURNED\n",
+              "stderr": "\nthread '<unnamed>' (2745) panicked at src/bin/ownership_witness.rs:102:16:\njoin branch witness\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread '<unnamed>' (2745) panicked at src/bin/ownership_witness.rs:109:25:\nscope branch witness\n",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0013320660000033513,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.006417321000001,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-race",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.004995294999993405,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=512 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-blocking",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.006770306000007,
+              "stdout": "BOTH_INSTALLS_ARMED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-cooperative",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0016612250000065387,
+              "stdout": "BOTH_INSTALLS_ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "serial-worlds",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.027974643000007404,
+              "stdout": "ARMED\nWORLD_STEP_RESULTS=4096\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "outside-global",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0012528379999992012,
+              "stdout": "NONWORKER_GLOBAL_SPAWN\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "completion-not-quiescence",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0010818399999976691,
+              "stdout": "RESULT_READY_JOB_NOT_DONE\nDETACHED_JOB_FINISHED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "first-use-pool",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0009021400000079893,
+              "stdout": "FIRST_USE_COUNT=2\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            }
+          ],
+          "artifact_markers": [
+            "2026-11-30T14:30:46.8870685Z Artifact r01-ownership-ubuntu.zip successfully finalized. Artifact ID 15389655302",
+            "2026-11-30T14:30:46.8871877Z Artifact r01-ownership-ubuntu has been successfully uploaded! Final size is 1208 bytes. Artifact ID is 15389655302"
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 46440420326,
+      "source": "109e54ee8e16ba22bd74dbc2f41587a58fb412e6",
+      "jobs": [
+        {
+          "platform": "windows",
+          "job_id": 141923637257,
+          "records": [
+            {
+              "case": "structured-clean",
+              "parameter": 1,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.015999999999991132,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 8,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.016000000000005343,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "join-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "scope-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.014999999999986,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-panic",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nJOIN_PEER_FINISHED\nSCOPE_PEER_FINISHED\nRETURNED\n",
+              "stderr": "\nthread '<unnamed>' (8268) panicked at src\\bin\\ownership_witness.rs:102:16:\njoin branch witness\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread '<unnamed>' (8268) panicked at src\\bin\\ownership_witness.rs:109:25:\nscope branch witness\n",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.016000000000019554,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-race",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.014999999999986358,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=512 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-joiner-first",
+              "parameter": 128,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.016000000000019554,
+              "stdout": "ARMED\nEXACTLY_ONCE=128 SELF=128 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-worker-first",
+              "parameter": 128,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.015999999999991132,
+              "stdout": "ARMED\nEXACTLY_ONCE=128 SELF=0 WORKER=128\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-contended",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=512 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-blocking",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.014999999999986,
+              "stdout": "BOTH_INSTALLS_ARMED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-cooperative",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "BOTH_INSTALLS_ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "serial-worlds",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.016000000000019554,
+              "stdout": "ARMED\nWORLD_STEP_RESULTS=4096\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "outside-global",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "NONWORKER_GLOBAL_SPAWN\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "completion-not-quiescence",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.015999999999991132,
+              "stdout": "RESULT_READY_JOB_NOT_DONE\nDETACHED_JOB_FINISHED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "first-use-pool",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0,
+              "stdout": "FIRST_USE_COUNT=2\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            }
+          ],
+          "artifact_markers": [
+            "2026-11-30T14:35:26.3440397Z Artifact r01-ownership-windows.zip successfully finalized. Artifact ID 15389690927",
+            "2026-11-30T14:35:26.3441828Z Artifact r01-ownership-windows has been successfully uploaded! Final size is 1133 bytes. Artifact ID is 15389690927"
+          ]
+        },
+        {
+          "platform": "ubuntu",
+          "job_id": 141923637873,
+          "records": [
+            {
+              "case": "structured-clean",
+              "parameter": 1,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0012123529999996663,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0010452149999977678,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.001107859000001099,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-clean",
+              "parameter": 8,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0013291459999962285,
+              "stdout": "ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "join-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.002776974,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "scope-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.006964574000001,
+              "stdout": "ARMED\nSTRUCTURED_BODY_RETURN\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "structured-panic",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0014377820000035513,
+              "stdout": "ARMED\nJOIN_PEER_FINISHED\nSCOPE_PEER_FINISHED\nRETURNED\n",
+              "stderr": "\nthread '<unnamed>' (2535) panicked at src/bin/ownership_witness.rs:102:16:\njoin branch witness\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread '<unnamed>' (2535) panicked at src/bin/ownership_witness.rs:109:25:\nscope branch witness\n",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-clean",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0012003350000000523,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claimed-running-dependent",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.00631207,
+              "stdout": "CLAIMED\nRUNNING_OWNER_WAIT\nDEPENDENT_ENTERED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-race",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.004088766000002408,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=512 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-joiner-first",
+              "parameter": 128,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.003084774999997819,
+              "stdout": "ARMED\nEXACTLY_ONCE=128 SELF=128 WORKER=0\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-worker-first",
+              "parameter": 128,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.004194062000003385,
+              "stdout": "ARMED\nEXACTLY_ONCE=128 SELF=0 WORKER=128\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "claim-contended",
+              "parameter": 512,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.008501690999999312,
+              "stdout": "ARMED\nEXACTLY_ONCE=512 SELF=508 WORKER=4\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-blocking",
+              "parameter": 2,
+              "expected": "timeout",
+              "observed": "timeout",
+              "returncode": null,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 5.006422078,
+              "stdout": "BOTH_INSTALLS_ARMED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "concurrent-install-cooperative",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.001565205000005676,
+              "stdout": "BOTH_INSTALLS_ARMED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "serial-worlds",
+              "parameter": 4,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 10,
+              "elapsed_seconds": 0.024543008999998506,
+              "stdout": "ARMED\nWORLD_STEP_RESULTS=4096\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "outside-global",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.001139682000001585,
+              "stdout": "NONWORKER_GLOBAL_SPAWN\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "completion-not-quiescence",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.000975961999998276,
+              "stdout": "RESULT_READY_JOB_NOT_DONE\nDETACHED_JOB_FINISHED\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            },
+            {
+              "case": "first-use-pool",
+              "parameter": 2,
+              "expected": "pass",
+              "observed": "pass",
+              "returncode": 0,
+              "timeout_seconds": 5,
+              "elapsed_seconds": 0.0009129580000006854,
+              "stdout": "FIRST_USE_COUNT=2\nRETURNED\n",
+              "stderr": "",
+              "oracle_pass": true
+            }
+          ],
+          "artifact_markers": [
+            "2026-11-30T14:35:00.7159789Z Artifact r01-ownership-ubuntu.zip successfully finalized. Artifact ID 15389630831",
+            "2026-11-30T14:35:00.7160450Z Artifact r01-ownership-ubuntu has been successfully uploaded! Final size is 1290 bytes. Artifact ID is 15389630831"
+          ]
+        }
+      ]
+    }
+  ],
+  "failed_build": {
+    "run_id": 46440228995,
+    "source": "9e6af62ce3be4b8836637b878b12f4cd1971ae86",
+    "reason": "E0277: non-Sync receivers captured by reference in a Send install closure. Fixed by moving receivers and cloning shared Arc handles. No experimental child ran in the failed build.",
+    "jobs": [
+      {
+        "job_id": 141922954725,
+        "diagnostics": [
+          "2026-11-30T14:33:58.7715933Z error[E0277]: `std::sync::mpsc::Receiver<()>` cannot be shared between threads safely",
+          "2026-11-30T14:33:58.7727730Z     = help: the trait `Sync` is not implemented for `std::sync::mpsc::Receiver<()>`",
+          "2026-11-30T14:33:58.7736922Z error[E0277]: `std::sync::mpsc::Receiver<usize>` cannot be shared between threads safely",
+          "2026-11-30T14:33:58.7744865Z     = help: the trait `Sync` is not implemented for `std::sync::mpsc::Receiver<usize>`",
+          "2026-11-30T14:33:58.8250747Z error: could not compile `rapier-r01-concurrency` (bin \"ownership_witness\") due to 2 previous errors",
+          "2026-11-30T14:33:58.8384155Z ##[error]Process completed with exit code 101."
+        ]
+      },
+      {
+        "job_id": 141922955251,
+        "diagnostics": [
+          "2026-11-30T14:33:36.6730698Z error[E0277]: `std::sync::mpsc::Receiver<()>` cannot be shared between threads safely",
+          "2026-11-30T14:33:36.6830707Z     = help: the trait `Sync` is not implemented for `std::sync::mpsc::Receiver<()>`",
+          "2026-11-30T14:33:36.6837982Z error[E0277]: `std::sync::mpsc::Receiver<usize>` cannot be shared between threads safely",
+          "2026-11-30T14:33:36.6843822Z     = help: the trait `Sync` is not implemented for `std::sync::mpsc::Receiver<usize>`",
+          "2026-11-30T14:33:36.7005987Z error: could not compile `rapier-r01-concurrency` (bin \"ownership_witness\") due to 2 previous errors",
+          "2026-11-30T14:33:36.7038784Z ##[error]Process completed with exit code 101."
+        ]
+      }
+    ]
+  }
+}
