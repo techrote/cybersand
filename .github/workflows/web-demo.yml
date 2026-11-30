@@ -3,7 +3,7 @@ name: Web Workbench build and browser qualification
 on:
   workflow_dispatch:
   push:
-    branches: [main, integration/web-renaissance-001]
+    branches: [main, integration/web-renaissance-001, integration/web-renaissance-002]
     paths:
       - .github/workflows/web-demo.yml
       - .github/web-renaissance-run.json
@@ -88,6 +88,9 @@ jobs:
           mkdir -p build/qualification
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_profile_archive.gd 2>&1 | tee build/qualification/web-profile-archive.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_generator_preview_budget.gd 2>&1 | tee build/qualification/web-generator-preview-budget.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -114,6 +117,9 @@ jobs:
             build/web-libs/*.build.json
             build/qualification/web-profile-archive.log
             build/qualification/web-generator-preview-budget.log
+            build/qualification/engine-lab-capture-clock.log
+            build/qualification/web-observation-clock.log
+            build/qualification/web-synchronous-owner.log
           retention-days: 90
           if-no-files-found: warn
 
