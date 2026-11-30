@@ -496,6 +496,20 @@ try {
     await page.waitForFunction(tick=>(window.cybersand?.native?.tick??-1)>tick+8,running.native.tick,{timeout:Math.min(deadline(),60000)});
     await page.waitForTimeout(Math.min(5000,deadline()));
     const progressed=await snapshot('running-progression');
+    const sampleMs=progressed.uptime_ms-running.uptime_ms;
+    const runningObservation=report.observations.findLast(row=>row.label==='running-start');
+    const progressedObservation=report.observations.at(-1);
+    const intervals=progressedObservation.browser.raf_intervals_ms;
+    report.running_measurement={scope:'Ordinary painted World, fixed native quanta; read-only observer snapshots are sampled approximately every 500ms. Process/RAF rates are observed host scheduling rates, not hardware scanout.',
+      sampled_uptime_delta_ms:sampleMs,wall_observation_delta_ms:progressedObservation.elapsed_ms-runningObservation.elapsed_ms,
+      native_tick_delta:progressed.native.tick-running.native.tick,
+      mean_native_ticks_per_second:sampleMs>0?(progressed.native.tick-running.native.tick)*1000/sampleMs:null,
+      process_frame_delta:progressed.process_frames-running.process_frames,
+      mean_process_frames_per_second:sampleMs>0?(progressed.process_frames-running.process_frames)*1000/sampleMs:null,
+      browser_raf_samples:intervals.length,browser_raf_per_second:intervals.length?1000*intervals.length/intervals.reduce((total,value)=>total+value,0):null,
+      final_native_turn_ms:progressed.native.tick_ms,final_observer_native_tps:progressed.native.ticks_per_second,
+      renderer:progressedObservation.browser.renderer,frame_time_ms:progressedObservation.browser.frame_time_ms,
+      wasm_linear_memory_bytes:progressedObservation.browser.wasm_linear_memory_bytes,pthread_pool:progressedObservation.browser.pthread_pool};
     check('native-ticks-actually-progress',progressed.native.tick>running.native.tick+8&&!progressed.native.failed,{ticks:progressed.native.tick-running.native.tick});
     await capture('04-running');
     await setPaused(true);

@@ -41,6 +41,30 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_source_commit(source_commit: str | None) -> str | None:
+    """Refuse a Git label that does not describe this checkout before mutation."""
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "HEAD"],
+                          text=True, capture_output=True, timeout=30)
+    if head.returncode == 0:
+        current = head.stdout.strip()
+        if source_commit is not None and source_commit != current:
+            raise RuntimeError("--source-commit does not match Git HEAD: requested " +
+                               source_commit + ", checkout " + current +
+                               ". Check out that commit or omit --source-commit; "
+                               "an explicit snapshot label cannot relabel another checkout.")
+        return current
+    if (ROOT / ".git").exists():
+        raise RuntimeError("Cannot verify Git HEAD; refusing to label this checkout as a source archive")
+    if source_commit is None:
+        raise RuntimeError("A source archive without Git history requires --source-commit")
+    return None
+
+
+def source_identity_commit(args: argparse.Namespace) -> str:
+    return (args.source_commit or getattr(args, "checkout_commit", None)
+            or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]))
+
+
 def verified_template_hashes(directory: Path) -> dict[str, str]:
     lock = json.loads((ROOT / "third_party/web-toolchain.lock.json").read_text(encoding="utf-8"))
     if (lock.get("schema") != "cybersand-web-toolchain-lock-v1"
@@ -162,7 +186,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
     # identity is still a source delta, as are texture import settings.
     dirty_paths = [line for line in status.stdout.splitlines()
                    if not (line.startswith("?? ") and line.endswith(".uid"))]
-    source = args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
+    source = source_identity_commit(args)
     tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", source + "^{tree}"],
                           text=True, capture_output=True, timeout=30)
     identity = {"schema_version": 1, "source_commit": source,
@@ -326,7 +350,7 @@ def write_runtime_identity(stage: Path, library: Path, args: argparse.Namespace)
     identity = {
         "schema_version": 2,
         "status": "source-built-web-export-unqualified",
-        "source_commit": args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
+        "source_commit": source_identity_commit(args),
         "source_identity_kind": "snapshot-base-with-local-setup-changes" if args.source_commit else "git-checkout",
         "artifact": library.name,
         "sha256": hashlib.sha256(data).hexdigest(),
@@ -367,6 +391,8 @@ def main() -> None:
         parser.error("--native-tests requires a separate --native-cpp checkout")
     if args.source_commit and not re.fullmatch(r"[0-9a-f]{40}", args.source_commit):
         parser.error("--source-commit must be a full Git commit ID")
+    checkout_commit = verify_source_commit(args.source_commit)
+    args.checkout_commit = checkout_commit
     for compiler in ("emcc", "em++"):
         if not re.search(r"\b4\.0\.20\b", output([compiler, "--version"]).splitlines()[0]):
             raise RuntimeError("Emscripten 4.0.20 is required by the M13 handover")
@@ -381,10 +407,14 @@ def main() -> None:
             raise RuntimeError("Build the Web side module before --export-only")
         verify_compiled_library(library, threaded)
     else:
-        library = compile_extension(args.cpp.resolve(), libs, "web", threaded, args.source_commit)
+        library = compile_extension(args.cpp.resolve(), libs, "web", threaded,
+                                    args.source_commit or checkout_commit)
     native_library = None
     if args.native_tests:
-        native_library = compile_extension(args.native_cpp.resolve(), libs, "linux", True, args.source_commit)
+        native_library = compile_extension(args.native_cpp.resolve(), libs, "linux", True,
+                                           args.source_commit or checkout_commit)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
     if args.compile_only:
         return
     if output([args.godot, "--version"]) != GODOT_VERSION:
@@ -423,8 +453,12 @@ def main() -> None:
             tests += ["test_rapier_backend_preflight.gd", "test_rapier_drop_in.gd", "test_rapier_manual_step.gd"]
         for name in tests:
             run([args.godot, "--headless", "--path", str(stage), "--script", f"res://tests/{name}"], timeout=240)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
     application_identity = write_application_identity(stage, args)
     run([args.godot, "--headless", "--path", str(stage), "--export-release", "Web Demo", str(output_dir / "index.html")], timeout=240)
+    if checkout_commit is not None:
+        verify_source_commit(checkout_commit)
     if application_identity["inputs"] != staged_application_inputs(stage):
         raise RuntimeError("Staged application inputs changed during export; re-export the source snapshot")
     for name in ("index.html", "index.js", "index.wasm", "index.pck"):
@@ -444,7 +478,7 @@ def main() -> None:
         for source_name, export_name in (("LICENSE", "RAPIER_LICENSE.txt"), ("THIRDPARTY.txt", "RAPIER_THIRDPARTY.txt")):
             shutil.copy2(ROOT / "godot/addons/godot-rapier2d" / source_name, output_dir / export_name)
     shutil.copy2(ROOT / "tools/serve_web.py", output_dir / "serve_web.py")
-    identity = {"source_commit": args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"]),
+    identity = {"source_commit": source_identity_commit(args),
                 "source_identity_kind": application_identity["source_identity_kind"],
                 "source_tree": application_identity["source_tree"],
                 "has_local_changes": application_identity["has_local_changes"],

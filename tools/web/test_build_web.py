@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import sys
 
 
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +56,34 @@ class BuildIdentityTests(unittest.TestCase):
     def test_thread_profile_cannot_reuse_compatibility_library(self) -> None:
         with self.assertRaisesRegex(RuntimeError, "profile"):
             build.verify_compiled_library(self.library, True)
+
+
+class SourceCommitTests(unittest.TestCase):
+    def test_wrong_explicit_commit_refuses_before_compilation_or_output(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "source.txt").write_text("source checkout\n")
+            subprocess.run(["git", "-C", str(root), "add", "source.txt"], check=True)
+            subprocess.run(["git", "-C", str(root), "-c", "user.name=Web fixture",
+                            "-c", "user.email=web-fixture@example.invalid", "commit", "-qm", "source"], check=True)
+            head = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+            wrong = "a" * 40 if head != "a" * 40 else "b" * 40
+            with patch.object(build, "ROOT", root), patch.object(build, "compile_extension") as compile_native:
+                self.assertEqual(build.verify_source_commit(head), head)
+                self.assertEqual(build.verify_source_commit(None), head)
+                with patch.object(sys, "argv", ["build_web.py", "--cpp", str(root),
+                                               "--source-commit", wrong]):
+                    with self.assertRaisesRegex(RuntimeError, "does not match Git HEAD"):
+                        build.main()
+                compile_native.assert_not_called()
+                self.assertFalse((root / "build").exists())
+
+    def test_history_free_archive_requires_and_preserves_explicit_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, "ROOT", Path(folder)):
+            self.assertIsNone(build.verify_source_commit("a" * 40))
+            with self.assertRaisesRegex(RuntimeError, "without Git history requires"):
+                build.verify_source_commit(None)
 
 
 class ProjectStagingTests(unittest.TestCase):
