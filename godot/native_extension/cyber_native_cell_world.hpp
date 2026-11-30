@@ -4,6 +4,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/mechanical_terrain.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -158,6 +159,12 @@ public:
     // Serialized diagnostic-only relocation through World::relocate_stored_cell.
     // Hard-surface sources are rejected so this helper cannot bypass collider ownership.
     bool diagnostic_relocate_cell(Vector2i from, Vector2i to);
+    // Opt-in mechanical workload. Calls remain exclusive-owner, between ticks.
+    [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const;
+    [[nodiscard]] Dictionary mechanical_terrain_probe(Vector2 from, Vector2 to) const;
+    [[nodiscard]] Dictionary mechanical_cargo_state() const;
+    [[nodiscard]] bool mechanical_restore_cargo(const Dictionary& state);
     [[nodiscard]] Dictionary diagnostic_snapshot(Vector2i origin, Vector2i size,
                                                   bool include_histogram = false) const;
     [[nodiscard]] Array diagnostic_body_metrics() const;
@@ -226,6 +233,9 @@ private:
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
     std::unique_ptr<cybersand::World> world_;
+    std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    std::int64_t mechanical_last_request_ = 0;
+    bool mechanical_cargo_import_allowed_ = false;
     std::unique_ptr<cybersand::RenderSnapshotExchange> render_exchange_;
     // Captured once by the external owner during adapter construction. Native
     // pool tasks never access ProjectSettings or any Godot object.

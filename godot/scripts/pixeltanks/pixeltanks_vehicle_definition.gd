@@ -1,0 +1,143 @@
+class_name CyberPixelTanksVehicleDefinition
+extends RefCounted
+
+# PIXELTANKS schema 1. Units are cells, seconds and authored game mass.
+# Entries describe real mechanical differences; equipment is constructed by
+# PixelTanksEquipment before the shared Rapier bridge is admitted.
+const VERSION: int = 1
+const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus"]
+const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels"]
+const BOUNDS: Dictionary = {
+	"chassis_mass": Vector2(0.25, 80.0),
+	"wheel_radius": Vector2(2.0, 12.0),
+	"wheel_mass": Vector2(0.05, 4.0),
+	"suspension_rest": Vector2(2.0, 20.0),
+	"suspension_travel": Vector2(2.0, 24.0),
+	"spring_stiffness": Vector2(5.0, 2000.0),
+	"spring_damping": Vector2(0.0, 100.0),
+	"drive_torque": Vector2(1.0, 16000.0),
+	"target_speed": Vector2(2.0, 160.0),
+	"track_inertia": Vector2(1.0, 2000.0),
+	"traction_stiffness": Vector2(1.0, 100.0),
+	"traction": Vector2(0.01, 2.0),
+	"gravity": Vector2(1.0, 500.0),
+	"ballast_capacity": Vector2(0.0, 40.0),
+	"pump_multiplier": Vector2(1.0, 3.0),
+	"unweight_multiplier": Vector2(0.05, 1.0),
+}
+
+static func ids() -> Array[String]:
+	return IDS.duplicate()
+
+static func entry(id: String, architecture: String = "sampled") -> Dictionary:
+	if id not in IDS or architecture not in ARCHITECTURES:
+		return {}
+	var result: Dictionary = {
+		"schema_version": VERSION, "id": id, "name": id.to_upper(),
+		"track_architecture": architecture, "chassis_size": Vector2(40, 10),
+		"chassis_mass": 3.0, "wheel_count": 4, "wheel_radius": 4.5,
+		"wheel_mass": 0.28, "suspension_rest": 7.0, "suspension_travel": 10.0,
+		"spring_stiffness": 70.0, "spring_damping": 10.0,
+		"drive_torque": 1100.0, "target_speed": 46.0, "track_inertia": 32.0,
+		"traction_stiffness": 14.0, "traction": 0.95, "gravity": 156.0,
+		"ballast_capacity": 4.0, "pump_multiplier": 2.0,
+		"unweight_multiplier": 0.20, "equipment": {"kind": "none"},
+		"tint": Color(0.40, 0.78, 0.67), "description": "Light exploration crawler",
+	}
+	match id:
+		"mammoth":
+			result.merge({"chassis_size": Vector2(60, 16), "chassis_mass": 12.0,
+				"wheel_radius": 6.0, "wheel_mass": 0.8, "suspension_rest": 10.0,
+				"suspension_travel": 14.0, "spring_stiffness": 190.0,
+				"spring_damping": 26.0, "drive_torque": 4600.0,
+				"target_speed": 29.0, "track_inertia": 180.0,
+				"traction_stiffness": 34.0, "ballast_capacity": 16.0,
+				"tint": Color(0.80, 0.58, 0.32), "description": "Heavy transport and loading experiments"}, true)
+		"terraformer":
+			result.merge({"chassis_size": Vector2(48, 13), "chassis_mass": 7.0,
+				"wheel_radius": 5.0, "wheel_mass": 0.5,
+				"spring_stiffness": 140.0, "spring_damping": 20.0,
+				"drive_torque": 3300.0, "target_speed": 24.0,
+				"track_inertia": 95.0, "traction_stiffness": 25.0,
+				"ballast_capacity": 8.0, "equipment": {"kind": "blade"},
+				"tint": Color(0.92, 0.67, 0.23), "description": "Low-speed material-moving blade platform"}, true)
+		"excavator":
+			result.merge({"chassis_size": Vector2(48, 14), "chassis_mass": 9.0,
+				"wheel_radius": 5.5, "wheel_mass": 0.6,
+				"spring_stiffness": 190.0, "spring_damping": 25.0,
+				"drive_torque": 3600.0, "target_speed": 20.0,
+				"track_inertia": 125.0, "traction_stiffness": 28.0,
+				"ballast_capacity": 10.0, "equipment": {"kind": "excavator"},
+				"tint": Color(0.92, 0.75, 0.25), "description": "Powered boom, stick and material bucket"}, true)
+		"atlas":
+			result.merge({"chassis_size": Vector2(56, 15), "chassis_mass": 12.0,
+				"wheel_radius": 6.0, "wheel_mass": 0.8,
+				"suspension_rest": 9.0, "suspension_travel": 13.0,
+				"spring_stiffness": 240.0, "spring_damping": 28.0,
+				"drive_torque": 4400.0, "target_speed": 22.0,
+				"track_inertia": 180.0, "traction_stiffness": 32.0,
+				"ballast_capacity": 14.0, "equipment": {"kind": "crane", "outriggers": true},
+				"tint": Color(0.53, 0.67, 0.90), "description": "Recovery, powered lifting and stabilisation"}, true)
+		"proteus":
+			result.merge({"chassis_size": Vector2(44, 11), "chassis_mass": 4.5,
+				"suspension_rest": 10.0, "suspension_travel": 16.0,
+				"spring_stiffness": 80.0, "spring_damping": 14.0,
+				"drive_torque": 2000.0, "target_speed": 38.0,
+				"track_inertia": 70.0, "traction_stiffness": 20.0,
+				"ballast_capacity": 8.0, "tint": Color(0.77, 0.49, 0.89),
+				"description": "Long-travel active-suspension laboratory crawler"}, true)
+	return result
+
+static func validate(value: Variant) -> String:
+	if not value is Dictionary:
+		return "vehicle definition must be an object"
+	var definition: Dictionary = value
+	if definition.get("schema_version") != VERSION:
+		return "unsupported vehicle schema"
+	if str(definition.get("id", "")).is_empty():
+		return "missing vehicle identity"
+	if str(definition.get("track_architecture", "")) not in ARCHITECTURES:
+		return "unsupported track architecture"
+	var size: Variant = definition.get("chassis_size")
+	if not size is Vector2 or not size.is_finite() or size.x < 16.0 or size.x > 96.0 or size.y < 4.0 or size.y > 32.0:
+		return "invalid chassis geometry"
+	if typeof(definition.get("wheel_count")) != TYPE_INT or int(definition.wheel_count) < 2 or int(definition.wheel_count) > 6:
+		return "wheel count outside 2..6"
+	for key: String in BOUNDS:
+		var number: Variant = definition.get(key)
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
+			return "nonfinite or missing " + key
+		var bounds: Vector2 = BOUNDS[key]
+		if float(number) < bounds.x or float(number) > bounds.y:
+			return key + " outside admitted bounds"
+	if float(definition.suspension_rest) > float(definition.suspension_travel):
+		return "rest extension exceeds travel"
+	if not definition.get("equipment") is Dictionary:
+		return "equipment must be an object"
+	return ""
+
+static func portable(definition: Dictionary) -> Dictionary:
+	var result: Dictionary = definition.duplicate(true)
+	var size: Vector2 = result.get("chassis_size", Vector2.ZERO)
+	result["chassis_size"] = [size.x, size.y]
+	var color: Color = result.get("tint", Color.WHITE)
+	result["tint"] = [color.r, color.g, color.b, color.a]
+	return result
+
+static func from_portable(value: Dictionary) -> Dictionary:
+	var result: Dictionary = value.duplicate(true)
+	var size: Variant = result.get("chassis_size")
+	if not size is Array or size.size() != 2:
+		return {}
+	for number: Variant in size:
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
+			return {}
+	result["chassis_size"] = Vector2(float(size[0]), float(size[1]))
+	var color: Variant = result.get("tint", [0.4, 0.78, 0.67, 1.0])
+	if not color is Array or color.size() != 4:
+		return {}
+	for number: Variant in color:
+		if typeof(number) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(number)):
+			return {}
+	result["tint"] = Color(float(color[0]), float(color[1]), float(color[2]), float(color[3]))
+	return result if validate(result).is_empty() else {}

@@ -1,0 +1,100 @@
+class_name CyberPixelTanksTerrain
+extends RefCounted
+
+# Exclusive native World adapter. A future worker host may carry the same
+# request/receipt values; this class never owns a second material plane.
+const MAX_HISTORY := 240
+var native_world: Object
+var extent := Vector2i.ZERO
+var _sequence := 0
+var _history: Array[Dictionary] = []
+var _totals := {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
+var _rut_phase := 0
+
+func configure(world: Object, world_extent: Vector2i) -> void:
+	native_world = world
+	extent = world_extent
+	_history.clear()
+	_totals = {"moved":0,"collected":0,"released":0,"blocked":0,"unsupported":0}
+	_rut_phase = 0
+	_sequence = 0
+	if is_instance_valid(native_world) and native_world.has_method("mechanical_cargo_state"):
+		var state: Dictionary = native_world.mechanical_cargo_state()
+		_sequence = int(state.get("last_request_id",0))
+
+func probe(from: Vector2, to: Vector2) -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_probe"):
+		return {"hit":false,"support":0.0,"reason":"native_mechanical_api_unavailable"}
+	return native_world.mechanical_terrain_probe(from,to)
+
+func command(request: Dictionary) -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_command"):
+		return {"ok":false,"reason":"native_mechanical_api_unavailable"}
+	var candidate := request.duplicate(true)
+	_sequence += 1
+	candidate["request_id"] = _sequence
+	var receipt: Dictionary = native_world.mechanical_terrain_command(candidate)
+	for key: String in _totals:
+		_totals[key] = int(_totals[key])+int(receipt.get(key,0))
+	_history.append(receipt.duplicate(true))
+	if _history.size() > MAX_HISTORY: _history.pop_front()
+	return receipt
+
+func apply_requests(requests: Array) -> Array[Dictionary]:
+	var receipts: Array[Dictionary] = []
+	# A caller cannot convert an unbounded queue into one native-frame workload.
+	for index: int in range(mini(requests.size(),8)):
+		if requests[index] is Dictionary: receipts.append(command(requests[index]))
+	return receipts
+
+func push(origin: Vector2i, direction: Vector2i, radius: int = 4, maximum: int = 16) -> Dictionary:
+	return command({"kind":"push","origin":origin,"direction":direction,
+		"radius":clampi(radius,0,12),"max_cells":clampi(maximum,1,64),"reach":8})
+
+func collect(origin: Vector2i, bucket_id: int = 0, radius: int = 4, maximum: int = 16) -> Dictionary:
+	return command({"kind":"collect","origin":origin,"bucket_id":bucket_id,
+		"radius":clampi(radius,0,12),"max_cells":clampi(maximum,1,64)})
+
+func release(origin: Vector2i, bucket_id: int = 0, radius: int = 4, maximum: int = 16) -> Dictionary:
+	return command({"kind":"release","origin":origin,"bucket_id":bucket_id,
+		"radius":clampi(radius,0,12),"max_cells":clampi(maximum,1,64)})
+
+func apply_track_contacts(contacts: Array, drive: float, effective_weight: float = 1.0) -> Array[Dictionary]:
+	# Six native steps per deformation opportunity. This is a declared bounded
+	# bulk-displacement model, not calibrated soil pressure or compaction.
+	_rut_phase = (_rut_phase+1)%6
+	var receipts: Array[Dictionary] = []
+	if _rut_phase != 0 or absf(drive) < 0.08: return receipts
+	for entry: Variant in contacts:
+		if not entry is Dictionary: continue
+		var contact: Dictionary = entry
+		if not bool(contact.get("displaceable",false)): continue
+		var load := float(contact.get("normal_load",contact.get("load",0.0)))
+		var slip := absf(float(contact.get("slip",contact.get("slip_ratio",0.0))))
+		if load <= 0.0 or slip < 0.15: continue
+		var point: Vector2 = contact.get("position",contact.get("point",Vector2.ZERO))
+		var origin := Vector2i(floori(point.x),floori(point.y)+1)
+		if origin.x < 0 or origin.y < 0 or origin.x >= extent.x or origin.y >= extent.y: continue
+		var count := clampi(ceili(slip*clampf(effective_weight,0.1,3.0)),1,3)
+		receipts.append(push(origin,Vector2i(-1 if drive>0 else 1,-1),2,count))
+		if receipts.size() >= 4: break
+	return receipts
+
+func crop(origin: Vector2i, size: Vector2i) -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_terrain_snapshot"):
+		return {"ok":false}
+	return native_world.mechanical_terrain_snapshot(origin,size)
+
+func cargo_state() -> Dictionary:
+	if not is_instance_valid(native_world) or not native_world.has_method("mechanical_cargo_state"):
+		return {"ok":false}
+	return native_world.mechanical_cargo_state()
+
+func telemetry() -> Dictionary:
+	return {"totals":_totals.duplicate(),"last_request_id":_sequence,
+		"history_count":_history.size(),"cargo":cargo_state(),
+		"pressure_semantics":"simulation approximation; no SI pressure calibration",
+		"compaction":"not implemented; every transferred grain retains custody"}
+
+func history() -> Array[Dictionary]:
+	return _history.duplicate(true)
