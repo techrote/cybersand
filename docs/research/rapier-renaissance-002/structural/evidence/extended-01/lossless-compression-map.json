@@ -1,0 +1,37 @@
+{
+  "purpose": "Compact complete evidence within the allocated durable evidence budget; decompression recovers exact original bytes.",
+  "files": [
+    {
+      "original_name": "erosion-loaded-32-01.json",
+      "archived_name": "erosion-loaded-32-01.json.gz",
+      "uncompressed_sha256": "df2340059168c8fa81d535d1257d0c75002a81b62e23aa8ad662e4e784365612",
+      "archive_sha256": "eade80d2aaa7d2a6b861049ae0be81f31a5478d583b165e37617b3736293a103",
+      "original_bytes": 1887347,
+      "archive_bytes": 168180
+    },
+    {
+      "original_name": "erosion-boundary-refresh-01.json",
+      "archived_name": "erosion-boundary-refresh-01.json.gz",
+      "uncompressed_sha256": "79f9fd9758b2fc9c9bcf18b37fd202b8960a52af52db3129773b230225ada8fc",
+      "archive_sha256": "29400c3121c81fdd0868a526e1e76c186b4b30a87f6cf0fe85308ebd1aabf30e",
+      "original_bytes": 1502367,
+      "archive_bytes": 159365
+    },
+    {
+      "original_name": "erosion-boundary-refresh-smoke-01.json",
+      "archived_name": "erosion-boundary-refresh-smoke-01.json.gz",
+      "uncompressed_sha256": "afdaf34c80ae5041c3e5da5a09a831d632027fdd19ce25926dcd1d7e6cc4948c",
+      "archive_sha256": "ce85adcb808de80d8bc61d2db338ae0962da9ef8cde1409ec2ad8edf78e19785",
+      "original_bytes": 512761,
+      "archive_bytes": 58315
+    },
+    {
+      "original_name": "erosion-recycling-hook-01.json",
+      "archived_name": "erosion-recycling-hook-01.json.gz",
+      "uncompressed_sha256": "554f550560283af2027c43a476a59aa8f031cb66e2c4482b5adb0a02d8997ac1",
+      "archive_sha256": "ba06b1f9f2b69b08e73acc8cce1a302fa9c17957df61443cdea6e45f922432b8",
+      "original_bytes": 1502025,
+      "archive_bytes": 158165
+    }
+  ]
+}

@@ -8,6 +8,7 @@ const FLOOR_Y: float = 128.0
 var _errors: Array[String] = []
 var _joint: RID = RID()
 var _anchor_body: RID = RID()
+var _filter_sentinel: RID = RID()
 var _local_anchor := Vector2.ZERO
 var _world_anchor := Vector2.ZERO
 
@@ -33,6 +34,12 @@ func _publication(rectangles: Array, revision: int, expected: Dictionary) -> Dic
 				occupied.append(Vector2i(x, y))
 				sum_x += float(x) + 0.5
 				sum_y += float(y) + 0.5
+	for raw: Array in expected.get("mass_extra_cells",[]):
+		var cell := Vector2i(int(raw[0]),int(raw[1]))
+		_require(not occupied.has(cell),"mass-only cargo does not overlap structural cells")
+		occupied.append(cell)
+		sum_x += float(cell.x)+.5
+		sum_y += float(cell.y)+.5
 	var mass: float = float(occupied.size())
 	var com_x: float = sum_x / mass
 	var com_y: float = sum_y / mass
@@ -114,6 +121,57 @@ func _contact_features(bridge: Variant, tick: int) -> Dictionary:
 			contacts.append(item)
 	return {"tick":tick,"reported_contacts":contacts,"reporting_cap":32}
 
+func _query_cell(bridge: Variant, local_cell: Vector2i, expected: bool) -> Dictionary:
+	var rid: RID = bridge.bodies[1].rid
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var point: Vector2 = pose * (Vector2(local_cell)+Vector2(.5,.5))
+	var parameters := PhysicsPointQueryParameters2D.new()
+	parameters.position = point
+	parameters.collide_with_areas = false
+	parameters.collide_with_bodies = true
+	parameters.collision_mask = 1
+	var direct: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(bridge.space)
+	var hits: Array = direct.intersect_point(parameters,32)
+	var own_hit: bool = false
+	for hit: Dictionary in hits:
+		own_hit = own_hit or hit.rid == rid
+	_require(own_hit==expected,"post-eight-step own-body occupancy query")
+	return {"local_cell":[local_cell.x,local_cell.y],"world_point":[point.x,point.y],
+		"own_body_hit":own_hit,"expected_own_body_hit":expected,"reported_hits":hits.size()}
+
+func _boundary_queries(bridge: Variant, dimensions: Array) -> Array:
+	var rid: RID = bridge.bodies[1].rid
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var excluded: Array[RID] = []
+	for entry: Dictionary in bridge.terrain.values():excluded.append(entry.rid)
+	for entry: Dictionary in bridge.bodies.values():
+		if entry.rid!=rid:excluded.append(entry.rid)
+	if _anchor_body.is_valid():excluded.append(_anchor_body)
+	if _filter_sentinel.is_valid():excluded.append(_filter_sentinel)
+	var height: float = float(dimensions[1])
+	var definitions: Array = [
+		{"name":"bottom_of_leftmost_column","boundary":Vector2(.5,height),"from":Vector2(.5,height+2),"to":Vector2(.5,height-2)},
+		{"name":"left_of_bottom_cell","boundary":Vector2(0,height-.5),"from":Vector2(-2,height-.5),"to":Vector2(2,height-.5)}]
+	var out: Array = []
+	var direct: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(bridge.space)
+	for definition: Dictionary in definitions:
+		var query := PhysicsRayQueryParameters2D.create(pose*definition.from,pose*definition.to,1,excluded)
+		query.collide_with_areas = false
+		var hit: Dictionary = direct.intersect_ray(query)
+		var expected: Vector2 = pose*definition.boundary
+		var row: Dictionary = {"name":definition.name,"expected_world_boundary":[expected.x,expected.y],
+			"expected_local_boundary":[definition.boundary.x,definition.boundary.y],"hit":not hit.is_empty()}
+		if not hit.is_empty():
+			var actual: Vector2 = hit.position
+			var local: Vector2 = pose.affine_inverse()*actual
+			row["own_body_hit"] = hit.rid==rid
+			row["actual_world_boundary"] = [actual.x,actual.y]
+			row["actual_local_boundary"] = [local.x,local.y]
+			row["world_boundary_error"] = actual.distance_to(expected)
+			row["shape_index"] = hit.shape
+		out.append(row)
+	return out
+
 func _run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if not _require(args.size() == 2, "need input and output paths"):
@@ -129,7 +187,9 @@ func _run() -> void:
 	var variant: String = str(input.variant)
 	var bridge: Variant = Bridge.new()
 	var mode: String = {"exact_diff_wake": "exact_diff", "staged_full_replace_wake": "staged",
-		"reverse_full_replace_wake": "reverse", "detached_full_replace_wake": "detached"}.get(variant, "")
+		"reverse_full_replace_wake": "reverse", "detached_full_replace_wake": "detached",
+		"detached_full_replace_repin": "detached", "exact_diff_refresh_transforms":"exact_diff",
+		"exact_diff_filter_hook":"exact_diff"}.get(variant, "")
 	if not mode.is_empty():
 		bridge = VariantBridge.new()
 		bridge.research_mode = mode
@@ -146,6 +206,14 @@ func _run() -> void:
 	result = bridge.activate(publication)
 	_require(result.get("ok", false), "body activate: " + str(result))
 	var rid: RID = bridge.bodies[1].rid
+	# All arms in this apparatus revision have the same distant shapeless
+	# static sentinel. Only the declared hook arm adds a noninteracting exception.
+	_filter_sentinel = PhysicsServer2D.body_create()
+	PhysicsServer2D.body_set_mode(_filter_sentinel,PhysicsServer2D.BODY_MODE_STATIC)
+	PhysicsServer2D.body_set_space(_filter_sentinel,bridge.space)
+	PhysicsServer2D.body_set_state(_filter_sentinel,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(0.0,Vector2(-4096,-4096)))
+	if variant == "exact_diff_filter_hook":
+		PhysicsServer2D.body_add_collision_exception(rid,_filter_sentinel)
 	if input.motion == "free_spin":
 		PhysicsServer2D.body_set_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 0.0)
 		PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(5.0,-2.0))
@@ -176,6 +244,7 @@ func _run() -> void:
 	var samples: Array = []
 	var timings: Array = []
 	var contact_observations: Array = []
+	var query_observations: Array = []
 	var mutation: Dictionary = {}
 	var mutation_records: Array = []
 	var settle_steps: int = int(input.settle_steps)
@@ -188,9 +257,11 @@ func _run() -> void:
 	else:
 		scheduled[settle_steps] = {"rectangles":input.after,"oracle":input.changed_oracle,"revision":2,"erased_cell":[0,0]}
 	var contact_ticks: Dictionary = {}
+	var query_ticks: Dictionary = {}
 	for at: int in scheduled:
 		for offset: int in range(-1,8):
 			contact_ticks[at+offset] = true
+		query_ticks[at+7] = scheduled[at]
 	var rectangles: Array = input.before
 	for tick: int in range(total_steps):
 		if scheduled.has(tick):
@@ -210,7 +281,28 @@ func _run() -> void:
 			var begin: int = Time.get_ticks_usec()
 			result = bridge.install_geometry(next)
 			var install_usec: int = Time.get_ticks_usec()-begin
+			var geometry_call_usec: int = install_usec
+			var joint_rebind_usec: int = 0
+			var shape_transform_refresh_usec: int = 0
 			_require(result.get("ok", false), "geometry install: " + str(result))
+			if variant == "exact_diff_refresh_transforms":
+				# Same exact local transforms, explicitly reissued after COM/mass.
+				# A causal cache/pose refresh experiment, not a production policy.
+				var refresh_begin: int = Time.get_ticks_usec()
+				for shape_index: int in range(PhysicsServer2D.body_get_shape_count(rid)):
+					PhysicsServer2D.body_set_shape_transform(rid,shape_index,PhysicsServer2D.body_get_shape_transform(rid,shape_index))
+				shape_transform_refresh_usec = Time.get_ticks_usec()-refresh_begin
+				install_usec += shape_transform_refresh_usec
+			if variant == "detached_full_replace_repin":
+				# Causal owner-side control: recreate this explicitly known pin.
+				# This does not preserve an arbitrary authored constraint graph,
+				# motor settings, callbacks or unknown local anchor semantics.
+				var rebind_begin: int = Time.get_ticks_usec()
+				PhysicsServer2D.joint_make_pin(_joint,_world_anchor,rid,_anchor_body)
+				PhysicsServer2D.joint_disable_collisions_between_bodies(_joint,true)
+				joint_rebind_usec = Time.get_ticks_usec()-rebind_begin
+				install_usec += joint_rebind_usec
+				_require(PhysicsServer2D.joint_get_type(_joint)==PhysicsServer2D.JOINT_TYPE_PIN,"explicit pin reconstruction type")
 			_require(PhysicsServer2D.body_get_space(rid) == bridge.space, "mutation preserves space attachment")
 			_require(PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_RIGID, "mutation preserves rigid mode")
 			_require(is_equal_approx(float(PhysicsServer2D.body_get_param(rid, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE)),
@@ -231,6 +323,9 @@ func _run() -> void:
 			mutation = {"tick":tick,"requested_revision":int(change.revision),"requested_erased_cell":change.erased_cell,
 				"actual_shape_count":PhysicsServer2D.body_get_shape_count(rid),
 				"install_usec": install_usec, "retained_rids": retained, "before": before_sample,
+				"geometry_call_usec":geometry_call_usec,"joint_rebind_usec":joint_rebind_usec,
+				"shape_transform_refresh_usec":shape_transform_refresh_usec,
+				"joint_explicitly_reconstructed":variant=="detached_full_replace_repin",
 				"after": _sample(bridge, rectangles, tick, "after_mutation"),
 				"velocity_continuity_error": actual_velocity.distance_to(expected_velocity),
 				"geometry_receipt_ok": result.get("ok", false),
@@ -255,10 +350,15 @@ func _run() -> void:
 			samples.append(_sample(bridge,rectangles,tick,"settled_control" if tick < settle_steps else "post_mutation"))
 		if contact_ticks.has(tick) or tick == total_steps-1:
 			contact_observations.append(_contact_features(bridge,tick))
+		if query_ticks.has(tick):
+			var edited_cell: Array = query_ticks[tick].erased_cell
+			query_observations.append({"tick":tick,"erased":_query_cell(bridge,Vector2i(int(edited_cell[0]),int(edited_cell[1])),bool(input.get("expected_probe_cell_hit",variant=="unchanged_control"))),
+				"retained":_query_cell(bridge,Vector2i(0,int(input.physical_dimensions[1])-1),true)})
 	var output: Dictionary = {"schema": "cybersand.rr002.structural.physics.sequence.trace.v1" if input.has("mutations") else "cybersand.rr002.structural.physics.trace.v2",
 		"engine_version": Engine.get_version_info(), "fixture": input, "reservation_usec": reservation_usec,
 		"mutation": mutation, "samples": samples, "timings": timings,"contact_observations":contact_observations,
 		"mutation_records":mutation_records,
+		"query_observations":query_observations,
 		"timing_columns": ["tick","rapier_step_usec","query_flush_usec","bridge_step_outer_usec"],
 		"errors": _errors, "finished_steps": bridge.steps, "diagnostics": bridge.diagnostics(),
 		"ok": _errors.is_empty() and bridge.steps == total_steps and mutation_records.size() == scheduled.size()}
@@ -266,6 +366,10 @@ func _run() -> void:
 	for neighbor_index: int in range(neighbor_count):
 		neighbor_last.append(_sample(bridge,input.neighbor_rectangles,total_steps,"neighbor_final",neighbor_index+2))
 	output["neighbor_last_samples"] = neighbor_last
+	output["filter_hook_control"] = {"sentinel_in_all_arms":true,"sentinel_shapeless":true,"sentinel_position":[-4096,-4096],
+		"exception_added":variant=="exact_diff_filter_hook","no_tested_contact_pair_excluded":true,
+		"interpretation":"Accepted-addon FILTER_CONTACT_PAIRS hook prevents Rapier contact recycling; source-derived causal control, not production policy."}
+	output["boundary_queries_after_final_step"] = _boundary_queries(bridge,input.physical_dimensions)
 	if _joint.is_valid():
 		output["pin_fixture"] = {"local_anchor":[_local_anchor.x,_local_anchor.y],
 			"fixed_world_anchor":[_world_anchor.x,_world_anchor.y],"anchor_has_shape":false,
@@ -282,6 +386,7 @@ func _run() -> void:
 	if _joint.is_valid():
 		PhysicsServer2D.free_rid(_joint)
 		PhysicsServer2D.free_rid(_anchor_body)
+	PhysicsServer2D.free_rid(_filter_sentinel)
 	bridge.shutdown()
 	output["shutdown_usec"] = Time.get_ticks_usec()-shutdown_begin
 	var file: FileAccess = FileAccess.open(args[1],FileAccess.WRITE)

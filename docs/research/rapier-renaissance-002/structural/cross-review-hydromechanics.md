@@ -105,3 +105,87 @@ coupling preparation can write wake feedback even without a World tick. The two
 live Wave trajectories are also correctly described as unsettled mixed-coupling
 observations. Their numerical variation cannot establish comparative damping or
 equilibrium quality for a production boat.
+
+## Consequence for a canonical occupied-union interface
+
+A separate **derived** force geometry is a high-priority hypothesis, with a
+precise distinction between two kinds of union. ObjectShard has authoritative
+local unit-cell solid occupancy; the continuous union of those unit squares is
+well defined. Ordinary Workbench bodies can contain authored fractional
+rectangles. Their canonical geometry would be the continuous admitted rectangle
+union, not automatically the set of raster cell centres marked by transient
+occupancy. The equal-hash controls prove one raster equivalence; they do not
+license substituting raster area for continuous displacement.
+
+Force samples could be generated from that canonical union and an explicitly
+versioned fluid observation, while collision decomposition remains free to serve
+contact, query and mutation costs. The relevant invariant is the same world
+force and torque for the same authoritative solid, pose, velocity, fluid field
+and parameters. A separate cache must retain geometry revision, body generation,
+COM/mass identity and sample age under the existing transaction barrier. It
+must not retain force geometry from a pre-fracture body after ownership changes.
+
+The fixed-pose and dynamic witnesses support investigating this separation.
+They do not yet choose exact polygon integration over a canonical weighted grid
+or another bounded approximation. A canonical grid could remove cover-dependent
+nodes while retaining translation/rotation aliasing. Exact integration could
+remove quadrature error for a stated reconstructed field while costing more to
+build, update or evaluate. Surface resistance also needs its own invariance
+controls: the dynamic oracle retains the donor's resistance, and a static
+equilibrium has no velocity-dependent drag. Near-equal floating heights therefore
+do not prove cover-invariant handling, damping or full hydromechanical wrench.
+
+**Blocked gauges remain a separate mechanism.** Exact integration of a field
+that incorrectly infers half-wet volume still integrates that incorrect field
+accurately. A canonical union alone does not infer whether Water connects around
+a finite wall, sits in a sealed compartment, or is absent. Occluded observations
+must be distinguished from confirmed dry samples before a replacement sampling
+rule can preserve connected-fluid and flooding semantics. Extending a gauge
+through arbitrary solid material would also be an unjustified shortcut.
+
+The frozen-reservoir controls preserve Water quantity while deliberately
+disabling World advancement and overlap resolution. That is valuable for causal
+isolation, but does not qualify displaced-volume exchange, ejection, wake
+momentum or full fluid/body conservation. The live Wave controls and future
+moving-boundary experiments are necessary before the same architecture could
+be judged for boats, damaged hulls, pumps or deformable floating structures.
+
+## Follow-up readback, surface and ordering review
+
+The requested actual-property control is now available in hydro checkpoint
+`cdcb2de30a6e9dad69725bb8ff1d8b02485651f7`. Independent structural reduction
+confirms all four covers read back mass 3.5, inertia 210, local and direct COM
+(0,0), zero effective gravity and damping, and disabled sleeping. These are new
+two-step observations of the same setup, not properties retroactively inserted
+into the earlier thirty-second records. [Independent review receipt](evidence/recovered-02/hydro-boundary-independent-review.json),
+[review program](../../../../tools/rapier_renaissance_002/structural/review_hydro_boundary.py).
+
+The additional moving-surface control closes another useful gap. With the same
+24×12 continuous union, native Boolean occupancy hash, pose, velocity, mass and
+inertia, resistance angular impulse is 0.703210 for one rectangle and 0.272305
+for the horizontal 1+11 cover. The volume-only oracle therefore cannot be treated
+as a complete cover-invariant wrench. Surface sample locations, weights and
+wetness reconstruction need their own qualification. The four stationary-Current
+controls have no wake writes and no active numerical wrench clamp. [Hydro surface
+interpretation and raw evidence](../hydromechanics/surface-and-wake-controls.md).
+
+Reversing eight columns of the same 128×64 solid is a different causal control:
+the continuous rectangle multiset, candidate positions, mass, motion and native
+mask remain identical, but traversal changes. Both Wave orders exhaust the
+64-face budget and retain the same summed flux. Independent review finds 128
+different retained face/flux triples between the two results and a 6.566% change
+in horizontal resistance. The smaller unsaturated order pair has identical
+retained flux and resistance. This is evidence about bounded feedback allocation,
+not merely floating-point summation or a changed solid. Reversing body velocity
+produces only a 0.0259% resistance difference, so the forward reduction must not
+be generalized as a symmetric improvement.
+
+This matters directly to future collider retention. The structural exact-delta
+instrument intentionally maintains separate canonical publication order and
+actual server shape order. A force interface should consume an explicitly defined
+material/geometry representation, not accidentally inherit whichever collider
+indices survive a removal. Canonical ordering alone makes results reproducible;
+it does not make a truncated spatial budget physically balanced. A successor
+must evaluate geometry-derived boundary sampling and allocation under the same
+bounded-work contracts. The donor's fixed authored Pixelboats hull is different,
+so none of these paired controls establishes a current live hull-edit defect.

@@ -86,6 +86,8 @@ The [measured findings](measured-findings.md) interpret the retained runtime, na
 
 ## Representation and extension records
 
+- [Owner observation procedure](owner-observation.md) pairs trace replay with support, constraint, erosion and friction diagnostics, and defines the limits of isolated visual evaluation.
+
 - [Geometry alternatives](geometry-alternatives.md) compares exact cover counts, edit history, admission and coordinate-system consequences.
 - [Extended protocol](extended-protocol.md) registers pinned mutation, sustained erosion, sliding, storage-area admission and accepted-main terrain probes.
 - [Hydromechanical cross-review](cross-review-hydromechanics.md) now includes an independent reduction of the subsequent dynamic witness.

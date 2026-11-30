@@ -1,0 +1,716 @@
+{
+  "schema": "cybersand.rr002.structural.terrain.v1",
+  "started_utc": "2026-11-30T16:43:44.376418+00:00",
+  "complete": true,
+  "ok": true,
+  "evidence_class": "executed_accepted_main_terrain_bridge_isolated_server",
+  "source_manifest": {
+    "schema": "cybersand.rr002.accepted-terrain-sources.v1",
+    "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "files": [
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/rapier_physics_bridge.gd",
+        "bytes": 35512,
+        "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+        "git_blob_sha1": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/rigid_body_coupling.gd",
+        "bytes": 2802,
+        "sha256": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+        "git_blob_sha1": "70ce5e87468055f669f92f52692f42cabcaf37bf"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/scripts/cell_world.gd",
+        "bytes": 78760,
+        "sha256": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+        "git_blob_sha1": "ea8da8c902f5bb6f68a2c92231b104d9fb26d229"
+      }
+    ],
+    "scope": "Verbatim source; terrain harness loads a clearly identified constants-only CellWorld stand-in."
+  },
+  "source_capsule": {
+    "file": "apparatus-71eb3623b154f6768959.zip",
+    "sha256": "b2ed23817fa37ec87fa72d4478bfb886eb128e9d5fd3cfbd1c330a3d10884500",
+    "content_manifest_sha256": "71eb3623b154f6768959fd22acbe66eb5bacf20063479e45f93490e686f3d37f",
+    "files": {
+      "analyze_physics.py": "8db3aa208bad0d9b0e6330fb7ed18186c700892f82858bc71061920a964b108d",
+      "export_owner_package.py": "291f02cfd0fd32a221ee1a723ecdda6c3fc495768467371fca0e95db2ecc6fdd",
+      "fixture_geometry.py": "25db6af6ed27a752e36213e65c9290ef0f46258622917dc0a511e2eeaa46cf25",
+      "freeze_main_sources.py": "87406f02d5e810db779f8f5c53357fee0bd30a64bd9a9c026fa3b0de6af07fca",
+      "freeze_sources.py": "a938cac682227f7e3d44ed618d87bd2d83ecc5bfbcb9b06dffc278c22a15f0d2",
+      "frozen/godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.windows.json": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "frozen/godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "frozen/godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "frozen/godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "frozen/manifest.json": "9e29f9eee4264f9828357a9efd5ff907917b2673be8c024ac4b1d14555e640ad",
+      "frozen/native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "frozen/native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "frozen/native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "frozen/native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "frozen/native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "frozen_main/godot/scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "frozen_main/godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "frozen_main/godot/scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "frozen_main/manifest.json": "9104e6ee563d0d6d257bc9d076f0ebd0e3ab096c5048653bbc3359356265dfab",
+      "generated/cell_world_constants.gd": "bcd0c8d0e3cd2542f4ac37f7d6d3bc891a3c63912db9291d773b8426d97a8302",
+      "geometry_representations.py": "c16ccb55db6c304e9babbedfbe5eac0dccf3f3c5b1c143dca90324b9fea32cd2",
+      "native_area_quota_probe.cpp": "b95cab614ee939f74ac1120e37b57c6eed69941cd38b87ecb3775a322bfbac64",
+      "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a",
+      "native_geometry_probe.cpp": "9b7481056381ad367aa879394865fff2bc9dd924716f557f86e4978289fba7a8",
+      "native_instrumentation.py": "8959a178e53dcf41af71fc37217775c82027fae991d0556c60d1fa959ea20a1b",
+      "native_lifecycle_probe.cpp": "9e6c65c4bfc5095368fa7af60a79f20e3925797a6d4ba046fa90a74cb012b53e",
+      "native_probe_common.hpp": "f03da9c46d26234b1c62777df740c425413f5fb13190977372f52c59cf813479",
+      "physics_probe.gd": "4b918a72939dd297e982717e60741aa4c0fa6ad07d5e28e7947ba6e4cf03ac2a",
+      "plot_mutation_evidence.py": "a98cb24f5b47e02081fb47bb4e5f7ae50fe7bad48ae8ac2822071f7bd01adf72",
+      "review_hydro_boundary.py": "85d0606cf6b566d46fb902a4d1bede471202a86324cec20cd09051582b2de8c3",
+      "review_hydro_dynamics.py": "cf88556a876a6c2f7111b531bdbe0d95a2d2829271cdd2936b39663558b76fa3",
+      "run_area_quota.py": "93d88a1c1bdbbaebb7546b38a0ba3c9f36c591b3a562f8730f49a61c9e4af2c9",
+      "run_lifecycle.py": "643d9ac3832a416f39ce7edbda22b2d3248cb3f406964ed38a14ceec0ab694e3",
+      "run_native.py": "f3b09f43cd369b4fb1936e520269aded45df717ede39d8051aa22e4fb8404745",
+      "run_physics.py": "8aa2406e91b5b88fb6d69eeae9ae5a97a4faed1dbcb343dd18c1fe33fb6c1f2d",
+      "run_terrain.py": "3006432ded29644b47bfd6ab759fa6d05ff7bda5480cd209634bb356495f2069",
+      "terrain_probe.gd": "b24da3005ef94c2f79e97357d97f0b2eb514203345aedfcd9f7be6980e7456a2",
+      "variant_bridges.py": "013bc43b6c33c6ab5084aa3c2198cc62a1d7d6d0e73fd9c5d5a4b4060e563455"
+    },
+    "captured_before_execution": true
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier": {
+      "schema_version": 1,
+      "status": "source-matched-cooperative-bvh-backport",
+      "artifact": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "workflow_run": "https://github.com/techrote/cybersand/actions/runs/40056501226",
+      "build_artifact": "rapier-bvh-linux-patched-40056501226",
+      "build_record": {
+        "schema_version": 1,
+        "source_sha": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+        "variant": "patched",
+        "platform": "linux",
+        "build_inputs": {
+          "status": "candidate; runtime publication requires paired control and patched evidence",
+          "addon_repository": "https://github.com/appsinacup/godot-rapier-physics.git",
+          "addon_tag": "v0.35.2",
+          "addon_commit": "172c66f5a88bf1164c2b8cf2d775ed889edefd75",
+          "crate": "rapier2d",
+          "crate_version": "0.35.1",
+          "crate_url": "https://static.crates.io/crates/rapier2d/rapier2d-0.35.1.crate",
+          "crate_sha256": "74bfd393193e08a812ba0c83c7c844dff29979fd30f96de2854cdea507350065",
+          "base_join_source_sha256": "b5fffdf4bd0c8e359d1aa52d9ddc95b04e21c11a8438b2ac8c31bebc57c32963",
+          "patch": "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch",
+          "patch_sha256": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+          "rust_toolchain": "1.98.0",
+          "features": [
+            "serde-serialize",
+            "parallel",
+            "register-docs",
+            "single-dim2",
+            "api-custom"
+          ],
+          "release_overrides": {
+            "CARGO_PROFILE_RELEASE_DEBUG": "1",
+            "CARGO_PROFILE_RELEASE_STRIP": "none"
+          },
+          "upstream_reports": [
+            "https://github.com/dimforge/rapier/issues/1008",
+            "https://github.com/appsinacup/godot-rapier-physics/issues/640"
+          ],
+          "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+          "patched_join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973"
+        },
+        "build_lock_sha256": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "upstream_cargo_lock_sha256": "63cb5170bd78cec10a46ecc912bfd56e101f7d30ed9bfd97789146f9b682d4dc",
+        "resolved_cargo_lock_sha256": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+        "join_source_sha256": "0a63cf10ae1111c4fa3c22d945d505918f36d1165b8176e130573d5259f9a973",
+        "godot_version": "4.7.stable.official.5b4e0cb0f",
+        "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+        "join_regression_exit": 0,
+        "artifacts": {
+          "Cargo.lock": "6711ce94ea78d86e20cdd5b3eb4f5ff5c38499811afe3627f883d26fc370f6eb",
+          "libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "join-regression.log": "49e2c95c803d961ba9419f8b90ad50a3b96d3b0099e387cf79894f36098c8d24"
+        }
+      },
+      "source_inputs": {
+        "third_party/rapier-bvh-build.lock.json": "0951b69d1b59c70c915f59bcae8390291ad9b89b4eb976ac8f3dfbed0fa7c46b",
+        "third_party/patches/rapier-0.35.1-cooperative-bvh-join.patch": "6eda9ecd071925af35b7bfc92a2c3c01ac2b87831591947d79925cc92588975e",
+        "tools/ci/build_rapier_bvh_candidate.py": "f849f5175eded2cd296dd4e0feda2632ffee91714406f0f595834dbda9a482a5",
+        ".github/workflows/rapier-bvh-build.yml": "4a0e145c473f2cdef64263ee1e5b64d0c974e68c15d505944ee22364776d831d"
+      },
+      "validated_platform": "linux x86_64 Godot 4.7",
+      "validation_scope": "Exact artifact in same-host alternating physical-actor stress; final full-suite/exact-head results are recorded in PR #236.",
+      "evidence": "docs/audits/2026-10-24-physical-actor-bvh-validation.md",
+      "scope": "v0.35.2 addon / rapier2d 0.35.1; cooperative deferred-BVH receive only; other architectures and Web retain original release artifacts"
+    },
+    "native_extension": null
+  },
+  "host": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "method": {
+    "counts": [
+      64
+    ],
+    "repetitions": 1,
+    "budget_usec": 4000,
+    "main_workbench_budget_source": "main.gd WORKBENCH_HARD_SURFACE_FRAME_BUDGET_USEC=4000 at accepted source",
+    "measurement_order": "queue; indivisible chunk update; eight manual steps; shape readback and point queries",
+    "constant_only_standin": "Only otherwise-unexecuted hard-material predicates require CyberCellWorld constants.",
+    "limits": [
+      "No native preparation, ordinary application scheduling, dynamic contacts or rendering.",
+      "A cooperative budget checked after one chunk is not a hard per-call deadline.",
+      "Shape readbacks and spatial probes follow the first eight steps to avoid moving deferred work ahead of the timing window.",
+      "Query checks establish post-eight-step coherence, not immediate pre-step coherence."
+    ]
+  },
+  "results": [
+    {
+      "id": "r00-n0064",
+      "count": 64,
+      "repetition": 0,
+      "returncode": 0,
+      "elapsed_seconds": 0.27967725100461394,
+      "timeout": false,
+      "trace_file": "terrain-smoke-01-traces/r00-n0064.json.gz",
+      "trace_sha256": "3115ea911ad49081d05118f0a4a438ba4ccafad70d5e564ced4f4f34da8798a8",
+      "ok": true,
+      "operations": [
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "initial_install",
+          "process_usec": 530,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 5,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 525.0,
+          "steps": [
+            {
+              "outer_usec": 1079,
+              "source_flush_usec": 3.0,
+              "source_rapier_usec": 1049.0
+            },
+            {
+              "outer_usec": 194,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 175.0
+            },
+            {
+              "outer_usec": 90,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 73.0
+            },
+            {
+              "outer_usec": 72,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 61.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 89,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 77.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "unchanged_snapshot",
+          "process_usec": 2,
+          "processed_chunks": 0,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 64,
+          "source_build_usec": 0.0,
+          "steps": [
+            {
+              "outer_usec": 97,
+              "source_flush_usec": 2.0,
+              "source_rapier_usec": 82.0
+            },
+            {
+              "outer_usec": 49,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 39.0
+            },
+            {
+              "outer_usec": 53,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 44.0
+            },
+            {
+              "outer_usec": 68,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 58.0
+            },
+            {
+              "outer_usec": 55,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            },
+            {
+              "outer_usec": 50,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 43.0
+            },
+            {
+              "outer_usec": 72,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 62.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 45.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 63,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "erase_one_cell",
+          "process_usec": 194,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 191.0,
+          "steps": [
+            {
+              "outer_usec": 364,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 346.0
+            },
+            {
+              "outer_usec": 57,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 49.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 29.0
+            },
+            {
+              "outer_usec": 35,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 30.0
+            },
+            {
+              "outer_usec": 37,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 32,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 28.0
+            },
+            {
+              "outer_usec": 36,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 32.0
+            },
+            {
+              "outer_usec": 211,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 196.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "restore_one_cell",
+          "process_usec": 405,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 1,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": true
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 63,
+          "source_build_usec": 401.0,
+          "steps": [
+            {
+              "outer_usec": 679,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 660.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 48.0
+            },
+            {
+              "outer_usec": 73,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 62.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 54,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 47.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 35.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 64,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "replace_entire_chunk",
+          "process_usec": 422,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 1,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": true
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 419.0,
+          "steps": [
+            {
+              "outer_usec": 253,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 238.0
+            },
+            {
+              "outer_usec": 60,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 50.0
+            },
+            {
+              "outer_usec": 143,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 132.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 185,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 172.0
+            },
+            {
+              "outer_usec": 51,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 41.0
+            },
+            {
+              "outer_usec": 45,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 44,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            }
+          ]
+        },
+        {
+          "actual": {
+            "actual_shapes": 0,
+            "body_mode": 0,
+            "chunk_bodies": 1,
+            "union_readback_matches": true
+          },
+          "operation": "clear_chunk",
+          "process_usec": 209,
+          "processed_chunks": 1,
+          "queries_after_eight_steps": [
+            {
+              "all_hits": 0,
+              "point": [
+                0.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                1.5,
+                0.5
+              ],
+              "terrain_hit": false
+            },
+            {
+              "all_hits": 0,
+              "point": [
+                63.5,
+                1.5
+              ],
+              "terrain_hit": false
+            }
+          ],
+          "queue_usec": 4,
+          "remaining_chunks": 0,
+          "retained_rids": 0,
+          "source_build_usec": 207.0,
+          "steps": [
+            {
+              "outer_usec": 91,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 78.0
+            },
+            {
+              "outer_usec": 121,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 111.0
+            },
+            {
+              "outer_usec": 46,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 38.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 35.0
+            },
+            {
+              "outer_usec": 43,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 36.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 42,
+              "source_flush_usec": 1.0,
+              "source_rapier_usec": 34.0
+            },
+            {
+              "outer_usec": 297,
+              "source_flush_usec": 0.0,
+              "source_rapier_usec": 289.0
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "stderr": ""
+    }
+  ],
+  "import": {
+    "command": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/rr002-terrain-mi19py86",
+      "--import"
+    ],
+    "returncode": 0,
+    "stdout": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Started Project initialization (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Scanning file structure...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Loading global class names...\u001b[39m\u001b[0m\n[  33% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Verifying GDExtensions...\u001b[39m\u001b[0m\n[  50% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Creating autoload scripts...\u001b[39m\u001b[0m\n[  66% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Initializing plugins...\u001b[39m\u001b[0m\n[  83% ] \u001b[90m\u001b[1mfirst_scan_filesystem\u001b[22m | Starting file scan...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mfirst_scan_filesystem\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | Started Registering global classes... (4 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | \u001b[39m\u001b[0m\n[  20% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberCellWorld\u001b[39m\u001b[0m\n[  40% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberRapierPhysicsBridge\u001b[39m\u001b[0m\n[  60% ] \u001b[90m\u001b[1mupdate_scripts_classes\u001b[22m | CyberRigidBodyCoupling\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mupdate_scripts_classes\u001b[22m\n\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Started Loading editor (5 steps)\u001b[39m\u001b[0m\n[   0% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading editor layout...\u001b[39m\u001b[0m\n[  16% ] \u001b[90m\u001b[1mloading_editor_layout\u001b[22m | Loading docks...\u001b[39m\u001b[0m\n\u001b[92m[ DONE ]\u001b[39m \u001b[1mloading_editor_layout\u001b[22m\n\u001b[0m\n",
+    "stderr": ""
+  },
+  "finished_utc": "2026-11-30T16:43:51.202430+00:00"
+}

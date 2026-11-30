@@ -46,6 +46,28 @@ This generates a separate repeated-erosion schema. Two additional source-bridge
 bodies load the subject while its local geometry changes. Keep all intermediate
 readbacks and the final settling tail; edits within one process are correlated.
 
+Mass-only Cargo control (same512-shape collision cover,32 noncolliding mass cells):
+--family cargo_shift --counts 512 --variants unchanged_control full_replace_wake exact_diff_filter_hook exact_diff_refresh_transforms
+In this family the unmodified bridge retains every shape; its full_replace_wake
+label identifies the ordinary control implementation, not an actual shape clear.
+Native Registry compatibility is checked in a separate retained source experiment.
+The fixture prescribes the mass distribution and does not run live Cargo transport.
+
+Further causal controls:
+* detached_full_replace_repin explicitly recreates the known fixture pin and is
+  available only with --motion pinned. It is not generic joint-graph restoration.
+* exact_diff_refresh_transforms reissues unchanged local shape transforms after
+  mass/COM publication. Its added API work is included in mutation timing.
+* exact_diff_filter_hook adds an exception to a distant shapeless sentinel, which
+  enables an accepted-wrapper filter hook and prevents contact recycling for the
+  subject. No floor/load contact is excluded. All current arms create the same
+  sentinel. This is a diagnostic mechanism control, not a production policy.
+
+Retained hosted controls found constraint loss after detached replacement and
+support gaps after COM changes with reused contacts. These quality findings are
+why timing gains alone do not qualify any experimental arm. Final boundary rays
+compare actual backend collision placement with the recorded body/local geometry.
+
 Accepted-main terrain-only probe (same two installed paths):
 py -3 .\run_terrain.py --godot 'C:\Godot\Godot_v4.7-stable_win64.exe' --rapier-library 'C:\CyberSand\godot\addons\godot-rapier2d\bin\libgodot_rapier.windows.x86_64-pc-windows-msvc.dll' --output '.\results\terrain.json' --counts 64 512 1024 --repetitions 3
 This runs the exact accepted-main chunk publication path in a minimal project.

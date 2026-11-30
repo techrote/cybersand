@@ -1,0 +1,462 @@
+{
+  "schema": "cybersand.rr002.structural.native-cargo.v1",
+  "started_utc": "2026-11-30T16:51:02.733226+00:00",
+  "ok": false,
+  "complete": true,
+  "source_manifest": {
+    "schema": "cybersand.rr002.frozen.v1",
+    "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "bridge": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+    "files": [
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_physics_bridge.gd",
+        "bytes": 91875,
+        "sha256": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+        "git_blob_sha1": "fd5629ae56c0d20bf2b3122727395717629b9352"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_motion_recovery.gd",
+        "bytes": 8680,
+        "sha256": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+        "git_blob_sha1": "b5d9f5c15935415dc13870589a4449ea08d62f1a"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "godot/scripts/object_shard_constraint_geometry.gd",
+        "bytes": 16050,
+        "sha256": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+        "git_blob_sha1": "ca068a898d37bae78eac6c043ac07b8e29b32cf3"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/godot-rapier2d.gdextension",
+        "bytes": 2486,
+        "sha256": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+        "git_blob_sha1": "1667e5f100e375b04a81cdc27314f3db65b4995c"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "bytes": 4095,
+        "sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+        "git_blob_sha1": "a84e3aa920bac79d5999db802992fd92c128d4e8"
+      },
+      {
+        "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+        "path": "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "bytes": 4193,
+        "sha256": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+        "git_blob_sha1": "d4e9870d87c0711303f173ba4424ada468613380"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/src/object_shard.cpp",
+        "bytes": 41565,
+        "sha256": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+        "git_blob_sha1": "12de7c56a867a7a65e552dacc30ebd4669e9a6a1"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/object_shard.hpp",
+        "bytes": 13441,
+        "sha256": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+        "git_blob_sha1": "17e737997724edf9d2ff5c2ab8a77ff3afe6af1b"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/precision_storage.hpp",
+        "bytes": 2800,
+        "sha256": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+        "git_blob_sha1": "92788b111182b977ba7a781f367732560fefb8fc"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/material.hpp",
+        "bytes": 29262,
+        "sha256": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+        "git_blob_sha1": "dcf05895da3015a2e999e3d1cbbae0fdc7fe32b3"
+      },
+      {
+        "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "path": "native/include/cybersand/interaction_rules.hpp",
+        "bytes": 73581,
+        "sha256": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+        "git_blob_sha1": "b70fc9dc2599f648e5374f06e4cc0ae9cb868d79"
+      }
+    ],
+    "scope": "Verbatim application source only; no runtime binaries or production changes."
+  },
+  "source_capsule": {
+    "file": "apparatus-184be83cafb65ab7e940.zip",
+    "sha256": "3eafaad0b28e36c550dffebb64d46f1b8bf453a119de388f5481e78ab737ed3c",
+    "content_manifest_sha256": "184be83cafb65ab7e940dcc606bde2fe4571fa88246ee716ee765978a2b63d27",
+    "files": {
+      "analyze_physics.py": "8db3aa208bad0d9b0e6330fb7ed18186c700892f82858bc71061920a964b108d",
+      "export_owner_package.py": "291f02cfd0fd32a221ee1a723ecdda6c3fc495768467371fca0e95db2ecc6fdd",
+      "fixture_geometry.py": "3f2c31f1cd40ed92bcd0e0f87200396de3ace1a81c0541123dc4f4bbdebfa5a4",
+      "freeze_main_sources.py": "87406f02d5e810db779f8f5c53357fee0bd30a64bd9a9c026fa3b0de6af07fca",
+      "freeze_sources.py": "a938cac682227f7e3d44ed618d87bd2d83ecc5bfbcb9b06dffc278c22a15f0d2",
+      "frozen/godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.linux.json": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "frozen/godot/addons/godot-rapier2d/runtime-provenance.windows.json": "9c850d36f67aa47964f8e714f2f7bbd39eff7ea6c8849d1a48712b49db8bb2a0",
+      "frozen/godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "frozen/godot/scripts/object_shard_motion_recovery.gd": "597f55af10887a4b18882a1d55633997618440e7263b5ba2116ee96cb1cee77e",
+      "frozen/godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "frozen/manifest.json": "9e29f9eee4264f9828357a9efd5ff907917b2673be8c024ac4b1d14555e640ad",
+      "frozen/native/include/cybersand/interaction_rules.hpp": "aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5",
+      "frozen/native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+      "frozen/native/include/cybersand/object_shard.hpp": "6dce507e2a4d3bc94c747fc7128c95fdf7c3f930211ba41a19a5a08968629b33",
+      "frozen/native/include/cybersand/precision_storage.hpp": "7b7bbdfa6ac5618665b22cf619bbba64c03caeea997a24c94ebdff9902dd4266",
+      "frozen/native/src/object_shard.cpp": "34123096e28b665d4a8d20f2ee52393236d551c9818a103141025a9467525311",
+      "frozen_main/godot/scripts/cell_world.gd": "763f5047c2f028ec71109a3f44a420bab75122e3ce15cfbad9b6fb3787bee035",
+      "frozen_main/godot/scripts/rapier_physics_bridge.gd": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "frozen_main/godot/scripts/rigid_body_coupling.gd": "34b484212e87ddd1132b4fdfbc5ce9f97c9e0362e5d072e0bb60aa5680306703",
+      "frozen_main/manifest.json": "9104e6ee563d0d6d257bc9d076f0ebd0e3ab096c5048653bbc3359356265dfab",
+      "geometry_representations.py": "c16ccb55db6c304e9babbedfbe5eac0dccf3f3c5b1c143dca90324b9fea32cd2",
+      "native_area_quota_probe.cpp": "b95cab614ee939f74ac1120e37b57c6eed69941cd38b87ecb3775a322bfbac64",
+      "native_fixtures.py": "9e02a4cb05f70551fe4f919d6d4954df77c50bf908728d75967aba256c17664a",
+      "native_geometry_probe.cpp": "9b7481056381ad367aa879394865fff2bc9dd924716f557f86e4978289fba7a8",
+      "native_instrumentation.py": "8959a178e53dcf41af71fc37217775c82027fae991d0556c60d1fa959ea20a1b",
+      "native_lifecycle_probe.cpp": "9e6c65c4bfc5095368fa7af60a79f20e3925797a6d4ba046fa90a74cb012b53e",
+      "native_mass_only_probe.cpp": "fc32cca23de13a40f2ca4256b426199260c00ba7901b2511173a3572465298ff",
+      "native_probe_common.hpp": "f03da9c46d26234b1c62777df740c425413f5fb13190977372f52c59cf813479",
+      "physics_probe.gd": "4ea42517b41d5eaf41a92caf4dbafd536fd2c5daae3d6099e3891c5b7f9af647",
+      "plot_mutation_evidence.py": "a98cb24f5b47e02081fb47bb4e5f7ae50fe7bad48ae8ac2822071f7bd01adf72",
+      "review_hydro_boundary.py": "85d0606cf6b566d46fb902a4d1bede471202a86324cec20cd09051582b2de8c3",
+      "review_hydro_dynamics.py": "cf88556a876a6c2f7111b531bdbe0d95a2d2829271cdd2936b39663558b76fa3",
+      "run_area_quota.py": "93d88a1c1bdbbaebb7546b38a0ba3c9f36c591b3a562f8730f49a61c9e4af2c9",
+      "run_lifecycle.py": "643d9ac3832a416f39ce7edbda22b2d3248cb3f406964ed38a14ceec0ab694e3",
+      "run_mass_only.py": "d7dd9d7c36cbd21ae60742c11e3bbee4d491ee91069fc5308e80fea5e5a69e01",
+      "run_native.py": "f3b09f43cd369b4fb1936e520269aded45df717ede39d8051aa22e4fb8404745",
+      "run_physics.py": "f9e68e32b3efe9235ce60160d2d008ee4033dc736005c1f78b1fdb59f2923d0d",
+      "run_terrain.py": "3006432ded29644b47bfd6ab759fa6d05ff7bda5480cd209634bb356495f2069",
+      "terrain_probe.gd": "b24da3005ef94c2f79e97357d97f0b2eb514203345aedfcd9f7be6980e7456a2",
+      "variant_bridges.py": "013bc43b6c33c6ab5084aa3c2198cc62a1d7d6d0e73fd9c5d5a4b4060e563455"
+    },
+    "captured_before_execution": true
+  },
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "expected": {
+    "before": {
+      "mass": 1600,
+      "com": [
+        32.385,
+        15.5625
+      ],
+      "inertia": 704775.2566666667,
+      "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+      "bounds": [
+        64,
+        32
+      ],
+      "rectangle_count": 512,
+      "unit_cell_inertia": 0.16666666666666666,
+      "mass_extra_cells": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          35,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          39,
+          1
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          45,
+          1
+        ],
+        [
+          47,
+          1
+        ],
+        [
+          49,
+          1
+        ],
+        [
+          51,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          55,
+          1
+        ],
+        [
+          57,
+          1
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "after": {
+      "mass": 1600,
+      "com": [
+        32.385,
+        16.1575
+      ],
+      "inertia": 705993.8166666667,
+      "union_sha256": "844968119599c25bc1d3f5cefde0c2af0331fd2eb305d460e21686ba4556ac89",
+      "bounds": [
+        64,
+        32
+      ],
+      "rectangle_count": 512,
+      "unit_cell_inertia": 0.16666666666666666,
+      "mass_extra_cells": [
+        [
+          1,
+          31
+        ],
+        [
+          3,
+          31
+        ],
+        [
+          5,
+          31
+        ],
+        [
+          7,
+          31
+        ],
+        [
+          9,
+          31
+        ],
+        [
+          11,
+          31
+        ],
+        [
+          13,
+          31
+        ],
+        [
+          15,
+          31
+        ],
+        [
+          17,
+          31
+        ],
+        [
+          19,
+          31
+        ],
+        [
+          21,
+          31
+        ],
+        [
+          23,
+          31
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          33,
+          31
+        ],
+        [
+          35,
+          31
+        ],
+        [
+          37,
+          31
+        ],
+        [
+          39,
+          31
+        ],
+        [
+          41,
+          31
+        ],
+        [
+          43,
+          31
+        ],
+        [
+          45,
+          31
+        ],
+        [
+          47,
+          31
+        ],
+        [
+          49,
+          31
+        ],
+        [
+          51,
+          31
+        ],
+        [
+          53,
+          31
+        ],
+        [
+          55,
+          31
+        ],
+        [
+          57,
+          31
+        ],
+        [
+          59,
+          31
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          3,
+          29
+        ]
+      ]
+    }
+  },
+  "scope": "Native publication/moment compatibility only; no live coordinator, World or Rapier.",
+  "build": {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-I",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/frozen/native/include",
+      "-I",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/frozen/native/src/object_shard.cpp",
+      "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp",
+      "-o",
+      "/tmp/rr002-cargo-fp9mnk73/cargo"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp: In function \u2018int main()\u2019:\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:15:20: warning: loop variable \u2018<structured bindings>\u2019 creates a copy from type \u2018const std::pair<unsigned int, unsigned int>\u2019 [-Wrange-loop-construct]\n   15 |     for(const auto [x,y]:cargo)accepted(shard->set_cell(y*64+x,{Material::Sand,0,0,200},Role::Cargo,7),\"initial Cargo in structural holes\");\n      |                    ^~~~~\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:15:20: note: use reference type to prevent copying\n   15 |     for(const auto [x,y]:cargo)accepted(shard->set_cell(y*64+x,{Material::Sand,0,0,200},Role::Cargo,7),\"initial Cargo in structural holes\");\n      |                    ^~~~~\n      |                    &\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:19:20: warning: loop variable \u2018<structured bindings>\u2019 creates a copy from type \u2018const std::pair<unsigned int, unsigned int>\u2019 [-Wrange-loop-construct]\n   19 |     for(const auto [x,y]:cargo)accepted(shard->set_cell(y*64+x,{Material::Empty,0,0,200},Role::Empty,8),\"remove prescribed initial Cargo\");\n      |                    ^~~~~\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:19:20: note: use reference type to prevent copying\n   19 |     for(const auto [x,y]:cargo)accepted(shard->set_cell(y*64+x,{Material::Empty,0,0,200},Role::Empty,8),\"remove prescribed initial Cargo\");\n      |                    ^~~~~\n      |                    &\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:20:20: warning: loop variable \u2018<structured bindings>\u2019 creates a copy from type \u2018const std::pair<unsigned int, unsigned int>\u2019 [-Wrange-loop-construct]\n   20 |     for(const auto [x,y]:cargo)accepted(shard->set_cell((32-y)*64+x,{Material::Sand,0,0,200},Role::Cargo,8),\"place prescribed final Cargo\");\n      |                    ^~~~~\n/tmp/rapier-renaissance-002/structural/tools/rapier_renaissance_002/structural/native_mass_only_probe.cpp:20:20: note: use reference type to prevent copying\n   20 |     for(const auto [x,y]:cargo)accepted(shard->set_cell((32-y)*64+x,{Material::Sand,0,0,200},Role::Cargo,8),\"place prescribed final Cargo\");\n      |                    ^~~~~\n      |                    &\n"
+  },
+  "binary_sha256": "fff8771603da0e7942e36d2ce92a43ea0deafbd155eb3a6927b0dea2a1be06fd",
+  "run": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "finish preparation\n"
+  },
+  "finished_utc": "2026-11-30T16:51:08.439181+00:00"
+}
