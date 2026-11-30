@@ -21,6 +21,7 @@ public:
     [[nodiscard]] Dictionary reset(std::int64_t scenario, std::int64_t seed);
     [[nodiscard]] Dictionary step(const Array& poses);
     [[nodiscard]] Dictionary accept_motion(const Array& poses);
+    [[nodiscard]] Dictionary constrain_motion(const Array& poses, const String& policy);
     [[nodiscard]] Dictionary edit_cell(Vector2i position, std::int64_t material,
         std::int64_t state_a, std::int64_t state_b, std::int64_t temperature);
     [[nodiscard]] Dictionary erase_shard(const Dictionary& request);
@@ -63,7 +64,7 @@ private:
     [[nodiscard]] Dictionary refusal(const char* reason) const;
     [[nodiscard]] Dictionary result(const cybersand::object_shard::Result& value) const;
     [[nodiscard]] Dictionary fail(const char* reason);
-    [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step);
+    [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step, const String& constraint_policy = String());
 };
 
 } // namespace godot

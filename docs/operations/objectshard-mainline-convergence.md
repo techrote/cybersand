@@ -20,7 +20,18 @@ qualification of application `ba6d8de45bd4d38717d92bdece7153bff115c0f0` remains
 evidence for that predecessor. It does not qualify this union or establish
 physical acceptance of its Windows evaluator.
 
-## Acceptance closure — 30 November 2026
+## Current physical remediation — 30 November 2026
+
+The owner has now supplied the definitive [failure report #803](https://github.com/techrote/cybersand/issues/803).
+The [M4-RESILIENCE-001 runbook](objectshard-m4-resilience.md) supersedes the
+closure checkpoint below for current action. Its scope is Fire/small-fragment
+motion consistency, dense-material displacement, bounded real contact
+constraints, preserved contact history and a focused source-bound evaluator.
+Keep Draft/HOLD and Structures disabled by default. **No merge or Ready
+transition during this mission.** Defer the full final campaign until independent
+focused qualification, corrected-evaluator owner retesting and stabilization.
+
+## Earlier acceptance-closure checkpoint — 30 November 2026
 
 The owner-authorized **M4-ACCEPTANCE-CLOSURE-001** commander's
 [acceptance decision](../audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
@@ -32,13 +43,13 @@ execution and the corrected original-receipt observer close the two previously
 open evidence questions. The bounded observer repair changes no native/Godot
 implementation, evaluator, runtime, assertion, deadline or structural limit.
 
-**Current disposition remains Draft/HOLD:** actual owner physical acceptance of
-this exact application has not been supplied. Conditional commander merge
+**Disposition at that checkpoint was Draft/HOLD:** actual owner physical acceptance of
+that exact application had not been supplied. Conditional commander merge
 authority is explicit, but the physical gate and applicable final-head checks
 must pass first. Hosted qualification alone establishes neither target-PC
 acceptance nor permission to enable Structures by default. The existing owner
-archive remains the relevant evaluator; evidence-only descendants do not require
-a replacement download. Final identities, gate status, original failure records
+archive remained the relevant evaluator for that evidence-only correction.
+Subsequent physical failures require the resilience evaluator above. Final identities, gate status, original failure records
 and the nonblocking exceptional-cleanup finding are in the acceptance decision.
 
 ## Accepted-main intake

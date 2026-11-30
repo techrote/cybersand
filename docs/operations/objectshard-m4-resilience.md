@@ -1,0 +1,172 @@
+---
+title: ObjectShard M4 physical resilience and focused evaluator
+status: Current
+document-kind: runbook
+scope: M4-RESILIENCE-001 corrections to issue 803, bounded physical continuation and source-bound focused Windows delivery; Draft/HOLD without merge authority during this mission
+canonical-for: [objectshard-m4-resilience-001, objectshard-m4-bounded-motion-recovery, objectshard-m4-focused-evaluator]
+last-reviewed: 2026-11-30
+related-documents: [objectshard-mainline-convergence.md, objectshard-workbench-playtest.md, ../research/objectshard-m4-workbench.md, ../audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md]
+---
+
+# ObjectShard M4 physical resilience and focused evaluator
+
+**M4-RESILIENCE-001 remains Draft/HOLD in [PR #797](https://github.com/techrote/cybersand/pull/797).**
+The owner physically tested the sequence-17 evaluator and reported two terminal
+motion holds in [issue #803](https://github.com/techrote/cybersand/issues/803).
+This corrective mission supersedes the earlier acceptance-closure expectation
+that only physical acceptance remained. No merge or Ready transition is
+authorized during this mission. Structures remains disabled by default.
+
+The [definitive handover](../audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md)
+separates original observations, executable reconstructions, implementation,
+local development evidence, hosted qualification and actual owner acceptance.
+The original sequence-17 application, runtime and archive remain unchanged.
+Neither a reconstructed scene nor a hosted pass is an exact replay of the two
+owner snapshots or acceptance on the owner's behalf.
+
+## Demonstrated failure modes
+
+Small fragments exposed a stale Fire contact validator: it retained a fixed
+0.20-radian limit, storage-bounds reference and origin interpolation, while
+ordinary motion and Water used the occupied-material centre-of-mass contract.
+Even a remote ordinary Fire cell activated that inconsistent path. Fire now
+uses the same bounded motion domain and conservative sampling as the existing
+contact contract. No translation, corner-travel, body or sample limit increases.
+The owner snapshot did not identify its exact rejecting predicate; the
+Fire-on/Fire-off native and real Rapier witnesses establish the corrected
+failure mode without claiming a deterministic replay of the lava incident.
+
+Dense Water can fail for two separate reasons. Repeated ring searches may
+exhaust the global probe budget despite usable cells just vacated by the
+structure. The attached planner now checks a preallocated list of those cells
+first, charging both its scan and candidate checks to the same budget, with at
+most 64 candidate checks per source. Every destination still obeys the existing
+64-cell radius, final structural mask, immutable actor occupancy, ingress fence,
+empty-material and reservation predicates. The original ring search remains
+the bounded fallback. There is no unrestricted search or inventory deletion.
+
+Other dense arrangements genuinely have no destination. A fractional pose can
+cover more grid cells than the previous pose even for a three-by-three body.
+Searching farther cannot create free material capacity. This case requires an
+explicit physical constraint under the ownership protocol below.
+
+## Bounded continuation of an executed physical interval
+
+The native owner records the exact rejecting stage, predicate, body identity,
+geometry revision, previous and attempted poses, motion bounds, search counts,
+commit flags, material revision and semantic tick. A refusal is recoverable only
+when it is `no_destination_within_radius` or `relocation_probe_budget` during
+displacement planning, before composition or material mutation, with contact
+state and poses restored and the current occupancy receipt unchanged.
+Storage-capacity anomalies, stale composition, invalid geometry, inconsistent
+ownership and every other unproved failure remain fail-closed.
+
+Main then applies a real, perfectly inelastic material-exclusion constraint to
+the responsible dynamic body, normally at its previously accepted native pose. Its actual
+linear and angular velocities become zero and it remains awake and dynamic.
+This is a local dissipative contact approximation, not an assertion that the
+unconstrained trajectory was preserved. Subsequent ordinary physical intervals
+can move the body when destinations become available.
+
+Before mutation, a bounded conservative sweep checks the full correction path
+against the current Main-owned actor and hard-surface roster and the structural
+owner's bodies and terrain. The pinned Rapier broadphase can miss objects
+inserted or moved after its last step; the guard therefore reads current RID
+geometry/transforms and uses direct pairwise shape queries. It does not advance
+Rapier to refresh a query. Unsupported geometry, collisions or exhausted guard
+budgets explicitly refuse correction. Rotation is covered by midpoint-oriented
+rectangles enlarged by the conservative arc bound. Exact tangency can be
+excluded by strict swept-AABB interior separation; no penetration tolerance is
+introduced.
+
+There is one narrowly proved floor exception. A previous accepted pose can
+already contain Rapier's ordinary floor penetration, or a new solver step can
+rotate a previously clear resting body slightly into the floor. Blindly
+returning to the old pose need not prove a safe correction. For an unchanged, coplanar structural terrain floor
+installed before the completed physical step, the guard may choose a minimally
+raised grid-aligned pose within the existing four-cell translation limit.
+The full conservative correction must move every material point upward,
+preserve continuous floor coverage, end without floor penetration and pass
+the ordinary sweep against every other collider. A new floor, a foreign
+collider, a changed terrain receipt, a ceiling or an unproved sweep refuses.
+This is an explicit `static_terrain_monotone_upward` constraint, not a general
+penetration allowance or an extension of the motion envelope.
+Grid clearance must also satisfy the conservative radial rotation bound;
+the repeated resting-contact witness needs one extra upward cell, then remains
+bounded through 96 consecutive physical intervals. The combined native/Water
+witness independently verifies that the selected target preserves ownership.
+
+Main reads the actual corrected RIDs into a fresh common pose serial. The
+worker's `constrain_motion` command must match the rejected control serial,
+original motion lease, owner generation, geometry and complete pose roster.
+Only the responsible body's pose and velocities may change. An already applied
+ordinary actor sample cannot be submitted again. Native accepts the new
+structural sample without repeating GCR preparation, actor effects, Rapier or
+elapsed time. The original interval advances only after a genuine native
+applied-pose acknowledgement and matching pose echo.
+
+The rejected physical excursion still happened. Before rolling public contact
+state back, native retains its provisional Fire/Water exposures, ingress fences
+and actual poses in a private, preallocated journal. Pending history fences
+ordinary motion, semantic ticks and edits. The dedicated native
+`constrain_motion` entry point revalidates the World revision, composition,
+tick, body identities and fresh full pose roster, restores that history and
+samples the actual corrective sweep. If another distinct body requires a
+constraint, the combined history is restaged under the same bounded journal.
+Only a successful composition commits it; contact capacity, changed authority
+or an unproved continuation remains explicitly held. Actual excursion contact
+is neither discarded nor replayed as another elapsed physical interval.
+
+At most 16 distinct structural bodies may each be constrained once per already
+executed segment. The existing physical substep limit is unchanged. A second
+refusal for the same body, a failed guard, a changed actor state or an unproved
+native continuation holds explicitly. Recent recovery evidence is bounded to
+32 events and records both successful acknowledgement and failed continuation.
+Normal publication remains with PUBPRES; a recovery diagnostic grants no
+material, physical or clock authority.
+
+Explicit paused inventory inspection can also request a bounded census of all
+resident native chunks. This reads stored cells independently of the material
+ledger, includes off-canvas material and refuses before scanning if its cell
+budget is insufficient. It does not run continuously or substitute a clipped
+viewport count for the World inventory. That distinction matters for Smoke
+from repeated thermal fragmentation, which can leave the visible canvas.
+
+## Focused qualification and evaluator delivery
+
+The request `.github/objectshard-resilience-run.json` activates only
+`.github/workflows/objectshard-m4-resilience.yml` on the integration branch.
+The original mainline request and all full Ready/non-Draft admission jobs remain
+unchanged. The previous mission's temporary integration-branch push opt-ins in
+`native.yml` and `gdextension.yml` are removed: otherwise every corrective push
+would launch the complete campaign despite Draft status. Main pushes, manual
+full runs and the complete Ready/non-Draft PR requirements are preserved.
+The focused campaign runs selected native ASan/UBSan suites, fresh source-matched
+Linux and Windows native builds, actual Rapier/Workbench cases and independent
+execution from the delivered Windows archive. Its evidence must be described
+as focused qualification, never full integrated CI or production runtime
+publication. A local GCC 14 development build does not substitute for the
+pinned hosted build.
+
+The new complete portable evaluator authenticates the original sequence-17
+archive and payload before reusing its portable dependencies. It replaces the
+application and native runtime with the exact candidate and original build
+receipts, retains historical evidence as history, and has its own explicitly
+focused manifest. It does not patch or overwrite the owner's previous evaluator
+or saves. The archive includes ordinary Structures-off launch, intact
+Multi-storey tower, the original eroded Owner Tower, dedicated lava and dense
+Water starts, mixed materials, editing, diagnostic collection and integrity
+verification. Actual packaged commands and physical assertions run again from
+a separate Windows extraction with spaces, parentheses and Unicode in its path.
+
+The bundled five-minute guide explains the distinction between **Restore start**
+(the current authored arrangement, including edits) and reselecting a named
+demonstration (its original recipe). The Owner Tower fixture intentionally
+retains historical erosion; the Multi-storey tower is the intact baseline.
+Neither route restores live fragment poses, velocities or pending transactions.
+
+The full final campaign remains deferred until both lanes and combined focused
+regressions pass, the corrected evaluator receives actual owner physical
+retesting, and the candidate stabilizes. Then the applicable exact-head
+admission, runtime publication, Ready and merge contract can be considered in a
+subsequent authorized phase. This mission performs no merge.

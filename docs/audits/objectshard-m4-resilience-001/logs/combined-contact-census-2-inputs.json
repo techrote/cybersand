@@ -1,0 +1,39 @@
+{
+  "schema": "objectshard-development-physical-inputs-v1",
+  "source_frozen_native": "7e8bcc3a274910b9cf1828c1e21d750aaecbe39a",
+  "production_source": "a538601c9c462b98491bf75868771b2d6eeb3201",
+  "fixture_committed": true,
+  "development_toolchain_drift": "GCC 14; formal pinned CI pending",
+  "files_sha256": {
+    "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+    "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+    "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+    "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+    "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+    "godot/tests/support/object_shard_m4_workbench_fixture.gd": "41a9d5335fc8240c3aee3012f4d4e14455b2841ee4a040b268292ff27feaa3b7",
+    "godot/tests/test_object_shard_m4_motion_recovery.gd": "aef70b9fd4c4e523d9ed8610afc573388297bda8f4219865e2c8d60243bc26ac",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "fc69b974cecbe197c322ea32af7bc8739302d253a7823c912f096db0689e0adb",
+    "godot/tests/test_object_shard_m4_completed_sample.gd": "43e88ce4002e98dbcfa1450b02ebce3073212bc26c1163aba225bf1de50d1272",
+    "godot/tests/test_object_shard_m4_resilience.gd": "b29a4cc6b6689ecbbdbf4cd9fe41151e6d5975865b089b59718e0f9556ac6b53",
+    "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217",
+    "godot/tests/support/object_shard_m4_live_input_fixture.gd": "f565f0238c5d1d53e12565c84ed7526b418c457aff5526e65d366d199cc28007",
+    "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "cdd1ac506e0cbe7df0b0a04f8e2f9c9034f3ce2fad36e5ab9d35251a25c8dc16",
+    "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "argv": [
+    "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/workspace/scratch/6a8f33b896e6/cybersand-qualification/godot",
+    "--render-thread",
+    "safe",
+    "--audio-driver",
+    "Dummy",
+    "--script",
+    "res://tests/test_object_shard_m4_resilience.gd"
+  ],
+  "start_unix": 1796014992.46734,
+  "guard_source": "9829c0cf",
+  "fixture_source": "989429ef"
+}

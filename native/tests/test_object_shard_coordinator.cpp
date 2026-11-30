@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <limits>
 #include <stdexcept>
+#include <string_view>
 #include <vector>
 #include <thread>
 
@@ -27,6 +28,11 @@ struct CoordinatorTestAccess {
     static World& world(Coordinator& coordinator) { return *coordinator.world_; }
     static Registry& registry(Coordinator& coordinator) { return coordinator.registry_; }
     static std::span<const Exposure> exposures(const Coordinator& coordinator) { return coordinator.exposures_; }
+    static std::uint64_t next_exposure(const Coordinator& coordinator) { return coordinator.next_exposure_; }
+    static auto remove_exposure_capacity(Coordinator& coordinator) {
+        decltype(coordinator.exposures_) previous;
+        previous.swap(coordinator.exposures_);return previous;
+    }
     static std::size_t ingress_fences(const Coordinator& coordinator) { return coordinator.ingress_fences_.size(); }
     static bool pocket_fenced(const Coordinator& coordinator,Handle handle,std::uint32_t cell) {
         return coordinator.pocket_fenced(handle,cell);
@@ -1913,12 +1919,27 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
         if (!limited_work) poses[0].x+=.25;
         const auto result=attached.accept_motion(poses);
         CHECK(result.outcome==(limited_work ? Outcome::Capacity : Outcome::DestinationUnavailable));
+        const auto diagnostic=attached.motion_diagnostic();
+        CHECK(diagnostic.valid && diagnostic.recoverable && diagnostic.precommit_refusal);
+        CHECK(std::string_view(diagnostic.stage)=="displacement_plan");
+        CHECK(std::string_view(diagnostic.predicate)==(limited_work ? "relocation_probe_budget" : "no_destination_within_radius"));
+        CHECK(diagnostic.before.shard==prior.shard && diagnostic.attempted.shard==poses[0].shard);
+        CHECK(diagnostic.before.pose_serial==prior.pose_serial && diagnostic.attempted.pose_serial==poses[0].pose_serial);
+        CHECK(diagnostic.before.x==prior.x && diagnostic.before.y==prior.y);
+        CHECK(diagnostic.attempted.x==poses[0].x && diagnostic.attempted.y==poses[0].y);
+        CHECK(diagnostic.contact_rolled_back && diagnostic.poses_restored && diagnostic.occupancy_unchanged);
+        CHECK(!diagnostic.composition_attempted && !diagnostic.material_committed && !diagnostic.occupancy_committed);
+        CHECK(diagnostic.material_revision_before==diagnostic.material_revision_after &&
+            diagnostic.semantic_tick_before==diagnostic.semantic_tick_after);
+        CHECK(diagnostic.relocation_probes<=config.relocation_probe_budget);
+        if (limited_work) CHECK(diagnostic.relocation_probes==1);
         const auto retained=attached.m4_owner_readback().bodies[0].pose;
         CHECK(retained.x==prior.x && retained.y==prior.y && retained.pose_serial==prior.pose_serial);
         bool unchanged=true;std::size_t at=0;
         for (int y=0;y<96;++y) for (int x=0;x<128;++x,++at)
             unchanged=unchanged && attached.inspect_world(x,y)==before[at] && owner.transient_obstacle_at(x,y)==mask[at];
-        CHECK(unchanged && !owner.has_failed() && !attached.paused());
+        CHECK(unchanged && !owner.has_failed() && attached.paused());
+        CHECK(diagnostic.contact_history_pending && !diagnostic.contact_history_blocked);
         CHECK(attached.metrics().relocated_cells==0 && attached.metrics().relocated_water_cells==0);
         CHECK(attached.metrics().relocation_probe_limit_hits==(limited_work ? 1U : 0U));
         if (limited_work) CHECK(attached.metrics().relocation_probes==1);
@@ -1947,6 +1968,364 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
     CHECK(retained.x==original.x && retained.y==original.y && retained.pose_serial==original.pose_serial);
     CHECK(standalone.metrics().relocated_cells==0 && !standalone.world().has_failed());
     check_population_balance(standalone);
+}
+
+// These are native transactions supplied with explicit pose samples, not Rapier
+// replay claims. The Main-owned physical constraint and its actual reread have
+// separate executable Godot witnesses. Here we prove the native precondition:
+// even true carrier exhaustion has a completely unchanged authoritative state,
+// and a later corrected sample cannot consume the rejected motion or a tick.
+void m4_dense_refusal_boundary_is_repeatable_and_conservative() {
+    for (const int population:{0,1,2}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);
+        const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+        (void)owner.tick();
+        auto config=small_config();
+        Coordinator attached(owner,config);
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        bool authored=true;
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const auto material=population==1 || (population==2 && (x+y)%2) ? Material::Sand : Material::Water;
+            authored=attached.edit(x,y,{material,static_cast<std::uint16_t>(material==Material::Water ? amount : 73),0,200}).outcome==Outcome::Accepted && authored;
+        }
+        // No Empty escape exists. Translation to a fractional raster must grow
+        // the collision union; an integer translation later has equal capacity.
+        for (int y=30;y<33;++y) for (int x=30;x<33;++x)
+            authored=attached.edit(x,y,{Material::Wood,91,120,234}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted) continue;
+        CHECK(activate(attached,prepared.shard));
+        const auto baseline=owner.quantity_ledger();
+        const auto tick=owner.completed_tick_index();
+        for (unsigned repetition=0;repetition<12;++repetition) {
+            const auto previous=attached.m4_owner_readback().bodies[0].pose;
+            const auto material_revision=attached.world_material_revision();
+            const auto exposure_count=CoordinatorTestAccess::exposures(attached).size();
+            const auto exposure_sequence=CoordinatorTestAccess::next_exposure(attached);
+            const auto accepted_exposures=attached.accounting().accepted_exposures;
+            auto attempt=next_poses(attached);attempt[0].x+=.25;attempt[0].y+=.25;
+            CHECK(attached.accept_motion(attempt).outcome==Outcome::DestinationUnavailable);
+            const auto refused=attached.motion_diagnostic();
+            CHECK(refused.recoverable && refused.contact_rolled_back && refused.poses_restored);
+            CHECK(std::string_view(refused.predicate)=="no_destination_within_radius");
+            CHECK(refused.destination_occupied>0 && refused.destination_structural>0);
+            CHECK(refused.material_revision_before==material_revision && refused.material_revision_after==material_revision);
+            CHECK(CoordinatorTestAccess::exposures(attached).size()==exposure_count);
+            CHECK(CoordinatorTestAccess::next_exposure(attached)==exposure_sequence);
+            CHECK(attached.accounting().accepted_exposures==accepted_exposures);
+            auto retained=attached.m4_owner_readback().bodies[0].pose;
+            CHECK(retained.pose_serial==previous.pose_serial && retained.x==previous.x && retained.y==previous.y);
+            // Explicitly represent a separately installed/read physical contact
+            // correction using a NEW serial; the failed interval is never run
+            // again, and the coordinator itself does not manufacture this pose.
+            auto corrected=next_poses(attached);corrected[0].pose_serial=attempt[0].pose_serial+1;
+            corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;
+            CHECK(attached.constrain_motion(corrected).outcome==Outcome::Accepted);
+            CHECK(!attached.motion_diagnostic().valid && !attached.motion_diagnostic().recoverable);
+            retained=attached.m4_owner_readback().bodies[0].pose;
+            CHECK(retained.pose_serial==corrected[0].pose_serial && retained.x==previous.x && retained.y==previous.y);
+            CHECK(owner.completed_tick_index()==tick);
+            // Ordinary motion with room in the previously vacated carrier band
+            // still proceeds; recoverable exhaustion has not disabled this body.
+            auto motion=next_poses(attached);motion[0].y+=repetition%2 ? -1.0 : 1.0;
+            CHECK(attached.accept_motion(motion).outcome==Outcome::Accepted);
+            const auto ledger=owner.quantity_ledger();
+            CHECK(ledger.material_cells==baseline.material_cells);
+            CHECK(ledger.water_visible==baseline.water_visible && ledger.water_overfill==baseline.water_overfill &&
+                ledger.water_ballistic==baseline.water_ballistic);
+            CHECK(!owner.has_failed() && !attached.paused());
+            check_population_balance(attached);
+        }
+        // A stale composition receipt is a genuine owner violation. Even an
+        // otherwise atomic destination failure must NOT authorize recovery.
+        owner.clear_transient_obstacles();
+        auto stale=next_poses(attached);stale[0].x+=.25;stale[0].y+=.25;
+        CHECK(attached.accept_motion(stale).outcome==Outcome::DestinationUnavailable);
+        CHECK(attached.motion_diagnostic().precommit_refusal && !attached.motion_diagnostic().recoverable);
+        CHECK(!attached.motion_diagnostic().occupancy_unchanged);
+        CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+        std::printf("M4_RESILIENCE_NATIVE {\"population\":\"%s\",\"precommit_exhaustions\":12,\"explicit_corrections\":12,\"continued_integer_motions\":12,\"native_ticks_consumed\":0,\"stale_composition_recoverable\":false}\n",
+            population==0 ? "Water" : population==1 ? "Sand" : "Mixed");
+    }
+}
+
+void m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure() {
+    namespace chemistry=material_lifecycle;
+    for (const int mode:{0,1,2}) {
+        const bool fire=mode==1, force_capacity=mode==2;
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+        if (fire) {
+            // A vertical Fire target is outside both endpoint footprints, but
+            // inside the third body's genuine submitted excursion.
+            std::uint64_t selected=0;
+            for (std::uint64_t tick=2;tick<10000;++tick) {
+                const auto offset=chemistry::kNeighbours[chemistry::random(tick,82,41,10)%8];
+                if (chemistry::lane_due(tick,82,41,120,10) && offset.x==0 && offset.y==-1) {selected=tick;break;}
+            }
+            CHECK(selected>0);if (!selected) continue;
+            while (owner.completed_tick_index()+1<selected) (void)owner.tick();
+        }
+        auto config=small_config();config.relocation_probe_budget=1;
+        Coordinator attached(owner,config);bool authored=true;
+        for (const int origin:{30,50}) for (int y=27;y<36;++y) for (int x=origin-3;x<origin+6;++x)
+            authored=attached.edit(x,y,{Material::Sand,73,0,200}).outcome==Outcome::Accepted && authored;
+        for (const int origin:{30,50,80}) for (int y=0;y<(origin==80 ? 1 : 3);++y) for (int x=0;x<(origin==80 ? 1 : 3);++x)
+            authored=attached.edit(origin+x,(origin==80 ? 40 : 30)+y,
+                {Material::Wood,91,static_cast<std::uint8_t>(origin==80 && !fire ? 120 : 0),234}).outcome==Outcome::Accepted && authored;
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        authored=attached.edit(82,fire ? 41 : 40,{fire ? Material::Fire : Material::Water,
+            static_cast<std::uint16_t>(fire ? 32 : amount),0,static_cast<std::int16_t>(fire ? 650 : 200)}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);bool ready=true;
+        for (int n=0;n<3;++n) {
+            const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+            if (prepared.outcome!=Outcome::Accepted || !activate(attached,prepared.shard)) {ready=false;break;}
+        }
+        if (!ready) continue;
+        const auto tick=owner.completed_tick_index();const auto revision=attached.world_material_revision();
+        const auto baseline=owner.quantity_ledger();const auto sequence=CoordinatorTestAccess::next_exposure(attached);
+        auto actual=next_poses(attached);CHECK(actual.size()==3);if (actual.size()!=3) continue;
+        const auto excursion_before=actual[2];
+        actual[0].x+=.25;actual[0].y+=.25;actual[1].x+=.25;actual[1].y+=.25;actual[2].x+=4;
+        std::printf("M4_CONTACT_EXCURSION_SETUP {\"mode\":%d,\"first\":[%g,%g],\"excursion_body\":[%g,%g],\"fire_cells\":%llu}\n",
+            mode,actual[0].x,actual[0].y,excursion_before.x,excursion_before.y,
+            static_cast<unsigned long long>(world_population(attached,Material::Fire)));
+        // A stationary before/final sample cannot recreate the contact fact.
+        for (const auto& pose:{excursion_before,actual[2]}) {
+            const auto frame=contact::frame({pose.x,pose.y,pose.rotation});
+            if (fire) {
+                const auto offset=chemistry::kNeighbours[chemistry::random(tick+1,82,41,10)%8];
+                const auto point=contact::to_local(frame,{82.5+offset.x,41.5+offset.y});CHECK(point.x<0 || point.x>=3);
+            } else {
+                bool overlap=false;
+                for (std::uint16_t y=0;y<3;++y) for (std::uint16_t x=0;x<3;++x)
+                    overlap=overlap || contact::cell_overlap(frame,x,y,82,40);
+                CHECK(!overlap);
+            }
+        }
+        CHECK(attached.accept_motion(actual).outcome==Outcome::Capacity);
+        const auto proof=attached.motion_diagnostic();
+        std::printf("M4_CONTACT_EXCURSION_HISTORY {\"mode\":%d,\"pending\":%s,\"exposures\":%u,\"predicate\":\"%s\"}\n",
+            mode,proof.contact_history_pending ? "true" : "false",proof.contact_history_exposures,proof.predicate);
+        CHECK(proof.recoverable && proof.contact_history_pending && proof.contact_history_exposures>0);
+        CHECK(proof.shard==actual[0].shard && proof.contact_history_segments==1);
+        CHECK(CoordinatorTestAccess::exposures(attached).empty() && attached.accounting().accepted_exposures==0);
+        CHECK(CoordinatorTestAccess::next_exposure(attached)==sequence && attached.paused());
+        CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Fenced);
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Fenced);
+        CHECK(attached.edit(20,20,{Material::Water,amount,0,200}).outcome==Outcome::Fenced);
+        auto corrected=actual;for (auto& pose:corrected) ++pose.pose_serial;
+        corrected[0].x=proof.before.x;corrected[0].y=proof.before.y;corrected[0].rotation=proof.before.rotation;
+        corrected[0].vx=0;corrected[0].vy=0;corrected[0].angular_velocity=0;corrected[0].sleeping=false;
+        if (force_capacity) {
+            auto capacity=CoordinatorTestAccess::remove_exposure_capacity(attached);
+            CHECK(attached.constrain_motion(corrected).outcome==Outcome::Capacity);
+            const auto blocked=attached.motion_diagnostic();
+            CHECK(blocked.contact_history_pending && blocked.contact_history_blocked && !blocked.recoverable);
+            CHECK(CoordinatorTestAccess::exposures(attached).empty() && attached.accounting().accepted_exposures==0);
+            CHECK(attached.paused() && attached.begin_owner_world_tick().outcome==Outcome::Fenced);
+            CHECK(attached.accept_motion(corrected).outcome==Outcome::Fenced);
+            CHECK(attached.constrain_motion(corrected).outcome==Outcome::Fenced);
+            CHECK(owner.quantity_ledger().material_cells==baseline.material_cells);
+            CHECK(owner.completed_tick_index()==tick && attached.world_material_revision()==revision);
+            continue;
+        }
+        CHECK(attached.constrain_motion(corrected).outcome==Outcome::Capacity);
+        const auto second=attached.motion_diagnostic();
+        CHECK(second.recoverable && second.shard!=proof.shard && second.contact_history_segments==2);
+        CHECK(second.contact_history_exposures==proof.contact_history_exposures);
+        CHECK(CoordinatorTestAccess::exposures(attached).empty() && CoordinatorTestAccess::next_exposure(attached)==sequence);
+        for (auto& pose:corrected) {
+            ++pose.pose_serial;
+            if (pose.shard==second.shard) {
+                pose.x=second.before.x;pose.y=second.before.y;pose.rotation=second.before.rotation;
+                pose.vx=0;pose.vy=0;pose.angular_velocity=0;pose.sleeping=false;
+            }
+        }
+        CHECK(attached.constrain_motion(corrected).outcome==Outcome::Accepted);
+        const auto committed=attached.motion_diagnostic();
+        CHECK(committed.contact_history_committed && !committed.contact_history_pending && !attached.paused());
+        CHECK(committed.contact_history_exposures==proof.contact_history_exposures && committed.contact_history_segments==3);
+        CHECK(committed.contact_history_origin_pose_serial==actual[0].pose_serial);
+        CHECK(attached.accounting().accepted_exposures==proof.contact_history_exposures);
+        CHECK(CoordinatorTestAccess::next_exposure(attached)==sequence+proof.contact_history_exposures);
+        if (fire) CHECK(proof.contact_history_exposures==1);
+        for (const auto& exposure:CoordinatorTestAccess::exposures(attached)) {
+            CHECK(exposure.shard==actual[2].shard);
+            CHECK(exposure.kind==(fire ? ExposureKind::FireIgnition : ExposureKind::WaterExtinction));
+        }
+        CHECK(owner.quantity_ledger().material_cells==baseline.material_cells);
+        CHECK(owner.completed_tick_index()==tick && attached.world_material_revision()==revision);
+        CHECK(attached.constrain_motion(corrected).outcome==Outcome::Fenced);
+        for (int n=0;n<(fire ? 1 : 2);++n) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+        CHECK(attached.accounting().consumed_exposures==proof.contact_history_exposures);
+        if (fire) CHECK(attached.accounting().external_ignitions==1);
+        else CHECK(attached.accounting().extinguished==proof.contact_history_exposures);
+        check_population_balance(attached);
+    }
+}
+
+void m4_sequential_constraints_keep_exact_responsible_body_and_one_history() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    World owner(wc);const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+    Coordinator attached(owner,small_config());bool authored=true;
+    const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+    for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+        authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+    for (const int origin:{30,80}) for (int y=30;y<33;++y) for (int x=origin;x<origin+3;++x)
+        authored=attached.edit(x,y,{Material::Wood,91,120,234}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    for (int n=0;n<2;++n) {
+        const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted || !activate(attached,prepared.shard)) return;
+    }
+    const auto baseline=owner.quantity_ledger();const auto tick=owner.completed_tick_index();
+    for (int repetition=0;repetition<12;++repetition) {
+        auto actual=next_poses(attached);
+        for (auto& pose:actual) {pose.x+=.25;pose.y+=.25;}
+        CHECK(attached.accept_motion(actual).outcome==Outcome::DestinationUnavailable);
+        auto proof=attached.motion_diagnostic();const auto first=proof.shard;
+        CHECK(proof.recoverable && proof.contact_history_segments==1);
+        const auto origin_serial=proof.contact_history_origin_pose_serial;
+        for (int correction=0;correction<2;++correction) {
+            CHECK(correction==0 ? proof.shard==first : proof.shard!=first);
+            bool matched=false;
+            for (auto& pose:actual) {
+                ++pose.pose_serial;
+                if (pose.shard==proof.shard) {
+                    matched=true;pose.x=proof.before.x;pose.y=proof.before.y;pose.rotation=proof.before.rotation;
+                    pose.vx=0;pose.vy=0;pose.angular_velocity=0;pose.sleeping=false;
+                }
+            }
+            CHECK(matched);
+            const auto result=attached.constrain_motion(actual);
+            CHECK(result.outcome==(correction==0 ? Outcome::DestinationUnavailable : Outcome::Accepted));
+            proof=attached.motion_diagnostic();
+            CHECK(proof.contact_history_origin_pose_serial==origin_serial);
+            CHECK(proof.contact_history_segments==static_cast<unsigned>(correction+2));
+            CHECK(proof.contact_history_pending==(correction==0));
+            CHECK(proof.contact_history_committed==(correction==1));
+        }
+        CHECK(!attached.paused() && owner.completed_tick_index()==tick);
+        CHECK(owner.quantity_ledger().material_cells==baseline.material_cells);
+        CHECK(owner.quantity_ledger().water_visible==baseline.water_visible);
+        auto moving=next_poses(attached);
+        for (auto& pose:moving) pose.y+=repetition%2 ? -1.0 : 1.0;
+        CHECK(attached.accept_motion(moving).outcome==Outcome::Accepted);
+        check_population_balance(attached);
+    }
+    auto actual=next_poses(attached);for (auto& pose:actual) {pose.x+=.25;pose.y+=.25;}
+    CHECK(attached.accept_motion(actual).outcome==Outcome::DestinationUnavailable);
+    const auto proof=attached.motion_diagnostic();
+    for (auto& pose:actual) {++pose.pose_serial;if (pose.shard==proof.shard) {
+        pose.x=proof.before.x;pose.y=proof.before.y;pose.vx=0;pose.vy=0;pose.angular_velocity=0;
+    }}
+    owner.clear_transient_obstacles();
+    CHECK(attached.constrain_motion(actual).outcome==Outcome::Fenced);
+    CHECK(attached.paused() && attached.begin_owner_world_tick().outcome==Outcome::Fenced);
+    CHECK(owner.completed_tick_index()==tick);
+    std::printf("M4_RESILIENCE_CONTACT_SEQUENCE {\"cycles\":12,\"distinct_constraints\":24,\"original_segments\":12,\"native_ticks_consumed\":0,\"stale_composition_continuation\":false}\n");
+}
+
+void m4_dense_displacement_reuses_vacated_cells_within_the_same_budget() {
+    WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+    World owner(wc);
+    const RectI64 domain{0,0,128,96};
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+    (void)owner.tick();
+    auto config=small_config();config.relocation_probe_budget=10'000;
+    Coordinator attached(owner,config);
+    const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+    bool authored=true;
+    for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+        authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+    for (int y=30;y<46;++y) for (int x=30;x<62;++x)
+        authored=attached.edit(x,y,{Material::Wood,71,0,233}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+    if (prepared.outcome!=Outcome::Accepted) return;
+    CHECK(activate(attached,prepared.shard));
+    const auto baseline=owner.quantity_ledger();
+    const auto tick=owner.completed_tick_index();
+    bool progressed=true;
+    for (unsigned step=0;step<8;++step) {
+        const auto before_probes=attached.metrics().relocation_probes;
+        auto motion=next_poses(attached);motion[0].y+=step%2 ? -1.0 : 1.0;
+        const auto result=attached.accept_motion(motion);
+        CHECK(result.outcome==Outcome::Accepted);
+        if (result.outcome!=Outcome::Accepted) {
+            std::printf("M4_RESILIENCE_VACATED {\"passed\":false,\"step\":%u,\"outcome\":\"%s\",\"predicate\":\"%s\",\"probes\":%llu}\n",
+                step,outcome_name(result.outcome),attached.motion_diagnostic().predicate,
+                static_cast<unsigned long long>(attached.metrics().relocation_probes-before_probes));
+            progressed=false;break;
+        }
+        const auto ledger=owner.quantity_ledger();
+        CHECK(ledger.material_cells==baseline.material_cells);
+        CHECK(ledger.water_visible==baseline.water_visible && ledger.water_overfill==baseline.water_overfill &&
+            ledger.water_ballistic==baseline.water_ballistic);
+        CHECK(attached.metrics().relocation_probes-before_probes<=config.relocation_probe_budget);
+        CHECK(owner.completed_tick_index()==tick && !owner.has_failed() && !attached.paused());
+        // The only free destinations were just vacated by the body. Every one
+        // lies sixteen cells from the corresponding entering row, within the
+        // unchanged radius64 contract; no general full-domain search is needed.
+        const auto vacated_y=step%2 ? 46 : 30;
+        for (int x=30;x<62;++x) CHECK(owner.stored_material(x,vacated_y)==Material::Water);
+        check_population_balance(attached);
+    }
+    CHECK(progressed);
+    if (progressed) std::printf("M4_RESILIENCE_VACATED {\"passed\":true,\"segments\":8,\"relocated_water_cells\":%llu,\"probe_budget\":10000,\"radius\":64}\n",
+        static_cast<unsigned long long>(attached.metrics().relocated_water_cells));
+}
+
+void m4_vacancy_pool_keeps_the_exact_radius_boundary() {
+    for (const int height:{64,65}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);const RectI64 domain{0,0,128,96};
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);(void)owner.tick();
+        Coordinator attached(owner,small_config());
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        bool authored=true;
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x)
+            authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        for (int y=10;y<10+height;++y) for (int x=30;x<33;++x)
+            authored=attached.edit(x,y,{Material::Wood,71,0,233}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted) continue;
+        CHECK(activate(attached,prepared.shard));
+        const auto baseline=owner.quantity_ledger();
+        const auto revision=attached.world_material_revision();
+        const auto previous=attached.m4_owner_readback().bodies[0].pose;
+        auto motion=next_poses(attached);motion[0].y+=1;
+        const auto result=attached.accept_motion(motion);
+        CHECK(result.outcome==(height==64 ? Outcome::Accepted : Outcome::DestinationUnavailable));
+        if (height==64) {
+            CHECK(attached.metrics().relocated_vacated_cells==3);
+            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Water);
+        } else {
+            CHECK(attached.motion_diagnostic().recoverable && attached.motion_diagnostic().occupancy_unchanged);
+            CHECK(attached.world_material_revision()==revision && attached.metrics().relocated_cells==0);
+            const auto retained=attached.m4_owner_readback().bodies[0].pose;
+            CHECK(retained.y==previous.y && retained.pose_serial==previous.pose_serial);
+            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Empty);
+        }
+        const auto ledger=owner.quantity_ledger();
+        CHECK(ledger.material_cells==baseline.material_cells && ledger.water_visible==baseline.water_visible);
+        check_population_balance(attached);
+    }
 }
 
 void m4_rooted_mixed_architecture_keeps_severed_wall_caps_and_atomic_masks() {
@@ -2885,6 +3264,11 @@ int main() {
     small_low_inertia_fragment_accepts_bounded_actual_segment();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
+    m4_dense_refusal_boundary_is_repeatable_and_conservative();
+    m4_dense_displacement_reuses_vacated_cells_within_the_same_budget();
+    m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure();
+    m4_sequential_constraints_keep_exact_responsible_body_and_one_history();
+    m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

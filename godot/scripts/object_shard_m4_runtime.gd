@@ -5,6 +5,8 @@ extends RefCounted
 # receipts and the material-body adapter in Main's EXISTING Rapier space.
 const Bridge = preload("res://scripts/object_shard_physics_bridge.gd")
 const Overlay = preload("res://scripts/object_shard_workbench_overlay.gd")
+const MotionRecovery = preload("res://scripts/object_shard_motion_recovery.gd")
+const MAX_RECOVERY_EVENTS: int = 32
 const RECEIPT_BUDGET_USEC: int = 8000
 const MAX_PUMP_OPERATIONS: int = 128
 const RECEIPT_DEADLINE_USEC: int = 15000000
@@ -63,6 +65,13 @@ var pump_waits: int = 0
 var controls_completed: int = 0
 var redundant_readiness_receipts_suppressed: int = 0
 var owner_replacements: int = 0
+var motion_recovery_attempts: int = 0
+var motion_recoveries: int = 0
+var motion_recovery_failures: int = 0
+var recent_motion_recoveries: Array[Dictionary] = []
+var _segment_constraints: Dictionary = {}
+var _segment_recovery_events: Array[Dictionary] = []
+var _constraint_control_serial: int = 0
 
 func enable(host: Control) -> Dictionary:
 	_host = host
@@ -206,6 +215,8 @@ func _poll_once() -> bool:
 			_record_control_timing(kind,row.get("timing",{}))
 			controls_completed += 1
 			if not last_receipt.get("ok",false):
+				if kind == "motion" and MotionRecovery.reversible_displacement(last_receipt):
+					return _recover_displacement(int(row.serial),last_receipt)
 				if kind=="complete" and _motion_lease==0 and not frame.get("quarantined",true):
 					# A newly admitted edit can supersede a readiness observation.
 					# No physical time was consumed by this zero-lease command.
@@ -223,6 +234,12 @@ func _poll_once() -> bool:
 				_hold("NativeControlRefused:"+kind,last_receipt)
 				return false
 			if kind == "motion":
+				if _constraint_control_serial > 0 and (last_receipt.get("workbench_sample_preserved") != true \
+					or last_receipt.get("resolved_control_serial") != _constraint_control_serial \
+					or last_receipt.get("contact_history",{}).get("committed") != true \
+					or last_receipt.get("contact_history",{}).get("pending") != false):
+					_hold("UnprovedConstraintContinuation",last_receipt)
+					return false
 				if not bridge._valid_motion_receipt(last_receipt,_pending_poses,_semantic_tick):
 					_hold("UnprovedNativePoseApplication",last_receipt)
 					return false
@@ -232,6 +249,16 @@ func _poll_once() -> bool:
 					return false
 				native_pose_echo_checks += _pending_poses.size()
 				native_pose_acknowledgements += _pending_poses.size()
+				if not _segment_recovery_events.is_empty():
+					motion_recoveries += _segment_recovery_events.size()
+					for event: Dictionary in _segment_recovery_events:
+						event["native_acknowledged"] = true
+						event["outcome"] = "ActualConstraintNativeAcknowledged"
+						event["acknowledged_control_serial"] = int(row.serial)
+						event["acknowledged_pose_serial"] = bridge.pose_serial
+						event["native_tick_after"] = int(frame.get("tick",_semantic_tick))
+						event["native_contact_history"] = last_receipt.get("contact_history",{}).duplicate(true)
+				_constraint_control_serial = 0
 				_interval_completed += _pending_delta
 				_pending_poses.clear()
 				_pending_delta = 0.0
@@ -520,6 +547,9 @@ func _advance_segment() -> bool:
 	if delta <= 0.0 or remaining/delta > float(available)+0.0000001:
 		_hold("MotionSubstepCapacity")
 		return false
+	_segment_constraints.clear()
+	_segment_recovery_events.clear()
+	_constraint_control_serial = 0
 	var step_started: int = Time.get_ticks_usec()
 	_host.rapier_bridge.step_interval(delta)
 	_record_cost("rapier_segment","physics_work",step_started,{"delta":delta,"scope":"actual shared Main Rapier step and flush only"})
@@ -542,6 +572,49 @@ func _advance_segment() -> bool:
 	_record_cost("pose_packet_capture","publication_prepare",capture_started,{"scope":"completed shard and GCR RID reads plus copied packet construction"})
 	return _send("accept_motion",{"poses":_pending_poses,"workbench_sample":workbench_sample,
 		"final_segment":PHYSICS_DELTA-_interval_completed-delta<=0.000000001},"motion")
+
+func _recover_displacement(rejected_serial: int, refusal: Dictionary) -> bool:
+	# Rapier and immutable actor occupancy have already advanced. This is an
+	# explicit inelastic local contact constraint, followed by a fresh actual
+	# RID readback. Never re-execute that interval or its ordinary actor sample.
+	var proof: Dictionary = refusal.motion_diagnostic
+	var id: int = int(proof.before.id)
+	var event := {"sequence":motion_recovery_attempts+1,"world_generation":_bound_generation,
+		"shard_session":capabilities.get("shard_session",-1),"motion_lease":_motion_lease,
+		"rejected_control_serial":rejected_serial,"main_step_serial":_step_serial,
+		"native_tick_before":_semantic_tick,"elapsed_segment":_pending_delta,
+		"refusal":refusal.duplicate(true),"native_acknowledged":false}
+	motion_recovery_attempts += 1
+	recent_motion_recoveries.append(event)
+	if recent_motion_recoveries.size()>MAX_RECOVERY_EVENTS: recent_motion_recoveries.pop_front()
+	if not _interval_active or _pending_delta<=0.0 or _motion_lease<=0 or not owns_main_steps() \
+		or frame.get("quarantined",true) or int(frame.get("tick",-1))!=_semantic_tick \
+		or _segment_constraints.has(id) or _segment_constraints.size()>=MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT:
+		event["outcome"] = "ConstraintBoundaryRefused"
+		motion_recovery_failures += 1
+		_hold("ConstraintBoundaryRefused",event)
+		return false
+	var actual_steps: int = _host.rapier_bridge.manual_step_count()
+	var colliders: Dictionary = _host.rapier_bridge.current_physical_collision_roster()
+	var projected: Dictionary = bridge.constrain_completed_main_motion(refusal,frame,_pending_poses,_step_serial,colliders)
+	event["physical_constraint"] = projected.duplicate(true)
+	var policy: String = str(projected.get("constraint",{}).get("target_policy","previous_native_pose"))
+	if not projected.get("ok",false) or _host.rapier_bridge.manual_step_count()!=actual_steps \
+		or not MotionRecovery.constrained_poses(_pending_poses,projected.get("poses",[]),proof,policy):
+		event["outcome"] = "PhysicalConstraintRefused"
+		motion_recovery_failures += 1
+		_hold("PhysicalConstraintRefused",event)
+		return false
+	_segment_constraints[id] = true
+	_segment_recovery_events.append(event)
+	_pending_poses = projected.poses.duplicate(true)
+	_constraint_control_serial = rejected_serial
+	phase = "AwaitingConstrainedMotionReceipt"
+	event["outcome"] = "ActualConstraintAwaitingNativeReceipt"
+	return _send("constrain_motion",{"poses":_pending_poses,
+		"constraint_policy":policy,
+		"rejected_control_serial":rejected_serial,"workbench_sample":{},
+		"final_segment":PHYSICS_DELTA-_interval_completed-_pending_delta<=0.000000001},"motion")
 
 func _record_cost(name: String, stage: String, started: int, detail: Dictionary) -> void:
 	var ended: int = Time.get_ticks_usec()
@@ -748,6 +821,13 @@ func visible_edit_groups(positions: Array, include_terrain: bool = true) -> Dict
 	return groups
 
 func _hold(reason: String, detail: Dictionary = {}) -> void:
+	for event: Dictionary in _segment_recovery_events:
+		if not event.get("native_acknowledged",false) and not event.get("failed",false):
+			event["failed"] = true
+			event["outcome"] = "ConstraintContinuationFailed"
+			event["failure_reason"] = reason
+			event["failure_receipt"] = detail.duplicate(true)
+			motion_recovery_failures += 1
 	if held_reason.is_empty(): held_reason = reason
 	phase = "Held"
 	_physics_ready = false
@@ -772,6 +852,9 @@ func world_replaced() -> void:
 	_complete_requested = false
 	_interval_active = false
 	_motion_lease = 0
+	_constraint_control_serial = 0
+	_segment_constraints.clear()
+	_segment_recovery_events.clear()
 	_required_native_tick = -1
 	_physics_ready = false
 	_last_synced_sequence = -1
@@ -797,6 +880,10 @@ func diagnostics() -> Dictionary:
 		"native_tick":frame.get("tick",0),"publication_sequence":frame.get("publication_sequence",0),
 		"body_count":bridge.bodies.size(),"has_live_inventory":has_live_inventory(),
 		"physical_steps":physical_steps,"physical_intervals":physical_intervals,
+		"motion_recovery_attempts":motion_recovery_attempts,"motion_recoveries":motion_recoveries,
+		"motion_recovery_failures":motion_recovery_failures,
+		"recent_motion_recoveries":recent_motion_recoveries.duplicate(true),
+		"motion_recovery_scope":"bounded actual local contact constraints; no Rapier, GCR, actor or semantic-time replay",
 		"motion_lease":_motion_lease,"motion_permits_refused":motion_permits_refused,"last_motion_permit":last_motion_permit.duplicate(true),
 		"motion_permit_waits_recovered":motion_permit_waits_recovered,
 		"motion_permit_refusal_kinds":motion_permit_refusal_kinds.duplicate(),

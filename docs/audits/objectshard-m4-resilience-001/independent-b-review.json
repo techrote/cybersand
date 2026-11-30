@@ -1,0 +1,134 @@
+{
+  "b_lane_ci_expenditure": {
+    "mainline_merges": 0,
+    "remote_runs_triggered": 0,
+    "remote_runtime_publications": 0
+  },
+  "cross_domain_review": [
+    "Worker applies the original completed actor sample once; constrain_motion requires an empty sample and uses the explicit native continuation under the original motion lease.",
+    "Every eligible repeated refusal replaces the exact control-serial proof and actual pose roster. Distinct-body caps and original contact-history lineage remain enforced at Main, worker and native boundaries.",
+    "Main advances interval time only after applied native ownership, committed nonpending contact history and exact actual-RID/native pose echoes. Actor interval completion occurs once.",
+    "Any collision-guard, readback, admission or native failure after physical mutation holds the World with its lease and pending contact journal; no physical interval replay or silent clock release occurs.",
+    "Current physical roster includes ordinary actor/equipment RIDs, full/chunk hard surfaces, structural bodies and terrain in the exact shared space. Unknown geometry and bounded query overflow remain closed refusals.",
+    "Reviewed A commit 9829c0cf resting-jitter refinement: minimum directed-grid ascent retains the same radial monotone material-point proof, existing static terrain provenance, complete strict collider checks, <=4-cell native ascent and independent native mask admission.",
+    "Extracted Windows module observer directly owns a live GUI process, inspects exact module loader paths and hashes, rejects duplicates/missing dependencies, then requires bounded owned-process teardown and environment restoration."
+  ],
+  "custody_inputs_sha256": {
+    "tools/ci/check_windows_package_modules.ps1": "6985d11fd0ae808943f1347ffc08ae12e862166f3e7eadf48295a17ead243797",
+    "tools/objectshard_resilience/extracted.py": "ef05acd7802c3e09017ba93a4c7309ebbbdface39896f28a99890f616a92de1e",
+    "tools/objectshard_resilience/launcher.py": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+    "tools/objectshard_resilience/package.py": "b2d28ed97b1f23722f242117474ab88ec5de556db3938ab79d0ad4fb46b28ef8",
+    "tools/objectshard_resilience/request.py": "8ec69ed8309073714b5093752f2087240bec8cf4c8e098d2a8f78e1cff3b3569",
+    "tools/objectshard_resilience/run_focus.py": "b67f130acd616ef11c7efd82dfdc67962d3b49f5c56b761f1fd3151cdcbb7961",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/test_source_custody.py": "797f19edf5246a9388fd84ad00f937b96e227f3aefecc36d82d1cc905d2f3973"
+  },
+  "custody_source_commit": "f26eeae35c3b62301360ef5f5f2f8c2a46e6d6a1",
+  "disposition": "No remaining B review blocker; candidate remains Draft/HOLD",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14"
+  },
+  "executed": [
+    {
+      "command": "python3 -B -m unittest discover -s tools/objectshard_resilience -p test_*.py -v",
+      "cwd": "/workspace/scratch/6a8f33b896e6/cybersand-qualification",
+      "failures": 0,
+      "log": {
+        "bytes": 1953,
+        "path": "/workspace/scratch/6a8f33b896e6/dense-custody-all-final.log",
+        "sha256": "6eb4e6c3f955aad5b39e48aa00164477a22f48ed56c13c8e2660426a1c654c39"
+      },
+      "name": "All focused delivery custody unit controls",
+      "status": "passed",
+      "test_methods": 11
+    },
+    {
+      "canonical_texture_width": 16,
+      "changed_import_settings_width": 32,
+      "cold_reimport_width": 16,
+      "command": "python3 -B tools/objectshard_resilience/test_source_custody.py --godot /workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64 --output /workspace/scratch/6a8f33b896e6/dense-custody-real-import-final.json",
+      "cwd": "/workspace/scratch/6a8f33b896e6/cybersand-qualification",
+      "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "log": {
+        "bytes": 8263,
+        "path": "/workspace/scratch/6a8f33b896e6/dense-custody-real-import-final.log",
+        "sha256": "2bc70a70df760987aa6c329c4f62b8dca3b53559f88b59f1b05ae6a30e9e007c"
+      },
+      "name": "Actual pinned Godot importer control",
+      "qualified_setting_change_rejected": true,
+      "receipt": {
+        "bytes": 8262,
+        "path": "/workspace/scratch/6a8f33b896e6/dense-custody-real-import-final.json",
+        "sha256": "c209671689471c65984b63642020a23e6e6cbcb9a907bf2d29a0f79934f8fbe6"
+      },
+      "status": "passed"
+    },
+    {
+      "entrypoint_sha256": "8ec69ed8309073714b5093752f2087240bec8cf4c8e098d2a8f78e1cff3b3569",
+      "expected_outcome": "Linked source entry before helper imports; stale helper not executed",
+      "name": "Linked Python cache pre-import refusal",
+      "observed_exit": 1,
+      "production_entrypoint": "tools/objectshard_resilience/request.py",
+      "receipt": {
+        "bytes": 790,
+        "path": "/workspace/scratch/6a8f33b896e6/dense-custody-linked-cache-after.json",
+        "sha256": "c23b400bd21dcb17faaee9a2f20dd4b8a2ad8f181e62acdaeb14345ddd14940f"
+      },
+      "status": "passed"
+    }
+  ],
+  "mission": "M4-RESILIENCE-001",
+  "native_author_evidence": "native-qualification.json contains B authored native fixture results at exact ac4ee56d6545e1a44701e872b3e20407766721ba source: 128186 checks, 0 failures; independent native integration reruns belong to principal records.",
+  "negative_controls": [
+    {
+      "before": "Executed canonical source text remained clean but Python -B read dirty cached code; original projection admitted it",
+      "correction": "Reject source bytecode before repository imports; suppress writing; source projection refuses cached code",
+      "name": "Adjacent same-size same-mtime cached helper",
+      "original_admission_test_status": "failed as required for the negative control",
+      "original_log": {
+        "bytes": 1006,
+        "path": "/workspace/scratch/6a8f33b896e6/dense-custody-bytecode-before.log",
+        "sha256": "61593cb57245bb5d0d322f5374786c03d03a384928f309c6d1d3e7c5580ab88d"
+      },
+      "original_source": "be31367585526c9b82d6160300278c8f7b22cca6",
+      "witness": "BytecodeCustody.test_same_source_mtime_and_size_cannot_hide_executed_cached_code"
+    },
+    {
+      "before": "Bytecode outside the source walk could still supply a stale helper",
+      "correction": "Clear interpreter pycache_prefix and child PYTHONPYCACHEPREFIX; case-insensitive bytecode preflight",
+      "name": "External Python cache prefix and Windows case variant",
+      "witness": "EntryPointCustody.test_request_bootstrap_ignores_external_cached_helpers_and_rejects_case_variants"
+    },
+    {
+      "before": "Actual copied request entrypoint imported dirty helper through an external linked __pycache__ directory",
+      "correction": "Pre-import walk rejects symlink and junction entries without descending external trees",
+      "name": "Linked cache directory",
+      "witness": "Independent direct-entrypoint negative in linked-cache receipt"
+    },
+    {
+      "before": "Changed only an untracked SVG sidecar scale; after deleting and rebuilding .godot the actual texture changed16 to32 pixels while prior source projection remained identical",
+      "correction": "Cold reset only permitted derived inputs; record and verify complete importer settings, omitting only regenerated remap UID and normalizing CRLF",
+      "name": "Caller-controlled generated import settings",
+      "witness": "Actual Godot16 to32 to16 control plus ImportSettingsCustody.test_uid_regeneration_is_narrow_and_import_settings_are_authoritative"
+    }
+  ],
+  "principal_review_snapshot": {
+    "reviewed_paths_sha256": {
+      "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+      "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+      "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+      "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+      "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c"
+    },
+    "source_commit": "5d963b363e1823d5a0e1576ea4e978d11e0901a2"
+  },
+  "reviewer": "Specialist B, independent of the motion bridge and delivery implementation authors",
+  "schema": "objectshard-m4-resilience-independent-b-review-v1",
+  "scope_limits": [
+    "This record is an independent code review and explicitly listed Python/Godot importer execution, not a second claim to C actual Workbench execution.",
+    "Windows actual process-module execution was reviewed in source but not executed by B on this Linux host.",
+    "Original owner diagnostics are snapshots; B does not assert an exact deterministic replay or a uniquely proven original Water rejecting predicate.",
+    "The complete final integrated campaign and owner physical acceptance remain deferred; no merge or acceptance is authorized by this record."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "objectshard-m4-resilience-campaign-v1",
+  "request_sequence": 1,
+  "phase": "build",
+  "runtime_source": null,
+  "full_integrated_qualification": "deferred until owner physical retest",
+  "runtime_publication": false,
+  "merge_authorized": false
+}

@@ -1,0 +1,67 @@
+# Focused ObjectShard resilience delivery
+
+This is the deliberately selective `M4-RESILIENCE-001` qualification and complete
+Windows evaluator route. It grants neither full integrated qualification nor
+physical owner acceptance. The original mainline campaign and final admission
+gates are unchanged.
+
+The integration branch triggers this workflow only when the committed
+`.github/objectshard-resilience-run.json` request changes. `phase: build` with
+`runtime_source: null` requires a fresh runtime for that exact application source.
+No runtime publication, Ready transition or merge occurs.
+
+The six jobs are five native sanitizer suites; two pinned native builds; actual
+Linux Workbench/Rapier checks; actual Windows checks plus packaging; and an
+independent Windows runner that extracts the actual uploaded archive, launches
+the shipped commands and reruns the semantic assertions. Job timeouts are ceilings,
+not duration claims. Workflow records retain the actual durations and failures.
+
+`run_focus.py` requires official Godot 4.7, original complete native build receipts,
+source-matched native inputs, pinned Rapier bytes, nonempty semantic assertions,
+natural successful process exit, and original logs without failures or skips.
+Before and after execution it authenticates every tracked production file against
+the committed Git blob, permits only exact pinned LFS/native overlays and reviewed
+derived imports, and rejects untracked application or tool shadows. The specific
+negative control changes a production bridge while HEAD, selected tests and native
+bytes remain unchanged. Canonical LF source is used for the execution and package.
+Adjacent Python bytecode is rejected before repository helpers load. Godot starts
+with disposable imports and untracked UIDs removed, then every generated importer
+setting is bound to the actual qualified cold import. Only the generated asset UID
+is normalized. Owner launches repeat that cold import and require the same settings;
+changing an SVG scale or retaining stale cached Python cannot borrow source identity.
+The recovery-protocol test is explicitly value-only; separate real-engine tests
+own physical execution. Failed or unavailable cases cannot become passes.
+
+`package.py` authenticates the exact sequence-17 ZIP and complete manifest before
+reusing its engine and offline tools. It constructs a separate complete evaluator
+with fresh source history, native DLL, focused evidence, shortcuts and integrity
+census. The original base remains unchanged. Its historical manifest is preserved
+as dependency custody, with no qualification credit transferred. The original
+Owner Tower is retained; the intact Multi-storey tower and dedicated lava/Water
+recipes have separate launchers. Ordinary Workbench still starts Structures off.
+
+`extracted.py` verifies provider-delivered archive bytes, uses a fresh nested
+Unicode installation, executes actual shipped `.cmd` shortcuts, observes actual
+Main startup, runs genuine physics assertions using the shipped Python and engine,
+and verifies diagnostic collection and unchanged original payload bytes afterward.
+The existing owned-GUI-PID inspector independently observes the actual loaded
+engine, native DLL, Rapier DLL and app-local VC runtime paths and hashes.
+The Windows renderer is explicitly `gl_compatibility` / `opengl3_angle`; process
+ownership uses the existing bounded child-tree implementation.
+
+The original owner JSON records under the mission audit directory preserve their
+number literals and exactly match the original upload sizes/hashes reported in
+issue #803. They were reconstructed from the authenticated issue text, not fetched
+as independent attachments. They are snapshots, not deterministic replay states.
+
+Local focused command after a complete pinned runtime build:
+
+```sh
+python3 -B tools/objectshard_resilience/run_focus.py --source "$PWD" --runtime /absolute/runtime --engine /absolute/Godot_v4.7-stable_linux.x86_64 --output /fresh/evidence
+```
+
+Add `--render` under a display server for the graphical route. Local development
+toolchain drift must stay explicitly separate: the formal runner refuses such
+build receipts. `python3 -B -m unittest discover -s tools/objectshard_resilience -p
+'test_*.py' -v` exercises evidence, scope, witness custody and hostile archive
+negative controls.

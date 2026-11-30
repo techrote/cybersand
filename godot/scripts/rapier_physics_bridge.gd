@@ -757,6 +757,29 @@ func shared_space() -> RID:
 	return _space if _initialized else RID()
 
 
+func current_physical_collision_roster() -> Dictionary:
+	# Main owns all ordinary actor and hard-surface RIDs in this space. M4
+	# contributes its own structural/terrain roster at the same serialized
+	# boundary. Read current RIDs, not Rapier's possibly stale query broadphase;
+	# no physics step, actor sample or worker state is changed here.
+	# Attached M4 already admits at most a 1024-square canvas (256 chunks).
+	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized \
+		or not _space.is_valid() or _pending_hard_surface_chunks != 0 \
+		or _body_rids.size() > CyberRigidBodyCoupling.MAX_BODIES \
+		or _hard_surface_chunk_bodies.size() > 256 or not _hard_surface_body.is_valid():
+		return {"ok":false,"outcome":"PhysicalCollisionRosterUnavailable"}
+	var rids: Array[RID] = _body_rids.duplicate()
+	rids.append(_hard_surface_body)
+	rids.append_array(_hard_surface_chunk_bodies)
+	var seen: Dictionary = {}
+	for rid: RID in rids:
+		if not rid.is_valid() or seen.has(rid) or PhysicsServer2D.body_get_space(rid) != _space:
+			return {"ok":false,"outcome":"PhysicalCollisionRosterInvalid"}
+		seen[rid] = true
+	return {"ok":true,"space":_space,"rids":rids,"manual_steps":_manual_step_count,
+		"scope":"current Main-owned actors and ordinary hard surfaces"}
+
+
 func release_hard_surface_shapes_to_material_owner() -> void:
 	# Called only after the ordinary M4 adapter installed/read back replacement
 	# terrain in this same space, between actual solver steps.

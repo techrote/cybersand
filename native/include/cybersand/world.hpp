@@ -204,6 +204,14 @@ struct PlayerMaterialFieldResult {
     bool truncated = false;
 };
 
+struct StoredMaterialCensus {
+    bool complete = false;
+    std::uint64_t resident_chunks = 0;
+    std::uint64_t scanned_cells = 0;
+    std::array<std::uint64_t, kQuantityMaterialSlots> material_cells{};
+    std::array<std::uint64_t, kQuantityMaterialSlots> outside_region_cells{};
+};
+
 class PrecisionProbe;
 
 class World {
@@ -484,6 +492,10 @@ public:
     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
+    // Explicit serialized-owner diagnostic, independent of the quantity
+    // ledger and viewport projection. Refuses before scanning if the complete
+    // resident authority exceeds maximum_cells. No state mutation/allocation.
+    [[nodiscard]] StoredMaterialCensus material_census(RectI64 region, std::size_t maximum_cells) const;
     [[nodiscard]] PressureFlowDiagnostics pressure_flow_diagnostics() const noexcept;
     // WAVE-MT-001 wave_flow_v1: whether this World runs it, and cumulative
     // diagnostic work/timing counters (all zero when disabled).

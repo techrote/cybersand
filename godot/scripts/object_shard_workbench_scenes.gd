@@ -3,8 +3,8 @@ extends RefCounted
 # Ordinary authored Workbench starts. Every visible structure consists of native
 # material cells; the controller never animates or pre-spawns a shard body.
 const Setup = preload("res://scripts/workbench_setup.gd")
-const IDS := ["tower", "viaduct", "timber", "mixed", "stress", "perforated", "weathered", "editing_yard", "owner_tower"]
-const LABELS := ["Multi-storey tower", "Three-span viaduct", "Burning timber workshop", "Wood, brick and liquids", "Eight-body collapse", "Perforated brick wall", "Weathered timber shed", "Structural editing yard", "Owner's eroded tower start"]
+const IDS := ["tower", "viaduct", "timber", "mixed", "stress", "perforated", "weathered", "editing_yard", "owner_tower", "resilience_lava", "resilience_water"]
+const LABELS := ["Multi-storey tower", "Three-span viaduct", "Burning timber workshop", "Wood, brick and liquids", "Eight-body collapse", "Perforated brick wall", "Weathered timber shed", "Structural editing yard", "Owner's eroded tower start", "Resilience: lava fragmentation", "Resilience: dense Water impact"]
 const OWNER_TOWER_PATH := "res://data/objectshard_owner_tower2_authored_start.json"
 const WALL: int = 1
 const WOOD: int = 7
@@ -40,6 +40,10 @@ static func manifest(id: String) -> Dictionary:
 			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
 				"expected_min_bodies":0,"authored_start_only":true,
 				"instructions":"The owner's saved construction and brush marks. Play discovers current disconnected material afresh; detached poses and sleeping state were not saved."}
+		"resilience_lava", "resilience_water":
+			return {"id":id,"extent":Vector2i(512,512),"cut_rects":cuts,"support_rects":supports,
+				"expected_min_bodies":1,"authored_start_only":true,"owner_replay":false,
+				"instructions":"Press Play. This is a reconstructed adverse interaction, not an exact owner replay. Keep painting and eroding during motion; use diagnostics on a hold. Restore start keeps current authored edits; selecting this named demonstration reloads its original recipe."}
 		_: return {}
 	return {"id":id, "extent":Vector2i(512,512), "cut_rects":cuts,"support_rects":supports,
 		"expected_min_bodies":8 if id == "stress" else 3 if id == "viaduct" else 1,
@@ -62,6 +66,30 @@ static func create(id: String, policy: PackedInt32Array) -> Dictionary:
 	data.material = WOOD
 	data.brush = 2
 	match id:
+		"resilience_lava":
+			# Native lava contacts thin Wood links. The falling offcuts and
+			# asymmetric metal ledges exercise low inertia with real Fire nearby.
+			# No rigid body or physical pose is authored by the fixture.
+			for x: int in [148,180,212,244]:
+				_box(e,x,240,12,1,WOOD)
+				_box(e,x,241,1,4,WOOD)
+				_box(e,x+10,241,2,4,WOOD)
+				_box(e,x+4,234,4,5,Setup.LAVA)
+				_box(e,x+8,392,12,2,28)
+			_box(e,176,444,96,12,Setup.LAVA)
+			data.material = Setup.LAVA
+			data.brush = 2
+		"resilience_water":
+			# The carrier starts in air and genuinely strikes a deep occupied
+			# basin while moving. Free surfaces and quantity remain native.
+			_box(e,92,300,4,164,WALL)
+			_box(e,352,300,4,164,WALL)
+			_box(e,96,304,256,160,Setup.WATER)
+			_box(e,174,232,48,44,WOOD)
+			_box(e,186,244,24,20,0)
+			_box(e,252,260,2,1,WOOD)
+			data.material = Setup.WATER
+			data.brush = 8
 		"tower", "timber", "mixed":
 			# 96×120 connected facade. Windows are actual Empty, floors and
 			# bracing are connected cell material inside the bounded capture.

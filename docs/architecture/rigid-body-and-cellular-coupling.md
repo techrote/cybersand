@@ -12,8 +12,8 @@ last-reviewed: 2026-11-24
 # Rigid-body and cellular coupling
 
 The Draft/HOLD [ObjectShard M4 integration](../research/objectshard-m4-workbench.md#occupancy-composition-protects-both-body-domains)
-adds an explicit composed path for immutable GCR IDs 1–48 and mutable material
-body IDs 49–64. GCR rebuilds stage their mask before atomic composition with
+adds an explicit composed path for immutable GCR IDs 1–4080 and mutable material
+body IDs 4081–4096. GCR rebuilds stage their mask before atomic composition with
 current shard occupancy; they cannot clear the shard domain first. Material
 inventory remains native and separate from the derived obstacle raster.
 Main steps the existing Rapier space only under the exact-frame native owner

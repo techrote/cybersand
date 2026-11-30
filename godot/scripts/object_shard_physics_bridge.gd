@@ -16,6 +16,10 @@ const MAX_SEGMENT_ROTATION: float = 0.20
 const MAX_SEGMENT_CORNER_MOTION: float = 8.0
 const SMALL_BODY_ROTATION_ARC: float = MAX_SEGMENT_CORNER_MOTION - MAX_SEGMENT_TRANSLATION
 const MAX_OBSERVED_ROTATION: float = PI / 2.0
+const MAX_CONSTRAINT_COLLIDERS: int = 4096+1+256+16+256
+const MAX_CONSTRAINT_SHAPES: int = 65536
+const MAX_CONSTRAINT_PAIRS: int = 65536
+const MotionRecovery = preload("res://scripts/object_shard_motion_recovery.gd")
 
 
 # Mirror native contact::motion_envelope. Extra angular displacement on a small
@@ -41,6 +45,9 @@ var motion_refused: bool = false
 var last_error: String = ""
 var diagnostic_events: Array[Dictionary] = []
 var last_motion: Dictionary = {}
+var material_constraints: int = 0
+var last_material_constraint: Dictionary = {}
+var _constrained_main_ids: Array[int] = []
 # Main-thread handshake state. An actual solver segment cannot be cancelled or
 # rolled back after it advances; its exact native application must be acknowledged.
 var motion_phase: String = "Idle"
@@ -126,6 +133,8 @@ func install_terrain(chunks: Array) -> Dictionary:
 				return _refuse("TerrainInstallationFailed")
 			reserved["revision"] = int(chunk.revision)
 			reserved["digest"] = str(chunk.digest)
+			reserved["constraint_rectangles"] = PackedInt32Array(chunk.rectangles).duplicate()
+			reserved["installed_after_step"] = steps
 			terrain[id] = reserved
 			if not previous.is_empty():
 				_destroy_compound(previous)
@@ -430,10 +439,381 @@ func capture_completed_main_step(main_step_serial: int, completed_delta: float =
 	if motion_refused:
 		return {"ok":false,"outcome":last_error}
 	_last_main_step_serial = main_step_serial
+	_constrained_main_ids.clear()
 	steps += 1
 	return {"ok":true,"outcome":"RealMainSpacePoseReadback",
 		"main_step_serial":main_step_serial,"poses":poses,
 		"body_count":poses.size(),"session":session}
+
+func constrain_completed_main_motion(refusal: Dictionary, native_frame: Dictionary,
+		attempted_poses: Array, main_step_serial: int, collision_roster: Dictionary) -> Dictionary:
+	# A material exclusion constraint is a real, dissipative correction inside
+	# the already executed interval. It is not a second solver step or a replay
+	# of actor/native effects. Native must prove its whole plan was precommit.
+	if not _main_owner() or not _adopted_main_space or not space.is_valid() \
+		or motion_refused or _motion_in_progress():
+		return {"ok":false,"outcome":"MaterialConstraintOwnerBarrier"}
+	if not MotionRecovery.reversible_displacement(refusal):
+		return {"ok":false,"outcome":"MaterialConstraintNativeProofRequired"}
+	if main_step_serial<=0 or main_step_serial!=_last_main_step_serial \
+		or int(native_frame.get("session",0))!=session \
+		or native_frame.get("tick")!=refusal.get("semantic_tick"):
+		return {"ok":false,"outcome":"MaterialConstraintStaleInterval"}
+	var proof: Dictionary = refusal.motion_diagnostic
+	var before: Dictionary = proof.before
+	var attempted: Dictionary = proof.attempted
+	var id: int = int(before.id)
+	if _constrained_main_ids.has(id) or _constrained_main_ids.size()>=MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT:
+		return {"ok":false,"outcome":"MaterialConstraintAlreadyApplied"}
+	var required: int = 0
+	for candidate: Dictionary in bodies.values():
+		if candidate.active: required += 1
+	if attempted_poses.is_empty() or attempted_poses.size()!=required:
+		return {"ok":false,"outcome":"MaterialConstraintIncompleteRoster"}
+	var seen: Dictionary = {}
+	var responsible: Dictionary = {}
+	for value: Variant in attempted_poses:
+		if not value is Dictionary: return {"ok":false,"outcome":"MaterialConstraintInvalidPose"}
+		var pose: Dictionary = value
+		var owner_id: int = int(pose.get("id",0))
+		if seen.has(owner_id) or not _matches_live_completed_pose(pose):
+			return {"ok":false,"outcome":"MaterialConstraintChangedPhysicalState"}
+		seen[owner_id] = true
+		if owner_id==id: responsible = pose
+	if responsible.is_empty(): return {"ok":false,"outcome":"MaterialConstraintMissingOwner"}
+	for key: String in MotionRecovery.IDENTITY_KEYS+["pose_serial"]+MotionRecovery.MOTION_KEYS:
+		if responsible.get(key)!=attempted.get(key):
+			return {"ok":false,"outcome":"MaterialConstraintAttemptMismatch"}
+	var shard: Dictionary = {}
+	for value: Variant in native_frame.get("shards",[]):
+		if value is Dictionary and int(value.get("id",0))==id:
+			if not shard.is_empty(): return {"ok":false,"outcome":"MaterialConstraintDuplicateNativeOwner"}
+			shard = value
+	var body: Dictionary = _matching(shard) if not shard.is_empty() else {}
+	if body.is_empty() or not _same_installed_geometry(shard,body):
+		return {"ok":false,"outcome":"MaterialConstraintStaleGeometry"}
+	for key: String in MotionRecovery.IDENTITY_KEYS+["pose_serial"]:
+		if shard.get(key)!=before.get(key): return {"ok":false,"outcome":"MaterialConstraintBeforeMismatch"}
+	if shard.get("position_x")!=before.get("x") or shard.get("position_y")!=before.get("y") \
+		or shard.get("rotation")!=before.get("rotation"):
+		return {"ok":false,"outcome":"MaterialConstraintBeforeMismatch"}
+	var target := Transform2D(float(before.rotation),Vector2(float(before.x),float(before.y)))
+	var policy: String = "previous_native_pose"
+	var guard: Dictionary = _material_constraint_sweep(body,target,float(before.rotation),collision_roster)
+	if not guard.get("ok",false) and guard.get("outcome")=="MaterialConstraintCollision":
+		var escape: Dictionary = _static_terrain_upward_target(body,target,float(before.rotation),guard)
+		if escape.get("ok",false):
+			target = escape.target
+			guard = _material_constraint_sweep(body,target,float(before.rotation),collision_roster,escape)
+			if guard.get("ok",false): policy = escape.proof.policy
+		else:
+			guard["upward_target_refusal"] = escape.get("outcome","NoExistingTerrainContact")
+	if not guard.get("ok",false): return guard
+	# No mutating call precedes the complete current-space collision guard.
+	var previous: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var previous_rotation: float = float(body.rotation)
+	PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM,target)
+	PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2.ZERO)
+	PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,0.0)
+	PhysicsServer2D.body_set_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING,false)
+	var actual: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var angular: float = float(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+	var observed_delta: float = wrapf(actual.get_rotation()-float(body.wrapped_rotation),-PI,PI)
+	var evidence: Dictionary = {"id":id,"main_step_serial":main_step_serial,
+		"before":before.duplicate(true),"attempted":attempted.duplicate(true),"guard":guard,
+		"action":"perfectly_inelastic_material_exclusion","physical_steps_advanced":0,
+		"actor_effects_replayed":false,"geometry_revision":body.geometry_revision,"target_policy":policy}
+	if not actual.is_finite() or not actual.is_equal_approx(target) or velocity!=Vector2.ZERO or angular!=0.0 \
+		or PhysicsServer2D.body_get_mode(body.rid)!=PhysicsServer2D.BODY_MODE_RIGID \
+		or bool(PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING)) \
+		or absf(observed_delta)>segment_rotation_limit(float(body.rotation_radius)):
+		return _motion_hold("MaterialConstraintReadbackFailed",evidence)
+	# The continuous angle comes from the actual backend change, not a fabricated
+	# old-pose packet. Every body's complete corrected packet is read from RIDs.
+	body.rotation = previous_rotation+observed_delta
+	body.wrapped_rotation = actual.get_rotation()
+	body.sampled_pose = actual
+	body.last_sleeping = false
+	_constrained_main_ids.append(id)
+	var corrected: Array = _sample_poses_unfenced()
+	if motion_refused or not MotionRecovery.constrained_poses(attempted_poses,corrected,proof,policy):
+		return _motion_hold("MaterialConstraintPoseReadbackFailed",evidence)
+	for pose: Dictionary in corrected:
+		if int(pose.id)==id: evidence["corrected"] = pose.duplicate(true)
+	evidence["correction_origin_travel"] = actual.origin.distance_to(previous.origin)
+	material_constraints += 1
+	last_material_constraint = evidence.duplicate(true)
+	_event("MaterialMotionConstrained",id,evidence)
+	return {"ok":true,"outcome":"RealMaterialConstraintReadback","session":session,
+		"main_step_serial":main_step_serial,"poses":corrected,"constraint":evidence}
+
+
+func _matches_live_completed_pose(pose: Dictionary) -> bool:
+	if int(pose.get("session",0))!=session or int(pose.get("pose_serial",0))!=pose_serial: return false
+	var body: Dictionary = bodies.get(int(pose.get("id",0)),{})
+	if body.is_empty() or not body.active: return false
+	for key: String in ["generation","body_generation","geometry_revision","geometry_digest"]:
+		if pose.get(key)!=body.get(key): return false
+	var actual: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	return actual==body.sampled_pose and pose.get("x")==actual.origin.x and pose.get("y")==actual.origin.y \
+		and pose.get("rotation")==body.rotation and pose.get("vx")==velocity.x and pose.get("vy")==velocity.y \
+		and pose.get("angular_velocity")==PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY) \
+		and pose.get("sleeping")==PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_SLEEPING)
+
+
+func _material_constraint_sweep(body: Dictionary, target: Transform2D, target_angle: float,
+		collision_roster: Dictionary, escape: Dictionary = {}) -> Dictionary:
+	if collision_roster.get("ok")!=true or collision_roster.get("space")!=space \
+		or not collision_roster.get("rids") is Array or not collision_roster.get("manual_steps") is int \
+		or int(collision_roster.manual_steps)<0:
+		return {"ok":false,"outcome":"MaterialConstraintColliderRosterRequired"}
+	var actual: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var reference: Vector2 = body.motion_reference
+	var first: Vector2 = actual*reference
+	var last: Vector2 = target*reference
+	var rotation: float = target_angle-float(body.rotation)
+	var distance: float = first.distance_to(last)
+	var corner_motion: float = distance+float(body.motion_radius)*absf(rotation)
+	if not actual.is_finite() or not target.is_finite() or not is_finite(corner_motion) \
+		or distance>MAX_SEGMENT_TRANSLATION or absf(rotation)>segment_rotation_limit(float(body.rotation_radius)) \
+		or corner_motion>MAX_SEGMENT_CORNER_MOTION:
+		return {"ok":false,"outcome":"MaterialConstraintMotionEnvelope"}
+	var pieces: int = maxi(1,int(ceil(corner_motion/.5)))
+	if pieces>16: return {"ok":false,"outcome":"MaterialConstraintSweepCapacity"}
+	var rids: Array = collision_roster.rids.duplicate()
+	for owner: Dictionary in bodies.values(): rids.append(owner.rid)
+	for chunk: Dictionary in terrain.values(): rids.append(chunk.rid)
+	if rids.size()>MAX_CONSTRAINT_COLLIDERS:
+		return {"ok":false,"outcome":"MaterialConstraintColliderCapacity"}
+	var seen: Dictionary = {}
+	var colliders: Array[Dictionary] = []
+	var shape_count: int = 0
+	var layer: int = PhysicsServer2D.body_get_collision_layer(body.rid)
+	var mask: int = PhysicsServer2D.body_get_collision_mask(body.rid)
+	var whole_sweep := Rect2(first,Vector2.ZERO).expand(last).grow(float(body.motion_radius))
+	for value: Variant in rids:
+		if not value is RID or not value.is_valid() or PhysicsServer2D.body_get_space(value)!=space:
+			return {"ok":false,"outcome":"MaterialConstraintForeignCollider"}
+		var rid: RID = value
+		if rid==body.rid or seen.has(rid): continue
+		seen[rid] = true
+		# Rapier's mutual filter accepts either direction. Testing all installed
+		# shapes (including any disabled ones) is deliberately conservative.
+		if (PhysicsServer2D.body_get_collision_layer(rid)&mask)==0 \
+			and (PhysicsServer2D.body_get_collision_mask(rid)&layer)==0: continue
+		var transform: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		if not transform.is_finite(): return {"ok":false,"outcome":"MaterialConstraintInvalidCollider"}
+		var count: int = PhysicsServer2D.body_get_shape_count(rid)
+		shape_count += count
+		if shape_count>MAX_CONSTRAINT_SHAPES:
+			return {"ok":false,"outcome":"MaterialConstraintShapeCapacity","shapes":shape_count}
+		for index: int in range(count):
+			var shape: Shape2D = _constraint_shape_copy(PhysicsServer2D.body_get_shape(rid,index))
+			if shape==null: return {"ok":false,"outcome":"MaterialConstraintUnsupportedCollider","collider":rid.get_id(),"shape":index}
+			var pose: Transform2D = transform*PhysicsServer2D.body_get_shape_transform(rid,index)
+			if not pose.is_finite(): return {"ok":false,"outcome":"MaterialConstraintInvalidCollider"}
+			var bounds: Rect2 = pose*shape.get_rect()
+			if whole_sweep.intersects(bounds,true):
+				colliders.append({"rid":rid,"shape_index":index,"shape":shape,"pose":pose,"bounds":bounds})
+	# Pinned Rapier queries use a step-built BVH; an object moved/inserted after
+	# the completed step is invisible to body_test_motion. These Shape2D calls
+	# instead invoke Rapier's pairwise narrowphase with actual RID geometry and
+	# transforms. They neither touch the BVH nor advance the solver clock.
+	var margin: float = float(body.motion_radius)*absf(rotation)/float(pieces)*.5
+	var queries: int = 0
+	for piece: int in range(pieces):
+		var a: float = float(piece)/float(pieces)
+		var b: float = float(piece+1)/float(pieces)
+		var angle: float = float(body.rotation)+rotation*(a+b)*.5
+		var basis := Transform2D(angle,Vector2.ZERO)
+		var from := Transform2D(angle,first.lerp(last,a)-basis.basis_xform(reference))
+		var motion: Vector2 = first.lerp(last,b)-first.lerp(last,a)
+		for index: int in range(body.rectangles.size()/4):
+			var offset: int = index*4
+			var query := RectangleShape2D.new()
+			query.size = Vector2(body.rectangles[offset+2],body.rectangles[offset+3])+Vector2.ONE*(2.0*margin)
+			var center := Vector2(body.rectangles[offset],body.rectangles[offset+1]) \
+				+Vector2(body.rectangles[offset+2],body.rectangles[offset+3])*.5
+			var pose: Transform2D = from*Transform2D(0.0,center)
+			var bounds: Rect2 = pose*query.get_rect()
+			bounds = bounds.merge(Rect2(bounds.position+motion,bounds.size))
+			for collider: Dictionary in colliders:
+				# Strict AABB separation (including exact boundary equality) proves
+				# no interior overlap anywhere on this conservative swept shape.
+				# This admits an exact tangential floor contact without an epsilon.
+				if not bounds.intersects(collider.bounds,false): continue
+				queries += 1
+				if queries>MAX_CONSTRAINT_PAIRS:
+					return {"ok":false,"outcome":"MaterialConstraintPairCapacity","queries":queries}
+				# The midpoint-oriented rectangle, enlarged by R*half-angle in
+				# both axes, contains every material point on the rotation arc.
+				if query.collide_with_motion(pose,motion,collider.shape,collider.pose,Vector2.ZERO):
+					# A proven upward escape starts inside an existing native
+					# terrain floor. Every material point moves monotonically out
+					# of that same supporting plane; all other pairs stay strict.
+					var key: String = str(collider.rid.get_id())+":"+str(collider.shape_index)
+					if escape.get("floor_shapes",{}).has(key): continue
+					return {"ok":false,"outcome":"MaterialConstraintCollision","queries":queries,"pieces":pieces,
+						"collider":collider.rid.get_id(),"shape":collider.shape_index,"piece":piece+1,
+						"rotation_margin":margin,"manual_steps":collision_roster.manual_steps}
+	return {"ok":true,"outcome":"CurrentRapierDirectShapeSweepClear","queries":queries,"pieces":pieces,
+		"colliders":seen.size(),"installed_shapes":shape_count,"candidate_shapes":colliders.size(),
+		"translation":distance,"rotation":rotation,"corner_travel":corner_motion,"rotation_margin":margin,
+		"manual_steps":collision_roster.manual_steps,"monotone_escape":escape.get("proof",{})}
+
+
+func _current_constraint_terrain(rid_id: int) -> Dictionary:
+	for id: int in terrain:
+		var record: Dictionary = terrain[id]
+		if record.rid.get_id()!=rid_id: continue
+		if not record.get("installed_after_step") is int or int(record.installed_after_step)>=steps \
+			or not record.get("constraint_rectangles") is PackedInt32Array \
+			or PhysicsServer2D.body_get_mode(record.rid)!=PhysicsServer2D.BODY_MODE_STATIC \
+			or PhysicsServer2D.body_get_space(record.rid)!=space \
+			or PhysicsServer2D.body_get_state(record.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)!=Transform2D.IDENTITY \
+			or PhysicsServer2D.body_get_collision_layer(record.rid)!=1 \
+			or PhysicsServer2D.body_get_collision_mask(record.rid)!=1 \
+			or not _readback_constraint_terrain(record.rid,record.constraint_rectangles): return {}
+		return {"id":id,"record":record}
+	return {}
+
+
+func _readback_constraint_terrain(rid: RID, rectangles: PackedInt32Array) -> bool:
+	if PhysicsServer2D.body_get_shape_count(rid)!=rectangles.size()/4: return false
+	for index: int in range(rectangles.size()/4):
+		var offset: int = index*4
+		var half := Vector2(rectangles[offset+2],rectangles[offset+3])*.5
+		var center := Vector2(rectangles[offset],rectangles[offset+1])+half
+		var shape: RID = PhysicsServer2D.body_get_shape(rid,index)
+		if PhysicsServer2D.shape_get_type(shape)!=PhysicsServer2D.SHAPE_RECTANGLE \
+			or PhysicsServer2D.shape_get_data(shape)!=half \
+			or PhysicsServer2D.body_get_shape_transform(rid,index)!=Transform2D(0,center): return false
+	return true
+
+
+func _compound_bounds(body: Dictionary, transform: Transform2D) -> Rect2:
+	var bounds := Rect2()
+	var first: bool = true
+	for offset: int in range(0,body.rectangles.size(),4):
+		var rectangle := Rect2(Vector2(body.rectangles[offset],body.rectangles[offset+1]),
+			Vector2(body.rectangles[offset+2],body.rectangles[offset+3]))
+		var actual: Rect2 = transform*rectangle
+		bounds = actual if first else bounds.merge(actual)
+		first = false
+	return bounds
+
+
+func _static_terrain_upward_target(body: Dictionary, before: Transform2D, before_angle: float,
+		collision: Dictionary) -> Dictionary:
+	# Only a pre-existing, unchanged floor owned by this adapter can authorize
+	# departure from existing solver penetration. A newly inserted collider,
+	# an actor, another structure or a side wall remains an ordinary refusal.
+	var source: Dictionary = _current_constraint_terrain(int(collision.get("collider",0)))
+	if source.is_empty(): return {"ok":false,"outcome":"UnqualifiedExistingTerrain"}
+	var rectangles: PackedInt32Array = source.record.constraint_rectangles
+	var offset: int = int(collision.get("shape",-1))*4
+	if offset<0 or offset+3>=rectangles.size(): return {"ok":false,"outcome":"UnqualifiedTerrainShape"}
+	var floor_y: float = float(rectangles[offset+1])
+	var actual: Transform2D = PhysicsServer2D.body_get_state(body.rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var current_bounds: Rect2 = _compound_bounds(body,actual)
+	var old_bounds: Rect2 = _compound_bounds(body,before)
+	if current_bounds.position.y>=floor_y or current_bounds.end.y<=floor_y:
+		return {"ok":false,"outcome":"NoExistingTopPlanePenetration"}
+	# The accepted pose may already be exactly clear: a new real solver step
+	# can rotate its corners into the floor by a tiny amount. Select the least
+	# upward grid clearance satisfying both endpoint clearance and the same
+	# conservative monotone-point proof. Native still owns the final mask.
+	var target: Transform2D = before
+	if old_bounds.end.y>floor_y:
+		target.origin.y = floorf(before.origin.y-(old_bounds.end.y-floor_y))
+	var first: Vector2 = actual*body.motion_reference
+	var last: Vector2 = target*body.motion_reference
+	var rotation: float = before_angle-float(body.rotation)
+	var normal_travel: float = first.y-last.y
+	var rotation_travel: float = float(body.motion_radius)*absf(rotation)
+	if is_finite(normal_travel) and is_finite(rotation_travel) and normal_travel<rotation_travel:
+		target.origin.y = floorf(target.origin.y-(rotation_travel-normal_travel))
+		last = target*body.motion_reference
+		normal_travel = first.y-last.y
+	if target.origin.y>before.origin.y or before.origin.y-target.origin.y>MAX_SEGMENT_TRANSLATION \
+		or _compound_bounds(body,target).end.y>floor_y:
+		return {"ok":false,"outcome":"UpwardTerrainTargetEnvelope"}
+	# For every material point, d(y)/dt <= COMdy + R*abs(dtheta).
+	# Thus this inequality proves its y never increases anywhere on the path.
+	if not is_finite(normal_travel) or not is_finite(rotation_travel) or normal_travel<rotation_travel:
+		return {"ok":false,"outcome":"ExistingTerrainPenetrationWouldIncrease"}
+	var left: float = minf(first.x,last.x)-float(body.motion_radius)
+	var right: float = maxf(first.x,last.x)+float(body.motion_radius)
+	var intervals: Array[Vector2] = []
+	var floor_shapes: Dictionary = {}
+	var sources: Array[Dictionary] = []
+	for id: int in terrain:
+		var qualified: Dictionary = _current_constraint_terrain(terrain[id].rid.get_id())
+		if qualified.is_empty(): continue
+		var record: Dictionary = qualified.record
+		var packed: PackedInt32Array = record.constraint_rectangles
+		var used: bool = false
+		for index: int in range(packed.size()/4):
+			var at: int = index*4
+			if float(packed[at+1])!=floor_y or float(packed[at+1]+packed[at+3])<current_bounds.end.y: continue
+			var start: float = float(packed[at])
+			var end: float = float(packed[at]+packed[at+2])
+			if end<left or start>right: continue
+			intervals.append(Vector2(start,end))
+			floor_shapes[str(record.rid.get_id())+":"+str(index)] = true
+			used = true
+		if used:
+			sources.append({"id":id,"revision":record.revision,"digest":record.digest,
+				"installed_after_step":record.installed_after_step})
+	intervals.sort_custom(func(a: Vector2,b: Vector2) -> bool: return a.x<b.x)
+	var covered: float = left
+	for interval: Vector2 in intervals:
+		if interval.x>covered: break
+		covered = maxf(covered,interval.y)
+	if covered<right: return {"ok":false,"outcome":"ExistingTerrainPlaneNotContinuous"}
+	return {"ok":true,"target":target,"floor_shapes":floor_shapes,"proof":{
+		"policy":"static_terrain_monotone_upward" if target.origin.y<before.origin.y else "previous_native_pose",
+		"normal":[0.0,-1.0],"floor_y":floor_y,
+		"actual_penetration":current_bounds.end.y-floor_y,"native_before_penetration":old_bounds.end.y-floor_y,
+		"normal_travel":normal_travel,"rotation_travel_bound":rotation_travel,
+		"minimum_outward_point_travel":normal_travel-rotation_travel,
+		"target_x":target.origin.x,"target_y":target.origin.y,"target_rotation":before_angle,
+		"continuous_floor_x":[left,right],"terrain":sources,"new_contacts":false,
+		"endpoint_positive_penetration":false,"static_geometry_precedes_step":steps}}
+
+
+func _constraint_shape_copy(rid: RID) -> Shape2D:
+	# Copy the installed server value, never an authoring recipe or stale scene
+	# node transform. Unsupported shape types remain an explicit closed gate.
+	var data: Variant = PhysicsServer2D.shape_get_data(rid)
+	match PhysicsServer2D.shape_get_type(rid):
+		PhysicsServer2D.SHAPE_RECTANGLE:
+			if not data is Vector2 or not data.is_finite() or data.x<=0.0 or data.y<=0.0: return null
+			var shape := RectangleShape2D.new()
+			shape.size = data*2.0
+			return shape
+		PhysicsServer2D.SHAPE_CIRCLE:
+			if not (data is int or data is float) or not is_finite(float(data)) or float(data)<=0.0: return null
+			var shape := CircleShape2D.new()
+			shape.radius = float(data)
+			return shape
+		PhysicsServer2D.SHAPE_CAPSULE:
+			if not data is Vector2 or not data.is_finite() or data.x<=0.0 or data.y<=0.0: return null
+			var shape := CapsuleShape2D.new()
+			shape.height = data.x
+			shape.radius = data.y
+			return shape
+		PhysicsServer2D.SHAPE_CONVEX_POLYGON:
+			if not data is PackedVector2Array or data.size()<3 or data.size()>4096: return null
+			for point: Vector2 in data:
+				if not point.is_finite(): return null
+			var shape := ConvexPolygonShape2D.new()
+			shape.points = data
+			return shape
+	return null
+
 
 func sample_poses() -> Array:
 	if not _main_owner() or _motion_in_progress():
@@ -824,6 +1204,8 @@ func shutdown() -> void:
 	last_error = ""
 	diagnostic_events.clear()
 	last_motion.clear()
+	last_material_constraint.clear()
+	_constrained_main_ids.clear()
 	motion_phase = "Idle"
 	_motion_expected_tick = -1
 	_motion_pending_poses.clear()
@@ -867,7 +1249,8 @@ func diagnostics() -> Dictionary:
 		"motion_phase": motion_phase, "operation_sequence": motion_operation_sequence,
 		"segment_sequence": motion_segment_sequence, "awaiting_native": motion_phase == "AwaitingNative",
 		"last_completed_semantic_tick": _motion_last_completed_tick, "last_physics_session": _last_physics_session,
-		"bodies": result, "events": diagnostic_events.duplicate(true), "motion": last_motion.duplicate(true)}
+		"bodies": result, "events": diagnostic_events.duplicate(true), "motion": last_motion.duplicate(true),
+		"material_constraints":material_constraints,"last_material_constraint":last_material_constraint.duplicate(true)}
 
 
 func _body_id(rid: RID) -> int:

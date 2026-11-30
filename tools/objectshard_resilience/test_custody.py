@@ -1,0 +1,153 @@
+"""Adversarial checks of the new focused evidence and delivery boundaries."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import subprocess
+import unittest
+import zipfile
+
+import package as evaluator
+import request
+import run_focus
+import source_custody
+from support import ROOT, digest
+
+
+class FocusedEvidence(unittest.TestCase):
+    def test_only_nonempty_unique_successful_semantic_receipts_admit(self):
+        valid = {'schema': 'case-v1', 'checks': 3, 'failures': []}
+        self.assertEqual(run_focus.receipt('engine startup\n' + json.dumps(valid), 'case-v1'), valid)
+        for value in ({**valid, 'checks': 0}, {**valid, 'checks': True},
+                      {**valid, 'failures': ['held']}, {**valid, 'failures': False},
+                      {**valid, 'failures': None}):
+            with self.subTest(value=value), self.assertRaises(Exception):
+                run_focus.receipt(json.dumps(value), 'case-v1')
+        for raw in ('', '{}', json.dumps(valid) + '\n' + json.dumps(valid)):
+            with self.subTest(raw=raw), self.assertRaises(Exception):
+                run_focus.receipt(raw, 'case-v1')
+
+    def test_engine_failure_and_skip_cannot_be_counted_as_execution(self):
+        for raw in ('ERROR: failed to load native library', 'SCRIPT ERROR: Parse Error',
+                    'SKIP no runtime', 'test skipped because runtime unavailable'):
+            self.assertIsNotNone(run_focus.ERROR.search(raw))
+        self.assertIsNone(run_focus.ERROR.search('checks 3 failures 0'))
+
+    def test_campaign_cannot_expand_to_acceptance_or_stale_runtime(self):
+        original = json.loads((ROOT / request.REQUEST).read_bytes())
+        self.assertEqual(request.validate(original), original)
+        for key, value in [('runtime_publication', True), ('merge_authorized', True),
+                           ('full_integrated_qualification', 'passed'), ('phase', 'publish'),
+                           ('request_sequence', True), ('runtime_source', '7c247eb927c474c33d4fb7fd9e16697e3b959f67')]:
+            with self.subTest(key=key), self.assertRaises(Exception):
+                request.validate({**original, key: value})
+
+    def test_witness_number_literals_and_reported_byte_identities_survive(self):
+        folder = ROOT / 'docs/audits/objectshard-m4-resilience-001/witnesses'
+        custody = json.loads((folder / 'custody.json').read_bytes())
+        self.assertEqual(len(custody['records']), 2)
+        expected = {'lava': (15780, '9383f0b6fbf36c1f7de28f27d77c31b3bd73dd721d5e2bafaf26b0605ce07d63'),
+                    'water': (18522, 'cae6e2936babd43a98bc916f1e4a13d313db47cb4972db3cb98e00f1ad9985b5')}
+        for record in custody['records']:
+            data = (folder / record['file']).read_bytes()
+            self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), expected[record['name']])
+            self.assertEqual(record['original_upload_sha256'], record['extracted_text_sha256'])
+            self.assertIs(record['exact_replay_checkpoint'], False)
+            json.loads(data)
+
+
+class ExecutedSourceCustody(unittest.TestCase):
+    def test_dirty_production_script_and_ignored_extension_cannot_borrow_clean_head(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value)
+            files = {'godot/scripts/object_shard_physics_bridge.gd': b'extends RefCounted\n',
+                     'godot/tests/selected.gd': b'extends SceneTree\n',
+                     'godot/addons/native/runtime.dll': b'committed native\n',
+                     'godot/art.png': b'fixture asset',
+                     'tools/probe.ps1': b'Write-Output "pinned"\n',
+                     '.gitignore': b'godot/shadow.gdextension\n'}
+            for name, raw in files.items():
+                path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+            subprocess.run(['git', '-C', str(root), '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                            'commit', '-qm', 'Exact executable inputs'], check=True)
+            clean = source_custody.projection(root, {})
+            identity = run_focus.common.source_identity(root)
+            # HEAD, selected test and native bytes all remain identical. This
+            # exact negative escaped the previous selected-script-only reader.
+            production = root / 'godot/scripts/object_shard_physics_bridge.gd'
+            production.write_bytes(files[str(production.relative_to(root))] + b'const DIRTY = true\n')
+            self.assertEqual(run_focus.common.source_identity(root), identity)
+            self.assertEqual((root / 'godot/tests/selected.gd').read_bytes(), files['godot/tests/selected.gd'])
+            self.assertEqual((root / 'godot/addons/native/runtime.dll').read_bytes(), files['godot/addons/native/runtime.dll'])
+            with self.assertRaisesRegex(Exception, 'Executed source differs'):
+                source_custody.projection(root, {})
+            production.write_bytes(files[str(production.relative_to(root))])
+            shadow = root / 'godot/shadow.gdextension'; shadow.write_text('[libraries]\n')
+            with self.assertRaisesRegex(Exception, 'Untracked executable/application'):
+                source_custody.projection(root, {})
+            shadow.unlink()
+            (root / 'godot/scripts/object_shard_physics_bridge.gd.uid').write_text('uid://fixture\n')
+            (root / 'godot/art.png.import').write_text('[remap]\n')
+            (root / 'godot/.godot/imported').mkdir(parents=True)
+            (root / 'godot/.godot/imported/derived.cache').write_bytes(b'derived')
+            self.assertEqual(source_custody.projection(root, {}), clean)
+            shell = root / 'tools/probe.ps1'
+            shell.write_bytes(files['tools/probe.ps1'].replace(b'\n', b'\r\n'))
+            with self.assertRaises(Exception): source_custody.projection(root, {})
+            source_custody.canonicalize_checkout(root)
+            self.assertEqual(shell.read_bytes(), files['tools/probe.ps1'])
+            self.assertEqual(source_custody.projection(root, {}), clean)
+
+
+class ArchiveCustody(unittest.TestCase):
+    def rejected(self, names):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); archive = root / 'payload.zip'; destination = root / 'out'
+            with zipfile.ZipFile(archive, 'x') as bundle:
+                for name in names: bundle.writestr(name, b'payload')
+            with self.assertRaises(Exception):
+                evaluator.extract(archive, destination, digest(archive), verify_result=False)
+            self.assertFalse(destination.exists(), 'Reject dangerous archive before creating output')
+
+    def test_archive_rejects_escape_case_collisions_and_links(self):
+        for names in (['../escape'], ['C:/absolute'], ['a/../../escape'], ['Foo', 'foo']):
+            with self.subTest(names=names): self.rejected(names)
+        linked = zipfile.ZipInfo('link')
+        linked.create_system = 3; linked.external_attr = 0o120777 << 16
+        self.rejected([linked])
+
+    def test_archive_digest_and_fresh_output_are_mandatory(self):
+        with tempfile.TemporaryDirectory() as value:
+            root = Path(value); archive = root / 'payload.zip'; destination = root / 'out'
+            with zipfile.ZipFile(archive, 'x') as bundle: bundle.writestr('file.txt', b'original')
+            with self.assertRaises(Exception): evaluator.extract(archive, destination, '0' * 64, verify_result=False)
+            self.assertFalse(destination.exists())
+            evaluator.extract(archive, destination, digest(archive), verify_result=False)
+            self.assertEqual((destination / 'file.txt').read_bytes(), b'original')
+            with self.assertRaises(Exception): evaluator.extract(archive, destination, digest(archive), verify_result=False)
+
+    def test_focus_manifest_cannot_inherit_owner_or_full_ci_credit(self):
+        with tempfile.TemporaryDirectory() as value:
+            folder = Path(value)
+            record = {'schema': evaluator.SCHEMA, 'mission': evaluator.MISSION,
+                      'physical_owner_evaluated': False, 'merge_authorized': False,
+                      'objectshard_default_enabled': False,
+                      'qualification_scope': 'focused resilience only; full admission deferred',
+                      'source_commit': 'a' * 40, 'source_tree': 'b' * 40}
+            def install(item):
+                evaluator.write_json(folder / evaluator.MANIFEST, item)
+                (folder / (evaluator.MANIFEST + '.sha256')).write_text(
+                    digest(folder / evaluator.MANIFEST) + '  ' + evaluator.MANIFEST + '\n', encoding='ascii')
+            install(record)
+            self.assertEqual(evaluator.read_manifest(folder), record)
+            for key, changed in [('physical_owner_evaluated', True), ('merge_authorized', True),
+                                 ('objectshard_default_enabled', True), ('qualification_scope', 'full CI passed')]:
+                install({**record, key: changed})
+                with self.subTest(key=key), self.assertRaises(Exception): evaluator.read_manifest(folder)
+
+
+if __name__ == '__main__': unittest.main()

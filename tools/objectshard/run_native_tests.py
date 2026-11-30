@@ -32,6 +32,7 @@ SUITES = {
     "admission": (*WORLD, "object_shard", "object_shard_coordinator"),
     "external_fire": (*WORLD, "object_shard", "object_shard_coordinator"),
     "chemistry": WORLD,
+    "material_census": WORLD,
     "world": (*WORLD, "render_snapshot", "c_api"),
 }
 DEFAULT_SUITES = ("storage", "contact", "coordinator", "admission", "external_fire", "chemistry")

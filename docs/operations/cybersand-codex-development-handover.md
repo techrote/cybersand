@@ -10,7 +10,22 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
-## ObjectShard M4 acceptance closure — 2026-11-30
+## ObjectShard M4 physical resilience — 2026-11-30
+
+**M4-RESILIENCE-001 is the current instruction for #797.** The owner supplied
+actual lava-fragmentation and moving dense-Water failures in issue #803 after
+the closure checkpoint below. Read the
+[resilience runbook](objectshard-m4-resilience.md) and
+[source-bound handover](../audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md).
+Preserve the original evidence, one native World writer, Main Rapier authority,
+actual motion receipts, contact history, material inventory and actor clocks.
+Run focused corrections and a source-matched new evaluator before another full
+campaign. **Draft/HOLD; Structures off by default; no Ready or merge during this
+mission.** Actual owner retesting and the complete stable-candidate admission
+contract remain separate. The previous conditional merge instruction below does
+not authorize a merge in this corrective mission.
+
+## Earlier ObjectShard M4 acceptance-closure checkpoint — 2026-11-30
 
 The owner authorized Astra with exactly three concurrent Pro specialists to
 finish #797 through a conditional, exact-head guarded merge. The

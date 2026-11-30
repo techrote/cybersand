@@ -4,11 +4,18 @@ status: Current
 document-kind: contract
 scope: Draft/HOLD same-World destructible architecture, main-space Rapier, composed occupancy, moving edits and scoped lifecycle; qualification is source-bound and physical owner acceptance is separate
 canonical-for: [objectshard-m4-workbench-integration, objectshard-m4-owner-protocol, objectshard-m4-performance-evidence]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-11-30
 related-documents: [objectshard-001.md, objectshard-m3-preflight.md, ../operations/objectshard-workbench-playtest.md, ../audits/2026-11-24-objectshard-m4-source-recovery.md, ../audits/2026-11-24-objectshard-m4-world-transition.md, ../architecture/data-ownership-and-lifetimes.md, ../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
 # ObjectShard M4 ordinary Workbench integration
+
+The [current physical resilience correction](../operations/objectshard-m4-resilience.md)
+adds an explicit bounded continuation for proven precommit displacement
+refusals. It preserves the already executed physical interval and its contact
+history, retains actual Main ownership and requires new native pose receipts.
+It does not relax this contract's limits or authorize Ready, merge or default
+activation. The owner failure snapshots and focused delivery are source-bound.
 
 The [29 November accepted-main convergence](../operations/objectshard-mainline-convergence.md)
 integrates this contract with accepted PUBPRES and physical Actor Compose on a

@@ -35,6 +35,32 @@ struct PoseSample {
     double x{}, y{}, rotation{}, vx{}, vy{}, angular_velocity{};
     bool sleeping{};
 };
+enum class MotionConstraintPolicy : std::uint8_t { PreviousNativePose, StaticTerrainMonotoneUpward };
+// Last motion-call evidence only. Fixed-size values and literal predicates keep
+// refusal diagnosis bounded; this is not a replay checkpoint or a permission to
+// repeat physical time. A precommit refusal permits an explicit physical contact
+// correction only after the Main owner has independently validated that action.
+struct MotionDiagnostic {
+    bool valid{}, precommit_refusal{}, recoverable{}, material_committed{}, occupancy_committed{}, composition_attempted{};
+    bool contact_rolled_back{}, poses_restored{};
+    bool occupancy_unchanged{};
+    bool contact_history_pending{}, contact_history_blocked{}, contact_history_committed{};
+    std::uint32_t contact_history_exposures{}, contact_history_fences{}, contact_history_segments{};
+    std::uint64_t contact_history_origin_pose_serial{};
+    std::uint64_t material_revision_before{},material_revision_after{},semantic_tick_before{},semantic_tick_after{};
+    const char* stage{"none"};
+    const char* predicate{"none"};
+    Handle shard{};
+    PoseSample before{}, attempted{};
+    double translation{}, rotation{}, corner_travel{};
+    double translation_limit{}, rotation_limit{}, corner_limit{};
+    std::uint32_t requested_samples{}, available_samples{};
+    std::int64_t source_x{}, source_y{};
+    std::uint32_t relocation_probes{}, planned_relocations{};
+    std::uint32_t destination_outside{}, destination_occupied{}, destination_structural{};
+    std::uint32_t destination_immutable{}, destination_reserved{}, destination_ingress{};
+    std::int32_t composition_outcome{-1};
+};
 struct TerrainReceipt {
     std::uint32_t id{};
     std::uint64_t revision{}, digest{};
@@ -113,7 +139,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{};
-    std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{};
+    std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
     std::uint64_t batch_edits{}, batch_requested_cells{}, batch_changed_cells{}, batch_geometry_rebuilds{};
     std::uint64_t batch_target_ns{}, batch_mutation_ns{}, batch_geometry_ns{};
@@ -220,6 +246,12 @@ public:
     // A real Rapier substep is admitted before another physical segment runs.
     // This applies occupancy/contact only; World and chemistry clocks do not advance.
     [[nodiscard]] Result accept_motion(std::span<const PoseSample> poses);
+    // Continues one already executed physical interval. The Main owner supplies
+    // a new actual RID readback; provisional contact from its refused excursion
+    // survives and the actual corrective sweep is captured exactly once.
+    [[nodiscard]] Result constrain_motion(std::span<const PoseSample> poses,
+        MotionConstraintPolicy policy = MotionConstraintPolicy::PreviousNativePose);
+    [[nodiscard]] const MotionDiagnostic& motion_diagnostic() const noexcept { return motion_diagnostic_; }
     [[nodiscard]] Result edit(std::int64_t x, std::int64_t y, Payload value);
     [[nodiscard]] Result ignite(std::int64_t x, std::int64_t y);
     [[nodiscard]] Result ignite_shard(Handle shard, std::uint32_t cell);
@@ -291,6 +323,9 @@ private:
     // Attached-only sparse traversal, bounded by the same raster capacity as
     // shard_occupancy_. The standalone Lab retains its historical allocation.
     std::vector<std::uint32_t> proposed_indices_;
+    // Previous accepted sparse-mask vacancies, reused only inside the existing
+    // displacement radius and global probe budget. No tick-time allocation.
+    std::vector<std::uint32_t> vacated_destinations_;
     struct Relocation { std::int64_t from_x{},from_y{},to_x{},to_y{}; Payload payload{}; };
     std::vector<Relocation> relocations_;
     std::vector<std::uint8_t> reserved_destinations_;
@@ -308,6 +343,17 @@ private:
     static_assert(sizeof(PocketFence)==16);
     std::vector<PocketFence> ingress_fences_;
     std::vector<PocketFence> ingress_fences_backup_;
+    struct MotionContacts {
+        bool pending{}, applying{}, staged{}, blocked{};
+        std::uint32_t segments{}, constrained_count{};
+        std::uint64_t material_revision{}, tick{}, origin_pose_serial{};
+        World::TransientCompositionReceipt composition{};
+        Handle responsible{};
+        std::array<Handle, OwnerReadback::kBodySlots> constrained{};
+        std::vector<Exposure> exposures;
+        std::vector<PocketFence> fences;
+        std::vector<PoseSample> actual;
+    } motion_contacts_;
     std::vector<TransferRequest> ingress_proposals_;
     std::uint64_t next_exposure_{1};
     std::vector<Receipt> receipts_;
@@ -321,6 +367,7 @@ private:
     Metrics historical_metrics_{};
     Accounting accounting_{};
     Result last_result_{};
+    MotionDiagnostic motion_diagnostic_{};
     bool quarantined_{};
     std::uint32_t pause_calls_{};
     std::uint64_t pause_started_ns_{};
@@ -348,6 +395,9 @@ private:
     void rebuild_terrain();
     [[nodiscard]] Outcome apply_poses(std::span<const PoseSample> poses);
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
+    [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;
+    void clear_motion_contacts() noexcept;
+    void describe_motion_contacts() noexcept;
     [[nodiscard]] Outcome capture_water(Shard& shard, const BodyView& body);
     [[nodiscard]] Outcome capture_fire_ignition(Shard& shard, const BodyView& body);
     [[nodiscard]] std::uint32_t& fire_opportunity(std::int64_t x, std::int64_t y) noexcept;

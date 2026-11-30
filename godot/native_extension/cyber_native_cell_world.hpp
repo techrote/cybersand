@@ -59,6 +59,7 @@ public:
     [[nodiscard]] Dictionary object_shard_prepare_next();
     [[nodiscard]] Dictionary object_shard_acknowledge(const Dictionary& receipt);
     [[nodiscard]] Dictionary object_shard_accept_motion(const Array& poses);
+    [[nodiscard]] Dictionary object_shard_constrain_motion(const Array& poses, const String& policy);
     [[nodiscard]] Dictionary object_shard_accept_workbench_motion(const Array& poses,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& bodies,
         std::int64_t session, std::int64_t epoch);
@@ -154,6 +155,7 @@ public:
     bool water_experiment_erase_rect(Vector2i origin, Vector2i size);
     [[nodiscard]] Dictionary water_experiment_observation(
         Vector2i origin, Vector2i size) const;
+    [[nodiscard]] Dictionary inspect_material_census(std::int64_t maximum_cells) const;
     // LCB-001 pressure_flow_v1 (#200) inspection. Serialized owner-only reads of
     // immutable values; nothing exposes live World storage.
     [[nodiscard]] String get_physical_state_hash() const;

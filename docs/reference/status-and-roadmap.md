@@ -14,6 +14,19 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
 
+## ObjectShard M4 physical resilience — 2026-11-30
+
+The current [M4-RESILIENCE-001 correction](../operations/objectshard-m4-resilience.md)
+responds to issue #803's two actual owner motion holds. Small-fragment Fire
+validation, bounded dense-material relocation and explicit physical contact
+continuation are being qualified together. Original snapshots and source
+identities remain in the
+[handover](../audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md).
+The focused evaluator does not grant full integrated CI or owner acceptance.
+The complete final campaign follows actual corrected-evaluator retesting and
+candidate stabilization. No Ready or merge during this mission; Draft/HOLD and
+Structures off by default remain mandatory. M5 and #800 are excluded.
+
 ## ObjectShard M4 accepted-main convergence — 2026-11-29
 
 The [current dedicated integration](../operations/objectshard-mainline-convergence.md)

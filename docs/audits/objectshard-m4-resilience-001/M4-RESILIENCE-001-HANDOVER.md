@@ -1,0 +1,178 @@
+# M4-RESILIENCE-001-HANDOVER
+
+**Disposition: Draft/HOLD. Structures off by default. No merge in this mission.**
+
+This is the source-bound working handover for
+[PR #797](https://github.com/techrote/cybersand/pull/797) and the definitive
+[physical report #803](https://github.com/techrote/cybersand/issues/803).
+The [current resilience contract](../../operations/objectshard-m4-resilience.md)
+owns the recovery and delivery policy. Final hosted results and evaluator
+identities will be recorded here after actual execution; the development
+results below do not claim Windows delivery or owner acceptance.
+
+## Original witness custody and source reconciliation
+
+| Identity | Original value |
+|---|---|
+| Owner-evaluated application | `7c247eb927c474c33d4fb7fd9e16697e3b959f67` |
+| Application tree | `0ec5027547e506010ce4da909b4dcbeb4a87a594` |
+| Runtime publisher | `3c62b816b41e9591209ae2b19338832f46955ab4` |
+| Sequence-17 delivery run | [46302121611](https://github.com/techrote/cybersand/actions/runs/46302121611) |
+| Original Windows artifact | `15329478878` |
+| Original inner ZIP SHA-256 | `3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c` |
+| Original manifest SHA-256 | `cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c` |
+| Integration head at mission intake | `c1a10a50728e903f9ea595d71d58762308f15709` |
+| Accepted main at intake | `2e8d81dd9510657e537e52a6e9e493e9576bf89c` |
+
+The full issue, both embedded JSON snapshots, subsequent comments and the live
+integration history were read before selecting corrections. The intake
+descendants after the physical application contained closure/evidence work;
+they did not establish remediation of the physical failures. Earlier 27-job
+qualification, structural LeakSanitizer evidence and the repaired original
+receipt observer retain their original application identities and limitations.
+They are not reclassified as successful physical acceptance.
+
+The records in [witness custody](witnesses/custody.json) reconstruct the exact
+embedded diagnostic bytes from issue text. The Lava record is 15,780 bytes,
+SHA-256 `9383f0b6fbf36c1f7de28f27d77c31b3bd73dd721d5e2bafaf26b0605ce07d63`;
+Water is 18,522 bytes, SHA-256
+`cae6e2936babd43a98bc916f1e4a13d313db47cb4972db3cb98e00f1ad9985b5`.
+These match the original reported byte identities. They are snapshots, not
+deterministic replay checkpoints or a separately recovered original upload.
+
+Witness A held at native tick 761 with `Unsupported`, four structural bodies
+of mass approximately 2, 1, 1 and 1, and a low-inertia fragment near −32 rad/s.
+Witness B held at tick 83 with `DestinationUnavailable` and seven bodies after
+a moving structure struck dense Water. Both had real physical motion followed
+by refused native application. Neither reached the sixteen-body limit.
+The owner device used Windows 11, Ryzen 5 5600X and TITAN RTX with
+`opengl3/gl_compatibility`; a hosted ANGLE lane does not reproduce that device.
+
+## Corrections and executable witnesses
+
+| Failure mode | Implementation | Executable evidence and interpretation |
+|---|---|---|
+| Fire alone activates a stale small-fragment motion envelope | `native/src/object_shard_fire.inc` uses existing material-COM domain, envelope and interpolation | `external_fire` contrasts Fire on/off, single/two-cell and sparse 26-to-one survivors; `test_object_shard_m4_resilience_fire.gd` runs actual Rapier collision intervals. Original binary fails; fixed binary passes the unchanged assertions. |
+| Dense displacement spends the probe budget before reaching known nearby vacancies | `Coordinator::reconcile_overlap` checks preallocated just-vacated cells within unchanged radius/budget | `coordinator` submerged 32-by-16 slab witness: original planner exhausts 10,000 probes at step zero; corrected planner completes eight segments and 256 Water relocations. Exact radius-64 acceptance/radius-65 refusal remain explicit. |
+| True destination exhaustion follows an already completed Rapier segment | Native exact no-commit proof; Main guarded actual contact constraint; worker `constrain_motion` under original lease | Native repeated Water/Sand/mixed exhaustion tests establish material and contact rollback; the combined Workbench witness must separately establish real physical correction, actor clocks, native ACK and continued progression. Native supplied-pose tests alone do not establish physical recovery. |
+| Returning to a previously accepted pose can worsen an existing Rapier floor penetration | Explicit bounded `static_terrain_monotone_upward` policy for unchanged, pre-step, coplanar owned terrain | Actual bridge positives cover initial penetration and 96 repeated resting intervals; executable negatives cover new, foreign or replaced floors, positive-depth blockers and an overhead obstruction. Continuous coverage and radial monotonicity are independently reviewed implementation predicates. Ordinary guarded return remains the default. |
+| A refused, already executed excursion contains real contact that cannot be discarded | Private preallocated native contact journal and dedicated `Coordinator::constrain_motion` continuation | Original-only Fire and Water exposures survive two distinct responsible-body refusals, then commit and consume exactly once. Public queue, World revision and clocks remain unchanged before commit; forced journal capacity remains held. |
+| A broadphase query can miss newly inserted or moved collision blockers | Current Main collider roster plus direct shape sweep in `object_shard_physics_bridge.gd` | `test_object_shard_m4_constraint_bridge.gd` inserts endpoint, mid-path and rotational blockers after a real step. Each must refuse before physical mutation. Exact floor tangency and positive-depth collision are separate controls. |
+| Refusal snapshots previously lacked the rejecting predicate/commit state | Native bounded `motion_diagnostic`; runtime bounded recovery journal | Protocol tests reject missing proof, attempted composition, changed revisions, stale lease/serial, unrelated body changes, replayed actor sample and repeated same-body constraints. Success requires native ACK and actual pose echo. |
+
+The Fire validator and avoidable relocation-budget exhaustion are proven
+implementation defects with executable before/after witnesses. The old owner
+snapshots did not record the rejecting predicate, so they cannot prove that
+each owner failure took exactly the reconstructed path. Collision impulse or
+reference-frame overshoot beyond the supported actual envelope remains a
+distinct fail-closed condition, not silently relabeled a successful correction.
+
+## Independent review and development qualification
+
+Exactly three isolated specialist lanes were used: motion/Fire, dense-material
+ownership and independent qualification/delivery. Astra alone integrates and
+publishes the combined candidate. The qualification lane independently ran the
+original binary against actual Rapier fixtures and inspected the corrective
+protocol rather than accepting implementation authors' pass claims.
+
+Executed local development evidence currently includes:
+
+- Earlier displacement-source ASan/UBSan suites: coordinator 11,077; external Fire
+  7,261; contact 81,255; admission 28,092 — **127,685 checks, zero failures**.
+  These precede the contact-history continuation and full resident census;
+  they are retained development evidence, not the final combined native run.
+  LeakSanitizer was excluded in this local environment; an environment-related
+  LSan execution failure is retained and no new leak pass is claimed.
+- Independent reruns of the frozen coordinator and external Fire sanitizer
+  executables: **18,338 checks, zero failures**.
+- Original real Rapier Fire-on witness fails at interval 90, segment 361;
+  matching Fire-off cases progress. The Fire-corrected runtime passes six
+  tight/sparse cases, **12,805 checks, 2,880 completed physical segments and
+  2,880 genuine native applied-pose acknowledgements**. These use the official
+  Godot 4.7 engine and pinned Rapier 0.35.2.
+- Original moving dense-Water Workbench reconstruction fails with
+  `DestinationUnavailable` at native tick 119. This is a reconstruction of
+  the interaction, not the owner's tick-83 state.
+- Bounded collision-guard and value-only protocol negatives execute separately
+  from native conservation and end-to-end Workbench recovery evidence.
+  The final direct-shape guard passes **544 checks** including 96 consecutive
+  actual resting-contact intervals; the unchanged final fixture fails against
+  the prior guard (**164 checks, two failures**). The existing shared Main
+  bridge passes **18 checks**, and the contact-history protocol **58 checks**.
+- Combined contact-history native suites at `ac4ee56d`: coordinator 11,556,
+  external Fire 7,261, contact 81,255, admission 28,092, material census 22 —
+  **128,186 checks, zero failures**, ASan/UBSan with LeakSanitizer excluded.
+  This is a native-only result and grants no Rapier or Windows execution claim.
+- Principal independent rerun of the final coordinator and census binaries:
+  **11,578 checks, zero failures**, after comparing all **102** frozen native
+  input files byte-for-byte with the integrated source.
+- The final eight-case actual Workbench development run passes **4,590 checks,
+  zero failures in 84.317 seconds**, with **1,429 actual acknowledged local
+  recoveries**. It runs ordinary Water twice, mixed Sand/Water, one-body and
+  three-body complete destination exhaustion, thermal fragmentation, and
+  thermal fragments entering Water twice. Live pointer erosion, actor/native
+  clocks, contact-history commits, complete material census, pause and restore
+  are asserted. Every final hold reason is empty and recovery failures are zero.
+
+The development runtime used GCC 14 with explicitly allowed toolchain drift;
+it is not the portable Windows runtime or a substitute for the pinned hosted
+build. Earlier combined native library SHA-256:
+`a16c304d452591bf8210e130c7ca5b8134c14b445fbd567e72e9738d00c6891f`.
+It was built from local native integration `1fee6f7004b00586c6ad1d4612698338436ef226`.
+Scripts continue to be qualified at their separately captured input hashes.
+The contact-history and resident-census build is frozen at local integration
+`7e8bcc3a274910b9cf1828c1e21d750aaecbe39a`, library SHA-256
+`cdd1ac506e0cbe7df0b0a04f8e2f9c9034f3ce2fad36e5ab9d35251a25c8dc16`.
+The successful full development run uses that native library and physical
+bridge SHA-256 `22c902ba` (full digest in the physical audit). The independently
+reviewed physical audit preserves original failures and earlier incomplete
+development attempts rather than overwriting them with the successful result.
+
+## Evaluator, usability and five-minute owner route
+
+The focused delivery creates a **new complete archive**. It authenticates the
+sequence-17 base and reuses only its verified portable dependency substrate;
+the new source, native binary, original build receipts, focused assertions and
+manifest are source-bound. The previous evaluator and its portable userdata
+remain intact. A later entry will identify the actual hosted artifact and
+original/extracted qualification outcomes after they exist.
+
+The intended owner route is: verify; run the dedicated lava scene; run the
+dedicated moving Water impact; briefly try ordinary erasing/painting and the
+intact tower; collect diagnostics. The shipped guide must identify the exact
+candidate and distinguish the original eroded Owner Tower from the intact
+Multi-storey tower. Restore start means current authored edits; reselecting a
+named demonstration loads its original recipe. Neither is a live physics save.
+
+`WaitingForPhysicalReceipt` is an admission state while an actual pending
+interval drains. Its earlier owner observation alone does not establish a
+distinct persistent fault. The combined test measures painting-to-drained
+receipt latency, checks the edit queue, then pauses/resumes/restores and verifies
+fresh owner identity. An unresolved or excessive wait must be reported as such.
+
+## CI expenditure and remaining admission gates
+
+| State | Activity |
+|---|---|
+| Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
+| Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
+| Not yet executed at this source checkpoint | Hosted focused Linux/Windows matrix, exact candidate Windows build, complete archive and independent fresh Windows extraction. |
+| Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
+
+No hosted CI had been initiated at this checkpoint. The focused workflow adds
+six jobs (native, two platform builds, Linux, Windows package, independent
+Windows extraction); actual executed job durations and reruns must replace the
+pending status after completion. The original five-hour request is unchanged.
+Both `native.yml` and `gdextension.yml` previously included a temporary
+integration-branch push opt-in that bypassed Draft cost deferral. This mission
+removes only that branch from each push list. A parsed comparison against the
+intake proves every job and other trigger unchanged; independent review agrees.
+Full main/manual runs and all Ready/non-Draft admission requirements remain.
+Routine documentation checks remain independently applicable.
+
+Remaining gates are hosted source-bound combined focused regression success; pinned
+source-matched Windows delivery and independent extraction; physical retesting
+and explicit acceptance by the owner; the stable candidate's full applicable
+admission contract; and separately authorized Ready/merge/post-merge actions.
+Neither this working handover nor the preceding automated evidence grants any
+of those unexecuted gates.

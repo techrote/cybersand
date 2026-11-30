@@ -517,8 +517,10 @@ var _workbench_prepared_sample: int = -1
 # OBJECTSHARD-M4: exclusively the EXISTING Worker; no additional World, tick
 # or independent worker. Mutex holds copied transport values, never native refs.
 const M4_OWNER_QUEUE_LIMIT: int = 16
+const M4MotionRecovery = preload("res://scripts/object_shard_motion_recovery.gd")
 const M4_INVENTORY_INSPECTION_USEC: int = 15000000
 const M4_INVENTORY_MAX_PARCELS: int = 65536
+const M4_INVENTORY_MAX_RESIDENT_CELLS: int = 4194304
 var _m4_attach_requested: bool = false
 var _m4_live: bool = false # worker-owned
 var _m4_world_generation: int = -1 # worker-owned
@@ -541,6 +543,12 @@ var _m4_last_port_generation: int = 0 # mutex-owned admission fence
 var _m4_owner_busy: bool = false # mutex-owned; excludes a physics permit during native work
 var _m4_motion_lease: int = 0 # mutex-owned exact-frame permit; zero means no Main interval
 var _m4_motion_lease_serial: int = 0
+# A native-authenticated reversible displacement refusal keeps its physical
+# lease. Only a separately read, constrained pose may resolve that one control;
+# no second ordinary/GCR sample or actor effects are applied by this path.
+var _m4_constraint_rejection: Dictionary = {} # mutex owned
+var _m4_constrained_bodies: Dictionary = {} # mutex owned, at most sixteen per segment
+var _m4_constraint_controls: int = 0
 var _m4_interval_tick_due: bool = false # a completed physical interval still awaits its owner tick
 var _m4_interval_step_serial: int = 0
 var _m4_interval_sample: Dictionary = {} # exact ordinary publication pinned by a completed lease
@@ -1695,6 +1703,8 @@ func object_shard_owner_profile() -> Dictionary:
 		"frame_copy_usec":_m4_frame_copy_usec,"frame_copy_max_usec":_m4_frame_copy_max_usec,
 		"segment_service_turns":_m4_segment_service_turns,"segment_idle_polls":_m4_segment_idle_polls,
 		"compact_motion_receipts":_m4_compact_motion_receipts,"full_motion_publications":_m4_full_motion_publications,
+		"constraint_controls":_m4_constraint_controls,
+		"constraint_rejection_serial":_m4_constraint_rejection.get("serial",0),
 		"snapshot_scope":"native coordinator snapshot plus Godot dictionary and packed-array marshalling",
 		"frame_copy_scope":"Main copied publication including mutex wait; excludes control receipt copy",
 		"counter_scope":"cumulative ordinary worker lifetime",
@@ -1789,6 +1799,7 @@ func _m4_consume_inventory_inspection() -> void:
 			if before[key]!=request.source.get(key): error = "InventoryNativeSourceChanged"
 		if error.is_empty():
 			var captured: Dictionary = _world.object_shard_snapshot(true)
+			var census: Dictionary = _world.inspect_material_census(M4_INVENTORY_MAX_RESIDENT_CELLS)
 			var water: Dictionary = _world.water_experiment_observation(Vector2i.ZERO,_workbench_extent)
 			var parcels: PackedFloat64Array = _world.inspect_ballistic_parcels(M4_INVENTORY_MAX_PARCELS)
 			var spray: Dictionary = _world.get_water_spray()
@@ -1797,6 +1808,8 @@ func _m4_consume_inventory_inspection() -> void:
 			result["native_after"] = after
 			if before!=after: error = "InventoryNativeSourceChanged"
 			elif not captured.get("ok",false) or not spray.get("healthy",false) or _world.has_failed(): error = "InventoryNativeReadRefused"
+			elif census.get("ok") != true or census.get("schema") != "resident-material-census-v1" \
+				or int(census.get("tick",-1)) != int(request.source.tick): error = "InventoryResidentCensusIncomplete"
 			elif int(captured.get("tick",-1))!=int(request.source.tick) or int(water.get("tick",-1))!=int(request.source.tick): error = "InventoryNativeTickChanged"
 			elif int(captured.get("session",-1))!=int(request.source.session) \
 				or int(captured.get("world_incarnation",-1))!=int(request.source.world_incarnation): error = "InventoryNativeOwnerChanged"
@@ -1806,6 +1819,7 @@ func _m4_consume_inventory_inspection() -> void:
 			if error.is_empty():
 				captured.erase("world_rgba") # Raw material bytes are the independent witness; do not transfer redundant display pixels.
 				result["raw_snapshot"] = captured
+				result["resident_material_census"] = census
 				result["water_observation"] = water
 				result["ballistic_parcels"] = parcels
 				result["water_spray"] = spray
@@ -1816,7 +1830,7 @@ func _m4_consume_inventory_inspection() -> void:
 	result["ok"] = error.is_empty()
 	result["outcome"] = "InventoryInspected" if error.is_empty() else error
 	if not error.is_empty():
-		for key: String in ["raw_snapshot","water_observation","ballistic_parcels","water_spray"]: result.erase(key)
+		for key: String in ["raw_snapshot","resident_material_census","water_observation","ballistic_parcels","water_spray"]: result.erase(key)
 	_m4_inventory_result = result
 	_m4_inventory_request.clear()
 	_m4_inventory_inflight = false
@@ -1850,12 +1864,16 @@ func object_shard_acquire_motion(expected: Dictionary) -> Dictionary:
 	return result
 
 func object_shard_submit_owner_control(command: String, values: Dictionary) -> Dictionary:
-	if command not in ["prepare","acknowledge","accept_motion","retire","complete_motion","prepare_reabsorb"]:
+	if command not in ["prepare","acknowledge","accept_motion","constrain_motion","retire","complete_motion","prepare_reabsorb"]:
 		return {"ok":false,"outcome":"UnsupportedM4Control"}
 	_mutex.lock()
 	var valid: bool = bool(_m4_capabilities.get("native_attached",false)) and _m4_held.is_empty() and _m4_control_queue.size() < M4_OWNER_QUEUE_LIMIT and _m4_control_results.size() < M4_OWNER_QUEUE_LIMIT and values.get("world_generation") == _m4_capabilities.get("world_generation") and values.get("shard_session") == _m4_capabilities.get("shard_session") and values.get("world_incarnation") == _m4_capabilities.get("world_incarnation")
 	if valid and _m4_motion_lease > 0:
-		valid = command in ["accept_motion","complete_motion"] and int(values.get("motion_lease",0))==_m4_motion_lease
+		valid = command in ["accept_motion","constrain_motion","complete_motion"] and int(values.get("motion_lease",0))==_m4_motion_lease
+	if valid and not _m4_constraint_rejection.is_empty():
+		valid = command == "constrain_motion"
+	if valid and command == "constrain_motion":
+		valid = _m4_constraint_request_valid(values)
 	var completion_sample: Dictionary = {}
 	var completion_usables: Array = []
 	var completion_effects: Array = []
@@ -1942,6 +1960,8 @@ func _m4_retire_owner(reason: String) -> void:
 	_m4_physics_ready = false
 	_m4_motion_barrier = false
 	_m4_motion_lease = 0
+	_m4_constraint_rejection.clear()
+	_m4_constrained_bodies.clear()
 	_m4_interval_tick_due = false
 	_m4_interval_step_serial = 0
 	_m4_interval_sample.clear()
@@ -2026,6 +2046,25 @@ func _m4_publish_owner() -> void:
 	_m4_last_frame = frame
 	_mutex.unlock()
 
+func _m4_constraint_request_valid(values: Dictionary) -> bool:
+	# Called while the mutex is held, or exclusively by the native owner after
+	# it has taken the queued command. The captured rejection is authoritative.
+	if _m4_motion_lease <= 0 or _m4_constraint_rejection.is_empty() \
+		or values.get("rejected_control_serial") != _m4_constraint_rejection.get("serial") \
+		or values.get("motion_lease") != _m4_motion_lease \
+		or values.get("final_segment") != _m4_constraint_rejection.get("final_segment") \
+		or not values.get("workbench_sample", {}) is Dictionary \
+		or not values.get("workbench_sample", {}).is_empty():
+		return false
+	var receipt: Dictionary = _m4_constraint_rejection.get("result", {})
+	if not M4MotionRecovery.reversible_displacement(receipt): return false
+	var proof: Dictionary = receipt.motion_diagnostic
+	var id: int = int(proof.before.id)
+	if _m4_constrained_bodies.has(id) or _m4_constrained_bodies.size() >= M4MotionRecovery.MAX_CONSTRAINTS_PER_SEGMENT:
+		return false
+	return values.get("poses") is Array and M4MotionRecovery.constrained_poses(
+		_m4_constraint_rejection.get("poses", []), values.poses, proof,str(values.get("constraint_policy","previous_native_pose")))
+
 func _m4_drain_controls(segment_only: bool = false) -> void:
 	if not _m4_live:
 		return
@@ -2037,7 +2076,7 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 	if segment_only:
 		# Transfer just the ordered segment prefix. Completion remains on the
 		# full ordinary worker path that consumes its pinned actor work/tick.
-		while not _m4_control_queue.is_empty() and _m4_control_queue[0].command == "accept_motion":
+		while not _m4_control_queue.is_empty() and _m4_control_queue[0].command in ["accept_motion","constrain_motion"]:
 			pending.append(_m4_control_queue.pop_front())
 	else:
 		pending = _m4_control_queue.duplicate(true)
@@ -2050,9 +2089,11 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 		var command: String = str(row.command)
 		var values: Dictionary = row.values
 		var result: Dictionary = {"ok":false,"outcome":"M4ControlRefused"}
-		if _m4_motion_lease > 0 and (command not in ["accept_motion","complete_motion"] \
+		if _m4_motion_lease > 0 and (command not in ["accept_motion","constrain_motion","complete_motion"] \
 			or int(values.get("motion_lease",0))!=_m4_motion_lease):
 			result = {"ok":false,"outcome":"MotionLeaseOwnsNativeFrame"}
+		elif not _m4_constraint_rejection.is_empty() and command != "constrain_motion":
+			result = {"ok":false,"outcome":"UnresolvedPhysicalConstraint"}
 		elif command == "prepare":
 			result = _world.object_shard_prepare_next()
 		elif command == "prepare_reabsorb":
@@ -2063,6 +2104,9 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 			result = _world.object_shard_acknowledge(values.get("receipt",{}))
 		elif command == "accept_motion":
 			if _m4_motion_lease > 0 and int(values.get("motion_lease",0)) == _m4_motion_lease:
+				_mutex.lock()
+				_m4_constrained_bodies.clear()
+				_mutex.unlock()
 				var sample: Dictionary = values.get("workbench_sample",{})
 				if sample.is_empty() and _workbench_sample.get("bodies",[]).is_empty():
 					sample = _workbench_sample
@@ -2071,6 +2115,25 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 					and _world.has_method(&"object_shard_accept_workbench_motion"):
 					result = _world.object_shard_accept_workbench_motion(values.get("poses",[]),
 						sample.states,sample.geometry,sample.bodies,sample.session,sample.epoch)
+		elif command == "constrain_motion":
+			_mutex.lock()
+			var constraint_valid: bool = _m4_constraint_request_valid(values)
+			var responsible: int = 0
+			if constraint_valid:
+				responsible = int(_m4_constraint_rejection.result.motion_diagnostic.before.id)
+				_m4_constrained_bodies[responsible] = true
+				_m4_constraint_controls += 1
+			_mutex.unlock()
+			if constraint_valid and _world.has_method(&"object_shard_constrain_motion"):
+				# The failed segment already installed its actual immutable actor
+				# occupancy. Keep that state and every previous effect exactly once.
+				# The dedicated native continuation also preserves the original
+				# actual contact excursion and samples the real correction once.
+				result = _world.object_shard_constrain_motion(values.poses,
+					str(values.get("constraint_policy","previous_native_pose")))
+				result["workbench_sample_preserved"] = true
+				result["resolved_control_serial"] = values.rejected_control_serial
+				result["constraint_body_id"] = responsible
 		elif command == "retire":
 			_m4_retire_owner("ExplicitM4Retirement")
 			result = {"ok":not _m4_live,"outcome":"M4OwnerRetired" if not _m4_live else "LiveInventoryRetirementRefused"}
@@ -2129,7 +2192,12 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 		if _m4_live and not compact_motion:
 			_m4_publish_owner()
 		_mutex.lock()
-		if command == "accept_motion":
+		if command in ["accept_motion","constrain_motion"]:
+			if M4MotionRecovery.reversible_displacement(result):
+				_m4_constraint_rejection = {"serial":row.serial,"result":result.duplicate(true),
+					"poses":values.get("poses",[]).duplicate(true),"final_segment":values.get("final_segment")}
+			elif result.get("ok", false):
+				_m4_constraint_rejection.clear()
 			if compact_motion: _m4_compact_motion_receipts += 1
 			else: _m4_full_motion_publications += 1
 		if _m4_control_results.size() == M4_OWNER_QUEUE_LIMIT:
@@ -2146,7 +2214,7 @@ func _m4_drain_controls(segment_only: bool = false) -> void:
 static func _m4_compact_motion_eligible(command: String, values: Dictionary, result: Dictionary) -> bool:
 	# Final segments, failed/unapplied receipts, legacy packets and incomplete
 	# native readbacks always retain their full presentation/diagnostic frame.
-	return command == "accept_motion" and values.get("final_segment") is bool \
+	return command in ["accept_motion","constrain_motion"] and values.get("final_segment") is bool \
 		and values.final_segment == false and result.get("ok") == true and result.get("applied") == true \
 		and result.get("pose_echo_contract") == "bounded-owner-readback-v1" \
 		and result.get("pose_echo_complete") == true and result.get("applied_pose_echoes") is Array
@@ -2164,7 +2232,7 @@ func _m4_service_leased_segments() -> bool:
 		and not _world_change_inflight and not _reset_requested and _lab_request.is_empty() \
 		and not _persistent_lease and _pending_physical_liquid.is_empty()
 	var has_segments: bool = eligible and not _m4_control_queue.is_empty() \
-		and _m4_control_queue[0].command == "accept_motion"
+		and _m4_control_queue[0].command in ["accept_motion","constrain_motion"]
 	if eligible and not _m4_control_queue.is_empty() and not has_segments: eligible = false
 	if eligible and has_segments: _m4_owner_busy = true
 	if eligible and not has_segments: _m4_segment_idle_polls += 1

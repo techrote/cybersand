@@ -1,0 +1,941 @@
+{
+  "schema": "objectshard-m4-resilience-motion-audit-v1",
+  "created_utc": "2026-11-30T04:42:44.640689+00:00",
+  "specialist": "A / motion integrity",
+  "disposition": "Draft/HOLD; no owner acceptance, final admission or merge claim",
+  "owner_evidence": {
+    "issue": 803,
+    "record_file": "/workspace/scratch/6a8f33b896e6/owner-issue-803.md",
+    "sha256": "5d505fb390dd8d0bbc39efd8f681bae8b31ad0071d35c5a2f720c1f741ce1dc6",
+    "application": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "runtime_publication": "3c62b816b41e9591209ae2b19338832f46955ab4",
+    "artifact": "15329478878",
+    "witness_a": {
+      "tick": 761,
+      "native_outcome": "Unsupported",
+      "hold": "NativeControlRefused:motion",
+      "bodies": 4,
+      "masses_approx": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "leading_angular_velocity_approx": -32,
+      "scope": "Owner snapshot, not deterministic replay. Original rejecting predicate was not captured."
+    }
+  },
+  "proven_reconstruction_cause": {
+    "file": "native/src/object_shard_fire.inc",
+    "function": "Coordinator::capture_fire_ignition",
+    "defect": "Presence of any World Fire selected a legacy fixed-angle/full-storage-origin sweep after the actual motion had passed the shared COM/small-fragment envelope. Sparse retained Empty storage also distorted interpolation.",
+    "correction": "Use the same contact::motion_domain, motion_envelope, plan_sweep and COM-reference interpolation as native motion admission and Water capture.",
+    "unchanged": "Translation/corner/sample/body/geometry budgets, physical readback authority, Fire law, native material ownership.",
+    "owner_causality_limit": "Reconstructed cause is proven executable and consistent with Witness A. The owner snapshot cannot retrospectively prove this exact original predicate."
+  },
+  "commits": {
+    "cf79f4f9": "cf79f4f9f9d39a10dc6f74a39a2875e155a72735",
+    "683a3dea": "683a3deaec1d91b3d36077817d59c957ed160154",
+    "b66124f2": "b66124f29154aa33344f107f9c824cf4e88457ee",
+    "ddc4df2e": "ddc4df2efa547d7561a438027a9d6caab5b72754",
+    "4edac9b6": "4edac9b6d5b1ac432a1cd93fdaaa18ad32f5b81c",
+    "9829c0cf": "9829c0cfa0815ae692d6926430074754beb265ac"
+  },
+  "native_campaigns": [
+    {
+      "name": "baseline-corrected-fixture",
+      "summary": "/workspace/scratch/6a8f33b896e6/motion-evidence/baseline-corrected-fixture/summary.json",
+      "summary_sha256": "9debbc5b5b122c09b599fda73bef0f9f9a9b8f8af9eccc03fdba2c9ab11c8bb7",
+      "status": "failed",
+      "checks_reported": 6313,
+      "failures_reported": 4,
+      "input_digest": "9b3f5913758fc185a371eac2f5ca2229c637b70e343d92705f4f65498c1e8cc7",
+      "sanitizers": false,
+      "leak_sanitizer": false,
+      "elapsed_seconds": 23.634288115999993,
+      "suites": {
+        "external_fire": {
+          "checks": 6313,
+          "failures": 4
+        }
+      }
+    },
+    {
+      "name": "corrected",
+      "summary": "/workspace/scratch/6a8f33b896e6/motion-evidence/corrected/summary.json",
+      "summary_sha256": "ca4f10ac0c40243a68fc5b7024d149b8f12b25da80d17e148d05ebe1a3d5c01b",
+      "status": "passed",
+      "checks_reported": 98409,
+      "failures_reported": 0,
+      "input_digest": "522a6c97fb3307964c07841a08e68478f357c5c55717e18a3c3b71ae1c643262",
+      "sanitizers": false,
+      "leak_sanitizer": false,
+      "elapsed_seconds": 36.987545759,
+      "suites": {
+        "contact": {
+          "checks": 81255,
+          "failures": 0
+        },
+        "coordinator": {
+          "checks": 9989,
+          "failures": 0
+        },
+        "external_fire": {
+          "checks": 7165,
+          "failures": 0
+        }
+      }
+    },
+    {
+      "name": "sanitized",
+      "summary": "/workspace/scratch/6a8f33b896e6/motion-evidence/sanitized/summary.json",
+      "summary_sha256": "59bff34fda4223d3ae90de4b62ee4532527bdd80daa06b5d7fae7e593e9dcb65",
+      "status": "passed",
+      "checks_reported": 88516,
+      "failures_reported": 0,
+      "input_digest": "df374578767d9d7edc1cac760a3d52d85f03657e96987b162c823bebd5ff5ffb",
+      "sanitizers": true,
+      "leak_sanitizer": false,
+      "elapsed_seconds": 111.38796300000001,
+      "suites": {
+        "contact": {
+          "checks": 81255,
+          "failures": 0
+        },
+        "external_fire": {
+          "checks": 7261,
+          "failures": 0
+        }
+      }
+    }
+  ],
+  "independent_actual_fire": [
+    {
+      "executor": "C",
+      "log": "/workspace/scratch/6a8f33b896e6/qualification-evidence/baseline/fire.log",
+      "log_sha256": "d088711e2669d4641268f96ab5718621e6ef099a960ac933f9b1ceea0cc3efb4",
+      "checks": 7596,
+      "actual_physical_segments": 1801,
+      "native_pose_acknowledgements": 1800,
+      "schema": "objectshard-m4-resilience-fire-v1",
+      "scope": "independent Fire off/on negative control; tight and endpoint-eroded parents; actual native ownership plus natural Rapier ledge impact; no exact owner replay claimed",
+      "failures": [
+        "every real solver segment has its exact native applied-pose receipt",
+        "gravity fall, ledge impact and post-impact motion complete 120 native intervals",
+        "native acknowledgements cover genuine collision-induced rotation beyond old ceiling"
+      ],
+      "cases": [
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372008048294425,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007964408343,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007880522265,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 90,
+          "healthy": false,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.0326615013182163,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007796636183,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": true
+        }
+      ]
+    },
+    {
+      "executor": "C",
+      "log": "/workspace/scratch/6a8f33b896e6/qualification-evidence/fire-fixed/fire.log",
+      "log_sha256": "8407b6b9b8be1b03078496278ddae8156c8dbcaf3f6bfced2ec92d2068421119",
+      "checks": 12805,
+      "actual_physical_segments": 2880,
+      "native_pose_acknowledgements": 2880,
+      "schema": "objectshard-m4-resilience-fire-v1",
+      "scope": "independent Fire off/on negative control; tight and endpoint-eroded parents; actual native ownership plus natural Rapier ledge impact; no exact owner replay claimed",
+      "failures": [],
+      "cases": [
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007997962777,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007914076695,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007830190617,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007746304535,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": true
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007662418457,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": true
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007578532375,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": true
+        }
+      ]
+    }
+  ],
+  "bridge_campaigns": [
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-01.log",
+      "log_sha256": "f833a293e7000835f521a484777454c257c786016aa7b0f209be876fbed1d564",
+      "checks": 83,
+      "failures": [
+        "current blocker rejects correction: previous_pose { \"ok\": true, \"outcome\": \"RealMaterialConstraintReadback\", \"session\": 8104, \"main_step_serial\": 1, \"poses\": [{ \"session\": 8104, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }], \"constraint\": { \"id\": 1, \"main_step_serial\": 1, \"before\": { \"session\": 8104, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 1, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 480.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }, \"attempted\": { \"session\": 8104, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 2, \"x\": 32.0, \"y\": 30.0016918182373, \"rotation\": 0.0, \"vx\": 480.0, \"vy\": 0.65000003576279, \"angular_velocity\": 0.0, \"sleeping\": false }, \"guard\": { \"ok\": true, \"outcome\": \"CurrentRapierSweptConstraintClear\", \"queries\": 5, \"translation\": 2.00000071525574, \"rotation\": 0.0, \"corner_travel\": 2.00000071525574, \"rotation_margin\": 0.0 }, \"action\": \"perfectly_inelastic_material_exclusion\", \"physical_steps_advanced\": 0, \"actor_effects_replayed\": false, \"geometry_revision\": 1, \"corrected\": { \"session\": 8104, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }, \"correction_origin_travel\": 2.00000071525574 } }",
+        "blocked correction is entirely pre-mutation",
+        "current blocker rejects correction: middle_of_reverse_path { \"ok\": true, \"outcome\": \"RealMaterialConstraintReadback\", \"session\": 8105, \"main_step_serial\": 1, \"poses\": [{ \"session\": 8105, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }], \"constraint\": { \"id\": 1, \"main_step_serial\": 1, \"before\": { \"session\": 8105, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 1, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 480.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }, \"attempted\": { \"session\": 8105, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 2, \"x\": 32.0, \"y\": 30.0016918182373, \"rotation\": 0.0, \"vx\": 480.0, \"vy\": 0.65000003576279, \"angular_velocity\": 0.0, \"sleeping\": false }, \"guard\": { \"ok\": true, \"outcome\": \"CurrentRapierSweptConstraintClear\", \"queries\": 5, \"translation\": 2.00000071525574, \"rotation\": 0.0, \"corner_travel\": 2.00000071525574, \"rotation_margin\": 0.0 }, \"action\": \"perfectly_inelastic_material_exclusion\", \"physical_steps_advanced\": 0, \"actor_effects_replayed\": false, \"geometry_revision\": 1, \"corrected\": { \"session\": 8105, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }, \"correction_origin_travel\": 2.00000071525574 } }",
+        "blocked correction is entirely pre-mutation",
+        "current blocker rejects correction: rotating_arc { \"ok\": true, \"outcome\": \"RealMaterialConstraintReadback\", \"session\": 8106, \"main_step_serial\": 1, \"poses\": [{ \"session\": 8106, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }], \"constraint\": { \"id\": 1, \"main_step_serial\": 1, \"before\": { \"session\": 8106, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 1, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 30.0, \"sleeping\": false }, \"attempted\": { \"session\": 8106, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 2, \"x\": 30.1091003417969, \"y\": 29.2577838897705, \"rotation\": 0.1249593347311, \"vx\": 0.0, \"vy\": 0.65000003576279, \"angular_velocity\": 30.0, \"sleeping\": false }, \"guard\": { \"ok\": true, \"outcome\": \"CurrentRapierSweptConstraintClear\", \"queries\": 2, \"translation\": 0.0016918182373, \"rotation\": -0.1249593347311, \"corner_travel\": 0.75404663747992, \"rotation_margin\": 0.18808870017529 }, \"action\": \"perfectly_inelastic_material_exclusion\", \"physical_steps_advanced\": 0, \"actor_effects_replayed\": false, \"geometry_revision\": 1, \"corrected\": { \"session\": 8106, \"id\": 1, \"generation\": 1, \"body_generation\": 1, \"geometry_revision\": 1, \"geometry_digest\": \"constraint-1\", \"pose_serial\": 3, \"x\": 30.0, \"y\": 30.0, \"rotation\": 0.0, \"vx\": 0.0, \"vy\": 0.0, \"angular_velocity\": 0.0, \"sleeping\": false }, \"correction_origin_travel\": 0.75019174814224 } }",
+        "blocked correction is entirely pre-mutation",
+        "positive-depth floor penetration refuses with zero added margin"
+      ],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "failed",
+      "note": "First body_test_motion/BVH approach failed collision negative controls and was replaced, not waived."
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-03.log",
+      "log_sha256": "4dc8e9be3e9114c6a69b467597aed896e624ee5d1eb03997e28dd0921dfb3e02",
+      "checks": 84,
+      "failures": [],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "passed",
+      "note": ""
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-06.log",
+      "log_sha256": "1aa33be49a49374b7b6ac14e16383bcb6f516280667e316bf8c387c6be349160",
+      "checks": 114,
+      "failures": [],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "passed",
+      "note": ""
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-08.log",
+      "log_sha256": "27c6c82be7a406ebc45979a65537ff005a85f44f2da02f4385d484c021100185",
+      "checks": 134,
+      "failures": [],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "passed",
+      "note": ""
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/shared-bridge-final.log",
+      "log_sha256": "01be1aed478760bb270ad4544ece33ed8d791f1e58b8ba36d1536660d8a62d7f",
+      "checks": 18,
+      "failures": [],
+      "schema": "objectshard-m4-existing-main-rapier-v1",
+      "scope": "real single Main-owned Rapier space: fall/contact/readback/retirement; no claim of native material integration",
+      "status": "passed",
+      "note": ""
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-09-jitter-baseline.log",
+      "log_sha256": "db571da4f97ad83540a8de3ac91a590db1bca2a6ba8c96b385791027f7892fcd",
+      "checks": 143,
+      "failures": [
+        "repeated actual floor constraint remains usable 2: { \"ok\": false, \"outcome\": \"MaterialConstraintCollision\", \"queries\": 1, \"pieces\": 1, \"collider\": 163, \"shape\": 0, \"piece\": 1, \"rotation_margin\": 0.00003397603803, \"manual_steps\": 1, \"upward_target_refusal\": \"NoExistingTopPlanePenetration\" }",
+        "ninety-six real resting contact intervals recover without accumulated projection error"
+      ],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "failed",
+      "note": "Original new frame fixture before correction: interval 1 physically escapes to y419; next genuine Rapier interval yields angle 2.00032150132756e-6 and x173.000091552734, rejected because previous native pose is exactly tangent. Original log retained. The fixture was expanded after this run; frozen identical final-fixture baseline comparison is recorded separately below."
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-11-jitter-baseline-final-fixture.log",
+      "log_sha256": "ed2fe133ffcf9d48775d1be2ce632c6589fc9c4d030ca211cf64a8044d47f984",
+      "checks": 164,
+      "failures": [
+        "repeated actual floor constraint remains usable 2: { \"ok\": false, \"outcome\": \"MaterialConstraintCollision\", \"queries\": 1, \"pieces\": 1, \"collider\": 163, \"shape\": 0, \"piece\": 1, \"rotation_margin\": 0.00003397603803, \"manual_steps\": 1, \"upward_target_refusal\": \"NoExistingTopPlanePenetration\" }",
+        "repeated real contact reaches expected bounded outcome: existing"
+      ],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "failed",
+      "execution_inputs": {
+        "source_commit": "9829c0cfa0815ae692d6926430074754beb265ac",
+        "application_bridge_from": "4edac9b6",
+        "script_bytes_sha256": {
+          "godot/scripts/object_shard_physics_bridge.gd": "e04d5383c26ef174e4852060c1d4dfc4b96dcd4eefea9f0d1a283b1356624ea4",
+          "godot/tests/test_object_shard_m4_constraint_bridge.gd": "14b1da90f23d6a7a102a771f56c81c03cdd5a8a9b00f03503c04b94f9c708b7e",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "godot",
+          "--script",
+          "res://tests/test_object_shard_m4_constraint_bridge.gd"
+        ],
+        "returncode": 1,
+        "checks": 164,
+        "failures": [
+          "repeated actual floor constraint remains usable 2: { \"ok\": false, \"outcome\": \"MaterialConstraintCollision\", \"queries\": 1, \"pieces\": 1, \"collider\": 163, \"shape\": 0, \"piece\": 1, \"rotation_margin\": 0.00003397603803, \"manual_steps\": 1, \"upward_target_refusal\": \"NoExistingTopPlanePenetration\" }",
+          "repeated real contact reaches expected bounded outcome: existing"
+        ],
+        "log_sha256": "ed2fe133ffcf9d48775d1be2ce632c6589fc9c4d030ca211cf64a8044d47f984"
+      },
+      "execution_inputs_path": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-11-jitter-baseline-final-fixture-inputs.json",
+      "execution_inputs_sha256": "c14b4566d7ba2829cf5c85064b79c65ee092f0a55312416aa43df3dd22c9f281",
+      "note": "Identical committed final test bytes and shared validator/runtime/engine; only application bridge differs between paired baseline and correction. Real Rapier motion uses explicit supplied native refusal fixtures; no native displacement result is manufactured or claimed.",
+      "repeated_floor_results": [
+        {
+          "case": "repeated-floor-frame-existing",
+          "completed": 1,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8116,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "MaterialConstraintCollision",
+            "target_policy": null,
+            "corrected": null,
+            "guard_refusal": {
+              "collider": 163,
+              "shape": 0,
+              "piece": 1,
+              "rotation_margin": 3.39760380328306e-05,
+              "upward_target_refusal": "NoExistingTopPlanePenetration"
+            },
+            "monotone_escape": null
+          }
+        },
+        {
+          "case": "repeated-floor-frame-new_blocker",
+          "completed": 1,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8117,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "MaterialConstraintCollision",
+            "target_policy": null,
+            "corrected": null,
+            "guard_refusal": {
+              "collider": 195,
+              "shape": 0,
+              "piece": 1,
+              "rotation_margin": 3.39760380328306e-05,
+              "upward_target_refusal": "NoExistingTopPlanePenetration"
+            },
+            "monotone_escape": null
+          }
+        },
+        {
+          "case": "repeated-floor-frame-late_replacement",
+          "completed": 1,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8118,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "MaterialConstraintCollision",
+            "target_policy": null,
+            "corrected": null,
+            "guard_refusal": {
+              "collider": 255,
+              "shape": 0,
+              "piece": 1,
+              "rotation_margin": 3.39760380328306e-05,
+              "upward_target_refusal": "UnqualifiedExistingTerrain"
+            },
+            "monotone_escape": null
+          }
+        }
+      ]
+    },
+    {
+      "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-12-jitter-qualified.log",
+      "log_sha256": "e9bb9cd19660830ab837ba785210c0eb83c7494b9253f7f52fd8235117a7790b",
+      "checks": 544,
+      "failures": [],
+      "schema": "objectshard-m4-constraint-bridge-v1",
+      "scope": "actual Rapier sweep guard and physical readback with explicit supplied native-proof values; no native material recovery or ordinary Workbench acceptance claim",
+      "status": "passed",
+      "execution_inputs": {
+        "source_commit": "9829c0cfa0815ae692d6926430074754beb265ac",
+        "application_bridge_from": "9829c0cf",
+        "script_bytes_sha256": {
+          "godot/scripts/object_shard_physics_bridge.gd": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+          "godot/tests/test_object_shard_m4_constraint_bridge.gd": "14b1da90f23d6a7a102a771f56c81c03cdd5a8a9b00f03503c04b94f9c708b7e",
+          "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+          "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56"
+        },
+        "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "argv": [
+          "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "godot",
+          "--script",
+          "res://tests/test_object_shard_m4_constraint_bridge.gd"
+        ],
+        "returncode": 0,
+        "checks": 544,
+        "failures": [],
+        "log_sha256": "e9bb9cd19660830ab837ba785210c0eb83c7494b9253f7f52fd8235117a7790b"
+      },
+      "execution_inputs_path": "/workspace/scratch/6a8f33b896e6/motion-evidence/constraint-bridge-12-jitter-qualified-inputs.json",
+      "execution_inputs_sha256": "3823a638ef6f00f706ec8d8a75c6aec90b0aae52ed3d4e4a70bae8e5bf0dc2de",
+      "note": "Identical committed final test bytes and shared validator/runtime/engine; only application bridge differs between paired baseline and correction. Real Rapier motion uses explicit supplied native refusal fixtures; no native displacement result is manufactured or claimed.",
+      "repeated_floor_results": [
+        {
+          "case": "repeated-floor-frame-existing",
+          "completed": 96,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8116,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "RealMaterialConstraintReadback",
+            "target_policy": "static_terrain_monotone_upward",
+            "corrected": {
+              "angular_velocity": 0.0,
+              "body_generation": 1,
+              "generation": 1,
+              "geometry_digest": "constraint-1",
+              "geometry_revision": 1,
+              "id": 1,
+              "pose_serial": 5,
+              "rotation": 0.0,
+              "session": 8116,
+              "sleeping": false,
+              "vx": 0.0,
+              "vy": 0.0,
+              "x": 173.0,
+              "y": 418.0
+            },
+            "guard_refusal": {},
+            "monotone_escape": {
+              "actual_penetration": 9.1552734375e-05,
+              "continuous_floor_x": [
+                164.02942276001,
+                231.970623016357
+              ],
+              "endpoint_positive_penetration": false,
+              "floor_y": 464.0,
+              "minimum_outward_point_travel": 0.999993083080184,
+              "native_before_penetration": 0.0,
+              "new_contacts": false,
+              "normal": [
+                0.0,
+                -1.0
+              ],
+              "normal_travel": 1.00006103515625,
+              "policy": "static_terrain_monotone_upward",
+              "rotation_travel_bound": 6.79520760656612e-05,
+              "static_geometry_precedes_step": 2,
+              "target_rotation": 0.0,
+              "target_x": 173.0,
+              "target_y": 418.0,
+              "terrain": [
+                {
+                  "digest": "frame-left-floor",
+                  "id": 1,
+                  "installed_after_step": 0,
+                  "revision": 1
+                },
+                {
+                  "digest": "frame-right-floor",
+                  "id": 2,
+                  "installed_after_step": 0,
+                  "revision": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "repeated-floor-frame-new_blocker",
+          "completed": 1,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8117,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "MaterialConstraintCollision",
+            "target_policy": null,
+            "corrected": null,
+            "guard_refusal": {
+              "collider": 798,
+              "shape": 0,
+              "piece": 2,
+              "rotation_margin": 1.13253460109435e-05
+            },
+            "monotone_escape": null
+          }
+        },
+        {
+          "case": "repeated-floor-frame-late_replacement",
+          "completed": 1,
+          "second_interval": {
+            "attempted": [
+              {
+                "angular_velocity": -3.79958728444763e-05,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_digest": "constraint-1",
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 4,
+                "rotation": 2.00032150132756e-06,
+                "session": 8118,
+                "sleeping": false,
+                "vx": -0.000824194343294948,
+                "vy": -1.47368108827095e-08,
+                "x": 173.000091552734,
+                "y": 419.0
+              }
+            ],
+            "outcome": "MaterialConstraintCollision",
+            "target_policy": null,
+            "corrected": null,
+            "guard_refusal": {
+              "collider": 841,
+              "shape": 0,
+              "piece": 1,
+              "rotation_margin": 3.39760380328306e-05,
+              "upward_target_refusal": "UnqualifiedExistingTerrain"
+            },
+            "monotone_escape": null
+          }
+        }
+      ]
+    }
+  ],
+  "bridge_policy": {
+    "previous_native_pose": "Real dynamic RID transform and velocities are constrained only after explicit native precommit/rollback/contact-history proof; fresh full RID readback and serial, no solver step, no actor replay.",
+    "collision_guard": "Complete Main collider roster plus native structures and terrain; exact current RID transforms and supported shape geometry; pairwise Rapier narrowphase bypasses stale BVH. Midpoint-oriented rectangles inflated by R*half-angle enclose every material point along each COM-chord piece.",
+    "static_terrain_monotone_upward": "Only unchanged native-owned pre-capture axis-aligned terrain; same-height floor covers complete conservative swept x range; directed grid-aligned upward target preserves native x/angle; COM upward travel >= R*angle proves no material point increases penetration; final support clears floor. Every other collider remains strict. Resting-jitter extension permits a previous native pose already tangent/clear only when the current actual body penetrates that same qualified plane. Select the smallest extra upward grid clearance needed by the unchanged radial monotonicity inequality, then recheck endpoint, <=4-cell native ascent, actual motion envelope, full sweep and all foreign/new blockers. Unchanged target uses previous_native_pose policy.",
+    "limits": {
+      "constraints_per_segment": 16,
+      "distinct_body_once": true,
+      "sweep_pieces": 16,
+      "collider_roster": 4625,
+      "installed_shapes": 65536,
+      "nearby_pairs": 65536
+    },
+    "negative_controls": [
+      "missing native proof",
+      "stale step",
+      "changed native geometry",
+      "missing Main count namespace",
+      "roster capacity without truncation",
+      "same body twice",
+      "new obstacle at previous pose",
+      "obstacle inside reverse path",
+      "rotational-arc obstacle clear at both endpoints",
+      "current circle/capsule/convex-polygon rigid actors",
+      "unsupported shape",
+      "positive floor penetration",
+      "post-capture terrain replacement",
+      "foreign floor",
+      "new blocker along upward correction",
+      "new overhead blocker after tiny resting-contact interval",
+      "floor revision replaced after tiny resting-contact interval"
+    ],
+    "residual_closed_conditions": [
+      "unsupported collider geometry",
+      "shape/pair/collider work capacity",
+      "changed or newly installed floor",
+      "side-wall or non-horizontal contact requiring a different constraint",
+      "non-monotone existing contact",
+      "new actor/structure/static collision",
+      "final native ownership refusal",
+      "actual motion outside unchanged native envelopes"
+    ]
+  },
+  "cross_review": {
+    "native_contact_journal": "Read-only review of B: stages original contacts before rollback; same World/tick/material/composition authority; explicit continuation restores Fire/Water/ingress deltas and samples actual corrective path; duplicate Fire claim and capacity failures close. Multi-body continuation executable qualification requested from B.",
+    "main_worker_recovery": "Read-only review: finite original control serial and lease; empty replacement actor sample; private native constrain method; final native contact history committed and pending false plus pose echo required before interval completion; once-per-body/16 cap at Main, worker and native. No second Rapier interval/GCR preparation introduced.",
+    "resident_census": "48cf214b direct chunk scan is independent of quantity ledger and viewport. Read-only complete scan budget, owner/tick checks. Generic signed-origin unsigned-difference wrap edge reported for hardening; production origin-zero viewport unaffected.",
+    "reviewed_files_sha256": {
+      "godot/scripts/object_shard_motion_recovery.gd": "61d52f83bd8604a38f72a63847f07a65ba708b49a78b4c85c12157305802a143",
+      "godot/scripts/object_shard_m4_runtime.gd": "ae2fd66d15233d108bb2a4381eec0b30593f819111e67cabbfe4391b76e1a2f7",
+      "godot/scripts/simulation_worker.gd": "b2dfdee23b8561a33fab0b88eda1d4b856f0a05ea7b12198e106bbf0b6d38c3c",
+      "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+      "native/src/world_quantity.inc": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5"
+    },
+    "resting_jitter_independent_review": {
+      "reviewer": "specialist B / dense material",
+      "commit": "9829c0cf",
+      "result": "No mathematical or ownership blocker found in independent source review. Extra directed-grid lift precedes unchanged radial monotonicity, <=4-cell ascent, endpoint, terrain provenance, continuous-plane and complete-collider checks. Native final ownership remains independent.",
+      "test_scope": "Review is independent; executable guard tests authored by A; combined native/Workbench acceptance remains C-owned."
+    },
+    "delivery_source_custody": {
+      "reviewed_commit": "989429ef298571eecbe892dfc22b78bb5528e8eb",
+      "executed_command": "python3 tools/objectshard_resilience/test_custody.py",
+      "result": "8 tests passed independently",
+      "closed_gap": "Dirty production bridge with unchanged HEAD, selected test and DLL now rejected; ignored extension shadow rejected; every tracked blob/LFS or exact native overlay verified before/after execution and when consuming focused evidence.",
+      "declared_exceptions": "Derived Godot cache, tracked-resource UID/import descriptors, reviewed regenerated Rapier imports; cache deleted before import.",
+      "remaining_delivery_gates": "Actual source-bound Windows build, package/extraction/module tests and owner physical retest are C/root responsibilities; this review grants no execution or full-admission credit."
+    }
+  },
+  "execution_accounting": {
+    "specialist_remote_ci_runs": 0,
+    "specialist_remote_writes": 0,
+    "full_integrated_ci": "not executed by A; deferred until owner physical acceptance and candidate stabilization",
+    "windows_qualification": "owned by C/root, not claimed by A",
+    "owner_physical_acceptance": "not performed"
+  },
+  "evidence_limit": "Campaigns below bind their captured source-input digest or exact recorded script/runtime identity; they are selective local qualification, not final integrated exact-head admission.",
+  "updated_utc": "2026-11-30T05:06:03.589207+00:00"
+}

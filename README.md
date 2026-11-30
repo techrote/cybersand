@@ -121,8 +121,14 @@ integrates M4 with accepted PUBPRES, physical Actor Compose, RAMCACHE and Strata
 boundaries on a dedicated Draft/HOLD branch. Its source-specific evidence and
 Windows evaluator are separate from the preserved #754 delivery.
 
+The [M4 resilience mission](docs/operations/objectshard-m4-resilience.md) addresses
+the two motion holds in the owner's [physical report #803](https://github.com/techrote/cybersand/issues/803).
+It adds bounded, material-conserving continuation and a focused evaluator route.
+The corrected candidate remains Draft/HOLD; actual physical retesting precedes
+the full final admission campaign. No merge is authorized during this mission.
+
 The opt-in [ordinary Workbench candidate](docs/operations/objectshard-workbench-playtest.md)
-adds a Structures panel, nine authored demonstration starts and unified erasing
+adds a Structures panel, eleven authored demonstration starts and unified erasing
 through terrain, collapse and sleeping fragments. Bounded native batches support
 precision cuts, adjustable swept erasing, slices, drilling, seeded weathering and
 area ignition through the ordinary World, worker and Main Rapier space. Its

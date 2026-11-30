@@ -127,6 +127,58 @@ Dictionary payload(os::Payload cell) {
     return row;
 }
 
+Dictionary motion_pose(const os::PoseSample& pose) {
+    Dictionary row;
+    row["session"]=static_cast<std::int64_t>(pose.shard.session);
+    row["id"]=static_cast<std::int64_t>(pose.shard.id);
+    row["generation"]=static_cast<std::int64_t>(pose.shard.generation);
+    row["body_generation"]=static_cast<std::int64_t>(pose.body_generation);
+    row["geometry_revision"]=static_cast<std::int64_t>(pose.geometry_revision);
+    row["pose_serial"]=static_cast<std::int64_t>(pose.pose_serial);
+    row["x"]=pose.x;row["y"]=pose.y;row["rotation"]=pose.rotation;
+    row["vx"]=pose.vx;row["vy"]=pose.vy;row["angular_velocity"]=pose.angular_velocity;
+    row["sleeping"]=pose.sleeping;
+    return row;
+}
+
+Dictionary motion_diagnostic(const os::MotionDiagnostic& value) {
+    Dictionary row;
+    row["schema"]="objectshard-motion-rejection-v1";
+    row["scope"]="last_native_motion_call; physical interval and actor effects are Main-owned";
+    row["valid"]=value.valid;row["stage"]=value.stage;row["predicate"]=value.predicate;
+    row["precommit_refusal"]=value.precommit_refusal;
+    row["recoverable"]=value.recoverable;
+    row["material_committed"]=value.material_committed;
+    row["occupancy_committed"]=value.occupancy_committed;
+    row["composition_attempted"]=value.composition_attempted;
+    row["contact_rolled_back"]=value.contact_rolled_back;
+    row["poses_restored"]=value.poses_restored;
+    row["occupancy_unchanged"]=value.occupancy_unchanged;
+    row["contact_history_pending"]=value.contact_history_pending;
+    row["contact_history_blocked"]=value.contact_history_blocked;
+    row["contact_history_committed"]=value.contact_history_committed;
+    row["contact_history_exposures"]=value.contact_history_exposures;
+    row["contact_history_fences"]=value.contact_history_fences;
+    row["contact_history_segments"]=value.contact_history_segments;
+    row["contact_history_origin_pose_serial"]=static_cast<std::int64_t>(value.contact_history_origin_pose_serial);
+    row["before"]=motion_pose(value.before);row["attempted"]=motion_pose(value.attempted);
+#define MOTION_NUMBER(name) row[#name]=value.name
+    MOTION_NUMBER(translation);MOTION_NUMBER(rotation);MOTION_NUMBER(corner_travel);
+    MOTION_NUMBER(translation_limit);MOTION_NUMBER(rotation_limit);MOTION_NUMBER(corner_limit);
+    MOTION_NUMBER(requested_samples);MOTION_NUMBER(available_samples);
+    MOTION_NUMBER(source_x);MOTION_NUMBER(source_y);
+    MOTION_NUMBER(relocation_probes);MOTION_NUMBER(planned_relocations);
+    MOTION_NUMBER(destination_outside);MOTION_NUMBER(destination_occupied);MOTION_NUMBER(destination_structural);
+    MOTION_NUMBER(destination_immutable);MOTION_NUMBER(destination_reserved);MOTION_NUMBER(destination_ingress);
+    MOTION_NUMBER(composition_outcome);
+    row["material_revision_before"]=static_cast<std::int64_t>(value.material_revision_before);
+    row["material_revision_after"]=static_cast<std::int64_t>(value.material_revision_after);
+    row["semantic_tick_before"]=static_cast<std::int64_t>(value.semantic_tick_before);
+    row["semantic_tick_after"]=static_cast<std::int64_t>(value.semantic_tick_after);
+#undef MOTION_NUMBER
+    return row;
+}
+
 void rgba(PackedByteArray& output, std::size_t index, os::Payload cell, bool transparent_empty) {
     const auto& color = cybersand::material_definition(cell.material).rgba;
     auto* bytes = output.ptrw() + index * 4;
@@ -152,6 +204,7 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
     COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
+    COPY_METRIC(relocated_vacated_cells);
     COPY_METRIC(sweep_samples); COPY_METRIC(world_ns); COPY_METRIC(chemistry_ns);
     COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns);
     COPY_METRIC(discovery_ns); COPY_METRIC(terrain_ns); COPY_METRIC(exchange_ns); COPY_METRIC(relocation_ns);
@@ -312,7 +365,13 @@ Dictionary CyberObjectShardLab::accept_motion(const Array& poses) {
     return advance_native(poses, false);
 }
 
-Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step) {
+Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const String& policy) {
+    if (policy!="previous_native_pose" && policy!="static_terrain_monotone_upward")
+        return refusal("InvalidConstraintPolicy");
+    return advance_native(poses,false,policy);
+}
+
+Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step, const String& constraint_policy) {
     if (!owned()) return refusal("Fenced");
     if (poses.size() > static_cast<std::int64_t>(coordinator_->config().limits.max_shards) ||
         poses.size() > static_cast<std::int64_t>(os::OwnerReadback::kBodySlots)) return refusal("PoseCapacity");
@@ -339,11 +398,29 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
     }
     try {
         const auto samples = std::span(copied.data(), static_cast<std::size_t>(poses.size()));
-        const auto applied = semantic_step ? coordinator_->step(samples) : coordinator_->accept_motion(samples);
+        const auto applied = semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
+            coordinator_->accept_motion(samples) : coordinator_->constrain_motion(samples,
+                constraint_policy=="previous_native_pose" ? os::MotionConstraintPolicy::PreviousNativePose :
+                    os::MotionConstraintPolicy::StaticTerrainMonotoneUpward);
         Dictionary receipt = result(applied);
         if (!semantic_step) {
             receipt["applied"] = applied.outcome == os::Outcome::Accepted;
             receipt["semantic_tick"] = static_cast<std::int64_t>(coordinator_->world().completed_tick_index());
+            if (applied.outcome!=os::Outcome::Accepted)
+                receipt["motion_diagnostic"]=motion_diagnostic(coordinator_->motion_diagnostic());
+            if (!constraint_policy.is_empty()) {
+                const auto& contacts=coordinator_->motion_diagnostic();
+                Dictionary history;
+                history["committed"]=contacts.contact_history_committed;
+                history["pending"]=contacts.contact_history_pending;
+                history["blocked"]=contacts.contact_history_blocked;
+                history["exposures"]=contacts.contact_history_exposures;
+                history["fences"]=contacts.contact_history_fences;
+                history["segments"]=contacts.contact_history_segments;
+                history["origin_pose_serial"]=static_cast<std::int64_t>(contacts.contact_history_origin_pose_serial);
+                receipt["contact_history"]=history;
+                receipt["constraint_policy"]=constraint_policy;
+            }
             Array identities;
             if (applied.outcome == os::Outcome::Accepted) for (const auto& pose : samples) {
                 Dictionary identity;
@@ -927,6 +1004,7 @@ void CyberObjectShardLab::_bind_methods() {
     ClassDB::bind_method(D_METHOD("reset", "scenario", "seed"), &CyberObjectShardLab::reset);
     ClassDB::bind_method(D_METHOD("step", "poses"), &CyberObjectShardLab::step);
     ClassDB::bind_method(D_METHOD("accept_motion", "poses"), &CyberObjectShardLab::accept_motion);
+    ClassDB::bind_method(D_METHOD("constrain_motion", "poses", "policy"), &CyberObjectShardLab::constrain_motion);
     ClassDB::bind_method(D_METHOD("edit_cell", "position", "material", "state_a", "state_b", "temperature"), &CyberObjectShardLab::edit_cell);
     ClassDB::bind_method(D_METHOD("erase_shard", "request"), &CyberObjectShardLab::erase_shard);
     ClassDB::bind_method(D_METHOD("ignite", "position"), &CyberObjectShardLab::ignite);

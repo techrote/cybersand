@@ -21,16 +21,41 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
     ScopedTime timing{metrics_.contact_ns};
     namespace chemistry=material_lifecycle;
     const auto bounds=shard.bounds();
-    contact::Envelope envelope;
-    envelope.max_translation=config_.max_translation_per_step;
-    envelope.max_rotation=config_.max_rotation_per_step;
+    // Fire presence cannot select a second, stricter motion contract after
+    // apply_poses already admitted an actual Rapier segment. In particular,
+    // a tiny fragment may turn farther than the large-body angular ceiling,
+    // and an eroded parent's Empty storage origin is not its physical pivot.
+    // Use the same occupied-carrier/COM domain and unchanged work bounds as
+    // motion admission and Water contact; this changes no Fire material law.
+    const auto domain=contact::motion_domain(shard);
+    const auto envelope=contact::motion_envelope(domain,
+        config_.max_translation_per_step,config_.max_rotation_per_step);
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
-    const auto sweep=contact::plan_sweep(before,after,bounds.width,bounds.height,envelope);
-    if (sweep.outcome!=Outcome::Accepted) return sweep.outcome;
+    const auto sweep=contact::plan_sweep(before,after,domain,envelope);
+    if (sweep.outcome!=Outcome::Accepted) {
+        motion_diagnostic_.valid=true;motion_diagnostic_.stage="fire_contact";
+        motion_diagnostic_.predicate=!domain.valid || sweep.outcome==Outcome::Invalid ? "valid_motion_domain" :
+            sweep.translation>envelope.max_translation ? "translation_limit" :
+            sweep.rotation>envelope.max_rotation ? "rotation_limit" :
+            sweep.corner_motion>envelope.max_corner_motion ? "corner_travel_limit" : "contact_sample_budget";
+        motion_diagnostic_.shard=shard.handle();
+        motion_diagnostic_.before=body.previous_pose;motion_diagnostic_.attempted=body.pose;
+        motion_diagnostic_.translation=sweep.translation;motion_diagnostic_.rotation=sweep.rotation;
+        motion_diagnostic_.corner_travel=sweep.corner_motion;
+        motion_diagnostic_.translation_limit=envelope.max_translation;
+        motion_diagnostic_.rotation_limit=envelope.max_rotation;
+        motion_diagnostic_.corner_limit=envelope.max_corner_motion;
+        motion_diagnostic_.available_samples=envelope.max_samples;
+        if (std::isfinite(sweep.corner_motion) && sweep.corner_motion>=0)
+            motion_diagnostic_.requested_samples=static_cast<std::uint32_t>(std::min(
+                static_cast<double>(UINT32_MAX),std::max(1.0,std::ceil(sweep.corner_motion/envelope.sample_spacing))+1.0));
+        return sweep.outcome;
+    }
     const auto tick=world_->completed_tick_index()+1;
     const auto wb=config_.world_bounds;
     for (std::uint16_t sample=0;sample<sweep.samples;++sample) {
-        const auto pose=contact::interpolated_pose(before,after,static_cast<double>(sample)/(sweep.samples-1));
+        const auto pose=contact::interpolated_pose(before,after,
+            static_cast<double>(sample)/(sweep.samples-1),domain.reference);
         const auto frame=contact::frame(pose);
         auto region=contact::transformed_bounds(frame,bounds.width,bounds.height);
         region.min_x-=1;region.min_y-=1;region.max_x+=1;region.max_y+=1;

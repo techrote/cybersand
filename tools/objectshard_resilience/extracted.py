@@ -1,0 +1,152 @@
+"""Independent execution from the actual delivered focused Windows ZIP."""
+from __future__ import annotations
+
+# Admit source caches before importing any repository helper. -B prevents new
+# bytecode but does not prevent Python from executing an existing stale cache.
+import os as _bootstrap_os
+import sys as _bootstrap_sys
+_bootstrap_sys.dont_write_bytecode = True
+_bootstrap_sys.pycache_prefix = None
+_bootstrap_os.environ.pop('PYTHONPYCACHEPREFIX', None)
+_bootstrap_os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+_bootstrap_source = _bootstrap_os.path.abspath(_bootstrap_os.path.join(_bootstrap_os.path.dirname(__file__), '../..'))
+for _bootstrap_part in ('tools', 'godot'):
+    for _bootstrap_directory, _bootstrap_dirs, _bootstrap_files in _bootstrap_os.walk(
+            _bootstrap_os.path.join(_bootstrap_source, _bootstrap_part)):
+        if any(_bootstrap_os.path.islink(_bootstrap_os.path.join(_bootstrap_directory, name))
+               or getattr(_bootstrap_os.path, 'isjunction', lambda _path: False)(
+                   _bootstrap_os.path.join(_bootstrap_directory, name))
+               for name in (*_bootstrap_dirs, *_bootstrap_files)):
+            raise RuntimeError('Linked source entry before helper imports: ' + _bootstrap_directory)
+        if any(name.lower().endswith('.pyc') for name in _bootstrap_files):
+            raise RuntimeError('Untracked executable Python cache before helper imports: ' + _bootstrap_directory)
+
+import argparse
+import json
+import ntpath
+import os
+from pathlib import Path
+import time
+
+import package as evaluator
+import run_focus
+from support import common, digest, lab, require, write_json
+
+
+def cmd(folder, name, arguments, output, environment):
+    # Preserve CMD's required outer quoting in spaces/parentheses/Unicode paths.
+    comspec = os.environ.get('ComSpec', r'C:\Windows\System32\cmd.exe')
+    command = '"' + comspec + '" /d /s /c ""' + str(folder / name) + '" ' + arguments + '"'
+    started = time.monotonic()
+    with output.open('xb') as stream:
+        code, timed_out = run_focus.bounded_process(command, cwd=folder, env=environment,
+                                                   stdout=stream, timeout=600)
+    require(code == 0 and not timed_out, 'Actual shipped CMD failed: ' + name)
+    raw = output.read_text(encoding='utf-8')
+    require(not run_focus.ERROR.search(raw), 'Actual shipped CMD emitted failure/skip: ' + name)
+    return {'name': name, 'command': command, 'exit_code': code, 'timed_out': timed_out,
+            'wall_seconds': time.monotonic()-started, 'log_sha256': digest(output)}
+
+
+def actual_modules(folder, output, environment, manifest):
+    """Reuse the strict existing owned-GUI-PID module inspector unchanged."""
+    target = output / 'runtime-modules.json'
+    argv = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+            str(folder / 'source/tools/ci/check_windows_package_modules.ps1'),
+            '-Package', str(folder), '-Evidence', str(target),
+            '-ManifestFile', evaluator.MANIFEST, '-ProjectRelative', 'source/godot']
+    with (output / 'runtime-modules.log').open('xb') as stream:
+        code, timed_out = run_focus.bounded_process(argv, cwd=folder, env=environment, stdout=stream, timeout=120)
+    require(code == 0 and not timed_out, 'Actual extracted Windows module inspection failed')
+    record = json.loads(target.read_text(encoding='utf-8-sig'))
+    require(record.get('status') == 'passed' and record.get('source_commit') == manifest['source_commit']
+            and record.get('source_tree') == manifest['source_tree'] and not record.get('error')
+            and record.get('cleanup', {}).get('terminated_owned_process') is True
+            and record.get('cleanup', {}).get('environment_restored') is True
+            and not record.get('cleanup', {}).get('error'), 'Incomplete actual module or owned-process teardown evidence')
+    expected = {'vcruntime140.dll', 'source/' + common.NATIVE['windows'], 'source/' + common.RAPIER['windows']}
+    modules = record.get('modules', [])
+    require(len(modules) == 3 and {item.get('relative_path') for item in modules} == expected,
+            'Missing actual native, Rapier or app-local VC module')
+    require(record.get('executable', {}).get('relative_path') == evaluator.base.GUI,
+            'Actual GUI process executable identity missing')
+    for item in [*modules, record['executable']]:
+        name = item['relative_path']; wanted = manifest['files_sha256'][name]
+        expected_path = ntpath.normcase(ntpath.normpath(str(folder / name)))
+        require(item.get('status') == 'verified'
+                and all(item.get(key) == wanted for key in ('expected_sha256', 'packaged_sha256', 'observed_sha256'))
+                and all(ntpath.normcase(ntpath.normpath(item.get(key, ''))) == expected_path
+                        for key in ('expected_path', 'observed_path')), 'Windows loaded a mismatched runtime: ' + name)
+    return {'report': record, 'sha256': digest(target),
+            'scope': 'actual live GUI process module paths and hashes, then owned process teardown; no owner acceptance'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', type=Path, required=True)
+    parser.add_argument('--sha256', required=True)
+    parser.add_argument('--installation', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    require(os.name == 'nt' and not args.output.exists(), 'Use a fresh independent Windows extraction/evidence directory')
+    args.output.mkdir(parents=True)
+    result = {'schema': 'objectshard-m4-resilience-extracted-v1', 'status': 'running', 'failures': [],
+              'archive_sha256': args.sha256, 'physical_owner_evaluated': False, 'commands': []}
+    try:
+        record = evaluator.extract(args.archive, args.installation, args.sha256)
+        result.update(source_commit=record['source_commit'], source_tree=record['source_tree'],
+                      manifest_sha256=digest(args.installation / evaluator.MANIFEST))
+        environment = common.selected_environment(lab.dependency_environment(args.installation))
+        environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
+        result['commands'].append(cmd(args.installation, 'Verify Evaluator.cmd', '--hosted-smoke',
+            args.output / 'verify.log', environment))
+        for name, scene in evaluator.COMMANDS.items():
+            if scene not in ('ordinary', 'resilience_lava', 'resilience_water', 'tower', 'owner_tower'): continue
+            before = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
+            result['commands'].append(cmd(args.installation, name,
+                '--hosted-smoke --audio-driver Dummy --rendering-method gl_compatibility --rendering-driver opengl3_angle',
+                args.output / (scene + '.log'), environment))
+            after = set((args.installation / 'diagnostics').glob('*/owner-ready.json'))
+            added = after - before
+            require(len(added) == 1, 'Missing/ambiguous real startup receipt: ' + scene)
+            ready_path = added.pop(); ready = json.loads(ready_path.read_bytes())
+            require(ready.get('ready') is True and ready.get('source_commit') == record['source_commit'],
+                    'Startup source/ready identity differs: ' + scene)
+            if scene != 'ordinary':
+                require(ready.get('schema') == 'objectshard-resilience-owner-start-v1'
+                        and ready.get('scene') == scene and ready.get('paused') is True
+                        and ready.get('native_sha256') == record['runtime']['cybersand_runtime']['sha256']
+                        and ready.get('rapier_sha256') == record['runtime']['rapier_runtime']['sha256']
+                        and ready.get('engine_sha256') == record['engine']['gui']['sha256']
+                        and ready.get('structural_enabled') is True, 'Actual source/runtime structural startup differs')
+            result['commands'][-1]['ready'] = ready
+        result['actual_windows_modules'] = actual_modules(args.installation, args.output, environment, record)
+        # Re-execute all semantic assertions from ONLY the shipped source/tools,
+        # shipped runtime, shipped Python and shipped engine in this fresh tree.
+        python = args.installation / 'dependencies/python/python.exe'
+        runner = args.installation / 'source/tools/objectshard_resilience/run_focus.py'
+        with (args.output / 'independent-focus.log').open('xb') as stream:
+            code, timed_out = run_focus.bounded_process([str(python), str(runner), '--source', str(args.installation / 'source'),
+                '--runtime', str(args.installation / 'provenance/windows'), '--engine', str(args.installation / evaluator.base.CONSOLE),
+                '--output', str(args.output / 'independent-focus'), '--render'], cwd=args.installation,
+                env=environment, stdout=stream, timeout=3600)
+        require(code == 0 and not timed_out, 'Actual extracted focused assertions failed')
+        result['independent_focused'] = run_focus.verify(args.output / 'independent-focus', args.installation / 'source',
+                                                       args.installation / 'provenance/windows', 'windows')
+        result['commands'].append(cmd(args.installation, 'Collect Results.cmd', '--hosted-smoke',
+            args.output / 'collect.log', environment))
+        result['collected_archives'] = [{'name': p.name, 'sha256': digest(p), 'bytes': p.stat().st_size}
+                                       for p in args.installation.glob('ObjectShard-results-*.zip')]
+        require(len(result['collected_archives']) == 1, 'Actual delivered diagnostics collector did not create one result')
+        evaluator.verify(args.installation, pristine=False, execute_tools=True)
+        result['payload_after_execution'] = 'all original authenticated bytes unchanged'
+    except Exception as error:
+        result['failures'].append(str(error))
+    finally:
+        result['status'] = 'failed' if result['failures'] else 'passed'
+        write_json(args.output / 'EXTRACTED-QUALIFICATION.json', result)
+    print(json.dumps({'status': result['status'], 'failures': result['failures']}), flush=True)
+    return int(result['status'] != 'passed')
+
+
+if __name__ == '__main__': raise SystemExit(main())

@@ -766,6 +766,14 @@ and routed to their real physics owner instead of being hidden in interaction ru
 
 ## ObjectShard ordinary Workbench candidate and retained laboratories
 
+The [current M4 resilience mission](operations/objectshard-m4-resilience.md)
+responds to the actual owner failure report #803 with bounded motion/contact
+continuation and focused Windows evaluation. Its
+[definitive handover](audits/objectshard-m4-resilience-001/M4-RESILIENCE-001-HANDOVER.md)
+retains the original witnesses and separates executed, failed and deferred gates.
+Draft/HOLD, Structures off by default and no merge during this mission override
+the earlier closure checkpoint's expectation that only owner acceptance remained.
+
 The current [accepted-main convergence](operations/objectshard-mainline-convergence.md)
 joins M4 with accepted PUBPRES and physical Actor Compose while retaining
 RAMCACHE/Strata ownership boundaries. Its [evidence ledger](audits/objectshard-m4-mainline-convergence-20261129/README.md)
@@ -773,11 +781,12 @@ records the separate source, runtime, campaign and Windows delivery. Keep the
 integration Draft/HOLD; physical owner acceptance and default activation remain
 separate.
 
-The [30 November acceptance-closure decision and three specialist reports](audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+The earlier [30 November acceptance-closure decision and three specialist reports](audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
 close the enabled structural LSan and original-receipt review gaps for the exact
 qualified 7c247eb evaluator. Actual owner acceptance and applicable final branch
-checks remain mandatory before the conditionally authorized merge. No application
-or evaluator replacement is implied by the evidence-only observer correction.
+checks remained mandatory before the then-conditionally authorized merge. That
+evidence-only observer correction did not replace the original evaluator. The
+subsequent physical failures require the new corrective evaluator above.
 
 The [M4 ordinary Workbench contract](research/objectshard-m4-workbench.md) owns
 the Draft/HOLD same-World integration, Main-space physics, occupancy composition,

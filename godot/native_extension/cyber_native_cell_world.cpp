@@ -174,6 +174,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_prepare_next"), &CyberNativeCellWorld::object_shard_prepare_next);
     ClassDB::bind_method(D_METHOD("object_shard_acknowledge", "receipt"), &CyberNativeCellWorld::object_shard_acknowledge);
     ClassDB::bind_method(D_METHOD("object_shard_accept_motion", "poses"), &CyberNativeCellWorld::object_shard_accept_motion);
+    ClassDB::bind_method(D_METHOD("object_shard_constrain_motion", "poses", "policy"), &CyberNativeCellWorld::object_shard_constrain_motion);
     ClassDB::bind_method(D_METHOD("object_shard_accept_workbench_motion", "poses", "states", "geometry", "bodies", "session", "epoch"),
         &CyberNativeCellWorld::object_shard_accept_workbench_motion);
     ClassDB::bind_method(D_METHOD("object_shard_erase_shard", "receipt"), &CyberNativeCellWorld::object_shard_erase_shard);
@@ -205,6 +206,8 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::material_at);
     ClassDB::bind_method(D_METHOD("stored_material_at", "x", "y"),
                          &CyberNativeCellWorld::stored_material_at);
+    ClassDB::bind_method(D_METHOD("inspect_material_census", "maximum_cells"),
+                         &CyberNativeCellWorld::inspect_material_census);
     ClassDB::bind_method(D_METHOD("box_collides", "origin", "size"),
                          &CyberNativeCellWorld::box_collides);
     ClassDB::bind_method(D_METHOD("character_box_collides", "origin", "size", "mode"),
@@ -692,6 +695,13 @@ Dictionary CyberNativeCellWorld::object_shard_accept_motion(const Array& poses) 
     if (!shard_owner()) return {};
     const auto before=shard_lab_->coordinator_->world_material_revision();
     auto result=shard_lab_->accept_motion(poses);
+    if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
+    return result;
+}
+Dictionary CyberNativeCellWorld::object_shard_constrain_motion(const Array& poses, const String& policy) {
+    if (!shard_owner()) return {};
+    const auto before=shard_lab_->coordinator_->world_material_revision();
+    auto result=shard_lab_->constrain_motion(poses,policy);
     if (shard_lab_->coordinator_->world_material_revision()!=before) ++revision_;
     return result;
 }
@@ -1406,6 +1416,37 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
         return static_cast<std::int64_t>(cybersand::Material::Wall);
     }
     return static_cast<std::int64_t>(world_->stored_material(x, y));
+}
+
+Dictionary CyberNativeCellWorld::inspect_material_census(std::int64_t maximum_cells) const {
+    Dictionary result;
+    result["ok"] = false;
+    result["schema"] = "resident-material-census-v1";
+    if (!world_ || has_failed() || maximum_cells < 1 || maximum_cells > 4'194'304 ||
+        (shard_lab_.is_valid() && !shard_owner())) {
+        result["outcome"] = "MaterialCensusOwnerOrCapacityRefused";
+        return result;
+    }
+    try {
+        const auto census = world_->material_census({0,0,extent_.x,extent_.y},
+            static_cast<std::size_t>(maximum_cells));
+        result["ok"] = census.complete;
+        result["outcome"] = census.complete ? "CompleteResidentMaterialCensus" : "MaterialCensusCapacity";
+        result["tick"] = static_cast<std::int64_t>(world_->completed_tick_index());
+        result["maximum_cells"] = maximum_cells;
+        result["resident_chunks"] = static_cast<std::int64_t>(census.resident_chunks);
+        result["scanned_cells"] = static_cast<std::int64_t>(census.scanned_cells);
+        PackedInt64Array total, outside;
+        if (census.complete) {
+            for (const auto value : census.material_cells) total.push_back(static_cast<std::int64_t>(value));
+            for (const auto value : census.outside_region_cells) outside.push_back(static_cast<std::int64_t>(value));
+        }
+        result["material_counts"] = total;
+        result["outside_viewport_counts"] = outside;
+    } catch (const std::exception& error) {
+        result["outcome"] = String::utf8(error.what());
+    }
+    return result;
 }
 
 std::int64_t CyberNativeCellWorld::rigid_body_id_at(std::int64_t x, std::int64_t y) const {

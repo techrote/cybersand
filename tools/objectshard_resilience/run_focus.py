@@ -1,0 +1,190 @@
+"""Run a small, explicit real-engine regression inventory at exact source/runtime.
+
+No full CI, owner acceptance or runtime-publication claim is made. Every selected
+case must naturally exit zero with its own nonempty semantic assertion receipt.
+"""
+from __future__ import annotations
+
+# Admit source caches before importing any repository helper. -B prevents new
+# bytecode but does not prevent Python from executing an existing stale cache.
+import os as _bootstrap_os
+import sys as _bootstrap_sys
+_bootstrap_sys.dont_write_bytecode = True
+_bootstrap_sys.pycache_prefix = None
+_bootstrap_os.environ.pop('PYTHONPYCACHEPREFIX', None)
+_bootstrap_os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+_bootstrap_source = _bootstrap_os.path.abspath(_bootstrap_os.path.join(_bootstrap_os.path.dirname(__file__), '../..'))
+for _bootstrap_part in ('tools', 'godot'):
+    for _bootstrap_directory, _bootstrap_dirs, _bootstrap_files in _bootstrap_os.walk(
+            _bootstrap_os.path.join(_bootstrap_source, _bootstrap_part)):
+        if any(_bootstrap_os.path.islink(_bootstrap_os.path.join(_bootstrap_directory, name))
+               or getattr(_bootstrap_os.path, 'isjunction', lambda _path: False)(
+                   _bootstrap_os.path.join(_bootstrap_directory, name))
+               for name in (*_bootstrap_dirs, *_bootstrap_files)):
+            raise RuntimeError('Linked source entry before helper imports: ' + _bootstrap_directory)
+        if any(name.lower().endswith('.pyc') for name in _bootstrap_files):
+            raise RuntimeError('Untracked executable Python cache before helper imports: ' + _bootstrap_directory)
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import time
+
+from support import CASES, ENGINE_SHA256, ROOT, common, digest, require, write_json
+import source_custody
+
+sys.path.insert(0, str(ROOT / 'tools/pubpres_playability_build'))
+from process_owner import bounded_process
+sys.path.insert(0, str(ROOT / 'tools/ci'))
+from execution_policy import watchdog_seconds, complex_process_seconds, identity as watchdog_identity
+
+RECORD = 'FOCUSED-QUALIFICATION.json'
+ERROR = re.compile(r'(?mi)^\s*(?:SCRIPT ERROR:|ERROR:|SKIP\b)|\bskipped\b')
+
+
+def execute(argv, directory, environment, log, timeout):
+    started = time.monotonic()
+    with log.open('x', encoding='utf-8') as stream:
+        code, timed_out = bounded_process(argv, cwd=directory, env=environment, stdout=stream, timeout=timeout)
+    raw = log.read_text(encoding='utf-8', errors='strict')
+    return {'argv': argv, 'returncode': code, 'timed_out': timed_out,
+            'wall_seconds': time.monotonic() - started, 'log': log.name, 'log_sha256': digest(log),
+            'natural_completion': code == 0 and not timed_out,
+            'error_or_skip': bool(ERROR.search(raw))}, raw
+
+
+def receipt(raw, schema):
+    values = []
+    for line in raw.splitlines():
+        try:
+            value = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and value.get('schema') == schema:
+            values.append(value)
+    require(len(values) == 1, 'Missing or ambiguous actual completion receipt: ' + schema)
+    value = values[0]
+    failures = value.get('failures')
+    require(type(value.get('checks')) is int and value['checks'] > 0
+            and (failures == [] or type(failures) is int and failures == 0), 'Semantic assertions failed: ' + schema)
+    return value
+
+
+def verify(folder: Path, source: Path, runtime: Path, platform: str):
+    record = json.loads((folder / RECORD).read_bytes())
+    require(record.get('schema') == 'objectshard-m4-resilience-focused-qualification-v1'
+            and record.get('status') == 'passed' and record.get('failures') == [], 'Focused qualification failed or absent')
+    require(record.get('physical_owner_accepted') is False
+            and record.get('full_integrated_qualification') == 'deferred until owner physical retest',
+            'Focused evidence cannot grant full CI or owner acceptance')
+    require(record.get('source') == common.source_identity(source), 'Focused source differs')
+    observed = common.observed_runtime(source, runtime, source / 'godot', platform)
+    require(record.get('runtime') == observed, 'Focused DLL or Rapier differs')
+    require(record.get('executed_source') == source_custody.verify(source, observed),
+            'Production source differs from the actual focused execution')
+    source_custody.verify_import_settings(source, record.get('generated_imports', {}))
+    require(record.get('platform') == platform and record.get('cases_selected') == CASES,
+            'Wrong platform or incomplete focused selection')
+    require(record.get('engine_sha256') in ENGINE_SHA256[platform], 'Focused engine is not official pinned Godot 4.7')
+    cases = record.get('cases', [])
+    require([case.get('name') for case in cases] == ['import', *CASES], 'Changed focused execution inventory')
+    for case in cases:
+        log = folder / case['log']
+        require(log.parent == folder and log.is_file() and not log.is_symlink()
+                and digest(log) == case.get('log_sha256'), 'Changed focused original log')
+        raw = log.read_text(encoding='utf-8', errors='strict')
+        require(case.get('returncode') == 0 and case.get('natural_completion') is True
+                and case.get('timed_out') is False and not ERROR.search(raw), 'Original focused process failed or skipped')
+        if case['name'] in CASES:
+            require(receipt(raw, CASES[case['name']]) == case.get('receipt'), 'Original semantic receipt differs')
+    for name, expected in record.get('script_inputs_sha256', {}).items():
+        require(digest(source / name) == expected, 'Executed source changed: ' + name)
+    require(set(record.get('script_inputs_sha256', {})) >= {'godot/tests/' + name + '.gd' for name in CASES},
+            'Missing executed script custody')
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--runtime', type=Path, required=True)
+    parser.add_argument('--engine', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--render', action='store_true')
+    args = parser.parse_args()
+    source, runtime = args.source.resolve(), args.runtime.resolve()
+    require(source == ROOT, 'Execute the qualification driver from its own exact source checkout')
+    platform = 'windows' if os.name == 'nt' else 'linux'
+    require(digest(args.engine) in ENGINE_SHA256[platform], 'Use the exact official pinned Godot 4.7 executable')
+    require(not args.output.exists(), 'Preserve previous focused evidence; choose a new output')
+    args.output.mkdir(parents=True)
+    common.admit_source(source)
+    source_custody.canonicalize_checkout(source)
+    common.install_runtime(source, runtime, source / 'godot', platform)
+    observed = common.observed_runtime(source, runtime, source / 'godot', platform)
+    executed_source = source_custody.verify(source, observed)
+    source_custody.prepare_imports(source)
+    identity = common.source_identity(source)
+    environment = common.selected_environment(os.environ)
+    environment.update(PYTHONDONTWRITEBYTECODE='1', GODOT_SILENCE_ROOT_WARNING='1',
+                       CYBERSAND_SOURCE_REVISION=identity['source_commit'],
+                       CYBERSAND_TEST_ARTIFACT_DIR=str(args.output.resolve() / 'inventory'),
+                       APPDATA=str(args.output.resolve() / 'userdata'),
+                       XDG_DATA_HOME=str(args.output.resolve() / 'userdata'))
+    record = {'schema': 'objectshard-m4-resilience-focused-qualification-v1',
+              'source': identity, 'platform': platform, 'status': 'running', 'failures': [],
+              'runtime': observed, 'executed_source': executed_source,
+              'runtime_observation_scope': 'exact committed extension mappings and source-bound native API execution; extracted Windows additionally inspects actual process modules',
+              'engine_sha256': digest(args.engine), 'cases_selected': CASES, 'cases': [],
+              'rendered': args.render, 'watchdog_policy': watchdog_identity(),
+              'full_integrated_qualification': 'deferred until owner physical retest',
+              'physical_owner_accepted': False,
+              'script_inputs_sha256': {name: digest(source / name) for name in
+                  [*('godot/tests/' + name + '.gd' for name in CASES),
+                   'godot/tests/support/object_shard_m4_workbench_fixture.gd',
+                   'tools/objectshard_resilience/run_focus.py', 'tools/objectshard_resilience/support.py',
+                   'tools/objectshard_resilience/source_custody.py']}}
+    flags = [str(args.engine.resolve()), '--path', str(source / 'godot'), '--render-thread', 'safe', '--audio-driver', 'Dummy']
+    if platform == 'windows':
+        flags += ['--rendering-method', 'gl_compatibility', '--rendering-driver', 'opengl3_angle']
+    started = time.monotonic()
+    try:
+        case, _ = execute([*flags, '--headless', '--editor', '--quit'], source, environment,
+                          args.output / 'import.log', watchdog_seconds('godot_import_seconds'))
+        case['name'] = 'import'; record['cases'].append(case)
+        require(case['natural_completion'] and not case['error_or_skip'], 'Engine import failed')
+        record['generated_imports'] = source_custody.import_settings(source)
+        for name, schema in CASES.items():
+            argv = [*flags, *([] if args.render else ['--headless']), '--script', 'res://tests/' + name + '.gd']
+            case, raw = execute(argv, source, environment, args.output / (name + '.log'), complex_process_seconds())
+            case['name'] = name
+            record['cases'].append(case)
+            try:
+                require(case['natural_completion'] and not case['error_or_skip'], 'Engine case failed: ' + name)
+                case['receipt'] = receipt(raw, schema)
+            except Exception as error:
+                record['failures'].append(str(error))
+            print(json.dumps({'name': name, 'returncode': case['returncode'], 'wall_seconds': case['wall_seconds'],
+                              'receipt_present': 'receipt' in case}), flush=True)
+    except Exception as error:
+        record['failures'].append(str(error))
+    finally:
+        try:
+            require(source_custody.verify(source, common.observed_runtime(source, runtime, source / 'godot', platform))
+                    == executed_source, 'Production source changed during focused execution')
+            source_custody.verify_import_settings(source, record.get('generated_imports', {}), complete=True)
+        except Exception as error:
+            record['failures'].append(str(error))
+        record['wall_seconds'] = time.monotonic() - started
+        record['status'] = 'failed' if record['failures'] else 'passed'
+        write_json(args.output / RECORD, record)
+    if record['status'] == 'passed': verify(args.output, source, runtime, platform)
+    print(json.dumps({'status': record['status'], 'source': identity, 'failures': record['failures']}), flush=True)
+    return int(record['status'] != 'passed')
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

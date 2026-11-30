@@ -248,15 +248,27 @@ func validate_quantity_ledger() -> Dictionary:
 	counts.resize(256)
 	for material: int in raw: counts[material] += 1
 	var ledger: PackedInt64Array = snapshot.get("world_material_counts",PackedInt64Array())
+	var resident: Dictionary = receipt.get("resident_material_census",{})
+	var resident_counts: PackedInt64Array = resident.get("material_counts",PackedInt64Array())
+	var outside_counts: PackedInt64Array = resident.get("outside_viewport_counts",PackedInt64Array())
+	if not expect(resident.get("ok")==true and resident.get("schema")=="resident-material-census-v1" \
+		and resident_counts.size()==ledger.size() and outside_counts.size()==ledger.size() \
+		and int(resident.get("scanned_cells",-1))>=raw.size() \
+		and int(resident.get("scanned_cells",-1))<=int(resident.get("maximum_cells",0)),
+		"complete bounded raw resident census includes every off-canvas native material owner"): return report
 	var ledger_mismatches: Array = []
 	# Empty is canvas coverage, not an owned inventory entry in the native
 	# quantity ledger. Every nonempty material is compared independently.
 	for material: int in range(1,ledger.size()):
-		if int(ledger[material])!=int(counts[material]): ledger_mismatches.append({"material":material,"raw":counts[material],"ledger":ledger[material]})
-	expect(ledger.size()>43 and ledger_mismatches.is_empty(),"independently counted raw grid agrees with every native World material cell total / "+str(ledger_mismatches))
+		if int(ledger[material])!=int(resident_counts[material]) \
+			or int(counts[material])+int(outside_counts[material])!=int(resident_counts[material]):
+			ledger_mismatches.append({"material":material,"raw_viewport":counts[material],
+				"raw_outside":outside_counts[material],"raw_resident":resident_counts[material],"ledger":ledger[material]})
+	expect(ledger.size()>43 and ledger_mismatches.is_empty(),"independent viewport plus off-canvas raw census agrees with every native World material cell total / "+str(ledger_mismatches))
 	report.raw_world_material_counts = counts
+	report.raw_resident_material_census = resident
 	report.raw_grid = _retain_inventory_bytes("stored-materials.bin",raw)
-	var total: PackedInt64Array = counts.duplicate()
+	var total: PackedInt64Array = resident_counts.duplicate()
 	total[0] = 0 # Empty contributes canvas coverage, never material inventory.
 	var owners: Dictionary = {}
 	report.owned_inventory = []
