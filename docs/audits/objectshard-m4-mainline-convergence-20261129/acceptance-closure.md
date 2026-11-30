@@ -46,6 +46,9 @@ performance work and M5/#795 were not imported or commenced.
 | Concurrent refusal diagnostic | `18915270fbc9288f5596ce7a373cb56ad71e8b82` | Authenticates the preceding refusal; original files preserved unchanged by this mission |
 | Corrected acceptance observer | `45bf21a220f4aeb3de8fb0d43ddec5214220118a` | Commander-published direct child of the diagnostic; three new evidence-only files |
 | Corrected observer tree | `0b83721ba4040c21722b8969c74ea436f436deec` | Independently matched local reviewed tree and GitHub-created tree |
+| Initial closure / completed branch-check checkpoint | `f66bd850410eee1458d9af746b82f3245108603e` | Ten documentation paths; all seven executed automatic workflows passed |
+| Independently reviewed byte-transport child | `98c9686dab677db6197d63ce1e766f3fce3479c7` | Three new evidence-only paths; all eight executed workflows passed, including thirteen transport jobs and fresh Art delivery |
+| Historical original-evidence supplement | `1bb214443bd5c463cb4da20694bd5b38e019ab25` | Fifty-three audit additions and one README addition; independently reviewed, with no application/runtime/tool/workflow changes |
 | Principal PR / branch | [#797](https://github.com/techrote/cybersand/pull/797), `integration/objectshard-m4-convergence-20261129` | Open and Draft at this decision |
 | Owner-accepted application | **Not yet established** | No actual report for the frozen sequence-17 evaluator has been supplied |
 | Merged M4 main identity | **None** | No merge was attempted; accepted main remains the separately identified baseline |
@@ -58,6 +61,14 @@ and leaves that diagnostic intact. Neither changes any native or Godot
 implementation input. This record and its specialist reports are subsequent
 documentation-only additions; their containing Git commit and the PR identify
 that evidence revision, not a new evaluated application.
+
+The later 98c transport and 1bb historical supplement were discovered by the
+commander's expected-head guards before final metadata publication. All three
+specialists independently reviewed their separate native/source, Workbench and
+delivery boundaries. The original application, runtimes and portable evaluator
+remain unchanged. The final containing revision corrects two documentary details
+described below; its exact PR SHA and terminal check results are recorded in the
+[acceptance-closure readback](https://github.com/techrote/cybersand/pull/797#issuecomment-7266594119).
 
 The commander independently rechecked all 127 published native source-input
 hashes for each platform against the actual checkout, with zero mismatches.
@@ -84,8 +95,8 @@ has not been hand-edited to name an evidence descendant.
 | Runtime publication / source match | PASS | Publisher 3c62; exact two platform bytes and provenance match original validated bundles. All four source paths remain unchanged after publication. |
 | Original-receipt observer correction | PASS — evidence gate closed | Corrected observer 45bf, [46332659266](https://github.com/techrote/cybersand/actions/runs/46332659266): all eleven scopes and complete ten-inventory relay passed in the actual hosted report; original archives, evidence, source HEAD/tree/index unchanged. |
 | Documentation / legacy endpoint for application | PASS | [46302131260](https://github.com/techrote/cybersand/actions/runs/46302131260), [46302131170](https://github.com/techrote/cybersand/actions/runs/46302131170); historical signed-overflow negative controls preserved. |
-| Post-publication Art packaging | PENDING applicable terminal successor | Original pre-publication packaging refusal and superseded cancellations are retained; they do not qualify or invalidate a later run by implication. |
-| Final documentation/head checks | PENDING final evidence commit | Original application qualification is not a claim that unexecuted draft-skipped jobs ran on an evidence descendant. Current applicable results must be read before admission. |
+| Post-publication Art packaging | PASS at completed f66 and 98c checkpoints | [46333991859](https://github.com/techrote/cybersand/actions/runs/46333991859) and [46337135734](https://github.com/techrote/cybersand/actions/runs/46337135734): each completed all four jobs, including fresh Windows packaging and actual extracted launcher/module checks. Earlier refusals and cancellations retain their actual outcomes. |
+| Documentation/head checks | PASS for completed f66/98c scopes; containing-revision results in linked readback | At 98c all sixteen workflows were terminal: eight passed and eight explicitly skipped; 28 check jobs passed and 49 were skipped. Draft-skipped Native/GDE and the materialized-provenance step are not fresh execution evidence. Ready admission remains unexecuted. |
 | Native specialist | ACCEPT recommended | [Native report](acceptance-native-review.md): no native P0/P1; enabled structural LSan satisfactorily resolved. |
 | Workbench specialist | Automated evidence ACCEPT; physical HOLD | [Workbench report](acceptance-workbench-review.md): no demonstrated application P0/P1; actual owner witness absent. |
 | Delivery specialist | Software delivery ACCEPT recommended | [Delivery report](acceptance-delivery-review.md): no P0/delivery-blocking P1; bounded observer correction and residual cleanup risk explicitly adjudicated. |
@@ -102,6 +113,8 @@ has not been hand-edited to name an evidence descendant.
 | M4-AC-OBSERVER | Evidence-tool correctness | Linux observer reconstructed Windows output with LF and assumed an incomplete eight-inventory relay. | CLOSED by the reviewed correction, authentic hosted success and independent final artifact readback. No application/evaluator change. |
 | M4-AC-FINAL-CI | Final admission gate | Applicable final branch documentation, post-publication feature checks and Ready transition are not inferred from stale or draft-skipped results. | OPEN until actual applicable results are recorded. No delivery rebuild merely to relabel unchanged application inputs. |
 | M4-AC-CLEANUP | P2, nonblocking tooling defect | One admitted child's lifetime-readback failure aborts subsequent exceptional child cleanup attempts. | Explicitly deferred as qualification-tool resilience, with the concrete failure and limits below. |
+| M4-AC-DOC-LIMIT | P2 documentary precision | Earlier closure wording used full World area for the aggregate body-storage bound. | CORRECTED to attached-domain area, as derived by the existing adapter from the requested attachment rectangle. No production limit changed. |
+| M4-AC-DOC-BYTES | P2 evidence-checkout custody | An exact archived Windows receipt inherited text normalization and appeared modified after a fresh checkout. | CORRECTED with a one-file byte-preservation attribute. Original content/blob stays unchanged; genuine byte corruption remains detectable. |
 | M4-AC-LIMITS | P2 documented M4 boundaries | Fixed bodies/geometry/storage, authored-only save/reopen, unsupported simultaneous live persistent/layered ownership. | Retained unchanged and explicitly disclosed. |
 | M4-AC-FUTURE | P3 successor work | Hash/performance work, M5 debris demotion, welding, repair, fatigue, live-state persistence or general mergedown. | Outside this mission; no adoption or implementation. |
 
@@ -248,7 +261,7 @@ and the accepted Main-owned Rapier space. Existing material accounting,
 acknowledgements, geometry generation and refusal semantics remain unchanged.
 
 Production attachment retains sixteen structural bodies, 16,384 rectangular
-cells per body, total retained area bounded by min(65,536 cells, World area),
+cells per body, total retained area bounded by min(65,536 cells, attached-domain area),
 and 512 collision rectangles per body. Occupied quantity is not rectangular
 storage area. The owner Capacity Yard has eight supported sections; the
 separate automated capacity fixture genuinely reaches sixteen bodies.
@@ -267,6 +280,72 @@ sanitizer controls have not been filtered, overwritten or labelled successful.
 No assertion, sanitizer requirement, identity check, body limit or deadline was
 relaxed to produce a pass.
 
+## Intervening evidence and documentary corrections
+
+The [98c byte transport](https://github.com/techrote/cybersand/actions/runs/46337130023)
+passed its preparation job and all twelve relay jobs. Delivery assurance
+independently authenticated all fourteen artifacts and thirteen original job
+logs, reconstructed every frame/chunk/offset/footer and decoded all 103 originals
+with a separate consumer. Each decoded file equals the previously authenticated
+45bf report/selection or original 7c proof member. The decoded total is 9,008,998
+bytes, SHA-256
+`10dab28d5ace3be4a86cebcbfc6bbe629ce99b8f31ac68583e4ea7623de958c4`.
+The unchanged 101-file selection remains 8,935,259 bytes with its original
+`4478cba0...` aggregate. This is evidence transport, without new application,
+native, compiler, semantic-reader or physical-acceptance credit.
+
+The historical [1bb qualification checkpoint](qualification-checkpoint-20261130.md)
+and its original records were reviewed against the same authenticated archives.
+The failed 0973 report, successful 45bf report/selection, transport manifest,
+module JSON, actor log and input receipt match their originals byte-for-byte.
+Its retained eight-inventory proposal is explicitly corrected by its later
+ten-inventory erratum. The archived v6 proposal is explicitly unexecuted and has
+`ready_for_execution: false`; no execution credit is assigned to it.
+
+That checkpoint describes a separate convergence mission's authority and review
+limits. It does not revoke the current owner's explicit conditional merge
+mandate or establish physical acceptance. Structures remains off by default,
+including after any subsequent owner acceptance and merge. The current blocker
+ledger and the commander's P2 cleanup adjudication above remain authoritative
+for M4-ACCEPTANCE-CLOSURE-001.
+
+One source-backed terminology correction was made: the adapter sets
+`config.world_bounds` from the requested attachment rectangle, then derives
+`max_total_area` as `min(65536, config.world_bounds.area())`. That rectangle must
+fit inside the authoritative World but need not cover all of it. The correct
+description is therefore **attached-domain area**, replacing the earlier
+less-precise World-area wording in this record and the native specialist report.
+The implementation and every numerical limit are unchanged.
+
+The new archive also exposed a Git text-conversion mismatch for
+`qualification-review/original-runtime-modules.json`. Its raw committed blob
+`b1f748763f0df12d1e8a61a45f1194e836056b77` and actual checkout were already
+byte-identical: 21,209 bytes, 334 CRLF sequences, SHA-256
+`c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562`.
+Inherited `text`/`eol=lf` handling nevertheless produced a different clean-filter
+blob and marked the untouched record modified. The narrowly anchored
+`qualification-review/.gitattributes` rule preserves only this authenticated
+original as exact bytes. The original record's bytes and Git blob remain
+identical. Application inputs and qualification assertions remain unchanged.
+
+An isolated real-Git reproduction retained the original raw blob and repository
+attributes. Before the rule, a fresh clone reproduced the false modified status
+despite exact byte equality. With the rule, a fresh clone was clean and retained
+the identical blob/bytes. A deliberate one-byte mutation still appeared modified
+and `git diff --quiet HEAD` exited 1; restoring the original restored a clean
+checkout. The principal original was unchanged throughout these controls.
+
+The completed 98c Art qualification supplies additional current-source proof:
+[run 46337135734](https://github.com/techrote/cybersand/actions/runs/46337135734)
+passed all four jobs and all 39 recorded steps. Delivery assurance independently
+downloaded and rehashed Windows evidence artifact 15341482285: 13,043,158 bytes,
+SHA-256 `63b8c426d85afa86ffc83ed0c6437784fe52b77898951e056f88a54ee31dc163`.
+Its actual installed launcher exited zero without timeout, under the unchanged
+240-second bound; loaded GUI/native/Rapier/VC images matched expected bytes with
+zero enumeration errors. Nine headless and nine displayed collaborative cases
+passed. The intentionally terminated module probe remains separate. This result
+does not replace the sequence-17 owner evaluator or provide owner acceptance.
+
 ## Final branch validation and post-merge verification
 
 The local initial repository check refused because this standalone checkout
@@ -278,7 +357,7 @@ and documentation passed. That local check validates twenty LFS pointers and
 source identity, not materialized runtime execution; actual runtime bytes and
 target execution have their independent original evidence above.
 
-The final documentation payload passed `check_docs.py` and
+The initial closure documentation payload passed `check_docs.py` and
 `check_repository.py`: 206 current documents, zero errors, and twenty valid
 runtime pointers with their original execution/provenance boundary retained.
 `check_m11_consistency.py` passed all eighteen historical records and twenty-eight
@@ -289,7 +368,10 @@ These are lexical retrieval observations, not claims of complete answer quality.
 Git whitespace validation passed. All three specialists then approved the
 accuracy of this record and their included reports.
 
-Hosted checks for the containing documentation commit are recorded against its
+The containing documentary correction reruns the applicable local documentation
+and provenance gates; their actual results and independent byte-preservation
+review are recorded in the linked readback. Hosted checks for the containing
+documentation commit are recorded against its
 exact SHA in the principal PR's check suites and acceptance-closure comment. This
 dated record does not anticipate their terminal results or create a new
 application identity. The updated PR disposition must distinguish completed
