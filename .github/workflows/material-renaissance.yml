@@ -312,6 +312,15 @@ jobs:
       CYBERSAND_LAB_CXX: 'C:\mingw64\bin\g++.exe'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        # Keep automatic text checkout byte-identical to the Linux build.
+        # Explicit .bat/.ps1 eol=crlf attributes still take precedence. The
+        # source verifier remains strict, including other text fixture types.
+        env:
+          GIT_CONFIG_COUNT: '2'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+          GIT_CONFIG_KEY_1: core.eol
+          GIT_CONFIG_VALUE_1: lf
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
