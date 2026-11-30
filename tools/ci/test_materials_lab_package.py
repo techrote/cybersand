@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import package_materials_lab_candidate as subject
+import run_material_audition_qualification as custody
 
 
 class PackageTests(unittest.TestCase):
@@ -66,6 +67,49 @@ class PackageTests(unittest.TestCase):
             self.assertNotIn("injected-private-helper", configuration)
             with self.assertRaisesRegex(RuntimeError, "overwrite"):
                 subject.clean_source_repository(root, head, destination)
+
+    def test_fresh_clone_pins_lf_before_checkout_and_keeps_explicit_crlf_and_binary_bytes(self):
+        """Real bundle/clone/checkout with the Windows native-EOL default modeled."""
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary); root=directory / "original"; root.mkdir()
+            self.command(root,"init")
+            self.command(root,"config","core.autocrlf","false")
+            self.command(root,"config","core.eol","lf")
+            (root / ".gitattributes").write_bytes(b"* text=auto\n*.ps1 text eol=crlf\n*.bin -text\n")
+            values={"tools/unknown.log":b"first\nsecond\n", "tools/owner.ps1.in":b"template\n",
+                    "tools/explicit.ps1":b"powershell\n", "godot/data/retained.bin":b"\0\r\n\n\xff",
+                    "native/src/example.cpp":b"// native fixture\n"}
+            for name,raw in values.items():
+                path=root / name; path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(raw)
+            self.command(root,"add",".")
+            self.command(root,"-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","EOL fixture")
+            head=self.command(root,"rev-parse","HEAD").decode().strip()
+            runtime=directory / "fixture.so"; runtime.write_bytes(b"\x7fELFnever executed")
+            candidate=directory / "candidate"; identity=custody.record(root,"linux",runtime,candidate)
+            destination=directory / "delivered source"
+            real_run=subprocess.run
+            def native_crlf_clone(command,*args,**kwargs):
+                result=real_run(command,*args,**kwargs)
+                if command[:2]==["git","clone"]:
+                    # No files exist yet (--no-checkout). An explicit native
+                    # CRLF default reproduces Windows semantics on Linux too.
+                    real_run(["git","-C",str(destination),"config","--local","core.eol","crlf"],
+                             env=subject.clean_git_environment(),check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+                return result
+            with patch.object(subject.subprocess,"run",side_effect=native_crlf_clone):
+                subject.clean_source_repository(root,head,destination)
+            self.assertEqual((destination / "tools/unknown.log").read_bytes(),values["tools/unknown.log"])
+            self.assertEqual((destination / "tools/owner.ps1.in").read_bytes(),values["tools/owner.ps1.in"])
+            self.assertEqual((destination / "tools/explicit.ps1").read_bytes(),b"powershell\r\n")
+            self.assertEqual((destination / "godot/data/retained.bin").read_bytes(),values["godot/data/retained.bin"])
+            self.assertEqual(custody.verify(destination,candidate,"linux"),identity)
+            # A Git-clean CRLF mismatch still fails the unchanged exact-byte
+            # verifier; fixing materialization does not broaden admission.
+            self.command(destination,"config","core.eol","crlf")
+            (destination / "tools/unknown.log").write_bytes(b"first\r\nsecond\r\n")
+            self.assertEqual(self.command(destination,"diff","--exit-code","HEAD"),b"")
+            with self.assertRaisesRegex(ValueError,"Candidate source inputs changed"):
+                custody.verify(destination,candidate,"linux")
 
     def test_dependency_environment_does_not_find_host_authoring_tools_or_user_python(self):
         with patch.dict(os.environ, {"PATH": "host-secret-tools", "PYTHONPATH": "private-imports",

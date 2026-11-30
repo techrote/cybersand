@@ -60,6 +60,7 @@ jobs:
           python3 tools/lcb/test_liquid_run_receipt_contract.py > evidence/liquid-receipt-guards.log 2>&1
           python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
           python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
+          python3 tools/ci/test_materials_lab_package.py > evidence/portable-clone-guards.log 2>&1
           python3 tools/ci/test_material_audition_texture_imports.py > evidence/texture-import-guards.log 2>&1
           python3 tools/material_renaissance/test_publication.py > evidence/publication-guards.log 2>&1
           CYBERSAND_LAB_CXX=/usr/bin/g++-13 python3 -m unittest discover -s tools/material_catalogue -p 'test_lab.py' -q > evidence/materials-lab-source.log 2>&1
@@ -369,6 +370,8 @@ jobs:
           New-Item -ItemType Directory -Force evidence | Out-Null
           python tools/ci/test_material_audition_evidence.py > evidence/evidence-guards.log 2>&1
           if ($LASTEXITCODE -ne 0) { throw 'Evidence guards failed' }
+          python tools/ci/test_materials_lab_package.py > evidence/portable-clone-guards.log 2>&1
+          if ($LASTEXITCODE -ne 0) { throw 'Portable clone guards failed' }
           python tools/ci/material_audition_publication.py run-windows-probe --source-sha $env:GITHUB_SHA --windows-candidate build/renaissance-windows --windows-evidence evidence/windows-native
           if ($LASTEXITCODE -ne 0) { throw 'Expanded native Windows consumer suite failed' }
           python tools/material_renaissance/qualification.py native-run --suite build/renaissance-windows/native --evidence evidence/windows-renaissance-native

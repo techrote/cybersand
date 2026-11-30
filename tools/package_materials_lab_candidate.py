@@ -70,10 +70,14 @@ def clean_source_repository(root: Path, source: str, destination: Path) -> dict:
         identity = {"bundle_sha256": sha(bundle), "bundle_bytes": bundle.stat().st_size,
                     "source_commit": source, "scope": "self-contained HEAD ancestry; no original checkout configuration"}
         subprocess.run(["git", "clone", "--no-checkout", "--template=", "--config", "core.autocrlf=false",
+                        "--config", "core.eol=lf",
                         str(bundle), str(destination)], env=clean_git_environment(), check=True, timeout=300,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         git(destination, "remote", "remove", "origin")
         git(destination, "config", "--local", "core.autocrlf", "false")
+        # text=auto otherwise follows native Windows CRLF even with autocrlf
+        # disabled. Pin before materialization; explicit eol=crlf still wins.
+        git(destination, "config", "--local", "core.eol", "lf")
         git(destination, "config", "--local", "core.longpaths", "true")
         shutil.rmtree(destination / ".git/hooks", ignore_errors=True)
         git(destination, "checkout", "--detach", source)

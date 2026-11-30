@@ -219,5 +219,59 @@ assertion. All 161 slots were captured and no shader compilation error or legacy
 building failure was reported. The successor test restores the original
 81–131 building boundary, retains all-slot coverage, and independently tests
 repeatable animation for those eight new finishes. The original failed receipt
-remains evidence; a new graphical process must qualify the correction before
-the Windows and publication gates can pass.
+remains evidence. Campaigns 4–6 subsequently passed the corrected atlas; their
+separate delivery outcomes are recorded below.
+
+
+### Retained qualification and delivery history
+
+Every attempt retains its original source and failure or pass. A later correction
+does not relabel an earlier receipt. Production native and shader inputs have
+remained at the reviewed `6daaf1f3b9680778d0af2f5fff8c25318d6a2a96` checkpoint;
+subsequent changes reconcile current fixtures or repair delivery tooling.
+
+| Campaign | Original result | Correction or remaining boundary |
+|---|---|---|
+| [1](https://github.com/techrote/cybersand/actions/runs/46457407666) | Stale 132-slot core assertion failed | Current catalogue tests explicitly cover IDs through 160 and reject 161; old building bounds remain 81–131 |
+| [2](https://github.com/techrote/cybersand/actions/runs/46463177218) | Passed 108 core groups before a stale current inertial vector failed | Current 15-liquid vectors and a current receipt successor coexist with immutable historical oracles |
+| [3](https://github.com/techrote/cybersand/actions/runs/46471121778) | Core, normal/sanitized suites, ordinary Workbench and performance passed; atlas failed | Corrected the inherited stillness assertion while retaining all 161 slots and explicit animation checks |
+| [4](https://github.com/techrote/cybersand/actions/runs/46475835140) | Source/Linux/atlas passed; initial Windows checkout refused source identity; two performance p99 flags | Canonical checkout pins LF for automatic text; explicit CRLF attributes remain. Both tail flags remain HOLD |
+| [5](https://github.com/techrote/cybersand/actions/runs/46481541522) | Source/Linux/performance and actual Windows native/graphics/atlas passed; package assembly refused eleven frames | The successor requires the seven inherited frames plus exactly four Renaissance scenes, preserving all original image checks |
+| [6](https://github.com/techrote/cybersand/actions/runs/46484050943) | Source/Linux/performance and actual Windows native/graphics/atlas passed; the offline package clone failed source identity | The fresh clone also needs explicit `core.eol=lf`; no portable ZIP or full relocated Lab qualification was produced by this attempt |
+
+Campaign 6 used source `df087600128c8af038e84cd078b65d66a28f04f2`, tree
+`e142d70037d17c2e7ee505fbc7d9f5b304b0ef24`. Independent review matched all
+2,745 execution inputs and 117 native inputs. Its
+[source artifact](https://github.com/techrote/cybersand/actions/runs/46484050943/artifacts/15409479047)
+confirms 192 unfiltered core groups and all four material suites normally and
+under ASan/UBSan. Its
+[Linux artifact](https://github.com/techrote/cybersand/actions/runs/46484050943/artifacts/15408594864)
+confirms 185 headless and 207 graphical Renaissance checks, separate 391-check
+RAMCACHE invocations, all three native-qualified viscosity profiles and the
+complete atlas. The
+[Windows artifact](https://github.com/techrote/cybersand/actions/runs/46484050943/artifacts/15412625839)
+confirms four actual native material executables, 207 graphical Workbench
+checks, 391 RAMCACHE checks and the 161-slot atlas before assembly failed.
+Its SHA256 is `867ac8a166046412d728e17c36cefeb20eb1e5907c7d4f53d88ce4665aa1c8bb`.
+
+The second checkout defect is distinct from the initial runner checkout. Git's
+`text=auto` attributes still choose native Windows line endings when only
+`core.autocrlf=false` is set. Read-only filter reproduction identifies the same
+seven strictly hashed text paths; explicit LF restores their candidate bytes
+while declared PowerShell/Batch CRLF files remain respected. The verifier is
+unchanged. A corrected clone must pass a new complete qualification campaign.
+
+The [complete performance record](../operations/material-renaissance/performance-results.md)
+retains all local and hosted measurements. Campaign 6 passes all 108 process
+records, all 12 median gates and all strict tails, with minimum retention
+98.417184% and maximum tail ratio 1.054652. These are standalone GCC 13/O2
+World probes. Shipped O3 extension throughput and physical owner performance
+remain separate; earlier local O3 failures and campaign 4 tail flags remain
+unresolved. No host-noise or memory-layout cause is asserted without proof.
+
+Windows graphics use ANGLE over Microsoft Basic Render Driver; Linux uses
+llvmpipe. All reviewed scenes retain readable framing, growth forms and material
+finishes, but software frame intervals are not a smooth physical-GPU claim.
+All 29 physical samples and the evolved RAMCACHE capsule match across the
+reviewed Windows/Linux runs. Authored-start saves and scoped evolved-state
+continuation remain separate capabilities.

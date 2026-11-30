@@ -5,7 +5,9 @@ flags.** All registered coverage and state-identity checks completed. The failur
 were not caused by missing groups, and they remain failures under the original
 thresholds. This first section records local evidence. [Hosted run 3](#hosted-run-3-numeric-gates-pass)
 passed every registered numeric and identity gate in a separate environment;
-its results and source-bound receipts appear below. The local failures remain.
+its results and source-bound receipts appear below. Subsequent hosted campaigns
+4–6 are recorded separately at the end; campaign 4 retains its tail HOLD and
+campaigns 5/6 pass their standalone O2 checks. The local failures remain.
 
 The prospective [performance registration](performance-registration.md) requires
 at least 95% median throughput retention for every unchanged workload, and raises
@@ -316,3 +318,151 @@ also remains separately recorded. No production optimization, threshold revision
 or discarded measurement separates these conclusions. Runtime publication, other
 qualification gates and physical owner acceptance retain their own requirements;
 the material mission remains Draft/HOLD until the owner accepts it.
+
+## Subsequent hosted campaigns 4–6
+
+**Campaign 6: `NUMERIC_GATES_PASS`; 0 median-throughput failures and 0 strict tail flags.**
+Earlier outcomes remain separate: local attempt 1 has two throughput failures
+and six tail flags; hosted campaign 3 passes, campaign 4 has two tail flags,
+and campaign 5 passes. No record is pooled, discarded or replaced.
+
+**Hosted results cover standalone GCC 13/O2 World probes. They do not qualify
+shipped O3/NDEBUG extension throughput, Windows runtime throughput, full
+Workbench frame pacing or owner GPU behavior.** The earlier local GCC 14/O3
+failure also used standalone probes and remains unresolved.
+
+### Sources and original artifacts
+
+| Campaign | Exact candidate source | Original artifact | UTC measurement window | Disposition |
+| --- | --- | --- | --- | --- |
+| 4 | `7f5ac45359cc8896d827b2b828497913a2df021f` | [46475835140 / 15405498461](https://github.com/techrote/cybersand/actions/runs/46475835140/artifacts/15405498461) | 2026-11-30T17:41:17.962917+00:00 → 2026-11-30T17:57:04.904364+00:00 | `HOLD_FOR_TAIL_REVIEW` |
+| 5 | `4014907d28002c27856d20248e40acdcbf595cb8` | [46481541522 / 15408649588](https://github.com/techrote/cybersand/actions/runs/46481541522/artifacts/15408649588) | 2026-11-30T18:12:33.418760+00:00 → 2026-11-30T18:28:43.213231+00:00 | `NUMERIC_GATES_PASS` |
+| 6 | `df087600128c8af038e84cd078b65d66a28f04f2` | [46484050943 / 15410538485](https://github.com/techrote/cybersand/actions/runs/46484050943/artifacts/15410538485) | 2026-11-30T18:26:26.265241+00:00 → 2026-11-30T18:50:37.222097+00:00 | `NUMERIC_GATES_PASS` |
+
+Every campaign retains the accepted baseline `2e8d81dd9510657e537e52a6e9e493e9576bf89c`,
+all 108 original rows, 24 groups, three repeats and 156,672 measured semantic
+ticks. Sizes, workers, warmups, seed and paired order remain registered. All
+source tuple, deterministic-repeat and worker-parity checks pass. Independent
+arithmetic and the integrated verifier reproduce every interval sum, throughput,
+nearest-rank p50/p95/p99, maximum, summary and gate. No interval was removed.
+
+### Campaigns 4 and 5: all unchanged comparisons
+
+| Workload | Side | Workers | Run 4 retention | Run 4 maximum tail ratio | Run 5 retention | Run 5 maximum tail ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| sparse_rest | 512 | 1 | 98.698% | 1.085260 | 99.515% | 1.005714 |
+| sparse_rest | 512 | 4 | 100.885% | **1.125182** | 99.964% | 0.998557 |
+| sparse_rest | 1024 | 1 | 100.933% | **1.160782** | 101.043% | 0.997290 |
+| sparse_rest | 1024 | 4 | 100.727% | 0.998447 | 100.186% | 1.001556 |
+| sparse_rest | 2048 | 1 | 101.874% | 0.999481 | 99.444% | 1.002428 |
+| sparse_rest | 2048 | 4 | 103.473% | 0.996363 | 96.131% | 0.997404 |
+| active_liquids | 512 | 1 | 101.657% | 0.984815 | 102.201% | 0.979107 |
+| active_liquids | 512 | 4 | 99.148% | 1.030544 | 97.870% | 0.995287 |
+| active_liquids | 1024 | 1 | 101.788% | 0.980215 | 101.842% | 0.980157 |
+| active_liquids | 1024 | 4 | 99.810% | 1.004160 | 99.090% | 1.006279 |
+| active_liquids | 2048 | 1 | 102.039% | 0.977028 | 101.781% | 0.982897 |
+| active_liquids | 2048 | 4 | 99.627% | 1.000405 | 99.578% | 1.002049 |
+
+Thresholds remain at least 95% median throughput retention and a tail flag
+when either p95 or p99 ratio exceeds 1.10. Run 4 flags 512/four-worker sparse
+rest at p99 ratio **1.1251819505094616** and 1024/one-worker sparse rest at
+**1.1607816249571479**. Their median-run p99 intervals are 0.687→0.773 µs and
+2.917→3.386 µs. Those flags remain unresolved. A successful job exit covers
+median/identity/coverage gates; the strict tail requirement separately blocks
+runtime publication. The independent eligibility-status helper confirms this.
+
+### Campaign 6: complete unchanged comparisons
+
+| Workload | Side | Workers | Baseline ticks/s | Candidate ticks/s | Retention | p95 ratio | p99 ratio | Median gate | Tail review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| sparse_rest | 512 | 1 | 1164071.898 | 1145646.780 | 98.417% | 1.000000 | 0.986587 | PASS | No flag |
+| sparse_rest | 512 | 4 | 1119001.553 | 1121711.135 | 100.242% | 1.000000 | 0.998534 | PASS | No flag |
+| sparse_rest | 1024 | 1 | 300826.583 | 303416.240 | 100.861% | 0.995842 | 0.526562 | PASS | No flag |
+| sparse_rest | 1024 | 4 | 294436.367 | 297109.543 | 100.908% | 0.996272 | 1.020121 | PASS | No flag |
+| sparse_rest | 2048 | 1 | 53280.522 | 52510.133 | 98.554% | 0.998333 | 0.994180 | PASS | No flag |
+| sparse_rest | 2048 | 4 | 51450.096 | 53990.545 | 104.938% | 0.942590 | 0.894127 | PASS | No flag |
+| active_liquids | 512 | 1 | 80.762 | 81.713 | 101.177% | 0.993772 | 1.006152 | PASS | No flag |
+| active_liquids | 512 | 4 | 168.886 | 171.189 | 101.363% | 0.962972 | 0.945730 | PASS | No flag |
+| active_liquids | 1024 | 1 | 19.414 | 19.677 | 101.357% | 0.993076 | 0.992243 | PASS | No flag |
+| active_liquids | 1024 | 4 | 42.861 | 42.480 | 99.112% | 1.013980 | 1.014607 | PASS | No flag |
+| active_liquids | 2048 | 1 | 4.808 | 4.880 | 101.505% | 0.988890 | 0.995087 | PASS | No flag |
+| active_liquids | 2048 | 4 | 10.840 | 10.761 | 99.269% | 1.012175 | 1.054652 | PASS | No flag |
+
+### Campaign 6: separately measured new workloads
+
+| Workload | Side | Workers | Median ticks/s | p50 ms | p95 ms | p99 ms | Maximum ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| heavy_growth | 512 | 1 | 121.622 | 8.331 | 8.829 | 8.996 | 9.151 |
+| heavy_growth | 512 | 4 | 244.262 | 4.025 | 4.464 | 4.509 | 5.553 |
+| heavy_growth | 1024 | 1 | 28.403 | 35.645 | 36.859 | 37.816 | 40.364 |
+| heavy_growth | 1024 | 4 | 63.310 | 15.990 | 16.752 | 18.028 | 21.340 |
+| heavy_growth | 2048 | 1 | 6.980 | 145.391 | 148.969 | 150.892 | 153.008 |
+| heavy_growth | 2048 | 4 | 15.633 | 64.745 | 66.256 | 68.707 | 74.294 |
+| mature_ecology | 512 | 1 | 117.905 | 8.484 | 8.870 | 8.975 | 9.730 |
+| mature_ecology | 512 | 4 | 239.268 | 4.151 | 4.455 | 4.981 | 5.807 |
+| mature_ecology | 1024 | 1 | 27.571 | 36.278 | 36.883 | 38.106 | 38.898 |
+| mature_ecology | 1024 | 4 | 60.930 | 16.349 | 16.783 | 18.009 | 20.158 |
+| mature_ecology | 2048 | 1 | 6.852 | 145.792 | 148.573 | 149.885 | 167.068 |
+| mature_ecology | 2048 | 4 | 15.365 | 65.071 | 66.535 | 68.558 | 69.322 |
+
+| Workload | Side | Mean / peak active blocks | Resident chunks | Median process-peak RSS range MiB | Final living cells | Final nano cells |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| heavy_growth | 512 | 233.992 / 256 | 35 | 51.055–51.152 | 41,592 | 14,424 |
+| heavy_growth | 1024 | 949.883 / 1024 | 99 | 59.234–59.398 | 166,630 | 57,661 |
+| heavy_growth | 2048 | 3828.305 / 4096 | 323 | 88.219–88.340 | 666,301 | 231,566 |
+| mature_ecology | 512 | 222.500 / 240 | 35 | 51.004–51.164 | 41,325 | 14,691 |
+| mature_ecology | 1024 | 906.812 / 955 | 99 | 59.336–59.352 | 165,555 | 58,736 |
+| mature_ecology | 2048 | 3664.406 / 3855 | 323 | 88.055–88.156 | 661,978 | 235,889 |
+
+Campaign 6 reports `AMD EPYC 7763 64-Core Processor`, 4 logical CPUs, `Linux-7.0.0-1020-azure-x86_64-with-glibc2.39`.
+Compiler: `g++-13 -std=c++20 -O2 -pthread; identical apparatus and accepted/candidate sources`; patch version was not printed.
+The backend is native World/PhasedInPlace, Current/FreeMass Water and default
+material profiles, with explicit one/four workers and `parallel_job_threshold=1`.
+Maximum timing is the largest actual tick across repeats; other statistics are
+medians of per-process values. RSS is the median of process peaks including
+setup/maturation, with its range spanning one/four workers. New workloads have
+no invented legacy comparator. All additional raw counters remain retained.
+
+### Custody, repeated measurements and build-mode limits
+
+| Campaign | Original file | SHA256 |
+| --- | --- | --- |
+| 4 | `Artifact ZIP` | `67566cef2043f7f3a154f97b00767e1ea7c54cf7bcda116b43e27011e64fe9a6` |
+| 4 | `performance.json` | `9e4d4dc949bbd762d875dd90f7a91262ff08420cc2e656fa83a18846711562db` |
+| 4 | `performance.runs.jsonl` | `1992f100bed4320949e3196e517387efe92d8326431fd9d32f358f4716db9791` |
+| 5 | `Artifact ZIP` | `875e9f38fdca8e957f8319c15eb94962de0b9bdf5ab6885566b1c4d829d4214b` |
+| 5 | `performance.json` | `7b2a2ba89e5338d011800c2d81464b099bdc12197125567ad0fd7886f2ecec5d` |
+| 5 | `performance.runs.jsonl` | `231b53010ffdbc497d74fc72985d747b3bc27e228920c28d8881a33709ff47b4` |
+| 6 | `Artifact ZIP` | `094bdd77d196a82ed3bedf2e16715dba4eae418127e4bd395fde79d82f68d975` |
+| 6 | `performance.json` | `e585b525f8ef92b64fb471e88d8d471cecebd04a682f1e2411fb42628bfc10ae` |
+| 6 | `performance.runs.jsonl` | `e1e105064ce02c79ad91a84d52854d54fb66e2a45c7093c7ffd7641b14a2cbfa` |
+
+Both executable hashes are identical across campaigns 4–6:
+
+- Baseline: `2815612f2ae26a5efe6fdd7aafa924c27603fb2dac691929eb674b7330b17404`.
+- Candidate: `9545dd19bda193dfcc6e59d1915a2bfb2746568facde0e90f706ab15de139400`.
+
+Each campaign retains its own source, runner and outcome. Identical binaries
+and state do not establish why timing outcomes differ. Campaign 5 corrected
+Windows checkout line endings; campaign 6 passes the four Renaissance scene
+names explicitly to the exact seven-frame validator. These delivery changes
+did not alter production laws, benchmark inputs, thresholds or failure records.
+
+Shipped Linux builds use `-O3 -DNDEBUG -fPIC -shared -pthread -fno-math-errno`;
+Windows builds use `-O3 -DNDEBUG -DWINDOWS_ENABLED` plus shared/link options.
+The standalone probes do not load either extension. O2 was already selected in
+local delivery commit `4bb695fc00f0631c0111cc48aa17a3e5d1283a74` at 14:54:34 UTC
+and [public source 9c7a8743](https://github.com/techrote/cybersand/blob/9c7a8743b9ac33cd1b11d2c5e83f9da49954ad55/.github/workflows/material-renaissance.yml)
+at 15:09:44 UTC. [GitHub PR run 46447104348](https://github.com/techrote/cybersand/actions/runs/46447104348)
+references that source at 15:09:53 UTC, before local O3 measurements began at
+15:27:52.530497 UTC. O2 was not selected in response to the local failures.
+
+The long local diagnostic measured existing epoch-reset cost. It did not
+establish the cause of the candidate throughput shortfall. No cause is assigned
+to host noise or memory layout. Shipped-runtime performance and physical owner
+acceptance remain open beyond this standalone comparison.
+
+Each `hosted-performance-runN` workspace directory retains the original ZIP,
+decoded completed log, GitHub metadata, independent review and source/cross-run
+receipts. Original hosted artifacts are linked above; supplemental reviews are
+local evidence. No source lease was changed to prepare this appendix.
