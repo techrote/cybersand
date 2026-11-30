@@ -72,7 +72,7 @@ jobs:
           Path("build/r02-windows").mkdir(parents=True,exist_ok=True)
           Path("build/r02-windows/godot-identity.json").write_text(__import__("json").dumps(identity,indent=2)+"\n")
           PY
-          "$GODOT_BIN" --version
+          "$RUNNER_TEMP/godot/Godot_v4.7-stable_win64_console.exe" --version
 
       - name: Materialize exact selected Windows Rapier runtime
         run: |
