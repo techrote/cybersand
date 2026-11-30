@@ -23,6 +23,11 @@ Each body has mass 1 except the optional final body of mass 16. The actual
 installed pin count is checked, and collisions between all dynamic bodies are
 disabled. Gravity is `(0,156)` pixels/s². Linear/angular damping are zero, with no
 actuation, fluid, moving boundary or prescribed transform after admission.
+Sleeping is explicitly disabled in these energy variants, and the reported sleep
+count is retained each step and checked to remain zero. This differs from the
+initial v2 constraint corpus, which allowed sleeping. Hydromechanical cross-review
+identified this necessary control: zero configured damping alone does not exclude
+energy truncation when a body enters sleep.
 
 The expected local COM is zero and each square's planar moment is
 

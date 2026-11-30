@@ -97,7 +97,7 @@ func build() -> void:
 			position = Vector2(index * 8, 0)
 			PhysicsServer2D.body_set_collision_mask(body, 0)
 		PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, position))
-		PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_CAN_SLEEP, scenario != "free")
+		PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_CAN_SLEEP, bool(config.get("can_sleep",scenario != "free")))
 		if scenario == "free": PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2(12, 0))
 		if scenario == "sleeping" and config.get("sleep_admission", "before-first-step") == "before-first-step":
 			PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_SLEEPING, true)
@@ -228,11 +228,14 @@ func one_step(step_index: int) -> Array:
 	if packed.size() != bodies.size() * 11: failures.append("packed_count_mismatch")
 	var error: Dictionary = constraint_error(transforms)
 	var energy: Array = energy_diagnostics()
+	var reported_sleeping: int = sleeping.count(true)
+	if bool(config.get("observe_energy",false)) and not bool(config.get("can_sleep",true)) and reported_sleeping != 0:
+		failures.append("energy_no_sleep_control_reports_sleeping")
 	return [after_mutation - started, after_step - after_mutation, after_active - after_step,
 		after_transforms - after_active, after_flush - after_transforms, after_readback - after_flush,
 		after_pack - after_readback, after_queries - after_pack, active.size(), hits, mutation_count,
 		error.maximum_pixels, error.rms_pixels,
-		energy[0],energy[1],energy[2],energy[3],energy[4]]
+		energy[0],energy[1],energy[2],energy[3],energy[4],reported_sleeping]
 
 func final_state(total_steps: int) -> Dictionary:
 	var max_error: float = 0.0
@@ -444,7 +447,7 @@ func _run() -> void:
 		"query_flush_usec", "dynamic_state_readback_usec", "eleven_value_pack_usec", "spatial_queries_usec",
 		"active_bodies", "query_hits", "mutation_count", "joint_anchor_max_error_pixels", "joint_anchor_rms_error_pixels",
 		"mechanical_energy_mass_pixel2_per_second2","kinetic_energy_mass_pixel2_per_second2",
-		"potential_energy_mass_pixel2_per_second2","vertical_chain_potential_drop_mass_pixel2_per_second2","energy_observer_usec"]
+		"potential_energy_mass_pixel2_per_second2","vertical_chain_potential_drop_mass_pixel2_per_second2","energy_observer_usec","reported_sleeping_bodies"]
 	report["samples"] = samples
 	if bool(config.get("observe_energy",false)):
 		report["warmup_samples"] = warmup_samples
@@ -452,7 +455,8 @@ func _run() -> void:
 		report["energy_protocol"] = {"initial_energy":0.0,"initial_state":"Horizontal centres at y=0, zero linear/angular velocity",
 			"gravity_potential":"U=-sum(m*g dot world_COM); y increases downward",
 			"kinetic":"sum(0.5*m*v_COM^2+0.5*I*omega^2)","actuators":false,"self_contacts":false,
-			"linear_damping":0.0,"angular_damping":0.0,"warmup_seconds":warmup * fixed_dt,"measurement_seconds":steps * fixed_dt,
+			"linear_damping":0.0,"angular_damping":0.0,"can_sleep":bool(config.get("can_sleep",true)),
+			"warmup_seconds":warmup * fixed_dt,"measurement_seconds":steps * fixed_dt,
 			"observation_scope":"Authoritative state reads after separately timed bridge-like phases; not included in space_step timer"}
 	report["final"] = final_state(warmup + steps)
 	if not bool(report.final.finite): failures.append("nonfinite_state")
