@@ -1,0 +1,68 @@
+{
+  "artifact_id": 15349587627,
+  "artifact_sha256": "c871867870ddea79106829e8bb8bb98622c22528c6f10f46f9ac180194ad4131",
+  "checks": 128186,
+  "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "elapsed_seconds": 115.43364344999998,
+  "failures": 0,
+  "flags": [
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED"
+  ],
+  "input_digest": "98cc575d754fd5eab3b31293c8d3501b20752a1b90ac51c5a0f2dd9bfc708cf8",
+  "job_id": 141649637720,
+  "job_seconds": 149,
+  "run_id": 46359003911,
+  "schema": "objectshard-hosted-native-independent-replay-v1",
+  "scope": "Independent receipt, frozen input, binary and log verification; hosted native only, not additional local suite execution or gameplay acceptance",
+  "source_commit": "27e4f4db851d5b970e2110047b1b9cfd26ddff16",
+  "source_files_verified": 102,
+  "source_tree": "7e1ed80425c25f83f9802a5057dca345e5b294fe",
+  "status": "passed",
+  "suites": {
+    "admission": {
+      "binary_sha256": "31846539a2b82ca76aa57c8851de1ae9aad46fe35d5c212423a8118debab4b73",
+      "checks": 28092,
+      "elapsed_seconds": 1.2898920869999984,
+      "failures": 0,
+      "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb"
+    },
+    "contact": {
+      "binary_sha256": "2b8f80f873a63dcd6985aaf941b15240d9b9ae5ccbb4307bb43511f9b492dd04",
+      "checks": 81255,
+      "elapsed_seconds": 0.09328401699997357,
+      "failures": 0,
+      "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7"
+    },
+    "coordinator": {
+      "binary_sha256": "1c87b3380137689a252f30bcd9d21010a51ebc8e9b0f23923069c9a9a5c85efd",
+      "checks": 11556,
+      "elapsed_seconds": 14.665571036000074,
+      "failures": 0,
+      "log_sha256": "46ea54e7abc37988ba5e81e5550cb55725d48d82f882c179e228dd6cf8c3b441"
+    },
+    "external_fire": {
+      "binary_sha256": "d03920ee5611161fde91fd354aee391edc483d14309264a5034216c9ea879d36",
+      "checks": 7261,
+      "elapsed_seconds": 1.3070047759999852,
+      "failures": 0,
+      "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+    },
+    "material_census": {
+      "binary_sha256": "08cdd482a7020d654376e36f9f503facb8562950c28f3eb746b981c72d9657a5",
+      "checks": 22,
+      "elapsed_seconds": 0.05586078199996791,
+      "failures": 0,
+      "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54"
+    }
+  }
+}

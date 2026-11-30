@@ -152,14 +152,42 @@ fresh owner identity. An unresolved or excessive wait must be reported as such.
 
 ## CI expenditure and remaining admission gates
 
+First focused run [46359003911](https://github.com/techrote/cybersand/actions/runs/46359003911)
+used application `27e4f4db851d5b970e2110047b1b9cfd26ddff16`, tree
+`7e1ed80425c25f83f9802a5057dca345e5b294fe`. Its pinned GCC 13.3 native job
+passed **128,186** ASan/UBSan checks and **11** custody controls. Independent
+[artifact replay](hosted-attempt-1-native.json) matched 102 source inputs,
+five executables and original logs. LSan remained explicitly disabled.
+
+Both runtime wrappers failed before application compilation because they
+omitted `PUBPRES_GODOT_CPP_BUILD_LOG`. No DLL/SO was produced or qualified.
+All three downstream physical/package/extraction jobs were skipped. The
+two-line wrapper/request repair binds the actual completed dependency log
+to the unchanged custody reader and advances the focused request sequence.
+Gameplay, native implementation and test assertions are unchanged.
+
+[Provider job accounting](hosted-attempt-1-jobs.json): native **149 s**,
+Windows wrapper **342 s**, Linux wrapper **428 s**, aggregate **919 s
+(15 min 19 s)**. These are observed job durations, not billing figures.
+Full Native C++ and GDExtension were skipped under Draft. The separate
+documentation workflow reached the preserved material-catalogue transition
+gate for the append-only read-only census; its required review is explicit.
+The registered transition subsequently passed the unchanged compatibility and
+catalogue checks, compiled native/shadow parity for 132 material slots, 56 pair
+rules and 19 specialized mechanisms, and 32 existing adverse controls. All 12
+identity inputs and the compatibility lock remain unchanged; see the
+[transition qualification](material-census-transition-qualification.json).
+
 | State | Activity |
 |---|---|
 | Executed and passed | Local native development suites, independent native reruns, Fire before/after physical assertions, bounded guard and protocol controls as recorded above. |
 | Executed and failed | Original Fire and Water reconstructions, original relocation-budget negative, early stale-broadphase guard negatives, unsupported local LSan environment. These are preserved evidence. |
-| Not yet executed at this source checkpoint | Hosted focused Linux/Windows matrix, exact candidate Windows build, complete archive and independent fresh Windows extraction. |
+| Executed and passed on hosted source | First focused native sanitizer job and independent artifact/source replay, identified above. |
+| Executed and failed on hosted source | Both first runtime wrappers omitted the required dependency build-log binding; application compilation was not reached. |
+| Not yet executed at this source checkpoint | Hosted physical Linux/Windows assertions, completed Windows runtime, complete archive and independent extraction. |
 | Deferred until actual owner acceptance and stabilization | Complete applicable final integrated campaign, production runtime publication/admission, Ready transition, merge and post-merge verification. No merge in this mission. |
 
-No hosted CI had been initiated at this checkpoint. The focused workflow adds
+The focused workflow contains
 six jobs (native, two platform builds, Linux, Windows package, independent
 Windows extraction); actual executed job durations and reruns must replace the
 pending status after completion. The original five-hour request is unchanged.
