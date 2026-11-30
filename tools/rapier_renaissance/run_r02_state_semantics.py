@@ -32,6 +32,7 @@ SCENARIO_DEFAULTS = {
     "dense": (35, 180),
     "geometry": (30, 180),
     "articulated": (75, 240),
+    "separation-ray": (120, 60),
 }
 FORMATS = ("RustBincode", "Json", "GodotBase64")
 

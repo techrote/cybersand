@@ -7,7 +7,7 @@ extends SceneTree
 
 const RAPIER_SERVER: StringName = &"RapierPhysicsServer2D"
 const FIXED_DT: float = 1.0 / 60.0
-const VALID_SCENARIOS: Array[String] = ["rest", "moving", "dense", "geometry", "articulated"]
+const VALID_SCENARIOS: Array[String] = ["rest", "moving", "dense", "geometry", "articulated", "separation-ray"]
 const VALID_OPERATIONS: Array[String] = [
 	"same-process",
 	"capture-only",
@@ -147,6 +147,8 @@ func _build_scene() -> void:
 			_add_box("Body00", Vector2(135.0, 128.0), Vector2(46.0, 16.0), Vector2(9.0, 1.0), 0.4, 0.66, 0.02, 1.2)
 			_add_box("Body01", Vector2(177.0, 145.0), Vector2(42.0, 15.0), Vector2(-3.0, 0.0), -0.15, 0.72, 0.02, 0.95)
 			_add_box("Body02", Vector2(207.0, 176.0), Vector2(34.0, 14.0), Vector2(-1.0, 0.0), 0.1, 0.68, 0.01, 0.8)
+		"separation-ray":
+			_add_separation_ray_body("Body00", Vector2(160.0, 185.0), 30.0)
 
 	await process_frame
 
@@ -202,6 +204,28 @@ func _add_box(
 	_bodies.append(body)
 	_shapes.append(shape)
 	_body_sizes.append(size)
+	return body
+
+
+func _add_separation_ray_body(node_name: String, position: Vector2, ray_length: float) -> RigidBody2D:
+	var body := RigidBody2D.new()
+	body.name = node_name
+	body.mass = 1.0
+	body.position = position
+	body.gravity_scale = 1.0
+	body.linear_damp = 0.0
+	body.angular_damp = 0.0
+	body.lock_rotation = true
+	body.can_sleep = false
+	var collision := CollisionShape2D.new()
+	collision.name = "SeparationRay"
+	var ray := SeparationRayShape2D.new()
+	ray.length = ray_length
+	ray.slide_on_slope = false
+	collision.shape = ray
+	body.add_child(collision)
+	_viewport.add_child(body)
+	_bodies.append(body)
 	return body
 
 

@@ -19,7 +19,7 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
-SCENARIOS = ("rest", "moving", "dense", "geometry", "articulated")
+SCENARIOS = ("rest", "moving", "dense", "geometry", "articulated", "separation-ray")
 FORMATS = {
     "RustBincode": ("bincode", "rustbincode"),
     "Json": ("json", "json"),
