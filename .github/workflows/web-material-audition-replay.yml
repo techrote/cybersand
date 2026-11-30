@@ -7,7 +7,8 @@ on:
       - '.github/workflows/web-material-audition-replay.yml'
   workflow_dispatch:
 
-# This replay retains the failed full-tools result and uses its exact evaluator.
+# This replay retains both earlier failures and uses their exact evaluator.
+# Scroll the imported-profile Apply button into view before the geometry fence.
 # A passing focused route does not qualify omitted generator/Strata interactions.
 permissions:
   contents: read

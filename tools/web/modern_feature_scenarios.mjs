@@ -62,7 +62,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     sha256:scenarioSourceSha256,
     input_scope:'Ordinary mouse, keyboard, browser file chooser and download; page evaluation reads telemetry only'};
 
-  async function clickItem(item) {
+  async function clickItem(item, activate=true) {
     let state=await current(),canvas=await page.locator('canvas').boundingBox();
     const sameControl=value=>value.path===item.path&&
       (item.type==='Item'?value.text===item.text:(item.index===undefined||value.index===item.index));
@@ -84,6 +84,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     const left=Math.max(x,cx),right=Math.min(x+w,cx+cw),top=Math.max(y,cy),bottom=Math.min(y+h,cy+ch);
     if(!canvas||!viewport||right<=left||bottom<=top||outside())
       throw new Error('Control has no visible input rectangle: '+target.path);
+    if(!activate)return target;
     await page.mouse.click(canvas.x+(left+right)/2*canvas.width/viewport[0],
       canvas.y+(top+bottom)/2*canvas.height/viewport[1]);
     const clickedFrame=await page.evaluate(()=>window.cybersand.process_frames);
@@ -337,6 +338,11 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   // then issue one ordinary pointer click. Native receipt checks below remain
   // authoritative; this neither retries Apply nor mutates application state.
   async function clickSettledAuditionApply() {
+    const draftButton=(await current()).controls.find(item=>!item.disabled&&item.text==='Apply draft');
+    if(!draftButton)throw new Error('Enabled Apply draft control is unavailable');
+    // Import may leave this control outside its scroll viewport. Reveal it with
+    // ordinary wheel input before observing stable geometry and activating once.
+    await clickItem(draftButton,false);
     const applyBoundaryStarted=await current();
     let applyBoundaryState=applyBoundaryStarted;
     const applyGeometry=state=>{
