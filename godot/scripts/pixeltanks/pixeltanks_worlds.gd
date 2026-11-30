@@ -1,14 +1,15 @@
 class_name CyberPixelTanksWorlds
 extends RefCounted
+const AmphibiousCourse = preload("res://scripts/pixeltanks/pixeltanks_amphibious_course.gd")
 
 # UI dimensions are height x width; Vector2i remains width,height.
 const CANVASES: Array[Vector2i] = [Vector2i(512,512),Vector2i(1024,512),
 	Vector2i(2048,512),Vector2i(2048,1024),Vector2i(4096,1024),
 	Vector2i(8192,1024),Vector2i(4096,2048),Vector2i(8192,2048)]
 const ENVIRONMENTS: Array[String] = ["suspension","traction","granular","constraints",
-	"excavation","articulation","traverse","ascent"]
+	"excavation","articulation","traverse","ascent","amphibious"]
 const NAMES: Array[String] = ["Suspension Laboratory","Traction Laboratory","Granular Laboratory",
-	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent"]
+	"Constraint Laboratory","Excavation Laboratory","Articulation Laboratory","The Traverse","The Ascent","Amphibious Transition Laboratory"]
 const CONCRETE: int = 58 # Existing ReinforcedConcrete; native Wall is material 1.
 const SAND: int = 2
 const WATER: int = 3
@@ -21,6 +22,7 @@ static func valid_extent(extent: Vector2i) -> bool:
 
 static func definition(id: String, extent: Vector2i) -> Dictionary:
 	if id not in ENVIRONMENTS or not valid_extent(extent): return {}
+	if id=="amphibious": return AmphibiousCourse.definition(extent)
 	var rows: Array[Dictionary] = []
 	var landmarks: Array[Dictionary] = []
 	var floor_y: int = int(extent.y * 0.70)
@@ -58,13 +60,15 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 		var low: int = extent.y-96
 		spawn = Vector2(84,low-30)
 		for x: int in range(4,extent.x-4,8):
-			var normalized: float = clampf(float(x-180)/maxf(1.0,extent.x-360.0),0.0,1.0)
-			var y: int = low-int(normalized*(extent.y-240))
-			_add(rows,extent,x,y,8,extent.y-y-8,CONCRETE)
-			if x > 240 and x % 192 == 4: _add(rows,extent,x,y-10,56,10,SAND)
+			var y: int = _ascent_surface(x,extent)
+			# Lower approach is firm; upper shoulders retain excavatable Sand.
+			var cap: int = 20 if x>1024 and (x/256)%2==0 else 0
+			_add(rows,extent,x,y+cap,8,extent.y-y-cap-8,CONCRETE)
+			if cap>0: _add(rows,extent,x,y,8,cap,SAND)
+			if x>1100 and x%192==4: _add(rows,extent,x,y-10,56,10,SAND)
 		for i: int in range(8):
 			var x: int = 80+i*(extent.x-160)/7
-			var y: int = low-int(clampf(float(x-180)/maxf(1.0,extent.x-360.0),0.0,1.0)*(extent.y-240))
+			var y: int = _ascent_surface(x,extent)
 			landmarks.append({"name":"Ascent terrace %d" % (i+1),"position":Vector2(x,y)})
 	else:
 		_add(rows,extent,4,floor_y,extent.x-8,extent.y-floor_y-8,CONCRETE)
@@ -99,6 +103,16 @@ static func definition(id: String, extent: Vector2i) -> Dictionary:
 		landmarks.append({"name":"Experiment bed","position":Vector2(240,floor_y-24)})
 	return {"id":id,"extent":extent,"spawn":spawn,"rectangles":rows,"landmarks":landmarks,
 		"title":NAMES[ENVIRONMENTS.find(id)],"seed":0}
+
+static func _ascent_surface(x: int, extent: Vector2i) -> int:
+	# A measured-access lower ramp leads to the more demanding upper mountain.
+	var run: float = maxf(1.0,extent.x-360.0)
+	var climb: float = maxf(1.0,extent.y-240.0)
+	var distance: float = clampf(x-180.0,0.0,run)
+	var gentle_run: float = minf(800.0,run*0.45)
+	var gentle_rise: float = minf(climb*0.35,gentle_run*0.2)
+	var rise: float = distance*gentle_rise/maxf(1.0,gentle_run) if distance<=gentle_run else 		gentle_rise+(distance-gentle_run)*(climb-gentle_rise)/maxf(1.0,run-gentle_run)
+	return extent.y-96-int(rise)
 
 static func _add(rows: Array[Dictionary], extent: Vector2i, x: int, y: int, w: int, h: int, material: int) -> void:
 	var r := Rect2i(x,y,w,h).intersection(Rect2i(Vector2i.ZERO,extent))

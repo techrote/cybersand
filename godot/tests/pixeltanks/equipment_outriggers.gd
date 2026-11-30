@@ -96,14 +96,19 @@ func _case(deployed: bool) -> Dictionary:
 	# airborne load before the support stroke had completed.
 	for tick: int in range(300):
 		vehicle.advance({"brake":true},DT)
-		equipment.advance({"outriggers":deployed and tick==0},DT)
+		var axes := Vector3.ZERO
+		var loading_targets := Vector3(-1.35,1.9,-0.8)
+		for index: int in range(3):
+			axes[index] = clampf((loading_targets[index]-float(equipment._rotary[index].target))/1.2/DT,-0.30,0.30)
+		equipment.advance({"outriggers":deployed and tick==0,"equipment_axis":axes},DT)
 		bridge.step()
 		vehicle.complete_step()
 	var before_loading: Dictionary = {"vehicle":vehicle.refresh_observation(),
-		"equipment":equipment.refresh_observation()}
+		"equipment":equipment.refresh_observation(),"support_geometry":_support_geometry(vehicle,equipment)}
 	# Explicit paused apparatus placement of the independent load, before
 	# attachment. No transforms are assigned while the payload is operated.
 	var initial_load_position: Vector2 = Equipment._pose(hook).origin+Vector2(0.0,10.0)
+	_check(initial_load_position.y+3.0<296.0,label+": actuator-positioned hook has clear loading space above floor")
 	# Frozen nodes do not receive normal dynamic pose synchronization. Keep
 	# scene and server placement coherent before unfreezing or creating joints.
 	payload.global_transform = Transform2D(0.0,initial_load_position)
@@ -138,7 +143,8 @@ func _case(deployed: bool) -> Dictionary:
 		max_tilt = maxf(max_tilt,tilt)
 		if tick in [0,15,30,60,120,240,480,719]:
 			loading_trace.append({"tick":tick,"tilt":tilt,"feet":equipment.refresh_observation().outriggers,
-				"payload":Equipment._pose(payload).origin,"hook_gap":equipment.refresh_observation().get("grapple_anchor_error_cells",-1.0)})
+				"payload":Equipment._pose(payload).origin,"hook_gap":equipment.refresh_observation().get("grapple_anchor_error_cells",-1.0),
+				"support_geometry":_support_geometry(vehicle,equipment,payload)})
 		if tick>=600:
 			steady_count += 1
 			tilt_sum += tilt
@@ -156,7 +162,8 @@ func _case(deployed: bool) -> Dictionary:
 		"mean_wheel_support":wheel_sum/maxi(1,steady_count),
 		"foot_contact_ticks":foot_contact_ticks,"steady_ticks":steady_count,
 		"finite":finite,"vehicle":vehicle.refresh_observation(),"equipment":equipment.refresh_observation(),
-		"scope":"actual production crawler and payload; floor collider only, no native terrain"}
+		"support_geometry":_support_geometry(vehicle,equipment,payload),
+		"scope":"actual production crawler and six-mass payload; actuator-positioned loading pose; floor collider only, no native terrain"}
 	rows.append(row)
 	_check(finite,label+": loaded mechanism remains finite")
 	_check(not vehicle.chassis_body().freeze,label+": supports do not freeze chassis")
@@ -173,6 +180,34 @@ func _case(deployed: bool) -> Dictionary:
 	await process_frame
 	return row
 
+
+
+func _support_geometry(vehicle: Node, equipment: Node, payload: RigidBody2D = null) -> Dictionary:
+	var members: Array[RigidBody2D] = vehicle.bodies()
+	members.append_array(equipment.bodies())
+	if is_instance_valid(payload) and bool(equipment.refresh_observation().grapple_attached):
+		members.append(payload)
+	var mass_sum: float = 0.0
+	var weighted: Vector2 = Vector2.ZERO
+	for body: RigidBody2D in members:
+		var center: Vector2 = Equipment._pose(body)*Equipment._local_com(body)
+		mass_sum += body.mass
+		weighted += center*body.mass
+	var center: Vector2 = weighted/maxf(0.0001,mass_sum)
+	var left: float = INF
+	var right: float = -INF
+	var contacts: int = 0
+	for leg: Dictionary in equipment._legs:
+		var pose: Transform2D = Equipment._pose(leg.body)
+		for corner: Vector2 in [Vector2(-3.5,1.0),Vector2(3.5,1.0)]:
+			var point: Vector2 = pose*corner
+			left = minf(left,point.x)
+			right = maxf(right,point.x)
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(leg.body.get_rid())
+		if direct != null: contacts += direct.get_contact_count()
+	return {"mass":mass_sum,"combined_center_of_mass":center,"foot_sole_span":[left,right],
+		"projected_com_margin":minf(center.x-left,right-center.x),"foot_contacts":contacts,
+		"semantics":"mass-weighted actual body COM; projected foot-sole geometry, not solver support polygon"}
 
 func _finish(started: int) -> void:
 	var encoded: String = JSON.stringify({"suite":"pixeltanks-equipment-outriggers-v1",

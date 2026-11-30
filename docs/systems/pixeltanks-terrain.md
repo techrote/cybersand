@@ -320,9 +320,89 @@ support response, despite their different native density descriptors.
 The population fixture disables the optional track-rut facade because its phase
 currently advances per caller. Powered blades and native moving-body
 reconciliation still modify real cells. This isolates an honest shared-world
-material workload without claiming a qualified fleet scheduler. Authored
-fixture code is not an executed performance result; exact-source logs must be
-retained before reporting comparisons.
+material workload with explicit work bounds. The executed shared-component
+results below precede the separately qualified player-selectable fleet runtime.
+
+
+## Executed shared-world and material-response evidence
+
+Source
+[d49069896560f245ce54fa89461550f4afffbe5d](https://github.com/techrote/cybersand/commit/d49069896560f245ce54fa89461550f4afffbe5d)
+passed all 44 population/surface assertions and all 67 terrain-binding assertions
+in [Linux job 142252420673](https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252420673).
+The six population/surface cases completed 2,880 actual coupled semantic ticks
+in 3.986206 seconds including fixture construction and teardown. Godot was
+4.7.stable.official.5b4e0cb0f, with Rapier2D 0.35.2 and one native worker on a
+GitHub-hosted Ubuntu 24.04.5 runner. Rendering was excluded from these fixtures.
+
+Each surface case settles the same SCOUT for 180 ticks, then commands the same
+drive input for 180 ticks. Native surfaces share the same top elevation.
+
+| Actual native surface | Model friction / support | Driven distance | Final model slip ratio | Explicit grain moves |
+| --- | --- | ---: | ---: | ---: |
+| Wall 1 | 0.90 / 1.00 | 115.310 cells | 0.00161 | 0 |
+| Sand 2 | 0.62 / 0.72 | 109.761 cells | 0.00158 | 16 |
+| Ice 9 | 0.08 / 1.00 | 51.507 cells | 0.23510 | 0 |
+| Raw Clay 103 | 0.90 / 1.00 | 115.310 cells | 0.00161 | 0 |
+
+The lower Ice distance and higher final slip are measured outcomes of the
+declared model under this input. They are not material calibration. Raw Clay
+matches Wall because its current native rule is an immobile solid; this result
+does not establish a deformable-clay model. Sand counts remained exact.
+
+The population cases place identical Sand banks in the same 1024×512 World,
+then operate actual TERRAFORMER chassis and powered blades. Both execute 720
+coupled ticks: 120 settling and 600 driven/tool ticks.
+
+| Shared population measurement | One TERRAFORMER | Four TERRAFORMERs |
+| --- | ---: | ---: |
+| Rigid bodies / joints | 2 / 1 | 8 / 4 |
+| Hard terrain colliders | 26 | 26 |
+| Maximum tool commands in one tick | 1 | 4 |
+| Explicit blade grain-transfer events | 303 | 1,072 |
+| Native overlap-displacement events | 31 | 169 |
+| Cumulative native contact observations | 3,926 | 16,829 |
+| Initial / final World plus cargo Sand | 5,120 / 5,120 | 5,120 / 5,120 |
+| Complete semantic-step p50 | 1.019 ms | 2.580 ms |
+| Complete semantic-step p95 | 1.130 ms | 2.844 ms |
+| Complete semantic-step p99 | 1.787 ms | 2.990 ms |
+| Native tick p50 / p95 | 0.107 / 0.247 ms | 0.346 / 0.618 ms |
+| Material command p50 / p95 | 0.005 / 0.056 ms | 0.009 / 0.168 ms |
+| Rapier step p50 / p95 | 0.051 / 0.067 ms | 0.068 / 0.258 ms |
+
+Transfer/contact counts are cumulative events; they do not identify unique
+grains or unique contacts. Sampled suspension support is reported separately
+from direct native cell/body contacts. These fixtures retain real suspension
+forces on actual Rapier bodies even when the direct native contact counter is
+zero. No latency percentile is relabeled as render FPS. Peak process RSS and
+owner-hardware performance were not measured, and each case has one retained
+runner repetition.
+
+The [machine-readable evidence](../../evidence/pixeltanks/genesis-terrain-population-d490698.json)
+pins all measurements, scope and archive hashes. The
+[original Linux artifact](https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433747042)
+has SHA-256
+`270c14907d76c68f09332cdbb471f58538228ae39ed29438dd70e278ee102e4a`.
+That broader Linux job retained unrelated integration failures; the positive
+terrain/population gates do not convert it into an overall programme pass.
+
+On the same source, [native job 142252421165](https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252421165)
+passed 4,328 focused assertions in both release and ASan/UBSan builds, plus all
+192 retained core tests. The observer regression now proves identical CYPS
+bytes and physical hashes after restoring tick 30, followed by 24 identical
+native continuation ticks with observation disabled/enabled. All nine admitted
+Powder species preserve material, both state fields and temperature across 27
+actual relocation/collection/release operations. Their descriptor-density sum
+is 16,480, and none of those Powder operations changes hard-collider revision.
+
+The paired Water gate retains its exact 1,070,490 quantity units, with zero
+downstream quantity when closed and 3,472 after excavation. The 3,600-tick native
+stress retains all 3,000 grains after 1,477 transfers. Its release duration is
+0.663388 seconds (5,426.69 semantic steps/s); the sanitizer duration is 6.85564
+seconds (525.115 steps/s). These are isolated native timings. The
+[native artifact](https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433631403)
+SHA-256 is
+`1e74c77cb589e901c94ad4e0a6265f8e087b591618c54a09eaecfce6581182aa`.
 
 ## Experimental amphibious component
 
@@ -357,6 +437,11 @@ capacity scaling. The old Water boundary-pressure approximation is suppressed
 only for that opted-in owner; actual conservative overlap displacement remains.
 Fluid gravity is fixed at 156 model acceleration units, so Pump and Unweight
 change the assembly's effective loading without also changing buoyancy.
+The hydro wrench is a modeled body response: Current/FreeMass Water has no
+continuous velocity field receiving an equal and opposite drag or propulsor
+impulse. Material ownership remains conserved, but total coupled rigid/fluid
+momentum conservation is not claimed. Flow velocity is sampled only when the
+selected existing Water solver exposes it; otherwise this model uses zero.
 Ordinary Workbench owners cannot silently enable this experimental component.
 
 The binding witness constructs dry, partly immersed, fully immersed and Pump

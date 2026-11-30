@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "mission": "PIXELTANKS-GENESIS-001",
+  "recorded_utc": "2026-11-30",
+  "source_commit": "d49069896560f245ce54fa89461550f4afffbe5d",
+  "classification": "Executed native and shared-component qualification; programme remains Draft/HOLD",
+  "execution": {
+    "platform": "GitHub-hosted Ubuntu 24.04.5 (image ubuntu-24.04 / 20261122.23.1)",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "rapier": "2D 0.35.2",
+    "native_workers": 1,
+    "owner_hardware": false,
+    "physical_windows_evaluation": false
+  },
+  "provenance": {
+    "run": "https://github.com/techrote/cybersand/actions/runs/46533249856",
+    "native_job": "https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252421165",
+    "linux_job": "https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252420673",
+    "native_artifact": {
+      "id": 15433631403,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433631403",
+      "archive_sha256": "1e74c77cb589e901c94ad4e0a6265f8e087b591618c54a09eaecfce6581182aa"
+    },
+    "linux_artifact": {
+      "id": 15433747042,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433747042",
+      "archive_sha256": "270c14907d76c68f09332cdbb471f58538228ae39ed29438dd70e278ee102e4a"
+    },
+    "overall_linux_job": "failed in other tests; not an overall programme pass"
+  },
+  "native": {
+    "release_assertions": 4328,
+    "asan_ubsan_assertions": 4328,
+    "sanitizer_findings": 0,
+    "core_suite_tests_passed": 192,
+    "observer": {
+      "saved_tick": 30,
+      "paired_continuation_ticks": 24,
+      "physical_hash_equal": true,
+      "cyps_bytes_equal": true,
+      "observation_storage_bytes": 262144
+    },
+    "powder_catalog": {
+      "species": 9,
+      "tuple_transfers": 27,
+      "descriptor_density_sum": 16480,
+      "full_material_state_a_state_b_temperature_preserved": true,
+      "hard_surface_revision_unchanged": true
+    },
+    "drainage": {
+      "paired_ticks": 240,
+      "initial_and_final_water_quantity": 1070490,
+      "closed_downstream_water": 0,
+      "excavated_downstream_water": 3472,
+      "sediment_collected": 10,
+      "sediment_released": 10,
+      "quantity_units": "native fixed-point Water quantity; not SI"
+    },
+    "stress": {
+      "semantic_ticks": 3600,
+      "transfer_events": 1477,
+      "initial_and_final_world_plus_cargo_sand": 3000,
+      "resident_chunks": 2,
+      "extent_width_height": [
+        256,
+        128
+      ],
+      "release_seconds": 0.663388,
+      "release_steps_per_second": 5426.69,
+      "sanitized_seconds": 6.85564,
+      "sanitized_steps_per_second": 525.115
+    }
+  },
+  "godot_native_binding": {
+    "checks": 67,
+    "failures": 0,
+    "scope": "Terrain facade, local/global replay identity, dynamic mass/COM/friction, physical save/reload and principal extent storage; hydro not present at this source"
+  },
+  "population_and_surfaces": {
+    "checks": 44,
+    "failures": [],
+    "wall_seconds": 3.986206,
+    "total_semantic_ticks": 2880,
+    "rows": [
+      {
+        "case": "surface_1",
+        "population": 1,
+        "extent": "(512, 512)",
+        "semantic_ticks": 360,
+        "material": "Wall",
+        "contact_model": {
+          "density": 65535,
+          "displaceable": false,
+          "friction": 0.9,
+          "hit": true,
+          "material_id": 1,
+          "normal": "(0.0, -1.0)",
+          "position": "(200.0, 312.0)",
+          "samples": 65,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "support": 1
+        },
+        "drive_distance_cells": 115.310211181641,
+        "body_count": 1,
+        "joint_count": 0,
+        "hard_collider_count": 26,
+        "native_contact_observations_cumulative": 0,
+        "native_overlap_displacement_events": 0,
+        "tool_transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 0,
+          "released": 0,
+          "unsupported": 0
+        },
+        "maximum_tool_commands_per_tick": 0,
+        "step_ms": {
+          "count": 360,
+          "maximum": 1.633,
+          "p50": 0.784,
+          "p95": 0.822,
+          "p99": 0.992
+        },
+        "native_ms": {
+          "count": 360,
+          "maximum": 0.479533,
+          "p50": 0.020057,
+          "p95": 0.038275,
+          "p99": 0.065168
+        },
+        "material_ms": {
+          "count": 360,
+          "maximum": 0.038,
+          "p50": 0.008,
+          "p95": 0.019,
+          "p99": 0.022
+        },
+        "rapier_ms": {
+          "count": 360,
+          "maximum": 0.148,
+          "p50": 0.041,
+          "p95": 0.052,
+          "p99": 0.058
+        },
+        "initial_sand": null,
+        "final_world_plus_cargo_sand": null,
+        "final_slip_ratio": 0.00160918074070517,
+        "fault": ""
+      },
+      {
+        "case": "surface_2",
+        "population": 1,
+        "extent": "(512, 512)",
+        "semantic_ticks": 360,
+        "material": "Sand",
+        "contact_model": {
+          "density": 1600,
+          "displaceable": true,
+          "friction": 0.62,
+          "hit": true,
+          "material_id": 2,
+          "normal": "(0.0, -1.0)",
+          "position": "(200.0, 312.0)",
+          "samples": 65,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "support": 0.72
+        },
+        "drive_distance_cells": 109.760772705078,
+        "body_count": 1,
+        "joint_count": 0,
+        "hard_collider_count": 18,
+        "native_contact_observations_cumulative": 0,
+        "native_overlap_displacement_events": 0,
+        "tool_transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 16,
+          "released": 0,
+          "unsupported": 0
+        },
+        "maximum_tool_commands_per_tick": 0,
+        "step_ms": {
+          "count": 360,
+          "maximum": 1.866,
+          "p50": 0.834,
+          "p95": 1.053,
+          "p99": 1.236
+        },
+        "native_ms": {
+          "count": 360,
+          "maximum": 0.805161,
+          "p50": 0.063746,
+          "p95": 0.137953,
+          "p99": 0.283125
+        },
+        "material_ms": {
+          "count": 360,
+          "maximum": 0.112,
+          "p50": 0.014,
+          "p95": 0.021,
+          "p99": 0.04
+        },
+        "rapier_ms": {
+          "count": 360,
+          "maximum": 0.326,
+          "p50": 0.048,
+          "p95": 0.195,
+          "p99": 0.242
+        },
+        "initial_sand": null,
+        "final_world_plus_cargo_sand": null,
+        "final_slip_ratio": 0.00157655131002167,
+        "fault": ""
+      },
+      {
+        "case": "surface_9",
+        "population": 1,
+        "extent": "(512, 512)",
+        "semantic_ticks": 360,
+        "material": "Ice",
+        "contact_model": {
+          "density": 920,
+          "displaceable": false,
+          "friction": 0.08,
+          "hit": true,
+          "material_id": 9,
+          "normal": "(0.0, -1.0)",
+          "position": "(200.0, 312.0)",
+          "samples": 65,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "support": 1
+        },
+        "drive_distance_cells": 51.5068054199219,
+        "body_count": 1,
+        "joint_count": 0,
+        "hard_collider_count": 26,
+        "native_contact_observations_cumulative": 0,
+        "native_overlap_displacement_events": 0,
+        "tool_transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 0,
+          "released": 0,
+          "unsupported": 0
+        },
+        "maximum_tool_commands_per_tick": 0,
+        "step_ms": {
+          "count": 360,
+          "maximum": 1.867,
+          "p50": 0.844,
+          "p95": 0.929,
+          "p99": 1.191
+        },
+        "native_ms": {
+          "count": 360,
+          "maximum": 0.92097,
+          "p50": 0.075005,
+          "p95": 0.155663,
+          "p99": 0.179896
+        },
+        "material_ms": {
+          "count": 360,
+          "maximum": 0.037,
+          "p50": 0.013,
+          "p95": 0.018,
+          "p99": 0.022
+        },
+        "rapier_ms": {
+          "count": 360,
+          "maximum": 0.102,
+          "p50": 0.042,
+          "p95": 0.053,
+          "p99": 0.065
+        },
+        "initial_sand": null,
+        "final_world_plus_cargo_sand": null,
+        "final_slip_ratio": 0.235102469467258,
+        "fault": ""
+      },
+      {
+        "case": "surface_103",
+        "population": 1,
+        "extent": "(512, 512)",
+        "semantic_ticks": 360,
+        "material": "RawClay",
+        "contact_model": {
+          "density": 1800,
+          "displaceable": false,
+          "friction": 0.9,
+          "hit": true,
+          "material_id": 103,
+          "normal": "(0.0, -1.0)",
+          "position": "(200.0, 312.0)",
+          "samples": 65,
+          "semantics": "native_support_witness_model_friction_and_support",
+          "support": 1
+        },
+        "drive_distance_cells": 115.310211181641,
+        "body_count": 1,
+        "joint_count": 0,
+        "hard_collider_count": 26,
+        "native_contact_observations_cumulative": 0,
+        "native_overlap_displacement_events": 0,
+        "tool_transfer_totals": {
+          "blocked": 0,
+          "collected": 0,
+          "moved": 0,
+          "released": 0,
+          "unsupported": 0
+        },
+        "maximum_tool_commands_per_tick": 0,
+        "step_ms": {
+          "count": 360,
+          "maximum": 1.426,
+          "p50": 0.782,
+          "p95": 0.817,
+          "p99": 0.893
+        },
+        "native_ms": {
+          "count": 360,
+          "maximum": 0.474454,
+          "p50": 0.019764,
+          "p95": 0.035554,
+          "p99": 0.05958
+        },
+        "material_ms": {
+          "count": 360,
+          "maximum": 0.037,
+          "p50": 0.015,
+          "p95": 0.018,
+          "p99": 0.024
+        },
+        "rapier_ms": {
+          "count": 360,
+          "maximum": 0.11,
+          "p50": 0.046,
+          "p95": 0.055,
+          "p99": 0.062
+        },
+        "initial_sand": null,
+        "final_world_plus_cargo_sand": null,
+        "final_slip_ratio": 0.00160918074070517,
+        "fault": ""
+      },
+      {
+        "case": "population_1",
+        "population": 1,
+        "extent": "(1024, 512)",
+        "semantic_ticks": 720,
+        "material": null,
+        "contact_model": null,
+        "drive_distance_cells": null,
+        "body_count": 2,
+        "joint_count": 1,
+        "hard_collider_count": 26,
+        "native_contact_observations_cumulative": 3926,
+        "native_overlap_displacement_events": 31,
+        "tool_transfer_totals": {
+          "blocked": 1694,
+          "collected": 0,
+          "moved": 303,
+          "released": 0,
+          "unsupported": 2957
+        },
+        "maximum_tool_commands_per_tick": 1,
+        "step_ms": {
+          "count": 720,
+          "maximum": 2.405,
+          "p50": 1.019,
+          "p95": 1.13,
+          "p99": 1.787
+        },
+        "native_ms": {
+          "count": 720,
+          "maximum": 1.195694,
+          "p50": 0.106532,
+          "p95": 0.247411,
+          "p99": 0.846751
+        },
+        "material_ms": {
+          "count": 720,
+          "maximum": 0.082,
+          "p50": 0.005,
+          "p95": 0.056,
+          "p99": 0.063
+        },
+        "rapier_ms": {
+          "count": 720,
+          "maximum": 0.428,
+          "p50": 0.051,
+          "p95": 0.067,
+          "p99": 0.18
+        },
+        "initial_sand": 5120,
+        "final_world_plus_cargo_sand": 5120,
+        "final_slip_ratio": 0.958995407611167,
+        "fault": ""
+      },
+      {
+        "case": "population_4",
+        "population": 4,
+        "extent": "(1024, 512)",
+        "semantic_ticks": 720,
+        "material": null,
+        "contact_model": null,
+        "drive_distance_cells": null,
+        "body_count": 8,
+        "joint_count": 4,
+        "hard_collider_count": 26,
+        "native_contact_observations_cumulative": 16829,
+        "native_overlap_displacement_events": 169,
+        "tool_transfer_totals": {
+          "blocked": 7099,
+          "collected": 0,
+          "moved": 1072,
+          "released": 0,
+          "unsupported": 11784
+        },
+        "maximum_tool_commands_per_tick": 4,
+        "step_ms": {
+          "count": 720,
+          "maximum": 3.489,
+          "p50": 2.58,
+          "p95": 2.844,
+          "p99": 2.99
+        },
+        "native_ms": {
+          "count": 720,
+          "maximum": 1.168514,
+          "p50": 0.346321,
+          "p95": 0.61835,
+          "p99": 0.853479
+        },
+        "material_ms": {
+          "count": 720,
+          "maximum": 0.206,
+          "p50": 0.009,
+          "p95": 0.168,
+          "p99": 0.19
+        },
+        "rapier_ms": {
+          "count": 720,
+          "maximum": 0.493,
+          "p50": 0.068,
+          "p95": 0.258,
+          "p99": 0.406
+        },
+        "initial_sand": 5120,
+        "final_world_plus_cargo_sand": 5120,
+        "final_slip_ratio": 0.958995407611167,
+        "fault": ""
+      }
+    ]
+  },
+  "limitations": [
+    "Rendering, frame rate and peak process RSS are not measured by the population fixture.",
+    "One hosted-runner repetition per case; no confidence interval or owner-hardware forecast.",
+    "Friction and support are declared model parameters, not calibrated material measurements.",
+    "Raw Clay103 is an immobile solid with the same hard response as Wall; no cohesive soil or mud implementation claim.",
+    "Four-machine workload drives actual shared production components in one native World/Rapier space. This source precedes player-selectable fleet runtime qualification.",
+    "Population cases disable optional track ruts; powered blade requests and native moving-boundary reconciliation still transfer real cells.",
+    "Native contact observations and material transfer events are cumulative observations, not unique contacts or unique grains.",
+    "Surface cases use actual sampled suspension forces on a Rapier chassis; hard native contact counters can be zero while suspension support is active.",
+    "Linux runtime source also retained failures for immediate overlapping loose-object admission, early Ascent progress, and outrigger apparatus; this evidence does not override them."
+  ]
+}

@@ -147,6 +147,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          g++-13 -std=c++20 -O2 -Wall -Wextra -Werror -I native/include native/tests/test_hydromechanics.cpp -o evidence/hydromechanics
+          evidence/hydromechanics > evidence/hydromechanics.log 2>&1
+          cat evidence/hydromechanics.log
           make CXX=g++-13 pixeltanks-terrain-test > evidence/terrain-native.log 2>&1
           make CXX=g++-13 pixeltanks-terrain-sanitize > evidence/terrain-sanitize.log 2>&1
           make CXX=g++-13 build/tests > evidence/build-native.log 2>&1

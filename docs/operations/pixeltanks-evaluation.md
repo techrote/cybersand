@@ -37,8 +37,8 @@ The Workshop starts paused. Select vehicle, architecture, laboratory and canvas,
 then **Build selected world**. Press **P** to play/pause; **.** advances one complete
 semantic step while paused. Slow mode runs one step per four physics frames.
 Sampled suspension applies spring, damping and contact-limited propulsion forces.
-The alternative uses suspended physical wheels. Neither claims independent
-left/right yaw in the two-dimensional plane.
+The alternatives use suspended physical wheels or twenty-four physical track links.
+The linked belt is a laboratory workload. None claims independent left/right yaw.
 
 | Action | Control |
 |---|---|
@@ -69,6 +69,9 @@ clear held actions. Release all keys before resuming.
 SCOUT is lightweight. MAMMOTH has heavier mass and drivetrain. TERRAFORMER carries
 a powered blade. EXCAVATOR has physical boom, stick and bucket parts. ATLAS has a
 powered lifting apparatus and hook. PROTEUS exposes active-suspension parameters.
+CENTIPEDE joins two independently suspended drive sections through a real hinge.
+AMPHIBIAN is an experimental land/water profile; use its transition laboratory and
+consult the exact candidate results before treating water passage as qualified.
 Configuration is versioned, with explicit body and constraint ownership.
 
 The blade redistributes eligible granular cells into nearby available positions.
@@ -77,10 +80,25 @@ transport, and releases into available cells. Hard terrain and water are not
 silently deleted. Cargo retains material state and temperature. Material momentum,
 support and pressure remain documented approximations, not a calibrated soil model.
 
-**Paint terrain** authors actual Sand, Wall, Stone, Water, Ice or Clay. Left mouse
+**Paint terrain** authors actual Sand, ReinforcedConcrete, Stone, Water, Ice or RawClay. Left mouse
 paints; right mouse erases. Authoring intentionally creates/removes cells, unlike
 conservative machinery. Turn painting off before driving. Terrain colliders are
 updated before the next physical step.
+
+## Multiple machines and cargo
+
+Choose a model and **Add chosen vehicle**, then click clear space above the
+terrain. Up to four machines share the same World. Use the numbered fleet picker
+to take control; parked machines retain suspension, powered equipment and native
+interaction. Aim a recovery winch at another crawler. Rebuilding or resetting
+creates a new World; individual fleet removal is not provided.
+
+Choose a cargo crate, heavy crate or girder and **Place object**. Click clear
+space to author an independent physical object. The crane can attach eligible
+loose objects and dropped weights; another active vehicle's chassis remains
+a winch target rather than a standalone crane payload. Sixteen loose objects
+are allowed. A girder can be moved physically; a bridge-layer vehicle and
+automatic bridge placement are not implemented.
 
 ## Evaluation sequence
 
@@ -123,8 +141,9 @@ authoring, not a free-form visual component graph editor.
 ## Saves and lifecycle
 
 **Save continuation** pauses and writes a checksummed staged file. It preserves
-native cellular physical state, native cargo, vehicle configuration, ballast,
-trim, detached payloads, equipment poses and actuator targets. **Reopen** validates
+native cellular physical state, separate native cargo banks, every fleet vehicle,
+selection, configuration, ballast, trim, detached payloads, independent objects,
+equipment poses and actuator targets. **Reopen** validates
 a fresh candidate before adoption. Damaged files retain the running assembly.
 
 Saves reopen paused. Held controls are never restored. Live anchors, winches and

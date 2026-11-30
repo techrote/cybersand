@@ -223,14 +223,15 @@ is claimed by the present sampled support model.
 A physical sliding ballast carriage would add actuator work, internal momentum
 transfer and carriage constraints beyond the current consistent mass-property
 configuration. The CENTIPEDE composition below establishes articulated multi-chassis ownership.
-Amphibious buoyancy remains outside this mobility owner and should reuse these
-definition, assembly loading, bridge and equipment ownership boundaries.
+The amphibious component below reuses the definition, assembly loading,
+bridge and equipment ownership boundaries. Its native land–water–land witness
+must pass before a complete cross-domain vehicle is qualified.
 
 Any revision must retain the existing semantic-step boundary, bounded histories,
 single response owner per physical body, live mass/COM geometry alignment,
 held-control release and strict refusal of nonfinite configuration or state.
 
-## CENTIPEDE composition candidate
+## CENTIPEDE composition
 
 [CENTIPEDE](../../godot/scripts/pixeltanks/pixeltanks_articulated_vehicle.gd)
 composes two ordinary drive/suspension sections through one limited physical
@@ -254,5 +255,139 @@ payloads. Rear-state corruption cannot partially mutate the lead chassis.
 The same production runtime physics is exercised on a twenty-cell descent.
 Qualification includes all-body finiteness, hinge error, angular limits, actual
 terrain conformity, shared loading, fresh JSON reconstruction and complete
-teardown. Source construction alone does not qualify this candidate; its exact
-hosted report must accompany any later acceptance statement.
+teardown. The exact hosted measurements below qualify these bounded mechanisms;
+physical owner acceptance remains outstanding.
+
+## Matched comparison and articulated evidence
+
+The following checkpoint supersedes the earlier controller while preserving its
+historical failures: `69e7c81d131a02ad604477633f9c4ab7e8dc55c8`,
+[run 46531720554, job 142247090362](https://github.com/techrote/cybersand/actions/runs/46531720554/job/142247090362).
+The track suite passed **293 assertions and 28,684 actual semantic ticks** in
+10.852 seconds on the hosted Linux runner. The containing job still failed a
+separate equipment-outrigger suite; these results do not describe an all-green
+integration. Its full report is preserved in
+[tracks-established.json](../audits/2026-11-30-pixeltanks-genesis/tracks-established.json).
+
+All suspension contact commands now read their state before any command
+impulse is applied. A front contact therefore cannot contaminate a rear
+contact's damping measurement within the same tick. This applies to production
+sampled support and physical wheel springs. The no-input flat measurements
+recorded zero chassis x drift for both architectures, with settled angular
+offsets below 0.00000003 radians; the physical belt retained a small measured
+0.00191-cell drift and 0.00927-radian angle.
+
+| Matched Scout measure | Sampled | Physical wheels | Linked belt |
+| --- | ---: | ---: | ---: |
+| Bodies / joints | 1 / 0 | 5 / 4 | 29 / 28 |
+| Forward distance over 240 driven ticks, cells | 160.908 | 161.575 | 79.521 |
+| Final forward speed, cells/s | 45.557 | 45.428 | 32.925 |
+| Speed after 180 braking ticks, cells/s | 0.000111 | -0.000065 | 0.778 |
+| Reverse distance over 240 ticks, cells | -160.908 | -161.571 | -85.346 |
+| Pump suspension sag, cells | 1.532 | 1.536 | 1.391 |
+| Unweight rise, cells | 2.757 | 2.764 | 2.701 |
+| Stair final x; target >330 | 464.019, clear | 150.826, stopped | 167.709, stopped |
+| Slope final x; target >375 | 436.866, clear | 366.491, incomplete | 180.695, stopped |
+| Flat-fixture wall seconds, including instrumentation | 0.883 | 1.096 | 2.328 |
+
+The physical belt was about 2.64 times the sampled fixture's wall cost in this
+one matched hosted block. This includes diagnostic observation and the rest of
+the apparatus; it is not an isolated solver benchmark, native cellular
+throughput, rendered frame rate, or owner-hardware prediction. A separate
+2,400-tick linked stress traveled 220.469 cells, kept all 29 bodies finite,
+reached 1.720 cells maximum pin separation, and reported no wheel centres
+outside the belt-loop heuristic. The mechanism remains a laboratory option
+because the matched obstacle failures and incomplete sprocket/tension model
+remain material limitations.
+
+| CENTIPEDE, same twenty-cell descent | Sampled | Physical wheels | Linked belts |
+| --- | ---: | ---: | ---: |
+| Bodies / joints | 2 / 1 | 10 / 9 | 58 / 57 |
+| Actual semantic ticks | 1,320 | 1,320 | 1,320 |
+| Forward distance, cells | 279.840 | 285.278 | 237.156 |
+| Maximum hinge angle, radians | 0.650180 | 0.650006 | 0.656933 |
+| Maximum anchor separation, cells | 0.0641 | 0.1113 | 0.1250 |
+| Instrumented wall seconds | 0.558 | 0.706 | 1.692 |
+
+Every section body remained finite. Shared assembly loading, independent
+section ownership, fresh-owner JSON restoration, corrupted rear-state refusal
+before lead mutation, and final destruction passed. The measured small angular
+overshoot around the authored 0.65-radian limit is recorded, not clamped away
+by scripted transforms. All counts include the actual closed track bodies and
+pins when selected.
+
+At `e33c84417a0311717c87a42405d9c00f6fb985f2`,
+[run 46534993369, job 142258446137](https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446137),
+the track suite passed **316 assertions over the same 28,684 ticks**. Additional
+checks cover the amphibious configuration, COM-relative propulsor mount, and
+receipt validation. Those receipt checks use explicit synthetic packets and
+do not stand in for native-water traversal. Equipment-outrigger failures still
+made that containing job red.
+
+## Experimental amphibious component
+
+AMPHIBIAN appends a wide, low tracked hull to the shared catalogue. Its current
+production suspension, actual chassis mass, ballast, trim, held loading controls
+and ownership remain the same vehicle mechanisms used on land. Its optional
+hydromechanical profile is admitted only by PixelTanks' explicit mechanical
+native World. Ordinary Workbench owners retain their existing pressure and
+frozen-property policy.
+
+This component reuses a small reviewed force accumulator from the Pixelboats
+Renaissance implementation at
+[`13b63bd868f63c13fa109b9868dae105249ae80e`](https://github.com/techrote/cybersand/commit/13b63bd868f63c13fa109b9868dae105249ae80e).
+The source and adapted boundary queries are
+[hydromechanics.hpp](../../native/include/cybersand/hydromechanics.hpp) and
+[workbench_hydromechanics.inc](../../godot/native_extension/workbench_hydromechanics.inc).
+No complete experimental vehicle framework or alternative Water simulation was
+imported.
+
+The helper reads actual exterior Water cells around the compound silhouette.
+Bounded row gauges estimate the free surface, volume samples integrate
+displaced area, and exposed face samples estimate drag and entry pressure.
+Internal compound seams are excluded. Hidden stored water under a moving mask
+is not mistaken for exterior buoyancy support. One summed impulse and torque
+join the owner's native response; the older Water boundary pressure is
+suppressed only for that opted-in owner to avoid duplicate fluid response.
+
+Fluid gravity is fixed at 156 cells/s², independently of the vehicle's effective
+loading. Pump changes its weight while the same displaced Water retains the
+same buoyancy scale; Unweight changes the force balance in the opposite
+direction. Authored density, drag and entry-pressure coefficients are model
+parameters, not a claim of calibrated SI fluid properties.
+
+The stern propulsion point has a native three-by-three Water footprint. Its
+wetness scales a bounded longitudinal force acting at the actual authored
+point. Dry footprints cannot propel. The controller uses relative fluid
+velocity where the World supplies it, brakes through the same bounded
+propulsor model, and applies no target transform or chassis-velocity assignment.
+The propulsor models a water reaction on the body but does not deposit a
+conserved fluid momentum field; native material inventory remains separately
+conserved.
+
+Trim updates COM-relative probe coordinates while preserving the authored
+physical mounting point. Configuration freezes the hydro coefficients per
+native response session. The bridge publishes a receipt only for a currently
+accepted body response. A rejected packet clears it. Bridge recreation uses
+the ordinary monotonic session owner; vehicle-side duplicate guards include
+both session and sample. Persistence stores authored configuration and body
+state, not transient receipt authority or held propulsion input.
+
+The pure C++ force model passed **117 checks with zero failures** at e33,
+[run 46534993369, job 142258446555](https://github.com/techrote/cybersand/actions/runs/46534993369/job/142258446555).
+Coverage includes dry response, partial immersion, hydrostatic equilibrium,
+relative-flow drag, torque, entry pressure, passivity limits, extreme impulses
+and fixed-fluid-gravity Pump/Unweight force balances. This qualifies that
+component in isolation.
+
+The product course and integrated native witness are
+[pixeltanks_amphibious_course.gd](../../godot/scripts/pixeltanks/pixeltanks_amphibious_course.gd)
+and [test_amphibian.gd](../../godot/tests/pixeltanks/test_amphibian.gd).
+The latter requires actual dry departure, gradual immersion, at least 120
+contact-free supported floating ticks near the free surface, sustained native
+wet propulsion, afloat Pump/Unweight, dry tracked return, and unchanged
+whole-World Water inventory. It also exercises packet replay refusal, Drop
+Weight owner-map reconstruction, two independently addressed amphibious fleet
+members, and fresh continuation reopening. **The e33 evidence above does not
+yet qualify this complete land–water–land sequence.** Retain that explicit
+experimental status until the source-matched full-extension report passes.

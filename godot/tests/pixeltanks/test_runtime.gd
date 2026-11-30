@@ -229,6 +229,7 @@ func _run() -> void:
 				if step_index%600==599: print("PIXELTANKS_LARGE_PROGRESS ",extent," tick=",runtime.tick," position=",observation.position)
 			expect(timings.size()==2400 and not runtime.failed,"principal world completes sustained coupled drive")
 			expect(runtime.observation().position.x>drive_origin.x+200.0,"principal world makes substantial unassisted progress")
+			if extent.y==2048: expect(runtime.observation().position.y<drive_origin.y-25.0,"principal Ascent makes an actual lower-ramp climb")
 			timings.sort()
 			var timing_summary: Dictionary = {}
 			if not timings.is_empty():

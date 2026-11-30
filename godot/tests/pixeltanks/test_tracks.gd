@@ -52,6 +52,7 @@ func _run() -> void:
 		await _coupling_geometry()
 		await _drivetrain_budget()
 		await _water_input_admission()
+		await _dynamic_support_reaction()
 		await _linked_track_lab()
 		for architecture: String in Definitions.ARCHITECTURES:
 			await _centipede(architecture)
@@ -548,3 +549,79 @@ func _water_input_admission() -> void:
 		"dry_impulse": 0.0, "wet_velocity_increment": after.x - before.x, "wet_thrust_force": force})
 	_destroy(fixture)
 	await process_frame
+
+func _dynamic_support_reaction() -> void:
+	# Real movable support, no native terrain and no scripted replacement force.
+	# Compare immediately before/after one command, before gravity/solver step.
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 160), PackedInt32Array([-1000, 400, 4000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	var platform := RigidBody2D.new()
+	platform.position = Vector2(110, 175)
+	platform.mass = 8.0
+	platform.gravity_scale = 156.0 / 980.0
+	platform.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	platform.angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	platform.linear_damp = 0.0
+	platform.angular_damp = 0.0
+	platform.collision_layer = 1
+	platform.collision_mask = 1
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(120, 10)
+	var collider := CollisionShape2D.new()
+	collider.position = Vector2(7, 0)
+	collider.shape = shape
+	platform.add_child(collider)
+	fixture.fixture.add_child(platform)
+	await process_frame
+	fixture.bridge.step()
+	total_ticks += 1
+	fixture.vehicle.advance({"drive": 1.0}, DT)
+	fixture.bridge.step()
+	fixture.vehicle.complete_step()
+	total_ticks += 1
+	var bodies: Array[RigidBody2D] = [fixture.vehicle.chassis_body(), platform]
+	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(platform.get_rid())
+	check(direct != null and absf(direct.center_of_mass_local.x - 7.0) < 0.001, "dynamic support uses actual automatic offset COM")
+	var before: Dictionary = _pair_momentum(bodies, Vector2(100, 175))
+	var platform_before: Vector2 = PhysicsServer2D.body_get_state(platform.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	fixture.vehicle.advance({"drive": 1.0}, DT)
+	var after: Dictionary = _pair_momentum(bodies, Vector2(100, 175))
+	var platform_after: Vector2 = PhysicsServer2D.body_get_state(platform.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	var linear_error: float = Vector2(after.linear - before.linear).length()
+	var angular_error: float = absf(float(after.angular) - float(before.angular))
+	var state: Dictionary = fixture.vehicle.refresh_observation()
+	var dynamic_contacts: int = 0
+	for row: Dictionary in state.wheels:
+		if bool(row.get("dynamic_support", false)) and bool(row.contact): dynamic_contacts += 1
+	check(dynamic_contacts >= 2, "sampled suspension actually contacts independent dynamic support")
+	check(platform_after.y > platform_before.y, "vehicle loading pushes independent support downward")
+	check(platform_after.x < platform_before.x, "traction gives support the opposite horizontal impulse")
+	check(linear_error < 0.0005, "paired dynamic support conserves linear momentum before integration")
+	check(angular_error < 0.02, "paired same-point impulses conserve angular momentum before integration")
+	fixture.bridge.step()
+	fixture.vehicle.complete_step()
+	total_ticks += 1
+	rows.append({"architecture": "sampled", "fixture": "dynamic_support_reaction",
+		"dynamic_contacts": dynamic_contacts, "linear_momentum_error": linear_error,
+		"angular_momentum_error": angular_error,
+		"platform_velocity_change": platform_after - platform_before,
+		"scope": "actual Rapier movable support with offset automatic COM; one pre-integration command"})
+	_destroy(fixture)
+	await process_frame
+
+func _pair_momentum(parts: Array[RigidBody2D], origin: Vector2) -> Dictionary:
+	var linear := Vector2.ZERO
+	var angular: float = 0.0
+	for body: RigidBody2D in parts:
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var omega: float = float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+		var mass: float = 1.0 / direct.inverse_mass
+		var inertia: float = 1.0 / direct.inverse_inertia
+		var momentum: Vector2 = velocity * mass
+		linear += momentum
+		angular += inertia * omega + (pose * direct.center_of_mass_local - origin).cross(momentum)
+	return {"linear": linear, "angular": angular}

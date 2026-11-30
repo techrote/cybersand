@@ -1,7 +1,7 @@
 {
   "mission": "PIXELTANKS-GENESIS-001",
-  "sequence": 2,
-  "requested_at": "2026-11-30T23:05:00Z",
-  "scope": "Centipede, all three track tiers in native terrain, synchronous controllers, full excavation, prepared outriggers, independent cargo, 8M-cell traversal and graphical input/persistence fixes",
+  "sequence": 3,
+  "requested_at": "2026-11-30T23:30:00Z",
+  "scope": "Shared four-machine native fleet, cargo-bank continuation, dynamic-support reaction, amphibious native land/water course, Physics Lab effect assertions, full cargo/crane operation, improved Ascent approach and direct Windows resource observations",
   "disposition": "Draft/HOLD; owner physical evaluation pending"
 }

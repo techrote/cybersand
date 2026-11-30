@@ -50,6 +50,8 @@ func _run() -> void:
 	_check(not Equipment.validate_spec({"kind": "blade", "max_torque": NAN}).is_empty(), "nonfinite actuator limit is refused")
 	_check(not Equipment.validate_spec({"kind": "blade", "version": 1.5}).is_empty(), "fractional schema version is refused")
 	_check(not Equipment.validate_spec({"kind": "blade", "tether_max_force": 20000.0, "tether_break_force": 10000.0}).is_empty(), "reversed tether bounds are refused")
+	_check(not Equipment.validate_spec({"kind":"crane","outrigger_mount_outset":21.0}).is_empty(),"unbounded outrigger mounting span is refused")
+	_check(not Equipment.validate_spec({"kind":"crane","outrigger_mount_outset":NAN}).is_empty(),"nonfinite outrigger geometry is refused")
 	for kind: String in ["none", "blade", "excavator", "crane"]:
 		await _run_kind(kind)
 	_finish(started)
@@ -114,6 +116,11 @@ func _run_kind(kind: String) -> void:
 	var before_refusal: Dictionary = apparatus.export_state()
 	_check(apparatus.restore_state(corrupt) == ERR_INVALID_DATA, kind + ": fractional inventory count is refused")
 	_check(apparatus.export_state() == before_refusal, kind + ": refused restore does not mutate equipment")
+	if kind in ["excavator","crane"]:
+		var altered_geometry: Dictionary = saved.duplicate(true)
+		altered_geometry.outrigger_mount_outset = float(saved.outrigger_mount_outset)+1.0
+		_check(apparatus.restore_state(altered_geometry)==ERR_INVALID_DATA,kind+": mismatched mounting geometry is refused")
+		_check(apparatus.export_state()==before_refusal,kind+": mounting refusal preserves physical state")
 	if kind in ["blade", "excavator"]:
 		for tick: int in range(20):
 			apparatus.advance({"tool": true, "drive": 0.5}, 1.0 / 60.0)

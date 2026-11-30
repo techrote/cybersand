@@ -16,9 +16,9 @@ The shared Rapier bridge remains the sole physics step owner. Native cells
 remain authoritative. The PixelTanks Workshop submits copied equipment requests
 between native steps; equipment never obtains mutable World storage.
 
-**Implementation is experimental and remains Draft/HOLD.** The source below is
-not a claim of measured stability, Windows qualification, or owner acceptance.
-The actual equipment apparatus is
+**Implementation remains Draft/HOLD.** Qualification is stated separately for
+each retained witness below; owner physical Windows acceptance remains pending.
+The focused actual equipment apparatus is
 [equipment mechanics](../../godot/tests/pixeltanks/equipment_mechanics.gd).
 Its retained run result, source identity and platform must accompany any later
 qualification claim.
@@ -64,7 +64,10 @@ limits. Releasing the controls holds the current target through finite torque;
 it does not create an infinitely rigid hydraulic lock.
 
 The controller uses the bodies' authoritative server angles and angular
-velocities. The proportional and damping response uses a reduced rotational
+velocities. It samples every rotary command before applying any rotary impulse,
+and samples both leg commands before applying either support reaction. This
+prevents one controller from damping a velocity change introduced by another
+controller in the same semantic step. The proportional and damping response uses a reduced rotational
 inertia approximation about the attachment points and a configured torque cap.
 The default controller adds the computed gravitational moment of the downstream
 links and any hooked payload before applying that same finite torque cap. It
@@ -130,13 +133,21 @@ active while attached.
 The crane's lifting hook raycasts at most 14 cells below the actual hook. A
 successful attachment creates a PinJoint2D to an independent rigid body.
 Operating the powered arm then lifts through that real constraint. Releasing
-the hook clears its joint. The prototype does not yet provide a flexible
-multi-link crane cable or an opposed-jaw contact grapple.
+the hook clears its joint. The host can restrict hooking with set_grapple_targets(), a replacement list of
+independently owned bodies. An empty list admits none; bare apparatus defaults
+to unrestricted independent targets. Withdrawing admission releases an existing
+hook. Winching remains available to other complete vehicle assemblies. The host
+must exclude loads already claimed by another crane to preserve single assembly
+ownership. A payload leaving the scene releases its hook without transferring
+body ownership to equipment.
+
+The prototype does not yet provide a flexible multi-link crane cable or an
+opposed-jaw contact grapple.
 
 ## Persistence and lifecycle
 
 Equipment exports its kind, body poses and velocities, actuator targets,
-outrigger targets/deployment and native bucket identity/count/model mass. Restore validates
+outrigger targets/deployment, mounting geometry and native bucket identity/count/model mass. A saved foot assembly with different mounting geometry is refused before mutation; older development saves that omit this geometry must be recreated. Restore validates
 every field before mutating any body. JSON numeric values must be finite,
 bounded, and integral where counts are expected. Native cargo restoration is
 a host responsibility.
@@ -192,8 +203,95 @@ passed. These results concern the focused apparatus with gravity disabled;
 they do not establish load holding, evolving native excavation, Windows
 usability or whole-product performance.
 
-The gravity-loaded apparatus and surface-ray correction require retained
-results from their own later source revision before they can be called
-qualified. The actual-native custody apparatus separately isolates cell
+The gravity-loaded apparatus and surface-ray correction are qualified only by
+the later source revisions recorded below. The actual-native custody apparatus separately isolates cell
 collection, powered transport and release while the cellular clock is paused.
 The Workshop gate exercises the combined evolving cellular/Rapier runtime.
+
+### Loaded actuation and recovery
+
+At [source 69e7c81](https://github.com/techrote/cybersand/commit/69e7c81d131a02ad604477633f9c4ab7e8dc55c8),
+[development run 46531720554](https://github.com/techrote/cybersand/actions/runs/46531720554)
+passed the loaded-actuator and recovery witnesses. Six loaded cases used the
+same mechanisms with compensation off/on, 900 physical steps each, and normal,
+doubled and reduced effective loading. In the compensated excavator case,
+normal-load maximum-joint error averaged approximately 0.0126 radians, and
+doubled-load error averaged 0.0444 radians. The compensated crane averaged
+0.0180 and 0.0294 radians respectively and raised its independent load by
+11.68 cells. These measurements use a fixed laboratory reaction frame.
+
+The repair was causal: source 33b6d0c had six loaded-target failures because
+sequential torque application contaminated later joints' damping samples.
+The two-phase controller retained the same qualification thresholds. The
+loaded tests do not establish vehicle stability or unlimited payload capacity.
+
+The recovery witness passed 40 checks. A moving-target winch reduced its rest
+length from 68.8 to 36.8 cells, moved both bodies, and measured zero total linear
+momentum residual in the isolated zero-gravity/zero-damping fixture. Ground
+anchor slack applied zero force. A deliberately weak cable capped applied force
+at 1,000 model units and broke on the third consecutive overloaded step.
+The same run's newly introduced six-mass crane/outrigger fixture toppled in
+both configurations; states stayed finite. That fixture began loading while
+airborne and before support deployment. Prepared-support operation requires
+separate qualification, and this original failure remains retained.
+
+### Native material evidence
+
+The source-matched
+[full run 46527883324](https://github.com/techrote/cybersand/actions/runs/46527883324)
+at source 6a31959 passed the actual-native equipment custody witness: 53 checks.
+Its excavator collected all 29 authored Sand cells into native custody, moved
+the actual articulated bucket, and returned all 29 cells to native terrain
+with zero cargo remaining. The native cellular clock was paused for this
+isolation witness while Rapier executed 350 steps. The blade separately
+changed native storage through conservative pushes.
+
+The evolving Workshop sequence in that run collected 63 cells and reopened
+the loaded physical continuation. It released five cells and retained 58
+because later destinations were blocked, while total native terrain plus
+cargo remained conserved. This is partial integrated unloading, not a claim
+that all 63 were deposited. The dedicated
+[full-unload witness](../../godot/tests/pixeltanks/equipment_runtime_excavation.gd)
+uses bounded actuator targets to raise the mouth into clear air before
+requiring every cargo cell and its added mass to be retired with native
+simulation running.
+
+### Evolving native excavation
+
+At [source d490698](https://github.com/techrote/cybersand/commit/d49069896560f245ce54fa89461550f4afffbe5d),
+[source-built Linux job 142252420673](https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252420673)
+passed all 14 checks in the dedicated evolving-native excavation witness.
+It collected 11 actual Sand cells (0.275 native model mass), saved and reopened
+the loaded vehicle, then raised the bucket mouth from y335.00 to y323.81 through
+powered joints. After five further native/physical ticks, all 11 cells were
+released and both native cargo and copied bucket mass were zero. The total
+Sand inventory remained exactly 1,255 cells. This is a complete unload of that
+witness's admitted load; it does not retroactively convert the earlier 63-cell
+partial unload into a complete result.
+
+### Outrigger support envelope
+
+Source e33c844 retained a physically meaningful loaded stability failure. With
+the initial full-reach crane pose, a six-mass load progressively unloaded the
+rear foot while the front leg carried approximately 3,400 model-force units.
+The platform tilted from 0.03 to 1.21 radians. The original guide mounting
+centres were only 26 cells ahead/behind the ATLAS chassis centre. This is a
+support-envelope failure, with finite states and retained lifting attachment,
+rather than a numerical joint explosion.
+
+The revised model exposes bounded `outrigger_mount_outset` (-2 to 20 cells)
+and defaults to eight cells beyond the chassis half-width. ATLAS guide centres
+therefore lie at ±36 cells. The same finite spring/damper, force limits, actual
+feet and GrooveJoint2D rails apply. A rigid mounting beam is drawn from each
+hull edge to the guide; its mass is lumped into the existing chassis/foot
+bodies, and only the actual foot is a terrain collider. The mount does not
+freeze the chassis or enforce a world orientation.
+
+The coupled witness now commands an elevated, folded loading pose through the
+powered joints before authoring an identical six-mass load for both deployed
+and retracted cases. It explicitly refuses loading below the floor and records
+mass-weighted actual body centres of mass, projected foot-sole bounds and foot
+contacts. The projected geometric span is labelled separately from a solver
+support polygon. The original tilt/force/load thresholds remain unchanged.
+This correction requires a later retained passing run before the platform is
+called qualified.

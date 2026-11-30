@@ -97,7 +97,9 @@ func configure(value: Dictionary) -> bool:
 		return _refuse("Vehicle construction refused.")
 	var next_equipment: Node2D = Equipment.new()
 	next_viewport.add_child(next_equipment)
-	if next_equipment.configure(next_vehicle.chassis_body(),definition.equipment,next_viewport.world_2d.space,1) != OK:
+	var equipment_spec: Dictionary = definition.equipment.duplicate(true)
+	equipment_spec["gravity"] = float(definition.gravity)
+	if next_equipment.configure(next_vehicle.chassis_body(),equipment_spec,next_viewport.world_2d.space,1) != OK:
 		next_vehicle.shutdown()
 		next_viewport.free()
 		return _refuse("Equipment construction refused.")
@@ -455,7 +457,9 @@ func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Di
 		return {}
 	var apparatus: Node2D = Equipment.new()
 	viewport.add_child(apparatus)
-	if apparatus.configure(crawler.chassis_body(),definition.equipment,viewport.world_2d.space,id)!=OK:
+	var equipment_spec: Dictionary = definition.equipment.duplicate(true)
+	equipment_spec["gravity"] = float(definition.gravity)
+	if apparatus.configure(crawler.chassis_body(),equipment_spec,viewport.world_2d.space,id)!=OK:
 		apparatus.shutdown()
 		apparatus.free()
 		crawler.shutdown()
@@ -464,6 +468,25 @@ func _construct_member(definition: Dictionary, position: Vector2, id: int) -> Di
 		return {}
 	crawler.topology_changed.connect(func() -> void: _topology_dirty = true)
 	return {"id":id,"definition":definition.duplicate(true),"vehicle":crawler,"equipment":apparatus}
+
+func _overlaps_registered(pose: Transform2D, size_value: Vector2) -> bool:
+	# Rapier broadphase publication can lag a newly authored body until a step.
+	# Check declared matching rectangles now, then retain the backend query.
+	for index: int in range(_bodies.size()):
+		var body: RigidBody2D = _bodies[index]
+		if not is_instance_valid(body): continue
+		var other: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var delta: Vector2 = other.origin-pose.origin
+		var separated: bool = false
+		var axes: Array[Vector2] = [pose.x.normalized(),pose.y.normalized(),other.x.normalized(),other.y.normalized()]
+		for axis: Vector2 in axes:
+			var first_radius: float = absf(pose.x.dot(axis))*size_value.x*0.5+absf(pose.y.dot(axis))*size_value.y*0.5
+			var second_radius: float = absf(other.x.dot(axis))*_sizes[index].x*0.5+absf(other.y.dot(axis))*_sizes[index].y*0.5
+			if absf(delta.dot(axis))>first_radius+second_radius+0.5:
+				separated = true
+				break
+		if not separated: return true
+	return false
 
 func _empty_assembly_space(member: Dictionary) -> bool:
 	var parts: Array[RigidBody2D] = member.vehicle.bodies()
@@ -474,6 +497,7 @@ func _empty_assembly_space(member: Dictionary) -> bool:
 	for body: RigidBody2D in parts: exclusions.append(body.get_rid())
 	for i: int in range(parts.size()):
 		var pose: Transform2D = PhysicsServer2D.body_get_state(parts[i].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		if _overlaps_registered(pose,sizes_value[i]): return false
 		var half: Vector2 = sizes_value[i]*0.5+Vector2.ONE
 		var bounds := Rect2(pose*Vector2(-half.x,-half.y),Vector2.ZERO)
 		for corner: Vector2 in [Vector2(half.x,-half.y),Vector2(half.x,half.y),Vector2(-half.x,half.y)]: bounds = bounds.expand(pose*corner)
@@ -515,6 +539,8 @@ func spawn_object(kind: String, position: Vector2) -> bool:
 	if definition.is_empty() or objects.count()>=Objects.LIMIT:
 		return _refuse("Unknown object or sixteen-object limit reached.")
 	var size_value: Vector2 = definition.body_size
+	if _overlaps_registered(Transform2D(0.0,position),size_value):
+		return _refuse("Object placement overlaps a registered mechanical body.")
 	var rect := Rect2i(Vector2i((position-size_value*0.5-Vector2.ONE).floor()),Vector2i((size_value+Vector2(2,2)).ceil()))
 	if not Rect2i(Vector2i.ZERO,config.extent).encloses(rect):
 		return _refuse("Place the complete object inside the canvas.")

@@ -52,7 +52,7 @@ static func default_spec(kind: String = "none") -> Dictionary:
 		"max_torque": 60000.0 if kind == "crane" else 24000.0,
 		"actuator_stiffness": 70.0, "actuator_damping": 16.0, "gravity_compensation": true,
 		"actuator_speed": 1.2, "tool_enabled": true, "tether_max_force": 12000.0,
-		"tether_break_force": 18000.0, "gravity": 156.0}
+		"tether_break_force": 18000.0, "gravity": 156.0, "outrigger_mount_outset": 8.0}
 
 
 static func validate_spec(specification: Dictionary) -> String:
@@ -67,7 +67,7 @@ static func validate_spec(specification: Dictionary) -> String:
 		"max_torque": Vector2(1.0, 100000.0), "actuator_stiffness": Vector2(1.0, 200.0),
 		"actuator_damping": Vector2(0.1, 50.0), "actuator_speed": Vector2(0.1, 3.0),
 		"tether_max_force": Vector2(1.0, 50000.0), "tether_break_force": Vector2(1.0, 100000.0),
-		"gravity": Vector2(0.0, 500.0)}
+		"gravity": Vector2(0.0, 500.0), "outrigger_mount_outset": Vector2(-2.0, 20.0)}
 	for key: String in bounds:
 		if specification.has(key):
 			var value: Variant = specification[key]
@@ -236,7 +236,7 @@ func _attach_constraint(node: Joint2D, a: RigidBody2D, b: RigidBody2D) -> void:
 
 func _build_outriggers(origin: Transform2D) -> void:
 	for side: float in [-1.0, 1.0]:
-		var local_mount := Vector2(side * (_half_width - 2.0), 6.0)
+		var local_mount := Vector2(side * (_half_width + float(_spec.outrigger_mount_outset)), 6.0)
 		var pivot: Vector2 = origin * local_mount
 		var foot: RigidBody2D = _make_part("left_foot" if side < 0.0 else "right_foot", pivot,
 			origin.get_rotation(), Vector2(7.0, 2.0), maxf(0.15, _chassis.mass * 0.06))
@@ -743,7 +743,10 @@ func refresh_observation() -> Dictionary:
 			"relative_angular_velocity": _omega(joint.b) - _omega(joint.a)})
 	var legs: Array[Dictionary] = []
 	for leg: Dictionary in _legs:
-		legs.append({"extension": float(leg.extension), "target": float(leg.target), "applied_force": float(leg.force)})
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(leg.body.get_rid())
+		legs.append({"extension": float(leg.extension), "target": float(leg.target), "applied_force": float(leg.force),
+			"mount": _pose(_chassis) * Vector2(leg.mount), "foot_position": _pose(leg.body).origin,
+			"contact_count": direct.get_contact_count() if direct != null else 0})
 	var tether: Dictionary = {"active": not _tether.is_empty(), "reason": _last_tether_reason}
 	if not _tether.is_empty():
 		tether.merge({"mode": str(_tether.mode), "length": float(_tether.length),
@@ -753,6 +756,7 @@ func refresh_observation() -> Dictionary:
 		"kind": str(_spec.get("kind", "none")), "body_count": _parts.size(),
 		"joint_count": _constraints.size(), "actuators": actuators,
 		"outriggers_deployed": _outriggers_deployed, "outriggers": legs, "tether": tether,
+		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
 		"grapple_attached": not _grapple.is_empty(),
 		"grapple_anchor_error_cells": _grapple_anchor_error(),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
@@ -778,12 +782,15 @@ func export_state() -> Dictionary:
 			"velocity": [velocity.x, velocity.y], "angular_velocity": _omega(body)})
 	return {"version": VERSION, "kind": str(_spec.get("kind", "none")), "parts": parts,
 		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
+		"outrigger_mount_outset": float(_spec.get("outrigger_mount_outset", 8.0)),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count, "bucket_mass": _bucket_mass,
 		"tether_restore": "released", "grapple_restore": "released", "held_controls": "cleared"}
 
 
 func restore_state(state: Dictionary) -> Error:
 	if not configured or state.get("version") != VERSION or state.get("kind") != _spec.kind:
+		return ERR_INVALID_DATA
+	if not _legs.is_empty() and (not _finite_number(state.get("outrigger_mount_outset")) or not is_equal_approx(float(state.outrigger_mount_outset), float(_spec.outrigger_mount_outset))):
 		return ERR_INVALID_DATA
 	var parts: Variant = state.get("parts")
 	var targets: Variant = state.get("targets")
@@ -926,7 +933,13 @@ func _draw() -> void:
 		draw_circle(to_local(point), 1.8, Color("#edf2c6"))
 		draw_line(to_local(point), to_local(_pose(joint.b).origin), Color("#694d28"), 1.0)
 	for leg: Dictionary in _legs:
-		draw_line(to_local(_pose(_chassis) * Vector2(leg.mount)), to_local(_pose(leg.body).origin), Color("#afc4c7"), 2.0)
+		var local_mount: Vector2 = leg.mount
+		var hull_edge := Vector2(signf(local_mount.x) * _half_width, local_mount.y)
+		var mount: Vector2 = _pose(_chassis) * local_mount
+		# Rigid mounting beam: its mass is lumped into chassis/foot bodies.
+		# Only the foot has terrain collision; the guide does not lock chassis angle.
+		draw_line(to_local(_pose(_chassis) * hull_edge), to_local(mount), Color("#677d86"), 3.0)
+		draw_line(to_local(mount), to_local(_pose(leg.body).origin), Color("#afc4c7"), 2.0)
 	if not _tether.is_empty():
 		var color := Color("#e87546") if float(_tether.tension) > float(_spec.tether_max_force) * 0.8 else Color("#d8deb5")
 		draw_line(to_local(_tether_origin()), to_local(Vector2(_tether.point)), color, 0.8)

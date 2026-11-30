@@ -45,6 +45,8 @@ def main() -> int:
                 if line.startswith(marker + " "):
                     try:
                         data = json.loads(line[len(marker) + 1:])
+                        if name == "equipment-outriggers":
+                            print("PIXELTANKS_OUTRIGGER_DETAIL " + json.dumps(data), flush=True)
                         print("PIXELTANKS_DEVELOPMENT_SUMMARY " + json.dumps({
                             "name": name, "checks": data.get("checks"),
                             "failures": data.get("failures"), "semantic_ticks": data.get("semantic_ticks"),

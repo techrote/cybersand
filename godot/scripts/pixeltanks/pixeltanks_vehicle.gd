@@ -325,7 +325,10 @@ func _omega(body: RigidBody2D) -> float:
 
 func _point_velocity(body: RigidBody2D, point: Vector2) -> Vector2:
 	var pose: Transform2D = _pose(body)
-	var relative: Vector2 = point - pose * body.center_of_mass
+	# Independent payloads may use automatic COM derived from offset colliders.
+	var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+	var local_com: Vector2 = state.center_of_mass_local if state != null else body.center_of_mass
+	var relative: Vector2 = point - pose * local_com
 	return _velocity(body) + Vector2(-relative.y, relative.x) * _omega(body)
 
 func _impulse(body: RigidBody2D, impulse: Vector2, point: Vector2) -> void:
@@ -346,6 +349,7 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 			var collider: Variant = hit.get("collider")
 			if collider is RigidBody2D:
 				chosen["velocity"] = _point_velocity(collider, Vector2(hit.position))
+				if not collider.freeze: chosen["reaction_body"] = collider
 	if material_probe.is_valid():
 		var cell_result: Variant = material_probe.call(from, to)
 		if cell_result is Dictionary and bool(cell_result.get("hit", false)):
@@ -389,6 +393,7 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 	var belt_speed: float = _belt_omega * radius
 	var support_points := PackedVector2Array()
 	var support_impulses := PackedVector2Array()
+	var reaction_bodies: Array[RigidBody2D] = []
 	for index: int in range(count):
 		var mount: Vector2 = pose * _mounts[index]
 		var hit: Dictionary = _contact(mount, mount + down * (travel + radius), material_probe)
@@ -420,6 +425,7 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 			var traction: float = clampf(slip_speed * float(definition.traction_stiffness), -mu * load, mu * load)
 			support_points.append(point)
 			support_impulses.append((normal * load + tangent * traction) * delta)
+			reaction_bodies.append(hit.get("reaction_body") as RigidBody2D)
 			reaction_torque += traction * radius
 			_applied_traction += traction
 			row.merge({"contact": load > 0.001, "point": point, "normal": normal,
@@ -430,11 +436,17 @@ func _sampled_track_tick(drive: float, brake: bool, delta: float, material_probe
 				"material_id": int(hit.get("material_id", -1)),
 				"pressure_estimate": load / maxf(1.0, Vector2(definition.chassis_size).x * 0.72 / float(count)),
 				"displaceable": bool(hit.get("displaceable", false)),
-				"source": str(hit.get("source", "")), "hull_penetration": hull_penetration}, true)
+				"source": str(hit.get("source", "")), "hull_penetration": hull_penetration,
+				"dynamic_support": hit.get("reaction_body") is RigidBody2D}, true)
 		_wheel_rows[index] = row
 	# Every contact samples the same pre-command chassis state.
 	for index: int in range(support_impulses.size()):
 		_impulse(_chassis, support_impulses[index], support_points[index])
+		# The same contact point supplies equal and opposite linear/angular
+		# momentum to an independent dynamic support (payload, bridge, crawler).
+		var supporting_body: RigidBody2D = reaction_bodies[index]
+		if is_instance_valid(supporting_body):
+			_impulse(supporting_body, -support_impulses[index], support_points[index])
 	_motor_torque = _desired_motor_torque(drive, brake, _belt_omega)
 	var drag_torque: float = _belt_omega * float(definition.track_inertia) * 0.04
 	_belt_omega += (_motor_torque - reaction_torque - drag_torque) / float(definition.track_inertia) * delta

@@ -217,14 +217,23 @@ func _open(custom: bool = false) -> void:
 		return
 	_canvas.texture = runtime.viewport.get_texture()
 	_camera_center = runtime.observation().position
-	for key: String in _tuning: _tuning[key].value = definition[key]
+	_sync_definition_controls()
 	_message = "%s / %s / %s" % [definition.name,runtime.environment.title,Worlds.canvas_label(settings.extent)]
 	_follow = true
+
+func _sync_definition_controls() -> void:
+	if runtime == null or not runtime.active(): return
+	var definition: Dictionary = runtime.config.definition
+	for key: String in _tuning: _tuning[key].value = float(definition[key])
+	var model_index: int = Definitions.ids().find(str(definition.id))
+	if model_index>=0: _vehicles.select(model_index)
+	_architecture.select(["sampled","suspended_wheels","linked_tracks"].find(str(definition.track_architecture)))
 
 func _select_fleet(index: int) -> void:
 	if runtime == null or not runtime.active() or not runtime.select_vehicle(index): return
 	_rearm = true
 	_equipment_mode = false
+	_sync_definition_controls()
 	_follow = true
 	_camera_center = runtime.observation().position
 	_message = "Controlling "+str(runtime.config.definition.name)+". Other machines continue physical simulation."
@@ -257,6 +266,7 @@ func _load() -> void:
 	if result.get("ok",false):
 		_canvas.texture = runtime.viewport.get_texture()
 		_camera_center = runtime.observation().position
+		_sync_definition_controls()
 		_message = "Reopened paused. Native material/cargo and mechanical poses retained; recovery tether released."
 	else: _message = str(result.get("reason","Load failed."))
 

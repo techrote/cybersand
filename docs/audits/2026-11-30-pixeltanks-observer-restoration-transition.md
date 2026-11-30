@@ -105,3 +105,26 @@ Current behavior is described in the
 [terrain and cargo contract](../systems/pixeltanks-terrain.md).
 Physical Windows owner evaluation and the programme's Draft/HOLD disposition
 remain independent requirements.
+
+## Subsequent executed observer regression
+
+The additional regression described above executed successfully on
+`d49069896560f245ce54fa89461550f4afffbe5d`, which retains the same protected
+`world_pressure.inc` bytes. In
+[native job 142252421165](https://github.com/techrote/cybersand/actions/runs/46533249856/job/142252421165),
+release and ASan/UBSan each passed 4,328 focused assertions. Both report:
+
+- saved tick 30 and 24 paired continuation ticks;
+- identical physical hashes and identical CYPS bytes with the observer off/on;
+- 262,144 bytes of reconstructed observer storage in the opted-in World;
+- all nine admitted Powder species retaining exact tuples across 27 transfers;
+- exact paired Water-gate and sustained 3,600-tick conservation.
+
+The same job passed all 192 retained native core tests. Original output is in
+[artifact 15433631403](https://github.com/techrote/cybersand/actions/runs/46533249856/artifacts/15433631403),
+archive SHA-256
+`1e74c77cb589e901c94ad4e0a6265f8e087b591618c54a09eaecfce6581182aa`.
+The [source-specific machine-readable record](../../evidence/pixeltanks/genesis-terrain-population-d490698.json)
+keeps those results separate from source2's remaining mechanical integration
+failures. No transition hash, retained source or physical-owner acceptance claim
+changes as a consequence of these positive scoped gates.
