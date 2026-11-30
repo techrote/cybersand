@@ -362,9 +362,9 @@ func _contact(from: Vector2, to: Vector2, material_probe: Callable) -> Dictionar
 	chosen["support"] = clampf(float(support), 0.05, 1.0) if typeof(support) in [TYPE_FLOAT, TYPE_INT] and is_finite(float(support)) else 1.0
 	return chosen
 
-func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int = 1) -> float:
+func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int = 1, shared_budget: bool = false) -> float:
 	var radius: float = float(definition.wheel_radius)
-	var maximum: float = float(definition.drive_torque) * (1.8 if _kick_time > 0.0 else 1.0) / float(count)
+	var maximum: float = float(definition.drive_torque) * (1.8 if _kick_time > 0.0 else 1.0) / (1.0 if shared_budget else float(count))
 	var torque: float = 0.0
 	if absf(drive) > 0.001:
 		var target: float = drive * float(definition.target_speed) / radius
@@ -439,6 +439,16 @@ func _physical_wheel_tick(drive: float, brake: bool, delta: float, material_prob
 	var radius: float = float(definition.wheel_radius)
 	var total_omega: float = 0.0
 	var maximum: float = _assembly_mass() * float(definition.gravity) * 6.0 / float(_wheels.size())
+	# One bounded drivetrain budget is redistributed by wheel speed error.
+	# Obstructed wheels may use torque that freely rolling neighbours do not.
+	var torque_requests := PackedFloat64Array()
+	var requested_total: float = 0.0
+	for wheel: RigidBody2D in _wheels:
+		var request: float = _desired_motor_torque(drive, brake, _omega(wheel) - _omega(_chassis), _wheels.size(), true)
+		torque_requests.append(request)
+		requested_total += absf(request)
+	var torque_budget: float = float(definition.drive_torque) * (1.8 if _kick_time > 0.0 else 1.0) * (1.6 if brake else 1.0)
+	var torque_scale: float = minf(1.0, torque_budget / maxf(requested_total, 0.000001))
 	for index: int in range(_wheels.size()):
 		var wheel: RigidBody2D = _wheels[index]
 		var pose: Transform2D = _pose(wheel)
@@ -451,7 +461,7 @@ func _physical_wheel_tick(drive: float, brake: bool, delta: float, material_prob
 		_impulse(wheel, down * spring_force * delta, pose.origin)
 		_impulse(_chassis, -down * spring_force * delta, mount)
 		var relative_omega: float = _omega(wheel) - _omega(_chassis)
-		var torque: float = _desired_motor_torque(drive, brake, relative_omega, _wheels.size())
+		var torque: float = torque_requests[index] * torque_scale
 		PhysicsServer2D.body_apply_torque_impulse(wheel.get_rid(), torque * delta)
 		PhysicsServer2D.body_apply_torque_impulse(_chassis.get_rid(), -torque * delta)
 		_motor_torque += torque
@@ -506,7 +516,7 @@ func refresh_observation() -> Dictionary:
 		"chassis_inertia": _chassis.inertia, "ballast_mass": ballast_mass, "trim": trim,
 		"ride_offset": ride_offset, "effective_gravity_multiplier": effective_gravity_multiplier,
 		"effective_weight": _assembly_mass() * float(definition.gravity) * effective_gravity_multiplier,
-		"motor_torque": _motor_torque, "track_speed": _belt_omega * float(definition.wheel_radius),
+		"motor_torque": _motor_torque, "kick_active": _kick_time > 0.0, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
 		"body_count": _physical_body_count(), "joint_count": _joints.size() + (_linked_track.joint_count() if _linked_track != null else 0),

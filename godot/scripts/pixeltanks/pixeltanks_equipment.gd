@@ -519,15 +519,26 @@ func attached_payload_bodies() -> Array[RigidBody2D]:
 
 
 func _attachment_has_support() -> bool:
+	if _tether.is_empty():
+		return false
 	var direct: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(_space)
 	if direct == null:
 		return false
-	var query := PhysicsPointQueryParameters2D.new()
-	query.position = Vector2(_tether.point) - Vector2(_tether.normal) * 0.6
-	query.collision_mask = 1
-	query.exclude = _excluded
-	var hits: Array[Dictionary] = direct.intersect_point(query, 4)
-	return not hits.is_empty()
+	var point: Vector2 = _tether.point
+	var normal: Vector2 = _tether.normal
+	if not normal.is_finite() or normal.length_squared() < 0.5:
+		return false
+	# Validate the same local surface used for attachment. Rapier's selected
+	# backend returned no point-containment hits inside a live rectangular
+	# support in the four 6a31959 fixtures; its surface ray is independently
+	# exercised by attachment. A fresh RID is allowed after terrain rechunking.
+	var query := PhysicsRayQueryParameters2D.create(
+		point + normal * 1.5, point - normal * 1.5, 1, _excluded)
+	var hit: Dictionary = direct.intersect_ray(query)
+	if hit.is_empty() or Vector2(hit.position).distance_to(point) > 0.75:
+		return false
+	var support: RID = hit.get("rid", RID())
+	return support.is_valid() and PhysicsServer2D.body_get_mode(support) == PhysicsServer2D.BODY_MODE_STATIC
 
 
 func _queue_tool(input: Dictionary) -> void:
@@ -635,7 +646,7 @@ func refresh_observation() -> Dictionary:
 	if not _tether.is_empty():
 		tether.merge({"mode": str(_tether.mode), "length": float(_tether.length),
 			"tension": float(_tether.tension), "requested_tension": float(_tether.raw_tension),
-			"point": Vector2(_tether.point), "mount": _tether_origin(), "overload_ticks": int(_tether.overload_ticks)})
+			"point": Vector2(_tether.point), "normal": Vector2(_tether.normal), "mount": _tether_origin(), "overload_ticks": int(_tether.overload_ticks)})
 	return {"version": VERSION, "configured": configured, "fault": fault,
 		"kind": str(_spec.get("kind", "none")), "body_count": _parts.size(),
 		"joint_count": _constraints.size(), "actuators": actuators,

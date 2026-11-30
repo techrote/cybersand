@@ -174,6 +174,7 @@ func _run_kind(kind: String) -> void:
 	owner.add_child(floor_body)
 	bridge.step()
 	_check(apparatus.attach_tether(Vector2(0.3, 1.0), true), kind + ": winch attaches to actual support")
+	_check(apparatus._attachment_has_support(), kind + ": attached surface remains locally queryable")
 	var initial_distance: float = 0.0
 	if apparatus.refresh_observation().tether.active:
 		initial_distance = Equipment._pose(chassis).origin.distance_to(Vector2(apparatus.refresh_observation().tether.point))
@@ -190,7 +191,19 @@ func _run_kind(kind: String) -> void:
 	if tether_observation.active:
 		_check(Equipment._pose(chassis).origin.distance_to(Vector2(tether_observation.point)) < initial_distance - 2.0, kind + ": winch force moves chassis toward attachment")
 		_check(float(tether_observation.tension) <= float(specification.tether_max_force), kind + ": winch force cap")
+	# Incremental terrain replacement may preserve a surface using a new RID.
+	# The attachment follows retained geometry, not the retired body identity.
+	var replacement_floor := StaticBody2D.new()
+	var replacement_shape := CollisionShape2D.new()
+	replacement_shape.shape = rectangle
+	replacement_floor.add_child(replacement_shape)
+	replacement_floor.position = floor_body.position
 	floor_body.free()
+	owner.add_child(replacement_floor)
+	bridge.step()
+	apparatus.advance({}, 1.0 / 60.0)
+	_check(bool(apparatus.refresh_observation().tether.active), kind + ": identical replacement support retains attachment")
+	replacement_floor.free()
 	bridge.step()
 	apparatus.advance({}, 1.0 / 60.0)
 	_check(not bool(apparatus.refresh_observation().tether.active), kind + ": deleted support releases attachment")
