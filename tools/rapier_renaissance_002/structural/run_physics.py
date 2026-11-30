@@ -164,7 +164,7 @@ def main():
     p.add_argument("--settle-steps", type=int, default=600)
     p.add_argument("--after-steps", type=int, default=240)
     p.add_argument("--motion", choices=["rest","free_spin","pinned","slide"], default="rest")
-    p.add_argument("--family", choices=["partitioned_solid","canonical_perforated","cargo_shift"], default="partitioned_solid")
+    p.add_argument("--family", choices=["partitioned_solid","canonical_perforated","cargo_shift","cargo_frame"], default="partitioned_solid")
     p.add_argument("--sequence-edits",type=int,default=0,help="0 selects the single-edit control; otherwise8..32 top-edge edits")
     p.add_argument("--between-edit-steps",type=int,default=12)
     p.add_argument("--neighbor-bodies",type=int,choices=[0,1,2],default=0,help="additional source-bridge bodies resting on the subject")
@@ -179,9 +179,12 @@ def main():
         p.error("experiment exceeds bounded repetitions, steps or timeout")
     if args.family == "canonical_perforated" and any(n not in [64,256,512] for n in args.counts):
         p.error("canonical perforated family defines64,256,512 shapes")
-    if args.family=="cargo_shift" and (args.counts!=[512] or args.motion!="rest" or args.sequence_edits):
-        p.error("cargo_shift is a single unchanged-cover512-shape rest publication")
-    if args.cargo_reverse and args.family!="cargo_shift":p.error("cargo-reverse requires cargo_shift")
+    if args.family in ("cargo_shift","cargo_frame"):
+        expected_count=512 if args.family=="cargo_shift" else 4
+        if args.counts!=[expected_count] or args.motion!="rest" or args.sequence_edits:
+            p.error(f"{args.family} is a single unchanged-cover {expected_count}-shape rest publication")
+    if args.cargo_reverse and args.family not in ("cargo_shift","cargo_frame"):
+        p.error("cargo-reverse requires cargo_shift or cargo_frame")
     if args.sequence_edits and (not 8<=args.sequence_edits<=32 or args.family!="canonical_perforated" or args.motion!="rest"):
         p.error("repeated erosion requires8..32 edits of canonical_perforated in rest mode")
     if not 8<=args.between_edit_steps<=120:p.error("between-edit-steps must be8..120")
@@ -296,12 +299,12 @@ renderer/rendering_method="gl_compatibility"
                                 "classification":runtime_classification},
                             "apparatus_manifest_sha256":source_capsule["content_manifest_sha256"]}
                         spec["neighbor_bodies"]=args.neighbor_bodies
-                        if args.family=="cargo_shift":
-                            cargo_before,cargo_after=cargo_cells()
+                        if args.family in ("cargo_shift","cargo_frame"):
+                            cargo_before,cargo_after=cargo_cells(args.family)
                             if args.cargo_reverse:cargo_before,cargo_after=cargo_after,cargo_before
                             spec["original_oracle"]=oracle(before,*dimensions,extra_mass_cells=cargo_before)
                             spec["changed_oracle"]=oracle(after,*dimensions,extra_mass_cells=cargo_after)
-                            spec["material_operation"]="32 unit-mass noncolliding Sand cargo cells move between empty structural-mask holes; no live World tick"
+                            spec["material_operation"]=f"{len(cargo_before)} unit-mass noncolliding Sand cargo cells move between empty structural-mask holes; no live World tick"
                             spec["cargo_direction"]="bottom_to_top" if args.cargo_reverse else "top_to_bottom"
                             spec["expected_probe_cell_hit"]=True
                         if args.neighbor_bodies:

@@ -81,6 +81,30 @@ register an appropriate numerical rule. Three process repetitions describe
 repeatability on the hosted machine; they do not establish a universal jitter
 distribution or reliability bound.
 
+## Apparent weight needs a force-controlled comparison
+
+The retained sliding experiment assigns the same velocity to every equivalent
+cover while holding mass and inertia fixed. It evaluates contact response and
+friction; it does not measure a changed mass model. Under simple gravity and
+Coulomb friction, both free-fall acceleration and sliding deceleration can be
+independent of mass. A heavier-looking object in those tasks may instead reflect
+size, damping, sound or presentation.
+
+A subsequent live mass evaluation should apply the same recorded impulse at
+the COM and compare the immediate velocity change with `delta_v = J/m`. An
+off-centre impulse adds `delta_omega = cross(r,J)/I`. Preserve the same support,
+force point, sample age and interaction command. Record command-to-step latency
+as well as the integrated response: a delayed correct impulse can feel weak or
+unresponsive. These are proposed owner procedures, not measurements produced by
+the passive trace viewer.
+
+Material density and Cargo distribution also need explicit ownership. ObjectShard
+supplies native mass/COM/inertia; an authored boat feel preset can scale mass and
+inertia separately. A common mass label does not establish equal angular response.
+Choose the intended material and authoring model before attributing every handling
+difference to solver tuning. [Representation](README.md#representation-and-authority),
+[independent vehicle review](cross-review-hydromechanics.md#vehicle-loading-review-and-the-distinct-com-contracts).
+
 ## Follow with live Workbench observations
 
 After a numerical candidate preserves the isolated contracts, inspect it in the

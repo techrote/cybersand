@@ -94,6 +94,27 @@ inferring that an experimental delta failure is limited to that experiment.
 No live World transport or material transfer is simulated by the physics runner;
 the native publication's admission/moment contract is a separate control.
 
+The later `cargo_frame` reduction holds **mass, inertia and all four collision
+rectangles constant**, leaving the COM frame as the changed mass property. A
+32×16 one-cell-thick rectangular frame contains 92 structural cells. Two
+noncolliding Sand Cargo cells move from `(15,1),(16,1)` to
+`(15,14),(16,14)`. The exact total mass is 94, inertia is
+16336.868794326241, and COM y changes from 7.861702127659575 to
+8.138297872340425, a difference of 0.2765957446808507 cells. The native Registry
+must independently admit and reproduce both active local states. No live
+transport is asserted.
+
+The preregistered comparison uses the original mass-only bridge, unchanged
+publication, the filter-hook diagnostic and unchanged-transform refresh, with
+both Cargo directions and three fresh processes per condition. It retains the
+same floor, all-arm sentinel ownership, actual boundary rays, mass/COM/inertia
+readbacks and surviving shape handles. Six hundred settling steps precede the
+publication; six hundred later steps check persistent support and sleep. The
+source-derived prediction is a support error with the sign of the COM-y change
+in the original arm, removed by contact-refresh controls. A smaller, absent or
+inconsistent effect is retained and would narrow the 512-shape interpretation.
+This is a reduced application counterexample, not a new upstream repair effort.
+
 ## Sliding representation quality
 
 **Question:** does an equivalent collision cover change macroscopic friction or

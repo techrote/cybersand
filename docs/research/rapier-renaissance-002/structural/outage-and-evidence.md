@@ -20,4 +20,21 @@ The transcript observations motivated fresh experiments: a high-shape replacemen
 
 One pre-reset stage smoke had a headless-editor import killed with return code −9, even though its two subsequent runtime cases completed. Its overall result remained false. The cause was not established, and it is not evidence of a source defect, memory leak or backend crash.
 
-The restored mission uses Git metadata on the surviving filesystem, independent temporary worktrees, compact raw results written to durable scratch, frequent commits/publication and complete source capsules captured before execution. Frozen public source bytes and runtime hashes are reverified. The reconstructed physics apparatus has schema version2 and a different source identity; its observations are fresh runs, not relabelled version1 results.
+The restored mission uses Git metadata on the surviving filesystem, independent temporary worktrees, compact raw results, frequent commits/publication and complete source capsules captured before execution. Frozen public source bytes and runtime hashes are reverified. The reconstructed physics apparatus has schema version 2 and a different source identity; its observations are fresh runs, not relabelled version 1 results.
+
+## Later workspace-capacity interruption
+
+The principal subsequently recorded a separate ENOSPC interruption during its
+long application experiment. Structural raw evidence had already been committed
+and published. At 17:38 UTC, this workstream reclaimed exactly 378 redundant
+durable-scratch files, totaling 19,555,249 bytes, after checking every byte sequence
+against a Git blob reachable from published structural tree
+`3760fe91963265919cfac45af5b2e9428d9d7e3d`. No unmatched file existed or was deleted.
+The full evidence remains in that published tree, the durable common object store
+and the owned research checkout. [Per-file verification receipt](evidence/duplicate-reclamation-20261130.json).
+
+New structural outputs use the isolated temporary research checkout and prompt
+Git checkpoints/publication, avoiding a second redundant raw copy on the full
+mount. This recovery does not turn the principal's interrupted run into a complete
+experiment or establish a backend failure. Its separate failed and restarted
+attempts belong to the [principal continuity record](../execution-continuity.md).

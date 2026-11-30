@@ -1,0 +1,1902 @@
+{
+  "schema": "rr002.structural.verified-duplicate-reclamation.v1",
+  "recorded_utc": "2026-11-30T17:38:32.419145+00:00",
+  "reason": "principal reported workspace ENOSPC and authorized reclaiming only published duplicates",
+  "durable_local_commit": "e13163ac0feba969f83cc24bb25fbfd632e1dda9",
+  "published_identical_tree_commit": "3760fe91963265919cfac45af5b2e9428d9d7e3d",
+  "deleted_files": 378,
+  "reclaimed_bytes": 19555249,
+  "verification": "Every deleted file matched a Git blob reachable from the already published exact tree; originals remain in Git and the owned research checkout. No unmatched file was deleted.",
+  "files": [
+    {
+      "relative_path": "native-apparatus-5627b32966f368248098.zip",
+      "bytes": 76749,
+      "blob": "6d234b3641b70c85f1225f7ae4ca92b3bad13769"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered.json",
+      "bytes": 25002,
+      "blob": "cc9f6390c91c1fc4f964e73bd770522f63b7f9fc"
+    },
+    {
+      "relative_path": "lifecycle-apparatus-7f1d541ffd2d2817a82f.zip",
+      "bytes": 67057,
+      "blob": "02421bd978d95d291d95451f1000ff63326a27b1"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01.json",
+      "bytes": 73508,
+      "blob": "6d06b81d3ef333fd1d89415a340fdeb96c3f7183"
+    },
+    {
+      "relative_path": "physics-rest-recovered.json",
+      "bytes": 712409,
+      "blob": "17b490986a8a108e89af3ec13490315e57cbcedb"
+    },
+    {
+      "relative_path": "geometry-representations-v3.json",
+      "bytes": 91186,
+      "blob": "ad0c0b381be411c506a8f17b403098c6b673f0e5"
+    },
+    {
+      "relative_path": "geometry-representations.json",
+      "bytes": 84594,
+      "blob": "333e09fbe165c38e5aeb833fffdef23afb7cb5a7"
+    },
+    {
+      "relative_path": "native-geometry-recovered.json",
+      "bytes": 772911,
+      "blob": "e1f6e0f0f249d86e0ce95b7400fd479b3a6fd201"
+    },
+    {
+      "relative_path": "physics-natural512-recovered.json",
+      "bytes": 189343,
+      "blob": "c74eefb4ba3b4e600e3829df26bd7098fe1f27b1"
+    },
+    {
+      "relative_path": "hydro-dynamics-independent-review.json",
+      "bytes": 15066,
+      "blob": "01b5ebef4eb8ec9627ffbbc634870147c83e5733"
+    },
+    {
+      "relative_path": "native-address-undefined.json",
+      "bytes": 772727,
+      "blob": "2e2889fed3b2b88f3094753d661cf4854aa05057"
+    },
+    {
+      "relative_path": "lifecycle-apparatus-0953691200d018177ae0.zip",
+      "bytes": 66982,
+      "blob": "f33b9ee52c45c8f96f5fc53b8b0c05fd459e900c"
+    },
+    {
+      "relative_path": "apparatus-b05942facbe92b78179d.zip",
+      "bytes": 103386,
+      "blob": "b43dd049431aa068a5ff9a93143f8dca90dee992"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered.json",
+      "bytes": 16361,
+      "blob": "c647145803c723692a6a63697488b4f99ffa12bd"
+    },
+    {
+      "relative_path": "native-geometry-phases.json",
+      "bytes": 650675,
+      "blob": "3d770e575acb23e8e70c8d15ddbffe7c694df6b1"
+    },
+    {
+      "relative_path": "native-apparatus-26eef3e754b77b5f6842.zip",
+      "bytes": 76621,
+      "blob": "3585e5e0f99ecf4367f191d8a9d806da7afbc40a"
+    },
+    {
+      "relative_path": "physics-analysis-recovered.json",
+      "bytes": 183834,
+      "blob": "91b79c6a925e217efbe2b36cd9d83667e4568b6d"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02.json",
+      "bytes": 243916,
+      "blob": "d7f1452ff8831c478a23d8602bd9a20711051009"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined.json",
+      "bytes": 20776,
+      "blob": "7eb09ce37bbaded9ffcbda9e0c1db77b4b0db8b3"
+    },
+    {
+      "relative_path": "apparatus-4f54ceac0a23c2b5abb5.zip",
+      "bytes": 103379,
+      "blob": "2098631dda8c8c2581f6cbab3e4852767f845e31"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 19481,
+      "blob": "7c41a399d24f851b3b80348c26a271e388eb838c"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 12076,
+      "blob": "918db74bbb272cd97d7c3cb5531408045874fb5e"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19775,
+      "blob": "ee7622d26ba838df67282423c5d51fecf43fe8f2"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-unchanged_control-rest.json.gz",
+      "bytes": 12208,
+      "blob": "6d4c01d53a23cba278e1ddaf3d544fcb8dd9eabb"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19898,
+      "blob": "930070177eca77e3030610483292c432d11b1149"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 19610,
+      "blob": "9be0bb8a0400e536e68609cd7bb353a36405185f"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 19670,
+      "blob": "21c0a43e7b5222c05b9fbe0b8fd4ebd9bca889f6"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 19466,
+      "blob": "940ac3f0e565d2fd63a4f9876ad1522b31154458"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 19475,
+      "blob": "f77dee1c7b5b4e1a2e294500d4b14d5af158f1f6"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 19496,
+      "blob": "5d42ff4d8c12f35664b7d82e7f035e6c906c9063"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19835,
+      "blob": "b5ce6c2773d5dc2ffd34a8995f2d3b5489895f1c"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 19193,
+      "blob": "08a2cfab8388b0ad29fd6a9f3b2562d4d6d69b3a"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 19582,
+      "blob": "f108750d2a357de30e291241630109a807839707"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 19656,
+      "blob": "1dc13a9288cb159f6239dd6306ed89361adeaf97"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 19651,
+      "blob": "81dc0dbef1220658145287ca54f3cc996b521105"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 19617,
+      "blob": "699a6ca2aaffdcb86ebeb55441e676d037196521"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 19438,
+      "blob": "6b4ddb569276edc077bfa651b59c225fa80c4eb9"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r00-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 19786,
+      "blob": "715a1e4f7ffdd41d5102da66d8a53ffd70f2cc7a"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 19565,
+      "blob": "a4af01a8fe6dbea4b8fbdace3d9abbde72583806"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r01-n512-unchanged_control-rest.json.gz",
+      "bytes": 12070,
+      "blob": "09a0ef53325be8c6444e798ae38801e4113833ee"
+    },
+    {
+      "relative_path": "physics-natural512-recovered-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 19277,
+      "blob": "e663305d47292789d8bde454dcf1b7c40d12b583"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/solid64.json.gz",
+      "bytes": 5562,
+      "blob": "bb90447499d0cf53d6c3caa189d24c5dbba00719"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/canonical_perforated512_batch32.json.gz",
+      "bytes": 12737,
+      "blob": "bb710064794fe9db3778ee47a63a6d6e5b98b83e"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/frame64_thickness2.json.gz",
+      "bytes": 4912,
+      "blob": "5bc25fb6ffc0741def289dca8eb576ace16846ec"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/canonical_connected_perforated512.json.gz",
+      "bytes": 12290,
+      "blob": "c8143af962ef1df250d343f485716642728dbfea"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/same4096cells_in256bbox.json.gz",
+      "bytes": 7308,
+      "blob": "d4e9daecfc97c48978a83d30ffa8aad132e9753b"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/checkerboard_storage_cap4096.json.gz",
+      "bytes": 62144,
+      "blob": "f76bf3241b2654fb0617155963808770c5f98eb2"
+    },
+    {
+      "relative_path": "native-geometry-phases-traces/same4096cells_in128bbox.json.gz",
+      "bytes": 5767,
+      "blob": "1b25cce1ac1d57cbae6dc7d010dee33df43081ba"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/horizontal_comb64.json.gz",
+      "bytes": 1363,
+      "blob": "275db6fc9d377d03d36c536fae60887537f38e1e"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/solid64.json.gz",
+      "bytes": 1205,
+      "blob": "a3d1dadc69751841b66cb574ee0de380dbe32385"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/canonical_perforated512_batch32.json.gz",
+      "bytes": 2925,
+      "blob": "80fb6a92595ba5d2ee3ec22478a959831e52959a"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/vertical_comb64.json.gz",
+      "bytes": 1304,
+      "blob": "f32fe74d6e9d027b53b85916e733623f5b342eef"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/frame64_thickness2.json.gz",
+      "bytes": 1272,
+      "blob": "4d44a6b89c515f901b7fbb0d1db7dd59ed9dc031"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/checkerboard_cap512.json.gz",
+      "bytes": 653,
+      "blob": "fcde03009679fe6841d95b82bf1bb897e5ad9075"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/canonical_connected_perforated512.json.gz",
+      "bytes": 2914,
+      "blob": "6511a9490c16e6ba8ea53f63bee456ab24f9fc9c"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/separated256islands.json.gz",
+      "bytes": 2112,
+      "blob": "efbea3b3d9a8fd50688f8d22258239a0e6a9ce8d"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/staircase64.json.gz",
+      "bytes": 1721,
+      "blob": "3b3535e3f9b231e9a03d0753912ca8617a33b728"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/corroded64_seed20261130.json.gz",
+      "bytes": 1621,
+      "blob": "7c2b1e4d6da20dffef95778bdaaca2565dc243f1"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/same4096cells_in256bbox.json.gz",
+      "bytes": 2307,
+      "blob": "0d76903a01b473c01de62c93435ef3f78477857b"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/checkerboard_storage_cap4096.json.gz",
+      "bytes": 9097,
+      "blob": "58f4e6add709187447b20f052553bdab9655b2c6"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/same4096cells_in128bbox.json.gz",
+      "bytes": 1599,
+      "blob": "1c3168bd5b45a288865030c27fa4f83e58bac023"
+    },
+    {
+      "relative_path": "native-address-undefined-traces/perforated_plate64.json.gz",
+      "bytes": 1547,
+      "blob": "c1f98c7c5833fe5de8f7a6d43888070e15c63c43"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01.json",
+      "bytes": 95522,
+      "blob": "108141991c131fc33849b5af9b41ab64f2113b48"
+    },
+    {
+      "relative_path": "extended-01/apparatus-518134337eea9169710d.zip",
+      "bytes": 154914,
+      "blob": "3bfa0f0c344f0be832afc97b72063549a8b2c87f"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01.json",
+      "bytes": 176612,
+      "blob": "6bc3cb70d864d166d572959748223b43073ddba7"
+    },
+    {
+      "relative_path": "extended-01/apparatus-cc5d1e497efbab465e51.zip",
+      "bytes": 159295,
+      "blob": "af9b4c999aa49d11a49e7b457c0df016bde52336"
+    },
+    {
+      "relative_path": "extended-01/native-area-quota-01.json",
+      "bytes": 20745,
+      "blob": "1e2d52b657215a25b3b2340afdd9dafdb49f4062"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-smoke-01.json",
+      "bytes": 145367,
+      "blob": "053cafe86918270182b83b3ff0d3079b7f4174a1"
+    },
+    {
+      "relative_path": "extended-01/native-area-quota-address-undefined-01.json",
+      "bytes": 17850,
+      "blob": "7371463319727859e157a3fc4f8926eb68ff9562"
+    },
+    {
+      "relative_path": "extended-01/pin-smoke-01.json",
+      "bytes": 55800,
+      "blob": "f00e98a030d3e60dfef57db46fc9331fcfb23424"
+    },
+    {
+      "relative_path": "extended-01/apparatus-a8d5c32cd2618c45d27a.zip",
+      "bytes": 159495,
+      "blob": "d2e94ddef5b348a6e02491bbeba228a5e6cf7f38"
+    },
+    {
+      "relative_path": "extended-01/apparatus-d4139f6b180a16410586.zip",
+      "bytes": 156237,
+      "blob": "e6ae7ea20facee05310a3a24030e96d64dcaff7c"
+    },
+    {
+      "relative_path": "extended-01/apparatus-565bfe5c7c3b1eaac62a.zip",
+      "bytes": 155805,
+      "blob": "d2c5b180f6456dedb52ddcaef69ad2211b2b5688"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-smoke-01.json",
+      "bytes": 59262,
+      "blob": "a16184474544cae9714449ae60a48286dc1d7967"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01.json",
+      "bytes": 142392,
+      "blob": "02ecc7d6bac681bacf4495d150e3d2b8dcd94bd4"
+    },
+    {
+      "relative_path": "extended-01/apparatus-0cdb8b1bab0d0233465f.zip",
+      "bytes": 159352,
+      "blob": "9df1f90539fab259b3401edc47be0eee32382c41"
+    },
+    {
+      "relative_path": "extended-01/owner-package-linux-smoke-final.json",
+      "bytes": 1329,
+      "blob": "68b8753616364d6936aaca12d58fee50da0a8f0c"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01.json.gz",
+      "bytes": 158165,
+      "blob": "1ebff840173d08180c9b10fc37d00bca7c4e1ae0"
+    },
+    {
+      "relative_path": "extended-01/native-area-quota-address-undefined-01.trace.json.gz",
+      "bytes": 821,
+      "blob": "b098f4268976dd9362f8d6a2f3f6b0205a639e60"
+    },
+    {
+      "relative_path": "extended-01/apparatus-42c315c963dc85105fc3.zip",
+      "bytes": 152690,
+      "blob": "6a6835c4d80a94bb1c48194553b4e180daef0263"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01.json",
+      "bytes": 112235,
+      "blob": "662e380cd12a8410bdd99e0bfabfc49e85124f9d"
+    },
+    {
+      "relative_path": "extended-01/apparatus-790af16d3585eb296a89.zip",
+      "bytes": 155177,
+      "blob": "77df396827886a920210ae2e357f09c2b320a6f0"
+    },
+    {
+      "relative_path": "extended-01/native-area-quota-01.trace.json.gz",
+      "bytes": 952,
+      "blob": "21dc5ed5017b0e37ea85a625306ef03fc0dd9731"
+    },
+    {
+      "relative_path": "extended-01/owner-package-1654-manifest.json",
+      "bytes": 3164,
+      "blob": "55940a4b61aff0caa7509715e75d0cd3e47063c9"
+    },
+    {
+      "relative_path": "extended-01/viewer-qa-blocked.json",
+      "bytes": 1203,
+      "blob": "3b025cb471d1f6b740403050998ec8d8eefa40a9"
+    },
+    {
+      "relative_path": "extended-01/apparatus-fab6bd945e8948e87e55.zip",
+      "bytes": 156246,
+      "blob": "47d5ac2efe88655be68b31dbb5652d255d4bb10f"
+    },
+    {
+      "relative_path": "extended-01/native-cargo-moments-02.json",
+      "bytes": 102576,
+      "blob": "0fb40097a490843162a630e1e5f74f425b62be55"
+    },
+    {
+      "relative_path": "extended-01/apparatus-15d5cdb67d429e34a7ca.zip",
+      "bytes": 156649,
+      "blob": "368dc6530f461a312ce2de4f8f7c92ff1268d3c3"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01.json.gz",
+      "bytes": 159365,
+      "blob": "83bf921093aee0135f8440fb30de8234ce25fa1f"
+    },
+    {
+      "relative_path": "extended-01/lossless-compression-map.json",
+      "bytes": 1689,
+      "blob": "d7a086667190820999176cb03c383c333bacb2b8"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01.json",
+      "bytes": 194514,
+      "blob": "44dc9058fef6ec2b97364aa900cda4858bf4a752"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01.json",
+      "bytes": 244921,
+      "blob": "e010ba2abf67a4a6bfa2cb9da4d68c9ed780c3ef"
+    },
+    {
+      "relative_path": "extended-01/apparatus-184be83cafb65ab7e940.zip",
+      "bytes": 156180,
+      "blob": "2348407e3f76da412a1f830d421df250d9565299"
+    },
+    {
+      "relative_path": "extended-01/owner-package-linux-smoke.json",
+      "bytes": 1373,
+      "blob": "f475483027e2c183abba050baf685c417ee21271"
+    },
+    {
+      "relative_path": "extended-01/terrain-smoke-01.json",
+      "bytes": 27701,
+      "blob": "c046882bd529adfa2d8f6e92feb89d57e860fb42"
+    },
+    {
+      "relative_path": "extended-01/archive-inventory.json",
+      "bytes": 31991,
+      "blob": "6bfa40ab2f3fa9daed42596dc32f9bc8b3ce7451"
+    },
+    {
+      "relative_path": "extended-01/native-cargo-moments-01.json",
+      "bytes": 16583,
+      "blob": "a34dc2d2915707a2c52a0a34ec3257ff48771bc1"
+    },
+    {
+      "relative_path": "extended-01/apparatus-71eb3623b154f6768959.zip",
+      "bytes": 152415,
+      "blob": "b462c9e5750774ba2797bd9a6ab8c50c886efc15"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01.json.gz",
+      "bytes": 168180,
+      "blob": "4adbcf6a0bc6e6216ed2faf65ec6c514d41e2cf4"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-smoke-01.json.gz",
+      "bytes": 58315,
+      "blob": "2855c5f8813c461d026152e0d473d3f4eb773412"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-unchanged_control-rest.json.gz",
+      "bytes": 8392,
+      "blob": "5f2b292701a8cf775f6cd9bbdc618a17a83ddda2"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-unchanged_control-rest.json.gz",
+      "bytes": 9132,
+      "blob": "139fe737b1bf399ab367b019db73cbe489c13634"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-staged_full_replace_wake-rest.json.gz",
+      "bytes": 15464,
+      "blob": "d611f11b54068b0da0e1fe7e7435b4db6c7062f5"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 14396,
+      "blob": "8b58f5315bc24acd1d1b40ddabd5e1b2504284ac"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 18730,
+      "blob": "756573a9f16196112a87e4a6a8304b1b19171752"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-full_replace_wake-rest.json.gz",
+      "bytes": 17194,
+      "blob": "0c474cef5d6440b8cf97106716105d78eddde9e2"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-unchanged_control-rest.json.gz",
+      "bytes": 8150,
+      "blob": "caadf84b16be401c8b13cc6e8cffcfc50462dc93"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 12294,
+      "blob": "45e84519df7fd6f6b1468c2b2d4bae28bf9ec747"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-detached_full_replace_wake-rest.json.gz",
+      "bytes": 15130,
+      "blob": "be02a0b9a48ec761b8cbb72d3dda57404e94d3fd"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 13517,
+      "blob": "f976abb7e1fee4ff48fe5adeae5d8b6b52974c86"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-staged_full_replace_wake-rest.json.gz",
+      "bytes": 17545,
+      "blob": "58c662460e5da9ddd2ef9b2cf81a9c1af66c590f"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19718,
+      "blob": "5353acdbf83d13e9d11582f4c1711a9ed91685fe"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-staged_full_replace_wake-rest.json.gz",
+      "bytes": 15223,
+      "blob": "cd40cadcaef0973e79bf87cff597589c7f7a33dd"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-unchanged_control-rest.json.gz",
+      "bytes": 11937,
+      "blob": "35403e312b4457802bb804c11c5062a822543be2"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-detached_full_replace_wake-rest.json.gz",
+      "bytes": 17904,
+      "blob": "e6b033fe121e3dd35260e6a0ba971b542e9fe94e"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-staged_full_replace_wake-rest.json.gz",
+      "bytes": 10327,
+      "blob": "12b485afae4ba87d38f4764b63d22b3618d6d56a"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19424,
+      "blob": "e36491d7130e34c646e6e6616b684a4d3a0ff7c6"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-full_replace_wake-rest.json.gz",
+      "bytes": 17064,
+      "blob": "bec9b5d31f11809c8ac7d8b39139ceb486994c6c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 20840,
+      "blob": "4f0c027770259292f2aabe5d1bd19a29c50036e0"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-staged_full_replace_wake-rest.json.gz",
+      "bytes": 10243,
+      "blob": "7182b6a93f2ae53b37b83c5c04836a10b014c91f"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 18896,
+      "blob": "771880ed372a18b7cc3892bd8b0017b412f8388f"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 18961,
+      "blob": "94a382709ad65e98c7103413a85f837560391716"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-staged_full_replace_wake-rest.json.gz",
+      "bytes": 15110,
+      "blob": "1a9bde6f700809a81fba633b6b32c272ccbc5982"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 18999,
+      "blob": "8f63e01824534e69a2b79890c8a63232f280cd01"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 15066,
+      "blob": "b3767f4703373013238656cf8359ea18a10f82d8"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 18987,
+      "blob": "2e3b42da68f36b88ee30fc0df17d19b9cd4de45a"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-unchanged_control-rest.json.gz",
+      "bytes": 10098,
+      "blob": "3d754a8034f9488b05b5d281ac1ec7911d775288"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 15280,
+      "blob": "59314ef039d5e2ca873523b98f629a8ea1c5c3d4"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 19433,
+      "blob": "87b7841980fce7626d34e7468ebe78523b9bfbd6"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 18696,
+      "blob": "864a0b75be181ed190759f3eb91d9326c743b083"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 17450,
+      "blob": "4b81c8ddee1f88e73bd91af78e5c5a42406902c7"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-full_replace_wake-rest.json.gz",
+      "bytes": 15115,
+      "blob": "4a40407081f0278dcf1ba8efa31d6b88c0a3bd4a"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-exact_diff_wake-rest.json.gz",
+      "bytes": 15132,
+      "blob": "7d746cd757019f673e709378758a08e824017b43"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 19052,
+      "blob": "2ebacf1c175adbedba6fc6abd27cafde9c40cdc5"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 13729,
+      "blob": "a4a520fc90b7b3b5d6bcd0eb79b32e333ece43dd"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-detached_full_replace_wake-rest.json.gz",
+      "bytes": 17917,
+      "blob": "349bbbd7c1a2451458603b15dbb8928ce31ab873"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 15944,
+      "blob": "8779c19e201112d04d5ef16c96eae4beb50390d5"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 19010,
+      "blob": "3116d3cb855077d4770e7ef91c097419b4bbc38a"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-unchanged_control-rest.json.gz",
+      "bytes": 7835,
+      "blob": "2fd24e8f77d6644a220020e515718f3255d62719"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 18765,
+      "blob": "1304d6825979c55c6e8e03d8128577b3c9339631"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-staged_full_replace_wake-rest.json.gz",
+      "bytes": 17470,
+      "blob": "a8637416f2e2c548bf5bb674b33369386e05a9fb"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 20100,
+      "blob": "ffa61998d8e8dcb5da04d7190947428ca96d9802"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-exact_diff_wake-rest.json.gz",
+      "bytes": 10385,
+      "blob": "e9989366b1af148a3439bbc21aebd1646a479b59"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-staged_full_replace_wake-rest.json.gz",
+      "bytes": 10591,
+      "blob": "e5d38dd6f8099b3fdbaf36dd6e9a748bdb2494e4"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-exact_diff_wake-rest.json.gz",
+      "bytes": 10364,
+      "blob": "1ecf34543984d97d5d52576ef7bfcd8c1863cd2e"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-exact_diff_wake-rest.json.gz",
+      "bytes": 10387,
+      "blob": "d7cbf0d43be0fbbd0d2a83a047c86dbc9d57635c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-exact_diff_wake-rest.json.gz",
+      "bytes": 14708,
+      "blob": "dc356e0effc2219b0b477f299ca3939e4e0516a5"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-detached_full_replace_wake-rest.json.gz",
+      "bytes": 15492,
+      "blob": "a6cd6e6f2ee0dfde9c7f34d5cc8772d6a893da04"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-exact_diff_wake-rest.json.gz",
+      "bytes": 17141,
+      "blob": "4c3cc9e584959ddccab8c8bef23bcf92bb46925c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-staged_full_replace_wake-rest.json.gz",
+      "bytes": 17242,
+      "blob": "14947a25c6853bab65e688cb65cc6b4ccee37812"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-full_replace_wake-rest.json.gz",
+      "bytes": 10684,
+      "blob": "8e3ecb5b9b0d8466ddccbd090c52c45ee119766f"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 14177,
+      "blob": "20805c35daa59f9c2cb08ad8a626ebdc964ed14c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 18896,
+      "blob": "06053bf5bc6902a92a622de85e846882e4a5c76a"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 17698,
+      "blob": "eb3fe15146b09bdfd43dd3beb44c04c94fd5c438"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-detached_full_replace_wake-rest.json.gz",
+      "bytes": 18199,
+      "blob": "5fdf972d29e38e29ecfb34cc7eec1930efdc09cc"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-exact_diff_wake-rest.json.gz",
+      "bytes": 17090,
+      "blob": "a37a1a827a2fe0232035538c2c3d51bafa6daa80"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 15207,
+      "blob": "9ac6ec52c90e14719b10d7902c52f8844e6d3a74"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n064-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 14900,
+      "blob": "262be09e8053d8aedc4450da5ae104e426e37ba1"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-full_replace_wake-rest.json.gz",
+      "bytes": 10014,
+      "blob": "84a02adcc679c97a6ad7d6df41cb3c63b6b781d3"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-unchanged_control-rest.json.gz",
+      "bytes": 10319,
+      "blob": "3baf034b8fc18c0f23ac8c42adf7a617d27d52aa"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-full_replace_wake-rest.json.gz",
+      "bytes": 14992,
+      "blob": "26a58b374f39e517071f971b7b28151b8f7d2f8c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-detached_full_replace_wake-rest.json.gz",
+      "bytes": 10632,
+      "blob": "ed6e3c96e67f50db227f0618e27695663cd58932"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-full_replace_wake-rest.json.gz",
+      "bytes": 10255,
+      "blob": "87c506290a632328553e635b13d57d1980e481d3"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-exact_diff_wake-rest.json.gz",
+      "bytes": 14835,
+      "blob": "8d85d6364c3ccc1473f2d1fe4d7356511c31d539"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 13545,
+      "blob": "4ee043e7f92538565be78d6ac683c0935c234712"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-full_replace_wake-rest.json.gz",
+      "bytes": 15115,
+      "blob": "194d2e41b80dd2ac8d3c5b5ff09a08f5c09b5369"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 15217,
+      "blob": "3e01119da88183c20da0df6dcb8856fd0f8c49d4"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-detached_full_replace_wake-rest.json.gz",
+      "bytes": 10524,
+      "blob": "d88ba2029a2a74d38e40a447a71e98bb3622632d"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-exact_diff_wake-rest.json.gz",
+      "bytes": 16868,
+      "blob": "b053006e5d01d20447b0bf7013e338e5f07bb606"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n256-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 17347,
+      "blob": "3c1502911baedf16be46ea1370f47381015dcef0"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n512-staged_full_replace_wake-rest.json.gz",
+      "bytes": 18799,
+      "blob": "73b842a2cf8dd5fb325be12e27ffbc6ec88b64e6"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 10567,
+      "blob": "0dabba4135bd5cd02a9b2f55f8a54df118ed4f58"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-detached_full_replace_wake-rest.json.gz",
+      "bytes": 10288,
+      "blob": "1f1bb36ec75346fa2deedeced90dfa451fc8f2fb"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 20419,
+      "blob": "e5a3ffec4565884d0e5cd82f25735cb13b04c51c"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n001-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 10422,
+      "blob": "cabb9bf2cd07bf28d7bdefc3f0bfdcfe477fe834"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n064-detached_full_replace_wake-rest.json.gz",
+      "bytes": 15135,
+      "blob": "a0aed7664a6466fd3d63350150eb3182225bc494"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n001-unchanged_control-rest.json.gz",
+      "bytes": 7858,
+      "blob": "9747e4eb6523edae36cc58d0ab5b51c7f87b7f0e"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n512-unchanged_control-rest.json.gz",
+      "bytes": 12042,
+      "blob": "a407e5bb52e08405b5c845571db1dc92c63c5fec"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n001-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 10229,
+      "blob": "0f62189b9920376723c9aaa0077013848633bbe1"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-unchanged_control-rest.json.gz",
+      "bytes": 10211,
+      "blob": "289604f4c99151f2df9568b7537e0891c3d1a15d"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 19036,
+      "blob": "b1b5a405fea0e0b3a259c07d5049f05be113c7ef"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r01-n256-full_replace_wake-rest.json.gz",
+      "bytes": 17187,
+      "blob": "dfa6499ab8dc3b44762535fa3dfd5566e49a48e6"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n064-unchanged_control-rest.json.gz",
+      "bytes": 9015,
+      "blob": "ba49eab078ddaafa80a8d61abc30ec63639b272f"
+    },
+    {
+      "relative_path": "physics-rest-recovered-traces/r00-n256-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 14015,
+      "blob": "103a190c2229e2ecee6d65059332afa05e142e04"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n001-exact_diff_wake-free_spin.json.gz",
+      "bytes": 19583,
+      "blob": "167b4ffadc4e4a04c03927caff4c469126fc176e"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n064-full_replace_wake-free_spin.json.gz",
+      "bytes": 20225,
+      "blob": "febcf8f00777bcb6e12568a47bdaddd054e8ad58"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n512-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 23654,
+      "blob": "ecba7e54eeb0a1c46ded70a02da9e6196c453a79"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n001-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 19663,
+      "blob": "680eedf87ee6de25e55e49a40f1df39ec5bc5002"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n064-full_replace_wake-free_spin.json.gz",
+      "bytes": 20114,
+      "blob": "ef12f640601e870eb319655887d87d1fa9b3efa4"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n001-exact_diff_wake-free_spin.json.gz",
+      "bytes": 19699,
+      "blob": "87a197b0599ae4f6f8a1ddf4a9a862b888f04041"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n064-full_replace_wake-free_spin.json.gz",
+      "bytes": 20124,
+      "blob": "0fbae0f8310dd5134cd63c9fa7b1de1ec1a33e16"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n512-full_replace_wake-free_spin.json.gz",
+      "bytes": 23485,
+      "blob": "63cf8f66f35528ce6cc6430f01023a5015b23f91"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n512-full_replace_wake-free_spin.json.gz",
+      "bytes": 23464,
+      "blob": "9bfafe8fbeb8ed2eeceea6085b121559a01e4ecd"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n064-exact_diff_wake-free_spin.json.gz",
+      "bytes": 20280,
+      "blob": "92d0dd293b44b6b96c15ec3a6e27758d7714853d"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n512-exact_diff_wake-free_spin.json.gz",
+      "bytes": 23600,
+      "blob": "3fe4b4c909664941c0af2c28c50153907da8dba0"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n064-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 20263,
+      "blob": "e5c9b5464cb94de993d8120f4d52492254ebb1bb"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n064-exact_diff_wake-free_spin.json.gz",
+      "bytes": 20226,
+      "blob": "eea56120ffce2bb07829574b2b7ad7df02e923d9"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n001-exact_diff_wake-free_spin.json.gz",
+      "bytes": 19644,
+      "blob": "513e9f43ca84d945e84af8db5659863fe8962fc3"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n001-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 19753,
+      "blob": "f2220da56046ceb768f4b71164228d66f19002e6"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n064-exact_diff_wake-free_spin.json.gz",
+      "bytes": 20216,
+      "blob": "a22bdeac72189d44153978181f570f27b141abbd"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n001-full_replace_wake-free_spin.json.gz",
+      "bytes": 19595,
+      "blob": "425faf71f8aa386eb6791a5717d7263096963411"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n512-exact_diff_wake-free_spin.json.gz",
+      "bytes": 23572,
+      "blob": "7a9ef87509f44697af78ea21dd79e5dbaf260c12"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n512-full_replace_wake-free_spin.json.gz",
+      "bytes": 23502,
+      "blob": "40fe69af578df93c9bc19c0e39a5fb6a9a32df15"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n064-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 20223,
+      "blob": "55baeb3564a05f8739f9517cfbc1a77018a1fc7a"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n001-full_replace_wake-free_spin.json.gz",
+      "bytes": 19503,
+      "blob": "079d83a24fd6285008ec664ba59607270fcfd307"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n512-exact_diff_wake-free_spin.json.gz",
+      "bytes": 23593,
+      "blob": "40d8789ac6b2745b21c485bd895a4051fd7c7fff"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n512-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 23590,
+      "blob": "3bd689c00d69034cd59f30ae1a7205964b055cec"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r00-n001-full_replace_wake-free_spin.json.gz",
+      "bytes": 19587,
+      "blob": "1ebb6d20f99fd98c0189975b71be5a7b1d007127"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n064-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 20342,
+      "blob": "e3580e7108876283e538fabddb51f941de89bb75"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r01-n512-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 23615,
+      "blob": "90dd4d2856243987c86116c4a119bb698eff0ab4"
+    },
+    {
+      "relative_path": "physics-free-spin-recovered-02-traces/r02-n001-detached_full_replace_wake-free_spin.json.gz",
+      "bytes": 19656,
+      "blob": "bd9c73e3c988007292ff8603834c0dec62698e50"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-full_replace_wake-rest.json.gz",
+      "bytes": 3159,
+      "blob": "320f1c9b50bd710bc786f8529db45d9c1f48d64d"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-unchanged_control-rest.json.gz",
+      "bytes": 3009,
+      "blob": "fb17e939f67f00f6d6a27ad4818a8367b054099c"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-exact_diff_wake-rest.json.gz",
+      "bytes": 3246,
+      "blob": "5693dc6cb118a7b78080919422702bc9e14584c5"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-full_replace_restore_sleep-rest.json.gz",
+      "bytes": 3166,
+      "blob": "7f0f57fef5e64392009a8dbe2137e3e41f8c94d5"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-reverse_full_replace_wake-rest.json.gz",
+      "bytes": 3251,
+      "blob": "497bda1150ed1b982bd34545bd75f5fe5d654888"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-detached_full_replace_wake-rest.json.gz",
+      "bytes": 3265,
+      "blob": "56f9b8978740116270b4772a74b711732ae464f6"
+    },
+    {
+      "relative_path": "physics-recovered-smoke-01-traces/r00-n016-staged_full_replace_wake-rest.json.gz",
+      "bytes": 3244,
+      "blob": "d6973a0112daf7ced008fda29e33c7c3adf40f4c"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox32-slots16-recover1.json.gz",
+      "bytes": 22825,
+      "blob": "30023037a02d14bc77816ff8752fe285629f7386"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox32-slots16-recover0.json.gz",
+      "bytes": 2562,
+      "blob": "77d2b98569f1c22b8501d1741d78de4da633da55"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox128-slots64-recover0.json.gz",
+      "bytes": 8243,
+      "blob": "8f08292756a4821259f86b64b65d1edb22239180"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox32-slots64-recover0.json.gz",
+      "bytes": 7750,
+      "blob": "9524172ef0dd321ab692992b0aefc8cbc7434612"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox128-slots16-recover0.json.gz",
+      "bytes": 2619,
+      "blob": "1d9de8a6ba6ee5a87b960a6ece860b04e7c55099"
+    },
+    {
+      "relative_path": "native-lifecycle-address-undefined-traces/bbox128-slots16-recover1.json.gz",
+      "bytes": 23226,
+      "blob": "09278730989afb7f4a8de5fe65aefa0256eb0eb6"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox32-slots16-recover1.json.gz",
+      "bytes": 32537,
+      "blob": "2e02f8d76e7c7559a5ec3cc3b22d5268765619ea"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox32-slots16-recover0.json.gz",
+      "bytes": 2924,
+      "blob": "355243f962f028b400def9aea9543b6209a894e3"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox128-slots64-recover0.json.gz",
+      "bytes": 9764,
+      "blob": "e2affeafed021dc439c0d253b88a95c0e456e578"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox32-slots64-recover0.json.gz",
+      "bytes": 8926,
+      "blob": "9dc1111916606dda7664118dd04cc1ec8a5c3712"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox128-slots16-recover0.json.gz",
+      "bytes": 3043,
+      "blob": "734b6a95cb276549a10519e038a44db70ffe934d"
+    },
+    {
+      "relative_path": "native-lifecycle-recovered-traces/bbox128-slots16-recover1.json.gz",
+      "bytes": 33312,
+      "blob": "4c3d69088d519441517fd402829dcd2909b1517d"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/horizontal_comb64.json.gz",
+      "bytes": 3815,
+      "blob": "b9512e62fcb0c99f98dd9f2b0bebcc52852df33c"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/solid64.json.gz",
+      "bytes": 3486,
+      "blob": "5a8b1f34898b668b11c3851c2dcd0fbc81b2d1d9"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/canonical_perforated512_batch32.json.gz",
+      "bytes": 10697,
+      "blob": "b8246e50d416e7bdd540dae0b6b1e26d55cbbff9"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/vertical_comb64.json.gz",
+      "bytes": 3626,
+      "blob": "dbcf13f442bf53b8108af1c9e953daaf54af4e4f"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/frame64_thickness2.json.gz",
+      "bytes": 3433,
+      "blob": "5f2b01fc02214e339ff5cb6d2b10eb0da0a0116a"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/checkerboard_cap512.json.gz",
+      "bytes": 1284,
+      "blob": "39d24376a05c37d8a2672b9edb85b360b2c7f356"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/canonical_connected_perforated512.json.gz",
+      "bytes": 10287,
+      "blob": "462dfc4cd7ccebf6f40a318857371080a8943d79"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/separated256islands.json.gz",
+      "bytes": 6774,
+      "blob": "0b5a6070be714a4bfac3c04f40ae9f3ee1efef4e"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/staircase64.json.gz",
+      "bytes": 4617,
+      "blob": "0e0ced97bb760dbe672a9e890ade49aeebfa5894"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/corroded64_seed20261130.json.gz",
+      "bytes": 2218,
+      "blob": "eba79183a5a6fe2f88781c969bc824d757750803"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/same4096cells_in256bbox.json.gz",
+      "bytes": 5065,
+      "blob": "b149a7650132b5502072ebf0845d6000c85eb96e"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/checkerboard_storage_cap4096.json.gz",
+      "bytes": 59690,
+      "blob": "536f0e4c2d58c09f4abaab2ffd76937e3b5ab871"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/same4096cells_in128bbox.json.gz",
+      "bytes": 4032,
+      "blob": "703e920193ff7f21916d8940862531709a8cc7e2"
+    },
+    {
+      "relative_path": "native-geometry-recovered-traces/perforated_plate64.json.gz",
+      "bytes": 4610,
+      "blob": "35bad3331e19027d00f8080f7b1f696193dc0112"
+    },
+    {
+      "relative_path": "extended-01/terrain-smoke-01-traces/r00-n0064.json.gz",
+      "bytes": 2189,
+      "blob": "eb2c80958377d70cef3923ab02fdea9f9f07560e"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-smoke-01-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 175665,
+      "blob": "835cb4ab1f2243a70580af0ac0b3e5417ff5f5af"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-smoke-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 199806,
+      "blob": "987d55eef4e04f1bb9aa85e6cd962fb9b7139071"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-smoke-01-traces/r00-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 215742,
+      "blob": "26648bd4e60c002db590997cf6138f8088235efc"
+    },
+    {
+      "relative_path": "extended-01/owner-package-final-results/apparatus-2267b9e6024e1e346ae5.zip",
+      "bytes": 122794,
+      "blob": "7578d071848ac0fb8392abb104fc537f2911c000"
+    },
+    {
+      "relative_path": "extended-01/owner-package-final-results/first.json",
+      "bytes": 26043,
+      "blob": "ac90b8074e2121c5ebce79da60a2b86bf9d1aee8"
+    },
+    {
+      "relative_path": "extended-01/owner-package-final-results/with_existing_results.json",
+      "bytes": 26057,
+      "blob": "1472c2c06f69bd3d449248a240fc8bc09713c6fc"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16556,
+      "blob": "380528dfa8e2833d4a0584b1ccb1cc8618eea472"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 22654,
+      "blob": "c8e8f67d82bae4751dc2335ddc822b040a0fd68f"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 22522,
+      "blob": "cd4013be2e8770be0894934c2ad5be3d72798aa2"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n001-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 12482,
+      "blob": "20e572454a5c04494a29c429f7c7230cf4fb3d61"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 15819,
+      "blob": "73a01ccd37465953d9147f2809b8eeeeaf958969"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n512-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 16946,
+      "blob": "7b22aa78fae45d2d843bdd5777a463f219a462ac"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 16129,
+      "blob": "fbb1cb140e1877777f789f02e33119785ebd4e3b"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n001-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 13327,
+      "blob": "68c003c2ccc831ad2de2814c09320f59bacc85fa"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 13224,
+      "blob": "44a3cc26f68d8d5dc414c29ddcf9ab371312c8a8"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16848,
+      "blob": "dab98b86025e800bcdf8f61c1ac4785647735cfa"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r00-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16740,
+      "blob": "e4d4c81cb145fefba76b0c58b6ca9a7ec79c0f18"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 13038,
+      "blob": "34dc5d1b76e94194d3c1b2701fe0f3ef9859dba7"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 12529,
+      "blob": "2a0f127ec289e9e3eaf2ae78a87b1a805c815605"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 22404,
+      "blob": "6357a7e32eedc1326ca5884a921bda415e7ca740"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n512-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 16971,
+      "blob": "677c1b099f594fae1423d0ec98072325e126259b"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n001-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 13217,
+      "blob": "e45d2249c19e57db6e80c37c21381da780e17888"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r01-n512-detached_full_replace_repin-pinned.json.gz",
+      "bytes": 17080,
+      "blob": "bfa7486e12296cb0020c81b75a5f2bf1ff78e4c7"
+    },
+    {
+      "relative_path": "extended-01/pinned-reconstruction-01-traces/r02-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 15672,
+      "blob": "7c8d3f6956b01e6a4c503b6eb9efe6387929a02f"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-smoke-01-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 56125,
+      "blob": "9ee29f578a948e2c5d8e63cda3533c66a9cda83c"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-smoke-01-traces/r00-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 66384,
+      "blob": "cdcb435a1ea0066aff31aad9d1475d3bacceef07"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-smoke-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 65319,
+      "blob": "cf2380592a39769ae6b9e1244c42d71a4c4b5444"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n512-unchanged_control-pinned.json.gz",
+      "bytes": 12320,
+      "blob": "6a5df4a616590775c4c7bf9099d05b13048c05dc"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n001-exact_diff_wake-pinned.json.gz",
+      "bytes": 12701,
+      "blob": "ba486405ec8a477e687a929a682e71762d36dd7f"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16483,
+      "blob": "aa12f3b303be3d78b626d9e71df73a44030e6c7e"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 21765,
+      "blob": "d87030c0e42b7e327fd4ff88d37b868e329aaea2"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n001-unchanged_control-pinned.json.gz",
+      "bytes": 8515,
+      "blob": "06713381244817a74bea91d40b5627c01d962f22"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 21885,
+      "blob": "662a86baf0202a68dbc2003645f084cd43ebc9cf"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 15508,
+      "blob": "5ffa3a2e603d170a5fc6834180d4187164a683c8"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n001-unchanged_control-pinned.json.gz",
+      "bytes": 8923,
+      "blob": "bc8738b33da50116e2642ed59fa3996321271b22"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 15291,
+      "blob": "a41a9cd47fbd088531c624a0ad9329f0bf3e9a9a"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n001-exact_diff_wake-pinned.json.gz",
+      "bytes": 12360,
+      "blob": "84e2fc6c785722a2eeabb4cf12c2ecec25b20393"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 12363,
+      "blob": "22694ea7345345644cc399f207f82534505516e0"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16202,
+      "blob": "d3d0f14cca67e5ebf380adc5399fb23af3fc71f1"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n512-unchanged_control-pinned.json.gz",
+      "bytes": 12084,
+      "blob": "de5330ae7dc79b4c798ec17d557d6467cc363475"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n512-full_replace_wake-pinned.json.gz",
+      "bytes": 16132,
+      "blob": "6b178a78ab780e6f308a9ffda1551b8a455a9bf2"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 12430,
+      "blob": "ad5d81c55d77ed9034b46a09def1842efdd787d9"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n001-full_replace_wake-pinned.json.gz",
+      "bytes": 12774,
+      "blob": "67b8cc9bc2fab81017a163b92b3ab9535a95fea4"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n512-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 21753,
+      "blob": "c33e27c64f3b736e9c272dc72e549d17b805f38a"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n512-exact_diff_wake-pinned.json.gz",
+      "bytes": 16574,
+      "blob": "9e745a0eb835863d75fae2f9046fa1055ee7e0ea"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n001-unchanged_control-pinned.json.gz",
+      "bytes": 8510,
+      "blob": "abad16688cec4a269265b05fa68383c4a731917a"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r00-n512-exact_diff_wake-pinned.json.gz",
+      "bytes": 16368,
+      "blob": "8d01271946a264739a0afe8f024c8c4f267b41f0"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r01-n512-unchanged_control-pinned.json.gz",
+      "bytes": 12396,
+      "blob": "8f2ae960e700437d176881fce5f5c860c2a3e158"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n001-exact_diff_wake-pinned.json.gz",
+      "bytes": 12547,
+      "blob": "161a08bdeece0f7cfb8381ecb47cc20b91780ac7"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n512-exact_diff_wake-pinned.json.gz",
+      "bytes": 16473,
+      "blob": "f011c4e6207e784c92cfc095cf2e5b92e4f87f0e"
+    },
+    {
+      "relative_path": "extended-01/pinned-mutation-01-traces/r02-n001-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 15549,
+      "blob": "f256cbd9746c2cc0c85c153e14ed70efb131dda2"
+    },
+    {
+      "relative_path": "extended-01/pin-smoke-01-traces/r00-n016-full_replace_wake-pinned.json.gz",
+      "bytes": 8875,
+      "blob": "0be49975aa4b87bb86ca8b218ba7886280420278"
+    },
+    {
+      "relative_path": "extended-01/pin-smoke-01-traces/r00-n016-detached_full_replace_wake-pinned.json.gz",
+      "bytes": 11751,
+      "blob": "f0551c8e8379bad9bf516f6d8c7dd79ac226849a"
+    },
+    {
+      "relative_path": "extended-01/pin-smoke-01-traces/r00-n016-unchanged_control-pinned.json.gz",
+      "bytes": 5014,
+      "blob": "89df805dae66a4aca08a46efd068ba5ec63c0c9e"
+    },
+    {
+      "relative_path": "extended-01/pin-smoke-01-traces/r00-n016-exact_diff_wake-pinned.json.gz",
+      "bytes": 9311,
+      "blob": "24dd3a7e92f96afe721abc1ab84acd7619dae693"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r00-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 38019,
+      "blob": "92318855f1d800fc592c823270ea7682251b7d81"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 30905,
+      "blob": "6dc94a8d44a1c1c38f5209bc5c89bf602b5dbb69"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r02-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 37981,
+      "blob": "976076f0c2031107fd1cf1cb5edc4f0dc1ab2dda"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r02-n512-unchanged_control-rest.json.gz",
+      "bytes": 31227,
+      "blob": "69b4e3af3dee5fda02b100317ccf0ea60e84b6bd"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 38913,
+      "blob": "bb9327fe5e93f05d8fd9e9dca619271a2275e9a5"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 37871,
+      "blob": "b103f588de6a17a1fc35e822ae2fa34302f8e3c8"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r01-n512-unchanged_control-rest.json.gz",
+      "bytes": 30429,
+      "blob": "f02a7cd4d9b4b1669460841653b14f4e9ffb7c5d"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 37791,
+      "blob": "79f3c270dd762c67af7ed8cbc5742a1547d45d54"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-reverse-01-traces/r01-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 38727,
+      "blob": "86b9d53d44870f39532eb797dce09ebf372c3d0d"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-smoke-01-traces/r00-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 26177,
+      "blob": "7fe572fe74c94081e896e6bd057b48655c8f27d5"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-smoke-01-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 17200,
+      "blob": "333b3c56fe7fbfe8804cc54f57bd8af3bd0f0cf1"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-smoke-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 26337,
+      "blob": "54fd4cf03ca17ec42cc672c416874d824792e1ff"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-smoke-01-traces/r00-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 23537,
+      "blob": "2ebe36f68e269672eacf8b60584db5441a1f2532"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r00-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 238644,
+      "blob": "aae2386f50228b89a9226e44c19d38a02eaea0b4"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r02-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 238368,
+      "blob": "7d557ee73a3fea239a56244850253a9a45dcdd8e"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 190151,
+      "blob": "aab035a7ee2610d077d9a9e3aa3517e1ee5236e8"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216525,
+      "blob": "88adf91107fe546f15758bd5ae887ac52d6df87b"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216569,
+      "blob": "f669e5a512196843518b3632bc9c228df6ba1aac"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r01-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189976,
+      "blob": "a7d43e10fdb8894987b2e219e09b2e24234394ab"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r02-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189660,
+      "blob": "d6ae9b566a8511ad716defc01a2c8b777a56b301"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216740,
+      "blob": "c0d1101650558fcf4d35590840e31e676a6984f6"
+    },
+    {
+      "relative_path": "extended-01/erosion-recycling-hook-01-traces/r01-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 238889,
+      "blob": "9571a304327fcfd54183d6669af753ea046575fa"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r00-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 38196,
+      "blob": "8a9acb718df8ca4f797b7c9a57a6b3531b220b70"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 27613,
+      "blob": "30e424fda708f1244c6478adb7eb7cbc237501aa"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r02-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 38756,
+      "blob": "a642631f30b11dcd80892a83bd0eafcb1d3ade53"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r02-n512-unchanged_control-rest.json.gz",
+      "bytes": 28928,
+      "blob": "b01e08c6a6f31fd61e6704dfde18d1c9f262f12c"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r02-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 36090,
+      "blob": "a55d0052874d3888374c9e8ba92a08f1742d1cb9"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 36725,
+      "blob": "3b561fbed851f2e34c6d37dec14291f1e8b04681"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 37115,
+      "blob": "5d7e9a2e6c3fa0758382f5c54bc9db26a98e3c53"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r01-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 36310,
+      "blob": "13fb8218bd9edb19af38d470616862f186667546"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r00-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 35901,
+      "blob": "dd6c55934b53f42d4ae830647d4d0124fde5873d"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r01-n512-unchanged_control-rest.json.gz",
+      "bytes": 28817,
+      "blob": "4dd5921eb71081bbfdae28f0266a2df7e6a53c34"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 36849,
+      "blob": "6dd5d9c500bd1bc5604594ab699d786e260d9395"
+    },
+    {
+      "relative_path": "extended-01/cargo-mass-only-01-traces/r01-n512-exact_diff_filter_hook-rest.json.gz",
+      "bytes": 38746,
+      "blob": "2b673f9b52990879b16cc0a85084cd7f450f182b"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r01-n1024.json.gz",
+      "bytes": 12963,
+      "blob": "bb8ff7ff3a1bc7b66416bb6574252482c16e1e11"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r00-n2048.json.gz",
+      "bytes": 37734,
+      "blob": "505eb0bd58a8a29105cb7951cdad15a9abd7ce17"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r02-n2048.json.gz",
+      "bytes": 37745,
+      "blob": "495a3a4db7843287e0d449606c9d77af66f917f5"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r00-n1024.json.gz",
+      "bytes": 12958,
+      "blob": "476dcdcf332f1dc21f38a622614072a3e2fd1325"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r01-n0064.json.gz",
+      "bytes": 2161,
+      "blob": "56442a3076aef6e5ce0eca736c2884b922e2e73b"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r01-n0512.json.gz",
+      "bytes": 7256,
+      "blob": "157e7c146c190d7a22824c2b80e0018220c3ee34"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r00-n0064.json.gz",
+      "bytes": 2178,
+      "blob": "af5989ee4a67e75e24db14ae978fd2e05251fc5a"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r00-n0512.json.gz",
+      "bytes": 7297,
+      "blob": "eb6462dd82dae3c9964a2d563b27640893f379f6"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r02-n0064.json.gz",
+      "bytes": 2202,
+      "blob": "fd33845520c1189e59439e667e5ffd7aef25222a"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r02-n1024.json.gz",
+      "bytes": 12979,
+      "blob": "ef284c34ac848bd5d7c3b0fd8da69e04d88f772a"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r02-n0512.json.gz",
+      "bytes": 7250,
+      "blob": "d5fa84b7dc0704e7a99eeeec0ad6f4cd361090da"
+    },
+    {
+      "relative_path": "extended-01/terrain-chunk-scaling-01-traces/r01-n2048.json.gz",
+      "bytes": 37728,
+      "blob": "0a02fa051c10a125e018339c29a6fd27eda20bd0"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189373,
+      "blob": "4d1eb1acf9b2c18692d94729a2375aef3a2ff6d0"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r02-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 232372,
+      "blob": "57a932b7726d92a9ec368bdd6da6f344fe9eda38"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216355,
+      "blob": "c7b4915f51e37d45c89c62394d65dd9aa815e4d6"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216194,
+      "blob": "06860b7ec1d831de76074e3c96d02ce3a2511f46"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r01-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 232463,
+      "blob": "33725c57f05da7624f0e80ed0c2621e361909a4a"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r01-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 190144,
+      "blob": "fbb13e8e138381d83a1ef0513a3b043c8cb44ed3"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r02-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189613,
+      "blob": "522584fccf01eb6aa5b798c6936aebf9d560e176"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r00-n512-exact_diff_refresh_transforms-rest.json.gz",
+      "bytes": 232595,
+      "blob": "cb63c91170fce539f56b81edd41164168f598626"
+    },
+    {
+      "relative_path": "extended-01/erosion-boundary-refresh-01-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216468,
+      "blob": "a68a0f33be04c80c3966ee5ab53b489072ce1fdd"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r01-n001-unchanged_control-slide.json.gz",
+      "bytes": 12980,
+      "blob": "17abab41f01df48b2ac056e1a05f6195316148b7"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r00-n001-unchanged_control-slide.json.gz",
+      "bytes": 12845,
+      "blob": "b12ac780c91b1fc20332753d379fe7c57fe147ef"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r02-n512-unchanged_control-slide.json.gz",
+      "bytes": 21406,
+      "blob": "a3fef7c4aee006a9f07da6f89314cb8e657764ca"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r00-n064-unchanged_control-slide.json.gz",
+      "bytes": 18583,
+      "blob": "fe9c18b3d6f7b137edccc8ca3319602dfbdf6eb8"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r01-n512-unchanged_control-slide.json.gz",
+      "bytes": 21518,
+      "blob": "e8639e6dbd89cf2ee800a92b45ad4f0a3bc27eb9"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r02-n001-unchanged_control-slide.json.gz",
+      "bytes": 12809,
+      "blob": "f9df6fa7bd292c4772b30e9158f8bf39f808759d"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r00-n512-unchanged_control-slide.json.gz",
+      "bytes": 21339,
+      "blob": "e88ba6dc8fb5e6880228468d225d968c43db7c61"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r02-n064-unchanged_control-slide.json.gz",
+      "bytes": 18407,
+      "blob": "786a00348a13a98dedf1b11c38e32628e49fbea6"
+    },
+    {
+      "relative_path": "extended-01/sliding-cover-01-traces/r01-n064-unchanged_control-slide.json.gz",
+      "bytes": 18732,
+      "blob": "d65ade2ff31b76143286f6fb539d4b786fbee153"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r00-n512-unchanged_control-rest.json.gz",
+      "bytes": 48139,
+      "blob": "9a1de0623ff94f0fafd22c5a7f4808bcbbb4ec02"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r02-n512-unchanged_control-rest.json.gz",
+      "bytes": 48225,
+      "blob": "ec96f0e404e78a43d4781cbdc9d308b504929e39"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r00-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 190386,
+      "blob": "a3f18a9a620dc2619ec83e006fc6c1652e1e26f3"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r00-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 217247,
+      "blob": "60e21f634c2fa97210b435e847d8bc005517a2cd"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r00-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216595,
+      "blob": "2a368ef0eec1b8b092e6470f984a509c3964c6b9"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r01-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216738,
+      "blob": "ff1a51817a72435a03cb2cff008b772544615236"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r02-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 217473,
+      "blob": "46653c19ac4416a6e114d83c26ccba24e7d6fff6"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r01-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189087,
+      "blob": "03ef55d8a80c6b74e10d9f2452d85d11fcae3a00"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r01-n512-detached_full_replace_wake-rest.json.gz",
+      "bytes": 217016,
+      "blob": "0aef68bc6721d46d986369d43d8b51bdb878533e"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r02-n512-exact_diff_wake-rest.json.gz",
+      "bytes": 189704,
+      "blob": "a4e95b9da5b4ef127416b6f0ab607a8877bb5183"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r01-n512-unchanged_control-rest.json.gz",
+      "bytes": 48730,
+      "blob": "aa75373985bd263162d4e47ad7000054901e2710"
+    },
+    {
+      "relative_path": "extended-01/erosion-loaded-32-01-traces/r02-n512-full_replace_wake-rest.json.gz",
+      "bytes": 216262,
+      "blob": "cfb8702fb9893dbe449e6d5141fa2bc1c108dfde"
+    },
+    {
+      "relative_path": "extended-01/owner-package-final-results/first-traces/r00-n016-exact_diff_filter_hook-pinned.json.gz",
+      "bytes": 9105,
+      "blob": "378b1cf3272c49194e648c717660f9ff95411976"
+    },
+    {
+      "relative_path": "extended-01/owner-package-final-results/with_existing_results-traces/r00-n016-exact_diff_filter_hook-pinned.json.gz",
+      "bytes": 9133,
+      "blob": "ef532869ac057feb79aded7e4583563df22eb538"
+    }
+  ]
+}

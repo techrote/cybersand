@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import math
 
-PARTITIONS = {1: (1, 1), 16: (4, 4), 64: (8, 8), 256: (16, 16), 512: (32, 16)}
+PARTITIONS = {1: (1, 1), 4: (2, 2), 16: (4, 4), 64: (8, 8), 256: (16, 16), 512: (32, 16)}
 
 
 def rectangles(count):
@@ -41,6 +41,12 @@ def fixture(count, family):
     if family == "partitioned_solid":
         before = rectangles(count)
         return before, subtract_cell(before), [32,16]
+    if family == "cargo_frame":
+        assert count == 4
+        mask = [[x in (0,31) or y in (0,15) for x in range(32)] for y in range(16)]
+        before = row_cover(mask)
+        assert len(before) == 4
+        return before, [r[:] for r in before], [32,16]
     width, height, holes = {64:(32,8,14),256:(64,16,30),512:(64,32,30)}[count]
     mask = [[not (y % 2 and x % 2 and 1 <= x < holes*2) for x in range(width)] for y in range(height)]
     before = row_cover(mask)
@@ -86,7 +92,10 @@ def erosion_sequence(count, family, edits):
     return result
 
 
-def cargo_cells():
+def cargo_cells(family="cargo_shift"):
+    if family == "cargo_frame":
+        return [[15,1],[16,1]], [[15,14],[16,14]]
+    assert family == "cargo_shift"
     before=[[x,1] for x in range(1,60,2)]+[[1,3],[3,3]]
     return before,[[x,32-y] for x,y in before]
 
