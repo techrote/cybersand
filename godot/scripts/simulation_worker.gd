@@ -54,6 +54,9 @@ var _mutex: Mutex = Mutex.new()
 var _synchronous_owner: bool = false
 var _synchronous_turn_active: bool = false
 var _synchronous_turns: int = 0
+var _synchronous_turn_last_usec: int = 0
+var _synchronous_turn_max_usec: int = 0
+var _synchronous_turn_total_usec: int = 0
 var _synchronous_lockstep_hold_start_usec: int = -1
 var _synchronous_lockstep_hold_timed_out: bool = false
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
@@ -1538,7 +1541,11 @@ func advance_synchronous() -> bool:
 	if not _synchronous_owner or not _running or _synchronous_turn_active:
 		return false
 	_synchronous_turn_active = true
+	var started_usec := Time.get_ticks_usec()
 	_worker_loop(true)
+	_synchronous_turn_last_usec = Time.get_ticks_usec() - started_usec
+	_synchronous_turn_max_usec = maxi(_synchronous_turn_max_usec,_synchronous_turn_last_usec)
+	_synchronous_turn_total_usec += _synchronous_turn_last_usec
 	_synchronous_turn_active = false
 	_synchronous_turns += 1
 	return true
@@ -1547,7 +1554,11 @@ func advance_synchronous() -> bool:
 func execution_owner_status() -> Dictionary:
 	return {"mode":"synchronous" if _synchronous_owner else "paced_thread",
 		"running":_running,"thread_started":_thread.is_started(),
-		"synchronous_turns":_synchronous_turns,"native_workers":_scheduler_thread_capacity_hint}
+		"synchronous_turns":_synchronous_turns,"native_workers":_scheduler_thread_capacity_hint,
+		"synchronous_turn_last_ms":_synchronous_turn_last_usec/1000.0,
+		"synchronous_turn_max_ms":_synchronous_turn_max_usec/1000.0,
+		"synchronous_turn_total_ms":_synchronous_turn_total_usec/1000.0,
+		"synchronous_turn_scope":"Complete owner turn including commands, native tick if admitted, and publication; a paused/held turn need not tick. Excludes Main Rapier and renderer."}
 
 
 func stop_worker() -> void:

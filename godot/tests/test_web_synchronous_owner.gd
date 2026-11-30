@@ -70,10 +70,17 @@ func _run() -> void:
 	frame(worker,true)
 	worker.advance_synchronous()
 	check(worker.take_latest_snapshot(-1).tick_index == 12,"pause does not create a hidden extra tick")
+	var costs := worker.execution_owner_status()
+	check(costs.synchronous_turn_last_ms >= 0.0 and costs.synchronous_turn_max_ms >= costs.synchronous_turn_last_ms,
+		"synchronous owner measures whole-turn wall cost separately from native ticks")
+	check(costs.synchronous_turn_total_ms >= costs.synchronous_turn_max_ms and costs.synchronous_turns == 15,
+		"whole-turn accounting includes paused command/publication turns without inventing ticks")
 	var before_stop: int = worker.execution_owner_status().synchronous_turns
 	worker.stop_worker()
 	check(not worker.advance_synchronous(),"stopped owner refuses service")
 	check(worker.execution_owner_status().synchronous_turns == before_stop,"stop preserves completed turn count")
+	check(worker.execution_owner_status().synchronous_turn_total_ms == costs.synchronous_turn_total_ms,
+		"refused service after stop adds no measured owner work")
 	check(not worker.execution_owner_status().running,"owner lifetime closes")
 	worker = null
 	control = null

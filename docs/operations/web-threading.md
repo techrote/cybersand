@@ -301,9 +301,20 @@ executes the real Lab state machine and pose writer; browser execution and
 physical-owner evaluation remain separate gates. The predecessor's failed
 Chromium capture remains historical failed evidence.
 
-Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
-time, browser animation-frame intervals, JavaScript heap and allocated WASM
-linear capacity have different scopes. Capacity is not live native allocation
+Read `window.cybersand` for bounded telemetry. Observation publication follows
+a 500 ms monotonic wall deadline, on the first available callback, without a
+catch-up burst after a background-tab gap. `wall_frame_intervals_ms` measures
+actual observer callback spacing; the retained `frame_intervals_ms` field still
+contains supplied, potentially capped `_process(delta)` values. The two bounded
+600-sample histories are distinct. The observation clock also records completed
+sampling/serialization cost so diagnostic overhead is visible.
+
+Native tick, full synchronous owner turn, snapshot/copy, upload submission,
+Rapier and Main process costs are reported separately. Last-completed phases may
+overlap or have different ages and must not be summed into a synthetic frame.
+This instrumentation does not change pacing defaults, worker policy or fixed
+simulation quanta. Browser animation-frame intervals, JavaScript heap and
+allocated WASM linear capacity have different scopes. Capacity is not live native allocation
 or process RSS; RAF is not GPU completion. Pointer timings retain their exact
 observation scope: a whole-gesture upper bound, and a short-click upper bound
 to a submitted material revision followed by two RAF callbacks. The observer's

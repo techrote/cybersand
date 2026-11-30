@@ -12,6 +12,7 @@ signal storage_capabilities_changed(capabilities: Dictionary)
 const MAX_IMPORT_BYTES := 64 * 1024 * 1024
 const MAX_OBSERVED_ACTORS := 64
 const WorkbenchPhysicsBridge = preload("res://scripts/workbench_physics_bridge.gd")
+const ObservationClock = preload("res://scripts/web_observation_clock.gd")
 const BRIDGE_SCRIPT := """
 (() => {
   if (window.CyberSandPlatform) return;
@@ -79,11 +80,11 @@ var _failure_callback: JavaScriptObject
 var _storage_callback: JavaScriptObject
 var _import_pending := false
 var _capabilities: Dictionary = {}
-var _sample_elapsed := 0.0
-var _frame_intervals := PackedFloat64Array()
+var _observation_clock := ObservationClock.new()
 var _sample_tick := -1
 var _sample_tick_usec := 0
 var _sample_generation := -1
+var _sample_scene_id := -1
 var _started_usec := 0
 var _test_mode := false
 var _first_runtime_usec := 0
@@ -107,6 +108,7 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_started_usec = Time.get_ticks_usec()
+	_observation_clock.start(_started_usec)
 	get_tree().remove_meta("cybersand_web_platform_pending")
 	JavaScriptBridge.eval(BRIDGE_SCRIPT, true)
 	_bridge = JavaScriptBridge.get_interface("CyberSandPlatform")
@@ -216,25 +218,32 @@ func _on_storage(arguments: Array) -> void:
 
 
 func _process(delta: float) -> void:
-	_frame_intervals.append(delta * 1000.0)
-	if _frame_intervals.size() > 600: _frame_intervals.remove_at(0)
-	_sample_elapsed += delta
-	if _sample_elapsed >= 0.5:
-		_sample_elapsed = 0.0
+	if _observation_clock.observe_callback(delta,Time.get_ticks_usec()):
 		_publish_snapshot()
 
 
 func _publish_snapshot() -> void:
 	if _bridge == null: return
+	var observed_usec := Time.get_ticks_usec()
+	_observation_clock.begin_sample(observed_usec)
+	var timing := _observation_clock.observation(observed_usec)
+	var process_deltas: PackedFloat64Array = timing.process_delta_ms
+	var wall_intervals: PackedFloat64Array = timing.wall_frame_intervals_ms
+	timing.erase("process_delta_ms")
+	timing.erase("wall_frame_intervals_ms")
 	var state := {"schema":"cybersand-web-observation-v1", "web":true,
-		"uptime_ms":(Time.get_ticks_usec()-_started_usec)/1000.0,
+		"uptime_ms":(observed_usec-_started_usec)/1000.0,
 		"engine":Engine.get_version_info().string, "capabilities":get_capabilities(),
 		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
 		"physics_ticks_per_second":Engine.physics_ticks_per_second,
 		"max_physics_steps_per_frame":Engine.max_physics_steps_per_frame,
 		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
 		"godot_static_memory_bytes":OS.get_static_memory_usage(),
-		"frame_intervals_ms":_frame_intervals, "test_mode":_test_mode}
+		# Keep the legacy array's meaning; new wall intervals are independently
+		# named so a historical capped-delta series cannot be relabeled as FPS.
+		"frame_intervals_ms":process_deltas, "frame_intervals_scope":"Engine _process(delta), potentially capped; not wall frame intervals",
+		"wall_frame_intervals_ms":wall_intervals, "observation_clock":timing,
+		"test_mode":_test_mode}
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	state["viewport"] = [viewport_size.x, viewport_size.y]
 	var scene := get_tree().current_scene
@@ -243,6 +252,8 @@ func _publish_snapshot() -> void:
 		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
 		if _test_mode and scene.has_method("web_feature_observation"):
 			state["launcher_feature"] = scene.call("web_feature_observation")
+		if scene.has_method("web_performance_observation"):
+			state["host_costs"] = scene.call("web_performance_observation")
 		var properties: Dictionary = {}
 		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
 		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_world_generation", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
@@ -283,6 +294,8 @@ func _publish_snapshot() -> void:
 				state["workbench"] = {"ready":not bench.applied.is_empty() and not bench.busy(),
 					"message":bench.message,"paint_actions":bench.paint_editor.completed_actions if bench.paint_editor != null else 0,
 					"brush_material":bench.paint_editor.material_id if bench.paint_editor != null else -1}
+				if _test_mode and is_instance_valid(bench.engine_lab) and bench.engine_lab.has_method("capture_clock_status"):
+					state["engine_capture"] = bench.engine_lab.capture_clock_status()
 				if _test_mode and not bench._generated_active.is_empty():
 					state["generated_map"] = preload("res://scripts/workbench_generated_map.gd").provenance(bench._generated_active)
 				if _test_mode and bench.strata != null and bench.strata.has_method("web_observation"):
@@ -308,6 +321,15 @@ func _publish_snapshot() -> void:
 					"worker_capacity":snapshot.scheduler_thread_capacity_hint,
 					"workers_requested":snapshot.native_worker_request,
 					"tick_ms":snapshot.simulation_time_ms,"moves":snapshot.moves_last_tick,
+					"worker_step_ms":snapshot.worker_step_time_ms,
+					"snapshot_copy_ms":snapshot.snapshot_copy_time_ms,
+					"render_exchange_ms":snapshot.render_exchange_time_ms,
+					"hard_surface_packet_ms":snapshot.hard_surface_packet_time_ms,
+					"scheduler_jobs":snapshot.scheduler_jobs_last_tick,
+					"parallel_phases":snapshot.scheduler_parallel_phases_last_tick,
+					"active_blocks":snapshot.active_blocks_last_tick,
+					"scanned_cells":snapshot.scanned_last_tick,
+					"worker_participation":snapshot.native_worker_participation,
 					"failed":snapshot.simulation_failed,"error":snapshot.last_tick_error,
 					"render_revision":snapshot.world_revision,
 					"simulation_revision":snapshot.simulation_world_revision,
@@ -335,16 +357,20 @@ func _publish_snapshot() -> void:
 									state.actors["pending_hard_surface_chunks"] = rapier.pending_hard_surface_chunks()
 							if actor_session.bridge is WorkbenchPhysicsBridge:
 								state.actors.merge(_workbench_actor_observation(actor_session,snapshot,scene))
-				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
-					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
+				if _sample_scene_id == scene.get_instance_id() and _sample_generation == snapshot.render_world_generation \
+						and snapshot.tick_index >= _sample_tick and _sample_tick_usec > 0:
+					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,observed_usec-_sample_tick_usec)
+					state.native["tick_rate_wall_interval_ms"] = (observed_usec-_sample_tick_usec)/1000.0
 				_sample_tick = snapshot.tick_index
-				_sample_tick_usec = Time.get_ticks_usec()
+				_sample_tick_usec = observed_usec
 				_sample_generation = snapshot.render_world_generation
+				_sample_scene_id = scene.get_instance_id()
 		if _test_mode:
 			var controls: Array = []
 			_collect_controls(scene, controls)
 			state["controls"] = controls
 	_bridge.publish(JSON.stringify(state))
+	_observation_clock.finish_sample(Time.get_ticks_usec())
 
 
 static func _workbench_actor_observation(session: Variant, snapshot: Variant, host: Node) -> Dictionary:

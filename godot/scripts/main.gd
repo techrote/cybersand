@@ -2052,6 +2052,11 @@ var last_uploaded_revision: int = -1
 var frame_time_ms: float = 0.0
 var maximum_frame_time_ms: float = 0.0
 var maximum_collider_time_ms: float = 0.0
+var _web_process_callback_count: int = 0
+var _web_process_last_usec: int = 0
+var _web_process_total_usec: int = 0
+var _web_process_max_usec: int = 0
+var _web_material_consumption_usec: int = 0
 
 var character_position: Vector2 = CHARACTER_SPAWN
 var camera_origin: Vector2 = Vector2.ZERO
@@ -2424,6 +2429,7 @@ var _launcher_ready_receipt: String = OS.get_environment("CYBERSAND_LAUNCH_READY
 var _launcher_ready_frames: int = 0
 
 func _process(delta: float) -> void:
+	var web_started_usec: int = Time.get_ticks_usec() if OS.has_feature("web") else 0
 	var callback_started_usec: int = Time.get_ticks_usec() if workbench_pose_trace.active and _publication_detail_trace else 0
 	var causal_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
 	if _pubpres_trace_enabled:
@@ -2446,12 +2452,14 @@ func _process(delta: float) -> void:
 			_pubpres_terrain_budget(32, 1000, "process", null)
 		else:
 			rapier_bridge.process_hard_surface_collider_budget(32, 1000)
-	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled else 0
+	var material_started_usec: int = Time.get_ticks_usec() if _pubpres_trace_enabled or web_started_usec > 0 else 0
 	consume_worker_snapshot()
 	# A paused World may publish no newer mailbox. An already offered material
 	# packet still drains at its fixed deadline on every ordinary process turn.
 	_drain_material_deadline()
 	_drain_material_steps()
+	if web_started_usec > 0:
+		_web_material_consumption_usec = Time.get_ticks_usec() - material_started_usec
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("material_consumption", material_started_usec, latest_snapshot,
 			{"uploaded_serial":last_uploaded_render_snapshot_serial, "ack_serial":_engine_lab_last_ack_serial})
@@ -2522,6 +2530,28 @@ func _process(delta: float) -> void:
 	if not _launcher_ready_receipt.is_empty(): _write_launcher_ready_receipt()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("main_process_exit", causal_started_usec, null, {})
+	if web_started_usec > 0:
+		_web_process_callback_count += 1
+		_web_process_last_usec = Time.get_ticks_usec() - web_started_usec
+		_web_process_total_usec += _web_process_last_usec
+		_web_process_max_usec = maxi(_web_process_max_usec,_web_process_last_usec)
+
+
+func web_performance_observation() -> Dictionary:
+	# Existing completed phase costs are copied; no native World is queried and
+	# no diagnostic probe or scheduling mutation is enabled by this observation.
+	return {"schema":"cybersand-web-host-costs-v1", "process_callbacks":_web_process_callback_count,
+		"process_last_ms":_web_process_last_usec/1000.0,
+		"process_total_ms":_web_process_total_usec/1000.0,
+		"process_max_ms":_web_process_max_usec/1000.0,
+		"material_consumption_last_ms":_web_material_consumption_usec/1000.0,
+		"upload_last_ms":upload_time_ms, "upload_serial":last_uploaded_render_snapshot_serial,
+		"upload_revision":last_uploaded_revision,
+		"publication":_material_publication_last.duplicate(),
+		"rapier_step_last_ms":rapier_bridge.last_step_time_ms(),
+		"rapier_flush_last_ms":rapier_bridge.last_flush_time_ms(),
+		"collider_build_last_ms":rapier_bridge.last_hard_surface_build_time_ms(),
+		"scope":"Last completed CPU phases can have different ages and overlap; do not sum them into a frame. Upload submission is not GPU completion. Process excludes physics callbacks and browser rendering."}
 
 
 # Opt-in installed-launcher qualification. Ordinary sessions never enter this
