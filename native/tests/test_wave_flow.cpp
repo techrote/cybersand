@@ -193,13 +193,11 @@ void disabled_is_default_and_unsupported_is_refused() {
 
     World wave(config());
     require(wave.wave_flow_enabled(), "wave_flow not applied");
+    const auto wave_image = wave.save_physical_state();
+    auto wave_restored = World::restore_physical_state(config(),wave_image);
+    require(wave_restored->physical_state_hash() == wave.physical_state_hash(),
+            "CYPS6 Wave physical state did not round-trip");
     bool refused = false;
-    try {
-        (void)wave.save_physical_state();
-    } catch (const std::logic_error&) {
-        refused = true;
-    }
-    require(refused, "wave_flow physical-state save was not refused");
 
     // Refusal must also cover loading a legacy image with a Wave execution
     // request. Otherwise the loader can silently discard the requested law.
@@ -665,8 +663,8 @@ void physical_identity_names_wave_and_substeps() {
             "complete-state identity omitted Wave selection");
     require(one.physical_state_hash() != three.physical_state_hash(),
             "complete-state identity omitted Wave substeps");
-    require(one.physical_state_format_version() == 0U,
-            "unsupported Wave save advertised a legacy wire format");
+    require(one.physical_state_format_version() == 6U,
+            "Wave must advertise its distinct CYPS6 continuation format");
 }
 
 void paused_flux_is_retained_and_edits_retire_faces() {

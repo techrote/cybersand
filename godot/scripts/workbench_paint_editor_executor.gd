@@ -72,7 +72,7 @@ static func request_error(request: Dictionary) -> String:
 			return "Conflicting native capture rectangles."
 		if not request.get("region") is Rect2i: return "A native capture rectangle is required."
 		var region: Rect2i = request.region
-		if region.size.x <= 0 or region.size.y <= 0 or region.size.x > 2048 or region.size.y > 2048 \
+		if region.size.x <= 0 or region.size.y <= 0 or region.size.x > 8192 or region.size.y > 8192 \
 			or region.size.x * region.size.y > MAX_CELLS:
 			return "Capture exceeds the 262144-cell operation budget."
 	else:

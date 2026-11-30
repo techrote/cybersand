@@ -627,3 +627,24 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+.PHONY: workbench-canvas-test
+$(BUILD_DIR)/test_workbench_canvas: native/tests/test_workbench_canvas.cpp native/include/cybersand/workbench_canvas.hpp native/include/cybersand/material_baseline.hpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 native/tests/test_workbench_canvas.cpp -o $@
+
+workbench-canvas-test: $(BUILD_DIR)/test_workbench_canvas
+	./$(BUILD_DIR)/test_workbench_canvas
+
+# CYPS6 preserves Wave continuation, sparse scheduling and exact Water.
+.PHONY: wave-checkpoint-test wave-checkpoint-sanitize
+$(BUILD_DIR)/test_wave_checkpoint: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_wave_checkpoint.cpp -o $@
+
+$(BUILD_DIR)/test_wave_checkpoint_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_wave_checkpoint.cpp -o $@
+
+wave-checkpoint-test: $(BUILD_DIR)/test_wave_checkpoint
+	./$(BUILD_DIR)/test_wave_checkpoint
+
+wave-checkpoint-sanitize: $(BUILD_DIR)/test_wave_checkpoint_sanitized
+	UBSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_wave_checkpoint_sanitized

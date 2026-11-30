@@ -119,7 +119,7 @@ static func _rect(values: Array) -> Rect2i:
 static func _rect_error(values: Variant, label: String, size: int) -> String:
 	if not values is Array or values.size() != size: return "Invalid %s geometry." % label
 	for i: int in 4:
-		if not _int(values[i],0 if i < 2 else 1,2048): return "Invalid %s geometry." % label
+		if not _int(values[i],0 if i < 2 else 1,8192): return "Invalid %s geometry." % label
 	return ""
 
 
@@ -302,7 +302,7 @@ func _observe(world: Object, request: Dictionary, extent: Vector2i) -> void:
 			_refuse("observe: invalid region")
 			return
 		for i: int in 4:
-			if not _int(rect[i],0 if i < 2 else 1,MAX_OBSERVATION_SIDE if i >= 2 else 2048):
+			if not _int(rect[i],0 if i < 2 else 1,MAX_OBSERVATION_SIDE if i >= 2 else 8192):
 				_refuse("observe: invalid region")
 				return
 		var area := _rect(rect)

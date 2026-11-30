@@ -85,7 +85,7 @@ func capture_refusals() -> void:
 	bad = valid.duplicate(true)
 	bad.erase("cells")
 	check(store.stage(bad,valid.extent).has("error"),"incomplete capture refuses")
-	for extent: Vector2i in [Vector2i(0,0),Vector2i(511,512),Vector2i(513,512),Vector2i(2112,512)]:
+	for extent: Vector2i in [Vector2i(0,0),Vector2i(511,512),Vector2i(513,512),Vector2i(8256,512)]:
 		bad = valid.duplicate(true)
 		bad.extent = extent
 		check(store.stage(bad,extent).has("error"),"invalid dimensions refuse: "+str(extent))

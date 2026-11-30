@@ -133,8 +133,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             if (response != "RFT" && response != "LA" && response != "LA-SELECTIVE" && response != "LA-EVENT-OFF")
                 throw std::invalid_argument("Unknown workbench response");
             extent = options["workbench_extent"];
-            if (extent.x < 256 || extent.y < 256 || extent.x > 2048 || extent.y > 2048 || extent.x % 64 || extent.y % 64)
-                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..2048");
+            if (!cybersand::workbench_canvas::valid(extent.x,extent.y,256))
+                throw std::invalid_argument("Workbench extent must be a multiple of 64 in 256..8192, at most 8388608 cells");
         } else if (options.has("workbench_extent") || options.has("workbench_sample") || options.has("workbench_retain_cells") ||
                    options.has("workbench_convert_liquid_inventory")) {
             throw std::invalid_argument("Incomplete workbench configuration");

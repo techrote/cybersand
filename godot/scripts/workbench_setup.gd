@@ -1,5 +1,7 @@
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # A starting construction recipe. Native runtime state and command leases are never serialized.
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
@@ -588,9 +590,10 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not value.extent is Array or value.extent.size() != 2:
 		return "Invalid canvas extent."
 	for side: Variant in value.extent:
-		if not _integer(side,512,2048) or int(side) % 64 != 0:
-			return "Each canvas side must be 512–2048 cells in multiples of 64."
+		if not _integer(side,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE):
+			return "Each canvas side must be 512–8192 cells."
 	var size := extent_of(value)
+	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
 	if value.response not in RESPONSES or not value.normalize is bool or not value.fire is bool:
 		return "Invalid response, normalization or fire setting."
 	if not _integer(value.rule_radius,2,3) or not _integer(value.brush,2,24) or not _material(value.material):

@@ -1,12 +1,14 @@
 extends RefCounted
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 # PAINT-001: bounded, deterministic cell plans for the existing native worker.
 # These are PREVIEWS / candidate commands, not applied-cell receipts. The shared
 # workbench host must authorize the plan and retire it on source/World changes.
 const MAX_CELLS: int = 4096
 const MAX_OPERATION_CELLS: int = 262144
 const MAX_RADIUS: int = 24
-const MAX_EXTENT: int = 2048
+const MAX_EXTENT: int = CanvasLimits.MAX_SIDE
 
 # Accepted native/include/cybersand/material.hpp currently enumerates 0..131
 # with slot 10 explicitly invalid. A rejection-only source compatibility
@@ -24,9 +26,7 @@ static func _valid_cell_limit(cell_limit: int) -> bool:
 
 
 static func _valid_extent(extent: Vector2i) -> bool:
-	return extent.x >= 512 and extent.y >= 512 \
-		and extent.x <= MAX_EXTENT and extent.y <= MAX_EXTENT \
-		and extent.x % 64 == 0 and extent.y % 64 == 0
+	return CanvasLimits.valid(extent)
 
 
 static func _inside(point: Vector2i, extent: Vector2i) -> bool:
@@ -77,7 +77,7 @@ static func line(from_cell: Vector2i, to_cell: Vector2i, radius: int, extent: Ve
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse(CanvasLimits.error(extent))
 	if not _inside(from_cell, extent) or not _inside(to_cell, extent):
 		return _refuse("Both line endpoints must lie within the canvas.")
 	if radius < 0 or radius > MAX_RADIUS:
@@ -124,7 +124,7 @@ static func rectangle(from_cell: Vector2i, to_cell: Vector2i, filled: bool, exte
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse(CanvasLimits.error(extent))
 	if not _inside(from_cell, extent) or not _inside(to_cell, extent):
 		return _refuse("Both rectangle corners must lie within the canvas.")
 	var left: int = mini(from_cell.x, to_cell.x)
@@ -178,7 +178,7 @@ static func stamp(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse(CanvasLimits.error(extent))
 	if not _inside(source_origin, extent) or not _inside(destination_origin, extent):
 		return _refuse("Both stencil anchors must lie within the canvas.")
 	if source_cells.is_empty() or (source_cells.size() & 1) != 0:
@@ -281,7 +281,7 @@ static func fill_connected_reference(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse(CanvasLimits.error(extent))
 	if sample_size.x <= 0 or sample_size.y <= 0:
 		return _refuse("Connected fill requires a nonempty native source sample.")
 	if not _inside(sample_origin, extent) or sample_origin.x + sample_size.x > extent.x \
@@ -381,7 +381,7 @@ static func stamp_materials(
 	if not _valid_cell_limit(cell_limit):
 		return _refuse("Operation cell budget must be between 1 and 262144.")
 	if not _valid_extent(extent):
-		return _refuse("Canvas extent is not an admitted 512–2048 multiple of 64.")
+		return _refuse(CanvasLimits.error(extent))
 	if not _inside(source_origin, extent) or not _inside(destination_origin, extent):
 		return _refuse("Multi-material stencil anchors must lie within the canvas.")
 	if source_cells.is_empty() or (source_cells.size() & 1) != 0:

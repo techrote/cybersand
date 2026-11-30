@@ -2474,6 +2474,45 @@ private:
 
 constexpr std::uint32_t kPhysicalStateMagic = 0x53505943U;  // "CYPS"
 
+// CYPS6 is additive: format2..5 bytes remain unchanged. Explicit fixed-width
+// positions retain Wave tuning without serializing C++ layouts or pointers.
+constexpr std::uint16_t kWaveCheckpointVersion = 1;
+constexpr std::array kWaveCheckpointFields{
+    &WaveFlowConfig::active_rows, &WaveFlowConfig::gain, &WaveFlowConfig::gain_confined,
+    &WaveFlowConfig::stiffness, &WaveFlowConfig::damp_shift, &WaveFlowConfig::coast,
+    &WaveFlowConfig::level_shift, &WaveFlowConfig::sleep_after, &WaveFlowConfig::wake_peak,
+    &WaveFlowConfig::rest_head, &WaveFlowConfig::stick, &WaveFlowConfig::calm,
+    &WaveFlowConfig::calm_damp_shift, &WaveFlowConfig::maximum_mass,
+    &WaveFlowConfig::empty_pour_shift, &WaveFlowConfig::flow_share_shift,
+    &WaveFlowConfig::adhesion_shift, &WaveFlowConfig::deep_gain, &WaveFlowConfig::flux_smoothing,
+    &WaveFlowConfig::floor_gain, &WaveFlowConfig::body_push, &WaveFlowConfig::body_push_by_mass};
+constexpr std::array kWaveSpillCheckpointFields{
+    &WaveSpillConfig::fall, &WaveSpillConfig::share_shift, &WaveSpillConfig::draw,
+    &WaveSpillConfig::deep_draw, &WaveSpillConfig::draw_head, &WaveSpillConfig::stream,
+    &WaveSpillConfig::launch_min, &WaveSpillConfig::launch_budget, &WaveSpillConfig::launch_speed,
+    &WaveSpillConfig::stream_share, &WaveSpillConfig::catch_falling, &WaveSpillConfig::stream_draw,
+    &WaveSpillConfig::sheet_rate, &WaveSpillConfig::coyote_ticks, &WaveSpillConfig::full_face};
+void write_wave_configuration(StateWriter& out, const WaveFlowConfig& config) {
+    out.put(kWaveCheckpointVersion); out.put(WaveFlowParameters::kVersion); out.put(config.substeps);
+    for (const auto member : kWaveCheckpointFields) out.put(config.*member);
+    out.put(static_cast<std::uint8_t>(config.spill.enabled));
+    for (const auto member : kWaveSpillCheckpointFields) out.put(config.spill.*member);
+}
+WaveFlowConfig read_wave_configuration(StateReader& in) {
+    if (in.get<std::uint16_t>() != kWaveCheckpointVersion ||
+        in.get<std::uint16_t>() != WaveFlowParameters::kVersion)
+        throw std::invalid_argument("Unknown Wave checkpoint or law version");
+    WaveFlowConfig result;
+    result.enabled = true; result.substeps = in.get<std::uint8_t>();
+    for (const auto member : kWaveCheckpointFields) result.*member = in.get<std::int32_t>();
+    const auto spill = in.get<std::uint8_t>();
+    if (spill > 1U) throw std::invalid_argument("Invalid Wave spill flag");
+    result.spill.enabled = spill != 0U;
+    for (const auto member : kWaveSpillCheckpointFields) result.spill.*member = in.get<std::int32_t>();
+    return result;
+}
+
+
 void refuse_state(const char* detail) {
     throw std::invalid_argument(liquid_policy_detail::concat("physical state refused: ", detail));
 }
@@ -2483,9 +2522,6 @@ void refuse_state(const char* detail) {
 std::vector<std::uint8_t> World::save_physical_state() const {
     if (material_audition_changes_behavior())
         throw std::logic_error("scene-local material audition profile is not supported by physical-state save; export the named profile separately");
-    // wave_flow_v1 retained flux has no registered CYPS section: refuse rather
-    // than write a continuation that would silently drop authoritative state.
-    if (wave_ != nullptr) throw std::logic_error("wave_flow_v1 physical-state save is not admitted");
     require_healthy();
     if (tick_in_progress_) throw std::logic_error("cannot save during a world tick");
     if (settled_discovery_ != nullptr)
@@ -2525,12 +2561,14 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         out.put(static_cast<std::uint8_t>((inertial_enabled_ ? 1U : 0U) |
                                           (config_.ballistic_water.enabled ? 2U : 0U) |
                                           (inertial_parameters_.signed_vertical ? 4U : 0U) |
-                                          (physical_state_format_version() == 5U ? 8U : 0U)));
+                                          (physical_state_format_version() == 5U ? 8U : 0U) |
+                                          (wave_ != nullptr ? 16U : 0U)));
         if (physical_state_format_version() == 5U) {
             out.put(PressureFlowParameters::kCapacityContractVersion);
             out.put(config_.pressure_gas_compartment_capacity);
         }
     }
+    if (wave_ != nullptr) write_wave_configuration(out, config_.wave_flow);
     if (config_.ballistic_water.enabled) {
         const auto& c = config_.ballistic_water;
         out.put(BallisticWaterConfig::kVersion);
@@ -2572,6 +2610,20 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         out.put(event.radius);
         out.put(event.collapse_strength);
     }
+    // Restore occupancy directly, without waking settled cells or losing a
+    // paused body-mask fringe. Fresh poses use the normal coupling path later.
+    if (wave_ != nullptr) {
+        const auto& masks = *transient_obstacles_;
+        out.put(masks.region.x); out.put(masks.region.y);
+        out.put(masks.region.width); out.put(masks.region.height);
+        auto occupied = masks.occupied_indices;
+        std::sort(occupied.begin(),occupied.end());
+        occupied.erase(std::unique(occupied.begin(),occupied.end()),occupied.end());
+        out.put(static_cast<std::uint32_t>(occupied.size()));
+        for (const auto index : occupied) {
+            out.put(static_cast<std::uint64_t>(index)); out.put(masks.body_ids[index]);
+        }
+    }
     // Chunks in canonical order.
     std::vector<ChunkCoord> coordinates;
     coordinates.reserve(chunks_.size());
@@ -2587,7 +2639,8 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         out.put(coord.y);
         const std::uint8_t flags = static_cast<std::uint8_t>((chunk.temperatures != nullptr ? 1U : 0U) |
                                                              (chunk.pressure != nullptr ? 2U : 0U) |
-                                                             (chunk.inertial != nullptr ? 4U : 0U));
+                                                             (chunk.inertial != nullptr ? 4U : 0U) |
+                                                             (chunk.wave != nullptr ? 8U : 0U));
         out.put(flags);
         out.put(static_cast<std::uint32_t>(chunk.activity_blocks.size()));
         for (const auto& block : chunk.activity_blocks) {
@@ -2612,6 +2665,16 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         }
         if (chunk.inertial != nullptr) for (const auto& s:*chunk.inertial) {
             out.put(s.vx); out.put(s.vy); out.put(s.ax); out.put(s.ay);
+        }
+        if (chunk.wave != nullptr) {
+            const auto& wave = *chunk.wave;
+            out.put(wave.quiet); out.put(static_cast<std::uint8_t>(wave.woken));
+            for (const auto v : wave.clean) out.put(static_cast<std::uint8_t>(v));
+            for (const auto v : wave.dry_reset) out.put(static_cast<std::uint8_t>(v));
+            for (const auto v : wave.dry) out.put(v);
+            for (const auto v : wave.flux) out.put(v);
+            for (const auto v : wave.weight) out.put(v);
+            for (const auto v : wave.meta) out.put(v);
         }
     }
     quantity_write(out, quantity_);
@@ -2667,6 +2730,7 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         for (const auto& p : ballistic_parcels_) {
             out.put(p.x); out.put(p.y); out.put(p.vx); out.put(p.vy); out.put(p.quantity); out.put(p.age);
             out.put(p.source_body); out.put(p.contacts); out.put(p.deferrals);
+            if (wave_ != nullptr) out.put(p.coyote_left);
         }
         const auto& l = ballistic_ledger_;
         for (const auto v : {l.launched_parcels, l.launched_quantity, l.injected_parcels, l.injected_quantity,
@@ -2678,14 +2742,15 @@ std::vector<std::uint8_t> World::save_physical_state() const {
                                  l.contact_py, l.body_px, l.body_py, l.clamp_px, l.clamp_py, l.deposit_px,
                                  l.deposit_py}) out.put(v);
     }
+    if (wave_ != nullptr) {
+        out.put(wave_->round); out.put(static_cast<std::uint8_t>(wave_->launch_backoff));
+    }
     const auto digest = Sha256::of(out.bytes);
     out.bytes.insert(out.bytes.end(), digest.begin(), digest.end());
     return std::move(out.bytes);
 }
 
 std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes) {
-    if (execution.wave_flow.enabled)
-        throw std::invalid_argument("wave_flow_v1 physical-state restore is not admitted");
     if (bytes.size() < 8U + 32U) refuse_state("payload is too short");
     const auto body = bytes.first(bytes.size() - 32U);
     const auto digest = Sha256::of(body);
@@ -2693,7 +2758,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     StateReader in(body);
     if (in.get<std::uint32_t>() != kPhysicalStateMagic) refuse_state("bad magic");
     const auto format=in.get<std::uint32_t>();
-    if (format != 2U && format != 3U && format != 4U && format != 5U) refuse_state("unknown format version");
+    if (format != 2U && format != 3U && format != 4U && format != 5U && format != 6U)
+        refuse_state("unknown format version");
+    if ((format == 6U) != execution.wave_flow.enabled) refuse_state("saved and requested Wave law disagree");
     // WorldConfig contains the fixed transport catalogue. Keep preparation's
     // copy off the caller/decoder stack (notably MSVC debug's 1 MiB default).
     auto config_owner = std::make_unique<WorldConfig>(execution);
@@ -2748,6 +2815,8 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         if (format == 5U && ((extensions & ~15U) != 0U || (extensions & 8U) == 0U ||
             ((extensions & 4U) != 0U && (extensions & 1U) == 0U)))
             refuse_state("unknown CYPS5 extension set");
+        if (format == 6U && ((extensions & ~18U) != 0U || (extensions & 16U) == 0U))
+            refuse_state("unknown CYPS6 Wave extension set");
     }
     // A high-capacity state must never silently upgrade an ordinary receiving
     // World. CYPS2/3/4 are pinned to the historical C1024 contract.
@@ -2765,6 +2834,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         config.pressure_gas_compartment_capacity = PressureFlowParameters::kCompartmentCapacity;
     }
     if (has_inertial != ((extensions & 1U) != 0U)) refuse_state("IN requires its explicit CYPS3/CYPS4 format");
+    config.wave_flow = (extensions & 16U) != 0U ? read_wave_configuration(in) : WaveFlowConfig{};
     config.ballistic_water = {};
     config.inertial_signed_vertical = (extensions & 4U) != 0U;
     if ((extensions & 2U) != 0U) {
@@ -2834,6 +2904,30 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         if (!w.queue_explosion(event.x, event.y, event.radius, event.collapse_strength))
             refuse_state("bad pending event");
     }
+    if (format == 6U) {
+        auto& masks = *w.transient_obstacles_;
+        masks.region.x = in.get<std::int64_t>(); masks.region.y = in.get<std::int64_t>();
+        masks.region.width = in.get<std::int64_t>(); masks.region.height = in.get<std::int64_t>();
+        const auto count = in.get<std::uint32_t>();
+        const auto width=masks.region.width, height=masks.region.height;
+        if (width<0 || height<0 || width>8192 || height>8192 ||
+            (width>0 && height>8388608/width) || ((width==0 || height==0) && count!=0))
+            refuse_state("Wave mask dimensions exceed bounds");
+        if ((width>0 && masks.region.x>std::numeric_limits<std::int64_t>::max()-(width-1)) ||
+            (height>0 && masks.region.y>std::numeric_limits<std::int64_t>::max()-(height-1)))
+            refuse_state("Wave mask coordinates overflow");
+        const auto area=static_cast<std::size_t>(width*height);
+        if (count>area) refuse_state("Wave mask occupancy exceeds area");
+        masks.body_ids.assign(area,0); masks.occupied_indices.reserve(count);
+        std::uint64_t previous=0;
+        for (std::uint32_t i=0;i<count;++i) {
+            const auto index=in.get<std::uint64_t>(); const auto id=in.get<std::uint16_t>();
+            if (index>=area || id==0 || id>kMaximumTransientBodies || (i!=0 && index<=previous))
+                refuse_state("invalid Wave mask identity or ordering");
+            masks.body_ids[static_cast<std::size_t>(index)]=id;
+            masks.occupied_indices.push_back(static_cast<std::size_t>(index)); previous=index;
+        }
+    }
     const auto chunk_count = in.get<std::uint32_t>();
     if (chunk_count > w.config_.maximum_chunk_count) refuse_state("chunk count exceeds capacity");
     const auto size = static_cast<std::int64_t>(w.config_.chunk_size);
@@ -2849,7 +2943,9 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             refuse_state("chunk coordinate overflow");
         if (w.find_chunk(coord) != nullptr) refuse_state("duplicate chunk");
         const auto flags = in.get<std::uint8_t>();
-        if ((flags & ~((extensions & 1U) != 0U ? 7U:3U)) != 0U) refuse_state("unknown chunk flags");
+        const auto allowed_flags = ((extensions & 1U) != 0U ? 7U : 3U) | (format == 6U ? 8U : 0U);
+        if ((flags & ~allowed_flags) != 0U) refuse_state("unknown chunk flags");
+        if (((flags & 8U) != 0U) != (w.wave_ != nullptr)) refuse_state("Wave sidecar presence mismatch");
         if (((flags & 4U)!=0U)!=w.inertial_enabled_) refuse_state("IN sidecar presence mismatch");
         if (((flags & 2U) != 0U) != (w.pressure_ != nullptr)) refuse_state("pressure sidecar presence mismatch");
         auto& chunk = w.ensure_chunk(coord);
@@ -2872,7 +2968,8 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             const auto epoch = in.get<std::uint8_t>();
             if (!valid_material(material)) refuse_state("invalid material");
             const auto value = static_cast<Material>(material);
-            if (value == Material::Water && (a == 0U || a > maximum_water || b > coherence_limit))
+            if (value == Material::Water && (a == 0U ||
+                (w.wave_ == nullptr ? a > maximum_water || b > coherence_limit : b != 0U)))
                 refuse_state("Water state outside the experiment policy");
             if (value == Material::Water && w.whole_cell_water_enabled() && a != maximum_water)
                 refuse_state("whole-cell Water requires maximum() quantity");
@@ -2928,6 +3025,32 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 s.vy > InertialParameters::kVmax ||
                 std::abs(s.ax)>=InertialParameters::kQ || std::abs(s.ay)>=InertialParameters::kQ)
                 refuse_state("IN motion outside its declared domain");
+        }
+        if ((flags & 8U) != 0U) {
+            auto& wave=*chunk.wave;
+            wave.quiet=in.get<std::uint32_t>();
+            const auto boolean=[&]() {
+                const auto v=in.get<std::uint8_t>();
+                if (v>1U) refuse_state("invalid Wave boolean");
+                return v!=0U;
+            };
+            wave.woken=boolean();
+            for (auto& v : wave.clean) v=boolean();
+            for (auto& v : wave.dry_reset) v=boolean();
+            for (auto& v : wave.dry) {
+                v=in.get<std::uint8_t>();
+                if (v>2U) refuse_state("invalid Wave dry certificate");
+            }
+            for (auto& v : wave.flux) {
+                v=in.get<std::int32_t>();
+                if (std::abs(static_cast<std::int64_t>(v))>(std::int64_t{65535}<<12))
+                    refuse_state("Wave flux exceeds finite carrier");
+            }
+            for (auto& v : wave.weight) {
+                v=in.get<std::int32_t>();
+                if (v<0 || v>WaveFlowParameters::kMaximumHead) refuse_state("invalid Wave column head");
+            }
+            for (auto& v : wave.meta) v=in.get<std::uint8_t>();
         }
         chunk.dirty = true;
         chunk.dirty_min_x = 0;
@@ -3050,6 +3173,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             p.vx = in.get<std::int32_t>(); p.vy = in.get<std::int32_t>();
             p.quantity = in.get<std::uint32_t>(); p.age = in.get<std::uint32_t>();
             p.source_body = in.get<std::uint16_t>(); p.contacts = in.get<std::uint8_t>(); p.deferrals = in.get<std::uint8_t>();
+            if (format == 6U) {
+                p.coyote_left=in.get<std::uint8_t>();
+                if (p.coyote_left>w.config_.wave_flow.spill.coyote_ticks) refuse_state("invalid Wave parcel grace");
+            }
             if (p.source_body > kMaximumTransientBodies) refuse_state("ballistic parcel body identity out of range");
             w.ballistic_parcels_.push_back(p);
         }
@@ -3062,6 +3189,12 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         for (auto* v : {&l.launch_px, &l.launch_py, &l.gravity_py, &l.drag_px, &l.drag_py, &l.contact_px,
                                  &l.contact_py, &l.body_px, &l.body_py, &l.clamp_px, &l.clamp_py, &l.deposit_px,
                                  &l.deposit_py}) *v = in.get<std::int64_t>();
+    }
+    if (w.wave_ != nullptr) {
+        w.wave_->round=in.get<std::uint32_t>();
+        const auto backoff=in.get<std::uint8_t>();
+        if (backoff>1U) refuse_state("invalid Wave launch backoff");
+        w.wave_->launch_backoff=backoff!=0U;
     }
     if (!in.done()) refuse_state("trailing bytes");
     try { w.validate_inertial_ledger(); }

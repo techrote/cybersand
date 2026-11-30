@@ -183,7 +183,7 @@ var _world_change_inflight := false
 # GEN-008-FLAT-001: a single owned immutable material readback, retained until
 # the main authoring owner adopts or cancels it. Simulation continues normally;
 # only construction/edit admission is fenced. Never expose the mutable World.
-const MATERIAL_CAPTURE_MAX_BYTES := 2048*2048*2
+const MATERIAL_CAPTURE_MAX_BYTES := 8388608*2
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
 var _material_capture_sequence := 0
 var _material_capture_request: Dictionary = {}
@@ -2995,7 +2995,7 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 		reason = "Wait for the native canvas transaction."
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
 	elif capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES:
-		reason = "Insufficient or unsupported material staging capacity (maximum 8 MiB)."
+		reason = "Insufficient or unsupported material staging capacity (maximum 16 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,
