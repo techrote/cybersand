@@ -159,5 +159,8 @@ rep("""                const auto meta_a = wave.meta[i], meta_b = other->wave->m
                 if (inert_face[lx] && ((meta_a | meta_b) & WaveChunk::kWet) != 0U) std::terminate();
 #endif
 """)
+# Memory accounting includes the certificate storage.
+rep("chunk->wave->meta.capacity() + chunk->wave->dry.capacity() + sizeof(WaveChunk);",
+    "chunk->wave->meta.capacity() + chunk->wave->dry.capacity() + chunk->wave->nowet.capacity() + sizeof(WaveChunk);")
 p.write_bytes(s.encode())
 print("W1 nowet patched", p)
