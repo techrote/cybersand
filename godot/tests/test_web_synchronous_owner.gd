@@ -80,6 +80,7 @@ func _run() -> void:
 	finish()
 
 func finish() -> void:
+	print("WEB_SYNCHRONOUS_OWNER: %d assertions; %d failures" % [checks,failures.size()])
 	print("WEB_SYNCHRONOUS_OWNER ",JSON.stringify({"checks":checks,"failures":failures,
 		"scope":"real native synchronous owner; browser execution separately required"}))
 	quit(0 if failures.is_empty() else 1)

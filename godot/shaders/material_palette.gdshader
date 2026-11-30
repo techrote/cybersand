@@ -2796,7 +2796,7 @@ void fragment() {
 		)
 	) {
 #ifdef CYBER_BOUNDED_CROSSFADE
-		// ANGLE only: fade from the base colour, so the full finish inlines once.
+		// ANGLE/WebGL2: fade from the base colour, so the full finish inlines once.
 		int previous_flair;
 		vec4 previous_colour = material_base_colour(
 			previous_material_id, previous_condition, world_pixel, previous_flair);

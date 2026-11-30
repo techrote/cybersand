@@ -189,17 +189,21 @@ this CI/provider rule does not duplicate that schema.
 
 ## Unresolved CI contradictions
 
-**Current inspected configuration, not a remote execution result:**
+**WEB-RENAISSANCE-001 reconciliation, 2026-11-30:** the earlier configuration
+contradictions below have explicit source corrections. The integration remains
+Draft/HOLD; successful builds do not clear browser or owner gates.
 
-| Conflict | Source evidence | Required next checkpoint |
+| Earlier conflict | Current correction | Remaining qualification |
 |---|---|---|
-| Web CI chooses Emscripten 4.0.11; builder requires 4.0.20 | [web-toolchain.yml](../../.github/workflows/web-toolchain.yml), [web-demo.yml](../../.github/workflows/web-demo.yml), [build_web.py](../../tools/build_web.py) | Align pinned toolchain and artifact producer/consumer, then execute CI |
-| Workflow passes `--native-tests` without separate `--native-cpp` | Same builder argument validation and Web workflow | Supply isolated native bindings; confirm intended host support |
-| `--compile-only --native-tests` does not run runtime fixtures/export | Builder returns after compilation before those stages | Choose explicit coverage and test that the workflow actually executes it |
-| Runtime lock says templates absent; local export uses exact retained templates | [runtime lock](../../third_party/godot-runtime.lock.json) and local setup report | Create current export provenance; preserve historical lock scope |
-| Wrapper export `source_commit` remains acquisition base | Companion `C:/kybersand/tools/dev.py::web_command`; builder's `--source-commit` | Bind builds to actual HEAD plus local changes and artifact hashes |
+| Web CI selected Emscripten 4.0.11 while builder required 4.0.20 | [Pinned preparation](../../tools/web/prepare_toolchain.py) and the [Web workflow](../../.github/workflows/web-demo.yml) use 4.0.20 | Exact-source hosted execution and retained receipts |
+| Workflow passed `--native-tests` without separate native bindings | Web CI runs explicit build/package checks and a real exported-browser safety probe; native CI remains separate | Do not count compile-only as runtime coverage |
+| `--compile-only --native-tests` skipped runtime fixtures/export | The normal Web job executes full compile/export, then separate extracted-evaluator browser jobs | Browser result must identify the exact packaged export |
+| Historical runtime lock said templates absent | Current acquisition verifies official 4.7 dlink templates and records their hashes independently | Preserve historical lock scope and current receipt |
+| Export identity named only the acquisition base | Builder binds native input digests and actual application HEAD/tree/local changes; package seals all output hashes | Owner/browser evidence must match that identity |
 
-These Web changes remain **Planned**, tracked by issue #3. Current source/runtime
+These corrections are implemented on the mission branch; definitive execution
+results and gaps belong to the [handover](../../WEB-RENAISSANCE-001-HANDOVER.md).
+Current source/runtime
 identity, retained historical integrity and fresh Linux Godot CI are now
 [separate validation gates](current-and-historical-validation.md). This resolves
 the M11/current gate conflict without changing historical hashes. Native and

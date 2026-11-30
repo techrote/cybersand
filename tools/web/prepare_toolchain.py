@@ -16,12 +16,16 @@ import subprocess
 import tarfile
 import zipfile
 
-EMSDK_REV = 'e4fe26ef59168ff44f4c23c466e497bf60b3411e'
-EMSDK_SHA256 = '2a8a70eb1c0a47883272a001feb4c7209db6e9bcc36774dd9770050e7ac64fa0'
-CPP_REV = '101ae38034304346a46ea9ea84ae156d3e860496'
-GODOT_VERSION = '4.7.stable.official.5b4e0cb0f'
-GODOT_SHA256 = '0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c'
-BASE = 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/'
+LOCK_PATH = Path(__file__).resolve().parents[2] / 'third_party/web-toolchain.lock.json'
+LOCK = json.loads(LOCK_PATH.read_text(encoding='utf-8'))
+if LOCK.get('schema') != 'cybersand-web-toolchain-lock-v1':
+    raise ValueError('Unsupported Web toolchain lock')
+EMSDK_REV = LOCK['emscripten']['sdk_revision']
+EMSDK_SHA256 = LOCK['emscripten']['archive_sha256']
+CPP_REV = LOCK['godot_cpp']['revision']
+GODOT_VERSION = LOCK['godot']['version']
+GODOT_SHA256 = LOCK['godot']['editor']['sha256']
+BASE = LOCK['godot']['release_url']
 
 
 def run(command: list[str], **kwargs) -> str:
@@ -46,11 +50,43 @@ def download(url: str, path: Path, expected: str | None = None, kind='sha256') -
     partial.replace(path)
 
 
+def verify_templates(directory: Path, expected: dict[str, str] | None = None) -> dict[str, str]:
+    """A restored cache is admitted by committed content pins, never its name."""
+    expected = expected or LOCK['godot']['templates']['files']
+    for name, checksum in expected.items():
+        path = directory / name
+        if not path.is_file() or digest(path) != checksum:
+            raise ValueError(f'Pinned Web template missing or changed: {name}')
+    return dict(expected)
+
+
+def prepare_templates(root: Path) -> tuple[Path, dict[str, str], str]:
+    template_lock = LOCK['godot']['templates']
+    templates = root / 'web-templates'
+    try:
+        return templates, verify_templates(templates), 'pinned-extracted-template-cache'
+    except ValueError:
+        pass
+    templates_archive = root / template_lock['filename']
+    download(BASE + templates_archive.name, templates_archive, template_lock['sha512'], 'sha512')
+    templates.mkdir(exist_ok=True)
+    with zipfile.ZipFile(templates_archive) as archive:
+        for name, checksum in template_lock['files'].items():
+            data = archive.read('templates/' + name)
+            if hashlib.sha256(data).hexdigest() != checksum:
+                raise ValueError(f'Pinned template differs inside official archive: {name}')
+            (templates / name).write_bytes(data)
+    # Only the four independently pinned Web templates belong in the cache.
+    # The 1.28 GB cross-platform archive can always be restored by its hash.
+    templates_archive.unlink()
+    return templates, verify_templates(templates), 'pinned-archive-and-extracted-templates'
+
+
 def prepare(root: Path) -> dict:
     root = root.resolve()
     root.mkdir(parents=True,exist_ok=True)
     sdk_archive = root / 'emsdk-4.0.20.tar.gz'
-    download('https://github.com/emscripten-core/emsdk/archive/refs/tags/4.0.20.tar.gz',sdk_archive,EMSDK_SHA256)
+    download(LOCK['emscripten']['archive_url'],sdk_archive,EMSDK_SHA256)
     sdk = root / 'emsdk'
     if not (sdk / 'emsdk.py').is_file():
         with tarfile.open(sdk_archive) as archive:
@@ -68,7 +104,7 @@ def prepare(root: Path) -> dict:
     cpp = root / 'godot-cpp'
     if not (cpp/'.git').exists():
         run(['git','init',str(cpp)])
-        run(['git','-C',str(cpp),'remote','add','origin','https://github.com/godotengine/godot-cpp.git'])
+        run(['git','-C',str(cpp),'remote','add','origin',LOCK['godot_cpp']['repository']])
         run(['git','-C',str(cpp),'fetch','--depth=1','origin',CPP_REV])
         run(['git','-C',str(cpp),'checkout','--detach','FETCH_HEAD'])
     if run(['git','-C',str(cpp),'rev-parse','HEAD']) != CPP_REV:
@@ -76,43 +112,25 @@ def prepare(root: Path) -> dict:
     if run(['git','-C',str(cpp),'status','--porcelain','--untracked-files=no']):
         raise ValueError('Cached godot-cpp source was modified')
 
-    editor_archive = root/'Godot_v4.7-stable_linux.x86_64.zip'
+    editor_lock = LOCK['godot']['editor']
+    editor_archive = root/editor_lock['filename']
     download(BASE+editor_archive.name,editor_archive,GODOT_SHA256)
-    editor = root/'Godot_v4.7-stable_linux.x86_64'
+    editor = root/editor_lock['binary_filename']
     with zipfile.ZipFile(editor_archive) as archive:
         expected_editor = hashlib.sha256(archive.read(editor.name)).hexdigest()
+        if expected_editor != editor_lock['binary_sha256']:
+            raise ValueError('Pinned editor differs inside official archive')
         if not editor.is_file() or digest(editor) != expected_editor:
             editor.write_bytes(archive.read(editor.name))
     editor.chmod(0o755)
     if run([str(editor),'--version']) != GODOT_VERSION: raise ValueError('Unexpected editor version')
 
-    sums = root/'Godot-4.7-SHA512-SUMS.txt'
-    download(BASE+'SHA512-SUMS.txt',sums)
-    template_name = 'Godot_v4.7-stable_export_templates.tpz'
-    candidates = [line.split()[0] for line in sums.read_text().splitlines()
-                  if line.split()[-1].lstrip('*') == template_name]
-    if len(candidates) != 1 or len(candidates[0]) != 128: raise ValueError('Ambiguous official template checksum')
-    templates_archive = root/template_name
-    download(BASE+template_name,templates_archive,candidates[0],'sha512')
-    templates = root/'web-templates'
-    templates.mkdir(exist_ok=True)
-    extracted = {}
-    with zipfile.ZipFile(templates_archive) as archive:
-        for name in archive.namelist():
-            target = Path(name).name
-            if target.startswith('web_dlink_') and target.endswith('.zip'):
-                data = archive.read(name)
-                expected = hashlib.sha256(data).hexdigest()
-                path = templates/target
-                if not path.is_file() or digest(path) != expected: path.write_bytes(data)
-                extracted[target] = expected
-    if set(extracted) != {'web_dlink_debug.zip','web_dlink_release.zip',
-                          'web_dlink_nothreads_debug.zip','web_dlink_nothreads_release.zip'}:
-        raise ValueError('Official release lacks both GDExtension-capable Web profiles')
+    templates, extracted, template_verification = prepare_templates(root)
     receipt = {'schema':'cybersand-web-toolchain-v1','godot':GODOT_VERSION,'godot_archive_sha256':GODOT_SHA256,
                'godot_cpp':CPP_REV,'emscripten':'4.0.20','emsdk_revision':EMSDK_REV,
-               'emsdk_archive_sha256':EMSDK_SHA256,'templates_archive_sha512':candidates[0],
-               'templates':extracted,'compiler_banner':emcc_version.splitlines()[0]}
+               'emsdk_archive_sha256':EMSDK_SHA256,'templates_archive_sha512':LOCK['godot']['templates']['sha512'],
+               'templates':extracted,'template_verification':template_verification,
+               'toolchain_lock_sha256':digest(LOCK_PATH),'compiler_banner':emcc_version.splitlines()[0]}
     (root/'toolchain-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     if os.environ.get('GITHUB_ENV'):
         with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as stream:

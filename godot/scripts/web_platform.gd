@@ -23,7 +23,8 @@ const BRIDGE_SCRIPT := """
     indexed_db: typeof indexedDB !== 'undefined',
     web_locks: !!navigator.locks, storage: api.storage,
     native_process: false, local_file_paths: false,
-    model_service: false, durable_profile: false
+    model_service: false, durable_profile: false,
+    isolated_developer_scope: window.CyberSandGoblinBootstrap?.isolated_memfs === true
   });
   api.refreshStorage = async (requestPersistent = false) => {
     try {
@@ -111,6 +112,12 @@ func _ready() -> void:
 	_test_mode = bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_test') === '1'", true))
 	_refresh_capabilities()
 	_publish_snapshot()
+	if _test_mode: _run_native_probe.call_deferred()
+
+
+func _run_native_probe() -> void:
+	var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
+	JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
 
 
 func get_capabilities() -> Dictionary:
@@ -208,6 +215,7 @@ func _publish_snapshot() -> void:
 	var state := {"schema":"cybersand-web-observation-v1", "web":true,
 		"uptime_ms":(Time.get_ticks_usec()-_started_usec)/1000.0,
 		"engine":Engine.get_version_info().string, "capabilities":get_capabilities(),
+		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),
 		"fps":Engine.get_frames_per_second(), "process_frames":Engine.get_process_frames(),
 		"godot_static_memory_bytes":OS.get_static_memory_usage(),
 		"frame_intervals_ms":_frame_intervals, "test_mode":_test_mode}
@@ -219,8 +227,15 @@ func _publish_snapshot() -> void:
 		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
 		var properties: Dictionary = {}
 		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
-		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision"]:
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled"]:
 			if properties.has(field): state[field] = scene.get(field)
+		if properties.has("world_shader"):
+			var material: Variant = scene.get("world_shader")
+			if material is ShaderMaterial and material.shader != null:
+				state["palette_shader"] = preload("res://scripts/palette_shader_selector.gd").provenance(material.shader)
+		if properties.has("persistent_areas"):
+			var persistent: Variant = scene.get("persistent_areas")
+			if persistent != null: state["persistent_areas"] = persistent.status()
 		if properties.has("simulation_worker"):
 			var worker: Variant = scene.get("simulation_worker")
 			if worker != null and worker.has_method("execution_owner_status"):
@@ -269,9 +284,20 @@ func _publish_snapshot() -> void:
 func _collect_controls(node: Node, result: Array) -> void:
 	if result.size() >= 512: return
 	if node is Control and not node.is_visible_in_tree(): return
-	if node is BaseButton:
+	if node is SpinBox:
+		var spin_box: Rect2 = node.get_global_rect()
+		result.append({"text":str(node.name),"path":str(node.get_path()),"type":"SpinBox",
+			"disabled":not node.editable,"value":node.value,"minimum":node.min_value,"maximum":node.max_value,
+			"rect":[spin_box.position.x,spin_box.position.y,spin_box.size.x,spin_box.size.y]})
+	elif node is BaseButton:
 		var box: Rect2 = node.get_global_rect()
-		result.append({"text":str(node.get("text")) if node is Button else str(node.name),
+		var entry := {"text":str(node.get("text")) if node is Button else str(node.name),
 			"path":str(node.get_path()),"disabled":node.disabled,
-			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]})
+			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]}
+		if node is OptionButton:
+			var options: Array[String] = []
+			for index: int in node.item_count: options.append(node.get_item_text(index))
+			entry["options"] = options
+			entry["selected"] = node.selected
+		result.append(entry)
 	for child: Node in node.get_children(): _collect_controls(child, result)

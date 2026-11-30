@@ -10,6 +10,21 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## WEB-RENAISSANCE-001 — 2026-11-30
+
+**Implemented integration in qualification; Draft/HOLD for owner browser
+evaluation:** current accepted main at `2e8d81dd` supplies the shared launcher,
+Workbench, native materials, PUBPRES, RAMCACHE, Strata, Art/Architecture, Goblin
+and Ambient source. The Web mission restores that application lineage using a
+single-turn form of the shared native owner, bounded no-thread preparation,
+browser file transfer and reproducible compatibility/threaded exports. The
+[Web runbook](../operations/web-threading.md) owns the platform contract and
+[mission handover](../../WEB-RENAISSANCE-001-HANDOVER.md) owns exact evidence.
+ObjectShard M4 #797, Ergonomics #796 and Art Workflow003 #798 were not accepted at
+mission start and are not imported. Source presence, native tests, compilation,
+real browser execution and physical owner acceptance remain separate claims.
+Earlier sections retain their dated programme dispositions.
+
 ## RAMCACHE and Strata owner-accepted integration — 2026-11-28
 
 **Approved integration / implemented candidate:** [RAMCACHE-STRATA-INTEGRATION-001](../operations/ramcache-strata-integration.md) integrates #745 and the complete #776/#785 Strata lineage with accepted main. The owner physically accepted both original evaluators and waived only the optional-optics 90% retention gate. Classic remains default, original failed measurements remain preserved, and persistent-area/Strata composition is explicitly refused. Current-source qualification, actual main merges and the definitive package retain separate evidence in the mission record. ObjectShard M4, PUBPRES development and deferred UX remain outside this mission.
@@ -1566,12 +1581,12 @@ evidence defines each fix's platform acceptance.
 |---|---|---|
 | F01 — failed ticks | Current fix: latch failed World, distinguish attempted/completed ticks, suppress partial publication, stop desktop/Web owners; explicit reset/validated replacement, no replay/rollback | Windows/native acceptance and browser limits: [issue #1 evidence](../audits/2026-09-08-issue-1-failed-ticks.md); [tick contract](../architecture/simulation-tick-and-threading.md) |
 | F02 — region re-entry | Current fix: phased exclusion retains activity/quiet state; new core coverage wakes resident blocks once without catch-up. Serial still ignores the region | Separate and combined acceptance: [issue #2 evidence](../audits/2026-09-08-issue-2-interest-regions.md); [storage](../systems/world-storage-and-interest-region.md). Future field/streaming semantics remain open |
-| F03 — tick ownership | Desktop moves character before cells with async Rapier samples; Web moves character after cells and gates on terrain backlog | Decide which ordering differences are acceptable before a common physics/replay contract; [threading](../architecture/simulation-tick-and-threading.md). 2026-11-06: default-off desktop lockstep fence measured bit-identical same-host repeats; the owner chose it as an opt-in desktop mode (`--lockstep-coupling`), with asynchronous pacing kept as the default; [feasibility audit](../audits/2026-11-06-coupling-lockstep-feasibility.md) |
+| F03 — tick ownership | Modern shared Web reuses character-before-cells owner turns and main-thread Rapier; the retained reference controller has the older character-after-cells schedule | Decide which ordering differences are acceptable before a common physics/replay contract; [threading](../architecture/simulation-tick-and-threading.md). 2026-11-06: default-off desktop lockstep fence measured bit-identical same-host repeats; the owner chose it as an opt-in desktop mode (`--lockstep-coupling`), with asynchronous pacing kept as the default; [feasibility audit](../audits/2026-11-06-coupling-lockstep-feasibility.md) |
 | F04 — delayed rules and sleep | Current MAT-001 fix retains future compact-pair and Ice reaction opportunities across sleep and wakes the center block on body-mask changes; other specialized waiting paths remain material-specific | [Scoped #158 evidence](../audits/2026-10-18-mat001-material-reaction-progress.md), [materials](../systems/materials-and-rule-kernels.md); characterize further lifecycle/feel changes separately rather than claiming every material is accepted |
 | F05 — replay and fidelity | Current hashes omit some future-affecting state; CYSD1 omits more; no selectable strict runtime policy | Specify complete input/configuration identity, fidelity policy and replay schema before promising continuation; [determinism](../architecture/determinism-and-boundary-transfers.md). Coupled same-host repeatability needs the opt-in lockstep mode; input capture and a replay schema are still missing, and cross-platform identity is not established ([2026-11-06](../architecture/determinism-and-boundary-transfers.md#coupled-desktop-determinism--2026-11-06)) |
 | F06 — bounded operations | Native lazy allocation and partial failure coexist with Approved prepared/no-allocation goals; desktop input Array is unbounded | Define command backpressure, setup/reconfiguration and allocation accounting; [capacity](../operations/configuration-and-capacity-budgets.md) |
 | F07 — body physics scope | Rectangle proof does not settle general shapes, sweep/CCD, force/torque units, sample-age policy or particle overflow | Name units and fixture tolerances, extend one bounded coupling case at a time; [coupling](../architecture/rigid-body-and-cellular-coupling.md) |
-| F08 — build/release identity | CI 4.0.11 versus builder 4.0.20; missing native binding argument; compile-only skips runtime; historical template lock and base-only export identity | Current/M11 gate separation is implemented; remaining Web work stays in issue #3. [CI contradictions](../operations/github-development-and-release.md#unresolved-ci-contradictions) |
+| F08 — build/release identity | WEB-RENAISSANCE-001 aligns 4.0.20, full export and actual browser jobs, native input provenance and staged application manifests | Preserve current/M11 gate separation; qualify each exact evaluator and retain owner acceptance separately. [CI contradictions](../operations/github-development-and-release.md#unresolved-ci-contradictions) |
 
 ## Approved, Planned, Deferred and Rejected work
 

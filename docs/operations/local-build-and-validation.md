@@ -549,10 +549,12 @@ Keep native and Web godot-cpp checkouts separate: generated bindings and archive
 are target-specific. Python 3.12.14 was used locally; the workspace helper requires
 Python 3.10+. Do not silently update pins while debugging a simulation change.
 
-The historical runtime lock still labels templates `absent-and-unpinned` although
-the local Windows setup has exact templates. This is an unresolved release-lock
-gap. The configured Web CI also disagrees with the builder; see
-[release prerequisites](github-development-and-release.md#unresolved-ci-contradictions).
+The historical runtime lock retains its original `absent-and-unpinned` template
+status. Current Web acquisition and verification are separately implemented by
+`tools/web/prepare_toolchain.py`, with a retained toolchain receipt. The restored
+Web workflow uses Emscripten4.0.20 and both matching Godot4.7 dlink profiles;
+see [Web build and qualification](web-threading.md). Historical lock/evidence
+scope must not be relabelled as a new-source execution result.
 
 ## Windows development commands
 
@@ -1364,11 +1366,14 @@ Both normal profiles package Rapier; `--cellular-only` is a diagnostic option.
 `--native-tests` requires a separate `--native-cpp` directory. `--compile-only`
 returns before runtime tests/export even if `--native-tests` is present.
 
-`--export-only` checks existing WASM structure, not freshness against source.
-The workspace wrapper still supplies the acquisition base as `--source-commit`;
-that export field is not current HEAD. Capture current source and artifact hashes
-separately until the producer is repaired in an implementation checkpoint.
-See [source identity](source-checkpoint-and-recovery.md).
+The WEB-RENAISSANCE-001 builder makes `--export-only` verify native input digests,
+profile and module hash; missing or stale provenance is refused. Each export also
+contains `web-application-source.json`, binding staged application bytes to actual
+HEAD/tree and local changes. An acquisition-base `--source-commit` label is
+separate from current application identity. `SHA256SUMS` binds all runtime output.
+Neither source matching nor successful packaging proves browser execution.
+See [source identity](source-checkpoint-and-recovery.md) and the
+[Web platform runbook](web-threading.md).
 
 Preview generated output through HTTP with WASM MIME and profile headers, then
 run the actual browser fixture. Checksums/HTTP checks prove packaging; native

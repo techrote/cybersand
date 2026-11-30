@@ -19,7 +19,7 @@ jobs:
       - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/cybersand-web-toolchain
-          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt') }}
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
       - name: Prepare immutable inputs and verify restored caches
         run: python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -148,6 +148,8 @@ func setup(controller: Control) -> void:
 			_cache_configuration.budget_bytes = clampi(int(argument.trim_prefix("--persistent-cache-mib=")),1,8192)*1024*1024
 	_native_library = "res://addons/cybersand_native/bin/" + (
 		"cybersand_native.windows.x86_64.dll" if OS.get_name() == "Windows" else "libcybersand_native.linux.x86_64.so")
+	if OS.has_feature("web"):
+		_native_library = "res://addons/cybersand_native/runtime-provenance.web.json"
 	_begin("open","a")
 	_open_profile.call_deferred()
 
@@ -2254,6 +2256,10 @@ func _io(method: String, arguments: Array) -> Dictionary:
 	await _wait_writeback()
 	if _io_busy: return _error("Overlapping persistent profile I/O was refused.")
 	_io_busy = true
+	if OS.has_feature("web"):
+		var web_result: Dictionary = await _run_web_io(method,arguments.duplicate(true))
+		_io_busy = false
+		return web_result
 	_io_thread = Thread.new()
 	var copied := arguments.duplicate(true)
 	var error := _io_thread.start(_run_io.bind(method,copied))
@@ -2273,9 +2279,38 @@ func _io(method: String, arguments: Array) -> Dictionary:
 	return _error("Persistent profile I/O returned no valid result for " + method + ".")
 
 
+func _run_web_io(method: String, arguments: Array) -> Dictionary:
+	# File staging remains on the serialized Main owner. IndexedDB is asynchronous;
+	# no busy wait, OS file lock, MEMFS fsync or native owner lease is substituted
+	# for the original transaction-complete acknowledgement.
+	if method == "_open_with_identity":
+		var prepared: Dictionary = await _store.prepare_web_profile(str(arguments[0]))
+		if not prepared.get("ok",false): return prepared
+	if method == "close_profile" and _store._io != null:
+		var before_close: Dictionary = await _store.flush_web_storage()
+		if not before_close.get("ok",false): return before_close
+	var result: Variant = _run_io(method,arguments)
+	if method == "close_profile" and result == null: return {"ok":true}
+	if not result is Dictionary:
+		return _error("Browser profile operation returned no result: " + method)
+	if not result.get("ok",false): return result
+	var committed: Dictionary = await _store.flush_web_storage()
+	if not committed.get("ok",false):
+		committed["quarantined"] = true
+		# The shared Store may have advanced its in-memory manifest. The controller
+		# must reopen the last committed database generation before another ACK.
+		committed["publication_uncertain"] = true
+		return committed
+	result["browser_storage"] = committed
+	return result
+
+
 func _run_io(method: String, arguments: Array) -> Variant:
 	if method == "_open_with_identity":
 		var digest := FileAccess.get_sha256(str(arguments[1]))
+		if OS.has_feature("web"):
+			var provenance: Variant = JSON.parse_string(FileAccess.get_file_as_string(str(arguments[1])))
+			digest = str(provenance.get("sha256","")) if provenance is Dictionary else ""
 		if digest.length() != 64: return _error("The installed native runtime cannot be identified; profile opening was refused.")
 		return _store.open_profile(str(arguments[0]),PROFILE_ID,DOMAIN_ID+":"+digest)
 	if method == "_qualification_inventory":

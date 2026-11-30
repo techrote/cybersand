@@ -41,6 +41,54 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verified_template_hashes(directory: Path) -> dict[str, str]:
+    lock = json.loads((ROOT / "third_party/web-toolchain.lock.json").read_text(encoding="utf-8"))
+    if (lock.get("schema") != "cybersand-web-toolchain-lock-v1"
+        or lock["godot"]["version"] != GODOT_VERSION
+        or lock["emscripten"]["version"] != EMSCRIPTEN_VERSION
+        or lock["godot_cpp"]["revision"] != CPP_REV
+        or lock["scons"]["version"] != SCONS_VERSION):
+        raise RuntimeError("Web toolchain lock does not match the selected compiler/editor")
+    hashes = lock["godot"]["templates"]["files"]
+    for name, expected in hashes.items():
+        path = directory / name
+        if not path.is_file() or sha256(path) != expected:
+            raise RuntimeError(f"Pinned Web template missing or changed: {name}")
+    return hashes
+
+
+def write_goblin_entry(output_dir: Path, identity: dict, native_library: Path) -> None:
+    """Opt-in Goblin evaluator with a fresh, nonpersistent Godot filesystem.
+
+    Isolation is configured before Engine construction. The page shares the
+    exact exported application and runtime bytes; no separate simulation or
+    desktop provenance is invented. Profile admission remains in shared Godot.
+    """
+    html = (output_dir / "index.html").read_text(encoding="utf-8")
+    marker = "const engine = new Engine(GODOT_CONFIG);"
+    if html.count(marker) != 1:
+        raise RuntimeError("Official Web shell changed; isolated Goblin startup cannot be established")
+    provenance = {
+        "source_commit": identity["source_commit"], "source_tree": identity["source_tree"],
+        "source_dirty": identity["has_local_changes"], "platform": "web-" + identity["profile"],
+        "godot_sha256": sha256(output_dir / "index.wasm"),
+        "godot_side_sha256": sha256(output_dir / "index.side.wasm"),
+        "native_sha256": sha256(native_library), "rapier_sha256": identity["rapier_sha256"],
+        "application_inputs_sha256": identity["application_inputs_sha256"],
+    }
+    encoded = json.dumps(provenance, sort_keys=True, separators=(",", ":"))
+    bootstrap = (
+        "// Explicit isolated Goblin evaluator: no IDBFS mount or persisted drops.\n"
+        "GODOT_CONFIG.persistentPaths = [];\nGODOT_CONFIG.persistentDrops = false;\n"
+        "GODOT_CONFIG.serviceWorker = '';\nGODOT_CONFIG.args = ['--', '--web-goblin'];\n"
+        "Object.defineProperty(window, 'CyberSandGoblinBootstrap', {\n"
+        "  value: Object.freeze({schema:'cybersand-web-goblin-bootstrap-v1', isolated_memfs:true,\n"
+        f"    provenance:Object.freeze({encoded})}}),\n"
+        "  writable:false, configurable:false, enumerable:true\n});\n"
+    )
+    (output_dir / "goblin.html").write_text(html.replace(marker, bootstrap + marker), encoding="utf-8")
+
+
 def native_inputs() -> dict[str, str]:
     """Bind every native source/header, including inline implementations.
 
@@ -51,7 +99,8 @@ def native_inputs() -> dict[str, str]:
     for directory in ("native/include", "native/src", "godot/native_extension"):
         paths.update(path for path in (ROOT / directory).rglob("*")
                      if path.is_file() and path.suffix in {".h", ".hpp", ".cpp", ".inc"})
-    paths.update((ROOT / "tools/build_web.py", ROOT / "tools/web/build_profile.json"))
+    paths.update((ROOT / "tools/build_web.py", ROOT / "tools/web/build_profile.json",
+                  ROOT / "third_party/web-toolchain.lock.json"))
     return {path.relative_to(ROOT).as_posix(): sha256(path) for path in sorted(paths)}
 
 
@@ -93,7 +142,8 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
     files = staged_application_inputs(stage)
     status = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain=v1",
                              "--untracked-files=all", "--", "godot", "examples/worldgen",
-                             "tools/build_web.py", "tools/web/build_profile.json"],
+                             "tools/build_web.py", "tools/web/build_profile.json",
+                             "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
     # UID files are generated during editor scans, not authored source deltas.
     dirty_paths = [line for line in status.stdout.splitlines() if not line.endswith(".uid")]
@@ -320,6 +370,7 @@ def main() -> None:
         raise RuntimeError(f"Expected Godot {GODOT_VERSION}")
     if args.templates is None:
         parser.error("Set WEB_TEMPLATE_ROOT or --templates to extracted Godot 4.7 Web templates")
+    template_hashes = verified_template_hashes(args.templates)
     stage = stage_project(library, native_library, args.cellular_only, threaded)
     web_runtime_identity = write_runtime_identity(stage, library, args)
     output_dir = ROOT / "build" / ("web-threaded" if threaded else "web")
@@ -379,12 +430,15 @@ def main() -> None:
                 "application_inputs_sha256": application_identity["inputs_sha256"],
                 "application_source_manifest": "web-application-source.json",
                 "godot": GODOT_VERSION, "godot_cpp": CPP_REV,
+                "web_toolchain_lock_sha256": sha256(ROOT / "third_party/web-toolchain.lock.json"),
+                "web_template_sha256": template_hashes[f"web_dlink_{'' if threaded else 'nothreads_'}release.zip"],
                 "emscripten": "4.0.20", "profile": args.profile,
                 "native_worker_threads": "auto" if threaded else 1,
                 "auto_worker_policy": "logical<4:2; logical<12:4; otherwise:6",
                 "rapier": "disabled" if args.cellular_only else "0.35.2",
                 "rapier_sha256": None if args.cellular_only else artifact["sha256"],
                 "water_runtime": web_runtime_identity}
+    write_goblin_entry(output_dir, identity, exported_native)
     (output_dir / "build-info.json").write_text(json.dumps(identity, indent=2) + "\n")
     (output_dir / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"

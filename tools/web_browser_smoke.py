@@ -14,6 +14,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import threading
+import tempfile
 
 from package_web import verify_export
 from serve_web import WebHandler
@@ -38,12 +39,20 @@ def main() -> int:
     output.mkdir(parents=True,exist_ok=True)
     identity = verify_export(directory)
     (output/'served-build-info.json').write_text(json.dumps(identity,indent=2)+'\n')
+    # Concurrent compiler/export work must not replace PCK/WASM midway through
+    # a cold/warm qualification. Seal a private copy and verify it independently.
+    snapshot = tempfile.TemporaryDirectory(prefix='cybersand-browser-export-')
+    served = Path(snapshot.name)/'export'
+    shutil.copytree(directory,served)
+    if verify_export(served) != identity:
+        snapshot.cleanup()
+        raise ValueError('Export changed while preparing the browser source snapshot')
     access = (output/'http.log').open('w',encoding='utf-8')
     class LoggedHandler(WebHandler):
         def log_message(self, format, *values):
             access.write(f'{self.log_date_time_string()} {format % values}\n')
             access.flush()
-    server = ThreadingHTTPServer(('127.0.0.1',0),partial(LoggedHandler,directory=str(directory)))
+    server = ThreadingHTTPServer(('127.0.0.1',0),partial(LoggedHandler,directory=str(served)))
     thread = threading.Thread(target=server.serve_forever,daemon=True)
     thread.start()
     command = [shutil.which('node') or 'node',str(ROOT/'tools/web/browser_smoke.mjs'),
@@ -70,6 +79,7 @@ def main() -> int:
         server.server_close()
         thread.join(timeout=5)
         access.close()
+        snapshot.cleanup()
 
 
 if __name__ == '__main__': raise SystemExit(main())

@@ -8,6 +8,9 @@ const Clock = preload("res://scripts/persistent_area_clock.gd")
 const MAX_BATCH_BYTES := 3 * (Store.MAX_NATIVE_BYTES + Store.MAX_METADATA_BYTES)
 
 var _thread: Thread
+var _web_active := false
+var _web_complete := false
+var _web_result: Dictionary = {}
 var _store: RefCounted
 var _batch: Dictionary = {}
 var _queued: Dictionary = {}
@@ -18,7 +21,7 @@ var _metrics := {"started":0,"completed":0,"failed":0,"coalesced":0,"cancelled_r
 
 
 func busy() -> bool:
-	return _thread != null
+	return _thread != null or _web_active
 
 
 func request(priority: int = 0, reason: String = "background") -> Dictionary:
@@ -89,6 +92,14 @@ func start(store: RefCounted, next_state: Dictionary, updates: Dictionary, expec
 		"fence":immutable_fence.duplicate(true),"build_fence":build_fence,
 		"bytes":bytes,"started_usec":started,"detach_us":Time.get_ticks_usec()-started}
 	_store = store
+	if OS.has_feature("web"):
+		_web_active = true
+		_web_complete = false
+		_web_result = {}
+		_run_web.call_deferred()
+		_metrics.started += 1
+		_metrics.peak_batch_bytes = maxi(int(_metrics.peak_batch_bytes),bytes)
+		return {"ok":true,"snapshot_id":immutable_fence.snapshot_id,"batch_bytes":bytes,"detach_us":_batch.detach_us}
 	_thread = Thread.new()
 	var error := _thread.start(_run)
 	if error != OK:
@@ -120,11 +131,33 @@ func _run() -> Dictionary:
 	return result
 
 
+func _run_web() -> void:
+	var result := _run()
+	if result.get("ok",false):
+		var committed: Dictionary = await _store.flush_web_storage()
+		if not committed.get("ok",false):
+			result = committed
+			result["quarantined"] = true
+			result["publication_uncertain"] = true
+		else:
+			result["browser_storage"] = committed
+	_web_result = result
+	_web_complete = true
+
+
 func poll() -> Dictionary:
-	if _thread == null: return {"status":"idle"}
-	if _thread.is_alive(): return {"status":"running","snapshot_id":_batch.fence.snapshot_id,"batch_bytes":int(_batch.bytes)}
-	var value: Variant = _thread.wait_to_finish()
-	_thread = null
+	if not busy(): return {"status":"idle"}
+	var value: Variant
+	if _web_active:
+		if not _web_complete: return {"status":"running","snapshot_id":_batch.fence.snapshot_id,"batch_bytes":int(_batch.bytes)}
+		value = _web_result
+		_web_result = {}
+		_web_active = false
+		_web_complete = false
+	else:
+		if _thread.is_alive(): return {"status":"running","snapshot_id":_batch.fence.snapshot_id,"batch_bytes":int(_batch.bytes)}
+		value = _thread.wait_to_finish()
+		_thread = null
 	var result: Dictionary
 	if value is Dictionary:
 		result = value

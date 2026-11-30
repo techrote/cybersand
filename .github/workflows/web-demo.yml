@@ -11,6 +11,7 @@ on:
       - tools/web/**
       - tools/package_web.py
       - tools/serve_web.py
+      - third_party/web-toolchain.lock.json
       - godot/**
       - native/**
   pull_request:
@@ -21,6 +22,7 @@ on:
       - tools/web/**
       - tools/package_web.py
       - tools/serve_web.py
+      - third_party/web-toolchain.lock.json
       - godot/**
       - native/**
 
@@ -52,7 +54,7 @@ jobs:
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/cybersand-web-toolchain
-          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt') }}
+          key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
       - name: Prepare and verify pinned build dependencies
         run: |
           python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"

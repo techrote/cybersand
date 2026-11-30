@@ -58,6 +58,36 @@ class BuildIdentityTests(unittest.TestCase):
 
 
 class ProjectStagingTests(unittest.TestCase):
+    def test_isolated_goblin_shell_precedes_engine_and_preserves_normal_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            original = '<script>const GODOT_CONFIG = {};\nconst engine = new Engine(GODOT_CONFIG);</script>'
+            (root / "index.html").write_text(original)
+            (root / "index.wasm").write_bytes(b"\x00asmpinned-engine")
+            (root / "index.side.wasm").write_bytes(b"\x00asmpinned-engine-side")
+            native = root / "native.wasm"
+            native.write_bytes(b"\x00asmpinned-native")
+            identity = {"source_commit":"a"*40,"source_tree":"b"*40,"has_local_changes":True,
+                        "profile":"threaded","rapier_sha256":"c"*64,"application_inputs_sha256":"d"*64}
+            build.write_goblin_entry(root, identity, native)
+            html = (root / "goblin.html").read_text()
+            self.assertEqual((root / "index.html").read_text(), original)
+            self.assertLess(html.index("GODOT_CONFIG.persistentPaths = []"), html.index("new Engine("))
+            self.assertIn("GODOT_CONFIG.persistentDrops = false", html)
+            self.assertIn("GODOT_CONFIG.args = ['--', '--web-goblin']", html)
+            self.assertIn("writable:false, configurable:false", html)
+            self.assertIn('"platform":"web-threaded"', html)
+            self.assertIn('"source_dirty":true', html)
+            self.assertIn(build.sha256(native), html)
+            self.assertNotIn('replay_identity', html)
+
+    def test_changed_official_shell_refuses_unproven_goblin_isolation(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "index.html").write_text("<script>unexpectedEngineStart()</script>")
+            with self.assertRaisesRegex(RuntimeError, "isolated Goblin startup"):
+                build.write_goblin_entry(root, {}, root / "unused.wasm")
+
     def test_web_compiles_same_native_translation_units_as_desktop(self) -> None:
         desktop = (SOURCE_ROOT / "tools/build_native_extension.sh").read_text()
         files = re.findall(r'"\$project_root/([^"\n]+\.cpp)"', desktop)

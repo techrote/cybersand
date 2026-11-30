@@ -6,7 +6,7 @@ status: Current
 scope: Desktop, Web and native stage ordering, fixed quanta, failure behavior and permitted thread access
 keywords: [fixed tick, desktop worker, Web synchronous, Rapier order, character order, tick failure, backlog]
 related-documents: [data-ownership-and-lifetimes.md, determinism-and-boundary-transfers.md, rigid-body-and-cellular-coupling.md, ../operations/web-threading.md]
-last-reviewed: 2026-11-18
+last-reviewed: 2026-11-30
 ---
 
 # Simulation tick and threading
@@ -83,6 +83,22 @@ inside either owner's tick, without calling Godot APIs. Compatibility Web
 forces one cellular worker; threaded Web and native Auto select 2/4/6 at
 reported logical-processor thresholds 4 and 12. This is startup selection,
 not a live adaptive policy. See [Web profiles](../operations/web-threading.md).
+
+**WEB-RENAISSANCE-001 implementation (Draft/HOLD):** the modern Web host reuses
+`CyberSimulationWorker._worker_loop(true)` for exactly one owner turn per Main
+physics callback. Start, command draining, paused edits, candidate adoption,
+native ticks, failure quarantine and immutable publication use the desktop
+implementation. The Web owner creates no Godot pacing Thread; lockstep,
+persistent-area and physical replacement holds return without a busy wait or
+sleep. Hold timeout state survives between callbacks. Main services the owner
+before its own physical-session early returns, allowing stop/replacement
+handshakes to finish while paused. Desktop keeps its dedicated pacing Thread
+and wall-clock cadence. Native pool workers remain unable to call Godot APIs.
+
+The focused `test_web_synchronous_owner.gd` compares independently stepped real
+native worlds and checks paused edits, exactly one tick per callback, retained
+snapshot identity and stop. Forced-owner application regressions exercise the
+ordinary Main/Workbench paths, but actual browser execution is a separate gate.
 
 ## Current desktop worker loop
 
@@ -214,7 +230,17 @@ schedule, rewards or observation privileges, and does not migrate Web control.
 
 <a id="current-web-owner"></a>
 
-## Current Web owner: body, player and cellular update order
+## Web owner: body, player and cellular update order
+
+The modern shared Main introduced by WEB-RENAISSANCE-001 follows the shared
+worker order above: sampled character before cells, publication, then Main's
+ordinary guarded Rapier service. It does not inherit the historical Web
+controller's separate character-after-cells order. Synchronous execution reduces
+one ownership difference; it does not establish identical desktop/Web Rapier
+trajectories or a common deterministic replay contract.
+
+The following order applies only to the retained standalone reference scene
+`web_main.tscn`, not the modern default launcher:
 
 Source: [web_demo_controller `_physics_process`](../../godot/scripts/web_demo_controller.gd).
 
@@ -231,8 +257,9 @@ Web's callback waits for all native jobs. `_process` consumes terrain work and
 publishes display data at a separate cadence; a slow cellular tick can still
 block rendering. **Deferred:** fully asynchronous Web ownership.
 
-Desktop advances the character **before** cells; Web advances it **after**
-cells. Desktop does not share Web's continuous pending-terrain gate; its new
+Desktop and modern shared Web advance the character **before** cells; the
+reference Web controller advances it **after** cells. Desktop does not share
+the reference controller's continuous pending-terrain gate; its new
 articulated owners have the one-time installation fence described above. These schedules are
 not an equivalence guarantee; a common production order remains undecided.
 

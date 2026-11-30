@@ -380,8 +380,8 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 @onready var test_rigid_body_2: RigidBody2D = $RigidBodies/TestBody2
 @onready var test_rigid_body_3: RigidBody2D = $RigidBodies/TestBody3
 
-# Desktop construction samples the current native capacity before entering the
-# tree. The browser constructs its gameplay World in its synchronous controller.
+# Both platforms construct the accepted native gameplay World. The worker owns
+# it through either desktop pacing or bounded synchronous browser callbacks.
 var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(true)
 var gameplay_recorder = GameplayRecorder.new()
 var recording_button: Button
@@ -1842,6 +1842,12 @@ func recording_configuration() -> Dictionary:
 
 
 func toggle_gameplay_recording() -> void:
+	if OS.has_feature("web"):
+		var reason := "Native gameplay recording requires the desktop Workbench. Download start keeps a portable authored scene."
+		if shared_workbench != null: shared_workbench.refuse(reason)
+		else: microscenario_error = reason
+		_refresh_recording_button()
+		return
 	if gameplay_recorder.is_active():
 		var current_status: Dictionary = gameplay_recorder.status()
 		if bool(current_status.get("accepting", false)):
@@ -1866,6 +1872,11 @@ func toggle_gameplay_recording() -> void:
 
 func _refresh_recording_button() -> void:
 	if recording_button == null or (shared_workbench != null and not recording_button.is_visible_in_tree()):
+		return
+	if OS.has_feature("web"):
+		recording_button.disabled = true
+		recording_button.text = "Recording · desktop"
+		recording_button.tooltip_text = "Native gameplay recording requires the desktop Workbench. Browser authored starts can be downloaded from the editor."
 		return
 	var recorder_status: Dictionary = gameplay_recorder.status()
 	recording_button.disabled = bool(recorder_status.get("finalizing", false))

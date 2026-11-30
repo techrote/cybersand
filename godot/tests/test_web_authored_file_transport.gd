@@ -5,6 +5,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Baseline = preload("res://scripts/workbench_material_baseline.gd")
 const Generated = preload("res://scripts/workbench_generated_map.gd")
 const Strata = preload("res://scripts/depth/workbench_layer_document.gd")
+const Transfer = preload("res://scripts/web_file_transfer.gd")
 var checks := 0
 var failures: Array[String] = []
 
@@ -65,8 +66,34 @@ func run() -> void:
 	corrupt = bytes.duplicate()
 	corrupt[20] ^= 1
 	check(BrowserFiles.read_bytes(corrupt).has("error"),"Corrupt layered envelope refuses")
+	var temporary := Transfer.temporary_path()
+	var directory: String = temporary.path.trim_suffix(".json") + "-transport-test"
+	DirAccess.make_dir_recursive_absolute(directory)
+	var first := FileAccess.open(directory.path_join("scene.cybersand"),FileAccess.WRITE)
+	first.store_buffer(bytes)
+	first.close()
+	var second := FileAccess.open(directory.path_join("manifest.json"),FileAccess.WRITE)
+	var manifest := "{\"format\":\"portable-native-result\"}\n".to_utf8_buffer()
+	second.store_buffer(manifest)
+	second.close()
+	var zipped := Transfer.archive_flat_directory(directory)
+	if check(not zipped.has("error"),"Original native result collection packs into ZIP"):
+		var reader := ZIPReader.new()
+		if check(reader.open(zipped.path) == OK,"ZIP opens independently"):
+			check(reader.read_file("scene.cybersand") == bytes,"ZIP preserves every layered native scene byte")
+			check(reader.read_file("manifest.json") == manifest,"ZIP preserves exact original JSON bytes")
+			reader.close()
+		DirAccess.remove_absolute(zipped.path)
+	DirAccess.make_dir_recursive_absolute(directory.path_join("unexpected-child"))
+	check(Transfer.archive_flat_directory(directory).has("error"),"Unexpected nested export tree refuses")
+	DirAccess.remove_absolute(directory.path_join("unexpected-child"))
+	Transfer.remove_flat_directory(directory)
+	check(not DirAccess.dir_exists_absolute(directory),"Temporary result collection retires")
+	check(Transfer.temporary_path(".exe").has("error"),"Unsupported browser transport suffix refuses")
 	DirAccess.remove_absolute(path)
+	var leaked: Array[String] = []
 	for filename: String in DirAccess.get_files_at(Setup.DIRECTORY):
-		check(not filename.begins_with("setup-browser-import-"),"Imported temporary document is retired: " + filename)
+		if filename.begins_with("setup-browser-import-"): leaked.append(filename)
+	check(leaked.is_empty(),"Imported temporary documents retire: " + str(leaked))
 	print("WEB_AUTHORED_TRANSPORT: %d checks, %d failures" % [checks,failures.size()])
 	quit(0 if failures.is_empty() else 1)

@@ -21,12 +21,13 @@ static func request(owner: Node, accept: String, maximum: int,
 	owner.add_child(transfer)
 	platform.file_imported.connect(transfer._received)
 	platform.import_failed.connect(transfer._refused)
+	transfer._owns_request = true
 	var error: Error = platform.request_file_import(accept, maximum)
 	if error != OK:
+		transfer._owns_request = false
 		transfer._disconnect()
 		transfer.queue_free()
 		return error
-	transfer._owns_request = true
 	return OK
 
 
@@ -75,7 +76,7 @@ static func stage_bytes(bytes: PackedByteArray, suffix: String = ".json") -> Dic
 
 
 static func temporary_path(suffix: String = ".json") -> Dictionary:
-	if suffix not in [".json", ".cybersand", ".png"]: return {"error":"Unsupported browser file suffix."}
+	if suffix not in [".json", ".cybersand", ".png", ".zip", ".jsonl"]: return {"error":"Unsupported browser file suffix."}
 	var directory := "user://browser-import"
 	if DirAccess.make_dir_recursive_absolute(directory) != OK:
 		return {"error":"Cannot prepare the selected browser file."}
@@ -97,3 +98,49 @@ static func download_file(owner: Node, path: String, filename: String,
 	file.close()
 	if not complete: return ERR_FILE_CANT_READ
 	return platform.download_bytes(bytes, filename, mime)
+
+
+static func archive_flat_directory(directory: String) -> Dictionary:
+	# Batch results are a flat, bounded collection of existing desktop files.
+	# ZIP is transport only; source JSON, receipts and PNG bytes stay unchanged.
+	if not DirAccess.dir_exists_absolute(directory): return {"error":"Export directory is unavailable."}
+	if not DirAccess.get_directories_at(directory).is_empty(): return {"error":"Browser result export requires a flat file collection."}
+	var files := DirAccess.get_files_at(directory)
+	files.sort()
+	if files.is_empty() or files.size() > 256: return {"error":"Browser result export must contain 1–256 files."}
+	var total := 0
+	var lengths := {}
+	for name: String in files:
+		var file := FileAccess.open(directory.path_join(name),FileAccess.READ)
+		if file == null: return {"error":"Cannot read result file: " + name}
+		lengths[name] = file.get_length()
+		total += int(lengths[name])
+		file.close()
+		if total > Platform.MAX_IMPORT_BYTES: return {"error":"Browser result export exceeds the 64 MiB uncompressed budget. Export a smaller grid."}
+	var staged := temporary_path(".zip")
+	if staged.has("error"): return staged
+	var archive := ZIPPacker.new()
+	var error := archive.open(staged.path)
+	if error != OK: return {"error":"Cannot open browser result archive: " + error_string(error)}
+	for name: String in files:
+		var bytes := FileAccess.get_file_as_bytes(directory.path_join(name))
+		if bytes.size() != int(lengths[name]):
+			error = ERR_FILE_CANT_READ
+			break
+		error = archive.start_file(name)
+		if error != OK: break
+		error = archive.write_file(bytes)
+		var close_error := archive.close_file()
+		if error == OK: error = close_error
+		if error != OK: break
+	var close_error := archive.close()
+	if error == OK: error = close_error
+	if error != OK:
+		DirAccess.remove_absolute(staged.path)
+		return {"error":"Browser result archive failed: " + error_string(error)}
+	return {"path":staged.path,"files":files.size(),"uncompressed_bytes":total}
+
+
+static func remove_flat_directory(directory: String) -> void:
+	for name: String in DirAccess.get_files_at(directory): DirAccess.remove_absolute(directory.path_join(name))
+	DirAccess.remove_absolute(directory)

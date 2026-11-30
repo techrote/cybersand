@@ -54,6 +54,8 @@ var export_button := Button.new()
 var export_cancel := Button.new()
 var export_message := ""
 var export_destination := ""
+var _browser_export_path := ""
+var _browser_export_ready := false
 var settings := ConfigFile.new()
 var _saved_settings_text := ""
 var _settings_were_saved := false
@@ -1032,7 +1034,9 @@ func mount_provider_controls(column: VBoxContainer) -> void:
 	save.current_file = "cybersand-art-traffic.jsonl"
 	traffic_window.add_child(save)
 	save.file_selected.connect(_begin_traffic_export)
-	export_button.pressed.connect(func() -> void: save.popup_centered_ratio(0.7))
+	export_button.pressed.connect(func() -> void:
+		if OS.has_feature("web"): _begin_browser_traffic_export()
+		else: save.popup_centered_ratio(0.7))
 	actions.add_child(export_button)
 	export_cancel.text = "Cancel export"
 	export_cancel.disabled = true
@@ -1140,6 +1144,26 @@ func _begin_traffic_export(path: String) -> void:
 	export_message = "Exporting full session · Cancel export or Stop to interrupt" if err == OK else "Export refused (%d): %s" % [err,provider.export_message]
 	_set_traffic_path(export_message)
 
+func _begin_browser_traffic_export() -> void:
+	if provider.export_active: return
+	if _browser_export_ready:
+		var download_error: Error = preload("res://scripts/web_file_transfer.gd").download_file(self,_browser_export_path,"cybersand-art-traffic.jsonl","application/x-ndjson")
+		_set_traffic_path("Full redacted session download requested." if download_error == OK else "Browser download refused: " + error_string(download_error) + ". Browser exports are limited to 64 MiB.")
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+		_browser_export_ready = false
+		export_button.text = "Save full JSONL…"
+		return
+	var staged := preload("res://scripts/web_file_transfer.gd").temporary_path(".jsonl")
+	if staged.has("error"):
+		_set_traffic_path(str(staged.error))
+		return
+	_browser_export_path = staged.path
+	_begin_traffic_export(_browser_export_path)
+	if not provider.export_active:
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+
 func _poll_traffic_export() -> void:
 	if not provider.export_active: return
 	var progress: Dictionary = provider.poll_export()
@@ -1147,14 +1171,32 @@ func _poll_traffic_export() -> void:
 		var err := int(progress.get("error",FAILED))
 		export_message = "Full session export completed: "+export_destination if err == OK else "Export refused (%d). %s" % [err,provider.export_message]
 		if err == OK and not provider.export_message.is_empty(): export_message += " · "+provider.export_message
+		if not _browser_export_path.is_empty():
+			if err == OK:
+				# Start the browser download from a fresh explicit input event;
+				# asynchronous encoding may outlive the original click gesture.
+				_browser_export_ready = true
+				export_button.text = "Download prepared JSONL"
+				export_message = "Full redacted session is prepared. Click Download prepared JSONL to save it."
+			else:
+				DirAccess.remove_absolute(_browser_export_path)
+				_browser_export_path = ""
 	else:
 		var phase := "Verifying closed export" if progress.get("phase", "") == "verify" else "Exporting"
 		export_message = "%s · %.1f / %.1f MiB · Cancel export or Stop to interrupt" % [phase,float(progress.get("bytes",0))/1048576.0,float(progress.get("total",0))/1048576.0]
 	_set_traffic_path(export_message)
 
 func _cancel_traffic_export() -> void:
+	if _browser_export_ready:
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
+		_browser_export_ready = false
+		export_button.text = "Save full JSONL…"
 	if not provider.export_active: return
 	provider.cancel_export()
+	if not _browser_export_path.is_empty():
+		DirAccess.remove_absolute(_browser_export_path)
+		_browser_export_path = ""
 	export_message = provider.export_message if not provider.export_message.is_empty() else "Export cancelled; this export did not replace the destination."
 	_set_traffic_path(export_message)
 

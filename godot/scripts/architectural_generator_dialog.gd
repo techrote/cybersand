@@ -397,7 +397,7 @@ func _choose_file(action: String) -> void:
 			if staged.has("error"): _status.text = str(staged.error); return
 			if save_project(staged.path):
 				var error: Error = transfer.download_file(self,staged.path,"architectural-project.json","application/json")
-				_status.text = "Downloaded the complete embedded architectural project." if error == OK else "Browser download failed: " + error_string(error)
+				_status.text = "Download requested for the complete embedded architectural project." if error == OK else "Browser download failed: " + error_string(error)
 			DirAccess.remove_absolute(staged.path)
 		else:
 			var slot := _import_slot.get_selected_id()

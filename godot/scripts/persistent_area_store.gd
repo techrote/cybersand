@@ -27,6 +27,7 @@ const RECORD_KEYS := ["area_id", "generation", "incarnation", "mutation_generati
 	"physics_profile_sha256", "native_format_version", "physical_hash_version", "extent"]
 
 var _io: Object
+var _web_io: RefCounted
 var _profile_id := ""
 var _compatibility := ""
 var _manifest: Dictionary = {}
@@ -223,9 +224,13 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 	if _io != null: return _fail("This persistent profile owner is already open")
 	if not _identifier(profile_id) or compatibility.is_empty() or compatibility.length() > 256:
 		return _fail("Persistent profile identity or runtime compatibility is invalid")
-	if not ClassDB.class_exists("CyberPersistentAreaStorage"):
+	if OS.has_feature("web"):
+		if _web_io == null: return _fail("Browser profile requires an exclusively prepared IndexedDB owner")
+		_io = _web_io
+	elif not ClassDB.class_exists("CyberPersistentAreaStorage"):
 		return _fail("This native runtime does not provide persistent-area storage")
-	_io = ClassDB.instantiate("CyberPersistentAreaStorage")
+	else:
+		_io = ClassDB.instantiate("CyberPersistentAreaStorage")
 	var locked: Dictionary = _io.call("acquire", absolute_path)
 	if not locked.get("ok", false):
 		_io = null
@@ -274,7 +279,9 @@ func open_profile(absolute_path: String, profile_id: String, compatibility: Stri
 
 func close_profile() -> void:
 	if _io != null: _io.call("close_profile")
+	elif _web_io != null: _web_io.call("close_profile")
 	_io = null
+	_web_io = null
 	_manifest = {}
 	_previous = {}
 	_current_bytes = PackedByteArray()
@@ -283,6 +290,21 @@ func close_profile() -> void:
 	_pending = {}
 	_last_commit = {}
 	_quarantined = false
+
+
+func prepare_web_profile(absolute_path: String) -> Dictionary:
+	if not OS.has_feature("web"): return _fail("Browser profile preparation requires the Web runtime")
+	if _io != null or _web_io != null: return _fail("A persistent profile owner is already present")
+	_web_io = preload("res://scripts/web_persistent_storage.gd").new()
+	var result: Dictionary = await _web_io.prepare_open(absolute_path)
+	if not result.get("ok",false): _web_io = null
+	return result
+
+
+func flush_web_storage() -> Dictionary:
+	if not OS.has_feature("web"): return {"ok":true,"platform":"desktop"}
+	if _io == null or _web_io == null or _io != _web_io: return _fail("Browser persistence has no exclusive storage owner")
+	return await _web_io.flush()
 
 
 func set_test_fault(phase: String) -> void:
