@@ -10,6 +10,11 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+## Pixelboats and generic hydromechanics
+
+The **PIXELBOATS-001 Draft/HOLD candidate** adds an ordinary Workbench motorboat and real native Water forcing. Start with the [boating guide](operations/pixelboats-evaluation.md), [shared-host contract](systems/pixelboats.md), [generic rigid-body hydromechanics](systems/rigid-body-hydromechanics.md), and [dated implementation evidence](audits/2026-11-30-pixelboats-001/record.md). Graphical qualification and physical owner acceptance remain separate.
+
+
 **RAMCACHE and Strata accepted-feature integration:** [mission boundaries, native custody, qualification and portable delivery](operations/ramcache-strata-integration.md), [RAMCACHE controls](operations/persistent-area-ramcache-evaluation.md), and [Strata Optics Lab](operations/strata-optics-evaluation.md). The owner accepted both original evaluators; final integrated evidence remains source-specific. Classic stays default; ObjectShard M4 and ongoing PUBPRES are excluded.
 
 ## Persistent authored areas · GEN-006

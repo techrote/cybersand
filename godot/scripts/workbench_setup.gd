@@ -5,6 +5,8 @@ const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
+const Pixelboats = preload("res://scripts/pixelboats_config.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const BARREL := "reference_barrel"
 const RESPONSES := ["LA-SELECTIVE", "LA", "LA-EVENT-OFF", "RFT"]
 # The first nine are the powders a 4 x 24 source may emit; later entries are
@@ -504,8 +506,17 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 		return "Saved actor orientation must be finite and between -180 and 180 degrees."
 	if not spawn_inside(model,point(a.spawn),deg_to_rad(float(a.get("spawn_rotation_degrees",0.0))),size):
 		return "Place the whole body inside the canvas."
-	if not _keys(a.options,DEFAULT_OPTIONS.keys()):
+	if not a.options is Dictionary or not _keys(a.options,DEFAULT_OPTIONS.keys() \
+			+ (["boat"] if a.options.has("boat") else []) \
+			+ (["hydromechanics"] if a.options.has("hydromechanics") else [])):
 		return "Missing or unknown body settings."
+	if a.options.has("boat"):
+		if StringName(model) not in BoatProfile.IDS: return "Boat propulsion tuning requires a motorboat."
+		var boat_error := BoatProfile.validate_boat(a.options.boat)
+		if not boat_error.is_empty(): return boat_error
+	if a.options.has("hydromechanics"):
+		var hydro_error := BoatProfile.validate_hydro(a.options.hydromechanics)
+		if not hydro_error.is_empty(): return hydro_error
 	for key: String in DEFAULT_OPTIONS:
 		var low := 5.0 if key == "budget" else (1.0 if key == "boost_multiplier" else (0.01 if key in ["mass_multiplier","inertia_multiplier"] else 0.0))
 		var high := 80.0 if key == "budget" else (8.0 if key == "boost_multiplier" else 64.0)
@@ -570,6 +581,7 @@ static func _stamp_material(value: Variant) -> bool:
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
+			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else [])) \
 			or not _integer(value.version,2,2):
 		return "Unsupported starting setup format."
@@ -614,6 +626,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has("ambient_authoring"):
 		var library_error: String = AmbientAuthoring.validate(value.ambient_authoring)
 		if not library_error.is_empty(): return "Ambient profile library: " + library_error
+	if value.has(Pixelboats.KEY):
+		var boating_error := Pixelboats.validate(value[Pixelboats.KEY])
+		if not boating_error.is_empty(): return boating_error
 	if value.has(EQUIPMENT_KEY):
 		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
 		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
@@ -776,4 +791,5 @@ static func read_named(label: String) -> Dictionary:
 		setup_data[EQUIPMENT_KEY] = Equipment.canonical(setup_data[EQUIPMENT_KEY])
 	if setup_data.has("ambient_authoring"):
 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
+	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
 	return {"setup":setup_data}

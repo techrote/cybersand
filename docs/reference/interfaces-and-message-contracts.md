@@ -11,6 +11,11 @@ last-reviewed: 2026-11-27
 
 # Interfaces and message contracts
 
+## Pixelboats and bounded Water forcing
+
+The [Pixelboats contract](../systems/pixelboats.md) adds copied `queue_water_driver(settings, expected_generation) -> request_id` admission through the existing worker. A positive ID means queued, not applied. `lab_context.water_driver.receipt` acknowledges native application with the same request and World generation. `set_water_driver`, `get_water_driver` and owner-only `water_driver_before_tick` configure, observe and apply bounded retained Wave Flow impulses. The [generic hydromechanics schema](../systems/rigid-body-hydromechanics.md) is optional per physical owner; existing owners retain their admitted response. No C ABI or material wire version changes.
+
+
 The opt-in [GEN-006 persistent-area interface](../systems/persistent-authored-areas.md) adds `capture_workbench_continuation`, private prepared continuation capture and bounded advance to `CyberDemoBridge`, plus `CyberPersistentAreaStorage` for locked immutable-file/manifest transactions. `simulation_worker.persistent_request/persistent_poll` admits one operation lease and copied result at a time. A nonzero-tick `workbench_continuation` receipt binds the source checkpoint, current full state, original construction definition and session/area/generation/operation identity. Ordinary `applied_run` and strict host evidence admission remain distinct. No C ABI, World capacity or native save-format version changes.
 
 The [AMBIENT-002 successor](../systems/ambient-living-inhabitants.md) adds strict

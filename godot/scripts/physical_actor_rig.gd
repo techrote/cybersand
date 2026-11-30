@@ -28,6 +28,8 @@ const PlayerAcrobat = preload("res://scripts/player_acrobat_controller.gd")
 const FlightProfile = preload("res://scripts/physical_flight_profile.gd")
 const FlightController = preload("res://scripts/physical_flight_controller.gd")
 const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
+const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
+const BoatController = preload("res://scripts/pixelboat_controller.gd")
 
 var rig_id: StringName = &""
 var actor_slot: int = 0
@@ -103,6 +105,10 @@ var _player_free_joints: Dictionary = {}
 var _flight_controller: RefCounted
 var _flight_capabilities: Dictionary = {}
 var _flight_mode_name: String = "passive_no_lease"
+var _boat_controller: RefCounted
+var _hydro_observation: Dictionary = {}
+var _hydro_received_step: int = -1000
+var _boat_state: Dictionary = {}
 
 
 static func validate_definition(definition: Dictionary) -> String:
@@ -298,9 +304,11 @@ static func valid_action(action: Dictionary) -> bool:
 
 static func valid_review_options(options: Dictionary) -> bool:
 	if options.is_empty(): return true # Retained RFT reference authoring.
-	if options.size()<4 or options.size()>7: return false
+	if options.size()<4 or options.size()>9: return false
 	for key: Variant in options:
-		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier"]: return false
+		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics"]: return false
+	if options.has("boat") and not BoatProfile.validate_boat(options.boat).is_empty(): return false
+	if options.has("hydromechanics") and not BoatProfile.validate_hydro(options.hydromechanics).is_empty(): return false
 	if not options.get("response") is String or options.response not in ["LA","LA-EVENT-OFF","LA-SELECTIVE","RFT"]: return false
 	for key: String in ["budget","mass_multiplier","inertia_multiplier"]:
 		if not _finite_number(options.get(key)): return false
@@ -331,6 +339,8 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	var passive: bool = definition.get("id") == &"reference_barrel"
 	if not valid_review_options(review_options) or (not review_options.is_empty() and review_fleet_index==-1 and not passive and not workbench_physical):
 		return ERR_INVALID_DATA
+	if review_options.has("boat") and StringName(str(definition.get("id",""))) not in BoatProfile.IDS:
+		return ERR_INVALID_DATA
 	if workbench_physical:
 		# Only the exact prepared catalogue body may receive Workbench tuning.
 		# This flag does not admit arbitrary geometry or forge a compound hull.
@@ -346,7 +356,7 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		var expected: Dictionary = ReviewFleet.definition(review_fleet_index)
 		expected["equipment_managed"]=true
 		if definition!=expected: return ERR_INVALID_DATA
-	elif definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
+	elif not workbench_physical and definition.parts.any(func(part: Dictionary) -> bool: return str(part.get("shape","rectangle"))=="rectangle_union"):
 		# Other actor owners must explicitly select the matching compound native
 		# publication path before they may construct a compound body.
 		return ERR_UNAVAILABLE
@@ -383,6 +393,17 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 	_part_defs = _definition.parts
 	_player_controller = null
 	_flight_controller = null
+	_boat_controller = null
+	_hydro_observation.clear()
+	_hydro_received_step = -1000
+	_boat_state.clear()
+	if StringName(str(definition.id)) in BoatProfile.IDS:
+		if not workbench_physical:
+			fault="Motorboat requires the shared Workbench's native hydromechanical coupling."
+			return ERR_UNAVAILABLE
+		_boat_controller=BoatController.new()
+		if not _boat_controller.configure(review_options.get("boat",definition.boat)):
+			return ERR_INVALID_DATA
 	_flight_capabilities.clear()
 	_flight_mode_name = "passive_no_lease"
 	if _definition.has("flight_profile"):
@@ -710,6 +731,9 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 	if _flight_controller != null:
 		_advance_flight(action, delta, allowed)
 		return
+	if _boat_controller != null:
+		_advance_boat(action, delta, allowed)
+		return
 	if not is_finite(delta) or delta <= 0.0:
 		cancel()
 		refresh_observation()
@@ -847,9 +871,37 @@ func _advance_flight(action: Dictionary, delta: float, allowed: bool) -> void:
 
 
 func complete_step() -> void:
-	if _flight_controller != null and not _parts.is_empty():
+	if (_flight_controller != null or _boat_controller != null) and not _parts.is_empty():
 		PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(), Vector2.ZERO)
 		PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(), 0.0)
+
+
+func accept_hydromechanical_observation(value: Dictionary) -> void:
+	# Called by the ordinary main-thread bridge only after its complete response
+	# identity/sample/geometry validation. This carries values, never World access.
+	_hydro_observation=value.duplicate(true)
+	_hydro_received_step=_tick
+
+
+func _advance_boat(action: Dictionary, delta: float, allowed: bool) -> void:
+	if not is_finite(delta) or delta<=0.0 or delta>MAX_DELTA or not allowed or not valid_action(action):
+		cancel()
+		refresh_observation()
+		return
+	_refresh_states()
+	if not fault.is_empty(): return
+	_tick+=1
+	_action=action.duplicate(true)
+	var wetness: float = float(_hydro_observation.get("propulsor_wetness",0.0)) if _tick-_hydro_received_step<=2 else 0.0
+	_boat_state=_boat_controller.advance(action,_transforms[0].get_rotation(),_definition.propulsor_mount,wetness,delta)
+	_last_impulse=Vector2(_boat_state.force)*delta
+	_last_torque_impulse=float(_boat_state.torque)*delta
+	_last_energy_used=0.0
+	PhysicsServer2D.body_set_constant_force(_parts[0].get_rid(),Vector2(_boat_state.force))
+	PhysicsServer2D.body_set_constant_torque(_parts[0].get_rid(),float(_boat_state.torque))
+	_sense()
+	_publish_observation()
+	queue_redraw()
 
 
 func _apply_locomotion(family: String, buttons: Vector3i, dt: float, effort: float) -> void:
@@ -1749,6 +1801,9 @@ func _publish_observation() -> void:
 		"thruster_levels": _thruster_levels, "thrust_weights": _thrust_weights.duplicate(),
 		"applied_torque_impulse": _last_torque_impulse, "energy_used": _last_energy_used,
 		"ray_queries": _ray_count, "movement_limited": _movement_limited, "fault": fault}
+	if _boat_controller != null:
+		_observation["boat"]=_boat_state.duplicate(true)
+		_observation["hydromechanics"]=_hydro_observation.duplicate(true)
 	_observation.merge(_sensors)
 	if _player_controller != null:
 		_observation["player_movement"] = _player_controller.observation()
@@ -2019,6 +2074,12 @@ func cancel() -> void:
 	# Revocation discards future work/charge; it never performs a release action,
 	# erases momentum, resets a spring, or launches a charged leap.
 	charge = 0.0
+	if _boat_controller != null:
+		_boat_controller.cancel()
+		complete_step()
+		_boat_state.clear()
+		_last_impulse=Vector2.ZERO
+		_last_torque_impulse=0.0
 	if _flight_controller != null:
 		_flight_controller.cancel()
 		complete_step()

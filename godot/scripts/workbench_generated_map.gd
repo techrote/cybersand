@@ -192,4 +192,5 @@ static func read_named(label: String) -> Dictionary:
 		setup.edits[index] = Array(PackedInt32Array(setup.edits[index]))
 	for actor: Dictionary in setup.actors:
 		Setup.canonical_actor_numbers(actor)
+	if setup.has(Setup.Pixelboats.KEY): setup[Setup.Pixelboats.KEY] = Setup.Pixelboats.canonicalize(setup[Setup.Pixelboats.KEY])
 	return {"generated":true,"setup":setup,"generation":generation}

@@ -507,6 +507,11 @@ var _workbench_equipment := preload("res://scripts/workbench_liquid_equipment.gd
 # exclusive owner at the next tick boundary; the native receipt is published.
 var _water_spray_requests: Array = []
 var _water_spray_receipt: Dictionary = {}
+# PIXELBOATS: copied, generation-bound Water forcing commands. Admission is
+# distinct from native application; the published request ID acknowledges it.
+var _water_driver_requests: Array[Dictionary] = []
+var _water_driver_receipt: Dictionary = {}
+var _water_driver_request_serial: int = 0
 var _workbench_step_serial: int = 0
 var _workbench_completed_sample: int = -1
 var _workbench_result: Dictionary = {}
@@ -749,6 +754,8 @@ func _commit_controlled_liquid_candidate(bridge: Variant, token: int, request_re
 		# commands queued for the previous World are discarded here.
 		_workbench_equipment_commands.clear()
 		_workbench_equipment.reset()
+		_water_driver_requests.clear()
+		_water_driver_receipt = {}
 		_published_physics_snapshot = null
 		_workbench_result = {}
 		_workbench_consumed_sample = {}
@@ -1731,7 +1738,8 @@ func _workbench_owner_work_pending(pause_request: bool, settings_revision: int,
 			or not _pending_emissions.is_empty() or not _pending_cell_emissions.is_empty()
 			or not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty()
 			or not _workbench_source_commands.is_empty() or not _workbench_equipment_commands.is_empty()
-			or not _water_spray_requests.is_empty() or not _paint_pending.is_empty() or not _art_pending.is_empty()
+			or not _water_spray_requests.is_empty() or not _water_driver_requests.is_empty() \
+			or not _paint_pending.is_empty() or not _art_pending.is_empty()
 			or (not _material_capture_request.is_empty() and _material_capture_result.is_empty())
 			or _render_full_refresh_requested or not _engine_lab_sample_wake
 			or _engine_lab_pixel_interval_usec != pixel_interval_usec
@@ -1893,6 +1901,34 @@ func queue_water_spray(settings: Dictionary) -> bool:
 	_mutex.unlock()
 	return ok
 
+func queue_water_driver(settings: Dictionary, expected_generation: int = -1) -> int:
+	# Only scalar/native-value settings cross the mailbox: no scene objects or
+	# unbounded nested payloads. Native validates ranges and the actual Water law.
+	if settings.size() > 7: return 0
+	for key: Variant in settings:
+		if not key is String or key not in ["enabled","region","period_ticks","amplitude","current","restart"]:
+			return 0
+		var value: Variant = settings[key]
+		if key in ["enabled","restart"] and not value is bool: return 0
+		if key == "region" and not value is Rect2i: return 0
+		if key == "period_ticks" and not value is int: return 0
+		if key in ["amplitude","current"] and (not (value is int or value is float) or not is_finite(float(value))):
+			return 0
+	_mutex.lock()
+	var admitted := _running and not _simulation_failed and not _persistent_lease \
+		and _workbench_extent != Vector2i.ZERO and not _world_change_inflight and not _reset_requested \
+		and _prepared_physical_publication.is_empty() and _lab_request.is_empty() \
+		and _water_driver_requests.size() < 8 \
+		and (expected_generation < 0 or expected_generation == _world_generation)
+	var request_id := 0
+	if admitted:
+		_water_driver_request_serial += 1
+		request_id = _water_driver_request_serial
+		_water_driver_requests.append({"request_id":request_id,"world_generation":_world_generation,
+			"settings":settings.duplicate()})
+	_mutex.unlock()
+	return request_id
+
 func queue_workbench_source(origin: Vector2i, material: int, command: String) -> bool:
 	_mutex.lock()
 	var ok := not _persistent_lease and _workbench_extent != Vector2i.ZERO and _prepared_physical_publication.is_empty() and _lab_request.is_empty() and _workbench_source_commands.size() < 8
@@ -1967,6 +2003,12 @@ func _capture_workbench_result() -> void:
 
 func _interstitial_workbench_response(sample: int) -> bool:
 	if not _workbench_result.get("valid",false) or _workbench_display.is_empty(): return false
+	# An accepted moving hull can change retained Water flux without changing
+	# material occupancy. Transport that reaction in a real semantic tick before
+	# offering another Rapier-only completion against the older water state.
+	if _world.has_method(&"get_water_driver") \
+			and int(_world.get_water_driver().get("wake",{}).get("last_changed_faces",0)) > 0:
+		return false
 	var rows: Array = _workbench_result.get("rows",[])
 	if rows.is_empty(): return false
 	for row: Dictionary in rows:
@@ -1979,7 +2021,8 @@ func _interstitial_workbench_response(sample: int) -> bool:
 			return false
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
-		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty()
+		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
+		and _water_driver_requests.is_empty()
 	_mutex.unlock()
 	return clear
 
@@ -1999,10 +2042,21 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 		for request: Dictionary in _water_spray_requests:
 			_water_spray_receipt = _world.set_water_spray(request)
 		_water_spray_requests.clear()
+	for request: Dictionary in _water_driver_requests:
+		var receipt := {"accepted":false,"refusal":"Water forcing is unavailable on this backend."}
+		if int(request.world_generation) != _world_generation:
+			receipt.refusal = "The Water forcing request belongs to a retired World."
+		elif _world.has_method(&"set_water_driver"):
+			receipt = _world.set_water_driver(request.settings)
+		receipt["request_id"] = int(request.request_id)
+		receipt["world_generation"] = int(request.world_generation)
+		_water_driver_receipt = receipt.duplicate(true)
+	_water_driver_requests.clear()
 	if not paused:
 		_workbench_source.before_tick(_world,sample)
 		_workbench_equipment.before_tick(_world)
 		if _world.has_method(&"water_spray_before_tick"): _world.water_spray_before_tick()
+		if _world.has_method(&"water_driver_before_tick"): _world.water_driver_before_tick()
 		if not _paused and not _workbench_emitters.is_empty():
 			var serial := int(sample.states[10]) if not sample.states.is_empty() else -1
 			var matched: Array = []
@@ -2576,6 +2630,7 @@ func persistent_request(request: Dictionary) -> Dictionary:
 		elif not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 				or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 				or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
+				or not _water_driver_requests.is_empty() \
 				or not _pending_player_environment_profile.is_empty():
 			reason = "Wait for admitted host commands to reach their native boundary."
 			retryable = true
@@ -2646,10 +2701,13 @@ func _persistent_capture_refusal() -> String:
 			_actor_session.active(),_sampled_character_enabled,_rigid_body_states.size(),_workbench_sample.get("bodies",[]).size()]
 	if bool(_workbench_source.receipt().get("armed",false)) or _workbench_equipment.configured:
 		return "Host emitters and liquid equipment pin this area; their continuation is unsupported."
+	if _world.has_method(&"get_water_driver") and bool(_world.get_water_driver().get("settings",{}).get("enabled",false)):
+		return "The active wave/current driver pins this area; turn it off before persistent travel."
 	_mutex.lock()
 	var queued := not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 		or not _workbench_emitters.is_empty() or not _workbench_source_commands.is_empty() \
 		or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
+		or not _water_driver_requests.is_empty() \
 		or not _pending_player_environment_profile.is_empty() or _legacy_edits_pending_locked() \
 		or _paint_holds_slot_locked() or _art_holds_slot_locked() or _material_capture_holds_slot_locked()
 	_mutex.unlock()
@@ -4696,6 +4754,11 @@ func _publish_snapshot(
 			var spray: Dictionary = _world.get_water_spray()
 			spray["receipt"] = _water_spray_receipt.duplicate(true)
 			snapshot.lab_context["water_spray"] = spray
+		if _world.has_method(&"get_water_driver"):
+			var driver: Dictionary = _world.get_water_driver()
+			driver["receipt"] = _water_driver_receipt.duplicate(true)
+			driver["world_generation"] = _world_generation
+			snapshot.lab_context["water_driver"] = driver
 		if _world.has_method(&"get_wave_flow_status"):
 			snapshot.lab_context["wave_flow"] = _world.get_wave_flow_status()
 	# Finish all native observations before either mailbox exposes a healthy

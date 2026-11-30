@@ -1,0 +1,365 @@
+extends SceneTree
+
+# Executes the ordinary Workbench, native worker, real Rapier space, keyboard
+# command path, prepared replacements and painting. Only OS focus is supplied
+# in headless mode; no body state, Water sample or force response is fabricated.
+const Config = preload("res://scripts/pixelboats_config.gd")
+const Scenes = preload("res://scripts/pixelboats_scenes.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
+const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
+
+class FocusHost extends "res://scripts/main.gd":
+	var test_focus := true
+	func _actor_window_has_focus() -> bool:
+		return test_focus and (DisplayServer.get_name() == "headless" or super._actor_window_has_focus())
+
+var host: Control
+var ui: Control
+var checks := 0
+var failures: Array[String] = []
+var phases: Array[Dictionary] = []
+var screenshots: Array[Dictionary] = []
+var samples: Array[Dictionary] = []
+var start_usec := 0
+var _sample_tick := -1
+var _sampling := false
+var _paint_events := 0
+var output := ""
+var saved_name := ""
+var saved_path := ""
+var max_frame_gap_usec := 0
+var _previous_frame_usec := 0
+var _native_sha256 := ""
+
+func _initialize() -> void:
+	start_usec = Time.get_ticks_usec()
+	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+	_native_sha256 = FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary)
+	output = OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")
+	if not output.is_empty(): DirAccess.make_dir_recursive_absolute(output)
+	run.call_deferred()
+
+func _process(_delta: float) -> bool:
+	var now := Time.get_ticks_usec()
+	if _previous_frame_usec > 0: max_frame_gap_usec = maxi(max_frame_gap_usec,now-_previous_frame_usec)
+	_previous_frame_usec = now
+	if _sampling and host != null and host.physical_actor_session != null and physical_tick() != _sample_tick:
+		_sample_tick = physical_tick()
+		var state: Dictionary = ui.body_state(1)
+		var observed: Dictionary = ui.actor_observation(1)
+		var hydro: Dictionary = observed.get("hydromechanics",{})
+		var boat: Dictionary = observed.get("boat",{})
+		samples.append({"native_tick":native_tick(),"physical_tick":physical_tick(),"elapsed_usec":now-start_usec,
+			"position":state.get("position",Vector2.ZERO),"velocity":state.get("linear_velocity",Vector2.ZERO),
+			"angle":state.get("rotation",0.0),"angular_velocity":state.get("angular_velocity",0.0),
+			"wet_area":hydro.get("wet_area",0.0),"buoyancy":hydro.get("buoyancy_impulse",Vector2.ZERO),
+			"resistance":hydro.get("resistance_impulse",Vector2.ZERO),"propulsor_wetness":boat.get("wetness",0.0),
+			"throttle":boat.get("throttle",0.0),"force":boat.get("force",Vector2.ZERO),
+			"driver_ticks":host.tower_context.get("water_driver",{}).get("ticks",0)})
+	return false
+
+func check(ok: bool, label: String) -> bool:
+	checks += 1
+	if not ok:
+		failures.append(label)
+		push_error("PIXELBOATS: "+label)
+	return ok
+
+func native_tick() -> int:
+	return int(host.latest_snapshot.tick_index) if host != null and host.latest_snapshot != null else -1
+
+func physical_tick() -> int:
+	return host.physical_actor_session.tick if host != null and host.physical_actor_session != null else -1
+
+func installed() -> bool:
+	return ui != null and not ui.applied.is_empty() and not ui.busy() \
+		and host.pending_microscenario_apply.is_empty() and not ui.pixelboats.pending()
+
+func until(predicate: Callable, label: String) -> bool:
+	var deadline := Time.get_ticks_msec()+Watchdogs.milliseconds("operation_seconds")
+	var next_report := Time.get_ticks_msec()+10000
+	while Time.get_ticks_msec() < deadline:
+		if predicate.call(): return true
+		if host != null and host.simulation_worker != null and host.simulation_worker.has_failed(): break
+		if Time.get_ticks_msec() >= next_report:
+			print("PIXELBOATS_WAIT ",label," ",JSON.stringify({"native_tick":native_tick(),"physical_tick":physical_tick(),
+				"status":ui.message if ui != null else "opening","error":host.microscenario_error if host != null else "",
+				"driver":host.tower_context.get("water_driver",{}) if host != null else {}}))
+			next_report += 10000
+		await process_frame
+	return check(false,label+" / "+str(ui.message if ui != null else "no Workbench")+" / "+str(host.microscenario_error if host != null else "no host"))
+
+func key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+func release_keys() -> void:
+	for code: Key in [KEY_A,KEY_D,KEY_Q,KEY_E,KEY_SHIFT]: key(code,false)
+
+func phase(label: String, ticks: int) -> bool:
+	var native_begin := native_tick()
+	var physical_begin := physical_tick()
+	var begun := Time.get_ticks_usec()
+	var sample_begin := samples.size()
+	var begin: Dictionary = ui.body_state(1)
+	var passed := await until(func() -> bool: return native_tick() >= native_begin+maxi(1,ticks-1) \
+		and physical_tick() >= physical_begin+ticks,label)
+	var elapsed := Time.get_ticks_usec()-begun
+	var end: Dictionary = ui.body_state(1)
+	var observed: Dictionary = ui.actor_observation(1)
+	var row := {"label":label,"passed":passed,"elapsed_usec":elapsed,"native_steps":native_tick()-native_begin,
+		"physical_steps":physical_tick()-physical_begin,"semantic_steps_per_second":float(native_tick()-native_begin)*1000000.0/maxf(1.0,float(elapsed)),
+		"render_fps":Engine.get_frames_per_second(),"frame_ms":host.frame_time_ms,"upload_ms":host.upload_time_ms,
+		"memory_static_bytes":OS.get_static_memory_usage(),"begin":begin,"end":end,"observation":observed,
+		"sample_begin":sample_begin,"sample_end":samples.size(),"driver":host.tower_context.get("water_driver",{}).duplicate(true)}
+	phases.append(row)
+	if not passed: return false
+	check(Vector2(end.get("position",Vector2.INF)).is_finite() and Vector2(end.get("linear_velocity",Vector2.INF)).is_finite(),label+": finite authoritative body state")
+	check(str(observed.get("fault","")).is_empty(),label+": no actor fault")
+	check(str(host.tower_context.get("workbench_refusal","")).is_empty(),label+": no native coupling refusal")
+	return true
+
+func capture(label: String) -> void:
+	if output.is_empty() or DisplayServer.get_name() == "headless": return
+	await RenderingServer.frame_post_draw
+	var path := output.path_join(label+".png")
+	if check(root.get_texture().get_image().save_png(path)==OK,"graphical framebuffer "+label):
+		screenshots.append({"path":path,"native_tick":native_tick(),"physical_tick":physical_tick()})
+
+func _static_contracts() -> void:
+	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+	var policy: PackedInt32Array = bridge.default_liquid_policy()
+	check(Config.MODEL in Catalog.ids() and Catalog.supports(Config.MODEL,"human"),"boat is an ordinary piloted catalogue model")
+	check(Catalog.proxy_count(Config.MODEL)==6 and Catalog.part_count(Config.MODEL)==1,"compound hull reserves six masks for one rigid body")
+	for spec: Dictionary in Config.SCENES:
+		var candidate := Scenes.create(str(spec.id),policy)
+		check(Setup.validate(candidate).is_empty(),"authored scene validates: "+str(spec.id))
+		check(candidate.actors[0].model==Config.MODEL and candidate.selected==1,"scene selects its real boat: "+str(spec.id))
+		var recipe := Setup.rectangles(candidate)
+		check(not recipe.has("error") and recipe.runs.size()/5 <= Setup.MAX_RUNS,"bounded material recipe: "+str(spec.id))
+		check(Config.validate(JSON.parse_string(JSON.stringify(candidate.pixelboats))).is_empty(),"saved boating configuration round trip: "+str(spec.id))
+	for spec: Dictionary in Config.SEAS:
+		var profile := Config.with_sea(Config.defaults(),str(spec.id))
+		check(Config.validate(profile).is_empty(),"bounded sea profile: "+str(spec.id))
+	var invalid := Config.defaults()
+	invalid.amplitude = 60.0
+	invalid.current = -10.0
+	check(not Config.validate(invalid).is_empty(),"oversized combined wave/current forcing refused")
+	var invalid_actor := Scenes.create("flotation",policy)
+	invalid_actor.actors[0].options["hydromechanics"] = {"density":0.02,"drag":NAN,"slam":1.0}
+	check(not Setup.validate(invalid_actor).is_empty(),"non-finite hydromechanics refused before owner replacement")
+
+func _load(scene: String, settings: Dictionary = {}) -> bool:
+	release_keys()
+	_sampling = false
+	if not check(ui.pixelboats.load_scene(scene,settings),"request ordinary boating scene: "+scene): return false
+	if not await until(installed,"prepared boat and native driver acknowledged: "+scene): return false
+	check(host.paused,"authored scene starts paused: "+scene)
+	check(bool(host.tower_context.get("water_spray",{}).get("settings",{}).get("enabled",false)),"boating start acknowledges physical impact spray: "+scene)
+	check(ui.pilot_id()==1 and ui.pilot_slot>=0,"boat owns explicit human pilot: "+scene)
+	check(host.physical_actor_session.bridge.get_script()==preload("res://scripts/workbench_physics_bridge.gd"),"ordinary shared Rapier bridge: "+scene)
+	_sample_tick = -1
+	_sampling = true
+	await process_frame
+	return true
+
+func _flotation_and_drive() -> bool:
+	if not await _load("flotation"): return false
+	if not check(ui.toggle_pause(),"play calm Water"): return false
+	if not await phase("calm-water settling",180): return false
+	var rest: Dictionary = ui.body_state(1)
+	var hydro: Dictionary = ui.actor_observation(1).get("hydromechanics",{})
+	check(float(hydro.get("wet_area",0.0))>0.0 and Vector2(hydro.get("buoyancy_impulse",Vector2.ZERO)).y<0.0,"native distributed buoyancy acts on wet hull")
+	check(Vector2(rest.position).y>280.0 and Vector2(rest.position).y<350.0,"boat floats in the surface region instead of falling to the floor")
+	await capture("01-calm-flotation")
+	var first_x := float(rest.position.x)
+	key(KEY_SHIFT,true)
+	key(KEY_D,true)
+	if not await phase("gentle forward throttle",72): return false
+	var gentle: Dictionary = ui.actor_observation(1).get("boat",{})
+	check(bool(gentle.get("gentle",false)) and float(gentle.get("throttle",99.0))>0.3 \
+		and float(gentle.get("throttle",99.0))<=0.351,"Shift supplies a distinct gentle throttle through ordinary keyboard input")
+	key(KEY_SHIFT,false)
+	if not await phase("forward throttle",72): return false
+	key(KEY_D,false)
+	var forward: Dictionary = ui.body_state(1)
+	check(float(forward.position.x)>first_x+1.0 and float(forward.linear_velocity.x)>0.5,"keyboard forward throttle accelerates and translates the real hull")
+	if not await phase("neutral coasting",60): return false
+	var coast: Dictionary = ui.body_state(1)
+	check(absf(float(ui.actor_observation(1).get("boat",{}).get("throttle",99.0)))<0.01,"neutral releases the physical propulsor")
+	check(float(coast.position.x)>float(forward.position.x),"neutral retains momentum while Water resists the hull")
+	check(absf(float(coast.linear_velocity.x))<absf(float(forward.linear_velocity.x))+1.0,"coasting does not add forward speed")
+	key(KEY_A,true)
+	if not await phase("reverse and braking",120): return false
+	key(KEY_A,false)
+	check(float(ui.body_state(1).linear_velocity.x)<0.0,"reverse thrust overcomes coast and drives astern")
+	host.test_focus = false
+	if not await phase("focus-loss neutral coasting",18): return false
+	var cancelled: Dictionary = ui.actor_observation(1)
+	check(cancelled.get("boat",{}).is_empty() and Vector2(cancelled.get("applied_impulse",Vector2.INF)).is_zero_approx(),"loss of window focus cancels physical propulsion")
+	host.test_focus = true
+	# Physical tuning goes through the same retained prepared-owner route used
+	# by ordinary actor configuration. No body mass is set by this witness.
+	check(ui.toggle_pause(),"pause before loading comparison")
+	var mass_before := float(ui.body_state(1).mass)
+	if not check(ui.pixelboats.change_feel("loaded"),"request loaded physical profile"): return false
+	if not await until(installed,"loaded physical preparation acknowledged"): return false
+	check(float(ui.body_state(1).mass)>mass_before*1.5,"loading reaches the real rigid body")
+	check(ui.applied.pixelboats.feel=="loaded","accepted physical profile stored with authored start")
+	check(ui.toggle_pause(),"resume loaded boat")
+	if not await phase("loaded flotation",120): return false
+	check(float(ui.body_state(1).position.y)<370.0,"loaded boat remains bounded in Water")
+	await capture("02-loaded-boat")
+	return true
+
+func _waves_edit_and_save() -> bool:
+	if not await _load("inlet"): return false
+	ui._camera.select(2)
+	ui.set_camera(2)
+	await capture("03-authored-inlet")
+	check(ui.toggle_pause(),"play inlet")
+	if not await phase("inlet wave propagation",180): return false
+	var driver: Dictionary = host.tower_context.get("water_driver",{})
+	check(int(driver.get("ticks",0))>=170 and int(driver.get("changed_faces",0))>0,"wave actuator advances actual native Water faces")
+	if not check(ui.pixelboats.change_sea("rough_inlet"),"request rough water while running"): return false
+	if not await until(func() -> bool: return not ui.pixelboats.pending(),"live wave profile acknowledgement"): return false
+	check(ui.applied.pixelboats.sea=="rough_inlet","sea profile authored only after native acknowledgement")
+	check(ui.toggle_pause(),"pause native wave driver")
+	var pause_serial: int = host.simulation_worker.workbench_pause_request_serial()
+	# Held body samples can publish paused=true during Play. The exclusive
+	# worker receipt for this request, plus Rapier suspension, is the pause gate.
+	if not await until(func() -> bool: return host.latest_snapshot.paused \
+		and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=pause_serial \
+		and host.physical_actor_session._suspended,"native and Rapier acknowledge this pause request"): return false
+	var paused_tick := native_tick()
+	var paused_physics := physical_tick()
+	var driver_tick := int(host.tower_context.get("water_driver",{}).get("ticks",-1))
+	for i: int in 12: await process_frame
+	check(int(host.tower_context.get("water_driver",{}).get("ticks",-2))==driver_tick,"display frames do not advance paused forcing")
+	check(native_tick()==paused_tick and physical_tick()==paused_physics,"acknowledged Pause stops both semantic owners")
+	check(ui.toggle_pause(),"resume inlet for live authoring")
+	ui.paint_editor.select_material(Setup.WALL)
+	ui._tool.select(0)
+	var edits_before: int = ui.applied.edits.size()
+	if await _click_canvas(Vector2i(470,240)):
+		await until(func() -> bool: return ui.applied.edits.size()>edits_before,"ordinary live brush recorded")
+		check(not host.paused,"live painting keeps boat and Water playing")
+	if not await phase("wave play after live edit",90): return false
+	await capture("04-rough-inlet-edited")
+	check(ui.toggle_pause(),"pause for authored Save")
+	if not await until(func() -> bool: return ui._save_block_reason().is_empty(),"all native edit receipts settled before Save"): return false
+	saved_name = "pixelboats-qualification-"+str(OS.get_process_id())+"-"+str(Time.get_ticks_usec())
+	ui._name.text = saved_name
+	if not check(ui.save_setup(),"save ordinary authored boat / terrain / sea settings"): return false
+	saved_path = Setup._path(saved_name)
+	var saved := Setup.read_named(saved_name)
+	check(not saved.has("error"),"saved authored boat reads through ordinary storage")
+	var before: Dictionary = ui.applied.duplicate(true)
+	if not check(ui.load_setup(),"reopen ordinary authored boating start"): return false
+	if not await until(installed,"reopened boat and driver acknowledged"): return false
+	check(ui.applied.pixelboats==before.pixelboats and ui.applied.actors==before.actors and ui.applied.edits==before.edits,"reopen preserves authored scene, actor settings and live paint history")
+	if not check(ui.pixelboats.reset_boat(),"reset boat through ordinary retained owner"): return false
+	if not await until(installed,"repeated boat reset acknowledged"): return false
+	check(ui.pilot_id()==1 and ui.applied.actors.size()==1,"reset preserves one human boat without duplicate owners")
+	return true
+
+func _click_canvas(cell: Vector2i) -> bool:
+	var content: Rect2 = host.view_content_rect()
+	var local: Vector2 = content.position+(Vector2(cell)+Vector2(0.5,0.5)-host.camera_origin.floor())*content.size/Vector2(host.current_view_size)
+	if not check(content.has_point(local),"live-paint target is in the actual overview viewport"): return false
+	var position: Vector2 = host.world_view.get_global_transform_with_canvas()*local
+	var before := _paint_events
+	for pressed: bool in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.position = position
+		event.global_position = position
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		event.pressed = pressed
+		host.world_view.get_viewport().push_input(event,true)
+		await process_frame
+	return check(_paint_events>=before+2,"real viewport receives live brush press/release")
+
+func _impact_and_comparison() -> bool:
+	if not await _load("impacts"): return false
+	var sample_begin := samples.size()
+	check(ui.toggle_pause(),"play water-entry chamber")
+	if not await phase("angled entry and barrel comparison",180): return false
+	var peak_fall := 0.0
+	var peak_resistance := 0.0
+	var peak_wet := 0.0
+	var first_angle := float(samples[sample_begin].angle) if samples.size()>sample_begin else 0.0
+	var angle_travel := 0.0
+	for row: Dictionary in samples.slice(sample_begin):
+		peak_fall = maxf(peak_fall,float(row.velocity.y))
+		peak_resistance = maxf(peak_resistance,-float(row.resistance.y))
+		peak_wet = maxf(peak_wet,float(row.wet_area))
+		angle_travel = maxf(angle_travel,absf(wrapf(float(row.angle)-first_angle,-PI,PI)))
+	check(peak_fall>20.0 and peak_wet>0.0,"real airborne hull enters native Water at speed")
+	check(peak_resistance>0.0,"water entry produces upward surface resistance")
+	check(angle_travel>0.01,"angled entry produces free angular response")
+	check(not ui.body_state(2).is_empty(),"existing reference barrel shares the Water workload")
+	await capture("05-water-entry")
+	for solver_id: String in ["current","inertial"]:
+		var settings := Config.defaults("flotation")
+		settings.solver = solver_id
+		if not await _load("flotation",settings): return false
+		check(not bool(host.tower_context.get("water_driver",{}).get("settings",{}).get("enabled",true)),"Wave driver stays off for "+solver_id+" comparison")
+		check(ui.toggle_pause(),"run "+solver_id+" Water comparison")
+		if not await phase(solver_id+" Water flotation comparison",120): return false
+		check(float(ui.body_state(1).position.y)<390.0,solver_id+": boat remains in the pool")
+	return true
+
+func run() -> void:
+	root.size = Vector2i(1920,1080)
+	_static_contracts()
+	if not failures.is_empty(): finish(); return
+	set_meta("cybersand_feature","shared_workbench")
+	set_meta("cybersand_pixelboats_start","inlet")
+	host = load("res://main.tscn").instantiate()
+	host.set_script(FocusHost)
+	root.add_child(host)
+	if await until(func() -> bool: return host.shared_workbench!=null,"ordinary Workbench opens"):
+		ui = host.shared_workbench
+		host.world_view.gui_input.connect(func(event: InputEvent) -> void:
+			if event is InputEventMouseButton: _paint_events+=1)
+		if await until(installed,"initial inlet owner and driver acknowledged"):
+			check(ui._model_ids.has(Config.MODEL) and ui._roster_models.has(Config.MODEL),"boat is discoverable in ordinary Place and Pilot menus")
+			check(ui._actor_panel==null and ui.art_batches==null,"boating startup leaves unrelated authoring panels lazy")
+			if DisplayServer.get_name() != "headless":
+				ui.pixelboats.open()
+				await process_frame
+				await capture("00-boating-settings")
+				ui.pixelboats.close()
+			if await _flotation_and_drive() and await _waves_edit_and_save():
+				await _impact_and_comparison()
+	finish()
+
+func finish() -> void:
+	release_keys()
+	_sampling = false
+	var binary := "cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"
+	var record := {"case":"PIXELBOATS-001 ordinary shared Workbench","checks":checks,"failures":failures,
+		"passed":failures.is_empty(),"headless":DisplayServer.get_name()=="headless","platform":OS.get_name(),
+		"godot":Engine.get_version_info(),"native_sha256":_native_sha256,
+		"native_file_sha256_at_exit":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary),
+		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"elapsed_usec":Time.get_ticks_usec()-start_usec,
+		"maximum_frame_gap_usec":max_frame_gap_usec,"phases":phases,"samples":samples,"screenshots":screenshots,
+		"paint_pointer_events":_paint_events,"owner_physical_acceptance":"pending","physical_flooding":"deferred solid displacement hull"}
+	var serializable: Dictionary = Catalog._json_value(record)
+	if not output.is_empty():
+		var file := FileAccess.open(output.path_join("pixelboats-workbench.json"),FileAccess.WRITE)
+		if file!=null: file.store_string(JSON.stringify(serializable,"\t")); file.close()
+	# Keep the console summary bounded; detailed per-step evidence stays in file.
+	serializable.erase("samples")
+	print("PIXELBOATS_WORKBENCH_RESULT ",JSON.stringify(serializable))
+	if not saved_path.is_empty() and FileAccess.file_exists(saved_path): DirAccess.remove_absolute(saved_path)
+	if host != null:
+		host.queue_free()
+		await process_frame
+		await process_frame
+	quit(0 if failures.is_empty() else 1)

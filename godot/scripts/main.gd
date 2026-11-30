@@ -957,6 +957,16 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# the accepted setup is recorded after native preparation and commit succeed.
 	var water_options: Dictionary = (workbench_water_options if apply_staged_water or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
+	# An explicitly authored boating start restores its selected Water law and
+	# spray substrate. This is scenario-local; ordinary World defaults and live
+	# advanced-law comparisons retain their existing ownership and staging.
+	if not preserve_cells and candidate.get("pixelboats") is Dictionary:
+		water_options = water_options.duplicate(true)
+		water_options["workbench_wave_flow"] = str(candidate.pixelboats.solver) == "wave"
+		water_options["workbench_ballistic"] = true
+		water_options["workbench_face_release"] = false
+		water_options["workbench_inertial_signed"] = false
+		if bool(water_options.workbench_wave_flow): water_options["workbench_wave_substeps"] = 2
 	# Preserve present values until native validation. Silently dropping a wrong
 	# type would falsely report that a different/default configuration applied.
 	for key: String in ["workbench_ballistic","workbench_inertial_signed","workbench_face_release","workbench_fine_cores","workbench_wave_flow"]:

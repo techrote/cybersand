@@ -30,7 +30,7 @@ func run() -> void:
 		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 		policy = bridge.call(&"default_liquid_policy")
 	var models := Catalog.ids()
-	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + 1,
+	check(models.size() == Fleet.count() + Physical.RIG_IDS.size() + Flight.IDS.size() + Catalog.Boats.IDS.size() + 1,
 		"all accepted physical identities and unchanged fleet are discoverable")
 	var seen := {}
 	var maximum_parts := 0
@@ -56,6 +56,9 @@ func run() -> void:
 	check(not Catalog.equipment_error("4ly_trainer", 0).is_empty(), "4LY cannot acquire equipment topology")
 	check(not Catalog.equipment_error(Fleet.stable_id(0), 0).is_empty(), "legacy fleet cannot acquire ACT005 mount")
 	check(not Catalog.equipment_error(Setup.BARREL, 0).is_empty(), "barrel cannot acquire equipment")
+	check(Catalog.default_control(str(Catalog.Boats.ID)).source=="human" and Catalog.proxy_count(str(Catalog.Boats.ID))==6,
+		"motorboat uses ordinary human control and its full compound mask budget")
+	check(not Catalog.equipment_error(str(Catalog.Boats.ID),0).is_empty(),"motorboat does not acquire an unimplemented equipment mount")
 	check(Catalog.equipment_error("crawler", 8).is_empty(), "compatible physical vacuum admitted")
 	check(not Catalog.equipment_error("crawler", 32).is_empty(), "unknown equipment refused")
 	var legacy := Setup.fresh(policy, Vector2i(512,512))

@@ -1398,6 +1398,136 @@ void slosh_admission_identity_and_worker_parity() {
     }
 }
 
+void external_water_impulse_is_bounded_and_quantity_neutral() {
+    using O = WaveFlowImpulseOutcome;
+    World ordinary{WorldConfig{}};
+    const auto ordinary_hash = ordinary.physical_state_hash();
+    require(ordinary.impart_wave_flow({0, 0, 1, 1}, 4096).outcome == O::Disabled &&
+        ordinary.physical_state_hash() == ordinary_hash, "forcing changed a non-Wave World");
+    World world{config()};
+    world.reserve_region({0, 0, 256, 128});
+    world.configure_transient_obstacles({0, 0, 256, 128});
+    box(world, 194, 96);
+    rect(world, 1, 48, 192, 47, Material::Water);
+    const auto quantity = world.quantity_ledger();
+    const auto cells = world.content_hash();
+    const auto initial = world.physical_state_hash();
+    for (const auto region : {RectI64{10, 50, 0, 1}, RectI64{10, 50, -1, 1},
+            RectI64{10, 50, 4097, 1}, RectI64{10, 50, 65, 64},
+            RectI64{std::numeric_limits<std::int64_t>::max(), 50, 1, 1},
+            RectI64{10, std::numeric_limits<std::int64_t>::max(), 1, 2},
+            RectI64{std::numeric_limits<std::int64_t>::min(), 50, 1, 1}})
+        require(world.impart_wave_flow(region, 4096).outcome == O::InvalidRequest &&
+            world.physical_state_hash() == initial, "invalid forcing mutated Water");
+    require(world.impart_wave_flow({10, 50, 1, 1}, WaveFlowImpulseLimits::kMaximumDelta + 1).outcome ==
+        O::InvalidRequest, "unbounded impulse admitted");
+    const auto zero = world.impart_wave_flow({10, 50, 12, 8}, 0);
+    require(zero.outcome == O::Applied && zero.changed_faces == 0 &&
+        world.physical_state_hash() == initial, "zero forcing woke or changed Water");
+    const auto forced = world.impart_wave_flow({10, 50, 12, 8}, 8 * 4096);
+    require(forced.outcome == O::Applied && forced.requested_faces == 96 && forced.changed_faces == 96 &&
+        forced.applied_flux == 96 * 8 * 4096 && world.physical_state_hash() != initial,
+        "bounded wet-face impulse did not enter authoritative momentum");
+    require(world.content_hash() == cells && world.quantity_ledger() == quantity,
+        "momentum forcing painted, relocated or changed the quantity ledger");
+    for (int repeat = 0; repeat < 10; ++repeat)
+        (void)world.impart_wave_flow({10, 50, 1, 1}, WaveFlowImpulseLimits::kMaximumDelta);
+    require(world.wave_flow_flux(10, 50) == WaveFlowImpulseLimits::kMaximumExternalFlux,
+        "repeated external forcing escaped the retained-flux bound");
+    const auto saturated = world.impart_wave_flow({10, 50, 1, 1}, 4096);
+    require(saturated.changed_faces == 0 && saturated.saturated_faces == 1 && saturated.applied_flux == 0,
+        "forcing saturation was not an explicit non-mutating outcome");
+    (void)world.tick();
+    require(world.water_quantity({0, 0, 194, 96}) == quantity.water_visible &&
+        world.water_quantity({0, 96, 256, 32}) == 0, "forced tick lost Water or crossed the floor");
+}
+
+void external_water_impulse_respects_masks_pause_and_sparse_seams() {
+    World world{config()};
+    world.reserve_region({-128, 0, 384, 128});
+    world.configure_transient_obstacles({-128, 0, 384, 128});
+    rect(world, -120, 48, 300, 20, Material::Water);
+    require(world.set_transient_obstacle(0, 52, 1), "forcing fixture mask refused");
+    const auto quantity = world.quantity_ledger();
+    const auto masked = world.impart_wave_flow({-1, 52, 2, 1}, 4096);
+    require(masked.blocked_faces == 2 && masked.changed_faces == 0 &&
+        world.wave_flow_flux(-1, 52) == 0 && world.wave_flow_flux(0, 52) == 0,
+        "external forcing crossed a transient body");
+    world.set(4, 52, Material::Wall);
+    const auto wall = world.impart_wave_flow({3, 52, 2, 1}, 4096);
+    require(wall.blocked_faces == 2 && wall.changed_faces == 0, "external forcing crossed hard terrain");
+    const auto dry = world.impart_wave_flow({8, 20, 2, 1}, 4096);
+    require(dry.dry_faces == 2 && dry.changed_faces == 0, "external forcing created dry-face momentum");
+    const auto chunks = world.chunk_count();
+    const auto absent = world.impart_wave_flow({4096, 4096, 2, 1}, 4096);
+    require(absent.nonresident_faces == 2 && absent.changed_faces == 0 && world.chunk_count() == chunks,
+        "external forcing allocated or crossed absent storage");
+    // Core coverage is the same admission domain used by the solver. The
+    // right-hand face of x127 may not write into the paused neighbouring core.
+    world.set_simulation_region(RectI64{0, 0, 128, 128});
+    const auto pause = world.impart_wave_flow({127, 50, 2, 1}, 4096);
+    require(pause.paused_faces == 2 && pause.changed_faces == 0, "forcing crossed paused coverage");
+    world.set_simulation_region(std::nullopt);
+    const auto seam = world.impart_wave_flow({-1, 54, 1, 1}, -4096);
+    require(seam.changed_faces == 1 && world.wave_flow_flux(-1, 54) == -4096,
+        "signed-coordinate chunk seam refused legal forcing");
+    require(world.quantity_ledger().water_visible + 255 == quantity.water_visible,
+        "forcing changed quantity beyond the deliberate single Wall edit");
+}
+
+void external_water_driver_wave_propagation_and_worker_parity() {
+    const auto run = [](std::uint32_t workers, bool driven) {
+        auto cfg = config(workers, 2);
+        World world{cfg};
+        world.reserve_region({0, 0, 256, 128});
+        box(world, 194, 96);
+        rect(world, 1, 48, 192, 47, Material::Water);
+        const auto quantity = world.water_quantity({0, 0, 194, 96});
+        const auto start = level(world, 96, 96);
+        double excursion = 0.0;
+        std::uint64_t changes = 0;
+        for (std::uint64_t tick = 0; tick < 360; ++tick) {
+            if (driven) {
+                const auto impulse = wave_driver_triangle(tick, 120, 12 * 4096);
+                const auto applied = world.impart_wave_flow({144, 42, 8, 38}, impulse);
+                require(applied.outcome == WaveFlowImpulseOutcome::Applied,
+                    "periodic wave input refused");
+                changes += applied.changed_faces;
+            }
+            (void)world.tick();
+            require(world.water_quantity({0, 0, 194, 96}) == quantity &&
+                world.water_quantity({0, 96, 256, 32}) == 0,
+                "periodic forcing failed exact mass or floor boundary");
+            excursion = std::max(excursion, std::abs(level(world, 96, 96) - start));
+        }
+        if (driven) {
+            std::printf("WATER_DRIVER workers=%u distant_excursion_cells=%.6f changed_faces=%llu ticks=360\n",
+                workers, excursion, static_cast<unsigned long long>(changes));
+            require(changes > 0 && excursion >= 0.5,
+                "periodic physical forcing did not create a travelling half-cell wave 48 cells away");
+        } else require(excursion < 0.01, "unforced still-water control acquired waves");
+        return std::array<std::uint64_t, 2>{world.content_hash(), world.physical_state_hash()};
+    };
+    require(run(1, true) == run(4, true), "external periodic forcing depends on worker count");
+    (void)run(1, false);
+}
+
+void external_water_driver_triangle_has_zero_mean_and_signed_phase() {
+    for (const std::uint32_t period : {32U, 120U, 181U, 1200U}) {
+        std::int64_t sum = 0;
+        for (std::uint64_t tick = 0; tick < period; ++tick) {
+            const auto delta = wave_driver_triangle(tick, period, 12 * 4096);
+            require(std::abs(delta) <= 12 * 4096 && delta == wave_driver_triangle(tick + period, period, 12 * 4096),
+                "external driver waveform is not bounded/periodic");
+            sum += delta;
+        }
+        require(sum == 0, "external periodic driver has an unintended DC current");
+    }
+    require(wave_driver_triangle(0, 120, 4096) == 0 && wave_driver_triangle(30, 120, 4096) == 4096 &&
+        wave_driver_triangle(60, 120, 4096) == 0 && wave_driver_triangle(90, 120, 4096) == -4096,
+        "external driver phase does not alternate physical direction");
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -1446,6 +1576,10 @@ int main(int argc, char** argv) {
         {"prepared uint16 payload and quantity are lossless", prepared_uint16_payload_and_quantity_are_lossless},
         {"slosh short ripples and shallow front", slosh_short_ripples_and_shallow_front},
         {"slosh admission identity and worker parity", slosh_admission_identity_and_worker_parity},
+        {"external Water impulse bounds and quantity", external_water_impulse_is_bounded_and_quantity_neutral},
+        {"external Water impulse masks pause and sparse seams", external_water_impulse_respects_masks_pause_and_sparse_seams},
+        {"external Water driver propagation and worker parity", external_water_driver_wave_propagation_and_worker_parity},
+        {"external Water driver integer waveform", external_water_driver_triangle_has_zero_mean_and_signed_phase},
     };
     int failures = 0, executed = 0;
     for (const auto& test : tests) {

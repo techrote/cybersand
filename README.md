@@ -1,6 +1,11 @@
 
 # CyberSand
 
+## PIXELBOATS candidate
+
+**Draft/HOLD:** choose **Pixelboats — Wavy Inlet** in the launcher, or use `--pixelboats`, for the **Inlet Runner** in ordinary Shared Workbench. The [owner guide](docs/operations/pixelboats-evaluation.md) covers throttle, sea conditions, loading, reset and live environmental editing. [Generic hydromechanics](docs/systems/rigid-body-hydromechanics.md) and the [integration contract](docs/systems/pixelboats.md) distinguish implemented physical mechanisms from deferred flooding and pending physical owner acceptance.
+
+
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.
 
 <img width="1196" height="2644" alt="cybersand_material_tiles_preview" src="https://github.com/user-attachments/assets/f49ebc85-d2bc-4404-96f2-a4eac07b6deb" />
