@@ -50,6 +50,9 @@ def cases(profile):
                  "scenario":"chain","bodies":count,"warmup":2*hz,"steps":5*hz,"fixed_dt":1/hz,
                  "joints_enabled":connected,"solver_iterations":iterations,"tip_mass":tip,"observe_energy":True}
                 for count,hz,iterations,connected,tip in definitions]
+    if profile == "spaces":
+        return [{"id":f"sequential-spaces-{count}","scenario":"multiple-spaces","spaces":count,
+                 "bodies":count,"warmup":20,"steps":120} for count in [1,2,4,8]]
     return [{"id":"empty", "scenario":"empty", "bodies":0},
             {"id":"free32", "scenario":"free", "bodies":32}, {"id":"free128", "scenario":"free", "bodies":128},
             {"id":"free512", "scenario":"free", "bodies":512}, {"id":"sleep128", "scenario":"sleeping", "bodies":128},
@@ -63,7 +66,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--runtime-repo", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy"], default="baseline")
+    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces"], default="baseline")
     parser.add_argument("--repetitions", type=int, default=3, choices=range(1,6))
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rayon-env", type=int)
@@ -119,7 +122,8 @@ def main():
             randomizer.shuffle(ordered)
             for case in ordered:
                 config = {"compound_rects":1,"warmup":120,"steps":args.steps,"readback":"three-state-calls",
-                          "mutation":"none","queries":0,**case,"output":str(project/"result.json")}
+                          "mutation":"none","queries":0,"runtime_role":args.runtime_role,"candidate_label":args.candidate_label,
+                          **case,"output":str(project/"result.json")}
                 overrides = f'rapier/solver/num_iterations={int(config["solver_iterations"])}\n' if "solver_iterations" in config else ""
                 (project/"project.godot").write_text(project_template.format(settings=overrides),encoding="utf-8")
                 (project/"config.json").write_text(json.dumps(config),encoding="utf-8")
@@ -127,6 +131,8 @@ def main():
                 command = [args.godot,"--headless","--path",str(project),"--script","res://server_probe.gd","--","--config="+str(project/"config.json")]
                 environment = os.environ.copy()
                 environment["GODOT_SILENCE_ROOT_WARNING"] = "1"
+                environment.update(XDG_DATA_HOME=str(project/"private-data"),XDG_CONFIG_HOME=str(project/"private-config"),
+                                   APPDATA=str(project/"private-roaming"),LOCALAPPDATA=str(project/"private-local"))
                 if args.rayon_env is not None: environment["RAYON_NUM_THREADS"] = str(args.rayon_env)
                 row = {"case":case["id"],"repeat":repeat,"command":command}
                 try:

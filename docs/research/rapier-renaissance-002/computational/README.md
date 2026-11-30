@@ -24,6 +24,8 @@ separates actual source facts, isolated measurements and proposed experiments.
 | [Measured results](measured-results.md) | 165 retained runs, negative controls, causal interpretation and limits |
 | [Wrapper mutation source review](wrapper-mutation-source-review.md) | Source-derived repeated bookkeeping and structural cross-review |
 | [Cross-review](cross-review.md) | Application-observer and requirements review, with unresolved risks distinguished from defects |
+| [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
+| [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
 | [Evidence manifest](evidence/manifest.json) and [analysis](evidence/analysis.json) | Hashes, raw compressed records and run-level summaries |
 | [Source publication map](evidence/source-publication-map.json) | Local/repository commit correspondence with identical complete Git trees |
 | `run_server_probe.py` / `server_probe.gd` | Accepted-runtime body, sleeping, geometry, query, lifecycle and joint controls |

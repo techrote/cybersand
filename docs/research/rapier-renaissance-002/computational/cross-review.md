@@ -85,3 +85,44 @@ that restricted those clocks to that mode was corrected against the source.
 Documentation links in the research root need three parent traversals to reach
 repository `godot` or `tools`; the specialist subdirectory needs four. This is a
 navigability correction, unrelated to experimental validity.
+
+### Follow-up source review of principal checkpoint 14d6cedb9
+
+The updated observer stores snapshot serial/epoch, compares response snapshot and
+owner epoch, preserves the first publication duration for each completed-step
+row, retains reported sleeping state, and waits for the exact requested
+Workbench Step serial before asserting one acknowledged native tick. These
+changes address the reported robustness risks for newly captured runs. Historical
+rows lacking association fields remain explicitly counted as unobserved; their
+age summaries must not acquire an explicit-match claim retrospectively.
+
+Process CPU accounting uses `RUSAGE_CHILDREN` deltas around only the Godot child
+after source preflight. Its stated scope includes startup, admission, warm-up,
+measurement and teardown, which is appropriate for that counter. It cannot be
+substituted for measured-window CPU utilization. Whole-process CPU/wall is an
+average occupied-core count, not a count of resident workers or GPU work.
+
+## Native mask invalidation and continuation review
+
+The dry-clearance and reactivation standalone native probes were independently
+reviewed against all 86 declared source-input hashes; all match accepted main.
+The body mask lies 28 cells above settled Water. Both mask clearing and installing
+call `wake_wave_chunk`, pressure invalidation and cellular activity/discovery
+hooks. `wake_wave_chunk` clears clean/empty-derived state and sets dry-reset
+flags. A retained-mask control correctly still clears contact/ballistic
+observation counters.
+
+The dry static-refresh arm performs four Wave chunks per tick and 5,760 tasks in
+240 measured ticks, despite zero Water moves and contacts. Its large tick cost
+therefore has a concrete native workload origin; it is not evidence of a Rapier
+solver problem or merely worker synchronization. Column/flux work is substantial
+even with one worker. The raw physical/continuation hashes already differ despite
+equal visible content.
+
+The subsequent same four-Water-cell event produces different final content while
+quantities and contact histories remain equal. This rejects a claim of semantic
+equivalence. The reviewed first continuation still uses different mask protocols
+after that event, so it does not isolate idle-prefix hidden state from continued
+clear/reinstall effects. A common suffix after different prefixes is the next
+discriminating experiment. The hydromechanical investigator accepted this
+qualification and owns the follow-up; no optimized default is proposed here.

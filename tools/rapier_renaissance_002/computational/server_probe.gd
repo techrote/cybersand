@@ -39,6 +39,23 @@ func thread_names() -> Dictionary:
 		result[label] = int(result.get(label, 0)) + 1
 	return result
 
+func resources() -> Dictionary:
+	var result: Dictionary = {"scope":"Linux process status; resident threads are not runnable demand"}
+	if OS.get_name() != "Linux":
+		result["available"] = false
+		return result
+	var file := FileAccess.open("/proc/self/status",FileAccess.READ)
+	if file == null:
+		result["available"] = false
+		return result
+	result["available"] = true
+	while not file.eof_reached():
+		var line: String = file.get_line()
+		var split: PackedStringArray = line.split(":",false,1)
+		if split.size() == 2 and split[0] in ["Threads","VmRSS","VmSize","VmData","VmStk","voluntary_ctxt_switches","nonvoluntary_ctxt_switches"]:
+			result[split[0]] = split[1].strip_edges()
+	return result
+
 func settings() -> Dictionary:
 	var result: Dictionary = {}
 	for property: Dictionary in ProjectSettings.get_property_list():
@@ -292,6 +309,85 @@ func lifecycle(report: Dictionary) -> void:
 	report["thread_names_after_teardown"] = thread_names()
 	finish(report)
 
+func multiple_spaces(report: Dictionary) -> void:
+	var count: int = int(config.get("spaces",1))
+	if count < 1 or count > 8:
+		failures.append("space_count_out_of_bounds")
+		finish(report)
+		return
+	var worlds: Array[RID] = []
+	var rectangle: RID = make_shape(Vector2(4,4))
+	var admission: Array[Dictionary] = []
+	report["resources_before_admission"] = resources()
+	for index: int in range(count):
+		var started: int = Time.get_ticks_usec()
+		var world: RID = PhysicsServer2D.space_create()
+		PhysicsServer2D.space_set_active(world,false)
+		var body: RID = PhysicsServer2D.body_create()
+		PhysicsServer2D.body_set_mode(body,PhysicsServer2D.BODY_MODE_RIGID)
+		PhysicsServer2D.body_set_space(body,world)
+		PhysicsServer2D.body_set_param(body,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,0.0)
+		PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_CAN_SLEEP,false)
+		PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2(12,0))
+		PhysicsServer2D.body_add_shape(body,rectangle)
+		worlds.append(world)
+		bodies.append(body)
+		var elapsed: int = Time.get_ticks_usec() - started
+		admission.append({"spaces":index+1,"space_body_admission_usec":elapsed,"resources":resources()})
+	report["admission"] = admission
+	report["threads_after_space"] = threads()
+	report["thread_names_after_space"] = thread_names()
+	var warmup: int = int(config.get("warmup",20))
+	var measured: int = int(config.get("steps",120))
+	var samples: Array = []
+	var measured_start: int = 0
+	for index: int in range(warmup+measured):
+		if index == warmup:
+			report["threads_after_warmup"] = threads()
+			measured_start = Time.get_ticks_usec()
+		var step_time: int = 0
+		var flush_time: int = 0
+		for world: RID in worlds:
+			var started: int = Time.get_ticks_usec()
+			ClassDB.class_call_static(SERVER,&"space_step",world,fixed_dt)
+			var stepped: int = Time.get_ticks_usec()
+			ClassDB.class_call_static(SERVER,&"space_flush_queries",world)
+			step_time += stepped-started
+			flush_time += Time.get_ticks_usec()-stepped
+		if index >= warmup: samples.append([step_time,flush_time])
+	report["measurement_loop_wall_usec"] = Time.get_ticks_usec()-measured_start
+	report["resources_after_measurement"] = resources()
+	report["columns"] = ["all_spaces_sequential_step_usec","all_spaces_sequential_flush_usec"]
+	report["samples"] = samples
+	var state: Array = []
+	var maximum_error: float = 0.0
+	var installed_shapes: int = 0
+	var expected := Vector2(12.0*fixed_dt*(warmup+measured),0)
+	for body: RID in bodies:
+		installed_shapes += PhysicsServer2D.body_get_shape_count(body)
+		var pose: Transform2D = PhysicsServer2D.body_get_state(body,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(body,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		maximum_error = maxf(maximum_error,pose.origin.distance_to(expected))
+		state.append([pose.origin.x,pose.origin.y,pose.get_rotation(),velocity.x,velocity.y])
+		if not pose.is_finite() or not velocity.is_finite(): failures.append("multispace_nonfinite_state")
+	if maximum_error > 0.01: failures.append("multispace_free_motion_error_over_point_zero_one_pixel")
+	if installed_shapes != bodies.size(): failures.append("multispace_installed_shape_count_mismatch")
+	report["final"] = {"finite":failures.is_empty(),"actual_spaces":worlds.size(),"actual_body_count":bodies.size(),
+		"actual_dynamic_shape_count":installed_shapes,"positions_and_velocities":state,
+		"kinematic_expected_position_max_error_pixels":maximum_error,
+		"step_scheduling":"Sequential manual calls, one active caller at a time; pools coexist but are not deliberately scheduled concurrently"}
+	var teardown: int = Time.get_ticks_usec()
+	for body: RID in bodies: PhysicsServer2D.free_rid(body)
+	PhysicsServer2D.free_rid(rectangle)
+	for world: RID in worlds: PhysicsServer2D.free_rid(world)
+	report["teardown_usec"] = Time.get_ticks_usec()-teardown
+	report["threads_after_teardown"] = threads()
+	report["resources_after_teardown"] = resources()
+	OS.delay_usec(10000)
+	report["threads_after_teardown_settled"] = threads()
+	report["resources_after_teardown_10ms"] = resources()
+	finish(report)
+
 func finish(report: Dictionary) -> void:
 	report["failures"] = failures
 	report["pass"] = failures.is_empty()
@@ -317,11 +413,14 @@ func _run() -> void:
 	var report: Dictionary = {"schema":"rr002-physics-server-v3", "config":config, "godot":Engine.get_version_info().string,
 		"platform":OS.get_name(), "logical_processors":OS.get_processor_count(), "threads_before_space":threads(),
 		"thread_names_before_space":thread_names(), "rayon_num_threads_environment":OS.get_environment("RAYON_NUM_THREADS"),
-		"settings":settings(), "scope":"Isolated accepted runtime. No native cell World, Workbench transaction, renderer or owner feel."}
+		"settings":settings(), "scope":"Isolated selected runtime. No native cell World, Workbench transaction, renderer or owner feel."}
 	if config.has("solver_iterations") and int(report.settings.get("physics/rapier/solver/num_iterations",-1)) != int(config.solver_iterations):
 		failures.append("requested_solver_setting_not_observed")
 	if config.get("scenario") == "lifecycle":
 		lifecycle(report)
+		return
+	if config.get("scenario") == "multiple-spaces":
+		multiple_spaces(report)
 		return
 	var build_start: int = Time.get_ticks_usec()
 	build()

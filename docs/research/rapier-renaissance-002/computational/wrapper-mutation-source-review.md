@@ -109,3 +109,36 @@ The current rectangle cap remains valuable. A faster bounded fixture does not
 justify increasing it. Backend qualification must measure geometry replacement
 and lifecycle separately from steady solver throughput: an engine can solve a
 resting compound cheaply yet expose an unsuitable changing-geometry interface.
+
+## Static terrain scope: per chunk, not automatically per world
+
+The named `shapes_changed` → `update_colliders_filters` →
+`update_collider_filters` path has no static-body mode early return. A nearby
+static-mode return belongs to `update_colliders_contact_events`, which is a
+different method. Automatic mass-property and wake handling can have mode-specific
+behavior without preventing the following filter refresh. Consequently the same
+source-derived scan also applies to valid attached static-body colliders.
+
+However, accepted CyberSand already partitions ordinary terrain among separate
+64-by-64 chunk bodies. The bridge's
+[`_ensure_hard_surface_chunk_bodies` and exact rectangle diff](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/rapier_physics_bridge.gd#L542-L614)
+retain matching shape RIDs and maintain actual server ordering per chunk.
+[`_workbench_terrain_installed`](https://github.com/techrote/cybersand/blob/2e8d81dd9510657e537e52a6e9e493e9576bf89c/godot/scripts/main.gd#L6009-L6035)
+requires a valid chunk packet; the normal synchronization path queues it. A flat
+rectangle packet also takes a chunk-splitting path. Only the raw-cell fallback
+without either valid rectangle packet reaches the separate full-body rebuild.
+
+Thus a local delta can still trigger source work proportional to the square of
+the **changed chunk body's** shape count, but this does not imply a scan over all
+terrain shapes in the world. For d changes within a similarly sized n-shape chunk,
+`O(d*n²)` describes this named filter path before any batching or compiler effects;
+other wrapper work remains. No terrain timing is inferred from the dynamic block
+experiment. The terrain update budget is checked only after an indivisible chunk
+update, so the nominal microsecond allowance cannot preempt a costly single
+chunk. A useful actual-application fixture varies local geometric complexity
+while retaining world extent, edit size and required geometry acknowledgement.
+
+These observations were independently sent to the structural investigator to
+correct an initial single-static-body interpretation. Static chunk partitioning
+is also distinct from multiple physics spaces: all those chunk bodies share the
+same world and do not create one worker pool per chunk.
