@@ -43,12 +43,13 @@ func _run() -> void:
 	if not ClassDB.class_exists("RapierPhysicsServer2D"):
 		check(false, "selected Rapier backend unavailable; no substitute physics qualification")
 	else:
-		for architecture: String in Definitions.ARCHITECTURES:
+		for architecture: String in ["sampled", "suspended_wheels"]:
 			await _mobility(architecture)
 			await _obstacles(architecture, "stairs")
 			await _obstacles(architecture, "slope")
 		await _mass_and_lifecycle()
 		await _coupling_geometry()
+		await _linked_track_lab()
 	var report: Dictionary = {"schema_version": 1, "checks": checks, "failures": failures,
 		"semantic_ticks": total_ticks, "wall_seconds": float(Time.get_ticks_usec() - start_usec) / 1000000.0,
 		"architectures": rows, "backend": str(ProjectSettings.get_setting("physics/2d/physics_engine", "")),
@@ -246,6 +247,47 @@ func _mass_and_lifecycle() -> void:
 			check(repeated.vehicle.bodies().size() == (5 if cycle % 2 else 1), "repeat lifecycle exact body count")
 		_destroy(repeated)
 		await process_frame
+
+func _linked_track_lab() -> void:
+	var fixture: Dictionary = _new_fixture("linked_tracks", Vector2(100, 130), PackedInt32Array([-2000, 180, 6000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var initial: Dictionary = fixture.vehicle.refresh_observation()
+	check(int(initial.body_count) == 29 and int(initial.joint_count) == 28, "linked belt has 24 physical links and 24 pin constraints")
+	var maximum_error: float = 0.0
+	var outside_seen: int = 0
+	var completed: int = 0
+	var final: Dictionary = initial
+	var finite: bool = true
+	var started: int = Time.get_ticks_usec()
+	for index: int in range(2400):
+		var input: Dictionary = {"drive": 0.35 if index >= 240 and index < 1500 else 0.0,
+			"brake": index >= 1500, "pump": index >= 1800 and index < 1980,
+			"unweight": index >= 2100 and index < 2280}
+		final = _step(fixture, input, 1)
+		completed += 1
+		var lab: Dictionary = final.get("track_lab", {})
+		maximum_error = maxf(maximum_error, float(lab.get("maximum_anchor_error", INF)))
+		outside_seen = maxi(outside_seen, int(lab.get("wheel_outside_loop_count", 0)))
+		for body: RigidBody2D in fixture.vehicle.bodies():
+			var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			if not pose.is_finite() or not velocity.is_finite() or velocity.length() > 5000.0:
+				finite = false
+				break
+		if not finite: break
+	check(finite, "linked-track laboratory all body states finite and bounded")
+	check(maximum_error < 4.0, "linked-track pin anchors retain bounded error")
+	rows.append({"architecture": "linked_tracks", "fixture": "bounded_lab", "semantic_ticks": completed,
+		"body_count": final.body_count, "joint_count": final.joint_count,
+		"distance": float(final.position.x) - float(initial.position.x),
+		"maximum_anchor_error": maximum_error, "wheel_outside_loop_count_peak": outside_seen,
+		"finite": finite, "wall_seconds": float(Time.get_ticks_usec() - started)/1000000.0,
+		"role": "experimental friction-driven belt; derailment is a retained mechanical outcome"})
+	_destroy(fixture)
+	await process_frame
 
 func _coupling_geometry() -> void:
 	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 100), PackedInt32Array([-1000, 180, 4000, 32]))

@@ -6,6 +6,7 @@ extends Node2D
 # Model values use cells, seconds and authored game mass.
 signal topology_changed
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
+const LinkedTrack = preload("res://scripts/pixeltanks/pixeltanks_linked_track.gd")
 const MAX_DELTA: float = 1.0 / 30.0
 const MAX_RELEASED_PAYLOADS: int = 4
 const MAX_HISTORY: int = 360
@@ -19,6 +20,7 @@ var ballast_mass: float = 0.0
 var trim: float = 0.0
 var ride_offset: float = 0.0
 var effective_gravity_multiplier: float = 1.0
+var _linked_track: RefCounted
 var _space: RID
 var _chassis: RigidBody2D
 var _bodies: Array[RigidBody2D] = []
@@ -79,12 +81,19 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 		var mount := Vector2(lerpf(-span * 0.5, span * 0.5, float(index) / float(count - 1)), Vector2(definition.chassis_size).y * 0.25)
 		_mounts.append(mount)
 		_wheel_rows.append({})
-		if str(definition.track_architecture) == "suspended_wheels":
+		if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 			_create_suspended_wheel(index, origin, mount)
 	for a: int in range(_bodies.size()):
 		for b: int in range(a + 1, _bodies.size()):
 			_bodies[a].add_collision_exception_with(_bodies[b])
 			_bodies[b].add_collision_exception_with(_bodies[a])
+	if str(definition.track_architecture) == "linked_tracks":
+		_linked_track = LinkedTrack.new()
+		var link_error: Error = _linked_track.configure(self, _chassis, _wheels, definition, origin)
+		if link_error != OK:
+			fault = "linked track construction failed"
+			shutdown()
+			return link_error
 	configured = true
 	_apply_loading(1.0)
 	refresh_observation()
@@ -247,7 +256,7 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	_motor_torque = 0.0
 	_applied_traction = 0.0
 	_ray_queries = 0
-	if str(definition.track_architecture) == "suspended_wheels":
+	if str(definition.track_architecture) in ["suspended_wheels", "linked_tracks"]:
 		_physical_wheel_tick(drive, brake, delta, material_probe)
 	else:
 		_sampled_track_tick(drive, brake, delta, material_probe)
@@ -500,7 +509,8 @@ func refresh_observation() -> Dictionary:
 		"motor_torque": _motor_torque, "track_speed": _belt_omega * float(definition.wheel_radius),
 		"chassis_speed": velocity.dot(pose.x), "slip_ratio": slip / float(maxi(1, contacts)),
 		"contact_count": contacts, "normal_load_estimate": load, "traction_force_model": _applied_traction,
-		"body_count": _physical_body_count(), "joint_count": _joints.size(),
+		"body_count": _physical_body_count(), "joint_count": _joints.size() + (_linked_track.joint_count() if _linked_track != null else 0),
+		"track_lab": _linked_track.observation() if _linked_track != null else {},
 		"ray_queries": _ray_queries, "mechanics_usec": _last_step_usec,
 		"wheels": _wheel_rows.duplicate(true), "fault": fault,
 		"units": "cell, second, game-mass; pressure is force per 2D contact length, not Pa",
@@ -627,6 +637,9 @@ func export_state() -> Dictionary:
 func shutdown() -> void:
 	clear_actions()
 	register_equipment_bodies([])
+	if _linked_track != null:
+		_linked_track.shutdown()
+		_linked_track = null
 	for joint: Joint2D in _joints:
 		if is_instance_valid(joint): joint.free()
 	_joints.clear()
@@ -667,7 +680,7 @@ func _draw() -> void:
 		var row: Dictionary = _wheel_rows[index]
 		var fallback: Vector2 = pose * (_mounts[index] + Vector2.DOWN * float(definition.suspension_rest))
 		centers.append(local_from_world * Vector2(row.get("center", fallback)))
-	if centers.size() > 1:
+	if centers.size() > 1 and _linked_track == null:
 		var outline := PackedVector2Array()
 		for center: Vector2 in centers:
 			outline.append(center + Vector2.UP * (radius + 1.0))
@@ -688,6 +701,14 @@ func _draw() -> void:
 				var point: Vector2 = local_from_world * Vector2(row.point)
 				draw_circle(point, 1.3, Color(0.96, 0.84, 0.26))
 				draw_line(point, point + Vector2(row.normal) * minf(18.0, float(row.normal_load) * 0.025), Color(0.45, 0.95, 0.58), 1.0)
+	if _linked_track != null:
+		for link: RigidBody2D in _linked_track.links():
+			var index: int = _bodies.find(link)
+			if index >= 0:
+				draw_set_transform_matrix(local_from_world * _pose(link))
+				draw_rect(Rect2(-_sizes[index] * 0.5, _sizes[index]), Color(0.27, 0.30, 0.33))
+				draw_line(Vector2(-_sizes[index].x * 0.35, 0), Vector2(_sizes[index].x * 0.35, 0), tint.darkened(0.2), 0.7)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 	for body: RigidBody2D in _released:
 		if is_instance_valid(body):
 			draw_set_transform_matrix(local_from_world * _pose(body))

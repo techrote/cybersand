@@ -49,6 +49,7 @@ func _run() -> void:
 	var supported: Vector2 = runtime.observation().position
 	expect(supported.y > 250.0 and supported.y < 380.0,"crawler remains supported above hard native floor")
 	var baseline_mass: float = runtime.vehicle.chassis_body().mass
+	var neutral_scale: float = runtime.vehicle.chassis_body().gravity_scale
 	advance(runtime,12,{"pump":true})
 	expect(runtime.vehicle.chassis_body().mass == baseline_mass,"Pump does not change inertial mass")
 	expect(float(runtime.observation().vehicle.effective_gravity_multiplier)>1.0,"Pump increases assembly loading")
@@ -57,7 +58,7 @@ func _run() -> void:
 	advance(runtime,12,{"pump":true,"unweight":true})
 	expect(is_equal_approx(float(runtime.observation().vehicle.effective_gravity_multiplier),1.0),"simultaneous effective-load controls neutral")
 	runtime.clear_actions()
-	expect(is_equal_approx(runtime.vehicle.chassis_body().gravity_scale,1.0),"cleared held actions release gravity")
+	expect(is_equal_approx(runtime.vehicle.chassis_body().gravity_scale,neutral_scale),"cleared held actions release gravity")
 	advance(runtime,1,{"ballast":true})
 	expect(runtime.vehicle.chassis_body().mass > baseline_mass,"ballast changes actual Rapier mass after native sample")
 	advance(runtime,60,{"trim":0.7,"ride":0.3,"brace":true})

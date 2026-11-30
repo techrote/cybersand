@@ -14,7 +14,7 @@ permissions:
   contents: read
 concurrency:
   group: pixeltanks-development-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 jobs:
   native:
     name: Conservative terrain native witnesses

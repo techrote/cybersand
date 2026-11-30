@@ -66,7 +66,7 @@ func _run() -> void:
 	for i: int in range(4): await physics_frame
 	expect(float(runtime.observation().vehicle.get("effective_gravity_multiplier",2.0))<1.0,"Space input operates Unweight")
 	workshop._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-	expect(is_equal_approx(runtime.vehicle.chassis_body().gravity_scale,1.0),"focus loss clears assembly loading")
+	expect(is_equal_approx(runtime.vehicle.chassis_body().gravity_scale,float(runtime.config.definition.gravity)/float(ProjectSettings.get_setting("physics/2d/default_gravity",980.0))),"focus loss clears assembly loading")
 	key(KEY_SPACE,false)
 	workshop._notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	workshop._rearm = false
@@ -99,6 +99,9 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(output)
 		expect(image.save_png(output.path_join("workshop.png"))==OK,"application screenshot retained")
 		expect(world_image.save_png(output.path_join("mechanical-world.png"))==OK,"mechanical viewport screenshot retained")
+	var preview: Image = image.duplicate()
+	preview.resize(1280,720,Image.INTERPOLATE_NEAREST)
+	print("PIXELTANKS_SCREENSHOT_BASE64 "+Marshalls.raw_to_base64(preview.save_png_to_buffer()))
 	var state: Dictionary = runtime.observation()
 	expect(not runtime.failed,"actual UI sequence retains valid mechanics")
 	workshop.queue_free()

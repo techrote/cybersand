@@ -93,7 +93,7 @@ func _build_ui() -> void:
 	var row := HFlowContainer.new()
 	root.add_child(row)
 	_vehicles = _picker(row,Definitions.ids())
-	_architecture = _picker(row,["Sampled suspension","Physical suspended wheels"])
+	_architecture = _picker(row,["Sampled suspension · production","Physical suspended wheels · advanced","24 physical links · laboratory"])
 	_worlds = _picker(row,Worlds.NAMES)
 	var sizes: Array[String] = []
 	for extent: Vector2i in Worlds.CANVASES: sizes.append(Worlds.canvas_label(extent))
@@ -178,7 +178,7 @@ func _open(custom: bool = false) -> void:
 	_experiment_tick = -1
 	_rearm = true
 	var model: String = Definitions.ids()[_vehicles.selected]
-	var architecture: String = "sampled" if _architecture.selected == 0 else "suspended_wheels"
+	var architecture: String = ["sampled","suspended_wheels","linked_tracks"][_architecture.selected]
 	var definition: Dictionary = Definitions.entry(model,architecture)
 	if custom:
 		for key: String in _tuning: definition[key] = float(_tuning[key].value)

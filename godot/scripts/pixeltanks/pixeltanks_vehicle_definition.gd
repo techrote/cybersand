@@ -6,7 +6,7 @@ extends RefCounted
 # PixelTanksEquipment before the shared Rapier bridge is admitted.
 const VERSION: int = 1
 const IDS: Array[String] = ["scout", "mammoth", "terraformer", "excavator", "atlas", "proteus"]
-const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels"]
+const ARCHITECTURES: Array[String] = ["sampled", "suspended_wheels", "linked_tracks"]
 const BOUNDS: Dictionary = {
 	"chassis_mass": Vector2(0.25, 80.0),
 	"wheel_radius": Vector2(2.0, 12.0),
@@ -34,7 +34,8 @@ static func entry(id: String, architecture: String = "sampled") -> Dictionary:
 		return {}
 	var result: Dictionary = {
 		"schema_version": VERSION, "id": id, "name": id.to_upper(),
-		"track_architecture": architecture, "chassis_size": Vector2(40, 10),
+		"track_architecture": architecture, "fidelity": "laboratory" if architecture == "linked_tracks" else "production" if architecture == "sampled" else "advanced",
+		"chassis_size": Vector2(40, 10),
 		"chassis_mass": 3.0, "wheel_count": 4, "wheel_radius": 4.5,
 		"wheel_mass": 0.28, "suspension_rest": 7.0, "suspension_travel": 10.0,
 		"spring_stiffness": 70.0, "spring_damping": 10.0,

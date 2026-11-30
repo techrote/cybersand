@@ -45,7 +45,7 @@ def build(args) -> None:
         descriptor.unlink()
     manifest_path = args.output / "candidate-manifest.json"
     manifest = json.loads(manifest_path.read_text())
-    manifest.update(purpose="PIXELBOATS-001 Windows owner evaluation; Draft/HOLD",
+    manifest.update(purpose="PIXELTANKS-GENESIS-001 Windows owner evaluation; Draft/HOLD",
                     qualification_report_sha256=sha(args.qualification),owner_accepted=False,
                     entry_points=["Open PixelTanks.cmd","Open Shared Workbench.cmd"])
     manifest["files_sha256"] = {p.relative_to(args.output).as_posix():sha(p)
