@@ -366,7 +366,7 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"Reload JSON + reset",reload_definitions)
 	row = _row(_details)
 	for axis: String in ["New width","height"]:
-		_extent.append(_spin(row,axis,SpinBox.new(),512,2048,64,2048))
+		_extent.append(_spin(row,axis,SpinBox.new(),Setup.CanvasLimits.MIN_SIDE,Setup.CanvasLimits.MAX_SIDE,64,2048))
 	_name.text = "my-canvas"
 	_name.custom_minimum_size.x = 150
 	_name.focus_entered.connect(_cancel)
@@ -918,7 +918,7 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	if not is_finite(float(origin[0])) or not is_finite(float(origin[1])): return
 	_zoom = clampi(int(camera.get("zoom",1)),0,ZOOMS.size()-1)
 	_camera.select(clampi(int(camera.get("mode",0)),0,2))
-	host.current_view_size = Vector2i(clampi(int(size[0]),1,2048),clampi(int(size[1]),1,2048))
+	host.current_view_size = Vector2i(clampi(int(size[0]),1,Setup.CanvasLimits.MAX_SIDE),clampi(int(size[1]),1,Setup.CanvasLimits.MAX_SIDE))
 	host.camera_origin = Vector2(origin[0],origin[1])
 
 func _editable() -> bool:
@@ -948,7 +948,7 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	_flatten_status = {"status":"failed","reason":reason}
 	return {"ok":false,"reason":reason}
 
-func request_flatten(capacity_bytes: int = 2048*2048*2) -> Dictionary:
+func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) -> Dictionary:
 	if actor_interaction != null: actor_interaction.cancel("flatten")
 	var layer_guard := strata_play_edit_reason()
 	if not layer_guard.is_empty(): return _refuse_flatten("Flatten changes Play material history. " + layer_guard)
@@ -2005,6 +2005,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if event.keycode == KEY_F:
+		if host._workbench_boat_piloted(): return
 		var mode := (_camera.selected+1) % _camera.item_count
 		_camera.select(mode)
 		set_camera(mode)
@@ -2115,7 +2116,8 @@ func _world_input(event: InputEvent) -> void:
 			move_selected()
 		4: place_source(pos)
 
-func update_camera(presentation: Dictionary = {}) -> void:
+func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
+	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
 func _process(_delta: float) -> void:

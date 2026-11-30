@@ -1,5 +1,8 @@
 extends Control
 
+const PixelboatsInput = preload("res://scripts/pixelboats_input.gd")
+const PixelboatsProfile = preload("res://scripts/pixelboat_profile.gd")
+
 const MaterialPublisher = preload("res://scripts/blit_material_publisher.gd")
 const FullImageRingPublisher = preload("res://scripts/full_image_ring_publisher.gd")
 const MaterialPublicationDeadline = preload("res://scripts/material_publication_deadline.gd")
@@ -2983,8 +2986,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
+func _workbench_boat_piloted() -> bool:
+	if shared_workbench == null: return false
+	var actor: Dictionary = shared_workbench.actor(shared_workbench.applied,shared_workbench.pilot_id())
+	return str(actor.get("model","")) in PixelboatsProfile.IDS
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if shared_workbench != null:
+		if event is InputEventKey and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit and not get_viewport().gui_get_focus_owner() is TextEdit:
+			if event.keycode == KEY_F9 and event.pressed:
+				shared_workbench.pixelboats.open_lab()
+				get_viewport().set_input_as_handled()
+				return
+			if _workbench_boat_piloted() and event.keycode in PixelboatsInput.KEYS and not event.meta_pressed:
+				_publish_workbench_keyboard()
+				get_viewport().set_input_as_handled()
+				return
 		if event is InputEventKey and event.pressed and not event.echo and not get_viewport().gui_get_focus_owner() is LineEdit:
 			match event.keycode:
 				KEY_P,KEY_ESCAPE: shared_workbench.toggle_pause()
@@ -7038,6 +7055,12 @@ func _publish_workbench_keyboard() -> void:
 		physical_actor_session.submit_workbench_action(
 			shared_workbench.pilot_id(),action,ports,false)
 		return
+	if _workbench_boat_piloted():
+		var laboratory_action: Dictionary = shared_workbench.pixelboats.experimental_action()
+		if not laboratory_action.is_empty():
+			physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),laboratory_action,
+				{"q":false,"e":false,"s":false,"boost":false},false)
+			return
 	var gesture: bool = shared_workbench.actor_interaction != null \
 		and shared_workbench.actor_interaction.actively_manipulating()
 	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not _actor_window_has_focus() \
@@ -7058,7 +7081,9 @@ func _publish_workbench_keyboard() -> void:
 	var observed: Dictionary = physical_actor_session._view(slot,false)
 	var model: String = str(observed.get("model",""))
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
+	var is_boat: bool = model in PixelboatsProfile.IDS
 	var action := CyberPlayerPlaygroundInput.sample(true,true)
+	if is_boat: action = PixelboatsInput.sample(action)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
 		"s":_workbench_key(KEY_S) or _workbench_key(KEY_DOWN),"boost":_workbench_key(KEY_SHIFT)}
 	if is_fleet: action.secondary = _workbench_key(KEY_CTRL)
@@ -7072,7 +7097,7 @@ func _publish_workbench_keyboard() -> void:
 			aim = (world_position_from_local_point(pointer,true)-pose.origin).normalized()
 	if aim.length_squared() < 0.0001: aim = Vector2.RIGHT
 	action.aim = aim
-	action.reel = float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
+	action.reel = 0.0 if is_boat else float(_workbench_key(KEY_X))-float(_workbench_key(KEY_Z))
 	var tool := _workbench_key(KEY_M)
 	var alternate := _workbench_key(KEY_ALT)
 	var drop := _workbench_key(KEY_N)
@@ -7089,7 +7114,7 @@ func _publish_workbench_keyboard() -> void:
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
 	if _actor_input_rearm:
-		if CyberPlayerPlaygroundInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
+		if PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
@@ -7188,7 +7213,7 @@ func update_camera(delta: float) -> void:
 	if shared_workbench != null:
 		# Resolve follow before the parent publishes terrain, overlays and picking
 		# for this frame. The child process used to move it after publication.
-		shared_workbench.update_camera(workbench_presentation_frame)
+		shared_workbench.update_camera(workbench_presentation_frame,delta)
 		return
 	if water_controlled_run_active(): return
 	if _blacksite_keyboard_blocked(): return

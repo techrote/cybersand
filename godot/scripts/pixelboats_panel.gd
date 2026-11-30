@@ -6,6 +6,10 @@ const Config = preload("res://scripts/pixelboats_config.gd")
 const Scenes = preload("res://scripts/pixelboats_scenes.gd")
 const Boat = preload("res://scripts/pixelboat_profile.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Canvas = preload("res://scripts/pixelboats_canvas.gd")
+const Navigation = preload("res://scripts/pixelboats_navigation.gd")
+const LaboratoryPanel = preload("res://scripts/pixelboats_lab_panel.gd")
+const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 
 var wb: Control
 var strip: HFlowContainer
@@ -27,6 +31,15 @@ var drag := SpinBox.new()
 var slam := SpinBox.new()
 var thrust := SpinBox.new()
 var response := SpinBox.new()
+var canvas := OptionButton.new()
+var vessel := OptionButton.new()
+var canvas_description := Label.new()
+var navigation: Control
+var laboratory := LaboratoryPanel.new()
+var _preferred_canvas := Canvas.DEFAULT
+var _preferred_vessel := str(Boat.ID)
+var _camera_target := Vector2.INF
+var _camera_velocity := Vector2.ZERO
 var _pending_driver := 0
 var _pending_generation := -1
 var _pending_config: Dictionary = {}
@@ -47,6 +60,8 @@ var _metrics_identity := -1
 
 func mount(workbench: Control) -> void:
 	wb = workbench
+	_load_preferences()
+	laboratory.bind(self)
 	strip = wb._row(wb)
 	strip.name = "PixelboatsControls"
 	wb.move_child(strip,1)
@@ -58,10 +73,13 @@ func mount(workbench: Control) -> void:
 		func(index: int) -> void: change_feel(str(Config.FEELS[index].id)))
 	wb._button(strip,"Pilot / follow boat",pilot_boat)
 	wb._button(strip,"Reset boat",reset_boat)
-	wb._button(strip,"Boating settings…",open)
-	metrics.text = "W/Space thrust · S reverse · A/D rotate · Shift boost · P pause · R reset"
-	metrics.tooltip_text = "Release to coast. A/D apply independent pitch torque even in air; Q/E optionally trim the propulsor. Brush / Eraser remain usable during play."
+	wb._button(strip,"World / vessel…",open)
+	wb._button(strip,"Physics Lab / F9",open_lab)
+	metrics.text = "W/S thrust · A/D torque · Ctrl Pump · Space Unweight · X Anchor · F Kick · F9 Lab"
+	metrics.tooltip_text = Boat.controls()+" Brush / Eraser remain available during play."
 	strip.add_child(metrics)
+	navigation = Navigation.new()
+	strip.add_child(navigation)
 
 func _caption(parent: Control, text: String, size: int = 14) -> Label:
 	var label := Label.new()
@@ -74,12 +92,12 @@ func _caption(parent: Control, text: String, size: int = 14) -> Label:
 func _build_window() -> void:
 	window = Window.new()
 	window.hide()
-	window.title = "CyberSand / Pixelboats"
+	window.title = "CyberSand / Pixelboats — World and vessel"
 	window.size = Vector2i(880,680)
 	window.min_size = Vector2i(660,480)
 	window.transient = true
 	window.exclusive = false
-	window.force_native = false
+	WindowPolicy.configure(window,wb.get_window(),Vector2i(920,720),Vector2i(660,480))
 	window.theme = wb.theme
 	wb.add_child(window)
 	window.close_requested.connect(close)
@@ -90,7 +108,7 @@ func _build_window() -> void:
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation",10)
 	margin.add_child(outer)
-	_caption(outer,"PIXELBOATS / INLET RUNNER",22)
+	_caption(outer,"PIXELBOATS / WORLD AND VESSEL",22)
 	_caption(outer,"Pilot a real rigid hull through simulated Water. Wave forcing, hull tuning and painting all use the ordinary Workbench owners.")
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -102,8 +120,23 @@ func _build_window() -> void:
 	scroll.add_child(body)
 	_caption(body,"Start a boating scene",17)
 	var row: HFlowContainer = wb._row(body)
-	wb._picker(row,scenario,Config.SCENES.map(func(v: Dictionary) -> String: return v.label))
-	wb._button(row,"Load selected scene",func() -> void: load_scene(str(Config.SCENES[scenario.selected].id)))
+	wb._picker(row,scenario,Config.SCENES.map(func(v: Dictionary) -> String: return v.label),_select_environment)
+	row = wb._row(body)
+	wb._picker(row,canvas,Canvas.presets().map(func(v: Dictionary) -> String: return str(v.label)+" · "+str(v.role)),_select_canvas)
+	wb._picker(row,vessel,Boat.IDS.map(func(id: StringName) -> String: return str(Boat.definition(id).name)))
+	for index: int in Canvas.PRESETS.size():
+		if str(Canvas.PRESETS[index].id) == _preferred_canvas: canvas.select(index)
+	for index: int in Boat.IDS.size():
+		if str(Boat.IDS[index]) == _preferred_vessel: vessel.select(index)
+	canvas_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(canvas_description)
+	_update_canvas_description()
+	row = wb._row(body)
+	wb._button(row,"Create selected world",func() -> void:
+		_preferred_canvas = str(Canvas.PRESETS[canvas.selected].id)
+		_preferred_vessel = str(Boat.IDS[vessel.selected])
+		_save_preferences()
+		load_scene(str(Config.SCENES[scenario.selected].id),{},Canvas.extent(_preferred_canvas),StringName(_preferred_vessel)))
 	wb._button(row,"Restore scene start",func() -> void: wb.restore_start())
 	_caption(body,"Load replaces the canvas with a prepared authored start. Save your current work first. The inlet starts paused with the boat selected and piloted.")
 	_caption(body,"Sea conditions · live native forcing",17)
@@ -131,7 +164,7 @@ func _build_window() -> void:
 	wb._spin(row,"Thrust ×",thrust,0,3,0.05,1)
 	wb._spin(row,"Throttle response",response,0.25,10,0.05,2.4)
 	wb._button(row,"Apply hull tuning",apply_hull_fields)
-	_caption(body,"Hull tuning uses the existing prepared replacement: live terrain and current poses are retained, controllers restart. More load changes draft and stability. No automatic self-righting is added. The first hull uses solid displacement; interior flooding and slosh are deferred.")
+	_caption(body,"Hull tuning uses the existing prepared replacement: live terrain and current poses are retained, controllers restart. More load changes draft and stability. No automatic self-righting is added. The Physics Lab controls persistent ballast, trim, flood valves and bilge pumping.")
 	_caption(body,"Water law comparison",17)
 	row = wb._row(body)
 	wb._picker(row,solver,Config.SOLVERS.map(func(v: Dictionary) -> String: return v.label))
@@ -147,24 +180,25 @@ func _build_window() -> void:
 	row = wb._row(outer)
 	wb._button(row,"Pilot and close",func() -> void: pilot_boat(); close())
 	wb._button(row,"Close",close)
-	_caption(outer,Boat.controls()+" P: play/pause. R: reset selected. F: camera. Mouse: live Brush/Eraser.",12)
+	_caption(outer,Boat.controls()+" P: play/pause. R: reset selected. F9: Physics Lab. Mouse: live Brush/Eraser.",12)
 
 func open() -> void:
 	if wb == null: return
 	wb._cancel()
 	if not is_instance_valid(window): _build_window()
 	_sync_fields()
-	window.popup_centered_clamped(Vector2i(880,680),0.95)
+	WindowPolicy.open(window)
 
 func close() -> void:
 	if is_instance_valid(window): window.hide()
 	if wb != null: wb.get_window().grab_focus()
 
 func shutdown() -> void:
+	laboratory.shutdown()
 	# The detailed Window is lazy. Its not-yet-parented controls are Nodes,
 	# not reference-counted resources, and must be retired on ordinary exit.
 	for node: Node in [status,scenario,solver,wave_enabled,amplitude,period,current,
-			mass,inertia,flotation,drag,slam,thrust,response]:
+			mass,inertia,flotation,drag,slam,thrust,response,canvas,vessel,canvas_description]:
 		if is_instance_valid(node) and node.get_parent() == null: node.free()
 	_pending_config.clear()
 	_driver_install_pending.clear()
@@ -178,9 +212,9 @@ func _settings() -> Dictionary:
 func _first_boat() -> int:
 	if wb == null: return 0
 	var selected: Dictionary = wb.actor(wb.applied,wb.selected_id())
-	if str(selected.get("model","")) == Config.MODEL: return int(selected.id)
+	if str(selected.get("model","")) in Boat.IDS: return int(selected.id)
 	for actor: Dictionary in wb.applied.get("actors",[]):
-		if str(actor.model) == Config.MODEL: return int(actor.id)
+		if str(actor.model) in Boat.IDS: return int(actor.id)
 	return 0
 
 func pilot_boat() -> bool:
@@ -206,7 +240,7 @@ func _policy_for(solver_id: String, base: PackedInt32Array) -> PackedInt32Array:
 			return PackedInt32Array(option.request)
 	return PackedInt32Array()
 
-func load_scene(scene_id: String = "inlet", requested: Dictionary = {}) -> bool:
+func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_extent: Vector2i = Vector2i.ZERO, model: StringName = &"") -> bool:
 	if wb.busy(): return wb.refuse("Wait for the current owner transaction.")
 	if wb._liquids == null or wb._liquids.bridge == null: return wb.refuse("Native liquid policy interface unavailable.")
 	if not ClassDB.class_has_method(&"CyberNativeCellWorld",&"set_water_driver"):
@@ -218,14 +252,17 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}) -> bool:
 	var base: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else PackedInt32Array(wb.applied.liquid_policy)
 	var policy := _policy_for(str(settings.solver),base)
 	if policy.is_empty(): return wb.refuse("The requested boating Water law is unavailable in this native runtime.")
-	var candidate := Scenes.create(scene_id,policy)
+	var candidate := Scenes.create(scene_id,policy,chosen_extent)
 	if candidate.is_empty(): return wb.refuse("Unknown boating scene.")
 	candidate[Config.KEY] = settings
 	var checked: Dictionary = wb._liquids.bridge.validate_liquid_policy(policy)
 	if not checked.get("accepted",false): return wb.refuse(str(checked.get("refusal",{})))
 	candidate.rule_radius = maxi(2,int(checked.receipt.get("minimum_rule_radius",2)))
 	var actor: Dictionary = candidate.actors[0]
-	actor.options = _profile_options(str(settings.feel))
+	if model != &"":
+		if model not in Boat.IDS: return wb.refuse("Unknown vessel model.")
+		actor.model = str(model)
+	actor.options = _profile_options(str(settings.feel),StringName(str(actor.model)))
 	if not _spray_owned:
 		_spray_restore = wb.host.tower_context.get("water_spray",{}).get("settings",{}).duplicate(true)
 		_spray_requested_restore = wb.water_spray._requested.duplicate(true)
@@ -237,6 +274,10 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}) -> bool:
 	return true
 
 func installed() -> void:
+	laboratory.installed()
+	_camera_target = Vector2.INF
+	_camera_velocity = Vector2.ZERO
+	navigation.configure(Setup.extent_of(wb.applied),Scenes.landmarks(str(wb.applied.get(Config.KEY,{}).get("scene","")),Setup.extent_of(wb.applied)))
 	_pending_driver = 0
 	_pending_config.clear()
 	_pending_save = false
@@ -272,7 +313,7 @@ func installed() -> void:
 		_launch_scene = ""
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
-		wb.message = "%s ready · P to play. W/Space thrust, S reverse, A/D rotate, Shift boost. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		wb.message = "%s ready · P to play. W/S thrust, A/D torque, Ctrl Pump, Space Unweight. F9 opens Physics Lab. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
 		print("PIXELBOATS_SCENE_READY ",JSON.stringify({"scene":_installed_scene,"boat":_first_boat(),
 			"world_generation":int(wb.host.last_uploaded_world_generation),"paused":wb.host.paused}))
 
@@ -310,7 +351,7 @@ func apply_wave_fields() -> bool:
 	if not error.is_empty(): return wb.refuse(error)
 	return _submit_driver(next,false,true)
 
-func _profile_options(id: String) -> Dictionary:
+func _profile_options(id: String, model: StringName = Boat.ID) -> Dictionary:
 	var profile := Config.item(Config.FEELS,id)
 	var options := Setup.DEFAULT_OPTIONS.duplicate(true)
 	options.mass_multiplier = profile.get("mass",1.0)
@@ -318,7 +359,7 @@ func _profile_options(id: String) -> Dictionary:
 	options["hydromechanics"] = Boat.hydro_defaults()
 	options.hydromechanics.drag = profile.get("drag",1.0)
 	options.hydromechanics.slam = profile.get("slam",1.0)
-	options["boat"] = Boat.boat_defaults()
+	options["boat"] = Boat.definition(model).get("boat",Boat.boat_defaults()).duplicate(true)
 	options.boat.thrust_multiplier = profile.get("thrust",1.0)
 	return options
 
@@ -423,10 +464,82 @@ func refresh(context: Dictionary) -> void:
 		_steps_per_second = maxf(0.0,float(tick-_last_native_tick)*1000000.0/float(now-_last_measure_usec))
 		_last_measure_usec = now
 		_last_native_tick = tick
+	laboratory.refresh(context)
 	var state: Dictionary = wb.body_state(_first_boat())
+	if state.get("position") is Vector2: navigation.present(state.position)
 	var velocity: Vector2 = state.get("linear_velocity",Vector2.ZERO)
 	var angle := float(state.get("rotation",0.0))
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
-		"Paused" if wb.host.paused else "W/Space thrust · S reverse · A/D rotate · Shift boost",
+		"Paused" if wb.host.paused else "W/S thrust · A/D torque · Ctrl Pump · Space Unweight",
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
 	metrics.tooltip_text = _status+"\nNative tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
+
+func _load_preferences() -> void:
+	var config := ConfigFile.new()
+	if config.load("user://pixelboats-preferences.cfg") != OK: return
+	var preferred := str(config.get_value("world","canvas",Canvas.DEFAULT))
+	if Canvas.extent(preferred) != Vector2i.ZERO: _preferred_canvas = preferred
+	var model := str(config.get_value("vessel","model",Boat.ID))
+	if model in Boat.IDS: _preferred_vessel = model
+
+func _save_preferences() -> void:
+	var config := ConfigFile.new()
+	config.set_value("world","canvas",_preferred_canvas)
+	config.set_value("vessel","model",_preferred_vessel)
+	var error := config.save("user://pixelboats-preferences.cfg")
+	if error != OK: _status = "World selection is active; preferences could not be saved."
+
+func _select_canvas(index: int) -> void:
+	if index < 0 or index >= Canvas.PRESETS.size(): return
+	if str(Canvas.PRESETS[index].id) == Canvas.PRINCIPAL:
+		for scene_index: int in Config.SCENES.size():
+			if str(Config.SCENES[scene_index].id) == "long_coast": scenario.select(scene_index)
+	_update_canvas_description()
+
+func _select_environment(index: int) -> void:
+	if index < 0 or index >= Config.SCENES.size() or canvas.item_count == 0: return
+	if str(Config.SCENES[index].id) == "long_coast":
+		for canvas_index: int in Canvas.PRESETS.size():
+			if str(Canvas.PRESETS[canvas_index].id) == Canvas.PRINCIPAL: canvas.select(canvas_index)
+	_update_canvas_description()
+
+func _update_canvas_description() -> void:
+	if canvas.selected < 0 or canvas.selected >= Canvas.PRESETS.size(): return
+	var selected: Dictionary = Canvas.PRESETS[canvas.selected]
+	var details := Canvas.describe(selected.extent)
+	canvas_description.text = "Height × width: %s · %s · %s workload\n%d cellular positions; one RGBA8 plane %.1f MiB. Native simulation and save storage require additional memory. Active regions evolve outside the camera." % [
+		details.label,selected.role,selected.workload,details.cell_count,float(details.rgba8_bytes)/1048576.0]
+
+func open_lab() -> void:
+	close()
+	laboratory.open()
+
+func selected_rig() -> Variant:
+	if wb == null or wb.host == null or wb.host.physical_actor_session == null: return null
+	var session: Variant = wb.host.physical_actor_session
+	var slot := int(session.slot_for_instance(_first_boat()))
+	if slot < 0 or slot >= session._rigs.size(): return null
+	return session._rigs[slot]
+
+func experimental_action() -> Dictionary:
+	return laboratory.experimental_action()
+
+func follow_camera(presentation: Dictionary, delta: float) -> bool:
+	if wb == null or wb.selected_id() != _first_boat() or _first_boat() <= 0: return false
+	if int(presentation.get("follow_instance_id",-1)) != wb.selected_id(): return false
+	var target: Vector2 = presentation.get("follow_target",Vector2.INF)
+	if not target.is_finite(): return false
+	var dt := clampf(delta,0.0001,0.1)
+	var first := not _camera_target.is_finite() or target.distance_to(_camera_target) > 180.0
+	if first:
+		_camera_velocity = Vector2.ZERO
+	else:
+		_camera_velocity = _camera_velocity.lerp((target-_camera_target)/dt,1.0-exp(-3.0*dt))
+	_camera_target = target
+	var look_ahead := Vector2(clampf(_camera_velocity.x*0.65,-90.0,90.0),clampf(_camera_velocity.y*0.15,-24.0,24.0))
+	var desired := target+look_ahead-Vector2(wb.host.current_view_size)*0.5
+	var origin: Vector2 = wb.host.camera_origin
+	if first: origin = desired
+	elif origin.distance_to(desired) > 0.3: origin = origin.lerp(desired,1.0-exp(-5.0*dt))
+	wb._set_view(origin,wb.host.current_view_size)
+	return true

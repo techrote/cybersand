@@ -1,0 +1,110 @@
+{
+  "schema": "cybersand-pixelboats-renaissance-baseline-v1",
+  "mission": "PIXELBOATS-RENAISSANCE-001",
+  "date_utc": "2026-11-30",
+  "disposition": "DRAFT/HOLD",
+  "principal_world": {
+    "height": 1024,
+    "width": 8192,
+    "cells": 8388608
+  },
+  "baseline": {
+    "main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "inherited": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+    "predecessor_pr": 814,
+    "principal_pr": 816,
+    "branch": "integration/pixelboats-renaissance-001"
+  },
+  "inherited_features": [
+    "Native Water driver and bounded actuator",
+    "Source-bound hydromechanics",
+    "Shared Workbench boat workload and painting",
+    "Rapier 2D v0.35.2",
+    "Pinned Godot 4.7",
+    "Source-bound sealed Windows evaluator workflow"
+  ],
+  "selected_implementations": [
+    "Existing activity/dirty-region scheduling",
+    "Bounded distributed hull hydromechanics",
+    "Vessel-only effective weight force",
+    "Fixed equipment body roster with releasable joints",
+    "Vessel-local conservative Water compartments",
+    "Additive native Wave checkpoint format",
+    "Existing Workbench prepared-owner transactions"
+  ],
+  "knowledge_only": [
+    {
+      "pr": 804,
+      "head": "c87b18e870c2428c1216dc3d5ba8f721c97fb833",
+      "note": "PERF ENGINE candidates inspected; no wholesale research import"
+    },
+    {
+      "pr": 800,
+      "head": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "note": "Workbench native admission evidence inspected; unqualified retained runtime not adopted"
+    }
+  ],
+  "rejected_alternatives": [
+    "Replacing Rapier with research runtime",
+    "Changing cellular/global gravity for vessel controls",
+    "Freezing an anchored vessel",
+    "Using a damage meter as flooding",
+    "Treating render FPS as semantic throughput",
+    "Authorizing production from a source-mismatched binary"
+  ],
+  "local_diagnostic_baseline": {
+    "native_source_files_matching": 120,
+    "native_source_reference": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "compiler_drift": true,
+    "compiler": "GCC 14.2 (repository requires pinned GCC 13.3 for qualification)",
+    "hydromechanics": {
+      "checks": 123,
+      "failures": 0
+    },
+    "performance": "No qualified large-world baseline measurement completed before executor loss"
+  },
+  "lost_environment_diagnostics": {
+    "canvas_assertions": 47,
+    "canvas_failures": 0,
+    "mechanics_pure_assertions": 22,
+    "mechanics_pure_failures": 0,
+    "compartment_assertions": 66015,
+    "compartment_failures": 0,
+    "wave_checkpoint": {
+      "fixtures": 2,
+      "captured_ticks": 180,
+      "resumed_ticks": 128,
+      "workers": "4 -> 1",
+      "result": "exact physical hash and ledger, spill disabled/enabled"
+    },
+    "scope": "These observations apply to the original local snapshots; they do not qualify reconstructed source without fresh execution."
+  },
+  "environment_incident": {
+    "state": "Executor unavailable",
+    "symptoms": [
+      "Shared /workspace volume exhausted before isolated checkout was relocated",
+      "Full editor imports killed with status137",
+      "Native optimisation compilation killed with status137",
+      "Executor transport disconnected during source diagnostic rebuild",
+      "Recovery attempt returned No usable execution environment"
+    ],
+    "response": "Preserve recovered source through connected GitHub and run qualification on GitHub-hosted runners. Original raw logs remain in unavailable local workspace; no new qualification claim from missing logs."
+  },
+  "known_deficiencies_at_baseline": [
+    "Historical dimensions fixed at512x768; general Workbench side limit2048",
+    "Effective weight, ballast, constraints and flooding absent from predecessor",
+    "Ordinary authored save does not preserve full live Wave state",
+    "Historical hydro wall/collider-cover sensitivity needs review",
+    "Windows owner physical evaluation unavailable"
+  ],
+  "qualification_policy": {
+    "fresh_ci_required": true,
+    "owner_physical_windows_required": true,
+    "automatic_merge": false,
+    "stale_local_commits_not_published": [
+      "8e9faee28",
+      "85fb8ab72"
+    ]
+  }
+}

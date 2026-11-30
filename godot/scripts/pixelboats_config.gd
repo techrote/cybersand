@@ -12,7 +12,13 @@ const SCENES := [
 	{"id":"wave_tank","label":"Wave tank","help":"A long clear basin for travelling waves, reflection, wave climbing and capsize recovery."},
 	{"id":"impacts","label":"Water-entry chamber","help":"The boat and a reference barrel drop into deep Water. Reset selected repeats the drop into the evolving pool."},
 	{"id":"current_channel","label":"Opposing-current channel","help":"Compare forward throttle, reverse and neutral against a driven current. Current forcing adds momentum, never Water."},
-	{"id":"overtopping","label":"Bow-stuffing basin","help":"Meet a finite raised Water release and bury the bow. This first hull uses solid displacement; compartment flooding and internal loading are deferred."},
+	{"id":"overtopping","label":"Bow-stuffing basin","help":"Meet a finite raised Water release and bury the bow. This first hull uses solid displacement; open the compartment valves to test true cellular ingress and bilge recovery."},
+	{"id":"mechanical_basin","label":"Mechanical Basin","help":"Calm water, measured ballast and repeatable equilibrium, impulse and grounding experiments."},
+	{"id":"wave_lab","label":"Wave Laboratory","help":"Controlled native wave forcing, reflected swells and rough-water re-entry."},
+	{"id":"constraint_lab","label":"Constraint Laboratory","help":"Anchor, tether, drogue and payload experiments beside a grounding shelf."},
+	{"id":"flooding_lab","label":"Flooding Laboratory","help":"Two real Water compartments, independent valves, trim and bilge recovery in deep water."},
+	{"id":"channel_run","label":"Channel Run","help":"A compact coastal navigation route through shallow passages and harbour structures."},
+	{"id":"long_coast","label":"Long Coast","help":"The principal 1024-high × 8192-wide voyage: ten landmarks, channels, shoals, open water and a distant harbour."},
 ]
 const SEAS := [
 	{"id":"harbour","label":"Harbour","amplitude":1.5,"period_ticks":180,"current":0.0},
@@ -41,12 +47,12 @@ static func item(items: Array, id: String) -> Dictionary:
 
 static func defaults(scene: String = "inlet") -> Dictionary:
 	var sea := "coastal"
-	if scene == "flotation" or scene == "impacts": sea = "harbour"
+	if scene in ["flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"]: sea = "harbour"
 	elif scene == "current_channel": sea = "opposing_current"
-	elif scene == "overtopping": sea = "rough_inlet"
+	elif scene in ["overtopping","wave_lab","long_coast"]: sea = "rough_inlet"
 	var profile := item(SEAS,sea)
 	return {"version":VERSION,"scene":scene,"sea":sea,"feel":"balanced","solver":"wave",
-		"enabled":scene not in ["flotation","impacts"],"amplitude":profile.amplitude,
+		"enabled":scene not in ["flotation","impacts","mechanical_basin","constraint_lab","flooding_lab"],"amplitude":profile.amplitude,
 		"period_ticks":profile.period_ticks,"current":profile.current}
 
 static func _number(value: Variant, low: float, high: float) -> bool:
@@ -91,6 +97,8 @@ static func driver(settings: Dictionary, extent: Vector2i, restart: bool = false
 	if not validate(settings).is_empty() or extent.x < 128 or extent.y < 128: return {}
 	# A submerged strip in the outer water excites the same Water as the boat.
 	# Work is bounded to 16×128=2048 faces regardless of total canvas size.
-	return {"enabled":bool(settings.enabled) and settings.solver == "wave","region":Rect2i(extent.x-168,280,16,128),
+	var x := int(round(extent.x*0.66)) if settings.scene == "long_coast" else extent.x-168
+	var y := clampi(int(round(extent.y*0.58))-20,8,extent.y-136)
+	return {"enabled":bool(settings.enabled) and settings.solver == "wave","region":Rect2i(x,y,16,128),
 		"amplitude":float(settings.amplitude),"period_ticks":int(settings.period_ticks),
 		"current":float(settings.current),"restart":restart}

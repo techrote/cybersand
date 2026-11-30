@@ -130,6 +130,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_water_driver", "settings"), &CyberNativeCellWorld::set_water_driver);
     ClassDB::bind_method(D_METHOD("get_water_driver"), &CyberNativeCellWorld::get_water_driver);
     ClassDB::bind_method(D_METHOD("water_driver_before_tick"), &CyberNativeCellWorld::water_driver_before_tick);
+    ClassDB::bind_method(D_METHOD("get_pixelboat_flooding_state"), &CyberNativeCellWorld::get_pixelboat_flooding_state);
+    ClassDB::bind_method(D_METHOD("restore_pixelboat_flooding_state", "saved"), &CyberNativeCellWorld::restore_pixelboat_flooding_state);
     ClassDB::bind_method(D_METHOD("get_liquid_solver_policy"),
                          &CyberNativeCellWorld::get_liquid_solver_policy);
     ClassDB::bind_method(D_METHOD("get_liquid_policy_session_generation"),
@@ -525,6 +527,7 @@ bool CyberNativeCellWorld::simulation_tick() {
     const auto start = std::chrono::steady_clock::now();
     bool succeeded = false;
     try {
+        pixelboat_flooding_before_tick();
         last_stats_ = world_->tick();
         if (last_stats_.moved_cells != 0U || last_stats_.deferred_events != 0U) ++revision_;
         succeeded = true;
@@ -3049,6 +3052,7 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "pressure_optimization_inspection.inc"
 
 #include "workbench_granular_coupling.inc"
+#include "pixelboat_flooding.inc"
 #include "workbench_hydromechanics.inc"
 #include "water_spray_coupling.inc"
 #include "water_driver_coupling.inc"

@@ -67,7 +67,7 @@ static func set_for(rig_id: StringName) -> StringName:
 
 static func name_for(rig_id: StringName) -> String:
 	if rig_id in Boat.IDS:
-		return "Inlet Runner"
+		return str(Boat.definition(rig_id).name)
 	if rig_id in Flight.IDS:
 		return str(rig_id).trim_prefix("4ly_").capitalize()
 	if Player.has_rig(rig_id):
@@ -81,7 +81,7 @@ static func definition(rig_id: StringName) -> Dictionary:
 
 static func entry(rig_id: StringName) -> Dictionary:
 	if rig_id in Boat.IDS:
-		return Boat.definition()
+		return Boat.definition(rig_id)
 	if rig_id == PASSIVE_BARREL:
 		# Independent instance of Main/TestBody1, with no pilot, usable or mount.
 		return {"id":rig_id, "name":"Passive barrel", "equipment_preparation":"none",

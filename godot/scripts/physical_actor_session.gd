@@ -28,7 +28,9 @@ const VERSION: int = 2
 const MAX_BUTTON_EDGES: int = 24
 const BUTTON_KEYS: Array[String] = ["primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable"]
 const PRODUCERS: Array[StringName] = [&"human", &"demo", &"policy"]
-const ACTION_KEYS: Array[String] = ["move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
+const Boats = preload("res://scripts/pixelboat_profile.gd")
+const BoatInput = preload("res://scripts/pixelboats_input.gd")
+const ACTION_KEYS: Array[String] = ["boat", "move", "aim", "effort", "trim", "reel", "primary", "secondary", "auxiliary", "tool", "release_usable", "attach_usable", "equipment"]
 const COMMAND_KEYS: Array[String] = ["version", "kind", "run_id", "actor_id", "epoch", "sequence", "observed_tick", "observation_id", "lease_ticks", "action"]
 
 var bridge: CyberRapierPhysicsBridge = CyberRapierPhysicsBridge.new()
@@ -929,7 +931,11 @@ static func normalized_action(value: Variant) -> Dictionary:
 		if name not in ACTION_KEYS:
 			return {}
 		var item: Variant = value[key]
-		if name == "equipment":
+		if name == "boat":
+			var boat_action: Dictionary = BoatInput.normalized(item)
+			if boat_action.is_empty(): return {}
+			result[name] = boat_action
+		elif name == "equipment":
 			var equipment_action: Dictionary = Equipment.normalized_action(item)
 			if equipment_action.is_empty():
 				return {}
@@ -1008,6 +1014,8 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 	var action: Dictionary = normalized_flight_action(command.get("action")) if flight else normalized_action(command.get("action"))
 	if action.is_empty():
 		return _reject("action", actor_id)
+	if action.has("boat") and str(_definitions[actor_id].model) not in Boats.IDS:
+		return _reject("boat_action_requires_vessel", actor_id)
 	var equipment_action: Dictionary = action.get("equipment", {})
 	if not equipment_action.is_empty():
 		if not _equipment[actor_id].matches(action.equipment):
@@ -1026,6 +1034,11 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		var key: String = "equipment_" + button
 		if bool(equipment_action.get(button, false)) != bool(_accepted_buttons[actor_id].get(key, false)):
 			edges.append({"button": key, "pressed": bool(equipment_action.get(button, false))})
+	for button: String in BoatInput.EDGES:
+		var key: String = "boat_" + button
+		var pressed := bool(action.get("boat",{}).get(button,false))
+		if pressed != bool(_accepted_buttons[actor_id].get(key,false)):
+			edges.append({"button":key,"pressed":pressed})
 	if _button_edges[actor_id].size() + edges.size() > MAX_BUTTON_EDGES:
 		return _reject("button_edge_capacity", actor_id)
 	_button_edges[actor_id].append_array(edges)
@@ -1033,6 +1046,8 @@ func submit(command: Variant, producer: StringName = &"policy") -> bool:
 		_accepted_buttons[actor_id][button] = action.get(button, false)
 	for button: String in Equipment.BUTTON_KEYS:
 		_accepted_buttons[actor_id]["equipment_" + button] = bool(equipment_action.get(button, false))
+	for button: String in BoatInput.EDGES:
+		_accepted_buttons[actor_id]["boat_" + button] = bool(action.get("boat",{}).get(button,false))
 	_sequences[actor_id] = int(command.sequence)
 	_deadlines[actor_id] = observed + int(command.lease_ticks)
 	_commands[actor_id] = action
@@ -1203,6 +1218,9 @@ func advance(delta: float) -> void:
 				changed[edge.button] = true
 			for button: String in BUTTON_KEYS:
 				command[button] = bool(_applied_buttons[index].get(button, false))
+			if command.has("boat"):
+				for button: String in BoatInput.EDGES:
+					command.boat[button] = bool(_applied_buttons[index].get("boat_" + button,false))
 			if not command.equipment.is_empty():
 				for button: String in Equipment.BUTTON_KEYS:
 					command.equipment[button] = bool(_applied_buttons[index].get("equipment_" + button, false))

@@ -5,6 +5,8 @@
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
 #include "cybersand/hydromechanics.hpp"
+#include "cybersand/pixelboat_compartments.hpp"
+#include <limits>
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -112,6 +114,8 @@ public:
         const Array& bodies, std::int64_t session, std::int64_t epoch, bool resolve_overlaps);
     [[nodiscard]] Dictionary workbench_coupling_results() const;
     [[nodiscard]] String get_last_tick_error() const;
+    [[nodiscard]] Dictionary get_pixelboat_flooding_state() const;
+    [[nodiscard]] Dictionary restore_pixelboat_flooding_state(const Dictionary& saved);
     [[nodiscard]] Dictionary get_water_experiment_policy() const;
     // Copied experimental construction, quantity and worker diagnostics. The
     // caller is the exclusive World owner, between ticks.
@@ -305,6 +309,23 @@ private:
     // Configured authored actors can own multiple real parts, including released
     // equipment. Each physical body retains its own response and mask budget.
     static constexpr std::size_t kWorkbenchBodies = cybersand::World::kMaximumTransientBodies;
+    struct PixelboatFloodConfig {
+        bool enabled = false, bilge = false;
+        std::int32_t valve_mask = 0;
+        double ingress_per_second = 8, bilge_per_second = 12;
+    };
+    struct PixelboatFloodState {
+        cybersand::pixelboat::Compartments water{};
+        std::int64_t instance = 0;
+        std::uint64_t revision = 0, last_tick = UINT64_MAX;
+        std::uint64_t cumulative_ingress = 0, cumulative_discharge = 0;
+        std::uint32_t last_ingress = 0, last_discharge = 0;
+        std::array<double,2> ingress_credit{}, bilge_credit{};
+        Vector2 incoming_momentum{};
+        double last_dt = 1./60.;
+        std::uint16_t quantum = 255;
+        std::uint64_t dry_intakes = 0, blocked_outlets = 0;
+    };
     struct WorkbenchBody {
         std::int64_t instance = 0, generation = 0;
         std::int32_t first = 0, count = 0;
@@ -312,6 +333,9 @@ private:
         bool external_drive = false;
         cybersand::hydro::Config hydro{};
         Vector2 hydro_probe{};
+        Vector2 hydro_com_offset{};
+        bool dynamic_mass = false;
+        PixelboatFloodConfig flood{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -330,6 +354,7 @@ private:
         std::uint64_t prepared_tick = 0;
         std::array<std::array<cybersand::gcr::Bin,8>,cybersand::World::kMaximumTransientBodies + 1> bins{};
         cybersand::gcr::CompoundWorkspace workspace{};
+        std::array<PixelboatFloodState,kWorkbenchBodies + 1> floods{};
     };
     std::unique_ptr<Workbench> workbench_;
     struct WaterSpraySettings {
@@ -369,6 +394,11 @@ private:
     static bool parse_workbench_sample(WorkbenchSample& out, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
         std::int64_t session, std::int64_t epoch);
+    static bool parse_pixelboat_flood(WorkbenchBody& next,const WorkbenchBody& previous,
+        const Dictionary& row,bool live);
+    void pixelboat_flooding_before_tick();
+    [[nodiscard]] Dictionary pixelboat_flood_result(std::size_t id) const;
+    static bool restore_pixelboat_flooding_value(Workbench& target,const Dictionary& saved,std::uint16_t quantum);
     void prepare_body_coupling(bool resolve_overlaps);
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
