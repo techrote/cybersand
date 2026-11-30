@@ -120,9 +120,13 @@ func build() -> void:
 		PhysicsServer2D.body_set_space(floor_body, space)
 		PhysicsServer2D.body_set_state(floor_body, PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, Vector2(-4, 0)))
 	if scenario == "chain" and bool(config.get("joints_enabled", true)):
+		var links: int = int(config.get("links_per_chain",count))
+		if links < 1 or links > count or count%links != 0:
+			failures.append("invalid_equal_chain_partition")
+			return
 		for index: int in range(count):
 			var joint := PhysicsServer2D.joint_create()
-			var previous := floor_body if index == 0 else bodies[index - 1]
+			var previous := floor_body if index%links == 0 else bodies[index - 1]
 			PhysicsServer2D.joint_make_pin(joint, Vector2(index * 8 - 4, 0), bodies[index], previous)
 			PhysicsServer2D.joint_disable_collisions_between_bodies(joint, true)
 			if PhysicsServer2D.joint_get_type(joint) != PhysicsServer2D.JOINT_TYPE_PIN: failures.append("pin_joint_type_not_installed")
@@ -131,9 +135,10 @@ func build() -> void:
 func constraint_error(poses: Array[Transform2D]) -> Dictionary:
 	var maximum: float = 0.0
 	var squared: float = 0.0
+	var links: int = maxi(1,int(config.get("links_per_chain",bodies.size())))
 	for index: int in range(joints.size()):
 		var own: Vector2 = poses[index] * Vector2(-4, 0)
-		var other: Vector2 = Vector2(-4, 0) if index == 0 else poses[index - 1] * Vector2(4, 0)
+		var other: Vector2 = Vector2(index*8-4,0) if index%links == 0 else poses[index - 1] * Vector2(4, 0)
 		var error: float = own.distance_to(other)
 		maximum = maxf(maximum, error)
 		squared += error * error
@@ -170,7 +175,8 @@ func energy_diagnostics() -> Array:
 		kinetic += 0.5 * float(properties.mass) * velocity.length_squared() + 0.5 * float(properties.inertia) * omega * omega
 		potential -= float(properties.mass) * gravity.dot(centre)
 		# Horizontal chain's potential drop to a straight vertical chain, no arbitrary unit normalization.
-		characteristic += float(properties.mass) * gravity.y * (4.0 + 8.0 * index)
+		var links: int = maxi(1,int(config.get("links_per_chain",bodies.size())))
+		characteristic += float(properties.mass) * gravity.y * (4.0 + 8.0 * (index%links))
 		if not pose.is_finite() or not velocity.is_finite() or not is_finite(omega): failures.append("energy_nonfinite_authoritative_state")
 	return [kinetic + potential, kinetic, potential, characteristic, Time.get_ticks_usec() - started]
 
@@ -259,6 +265,8 @@ func final_state(total_steps: int) -> Dictionary:
 	if installed_shapes != bodies.size() * int(config.get("compound_rects", 1)): failures.append("installed_shape_count_mismatch")
 	return {"finite":finite, "sleeping_bodies":asleep, "kinematic_expected_position_max_error_pixels":max_error,
 		"constraint_error":constraint_error(poses), "positions_and_velocities":state,
+		"expected_dynamic_constraint_components":bodies.size()/maxi(1,int(config.get("links_per_chain",bodies.size()))) if not joints.is_empty() else bodies.size(),
+		"constraint_component_scope":"Authored graph excluding the immovable anchor; not an observed engine island counter",
 		"actual_body_count":bodies.size(), "actual_dynamic_shape_count":installed_shapes,
 		"actual_static_anchor_bodies":int(config.get("scenario") == "chain"),
 		"actual_static_body_count":int(floor_body.is_valid()),

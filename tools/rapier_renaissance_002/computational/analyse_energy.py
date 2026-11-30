@@ -30,6 +30,8 @@ def analyse_run(run):
     bridge=[sum(row[i] for i in bridge_indices) for row in measured]
     out.update(dt=dt,frequency_hz=1/dt,solver_iterations=c["solver_iterations"],bodies=c["bodies"],
                internal_pgs_iterations=m["settings"].get("physics/rapier/solver/num_internal_pgs_iterations"),
+               links_per_chain=c.get("links_per_chain",c["bodies"]),
+               expected_constraint_components=m["final"].get("expected_dynamic_constraint_components"),
                tip_mass=c.get("tip_mass",1),connected=connected,measured_steps=len(measured),
                measured_seconds=duration,total_seconds=total_duration,
                actual_installed_joints=m["final"]["constraint_error"]["joints"],

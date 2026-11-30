@@ -65,6 +65,11 @@ def cases(profile):
                  "joints_enabled":connected,"solver_iterations":iterations,"internal_pgs_iterations":pgs,
                  "tip_mass":tip,"observe_energy":True,"can_sleep":False}
                 for iterations,pgs,tip,connected in definitions]
+    if profile == "constraint-topology":
+        return [{"id":f"128-bodies-{128//links}-chains","scenario":"chain","bodies":128,
+                 "links_per_chain":links,"warmup":120,"steps":300,"fixed_dt":1/60,
+                 "joints_enabled":True,"solver_iterations":4,"internal_pgs_iterations":1,
+                 "tip_mass":1,"observe_energy":True,"can_sleep":False} for links in [2,8,128]]
     return [{"id":"empty", "scenario":"empty", "bodies":0},
             {"id":"free32", "scenario":"free", "bodies":32}, {"id":"free128", "scenario":"free", "bodies":128},
             {"id":"free512", "scenario":"free", "bodies":512}, {"id":"sleep128", "scenario":"sleeping", "bodies":128},
@@ -78,7 +83,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--runtime-repo", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces","space-layouts","energy-pgs"], default="baseline")
+    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces","space-layouts","energy-pgs","constraint-topology"], default="baseline")
     parser.add_argument("--repetitions", type=int, default=3, choices=range(1,6))
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rayon-env", type=int)
