@@ -13,6 +13,7 @@ import ast
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -134,7 +135,10 @@ def copy_committed_source(destination: Path, source_inputs: dict) -> dict:
              "tools/gip014", *source_inputs]
     committed = set(git("ls-tree", "-r", "--name-only", "HEAD").splitlines())
     names = [name for name in names if name in committed or any(path.startswith(name + "/") for path in committed)]
-    payload = subprocess.check_output(["git", "archive", "HEAD", "--", *names], cwd=ROOT, timeout=60)
+    # Select the platform before materializing checked pointers below. Git's
+    # archive smudge must not fetch binaries excluded from the Windows package.
+    payload = subprocess.check_output(["git", "archive", "HEAD", "--", *names], cwd=ROOT, timeout=60,
+                                      env=dict(os.environ, GIT_LFS_SKIP_SMUDGE="1"))
     with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
         for entry in archive:
             if not entry.isfile() or not safe_relative(entry.name):
