@@ -31,15 +31,15 @@ func run() -> void:
 		print("MATERIAL_LAB_CATALOGUE: native acceptance unavailable; refusing a false pass")
 		quit(1)
 		return
-	expect(catalogue.materials.size() == 132, "All allocated slots including reserved ID 10 must be visible")
-	expect(catalogue.search("").size() == 132, "Browser silently dropped allocated slots")
+	expect(catalogue.materials.size() == 161, "All allocated slots including reserved ID 10 must be visible")
+	expect(catalogue.search("").size() == 161, "Browser silently dropped allocated slots")
 	expect(catalogue.search("", "Reserved") == [10], "Reserved ID 10 must remain visibly invalid")
-	expect(catalogue.search("3") == [3] and catalogue.search("10") == [10] and catalogue.search("132").is_empty(), "Standalone numeric search must match the exact stable ID")
+	expect(catalogue.search("3") == [3] and catalogue.search("10") == [10] and catalogue.search("161").is_empty(), "Standalone numeric search must match the exact stable ID")
 	expect(catalogue.profile.pair_rules.size() == 56, "Legacy sparse pair roster changed")
 	expect(catalogue.search("", "Hard surfaces").size() == 101, "Native hard-surface predicate changed")
 	expect(catalogue.search("", "Granular support").size() == 9, "Native granular capability changed")
 	var paintable: int = 0
-	for id: int in range(132):
+	for id: int in range(161):
 		var view: Dictionary = catalogue.inspect(id)
 		expect(view.ok and view.id == id and view.origin == "compiled-native-readback", "Inspector identity/origin mismatch: %s" % id)
 		if view.paintable: paintable += 1
@@ -49,7 +49,7 @@ func run() -> void:
 		view.descriptor["name"] = "MUTATION PROBE"
 		expect(catalogue.materials[id].name != "MUTATION PROBE", "Inspector exposed mutable native-catalogue model storage")
 	expect(paintable == 130, "Paintable roster must exclude Empty and invalid 10")
-	expect(not catalogue.inspect(-1).ok and not catalogue.inspect(132).ok and not catalogue.inspect(256).ok, "Invalid IDs accepted by inspector")
+	expect(not catalogue.inspect(-1).ok and not catalogue.inspect(161).ok and not catalogue.inspect(256).ok, "Invalid IDs accepted by inspector")
 	var sand: Dictionary = catalogue.inspect(2)
 	expect(sand.descriptor.state_name == "Powder" and sand.descriptor.kernel_name == "Sand", "Sand was mislabeled as CellularYield or Solid")
 	for held_field: String in ["Stable material ID", "Physical type", "Movement kernel", "Movable", "Density motion", "Accepts density exchange", "Lateral flow", "Initial state A", "Initial state B", "Kernel write radius", "Thermal / lifecycle", "Procedural flair"]:

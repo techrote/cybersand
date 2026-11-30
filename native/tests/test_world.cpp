@@ -2287,7 +2287,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 132U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 161U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {

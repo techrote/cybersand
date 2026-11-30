@@ -33,7 +33,7 @@ def validate_rule(rule: dict, native: dict, pointer: str) -> None:
             lab.fail(path + "/kind", "keep_existing and set_state require explicit endpoint-effects version 2; version 1 retains legacy replacement")
         if rule["match"] == 2:
             lab.fail(pointer + "/match", "non-replacement effects require Ordered or Unordered role-preserving matching; positional Symmetric effects are not admitted")
-        participant = lab.integer(rule[endpoint], 1, 131, pointer + "/" + endpoint)
+        participant = lab.integer(rule[endpoint], 1, 160, pointer + "/" + endpoint)
         if participant == 3:
             lab.fail(path, "Water retention/state effects require a separate quantity and family-state contract; keep the Water endpoint replace_with_defaults")
         if not native["materials"][participant]["valid"]:

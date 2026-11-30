@@ -397,6 +397,10 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	add_child(_flatten_confirmation)
 	_material.clear()
 	for material_id: int in host.simulation_worker.paint_materials():
+		if material_id == 132: _material.add_separator("Industrial & energetic")
+		if material_id == 139: _material.add_separator("Programmable matter")
+		if material_id == 150: _material.add_separator("Living flora")
+		if material_id == 157: _material.add_separator("Living critters")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."

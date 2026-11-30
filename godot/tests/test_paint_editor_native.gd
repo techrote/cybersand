@@ -66,7 +66,7 @@ func install(size: int) -> bool:
 	return check(await wait_for(func() -> bool: return not wb.busy() and worker.paint_state().generation > generation and worker.paint_state().paused),"install %d confirmed" % size)
 func test_native() -> void:
 	var palette: PackedInt32Array = worker.paint_materials()
-	check(palette.size()==131 and 0 in palette and 131 in palette and 10 not in palette,"full compiled native roster")
+	check(palette.size()==160 and 0 in palette and 160 in palette and 10 not in palette,"full compiled native roster")
 	if not await install(512): return
 	var mixed := PackedInt32Array([40,40,2,41,40,3,42,40,58,40,41,0,41,41,16,42,41,81,40,42,13,41,42,131,42,42,1])
 	var edit: Dictionary = await submit({"kind":"edit","cells":mixed})

@@ -228,6 +228,24 @@ material-audition-sanitize: $(BUILD_DIR)/test_material_audition_sanitized
 material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
 
+# Focused bounded-material suites, each retaining its own native entry point.
+RENAISSANCE_TESTS := quality exotic living
+RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
+RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
+.PHONY: material-renaissance-test material-renaissance-sanitize
+
+$(BUILD_DIR)/test_material_renaissance_%: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+$(BUILD_DIR)/test_material_renaissance_%_sanitized: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_renaissance_%.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(SIMULATION_SOURCES) native/tests/test_material_renaissance_$*.cpp -o $@
+
+material-renaissance-test: $(RENAISSANCE_BINARIES)
+	@set -e; for binary in $(RENAISSANCE_BINARIES); do ./$$binary; done
+
+material-renaissance-sanitize: $(RENAISSANCE_SANITIZED)
+	@set -e; for binary in $(RENAISSANCE_SANITIZED); do UBSAN_OPTIONS=halt_on_error=1 ./$$binary; done
+
 $(BUILD_DIR)/test_material_baseline: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_material_baseline.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_material_baseline.cpp -o $@
 

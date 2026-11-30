@@ -9,7 +9,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 132
+const MATERIAL_COUNT: int = 161
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -207,6 +207,35 @@ const BASE_RGBA8: Array[int] = [
 	0x1A2E5EFF, # 129 solar panel
 	0x222429FF, # 130 carbon fibre
 	0x1A1A1DFF, # 131 heat-shield tile
+	0xF0CC75AF, # 132 fuel-gas
+	0xBA7AB7BE, # 133 flammable-vapour
+	0x8F9191FF, # 134 ash
+	0xD38A34F2, # 135 resin
+	0xAB6927EB, # 136 cured-resin
+	0xB5E4E9CD, # 137 aerogel
+	0xA6AFBAFF, # 138 conductive-granules
+	0xE0C669FF, # 139 nano-feed
+	0x4F5D64FF, # 140 nano-waste
+	0xB0EBABFF, # 141 nano-seed
+	0x44B397F0, # 142 morph-gel
+	0x57C89CFF, # 143 branchite
+	0x5ACDD7F0, # 144 repair-gel
+	0x67B1BBFF, # 145 scar-tissue
+	0x567CA8FF, # 146 synaptech
+	0xEFB44EFF, # 147 pulse-cell
+	0xB15678FF, # 148 inhibitor-cell
+	0x857A9DF5, # 149 grey-goo
+	0x45AD64FF, # 150 branch-vine
+	0x2BB5A8FF, # 151 tide-kelp
+	0x94BA52FF, # 152 shore-creeper
+	0xCF5EA2FF, # 153 bloom-climber
+	0x70E1DEFF, # 154 lumen-coral
+	0xBA8FDAFF, # 155 mycelium
+	0xEEB9E4FF, # 156 living-spore
+	0xDDB844FF, # 157 nibblebyte
+	0xFF9DD0FF, # 158 bloomboing
+	0xF0B44EFF, # 159 lanternsnail
+	0x9983F2FF, # 160 coilviper
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -231,6 +260,8 @@ const VALUE_VARIATION: Array[float] = [
 	0.080, 0.050, 0.060, 0.120, 0.090, 0.080, 0.070, 0.040,
 	0.040, 0.060, 0.040, 0.050, 0.040, 0.090, 0.040, 0.050,
 	0.040, 0.050, 0.060,
+	# Renaissance: restrained per-cell variation.
+	0.065, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.065, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10,
 ]
 
 
@@ -501,12 +532,33 @@ static func create_program_image() -> Image:
 	_set_flair(program, [18], FLAIR_FUNGUS)
 	_set_flair(program, [15], FLAIR_MITE)
 	_set_flair(program, [17], FLAIR_ROCKET)
-	_set_flair(program, range(81, MATERIAL_COUNT), FLAIR_BUILDING)
+	_set_flair(program, range(81, 132), FLAIR_BUILDING)
 	_set_flair(program, [9], FLAIR_ICE)
 	_set_flair(program, [12, 32], FLAIR_REACTIVE_LIQUID)
 	_set_flair(program, [33], FLAIR_MERCURY)
 	_set_flair(program, [28], FLAIR_CHARGED_METAL)
 	_set_flair(program, [5], FLAIR_CLONER)
+
+	# Renaissance: projection displays native condition without changing simulation.
+	_set_program_row(program, 133, Color(0,0,0,0), Vector2(0,0.63), Vector2(0.72, 1.08), Vector2(0.22, 1), Vector2(0, 0), Color(0,0,0,0))
+	_set_program_row(program, 135, Color(0,0,0,0), Vector2(0,0.25), Vector2(0.78, 1.12), Vector2(1, 1), Vector2(0, 0), Color(0,0,0,0))
+	_set_program_row(program, 138, Color(0,0,0,0), Vector2(0,0.05), Vector2(0.9, 1.18), Vector2(1, 1), Vector2(0, 0.45), Color(0.35,0.85,1.7,0))
+	_set_program_row(program, 146, Color(0,0,0,0), Vector2(0,0.016), Vector2(0.78, 1.25), Vector2(1, 1), Vector2(0, 0.8), Color(0.12,1.5,1.8,0))
+	_set_program_row(program, 147, Color(0,0,0,0), Vector2(0,0.1), Vector2(0.8, 1.2), Vector2(1, 1), Vector2(0.04, 0.55), Color(1.8,0.65,0.18,0))
+	_set_program_row(program, 154, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.18, 0.18), Color(0.2,1.15,1,0))
+	_set_program_row(program, 155, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.07, 0.07), Color(0.62,0.25,0.92,0))
+	_set_program_row(program, 159, Color(0,0,0,0), Vector2(0,0.95), Vector2(0.68, 1.05), Vector2(1, 1), Vector2(0.05, 0.24), Color(1.4,0.62,0.12,0))
+	_set_flair(program, [132, 133], FLAIR_SMOKE)
+	_set_flair(program, [134, 139, 140], FLAIR_POWDER)
+	_set_flair(program, [135, 142, 144], FLAIR_PASTE)
+	_set_flair(program, [136, 145, 148], FLAIR_RUBBER)
+	_set_flair(program, [137], FLAIR_FOAM)
+	_set_flair(program, [138, 146, 147], FLAIR_CHARGED_METAL)
+	_set_flair(program, [141, 143, 150, 151, 152, 153], FLAIR_PLANT)
+	_set_flair(program, [154, 155], FLAIR_FUNGUS)
+	_set_flair(program, [156], FLAIR_ORGANIC)
+	_set_flair(program, [157, 158, 159, 160], FLAIR_MITE)
+	_set_flair(program, [149], FLAIR_REACTIVE_LIQUID)
 	return program
 
 

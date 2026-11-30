@@ -38,6 +38,7 @@ class CanonicalBytes(unittest.TestCase):
         b = hypo()
         p = pc.decode(pc.encode(pc.policy_for(b)), b)
         liquids = sorted(b["matrix"]["liquids"].items())
+        self.assertEqual([m for m, _ in liquids], [3,8,12,16,20,21,24,30,32,33,36,135,142,144,149])
         expected = b"lcb-liquid-policy\x00" + (1).to_bytes(2, "little")
         expected += bytes.fromhex(b["catalogue_digest"]) + bytes.fromhex(b["capability_matrix_digest"])
         expected += len(liquids).to_bytes(2, "little")
@@ -45,7 +46,7 @@ class CanonicalBytes(unittest.TestCase):
             expected += m.to_bytes(2, "little") + bytes([row["default"], 0])
         expected += b"\x00" + b"\x00\x00"  # family block count u8, material block count u16
         self.assertEqual(pc.canonical_bytes(p), expected)
-        self.assertEqual(len(expected), 18 + 2 + 64 + 2 + 4 * 11 + 1 + 2)
+        self.assertEqual(len(expected), 18 + 2 + 64 + 2 + 4 * 15 + 1 + 2)
 
     def test_block_lengths_are_bytes_and_values_signed_le(self):
         b = hypo()

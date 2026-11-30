@@ -146,6 +146,36 @@ enum class Material : std::uint8_t {
     SolarPanel = 129,
     CarbonFibre = 130,
     HeatShieldTile = 131,
+    // MATERIAL-RENAISSANCE-001: append-only, compact-state content.
+    FuelGas = 132,
+    FlammableVapour = 133,
+    Ash = 134,
+    Resin = 135,
+    CuredResin = 136,
+    Aerogel = 137,
+    ConductiveGranules = 138,
+    NanoFeed = 139,
+    NanoWaste = 140,
+    NanoSeed = 141,
+    MorphGel = 142,
+    Branchite = 143,
+    RepairGel = 144,
+    ScarTissue = 145,
+    Synaptech = 146,
+    PulseCell = 147,
+    InhibitorCell = 148,
+    GreyGoo = 149,
+    BranchVine = 150,
+    TideKelp = 151,
+    ShoreCreeper = 152,
+    BloomClimber = 153,
+    LumenCoral = 154,
+    Mycelium = 155,
+    LivingSpore = 156,
+    Nibblebyte = 157,
+    Bloomboing = 158,
+    Lanternsnail = 159,
+    Coilviper = 160,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -185,6 +215,10 @@ enum class RuleKernel : std::uint8_t {
     Spark,
     MoltenGlass,
     Foam,
+    RenaissanceExotic,
+    LivingPlant,
+    LivingSpore,
+    LivingCritter,
 };
 
 // Density exchange is directional and opt-in. A falling material may displace
@@ -227,7 +261,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 161> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -502,6 +536,64 @@ inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"heat-shield-tile", MaterialState::Solid, 300, {26, 26, 29, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fuel-gas", MaterialState::Gas, 8, {240, 204, 117, 175}, true, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::Up, true, LateralFlowMode::None, 0},
+    {"flammable-vapour", MaterialState::Gas, 34, {186, 122, 183, 190}, true, true, true,
+     RuleKernel::RenaissanceExotic, 160, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"ash", MaterialState::Powder, 420, {143, 145, 145, 255}, true, true, true,
+     RuleKernel::Sand, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"resin", MaterialState::Liquid, 1120, {211, 138, 52, 242}, true, true, true,
+     RuleKernel::RenaissanceExotic, 64, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 232},
+    {"cured-resin", MaterialState::Solid, 1120, {171, 105, 39, 235}, false, true, true,
+     RuleKernel::Combustible, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"aerogel", MaterialState::Solid, 80, {181, 228, 233, 205}, false, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"conductive-granules", MaterialState::Powder, 5500, {166, 175, 186, 255}, true, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"nano-feed", MaterialState::Powder, 1300, {224, 198, 105, 255}, true, true, true,
+     RuleKernel::Sand, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"nano-waste", MaterialState::Powder, 1250, {79, 93, 100, 255}, true, true, true,
+     RuleKernel::Sand, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"nano-seed", MaterialState::Solid, 1100, {176, 235, 171, 255}, false, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"morph-gel", MaterialState::Liquid, 1150, {68, 179, 151, 240}, true, true, true,
+     RuleKernel::RenaissanceExotic, 128, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 216},
+    {"branchite", MaterialState::Solid, 1250, {87, 200, 156, 255}, false, true, true,
+     RuleKernel::RenaissanceExotic, 32, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"repair-gel", MaterialState::Liquid, 1400, {90, 205, 215, 240}, true, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 208},
+    {"scar-tissue", MaterialState::Solid, 1600, {103, 177, 187, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"synaptech", MaterialState::Solid, 2400, {86, 124, 168, 255}, false, true, true,
+     RuleKernel::RenaissanceExotic, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"pulse-cell", MaterialState::Solid, 2500, {239, 180, 78, 255}, false, true, true,
+     RuleKernel::RenaissanceExotic, 24, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"inhibitor-cell", MaterialState::Solid, 2600, {177, 86, 120, 255}, false, true, true,
+     RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"grey-goo", MaterialState::Liquid, 1180, {133, 122, 157, 245}, true, true, true,
+     RuleKernel::RenaissanceExotic, 96, 0, 1, DensityMotion::Down, true, LateralFlowMode::CellularYield, 196},
+    {"branch-vine", MaterialState::Solid, 540, {69, 173, 100, 255}, false, true, true,
+     RuleKernel::LivingPlant, 96, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tide-kelp", MaterialState::Solid, 540, {43, 181, 168, 255}, false, true, true,
+     RuleKernel::LivingPlant, 96, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shore-creeper", MaterialState::Solid, 540, {148, 186, 82, 255}, false, true, true,
+     RuleKernel::LivingPlant, 96, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bloom-climber", MaterialState::Solid, 540, {207, 94, 162, 255}, false, true, true,
+     RuleKernel::LivingPlant, 96, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lumen-coral", MaterialState::Solid, 540, {112, 225, 222, 255}, false, true, true,
+     RuleKernel::LivingPlant, 112, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mycelium", MaterialState::Solid, 540, {186, 143, 218, 255}, false, true, true,
+     RuleKernel::LivingPlant, 80, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"living-spore", MaterialState::Powder, 360, {238, 185, 228, 255}, true, true, true,
+     RuleKernel::LivingSpore, 48, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"nibblebyte", MaterialState::Agent, 620, {221, 184, 68, 255}, true, true, true,
+     RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bloomboing", MaterialState::Agent, 620, {255, 157, 208, 255}, true, true, true,
+     RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lanternsnail", MaterialState::Agent, 620, {240, 180, 78, 255}, true, true, true,
+     RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"coilviper", MaterialState::Agent, 620, {153, 131, 242, 255}, true, true, true,
+     RuleKernel::LivingCritter, 240, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -514,7 +606,7 @@ inline constexpr std::array<MaterialDefinition, 132> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::HeatShieldTile;
+inline constexpr Material kLastMaterial = Material::Coilviper;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

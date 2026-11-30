@@ -153,6 +153,35 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // solar panel
         VisualStateSource::Zero,   // carbon fibre
         VisualStateSource::Zero,   // heat-shield tile
+        VisualStateSource::Zero, // fuel-gas
+        VisualStateSource::StateA, // flammable-vapour
+        VisualStateSource::Zero, // ash
+        VisualStateSource::StateA, // resin
+        VisualStateSource::StateB, // cured-resin
+        VisualStateSource::Zero, // aerogel
+        VisualStateSource::StateB, // conductive-granules
+        VisualStateSource::Zero, // nano-feed
+        VisualStateSource::Zero, // nano-waste
+        VisualStateSource::Zero, // nano-seed
+        VisualStateSource::StateA, // morph-gel
+        VisualStateSource::StateA, // branchite
+        VisualStateSource::Zero, // repair-gel
+        VisualStateSource::Zero, // scar-tissue
+        VisualStateSource::StateA, // synaptech
+        VisualStateSource::StateB, // pulse-cell
+        VisualStateSource::Zero, // inhibitor-cell
+        VisualStateSource::StateA, // grey-goo
+        VisualStateSource::StateB, // branch-vine
+        VisualStateSource::StateB, // tide-kelp
+        VisualStateSource::StateB, // shore-creeper
+        VisualStateSource::StateB, // bloom-climber
+        VisualStateSource::StateB, // lumen-coral
+        VisualStateSource::StateB, // mycelium
+        VisualStateSource::StateA, // living-spore
+        VisualStateSource::StateA, // nibblebyte
+        VisualStateSource::StateA, // bloomboing
+        VisualStateSource::StateA, // lanternsnail
+        VisualStateSource::StateA, // coilviper
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(

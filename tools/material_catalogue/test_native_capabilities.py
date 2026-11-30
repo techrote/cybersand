@@ -30,10 +30,10 @@ class NativeCapabilitiesTests(unittest.TestCase):
         value = copy.deepcopy(self.value)
         value["scope"] = "isolated-synthetic"
         native = value["native"]
-        native["identity"]["allocated_slots"] = 133
-        material = dict(native["materials"][2], id=132, name="synthetic-powder")
+        native["identity"]["allocated_slots"] = 162
+        material = dict(native["materials"][2], id=161, name="synthetic-powder")
         native["materials"].append(material)
-        native["capabilities"][132] = dict(native["capabilities"][2], id=132,
+        native["capabilities"][161] = dict(native["capabilities"][2], id=161,
                                             hard_surface=False, pair_participant=False)
         return value
 
@@ -55,7 +55,7 @@ class NativeCapabilitiesTests(unittest.TestCase):
         probe.write_text(
             '#include "material_capabilities.hpp"\n#include <iostream>\n'
             'int main(){namespace c=cybersand::material_capability_catalogue;'
-            'static_assert(!c::hard_surface(132)); static_assert(c::granular_support(132));'
+            'static_assert(!c::hard_surface(161)); static_assert(c::granular_support(161));'
             'static_assert(sizeof(c::kHardSurface)+sizeof(c::kGranularSupport)==64);'
             'for(unsigned id=0;id<256;++id){auto material=static_cast<std::uint8_t>(id);'
             'std::cout << c::hard_surface(material)'
@@ -73,8 +73,8 @@ class NativeCapabilitiesTests(unittest.TestCase):
         rows = self.synthetic()["native"]["capabilities"]
         self.assertEqual(observed, [f"{int(row['hard_surface'])}{int(row['granular_support'])}" for row in rows])
         self.assertEqual(observed[10], "00")
-        self.assertEqual(observed[132], "01")
-        self.assertEqual(observed[133:], ["00"] * 123)
+        self.assertEqual(observed[161], "01")
+        self.assertEqual(observed[162:], ["00"] * 94)
 
     def test_synthetic_cannot_write_production_output(self):
         source = self.write(self.synthetic())
@@ -90,7 +90,7 @@ class NativeCapabilitiesTests(unittest.TestCase):
 
     def test_bad_capability_type_and_reserved_bits_refuse_without_publishing(self):
         for material, field, value in ((2, "hard_surface", 1), (10, "hard_surface", True),
-                                       (132, "granular_support", True)):
+                                       (161, "granular_support", True)):
             with self.subTest(material=material, field=field):
                 candidate = copy.deepcopy(self.value)
                 candidate["native"]["capabilities"][material][field] = value
