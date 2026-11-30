@@ -586,6 +586,43 @@
         "../.github/workflows/native.yml"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "WEB-BUILD-001",
+      "query": "How do I reproducibly build, package, host and qualify the modern CyberSand Web Workbench in compatibility and threaded browsers?",
+      "canonical": [
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "Use pinned Godot 4.7, Emscripten 4.0.20, SCons 4.10.1, godot-cpp and matching Rapier Web libraries/templates through tools/web/prepare_toolchain.py and tools/build_web.py.",
+        "Both profiles use the shared launcher and Workbench, with synchronous native ownership; threaded native jobs do not imply asynchronous Web ownership.",
+        "Export-only checks compiled input manifests, application manifests record Git/local content identity, and SHA256SUMS seals the payload.",
+        "Extract a complete evaluator and use its loopback preview server; threaded hosting requires a secure origin and COOP/COEP isolation.",
+        "Actual Firefox on Windows and Chromium execution is separate from export success and from owner browser acceptance."
+      ],
+      "sources": [
+        "operations/web-threading.md::Build and preview",
+        "operations/web-threading.md::Permanent browser qualification"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "WEB-PERSISTENCE-001",
+      "query": "How are CyberSand browser persistent profiles saved durably, protected against another tab, and limited by storage and runtime compatibility?",
+      "canonical": [
+        "operations/web-threading.md"
+      ],
+      "facts": [
+        "The browser backend uses an exclusive origin-scoped Web Lock, generation compare-and-swap and atomic IndexedDB transaction completion before save acknowledgement.",
+        "Native continuation and manifest validators retain authority; staging writes and IDBFS sync requests are not durable acknowledgements.",
+        "The backend bounds profiles to 64 files, 64 MiB per file and 128 MiB per profile, separately from browser quota and native residency budgets.",
+        "Browser origin storage can be cleared; portable authored starts are not complete dynamic replays.",
+        "Goblin uses an isolated disposable memory filesystem and cannot open ordinary persistent profiles."
+      ],
+      "sources": [
+        "operations/web-threading.md::Shared application and explicit browser capabilities"
+      ],
+      "revision_sensitive": true
     }
   ],
   "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim."

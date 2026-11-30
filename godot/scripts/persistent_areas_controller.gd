@@ -112,6 +112,19 @@ var _io_metrics := {"profile_read_calls":0,"profile_read_bytes":0,"native_deseri
 	"prefetch_hits":0,"prefetch_missed_deadlines":0,"prefetch_native_ticks":0,"recovery_publications":0}
 
 
+static func profile_uri_for_platform(web: bool, threaded: bool, arguments: PackedStringArray) -> String:
+	# Exact native continuations bind the runtime binary. Keep the two browser
+	# exports in separate default namespaces on the same preview origin, so
+	# choosing the other evaluator cannot collide with or replace its save.
+	# An explicit profile remains the caller's deliberate compatibility choice.
+	var uri := "user://persistent-areas/three-areas-v1"
+	if web: uri += "-web-threaded" if threaded else "-web-compat"
+	for argument: String in arguments:
+		if argument.begins_with("--persistent-profile="):
+			uri = argument.trim_prefix("--persistent-profile=")
+	return uri
+
+
 func setup(controller: Control) -> void:
 	host = controller
 	name = "PersistentAreasController"
@@ -134,10 +147,8 @@ func setup(controller: Control) -> void:
 	panel.recoverable_save_requested.connect(request_save_recoverable)
 	panel.recovery_exit_requested.connect(request_recovery_exit)
 	_configure_profile_controls()
-	profile_path = ProjectSettings.globalize_path("user://persistent-areas/three-areas-v1")
-	for argument: String in OS.get_cmdline_user_args():
-		if argument.begins_with("--persistent-profile="):
-			profile_path = ProjectSettings.globalize_path(argument.trim_prefix("--persistent-profile="))
+	profile_path = ProjectSettings.globalize_path(profile_uri_for_platform(
+		OS.has_feature("web"),OS.has_feature("threads"),OS.get_cmdline_user_args()))
 	_start_paused = "--persistent-start-paused" in OS.get_cmdline_user_args()
 	for argument: String in OS.get_cmdline_user_args():
 		if argument == "--persistent-cache-off": _cache_configuration.enabled = false
@@ -250,6 +261,7 @@ func status() -> Dictionary:
 			areas[id]["durability"] = "Changes not yet saved" if areas[id].dirty else "Durably saved"
 	return {"ready":active_ready,"busy":busy,"active_area":active_area,"state":lifecycle,"message":message,
 		"profile":profile_path,"session_id":manifest.get("session_id",""),
+		"browser_profile":("threaded" if OS.has_feature("threads") else "compat") if OS.has_feature("web") else "",
 		"durable_generation":int(manifest.get("revision",0)),"game_tick":int(clock.game_ticks),
 		"accounted_tick":int(clock.areas.get(active_area,{}).get("accounted_ticks",0)),
 		"debt_ticks":maxi(0,AreaClock.debt(clock,active_area)),"areas":areas,

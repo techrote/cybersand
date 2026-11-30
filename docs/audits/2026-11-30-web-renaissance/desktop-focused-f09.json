@@ -1,0 +1,452 @@
+{
+  "schema": "cybersand-web-renaissance-focused-desktop-receipt-v1",
+  "status": "passed",
+  "scope": "Selected existing Linux native/headless gates using canonical runner refusal/watchdog rules; not the full Native/GDExtension matrices, graphical acceptance or owner browser acceptance",
+  "source": {
+    "schema": "cybersand-focused-desktop-source-custody-v1",
+    "source_commit": "f09e7edf186b6b7a7f23ab85dc3cc97602043b44",
+    "source_tree": "b34ec17c715a23416819f46f25dd26f8b32d54ef",
+    "inventory_scope": "Godot .gd, .tscn, .gdshader and .json source inputs, excluding generated .godot cache; native binaries, runner and execution policy are sealed separately in summary.json. This is not a complete export application inventory.",
+    "inventory_file": "application-inputs.json",
+    "inventory_file_sha256": "2795b7d7391a3532cd4af07624d413d24295d9d3e09f0df701cb289ee27cb881",
+    "inventory_inputs_sha256": "4b54bb1eeb46bd82fbc0b7cd7865f50241a207b122d2de76ef21680fd9ae3302",
+    "input_count": 1310,
+    "has_local_input_changes": true,
+    "local_input_changes": {
+      "godot/scripts/batch_lab/architecture_stage_panel.gd": {
+        "kind": "modified",
+        "committed_sha256": "73b2b8815aa95c01d53d75b757539a3ee9c527d9bb96b191ef17272a0a9e2b20",
+        "tested_sha256": "d59524384015bfd6629420f55d73885c98c2b88636cc7f1939944a3c19563feb"
+      },
+      "godot/scripts/web_platform.gd": {
+        "kind": "modified",
+        "committed_sha256": "c56facb51454335e0503ca39b74dbcdec78a2a3ba3bfcce443fc6c6f1d2102cc",
+        "tested_sha256": "d9ab604d76e3d84d2c40fe78b62a308a16240dfb9e29a01736a69cc1269d5952"
+      },
+      "godot/tests/test_web_observer_coordinates.gd": {
+        "kind": "modified",
+        "committed_sha256": "a38d83d73265a95188bc5aa7599564aa9bf0008f023322e023622a0c94a99423",
+        "tested_sha256": "17e4531d275c3f35d4ce37409ba7e4d43884b89a0f53b8a3bfe3addf21801055"
+      }
+    },
+    "all_14_cases_same_inventory": true,
+    "all_14_cases_no_source_drift": true,
+    "project_settings_post_run_check": {
+      "sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+      "matches_committed_source": true,
+      "scope": "Post-run verification; project.godot was not included in the initial extension-filtered source inventory."
+    }
+  },
+  "runtime": {
+    "source_commit": "f09e7edf186b6b7a7f23ab85dc3cc97602043b44",
+    "source_tree": "b34ec17c715a23416819f46f25dd26f8b32d54ef",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+    },
+    "rapier": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+    },
+    "runner_sha256": "1eebc68ef1277231a07be7ca662c2d4e11c148299367e802b9eac5494c984b50",
+    "canonical_runner_sha256": "de1783a52aef0f2d2fa905c1478ca5fe5b75a9615dff5698a9d3f84083c2aa3b",
+    "execution_policy": {
+      "schema_version": 1,
+      "policy_id": "github-hosted-complete-execution-v1",
+      "scale": 1.0,
+      "watchdogs": {
+        "main_ack_seconds": 600.0,
+        "graphical_case_seconds": 1200.0,
+        "godot_import_seconds": 1200.0,
+        "operation_seconds": 300.0,
+        "complex_fixture_seconds": 3600.0,
+        "hosted_job_minutes": 180.0,
+        "diagnostic_capture_seconds": 30.0,
+        "terminate_grace_seconds": 10.0,
+        "native_suite_seconds": 7200.0,
+        "native_compile_seconds": 3600.0,
+        "native_case_seconds": 3600.0,
+        "dependency_prepare_seconds": 1200.0,
+        "aggregate_headroom_seconds": 600.0,
+        "ordinary_case_seconds": 1200.0,
+        "godot_job_minutes": 360.0,
+        "godot_setup_seconds": 4200.0,
+        "godot_metadata_seconds": 900.0
+      },
+      "advisories": {
+        "warning_ratio": 1.5,
+        "prominent_ratio": 2.0,
+        "rolling_window": 10,
+        "minimum_baseline_samples": 3,
+        "drift_window": 5,
+        "drift_ratio": 1.2
+      },
+      "path": "godot/tests/support/ci_execution_policy.json",
+      "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+    }
+  },
+  "case_count": 14,
+  "assertions_total": 1381,
+  "assertions_emitted": 1323,
+  "assertions_source_enumerated": 58,
+  "failed_cases": [],
+  "skipped_cases": [],
+  "preflight": {
+    "status": "passed",
+    "seconds": 8.688,
+    "log_sha256": "4ea4e6bf007b17fd69131806fb25610f516cf99940407b8c103d795de0cf2f31"
+  },
+  "case_execution_seconds": 152.228,
+  "cases": [
+    {
+      "name": "test_simulation_worker_interest_ownership",
+      "status": "passed",
+      "assertions": 57,
+      "count_method": "emitted assertion counter",
+      "seconds": 2.669,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_simulation_worker_interest_ownership.log",
+      "log_sha256": "649a9ec20e2414f5388ca9ee65bd3a0f203fa4ba73f12f1490301309f76085ea",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_simulation_worker_interest_ownership.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_workbench_desktop_interest",
+      "status": "passed",
+      "assertions": 39,
+      "count_method": "source-enumerated successful path: 37 direct check calls plus the terrain-install helper called twice; terminal failures array empty",
+      "seconds": 13.713,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_workbench_desktop_interest.log",
+      "log_sha256": "1cb974912db979f37a38d9c883ba5a4a3f05ae4353279ee5ab38dd3adc79d4f4",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_desktop_interest.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_workbench_deferred_paint",
+      "status": "passed",
+      "assertions": 49,
+      "count_method": "emitted checks counter",
+      "seconds": 7.284,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_workbench_deferred_paint.log",
+      "log_sha256": "783e51c33c9a51a1564c50b14ebff032550c69d240802a3b0b02ed0e321b53fb",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_deferred_paint.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_workbench_failure_recovery",
+      "status": "passed",
+      "assertions": 19,
+      "count_method": "source-enumerated successful path: 19 check calls, no loop expansion; terminal failures array empty",
+      "seconds": 8.303,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 3940.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_workbench_failure_recovery.log",
+      "log_sha256": "08e6c5e6fb7d8555647e13fa884c3beb069ab479dea751f1476517ff772ce093",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_failure_recovery.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_persistent_area_owner_adversarial",
+      "status": "passed",
+      "assertions": 25,
+      "count_method": "emitted assertion counter",
+      "seconds": 3.185,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_persistent_area_owner_adversarial.log",
+      "log_sha256": "8144ed604a9ebd0e5825217c0dced4fb280d70835f21af460f33d0587a4e3685",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_persistent_area_owner_adversarial.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_persistent_area_prefetch_concurrency",
+      "status": "passed",
+      "assertions": 72,
+      "count_method": "emitted checks counter",
+      "seconds": 4.955,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_persistent_area_prefetch_concurrency.log",
+      "log_sha256": "c19c8ab1134d821721fba28a0bd2fe19c3adaa996a97178a26729c08c1f436db",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_persistent_area_prefetch_concurrency.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_persistent_areas_workbench",
+      "status": "passed",
+      "assertions": 265,
+      "count_method": "emitted final checks counter",
+      "seconds": 57.278,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_persistent_areas_workbench.log",
+      "log_sha256": "8edb2b82c5aa600115bdc3f22b894f81772667965095531d3bd47c2413f15a59",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_persistent_areas_workbench.gd",
+        "--",
+        "--persistent-start-paused",
+        "--persistent-test-mode=write",
+        "--persistent-test-workers=1",
+        "--persistent-profile=/workspace/scratch/bdfd5a08f962/cybersand/validation/local/web-renaissance/desktop/f09e7edf-focused-01/test_persistent_areas_workbench-artifacts/profile-ux38wp_b",
+        "--persistent-evidence=/workspace/scratch/bdfd5a08f962/cybersand/validation/local/web-renaissance/desktop/f09e7edf-focused-01/test_persistent_areas_workbench-artifacts",
+        "--persistent-cache-off"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_persistent_area_ramcache",
+      "status": "passed",
+      "assertions": 477,
+      "count_method": "emitted outer final checks counter; nested 474-check subtotal is included, not added again",
+      "seconds": 39.624,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_persistent_area_ramcache.log",
+      "log_sha256": "9be775c0bb8ec4e2eacedb5d5c2c56e5192c0447b8034083b8308587b9543dca",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_persistent_area_ramcache.gd",
+        "--",
+        "--persistent-start-paused",
+        "--persistent-test-mode=write",
+        "--persistent-test-workers=1",
+        "--persistent-profile=/workspace/scratch/bdfd5a08f962/cybersand/validation/local/web-renaissance/desktop/f09e7edf-focused-01/test_persistent_area_ramcache-artifacts/profile-_lcy_1m7",
+        "--persistent-evidence=/workspace/scratch/bdfd5a08f962/cybersand/validation/local/web-renaissance/desktop/f09e7edf-focused-01/test_persistent_area_ramcache-artifacts",
+        "--ramcache-hot-samples=2",
+        "--ramcache-warm-samples=2"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_workbench_actor_composition_session",
+      "status": "passed",
+      "assertions": 84,
+      "count_method": "emitted checks counter",
+      "seconds": 1.224,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_workbench_actor_composition_session.log",
+      "log_sha256": "7242641274cbcad0ed555f14bd832ff04e45925237689576b8312eef0bc4e25e",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_actor_composition_session.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_pubpres_task_completion_native",
+      "status": "passed",
+      "assertions": 150,
+      "count_method": "emitted checks counter",
+      "seconds": 2.171,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_pubpres_task_completion_native.log",
+      "log_sha256": "d6d8fbc6123a4061c924cb5f970793a4fb579c1ef1f27dcd7fa3a26f7cebbf48",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_pubpres_task_completion_native.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_pubpres_causal_host",
+      "status": "passed",
+      "assertions": 5,
+      "count_method": "five emitted PASS lines",
+      "seconds": 2.926,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_pubpres_causal_host.log",
+      "log_sha256": "661c50430bf2b4b40fa3ef22c28efbca7e7d7d014340e60c1f373c83cf2e3474",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_pubpres_causal_host.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_workbench_native_render_overlap",
+      "status": "passed",
+      "assertions": 26,
+      "count_method": "emitted assertion counter; separate-render-owner branch explicitly not executed on the headless server",
+      "seconds": 1.948,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_workbench_native_render_overlap.log",
+      "log_sha256": "9058bd9970f7443c51ae5d2fadf49113a2edbf38141f7b624fafe57edb3e6050",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_workbench_native_render_overlap.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_material_presentation_quality",
+      "status": "passed",
+      "assertions": 24,
+      "count_method": "emitted checks counter; forced synchronous native Main owner, no graphical throughput claim",
+      "seconds": 6.628,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_material_presentation_quality.log",
+      "log_sha256": "d86640c175f9e257211cd3c0219df250a78b2f90addb52a28b1ab2171a8decdf",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_material_presentation_quality.gd"
+      ],
+      "source_drift_during_case": []
+    },
+    {
+      "name": "test_web_persistent_storage",
+      "status": "passed",
+      "assertions": 89,
+      "count_method": "emitted staging checks counter; native Godot test, not an IndexedDB browser test",
+      "seconds": 0.32,
+      "returncode": 0,
+      "natural_completion": true,
+      "watchdog_seconds": 1200.0,
+      "skip_messages": [],
+      "diagnostic_error": false,
+      "log": "test_web_persistent_storage.log",
+      "log_sha256": "fc8bb229e1e992e6ddacc739948ba6e1f4892b10d78dcfe4643efe51e70a3447",
+      "command": [
+        "/workspace/scratch/bdfd5a08f962/web-toolchain/godot/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/bdfd5a08f962/cybersand/godot",
+        "--script",
+        "res://tests/test_web_persistent_storage.gd"
+      ],
+      "source_drift_during_case": []
+    }
+  ],
+  "evidence_archive": "desktop-focused-f09-evidence.zip",
+  "evidence_archive_sha256": "8a3c9d064932db7888ecce1e6c95172e99a97430dae81942092074a88e1a1a50",
+  "raw_summary_sha256": "0b262e6acfa4d160d9b8beb03bee31dda6b18831cf34aa34eea59f7d5942fde9",
+  "limitations": [
+    "Linux headless qualification with retained accepted-main native and Rapier libraries; not owner graphical/browser acceptance.",
+    "The actual separate render-thread queue branch is explicitly unavailable on this headless server; its native lease, marker ordering, finite wait and owner-fence assertions ran.",
+    "No full Native/GDExtension multi-platform matrices were dispatched. The connector had no workflow-dispatch operation and the browser was signed out; branch/Draft/CI admission rules were preserved.",
+    "The application inventory covers 1,310 Godot script/scene/shader/JSON inputs, not every binary/image/settings input. project.godot is independently verified unchanged against the recorded commit after the run.",
+    "All 14 case source inventories were equal and unchanged throughout execution; three unrelated Web UI/observer source edits relative to the recorded commit are explicitly identified."
+  ],
+  "evidence_archive_location": "External downloadable final evidence pack; not committed to the repository"
+}

@@ -56,6 +56,8 @@ overlapping controls are not combined into an artificial coverage total.
 | `test_web_authored_file_transport` | 23 | Exact original ordinary, material-baseline and Strata bytes; corruption/truncation refusal, bounded ZIP members and cleanup |
 | `test_material_audition_profile` | 45 | Existing schema and UI-contract checks; no browser or native physical acceptance claimed |
 | `test_web_owner_material_audition` | 86 | Same native/Rapier owners while effective Sand/Oil density changes actual exchange; ambient and manual actor coexistence, explicit reset, saved-start defaults and stale identity refusal |
+| `test_web_owner_art` | 739 | All nine accepted native Art fixtures on the original 2048 atlas, zero-write prediction, separately approved stages, direct/staged native-plane equality, protected regions and exact save/reopen readback; no model requests |
+| Unchanged desktop `test_art_panel_ui` | 307 | Shared Art actions, 520/640 window widths, 1/1.25/1.5 UI scales, collaboration layout, actual native history and cancellation boundaries after the Traffic action move |
 | `test_web_native_identity` | 11 | Bounded sealed Web manifest identity; wrong schema, profile or digest refused without a desktop binary fallback |
 | `test_web_goblin_profile` | 13 | Pure bootstrap identity validation and failure without an isolated browser profile |
 | Isolated `goblin_web_owner` | 1,108 | 52 actual adapter actions with synchronous owner and inline private planning |
@@ -89,6 +91,18 @@ admission. The 86-assertion control retains the original Sand/Oil physical
 fixture and actual native effect checks; its Linux result is not browser
 qualification.
 
+The shared Art **Traffic…** action now remains visible in Direct JSON and
+Collaborate as well as provider modes. Previously it lived inside provider-only
+rows, which made native audit/export unreachable in the browser's admitted local
+authoring modes. It opens the existing complete redacted traffic window and
+export path. The Art wrapper preserves the established nine-fixture 2048 atlas;
+only its owner and private-preparation policy change. It does not shrink those
+fixtures to the ordinary browser's 512 starting canvas.
+The first action-row relocation exceeded the existing 520px window inset by
+eight pixels. The unchanged mounted UI control exposed that regression; removing
+only extra action-row gaps retained the buttons' theme padding and passed all
+307 checks. The failed preliminary layout result is retained separately.
+
 Goblin shape gestures reconstructed requested camera coordinates, while ordinary
 input uses the last submitted PUBPRES mapping. They now invert that exact
 submitted mapping. Before emitting any event, the adapter verifies that both
@@ -116,6 +130,7 @@ godot --headless --path godot --script res://tests/test_web_owner_strata.gd
 godot --headless --path godot --script res://tests/test_web_owner_ambient.gd
 godot --headless --path godot --script res://tests/test_web_owner_exploration.gd
 godot --headless --path godot --script res://tests/test_web_owner_material_audition.gd
+godot --headless --path godot --script res://tests/test_web_owner_art.gd
 godot --headless --path godot --script res://tests/test_web_native_identity.gd
 ```
 
@@ -152,7 +167,9 @@ Browser import/export adapters retain original validated formats for authored
 starts, material baselines, Strata scenes, generation profiles, Architecture
 documents, batch sessions/results, material audition profiles, experiments and
 redacted Art traffic. An asynchronous Art export requires a second explicit
-**Download prepared JSONL** click. Source compilation, external reciprocal
+**Download prepared JSONL** click. **Art batches → Traffic…** opens those original
+receipts from Direct JSON and offline collaboration without selecting a provider
+mode. Source compilation, external reciprocal
 executables, native gameplay recording and direct model-service credentials
 remain explicitly unavailable in the browser.
 

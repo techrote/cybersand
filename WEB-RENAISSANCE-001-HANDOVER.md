@@ -30,7 +30,7 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and at the 11:23 UTC recheck and are not imported. Recheck live
+at mission start and at the 12:10 UTC recheck and are not imported. Recheck live
 main before the final freeze and admit newly accepted changes. Source presence
 is not inferred from a plan or an unresolved donor branch.
 
@@ -74,6 +74,10 @@ The old `web-demo-m11` branch is not the baseline.
   lock failures are explicit refusals; a filesystem staging write alone is not
   a durable save. Ordinary Firefox compatibility save/travel/fresh-VM reload
   has passed exact all-area native checksum, physical-hash and tick checks.
+- Compatibility and threaded exports have distinct, visibly identified default
+  persistent profile keys at the same browser origin. Exact native checkpoint
+  compatibility remains strict. Desktop paths and explicit profile overrides
+  retain their behavior; no old checkpoint is translated or deleted.
 - Goblin is a separate, explicit developer entry, `goblin.html`, with a fresh
   in-memory filesystem and checked source/runtime bootstrap. It cannot open a
   normal durable profile. Returning to the product reloads `index.html`.
@@ -145,6 +149,54 @@ verified 16-action transcript with 203 assertions and no failures; no profile
 database was opened. These later snapshots still require final committed-source
 hosted and owner evaluation.
 
+## Expanded clean-source browser checkpoint
+
+Source `f09e7edf186b6b7a7f23ab85dc3cc97602043b44`, tree
+`b34ec17c715a23416819f46f25dd26f8b32d54ef`, passed all seven jobs in
+[run 46414017347](https://github.com/techrote/cybersand/actions/runs/46414017347):
+both pinned native builds/exports, Windows Firefox and Linux Chromium in both
+profiles, and the exact cross-browser native-authority comparison. Each export
+reports `has_local_changes: false`. The separate Documentation/provenance gate
+[46414024961](https://github.com/techrote/cybersand/actions/runs/46414024961)
+also passed, including the authenticated palette transition.
+
+All four browser/profile combinations passed 18 ordinary Workbench checks,
+14 real persistent-area checks and 11 isolated Goblin checks. The persistent
+route saves, travels A→B→A, closes through the ordinary UI, creates a fresh WASM
+VM, and compares all three native checkpoint hashes, physical hashes and ticks.
+The Goblin route exports and independently verifies its original 16-action,
+203-assertion transcript. Both engines also passed the browser-storage primitive
+checks. Compatibility passed the ordinary Workbench on a plain host; threaded
+exports refused that host with an informative isolation requirement before
+application/native startup. Expected refusal is not a product execution pass.
+
+The [machine-readable checkpoint summary](docs/audits/2026-11-30-web-renaissance/checkpoint6-browser-summary.json)
+records original artifact/report SHA-256 values, source/application/native
+identities, all check names and measured sample scopes. The downloaded evaluator
+artifacts are `15374753928` (compatibility) and `15376310039` (threaded).
+Their native side modules match the independently built local hashes:
+
+- Compatibility: `8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375`.
+- Threaded: `f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4`.
+
+| Hosted sample, Efficient presentation / Responsive pacing | Firefox compatibility | Firefox threaded | Chromium compatibility | Chromium threaded |
+|---|---:|---:|---:|---:|
+| Warm launcher, no private probes | 12.84 s | 19.75 s | 4.37 s | 6.41 s |
+| Launcher to ordinary Workbench | 19.64 s | 20.13 s | 9.83 s | 3.52 s |
+| Single pointer release to submitted revision + two RAF callbacks | 0.68 s | 0.90 s | 3.17 s | 2.09 s |
+| Sampled presentation FPS | 9 | 9 | 3 | 5 |
+| Sampled native ticks/s | 20.87 | 19.73 | 5.06 | 8.54 |
+| RAF median / p95 / p99 | 94 / 143 / 156 ms | 99 / 143 / 162 ms | 400 / 417 / 417 ms | 233 / 267 / 267 ms |
+| WASM allocated linear capacity during running sample | 250,085,376 B | 300,154,880 B | 250,085,376 B | 300,154,880 B |
+
+These are single functional samples on hosted software renderers, not controlled
+benchmark distributions or owner hardware acceptance. The short input witness
+includes up to 500 ms observer sampling and is not a GPU/display fence. Core cold
+startup includes explicit native probes; observer-only cold startup is separately
+available in the persistence and plain-host reports. Memory is allocated WASM
+capacity, not live native allocation or process RSS. True native threaded
+participation and correct authority do not establish a speedup on every fixture.
+
 ## Shared application and desktop controls
 
 The [application control record](docs/audits/2026-11-30-web-renaissance-application-controls.md)
@@ -169,20 +221,20 @@ modified-source Linux observations, not a substitute for final-source gates.
 
 | Subsystem | Implemented Web path | Strongest completed evidence | Remaining qualification |
 |---|---|---|---|
-| Launcher, shared Workbench, navigation | Current accepted scenes and controls | Both browser profiles on Windows Firefox and Linux Chromium | Latest quality/pacing changes and owner evaluation |
+| Launcher, shared Workbench, navigation | Current accepted scenes and controls | Clean-source f09 checkpoint in both browser profiles on Windows Firefox and Linux Chromium, including Efficient/Responsive defaults | Owner evaluation and advanced-route final freeze |
 | Native cellular authority and Wave Flow | Shared synchronous owner; actual C++ WASM | Exact in-browser Current/Wave probes and ordinary painting/ticks | Extended dense-world performance |
-| Native worker pool | Compatibility single worker; threaded native pool | Actual threaded task participation and shutdown | Multiple resident-world peak ownership |
+| Native worker pool | Compatibility single worker; threaded native pool | Actual threaded task participation and shutdown; resident restore/cancel/retire returns native owners to baseline | Dense resident-world peak load on owner hardware |
 | Rapier and physical actors | Accepted Rapier WASM; shared main-thread physics | In-browser Rapier probe; 61 native application controls | Ordinary browser actor placement, driving and progression |
 | PUBPRES | Shared immutable publication, fences and submitted mapping | Ordinary browser paint/ticks; desktop pacing/publication/history controls | Browser actor presentation and interaction witnesses |
 | Current materials and editing | Shared material catalogue and native edit transactions | Ordinary browser Sand stroke; 64 native controls including material 131 | Multi-material browser witness, undo and large edits |
-| Material Audition | Shared native prepare/apply and browser profile transport | Native schema/UI controls | Runtime identity correction, actual browser Apply/save/import |
+| Material Audition | Shared native prepare/apply and browser profile transport, actual Web runtime identity | 86 native controls and 11 runtime-identity checks; actual Firefox effective-density change and profile download | Complete browser reset/import/reapply and final-source route |
 | Generation and Genteks | Shared generator; inline private preparation on compatibility | Native install/trace/seed controls; actual Firefox GEN-007 preview/install/tick progression | Broader Gentek composition and final-source browser gate |
 | Architecture | Shared native construction, project/style/plan/history transport | 178 native controls across six examples | Actual browser construction and document roundtrip |
 | Strata Theatre | Shared four-plane authoring and presentation | 431 native controls | Browser scene import, play, restore and visual inspection |
 | Exploration | Accepted scenes, native generation and ordinary editing | 77 native controls at 512/1024/2048 | Actual browser route and large-world responsiveness |
 | Ambient | Accepted inhabitants and shared physical integration | 43 actual native behavior checks | Browser inhabitants and gameplay witness |
-| Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls; actual Firefox isolated 16-action CONTROL and transcript download | Final-source Windows/profile matrix and broader campaigns |
-| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Actual Firefox 14-check save/travel/fresh-VM restore with exact all-area hashes/ticks; both engines' storage primitives | Final-source Windows/Chromium/profile matrix and application failure injection |
+| Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls; clean-source all-four-browser/profile 16-action CONTROL and verified original transcripts | Broader campaigns and owner evaluation |
+| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Clean-source all-four-browser/profile 14-check save/travel/fresh-VM restore with exact all-area hashes/ticks; both engines' storage primitives | Real two-tab application refusal/ownership transfer and dense larger profiles |
 | RAMCACHE | Accepted shared residency, synchronous prefetch where required | Actual 28-check WASM probe in both profiles, six-worker threaded transient ownership; ordinary Firefox area travel | Dense large-area workloads and final-source matrix |
 | Browser files | User-selected imports; validated browser downloads | Actual authored start download and file-chooser import locally | Advanced document formats in browser |
 | Art interfaces | Shared local authoring and native construction; redacted traffic export | Native application controls | Browser dialog/transport witnesses; direct model-service credentials remain unavailable |

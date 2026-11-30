@@ -4,6 +4,8 @@ const Trial = preload("res://scripts/physical_actor_trial.gd")
 const WebPlatform = preload("res://scripts/web_platform.gd")
 
 var _launch_status: Label
+var _launch_buttons: Array[Button] = []
+var _web_launch_pending := false
 
 
 func _ready() -> void:
@@ -134,11 +136,13 @@ func _button(parent: Node, text: String, destination: String) -> void:
 	button.text = text
 	button.custom_minimum_size.y = 44
 	button.tooltip_text = text
+	button.set_meta("cybersand_feature_destination",destination)
 	var reason := capability_refusal(destination)
 	button.disabled = not reason.is_empty()
 	if not reason.is_empty(): button.tooltip_text = reason
 	button.pressed.connect(func() -> void: launch(destination))
 	parent.add_child(button)
+	_launch_buttons.append(button)
 
 func capability_refusal(destination: String) -> String:
 	if not OS.has_feature("web"): return ""
@@ -151,6 +155,7 @@ func capability_refusal(destination: String) -> String:
 	return ""
 
 func launch(destination: String) -> void:
+	if _web_launch_pending: return
 	var reason := capability_refusal(destination)
 	if not reason.is_empty():
 		if _launch_status != null: _launch_status.text = reason
@@ -170,5 +175,28 @@ func launch(destination: String) -> void:
 	elif destination == "depth": scene = "res://depth_lab.tscn"
 	elif destination == "deepworks": scene = "res://deepworks.tscn"
 	elif destination == "player_playground": scene = "res://player_playground.tscn"
+	if OS.has_feature("web") and _launch_status != null:
+		# Parsing the shared scene dependency graph is synchronous on Web. Show
+		# the requested transition before that work and accept only one request;
+		# this does not move World or scene-tree ownership to another thread.
+		_web_launch_pending = true
+		var label := destination.replace("_"," ").capitalize()
+		for button: Button in _launch_buttons:
+			button.disabled = true
+			if str(button.get_meta("cybersand_feature_destination","")) == destination:
+				label = button.text.get_slice("—",0).strip_edges()
+		_launch_status.text = "Opening %s… Preparing the shared scene and native runtime." % label
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		if not is_inside_tree(): return
+	var had_feature := get_tree().has_meta("cybersand_feature")
+	var previous_feature: Variant = get_tree().get_meta("cybersand_feature",null)
 	get_tree().set_meta("cybersand_feature", destination)
-	get_tree().change_scene_to_file(scene)
+	var error := get_tree().change_scene_to_file(scene)
+	if error != OK and _launch_status != null:
+		if had_feature: get_tree().set_meta("cybersand_feature",previous_feature)
+		else: get_tree().remove_meta("cybersand_feature")
+		_web_launch_pending = false
+		_launch_status.text = "Could not open this feature (%s). Reload the complete evaluator, or choose another feature." % error_string(error)
+		for button: Button in _launch_buttons:
+			button.disabled = not capability_refusal(str(button.get_meta("cybersand_feature_destination",""))).is_empty()

@@ -4,11 +4,27 @@ status: Current
 document-kind: contract
 scope: Unmerged desktop direct drawing candidate, stored-native completion, Stop, shared PAINT ordering and Undo/Redo, authored-start persistence
 canonical-for: [workbench-direct-art-batches]
-last-reviewed: 2026-11-12
+last-reviewed: 2026-11-30
 related-documents: [../architecture/shared-workbench-authoring-data.md, ../reference/status-and-roadmap.md, ../operations/cybersand-codex-development-handover.md]
 ---
 
 # Direct art batches — WB-ART-002 Stage 1
+
+## Browser platform adaptation — WEB-RENAISSANCE-001
+
+The Web integration reuses this direct executor, source policy, native receipts
+and shared history. **Art batches** starts in **Direct JSON**; provider modes and
+credential entry are unavailable in the browser evaluator. **Traffic…** remains
+in the shared action row in every mode, including Direct JSON and Collaborate.
+Its existing complete redacted export prepares the original JSONL, then exposes
+**Download prepared JSONL** for a fresh browser download gesture. This does not
+make a model-service request or claim browser filesystem durability.
+
+The [application control record](../audits/2026-11-30-web-renaissance-application-controls.md)
+records all nine unchanged native fixtures under the browser owner policy.
+Actual browser scope and owner HOLD remain separate in the
+[Web handover](../../WEB-RENAISSANCE-001-HANDOVER.md). This platform adaptation
+does not admit an unresolved Art successor branch.
 
 ## Approved collaborative stages — 25 November 2026
 

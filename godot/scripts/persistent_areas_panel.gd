@@ -275,6 +275,9 @@ func update_state(state: Dictionary) -> void:
 	var ready := bool(state.get("ready",false))
 	var lifecycle := str(state.get("state","Loading"))
 	_identity.text = "PERSISTENT / %s" % ("%s · %s" % [area.letter,area.label] if not area.is_empty() else lifecycle)
+	var browser_profile := str(state.get("browser_profile",""))
+	if not browser_profile.is_empty():
+		_identity.text += " · Web " + ("threaded" if browser_profile=="threaded" else "compatibility")
 	for id: String in _area_buttons:
 		_area_buttons[id].disabled = busy or not ready or id == area_id
 	_clock.text = "Game %.2f s · Area %.2f s · Debt %.2f s" % [
@@ -343,6 +346,9 @@ func _refresh_details() -> void:
 		"Durable manifest generation: " + str(state.get("durable_generation",0)),
 		"Message: " + str(state.get("message","")),
 	])
+	if not str(state.get("browser_profile","")).is_empty():
+		lines.append("The default browser compatibility and threaded profiles keep separate saved worlds at the same website address. Reopen the same evaluator and address to continue its saved world. Exact runtime compatibility is still required; another runtime's checkpoint is never translated or replaced.")
+		lines.append("Changing the hostname or port opens a different browser storage origin. Clearing site data removes its stored profiles. Keep portable authored-start downloads for the formats they support.")
 	var areas: Dictionary = state.get("areas",{})
 	for area: Dictionary in Fixtures.AREAS:
 		var record: Dictionary = areas.get(area.id,{})

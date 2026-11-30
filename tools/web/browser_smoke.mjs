@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium, firefox} from 'playwright';
 import {PNG} from 'pngjs';
 import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeScenarios} from './modern_feature_scenarios.mjs';
+import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
 
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
@@ -19,16 +20,20 @@ const observeOnly = args.get('--observe-only') === 'true';
 const scenario = args.get('--scenario') || 'workbench';
 const withoutIsolation = args.get('--without-isolation') === 'true';
 const expectIsolationRefusal = args.get('--expect-isolation-refusal') === 'true';
+const skipCoreInteraction = args.get('--skip-core-interaction') === 'true';
 const nativeProbeRequested = !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
 mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs'].map(name=>{
+report.observation_note=args.get('--observation-note')||null;
+report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
+if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -40,8 +45,8 @@ let browser, context, page, phase='startup';
 const deadline = () => Math.max(1,timeout-(performance.now()-started));
 const save = () => writeFileSync(output+'/report.json',JSON.stringify(report,null,2)+'\n');
 const check = (name,ok,detail={}) => { report.checks.push({...detail,name,ok:!!ok}); save(); if(!ok) throw new Error(name); };
-const snapshot = async label => {
-  const observed = await page.evaluate(()=>{
+const snapshot = async (label,observedPage=page) => {
+  const observed = await observedPage.evaluate(()=>{
     const canvas=document.querySelector('canvas'),gl=window.cybersand?canvas?.getContext('webgl2'):null;
     const debug=gl?.getExtension('WEBGL_debug_renderer_info');
     let wasmBytes=null,pthreadPool=null;
@@ -73,9 +78,9 @@ const snapshot = async label => {
     p99:sorted[Math.floor((sorted.length-1)*0.99)],maximum:sorted.at(-1)};
   report.observations.push({label,elapsed_ms:performance.now()-started,...observed});save();return observed.state;
 };
-const capture = async label => {
+const capture = async (label,observedPage=page) => {
   const file = output+'/'+label+'.png';
-  const data = await page.screenshot({path:file,timeout:Math.min(deadline(),60000)});
+  const data = await observedPage.screenshot({path:file,timeout:Math.min(deadline(),60000)});
   const png = PNG.sync.read(data);
   const colors = new Set(); let lit=0;
   for(let i=0;i<png.data.length;i+=4*13){
@@ -88,41 +93,87 @@ const capture = async label => {
     lit_fraction:lit/Math.ceil(png.data.length/(4*13))};
   report.screenshots.push(result);save();return result;
 };
-const waitState = async predicate => page.waitForFunction(predicate,null,{timeout:Math.min(deadline(),90000),polling:250});
-const clickControl = async pattern => {
-  let state = await page.evaluate(()=>window.cybersand);
+const compareWorldPixels = (beforeName,afterName,view,canvas,viewport) => {
+  const before=PNG.sync.read(readFileSync(output+'/'+beforeName+'.png'));
+  const after=PNG.sync.read(readFileSync(output+'/'+afterName+'.png'));
+  if(before.width!==after.width||before.height!==after.height)throw new Error('World witness dimensions changed');
+  const left=Math.max(0,Math.ceil(canvas.x+view[0]*canvas.width/viewport[0]));
+  const top=Math.max(0,Math.ceil(canvas.y+view[1]*canvas.height/viewport[1]));
+  const right=Math.min(after.width,Math.floor(canvas.x+(view[0]+view[2])*canvas.width/viewport[0]));
+  const bottom=Math.min(after.height,Math.floor(canvas.y+(view[1]+view[3])*canvas.height/viewport[1]));
+  let changed=0;const oldHash=createHash('sha256'),newHash=createHash('sha256');
+  for(let y=top;y<bottom;y++){
+    const start=(y*after.width+left)*4,end=(y*after.width+right)*4;
+    oldHash.update(before.data.subarray(start,end));newHash.update(after.data.subarray(start,end));
+    for(let x=left;x<right;x++){
+      const offset=(y*after.width+x)*4;
+      if(Math.max(...[0,1,2].map(channel=>Math.abs(before.data[offset+channel]-after.data[offset+channel])))>=32)changed++;
+    }
+  }
+  return {rect_pixels:[left,top,right-left,bottom-top],changed_pixels:changed,
+    rgb_channel_difference_threshold:32,before_sha256:oldHash.digest('hex'),after_sha256:newHash.digest('hex'),
+    scope:'Paused ordinary World region before and after real native paint; pointer moved outside World before capture. Pixel evidence, not a GPU timing fence.'};
+};
+const waitState = async (predicate,observedPage=page) => observedPage.waitForFunction(predicate,null,{timeout:Math.min(deadline(),90000),polling:250});
+const intersectRects = (a,b) => {
+  const left=Math.max(a[0],b[0]),top=Math.max(a[1],b[1]);
+  return [left,top,Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-left),Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-top)];
+};
+const clickControl = async (pattern,observedPage=page) => {
+  // Canvas UI has no DOM locator auto-wait. Allow the real input handler and
+  // bounded observer to publish newly opened panels before resolving a target.
+  await observedPage.waitForFunction(({source,flags})=>window.cybersand?.controls?.some(item=>
+    new RegExp(source,flags).test(item.text)&&!item.disabled&&item.rect?.[2]>0&&item.rect?.[3]>0),
+    {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),20000),polling:250});
+  let state = await observedPage.evaluate(()=>window.cybersand);
   let control = state.controls?.find(item=>pattern.test(item.text)&&!item.disabled);
   if(!control) throw new Error('Visible enabled control not found: '+pattern);
-  let canvas = await page.locator('canvas').boundingBox();
+  let canvas = await observedPage.locator('canvas').boundingBox();
   // The first recovery export used the explicit 1280x800 staged viewport.
   // Current exports report the actual logical viewport to survive stretch/DPI.
   let viewport = state.viewport || [1280,800];
-  for(let attempt=0;attempt<12&&(control.rect[1]<0||control.rect[1]+control.rect[3]>viewport[1]);attempt++){
-    await page.mouse.move(canvas.x+canvas.width*0.80,canvas.y+canvas.height*0.65);
-    await page.mouse.wheel(0,control.rect[1]<0?-520:520);
-    await page.waitForTimeout(650);
-    state=await page.evaluate(()=>window.cybersand);viewport=state.viewport||[1280,800];
+  for(let attempt=0;attempt<16;attempt++){
+    const bounds=control.clip_rect||[0,0,...viewport],cx=control.rect[0]+control.rect[2]/2,cy=control.rect[1]+control.rect[3]/2;
+    if(cx>bounds[0]&&cx<bounds[0]+bounds[2]&&cy>bounds[1]&&cy<bounds[1]+bounds[3])break;
+    const scroll=intersectRects(control.scroll_rect||bounds,bounds);
+    if(scroll[2]<=0||scroll[3]<=0)throw new Error('Control has no visible scroll surface: '+control.text);
+    await observedPage.mouse.move(canvas.x+(scroll[0]+Math.max(1,scroll[2]-4))*canvas.width/viewport[0],
+      canvas.y+(scroll[1]+scroll[3]/2)*canvas.height/viewport[1]);
+    const horizontal=Math.max(40,Math.min(360,scroll[2]*0.7)),vertical=Math.max(40,Math.min(520,scroll[3]*0.7));
+    await observedPage.mouse.wheel(cx<=bounds[0]?-horizontal:cx>=bounds[0]+bounds[2]?horizontal:0,
+      cy<=bounds[1]?-vertical:cy>=bounds[1]+bounds[3]?vertical:0);
+    await observedPage.waitForFunction(frame=>window.cybersand.process_frames>frame,state.process_frames,
+      {timeout:Math.min(deadline(),15000)});
+    state=await observedPage.evaluate(()=>window.cybersand);viewport=state.viewport||[1280,800];
     control=state.controls?.find(item=>pattern.test(item.text)&&!item.disabled);
     if(!control)throw new Error('Control disappeared while scrolling: '+pattern);
   }
-  const [x,y,w,h]=control.rect;
-  if(y+h<0||y>viewport[1]) throw new Error('Control is outside current scroll viewport: '+control.text);
-  await page.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],canvas.y+(y+h/2)*canvas.height/viewport[1]);
+  const [x,y,w,h]=intersectRects(control.rect,control.clip_rect||[0,0,...viewport]);
+  if(w<=0||h<=0) throw new Error('Control is clipped outside its actual visible viewport: '+control.text);
+  await observedPage.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],canvas.y+(y+h/2)*canvas.height/viewport[1]);
   return control;
 };
-const setPaused = async wanted => {
-  const state=await page.evaluate(()=>window.cybersand);
-  if(state.main_paused!==wanted)await clickControl(/Play \/ Pause/);
+const setPaused = async (wanted,observedPage=page) => {
+  const state=await observedPage.evaluate(()=>window.cybersand);
+  if(state.main_paused!==wanted)await clickControl(/Play \/ Pause/,observedPage);
   // Controls and native publications cross a frame boundary. Require a fresh
   // observation of BOTH owners, so a stale paused snapshot cannot acknowledge
   // a Play/Pause click before the real input has been processed.
-  await page.waitForFunction(({wanted,frame})=>window.cybersand.process_frames>frame&&
+  await observedPage.waitForFunction(({wanted,frame})=>window.cybersand.process_frames>frame&&
     window.cybersand.main_paused===wanted&&window.cybersand.native.paused===wanted,
     {wanted,frame:state.process_frames},{timeout:Math.min(deadline(),60000)});
 };
 
 try {
-  report.build_info = await fetch(new URL('build-info.json',url)).then(r=>{if(!r.ok)throw new Error('Missing build-info');return r.json();});
+  const identityResponse=await fetch(new URL('build-info.json',url));
+  if(!identityResponse.ok)throw new Error('Missing build-info');
+  report.served_response_headers=Object.fromEntries(identityResponse.headers);
+  report.build_info=await identityResponse.json();
+  const isolationHeaders={'cross-origin-opener-policy':'same-origin','cross-origin-embedder-policy':'require-corp',
+    'cross-origin-resource-policy':'same-origin'};
+  check('server-isolation-header-contract',Object.entries(isolationHeaders).every(([name,value])=>
+    withoutIsolation?!identityResponse.headers.has(name):identityResponse.headers.get(name)===value),
+    {requested_isolation:!withoutIsolation,headers:report.served_response_headers});
   if(expectIsolationRefusal&&(!withoutIsolation||report.build_info.profile!=='threaded'))throw new Error('Expected isolation refusal requires a threaded export without isolation headers');
   const launch={headless:report.headless,timeout:60000};
   if(args.get('--executable'))launch.executablePath=args.get('--executable');
@@ -136,7 +187,7 @@ try {
   page.on('console',message=>{report.console.push({type:message.type(),text:message.text(),phase,elapsed_ms:performance.now()-started});if(message.type()==='error')save();});
   page.on('pageerror',error=>{report.page_errors.push({text:error.stack||String(error),elapsed_ms:performance.now()-started});save();});
   page.on('requestfailed',request=>report.request_failures.push({url:request.url(),failure:request.failure()}));
-  await page.addInitScript(()=>{
+  await context.addInitScript(()=>{
     window.__cybersandBrowser={raf:[],workers_created:0,workers_active:0,worker_errors:[],worker_create_events:[],memory_samples:[]};
     const OriginalWorker=window.Worker;
     window.Worker=class extends OriginalWorker{
@@ -261,12 +312,23 @@ try {
     check('no-engine-browser-console-errors',errors.length===0,{errors});
     report.status='passed';
   }
+  else if(scenario==='persistence-adversarial') {
+    await runPersistenceAdversarialScenarios({page,context,url,report,output,deadline,
+      clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    check('no-browser-runtime-exceptions',report.page_errors.length===0,{count:report.page_errors.length});
+    const errors=report.console.filter(item=>item.type==='error'&&!/favicon\.ico.*404/.test(item.text)&&item.expected_refusal!==true);
+    check('no-engine-browser-console-errors',errors.length===0,{errors});
+    report.status='passed';
+  }
   else if(scenario==='persistence') {
     phase='ordinary-persistence';
     await clickControl(/^Persistent areas/);
     await waitState(()=>window.cybersand?.persistent_areas&&(!window.cybersand.persistent_areas.busy||window.cybersand.persistent_areas.quarantined));
     const opened=await snapshot('persistent-open');
     check('three-native-areas-opened-from-durable-profile',opened.persistent_areas.ready&&!opened.persistent_areas.quarantined,{status:opened.persistent_areas});
+    check('persistent-profile-is-separated-by-runtime',opened.persistent_areas.browser_profile===report.build_info.profile&&
+      opened.persistent_areas.profile.endsWith('-web-'+report.build_info.profile),
+      {browser_profile:opened.persistent_areas.browser_profile,profile:opened.persistent_areas.profile});
     await setPaused(true);
     await capture('02-persistent-open');
     const initial=await snapshot('persistent-before-brush');
@@ -343,6 +405,7 @@ try {
     await setPaused(true);
     const image=await capture('02-workbench-paused');
     check('workbench-visible-rendered-pixels',image.colors>=20&&image.lit_fraction>0.01,image);
+    if(!skipCoreInteraction){
     const clickBefore=await snapshot('before-single-brush-click');
     const clickCanvas=await page.locator('canvas').boundingBox(),clickView=clickBefore.world_view_rect;
     const clickX=clickCanvas.x+(clickView[0]+clickView[2]*0.66)*clickCanvas.width/clickBefore.viewport[0];
@@ -373,7 +436,13 @@ try {
     report.brush_to_observed_revision_upper_bound_ms=performance.now()-brushAt;
     const painted=await snapshot('after-real-pointer-brush');
     check('real-pointer-changed-native-authority',painted.native.simulation_revision>before.native.simulation_revision);
+    await page.mouse.move(5,5);
+    await page.waitForFunction(frame=>window.cybersand.process_frames>frame,painted.process_frames,
+      {timeout:Math.min(deadline(),15000)});
     await capture('03-painted');
+    report.world_paint_pixels=compareWorldPixels('02-workbench-paused','03-painted',
+      intersectRects(clickBefore.world_view_rect,painted.world_view_rect),canvas,painted.viewport);
+    check('native-paint-visible-in-world-pixels',report.world_paint_pixels.changed_pixels>=64,report.world_paint_pixels);
     const downloadPending=page.waitForEvent('download',{timeout:Math.min(deadline(),30000)});
     await clickControl(/^Download start/);
     const download=await downloadPending;
@@ -393,6 +462,36 @@ try {
     await capture('04-running');
     await setPaused(true);
     const beforeImport=await snapshot('before-authored-import');
+    phase='ordinary-malformed-authored-import';
+    const malformed=JSON.parse(authoredBytes.toString('utf8'));
+    malformed.version=-1; // Valid JSON, deliberately invalid original Setup-v2 schema.
+    const malformedPath=output+'/malformed-authored-start.cybersand';
+    const malformedBytes=Buffer.from(JSON.stringify(malformed));
+    writeFileSync(malformedPath,malformedBytes);
+    const malformedChooserPending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
+    await clickControl(/^Import start/);
+    await (await malformedChooserPending).setFiles(malformedPath);
+    await page.waitForFunction(frame=>window.cybersand.process_frames>frame&&
+      /Import refused:/.test(window.cybersand.workbench?.message||''),beforeImport.process_frames,
+      {timeout:Math.min(deadline(),30000)});
+    const refusedImport=await snapshot('malformed-authored-import-refused');
+    check('ordinary-malformed-import-preserves-live-owner',
+      ['generation','tick','simulation_revision','render_revision'].every(key=>refusedImport.native[key]===beforeImport.native[key])&&
+      JSON.stringify(refusedImport.extent)===JSON.stringify(beforeImport.extent)&&
+      refusedImport.native.paused===true&&!refusedImport.native.failed&&refusedImport.workbench.ready,
+      {before:beforeImport.native,after:refusedImport.native,extent:refusedImport.extent,refusal:refusedImport.workbench.message});
+    await capture('04b-malformed-import-refused');
+    const retainedDownloadPending=page.waitForEvent('download',{timeout:Math.min(deadline(),30000)});
+    await clickControl(/^Download start/);
+    const retainedPath=output+'/authored-start-after-refusal.cybersand';
+    await (await retainedDownloadPending).saveAs(retainedPath);
+    const retainedBytes=readFileSync(retainedPath);
+    report.malformed_authored_import={file:'malformed-authored-start.cybersand',bytes:malformedBytes.length,
+      sha256:createHash('sha256').update(malformedBytes).digest('hex'),refusal:refusedImport.workbench.message,
+      retained_authored_sha256:createHash('sha256').update(retainedBytes).digest('hex'),
+      scope:'Real browser chooser and original-format validator; published native generation/tick/revisions/extent retained plus byte-identical authored re-download. No full evolved-World hash claim.'};
+    check('ordinary-malformed-import-retains-original-authored-bytes',retainedBytes.equals(authoredBytes),report.malformed_authored_import);
+    phase='ordinary-valid-authored-import';
     const choosePending=page.waitForEvent('filechooser',{timeout:Math.min(deadline(),30000)});
     await clickControl(/^Import start/);
     const chooser=await choosePending;await chooser.setFiles(authoredPath);
@@ -402,6 +501,7 @@ try {
     check('ordinary-file-chooser-restores-authored-start',imported.native.generation>beforeImport.native.generation&&!imported.native.failed,
       {generation:imported.native.generation,extent:imported.extent,message:imported.workbench.message});
     await capture('05-imported-start');
+    }
     if(scenario==='tools')await runModernFeatureScenarios({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='advanced-tools')await runAdvancedFeatureScenarios({page,report,output,deadline,

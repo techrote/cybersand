@@ -389,3 +389,22 @@ func _present(state: Dictionary, force: bool = false) -> void:
 func _exit_tree() -> void:
 	if runtime != null:
 		runtime.close()
+
+
+func web_feature_observation() -> Dictionary:
+	# snapshot() reads without issuing the command leases that observation()
+	# deliberately creates for real controllers.
+	if runtime == null: return {"id":"player_playground","ready":false}
+	var state: Dictionary = runtime.snapshot()
+	var actor: Dictionary = state.actor
+	var position: Vector2 = actor.get("position",Vector2.ZERO)
+	var velocity: Vector2 = actor.get("velocity",Vector2.ZERO)
+	var rect: Rect2 = _canvas.get_global_rect()
+	return {"id":"player_playground","ready":runtime.active(),"tick":state.tick,
+		"paused":state.paused,"failed":state.failed,"error":state.last_error,
+		"selection":str(state.selection),"epoch":state.epoch,"material_mode":state.material_mode,
+		"render_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],
+		"actor":{"representation":actor.get("representation",""),"position":[position.x,position.y],
+			"velocity":[velocity.x,velocity.y],"last_sequence":actor.get("last_sequence",-1),
+			"field":actor.get("field",{}),"fault":actor.get("fault","")},
+		"render":_surface.diagnostics() if _surface != null else {}}

@@ -424,5 +424,17 @@
     "goal": "Localize the54-byte threaded legacy-exception encoding variance before proposing another compiler flag",
     "next_step": "Capture pre-Binaryen intermediates with pinned Emscripten debug output and repeat optimization; retain exact raw artifacts",
     "acceptance": "Repeated independent checkout paths and hosted builds byte-identical; browser authority, malformed-import and retirement probes continue to pass"
+  },
+  "subsequent_hosted_observation": {
+    "source_commit": "f09e7edf186b6b7a7f23ab85dc3cc97602043b44",
+    "run_id": 46414017347,
+    "run_url": "https://github.com/techrote/cybersand/actions/runs/46414017347",
+    "evidence": "checkpoint6-browser-summary.json",
+    "native_sha256": {
+      "threaded": "f8d75e903c7c073ff8f66cc722d1f8299c253aaf3ea3704af0ae8196a3921ed4",
+      "compat": "8c504d09e4b24fcc94d6d14897c51edd59a165ae07302f50c42fd08b327b3375"
+    },
+    "both_match_current_local_outputs": true,
+    "interpretation": "Both ordinary hosted builder outputs matched their current local artifacts. This positive pair does not erase the retained independent-path threaded counterexample or establish universal byte determinism."
   }
 }

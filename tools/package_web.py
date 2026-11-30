@@ -51,6 +51,8 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
     directory, output = directory.resolve(), output.resolve()
     identity = verify_export(directory)
     profile = identity['profile']
+    evidence_status = None
+    evidence_scope = None
     if output.exists():
         raise ValueError('Refusing to overwrite an existing evaluator archive')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -78,6 +80,8 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
             'Save/download an authored start, reload the browser, then import it.\n'
             'Browser storage belongs to this origin and can be removed by clearing site data;\n'
             'downloaded authored starts remain the portable copy. Private browsing may be temporary.\n'
+            'Compatibility and threaded evaluators retain separate exact native persistent profiles.\n'
+            'Continue with the same browser/evaluator and hostname/port; localhost and 127.0.0.1 are different origins.\n'
             'Unavailable desktop processes/model services are reported in the application.\n\n'
             'Report browser/version, chosen profile, build-info source_commit, world/feature, steps,\n'
             'and screenshots. Automated Linux/Windows observations do not establish your GPU/feel acceptance.\n\n'
@@ -94,6 +98,8 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
             if report.get('build_info') != identity:
                 raise ValueError('Browser evidence does not identify this export')
             shutil.copy2(evidence, folder / 'browser-qualification.json')
+            evidence_status = report.get('status')
+            evidence_scope = report.get('qualification_scope')
         payload_sizes = {path.relative_to(folder).as_posix(): path.stat().st_size
                          for path in folder.rglob('*') if path.is_file() and path.name != 'SHA256SUMS'}
         largest_name = max(payload_sizes, key=payload_sizes.get)
@@ -118,7 +124,8 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
     receipt = {'schema':'cybersand-web-evaluator-v1','profile':profile,'source_commit':identity['source_commit'],
                'build_info':identity,'archive':output.name,'bytes':output.stat().st_size,
                'sha256':digest(output),'files':inventory,'disposition':'Draft/HOLD',
-               'browser_evidence_included':bool(evidence)}
+               'browser_evidence_included':bool(evidence),'browser_evidence_status':evidence_status,
+               'browser_evidence_scope':evidence_scope}
     output.with_suffix('.manifest.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     return receipt
 

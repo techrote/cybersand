@@ -32,17 +32,21 @@ def main() -> int:
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','tools','advanced-tools','envelopes','goblin'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','tools','advanced-tools','envelopes','goblin'),default='workbench')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
     parser.add_argument('--skip-native-probe',action='store_true',help='Observe ordinary startup without constructing private qualification Worlds')
+    parser.add_argument('--skip-core-interaction',action='store_true',help='Feature debugging only: omit the basic brush/file roundtrip, retaining all selected feature actions')
     parser.add_argument('--without-isolation',action='store_true',help='Serve without COOP/COEP and require the observed browser to agree')
     parser.add_argument('--expect-isolation-refusal',action='store_true',help='Qualify a threaded engine refusing startup without its required isolation')
     parser.add_argument('--render-quality',choices=('detailed','efficient'))
+    parser.add_argument('--observation-note',help='Record relevant concurrent host activity or measurement limitations')
     parser.add_argument('--timeout-seconds',type=int,default=300)
     args = parser.parse_args()
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
         parser.error('Browser deadline must be between 30 and 1800 seconds')
+    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','envelopes'):
+        parser.error('--skip-core-interaction applies only to tools, advanced-tools, or envelopes')
     directory, output = args.directory.resolve(), args.output.resolve()
     if (output/'report.json').exists(): parser.error('Use a fresh evidence output directory')
     output.mkdir(parents=True,exist_ok=True)
@@ -87,9 +91,11 @@ def main() -> int:
     if args.residency_probe: command += ['--residency-probe','true']
     if args.memory_probe: command += ['--memory-probe','true']
     if args.skip_native_probe: command += ['--skip-native-probe','true']
+    if args.skip_core_interaction: command += ['--skip-core-interaction','true']
     if args.without_isolation: command += ['--without-isolation','true']
     if args.expect_isolation_refusal: command += ['--expect-isolation-refusal','true']
     if args.render_quality: command += ['--render-quality',args.render_quality]
+    if args.observation_note: command += ['--observation-note',args.observation_note]
     (output/'process.json').write_text(json.dumps({'command':command,'served_directory':str(directory)},indent=2)+'\n')
     try:
         with (output/'process.log').open('w',encoding='utf-8') as log:

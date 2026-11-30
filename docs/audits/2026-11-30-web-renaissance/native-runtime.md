@@ -195,6 +195,23 @@ compiler/runtime cache. Earlier qualified artifacts retain their original
 hashes. This bounded toolchain investigation ended with the residual encoding
 variance documented, without changing C++ semantics or desktop runtimes.
 
+The later clean hosted checkpoint `f09e7edf186b6b7a7f23ab85dc3cc97602043b44`
+([run 46414017347](https://github.com/techrote/cybersand/actions/runs/46414017347))
+produced the exact current local compatibility `8c504d09…` and threaded
+`f8d75e90…` module hashes. Both browser profiles and the four-browser authority
+comparison passed. This is a positive hosted/local comparison; the retained
+independent-path threaded counterexample still prevents a universal deterministic
+byte claim. See [the hosted receipt](checkpoint6-browser-summary.json).
+
+The [focused desktop regression receipt](desktop-focused-f09.md) adds 14 passing
+existing cases with 1,381 successful checks under the canonical runner. The
+[subsequent profile namespace receipt](desktop-profile-namespaces.json) records
+another 265-check ordinary persistence run and six platform/override checks.
+The [startup phase inspection](startup-inspection.json) found script/dependency
+loading dominated its native diagnostic and did not establish a material safe
+browser saving from changing constructor/publication behavior; no speculative
+startup rewrite was admitted.
+
 ## Reproduction and remaining bounded work
 
 After a normal pinned Web export and browser installation, run the profiles

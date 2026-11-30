@@ -6,11 +6,29 @@ import {createHash} from 'node:crypto';
 // edit the working tree while a long browser run is already in flight.
 const scenarioSourceSha256=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
 
+// UI visibility is sampled by the read-only observer. A popup opened by the
+// previous real click may not have appeared in that snapshot yet. Wait for the
+// requested control and one observed frame after its click, without adding a
+// hidden application command or a fixed timing assumption.
+function acknowledgedControlClick(page,deadline,click) {
+  return async pattern=>{
+    await page.waitForFunction(({source,flags})=>window.cybersand.controls?.some(
+      item=>!item.disabled&&new RegExp(source,flags).test(item.text)),
+      {source:pattern.source,flags:pattern.flags},{timeout:Math.min(deadline(),30000)});
+    const frame=await page.evaluate(()=>window.cybersand.process_frames);
+    const control=await click(pattern);
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,
+      {timeout:Math.min(deadline(),30000)});
+    return control;
+  };
+}
+
 /** Ordinary Godot UI scenarios. All page evaluation is read-only telemetry.
  * The host harness owns browser/process custody, source seals and console gates.
  */
 export async function runModernFeatureScenarios({page,report,output,deadline,
-  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit = maximum => ({timeout:Math.min(deadline(),maximum)});
   const current = () => page.evaluate(()=>window.cybersand);
   const phase = name => setPhase?.(name);
@@ -24,19 +42,26 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     const sameControl=value=>value.path===item.path&&
       (item.type==='Item'?value.text===item.text:(item.index===undefined||value.index===item.index));
     let target=state.controls.find(sameControl)||item;
-    for(let attempt=0;attempt<12&&(target.rect[1]<0||target.rect[1]+target.rect[3]>state.viewport[1]-24);attempt++){
-      await page.mouse.move(canvas.x+canvas.width*.78,canvas.y+canvas.height*.65);
-      await page.mouse.wheel(0,target.rect[1]<0?-400:400);
-      await page.waitForTimeout(650);
+    const bounds=()=>target.clip_rect||[0,0,state.viewport[0],state.viewport[1]-24];
+    const outside=()=>target.rect[1]<bounds()[1]-.5||target.rect[1]+target.rect[3]>bounds()[1]+bounds()[3]+.5;
+    for(let attempt=0;attempt<12&&outside();attempt++){
+      const scroll=target.scroll_rect||bounds(),viewport=state.viewport;
+      await page.mouse.move(canvas.x+(scroll[0]+scroll[2]*.85)*canvas.width/viewport[0],
+        canvas.y+(scroll[1]+scroll[3]*.55)*canvas.height/viewport[1]);
+      const amount=Math.min(400,Math.max(24,bounds()[3]*.7));
+      await page.mouse.wheel(0,target.rect[1]<bounds()[1]?-amount:amount);
+      await page.waitForFunction(frame=>window.cybersand.process_frames>frame,state.process_frames,limit(30000));
       state=await current();canvas=await page.locator('canvas').boundingBox();
       target=state.controls.find(sameControl);
       if(!target)throw new Error('Control disappeared during ordinary scrolling: '+item.path);
     }
-    const [x,y,w,h]=target.rect,viewport=state.viewport;
-    if(!canvas||!viewport||w<=0||h<=0||y+h<0||y>viewport[1])
+    const [x,y,w,h]=target.rect,viewport=state.viewport,[cx,cy,cw,ch]=bounds();
+    const left=Math.max(x,cx),right=Math.min(x+w,cx+cw),top=Math.max(y,cy),bottom=Math.min(y+h,cy+ch);
+    if(!canvas||!viewport||right<=left||bottom<=top||outside())
       throw new Error('Control has no visible input rectangle: '+target.path);
-    await page.mouse.click(canvas.x+(x+w/2)*canvas.width/viewport[0],
-      canvas.y+(y+h/2)*canvas.height/viewport[1]);
+    await page.mouse.click(canvas.x+(left+right)/2*canvas.width/viewport[0],
+      canvas.y+(top+bottom)/2*canvas.height/viewport[1]);
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,state.process_frames,limit(30000));
   }
 
   async function selectOption(predicate,choice) {
@@ -47,8 +72,9 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     if(index<0||index>=item.options.length)throw new Error('Required option is unavailable: '+String(choice));
     if(item.selected===index)return item;
     await clickItem(item);
-    await page.keyboard.press('Home');
-    for(let i=0;i<index;i++)await page.keyboard.press('ArrowDown');
+    // A mouse-opened Godot PopupMenu starts with no focused row. Home is
+    // not a supported menu action; the first Down focuses index zero.
+    for(let i=0;i<=index;i++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       value=>value.path===path&&value.selected===index),{path:item.path,index},limit(30000));
@@ -133,6 +159,87 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'GEN-007 Deepworks',status:'passed',source:generated.generated_map,
     scope:'Native preview, source-qualified 512 installation and actual simulation; no broader Gentek parity claim'});
 
+  // Keep a portable four-plane authored start, edit only the rear native plane,
+  // advance the actual Play owner, then reopen the exact downloaded scene.
+  phase('modern-strata-authoring');
+  await clickControl(/^Strata Theatre/);
+  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
+  await clickControl(/^Scenes$/);
+  await waitState(()=>window.cybersand.controls.some(item=>/^Load selected example/.test(item.text)&&!item.disabled));
+  await selectOption(item=>item.options.some(text=>text.startsWith('Industrial assembly hall')),
+    text=>text.startsWith('Industrial assembly hall'));
+  const beforeStrata=(await current()).native.generation;
+  await clickControl(/^Load selected example/);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>generation&&window.cybersand.strata?.ready,beforeStrata,limit(120000));
+  await clickControl(/^Fit loaded scene$/);
+  await clickControl(/^Close Strata Theatre$/);
+  await setPaused(true);
+  const strataStart=await snapshot('modern-strata-native-scene');
+  check('modern-strata-three-independent-native-decorative-owners',strataStart.strata.enabled&&
+    strataStart.strata.owner.native_world_count===3&&!strataStart.strata.owner.owns_play_world&&
+    strataStart.extent[0]===1024&&strataStart.extent[1]===768,{strata:strataStart.strata,extent:strataStart.extent});
+  await capture('10-modern-strata-scene');
+  const originalScene=await downloadFrom(/^Download start/,'modern-strata-start.cybersand');
+  await clickControl(/^Strata Theatre/);
+  await clickControl(/^Layers$/);
+  await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
+  await clickControl(/^Close Strata Theatre$/);
+  await waitState(()=>window.cybersand.strata?.active==='scripted');
+  await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
+  const beforeRear=await snapshot('modern-strata-before-rear-brush');
+  await canvasStroke();
+  await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
+    beforeRear.strata.owner.layers.scripted.native_revision,limit(60000));
+  const rear=await snapshot('modern-strata-rear-native-edit');
+  check('modern-strata-pointer-edits-native-rear-plane',rear.strata.last_edit_receipt.ok===true&&
+    rear.strata.last_edit_receipt.changed>0&&
+    rear.strata.owner.layers.scripted.revision>beforeRear.strata.owner.layers.scripted.revision,
+    {receipt:rear.strata.last_edit_receipt,owner:rear.strata.owner});
+  check('modern-strata-rear-edit-preserves-play-and-other-planes',
+    rear.native.generation===beforeRear.native.generation&&
+    rear.native.simulation_revision===beforeRear.native.simulation_revision&&
+    ['effects','background'].every(id=>rear.strata.owner.layers[id].native_revision===
+      beforeRear.strata.owner.layers[id].native_revision));
+  await capture('11-modern-strata-rear-painted');
+  await clickControl(/^Strata Theatre/);
+  await clickControl(/^Layers$/);
+  await selectOption(item=>item.options.includes('Rear architecture'),text=>text.startsWith('Play ·'));
+  await clickControl(/^Close Strata Theatre$/);
+  await selectOption(item=>item.options[0]==='Observer / no human pilot',1);
+  await waitState(()=>window.cybersand.workbench.ready);
+  await setPaused(false);
+  const actorBefore=await snapshot('modern-strata-pilot-before-input');
+  check('modern-strata-actual-physical-body-published',actorBefore.actors?.body_states?.length>=11);
+  await page.keyboard.down('d');
+  try {
+    await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
+  } finally { await page.keyboard.up('d'); }
+  await setPaused(true);
+  const moved=await snapshot('modern-strata-pilot-after-input');
+  const beforeBodies=actorBefore.actors.body_states,afterBodies=moved.actors.body_states;
+  const firstId=beforeBodies[0];let bodyAt=-1;
+  for(let i=0;i<afterBodies.length;i+=11)if(afterBodies[i]===firstId){bodyAt=i;break;}
+  const deltaX=bodyAt<0?0:afterBodies[bodyAt+1]-beforeBodies[1];
+  const deltaY=bodyAt<0?0:afterBodies[bodyAt+2]-beforeBodies[2];
+  const displacement=Math.hypot(deltaX,deltaY);
+  check('modern-strata-piloted-rapier-body-progresses',bodyAt>=0&&deltaX>.25&&moved.native.tick>actorBefore.native.tick+32,
+    {body_id:firstId,delta_x:deltaX,delta_y:deltaY,displacement,ticks:moved.native.tick-actorBefore.native.tick});
+  check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
+  await capture('12-modern-strata-physical-progression');
+  await importFrom(/^Import start/,originalScene.path);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.strata?.ready&&
+    window.cybersand.native.generation>generation,moved.native.generation,limit(120000));
+  await setPaused(true);
+  const restored=await snapshot('modern-strata-original-authored-scene-restored');
+  check('modern-strata-original-four-plane-scene-restored',restored.extent.join(',')===strataStart.extent.join(',')&&
+    restored.strata.planes.every(plane=>{const original=strataStart.strata.planes.find(row=>row.id===plane.id);
+      return original&&plane.revision===original.revision&&plane.rectangles===original.rectangles;}),
+    {before:strataStart.strata.planes,restored:restored.strata.planes});
+  await capture('13-modern-strata-restored');
+  report.modern_features.push({feature:'Strata Theatre and physical actor',status:'passed',
+    scope:'Complete four-plane native scene, actual rear-plane brush, unchanged Play authority during decorative edit, static rear ticks, real keyboard-driven Rapier progression, original authored scene download/import'});
+
   // Change one actually admitted property, inspect the native effective value,
   // and exercise the original same-runtime profile import/export contract.
   phase('modern-material-audition');
@@ -203,82 +310,6 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Material Audition',status:'passed',material:capability.material_id,
     property:capability.property,effective_before:capability.effective,effective_after:desired,
     scope:'Existing native World configuration readback plus same-runtime profile download/import and explicit reapplication'});
-
-  // Keep a portable four-plane authored start, edit only the rear native plane,
-  // advance the actual Play owner, then reopen the exact downloaded scene.
-  phase('modern-strata-authoring');
-  await clickControl(/^Strata Theatre/);
-  await waitState(()=>window.cybersand.controls.some(item=>item.text==='Scenes'&&item.type==='Tab'));
-  await clickControl(/^Scenes$/);
-  await waitState(()=>window.cybersand.controls.some(item=>/^Load selected example/.test(item.text)&&!item.disabled));
-  const beforeStrata=(await current()).native.generation;
-  await clickControl(/^Load selected example/);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
-    window.cybersand.native.generation>generation&&window.cybersand.strata?.ready,beforeStrata,limit(120000));
-  await clickControl(/^Fit loaded scene$/);
-  await clickControl(/^Close Strata Theatre$/);
-  await setPaused(true);
-  const strataStart=await snapshot('modern-strata-native-scene');
-  check('modern-strata-three-independent-native-decorative-owners',strataStart.strata.enabled&&
-    strataStart.strata.owner.native_world_count===3&&!strataStart.strata.owner.owns_play_world&&
-    strataStart.extent[0]===1024&&strataStart.extent[1]===768,{strata:strataStart.strata,extent:strataStart.extent});
-  await capture('10-modern-strata-scene');
-  const originalScene=await downloadFrom(/^Download start/,'modern-strata-start.cybersand');
-  await clickControl(/^Strata Theatre/);
-  await clickControl(/^Layers$/);
-  await selectOption(item=>item.options.includes('Rear architecture'),text=>text==='Rear architecture');
-  await clickControl(/^Close Strata Theatre$/);
-  await waitState(()=>window.cybersand.strata?.active==='scripted');
-  await selectOption(item=>item.options.some(text=>/ · 131$/.test(text)),text=>/ · 131$/.test(text));
-  const beforeRear=await snapshot('modern-strata-before-rear-brush');
-  await canvasStroke();
-  await page.waitForFunction(revision=>window.cybersand.strata?.owner.layers.scripted.native_revision>revision,
-    beforeRear.strata.owner.layers.scripted.native_revision,limit(60000));
-  const rear=await snapshot('modern-strata-rear-native-edit');
-  check('modern-strata-pointer-edits-native-rear-plane',rear.strata.last_edit_receipt.ok===true&&
-    rear.strata.last_edit_receipt.changed>0&&
-    rear.strata.owner.layers.scripted.revision>beforeRear.strata.owner.layers.scripted.revision,
-    {receipt:rear.strata.last_edit_receipt,owner:rear.strata.owner});
-  check('modern-strata-rear-edit-preserves-play-and-other-planes',
-    rear.native.generation===beforeRear.native.generation&&
-    rear.native.simulation_revision===beforeRear.native.simulation_revision&&
-    ['effects','background'].every(id=>rear.strata.owner.layers[id].native_revision===
-      beforeRear.strata.owner.layers[id].native_revision));
-  await capture('11-modern-strata-rear-painted');
-  await clickControl(/^Strata Theatre/);
-  await selectOption(item=>item.options.includes('Rear architecture'),text=>text.startsWith('Play ·'));
-  await clickControl(/^Close Strata Theatre$/);
-  await selectOption(item=>item.options[0]==='Observer / no human pilot',1);
-  await waitState(()=>window.cybersand.workbench.ready);
-  await setPaused(false);
-  const actorBefore=await snapshot('modern-strata-pilot-before-input');
-  check('modern-strata-actual-physical-body-published',actorBefore.actors?.body_states?.length>=11);
-  await page.keyboard.down('d');
-  try {
-    await page.waitForFunction(tick=>window.cybersand.native.tick>tick+32,actorBefore.native.tick,limit(60000));
-  } finally { await page.keyboard.up('d'); }
-  await setPaused(true);
-  const moved=await snapshot('modern-strata-pilot-after-input');
-  const beforeBodies=actorBefore.actors.body_states,afterBodies=moved.actors.body_states;
-  const firstId=beforeBodies[0];let bodyAt=-1;
-  for(let i=0;i<afterBodies.length;i+=11)if(afterBodies[i]===firstId){bodyAt=i;break;}
-  const displacement=bodyAt<0?0:Math.hypot(afterBodies[bodyAt+1]-beforeBodies[1],afterBodies[bodyAt+2]-beforeBodies[2]);
-  check('modern-strata-piloted-rapier-body-progresses',bodyAt>=0&&displacement>.25&&moved.native.tick>actorBefore.native.tick+32,
-    {body_id:firstId,displacement,ticks:moved.native.tick-actorBefore.native.tick});
-  check('modern-strata-decorative-planes-remain-static',Object.values(moved.strata.owner.layers).every(layer=>layer.native_tick===0));
-  await capture('12-modern-strata-physical-progression');
-  await importFrom(/^Import start/,originalScene.path);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&window.cybersand.strata?.ready&&
-    window.cybersand.native.generation>generation,moved.native.generation,limit(120000));
-  await setPaused(true);
-  const restored=await snapshot('modern-strata-original-authored-scene-restored');
-  check('modern-strata-original-four-plane-scene-restored',restored.extent.join(',')===strataStart.extent.join(',')&&
-    restored.strata.planes.every(plane=>{const original=strataStart.strata.planes.find(row=>row.id===plane.id);
-      return original&&plane.revision===original.revision&&plane.rectangles===original.rectangles;}),
-    {before:strataStart.strata.planes,restored:restored.strata.planes});
-  await capture('13-modern-strata-restored');
-  report.modern_features.push({feature:'Strata Theatre and physical actor',status:'passed',
-    scope:'Complete four-plane native scene, actual rear-plane brush, unchanged Play authority during decorative edit, static rear ticks, real keyboard-driven Rapier progression, original authored scene download/import'});
 }
 
 /** Optional second route: actual native Gentek composition and staged Architecture.
@@ -286,7 +317,8 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
  * first route, so a later feature failure preserves its completed evidence.
  */
 export async function runAdvancedFeatureScenarios({page,report,output,deadline,
-  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   const current=()=>page.evaluate(()=>window.cybersand);
   report.modern_features ||= [];
@@ -295,28 +327,44 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     input_scope:'Ordinary mouse, keyboard, browser chooser and downloads; read-only telemetry'};
 
   async function clickItem(item) {
-    if(!item)throw new Error('Advanced scenario control is unavailable');
-    const state=await current(),canvas=await page.locator('canvas').boundingBox();
-    const latest=state.controls.find(row=>row.path===item.path&&
-      (item.index===undefined||row.index===item.index))||item;
-    const [x,y,w,h]=latest.rect;
-    if(!canvas||w<=0||h<=0||x<0||y<0||x+w>state.viewport[0]||y+h>state.viewport[1])
-      throw new Error('Advanced control is outside the visible viewport: '+latest.path);
-    await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
-      canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
+    let state=await current(),canvas=await page.locator('canvas').boundingBox();
+    const sameControl=value=>value.path===item.path&&
+      (item.type==='Item'?value.text===item.text:(item.index===undefined||value.index===item.index));
+    let target=state.controls.find(sameControl)||item;
+    const bounds=()=>target.clip_rect||[0,0,state.viewport[0],state.viewport[1]-24];
+    const outside=()=>target.rect[1]<bounds()[1]-.5||target.rect[1]+target.rect[3]>bounds()[1]+bounds()[3]+.5;
+    for(let attempt=0;attempt<12&&outside();attempt++){
+      const scroll=target.scroll_rect||bounds(),viewport=state.viewport;
+      await page.mouse.move(canvas.x+(scroll[0]+scroll[2]*.85)*canvas.width/viewport[0],
+        canvas.y+(scroll[1]+scroll[3]*.55)*canvas.height/viewport[1]);
+      const amount=Math.min(400,Math.max(24,bounds()[3]*.7));
+      await page.mouse.wheel(0,target.rect[1]<bounds()[1]?-amount:amount);
+      await page.waitForFunction(frame=>window.cybersand.process_frames>frame,state.process_frames,limit(30000));
+      state=await current();canvas=await page.locator('canvas').boundingBox();
+      target=state.controls.find(sameControl);
+      if(!target)throw new Error('Control disappeared during ordinary scrolling: '+item.path);
+    }
+    const [x,y,w,h]=target.rect,viewport=state.viewport,[cx,cy,cw,ch]=bounds();
+    const left=Math.max(x,cx),right=Math.min(x+w,cx+cw),top=Math.max(y,cy),bottom=Math.min(y+h,cy+ch);
+    if(!canvas||!viewport||right<=left||bottom<=top||outside())
+      throw new Error('Control has no visible input rectangle: '+target.path);
+    await page.mouse.click(canvas.x+(left+right)/2*canvas.width/viewport[0],
+      canvas.y+(top+bottom)/2*canvas.height/viewport[1]);
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,state.process_frames,limit(30000));
   }
+
   async function option(item,text) {
     const state=await current(),latest=state.controls.find(row=>row.path===item.path);
     const index=latest?.options?.indexOf(text)??-1;
     if(index<0)throw new Error('Advanced scenario option is unavailable: '+text);
     if(latest.selected===index)return;
-    await clickItem(latest);await page.keyboard.press('Home');
-    for(let at=0;at<index;at++)await page.keyboard.press('ArrowDown');
+    await clickItem(latest);
+    for(let at=0;at<=index;at++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));
   }
-  async function download(pattern,filename) {
+  async function download(pattern,filename,decode=JSON.parse) {
     const pending=page.waitForEvent('download',limit(30000));
     await clickControl(pattern);const event=await pending,path=join(output,filename);
     await event.saveAs(path);const bytes=readFileSync(path);
@@ -324,7 +372,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
       sha256:createHash('sha256').update(bytes).digest('hex')};
     report.modern_downloads ||= [];report.modern_downloads.push(record);
     check('advanced-portable-download-'+filename,bytes.length>64&&bytes.length<=64*1024*1024,record);
-    return {path,value:JSON.parse(bytes.toString('utf8'))};
+    return {path,value:decode(bytes.toString('utf8'))};
   }
 
   setPhase?.('advanced-gentek-composition');
@@ -423,6 +471,64 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     stage:completed.id,native_result:completed.native_result,
     scope:'Actual zero-write native inspection, explicit stage approval, verified native changed cells/readback and portable session reopen with fresh approval required; one representative stage, not all plans'});
 
+  setPhase?.('advanced-wave-flow-water');
+  const beforeWaveGeneration=(await current()).native.generation;
+  await clickControl(/^New blank$/);
+  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>before,beforeWaveGeneration,limit(120000));
+  await setPaused(true);await clickControl(/^Water Lab/);
+  await clickControl(/^Solvers & scenes$/);
+  await option((await current()).controls.find(row=>row.options?.includes('Wave Flow · default')),
+    'Wave Flow · default');
+  const waveStaged=await snapshot('advanced-wave-staged-before-native-apply');
+  await clickControl(/^Apply solver \/ tuning$/);
+  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>generation&&window.cybersand.wave_flow?.enabled===true&&
+    window.cybersand.wave_flow.healthy===true,waveStaged.native.generation,limit(120000));
+  const waveApplied=await snapshot('advanced-wave-native-law-applied');
+  check('advanced-wave-native-law-acknowledged',waveApplied.wave_flow.enabled&&waveApplied.wave_flow.healthy&&
+    waveApplied.wave_flow.version>0&&waveApplied.wave_flow.water_cells===0,
+    {native:waveApplied.wave_flow});
+  await capture('20-wave-native-configuration');await clickControl(/^Close Water Lab$/);
+  await setPaused(true);
+  const waterPicker=(await current()).controls.find(row=>row.options?.some(text=>/ · 3$/.test(text)));
+  await option(waterPicker,waterPicker.options.find(text=>/ · 3$/.test(text)));
+  const waterBefore=await snapshot('advanced-wave-before-water-brush');
+  const waterCanvas=await page.locator('canvas').boundingBox();
+  const [waterX,waterY,waterW,waterH]=waterBefore.world_view_rect;
+  const waterPoint=(x,y)=>({x:waterCanvas.x+(waterX+waterW*x)*waterCanvas.width/waterBefore.viewport[0],
+    y:waterCanvas.y+(waterY+waterH*y)*waterCanvas.height/waterBefore.viewport[1]});
+  const waterA=waterPoint(.42,.30),waterB=waterPoint(.58,.36);
+  await page.mouse.move(waterA.x,waterA.y);await page.mouse.down();
+  await page.mouse.move(waterB.x,waterB.y,{steps:10});await page.mouse.up();
+  await page.waitForFunction(({revision,actions,quantity})=>window.cybersand.native.simulation_revision>revision&&
+    window.cybersand.workbench.paint_actions>actions&&window.cybersand.wave_flow?.water_cells>0&&
+    Number(window.cybersand.wave_flow.water_quantity)>quantity,
+    {revision:waterBefore.native.simulation_revision,actions:waterBefore.workbench.paint_actions,
+      quantity:Number(waterBefore.wave_flow.water_quantity)},limit(90000));
+  const waterPainted=await snapshot('advanced-wave-water-brush-native-quantity');
+  check('advanced-wave-ordinary-pointer-adds-real-water',waterPainted.workbench.brush_material===3&&
+    waterPainted.wave_flow.enabled&&waterPainted.wave_flow.water_cells>0,
+    {before:waterBefore.wave_flow,painted:waterPainted.wave_flow});
+  await capture('21-wave-painted-water');
+  await setPaused(false);
+  await page.waitForFunction(({tick,revision})=>window.cybersand.native.tick>tick+24&&
+    window.cybersand.native.simulation_revision>revision&&window.cybersand.wave_flow?.ticks>24,
+    {tick:waterPainted.native.tick,revision:waterPainted.native.simulation_revision},limit(120000));
+  await setPaused(true);const waterMoved=await snapshot('advanced-wave-actual-water-progression');
+  check('advanced-wave-native-water-progresses-and-conserves-quantity',
+    waterMoved.wave_flow.enabled&&waterMoved.wave_flow.healthy&&!waterMoved.native.failed&&
+    waterMoved.wave_flow.water_quantity===waterPainted.wave_flow.water_quantity&&
+    waterMoved.wave_flow.rounds>waterPainted.wave_flow.rounds&&
+    waterMoved.native.simulation_revision>waterPainted.native.simulation_revision,
+    {painted:waterPainted.wave_flow,after:waterMoved.wave_flow,
+      ticks:waterMoved.native.tick-waterPainted.native.tick,moves_last_tick:waterMoved.native.moves});
+  await capture('22-wave-water-after-native-ticks');
+  report.modern_features.push({feature:'Wave Flow Water in shared Workbench',status:'passed',
+    scope:'Explicit ordinary Water Lab law selection and native Apply acknowledgement, real Water palette brush with increased native cells/quantity, actual Wave rounds and authoritative revision progression, conserved native Water quantity in a blank 512 World',
+    water_quantity:waterMoved.wave_flow.water_quantity,water_cells:waterMoved.wave_flow.water_cells,
+    ticks:waterMoved.native.tick-waterPainted.native.tick,rounds:waterMoved.wave_flow.rounds});
+
   // The existing Configuration status already reads accepted actor commands.
   // Use that visible UI and published physical bodies; do not issue hidden
   // observation leases or invoke a controller through browser evaluation.
@@ -474,6 +580,89 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
   report.modern_features.push({feature:'Ambient inhabitants',status:'passed',
     scope:'Ordinary Oil/Water garden loading, three physical actors, explicit Ambient controller selection readback, accepted policy commands and actual Rapier progression; specific material preference behavior remains covered by separate native controls',
     controller_status:status?.text,maximum_body_displacement:displacement});
+
+  setPhase?.('advanced-local-art-native-authoring');
+  const priorArtGeneration=(await current()).native.generation;
+  await clickControl(/^New blank$/);
+  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+    window.cybersand.native.generation>before,priorArtGeneration,limit(120000));
+  await setPaused(true);await clickControl(/^Art batches$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.options?.includes('Direct JSON')));
+  const artMode=(await current()).controls.find(row=>row.options?.includes('Direct JSON'));
+  check('advanced-art-browser-starts-with-local-json',artMode.options[artMode.selected]==='Direct JSON');
+  // Both external model modes are disabled in the browser. Keyboard selection
+  // exercises that visible capability boundary without sending a model request.
+  await clickItem(artMode);await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+  await page.waitForFunction(path=>window.cybersand.controls.some(row=>
+    row.path===path&&row.options[row.selected]==='Direct JSON'),artMode.path,limit(30000));
+  const artBefore=await snapshot('advanced-art-before-direct-json');
+  await clickControl(/^Draw$/);
+  await page.waitForFunction(revision=>window.cybersand.native.simulation_revision>revision&&
+    window.cybersand.controls.some(row=>row.type==='Label'&&
+      /^Completed · \d+ checked · [1-9]\d* changed/.test(row.text)),
+    artBefore.native.simulation_revision,limit(90000));
+  const directArt=await snapshot('advanced-art-actual-native-direct-json');
+  const directStatus=directArt.controls.find(row=>row.type==='Label'&&/^Completed · \d+ checked/.test(row.text));
+  check('advanced-art-direct-json-changes-existing-native-world',
+    directArt.native.generation===artBefore.native.generation&&
+    directArt.native.simulation_revision>artBefore.native.simulation_revision&&
+    /0 protected\/outside skipped · 0 refused/.test(directStatus.text),
+    {status:directStatus.text,revision:directArt.native.simulation_revision});
+  await capture('21-art-native-direct-json');
+
+  await clickControl(/^Collaborate$/);await clickControl(/^Creative brief$/);
+  await clickControl(/^Focus 256 × 256$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.type==='Label'&&
+    row.text.startsWith('Focus set to 256 × 256 native cells.')));
+  const beforeProposal=await snapshot('advanced-art-bounded-native-focus');
+  const examples=(await current()).controls.find(row=>row.options?.[0]==='Offline examples…');
+  check('advanced-art-offline-native-examples-available',examples?.options.includes('Repair the relay hall'));
+  // This action menu deliberately resets its selection after dispatch; its
+  // acknowledgement is the actual proposal preview, not a retained menu index.
+  await clickItem(examples);
+  for(let index=0;index<=examples.options.indexOf('Repair the relay hall');index++)
+    await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await waitState(()=>window.cybersand.controls.some(row=>row.type==='Label'&&row.text.startsWith('Preview ready:')));
+  await clickControl(/^Proposal$/);await clickControl(/^Refresh preview$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.text==='Approve next stage'&&!row.disabled));
+  const artPreview=await snapshot('advanced-art-offline-zero-write-preview');
+  check('advanced-art-offline-proposal-preview-does-not-write',
+    artPreview.native.generation===beforeProposal.native.generation&&
+    artPreview.native.simulation_revision===beforeProposal.native.simulation_revision);
+  await capture('22-art-native-proposal-preview');
+  await clickControl(/^Approve next stage$/);
+  await page.waitForFunction(revision=>window.cybersand.native.simulation_revision>revision&&
+    window.cybersand.controls.some(row=>row.type==='Label'&&
+      /^(Stage verified\.|Construction verified\.)/.test(row.text)),
+    artPreview.native.simulation_revision,limit(90000));
+  const artVerified=await snapshot('advanced-art-approved-native-stage');
+  check('advanced-art-approved-stage-preserves-native-owner',
+    artVerified.native.generation===artBefore.native.generation&&!artVerified.native.failed);
+  await capture('23-art-native-stage-verified');
+
+  await clickControl(/^Traffic…$/);await clickControl(/^Save full JSONL…$/);
+  await waitState(()=>window.cybersand.controls.some(row=>row.text==='Download prepared JSONL'&&!row.disabled));
+  const traffic=await download(/^Download prepared JSONL$/,'advanced-art-original-traffic.jsonl',
+    value=>value.trim().split(/\r?\n/).map(line=>JSON.parse(line)));
+  const directReceipt=traffic.value.find(event=>event.kind==='manual_result'&&
+    event.data.native_terminal&&event.data.result.status==='completed')?.data.result;
+  const verifiedReceipt=traffic.value.find(event=>event.kind==='collaboration_verified_result'&&
+    event.data.verified===true)?.data;
+  check('advanced-art-original-audit-confirms-native-direct-and-staged-work',
+    directReceipt?.changed>0&&directReceipt.refused===0&&
+    verifiedReceipt?.status==='completed'&&verifiedReceipt.changed>0&&
+    /^[0-9a-f]{64}$/.test(verifiedReceipt.materials_sha256)&&
+    verifiedReceipt.observed_source?.generation!==undefined,
+    {direct:directReceipt,verified:verifiedReceipt});
+  check('advanced-art-offline-route-sends-no-provider-request',
+    traffic.value.every(event=>event.kind!=='request'),{events:traffic.value.length});
+  report.modern_features.push({feature:'Local Art and offline collaboration',status:'passed',
+    scope:'Actual Direct JSON native drawing; bounded 256 native context; deterministic host-authored proposal, zero-write preview, one explicit native stage approval with matching readback; original redacted audit download. No LLM request or creativity claim.',
+    direct:directReceipt,verified:verifiedReceipt});
+  await page.keyboard.press('F2');
+  await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
 }
 
 /** Optional expensive qualification for ordinary large Workbench worlds.
@@ -482,7 +671,8 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
  * these are software-browser envelopes, not hardware performance promises.
  */
 export async function runWorldEnvelopeScenarios({page,report,deadline,
-  clickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const current=()=>page.evaluate(()=>window.cybersand);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   report.world_envelopes ||= [];
@@ -499,8 +689,9 @@ export async function runWorldEnvelopeScenarios({page,report,deadline,
     const canvas=await page.locator('canvas').boundingBox(),[x,y,w,h]=item.rect;
     await page.mouse.click(canvas.x+(x+w/2)*canvas.width/state.viewport[0],
       canvas.y+(y+h/2)*canvas.height/state.viewport[1]);
-    await page.keyboard.press('Home');
-    for(let at=0;at<index;at++)await page.keyboard.press('ArrowDown');
+    const frame=state.process_frames;
+    await page.waitForFunction(before=>window.cybersand.process_frames>before,frame,limit(30000));
+    for(let at=0;at<=index;at++)await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForFunction(({path,index})=>window.cybersand.controls.some(
       row=>row.path===path&&row.selected===index),{path:item.path,index},limit(30000));

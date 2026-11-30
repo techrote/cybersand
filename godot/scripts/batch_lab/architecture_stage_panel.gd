@@ -186,7 +186,7 @@ func _build() -> void:
 	body.add_child(top)
 	_button(top,"Save session…",func() -> void: _choose_file("save_session"))
 	_button(top,"Open session…",func() -> void: _choose_file("open_session"))
-	_button(top,"Save modules",save_modules)
+	_button(top,"Download modules" if OS.has_feature("web") else "Save modules",save_modules)
 	_button(top,"Build 8 starter parts",build_starter_parts,"Construct the typed structural parts in private native Batch tiles, then harvest their actual readback. Existing Batch experiments are preserved.")
 	_button(top,"Add curated templates",add_curated_templates,"Add forty code-authored part templates without writing to a World. They remain unexecuted source projections until an exact native replay is observed.")
 	_button(top,"Import module…",func() -> void: _choose_file("import_module"))
@@ -811,7 +811,13 @@ func annotate_module() -> void:
 		_result(library.save())
 
 func save_modules() -> void:
-	_result(library.save())
+	if not _result(library.save()): return
+	if OS.has_feature("web"):
+		var error: Error = preload("res://scripts/web_file_transfer.gd").download_file(
+			self,Library.DEFAULT_PATH,"architecture-modules.json","application/json")
+		if error != OK: _note("Architecture library download failed: " + error_string(error)); return
+		preload("res://scripts/web_platform.gd").ensure(get_tree()).flush_user_storage()
+		_note("Complete Architecture library download requested. Browser storage sync was requested separately; retain the downloaded library for a portable copy.")
 
 func add_curated_templates() -> void:
 	if session.busy() or _harvesting or _building_starters: _note("Wait for the current architecture action."); return

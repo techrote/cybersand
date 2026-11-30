@@ -54,7 +54,13 @@ func _ready() -> void:
 	solver_picker = OptionButton.new()
 	for label: String in ["Wave Flow (experimental)", "FreeMass", "Inertial", "PressureFlow reference"]: solver_picker.add_item(label)
 	rows.add_child(solver_picker)
-	workers = _number(rows, "Workers", 1, 32, mini(4, OS.get_processor_count()))
+	# The compatibility module explicitly refuses parallel diagnostic owners.
+	# Present its admitted worker count instead of failing the initial scene.
+	var worker_limit: int = 1 if OS.has_feature("web") and not OS.has_feature("threads") else 32
+	workers = _number(rows, "Workers", 1, worker_limit, mini(worker_limit, mini(4, OS.get_processor_count())))
+	if worker_limit == 1:
+		workers.editable = false
+		workers.tooltip_text = "This compatibility browser runtime uses one native worker. Open the threaded evaluator for parallel workers."
 	substeps = _number(rows, "Wave substeps", 1, 8, 3)
 	size_picker = OptionButton.new()
 	for side: int in [256, 512, 1024, 2048]: size_picker.add_item("%d × %d" % [side, side], side)
@@ -249,3 +255,25 @@ func _exit_tree() -> void:
 	Engine.physics_ticks_per_second = _previous_physics_rate
 	ProjectSettings.set_setting("physics/common/physics_ticks_per_second", _previous_project_physics_rate)
 	if lab != null: lab.close()
+
+
+func web_feature_observation() -> Dictionary:
+	# Called only by the opt-in browser observer. These are copied diagnostics;
+	# no tick, render-packet consumption or actor command lease is requested.
+	var result := {"id":"wave_flow", "ready":lab != null and lab.world != null,
+		"paused":paused, "error":"" if lab == null else str(lab.error)}
+	if lab != null and lab.world != null:
+		result["native"] = lab.status()
+		result["extent"] = [lab.extent.x,lab.extent.y]
+		result["ticks"] = lab.ticks
+		var rect: Rect2 = view.get_global_rect()
+		result["render_rect"] = [rect.position.x,rect.position.y,rect.size.x,rect.size.y]
+		result["worker_control"] = {"value":workers.value,"maximum":workers.max_value,"editable":workers.editable}
+		if lab.actors != null:
+			var physical: Dictionary = lab.actors.snapshot()
+			var actor: Dictionary = physical.actors[0] if not physical.actors.is_empty() else {}
+			var position: Vector2 = actor.get("position",Vector2.ZERO)
+			result["physical"] = {"tick":physical.tick,"actor_count":physical.actor_count,
+				"body_count":physical.body_count,"accepted_commands":physical.accepted_commands,
+				"position":[position.x,position.y],"error":physical.last_error}
+	return result

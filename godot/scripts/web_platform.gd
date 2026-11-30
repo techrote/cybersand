@@ -239,10 +239,15 @@ func _publish_snapshot() -> void:
 	if scene != null:
 		state["scene"] = scene.scene_file_path
 		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
+		if _test_mode and scene.has_method("web_feature_observation"):
+			state["launcher_feature"] = scene.call("web_feature_observation")
 		var properties: Dictionary = {}
 		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
-		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality"]:
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
 			if properties.has(field): state[field] = scene.get(field)
+		if _test_mode and properties.has("pending_microscenario_apply"):
+			var pending: Variant = scene.get("pending_microscenario_apply")
+			state["microscenario_pending"] = not pending.is_empty() if pending is Dictionary else bool(pending)
 		if properties.has("world_shader"):
 			var material: Variant = scene.get("world_shader")
 			if material is ShaderMaterial and material.shader != null:
@@ -306,6 +311,7 @@ func _publish_snapshot() -> void:
 					"simulation_revision":snapshot.simulation_world_revision,
 					"render_tick":snapshot.render_tick_index}
 				if _test_mode:
+					state["wave_flow"] = snapshot.lab_context.get("wave_flow",{}).duplicate(true)
 					state["actors"] = {"prototypes":snapshot.actor_prototypes,"status":snapshot.actor_prototype_status,
 						"player_representation":snapshot.player_representation,"player_body_id":snapshot.player_body_id,
 						"body_states":snapshot.current_rigid_body_states,"body_publication":snapshot.consumed_rigid_body_publication}
@@ -332,11 +338,40 @@ static func control_root_rect(control: Control, local: Rect2) -> Rect2:
 	return to_root * local
 
 
+static func control_root_clip(control: Control) -> Rect2:
+	var root_window: Window = control.get_tree().root
+	var clipped := Rect2(Vector2.ZERO,root_window.get_visible_rect().size)
+	if control is ItemList or control is TabBar:
+		clipped = clipped.intersection(control_root_rect(control,Rect2(Vector2.ZERO,control.size)))
+	var ancestor: Node = control.get_parent()
+	while ancestor != null:
+		if ancestor is Window:
+			var mapping: Transform2D = root_window.get_screen_transform().affine_inverse() * ancestor.get_screen_transform()
+			clipped = clipped.intersection(mapping * Rect2(Vector2.ZERO,ancestor.get_visible_rect().size))
+			break # A subwindow is not clipped by its embedding Control ancestors.
+		if ancestor is Control and (ancestor.clip_contents or ancestor is ScrollContainer):
+			clipped = clipped.intersection(control_root_rect(ancestor,Rect2(Vector2.ZERO,ancestor.size)))
+		ancestor = ancestor.get_parent()
+	return clipped
+
+
+static func control_root_scroll(control: Control) -> Rect2:
+	if control is ItemList:
+		return control_root_rect(control,Rect2(Vector2.ZERO,control.size))
+	var ancestor: Node = control.get_parent()
+	while ancestor != null and not ancestor is Window:
+		if ancestor is ScrollContainer:
+			return control_root_rect(ancestor,Rect2(Vector2.ZERO,ancestor.size))
+		ancestor = ancestor.get_parent()
+	return Rect2()
+
+
 func _collect_controls(node: Node, result: Array) -> void:
 	if result.size() >= 512: return
 	if node is Window:
 		if not node.visible: return
 	if node is Control and not node.is_visible_in_tree(): return
+	var first_entry: int = result.size()
 	if node is ItemList:
 		var list_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
 		var list_rect := [list_box.position.x,list_box.position.y,list_box.size.x,list_box.size.y]
@@ -382,4 +417,11 @@ func _collect_controls(node: Node, result: Array) -> void:
 			entry["options"] = options
 			entry["selected"] = node.selected
 		result.append(entry)
+	if node is Control and result.size() > first_entry:
+		var clipped := control_root_clip(node)
+		var scroll := control_root_scroll(node)
+		for index: int in range(first_entry,result.size()):
+			result[index]["clip_rect"] = [clipped.position.x,clipped.position.y,clipped.size.x,clipped.size.y]
+			if scroll.has_area():
+				result[index]["scroll_rect"] = [scroll.position.x,scroll.position.y,scroll.size.x,scroll.size.y]
 	for child: Node in node.get_children(true): _collect_controls(child, result)

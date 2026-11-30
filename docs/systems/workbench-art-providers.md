@@ -4,11 +4,24 @@ status: Current
 document-kind: contract
 scope: Art providers, same-session collaboration, failure lifecycle, consolidated Draft UI and qualification
 canonical-for: [workbench-art-providers]
-last-reviewed: 2026-11-26
+last-reviewed: 2026-11-30
 related-documents: [workbench-direct-art-batches.md, ../architecture/shared-workbench-authoring-data.md, ../reference/status-and-roadmap.md]
 ---
 
 # Art workbench provider connection — Stage 2
+
+## Browser capability boundary — WEB-RENAISSANCE-001
+
+The browser evaluator exposes local Direct JSON, native context, deterministic
+offline proposal examples and individually approved native stages through the
+shared Art components. Provider requests and credential entry refuse on Web;
+the evaluator does not embed a model-service key or make a provider request on
+selection, opening or offline example admission. Desktop provider behavior is
+unchanged. **Traffic…** is available in the common action row so local native
+receipts can be inspected and downloaded without selecting a provider mode.
+Asynchronous JSONL preparation finishes with a separate explicit
+**Download prepared JSONL** action. See the [Web handover](../../WEB-RENAISSANCE-001-HANDOVER.md)
+for exact-source browser qualification and remaining HOLD boundaries.
 
 ## Collaborative owned consumers — 25 November 2026
 

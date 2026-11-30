@@ -6,6 +6,7 @@ var checks := 0
 var failures: Array[String] = []
 var root_hits := 0
 var lab_hits := 0
+var scrolled_hits := 0
 
 
 func _initialize() -> void:
@@ -83,9 +84,49 @@ func _run() -> void:
 		var wrong := Vector2(lab.position)+target.get_global_rect().get_center()
 		await _click(root.get_screen_transform()*wrong)
 		_check(lab_hits==before_wrong,"unscaled embedded-window coordinate is demonstrably incorrect")
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(20,250)
+	scroll.size = Vector2(400,140)
+	lab.add_child(scroll)
+	var column := VBoxContainer.new()
+	column.custom_minimum_size = Vector2(360,650)
+	scroll.add_child(column)
+	var clipped_button := Button.new()
+	clipped_button.text = "Scrolled target"
+	column.add_child(clipped_button)
+	clipped_button.pressed.connect(func() -> void: scrolled_hits += 1)
+	await _settle()
+	scroll.scroll_vertical = 120
+	await _settle()
+	var before_scroll: Array = []
+	observer._collect_controls(scene,before_scroll)
+	var entry: Dictionary = before_scroll.filter(func(row: Dictionary) -> bool: return row.text == clipped_button.text)[0]
+	var rect := Rect2(entry.rect[0],entry.rect[1],entry.rect[2],entry.rect[3])
+	var clip := Rect2(entry.clip_rect[0],entry.clip_rect[1],entry.clip_rect[2],entry.clip_rect[3])
+	_check(rect.position.y > 0 and not clip.has_point(rect.get_center()),
+		"positive root coordinates can still be clipped above a ScrollContainer")
+	_check(entry.has("scroll_rect"),"clipped controls identify their real scroll surface")
+	await _click(root.get_screen_transform()*rect.get_center())
+	_check(scrolled_hits==0,"clipped positive-root point does not activate the hidden button")
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.pressed = true
+	wheel.position = root.get_screen_transform()*clip.get_center()
+	for notch: int in range(8):
+		wheel.pressed = true
+		root.push_input(wheel)
+		wheel.pressed = false
+		root.push_input(wheel)
+	await _settle()
+	_check(scroll.scroll_vertical==0,"real wheel input reveals the target through the ScrollContainer")
+	var revealed := Platform.control_root_rect(clipped_button,Rect2(Vector2.ZERO,clipped_button.size))
+	_check(Platform.control_root_clip(clipped_button).has_point(revealed.get_center()),
+		"revealed center lies inside the transformed clip bounds")
+	await _click(root.get_screen_transform()*revealed.get_center())
+	_check(scrolled_hits==1,"revealed coordinate activates the actual button exactly once")
 	observer.free()
 	scene.queue_free()
 	await _settle()
 	print(JSON.stringify({"schema":"cybersand-web-observer-coordinates-v1",
-		"checks":checks,"failures":failures,"root_hits":root_hits,"lab_hits":lab_hits}))
+		"checks":checks,"failures":failures,"root_hits":root_hits,"lab_hits":lab_hits,"scrolled_hits":scrolled_hits}))
 	quit(0 if failures.is_empty() else 1)

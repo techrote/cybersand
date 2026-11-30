@@ -155,6 +155,17 @@ format permits them. Current/Wave serialization admission remains native-owned:
 the Web adapter does not turn a refused Wave physical continuation into an
 approximate save.
 
+Compatibility and threaded evaluators use distinct default persistent profile
+names at the same origin, because the original native checkpoint validator binds
+the exact runtime binary. The panel identifies the chosen Web profile. Reopen
+the same evaluator at the same hostname and port to continue its saved world;
+`localhost:8000` and `127.0.0.1:8000` are different browser storage origins.
+An explicit `--persistent-profile=` override retains its existing meaning and
+strict compatibility checks. Older mission checkpoints used the unqualified
+`three-areas-v1` default; their data is retained at that original key and is not
+silently migrated or replaced by the new profile defaults. Use the original
+evaluator or an explicit matching profile override to inspect that checkpoint.
+
 `goblin.html` is an explicit isolated developer entry. Its bootstrap binds
 source/runtime identity and starts a fresh memory filesystem without ordinary
 persistent profile access. Transcript/corpus downloads are user initiated.
@@ -209,6 +220,16 @@ measurement. Warm reloads omit private probes. Optional `--residency-probe` and
 those results are correctness/memory evidence, not ordinary gameplay timings.
 Normal browser qualification additionally requires painting, native progression
 and navigation. `--observe-only` is explicitly diagnostic, never a full pass.
+`--skip-core-interaction` is limited to focused advanced-feature debugging and
+records the omitted ordinary interaction scope; it is not a full core pass.
+
+`--scenario persistence-adversarial` exercises two ordinary application VMs on
+one origin. The contender must report the held profile without adopting or
+regenerating any area. The first owner must retain its paused state and remain
+able to advance/save. Only after ordinary Save & Menu releases ownership may
+Retry safely restore the last acknowledged native checkpoint identities. This
+route changes product state through visible controls; it does not modify
+IndexedDB, lock state or native authority through test hooks.
 
 Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
 time, browser animation-frame intervals, JavaScript heap and allocated WASM

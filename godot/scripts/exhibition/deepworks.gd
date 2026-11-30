@@ -538,3 +538,15 @@ func _update_status() -> void:
 	_status.text = "%s\n%s · %d source pulses\nFore %d  /  Rear %d  /  Air %d" % [
 		_message, "PAUSED" if paused else "RUNNING", int(events["applications"]),
 		runtime.layer_tick("play"), runtime.layer_tick("scripted"), runtime.layer_tick("effects")]
+
+
+func web_feature_observation() -> Dictionary:
+	# Existing native clock and compositor counters are observational copies;
+	# this path neither advances a layer nor consumes its render publication.
+	var rect: Rect2 = compositor.get_global_rect() if compositor != null else Rect2()
+	return {"id":"deepworks","ready":ui_ready and not faulted,"paused":paused,
+		"failed":faulted,"error":runtime.last_error,"extent":[Map.SIZE.x,Map.SIZE.y],
+		"district":selected_district,"mode":MODES[mode_index],
+		"render_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],
+		"native":runtime.stats(),"events":runtime.event_stats(),
+		"render":compositor.get_diagnostics() if compositor != null else {}}

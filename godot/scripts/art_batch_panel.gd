@@ -205,6 +205,9 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	margin.add_child(column)
 	var actions := HBoxContainer.new()
+	# Eight shared actions still fit the established 520px minimum. Each
+	# button retains its theme padding; extra row gaps would exceed the inset.
+	actions.add_theme_constant_override("separation",0)
 	draw.text = "Draw"
 	draw.pressed.connect(func() -> void:
 		if input_mode.selected==0: submit_text()
@@ -236,6 +239,13 @@ func _ready() -> void:
 	collaboration_button.tooltip_text = "Discuss native context, develop a proposal and approve bounded stages. Uses this same Art provider, conversation and native history."
 	collaboration_button.pressed.connect(func() -> void: show_collaboration(not collaboration_page))
 	actions.add_child(collaboration_button)
+	# Native drawing and offline collaboration also produce audited receipts.
+	# Keep their complete redacted traffic available in every authoring mode,
+	# including Web where provider-only rows are deliberately inaccessible.
+	var traffic_button := Button.new()
+	traffic_button.text = "Traffic…"
+	traffic_button.pressed.connect(func() -> void: _show_scaled_window(traffic_window,Vector2i(900,600)); refresh_traffic())
+	actions.add_child(traffic_button)
 	column.add_child(actions)
 	mount_provider_controls(column)
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -888,10 +898,6 @@ func mount_provider_controls(column: VBoxContainer) -> void:
 	if OS.has_feature("web"): key_button.tooltip_text = preload("res://scripts/web_execution_policy.gd").model_service_refusal()
 	key_button.pressed.connect(_open_key_dialog)
 	row.add_child(key_button)
-	var traffic_button := Button.new()
-	traffic_button.text = "Traffic…"
-	traffic_button.pressed.connect(func() -> void: _show_scaled_window(traffic_window,Vector2i(900,600)); refresh_traffic())
-	row.add_child(traffic_button)
 	column.add_child(row); rows.append(row)
 	row = HBoxContainer.new()
 	endpoint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
