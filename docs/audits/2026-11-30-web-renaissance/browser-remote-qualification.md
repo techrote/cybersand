@@ -1,5 +1,17 @@
 # WEB-RENAISSANCE-001: browser qualification and delivery ledger
 
+## Terminal closure — 30 November 2026
+
+Final source `dd352f7` completed **23 qualification jobs: 20 successful, three failed Chromium extended routes**. All four core browser/profile jobs, native parity and all eight Windows Firefox compatibility extended routes passed. Chromium threaded also passed launcher 36, envelopes 19, native backup 29, two-tab persistence 24 and paused Wave visual 18. Full tools (24 positives), advanced tools (31 positives) and EngineCapture (nine startup positives) remain failed original routes.
+
+A separate [focused Chromium Material Audition replay](https://github.com/techrote/cybersand/actions/runs/46449949730) **passed all 22 checks** against the unchanged sealed dd352 threaded evaluator, using harness commit `6a7d4a5`. It completed native Apply, original profile download, Reset, private import, explicit native reapply, navigation and warm reload. The stable-geometry correction first reveals the action by ordinary scrolling, then makes one pointer activation. The original full-tools failure and first focused replay failure remain failed; this pass does not qualify the omitted generator/Strata combined lifecycle.
+
+[Terminal evidence bundle](https://github.com/techrote/cybersand/actions/runs/46450162213/artifacts/15394490535) contains both verified evaluators and 665 original files / 41 reports, with no integrity failures or unknowns and `partial_at_deadline: false`. Its target workflow conclusion remains failure. Original EngineCapture status proves activation; the default engine timer versus advertised real-clock duration is the narrow remaining correction under slow rendering. Details and acceptance criteria are in [the continuation backlog](WEB-RENAISSANCE-001-CONTINUATION.md).
+
+Execution access returned during closure. Retained local originals were recovered and rehashed; final archives were downloaded and byte-verified. No new local browser run is claimed. The dated snapshot below remains historical evidence of what was known at 15:08, with the terminal update above taking precedence for final status.
+
+## Earlier 15:08 qualification snapshot
+
 **The frozen application source `dd352f7d2c17ddb06a75f83761589c6a4871b2d6` has passed both builds, all four actual-browser core jobs and native cross-browser authority parity. All eight Windows Firefox compatibility extended routes passed.** The integration remains **Draft/HOLD pending owner evaluation**.
 
 This refresh records [run 46441415924](https://github.com/techrote/cybersand/actions/runs/46441415924) at **30 November 2026, 15:08:15 UTC**. Chromium threaded full-tools and advanced-tools each have an honest failed aggregate described below; other Chromium extended routes were still running or queued. The later harness-only correction has a separately identified focused replay. Neither earlier-source passes nor that focused replay relabel a failed full route.

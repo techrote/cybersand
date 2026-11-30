@@ -18,14 +18,14 @@ qualification of a later commit.
 
 ## Closing status
 
-Final dd352 passed all four core browser/profile jobs, native parity and all eight Windows Firefox feature routes. EngineCapture and paused Wave visibility each passed18 checks. Chromium full tools retains its unsubmitted-Apply failure after24 positives; a permanent stable-geometry harness correction and [separate exact-evaluator replay](https://github.com/techrote/cybersand/actions/runs/46447132671) address that narrow boundary without relabeling the original. Chromium advanced-tools retains31 positives before its20-minute total budget expired in offline Art preview: isolate that remaining lifecycle before changing deadlines or product code. Later outcomes are in the handover and workflow. Read the preserved original reproductions below in that scope.
+Final `dd352f7` qualification is terminal: 23 jobs, 20 successful and three Chromium extended failures. Both builds, all four core browser/profile jobs, native parity and all eight Windows Firefox compatibility feature routes passed. Chromium threaded also passed launcher, envelopes, native backup, two-tab persistence and paused Wave visibility. Windows EngineCapture is complete; Chromium EngineCapture activated but did not finish before its wait. A separate [focused Chromium Material Audition replay](https://github.com/techrote/cybersand/actions/runs/46449949730) **passed all 22 checks** against the unchanged sealed dd352 threaded evaluator, using harness commit `6a7d4a5`. It completed native Apply, original profile download, Reset, private import, explicit native reapply, navigation and warm reload. The stable-geometry correction first reveals the action by ordinary scrolling, then makes one pointer activation. The original full-tools failure and first focused replay failure remain failed; this pass does not qualify the omitted generator/Strata combined lifecycle. The full Chromium tools and advanced-tools failures remain original failed routes. The [terminal evidence bundle](https://github.com/techrote/cybersand/actions/runs/46450162213/artifacts/15394490535) retains all 41 reports and both sealed evaluators. Read the preserved historical reproductions below in their exact source scope.
 
 ## Contents
 
-- [P0-A: Execution and evidence custody](#p0-a-execution-and-evidence-custody) — recover the host and distinguish committed evidence from unavailable local originals.
+- [P0-A: Execution and evidence custody](#p0-a-execution-and-evidence-custody) — preserve the recovered local originals and terminal exact-source evidence.
 - [P0-B: Chromium modern tools and Material Audition](#p0-b-chromium-modern-tools-and-material-audition) — verify bounded native preview and complete the unchanged profile lifecycle.
-- [P0-C: Engine Lab capture lifecycle](#p0-c-engine-lab-capture-lifecycle) — preserve the original download and resolve the failed warm reload.
-- [P0-D: Paused Wave visual confirmation](#p0-d-paused-wave-visual-confirmation) — compare Free camera and Overview without changing native authority.
+- [P0-C: Engine Lab capture lifecycle](#p0-c-engine-lab-capture-lifecycle) — resolve Chromium capture completion after confirmed activation; final Firefox lifecycle passed.
+- [P0-D: Paused Wave visual confirmation](#p0-d-paused-wave-visual-confirmation) — closed on both final targets; retain the passed authority and pixel regression.
 - [P1-A: Dense 2048 responsiveness](#p1-a-dense-2048-responsiveness) — identify the actual blocker and qualify bounded or asynchronous ownership where useful.
 - [P1-B: Art capability boundaries](#p1-b-art-capability-boundaries) — extend local authoring coverage while keeping model credentials and held donors controlled.
 - [P1-C: Profile-version continuation](#p1-c-profile-version-continuation) — test upgrades and informative refusal for distinct material/native formats.
@@ -54,6 +54,8 @@ implementation target. The explicit skip flags below isolate a correction.
 Final qualification must also retain full ordinary core/lifecycle coverage.
 
 ## P0-A: Execution and evidence custody
+
+**Closing evidence:** Execution access returned during delivery closure. Original reports retained under `validation/local/web-renaissance/browser/` were recovered and rehashed without rerunning browsers. Historical `/tmp` paths are not durable. The final hosted collector independently sealed both evaluators and all 41 reports after the run completed. Earlier claims of inaccessible local evidence describe the outage interval, not permanent loss.
 
 **Problem.** The shared execution workspace became unavailable late in the mission.
 A local Material Audition run reported Chromium `Target crashed`; Firefox
@@ -114,7 +116,7 @@ The final condition must be `OS.has_feature("web") or WebPolicy.inline_jobs()`:
 own preview remains synchronous in both profiles. Desktop budgets, phase stops,
 cancellation and source attestation are preserved. The recorded native control
 passed 65 checks, including maximum 256 chunk progress and oversized-unit refusal;
-actual browser latency requires a fresh source-matched run.
+final-source Firefox and Chromium routes subsequently completed GEN installation and native progression. Read their original timing fields for latency; the remaining Chromium full-route failure is Material Audition, not unqualified generator execution.
 
 ```sh
 "$GODOT_BIN" --headless --path godot \
@@ -149,6 +151,19 @@ assertions; a longer timeout or partial positives do not close a crash.
 
 ## P0-C: Engine Lab capture lifecycle
 
+**Current task:** Final `dd352f7` Windows Firefox compatibility completed all 18 checks: original downloads, native/physical counters, source identity, F2 and warm reload. Final Chromium threaded job `141929047716` failed after nine startup checks while waiting 90 seconds for Download latest capture. Original report SHA-256 `07ed87fc748c47d341130c41202e8206dee8a30f25ab4ac37c6bd8d385f4eeff` and artifact `15393426766` show **Recording ten seconds...**, proving activation. At failure, native and physical tick were 285, the native World remained healthy, and a normal finite-canvas edge guard had paused/suspended the Midge at y=511.6688. No capture-download/counter/identity assertions were reached. Investigate capture timing/completion and this finite-edge lifecycle using monotonic wall-clock measurements. Original observations span 110.19872 seconds of monotonic uptime and 347 process callbacks, but only 11.55161 seconds of accumulated `_process(delta)` (33.29 ms per callback versus about 317.58 ms of wall time). The later failure PNG shows normal FPS status after the JSON's recording status, consistent with delayed completion. Both `start_benchmark` and `start_pose_trace` await the default `create_timer(BENCH_SECONDS)`. In pinned Godot `5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88`, the default SceneTree timer consumes the process delta after excess physics-step time is removed. That is a clock-contract mismatch for a real-clock capture under slow rendering. Exact timer start/time-left was not recorded, so delayed completion is a supported explanation rather than a fully instrumented causal replay. Finite-edge suspension must remain intact; do not call this a missed click or increase the wait to hide it.
+
+**Minimal corrective work:** Give both diagnostic capture durations a wall-clock owner. A candidate is `create_timer(BENCH_SECONDS, true, false, true)`, whose pinned Godot implementation uses the pre-cap process step; verify against `Time.get_ticks_usec()` and use an explicit monotonic deadline if necessary. Preserve original sample counters, duplicate-capture and teardown guards. At 1–3 rendered frames/s with Responsive 1/2, completion must occur on the first available frame after ten wall seconds for both clock and pose captures. Exercise explicit pause, finite-edge suspension, F2/close during capture, original downloads and warm reload. Record monotonic start/end, accumulated engine delta and timer time-left. Native/Rapier fixed quanta and safety guards must not change.
+
+```sh
+python3 tools/web_browser_smoke.py --directory build/web-threaded --browser chromium \
+  --scenario engine-capture --render-quality efficient \
+  --skip-native-probe --skip-core-interaction \
+  --output validation/local/chromium-engine-capture-lifecycle --timeout-seconds 600
+```
+
+The following earlier Firefox crash is retained as historical evidence; its lifecycle is now passed on final Windows Firefox.
+
 **Files:** `godot/scripts/workbench_engine_lab.gd`,
 `godot/scripts/web_capture_identity.gd`,
 `godot/tests/test_web_capture_identity.gd`,
@@ -179,6 +194,8 @@ diagnostic transport/counters, not owner hardware performance.
 
 ## P0-D: Paused Wave visual confirmation
 
+**Closed on final `dd352f7`:** Windows Firefox compatibility and Linux Chromium threaded each passed all 18 checks, including real Water input, native progression/conservation, unchanged paused authority across Free to Overview, retained-Water pixels, navigation and warm reload. Original artifacts are `15391192633` and `15393936253`, included in the terminal evidence bundle. Keep this route as permanent regression coverage. This does not prove the cause of the earlier source-specific Free-camera image below.
+
 **Files:** `tools/web/modern_feature_scenarios.mjs` exports
 `runWaveVisualScenario`; wiring belongs to `tools/web/browser_smoke.mjs` and
 `tools/web_browser_smoke.py`. Camera/presentation investigation belongs to
@@ -192,11 +209,10 @@ the same quantity and advanced render/native revisions. The shared Free view
 starts at 480×270, making Water below the crop plausible. Spatial Water bounds
 were not captured, so that explanation is unproven.
 
-At published 7af the focused function existed but its CLI/import/dispatch hook
-was not published. Confirm the final source before running the command below.
-If needed, add only the named scenario choice, import and dispatch, including
-explicit skip-core scope. An unknown direct-node scenario must not silently
-execute the default route and be mistaken for Wave qualification.
+Historically, at published 7af the focused function existed without its
+CLI/import/dispatch hook. The final dd352 source includes that wiring, and both
+actual routes passed. Keep explicit skip-core scope and unknown-scenario refusal;
+never mistake a default route for focused Wave qualification.
 
 ```sh
 python3 tools/web_browser_smoke.py --help

@@ -1,7 +1,7 @@
 {
   "schema": "cybersand-web-runtime-delivery-v2",
   "disposition": "Draft/HOLD; exact-source evaluator delivery with owner acceptance pending",
-  "scope": "First hosted evidence snapshot completed 2026-11-30T15:02:23Z. This is explicitly partial while remaining extended jobs run; it is not a final all-jobs-pass claim.",
+  "scope": "Terminal hosted evidence collection completed 2026-11-30T15:26:24Z after all 23 jobs: 20 successful, three failed Chromium extended routes. Integrity passed; the target qualification workflow remains failed and owner acceptance is false.",
   "application_source": {
     "commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
     "tree": "0c52bb99807771275cac73b2d3e838cb944ce24a",
@@ -9,10 +9,10 @@
     "target_run_url": "https://github.com/techrote/cybersand/actions/runs/46441415924"
   },
   "collector": {
-    "source_commit": "a32ecb658179009ca5a9f3eec6dd024ec43fee6c",
-    "run_id": 46445542595,
-    "job_id": 141941848959,
-    "url": "https://github.com/techrote/cybersand/actions/runs/46445542595",
+    "source_commit": "de42e57962918f5c89e5d3f51ed3aa80fb94b3f5",
+    "run_id": 46450162213,
+    "job_id": 141958231859,
+    "url": "https://github.com/techrote/cybersand/actions/runs/46450162213",
     "actual_result": "success",
     "executed_checks": [
       "Python syntax compilation",
@@ -27,21 +27,21 @@
     ],
     "summary": {
       "evidence_archive": {
-        "bytes": 94638154,
+        "bytes": 109041208,
         "name": "CyberSand-Web-Evidence-46441415924.zip",
-        "sha256": "a445331311a906db5677dae70993909c11d89ef0334f5153920212d6b9218279"
+        "sha256": "9fb0f159dd9f4b9e3adc2337e4260c00359bcf788c15a04340297554665df462"
       },
       "integrity_failures": [],
       "integrity_passed": true,
-      "original_files": 525,
+      "original_files": 665,
       "owner_acceptance": false,
       "packages": 2,
-      "partial_at_deadline": true,
-      "reports": 34,
+      "partial_at_deadline": false,
+      "reports": 41,
       "run_id": 46441415924,
       "schema": "cybersand-web-delivery-evidence-v1",
       "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
-      "target_run_conclusion": null,
+      "target_run_conclusion": "failure",
       "unknowns": []
     }
   },
@@ -109,19 +109,19 @@
   ],
   "evidence_delivery": {
     "inner_evidence_archive": {
-      "bytes": 94638154,
+      "bytes": 109041208,
       "name": "CyberSand-Web-Evidence-46441415924.zip",
-      "sha256": "a445331311a906db5677dae70993909c11d89ef0334f5153920212d6b9218279"
+      "sha256": "9fb0f159dd9f4b9e3adc2337e4260c00359bcf788c15a04340297554665df462"
     },
     "outer_github_artifact": {
-      "id": 15390104664,
+      "id": 15394490535,
       "name": "web-delivery-evidence-46441415924-1",
-      "bytes": 120942161,
-      "digest": "sha256:2492234f5cee1e16310c7884d3df410a676616c5fef0558c2d609b3d7d6bf9f6",
-      "expires_at": "2027-02-28T15:01:47Z",
-      "url": "https://github.com/techrote/cybersand/actions/runs/46445542595/artifacts/15390104664"
+      "bytes": 151800704,
+      "digest": "sha256:e65d4b12827be1752446fbaa20859ab20ecd72dab2a387f3727e595ad34144cd",
+      "expires_at": "2027-02-28T15:25:33Z",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46450162213/artifacts/15394490535"
     },
-    "contents": "525 original files including evaluator ZIPs, original reports, screenshots and harnesses, plus derived identity manifests and collection summary; 34 reports were available in this explicit partial snapshot."
+    "contents": "665 original files including both evaluators, original reports, screenshots and harnesses, plus derived custody manifests; 41 reports in a terminal snapshot. Failed original reports are retained unchanged."
   },
   "threaded_byte_identity": {
     "final_native_sha256": "c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada",
@@ -184,647 +184,616 @@
     {
       "path": "originals/native-authority-parity-1/native-cross-browser-parity.json",
       "sha256": "41f8176b4e0b75d2ff9c1995fa0aa56f391401e0fa984d34632f8ee490ed19e4",
-      "browser": null,
-      "browser_version": null,
-      "profile": null,
       "status": null,
-      "passed": true,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 0,
         "total": null,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": "Actual private native Current/Wave authority; no ordinary UI, rendering, performance or owner acceptance",
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/chromium-compat/report.json",
       "sha256": "09473695aa4ec0876255c2d6043ea2c60053207b94bd735b692f971ffdf38187",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 22,
         "total": 22,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/goblin-chromium-compat/report.json",
       "sha256": "170738a7f610116e333e645a1e8a6630f6e729b8092a2b8702cc0181f391ca15",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 12,
         "total": 12,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "isolated-goblin-control-campaign",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/idbfs-chromium-compat/report.json",
       "sha256": "ac42fff9000ae30c5d62243d31dfe2f94c4f8d18769fcc5b79e64f24d11a624d",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 14,
         "total": 14,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "Actual pinned Godot WASM filesystem with no application main, scene, renderer or native World. Deliberate filesystem mutation reproduces a transient-file synchronization race; this is not application browser acceptance.",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/persistence-chromium-compat/report.json",
       "sha256": "6f2061a7f8d651a6d1c7b02e1b4705514c66e4d5f2b8d5e0160b9b762f910cf9",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 16,
         "total": 16,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-persistent-areas",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/plain-host-chromium-compat/report.json",
       "sha256": "9ea22f5c82f431b29f585832048da4a70212e71abd68b85b424381f50c7584bf",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 21,
         "total": 21,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-chromium-compat-1/storage-chromium-compat.json",
       "sha256": "60ece2d3ffb6eca82b2a26bcbae38f080ee261f3d87235163750dd0cae60d306",
-      "browser": "chromium",
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 8,
         "total": 8,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
       "path": "originals/web-chromium-threaded-1/chromium-threaded/report.json",
       "sha256": "b593592aba5560a98e8dce8574663e808689adc92b3e84e345cb565d570ca288",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 22,
         "total": 22,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-chromium-threaded-1/goblin-chromium-threaded/report.json",
       "sha256": "6e44feabce105e388daed98af64e51c15c399b91df0353d060f516811eb11689",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 12,
         "total": 12,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "isolated-goblin-control-campaign",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-chromium-threaded-1/persistence-chromium-threaded/report.json",
       "sha256": "576b561b29a9b0dc3a30aa7ec2b581cb95ff9460ec489d6af385238bd2f4d5bd",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 16,
         "total": 16,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "ordinary-persistent-areas",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-chromium-threaded-1/plain-host-chromium-threaded/report.json",
       "sha256": "c5cf8ac7f2cfd24b13f4e1eaef9c397035f14f8b5b952d6e3abf114971c5b4ee",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "threaded",
       "status": "expected-refusal",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 3,
         "total": 3,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "threaded-required-isolation-refusal",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-chromium-threaded-1/storage-chromium-threaded.json",
       "sha256": "a98bb0a23874fd145b73baa379da3a0b82623e61326a0644f1dca6fdf9ab62f2",
-      "browser": "chromium",
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 8,
         "total": 8,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
-      "path": "originals/web-extended-chromium-threaded-tools-1/extended-chromium-threaded-tools/report.json",
-      "sha256": "c586a279f4ab86e5abb5a6e118edef22e511c331948467d8bad920bcf846d032",
-      "browser": "chromium",
-      "browser_version": "141.0.7390.37",
-      "profile": "threaded",
+      "path": "originals/web-extended-chromium-threaded-advanced-tools-1/extended-chromium-threaded-advanced-tools/report.json",
+      "sha256": "1ca5bbeb25f45ca872cb2b49dae173ccff47a2e34ae8d1f8889e3907f57c4d74",
       "status": "failed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
-        "passed": 24,
-        "total": 24,
+        "passed": 31,
+        "total": 31,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "ordinary-generators-materials-strata; basic interaction explicitly omitted",
-      "failure": "page.waitForFunction: Timeout 60000ms exceeded.\n    at runModernFeatureScenarios (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:335:14)\n    at async file:///home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:570:27"
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
+      "failure": "page.waitForFunction: Timeout 5995.860793000087ms exceeded.\n    at waitState (/home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:120:71)\n    at runAdvancedFeatureScenarios (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:835:9)\n    at async file:///home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:578:36"
     },
     {
-      "path": "originals/web-extended-firefox-compat-advanced-tools-1/extended-firefox-compat-advanced-tools/report.json",
-      "sha256": "c671992a7de482d0ebc469e2c553d12dbc10eba7ed602219a56ff43cfbede5dd",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
-      "status": "passed",
-      "passed": null,
+      "path": "originals/web-extended-chromium-threaded-engine-capture-1/extended-chromium-threaded-engine-capture/report.json",
+      "sha256": "07ed87fc748c47d341130c41202e8206dee8a30f25ab4ac37c6bd8d385f4eeff",
+      "status": "failed",
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
-        "passed": 40,
-        "total": 40,
+        "passed": 9,
+        "total": 9,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-architecture-composition; basic interaction explicitly omitted",
-      "failure": null
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
+      "failure": "page.waitForFunction: Timeout 90000ms exceeded.\n    at waitState (/home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:120:71)\n    at runEngineCaptureScenario (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:412:9)\n    at async file:///home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:574:36"
     },
     {
-      "path": "originals/web-extended-firefox-compat-engine-capture-1/extended-firefox-compat-engine-capture/report.json",
-      "sha256": "4dc751ed87445d3d74615727f0990621ad3824dc03c9d6385345d355df07d990",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
+      "path": "originals/web-extended-chromium-threaded-envelopes-1/extended-chromium-threaded-envelopes/report.json",
+      "sha256": "b796740678a15eb19c5e53818e4e30ced52fff3228b264dcf3f3c62f8062f1cc",
       "status": "passed",
-      "passed": null,
-      "checks": {
-        "failed": 0,
-        "passed": 18,
-        "total": 18,
-        "unknown": 0
-      },
       "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-engine-lab-capture-and-download; diagnostic correctness, not a performance acceptance threshold",
-      "failure": null
-    },
-    {
-      "path": "originals/web-extended-firefox-compat-envelopes-1/extended-firefox-compat-envelopes/report.json",
-      "sha256": "2ac4a85cfc225b6abc38e6f2be20c6a975c305e9a35cab21978919bf21c8c1b1",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
-      "status": "passed",
-      "passed": null,
       "checks": {
         "failed": 0,
         "passed": 19,
         "total": 19,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-1024-2048-world-envelopes; basic interaction explicitly omitted",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
-      "path": "originals/web-extended-firefox-compat-launcher-features-1/extended-firefox-compat-launcher-features/report.json",
-      "sha256": "32bf3db54e7f5527c8dc471e26842b06f17a981e2bd7a3306607358c4da53725",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
+      "path": "originals/web-extended-chromium-threaded-launcher-features-1/extended-chromium-threaded-launcher-features/report.json",
+      "sha256": "6ed8a6a44d85982ba81ac36c20ca15798b0cc387948210a8556358c258a59d9b",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
-        "passed": 37,
-        "total": 37,
+        "passed": 36,
+        "total": 36,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-launcher-native-gameplay-and-exploration",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
-      "path": "originals/web-extended-firefox-compat-persistence-adversarial-1/extended-firefox-compat-persistence-adversarial/report.json",
-      "sha256": "0a885613268ffebe4c3e6185b8aa1493916910f4c6386802f1f41c6fc856490e",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
+      "path": "originals/web-extended-chromium-threaded-persistence-adversarial-1/extended-chromium-threaded-persistence-adversarial/report.json",
+      "sha256": "c8e21cb0a54a4746efa266542863e27a14b2f75cf339d8674c0c8a3cff3a9d59",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 24,
         "total": 24,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-two-tab-profile-exclusion-and-transfer",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
-      "path": "originals/web-extended-firefox-compat-persistent-backup-1/extended-firefox-compat-persistent-backup/report.json",
-      "sha256": "f8a756216598561342cd7fb739309d20b83c99f2ee1013031541d920e3d6aa08",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
+      "path": "originals/web-extended-chromium-threaded-persistent-backup-1/extended-chromium-threaded-persistent-backup/report.json",
+      "sha256": "28cdc1cf8e1f7ff84733e28fdc8782483b91527c83ff65f76ab980ad5d7aa258",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 29,
         "total": 29,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-native-checkpoint-download-independent-restore",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
-      "path": "originals/web-extended-firefox-compat-tools-1/extended-firefox-compat-tools/report.json",
-      "sha256": "9f480bb6ae6c42e0447618951aefe53b2fd180b6497aca18eae273dacc484dd0",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
-      "status": "passed",
-      "passed": null,
+      "path": "originals/web-extended-chromium-threaded-tools-1/extended-chromium-threaded-tools/report.json",
+      "sha256": "c586a279f4ab86e5abb5a6e118edef22e511c331948467d8bad920bcf846d032",
+      "status": "failed",
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
-        "passed": 34,
-        "total": 34,
+        "passed": 24,
+        "total": 24,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-generators-materials-strata; basic interaction explicitly omitted",
-      "failure": null
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
+      "failure": "page.waitForFunction: Timeout 60000ms exceeded.\n    at runModernFeatureScenarios (/home/runner/work/cybersand/cybersand/tools/web/modern_feature_scenarios.mjs:335:14)\n    at async file:///home/runner/work/cybersand/cybersand/tools/web/browser_smoke.mjs:570:27"
     },
     {
-      "path": "originals/web-extended-firefox-compat-wave-visual-1/extended-firefox-compat-wave-visual/report.json",
-      "sha256": "e2d439caf60f6ae9a0d35b1de7955fd2a11669280391ac2d250fd97d7654e43a",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
+      "path": "originals/web-extended-chromium-threaded-wave-visual-1/extended-chromium-threaded-wave-visual/report.json",
+      "sha256": "0fe08a88bed73055405c57840567b1e2557315dd7a52ce39a218aa2d84aa3286",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 18,
         "total": 18,
         "unknown": 0
       },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-advanced-tools-1/extended-firefox-compat-advanced-tools/report.json",
+      "sha256": "c671992a7de482d0ebc469e2c553d12dbc10eba7ed602219a56ff43cfbede5dd",
+      "status": "passed",
       "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-wave-water-brush-and-paused-overview-render; unrelated advanced sections deliberately omitted",
+      "checks": {
+        "failed": 0,
+        "passed": 40,
+        "total": 40,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-engine-capture-1/extended-firefox-compat-engine-capture/report.json",
+      "sha256": "4dc751ed87445d3d74615727f0990621ad3824dc03c9d6385345d355df07d990",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 18,
+        "total": 18,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-envelopes-1/extended-firefox-compat-envelopes/report.json",
+      "sha256": "2ac4a85cfc225b6abc38e6f2be20c6a975c305e9a35cab21978919bf21c8c1b1",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 19,
+        "total": 19,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-launcher-features-1/extended-firefox-compat-launcher-features/report.json",
+      "sha256": "32bf3db54e7f5527c8dc471e26842b06f17a981e2bd7a3306607358c4da53725",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 37,
+        "total": 37,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-persistence-adversarial-1/extended-firefox-compat-persistence-adversarial/report.json",
+      "sha256": "0a885613268ffebe4c3e6185b8aa1493916910f4c6386802f1f41c6fc856490e",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 24,
+        "total": 24,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-persistent-backup-1/extended-firefox-compat-persistent-backup/report.json",
+      "sha256": "f8a756216598561342cd7fb739309d20b83c99f2ee1013031541d920e3d6aa08",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 29,
+        "total": 29,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-tools-1/extended-firefox-compat-tools/report.json",
+      "sha256": "9f480bb6ae6c42e0447618951aefe53b2fd180b6497aca18eae273dacc484dd0",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 34,
+        "total": 34,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
+      "failure": null
+    },
+    {
+      "path": "originals/web-extended-firefox-compat-wave-visual-1/extended-firefox-compat-wave-visual/report.json",
+      "sha256": "e2d439caf60f6ae9a0d35b1de7955fd2a11669280391ac2d250fd97d7654e43a",
+      "status": "passed",
+      "identity": "exact packaged build-info match",
+      "checks": {
+        "failed": 0,
+        "passed": 18,
+        "total": 18,
+        "unknown": 0
+      },
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/firefox-compat/report.json",
       "sha256": "b6365e19a991d491a56edefed371ec10541ec5b554d3843a6c59a4c6bae70bd1",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 22,
         "total": 22,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/goblin-firefox-compat/report.json",
       "sha256": "79906cc8837c7566618e19e27964bf5bd88117e5188e1cc92cf339675d12985a",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 12,
         "total": 12,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "isolated-goblin-control-campaign",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/idbfs-firefox-compat/report.json",
       "sha256": "9d482a7b7b76b9e875ae50c43526231e33946a5a02f0db3400802096614f4c75",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 14,
         "total": 14,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "Actual pinned Godot WASM filesystem with no application main, scene, renderer or native World. Deliberate filesystem mutation reproduces a transient-file synchronization race; this is not application browser acceptance.",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/persistence-firefox-compat/report.json",
       "sha256": "ab9a56c32d662df0c2f39dd5a549457f7d77f1fde2cc91ac57406fd2bc8bb53b",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 16,
         "total": 16,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-persistent-areas",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/plain-host-firefox-compat/report.json",
       "sha256": "f5ae8067fa9bf89366fa64ac6afc079b32c805da13c5dec80e3c45d2d48a913b",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "compat",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 21,
         "total": 21,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "c616a8f4e04127a4825e93483edd4bdce844c500f24dde226a34d2ed86b40783",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "compat",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/storage-firefox-compat.json",
       "sha256": "9c2fc845dc132b3788f9c87da63600c2610f633bfca428cdd9b532c48540ba78",
-      "browser": "firefox",
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 8,
         "total": 8,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-compat-1/windows-preview-compat.json",
       "sha256": "e88b3b7edcfac9dd91b0463e1caad61a2f65292d1a7ce3d93f905d32b14bbfd3",
-      "browser": null,
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 4,
         "total": 4,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/firefox-threaded/report.json",
       "sha256": "e576c52decbc8da682f9de290a3e31a9bf2308388d835f57dae06a8b88413bed",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 22,
         "total": 22,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "ordinary-modern-workbench",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/goblin-firefox-threaded/report.json",
       "sha256": "86309182ba2ad7c8ecda72a387a8bff47f5103a9da15c1db61f80d84aa1b13bf",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 12,
         "total": 12,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "isolated-goblin-control-campaign",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/persistence-firefox-threaded/report.json",
       "sha256": "3cac0daba58f34b7d631f14deb4e2d556b362f1e533e8b2e2ad92b4303d9755e",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "threaded",
       "status": "passed",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 16,
         "total": 16,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "ordinary-persistent-areas",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/plain-host-firefox-threaded/report.json",
       "sha256": "8f6632f6744832dcb0af33a45937e057e9ae042c28408592a5cf6057e189776e",
-      "browser": "firefox",
-      "browser_version": "142.0.1",
-      "profile": "threaded",
       "status": "expected-refusal",
-      "passed": null,
+      "identity": "exact packaged build-info match",
       "checks": {
         "failed": 0,
         "passed": 3,
         "total": 3,
         "unknown": 0
       },
-      "identity": "exact packaged build-info match",
-      "application_inputs_sha256": "ca1cce15951a284420a9994ad5a012e1f0f5d43cd2ccb50bb0a5b4e9da53b184",
-      "qualification_scope": "threaded-required-isolation-refusal",
+      "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+      "profile": "threaded",
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/storage-firefox-threaded.json",
       "sha256": "8de323e55e015fdf588f590eae8e8c889434de136fa203054f03cbc9a3be2d56",
-      "browser": "firefox",
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 8,
         "total": 8,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     },
     {
       "path": "originals/web-firefox-windows-threaded-1/windows-preview-threaded.json",
       "sha256": "466f5f4d2a0c435e3f60b2f4e9269af4efc240cb1ff623b03710c8b5e17987a2",
-      "browser": null,
-      "browser_version": null,
-      "profile": null,
       "status": "passed",
-      "passed": null,
+      "identity": "not-present; standalone or unknown scope",
       "checks": {
         "failed": 0,
         "passed": 4,
         "total": 4,
         "unknown": 0
       },
-      "identity": "not-present; standalone or unknown scope",
-      "application_inputs_sha256": null,
-      "qualification_scope": null,
+      "source_commit": null,
+      "profile": null,
       "failure": null
     }
   ],
@@ -879,7 +848,9 @@
           "submitted_serial": 3
         },
         "warm_launcher_ms": 5520.440611999977,
-        "workbench_transition_ms": null
+        "workbench_transition_ms": null,
+        "launcher_to_workbench_ms": 10788.935015,
+        "transition_schema_note": "Original field is launcher_to_workbench_ms; workbench_transition_ms is absent/null. This preserves the original field name."
       }
     },
     {
@@ -937,7 +908,9 @@
           "submitted_serial": 3
         },
         "warm_launcher_ms": 7356.401973,
-        "workbench_transition_ms": null
+        "workbench_transition_ms": null,
+        "launcher_to_workbench_ms": 5042.856317000002,
+        "transition_schema_note": "Original field is launcher_to_workbench_ms; workbench_transition_ms is absent/null. This preserves the original field name."
       }
     },
     {
@@ -990,7 +963,9 @@
           "submitted_serial": 3
         },
         "warm_launcher_ms": 13148.881699999998,
-        "workbench_transition_ms": null
+        "workbench_transition_ms": null,
+        "launcher_to_workbench_ms": 19493.834299999995,
+        "transition_schema_note": "Original field is launcher_to_workbench_ms; workbench_transition_ms is absent/null. This preserves the original field name."
       }
     },
     {
@@ -1048,7 +1023,9 @@
           "submitted_serial": 3
         },
         "warm_launcher_ms": 21909.3045,
-        "workbench_transition_ms": null
+        "workbench_transition_ms": null,
+        "launcher_to_workbench_ms": 21007.625400000004,
+        "transition_schema_note": "Original field is launcher_to_workbench_ms; workbench_transition_ms is absent/null. This preserves the original field name."
       }
     }
   ],
@@ -1164,11 +1141,234 @@
     "All four exact-source core browser reports passed 22 checks and match the verified package build-info.",
     "The captured cross-browser native authority report has passed=true; its standalone schema has no generic checks count, retained as null rather than invented.",
     "All eight Firefox compatibility extended reports in this snapshot passed: tools34, advanced40, engine capture18, envelopes19, launcher37, adversarial persistence24, persistent backup29, Wave visual18.",
-    "The captured Chromium threaded tools report is failed after24 positive checks because Apply acknowledgement timed out. A positive check count does not override its failed status. Later reports and running jobs require a subsequent explicit snapshot.",
-    "Core cold-start figures include requested private native qualification Worlds. The two compatibility plain-host cold-start observations explicitly exclude private Worlds and are retained separately.",
-    "Frame and tick observations are software-rendered hosted-runner results with approximately500ms observer sampling; they are not physical owner hardware/GPU acceptance. Brush observations are bounded CPU submission/two-RAF witnesses, not GPU fences.",
-    "workbench_transition_ms was null in these original reports and remains unknown.",
-    "The collector executed on GitHub-hosted Ubuntu after local executor loss; no local extraction or post-outage local test is claimed."
+    "Frame and tick observations are software-rendered hosted-runner results with observer sampling and scheduling delay (the nominal 500ms engine-delta cadence is not a fixed wall-clock period); they are not physical owner hardware/GPU acceptance. Brush observations are bounded CPU submission/two-RAF witnesses, not GPU fences.",
+    "All 23 target jobs are terminal: 20 successful and three failed Chromium extended routes (tools24 positives, advanced31 positives, EngineCapture9 startup positives). Positive checks do not override failed route status.",
+    "Chromium threaded launcher36, envelopes19, backup29, adversarial persistence24 and Wave visual18 completed successfully. All eight Windows Firefox compatibility extended routes passed.",
+    "Original report field launcher_to_workbench_ms supplies the measured transitions: Chromium compat10788.935015ms, threaded5042.856317ms; Firefox compat19493.8343ms, threaded21007.6254ms. The absent workbench_transition_ms alias is not evidence that transition timing is unknown.",
+    "Ordinary cold-launcher values come from observer-only persistence routes, without private native qualification Worlds; separate core cold observations include private probes. Warm/startup and running samples are not paired benchmark distributions.",
+    "After executor access returned, final original evaluator ZIPs and terminal evidence ZIP were downloaded and byte-verified locally. No post-recovery local browser rerun is claimed.",
+    "Final Chromium EngineCapture original status Recording ten seconds... proves activation. A healthy native World was paused by the normal finite-canvas edge guard at native/physical tick285; completion/timer cause remains unresolved.",
+    "EngineCapture observations show110.19872s monotonic elapsed and347 callbacks but11.55161s accumulated engine delta. Default SceneTree timer duration conflicts with the real-clock diagnostic label under slow rendering; exact capture timer start/time-left was not recorded, so delayed completion needs causal replay. Native finite-edge safety is preserved."
   ],
-  "owner_acceptance": false
+  "owner_acceptance": false,
+  "prior_partial_collections": [
+    {
+      "source_commit": "a32ecb658179009ca5a9f3eec6dd024ec43fee6c",
+      "run_id": 46445542595,
+      "job_id": 141941848959,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46445542595",
+      "actual_result": "success",
+      "executed_checks": [
+        "Python syntax compilation",
+        "Target workflow head SHA matches requested application source",
+        "Pinned official artifact download for exact target run",
+        "Both evaluator archive lengths and SHA-256 match external receipts",
+        "All 28 payload checksums and receipt identities match for each evaluator",
+        "Both full 1577-input application inventory digests recomputed",
+        "Native and Rapier modules match their provenance hashes",
+        "Source and compiled-source commits match dd352; both has_local_changes flags are false",
+        "Browser build-info identities match their corresponding exact packaged build-info"
+      ],
+      "summary": {
+        "evidence_archive": {
+          "bytes": 94638154,
+          "name": "CyberSand-Web-Evidence-46441415924.zip",
+          "sha256": "a445331311a906db5677dae70993909c11d89ef0334f5153920212d6b9218279"
+        },
+        "integrity_failures": [],
+        "integrity_passed": true,
+        "original_files": 525,
+        "owner_acceptance": false,
+        "packages": 2,
+        "partial_at_deadline": true,
+        "reports": 34,
+        "run_id": 46441415924,
+        "schema": "cybersand-web-delivery-evidence-v1",
+        "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+        "target_run_conclusion": null,
+        "unknowns": []
+      },
+      "evidence_delivery": {
+        "inner_evidence_archive": {
+          "bytes": 94638154,
+          "name": "CyberSand-Web-Evidence-46441415924.zip",
+          "sha256": "a445331311a906db5677dae70993909c11d89ef0334f5153920212d6b9218279"
+        },
+        "outer_github_artifact": {
+          "id": 15390104664,
+          "name": "web-delivery-evidence-46441415924-1",
+          "bytes": 120942161,
+          "digest": "sha256:2492234f5cee1e16310c7884d3df410a676616c5fef0558c2d609b3d7d6bf9f6",
+          "expires_at": "2027-02-28T15:01:47Z",
+          "url": "https://github.com/techrote/cybersand/actions/runs/46445542595/artifacts/15390104664"
+        },
+        "contents": "525 original files including evaluator ZIPs, original reports, screenshots and harnesses, plus derived identity manifests and collection summary; 34 reports were available in this explicit partial snapshot."
+      }
+    },
+    {
+      "source_commit": "2784bb32c8dbd95f3055a7edd625e35f87563e80",
+      "run_id": 46448337868,
+      "job_id": 141951668369,
+      "artifact_id": 15391968570,
+      "summary": {
+        "evidence_archive": {
+          "bytes": 102180320,
+          "name": "CyberSand-Web-Evidence-46441415924.zip",
+          "sha256": "e6f041980f2d90397c513b0ca4c7590f2d779593c9ed69e899284c5a9352447a"
+        },
+        "integrity_failures": [],
+        "integrity_passed": true,
+        "original_files": 593,
+        "owner_acceptance": false,
+        "packages": 2,
+        "partial_at_deadline": true,
+        "reports": 37,
+        "run_id": 46441415924,
+        "schema": "cybersand-web-delivery-evidence-v1",
+        "source_commit": "dd352f7d2c17ddb06a75f83761589c6a4871b2d6",
+        "target_run_conclusion": null,
+        "unknowns": []
+      }
+    }
+  ],
+  "final_qualification_jobs": [
+    {
+      "id": 141927165908,
+      "name": "build (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141927166683,
+      "name": "build (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047079,
+      "name": "firefox-windows (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047095,
+      "name": "firefox-windows (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047167,
+      "name": "chromium-linux (compat)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047178,
+      "name": "chromium-linux (threaded)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047328,
+      "name": "extended-chromium-linux (envelopes)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047333,
+      "name": "extended-chromium-linux (advanced-tools)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141929047390,
+      "name": "extended-chromium-linux (tools)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141929047405,
+      "name": "extended-chromium-linux (launcher-features)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047415,
+      "name": "extended-firefox-windows (advanced-tools)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047457,
+      "name": "extended-chromium-linux (wave-visual)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047465,
+      "name": "extended-chromium-linux (persistence-adversarial)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047469,
+      "name": "extended-firefox-windows (tools)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047475,
+      "name": "extended-firefox-windows (persistent-backup)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047498,
+      "name": "extended-firefox-windows (launcher-features)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047500,
+      "name": "extended-firefox-windows (wave-visual)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047508,
+      "name": "extended-firefox-windows (envelopes)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047522,
+      "name": "extended-chromium-linux (persistent-backup)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047544,
+      "name": "extended-firefox-windows (engine-capture)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047580,
+      "name": "extended-firefox-windows (persistence-adversarial)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 141929047716,
+      "name": "extended-chromium-linux (engine-capture)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 141937681274,
+      "name": "native-authority-parity",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
 }
