@@ -98,6 +98,16 @@ savings to later gains. The 001D stack combines Wave v2 and epoch-clear v2;
 small-world threshold and graphical polling candidates have separate runs.
 Their percentages cannot be added. [Source: 001D results][perf-001d].
 
+A later RR002 [independent source review](hydromechanics/cross-review-perf-wave.md)
+identifies a moving-fixture coverage limitation: frozen `engine_bench --move-bodies`
+tries to clear trailing occupancy with body ID zero, but the accepted setter
+rejects zero before mutation. That path accumulates a trail rather than translating
+a fixed-size mask. Its reported parity still concerns real executed work; it
+does not by itself qualify vacated-cell continuation. Separate mask-relocation
+and graphical application controls retain their distinct evidential value.
+Correcting the fixture and asserting actual occupancy is a focused successor
+experiment, not a reason to discard all external exactness results.
+
 ### Windows polling evidence and the present hosted campaign
 
 The external Windows campaign observes published samples waiting while nominal

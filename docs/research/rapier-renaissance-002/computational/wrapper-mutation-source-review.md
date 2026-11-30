@@ -10,7 +10,8 @@ last-reviewed: 2026-11-30
 
 # Wrapper mutation source review
 
-**Evidence class: exact source analysis and theoretical operation counting.**
+**Evidence classes: exact source analysis, theoretical operation counting and
+independent reduction of retained structural countercontrols.**
 The counts below are not profiler samples, hardware instructions or a measured
 percentage of mutation time. They identify discriminating tests for the unusually
 steep compound-replacement cost observed by the structural investigator.
@@ -90,13 +91,15 @@ terrain also matters because an empty-space transition has a separate reset path
 
 ## Evidence and next discriminating tests
 
-Before the executor interruption, structural reported installation plus the first
-eight bridge steps rather than only installation. Its 64-shape advantage disappeared
-in that wider window; its 512-shape advantage remained. Stage instrumentation
-attributed most of full replacement to remove/add phases, and reversing removal
-did not remove the large cost. Those are observations from that investigator's
-run; consult its retained or rerun evidence rather than treating this source note
-as an independent timing archive.
+The fresh retained structural rerun reports installation plus the first eight
+bridge steps rather than only installation. Independent reduction of all 132
+resting, free-spin and naturally perforated trials verifies source capsules,
+trace hashes, exact cell unions/moments and the transition sums. In the resting
+64-shape case, median full replacement is 2.650 ms versus 3.116 ms for delta;
+the broader window removes the install-only apparent advantage. At 512 shapes,
+the corresponding medians are 84.474 and 16.292 ms. Reverse-index removal retains
+the large removal/addition costs. These are isolated structural measurements,
+not whole-application speedups. [Independent reduction](evidence/structural-independent-review.json).
 
 The strongest next controls are complete identical-geometry rebuild versus true
 erasure; repeated regional edits; dense mutual contacts; and a separately identified
@@ -178,15 +181,18 @@ not all pin motor/limit/softness parameters. An explicit simple-pin rebind contr
 does not qualify authored machines with motors or arbitrary joint types.
 [Joint creation and settings](https://github.com/appsinacup/godot-rapier-physics/blob/172c66f5a88bf1164c2b8cf2d775ed889edefd75/src/servers/rapier_physics_server_impl.rs).
 
-## Retained colliders and a changed COM: a contact-recycling hypothesis
+## Retained colliders and a changed COM: source and causal controls
 
 Repeated erosion supplied a different counterexample: the exact-delta research
 body can rest above its true geometric floor, with the gap tracking cumulative
 COM change. Ray intersections agree with current body/local-shape geometry.
 Reissuing unchanged local shape transforms removes the gap but adds substantial
-work. This points toward contact state rather than a translated collision shape;
-the structural lane owns replication and further controls. It is not yet a
-profile-based attribution or a qualified repair.
+work. Subsequent accepted-runtime controls support a specific contact-recycling
+mechanism. The structural lane owns the original runs; this investigator
+independently reduced 81 retained pin, Cargo and erosion trials, verified all
+capsule/trace hashes, reconstructed contact boundaries/anchors and recomputed
+cell-plus-Cargo mass properties. The review is not a new runtime execution,
+profile-based time attribution or production repair.
 
 The accepted wrapper's `body_set_mass_properties` (`rapier_wrapper/body.rs`,
 lines 487–530) zeros collider density and supplies explicit additional mass,
@@ -215,13 +221,59 @@ contact recycling; source search found no exposed wrapper control for the
 Rapier `contact_recycling` flag. A Godot setting with a similar legacy name is
 not evidence that it reaches this field. The
 [Rapier default](https://github.com/dimforge/rapier/blob/v0.35.1/src/dynamics/integration_parameters.rs)
-enables recycling. A narrower accepted-runtime causal control can enable a
-collision-filter hook by adding an exception to a distant noninteracting sentinel.
-Hooked pairs cannot recycle, while the actual floor contacts remain allowed.
-This must retain equal sentinel ownership and be explicitly labelled; it tests
-the mechanism without promoting a new collision policy or rebuilding the backend.
+enables recycling. The accepted-runtime causal control enables a collision-filter
+hook by adding an exception to a distant shapeless static sentinel. Every arm
+has the same sentinel; only the declared hook arm adds the exception. Source
+`update_collider_filters` enables FILTER_CONTACT_PAIRS whenever the body's
+exception list is nonempty. Hooked pairs cannot recycle, while the actual floor
+and load-body contacts remain allowed. This tests the mechanism without changing
+the accepted backend bytes. It is a diagnostic collision policy, not a proposed
+production workaround.
 
-A mass/COM-only change through the unchanged source bridge is also valuable:
-its existing path retains shapes when geometry is unchanged. That control can
-distinguish a defect confined to the new delta method from a broader dynamic
-mass-property requirement. Current evidence should not yet claim either scope.
+| Retained fixture, three processes per arm | Unmodified/full or exact-delta result | Hook or refresh control |
+|---|---|---|
+| 32 top-edge erasures, 512-shape perforated plate, two load bodies | Delta final floor gap **+0.319595 cells**, with correct final boundary rays | Hook **−0.0001068**; unchanged-transform refresh **−0.0001221**; full replacement **−0.0000305** |
+| Unchanged collision packet, Cargo COM moves down by 0.595 cells | **Unmodified public bridge** final gap **+0.594833 cells** | Hook **−0.0000305**; unchanged-transform refresh **−0.0000153** |
+| Same Cargo shift reversed | **Unmodified public bridge** final gap **−0.595276 cells**, meaning penetration | Hook **−0.0000305** |
+
+Positive gap denotes separation above the floor; negative denotes penetration.
+All measured Cargo arms retain 512 shape RIDs. The label `full_replace_wake`
+selects the unmodified source bridge, but that bridge correctly takes its
+**mass-only branch** here and does not replace those shapes. Keeping the label
+without this distinction would misdescribe the experiment. Final mass and COM
+readbacks, unchanged immediate pose, interior queries and boundary rays pass;
+the discrepancy develops during later contact resolution. The hook intervention
+and the unchanged-transform intervention independently remove it. The largest
+independent mass-property reconstruction error is 5.78×10⁻⁸ relative; binary32
+transform reconciliation uses a separately declared observation tolerance.
+
+The actual frozen native Registry supplies an additional source-compatibility
+oracle. A 1,568-cell structural mask with 32 unit-mass Sand Cargo cells has mass
+1,600 before and after relocation, COM `(32.385,15.5625)` then
+`(32.385,16.1575)`, and inertia `704775.2566667` then `705993.8166667`.
+Its exact 512-rectangle array and mask digest remain equal; the shape-publication
+digest changes because it also binds the changed mass distribution. This oracle
+first activates the structural shard and constructs admitted Cargo states. It
+does **not** simulate live World-to-Cargo transport or a complete coordinator
+transaction. The first rejected initial-capture attempt remains in the archive.
+
+This expands the requirement beyond the experimental delta algorithm: the
+**unmerged M4 donor's existing mass-only interface** needs correct contact-frame
+invalidation when local COM changes. It does not establish that ObjectShard is
+already integrated in accepted main. A subsequent backend investigation should
+test narrow COM-aware contact invalidation, preserve all joint/geometry ownership,
+and check repeated positive/negative shifts, contacts, torque and moving bodies.
+Disabling all recycling or refreshing every collider has broader performance
+and maintenance consequences than fixing the affected invalidation boundary.
+
+Reproduction of the independent reduction:
+
+```sh
+python tools/rapier_renaissance_002/computational/review_structural_contacts.py \
+  docs/research/rapier-renaissance-002/structural/evidence/extended-01 \
+  --output structural-contacts-independent-review.json
+```
+
+[Independent result](evidence/structural-contacts-independent-review.json) records
+81 checked runs, 27 groups, six source capsules and the native Cargo record.
+The original archive is owned by the [structural dossier](../structural/README.md).

@@ -237,3 +237,36 @@ skipping idle native work. A successor must declare whether phase follows
 executed rounds, native semantic time or a local fluid rule and qualify the
 result. Phase alignment is not proposed as a production repair; moving
 boundaries, contacts, reactive state and persistence can expose more requirements.
+
+## Structural contacts, COM and joint countercontrols: independent reduction
+
+`review_structural_contacts.py` independently checks 81 retained process runs
+across six formal campaigns and the actual frozen native Cargo publication oracle.
+The [result](evidence/structural-contacts-independent-review.json) verifies six
+source capsules, every compressed trace hash, the exact accepted backend identity,
+independent cell-plus-Cargo moments, sequential timing rows, unchanged installation
+poses, final geometry boundaries and all observed pin-anchor errors. The reducer
+does not import the structural timing/quality summaries as its oracle.
+
+Two counterexamples survive that review. Detaching/recreating the backend body
+loses the physical pin despite a retained Godot RID and nominal PIN type; the
+reported maximum anchor error is 48.0267 cells. Reconstructing the simple pin
+restores the bounded original behavior, without proving motor/limit setting
+reconstruction. Separately, the unmodified donor bridge's mass-only Cargo path
+retains 512 RIDs but develops a +0.594833-cell gap or −0.595276-cell penetration
+when COM changes by ±0.595 cells. Correct boundary rays exclude displaced collider
+geometry as the cause of those resting offsets.
+
+The independent source chain and accepted-runtime hook/transform countercontrols
+support stale COM-relative recycled contact data. A distant shapeless sentinel is
+present in all hook-control arms; its exception excludes no actual floor/load
+pair. Enabling the filter hook prevents recycling and removes the offset. Reissuing
+unchanged local transforms also removes it at a substantial measured cost.
+These are diagnostic controls, not a production workaround or repair qualification.
+
+The native Registry oracle preserves exactly the same structural rectangle array
+and mask digest while changing Cargo moments and the shape-publication digest.
+Independent unit-cell integration reproduces mass 1,600 and both COM/inertia
+states. The oracle constructs admitted active Cargo states, not a live material
+transport history. The donor remains unmerged M4. Full source reasoning and
+scope are recorded in the [wrapper review](wrapper-mutation-source-review.md).
