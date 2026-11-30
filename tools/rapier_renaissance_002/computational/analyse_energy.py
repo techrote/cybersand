@@ -29,6 +29,7 @@ def analyse_run(run):
     bridge_indices=[i for name,i in columns.items() if name.endswith("_usec") and name!="energy_observer_usec"]
     bridge=[sum(row[i] for i in bridge_indices) for row in measured]
     out.update(dt=dt,frequency_hz=1/dt,solver_iterations=c["solver_iterations"],bodies=c["bodies"],
+               internal_pgs_iterations=m["settings"].get("physics/rapier/solver/num_internal_pgs_iterations"),
                tip_mass=c.get("tip_mass",1),connected=connected,measured_steps=len(measured),
                measured_seconds=duration,total_seconds=total_duration,
                actual_installed_joints=m["final"]["constraint_error"]["joints"],

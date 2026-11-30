@@ -314,7 +314,8 @@ func lifecycle(report: Dictionary) -> void:
 
 func multiple_spaces(report: Dictionary) -> void:
 	var count: int = int(config.get("spaces",1))
-	if count < 1 or count > 8:
+	var per_space: int = int(config.get("bodies_per_space",1))
+	if count < 1 or count > 8 or per_space < 1 or count*per_space > 8:
 		failures.append("space_count_out_of_bounds")
 		finish(report)
 		return
@@ -326,17 +327,21 @@ func multiple_spaces(report: Dictionary) -> void:
 		var started: int = Time.get_ticks_usec()
 		var world: RID = PhysicsServer2D.space_create()
 		PhysicsServer2D.space_set_active(world,false)
-		var body: RID = PhysicsServer2D.body_create()
-		PhysicsServer2D.body_set_mode(body,PhysicsServer2D.BODY_MODE_RIGID)
-		PhysicsServer2D.body_set_space(body,world)
-		PhysicsServer2D.body_set_param(body,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,0.0)
-		PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_CAN_SLEEP,false)
-		PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2(12,0))
-		PhysicsServer2D.body_add_shape(body,rectangle)
+		for local: int in range(per_space):
+			var body: RID = PhysicsServer2D.body_create()
+			PhysicsServer2D.body_set_mode(body,PhysicsServer2D.BODY_MODE_RIGID)
+			PhysicsServer2D.body_set_space(body,world)
+			PhysicsServer2D.body_set_param(body,PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE,0.0)
+			PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_CAN_SLEEP,false)
+			PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,Vector2(12,0))
+			var position := Vector2((index*per_space+local)*24,0) if bool(config.get("global_position_identity",false)) else Vector2(local*24,0)
+			PhysicsServer2D.body_set_state(body,PhysicsServer2D.BODY_STATE_TRANSFORM,Transform2D(0.0,position))
+			PhysicsServer2D.body_add_shape(body,rectangle)
+			initial_positions.append(position)
+			bodies.append(body)
 		worlds.append(world)
-		bodies.append(body)
 		var elapsed: int = Time.get_ticks_usec() - started
-		admission.append({"spaces":index+1,"space_body_admission_usec":elapsed,"resources":resources()})
+		admission.append({"spaces":index+1,"bodies":bodies.size(),"space_body_admission_usec":elapsed,"resources":resources()})
 	report["admission"] = admission
 	report["threads_after_space"] = threads()
 	report["thread_names_after_space"] = thread_names()
@@ -365,12 +370,13 @@ func multiple_spaces(report: Dictionary) -> void:
 	var state: Array = []
 	var maximum_error: float = 0.0
 	var installed_shapes: int = 0
-	var expected := Vector2(12.0*fixed_dt*(warmup+measured),0)
-	for body: RID in bodies:
+	var displacement := Vector2(12.0*fixed_dt*(warmup+measured),0)
+	for index: int in range(bodies.size()):
+		var body: RID = bodies[index]
 		installed_shapes += PhysicsServer2D.body_get_shape_count(body)
 		var pose: Transform2D = PhysicsServer2D.body_get_state(body,PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var velocity: Vector2 = PhysicsServer2D.body_get_state(body,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
-		maximum_error = maxf(maximum_error,pose.origin.distance_to(expected))
+		maximum_error = maxf(maximum_error,pose.origin.distance_to(initial_positions[index]+displacement))
 		state.append([pose.origin.x,pose.origin.y,pose.get_rotation(),velocity.x,velocity.y])
 		if not pose.is_finite() or not velocity.is_finite(): failures.append("multispace_nonfinite_state")
 	if maximum_error > 0.01: failures.append("multispace_free_motion_error_over_point_zero_one_pixel")
@@ -419,6 +425,8 @@ func _run() -> void:
 		"settings":settings(), "scope":"Isolated selected runtime. No native cell World, Workbench transaction, renderer or owner feel."}
 	if config.has("solver_iterations") and int(report.settings.get("physics/rapier/solver/num_iterations",-1)) != int(config.solver_iterations):
 		failures.append("requested_solver_setting_not_observed")
+	if config.has("internal_pgs_iterations") and int(report.settings.get("physics/rapier/solver/num_internal_pgs_iterations",-1)) != int(config.internal_pgs_iterations):
+		failures.append("requested_internal_pgs_setting_not_observed")
 	if config.get("scenario") == "lifecycle":
 		lifecycle(report)
 		return

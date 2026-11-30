@@ -53,6 +53,18 @@ def cases(profile):
     if profile == "spaces":
         return [{"id":f"sequential-spaces-{count}","scenario":"multiple-spaces","spaces":count,
                  "bodies":count,"warmup":20,"steps":120} for count in [1,2,4,8]]
+    if profile == "space-layouts":
+        return [{"id":f"eight-bodies-{count}-spaces","scenario":"multiple-spaces","spaces":count,
+                 "bodies":8,"bodies_per_space":8//count,"global_position_identity":True,
+                 "warmup":20,"steps":120} for count in [1,2,4,8]]
+    if profile == "energy-pgs":
+        definitions=[(4,1,1,True),(4,2,1,True),(4,4,1,True),(8,1,1,True),
+                     (4,1,16,True),(4,4,16,True),(8,1,16,True),(4,4,1,False)]
+        return [{"id":f"{'chain' if connected else 'freefall'}32-hz60-iterations{iterations}-pgs{pgs}-tip{tip}",
+                 "scenario":"chain","bodies":32,"warmup":120,"steps":300,"fixed_dt":1/60,
+                 "joints_enabled":connected,"solver_iterations":iterations,"internal_pgs_iterations":pgs,
+                 "tip_mass":tip,"observe_energy":True,"can_sleep":False}
+                for iterations,pgs,tip,connected in definitions]
     return [{"id":"empty", "scenario":"empty", "bodies":0},
             {"id":"free32", "scenario":"free", "bodies":32}, {"id":"free128", "scenario":"free", "bodies":128},
             {"id":"free512", "scenario":"free", "bodies":512}, {"id":"sleep128", "scenario":"sleeping", "bodies":128},
@@ -66,7 +78,7 @@ def main():
     parser.add_argument("--godot", required=True)
     parser.add_argument("--runtime-repo", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces"], default="baseline")
+    parser.add_argument("--profile", choices=["smoke","baseline","readback","contacts","lifecycle","constraints","sleeping","energy","spaces","space-layouts","energy-pgs"], default="baseline")
     parser.add_argument("--repetitions", type=int, default=3, choices=range(1,6))
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--rayon-env", type=int)
@@ -126,6 +138,8 @@ def main():
                           "mutation":"none","queries":0,"runtime_role":args.runtime_role,"candidate_label":args.candidate_label,
                           **case,"output":str(project/"result.json")}
                 overrides = f'rapier/solver/num_iterations={int(config["solver_iterations"])}\n' if "solver_iterations" in config else ""
+                if "internal_pgs_iterations" in config:
+                    overrides += f'rapier/solver/num_internal_pgs_iterations={int(config["internal_pgs_iterations"])}\n'
                 (project/"project.godot").write_text(project_template.format(settings=overrides),encoding="utf-8")
                 (project/"config.json").write_text(json.dumps(config),encoding="utf-8")
                 (project/"result.json").unlink(missing_ok=True)
