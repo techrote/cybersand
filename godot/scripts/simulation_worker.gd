@@ -48,6 +48,14 @@ const RENDER_CADENCE_TRACE_CAPACITY: int = 16384
 
 var _thread: Thread = Thread.new()
 var _mutex: Mutex = Mutex.new()
+# Web retains this exact command/ownership/publication implementation, but the
+# browser physics callback supplies its turns. Native pthreads only parallelize
+# a completed cellular tick; they do not create a second Godot owner.
+var _synchronous_owner: bool = false
+var _synchronous_turn_active: bool = false
+var _synchronous_turns: int = 0
+var _synchronous_lockstep_hold_start_usec: int = -1
+var _synchronous_lockstep_hold_timed_out: bool = false
 var _material_audition := MaterialAuditionMailbox.new() # All access under _mutex.
 var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/native_worker_threads", 0))
 # The Linux test build uses the compiled native phased backend. Unsupported
@@ -55,7 +63,7 @@ var _native_worker_request: int = int(ProjectSettings.get_setting("cybersand/nat
 var _world: Variant
 var _gameplay_water: bool
 
-func _init(gameplay_water: bool = false) -> void:
+func _init(gameplay_water: bool = false, synchronous_owner: bool = false) -> void:
 	# Bounded identity generations must cover the same hard range as admission.
 	# These two packed arrays cost 64 KiB together, independent of live actors.
 	_physical_effect_generations.resize(PhysicalEffects.MAX_ACTORS)
@@ -63,6 +71,8 @@ func _init(gameplay_water: bool = false) -> void:
 	_physical_usable_cancelled_generations.resize(PhysicalUsables.MAX_ACTORS)
 	_physical_usable_cancelled_generations.fill(-1)
 	_gameplay_water = gameplay_water
+	_synchronous_owner = OS.has_feature("web") or synchronous_owner \
+		or bool(ProjectSettings.get_setting("cybersand/web_force_synchronous_owner",false))
 	_world = _create_world()
 var _character: CyberSampledCharacter = CyberSampledCharacter.new()
 var _actor_session: CyberActorPrototypeSession = ActorSession.new()
@@ -209,6 +219,7 @@ var _persistent_hot_activations := 0
 var _persistent_handoff_sequence := 0
 var _persistent_hot_handoff: Dictionary = {}
 var _resident_prefetch_thread: Thread
+var _resident_prefetch_inline_result: Dictionary = {}
 var _resident_prefetch_sequence := 0
 var _resident_prefetch_request: Dictionary = {}
 var _resident_prefetch_result: Dictionary = {}
@@ -350,7 +361,7 @@ func _consume_persistent_prefetch() -> void:
 	var request := _resident_prefetch_request.duplicate(true)
 	_mutex.unlock()
 	if request.is_empty(): return
-	if _resident_prefetch_thread == null:
+	if _resident_prefetch_thread == null and _resident_prefetch_inline_result.is_empty():
 		if cancelled or not running:
 			_mutex.lock()
 			_resident_prefetch_result = {"ok":true,"status":"cancelled","token":int(request.token),"result":{}}
@@ -393,6 +404,15 @@ func _consume_persistent_prefetch() -> void:
 				"error":"Prefetch reservation is smaller than the trusted native preparation bound."}
 			_mutex.unlock()
 			return
+		if _synchronous_owner and not OS.has_feature("threads"):
+			# Private preparation has the same bounds and adoption checks. A
+			# compatibility browser cannot create a Godot Thread; return to Main
+			# before consuming the separately owned candidate on a later turn.
+			_resident_prefetch_inline_result = _persistent_build_prefetch(request)
+			_mutex.lock()
+			_resident_private_preparations_started += 1
+			_mutex.unlock()
+			return
 		_resident_prefetch_thread = Thread.new()
 		var launch_error := _resident_prefetch_thread.start(_persistent_build_prefetch.bind(request),Thread.PRIORITY_LOW)
 		if launch_error != OK:
@@ -409,9 +429,12 @@ func _consume_persistent_prefetch() -> void:
 	# An obsolete candidate owns only private state. Retire it even while an
 	# explicit transition holds the active lease, so cancellation never waits
 	# for activation authority or transfers the old speculative result.
-	if _resident_prefetch_thread.is_alive() or (held and not cancelled and running): return
-	var prepared: Dictionary = _resident_prefetch_thread.wait_to_finish()
+	if (_resident_prefetch_thread != null and _resident_prefetch_thread.is_alive()) \
+			or (held and not cancelled and running): return
+	var prepared: Dictionary = _resident_prefetch_thread.wait_to_finish() \
+		if _resident_prefetch_thread != null else _resident_prefetch_inline_result
 	_resident_prefetch_thread = null
+	_resident_prefetch_inline_result = {}
 	_mutex.lock()
 	cancelled = _resident_prefetch_cancelled
 	running = _running
@@ -1476,8 +1499,12 @@ func _activate_sampled_character(
 
 
 func start_worker(spawn_position: Vector2) -> Error:
-	if _thread.is_started():
+	if _thread.is_started() or (_synchronous_owner and _running):
 		return OK
+	# The browser product must never silently substitute different script-material
+	# semantics when its source-matched GDExtension failed to load.
+	if OS.has_feature("web") and not ClassDB.class_exists(&"CyberNativeCellWorld"):
+		return ERR_UNAVAILABLE
 	if _world.has_method(&"get_worker_threads"):
 		_scheduler_thread_capacity_hint = int(_world.get_worker_threads())
 		_backend_name = str(_world.get_backend_name())
@@ -1490,12 +1517,37 @@ func start_worker(spawn_position: Vector2) -> Error:
 	_mutex.lock()
 	_running = true
 	_mutex.unlock()
+	if _synchronous_owner:
+		return OK
 	var start_error: Error = _thread.start(Callable(self, "_worker_loop"))
 	if start_error != OK:
 		_mutex.lock()
 		_running = false
 		_mutex.unlock()
 	return start_error
+
+
+func is_synchronous_owner() -> bool:
+	return _synchronous_owner
+
+
+func advance_synchronous() -> bool:
+	# One callback grants at most one native tick. Paused commands, replacement
+	# handshakes and immutable publication still use the ordinary owner path.
+	# Never spin for a Main-owned result or sleep on the browser event loop.
+	if not _synchronous_owner or not _running or _synchronous_turn_active:
+		return false
+	_synchronous_turn_active = true
+	_worker_loop(true)
+	_synchronous_turn_active = false
+	_synchronous_turns += 1
+	return true
+
+
+func execution_owner_status() -> Dictionary:
+	return {"mode":"synchronous" if _synchronous_owner else "paced_thread",
+		"running":_running,"thread_started":_thread.is_started(),
+		"synchronous_turns":_synchronous_turns,"native_workers":_scheduler_thread_capacity_hint}
 
 
 func stop_worker() -> void:
@@ -1512,9 +1564,8 @@ func stop_worker() -> void:
 	if not _thread.is_started():
 		_persistent_retire_candidate()
 		_retire_prepared_physical_liquid()
-		_persistent_finish_stopped_prefetch()
-		return
-	_thread.wait_to_finish()
+	else:
+		_thread.wait_to_finish()
 	_mutex.lock()
 	_published_physics_snapshot = null
 	_mutex.unlock()
@@ -1524,6 +1575,7 @@ func stop_worker() -> void:
 	if _resident_prefetch_thread != null:
 		_resident_prefetch_thread.wait_to_finish()
 		_resident_prefetch_thread = null
+	_resident_prefetch_inline_result = {}
 	_persistent_finish_stopped_prefetch()
 	_actor_session.set_suspended(true)
 
@@ -2026,7 +2078,7 @@ func set_lockstep_coupling(enabled: bool, hold_timeout_usec: int = 250000) -> bo
 	# previous tick consumed; it never blocks main and never ticks on a stale
 	# sample. Labs, MicroScenarios and the workbench keep their own pacing.
 	# Refused after start: the fence changes pacing semantics of a live owner.
-	if _thread.is_started() or hold_timeout_usec < 1000 or hold_timeout_usec > 10000000:
+	if _running or _thread.is_started() or hold_timeout_usec < 1000 or hold_timeout_usec > 10000000:
 		return false
 	_lockstep_enabled = enabled
 	_lockstep_hold_timeout_usec = hold_timeout_usec
@@ -3571,10 +3623,10 @@ func _apply_emissions(local_emissions: Array, local_cell_emissions: Array) -> vo
 
 	_consume_art()
 
-func _worker_loop() -> void:
+func _worker_loop(single_turn: bool = false) -> void:
 	var next_tick_usec: int = Time.get_ticks_usec()
-	var lockstep_hold_start_usec: int = -1
-	var lockstep_hold_timed_out: bool = false
+	var lockstep_hold_start_usec: int = _synchronous_lockstep_hold_start_usec if single_turn else -1
+	var lockstep_hold_timed_out: bool = _synchronous_lockstep_hold_timed_out if single_turn else false
 	while true:
 		_consume_persistent_prefetch()
 		var persistent_command := _consume_persistent_request()
@@ -3587,6 +3639,7 @@ func _worker_loop() -> void:
 			_retire_prepared_physical_liquid()
 			return
 		if persistent_holding:
+			if single_turn: return
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
@@ -3600,6 +3653,10 @@ func _worker_loop() -> void:
 				_mutex.lock()
 				_lockstep_timeouts += 1
 				_mutex.unlock()
+			if single_turn:
+				_synchronous_lockstep_hold_start_usec = lockstep_hold_start_usec
+				_synchronous_lockstep_hold_timed_out = lockstep_hold_timed_out
+				return
 			OS.delay_usec(LOCKSTEP_POLL_USEC)
 			continue
 		if lockstep_hold_start_usec >= 0:
@@ -3611,6 +3668,9 @@ func _worker_loop() -> void:
 			_mutex.unlock()
 			lockstep_hold_start_usec = -1
 			lockstep_hold_timed_out = false
+			if single_turn:
+				_synchronous_lockstep_hold_start_usec = -1
+				_synchronous_lockstep_hold_timed_out = false
 		var local_body_publication: int = 0
 		var lockstep_ticked: bool = false
 		var local_running: bool = false
@@ -3768,6 +3828,7 @@ func _worker_loop() -> void:
 		if not _pending_physical_liquid.is_empty() and continuation.is_empty():
 			# Main owns the live Rapier graph. Never block waiting for it, call
 			# its APIs, or advance/edit the retained native World while it stages.
+			if single_turn: return
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
@@ -3813,6 +3874,7 @@ func _worker_loop() -> void:
 			local_paused = true
 			_last_render_snapshot_usec = -DEFAULT_RENDER_SNAPSHOT_INTERVAL_USEC
 		if not _pending_physical_liquid.is_empty() or not _persistent_candidate.is_empty():
+			if single_turn: return
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()
 			continue
@@ -3827,6 +3889,7 @@ func _worker_loop() -> void:
 			# body-mask, event, paint or simulation write may follow its fence.
 			_publish_snapshot(0.0,true,local_render_snapshot_interval_usec,false,
 				local_rigid_body_states,local_rigid_body_epoch)
+			if single_turn: return
 			OS.delay_usec(1000)
 			continue
 		if not local_player_environment_profile.is_empty():
@@ -4119,6 +4182,8 @@ func _worker_loop() -> void:
 				local_rigid_body_epoch
 			)
 
+		if single_turn:
+			return
 		if lockstep_ticked:
 			# Main's publications pace a fenced owner; no wall-clock deadline.
 			next_tick_usec = Time.get_ticks_usec()

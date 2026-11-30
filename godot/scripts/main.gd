@@ -382,7 +382,7 @@ const MATERIAL_GROUP_FIRST_IDS: Array[int] = [
 
 # Desktop construction samples the current native capacity before entering the
 # tree. The browser constructs its gameplay World in its synchronous controller.
-var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(not OS.has_feature("web"))
+var simulation_worker: CyberSimulationWorker = CyberSimulationWorker.new(true)
 var gameplay_recorder = GameplayRecorder.new()
 var recording_button: Button
 var player_environment_panel
@@ -2542,6 +2542,12 @@ func _write_launcher_ready_receipt() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if simulation_worker.is_synchronous_owner():
+		# Service commands even while paused or preparing a replacement. Every
+		# early physical hold below must still allow its native handshake to finish.
+		# Rendering consumes the immutable publication in the ordinary _process.
+		update_worker_frame_state()
+		simulation_worker.advance_synchronous()
 	if _flight_pacing: _service_held_flight_callback()
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
