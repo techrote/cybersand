@@ -215,6 +215,10 @@
   ],
   "excluded": [
     {
+      "path": "research/rapier-renaissance-r03/platform-architecture.md",
+      "reason": "Draft/HOLD source-bound research and experimental platform evidence; not selected-runtime or accepted application guidance."
+    },
+    {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
     },
