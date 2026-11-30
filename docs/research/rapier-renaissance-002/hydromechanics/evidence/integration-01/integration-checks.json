@@ -1,0 +1,846 @@
+[
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": -7
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": -6
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": -5
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": -1
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 1
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 5
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 6
+  },
+  {
+    "check": "axis_step_oracle",
+    "error": 0.0,
+    "passed": true,
+    "phase": 7
+  },
+  {
+    "actual": [
+      24.0,
+      48.0,
+      72.0,
+      144.0
+    ],
+    "check": "rectangular_moments",
+    "passed": true
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": -1.1368683772161603e-13,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "area_error": 2.842170943040401e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 8.526512829121202e-14,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": -1.4210854715202004e-13,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "area_error": -2.842170943040401e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 1.4210854715202004e-13,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 1.4210854715202004e-13,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "area_error": -5.684341886080802e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": -3.126388037344441e-13,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.3,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "area_error": 5.684341886080802e-14,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": -8.526512829121202e-14,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "area_error": 5.684341886080802e-14,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 8.526512829121202e-14,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "area_error": 5.684341886080802e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": 3.979039320256561e-13,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.3,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 1.1368683772161603e-13,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": -3.410605131648481e-13,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": -1.1368683772161603e-13,
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 5.684341886080802e-14,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": -2.2737367544323206e-13,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 2.2737367544323206e-13,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": -1.7053025658242404e-13,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 2.842170943040401e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": -1.7053025658242404e-13,
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.25
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 1.1368683772161603e-13,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 5.684341886080802e-14,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 1.1368683772161603e-13,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": -5.684341886080801e-13,
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.5
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 0.0,
+    "check": "exact_cover_additivity",
+    "cover": "single",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "single",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 1.9895196601282805e-13,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_1_11",
+    "moment_error": 6.252776074688882e-13,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_1_11",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": 1.1368683772161603e-13,
+    "check": "exact_cover_additivity",
+    "cover": "horizontal_3_9",
+    "moment_error": 0.0,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "horizontal_3_9",
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "area_error": -8.526512829121202e-14,
+    "check": "exact_cover_additivity",
+    "cover": "vertical_1_23",
+    "moment_error": -1.1368683772161603e-13,
+    "passed": true,
+    "phase": 0.75
+  },
+  {
+    "angle": 0.7853981633974483,
+    "check": "exact_mirror_symmetry",
+    "cover": "vertical_1_23",
+    "passed": true,
+    "phase": 0.75
+  }
+]

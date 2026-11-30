@@ -1,0 +1,772 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+RR002_PREPARATION Liquid solver policy refused; running world preserved: malformed_policy: Controlled preparation requires a definition SHA256 claim
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:118)
+ERROR: RR002_HYDRO: open_submerged prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:118)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+ERROR: RR002_HYDRO: right_wall_x140 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+ERROR: RR002_HYDRO: right_wall_x141 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+ERROR: RR002_HYDRO: right_wall_x142 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+ERROR: RR002_HYDRO: right_wall_x144 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:119)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+ERROR: RR002_HYDRO: left_wall_x115 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+ERROR: RR002_HYDRO: left_wall_x114 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+ERROR: RR002_HYDRO: left_wall_x113 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+ERROR: RR002_HYDRO: left_wall_x111 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:120)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:121)
+ERROR: RR002_HYDRO: bilateral_gauges_left_touching prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:121)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:122)
+ERROR: RR002_HYDRO: bilateral_noncontact prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:122)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:123)
+ERROR: RR002_HYDRO: right_upper_half prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:123)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:124)
+ERROR: RR002_HYDRO: right_lower_half prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:124)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:125)
+ERROR: RR002_HYDRO: right_wall_above prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:125)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:126)
+ERROR: RR002_HYDRO: right_wall_below prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:126)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:127)
+ERROR: RR002_HYDRO: horizontal_baffle_above prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:127)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:128)
+ERROR: RR002_HYDRO: closed_corridor_control prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:128)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:129)
+ERROR: RR002_HYDRO: lava_gauge_static prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:129)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:130)
+ERROR: RR002_HYDRO: oil_gauge_static prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:130)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:132)
+ERROR: RR002_HYDRO: frame_water_cavity prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:132)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:133)
+ERROR: RR002_HYDRO: frame_empty_cavity prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:133)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.00_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.00_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.00_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.00_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.00_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.00_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.00_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.00_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.25_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.25_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.25_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.25_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.25_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.25_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.25_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.25_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.50_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.50_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.50_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.50_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.50_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.50_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.50_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.50_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.75_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.75_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.75_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.75_angle0.00 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_single_phase0.75_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_1_11_phase0.75_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_horizontal_3_9_phase0.75_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+ERROR: RR002_HYDRO: cover_vertical_1_23_phase0.75_angle0.30 prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:139)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:140)
+ERROR: RR002_HYDRO: open_submerged_resolve prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:140)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+ERROR: Invalid hexadecimal character "r" at index �.
+   at: hex_decode (core/string/ustring.cpp:1680)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://probe.gd:56)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:141)
+ERROR: RR002_HYDRO: right_wall_x141_resolve prepared
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://probe.gd:20)
+       [1] fixture (res://probe.gd:93)
+       [2] run (res://probe.gd:141)
