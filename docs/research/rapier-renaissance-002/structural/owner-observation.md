@@ -19,6 +19,13 @@ source of the measurements; the replay makes their mechanical consequences
 inspectable. [Viewer source](../../../../tools/rapier_renaissance_002/structural/trace_viewer.js),
 [owner launch instructions](../../../../tools/rapier_renaissance_002/structural/OWNER-README.txt).
 
+JavaScript syntax checking passes. Browser layout and actual interaction remain
+unverified in this environment: its Chromium wrapper points to an absent
+executable, and the failed launch is retained with the owner-package evidence.
+The raw traces and numerical reductions are independently available. The replay
+procedure below is an owner research procedure, not a claim that interactive
+evaluation has already occurred here.
+
 ## A compact evaluation session
 
 Open the exported `trace_viewer.html` and load two individual trace files from

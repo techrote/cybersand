@@ -189,3 +189,36 @@ it does not make a truncated spatial budget physically balanced. A successor
 must evaluate geometry-derived boundary sampling and allocation under the same
 bounded-work contracts. The donor's fixed authored Pixelboats hull is different,
 so none of these paired controls establishes a current live hull-edit defect.
+
+## Vehicle loading review and the distinct COM contracts
+
+The subsequent [vehicle/ship analysis](../hydromechanics/vehicles-and-ships.md)
+correctly distinguishes a feel preset from added material. Independent structural
+review verifies all eight donor source hashes, reconstructs the six-rectangle
+hull's area, centroid and inertia directly, then recomputes each hypothetical
+point-cargo mass and moment without importing the hydro reference implementation.
+The same total mass 5.6 can have inertia 595.8343 for a central point load,
+953.3348 for uniform mass scaling or 1334.6688 for the curated Loaded preset.
+The latter applies both the 1.6 mass factor and the 1.4 additional inertia factor.
+[Independent review](evidence/recovered-02/hydro-vehicle-independent-review.json),
+[review source](../../../../tools/rapier_renaissance_002/structural/review_hydro_vehicle.py).
+
+Independent half-plane polygon clipping at all fourteen published equilibrium
+roots gives maximum displaced-area error `5.68e-14` and first-moment residual
+`4.13e-12`; the largest inertia discrepancy is `1.14e-13`. This validates the
+stated sharp-plane mathematical roots and mass bookkeeping. It does not validate
+the native midpoint model, dynamic stability, the root stiffness calculation,
+Cargo admission or a real finite-volume load. Point cargo deliberately adds no
+intrinsic inertia and no displaced volume.
+
+The source distinction is consequential. The supplementary Workbench compound
+parser requires proxy centres relative to the sampled COM, its area centroid at
+that COM for multiple proxies, and immutable mass/inertia/geometry within a
+retained session. The bridge reads actual backend COM, but that readback does not
+remove the admission rules. Off-centre loading would require a revised coordinate
+and session transaction, not merely writing a new backend COM. This differs from
+M4's active local Cargo state and mass-only publication path used in the structural
+counterexample. No generic live Pixelboats mass-update defect is inferred from
+the separate M4 result. The reviewer executed source and mathematical checks
+only, during the principal's long application run; no additional runtime or
+native compilation competed with that measurement.

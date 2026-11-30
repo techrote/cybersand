@@ -1,0 +1,181 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "default",
+      "com": [
+        0.0,
+        0.0
+      ],
+      "inertia": 595.8342791551883,
+      "roots": [
+        {
+          "angle_radians": 0.07253843381531841,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -2.842170943040401e-14,
+          "wet_area": 175.0
+        },
+        {
+          "angle_radians": 3.2005230807389884,
+          "area_error": 2.842170943040401e-14,
+          "buoyancy_first_moment_x": -4.128253294766182e-12,
+          "wet_area": 174.99999999999997
+        }
+      ]
+    },
+    {
+      "case": "uniform_mass_1.6",
+      "com": [
+        0.0,
+        0.0
+      ],
+      "inertia": 953.3348466483012,
+      "roots": [
+        {
+          "angle_radians": 0.06632710768502495,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -9.947598300641403e-14,
+          "wet_area": 280.0
+        },
+        {
+          "angle_radians": 3.2166955407630056,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": -1.4210854715202004e-14,
+          "wet_area": 279.99999999999994
+        }
+      ]
+    },
+    {
+      "case": "curated_loaded",
+      "com": [
+        0.0,
+        0.0
+      ],
+      "inertia": 1334.6687853076216,
+      "roots": [
+        {
+          "angle_radians": 0.06632710768502495,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -9.947598300641403e-14,
+          "wet_area": 280.0
+        },
+        {
+          "angle_radians": 3.2166955407630056,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": -1.4210854715202004e-14,
+          "wet_area": 279.99999999999994
+        }
+      ]
+    },
+    {
+      "case": "point_cargo_centre",
+      "com": [
+        0.0,
+        0.0
+      ],
+      "inertia": 595.8342791551883,
+      "roots": [
+        {
+          "angle_radians": 0.06632710768502495,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -9.947598300641403e-14,
+          "wet_area": 280.0
+        },
+        {
+          "angle_radians": 3.2166955407630056,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": -1.4210854715202004e-14,
+          "wet_area": 279.99999999999994
+        }
+      ]
+    },
+    {
+      "case": "point_cargo_stern_high",
+      "com": [
+        -5.625,
+        -1.8750000000000002
+      ],
+      "inertia": 923.9592791551884,
+      "roots": [
+        {
+          "angle_radians": -0.21730815253251723,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": 0.0,
+          "wet_area": 279.99999999999994
+        },
+        {
+          "angle_radians": 3.3886874045082234,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -3.502975687297294e-12,
+          "wet_area": 280.0
+        }
+      ]
+    },
+    {
+      "case": "point_cargo_bow_high",
+      "com": [
+        5.625,
+        -1.8750000000000002
+      ],
+      "inertia": 923.9592791551884,
+      "roots": [
+        {
+          "angle_radians": 0.2674163326623964,
+          "area_error": 0.0,
+          "buoyancy_first_moment_x": -6.661338147750939e-14,
+          "wet_area": 280.0
+        },
+        {
+          "angle_radians": 2.961503250744352,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": -1.1652900866465643e-12,
+          "wet_area": 280.00000000000006
+        }
+      ]
+    },
+    {
+      "case": "point_cargo_centre_high",
+      "com": [
+        0.0,
+        -3.7500000000000004
+      ],
+      "inertia": 727.0842791551883,
+      "roots": [
+        {
+          "angle_radians": 0.07484918582052114,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": 2.1316282072803006e-13,
+          "wet_area": 279.99999999999994
+        },
+        {
+          "angle_radians": 3.2068759674412757,
+          "area_error": 5.684341886080802e-14,
+          "buoyancy_first_moment_x": 3.865352482534945e-12,
+          "wet_area": 279.99999999999994
+        }
+      ]
+    }
+  ],
+  "classification": "independent source and mathematical review; no backend/native execution or cargo admission",
+  "hull_area": 495.0,
+  "hull_com": [
+    -1.1242424242424243,
+    -0.42727272727272725
+  ],
+  "hull_inertia": 595.8342791551883,
+  "hull_mass": 3.5,
+  "input_sha256": "446dd8670b6b857c46efb02f2a7b311c6e06adbee4c9b288ac413346d1321829",
+  "maximum_area_error": 5.684341886080802e-14,
+  "maximum_first_moment_residual": 4.128253294766182e-12,
+  "maximum_inertia_error": 1.1368683772161603e-13,
+  "reviewer_sha256": "b74ed368c45dc8775ab9c31026272e9a8da535112f0a05df675cbc2456d44595",
+  "schema": "rr002.structural.independent-hydro-vehicle-review.v1",
+  "scope": [
+    "Public Workbench compound centroid and immutable-session contracts remain distinct from M4 Cargo",
+    "Point cargo has zero intrinsic inertia and adds no displaced solid",
+    "Published equilibrium roots independently verified; their stiffness and dynamic stability are not requalified",
+    "Full native adapter and live World transport are not executed"
+  ],
+  "source_commit": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+  "source_files_verified": 8
+}
