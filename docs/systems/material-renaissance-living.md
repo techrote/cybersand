@@ -35,7 +35,7 @@ write/movement helpers and stable coordinate/tick random streams.
 | 152 | Shore Creeper | Ground-supported horizontal runner with occasional upright accents; reverses around liquid obstructions | 96 units; follows visible local solid/powder support; cannot tunnel through walls |
 | 153 | Bloom Climber | Thin attached upward stem with sparse lateral blossoms; active buds can donate finite pollen | 96 units; pollinator collection removes eight growth units |
 | 154 | Lumen Coral | Alternating diagonal branches with an open, narrow silhouette and terminal accents | 112 units; periodic unequal branch split; intended restrained luminous projection |
-| 155 | Mycelium | Low spreading network beside timber, earth, Sand, Ash, Waste or established mycelium; builds short stalks and caps, then releases real spores | 80 units; each fruiting bud receives eight units; stalk/cap growth spends that budget before the remaining units enter a spore |
+| 155 | Mycelium | Low spreading network beside Wood/Oak Timber, earth, Sand, Ash, Waste or established mycelium; builds short stalks and caps, then releases real spores | 80 units; each fruiting bud receives eight units; stalk/cap growth spends that budget before the remaining units enter a spore |
 | 156 | Living Spore | Falls through Empty; germinates on suitable substrate; carries genotype and an age divider | 48 units; one spent per eight actual visits, one at germination; zero becomes NanoWaste |
 | 157 | Nibblebyte | Material-scale crawler; consumes Plant/Fungus and the six new flora, leaving NanoWaste | 240 life units; never reproduces or replenishes life |
 | 158 | Bloomboing | Diagonally drifting pollinator; carries finite pollen from an active Bloom Climber, then deposits a real spore | 240 life units; collection removes eight plant units, delivery spends eight additional life units |
@@ -71,10 +71,11 @@ a stored plant. Inhibitor Cell drains attempted growth without renewing energy.
 hold a traveling age divider. This divider advances with the spore on every
 selected update, so movement cannot evade expiry by changing coordinate phase.
 Genotypes 0–5 map to the six flora; genotype 0 chooses an environment-compatible
-form on germination. Ash, mycelium and timber favor Mycelium; nearby Water or
+form on germination. Ash, Mycelium, Wood and Oak Timber favor Mycelium; nearby Water or
 Brine favors Tide Kelp; NanoFeed favors Lumen Coral; ordinary soil chooses Vine
 or Creeper. Explicit nonzero genotypes survive transport. Suitable support is
-Sand, Packed Earth, Ash, NanoFeed, Mycelium or timber. Germination on NanoFeed
+Sand, Packed Earth, Ash, NanoFeed, Mycelium, Wood or Oak Timber. Other structural
+timber materials are not automatically fertile. Germination on NanoFeed
 converts that one support cell into NanoWaste and does not replenish spore
 energy. Heat/Acid kills a spore into Ash.
 
@@ -104,7 +105,13 @@ few Bloomboings while tips still contain growth energy. Watch an actual spore
 leave a pollinator, fall onto soil and establish a new plant. A fully exhausted
 mature flower does not provide unlimited pollen.
 
-**Mycelium shelf.** Place sparse Mycelium beside timber or earth, leaving small
+The terrarium's first donor has a three-cell glass cloche that retains its
+finite pollen while the pollinator departs through the open right edge. A
+short Packed Earth strip on the adjoining shelf catches delivered spores;
+the other two trellis flowers remain open controls. Pine Planks and Birch
+are structural supports, but are not fertile native spore substrate.
+
+**Mycelium shelf.** Place sparse Mycelium beside Wood, Oak Timber or earth, leaving small
 air gaps above the shelf. Spores cost the network energy, fall, and can
 establish a daughter patch. Blocking all adjacent cells terminates the growth
 rather than making a permanent hidden retry loop.

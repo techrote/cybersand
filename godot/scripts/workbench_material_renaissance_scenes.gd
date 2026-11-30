@@ -61,7 +61,7 @@ static func _foundry(e: Array) -> void:
 	for index: int in range(12):
 		var x := 38 + index*24
 		_tray(e,x,284,14,26,131)
-		_r(e,x+5,302,4,4,36)
+		_r(e,x+5,305,1,1,36)
 	_tray(e,38,354,284,112,131)
 	e.append_array([[46,424,268,34,8],[72,410,216,12,36]])
 	_tray(e,356,270,144,196,71)
@@ -110,6 +110,13 @@ static func _terrarium(e: Array) -> void:
 	for x: int in [354,390,426]:
 		_r(e,x+1,237,1,1,153)
 		_r(e,x+2,237,1,1,158)
+	# This small glass cloche retains one active pollen donor until the nearby
+	# pollinator acts. The other two stems stay open; the right edge lets the
+	# carrier escape diagonally and deliver a real spore onto a small soil bed.
+	_r(e,354,236,3,1,71)
+	# Pine Planks are structural timber, but only Wood/Oak Timber are fertile
+	# native spore substrate. Keep the shelf outline and expose actual soil.
+	_r(e,357,238,17,1,56)
 	_tray(e,514,178,200,68,71)
 	_r(e,520,216,188,26,3)
 	for x: int in range(528,704,22): _r(e,x,215,1,1,151)

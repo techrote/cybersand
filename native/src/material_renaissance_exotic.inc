@@ -43,6 +43,7 @@ case RuleKernel::RenaissanceExotic: {
         bool changed = false;
         if (material == Material::FlammableVapour) {
             const auto life = state_a(x, y);
+            if (life == 0U) return write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
             const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) % 8U);
             if (age == 0U) {
                 if (life <= 1U)
@@ -64,8 +65,9 @@ case RuleKernel::RenaissanceExotic: {
     }
 
     if (material == Material::Resin) {
-        if (hot_neighbour()) {
-            if (!contact_chemistry_due) return wait_for_contact();
+        if (state_a(x, y) == 0U)
+            return write_kernel_cell(x, y, Material::CuredResin, 0, 0, effects);
+        if (hot_neighbour() && contact_chemistry_due) {
             return write_kernel_cell(x, y, Material::Fire, 40, 0, effects);
         }
         bool changed = false;
@@ -182,11 +184,25 @@ case RuleKernel::RenaissanceExotic: {
     }
 
     if (material == Material::MorphGel || material == Material::RepairGel) {
+        bool changed = false;
+        // Advance a travelling lifetime before any pending-contact return.
+        // Waiting to react cannot grant a nearly spent moving gel extra life.
+        if (material == Material::MorphGel) {
+            const auto life = state_a(x, y);
+            if (life == 0U) return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
+            const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) % 8U);
+            if (age == 0U && life <= 1U)
+                return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
+            changed = write_kernel_cell(x, y, material,
+                static_cast<std::uint16_t>(life - (age == 0U ? 1U : 0U)), age, effects);
+        }
         if (hot_neighbour()) {
-            if (!contact_chemistry_due) return wait_for_contact();
+            if (!contact_chemistry_due) {
+                keep_cell_active(x, y, effects);
+                return changed;
+            }
             return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
         }
-        bool changed = false;
         if (!inhibited()) {
             const auto feed = feed_neighbour();
             if (feed) {
@@ -198,24 +214,16 @@ case RuleKernel::RenaissanceExotic: {
                     (anchor(cursor.visible(x, y - 1)) && anchor(cursor.visible(x, y + 1)));
                 if ((material == Material::MorphGel && anchors >= 2U) ||
                     (material == Material::RepairGel && bridge)) {
-                    if (!contact_chemistry_due) return wait_for_contact();
+                    if (!contact_chemistry_due) {
+                        keep_cell_active(x, y, effects);
+                        return changed;
+                    }
                     changed = write_kernel_cell(feed->first, feed->second,
-                                                Material::NanoWaste, 0, 0, effects);
+                                                Material::NanoWaste, 0, 0, effects) || changed;
                     return write_kernel_cell(x, y,
                         material == Material::MorphGel ? Material::Branchite : Material::ScarTissue,
                         material == Material::MorphGel ? 12U : 0U, 0, effects) || changed;
                 }
-            }
-        }
-        if (material == Material::MorphGel) {
-            const auto life = state_a(x, y);
-            const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) % 8U);
-            if (age == 0U) {
-                if (life <= 1U)
-                    return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
-                changed = write_kernel_cell(x, y, material, static_cast<std::uint16_t>(life - 1U), age, effects);
-            } else {
-                changed = write_kernel_cell(x, y, material, life, age, effects);
             }
         }
         return flow_as_yielding_liquid(311U) || changed;
@@ -268,14 +276,7 @@ case RuleKernel::RenaissanceExotic: {
 
     if (material == Material::GreyGoo) {
         auto energy = state_a(x, y);
-        if (find_neighbour([](Material candidate, auto, auto) {
-                return candidate == Material::Acid;
-            }))
-            return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
-        if (hot_neighbour()) {
-            if (!contact_chemistry_due) return wait_for_contact();
-            return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
-        }
+        if (energy == 0U) return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
         const bool stop = inhibited();
         const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) % 2U);
         if (age == 0U) {
@@ -285,6 +286,14 @@ case RuleKernel::RenaissanceExotic: {
             energy = static_cast<std::uint16_t>(energy - cost);
         }
         bool changed = write_kernel_cell(x, y, material, energy, age, effects);
+        if (find_neighbour([](Material candidate, auto, auto) {
+                return candidate == Material::Acid;
+            }))
+            return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
+        if (hot_neighbour()) {
+            if (!contact_chemistry_due) return changed;
+            return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
+        }
         if (!stop && contact_chemistry_due && energy >= 4U) {
             const auto target = find_neighbour([](Material candidate, auto, auto) {
                 return candidate == Material::Plant || candidate == Material::Fungus ||

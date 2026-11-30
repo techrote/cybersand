@@ -542,11 +542,23 @@ static func create_program_image() -> Image:
 	# Renaissance: projection displays native condition without changing simulation.
 	_set_program_row(program, 133, Color(0,0,0,0), Vector2(0,0.63), Vector2(0.72, 1.08), Vector2(0.22, 1), Vector2(0, 0), Color(0,0,0,0))
 	_set_program_row(program, 135, Color(0,0,0,0), Vector2(0,0.25), Vector2(0.78, 1.12), Vector2(1, 1), Vector2(0, 0), Color(0,0,0,0))
-	_set_program_row(program, 138, Color(0,0,0,0), Vector2(0,0.05), Vector2(0.9, 1.18), Vector2(1, 1), Vector2(0, 0.45), Color(0.35,0.85,1.7,0))
-	_set_program_row(program, 146, Color(0,0,0,0), Vector2(0,0.016), Vector2(0.78, 1.25), Vector2(1, 1), Vector2(0, 0.8), Color(0.12,1.5,1.8,0))
-	_set_program_row(program, 147, Color(0,0,0,0), Vector2(0,0.1), Vector2(0.8, 1.2), Vector2(1, 1), Vector2(0.04, 0.55), Color(1.8,0.65,0.18,0))
+	_set_program_row(program, 136, Color(1,0.28,0.025,0.65), Vector2(0.02,0.65), Vector2(1,1.10), Vector2(1,1), Vector2(0,0.18), Color(1.25,0.24,0.016,0))
+	_set_program_row(program, 138, Color(0,0,0,0), Vector2(0,24.0/255.0), Vector2(0.9,1.18), Vector2(1,1), Vector2(0,0.42), Color(0.35,0.85,1.7,0))
+	_set_program_row(program, 142, Color(0,0,0,0), Vector2(0,128.0/255.0), Vector2(0.66,1.05), Vector2(0.62,1), Vector2(0,0), Color(0,0,0,0))
+	_set_program_row(program, 143, Color(0,0,0,0), Vector2(0,48.0/255.0), Vector2(0.68,1.12), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	# Synaptech projects excitation only; ready and refractory both project 0.
+	# PulseCell projects its countdown: 24/23 fire, 22..0 must remain unlit.
+	# Keep the edge between byte values so RGBA16F rounding cannot light 22.
+	_set_program_row(program, 146, Color(0,0,0,0), Vector2(0,1.0/255.0), Vector2(0.78,1.25), Vector2(1,1), Vector2(0,0.8), Color(0.12,1.5,1.8,0))
+	_set_program_row(program, 147, Color(0,0,0,0), Vector2(22.25/255.0,22.75/255.0), Vector2(0.8,1.2), Vector2(1,1), Vector2(0,0.55), Color(1.8,0.65,0.18,0))
+	_set_program_row(program, 149, Color(0,0,0,0), Vector2(0,96.0/255.0), Vector2(0.62,1.04), Vector2(0.66,1), Vector2(0,0), Color(0,0,0,0))
 	_set_program_row(program, 154, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.18, 0.18), Color(0.2,1.15,1,0))
 	_set_program_row(program, 155, Color(0,0,0,0), Vector2(0,1), Vector2(1, 1), Vector2(1, 1), Vector2(0.07, 0.07), Color(0.62,0.25,0.92,0))
+	# Flora project state_b morphology: orientation is not growth, heat or burn.
+	# Their value/emission endpoints stay equal; the new-ID shader reads bit 6.
+	_set_program_row(program, 156, Color(0,0,0,0), Vector2(0,48.0/255.0), Vector2(0.76,1.04), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
+	for critter_id: int in [157,158,160]:
+		_set_program_row(program, critter_id, Color(0,0,0,0), Vector2(0,240.0/255.0), Vector2(0.78,1.04), Vector2(1,1), Vector2(0,0), Color(0,0,0,0))
 	_set_program_row(program, 159, Color(0,0,0,0), Vector2(0,0.95), Vector2(0.68, 1.05), Vector2(1, 1), Vector2(0.05, 0.24), Color(1.4,0.62,0.12,0))
 	_set_flair(program, [132, 133], FLAIR_SMOKE)
 	_set_flair(program, [134, 139, 140], FLAIR_POWDER)

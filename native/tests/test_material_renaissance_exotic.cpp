@@ -261,6 +261,20 @@ void grey_goo_consumes_with_finite_budget() {
 
 void travelling_lifetimes_and_closed_signal_loop() {
     for (const auto material : {Material::FlammableVapour, Material::MorphGel, Material::GreyGoo, Material::Resin}) {
+        World expired;
+        pair_vessel(expired, material, Material::Wall);
+        require(expired.set_cell_state(10, 10, material, 0, 0), "zero-budget fixture refused");
+        step(expired, 1);
+        require(population(expired, material) == 0U, "zero-budget cell retained a travelling grace period");
+        const int period = material == Material::GreyGoo ? 2 : material == Material::Resin ? 4 : 8;
+        for (int x = 10; x < 14; ++x) {
+            World deadline;
+            pair_vessel(deadline, material, Material::Lava, x, 10);
+            require(deadline.set_cell_state(x, 10, material, 1, static_cast<std::uint8_t>(period - 1)),
+                    "last-visit hot-contact fixture refused");
+            step(deadline, 1);
+            require(population(deadline, material) == 0U, "pending heat postponed an exhausted travelling countdown");
+        }
         for (const std::uint32_t workers : {1U, 4U}) {
             WorldConfig config;
             config.worker_threads = workers;
@@ -268,8 +282,14 @@ void travelling_lifetimes_and_closed_signal_loop() {
             World mobile(config);
             vessel(mobile, 0, 0, 64, 256);
             require(mobile.set_cell_state(31, 2, material, 16, 0), "mobile lifetime fixture refused");
-            const int period = material == Material::GreyGoo ? 2 : material == Material::Resin ? 4 : 8;
-            step(mobile, period * 16);
+            step(mobile, 3);
+            auto restored = World::restore_physical_state(config, mobile.save_physical_state());
+            for (int tick = 3; tick < period * 16; ++tick) {
+                step(mobile, 1);
+                step(*restored, 1);
+                require(mobile.physical_state_hash() == restored->physical_state_hash(),
+                        "evolved travelling age failed save/continuation");
+            }
             require(population(mobile, material) == 0U,
                     "moving lifetime chased coordinate phases for material " + std::to_string(static_cast<unsigned>(material)));
         }
@@ -311,15 +331,26 @@ void travelling_lifetimes_and_closed_signal_loop() {
 
 void exact_water_quantity_for_every_new_identity() {
     for (unsigned id = 132; id <= 149; ++id) {
+      for (const int orientation : {0, 1, 2}) {
         World world;
-        pair_vessel(world, static_cast<Material>(id), Material::Water);
-        require(world.set_cell_state(11, 10, Material::Water, 7, 0), "fractional Water fixture refused");
+        int water_x = 11, water_y = 10;
+        if (orientation == 0) {
+            pair_vessel(world, static_cast<Material>(id), Material::Water);
+        } else {
+            rectangle(world, 9, 9, 3, 4, Material::Wall);
+            water_x = 10;
+            water_y = orientation == 1 ? 11 : 10;
+            world.set(10, orientation == 1 ? 10 : 11, static_cast<Material>(id));
+            world.set(water_x, water_y, Material::Water);
+        }
+        require(world.set_cell_state(water_x, water_y, Material::Water, 7, 0), "fractional Water fixture refused");
         const auto before = world.quantity_ledger();
         step(world, 512);
         const auto after = world.quantity_ledger();
         require(after.water_visible == before.water_visible && after.water_overfill == before.water_overfill,
                 "new material changed exact fractional Water quantity at ID " + std::to_string(id));
         require(after.kinds == before.kinds, "new material created a Water source/sink at ID " + std::to_string(id));
+      }
     }
 }
 

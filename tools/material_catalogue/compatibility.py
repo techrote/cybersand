@@ -29,7 +29,7 @@ CATALOGUE_SOURCES = (
     "native/include/cybersand/interaction_rules.hpp",
 )
 # Lock narrowly identified legacy owners, not every unrelated source file.
-SOURCE_ROLES = {
+LEGACY_SOURCE_ROLES = {
     "native/include/cybersand/material.hpp": "stable IDs and descriptor bytes",
     "native/include/cybersand/interaction_rules.hpp": "reaction, family and ordinal identity",
     "native/include/cybersand/material_rules.hpp": "material query interface",
@@ -57,6 +57,15 @@ SOURCE_ROLES = {
     "docs/reference/liquid-policy-wire-vectors.json": "retained policy wire oracle",
     "docs/reference/water-normalization-vectors.json": "retained normalization oracle",
     "docs/reference/liquid-run-receipt-vectors.json": "retained receipt oracle",
+}
+# The immutable #353-A lock continues to describe exactly its original 27
+# sources. The successor closes additional material laws for source custody
+# (including Materials Lab), without pretending they existed at BASELINE.
+SOURCE_ROLES = {
+    **LEGACY_SOURCE_ROLES,
+    "native/src/material_renaissance_exotic.inc": "bounded Renaissance chemistry and programmable material laws",
+    "native/src/world_living_kernels.inc": "bounded living-material growth, energy and lifecycle laws",
+    "native/include/cybersand/material_audition.hpp": "live material profile validation and effective viscosity admission",
 }
 # Files whose bytes are a retained identity: the inputs of the catalogue digest,
 # capability digest and fallback facts, plus the policy identity generators,
@@ -96,6 +105,20 @@ NATIVE_CAPABILITY_INPUTS = frozenset((
 ))
 NATIVE_CAPABILITY_CONSUMER = "native/src/material_rules.cpp"
 NATIVE_CAPABILITY_HEADER = "native/include/cybersand/material_capabilities.hpp"
+# #807 is an explicit append-only identity successor, not a rewrite of #353-A
+# or a per-file exception to IDENTITY_INPUTS. Complete this code-pinned record
+# only after the integrated source commit exists. None deliberately fails
+# closed for schema 2, including coherent authored/generated edits.
+RENAISSANCE_PREDECESSOR = "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+RENAISSANCE_NAMES = tuple("""
+fuel-gas flammable-vapour ash resin cured-resin aerogel conductive-granules
+nano-feed nano-waste nano-seed morph-gel branchite repair-gel scar-tissue
+synaptech pulse-cell inhibitor-cell grey-goo
+branch-vine tide-kelp shore-creeper bloom-climber lumen-coral mycelium
+living-spore nibblebyte bloomboing lanternsnail coilviper
+""".split())
+RENAISSANCE_INPUTS = frozenset((*SOURCE_ROLES, *NATIVE_CAPABILITY_INPUTS))
+CATALOGUE_SUCCESSOR: dict | None = None
 # Git variables that would redirect `git -C <repository>` to another repository
 # or index (they are exported inside hooks and `git rebase -x`).
 GIT_LOCATION_VARIABLES = frozenset(("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
@@ -773,7 +796,7 @@ def git_environment() -> dict[str, str]:
 
 def retained_sources(repository: Path = ROOT) -> dict[str, bytes]:
     sources = {}
-    for path in SOURCE_ROLES:
+    for path in LEGACY_SOURCE_ROLES:
         try:
             result = subprocess.run(["git", "-C", str(repository), "show", f"{BASELINE}:{path}"],
                                     check=True, capture_output=True, timeout=30, env=git_environment())
@@ -793,8 +816,8 @@ def expected_claims() -> dict:
 def build_lock(sources: dict[str, bytes]) -> dict:
     """Pure bootstrap representation used by tests; the CLI never writes a lock."""
     return {"schema_version": 1, "source_commit": BASELINE,
-            "source_locks": [{"path": path, "role": SOURCE_ROLES[path],
-                              "lf_sha256": sha(sources[path])} for path in sorted(SOURCE_ROLES)],
+            "source_locks": [{"path": path, "role": LEGACY_SOURCE_ROLES[path],
+                              "lf_sha256": sha(sources[path])} for path in sorted(LEGACY_SOURCE_ROLES)],
             "catalogue_digest": catalogue_digest(sources),
             "capability_digest": capability_digest(sources["docs/reference/liquid-solver-capability-matrix.json"]),
             "fallback_source_facts": fallback_facts(sources),
@@ -837,7 +860,7 @@ def admitted_transitions(lock: dict, transitions, repository: Path = ROOT) -> di
         if not isinstance(entry, dict) or set(entry) != TRANSITION_FIELDS:
             raise CompatibilityError(f"{where}: expected exactly {sorted(TRANSITION_FIELDS)}")
         name, commit, record = entry["path"], entry["source_commit"], entry["record"]
-        if type(name) is not str or name not in SOURCE_ROLES:
+        if type(name) is not str or name not in LEGACY_SOURCE_ROLES:
             raise CompatibilityError(f"{where}: {name!r} is not a protected consumer")
         if name in IDENTITY_INPUTS:
             raise CompatibilityError(f"{where}: {name} feeds a retained identity; "
@@ -884,13 +907,7 @@ def admitted_transitions(lock: dict, transitions, repository: Path = ROOT) -> di
     return targets
 
 
-def native_capability_route(root: Path, targets: dict[str, str],
-                            repository: Path = ROOT) -> dict | None:
-    """Authenticate one generated consumer without relaxing shadow imports.
-
-    Coherent edits to authored JSON and generated output cannot rebaseline this
-    route. It requires committed input pins and the ordinary native transition.
-    """
+def native_capability_consumers(root: Path) -> list[str]:
     consumers = []
     for tree in ("native", "godot"):
         for source in sorted((root / tree).rglob("*")):
@@ -901,6 +918,17 @@ def native_capability_route(root: Path, targets: dict[str, str],
                 continue
             if re.search(rb"material_capabilities\.hpp|material_capability_catalogue", source.read_bytes()):
                 consumers.append(name)
+    return consumers
+
+
+def native_capability_route(root: Path, targets: dict[str, str],
+                            repository: Path = ROOT) -> dict | None:
+    """Authenticate one generated consumer without relaxing shadow imports.
+
+    Coherent edits to authored JSON and generated output cannot rebaseline this
+    route. It requires committed input pins and the ordinary native transition.
+    """
+    consumers = native_capability_consumers(root)
     if not consumers:
         return None
     if consumers != [NATIVE_CAPABILITY_CONSUMER]:
@@ -951,6 +979,234 @@ def native_capability_route(root: Path, targets: dict[str, str],
             "identity_transition": False, "record": record, "issue": route["issue"], "pr": route["pr"]}
 
 
+def _catalogue_json(data: bytes) -> dict:
+    try:
+        value = json.loads(data.decode("utf-8"), object_pairs_hook=_unique_object,
+                           parse_constant=lambda token: (_ for _ in ()).throw(
+                               CompatibilityError(f"non-finite JSON value {token}")))
+    except (UnicodeError, ValueError) as exc:
+        raise CompatibilityError(f"catalogue successor: invalid authored JSON: {exc}") from exc
+    if not isinstance(value, dict):
+        raise CompatibilityError("catalogue successor: expected authored object")
+    return value
+
+
+def _retained_file(repository: Path, commit: str, name: str) -> bytes:
+    result = _git(repository, "show", f"{commit}:{name}")
+    if result.returncode:
+        raise CompatibilityError(f"catalogue successor: cannot authenticate {commit}:{name}: {_stderr(result)}")
+    return result.stdout
+
+
+def _successor_record(repository: Path, record: object, facts: list[str]) -> None:
+    if (type(record) is not str or not re.fullmatch(r"docs/audits/[A-Za-z0-9._/-]+\.md", record)
+            or ".." in record.split("/")):
+        raise CompatibilityError("catalogue successor: expected a Markdown record under docs/audits/")
+    text = _retained_file(repository, "HEAD", record).decode("utf-8", errors="replace")
+    for fact in facts:
+        if fact not in text:
+            raise CompatibilityError(f"catalogue successor: committed record omits {fact}")
+
+
+def _material_enum(data: bytes) -> list[tuple[str, str]]:
+    text = lf(data).decode("utf-8")
+    found = re.search(r"enum class Material\s*:\s*std::uint8_t\s*\{(.*?)\n\};", text, re.S)
+    if not found:
+        raise CompatibilityError("catalogue successor: Material must retain its uint8_t carrier")
+    body = re.sub(r"//[^\n]*", "", found[1])
+    result = []
+    for statement in body.split(","):
+        if not statement.strip():
+            continue
+        match = re.fullmatch(r"\s*([A-Za-z][A-Za-z0-9_]*)\s*=\s*([A-Za-z0-9_]+)\s*", statement)
+        if not match:
+            raise CompatibilityError("catalogue successor: unsupported material enum declaration")
+        result.append((match[1], match[2]))
+    return result
+
+
+def successor_facts(before_sources: dict[str, bytes], current_sources: dict[str, bytes]) -> dict:
+    """Verify the deliberately narrow identity change independently of its pins.
+
+    This is source qualification. Compiled parity and physical execution remain
+    separate gates, and are never inferred from a matching authored catalogue.
+    """
+    before = _catalogue_json(before_sources["materials/catalogue/catalogue.json"])
+    after = _catalogue_json(current_sources["materials/catalogue/catalogue.json"])
+    expected_top = {"schema_id", "schema_version", "scope", "native"}
+    if (set(before) != expected_top or set(after) != expected_top
+            or before["schema_id"] != "cybersand.material-catalogue.shadow"
+            or after["schema_id"] != before["schema_id"]
+            or type(before["schema_version"]) is not int or before["schema_version"] != 1
+            or type(after["schema_version"]) is not int or after["schema_version"] != 2
+            or before["scope"] != "current-shadow" or after["scope"] != before["scope"]):
+        raise CompatibilityError("catalogue successor: only schema 1 to schema 2 current-shadow is admitted")
+    old, new = before["native"], after["native"]
+    expected_native = {"identity", "materials", "capabilities", "appearance", "interactions"}
+    if (not isinstance(old, dict) or not isinstance(new, dict)
+            or set(old) != expected_native or set(new) != expected_native):
+        raise CompatibilityError("catalogue successor: exact native source sections required")
+    old_identity = {"allocated_slots": 132, "reserved_ids": [10],
+                    "aliases": [{"namespace": "native_enum", "name": "Gas", "target": 4}]}
+    new_identity = dict(old_identity, allocated_slots=161)
+    if _canonical(old["identity"]) != _canonical(old_identity) or _canonical(new["identity"]) != _canonical(new_identity):
+        raise CompatibilityError("catalogue successor: only IDs 132..160 may be appended; Invalid10 and aliases are retained")
+    if (not isinstance(old["materials"], list) or len(old["materials"]) != 132
+            or not isinstance(new["materials"], list) or len(new["materials"]) != 161
+            or _canonical(new["materials"][:132]) != _canonical(old["materials"])):
+        raise CompatibilityError("catalogue successor: first 132 material IDs and complete descriptor rows must be unchanged")
+    if (not isinstance(old["interactions"], dict)
+            or len(old["interactions"].get("pairs", [])) != 56
+            or len(old["interactions"].get("specialized", [])) != 19
+            or _canonical(new["interactions"]) != _canonical(old["interactions"])):
+        raise CompatibilityError("catalogue successor: all 56 compact pairs and 19 specialized records/ordinals must be unchanged")
+    for index, (name, row) in enumerate(zip(RENAISSANCE_NAMES, new["materials"][132:]), 132):
+        if (not isinstance(row, dict) or set(row) != set(old["materials"][0])
+                or type(row["id"]) is not int or row["id"] != index or row["name"] != name
+                or row["valid"] is not True or row["current_rule_available"] is not True):
+            raise CompatibilityError(f"catalogue successor: unauthorized appended descriptor at ID {index}")
+        for field, maximum in (("state", 5), ("density", 65535), ("kernel", 30),
+                               ("initial_state_a", 255), ("initial_state_b", 255),
+                               ("maximum_write_radius", 2), ("density_motion", 2),
+                               ("lateral_flow", 2), ("viscosity_index", 255)):
+            if type(row[field]) is not int or not 0 <= row[field] <= maximum:
+                raise CompatibilityError(f"catalogue successor: ID {index} {field} exceeds its admitted carrier/radius")
+        if (type(row["movable"]) is not bool or type(row["accepts_density_exchange"]) is not bool
+                or not isinstance(row["rgba"], list) or len(row["rgba"]) != 4
+                or any(type(value) is not int or not 0 <= value <= 255 for value in row["rgba"])
+                or (row["kernel"] == 0) != (row["maximum_write_radius"] == 0)):
+            raise CompatibilityError(f"catalogue successor: ID {index} has invalid bounded descriptor fields")
+    for section in ("capabilities", "appearance"):
+        rows, old_rows = new[section], old[section]
+        if (not isinstance(rows, list) or not isinstance(old_rows, list)
+                or len(rows) != 256 or len(old_rows) != 256
+                or _canonical(rows[:132]) != _canonical(old_rows[:132])
+                or _canonical(rows[161:]) != _canonical(old_rows[161:])):
+            raise CompatibilityError(f"catalogue successor: {section} changes outside IDs 132..160 are not admitted")
+        for index, row in enumerate(rows):
+            if (not isinstance(row, dict) or set(row) != set(old_rows[index])
+                    or type(row["id"]) is not int or row["id"] != index):
+                raise CompatibilityError(f"catalogue successor: malformed {section} byte-ID row {index}")
+            if section == "capabilities" and any(type(row[key]) is not bool for key in row if key != "id"):
+                raise CompatibilityError(f"catalogue successor: {section} flags must be booleans")
+            if section == "appearance" and (type(row["visual_state_source"]) is not int
+                                             or row["visual_state_source"] not in (0, 1, 2)):
+                raise CompatibilityError("catalogue successor: appearance must use existing compact state")
+    header = "native/include/cybersand/material.hpp"
+    old_enum, new_enum = _material_enum(before_sources[header]), _material_enum(current_sources[header])
+    appended = [("".join(word.title() for word in name.split("-")), str(index))
+                for index, name in enumerate(RENAISSANCE_NAMES, 132)]
+    if new_enum != old_enum + appended:
+        raise CompatibilityError("catalogue successor: native enum must preserve old assignments and append the authorized IDs")
+    old_definitions = re.search(rb"kMaterialDefinitions\{\{(.*?)\n\}\};", lf(before_sources[header]), re.S)
+    new_definitions = re.search(rb"kMaterialDefinitions\{\{(.*?)\n\}\};", lf(current_sources[header]), re.S)
+    if (old_definitions is None or new_definitions is None
+            or not new_definitions[1].startswith(old_definitions[1].rstrip())
+            or not re.search(rb"std::array<MaterialDefinition, 161> kMaterialDefinitions", lf(current_sources[header]))
+            or re.findall(rb'\{\s*"([^"]+)"', new_definitions[1])[132:] != [name.encode() for name in RENAISSANCE_NAMES]
+            or not re.search(rb"kLastMaterial\s*=\s*Material::Coilviper;", lf(current_sources[header]))):
+        raise CompatibilityError("catalogue successor: native descriptors must retain the first 132 rows and append exactly 29")
+    old_kernels = re.search(rb"enum class RuleKernel\s*:\s*std::uint8_t\s*\{(.*?)\n\};", lf(before_sources[header]), re.S)
+    new_kernels = re.search(rb"enum class RuleKernel\s*:\s*std::uint8_t\s*\{(.*?)\n\};", lf(current_sources[header]), re.S)
+    if (old_kernels is None or new_kernels is None
+            or re.sub(rb"\s+", b"", new_kernels[1]) != re.sub(rb"\s+", b"", old_kernels[1])
+            + b"RenaissanceExotic,LivingPlant,LivingSpore,LivingCritter,"):
+        raise CompatibilityError("catalogue successor: native kernel ordinals must preserve their prefix and append four bounded kernels")
+    for declaration in (rb"struct MaterialDefinition\s*\{.*?\n\};",
+                        rb"enum class MaterialState\s*:.*?\n\};",
+                        rb"enum class DensityMotion\s*:.*?\n\};",
+                        rb"enum class LateralFlowMode\s*:.*?\n\};"):
+        old_decl = re.search(declaration, lf(before_sources[header]), re.S)
+        new_decl = re.search(declaration, lf(current_sources[header]), re.S)
+        if old_decl is None or new_decl is None or old_decl[0] != new_decl[0]:
+            raise CompatibilityError("catalogue successor: descriptor/state carrier and transport enums must be unchanged")
+    for name in ("native/include/cybersand/precision_storage.hpp", "native/include/cybersand/interaction_rules.hpp"):
+        if lf(current_sources[name]) != lf(before_sources[name]):
+            raise CompatibilityError(f"catalogue successor: retained storage/ordinal owner changed: {name}")
+    return {"from_schema": 1, "to_schema": 2, "retained_material_rows": 132,
+            "appended_ids": list(range(132, 161)), "invalid_id": 10,
+            "retained_pair_rules": 56, "retained_specialized_rules": 19,
+            "material_id_bits": 8, "maximum_write_radius": 2}
+
+
+def catalogue_successor(root: Path, lock: dict, targets: dict[str, str],
+                        repository: Path = ROOT) -> dict:
+    route = CATALOGUE_SUCCESSOR
+    expected = {"predecessor_commit", "source_commit", "inputs_lf_sha256", "record", "issue", "disposition"}
+    if not isinstance(route, dict) or set(route) != expected:
+        raise CompatibilityError("catalogue successor: no complete code-pinned identity checkpoint (Draft/HOLD)")
+    predecessor, commit = route["predecessor_commit"], route["source_commit"]
+    if predecessor != RENAISSANCE_PREDECESSOR:
+        raise CompatibilityError("catalogue successor: predecessor must be the accepted main checkpoint")
+    if type(commit) is not str or not re.fullmatch(r"[0-9a-f]{40}", commit) or commit == predecessor:
+        raise CompatibilityError("catalogue successor: expected a full successor source commit")
+    if type(route["issue"]) is not int or route["issue"] != 807 or route["disposition"] != "Draft/HOLD":
+        raise CompatibilityError("catalogue successor: issue 807 Draft/HOLD is the only admitted disposition")
+    pins = route["inputs_lf_sha256"]
+    if not isinstance(pins, dict) or set(pins) != RENAISSANCE_INPUTS:
+        raise CompatibilityError("catalogue successor: exact protected/generated source inventory required")
+    if (not _is_ancestor(repository, BASELINE, predecessor)
+            or not _is_ancestor(repository, predecessor, commit)
+            or not _is_ancestor(repository, commit, "HEAD")):
+        raise CompatibilityError("catalogue successor: baseline, accepted main and source commit must remain in HEAD ancestry")
+    before = {}
+    for entry in lock["source_locks"]:
+        name = entry["path"]
+        before[name] = _retained_file(repository, predecessor, name)
+        if sha(before[name]) != targets.get(name, entry["lf_sha256"]):
+            raise CompatibilityError(f"catalogue successor: predecessor is not the historically admitted source: {name}")
+    old_route = NATIVE_CAPABILITY_ROUTE
+    if (not isinstance(old_route, dict) or set(old_route.get("inputs_lf_sha256", {})) != NATIVE_CAPABILITY_INPUTS
+            or targets.get(NATIVE_CAPABILITY_CONSUMER) != old_route.get("consumer_lf_sha256")
+            or not _is_ancestor(repository, old_route["source_commit"], predecessor)):
+        raise CompatibilityError("catalogue successor: retained native capability route is not authenticated")
+    old_facts = [old_route["source_commit"], NATIVE_CAPABILITY_CONSUMER, old_route["consumer_lf_sha256"]]
+    for name, expected_sha in old_route["inputs_lf_sha256"].items():
+        before[name] = _retained_file(repository, predecessor, name)
+        if (sha(before[name]) != expected_sha
+                or sha(_retained_file(repository, old_route["source_commit"], name)) != expected_sha):
+            raise CompatibilityError(f"catalogue successor: predecessor changed retained generated source: {name}")
+        old_facts.extend((name, expected_sha))
+    _successor_record(repository, old_route["record"], old_facts)
+    current = {}
+    facts = [predecessor, commit, "807", "Draft/HOLD"]
+    for name, expected_sha in sorted(pins.items()):
+        if type(expected_sha) is not str or not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+            raise CompatibilityError(f"catalogue successor: invalid LF SHA-256 for {name}")
+        if sha(_retained_file(repository, commit, name)) != expected_sha:
+            raise CompatibilityError(f"catalogue successor: pin differs from retained source: {name}")
+        path = root / name
+        if path.is_symlink() or not path.is_file():
+            raise CompatibilityError(f"catalogue successor: required regular source unavailable: {name}")
+        current[name] = path.read_bytes()
+        if sha(current[name]) != expected_sha:
+            raise CompatibilityError(f"catalogue successor: LF source-byte drift: {name}; a further identity checkpoint is required")
+        facts.extend((name, expected_sha))
+        if name in before:
+            facts.append(sha(before[name]))
+    _successor_record(repository, route["record"], facts)
+    identity = successor_facts(before, current)
+    consumers = native_capability_consumers(root)
+    if consumers != [NATIVE_CAPABILITY_CONSUMER]:
+        raise CompatibilityError("catalogue successor: unadmitted native capability consumer(s): " + ", ".join(consumers))
+    # The generated route still projects only these explicit masks. Neither a
+    # new phase nor an ID range may silently grant a capability.
+    catalogue = _catalogue_json(current["materials/catalogue/catalogue.json"])
+    generated = lf(current[NATIVE_CAPABILITY_HEADER]).decode("utf-8")
+    for field, symbol in (("hard_surface", "kHardSurface"), ("granular_support", "kGranularSupport")):
+        words = [0] * 4
+        for row in catalogue["native"]["capabilities"]:
+            if row[field]:
+                words[row["id"] >> 6] |= 1 << (row["id"] & 63)
+        match = re.search(rf"\b{symbol}\s*\{{\{{(.*?)\}}\}};", generated, re.S)
+        actual = [] if match is None else re.findall(r"0x([0-9a-fA-F]{16})ULL", match[1])
+        if [int(word, 16) for word in actual] != words:
+            raise CompatibilityError(f"catalogue successor: generated {field} mask is stale or inferred")
+    return {**identity, "predecessor_commit": predecessor, "source_commit": commit,
+            "input_count": len(pins), "record": route["record"], "issue": 807,
+            "disposition": "Draft/HOLD", "runtime_execution": False}
+
+
 def check(root: Path = ROOT, lock_path: Path | None = None,
           baseline_repository: Path = ROOT, transitions=None) -> dict:
     path = lock_path or root / LOCK
@@ -963,6 +1219,10 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
                                      "do not refresh away a compatibility failure")
     reviewed = REVIEWED_TRANSITIONS if transitions is None else transitions
     targets = admitted_transitions(actual_lock, reviewed, baseline_repository)
+    successor = None
+    authored = root / "materials/catalogue/catalogue.json"
+    if authored.is_file() and _catalogue_json(authored.read_bytes()).get("schema_version") == 2:
+        successor = catalogue_successor(root, actual_lock, targets, baseline_repository)
     current = {}
     for source in actual_lock["source_locks"]:
         name = source["path"]
@@ -971,6 +1231,8 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
         except OSError as exc:
             raise CompatibilityError(f"{name}: required legacy consumer unavailable: {exc}") from exc
         actual = sha(current[name])
+        if successor is not None:
+            continue  # Every source was authenticated at the explicit successor above.
         if name in targets and actual != targets[name]:
             raise CompatibilityError(f"{name}: LF source-byte drift ({source['role']}); expected reviewed "
                                      f"transition target {targets[name]}, got {actual}. "
@@ -990,14 +1252,23 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
                          source.read_bytes()):
                 raise CompatibilityError(f"{source.relative_to(root)}: production/native test imports shadow output; "
                                          "#353-A permits tooling consumers only")
-    capability_route = native_capability_route(root, targets, baseline_repository)
-    return {"status": "PASS", "baseline": BASELINE, "protected_sources": len(SOURCE_ROLES),
+    if successor is None:
+        capability_route = native_capability_route(root, targets, baseline_repository)
+    else:
+        capability_route = {"consumer": NATIVE_CAPABILITY_CONSUMER,
+                            "source_commit": successor["source_commit"],
+                            "fields": ["hard_surface", "granular_support"],
+                            "input_count": len(NATIVE_CAPABILITY_INPUTS), "identity_transition": True,
+                            "record": successor["record"], "issue": 807, "disposition": "Draft/HOLD"}
+    return {"status": "PASS", "baseline": BASELINE,
+            "protected_sources": len(SOURCE_ROLES) if successor else len(LEGACY_SOURCE_ROLES),
             "catalogue_digest": catalogue_digest(current),
             "capability_digest": capability_digest(current["docs/reference/liquid-solver-capability-matrix.json"]),
             "fallback_slush_density": actual_lock["fallback_source_facts"]["slush_density"],
             "reviewed_transitions": copy.deepcopy(list(reviewed)),
             "production_cutover": capability_route is not None,
-            "generated_native_consumer": capability_route, "runtime_execution": False}
+            "generated_native_consumer": capability_route, "identity_successor": successor,
+            "runtime_execution": False}
 
 
 def main(argv: list[str] | None = None) -> int:

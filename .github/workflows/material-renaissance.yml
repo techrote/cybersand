@@ -40,6 +40,10 @@ jobs:
           mkdir -p evidence
           python3 tools/ci/check_ci_provider_policy.py > evidence/provider-policy.json
           python3 tools/material_catalogue/compatibility.py --check > evidence/compatibility.json
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_compatibility.py' -q > evidence/legacy-guard-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_native_capability_guard.py' -q > evidence/capability-guard-tests.log 2>&1
+          python3 -m unittest discover -s tools/material_catalogue -p 'test_catalogue_successor.py' -q > evidence/successor-guard-tests.log 2>&1
+          python3 tools/material_renaissance/test_benchmark.py > evidence/performance-guard-tests.log 2>&1
           python3 tools/material_renaissance/test_delivery.py > evidence/delivery-guards.log 2>&1
           python3 tools/material_renaissance/qualification.py native-build --platform linux --compiler /usr/bin/g++-13 --output build/renaissance-native
           python3 tools/material_renaissance/qualification.py native-run --suite build/renaissance-native --evidence evidence/native
