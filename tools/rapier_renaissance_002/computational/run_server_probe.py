@@ -45,7 +45,7 @@ def cases(profile):
         definitions = [(2,60,4,True,1),(32,30,4,True,1),(32,60,4,True,1),(32,120,4,True,1),
                        (32,60,8,True,1),(32,30,8,True,1),
                        (32,60,4,True,16),(32,60,8,True,16),
-                       (32,30,4,False,1),(32,60,4,False,1),(32,120,4,False,1)]
+                       (32,30,4,False,1),(32,60,4,False,1),(32,120,4,False,1),(32,60,8,False,1)]
         return [{"id":f"{'chain' if connected else 'freefall'}{count}-hz{hz}-iterations{iterations}-tip{tip}",
                  "scenario":"chain","bodies":count,"warmup":2*hz,"steps":5*hz,"fixed_dt":1/hz,
                  "joints_enabled":connected,"solver_iterations":iterations,"tip_mass":tip,"observe_energy":True}

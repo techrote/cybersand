@@ -46,7 +46,7 @@ experiment does not compare equal step counts as equal physical duration.
 | 32-body chain, 30/60/120 Hz, 4 iterations | Temporal resolution at constant solver setting |
 | 32-body chain, 30/60 Hz, 8 iterations | More internal solver work versus more external steps |
 | 32-body chain with mass-16 tip, 60 Hz, 4/8 iterations | Unequal payload challenge and quality/cost tradeoff |
-| 32 disconnected bodies, 30/60/120 Hz, 4 iterations | Freefall integration/energy control with the same static sentinel |
+| 32 disconnected bodies, 30/60/120 Hz, 4 iterations; 60 Hz, 8 iterations | Freefall integration/energy control with the same static sentinel; distinguish numerical integration from pin reaction |
 
 Each case has three shuffled fresh-process repetitions with seed 2002. Settings
 are written to a disposable project before each process starts. The observed
