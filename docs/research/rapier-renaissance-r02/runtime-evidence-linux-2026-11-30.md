@@ -106,6 +106,22 @@ These two moving successes are accidental/narrow permissive JSON behavior, **not
 
 RustBincode failed in both directions for every scenario.
 
+## Separation-ray StateManager boundary
+
+A follow-up sixth scenario ran at R02 source `66aa7ccd2eb58a464e99758fac584f8106e8fd09` in Actions run `46444519275`, artifact `15391507484` (ZIP SHA-256 `b1037aa514115b1ea585720649c8a4ba7c0e8bb5a24cabffc56d29ebe9f47004`).
+
+The intended witness was a non-sleeping dynamic `RigidBody2D` supported only by a `SeparationRayShape2D`, so that StateManager restore could test the upstream-documented loss of Godot Rapier's custom persistent query dispatcher.
+
+Both current patched 0.35.2 and source-built 0.36.1 refuse **before import**:
+
+- RustBincode export: `the enum variant TypedShape::Custom cannot be serialized`;
+- JSON export: the same `TypedShape::Custom` serialization refusal;
+- GodotBase64 fails through the same JSON path.
+
+Thus the direct product-facing result is stronger and earlier than the `world_import` dispatcher caveat: **StateManager cannot currently serialize a world containing a SeparationRayShape2D at all.**
+
+The source-level dispatcher-loss note remains relevant if upstream later adds custom-shape serialization or if an imported snapshot is constructed through another route. Today, however, a separation-ray StateManager checkpoint is simply unsupported and must be refused rather than treated as an exact-runtime capsule.
+
 ## Snapshot size change
 
 | Scenario | 0.35.2 Bincode | 0.36.1 Bincode |
@@ -129,10 +145,10 @@ The byte/schema change exists even where body behavior is unchanged.
 ## Remaining R02 experiments
 
 1. Source-matched Windows current/candidate execution and Windows/Linux comparison.
-2. Direct separation-ray StateManager restore witness for the documented dispatcher-loss path.
+2. If upstream adds custom-shape serialization, re-run the separation-ray restore witness to test the still-documented dispatcher-loss path.
 3. Real CyberSand native/Rapier checkpoint at the manual-step/publication fence, including Water.
 4. ObjectShard M4 live-state projection on its independent Draft branch.
 5. Geometry JSON/GodotBase64 export investigation.
 6. Soft-body continuation only if deformables become an actual CyberSand requirement.
 
-Raw evidence remains in artifact `15389404250`; no result authorizes dependency replacement, persistence changes, Ready promotion or merge.
+Primary raw evidence remains in artifact `15389404250`. Separation-ray refusal evidence is retained in artifact `15391507484` from run `46444519275`, ZIP SHA-256 `b1037aa514115b1ea585720649c8a4ba7c0e8bb5a24cabffc56d29ebe9f47004`. No result authorizes dependency replacement, persistence changes, Ready promotion or merge.

@@ -62,10 +62,19 @@
   },
   "unresolved": [
     "Windows",
-    "separation-ray restore",
     "real CyberSand native/Rapier/Water checkpoint",
     "ObjectShard live continuation",
     "geometry JSON/Base64 export",
-    "soft bodies if adopted"
-  ]
+    "soft bodies if adopted",
+    "separation-ray dispatcher restore only if custom-shape serialization becomes supported"
+  ],
+  "follow_up_separation_ray": {
+    "source_commit": "66aa7ccd2eb58a464e99758fac584f8106e8fd09",
+    "workflow_run": 46444519275,
+    "artifact_id": 15391507484,
+    "artifact_sha256": "b1037aa514115b1ea585720649c8a4ba7c0e8bb5a24cabffc56d29ebe9f47004",
+    "current_0352": "all StateManager export formats refused: TypedShape::Custom cannot be serialized",
+    "candidate_0361": "all StateManager export formats refused: TypedShape::Custom cannot be serialized",
+    "conclusion": "SeparationRayShape2D StateManager checkpoint unsupported before import; dispatcher-loss path remains a source-level future concern if custom-shape serialization is added."
+  }
 }
