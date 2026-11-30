@@ -31,6 +31,7 @@ separates actual source facts, isolated measurements and proposed experiments.
 | [Longitudinal observer review](longitudinal-review.md) | Sampling, reset receipts, association and residency-monitor risks before the long campaign |
 | [Constraint/energy protocol](constraint-energy-protocol.md) | Equal physical duration across timestep, iterations and payload; v3 apparatus |
 | [Multiple-space protocol](multiple-space-protocol.md) | Pool residency, sequential steps, memory scope and teardown controls |
+| [Resource ownership](resource-ownership.md) | Distinct native candidate/resident Worlds and prepared Rapier spaces; accepted persistence and memory-accounting limits |
 | [Interface inventory](interface-inventory.md) | Actual body/proxy getter counts, response semantics and native counter definitions |
 | [Opportunity register](opportunities.md) | Evidence-ranked alternatives, arguments, qualification costs and successor questions |
 | [Independent application review](evidence/application-independent-review.json) | Retained-observation equality and inclusive clock intervals across the principal's 18-run campaign |

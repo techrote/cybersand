@@ -2,6 +2,7 @@
 title: RR002 computational cross-review record
 status: Current
 document-kind: reference
+canonical-for: [rr002-computational-cross-review]
 scope: Independent review of other research lanes and the application qualification framework
 related-documents: [README.md, measured-results.md, wrapper-mutation-source-review.md, ../backend-requirements.md, ../application-protocol.md]
 last-reviewed: 2026-11-30
@@ -270,3 +271,38 @@ Independent unit-cell integration reproduces mass 1,600 and both COM/inertia
 states. The oracle constructs admitted active Cargo states, not a live material
 transport history. The donor remains unmerged M4. Full source reasoning and
 scope are recorded in the [wrapper review](wrapper-mutation-source-review.md).
+
+## Principal synthesis review, 17:24 UTC
+
+The reviewer inspected the computational/application claims in principal commit
+`df497be87` without changing its files. Reviewed SHA-256 values were
+`d8aff37b2e0a0889aee44bdc8837164c2ca26cc777cefabed87881a63c9f7dad`
+for `executive-synthesis.md`,
+`cdce0c86540d09c5e1b16dbbba152b1af70d15caf1a6c30eb7f30562f09f2549`
+for `successor-missions.md`, and
+`affcc596664a669c2aa3c863d7983b95b6b488027a7626db5e02650969b5b03f`
+for `architecture-hypotheses.md`. The JSON register has twelve hypotheses, each
+with all eleven declared assessment axes.
+
+The principal numerical claims agree with retained evidence. In particular,
+512 naturally sleeping bodies have run-median step/readback/packing aggregates
+84/328.5/215 microseconds; these are separate scopes, not additive frame medians.
+The exact 16-by-eight proxy packing control has a 54.5-microsecond median paired
+difference, while the prospective 128-by-eight case has 406.5 microseconds.
+Callback results preserve all selected 24-body/action/Wave traces at fixed
+numerical dt, with a changed completed-step rate and whole-process CPU ratio.
+The synthesis appropriately does not turn that result into a solver-capacity,
+owner-hardware or input-latency claim. The constraint-energy statement retains
+its declared reference-energy denominator and does not equate tighter anchors
+with smaller energy drift.
+
+Two precision improvements were recommended. First, name the prospective cache
+case as **128 bodies with eight proxies each (1,024 total proxies)**, explicitly
+beyond current total-proxy admission, rather than mentioning only 128 bodies.
+Second, distinguish real prepared mechanical spaces from native candidate and
+inactive resident Worlds, and mention the actor-free domain of current native
+persistence when discussing future live mechanical checkpoints. The
+[resource ownership review](resource-ownership.md) provides exact source anchors.
+Neither refinement overturns the principal conclusions. Existing controls still
+do not establish worker oversubscription, GPU completion, practical boat feel,
+or a universal rate/latency acceptance threshold.

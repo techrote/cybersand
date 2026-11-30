@@ -277,11 +277,15 @@ Creation/destruction, stale RIDs, queries, callbacks, failure quarantine and
 repeated reset must remain correct. This is closely related to upstream wrapper
 lifecycle and can be posed to RENAISSANCE-001 without repeating its join repair.
 
-Multiple-space resources are a separate question. Prepared adoption intentionally
-retains the old owner while a private candidate world is checked. Those pools can
-coexist while mostly sleeping. The multiple-space protocol measures residency,
-sequential work and teardown; it does not establish concurrent scheduling or a
-case for removing transactional staging. Future world partitioning would also
+Multiple-space resources are a separate question. Prepared physical adoption
+intentionally retains the old graph while a private `World2D` candidate is checked;
+its native replacement is a separate `World` with a distinct pool lifetime.
+Inactive native areas can also retain their original World and pool, but the
+accepted persistent-area contract is actor-free. The
+[resource ownership review](resource-ownership.md) distinguishes these classes.
+Their pools can coexist without running simultaneously. The multiple-space
+protocol measures residency, sequential work and teardown; it does not establish
+concurrent scheduling or a case for removing transactional staging. Future world partitioning would also
 need cross-world contact, joint, persistence and owner-transfer rules. Chunking
 terrain bodies inside one world already avoids creating a pool per terrain chunk.
 

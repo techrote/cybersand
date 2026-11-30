@@ -3,7 +3,7 @@ title: RR002 longitudinal application apparatus independent review
 status: Current
 document-kind: reference
 canonical-for: [rr002-computational-longitudinal-review]
-scope: Static observer review before the principal's longitudinal campaign; risks are not demonstrated product defects
+scope: Static observer review and subsequent guard verification; risks are not demonstrated product defects
 related-documents: [cross-review.md, callback-review.md, ../application-protocol.md]
 last-reviewed: 2026-11-30
 ---
@@ -118,3 +118,36 @@ as part of experiment identity.
 The existing bounded timeout, explicit worker-join check, strict Godot error-log
 scan and required-procedure completion checks are appropriate guards against
 false-success outputs. They should remain enabled for the long campaign.
+
+## Subsequent source verification
+
+At approximately 17:23 UTC the reviewer re-read the root files while its long
+campaign was running, without executing another runtime or editing root source.
+Root checkout HEAD was `1f6485f57ca8100413c63bf1999de1c625ff6572`; inspected
+file identities were:
+
+| File | SHA-256 |
+|---|---|
+| `tools/rapier_renaissance_002/application_probe.gd` | `47adb29467cfb109576969402508a1fa2a3f6788d02746ce151a52a5084c277c` |
+| `tools/rapier_renaissance_002/run_application.py` | `d3d8d1a628a41089a926b9fce3f04cb987313e78f3b09ec7dfd42078e1b34888` |
+
+The inspected source now counts body actions and refusals only for associated
+batches, retains unassociated counts separately, uses the same immutable
+snapshot for each world/terrain receipt, and fences the Step acknowledgement by
+both the original and current physical epoch. Failed actor selection stops the
+reset procedure. The reset oracle checks peers' rotations and velocities as well
+as positions. The journal header explicitly declares its earlier observation
+scope. Python labels retained-sample spans separately and only emits an
+individual-completion interval distribution at stride one. The process-monitor
+header explicitly records platform availability. These are confirmed source
+changes addressing the corresponding review concerns; they do not independently
+certify the outcome of the still-running long campaign.
+
+The original interpretation limits continue to apply. Finite-state checks in
+the long initial window are sampled, ordinal sample age is not wall-clock
+feedback latency, and external memory/thread samples cannot reveal every brief
+peak. Parent and Godot elapsed clocks have different origins. Requested cycle
+parameters remain available in the raw configuration while the procedure applies
+bounded values; out-of-range requests must not be reported as fully executed.
+Water quantity equality is recorded, not asserted by the reset procedure.
+Those distinctions should remain explicit when the final evidence is reduced.
