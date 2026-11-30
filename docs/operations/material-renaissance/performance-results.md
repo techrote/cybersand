@@ -1,5 +1,7 @@
 # Material Renaissance performance results
 
+**Latest campaign 7: HOLD.** One of 12 unchanged median-throughput gates fails: 2048/four-requested-worker sparse rest retains **94.30842382820159%**, below 95%. Coverage and all state checks pass, with zero tail flags and zero observed material workers in the failed resting case. Runtime publication remains blocked. Earlier local failures and campaign 4 tail HOLD remain recorded.
+
 **HOLD: the complete local matrix has two throughput failures and six tail-review
 flags.** All registered coverage and state-identity checks completed. The failures
 were not caused by missing groups, and they remain failures under the original
@@ -466,3 +468,89 @@ Each `hosted-performance-runN` workspace directory retains the original ZIP,
 decoded completed log, GitHub metadata, independent review and source/cross-run
 receipts. Original hosted artifacts are linked above; supplemental reviews are
 local evidence. No source lease was changed to prepare this appendix.
+
+## Campaign 7: current unchanged-workload throughput failure
+
+**HOLD: the complete campaign fails the original 95% median-throughput gate. Runtime publication remains blocked.** The failed comparison is `sparse_rest`, 2048×2048, four requested workers: median baseline **52,946.3013854 semantic ticks/s**, candidate **49,932.8223119 ticks/s**, retention **94.30842382820159%**. The other 11 median gates pass. There are no strict tail flags, and every source-state, deterministic-repeat and worker-parity check passes. The cause remains unresolved.
+
+### Source, runner and completed coverage
+
+| Item | Campaign 7 |
+| --- | --- |
+| Candidate | `41da04299612101cebc5df9787a697329177d653` |
+| Accepted baseline | `2e8d81dd9510657e537e52a6e9e493e9576bf89c` |
+| Workflow | [Run 46491451278](https://github.com/techrote/cybersand/actions/runs/46491451278), number 7, attempt 1; performance job `142104821357` |
+| Original evidence | [Artifact 15412869458](https://github.com/techrote/cybersand/actions/runs/46491451278/artifacts/15412869458); 268,785-byte ZIP; expiry `2027-02-28T19:05:50Z` |
+| UTC measurement window | 2026-11-30 19:07:03.530869 through 19:23:15.128989 |
+| Hardware and OS | Intel Xeon 6975P-C, four logical CPUs, x86_64; Linux `7.0.0-1018-aws`, glibc 2.39 |
+| Recorded compiler command | `g++-13 -std=c++20 -O2 -pthread`; compiler patch version not printed |
+| Coverage | All 108 processes, 24 groups and 156,672 measured semantic ticks, with the original repeats, sizes, workers, warmups, seed and paired order |
+
+The report disposition is named `GATE_FAILURE_OR_INCOMPLETE_COVERAGE`, but this campaign has **complete coverage**. Its failure is numeric. The independent raw review reproduces every interval sum, throughput, percentile, maximum, summary and gate. The integrated verifier rejects it with `Registered 5 percent throughput or exact identity gate failed`; the eligibility-status reduction returns `HOLD_PERFORMANCE_GATE` and `runtime_publication_eligible: false`.
+
+### All unchanged comparisons
+
+| Workload | Side | Workers | Baseline ticks/s | Candidate ticks/s | Retention | p95 ratio | p99 ratio | Median gate | Tail review |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| sparse_rest | 512 | 1 | 1059445.333 | 1055926.465 | 99.668% | 1.001447 | 0.979196 | PASS | No flag |
+| sparse_rest | 512 | 4 | 965719.094 | 979261.227 | 101.402% | 0.995683 | 0.975278 | PASS | No flag |
+| sparse_rest | 1024 | 1 | 259963.204 | 259560.110 | 99.845% | 1.000379 | 0.990865 | PASS | No flag |
+| sparse_rest | 1024 | 4 | 244021.023 | 243493.301 | 99.784% | 0.991271 | 0.892729 | PASS | No flag |
+| sparse_rest | 2048 | 1 | 53955.383 | 53034.087 | 98.292% | 0.999662 | 1.002519 | PASS | No flag |
+| sparse_rest | 2048 | 4 | 52946.301 | 49932.822 | 94.308% | 0.995781 | 1.026490 | **FAIL** | No flag |
+| active_liquids | 512 | 1 | 121.384 | 123.512 | 101.753% | 0.983462 | 0.982385 | PASS | No flag |
+| active_liquids | 512 | 4 | 246.626 | 245.606 | 99.586% | 0.958656 | 1.000413 | PASS | No flag |
+| active_liquids | 1024 | 1 | 29.806 | 30.340 | 101.793% | 0.981323 | 0.986168 | PASS | No flag |
+| active_liquids | 1024 | 4 | 64.663 | 64.352 | 99.520% | 1.007706 | 1.011407 | PASS | No flag |
+| active_liquids | 2048 | 1 | 7.413 | 7.586 | 102.341% | 0.976138 | 0.974019 | PASS | No flag |
+| active_liquids | 2048 | 4 | 16.244 | 16.221 | 99.861% | 0.999425 | 1.001392 | PASS | No flag |
+
+The failed row has p95 ratio **0.9957809467555481** and p99 ratio **1.0264900662251655**, both below the unchanged 1.10 strict-tail trigger. Throughput uses the sum of every measured interval in each process before taking the median across processes; it is not the inverse of a median tick interval. Passing percentile checks do not cancel the failed throughput gate. All original intervals remain included.
+
+Every sparse-rest measured tick has zero material-cell visits and **zero observed material workers**. Four is the requested worker configuration for the failed comparison. Active workload rows execute material work with their requested one or four workers observed. These are semantic simulation tick rates; they are not application FPS.
+
+### Separately measured new-workload costs
+
+| Workload | Side | Workers | Median ticks/s | p50 ms | p95 ms | p99 ms | Maximum ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| heavy_growth | 512 | 1 | 171.617 | 5.934 | 6.172 | 6.209 | 6.745 |
+| heavy_growth | 512 | 4 | 330.898 | 3.039 | 3.230 | 3.273 | 3.898 |
+| heavy_growth | 1024 | 1 | 42.383 | 23.992 | 24.716 | 24.832 | 25.321 |
+| heavy_growth | 1024 | 4 | 93.232 | 10.807 | 11.626 | 11.761 | 12.267 |
+| heavy_growth | 2048 | 1 | 10.252 | 99.098 | 101.734 | 102.119 | 103.162 |
+| heavy_growth | 2048 | 4 | 23.323 | 43.395 | 44.694 | 45.192 | 46.694 |
+| mature_ecology | 512 | 1 | 165.915 | 6.029 | 6.146 | 6.220 | 6.607 |
+| mature_ecology | 512 | 4 | 354.169 | 2.811 | 2.912 | 3.000 | 4.520 |
+| mature_ecology | 1024 | 1 | 40.864 | 24.498 | 24.842 | 24.929 | 24.996 |
+| mature_ecology | 1024 | 4 | 91.421 | 10.909 | 11.097 | 11.891 | 14.028 |
+| mature_ecology | 2048 | 1 | 10.055 | 99.506 | 100.660 | 100.916 | 101.547 |
+| mature_ecology | 2048 | 4 | 23.288 | 42.912 | 43.470 | 44.509 | 45.102 |
+
+| Workload | Side | Mean / peak active blocks | Resident chunks | Median process-peak RSS range MiB | Final living cells | Final nano cells |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| heavy_growth | 512 | 233.992 / 256 | 35 | 51.145–51.156 | 41,592 | 14,424 |
+| heavy_growth | 1024 | 949.883 / 1024 | 99 | 59.469–59.504 | 166,630 | 57,661 |
+| heavy_growth | 2048 | 3828.305 / 4096 | 323 | 88.211–88.289 | 666,301 | 231,566 |
+| mature_ecology | 512 | 222.500 / 240 | 35 | 51.121–51.172 | 41,325 | 14,691 |
+| mature_ecology | 1024 | 906.812 / 955 | 99 | 59.523–59.531 | 165,555 | 58,736 |
+| mature_ecology | 2048 | 3664.406 / 3855 | 323 | 88.191–88.258 | 661,978 | 235,889 |
+
+Maximum timing is the largest actual tick across all repeats; other timing columns are medians of per-process statistics. RSS is the median of process peaks including setup/maturation, with the range spanning one/four-worker configurations. New workloads have no invented legacy comparator. The original artifact retains all scheduled-core, visit/move, population and individual-interval counters.
+
+All 108 state/activity/population records match campaign 6. Both probe executable hashes and their complete manifest remain identical to campaigns 3–6. Earlier passes remain their own observations and do not replace this source-qualified failure. The original local O3 failures and campaign 4 tail HOLD remain unchanged.
+
+### Original evidence and interpretation limits
+
+| Item | SHA256 |
+| --- | --- |
+| `Original ZIP` | `eb6606ea62ab239abeac06448690164dbdaf766d352a3b0f732d2a4a96f35af5` |
+| `performance.json` | `06b6c6ea54f8fe1b5718ac0311f4cffb9120a68451e170f88fd0eaa4529b0bca` |
+| `performance.runs.jsonl` | `fbb7cd221470c45b96d1e78dcb4b58b736c763e57ba975f2bd2536178b22893a` |
+| `probe-binaries.sha256` | `f3d97c64080e8a3812d8955baf353db7663ce3d65692da77af5419245258b6c3` |
+| `Independent raw review` | `00800f3bc19c32cb92fc395daa212fc54dab1266a872332e2509848edb9630a4` |
+
+This is a standalone GCC 13/O2 World comparison: PhasedInPlace, Current/FreeMass Water, default material profiles, one/four requested workers and `parallel_job_threshold=1`. Shipped Linux/Windows extensions use O3/NDEBUG, with additional `-fno-math-errno` on Linux. These probes do not qualify shipped-extension throughput, Windows runtime throughput, full Workbench frame pacing or owner GPU behavior. The prospective O2 chronology remains recorded above.
+
+The local diagnostic observed existing epoch-reset cost. It did not establish the cause of a candidate throughput shortfall. No cause is assigned to host noise or memory layout. No rerun, changed threshold, removed outlier, pooled estimate or substituted earlier result was used to clear campaign 7. Functional Windows/package qualification is separate from the failed performance gate and cannot promote it to a pass.
+
+Original ZIP, complete raw report and JSONL, decoded completed job log, GitHub metadata and independent reductions remain in `/tmp/material-renaissance-001/hosted-performance-run7`. No leased repository source was edited to prepare this appendix.

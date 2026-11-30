@@ -17,6 +17,20 @@ one narrow existing-material liveness correction. Accepted intake was main
 Rapier work remain separate. This page describes implemented source; execution
 receipts, runtime publication and owner acceptance remain distinct gates.
 
+**Current delivery: functional qualification passed; registered performance remains
+HOLD.** [Campaign 7](https://github.com/techrote/cybersand/actions/runs/46491451278)
+passed source, Linux, Windows and freshly extracted portable-evaluator checks.
+One of twelve unchanged median-throughput gates retained 94.3084%, below the
+registered 95% floor. The overall workflow therefore failed and runtime
+publication was skipped. Physical owner acceptance remains pending.
+
+The [portable Windows evaluator](https://github.com/techrote/cybersand/actions/runs/46491451278/artifacts/15419886101)
+is available for owner evaluation. Extract its entire inner ZIP and run
+**Open Workbench.cmd**. Its exact archive identity and execution boundaries
+appear in the current qualification section below. Candidate binaries are in
+that evaluator and the source-bound artifacts; the repository's tracked runtime
+paths were not promoted.
+
 Start with the [physical evaluation guide](../operations/material-renaissance/owner-evaluation.md).
 The [exotic catalogue](../operations/material-renaissance/exotic-materials.md)
 and [living-pixel contract](material-renaissance-living.md) specify every
@@ -238,6 +252,7 @@ subsequent changes reconcile current fixtures or repair delivery tooling.
 | [4](https://github.com/techrote/cybersand/actions/runs/46475835140) | Source/Linux/atlas passed; initial Windows checkout refused source identity; two performance p99 flags | Canonical checkout pins LF for automatic text; explicit CRLF attributes remain. Both tail flags remain HOLD |
 | [5](https://github.com/techrote/cybersand/actions/runs/46481541522) | Source/Linux/performance and actual Windows native/graphics/atlas passed; package assembly refused eleven frames | The successor requires the seven inherited frames plus exactly four Renaissance scenes, preserving all original image checks |
 | [6](https://github.com/techrote/cybersand/actions/runs/46484050943) | Source/Linux/performance and actual Windows native/graphics/atlas passed; the offline package clone failed source identity | The fresh clone also needs explicit `core.eol=lf`; no portable ZIP or full relocated Lab qualification was produced by this attempt |
+| [7](https://github.com/techrote/cybersand/actions/runs/46491451278) | Source/Linux/Windows and the complete freshly extracted evaluator passed; one registered median-throughput gate failed | Exact owner ZIP qualified; 94.3084% retention remains below 95%; runtime publication skipped; physical owner acceptance pending |
 
 Campaign 6 used source `df087600128c8af038e84cd078b65d66a28f04f2`, tree
 `e142d70037d17c2e7ee505fbc7d9f5b304b0ef24`. Independent review matched all
@@ -259,7 +274,8 @@ The second checkout defect is distinct from the initial runner checkout. Git's
 `core.autocrlf=false` is set. Read-only filter reproduction identifies the same
 seven strictly hashed text paths; explicit LF restores their candidate bytes
 while declared PowerShell/Batch CRLF files remain respected. The verifier is
-unchanged. A corrected clone must pass a new complete qualification campaign.
+unchanged. Campaign 7 subsequently passed the corrected clone and complete
+freshly extracted evaluator, while retaining its separate performance HOLD.
 
 The [complete performance record](../operations/material-renaissance/performance-results.md)
 retains all local and hosted measurements. Campaign 6 passes all 108 process
@@ -275,3 +291,76 @@ finishes, but software frame intervals are not a smooth physical-GPU claim.
 All 29 physical samples and the evolved RAMCACHE capsule match across the
 reviewed Windows/Linux runs. Authored-start saves and scoped evolved-state
 continuation remain separate capabilities.
+
+
+### Current source and delivered evaluator: campaign 7
+
+The qualified source is `41da04299612101cebc5df9787a697329177d653`, tree
+`12b5b1c76c00134ab9fef61b965444db068ef96a`, with Godot
+`4.7.stable.official.5b4e0cb0f`. Closing edits to this page and the performance
+record are documentation-only; they do not reidentify or modify the delivered
+archive or any qualified native/application input.
+
+| Evidence | Verified result |
+|---|---|
+| [Original source artifact](https://github.com/techrote/cybersand/actions/runs/46491451278/artifacts/15414140448) | 192 unfiltered core groups; 17 portable-clone guards; four material suites normally and four under ASan/UBSan |
+| [Original Linux artifact](https://github.com/techrote/cybersand/actions/runs/46491451278/artifacts/15414226874) | All 2,745 execution and 117 native inputs matched; 185 headless and 207 graphical Renaissance checks; separate 391-check RAMCACHE process in each invocation; 4,008/4,030 inherited checks; exact frame contract; three native viscosity profiles; 161-slot atlas |
+| [Original Windows/package artifact](https://github.com/techrote/cybersand/actions/runs/46491451278/artifacts/15419836141) | Four actual native material executables; 207 graphical Renaissance and 391 RAMCACHE checks; exact seven inherited plus four Renaissance frames; native profiles; 161-slot atlas |
+| Fresh portable authoring | Complete isolated Materials Lab UI: 234 checks, zero failures; World Lab UI: 204 checks, zero failures; bundled native authoring tools exercised |
+| Shipped launcher | The exact `Open Workbench.cmd` executed from the fresh writable extraction, with nonce-bound native startup receipt and actual graphical frame |
+| Second fresh extraction | 207 graphical Renaissance checks and 391 scoped RAMCACHE checks; all four ordinary starts loaded and played |
+| Registered performance | **HOLD_PERFORMANCE_GATE**: 11/12 median gates pass; one fails; zero strict tail flags; all source, repeat and worker-parity checks pass |
+| Publication and acceptance | Runtime publisher **skipped**; repository tracked runtimes unpromoted; PR **Draft/HOLD**; owner acceptance **PENDING** |
+
+The delivered inner `CyberSand-Material-Renaissance-Windows.zip` is exactly
+**1,426,212,740 bytes**, SHA256
+`12b528e9f7ec381d86f2ac44ad2eb2beb1437c04e002406bafe97d0ae5c3123e`.
+This identity matches the original Windows fresh-extraction receipt. Its package
+manifest SHA256 is
+`83e67dec04aea39219ba69d8d6a2a0de2c1eb79a2d42b92cae55e463b30d8631`.
+The Windows native DLL SHA256 is
+`e8d1d11196e8b255fbbdfceaf2c3d3485a8120928b3863b279966cb10a0a1487`;
+the Linux native library SHA256 is
+`3abc7ab7ade89105c510a7c4c8d5b931d8e84eeb3f6a1ec22be6860d68fa9c9d`.
+The original Windows evidence ZIP SHA256 is
+`6eff91f727166ee1e1125db1f8ac87aa9a58788379a251f289185c69713def17`.
+The downloadable GitHub artifact is an outer transport archive; the owner ZIP
+identity above belongs to its inner evaluator, not that outer wrapper.
+
+A separate [exact-byte transport run](https://github.com/techrote/cybersand/actions/runs/46503094260)
+split the existing owner ZIP for transfer. Every part and the reassembled archive
+were independently hashed against the original receipt. It did not rebuild,
+repack, requalify or alter the evaluator. The package retains all seven original
+performance files, its explicit HOLD, publication ineligibility and pending
+owner acceptance.
+
+The current performance failure is **2048-square sparse rest with four requested
+workers and zero observed material workers**: baseline median 52,946.3013854
+semantic ticks/s versus candidate 49,932.8223119, or **94.30842382820159%**
+retention. All 108 processes and 156,672 measured semantic ticks are retained.
+The p95/p99 ratios are 0.9957809467555481 and 1.0264900662251655. The cause is
+unresolved. These standalone GCC 13/O2 World probes do not measure the shipped
+O3 extension, application FPS or physical Windows/GPU throughput. Earlier
+passing campaigns do not supersede this failure; earlier local O3 failures and
+campaign 4 tail flags also remain. No threshold, interval or failed attempt was
+removed to enable publication.
+
+The full isolated Lab suites run headlessly and establish automated authoring
+behavior, including real bundled compilation. They do not establish human
+file-picker/focus/DPI or complete visual-layout acceptance. `Open Materials
+Lab.cmd` was not separately invoked; its scene and tests were exercised. The
+fresh evaluator carries the verified source atlas; no separate fresh-extraction
+161-slot rerender is claimed. The principal inspected all four fresh mature
+showcase frames, and the living-material lane reviewed all 22 source/fresh
+Renaissance frames, the source atlas, shipped launcher and both fresh Current
+scene Lab panels. Sparse organisms and early pollen still require pause, zoom
+and Step for physical evaluation.
+
+All 29 physical samples and the evolved RAMCACHE capsule match across the
+reviewed Linux and Windows executions. RAMCACHE continuation is specifically the
+actor-free 512-square, one-worker, FreeMass family; it is not a claim of complete
+evolved-state saving for the 1024-by-512 showcase worlds. The existing owner guide
+keeps authored Save start, native continuation and configuration Revert distinct.
+Main remains untouched, and no Ready promotion or merge is authorized by these
+receipts. Performance resolution and explicit physical owner acceptance remain
+required before acceptance.
