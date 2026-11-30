@@ -13,7 +13,7 @@ bool add_checked(std::int64_t& total, std::int64_t value) {
 // prepared World. Shape slots only own occupancy and contact bins, never an application.
 bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
-        std::int64_t session, std::int64_t epoch) {
+        std::int64_t session, std::int64_t epoch, bool mechanical_mass_updates) {
     constexpr std::int64_t exact_integer_limit = 9'007'199'254'740'991LL;
     const auto proxy_count = states.size() / 17;
     if (session < 1 || session > exact_integer_limit || epoch < 1 || epoch > exact_integer_limit ||
@@ -81,8 +81,15 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         b.half_size = sampled_vec(v[4]*.5,v[5]*.5); b.velocity = sampled_vec(v[6],v[7]); b.angular_velocity=v[8];
         b.mass=v[9]; b.sample_serial=static_cast<int>(v[10]); b.inertia=v[11]; b.friction=v[14]; b.dt=v[15];
         const auto& previous = old.proxies[proxy];
-        if (old.session && (!previous.valid || previous.mass != b.mass || previous.inertia != b.inertia ||
-            previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
+        if (old.session) {
+            if (!previous.valid || previous.friction != b.friction) return false;
+            if (!mechanical_mass_updates && (previous.mass != b.mass || previous.inertia != b.inertia ||
+                old.geometry[proxy] != shape)) return false;
+            // Mechanical owners may change actual mass and COM at a tick boundary,
+            // but proxy topology and physical dimensions remain immutable.
+            if (mechanical_mass_updates && (old.geometry[proxy][2] != shape[2] ||
+                old.geometry[proxy][3] != shape[3])) return false;
+        }
         if (retained.sampled) {
             const int advance = (b.sample_serial - previous.sample_serial + 1'000'000) % 1'000'000;
             if (advance == 0 || advance >= 500'000) return false;
@@ -101,6 +108,13 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 b.com != first.com || b.friction != first.friction || b.dt != first.dt) return false;
             const auto a=r[2]*r[3];
             area+=a; mx+=a*r[0]; my+=a*r[1];
+            if (mechanical_mass_updates && old.session) {
+                const auto& old_part=old.geometry[i];
+                const auto& old_first=old.geometry[owner.first];
+                const auto& first_shape=next.geometry[owner.first];
+                if (std::abs((r[0]-old_part[0])-(first_shape[0]-old_first[0]))>tolerance ||
+                    std::abs((r[1]-old_part[1])-(first_shape[1]-old_first[1]))>tolerance) return false;
+            }
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
             min_y=std::min(min_y,r[1]-r[3]*.5); max_y=std::max(max_y,r[1]+r[3]*.5);
             for (int j=owner.first; j<i; ++j) {
@@ -110,7 +124,8 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             }
         }
         if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance ||
-            (owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
+            (!mechanical_mass_updates && owner.count>1 &&
+             (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
     }
     return true;
 }
@@ -125,7 +140,8 @@ bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& 
         next.proxies.fill({}); next.geometry.fill({});
         next.owners.fill({}); next.owner_of.fill(0);
         next.session = next.epoch = 0;
-        if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
+        if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,
+            mechanical_terrain_ != nullptr)) return false;
         workbench_->sample = next;
         current_bodies_ = next.proxies;
         for (auto& bins : workbench_->bins) bins.fill({});

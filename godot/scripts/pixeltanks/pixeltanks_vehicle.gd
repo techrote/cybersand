@@ -174,6 +174,8 @@ func collision_rects(part_index: int = 0) -> Array[Dictionary]:
 	return result
 
 func register_equipment_bodies(parts: Array[RigidBody2D]) -> void:
+	# Stable assembly registration is common twice per semantic tick.
+	if parts == _equipment_bodies: return
 	var retained_gravity: Dictionary = {}
 	for previous: RigidBody2D in _equipment_bodies:
 		if is_instance_valid(previous) and previous not in parts:
@@ -357,7 +359,7 @@ func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int =
 	var torque: float = 0.0
 	if absf(drive) > 0.001:
 		var target: float = drive * float(definition.target_speed) / radius
-		torque = clampf((target - omega) * float(definition.track_inertia) * 5.0 / float(count), -maximum, maximum)
+		torque = clampf((target - omega) * float(definition.track_inertia) * 12.0 / float(count), -maximum, maximum)
 	if brake:
 		torque = clampf(-omega * float(definition.track_inertia) * 12.0 / float(count), -maximum * 1.6, maximum * 1.6)
 	return torque

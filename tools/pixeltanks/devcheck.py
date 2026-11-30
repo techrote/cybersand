@@ -18,6 +18,7 @@ def main() -> int:
     evidence.mkdir(parents=True, exist_ok=True)
     cases = [
         ("import", ["--headless", "--path", "godot", "--editor", "--quit"], "", 180),
+        ("workshop-parser", ["--headless", "--path", "godot", "--script", "res://scripts/pixeltanks/pixeltanks_workshop.gd", "--check-only"], "", 120),
         ("tracks", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/test_tracks.gd"], "PIXELTANKS_TRACK_REPORT", 900),
         ("equipment", ["--headless", "--path", "godot", "--script", "res://tests/pixeltanks/equipment_mechanics.gd"], "PIXELTANKS_EQUIPMENT_RESULT", 900),
     ]

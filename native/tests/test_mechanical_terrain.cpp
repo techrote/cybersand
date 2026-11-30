@@ -20,7 +20,7 @@ void require(bool condition,const char* label) {
 std::unique_ptr<World> fresh() {
     auto config=std::make_unique<WorldConfig>();
     config->worker_threads=1; config->active_chunk_capacity=16;
-    config->maximum_chunk_count=16;
+    config->maximum_chunk_count=16; config->initial_chunk_reserve=16;
     auto world=std::make_unique<World>(*config);
     world->reserve_region(bounds);
     world->configure_transient_obstacles(bounds);
@@ -101,7 +101,9 @@ void bucket_custody() {
     require(count(*world,Material::Stone)==0 && cargo_count(*terrain,Material::Stone)==1,"single authority while held");
     const auto physical=world->save_physical_state();
     require(!physical.empty(),"World quantity ledger remains serializable with cargo outside");
-    auto recovered=World::restore_physical_state(world->config(),physical);
+    auto recovered=World::restore_physical_state(world->config(),physical,true);
+    require(recovered->granular_arrival_storage_bytes()>0,"mechanical arrival observation reconstructed before saved tick");
+    require(recovered->physical_state_hash()==world->physical_state_hash(),"transient observation does not change persisted cell semantics");
     require(count(*recovered,Material::Stone)==0,"native save does not duplicate external cargo");
     require(terrain->apply(*world,bounds,gather).collected==0,"same source cannot recollect");
     world->set(80,40,Material::Wall);

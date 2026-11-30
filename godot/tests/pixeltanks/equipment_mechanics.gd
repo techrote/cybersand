@@ -127,7 +127,8 @@ func _run_kind(kind: String) -> void:
 				var bucket: RigidBody2D = apparatus.bodies()[apparatus._bucket_index]
 				var mass_before: float = bucket.mass
 				var receipt: Dictionary = {"request_id": int(requests[0].request_id) + 100,
-					"equipment_request_id": requests[0].request_id, "bucket_id": 1, "remaining": 8}
+					"equipment_request_id": requests[0].request_id, "bucket_id": 1, "remaining": 8,
+					"carried_mass": 8.0 * Equipment.CELL_PAYLOAD_MASS}
 				_check(apparatus.accept_material_receipt(receipt), "excavator: valid native receipt admitted")
 				_check(bucket.mass > mass_before and is_equal_approx(bucket.mass - mass_before, 8.0 * Equipment.CELL_PAYLOAD_MASS), "excavator: cargo contributes actual mass")
 				_check(not apparatus.accept_material_receipt(receipt), "excavator: duplicate receipt refused")
@@ -148,7 +149,12 @@ func _run_kind(kind: String) -> void:
 		PhysicsServer2D.body_set_state(payload.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, Transform2D(0.0, initial))
 		PhysicsServer2D.body_set_state(payload.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, Vector2.ZERO)
 		bridge.step()
-		_check(apparatus.attach_grapple(), "crane: hook attaches a real independent rigid body")
+		apparatus.exclude_assembly_bodies(assembly)
+		_check(not apparatus.attach_grapple(), "crane: assembly payload cannot self-attach")
+		var released_assembly: Array[RigidBody2D] = [chassis]
+		released_assembly.append_array(apparatus.bodies())
+		apparatus.exclude_assembly_bodies(released_assembly)
+		_check(apparatus.attach_grapple(), "crane: released payload becomes a valid independent hook target")
 		var before_lift: float = Equipment._pose(payload).origin.y
 		for tick: int in range(180):
 			apparatus.advance({"equipment_axis": Vector3(-0.5, 0.0, 0.0) if tick < 60 else Vector3.ZERO}, 1.0 / 60.0)
@@ -171,11 +177,16 @@ func _run_kind(kind: String) -> void:
 	var initial_distance: float = 0.0
 	if apparatus.refresh_observation().tether.active:
 		initial_distance = Equipment._pose(chassis).origin.distance_to(Vector2(apparatus.refresh_observation().tether.point))
+	var tether_trace: Array[Dictionary] = []
 	for tick: int in range(120):
+		if tick < 4 or tick % 20 == 0:
+			tether_trace.append({"tick": tick, "tether": apparatus.refresh_observation().tether,
+				"chassis": Equipment._pose(chassis).origin,
+				"support": apparatus._attachment_has_support() if not apparatus._tether.is_empty() else false})
 		apparatus.advance({"reel": 1.0}, 1.0 / 60.0)
 		bridge.step()
 	var tether_observation: Dictionary = apparatus.refresh_observation().tether
-	_check(tether_observation.active, kind + ": bounded winch survives retraction")
+	_check(tether_observation.active, kind + ": bounded winch survives retraction / " + str(tether_observation.get("reason", "")))
 	if tether_observation.active:
 		_check(Equipment._pose(chassis).origin.distance_to(Vector2(tether_observation.point)) < initial_distance - 2.0, kind + ": winch force moves chassis toward attachment")
 		_check(float(tether_observation.tension) <= float(specification.tether_max_force), kind + ": winch force cap")
@@ -188,7 +199,7 @@ func _run_kind(kind: String) -> void:
 	rows.append({"kind": kind, "semantic_ticks": tick_count, "wall_ms": elapsed_ms,
 		"body_count": assembly.size(), "joint_count": int(apparatus.refresh_observation().joint_count),
 		"max_pin_anchor_error_cells": maximum_anchor_error, "max_actuator_torque": maximum_torque,
-		"finite": finite})
+		"finite": finite, "tether_before_support_removal": tether_observation, "tether_trace": tether_trace})
 	bridge.shutdown()
 	apparatus.shutdown()
 	_check(apparatus.bodies().is_empty() and int(apparatus.refresh_observation().joint_count) == 0, kind + ": shutdown retires all owned bodies and constraints")

@@ -166,6 +166,9 @@ public:
     [[nodiscard]] Dictionary mechanical_cargo_state() const;
     [[nodiscard]] bool mechanical_restore_cargo(const Dictionary& state);
     [[nodiscard]] bool mechanical_refresh_coupling();
+    [[nodiscard]] bool mechanical_prepare_occupancy(const PackedFloat64Array& states,
+        const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
+        std::int64_t epoch);
     [[nodiscard]] Dictionary diagnostic_snapshot(Vector2i origin, Vector2i size,
                                                   bool include_histogram = false) const;
     [[nodiscard]] Array diagnostic_body_metrics() const;
@@ -347,7 +350,7 @@ private:
     [[nodiscard]] Vector2 spray_droplet_impulse(std::uint16_t body_id) const;
     static bool parse_workbench_sample(WorkbenchSample& out, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
-        std::int64_t session, std::int64_t epoch);
+        std::int64_t session, std::int64_t epoch, bool mechanical_mass_updates = false);
     void prepare_body_coupling(bool resolve_overlaps);
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,

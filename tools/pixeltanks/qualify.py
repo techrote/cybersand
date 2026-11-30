@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Exact-source PixelTanks qualification using the repository process watchdog."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/ci"))
+import run_godot_regressions as runner
+import run_workbench_actor_qualification as custody
+
+FOCUSED = ("pixeltanks_tracks", "pixeltanks_equipment", "pixeltanks_terrain",
+           "pixeltanks_runtime", "pixeltanks_workshop", "pixeltanks_equipment_native")
+REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
+               "test_workbench_physics_play", "test_workbench_actor_composition_native")
+SCRIPTS = dict(zip(FOCUSED, ("test_tracks.gd", "equipment_mechanics.gd", "test_terrain.gd",
+                           "test_runtime.gd", "test_workshop.gd", "equipment_native_terrain.gd")))
+MARKERS = {"pixeltanks_tracks": "PIXELTANKS_TRACK_REPORT ",
+           "pixeltanks_equipment": "PIXELTANKS_EQUIPMENT_RESULT ",
+           "pixeltanks_runtime": "PIXELTANKS_RUNTIME_RESULT ",
+           "pixeltanks_workshop": "PIXELTANKS_WORKSHOP_RESULT ",
+           "pixeltanks_equipment_native": "PIXELTANKS_EQUIPMENT_NATIVE_RESULT "}
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def write(path: Path, value: object) -> None:
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+
+def completion(name: str, output: str) -> dict:
+    if name == "pixeltanks_terrain":
+        rows = re.findall(r"^PIXELTANKS_TERRAIN_RESULT checks=(\d+) failures=(\d+)$", output, re.M)
+        if len(rows) != 1 or int(rows[0][0]) < 20 or int(rows[0][1]) != 0:
+            raise ValueError("Incomplete native terrain assertions")
+        return {"checks": int(rows[0][0]), "failures": 0}
+    if name in MARKERS:
+        prefix = MARKERS[name]
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1 or rows[0].get("failures") != [] or rows[0].get("checks", 0) <= 0:
+            raise ValueError("Incomplete or failed " + name + " assertions")
+        return rows[0]
+    return {}
+
+def verify_report(path: Path, *, require_graphical: bool = False,
+                  required: tuple[str, ...] = FOCUSED) -> dict:
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != "cybersand-pixeltanks-qualification-v1" or report.get("status") != "passed" or report.get("completed") is not True:
+        raise ValueError("Incomplete or failed qualification cannot authorize packaging")
+    names = [row.get("name") for row in report.get("results", [])]
+    if len(names) != len(set(names)) or not {"import", *required}.issubset(names):
+        raise ValueError("Missing or duplicate qualification case")
+    for row in report["results"]:
+        if row.get("status") != "passed" or row.get("returncode") != 0 or not row.get("natural_completion"):
+            raise ValueError("Unsuccessful engine process")
+        log = path.parent / row["log"]
+        if log.resolve().parent != path.parent.resolve() or sha(log) != row.get("log_sha256"):
+            raise ValueError("Original process log identity changed")
+        output = log.read_text(encoding="utf-8", errors="replace")
+        if runner.case_diagnostic_error(row["name"], output, row["returncode"]):
+            raise ValueError("Runtime diagnostic in original process log")
+        if completion(row["name"], output) != row.get("completion", {}):
+            raise ValueError("Assertion receipt differs from original log")
+    if require_graphical:
+        gui = next(row for row in report["results"] if row["name"] == "pixeltanks_workshop")
+        if not gui.get("requires_display") or "--headless" in gui.get("command", []) or gui["completion"].get("headless") is not False:
+            raise ValueError("Actual graphical Workshop qualification is missing")
+    return report
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", type=Path, required=True)
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--package", type=Path)
+    parser.add_argument("--graphical", action="store_true")
+    parser.add_argument("--regressions", action="store_true")
+    parser.add_argument("--case", action="append", choices=FOCUSED + REGRESSIONS)
+    args = parser.parse_args()
+    platform = "windows" if sys.platform == "win32" else "linux"
+    source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    candidate = custody.candidate(args.candidate, platform)
+    project = args.package.resolve() if args.package else ROOT
+    if args.output.exists():
+        raise ValueError("Evidence directory must be new; failed evidence is retained")
+    before = custody.project_inputs()
+    runtime = project / custody.NATIVE[platform]
+    if sha(runtime) != candidate["sha256"] or candidate["source_commit"] != source:
+        raise ValueError("Source and installed native candidate disagree")
+    rapier = json.loads((ROOT / f"godot/addons/godot-rapier2d/runtime-provenance.{platform}.json").read_text())
+    if sha(project / custody.RAPIER[platform]) != rapier["sha256"]:
+        raise ValueError("Installed Rapier differs from retained qualified dependency")
+    package_manifest = custody.verify_package(project, candidate) if args.package else None
+    engine = args.godot.resolve(strict=True)
+    version = subprocess.check_output([str(engine), "--version"], text=True, timeout=30).strip()
+    if version != custody.VERSION:
+        raise ValueError("Engine differs from repository pin")
+    requested = args.case or list(FOCUSED) + (list(REGRESSIONS) if args.regressions else [])
+    if len(requested) != len(set(requested)):
+        raise ValueError("Duplicate test request")
+    available = {case.name: case for case in runner.discover_cases()}
+    cases = [runner.Case("import", ("--editor", "--quit"), 240, 3)]
+    for name in requested:
+        if name in SCRIPTS:
+            graphical = name == "pixeltanks_workshop" and args.graphical
+            flags = ("--script", "res://tests/pixeltanks/" + SCRIPTS[name])
+            if graphical and platform == "windows":
+                flags += ("--rendering-driver", "opengl3_angle")
+            cases.append(runner.Case(name, flags, 1500 if name == "pixeltanks_runtime" else 600, 1, graphical))
+        else:
+            cases.append(available[name])
+    args.output.mkdir(parents=True)
+    report = {"schema": "cybersand-pixeltanks-qualification-v1", "status": "running", "completed": False,
+              "platform": platform, "source_commit": source, "candidate": candidate,
+              "godot_version": version, "godot_sha256": sha(engine), "native_sha256": sha(runtime),
+              "rapier_sha256": rapier["sha256"], "package": package_manifest, "results": [],
+              "owner_physically_qualified": False}
+    report_path = args.output / "qualification.json"
+    previous_root = runner.ROOT
+    runner.ROOT = project
+    failed = False
+    write(report_path, report)
+    try:
+        for case in cases:
+            artifacts = (args.output / (case.name + "-data")).resolve()
+            profile = artifacts / "profile"
+            profile.mkdir(parents=True)
+            env = dict(os.environ, CYBERSAND_PIXELTANKS_OUTPUT=str(artifacts),
+                       CYBERSAND_PIXELTANKS_TRACK_REPORT=str(artifacts / "tracks.json"),
+                       CYBERSAND_SOURCE_REVISION=source, GODOT_SILENCE_ROOT_WARNING="1")
+            env.update({key: str(profile) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME")})
+            row, bad = runner.run_case(str(engine), case, args.output, "pixeltanks", env=env)
+            try:
+                row["completion"] = completion(case.name, (args.output / row["log"]).read_text(encoding="utf-8", errors="replace"))
+            except (ValueError, KeyError, json.JSONDecodeError) as error:
+                row.update(status="failed", completion_error=str(error))
+                bad = True
+            report["results"].append(row)
+            failed |= bad
+            write(report_path, report)
+        if custody.project_inputs() != before:
+            raise ValueError("Qualification source changed while processes ran")
+        if args.package and custody.verify_package(project, candidate) != package_manifest:
+            raise ValueError("Extracted payload changed while processes ran")
+        report.update(status="failed" if failed else "passed", completed=True)
+    except BaseException as error:
+        report.update(status="failed", error=f"{type(error).__name__}: {error}")
+        raise
+    finally:
+        runner.ROOT = previous_root
+        write(report_path, report)
+    print(json.dumps({key: report[key] for key in ("status", "platform", "source_commit", "completed")}))
+    return int(failed)
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -32,12 +32,17 @@ var _message: String = ""
 var _closed: bool = false
 var _tuning: Dictionary = {}
 var _smoke_frames: int = 0
+var _trace: Control
 
 func _ready() -> void:
 	runtime = Runtime.new()
 	add_child(runtime)
 	_build_ui()
 	_open()
+	if not runtime.active() or runtime.failed or not runtime.last_error.is_empty():
+		push_error("PixelTanks startup refused: "+runtime.last_error)
+		if "--pixeltanks-smoke" in OS.get_cmdline_user_args(): get_tree().quit(1)
+		return
 	print("PIXELTANKS_WORKSHOP_READY")
 	if "--pixeltanks-smoke" in OS.get_cmdline_user_args():
 		_smoke_frames = 120
@@ -139,6 +144,10 @@ func _build_ui() -> void:
 	_telemetry.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_telemetry.bbcode_enabled = true
 	side.add_child(_telemetry)
+	_trace = Control.new()
+	_trace.custom_minimum_size = Vector2(300,72)
+	_trace.draw.connect(_draw_trace)
+	side.add_child(_trace)
 
 	_label(side,"Parameters apply on rebuild",14)
 	for item: Array in [["chassis_mass","Mass",0.25,40.0,0.25],["spring_stiffness","Spring",5.0,1000.0,5.0],
@@ -253,6 +262,10 @@ func _input_state() -> Dictionary:
 	return action
 
 func _physics_process(_delta: float) -> void:
+	if _smoke_frames > 0 and (runtime == null or not runtime.active() or runtime.failed):
+		push_error("PixelTanks smoke failed: "+str(runtime.last_error if runtime != null else "no runtime"))
+		get_tree().quit(1)
+		return
 	if runtime == null or not runtime.active() or runtime.failed or runtime.paused: return
 	_slow_credit += 0.25 if _slow else 1.0
 	if _slow_credit < 1.0: return
@@ -299,7 +312,27 @@ func _process(delta: float) -> void:
 		float(v.get("motor_torque",0.0)),float(v.get("normal_load_estimate",0.0)),
 		state.body_count,state.collider_count,state.step_ms,state.native_ms,state.physics_ms,state.collider_ms,
 		int(totals.get("moved",0)),int(totals.get("collected",0)),int(totals.get("released",0))]
+	var tether: Dictionary = e.get("tether",{})
+	_telemetry.text += "\n\n[b]Equipment / "+str(e.get("kind","none"))+"[/b]\njoints %d | bucket %d cells\nwinch %.1f / %.1f length\nterrain tools %.2f ms | crop %.2f ms\nGodot allocated %.1f MiB" % [int(v.get("joint_count",0))+int(e.get("joint_count",0)),int(e.get("bucket_cells",0)),float(tether.get("tension",0.0)),float(tether.get("length",0.0)),state.material_ms,state.crop_ms,state.memory_static_bytes/1048576.0]
+	for actuator: Dictionary in e.get("actuators",[]):
+		_telemetry.text += "\n%s: %.2f → %.2f | τ %.1f" % [str(actuator.name),float(actuator.angle),float(actuator.target),float(actuator.applied_torque)]
 	_map.queue_redraw()
+	_trace.queue_redraw()
+
+func _draw_trace() -> void:
+	_trace.draw_rect(Rect2(Vector2.ZERO,_trace.size),Color("#182c37"))
+	_trace.draw_string(ThemeDB.fallback_font,Vector2(6,13),"600 steps · speed / slip",HORIZONTAL_ALIGNMENT_LEFT,280,10,Color("#b4ced2"))
+	if runtime == null or runtime.history.size() < 2: return
+	var speed := PackedVector2Array()
+	var slip := PackedVector2Array()
+	for i: int in range(runtime.history.size()):
+		var sample: Dictionary = runtime.history[i]
+		var x: float = 4.0+float(i)/maxi(1,runtime.history.size()-1)*(_trace.size.x-8.0)
+		var velocity: Vector2 = sample.get("velocity",Vector2.ZERO)
+		speed.append(Vector2(x,65.0-clampf(velocity.length()/80.0,0.0,1.0)*45.0))
+		slip.append(Vector2(x,65.0-clampf(absf(float(sample.get("slip",0.0))),0.0,1.0)*45.0))
+	_trace.draw_polyline(speed,Color("#f6cd66"),1.0)
+	_trace.draw_polyline(slip,Color("#72c5d2"),1.0)
 
 func _content_rect() -> Rect2:
 	var scale_factor: float = minf(_canvas.size.x/960.0,_canvas.size.y/540.0)

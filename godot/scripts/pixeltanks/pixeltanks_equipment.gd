@@ -25,11 +25,13 @@ var _constraints: Array[Joint2D] = []
 var _rotary: Array[Dictionary] = []
 var _legs: Array[Dictionary] = []
 var _excluded: Array[RID] = []
+var _collision_peers: Array[WeakRef] = []
 var _requests: Array[Dictionary] = []
 var _last_receipt: Dictionary = {}
 var _bucket_id: int = 1
 var _bucket_index: int = -1
 var _bucket_count: int = 0
+var _bucket_mass: float = 0.0
 var _request_serial: int = 0
 var _receipt_serial: int = -1
 var _tool_clock: float = 0.0
@@ -250,11 +252,30 @@ func collision_rects(part_index: int = 0) -> Array[Dictionary]:
 
 
 func exclude_assembly_bodies(assembly: Array[RigidBody2D]) -> void:
-	for body: RigidBody2D in assembly:
-		if not is_instance_valid(body):
+	# Replacement semantics: a released load must become a valid target again.
+	var current: Array[RigidBody2D] = []
+	if is_instance_valid(_chassis):
+		current.append(_chassis)
+	for body: RigidBody2D in _parts + assembly:
+		if is_instance_valid(body) and body not in current:
+			current.append(body)
+	var next_rids: Array[RID] = []
+	for body: RigidBody2D in current:
+		next_rids.append(body.get_rid())
+	if next_rids == _excluded and not _collision_peers.is_empty():
+		return
+	for reference: WeakRef in _collision_peers:
+		var previous: Variant = reference.get_ref()
+		if not is_instance_valid(previous) or not previous is RigidBody2D or previous in current:
 			continue
-		if not _excluded.has(body.get_rid()):
-			_excluded.append(body.get_rid())
+		for part: RigidBody2D in _parts:
+			if is_instance_valid(part) and part != previous:
+				part.remove_collision_exception_with(previous)
+				previous.remove_collision_exception_with(part)
+	_excluded = next_rids
+	_collision_peers.clear()
+	for body: RigidBody2D in current:
+		_collision_peers.append(weakref(body))
 		for part: RigidBody2D in _parts:
 			if body != part:
 				body.add_collision_exception_with(part)
@@ -565,12 +586,17 @@ func accept_material_receipt(receipt: Dictionary) -> bool:
 	var serial: int = int(identity)
 	if serial <= _receipt_serial or serial > _request_serial:
 		return false
-	if receipt.has("remaining") and not _finite_integer(receipt.remaining, 0, 4096):
-		return false
+	if receipt.has("remaining"):
+		if not _finite_integer(receipt.remaining, 0, 4096) or not _finite_number(receipt.get("carried_mass")):
+			return false
+		var cargo_mass: float = float(receipt.carried_mass)
+		if cargo_mass < 0.0 or cargo_mass > 10000.0 or (int(receipt.remaining) == 0 and cargo_mass != 0.0) or (int(receipt.remaining) > 0 and cargo_mass <= 0.0):
+			return false
 	_receipt_serial = serial
 	_last_receipt = receipt.duplicate(true)
 	if receipt.has("remaining"):
 		_bucket_count = int(receipt.remaining)
+		_bucket_mass = float(receipt.carried_mass)
 		_update_bucket_mass()
 	return true
 
@@ -581,7 +607,7 @@ func _update_bucket_mass() -> void:
 	var body: RigidBody2D = _parts[_bucket_index]
 	var old_mass: float = body.mass
 	var old_inertia: float = body.inertia
-	var new_mass: float = _base_masses[_bucket_index] + float(_bucket_count) * CELL_PAYLOAD_MASS
+	var new_mass: float = _base_masses[_bucket_index] + _bucket_mass
 	var new_inertia: float = new_mass * _sizes[_bucket_index].length_squared() / 12.0
 	# Inelastic loading approximation: collected native grains do not have a
 	# rigid velocity state. Addition preserves the preceding bucket momentum.
@@ -616,8 +642,8 @@ func refresh_observation() -> Dictionary:
 		"outriggers_deployed": _outriggers_deployed, "outriggers": legs, "tether": tether,
 		"grapple_attached": not _grapple.is_empty(),
 		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
-		"bucket_mass_estimate": float(_bucket_count) * CELL_PAYLOAD_MASS,
-		"bucket_mass_units": "model mass; 0.025 per stored granular cell",
+		"bucket_mass_estimate": _bucket_mass,
+		"bucket_mass_units": "native density-model mass; not SI",
 		"force_units": "model mass * cells / second squared",
 		"joint_load_semantics": "applied actuator torque; solver reaction load unavailable",
 		"pending_material_requests": _requests.size(), "last_material_receipt": _last_receipt.duplicate(true)}
@@ -638,7 +664,7 @@ func export_state() -> Dictionary:
 			"velocity": [velocity.x, velocity.y], "angular_velocity": _omega(body)})
 	return {"version": VERSION, "kind": str(_spec.get("kind", "none")), "parts": parts,
 		"targets": targets, "leg_targets": leg_targets, "outriggers_deployed": _outriggers_deployed,
-		"bucket_id": _bucket_id, "bucket_cells": _bucket_count,
+		"bucket_id": _bucket_id, "bucket_cells": _bucket_count, "bucket_mass": _bucket_mass,
 		"tether_restore": "released", "grapple_restore": "released", "held_controls": "cleared"}
 
 
@@ -673,6 +699,10 @@ func restore_state(state: Dictionary) -> Error:
 			return ERR_INVALID_DATA
 	if not state.get("outriggers_deployed", false) is bool or not _finite_integer(state.get("bucket_cells"), 0, 4096) or not _finite_integer(state.get("bucket_id"), _bucket_id, _bucket_id):
 		return ERR_INVALID_DATA
+	if not _finite_number(state.get("bucket_mass")) or float(state.bucket_mass) < 0.0 or float(state.bucket_mass) > 10000.0:
+		return ERR_INVALID_DATA
+	if (int(state.bucket_cells) == 0 and float(state.bucket_mass) != 0.0) or (int(state.bucket_cells) > 0 and float(state.bucket_mass) <= 0.0):
+		return ERR_INVALID_DATA
 	# Validate first. The host must restore the native-owned bucket separately.
 	for index: int in range(parts.size()):
 		var row: Dictionary = parts[index]
@@ -688,9 +718,10 @@ func restore_state(state: Dictionary) -> Error:
 		_legs[index].target = float(leg_targets[index])
 	_outriggers_deployed = bool(state.get("outriggers_deployed", false))
 	_bucket_count = int(state.get("bucket_cells", 0))
+	_bucket_mass = float(state.bucket_mass)
 	# Saved velocities already describe a loaded bucket. Avoid loading twice.
 	if _bucket_index >= 0:
-		_parts[_bucket_index].mass = _base_masses[_bucket_index] + _bucket_count * CELL_PAYLOAD_MASS
+		_parts[_bucket_index].mass = _base_masses[_bucket_index] + _bucket_mass
 		_parts[_bucket_index].inertia = maxf(0.01, _parts[_bucket_index].mass * _sizes[_bucket_index].length_squared() / 12.0)
 	detach_tether("released_on_restore")
 	detach_grapple()
@@ -726,6 +757,7 @@ func shutdown() -> void:
 	_part_names.clear()
 	_base_masses.clear()
 	_excluded.clear()
+	_collision_peers.clear()
 	_chassis = null
 	_space = RID()
 	configured = false

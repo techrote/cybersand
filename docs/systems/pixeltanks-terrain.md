@@ -197,3 +197,42 @@ and 4096×2048.
 A successful allocation/crop test is not a large-world traversal, rendering
 performance, machine stability or physical owner acceptance result. Those
 claims require the integrated Workshop and packaged Windows evaluator.
+
+
+## Mechanical body sampling
+
+The ordinary Workbench roster remains immutable. Only a World explicitly
+constructed with `mechanical_world=true` accepts changes to mass, inertia and
+COM-relative proxy centers at a native tick boundary. Dimensions, body ownership,
+proxy count, friction and relative physical proxy placement stay fixed. A roster
+rebuild still requires `mechanical_refresh_coupling()` before publishing the new
+session.
+
+The owner uses this order:
+
+1. Advance controls and powered equipment; sample actual Rapier body states.
+2. Call `mechanical_prepare_occupancy` with COM-relative local geometry. This
+   publishes a current occupancy mask but does not move cells, consume the sample
+   serial, alter previous body poses or measure forces.
+3. Apply bounded terrain requests and acknowledge actual bucket mass receipts.
+4. Repack the same unpublished sample serial with the updated actual mass.
+5. Call `prepare_workbench_coupling` once. It reconciles overlap and measures
+   cellular response using the final mass and current material state.
+6. Execute the native tick, apply its accepted response, then step Rapier.
+
+This prevents repeating an overlap displacement to correct a stale mass sample.
+A body-origin proxy center is invalid when the COM has moved: the adapter must
+publish `rectangle.center - direct.center_of_mass_local`. Native validation
+checks the reconstructed world-space center. Staging is refused after final
+physical preparation for the same native tick.
+
+The Godot terrain witness checks staged occupancy without material movement,
+source-mask protection, changed cargo mass on the same unpublished serial,
+trimmed COM on the next tick, exact conservation and continued refusal of dynamic
+mass in an ordinary Workbench World.
+
+CYPS import into a mechanical Workbench World reconstructs granular arrival
+observation on the unexposed candidate before its saved tick is restored. This
+keeps LA-SELECTIVE event sampling active after reopen. Transient contact history
+starts cold; it is not a claim of bit-identical Rapier continuation. Ordinary
+native imports retain their previous observer configuration by default.

@@ -21,6 +21,51 @@ func count_material(world: Variant, material: int) -> int:
 		if value == material: count += 1
 	return count
 
+func sample(serial: int, mass: float = 2.0, offset: float = 0.0) -> Dictionary:
+	return {"states":PackedFloat64Array([1,50,50,0,8,8,0,0,0,mass,serial,64,50+offset,50,0.6,1.0/60.0,1]),
+		"geometry":PackedFloat64Array([-offset,0,8,8]),
+		"bodies":[{"id":1,"first_proxy":1,"count":1,"instance_id":1,"generation":1,
+			"budget":20.0,"gravity":40.0,"external_drive":false}]}
+
+func prepare(world: Variant, value: Dictionary) -> bool:
+	return bool(world.prepare_workbench_coupling(value.states,value.geometry,value.bodies,1,1,true))
+
+func qualify_dynamic_coupling(options: Dictionary) -> void:
+	var target: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	expect(target.diagnostic_reset(options),"dynamic mass target constructed")
+	expect(target.diagnostic_fill_rect(Vector2i(50,50),Vector2i.ONE,2),"masked grain seeded")
+	var first := sample(1,2.0,2.0)
+	expect(target.mechanical_prepare_occupancy(first.states,first.geometry,first.bodies,1,1),
+		"current COM-relative mask staged before material tools")
+	expect(int(target.stored_material_at(50,50))==2 and int(target.rigid_body_id_at(50,50))==1,
+		"staging creates occupancy without displacing stored grain")
+	var refused: Dictionary = target.mechanical_terrain_command({"kind":"collect","origin":Vector2i(50,50),
+		"request_id":1,"radius":0,"max_cells":1,"bucket_id":1})
+	expect(int(refused.get("collected",-1))==0,"fresh body mask protects equipment source")
+	var loaded := sample(1,4.0,2.0)
+	expect(prepare(target,loaded),"same staged serial admits updated mass for one physical preparation")
+	var first_packet: Dictionary = target.workbench_coupling_results()
+	expect(bool(first_packet.get("valid",false)) and is_equal_approx(float(first_packet.rows[0].mass),4.0),
+		"coupling response samples loaded actual mass")
+	expect(count_material(target,2)==1,"one overlap reconciliation conserves grain")
+	expect(not target.mechanical_prepare_occupancy(loaded.states,loaded.geometry,loaded.bodies,1,1),
+		"tools cannot restage after physical preparation in same native tick")
+	expect(target.simulation_tick(),"dynamic mass semantic tick")
+	var trimmed := sample(2,5.0,-3.0)
+	expect(target.mechanical_prepare_occupancy(trimmed.states,trimmed.geometry,trimmed.bodies,1,1),
+		"next tick admits changed ballast and COM")
+	expect(prepare(target,trimmed),"COM-relative geometry republished with unchanged physical shape")
+	var wrong := sample(3,5.0,-3.0)
+	wrong.geometry[0] = 0.0
+	expect(not prepare(target,wrong),"body-origin geometry with displaced COM refused")
+	var ordinary: Variant = ClassDB.instantiate("CyberNativeCellWorld")
+	var ordinary_options: Dictionary = options.duplicate()
+	ordinary_options.erase("mechanical_world")
+	expect(ordinary.diagnostic_reset(ordinary_options),"ordinary Workbench target constructed")
+	expect(prepare(ordinary,sample(1)),"ordinary immutable physical roster admitted")
+	expect(ordinary.simulation_tick(),"ordinary semantic tick")
+	expect(not prepare(ordinary,sample(2,4.0)),"ordinary Workbench mass immutability retained")
+
 func _run() -> void:
 	if not ClassDB.class_exists("CyberNativeCellWorld"):
 		expect(false,"source-matched native class available")
@@ -63,6 +108,7 @@ func _run() -> void:
 	var invalid: Dictionary = world.mechanical_terrain_command({"kind":"push","origin":Vector2i(32,90),
 		"request_id":999,"radius":"3","max_cells":4})
 	expect(not bool(invalid.get("ok",true)) and not world.has_failed(),"invalid type refuses without poisoning World")
+	expect(world.simulation_tick(),"post-tick native material continuation captured")
 	var cargo := terrain.cargo_state()
 	expect(int(cargo.get("schema",0))==1 and cargo.parcels.size()==20,"bounded cargo state captured")
 	var bridge: Variant = ClassDB.instantiate("CyberDemoBridge")
@@ -72,6 +118,8 @@ func _run() -> void:
 	expect(restored.diagnostic_reset(options),"restore target configured")
 	expect(bridge.import_physical_state(restored,bytes),"native physical state imported")
 	expect(restored.mechanical_refresh_coupling(),"transient mask field safely reconstructed")
+	expect(int(restored.workbench_coupling_results().get("arrival_storage_bytes",0))>0,
+		"post-tick continuation retains selective granular arrival observation")
 	expect(restored.mechanical_restore_cargo(cargo),"cargo ownership restored")
 	expect(not restored.mechanical_restore_cargo(cargo),"cargo import cannot duplicate held material")
 	var restored_cargo: Dictionary = restored.mechanical_cargo_state()
@@ -80,6 +128,7 @@ func _run() -> void:
 	var restored_crop: Dictionary = restored.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
 	var source_crop: Dictionary = world.mechanical_terrain_snapshot(Vector2i.ZERO,Vector2i(256,128))
 	expect(restored_crop.cells==source_crop.cells,"complete compact canvas identity preserved")
+	qualify_dynamic_coupling(options)
 	# Actual allocation and probing at both principal canvas shapes.
 	# This is a native storage witness, not a traversal/performance pass.
 	expect(not world.diagnostic_reset({"extent":Vector2i(8192,1024),"telemetry":false}),

@@ -5,7 +5,7 @@ const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
 const Equipment = preload("res://scripts/pixeltanks/pixeltanks_equipment.gd")
 const Terrain = preload("res://scripts/pixeltanks/pixeltanks_terrain.gd")
 const Worlds = preload("res://scripts/pixeltanks/pixeltanks_worlds.gd")
-const Bridge = preload("res://scripts/workbench_physics_bridge.gd")
+const Bridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
 const DT: float = 1.0/60.0
 const HISTORY_LIMIT: int = 600
 const RECTANGLE_CAP: int = 32768
@@ -48,6 +48,7 @@ var _last_render_usec: int = 0
 var _run_started_usec: int = 0
 var _run_steps: int = 0
 var _topology_dirty: bool = false
+var _adopted_container: Node
 
 func configure(value: Dictionary) -> bool:
 	if not is_inside_tree(): return _refuse("Workshop needs a scene owner.")
@@ -136,9 +137,12 @@ func _rebuild_body_map() -> bool:
 	_bodies.append_array(equipment.bodies())
 	_sizes = vehicle.body_sizes()
 	_sizes.append_array(equipment.body_sizes())
-	equipment.exclude_assembly_bodies(_bodies)
-	if vehicle.has_method("register_equipment_bodies"):
-		vehicle.register_equipment_bodies(equipment.bodies())
+	var own_bodies: Array[RigidBody2D] = vehicle.assembly_bodies()
+	own_bodies.append_array(equipment.bodies())
+	equipment.exclude_assembly_bodies(own_bodies)
+	var assembly_equipment: Array[RigidBody2D] = equipment.bodies()
+	assembly_equipment.append_array(equipment.attached_payload_bodies())
+	vehicle.register_equipment_bodies(assembly_equipment)
 	bridge = Bridge.new()
 	if bridge.initialize(viewport.world_2d.space,_bodies,_sizes) != OK:
 		_fail("Rapier body admission refused.")
@@ -154,6 +158,9 @@ func _rebuild_body_map() -> bool:
 		owner_definitions.append({"instance_id":i+1,"workbench_options":{"budget":20.0,"response":"LA-SELECTIVE"}})
 	if bridge.configure_instances(owner_definitions,owners,1) != OK:
 		_fail("Cellular body ownership admission refused.")
+		return false
+	if not world.mechanical_refresh_coupling():
+		_fail("Mechanical occupancy reconstruction refused.")
 		return false
 	_topology_dirty = false
 	_terrain_revision = -1
@@ -189,14 +196,17 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	vehicle.register_equipment_bodies(assembly_equipment)
 	vehicle.advance(input,DT,Callable(terrain,"probe"))
 	equipment.advance(input,DT)
+	assembly_equipment = equipment.bodies()
+	assembly_equipment.append_array(equipment.attached_payload_bodies())
+	vehicle.register_equipment_bodies(assembly_equipment)
 	if _topology_dirty and not _rebuild_body_map(): return observation()
 	var drives: Array[bool] = []
 	drives.resize(_bodies.size())
 	drives.fill(absf(float(input.get("drive",0.0))) > 0.001 or bool(input.get("tool",false)))
-	var sample: Dictionary = bridge.pack_sample(drives)
-	if sample.is_empty() or not world.prepare_workbench_coupling(sample.states,sample.geometry,
-			sample.bodies,sample.session,sample.epoch,true):
-		_fail("Native mechanical sample refused.")
+	var preview: Dictionary = bridge.preview_sample(drives)
+	if preview.is_empty() or not world.mechanical_prepare_occupancy(preview.states,preview.geometry,
+			preview.bodies,preview.session,preview.epoch):
+		_fail("Native mechanical occupancy refused.")
 		return observation()
 	var material_start: int = Time.get_ticks_usec()
 	for receipt: Dictionary in terrain.apply_requests(equipment.material_requests()):
@@ -206,11 +216,24 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 	terrain.apply_track_contacts(contacts,float(input.get("drive",0.0)),
 		float(vehicle_before.get("effective_gravity_multiplier",1.0)))
 	_last_material_usec = Time.get_ticks_usec()-material_start
+	# Cargo receipts change mass, inertia and velocity before final sampling.
+	var sample: Dictionary = bridge.pack_sample(drives)
+	if sample.is_empty() or not world.prepare_workbench_coupling(sample.states,sample.geometry,
+			sample.bodies,sample.session,sample.epoch,true):
+		_fail("Native mechanical sample refused.")
+		return observation()
 	if not bool(world.simulation_tick()):
 		_fail("Native tick failed: "+str(world.get_last_tick_error()))
 		return observation()
 	_snapshot_serial += 1
 	bridge.apply_packet(_snapshot_serial,world.workbench_coupling_results())
+	if not bool(bridge.last_application.get("accepted",false)):
+		_fail("Cellular response refused: "+str(bridge.last_application.get("refusal","unknown")))
+		return observation()
+	for result: Dictionary in bridge.last_application.get("bodies",[]):
+		if result.has("refusal"):
+			_fail("Synchronous body response refused: "+str(result.refusal))
+			return observation()
 	if not _sync_terrain(): return observation()
 	bridge.step()
 	vehicle.complete_step()
@@ -230,7 +253,7 @@ func step(input: Dictionary = {}, manual: bool = false) -> Dictionary:
 		"step_ms":_last_step_usec/1000.0,"native_ms":state.native_ms,
 		"physics_ms":state.physics_ms,"contacts":state.vehicle.get("contact_count",0),
 		"slip":state.vehicle.get("slip_ratio",0.0),
-		"winch":state.equipment.get("tether_tension",0.0)})
+		"winch":state.equipment.get("tether",{}).get("tension",0.0)})
 	if history.size() > HISTORY_LIMIT: history.pop_front()
 	vehicle.queue_redraw()
 	equipment.queue_redraw()
@@ -352,6 +375,17 @@ func restore_state(state: Dictionary) -> bool:
 	if admitted: admitted = candidate.world.mechanical_restore_cargo(state.get("cargo",{}))
 	if admitted: admitted = candidate.vehicle.restore_state(state.get("vehicle",{}))
 	if admitted: admitted = candidate.equipment.restore_state(state.get("equipment",{})) == OK
+	if admitted:
+		var cargo: Dictionary = candidate.world.mechanical_cargo_state()
+		var bucket: Dictionary = candidate.equipment.export_state()
+		var stored_count: int = -1
+		var stored_mass: float = -1.0
+		for bank: Dictionary in cargo.get("buckets",[]):
+			if int(bank.get("bucket_id",-1)) == int(bucket.get("bucket_id",-2)):
+				stored_count = int(bank.get("remaining",-1))
+				stored_mass = float(bank.get("carried_mass",-1.0))
+		admitted = bool(cargo.get("ok",false)) and stored_count == int(bucket.get("bucket_cells",-2)) \
+			and is_equal_approx(stored_mass,float(bucket.get("bucket_mass",-2.0)))
 	if admitted: admitted = candidate._rebuild_body_map()
 	if not admitted:
 		candidate.close()
@@ -364,10 +398,10 @@ func restore_state(state: Dictionary) -> bool:
 		candidate.free()
 		return _refuse("Restored collider state refused.")
 
-	# Transfer admitted owners only after all native and mechanical validation.
+	# Keep the admitted viewport in its original tree. Reparenting would
+	# invoke body exit callbacks and retire the just-validated assembly.
 	close()
-	candidate.remove_child(candidate.viewport)
-	add_child(candidate.viewport)
+	_adopted_container = candidate
 	world = candidate.world
 	viewport = candidate.viewport
 	vehicle = candidate.vehicle
@@ -400,7 +434,7 @@ func restore_state(state: Dictionary) -> bool:
 	candidate.terrain = null
 	candidate.bridge = null
 	candidate._bodies = []
-	candidate.free()
+	_render_revision = -1
 	set_view(state.get("view",Rect2i(0,0,512,288)))
 	refresh_render(true)
 	return true
@@ -411,6 +445,8 @@ func close() -> void:
 	if is_instance_valid(equipment): equipment.shutdown()
 	if is_instance_valid(vehicle): vehicle.shutdown()
 	if is_instance_valid(viewport): viewport.free()
+	if is_instance_valid(_adopted_container): _adopted_container.free()
+	_adopted_container = null
 	world = null
 	vehicle = null
 	equipment = null

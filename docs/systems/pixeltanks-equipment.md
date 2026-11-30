@@ -51,7 +51,9 @@ The host includes all equipment bodies in the shared bridge before starting
 the session. Equipment reports sizes and native proxy rectangles in that same
 order. The vehicle controller owns assembly-wide effective gravity. It should
 include attached_payload_bodies() when treating a hooked independent payload as
-part of the selected assembly. Equipment never repeats Pump/Unweight itself.
+part of the selected assembly. Equipment never repeats Pump/Unweight itself. Collision and query exclusions are
+replaced from the current connected assembly. Releasing a payload removes its
+old equipment collision exceptions and makes it available to the hook again.
 
 ## Actuation and observation
 
@@ -93,9 +95,9 @@ the preserved equipment_request_id when the host assigns a separate global
 native request_id. Duplicate or future equipment receipts are refused. Persistence must
 reconstruct the matching native cargo before accepting equipment body state.
 
-Collected cargo adds actual bucket mass and geometric inertia using an explicit
-model value of 0.025 mass per cell. This is uniform cargo mass, not a physical
-density measurement. Collection applies an inelastic loading approximation to
+Collected cargo adds actual bucket mass and geometric inertia using the native
+receipt's carried_mass, derived from the material density model (Sand is 0.025
+mass per cell). This is simulation mass, not a physical density measurement. Collection applies an inelastic loading approximation to
 preserve the preceding bucket momentum. Release keeps retained-part velocity
 unchanged. Native powder has no equivalent continuous momentum carrier, so full
 continuum momentum conservation across collection/release is not claimed.
@@ -125,7 +127,7 @@ multi-link crane cable or an opposed-jaw contact grapple.
 ## Persistence and lifecycle
 
 Equipment exports its kind, body poses and velocities, actuator targets,
-outrigger targets/deployment and native bucket identity/count. Restore validates
+outrigger targets/deployment and native bucket identity/count/model mass. Restore validates
 every field before mutating any body. JSON numeric values must be finite,
 bounded, and integral where counts are expected. Native cargo restoration is
 a host responsibility.
@@ -155,7 +157,6 @@ excavation must separately collect actual cells, move the articulated bucket,
 release those cells, and compare material/state totals before and after.
 Windows package execution and physical usability remain separate gates.
 
-Further work includes force-aware cutting, material-density-weighted cargo,
-continuous momentum transfer where the native material representation supports
+Further work includes force-aware cutting, continuous momentum transfer where the native material representation supports
 it, flexible lifting cables, opposed-jaw grapples, and persisted external
 attachments with stable object/terrain identities.

@@ -1,0 +1,130 @@
+# PixelTanks Windows owner evaluation
+
+**Disposition: Draft / HOLD. Owner physical evaluation is required.**
+
+The Mechanical Workshop is accessible through the ordinary CyberSand launcher
+and Shared Workbench. It uses the native cellular World and Rapier mechanical
+bodies in one explicitly stepped session. The ordinary asynchronous Shared
+Workbench remains a separate scene; its open world is not transferred.
+
+## Open the evaluator
+
+Extract the complete Windows ZIP, then double-click **Open PixelTanks.cmd**.
+Keep its included files together. The launcher verifies the sealed files, creates
+a temporary runnable copy, imports with the bundled pinned Godot and opens the
+compatibility renderer. No Python or manual dependency installation is needed.
+
+The candidate manifest records the exact source commit, tree and native runtime
+digest. The adjacent archive receipt records the ZIP digest. Automated
+qualification belongs to that candidate and does not constitute owner acceptance.
+
+Target hardware: Windows 11, Ryzen 5 5600X, TITAN RTX, 1920×1080.
+Hosted CI timing does not predict performance on that hardware.
+
+## First drive
+
+The Workshop starts paused. Select vehicle, architecture, laboratory and canvas,
+then **Build selected world**. Press **P** to play/pause; **.** advances one complete
+semantic step while paused. Slow mode runs one step per four physics frames.
+Sampled suspension applies spring, damping and contact-limited propulsion forces.
+The alternative uses suspended physical wheels. Neither claims independent
+left/right yaw in the two-dimensional plane.
+
+| Action | Control |
+|---|---|
+| Drive / reverse | D / A, or Right / Left |
+| Brake | S / Down |
+| Pump / Unweight | Left Ctrl / Space |
+| Add ballast | B |
+| Fore/aft trim | Q / E |
+| Brace / torque burst | Left Shift / F |
+| Drop physical ballast | G |
+| Suspension height | R / T |
+| Anchor / winch | X / C |
+| Pay out / reel cable | Z / V |
+| Outriggers | O |
+| Driving / equipment mode | Tab |
+| Boom / stick / bucket in equipment mode | W/S / A/D / Q/E |
+| Dig or attach crane hook / release | M / N |
+| Pause / single step | P / . |
+| Cancel experiment and pause | Escape |
+| Feature menu | F2 |
+
+Ctrl and Space together select neutral loading. Pump and Unweight change assembly
+gravity loading; ballast changes actual mass. Focus loss, pause and reconstruction
+clear held actions. Release all keys before resuming.
+
+## Machinery and terrain
+
+SCOUT is lightweight. MAMMOTH has heavier mass and drivetrain. TERRAFORMER carries
+a powered blade. EXCAVATOR has physical boom, stick and bucket parts. ATLAS has a
+powered lifting apparatus and hook. PROTEUS exposes active-suspension parameters.
+Configuration is versioned, with explicit body and constraint ownership.
+
+The blade redistributes eligible granular cells into nearby available positions.
+The bucket transfers bounded native-owned granular parcels, retains them during
+transport, and releases into available cells. Hard terrain and water are not
+silently deleted. Cargo retains material state and temperature. Material momentum,
+support and pressure remain documented approximations, not a calibrated soil model.
+
+**Paint terrain** authors actual Sand, Wall, Stone, Water, Ice or Clay. Left mouse
+paints; right mouse erases. Authoring intentionally creates/removes cells, unlike
+conservative machinery. Turn painting off before driving. Terrain colliders are
+updated before the next physical step.
+
+## Evaluation sequence
+
+| Test | Assess |
+|---|---|
+| A — Mobility | Support, acceleration, reverse, braking, stairs and camera |
+| B — Architectures | Sampled versus physical suspension and obstacle limits |
+| C — Soft terrain | Slip, displacement, persistent ruts and repeated traversal |
+| D — Loading | Ctrl/Space compression, reduced loading and contact transitions |
+| E — Mass/suspension | Ballast, trim, ride height and physical payload release |
+| F — Recovery | Anchor, winch, overload and removal of attachment support |
+| G — Engineering | Blade pushing; bucket collection/transport/release; hook attachment |
+| H — Exploration | Traverse at 1024 h × 8192 w; Ascent at 2048 h × 4096 w |
+| I — Authoring | Modify native terrain and immediately drive over changes |
+| J — Persistence | Save paused, close, reopen and inspect terrain and machinery |
+| K — Physics Lab | Parameters, overlays, telemetry, experiments and logs |
+
+Middle-drag pans. The strip map inspects distant regions. Camera position does not
+disable offscreen simulation. Large-world construction and short automated runs
+are distinct from qualification of full-world traversal.
+
+## Physics Lab
+
+Parameters marked **apply on rebuild** construct a new assembly. Telemetry
+distinguishes measured Rapier transforms/velocities, commanded actuator effort,
+and model estimates such as slip and support load. Unavailable solver reaction
+impulses are not invented. Render FPS and completed semantic steps per wall-clock
+second are shown separately. The speed/slip plot retains at most 600 samples;
+material history is also bounded. **Export log** writes a per-session JSON report.
+
+## Saves and lifecycle
+
+**Save continuation** pauses and writes a checksummed staged file. It preserves
+native cellular physical state, native cargo, vehicle configuration, ballast,
+trim, detached payloads, equipment poses and actuator targets. **Reopen** validates
+a fresh candidate before adoption. Damaged files retain the running assembly.
+
+Saves reopen paused. Held controls are never restored. Live anchors, winches and
+crane attachments are released on restore. Rapier solver caches are not serialized,
+so this is continuation, not bit-identical rigid replay.
+
+User data remains beneath
+**%LOCALAPPDATA%\CyberSand-PixelTanks-<source-prefix>**. The launcher prints exact
+profile and log locations. Source versions have separate profiles.
+
+## Diagnostics and acceptance
+
+Retain the ZIP, its JSON receipt and candidate-manifest.json. For failures record
+vehicle, canvas, architecture, environment, controls and simulation tick. Export
+the session log where possible. Retain the launcher's complete Logs folder, a
+screenshot and saved .pxt continuation. Failed launches retain the runnable
+directory and print its path.
+
+Qualification distinguishes compilation, native conservation, Rapier mechanics,
+graphical execution, large-world crops and independently extracted Windows launch.
+Handling quality, visual comfort and target-machine performance remain owner
+gates. No automatic mainline merge is authorized.

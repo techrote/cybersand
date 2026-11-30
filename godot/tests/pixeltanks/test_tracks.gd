@@ -2,6 +2,14 @@ extends SceneTree
 const Vehicle = preload("res://scripts/pixeltanks/pixeltanks_vehicle.gd")
 const Definitions = preload("res://scripts/pixeltanks/pixeltanks_vehicle_definition.gd")
 const Bridge = preload("res://scripts/rapier_physics_bridge.gd")
+const MechanicalBridge = preload("res://scripts/pixeltanks/pixeltanks_physics_bridge.gd")
+
+class OnePart extends RefCounted:
+	var body: RigidBody2D
+	var rectangles: Array[Dictionary]
+	func bodies() -> Array[RigidBody2D]: return [body]
+	func collision_rects(_index: int) -> Array[Dictionary]: return rectangles
+
 const DT: float = 1.0 / 60.0
 var failures: Array[String] = []
 var checks: int = 0
@@ -40,6 +48,7 @@ func _run() -> void:
 			await _obstacles(architecture, "stairs")
 			await _obstacles(architecture, "slope")
 		await _mass_and_lifecycle()
+		await _coupling_geometry()
 	var report: Dictionary = {"schema_version": 1, "checks": checks, "failures": failures,
 		"semantic_ticks": total_ticks, "wall_seconds": float(Time.get_ticks_usec() - start_usec) / 1000000.0,
 		"architectures": rows, "backend": str(ProjectSettings.get_setting("physics/2d/physics_engine", "")),
@@ -215,7 +224,8 @@ func _mass_and_lifecycle() -> void:
 	var attached: Array[RigidBody2D] = [released]
 	vehicle.register_equipment_bodies(attached)
 	check(is_equal_approx(released.gravity_scale, chassis.gravity_scale), "lifting attached payload shares assembly loading")
-	vehicle.register_equipment_bodies([])
+	var no_equipment: Array[RigidBody2D] = []
+	vehicle.register_equipment_bodies(no_equipment)
 	check(is_equal_approx(released.gravity_scale, ordinary_gravity), "detaching during Pump restores payload gravity")
 	var saved: Dictionary = vehicle.capture_state()
 	check(not saved.has("pump") and not saved.has("unweight"), "save excludes transient held controls")
@@ -236,3 +246,71 @@ func _mass_and_lifecycle() -> void:
 			check(repeated.vehicle.bodies().size() == (5 if cycle % 2 else 1), "repeat lifecycle exact body count")
 		_destroy(repeated)
 		await process_frame
+
+func _coupling_geometry() -> void:
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 100), PackedInt32Array([-1000, 180, 4000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	fixture.bridge.shutdown()
+	var bridge: RefCounted = MechanicalBridge.new()
+	fixture["bridge"] = bridge
+	var vehicle: Node2D = fixture.vehicle
+	var chassis: RigidBody2D = vehicle.chassis_body()
+	var initialized: Error = bridge.initialize(fixture.fixture.get_world_2d().space, vehicle.bodies(), vehicle.body_sizes())
+	check(initialized == OK, "mechanical COM bridge initializes")
+	if initialized != OK:
+		_destroy(fixture)
+		return
+	var owner := OnePart.new()
+	owner.body = chassis
+	owner.rectangles = vehicle.collision_rects(0)
+	var admitted: Error = bridge.configure_instances(
+		[{"instance_id": 901, "workbench_options": {"budget": 20.0, "response": "LA-SELECTIVE"}}],
+		[owner], 7)
+	check(admitted == OK, "mechanical bridge creates one response owner")
+	if admitted != OK:
+		_destroy(fixture)
+		return
+	await process_frame
+	var drives: Array[bool] = [false]
+	check(vehicle.set_ballast(3.0) and vehicle.set_trim(0.7), "custom COM applied before preview")
+	var pose := Transform2D(0.4, Vector2(100, 100))
+	PhysicsServer2D.body_set_state(chassis.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, pose)
+	var preview: Dictionary = bridge.preview_sample(drives)
+	check(not preview.is_empty(), "custom COM occupancy preview packs")
+	if preview.is_empty():
+		_destroy(fixture)
+		return
+	var serial: int = int(preview.states[10])
+	check(bridge.sampled_pose(901, serial).is_empty(), "occupancy preview grants no response history")
+	var again: Dictionary = bridge.preview_sample(drives)
+	check(not again.is_empty() and int(again.states[10]) == serial, "repeated occupancy preview consumes no serial")
+	check(vehicle.set_ballast(1.0), "tool-boundary dynamic mass admitted")
+	var sample: Dictionary = bridge.pack_sample(drives)
+	check(not sample.is_empty(), "post-tool dynamic mass final sample packs")
+	if sample.is_empty():
+		_destroy(fixture)
+		return
+	check(int(sample.states[10]) == serial and not bridge.sampled_pose(901, serial).is_empty(), "final sample alone consumes preview serial")
+	check(is_equal_approx(float(sample.states[9]), chassis.mass) and not is_equal_approx(float(preview.states[9]), float(sample.states[9])), "final sample reads new actual inertial mass")
+	var com := Vector2(float(sample.states[12]), float(sample.states[13]))
+	var local_center := Vector2(float(sample.geometry[0]), float(sample.geometry[1]))
+	var reconstructed: Vector2 = com + local_center.rotated(float(sample.states[3]))
+	var shape_center := Vector2(float(sample.states[1]), float(sample.states[2]))
+	check(reconstructed.distance_to(shape_center) < 0.0001, "native COM-relative geometry reconstructs world shape center")
+	check(shape_center.distance_to(pose.origin) < 0.0001, "trim does not move authored collision geometry")
+	check(com.distance_to(shape_center) > 0.1, "witness exercises nonzero physical COM offset")
+	check(is_equal_approx(float(sample.states[11]), chassis.inertia), "final sample uses updated moment of inertia")
+	var next_preview: Dictionary = bridge.preview_sample(drives)
+	check(int(next_preview.states[10]) == serial + 1, "next occupancy preview advances only provisionally")
+	check(not bridge.sampled_pose(901, serial).is_empty(), "preview preserves prior admitted history")
+	var bad_drives: Array[bool] = []
+	check(bridge.preview_sample(bad_drives).is_empty(), "invalid preview layout refused")
+	var next_final: Dictionary = bridge.pack_sample(drives)
+	check(int(next_final.states[10]) == serial + 1, "refused preview cannot consume serial")
+	rows.append({"architecture": "sampled", "fixture": "dynamic_com_coupling", "preview_mass": preview.states[9],
+		"final_mass": sample.states[9], "local_com_offset": [local_center.x, local_center.y],
+		"reconstruction_error": reconstructed.distance_to(shape_center), "sample_serial": serial})
+	_destroy(fixture)
+	await process_frame

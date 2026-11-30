@@ -256,3 +256,33 @@ bool CyberNativeCellWorld::mechanical_refresh_coupling() try {
 } catch (...) {
     record_native_failure("mechanical_refresh_coupling","unknown native exception"); return false;
 }
+
+
+bool CyberNativeCellWorld::mechanical_prepare_occupancy(const PackedFloat64Array& states,
+        const PackedFloat64Array& geometry, const Array& owners, std::int64_t session,
+        std::int64_t epoch) try {
+    if (!mechanical_terrain_ || !world_ || world_->has_failed() || !workbench_ ||
+        world_->is_tick_in_progress()) return false;
+    // Publish only the current mask before tool transfers. Do not reconcile
+    // overlaps, consume the serial, replace previous poses, or measure contacts.
+    // Cargo can then change inertia before the sole physical preparation below.
+    if (workbench_->valid && workbench_->sampled &&
+        workbench_->prepared_tick == world_->completed_tick_index()) return false;
+    auto& next=workbench_->pending;
+    next.proxies.fill({}); next.geometry.fill({});
+    next.owners.fill({}); next.owner_of.fill(0);
+    next.session=next.epoch=0;
+    if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,true)) return false;
+    workbench_->valid=false;
+    current_bodies_=next.proxies;
+    world_->clear_transient_obstacles();
+    clear_observations();
+    raster_indices_.clear();
+    for (std::size_t id=1;id<current_bodies_.size();++id)
+        if (current_bodies_[id].valid) rasterize_body(current_bodies_[id]);
+    return true;
+} catch (const std::exception& error) {
+    record_native_failure("mechanical_prepare_occupancy",error.what()); return false;
+} catch (...) {
+    record_native_failure("mechanical_prepare_occupancy","unknown native exception"); return false;
+}
