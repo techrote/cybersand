@@ -1,7 +1,7 @@
 extends SceneTree
 # Isolated accepted-runtime PhysicsServer research; no native World or renderer.
 const SERVER: StringName = &"RapierPhysicsServer2D"
-const DT: float = 1.0 / 60.0
+var fixed_dt: float = 1.0 / 60.0
 var config: Dictionary = {}
 var failures: Array[String] = []
 var bodies: Array[RID] = []
@@ -15,6 +15,7 @@ var sleeping: Array[bool] = []
 var body_index: Dictionary = {}
 var space := RID()
 var floor_body := RID()
+var energy_mass_properties: Array[Dictionary] = []
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -66,7 +67,8 @@ func build() -> void:
 		var body := PhysicsServer2D.body_create()
 		PhysicsServer2D.body_set_mode(body, PhysicsServer2D.BODY_MODE_RIGID)
 		PhysicsServer2D.body_set_space(body, space)
-		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_MASS, 1.0)
+		var mass: float = float(config.get("tip_mass", 1.0)) if scenario == "chain" and index == count - 1 else 1.0
+		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_MASS, mass)
 		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 1.0 if scenario in ["pile", "chain"] else 0.0)
 		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_LINEAR_DAMP, 0.0)
 		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_ANGULAR_DAMP, 0.0)
@@ -120,6 +122,41 @@ func constraint_error(poses: Array[Transform2D]) -> Dictionary:
 		squared += error * error
 	return {"maximum_pixels":maximum, "rms_pixels":sqrt(squared / maxf(1, joints.size())), "joints":joints.size()}
 
+func energy_diagnostics() -> Array:
+	# Deliberately separate authoritative observations from bridge-like readback.
+	# These API reads occur after the other timed phases, and their cost is retained.
+	var started: int = Time.get_ticks_usec()
+	if not bool(config.get("observe_energy", false)): return [0.0, 0.0, 0.0, 0.0, 0]
+	var kinetic: float = 0.0
+	var potential: float = 0.0
+	var characteristic: float = 0.0
+	var capture_properties: bool = energy_mass_properties.is_empty()
+	for index: int in range(bodies.size()):
+		var body: RID = bodies[index]
+		if capture_properties:
+			var mass: float = float(PhysicsServer2D.body_get_param(body, PhysicsServer2D.BODY_PARAM_MASS))
+			var inertia: float = float(PhysicsServer2D.body_get_param(body, PhysicsServer2D.BODY_PARAM_INERTIA))
+			var com: Vector2 = PhysicsServer2D.body_get_param(body, PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
+			var direct := PhysicsServer2D.body_get_direct_state(body)
+			energy_mass_properties.append({"mass":mass,"inertia":inertia,"local_com":[com.x,com.y],
+				"inverse_mass":direct.inverse_mass,"inverse_inertia":direct.inverse_inertia,
+				"observed_total_gravity":[direct.total_gravity.x,direct.total_gravity.y]})
+			var expected_inertia: float = mass * (8.0 * 8.0 + 8.0 * 8.0) / 12.0
+			if not is_equal_approx(inertia, expected_inertia) or com.length_squared() > 0.000001:
+				failures.append("energy_square_mass_property_oracle")
+		var properties: Dictionary = energy_mass_properties[index]
+		var pose: Transform2D = PhysicsServer2D.body_get_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var velocity: Vector2 = PhysicsServer2D.body_get_state(body, PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var omega: float = float(PhysicsServer2D.body_get_state(body, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+		var centre: Vector2 = pose * Vector2(properties.local_com[0],properties.local_com[1])
+		var gravity: Vector2 = Vector2(properties.observed_total_gravity[0],properties.observed_total_gravity[1])
+		kinetic += 0.5 * float(properties.mass) * velocity.length_squared() + 0.5 * float(properties.inertia) * omega * omega
+		potential -= float(properties.mass) * gravity.dot(centre)
+		# Horizontal chain's potential drop to a straight vertical chain, no arbitrary unit normalization.
+		characteristic += float(properties.mass) * gravity.y * (4.0 + 8.0 * index)
+		if not pose.is_finite() or not velocity.is_finite() or not is_finite(omega): failures.append("energy_nonfinite_authoritative_state")
+	return [kinetic + potential, kinetic, potential, characteristic, Time.get_ticks_usec() - started]
+
 func one_step(step_index: int) -> Array:
 	var started: int = Time.get_ticks_usec()
 	var mutation_count: int = 0
@@ -133,7 +170,7 @@ func one_step(step_index: int) -> Array:
 			PhysicsServer2D.body_add_shape(body, shapes[0])
 		mutation_count = 1
 	var after_mutation: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(SERVER, &"space_step", space, DT)
+	ClassDB.class_call_static(SERVER, &"space_step", space, fixed_dt)
 	var after_step: int = Time.get_ticks_usec()
 	var active: Array = ClassDB.class_call_static(SERVER, &"space_get_active_bodies", space)
 	var after_active: int = Time.get_ticks_usec()
@@ -173,10 +210,12 @@ func one_step(step_index: int) -> Array:
 	if active.size() != active_transforms.size(): failures.append("active_transform_count_mismatch")
 	if packed.size() != bodies.size() * 11: failures.append("packed_count_mismatch")
 	var error: Dictionary = constraint_error(transforms)
+	var energy: Array = energy_diagnostics()
 	return [after_mutation - started, after_step - after_mutation, after_active - after_step,
 		after_transforms - after_active, after_flush - after_transforms, after_readback - after_flush,
 		after_pack - after_readback, after_queries - after_pack, active.size(), hits, mutation_count,
-		error.maximum_pixels, error.rms_pixels]
+		error.maximum_pixels, error.rms_pixels,
+		energy[0],energy[1],energy[2],energy[3],energy[4]]
 
 func final_state(total_steps: int) -> Dictionary:
 	var max_error: float = 0.0
@@ -188,19 +227,22 @@ func final_state(total_steps: int) -> Dictionary:
 	for index: int in range(bodies.size()):
 		var pose: Transform2D = PhysicsServer2D.body_get_state(bodies[index], PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var velocity: Vector2 = PhysicsServer2D.body_get_state(bodies[index], PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+		var omega: float = float(PhysicsServer2D.body_get_state(bodies[index], PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
 		poses.append(pose)
 		installed_shapes += PhysicsServer2D.body_get_shape_count(bodies[index])
-		finite = finite and pose.is_finite() and velocity.is_finite()
+		finite = finite and pose.is_finite() and velocity.is_finite() and is_finite(omega)
 		asleep += int(bool(PhysicsServer2D.body_get_state(bodies[index], PhysicsServer2D.BODY_STATE_SLEEPING)))
 		var expected := initial_positions[index]
-		if config.get("scenario") == "free": expected.x += 12.0 * DT * total_steps
+		if config.get("scenario") == "free": expected.x += 12.0 * fixed_dt * total_steps
 		if config.get("scenario") in ["free", "sleeping"]: max_error = maxf(max_error, pose.origin.distance_to(expected))
-		state.append([pose.origin.x, pose.origin.y, pose.get_rotation(), velocity.x, velocity.y])
+		state.append([pose.origin.x, pose.origin.y, pose.get_rotation(), velocity.x, velocity.y, omega])
 	if installed_shapes != bodies.size() * int(config.get("compound_rects", 1)): failures.append("installed_shape_count_mismatch")
 	return {"finite":finite, "sleeping_bodies":asleep, "kinematic_expected_position_max_error_pixels":max_error,
 		"constraint_error":constraint_error(poses), "positions_and_velocities":state,
 		"actual_body_count":bodies.size(), "actual_dynamic_shape_count":installed_shapes,
 		"actual_static_anchor_bodies":int(config.get("scenario") == "chain"),
+		"actual_static_body_count":int(floor_body.is_valid()),
+		"state_fields":["x","y","angle_radians","vx","vy","angular_velocity_radians_per_second"],
 		"collider_count_interpretation":"Enabled rectangle attachment maps to one collider in accepted wrapper; no underlying set inspection."}
 
 func lifecycle(report: Dictionary) -> void:
@@ -227,7 +269,7 @@ func lifecycle(report: Dictionary) -> void:
 		PhysicsServer2D.body_add_shape(body, shape)
 		PhysicsServer2D.body_set_param(body, PhysicsServer2D.BODY_PARAM_GRAVITY_SCALE, 0.0)
 		var created: int = Time.get_ticks_usec()
-		ClassDB.class_call_static(SERVER, &"space_step", space, DT)
+		ClassDB.class_call_static(SERVER, &"space_step", space, fixed_dt)
 		ClassDB.class_call_static(SERVER, &"space_flush_queries", space)
 		var stepped: int = Time.get_ticks_usec()
 		var pose: Transform2D = PhysicsServer2D.body_get_state(body, PhysicsServer2D.BODY_STATE_TRANSFORM)
@@ -267,10 +309,17 @@ func _run() -> void:
 		push_error("Missing config or selected Rapier server")
 		quit(2)
 		return
-	var report: Dictionary = {"schema":"rr002-physics-server-v2", "config":config, "godot":Engine.get_version_info().string,
+	fixed_dt = float(config.get("fixed_dt",1.0 / 60.0))
+	if not is_finite(fixed_dt) or fixed_dt <= 0.0 or fixed_dt > 0.1:
+		push_error("Invalid bounded fixed dt")
+		quit(2)
+		return
+	var report: Dictionary = {"schema":"rr002-physics-server-v3", "config":config, "godot":Engine.get_version_info().string,
 		"platform":OS.get_name(), "logical_processors":OS.get_processor_count(), "threads_before_space":threads(),
 		"thread_names_before_space":thread_names(), "rayon_num_threads_environment":OS.get_environment("RAYON_NUM_THREADS"),
 		"settings":settings(), "scope":"Isolated accepted runtime. No native cell World, Workbench transaction, renderer or owner feel."}
+	if config.has("solver_iterations") and int(report.settings.get("physics/rapier/solver/num_iterations",-1)) != int(config.solver_iterations):
+		failures.append("requested_solver_setting_not_observed")
 	if config.get("scenario") == "lifecycle":
 		lifecycle(report)
 		return
@@ -281,8 +330,10 @@ func _run() -> void:
 	report["thread_names_after_space"] = thread_names()
 	var warmup: int = int(config.get("warmup", 120))
 	var steps: int = int(config.get("steps", 300))
+	var warmup_samples: Array = []
 	for index: int in range(warmup):
-		one_step(index)
+		var sample: Array = one_step(index)
+		if bool(config.get("observe_energy",false)): warmup_samples.append(sample)
 		if index == 0 and config.get("scenario") == "sleeping" and config.get("sleep_admission") == "after-first-step":
 			for body: RID in bodies: PhysicsServer2D.body_set_state(body, PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	report["threads_after_warmup"] = threads()
@@ -292,8 +343,18 @@ func _run() -> void:
 	report["measurement_loop_wall_usec"] = Time.get_ticks_usec() - measurement_started
 	report["columns"] = ["mutation_usec", "space_step_usec", "active_list_usec", "active_transform_batch_and_copy_usec",
 		"query_flush_usec", "dynamic_state_readback_usec", "eleven_value_pack_usec", "spatial_queries_usec",
-		"active_bodies", "query_hits", "mutation_count", "joint_anchor_max_error_pixels", "joint_anchor_rms_error_pixels"]
+		"active_bodies", "query_hits", "mutation_count", "joint_anchor_max_error_pixels", "joint_anchor_rms_error_pixels",
+		"mechanical_energy_mass_pixel2_per_second2","kinetic_energy_mass_pixel2_per_second2",
+		"potential_energy_mass_pixel2_per_second2","vertical_chain_potential_drop_mass_pixel2_per_second2","energy_observer_usec"]
 	report["samples"] = samples
+	if bool(config.get("observe_energy",false)):
+		report["warmup_samples"] = warmup_samples
+		report["mass_properties_after_first_step"] = energy_mass_properties
+		report["energy_protocol"] = {"initial_energy":0.0,"initial_state":"Horizontal centres at y=0, zero linear/angular velocity",
+			"gravity_potential":"U=-sum(m*g dot world_COM); y increases downward",
+			"kinetic":"sum(0.5*m*v_COM^2+0.5*I*omega^2)","actuators":false,"self_contacts":false,
+			"linear_damping":0.0,"angular_damping":0.0,"warmup_seconds":warmup * fixed_dt,"measurement_seconds":steps * fixed_dt,
+			"observation_scope":"Authoritative state reads after separately timed bridge-like phases; not included in space_step timer"}
 	report["final"] = final_state(warmup + steps)
 	if not bool(report.final.finite): failures.append("nonfinite_state")
 	if config.get("scenario") == "free" and float(report.final.kinematic_expected_position_max_error_pixels) > .1:
