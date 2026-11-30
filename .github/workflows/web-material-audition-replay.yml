@@ -1,0 +1,83 @@
+name: Focused Web Material Audition replay
+
+on:
+  push:
+    branches: [main, integration/web-renaissance-001]
+    paths:
+      - '.github/workflows/web-material-audition-replay.yml'
+  workflow_dispatch:
+
+# This replay retains the failed full-tools result and uses its exact evaluator.
+# A passing focused route does not qualify omitted generator/Strata interactions.
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: web-material-audition-replay-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  materials:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium and check current harness
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node --check tools/web/modern_feature_scenarios.mjs
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Download original dd352 threaded evaluator
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: 46441415924
+          name: cybersand-web-threaded-dd352f7d2c17ddb06a75f83761589c6a4871b2d6
+          path: downloaded
+      - name: Verify exact evaluator bytes and source before execution
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0, 'tools')
+          from package_web import verify_export
+          source = 'dd352f7d2c17ddb06a75f83761589c6a4871b2d6'
+          archive = Path('downloaded/CyberSand-Web-threaded.zip')
+          expected = 'd37d4c668c433b9e085b893ab66ff1d1d66280b702b6b7c5cb04f8748f6c1846'
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
+              raise SystemExit('Original evaluator ZIP digest mismatch')
+          with zipfile.ZipFile(archive) as bundle:
+              bundle.extractall('extracted')
+          info = verify_export(Path('extracted/CyberSand-Web-threaded'))
+          if info.get('source_commit') != source or info.get('profile') != 'threaded':
+              raise SystemExit('Original evaluator source/profile mismatch')
+          native = info.get('water_runtime', {})
+          if native.get('sha256') != 'c4a52f31c6ad5538aed15d5e4e967a632bcf0dbe5d822ee55befd65c016d9ada':
+              raise SystemExit('Original native runtime mismatch')
+          print('FOCUSED_EVALUATOR_IDENTITY ' + json.dumps({'source': source, 'archive_sha256': expected,
+                'application_inputs_sha256': info['application_inputs_sha256'], 'native_sha256': native['sha256']}))
+          PY
+      - name: Exercise original native Material Audition through ordinary input
+        run: |
+          python3 tools/web_browser_smoke.py --directory extracted/CyberSand-Web-threaded --browser chromium \
+            --scenario materials --skip-native-probe --skip-core-interaction --timeout-seconds 600 \
+            --output evidence/focused-chromium-threaded-materials \
+            --observation-note 'Focused replay of the exact dd352 evaluator after observer geometry stabilization. Original full-tools failure remains failed; generator/Strata and private native probes are explicitly omitted here.'
+      - name: Retain original report, source identities, harness and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-focused-chromium-threaded-materials-dd352-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error

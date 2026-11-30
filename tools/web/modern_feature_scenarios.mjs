@@ -331,7 +331,40 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
   const field=auditionBefore.controls.find(item=>item.path===fieldPath&&item.type==='SpinBox');
   check('modern-audition-visible-field-bound-to-capability',!!field,{key,fieldPath,desired});
   await typeField(field,desired);
-  await clickControl(/^Apply draft$/);
+  // Focus traversal after editing can scroll this embedded window on a later
+  // frame. A value acknowledgement does not also acknowledge button geometry.
+  // Require two further distinct observer samples with the same visible target,
+  // then issue one ordinary pointer click. Native receipt checks below remain
+  // authoritative; this neither retries Apply nor mutates application state.
+  async function clickSettledAuditionApply() {
+    const applyBoundaryStarted=await current();
+    let applyBoundaryState=applyBoundaryStarted;
+    const applyGeometry=state=>{
+      const target=state.controls.find(item=>!item.disabled&&item.text==='Apply draft');
+      if(!target)return null;
+      const [x,y,w,h]=target.rect,[cx,cy,cw,ch]=target.clip_rect||[0,0,...state.viewport];
+      if(w<=0||h<=0||x<cx-.5||y<cy-.5||x+w>cx+cw+.5||y+h>cy+ch+.5)return null;
+      return JSON.stringify([target.path,target.rect,target.clip_rect,target.scroll_rect]);
+    };
+    let previousApplyGeometry=applyGeometry(applyBoundaryState),stableApplySamples=0;
+    const applyBoundaryDeadline=Date.now()+Math.min(deadline(),30000);
+    while(stableApplySamples<2&&Date.now()<applyBoundaryDeadline){
+      await page.waitForFunction(frame=>window.cybersand.process_frames>frame,
+        applyBoundaryState.process_frames,
+        {timeout:Math.max(1,Math.min(deadline(),applyBoundaryDeadline-Date.now()))});
+      applyBoundaryState=await current();
+      const geometry=applyGeometry(applyBoundaryState);
+      stableApplySamples=geometry!==null&&geometry===previousApplyGeometry?stableApplySamples+1:0;
+      previousApplyGeometry=geometry;
+    }
+    if(stableApplySamples<2)throw new Error('Apply draft geometry did not settle after field acknowledgement');
+    report.modern_audition_apply_boundary={stable_samples:stableApplySamples,
+      first_frame:applyBoundaryStarted.process_frames,last_frame:applyBoundaryState.process_frames,
+      target:applyBoundaryState.controls.find(item=>item.text==='Apply draft')};
+    await snapshot('modern-audition-draft-ready');
+    await clickControl(/^Apply draft$/);
+  }
+  await clickSettledAuditionApply();
   await page.waitForFunction(({revision,key,value})=>{
     const a=window.cybersand.material_audition;
     return a?.available&&!a.pending&&a.revision>revision&&a.capabilities.some(row=>
@@ -364,7 +397,7 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     {key,value:desired},limit(30000));
   const draft=await snapshot('modern-audition-imported-private-draft');
   check('modern-audition-import-does-not-silently-apply',draft.material_audition.revision===reset.material_audition.revision);
-  await clickControl(/^Apply draft$/);
+  await clickSettledAuditionApply();
   await page.waitForFunction(({revision,key,value})=>{
     const a=window.cybersand.material_audition;
     return a?.available&&!a.pending&&a.revision>revision&&a.capabilities.some(row=>
