@@ -317,6 +317,27 @@ void build_react_compound(Builder& b) {
     q.rect(40, s / 2 - 20, 20, 20, Material::Lava);
 }
 
+// Fixed-activity islands in an otherwise static World: a Stone floor across the
+// canvas plus ENGINE_BENCH_ISLANDS (default 1) identical 512x512 active islands
+// (Sand rain, ordinary Water dam, Lava/Coal fire) spread along a diagonal. Active
+// work is constant per island regardless of canvas size.
+void build_island(Builder& b) {
+    const auto s = b.side;
+    const int islands = std::max(1, std::getenv("ENGINE_BENCH_ISLANDS") ? std::atoi(std::getenv("ENGINE_BENCH_ISLANDS")) : 1);
+    b.rect(0, s - 64, s, 64, Material::Stone);
+    for (int i = 0; i < islands; ++i) {
+        const auto ox = (s - 512) * (i + 1) / (islands + 1), oy = std::max<std::int64_t>(0, s - 64 - 512 - (s / 3) * i / std::max(1, islands));
+        b.rect(ox, oy + 504, 512, 8, Material::Wall);
+        b.rect(ox, oy, 8, 512, Material::Wall);
+        b.rect(ox + 504, oy, 8, 512, Material::Wall);
+        for (std::int64_t k = 0; k < 4; ++k) b.rect(ox + 40 + k * 60, oy + 40, 24, 160, Material::Sand);
+        b.rect(ox + 300, oy + 200, 190, 300, Material::Water);
+        b.rect(ox + 290, oy + 150, 8, 354, Material::Wall);
+        b.rect(ox + 20, oy + 440, 240, 30, Material::Coal);
+        b.rect(ox + 20, oy + 420, 16, 16, Material::Lava);
+    }
+}
+
 struct Workload { const char* name; void (*build)(Builder&); };
 constexpr Workload kWorkloads[] = {
     {"sand_rain", build_sand_rain}, {"water_dam", build_dam}, {"wave_dam", build_dam}, {"pf_dam", build_dam},
@@ -324,7 +345,7 @@ constexpr Workload kWorkloads[] = {
     {"dense_mixed", build_dense_mixed}, {"fire", build_fire}, {"settled", build_settled},
     {"brine_inertial", build_brine},
     {"game_mixed", build_mixed_owner}, {"game_dam", build_dam}, {"game_adversary", build_adversary},
-    {"wave_adversary", build_adversary},
+    {"wave_adversary", build_adversary}, {"island", build_island},
     {"react_acid", build_react_acid}, {"react_lava_water", build_react_lava_water},
     {"react_combustion", build_react_combustion}, {"react_layered", build_react_layered},
     {"react_compound", build_react_compound}, {"game_react_compound", build_react_compound},
@@ -429,7 +450,7 @@ int main(int argc, char** argv) {
         cfg.pubpres_task_completion_barrier = task_barrier;
         auto world = std::make_unique<World>(cfg);
         world->reserve_region({0, 0, side, side});
-        if (name.find("react") != std::string::npos) world->reserve_temperature_region({0, 0, side, side});
+        if (name.find("react") != std::string::npos || name == "island") world->reserve_temperature_region({0, 0, side, side});
         Builder builder{*world, side};
         found->build(builder);
         if (bodies >= 0 && (bodies > 0 || std::getenv("ENGINE_BENCH_MASK"))) {

@@ -120,3 +120,35 @@ A fixed-size active region inside a growing static World is the next measurement
 - **W5 actor-mask candidate:** not pursued, because there is no residual actor cost in fresh
   matched measurements.
 - **Thresholds 2 and 1:** no gain beyond 4.
+
+## 6. Combined graphical build (measured directly)
+
+**Arms:**
+- **Combined:** `dll-full` `879561c3` (Wave v2 + EP1v2 + ST1 + L1 standalone) with app `e36285c2`.
+- **Main:** pristine `dll-base` `f1a1420e` with app `2e8d81dd9`.
+- **Runs:** Mixed2048 twice per arm in alternating order (two 12 s spawn windows each), and
+  Wave512 once per arm (three windows). Evidence: `graphical-combined-full.jsonl`.
+
+| Mixed2048 | Main | Combined |
+|---|---|---|
+| Cold (0–3 s) physics steps/s | 37.2–38.2 | **57.0–58.0** |
+| Cold native ticks/s | 17.2–17.7 | **40.5–50.0** |
+| Cold tick p50 / p95 / max | 33.6–34.3 / 38.3–38.8 / 39–50 ms | **11.0–11.8 / 12.7–14.1 / 26–28 ms** |
+| Settled (6–12 s) physics steps/s | 56.7–59.7 | **59.9–60.0** |
+| Settled native ticks/s | 49.6–54.8 | **59.6–59.7** |
+| Settled tick p50 / p95 | 9.7–10.2 / 11.3–12.7 ms | **7.1–7.4 / 8.1–8.2 ms (−28%)** |
+| Whole-process CPU (cores) | 2.11–2.42 | 1.93–2.13 |
+| Peak RSS | 954–958 MB | 990–1054 MB |
+
+| Wave512 | Main | Combined |
+|---|---|---|
+| Cold tick p50 / max | 3.22 / 6.69 ms | 2.21 / 3.40 ms |
+| Settled tick p50 / p95 | 2.73 / 3.33 ms | **1.96 / 2.35 ms (−28%)** |
+| CPU | 1.20 cores | 1.09 cores |
+
+Every arm held about 60 draws/s, with 0.1–0.3 draw gaps over 33 ms per second.
+
+**Peak RSS** in game is 4–10% higher for the combined build. Headless native RSS is identical for
+base and stack (172 MB at Mixed2048 with actors), so this is not native storage. It is
+unattributed; a plausible cause is allocator high-water from about twice as many native ticks and
+publications in the same window. To be investigated with the host-allocation work.

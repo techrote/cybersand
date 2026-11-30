@@ -19,6 +19,13 @@ PLANS = {
               for k in (1, 2, 3, 4, 6, 8, 12)],
     "scale": [(w, side, 6, 60, 120, extra) for side in (2048, 3072, 4096) for (w, extra) in
               (("settled", []), ("game_mixed", []), ("game_mixed", ["--bodies", "5"]), ("sand_rain", []), ("react_combustion", []))],
+    # Native-harness scale-out beyond the Workbench (owner request): fixed-activity islands
+    # (1 and 4) in growing static Worlds, Mixed with/without actors, and a short dense burn.
+    "huge": [(w, side, 6, warm, ticks, extra, env) for side in (2048, 4096, 6144, 8192, 16384) for (w, warm, ticks, extra, env) in
+             (("island", 60, 120, [], {"ENGINE_BENCH_ISLANDS": "1"}), ("island", 60, 120, [], {"ENGINE_BENCH_ISLANDS": "4"}),
+              ("game_mixed", 60, 60, ["--bodies", "5"], {}))
+             if not (w == "game_mixed" and side > 8192)]
+             + [("react_combustion", side, 6, 20, 30, [], {}) for side in (6144, 8192)],
     "actors": [("game_mixed", 2048, 6, warm, 120, ["--bodies", str(b)] if b else []) for warm in (0, 250) for b in (0, 1, 2, 5, 10)],
 }
 
@@ -34,15 +41,17 @@ def main():
     exes = [e.split("=", 1) for e in a.exe]
     with open(a.out, "w") as out:
         for case in PLANS[a.plan]:
-            w, side, workers, warm, ticks, extra = case
+            w, side, workers, warm, ticks, extra = case[:6]
+            env = dict(__import__("os").environ, **(case[6] if len(case) > 6 else {}))
             if a.only and a.only not in w:
                 continue
             for rep in range(a.reps):
                 order = exes[rep % len(exes):] + exes[:rep % len(exes)]
                 for name, path in order:
                     cmd = [path, w, str(side), str(workers), str(warm), str(ticks), *extra, "--diag"]
-                    p = subprocess.run(cmd, capture_output=True, text=True, timeout=7200)
-                    row = {"variant": name, "rep": rep, "cmd": " ".join(cmd[1:]), "exit": p.returncode}
+                    p = subprocess.run(cmd, capture_output=True, text=True, timeout=7200, env=env)
+                    row = {"variant": name, "rep": rep, "cmd": " ".join(cmd[1:]), "exit": p.returncode,
+                           "env": case[6] if len(case) > 6 else {}}
                     for line in p.stdout.splitlines():
                         if line.startswith("{"):
                             row.update(json.loads(line))
