@@ -102,5 +102,41 @@ class DependencyRootTests(unittest.TestCase):
         self.builds(linked, "godot-cpp revision mismatch")
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux compiler wrapper")
+class CompilerWrapperTests(unittest.TestCase):
+    def run_wrapper(self, compiler, *arguments):
+        wrapper = ROOT / "tools/toolchains/g++"
+        environment = dict(os.environ, CYBERSAND_REAL_CXX=str(compiler),
+                           PATH=str(wrapper.parent) + os.pathsep + os.environ.get("PATH", ""))
+        return subprocess.run(["bash", str(wrapper), *arguments], env=environment,
+                              capture_output=True, text=True, timeout=2)
+
+    def test_self_reference_by_path_command_name_or_symlink_is_refused(self):
+        wrapper = ROOT / "tools/toolchains/g++"
+        with tempfile.TemporaryDirectory(prefix="compiler-wrapper-") as temporary:
+            alias = Path(temporary) / "compiler alias"
+            alias.symlink_to(wrapper)
+            for compiler in (wrapper, "g++", alias):
+                with self.subTest(compiler=compiler):
+                    result = self.run_wrapper(compiler, "--version")
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("must not point back to this wrapper", result.stderr)
+
+    def test_external_compiler_preserves_spaced_arguments_and_exit_status(self):
+        with tempfile.TemporaryDirectory(prefix="compiler-wrapper-") as temporary:
+            compiler = Path(temporary) / "external compiler"
+            compiler.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\"\nexit 7\n")
+            compiler.chmod(0o755)
+            arguments = ["-c", "source with spaces.cpp", "-o", "output file.o"]
+            result = self.run_wrapper(compiler, *arguments)
+            self.assertEqual(result.returncode, 7)
+            self.assertEqual(result.stdout.splitlines(), ["-fno-math-errno", *arguments])
+
+    def test_absent_compiler_is_reported_without_execution(self):
+        result = self.run_wrapper("cybersand-absent-compiler-fixture", "--version")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Linux C++ compiler not found", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
