@@ -1,0 +1,101 @@
+{
+  "schema": "cybersand-physics-runtime-provenance/v1-example",
+  "disposition": "contract-example-not-a-selected-runtime",
+  "source_identity": {
+    "repository": "https://github.com/appsinacup/godot-rapier-physics",
+    "commit": "<40-hex>",
+    "tree": "<40-hex>",
+    "cargo_lock_git_blob": "<40-hex>",
+    "cargo_lock_canonical_sha256": "<sha256>",
+    "dependency_graph_digest": "<sha256>",
+    "source_digest_policy": "Prefer Git commit/tree/blob identity. If text content is hashed outside Git, canonicalize line endings before comparing across host OSes; R03 observed platform-dependent raw checkout hashes.",
+    "patches": [
+      {
+        "id": "<patch-id>",
+        "applies_when": [
+          "feature:parallel",
+          "target:desktop"
+        ],
+        "base_blob_sha256": "<sha256>",
+        "patch_sha256": "<sha256>",
+        "post_blob_sha256": "<sha256>",
+        "upstream_issue": "<url-or-null>"
+      }
+    ]
+  },
+  "build_profile": {
+    "id": "<windows-export|linux-editor|web-threaded-export|web-compat-export|profiling-variant>",
+    "target_triple": "<target>",
+    "variant": "<editor|export|profiling>",
+    "cargo_features_ordered": [
+      "<feature>"
+    ],
+    "cargo_locked": true,
+    "feature_tree_sha256": "<sha256>",
+    "rust_toolchain": "<exact>",
+    "rustc_commit": "<exact>",
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_api_dump_sha256": "<sha256>",
+    "emscripten": {
+      "required_for_target": "<true|false>",
+      "version": "<exact-or-null>",
+      "commit": "<exact-or-null>",
+      "godot_dlink_template_sha256": "<exact-or-null>",
+      "side_module_mode": "<1|2|null>",
+      "pthreads": "<true|false|null>",
+      "shared_memory": "<true|false|null>",
+      "exception_mode": "<exact-or-null>"
+    },
+    "action_dependencies": [
+      {
+        "repository": "actions/checkout",
+        "commit": "<40-hex>"
+      }
+    ]
+  },
+  "runtime_capabilities": {
+    "rapier_parallel": false,
+    "godot_thread_support": false,
+    "shared_array_buffer_required": false,
+    "cross_origin_isolation_required": false,
+    "simd_compiled": true,
+    "editor_docs_registered": false,
+    "profiling_enabled": false,
+    "state_snapshot_schema": "<explicit-version-or-null>"
+  },
+  "artifacts": [
+    {
+      "path": "<artifact>",
+      "role": "<editor|export|static-library|symbols>",
+      "sha256": "<sha256>",
+      "size_bytes": 0,
+      "entry_symbol": "rapier_2d_init"
+    }
+  ],
+  "packaging": {
+    "gdextension_descriptor_sha256": "<sha256>",
+    "license_manifest_sha256": "<sha256>",
+    "sbom_sha256": "<sha256>",
+    "selected_artifact_manifest_sha256": "<sha256>"
+  },
+  "evidence": {
+    "structural_probe": "<run/artifact>",
+    "runtime_smoke": [
+      "<run/artifact>"
+    ],
+    "long_run": [
+      "<run/artifact>"
+    ],
+    "deterministic_trace": [
+      "<run/artifact>"
+    ],
+    "owner_physical_evaluation": null
+  },
+  "lifecycle": {
+    "build_state": "built",
+    "structural_state": "validated",
+    "runtime_state": "qualified-or-not-qualified",
+    "acceptance_state": "research-only",
+    "rollback_runtime_sha256": "<accepted-prior-runtime-sha256>"
+  }
+}
