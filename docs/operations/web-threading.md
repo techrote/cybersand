@@ -286,6 +286,21 @@ or turn a dirty-source run into clean-source qualification. Retain the matching
 `build-info.json`, evaluator and original report. Downloads are user initiated;
 no model-service credentials or telemetry upload is involved.
 
+The WEB-RENAISSANCE-002 successor gives both Engine Lab captures an explicit
+monotonic ten-second deadline. Completion happens on the first available Lab
+callback at or after that deadline, even while simulation is paused or the Lab
+window is hidden. The original native/Rapier sample differences remain intact;
+the additional `capture_clock` receipt distinguishes wall elapsed time, supplied
+process delta, callback count and deadline lateness. Closing the Lab keeps a
+capture running; F2/session retirement cancels an unfinished clock capture and
+finalizes an active pose trace with an explicit early-termination reason.
+Stopping and restarting a trace cannot inherit an earlier timer. This changes
+diagnostic timing only, with no native or Rapier quantum change. The
+[controlled-clock regression](../../godot/tests/test_engine_lab_capture_clock.gd)
+executes the real Lab state machine and pose writer; browser execution and
+physical-owner evaluation remain separate gates. The predecessor's failed
+Chromium capture remains historical failed evidence.
+
 Read `window.cybersand` for bounded telemetry. Godot frame intervals, native tick
 time, browser animation-frame intervals, JavaScript heap and allocated WASM
 linear capacity have different scopes. Capacity is not live native allocation

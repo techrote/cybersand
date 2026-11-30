@@ -11,6 +11,7 @@ const SCHEMA: String = "cybersand-pose-trace-v1"
 var active: bool = false
 var _started_usec: int = 0
 var _settings: Dictionary = {}
+var _capture_clock: Dictionary = {}
 var _frames: Array[Dictionary] = []
 var _dropped: int = 0
 var _duplicate_frames: int = 0
@@ -58,6 +59,7 @@ func begin(settings: Dictionary = {}) -> bool:
 	active = true
 	_started_usec = Time.get_ticks_usec()
 	_settings = settings.duplicate(true)
+	_capture_clock.clear()
 	_frames.clear()
 	_dropped = 0
 	_duplicate_frames = 0
@@ -158,6 +160,13 @@ func dropped_frames() -> int:
 	return _dropped
 
 
+# Engine Lab owns the wall deadline; the trace owns samples and the original
+# file. Keep this optional diagnostic receipt outside the bounded event queue
+# so event overflow cannot discard the duration/completion contract.
+func set_capture_clock(receipt: Dictionary) -> void:
+	if active: _capture_clock = receipt.duplicate(true)
+
+
 func finish(worker_events: Dictionary = {}) -> Dictionary:
 	if not active: return {"status":"inactive"}
 	active = false
@@ -174,6 +183,7 @@ func finish(worker_events: Dictionary = {}) -> Dictionary:
 		"worker_events":worker_events.get("events",[]).size(),
 		"worker_events_dropped":worker_events.get("dropped",0),
 		"worker_event_capacity":worker_events.get("capacity",0)}
+	if not _capture_clock.is_empty(): report.capture_clock = _capture_clock.duplicate(true)
 	if file == null:
 		report.status = "write_error"
 		report.error = FileAccess.get_open_error()

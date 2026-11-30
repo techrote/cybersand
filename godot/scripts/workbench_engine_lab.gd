@@ -24,6 +24,95 @@ var _single_worker_only: bool = OS.has_feature("web") and not OS.has_feature("th
 var _capture_download: Button
 var _capture_download_path := ""
 var _capture_download_mime := "application/json"
+var _capture_before: Dictionary = {}
+var _capture_settings: Dictionary = {}
+var _capture_scripted := false
+var _capture_clock: Dictionary = {}
+
+func _init() -> void:
+	# A diagnostic's wall deadline continues while simulation is paused or the
+	# Lab is hidden. It never grants a native or Rapier step.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _ready() -> void:
+	set_process(_capturing)
+
+func _monotonic_usec() -> int:
+	return Time.get_ticks_usec()
+
+func _begin_capture(before: Dictionary, kind: String) -> void:
+	_capture_before = before
+	var started: int = int(before.time_usec)
+	_capture_clock = {"schema":"engine-lab-monotonic-clock-v1", "kind":kind,
+		"owner":"Time.get_ticks_usec", "timer":"none", "target_seconds":BENCH_SECONDS,
+		"started_usec":started, "deadline_usec":started + int(BENCH_SECONDS * 1000000.0),
+		"previous_callback_usec":started, "last_callback_usec":started,
+		"callback_count":0, "process_delta_seconds":0.0, "maximum_callback_gap_usec":0,
+		"completed_usec":-1, "completion_reason":""}
+	_capturing = true
+	set_process(true)
+
+func capture_clock_status() -> Dictionary:
+	var result := _capture_clock.duplicate(true)
+	result.active = _capturing
+	if _capturing:
+		result.remaining_usec = maxi(0,int(result.deadline_usec)-_monotonic_usec())
+	return result
+
+func _process(delta: float) -> void:
+	if not _capturing:
+		set_process(false)
+		return
+	if not is_instance_valid(host) or host.is_queued_for_deletion():
+		_retire_capture()
+		return
+	var now: int = _monotonic_usec()
+	_capture_clock.previous_callback_usec = _capture_clock.last_callback_usec
+	_capture_clock.last_callback_usec = now
+	_capture_clock.callback_count = int(_capture_clock.callback_count) + 1
+	_capture_clock.process_delta_seconds = float(_capture_clock.process_delta_seconds) + maxf(0.0,delta)
+	_capture_clock.maximum_callback_gap_usec = maxi(int(_capture_clock.maximum_callback_gap_usec),
+		now-int(_capture_clock.previous_callback_usec))
+	# Godot's process delta may omit excess fixed-physics catch-up time. A
+	# SceneTree timer driven by that delta can take minutes to count ten
+	# seconds under slow rendering. Finish on the first callback whose
+	# monotonic timestamp reaches the deadline, without a catch-up loop.
+	if now < int(_capture_clock.deadline_usec): return
+	if _trace_running: _finish_pose_trace("deadline")
+	else: _finish_benchmark()
+
+func _complete_capture_clock(reason: String, completed_usec: int) -> Dictionary:
+	_capture_clock.completed_usec = completed_usec
+	_capture_clock.completion_reason = reason
+	_capture_clock.wall_elapsed_seconds = float(completed_usec-int(_capture_clock.started_usec))/1000000.0
+	_capture_clock.deadline_lateness_usec = maxi(0,completed_usec-int(_capture_clock.deadline_usec))
+	_capture_clock.first_callback_after_deadline = reason == "deadline" \
+		and int(_capture_clock.previous_callback_usec) < int(_capture_clock.deadline_usec) \
+		and int(_capture_clock.last_callback_usec) >= int(_capture_clock.deadline_usec)
+	return _capture_clock.duplicate(true)
+
+func _release_capture() -> void:
+	_capturing = false
+	set_process(false)
+	if _capture_scripted and is_instance_valid(host): host.engine_lab_set_scripted_input(false)
+	_capture_scripted = false
+
+func _retire_capture() -> void:
+	if not _capturing: return
+	if _trace_running and is_instance_valid(host):
+		_finish_pose_trace("session_retired",false)
+		return
+	_complete_capture_clock("session_retired",_monotonic_usec())
+	_release_capture()
+	_trace_running = false
+	_trace_scripted = false
+	_capture_before = {}
+	_capture_settings = {}
+
+func _exit_tree() -> void:
+	# F2/session teardown retires the owner. There is no outstanding timer
+	# coroutine that can resume against a replacement World or newer trace.
+	_retire_capture()
 
 # Short field labels must retain a horizontal minimum width. The original
 # HFlowContainer let the label shrink to one glyph and then expanded its
@@ -323,7 +412,7 @@ func open() -> void:
 	_refresh()
 
 func _sample() -> Dictionary:
-	return {"time_usec":Time.get_ticks_usec(),
+	return {"time_usec":_monotonic_usec(),
 		"process_frames":Engine.get_process_frames(),
 		"physics_frames":Engine.get_physics_frames(),
 		"native_ticks":int(host.latest_snapshot.tick_index) if host.latest_snapshot != null else -1,
@@ -380,12 +469,17 @@ func start_benchmark(scripted: bool) -> void:
 	if scripted and not host.engine_lab_set_scripted_input(true):
 		_status.text = "Select a human-controlled flyer and start Play."
 		return
-	_capturing = true
+	_capture_scripted = scripted
+	_capture_settings = configuration()
+	_begin_capture(_sample(),"benchmark")
 	_status.text = "Recording ten seconds..."
-	var before: Dictionary = _sample()
-	var settings: Dictionary = configuration()
-	await get_tree().create_timer(BENCH_SECONDS).timeout
-	if scripted: host.engine_lab_set_scripted_input(false)
+
+func _finish_benchmark() -> void:
+	if not _capturing or _trace_running: return
+	var scripted := _capture_scripted
+	_release_capture()
+	var before: Dictionary = _capture_before
+	var settings: Dictionary = _capture_settings
 	var after: Dictionary = _sample()
 	var elapsed: float = maxf(0.001,
 		float(int(after.time_usec)-int(before.time_usec))/1000000.0)
@@ -400,22 +494,28 @@ func start_benchmark(scripted: bool) -> void:
 		"input_mode":"four_direction_60_steps_per_leg" if scripted else "manual",
 		"elapsed_seconds":elapsed,"settings":settings,
 		"before":before,"after":after,"counts":counts,"guard_delta":guard,
+		"capture_clock":_complete_capture_clock("deadline",int(after.time_usec)),
 		"render_callback_fps":float(counts.process_frames)/elapsed,
 		"native_actual_hz":float(counts.native_ticks)/elapsed,
 		"rapier_actual_hz":float(counts.rapier_steps)/elapsed}
+	_write_benchmark(report)
+	_capture_before = {}
+	_capture_settings = {}
+
+func _write_benchmark(report: Dictionary) -> void:
 	var stamp: String = Time.get_datetime_string_from_system().replace(":","-")
+	var scripted: bool = report.input_mode != "manual"
 	var filename: String = "user://engine-lab-"+stamp+("-scripted" if scripted else "-manual")+".json"
 	var file: FileAccess = FileAccess.open(filename,FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(report,"  ")+"\n")
 		file.close()
-	_output.text = JSON.stringify({"settings":settings,"mode":report.input_mode,
-		"elapsed":elapsed,"render_fps":report.render_callback_fps,
+	_output.text = JSON.stringify({"settings":report.settings,"mode":report.input_mode,
+		"elapsed":report.elapsed_seconds,"render_fps":report.render_callback_fps,
 		"native_hz":report.native_actual_hz,"rapier_hz":report.rapier_actual_hz,
-		"guard":guard},"  ")
+		"guard":report.guard_delta,"capture_clock":report.capture_clock},"  ")
 	_status.text = "Saved "+ProjectSettings.globalize_path(filename) if file != null else "Capture completed, file could not be saved"
 	if OS.has_feature("web") and file != null: _offer_capture_download(filename,"application/json")
-	_capturing = false
 
 # Launch a fresh-proc deterministic suite. This is deliberately separate from
 # the existing authored World, uses bundled Godot and one local ZIP, and does
@@ -455,19 +555,24 @@ func start_pose_trace(scripted: bool) -> void:
 		return
 	_trace_running = true
 	_trace_scripted = scripted
-	_capturing = true
+	_capture_scripted = scripted
+	_begin_capture(_sample(),"pose_trace")
 	_status.text = "Pose trace active: every displayed overlay frame, up to 10 seconds."
-	await get_tree().create_timer(BENCH_SECONDS).timeout
-	if _trace_running: finish_pose_trace()
 
 
 func finish_pose_trace() -> void:
+	_finish_pose_trace("manual_stop")
+
+func _finish_pose_trace(reason: String, present: bool = true) -> void:
 	if not _trace_running: return
 	_trace_running = false
-	if _trace_scripted: host.engine_lab_set_scripted_input(false)
+	_release_capture()
 	_trace_scripted = false
-	_capturing = false
+	var clock: Dictionary = _complete_capture_clock(reason,_monotonic_usec())
+	host.workbench_pose_trace.set_capture_clock(clock)
 	var report: Dictionary = host.finish_workbench_pose_trace()
+	_capture_before = {}
+	if not present: return
 	_output.text = JSON.stringify(report,"  ")
 	_status.text = ("Pose trace saved: "+str(report.get("path","")) +
 		" | frames "+str(report.get("frames",0)) +
