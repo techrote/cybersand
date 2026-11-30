@@ -1,0 +1,116 @@
+name: Rapier R03 isolated native RID probe
+
+on:
+  push:
+    branches: [research/rapier-renaissance-r03-platform-architecture]
+    paths:
+      - .github/workflows/rapier-r03-native-probe.yml
+      - tools/research/rapier-r03/native-probe/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rapier-r03-native-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  native-linux:
+    if: github.ref == 'refs/heads/research/rapier-renaissance-r03-platform-architecture'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+      ENGINE_SHA256: f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75
+      ACCEPTED_SHA256: 566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a
+      UPSTREAM_SHA: 7bd25b62de20078419f059e6a157df5ded350902
+      RUST_TOOLCHAIN: 1.98.0
+      CARGO_BUILD_JOBS: "2"
+      FEATURES: serde-serialize,parallel,single-dim2,api-custom
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+
+      - name: Prepare exact engine and accepted baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence inputs
+          git lfs pull --include="godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so" --exclude=""
+          baseline=godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so
+          echo "$ACCEPTED_SHA256  $baseline" | sha256sum --check --strict
+          cp "$baseline" inputs/accepted.so
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 300 \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip \
+            -o inputs/godot.zip
+          echo "$GODOT_SHA256  inputs/godot.zip" | sha256sum --check --strict
+          unzip -q inputs/godot.zip -d inputs
+          engine="$PWD/inputs/Godot_v4.7-stable_linux.x86_64"
+          echo "$ENGINE_SHA256  $engine" | sha256sum --check --strict
+          chmod +x "$engine"
+          "$engine" --version | tee evidence/godot-version.txt
+          echo "GODOT_BIN=$engine" >> "$GITHUB_ENV"
+
+      - name: Run accepted patched baseline before candidate build
+        shell: bash
+        run: |
+          bash tools/research/rapier-r03/native-probe/run.sh accepted "$PWD/inputs/accepted.so" "$PWD/evidence"
+
+      - name: Prepare locked candidate source and compiler
+        if: always() && !cancelled() && env.GODOT_BIN != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libclang-dev clang
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          git init upstream
+          git -C upstream remote add origin https://github.com/appsinacup/godot-rapier-physics.git
+          git -C upstream fetch --depth=1 origin "$UPSTREAM_SHA"
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_SHA"
+          rustc +"$RUST_TOOLCHAIN" -Vv > evidence/rustc.txt
+          cargo +"$RUST_TOOLCHAIN" -V > evidence/cargo.txt
+          sha256sum upstream/Cargo.lock upstream/Cargo.toml upstream/.cargo/config.toml > evidence/source-hashes.txt
+          echo "GDRUST_GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
+
+      - name: Compile exact 0.36.1 export feature profile
+        if: always() && !cancelled() && env.GDRUST_GODOT_BIN != ''
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream
+          cargo +"$RUST_TOOLCHAIN" tree --locked -e features --target x86_64-unknown-linux-gnu --features "$FEATURES" > ../evidence/candidate-feature-tree.txt
+          cargo +"$RUST_TOOLCHAIN" build --locked --release --features "$FEATURES" 2>&1 | tee ../evidence/candidate-build.log
+          sha256sum --check --strict <(sed 's|upstream/||' ../evidence/source-hashes.txt)
+          cp Cargo.lock ../evidence/candidate-Cargo.lock
+          cp target/release/libgodot_rapier.so ../inputs/candidate.so
+          cd ..
+          sha256sum inputs/candidate.so > evidence/candidate-sha256.txt
+          stat -c '%s' inputs/candidate.so > evidence/candidate-size.txt
+          ldd inputs/candidate.so > evidence/candidate-linkage.txt
+
+      - name: Run candidate on the same isolated apparatus
+        if: always() && steps.candidate.outcome == 'success'
+        shell: bash
+        run: |
+          bash tools/research/rapier-r03/native-probe/run.sh candidate "$PWD/inputs/candidate.so" "$PWD/evidence"
+
+      - name: Compare the observed mechanical traces (not a migration gate)
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python3 tools/research/rapier-r03/native-probe/compare.py evidence
+
+      - name: Retain evidence only, no executable distribution
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r03-native-rid-${{ github.sha }}
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 30
