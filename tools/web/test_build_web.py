@@ -105,6 +105,26 @@ class ProjectStagingTests(unittest.TestCase):
             (stage / "new_browser_helper.gd").write_text("extends RefCounted\n")
             self.assertNotEqual(first, build.staged_application_inputs(stage))
 
+    def test_authored_texture_import_parameters_and_tracked_uid_are_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "godot").mkdir()
+            (root / "godot/authored.gd.uid").write_text("uid://authored")
+            subprocess.run(["git", "-C", str(root), "add", "godot/authored.gd.uid"], check=True)
+            stage = root / "stage"
+            stage.mkdir()
+            (stage / "authored.gd.uid").write_text("uid://authored")
+            (stage / "generated.gd.uid").write_text("uid://generated")
+            (stage / "texture.png.import").write_text("[params]\nmipmaps/generate=false\n")
+            with patch.object(build, "ROOT", root):
+                first = build.staged_application_inputs(stage)
+                self.assertIn("authored.gd.uid", first)
+                self.assertNotIn("generated.gd.uid", first)
+                self.assertIn("texture.png.import", first)
+                (stage / "texture.png.import").write_text("[params]\nmipmaps/generate=true\n")
+                self.assertNotEqual(first, build.staged_application_inputs(stage))
+
     def test_modern_launcher_and_worldgen_are_packaged_without_desktop_mutation(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

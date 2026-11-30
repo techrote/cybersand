@@ -12,9 +12,12 @@ related-documents: [docs/operations/web-threading.md, docs/operations/local-buil
 
 **Draft/HOLD. Owner browser evaluation and explicit acceptance are required before merge.**
 
-This is the working delivery checkpoint for the Web restoration mission. The
-final delivery section will be completed after integrated browser qualification;
-an implementation or export alone is not a browser pass.
+This is the continuously updated delivery checkpoint for the Web restoration
+mission. [Draft PR #805](https://github.com/techrote/cybersand/pull/805) contains
+the sole integration lineage. A working, source-matched intermediate evaluator
+has passed automated Windows Firefox and Linux Chromium execution in both
+profiles. The mission continues into advanced feature and performance work;
+an implementation, export or automated pass is not owner acceptance.
 
 ## Accepted baseline and admission
 
@@ -27,8 +30,9 @@ branch on 30 November 2026. The sole integration branch is
 Accepted main already includes PUBPRES #767, RAMCACHE #745, Strata #785,
 Art/Architecture #780, Goblin #781 and Ambient #779. ObjectShard M4 #797,
 Workbench Ergonomics #796 and Art Workflow 003 #798 are still open Draft/HOLD
-at mission start and are not imported. Their later acceptance is a separate
-admission decision; source presence is not inferred from a plan.
+at mission start and at the 10:55 UTC recheck and are not imported. Recheck live
+main before the final freeze and admit newly accepted changes. Source presence
+is not inferred from a plan or an unresolved donor branch.
 
 The recovery evidence is the actual October source
 `dd00e49ac5b766cec970f8a23c3cc26830de4223` and the
@@ -47,25 +51,134 @@ The old `web-demo-m11` branch is not the baseline.
 - Retain the ordinary desktop pacing Thread and all native authority,
   ownership, quarantine, publication and actor/terrain fences.
 - The browser starts a 512 × 512 Workbench. Larger existing sizes remain
-  explicit choices. This bounds startup on software-rendered and low-memory
-  browsers without modifying the desktop default.
+  explicit choices. The initial GEN-007 and Architectural Generator project
+  also use 512 on Web. Imported extents and desktop defaults are retained.
+- WebGL2 uses the bounded previous-frame palette crossfade already established
+  for ANGLE. The shared toolbar additionally offers **Detailed** and
+  **Efficient** material presentation. Efficient preserves the material table,
+  material programs, coverage, contact relief and native authority while
+  omitting procedural surface finishes, glow and vapour. Detailed remains the
+  default at this checkpoint. Changing quality does not recreate the World.
+- Web's visible **Pacing** choice defaults to two physics catch-up callbacks
+  per display frame, with one-step and eight-step alternatives. The native and
+  Rapier fixed time step is unchanged. Under load, fewer callbacks allow input
+  and display to run sooner while simulated time can lag wall time. Desktop
+  pacing is unchanged. Reversing this choice means selecting Maximum ticks.
+- Browser persistent profiles use exclusive Web Locks and an atomic IndexedDB
+  value with generation compare-and-swap. The application acknowledges a save
+  only after the transaction's completion event. Browser quota, permission and
+  lock failures are explicit refusals; a filesystem staging write alone is not
+  a durable save. Full application reload qualification is still in progress.
+- Goblin is a separate, explicit developer entry, `goblin.html`, with a fresh
+  in-memory filesystem and checked source/runtime bootstrap. It cannot open a
+  normal durable profile. Returning to the product reloads `index.html`.
 - Model-service credentials, subprocess compilation and external executables
   require explicit browser capability handling. No private desktop credential
   may enter the browser export.
 
-## Qualification in progress
+## Source-matched intermediate browser qualification
 
 The pinned environment is Godot 4.7, Emscripten 4.0.20, SCons 4.10.1,
 godot-cpp `101ae38034304346a46ea9ea84ae156d3e860496`, and Rapier2D 0.35.2.
 Compiler, export, native semantic checks, actual browser execution and owner
 Windows/Firefox evaluation are separate evidence classes.
 
-The initial local native synchronous-owner regression passed 64 checks,
-including exact physical-state comparison with an independently stepped native
-control, paused edits, one tick per callback and stopped-owner refusal.
-The unchanged desktop interest-ownership regression passed 57 assertions.
-These are preliminary modified-source Linux observations, not final-source
-release qualification or owner acceptance.
+GitHub Actions run
+[46403708343](https://github.com/techrote/cybersand/actions/runs/46403708343)
+completed all six jobs successfully at committed source
+`6cc7d542eafd170e792521dabf18e775b3f7dc3e`, tree
+`6b545237a8a218690e48b80a9caa43a470506279`, with no local changes in either
+export. Both builds exported and packaged successfully. Both browser profiles
+then passed 15 ordinary interaction checks: rendered launcher and Workbench,
+native availability, real pointer painting, actual tick progression, normal
+navigation, warm reload identity and no engine/browser runtime exceptions.
+The native in-browser probe separately passed 22 compatibility checks and 24
+threaded checks, including Current/Wave exact physical-state parity,
+malformed-input refusal, worker participation and isolated Rapier stepping.
+
+| Browser environment | Compatibility | Threaded | Qualification limit |
+|---|---|---|---|
+| Hosted Windows 2022, headed Firefox 142.0.1, Microsoft Basic Render Driver through ANGLE | Passed | Passed | Automated software-renderer evidence; not the owner's machine or GPU |
+| Hosted Ubuntu 24.04, Chromium 141.0.7390.37, SwiftShader | Passed | Passed | Automated software-renderer evidence; not hardware performance acceptance |
+
+These intermediate builds precede the new Efficient mode and bounded pacing.
+Windows Firefox compatibility observed 13.30 s cold launcher, 11.62 s warm
+launcher, 67.45 s launcher-to-Workbench, 5.50 s whole-stroke-to-observed-revision
+upper bound, approximately 2 presentation FPS and 21.92 native ticks/s in the
+running sample. Threaded Firefox observed 17.81 s cold, 19.05 s warm, 73.53 s
+transition, 5.29 s stroke upper bound, approximately 2 FPS and 22.23 ticks/s.
+Chromium threaded was functionally correct but particularly slow on SwiftShader
+(approximately 1 FPS and 3.79 ticks/s). These results justify ongoing rendering
+and pacing work; they do not establish a usable performance envelope.
+
+Intermediate evaluator downloads are retained in that run as
+`cybersand-web-compat-6cc7d542eafd170e792521dabf18e775b3f7dc3e` and
+`cybersand-web-threaded-6cc7d542eafd170e792521dabf18e775b3f7dc3e`.
+The four browser artifacts retain original reports and screenshots. Each ZIP
+contains its own complete input manifests and SHA-256 file seal. These are
+recovery checkpoints, not a claim that later local edits have passed the same
+hosted matrix.
+
+## Shared application and desktop controls
+
+The [application control record](docs/audits/2026-11-30-web-renaissance-application-controls.md)
+records actual native execution of the shared application with browser owner
+scheduling forced on Linux: paint 64 checks, physical actors 61, generation 17,
+inline generation 159, Strata 431, Architecture 178, batch execution 272,
+Ambient 43, exploration 77 and isolated Goblin 1,108. Each had zero failures.
+Those controls establish native behavior under the browser scheduling policy;
+they are not browser rendering or input acceptance.
+
+The synchronous-owner control passed 64 checks, including exact physical-state
+comparison with an independently stepped native control, paused edits,
+one tick per callback and stopped-owner refusal. Unchanged desktop controls
+passed interest ownership 57, physics pacing 956, physics publication 64 and
+presentation history 17 checks. The ordinary asynchronous Goblin control passed
+1,108. Presentation quality and pacing passed 22 native checks, including
+unchanged World hash, native image/revision and material-program bytes through
+mode changes and restoration of desktop engine pacing on exit. These are
+modified-source Linux observations, not a substitute for final-source gates.
+
+## Subsystem disposition at this checkpoint
+
+| Subsystem | Implemented Web path | Strongest completed evidence | Remaining qualification |
+|---|---|---|---|
+| Launcher, shared Workbench, navigation | Current accepted scenes and controls | Both browser profiles on Windows Firefox and Linux Chromium | Latest quality/pacing changes and owner evaluation |
+| Native cellular authority and Wave Flow | Shared synchronous owner; actual C++ WASM | Exact in-browser Current/Wave probes and ordinary painting/ticks | Extended dense-world performance |
+| Native worker pool | Compatibility single worker; threaded native pool | Actual threaded task participation and shutdown | Multiple resident-world peak ownership |
+| Rapier and physical actors | Accepted Rapier WASM; shared main-thread physics | In-browser Rapier probe; 61 native application controls | Ordinary browser actor placement, driving and progression |
+| PUBPRES | Shared immutable publication, fences and submitted mapping | Ordinary browser paint/ticks; desktop pacing/publication/history controls | Browser actor presentation and interaction witnesses |
+| Current materials and editing | Shared material catalogue and native edit transactions | Ordinary browser Sand stroke; 64 native controls including material 131 | Multi-material browser witness, undo and large edits |
+| Material Audition | Shared native prepare/apply and browser profile transport | Native schema/UI controls | Runtime identity correction, actual browser Apply/save/import |
+| Generation and Genteks | Shared generator; inline private preparation on compatibility | Native install/trace/seed controls | Ordinary browser preview and installation |
+| Architecture | Shared native construction, project/style/plan/history transport | 178 native controls across six examples | Actual browser construction and document roundtrip |
+| Strata Theatre | Shared four-plane authoring and presentation | 431 native controls | Browser scene import, play, restore and visual inspection |
+| Exploration | Accepted scenes, native generation and ordinary editing | 77 native controls at 512/1024/2048 | Actual browser route and large-world responsiveness |
+| Ambient | Accepted inhabitants and shared physical integration | 43 actual native behavior checks | Browser inhabitants and gameplay witness |
+| Goblin | Explicit isolated developer VM and downloads | 1,108 synchronous and 1,108 desktop controls | Actual browser isolation, campaign and downloads |
+| Persistent areas | Web Locks + atomic IndexedDB/CAS, shared continuation validators | Browser storage primitives; full travel/save/reload exercised with a harness pause race retained as failure | Corrected end-to-end hash equality, failure and lock-contention qualification |
+| RAMCACHE | Accepted shared residency, synchronous prefetch where required | 28 native controls; compatibility WASM probe passed | Threaded peak ownership and ordinary area lifecycle |
+| Browser files | User-selected imports; validated browser downloads | Actual authored start download and file-chooser import locally | Advanced document formats in browser |
+| Art interfaces | Shared local authoring and native construction; redacted traffic export | Native application controls | Browser dialog/transport witnesses; direct model-service credentials remain unavailable |
+| ObjectShard M4 | Not admitted: PR #797 is unresolved Draft/HOLD | Live source admission check | Recheck main; include only after acceptance |
+
+## Reproduction and owner route
+
+The canonical [Web operations guide](docs/operations/web-threading.md) contains
+pinned bootstrap, build, browser smoke, static-host and packaging commands.
+Extract an evaluator ZIP before running its preview launcher. On Windows use
+`Open CyberSand.cmd`; it starts the included loopback PowerShell server with
+cross-origin isolation headers. Keep the server window open, then open the
+printed URL in Firefox. No Python installation is required for that launcher.
+The included Python launcher is the portable alternative. Opening `index.html`
+through `file://` does not provide the required browser environment.
+
+For the current test route, open Workbench, paint while paused, run and pause,
+try the presentation and pacing choices, download a start, import it through
+the browser picker, and return with F2. Use the shared Generator, Materials Lab,
+Architecture and Strata controls for advanced evaluation. Persistent areas and
+the isolated Goblin developer entry have separate qualification scopes. Do not
+enter model-service credentials into the Web application.
 
 ## Continuation checkpoint
 
@@ -75,7 +188,8 @@ platform/CI/delivery respectively. Keep one branch; no feature donor is admitted
 solely to make a parity table look complete.
 
 Before final delivery, bind the exact committed application and native inputs
-to both exports, run ordinary Firefox and Chromium interaction, retain visual
-and performance evidence, package the complete exports with an isolated local
-preview server, and replace this working section with concrete artifacts,
-feature dispositions and independently executable remaining tasks.
+to both exports, repeat ordinary Firefox and Chromium interaction, retain
+visual/performance evidence, package both complete exports, and update this
+file with final identities and a narrow executable backlog. Preserve failed
+experiments and their original reports. The initial CI failure and first
+persistent-area hash-check failure are not retroactively promoted to passes.

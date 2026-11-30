@@ -1,0 +1,151 @@
+---
+title: WEB-RENAISSANCE-001 shared application native controls
+status: Current
+document-kind: evidence
+scope: Modified-source Linux controls for browser scheduling and shared application adapters; not browser or physical-owner acceptance
+canonical-for: []
+last-reviewed: 2026-11-30
+related-documents: [../../WEB-RENAISSANCE-001-HANDOVER.md, ../operations/web-threading.md, ../operations/local-build-and-validation.md]
+---
+
+# Shared application controls for WEB-RENAISSANCE-001
+
+## Scope and identities
+
+These controls exercised the actual shared Main, native cellular runtime and
+Rapier application on Linux while forcing the browser's synchronous owner and
+inline private preparation. They are prerequisites for browser qualification.
+They do not establish browser rendering, browser storage durability, Windows
+Firefox behavior, final-export identity or owner acceptance.
+
+Earlier controls were run throughout the modified integration worktree. The
+final isolated Goblin control used HEAD
+`6cc7d542eafd170e792521dabf18e775b3f7dc3e` with local changes and copied-project
+digest `6631f2f291d61ce2f7eb95b66badf71c5ddd2eed48f0d6ac29fe3ecd28c3eafa`.
+The retained launcher evidence includes the copied source snapshot, source and
+runtime manifests, profile marker, terminal log and resource supervision.
+
+| Runtime | Observed identity |
+|---|---|
+| Godot | `4.7.stable.official.5b4e0cb0f` |
+| Godot executable SHA-256 | `f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75` |
+| Linux native extension SHA-256 | `c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d` |
+| Linux Rapier extension SHA-256 | `566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a` |
+
+The isolated runner independently verified 115 native and four Rapier source
+inputs against their provenance manifests. These are Linux runtime identities;
+the exported WASM files have their own sealed manifests.
+
+## Executed controls
+
+Every result below had zero failed assertions. Counts are kept per control;
+overlapping controls are not combined into an artificial coverage total.
+
+| Control | Assertions | Observed behavior |
+|---|---:|---|
+| `test_web_owner_paint` | 64 | Actual native brush/shapes, selection, fill, paste, undo/redo, large chunked edit, current material 131, running ticks and authored reset |
+| `test_web_owner_actors` | 61 | Actual physical actor input and 48-step movement, configuration, multiple actors and capacity controls |
+| `test_web_owner_generation` | 17 | Native GEN-007 Deepworks preview, source-qualified installation, material edits and save |
+| `test_web_inline_generation` | 159 | GEN-007 graph, planes, hierarchy, seed comparisons, trace and transactional adoption with inline private preparation |
+| Unchanged desktop `test_gen007_workbench` | 166 | Ordinary threaded preparation and responsive transaction controls |
+| `test_web_owner_strata` | 431 | Four-plane native authoring, readback, history, cancellation and read-only fences; original Play material identity retained |
+| `test_web_owner_batch` | 272 | 75 native isolated attempts, bounded two active owners and ordinary batch lifecycle |
+| `test_web_owner_architecture` | 178 | Six representative construction examples, native plan application, history and saves |
+| `test_web_owner_ambient` | 43 | Five actual inhabitant phases, material perception, Oil seeking, Water avoidance, ledge timing and population behavior |
+| `test_web_owner_exploration` | 77 | Native 512/1024/2048 generation, 2048 installation, Water scene reset, 1024 Deepworks and actor/edit/save route |
+| `test_web_authored_file_transport` | 23 | Exact original ordinary, material-baseline and Strata bytes; corruption/truncation refusal, bounded ZIP members and cleanup |
+| `test_material_audition_profile` | 45 | Existing schema and UI-contract checks; no browser or native physical acceptance claimed |
+| `test_web_goblin_profile` | 13 | Pure bootstrap identity validation and failure without an isolated browser profile |
+| Isolated `goblin_web_owner` | 1,108 | 52 actual adapter actions with synchronous owner and inline private planning |
+| Ordinary desktop `goblin_adapter` | 1,108 | Same 52 actions through the desktop asynchronous owner |
+
+The final synchronous Goblin run completed in 17.036 seconds. That elapsed time
+is a supervised Linux test duration, not browser performance. Its terminal log
+SHA-256 is
+`84267d4e3e7d1cc96859d2f70c38539fce4a5545438d5f92c0acb53e4b037fa0`.
+The ordinary desktop run completed in 14.438 seconds with log SHA-256
+`31bb3e42a99dc4eb5761153ff7f6f83f30b2a520117a3118ea06647346ca279a`.
+
+## Corrections exposed by execution
+
+Inline paint planning originally admitted its native operation inside the user
+call. A real Goblin Stop-on-admission control showed that this changed the
+desktop pre-native cancellation boundary. The corrected browser path prepares
+privately, retains the result, and admits it only through the next ordinary
+`_consume_plan()` turn. Busy, cancellation, replacement, source fences and
+close-time cleanup include that pending inline result. Both 1,108-assertion
+Goblin controls and the 64-assertion ordinary paint control passed afterward.
+
+Goblin shape gestures reconstructed requested camera coordinates, while ordinary
+input uses the last submitted PUBPRES mapping. They now invert that exact
+submitted mapping. Before emitting any event, the adapter verifies that both
+requested endpoint cells are individually addressable by physical pixels. A
+smaller-than-pixel target refuses with a zoom/enlarge explanation. The pointer
+and observation overlays use the same submitted mapping.
+
+The headless Goblin fixture also needed the application's real 1920 × 1080
+physical window. Godot's default 64px headless surface otherwise compressed the
+logical canvas to approximately 0.108 physical pixels per cell, making exact
+endpoint picking impossible. The original assertions were retained. Failed
+pre-correction logs and the diagnostic mapping were preserved with the mission
+evidence; they are not represented as passes.
+
+## Reproduction and maintenance
+
+Use the pinned engine with source-matched native extensions. Ordinary wrappers
+remain discoverable in `godot/tests`; each reuses its established application
+control and configures `tests/support/web_owner_controls.gd`:
+
+```sh
+godot --headless --path godot --script res://tests/test_web_owner_paint.gd
+godot --headless --path godot --script res://tests/test_web_owner_generation.gd
+godot --headless --path godot --script res://tests/test_web_owner_strata.gd
+godot --headless --path godot --script res://tests/test_web_owner_ambient.gd
+godot --headless --path godot --script res://tests/test_web_owner_exploration.gd
+```
+
+Goblin must use its dedicated-profile runner. Its wrapper deliberately lives
+under `godot/goblin/tests`, outside ordinary test discovery:
+
+```sh
+python tools/gip014/run_goblin.py --godot /path/to/pinned/godot \
+  --out /new/evidence-directory --case web_owner --timeout-seconds 180
+python tools/gip014/run_goblin.py --godot /path/to/pinned/godot \
+  --out /another/new/evidence-directory --case adapter --timeout-seconds 180
+```
+
+The `web_force_synchronous_owner` and `web_force_inline_jobs` settings are test
+controls. Production selects browser ownership from the actual OS feature. Do
+not replace native receipt, material-readback or profile-isolation assertions
+with scene-load checks.
+
+## Browser evaluation routes and remaining boundaries
+
+The browser initial Workbench, GEN-007 dialog and Architectural Generator
+project start at 512. Larger 1024/2048 choices and imported extents remain
+available; desktop defaults retain their existing values.
+
+For a generated native map: **New from generator…**, select the
+`gen007-deepworks` profile and size, **Generate preview**, wait for the verified
+proposal, then **Install into workbench**. Installation uses the same native
+receipt and source-fingerprint fence as desktop. For a complete four-plane
+scene: **Strata Theatre… → Scenes → Industrial assembly hall → Load selected
+example…**, then **Fit loaded scene**. For actors: select **Place model**, set
+X/Y, and click **Place at X/Y**; **Play / Pause** advances the ordinary owner.
+
+Browser import/export adapters retain original validated formats for authored
+starts, material baselines, Strata scenes, generation profiles, Architecture
+documents, batch sessions/results, material audition profiles, experiments and
+redacted Art traffic. An asynchronous Art export requires a second explicit
+**Download prepared JSONL** click. Source compilation, external reciprocal
+executables, native gameplay recording and direct model-service credentials
+remain explicitly unavailable in the browser.
+
+Goblin's separate `goblin.html` is an opt-in developer entry with a fresh memory
+filesystem, matched source/runtime bootstrap and no durable profile access.
+The developer UI labels that boundary and provides transcript/corpus downloads.
+Returning to the product reloads `index.html`; it cannot reuse the isolated VM
+as a normal persistent session. Actual browser isolation, campaign, downloads,
+advanced dialogs and rendering belong to the separately retained browser
+qualification records and final handover. This native record does not promote
+those operations to browser parity.

@@ -10,6 +10,13 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		WebPlatform.ensure(get_tree())
 		get_window().gui_embed_subwindows = true
+		if preload("res://goblin/web_goblin_profile.gd").requested():
+			# Even a refused bootstrap opens only the developer refusal panel.
+			# Normal owner data is never mounted in this disposable instance.
+			preload("res://goblin/web_goblin_profile.gd").prepare()
+			get_tree().set_meta("cybersand_feature","web_goblin")
+			get_tree().change_scene_to_file.call_deferred("res://goblin/goblin.tscn")
+			return
 	# A worker-count request only applies at the next new Workbench process.
 	# Read before Main constructs its SimulationWorker; defaults are unchanged.
 	var lab_path: String = "user://cybersand-engine-lab-workers.json"
@@ -108,6 +115,8 @@ func _ready() -> void:
 	_button(column, "World generation workbench — terrain authoring preview", "worldgen")
 	_button(column, "Semantic depth — refinery service gallery and flooded cavern", "semantic_depth")
 	_button(column, "Strata Theatre — layering and parallax depth lab", "depth")
+	if OS.has_feature("web"):
+		_button(column,"Developer Goblin — opt-in laboratory in a disposable memory profile", "web_goblin")
 	_label(column, "BLACKSITE COMPARISONS / fresh reset for each arm", 22)
 	_label(column, "Original single-hull Rapier barrel and Ripper reference trials: A/D drive, Q/E torque, Space short upward pulse. The articulated actor versions and scripted pilots are available through F5 and Physical Thunderbowl.", 17)
 	for arm: String in Trial.ARMS:
@@ -145,6 +154,9 @@ func launch(destination: String) -> void:
 	var reason := capability_refusal(destination)
 	if not reason.is_empty():
 		if _launch_status != null: _launch_status.text = reason
+		return
+	if destination == "web_goblin" and OS.has_feature("web"):
+		preload("res://goblin/web_goblin_profile.gd").open_developer_entry()
 		return
 	var scene: String = "res://main.tscn"
 	if destination == "materials_lab": scene = "res://materials_lab.tscn"

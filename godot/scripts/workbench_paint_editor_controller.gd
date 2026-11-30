@@ -37,6 +37,7 @@ var _redo_button := Button.new()
 var _cancel_button := Button.new()
 var _overlay: Control
 var _planner: Thread
+var _inline_plan: Variant = null
 var _planning_job: Dictionary = {}
 var _planning_cancelled := false
 var _operation: Dictionary = {}
@@ -89,7 +90,7 @@ func mount(workbench: Control) -> void:
 	for id: int in host.simulation_worker.paint_materials(): Setup._stamp_material(id)
 
 func busy() -> bool:
-	return _planner != null or not _operation.is_empty() or not _history_replay.is_empty()
+	return _planner != null or _inline_plan != null or not _operation.is_empty() or not _history_replay.is_empty()
 
 func history_replaying() -> bool:
 	return not _history_replay.is_empty() or str(_planning_job.get("history_action","")) != "" \
@@ -267,7 +268,7 @@ func installed() -> void:
 		_retired_operation = int(_operation.operation_id)
 		_retired_history_job = _operation.get("job",{})
 		host.simulation_worker.paint_stop()
-	if _planner != null: _planning_cancelled = true
+	if _planner != null or _inline_plan != null: _planning_cancelled = true
 	_operation.clear()
 	selection = Rect2i()
 	clipboard.clear()
@@ -298,7 +299,7 @@ func cancel() -> void:
 		if routed.get("handled",false): return
 	cancel_preview()
 	_history_replay.clear()
-	if _planner != null: _planning_cancelled = true
+	if _planner != null or _inline_plan != null: _planning_cancelled = true
 	if host != null and not _operation.is_empty():
 		# A completed capture can already be waiting in the worker's receipt
 		# slot. Stop fences future native slices, but that successful read must
@@ -357,7 +358,7 @@ func _ready_to_author(allow_hold: bool = false, continuing_history: bool = false
 	if bench.is_flatten_pending() or bool(_current().get("flatten_busy",false)):
 		_say("Wait for Flatten material capture and baseline adoption.")
 		return false
-	if _planner != null or not _operation.is_empty() or (not continuing_history and not _history_replay.is_empty()) \
+	if _planner != null or _inline_plan != null or not _operation.is_empty() or (not continuing_history and not _history_replay.is_empty()) \
 			or not host.pending_microscenario_apply.is_empty() or bench.step_pending \
 			or host.simulation_worker.has_failed() or bool(_current().get("busy",true)) \
 			or bool(_current().get("art_busy",false)) or (not live_brush and bool(_current().get("legacy_busy",false))):
@@ -620,7 +621,11 @@ func _start_planner(job: Dictionary) -> bool:
 	_planning_job = job
 	_planning_cancelled = false
 	if preload("res://scripts/web_execution_policy.gd").inline_jobs():
-		_admit_plan(_plan(job))
+		# Preparation may share the browser thread, but admission still belongs
+		# to the next ordinary process turn. This preserves the same Stop and
+		# source-fence boundary as the desktop planner's completion mailbox.
+		_inline_plan = _plan(job)
+		_say("Planning "+str(job.label)+"…")
 		return true
 	_planner = Thread.new()
 	var error: Error = _planner.start(_plan.bind(job))
@@ -719,6 +724,11 @@ func _plan(job: Dictionary) -> Dictionary:
 	return {"accepted":true,"error":"","cells":cells,"setup":candidate}
 
 func _consume_plan() -> void:
+	if _inline_plan != null:
+		var inline_result: Variant = _inline_plan
+		_inline_plan = null
+		_admit_plan(inline_result)
+		return
 	if _planner == null or _planner.is_alive(): return
 	var planned: Variant = _planner.wait_to_finish()
 	_planner = null
@@ -1045,4 +1055,7 @@ func _exit_tree() -> void:
 	if _planner != null:
 		_planner.wait_to_finish()
 		_planner = null
+	if not _planning_job.is_empty():
 		_finish_deferred(_planning_job,{"status":"cancelled","applied":0,"reason":"Workbench closed during human stroke planning."})
+	_inline_plan = null
+	_planning_job = {}

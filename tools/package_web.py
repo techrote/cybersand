@@ -57,6 +57,8 @@ def package(directory: Path, output: Path, evidence: Path | None = None) -> dict
     with tempfile.TemporaryDirectory(prefix='cybersand-web-package-') as temporary:
         folder = Path(temporary) / f'CyberSand-Web-{profile}'
         shutil.copytree(directory, folder)
+        if verify_export(folder) != identity:
+            raise ValueError('Export changed while preparing the evaluator snapshot')
         shutil.copy2(ROOT / 'tools/serve_web.py', folder / 'serve_web.py')
         shutil.copy2(ROOT / 'tools/web/Start-WebPreview.ps1', folder / 'Start-WebPreview.ps1')
         (folder / 'Open CyberSand.cmd').write_bytes(b'@echo off\r\ncd /d "%~dp0"\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-WebPreview.ps1"\r\npause\r\n')

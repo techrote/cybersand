@@ -10,6 +10,8 @@ func _ready() -> void:
 	_browser_return = Button.new()
 	_browser_return.text = "Launcher [F2]"
 	_browser_return.tooltip_text = "Close this session and return to the feature launcher. Save your authored start first."
+	if preload("res://goblin/web_goblin_profile.gd").requested():
+		_browser_return.tooltip_text = "Close the disposable Goblin instance and reload the ordinary Workbench. Download experiment evidence first."
 	_browser_return.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_browser_return.offset_left = -156
 	_browser_return.offset_top = -42
@@ -36,6 +38,9 @@ func handle_navigation_input(event: InputEvent, viewport: Viewport) -> void:
 
 func return_to_launcher() -> void:
 	if bool(ProjectSettings.get_setting("cybersand/web_demo", false)): return
+	if preload("res://goblin/web_goblin_profile.gd").requested():
+		preload("res://goblin/web_goblin_profile.gd").return_to_product()
+		return
 	var tree: SceneTree = get_tree()
 	var scene: Node = tree.current_scene
 	# The opt-in persistent-area host must publish its last authoritative state

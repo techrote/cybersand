@@ -28,7 +28,7 @@ try:
 except ImportError:
     from vocabulary import MAX_ACTIONS, FIXTURES, POLICIES, MATERIALS, MODELS, expanded_action_valid
     from replay_identity import valid as valid_replay_identity
-KINDS = {"unit_fixture", "headless_godot", "graphical_godot", "packaged_evaluator"}
+KINDS = {"unit_fixture", "headless_godot", "graphical_godot", "packaged_evaluator", "browser_web"}
 STATUSES = {"proposed", "accepted", "refused", "partial", "completed"}
 CLASSIFICATIONS = {"game_observation", "not_applicable", "invalid_action", "timeout", "cancelled", "native_failure", "adapter_failure"}
 EMPTY_ACTIONS = {"pause", "copy", "undo", "redo", "save_layout", "reopen_layout", "reset_fixture", "actor_reset", "single_step"}

@@ -206,6 +206,7 @@ func mount() -> void:
 	get_tree().root.size_changed.connect(func() -> void:
 		if visible: _fit_bounds())
 	_project = Project.default_project()
+	if OS.has_feature("web"): _project.extent = [512,512]
 	_sync_controls()
 
 func _fit_bounds() -> void:

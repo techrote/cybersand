@@ -118,6 +118,12 @@ func _ready() -> void:
 func _run_native_probe() -> void:
 	var result: Dictionary = await preload("res://scripts/web_native_probe.gd").run(get_tree())
 	JavaScriptBridge.eval("window.cybersandNativeProbe=" + JSON.stringify(result), true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_residency_test') === '1'",true)):
+		var residency: Dictionary = await preload("res://scripts/web_residency_probe.gd").new().run(get_tree())
+		JavaScriptBridge.eval("window.cybersandResidencyProbe=" + JSON.stringify(residency),true)
+	if bool(JavaScriptBridge.eval("new URL(location.href).searchParams.get('web_memory_test') === '1'",true)):
+		var memory: Dictionary = await preload("res://scripts/web_memory_probe.gd").run(get_tree())
+		JavaScriptBridge.eval("window.cybersandMemoryProbe=" + JSON.stringify(memory),true)
 
 
 func get_capabilities() -> Dictionary:
@@ -227,7 +233,7 @@ func _publish_snapshot() -> void:
 		state["feature"] = str(get_tree().get_meta("cybersand_feature", "launcher"))
 		var properties: Dictionary = {}
 		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
-		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled"]:
+		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality"]:
 			if properties.has(field): state[field] = scene.get(field)
 		if properties.has("world_shader"):
 			var material: Variant = scene.get("world_shader")
@@ -235,7 +241,19 @@ func _publish_snapshot() -> void:
 				state["palette_shader"] = preload("res://scripts/palette_shader_selector.gd").provenance(material.shader)
 		if properties.has("persistent_areas"):
 			var persistent: Variant = scene.get("persistent_areas")
-			if persistent != null: state["persistent_areas"] = persistent.status()
+			if persistent != null:
+				state["persistent_areas"] = persistent.status()
+				if _test_mode:
+					state["persistent_manifest"] = persistent.manifest.duplicate(true)
+					state["persistent_storage"] = persistent._store.io_telemetry()
+		if scene.scene_file_path == "res://goblin/goblin.tscn" and properties.has("controller"):
+			var goblin: Variant = scene.get("controller")
+			if goblin != null:
+				state["goblin"] = {"state":goblin.state,"running":goblin.running,
+					"attempted":goblin.attempted,"completed":goblin.completed,"error":goblin.last_error,
+					"termination":goblin.transcript.get("summary",{}).get("termination",""),
+					"summary":goblin.transcript.get("summary",{}),
+					"launch":scene.get("launch")}
 		if properties.has("simulation_worker"):
 			var worker: Variant = scene.get("simulation_worker")
 			if worker != null and worker.has_method("execution_owner_status"):
@@ -250,6 +268,8 @@ func _publish_snapshot() -> void:
 				state["workbench"] = {"ready":not bench.applied.is_empty() and not bench.busy(),
 					"message":bench.message,"paint_actions":bench.paint_editor.completed_actions if bench.paint_editor != null else 0,
 					"brush_material":bench.paint_editor.material_id if bench.paint_editor != null else -1}
+				if _test_mode and not bench._generated_active.is_empty():
+					state["generated_map"] = preload("res://scripts/workbench_generated_map.gd").provenance(bench._generated_active)
 		if properties.has("world_view"):
 			var view: Variant = scene.get("world_view")
 			if view is Control:
@@ -269,6 +289,10 @@ func _publish_snapshot() -> void:
 					"render_revision":snapshot.world_revision,
 					"simulation_revision":snapshot.simulation_world_revision,
 					"render_tick":snapshot.render_tick_index}
+				if _test_mode:
+					state["actors"] = {"prototypes":snapshot.actor_prototypes,"status":snapshot.actor_prototype_status,
+						"player_representation":snapshot.player_representation,"player_body_id":snapshot.player_body_id,
+						"body_states":snapshot.current_rigid_body_states,"body_publication":snapshot.consumed_rigid_body_publication}
 				if _sample_generation == snapshot.render_world_generation and _sample_tick_usec > 0:
 					state.native["ticks_per_second"] = (snapshot.tick_index-_sample_tick)*1000000.0/maxi(1,Time.get_ticks_usec()-_sample_tick_usec)
 				_sample_tick = snapshot.tick_index
@@ -281,16 +305,34 @@ func _publish_snapshot() -> void:
 	_bridge.publish(JSON.stringify(state))
 
 
-func _collect_controls(node: Node, result: Array) -> void:
+func _collect_controls(node: Node, result: Array, window_offset: Vector2 = Vector2.ZERO) -> void:
 	if result.size() >= 512: return
+	if node is Window:
+		if not node.visible: return
+		window_offset += Vector2(node.position)
 	if node is Control and not node.is_visible_in_tree(): return
-	if node is SpinBox:
+	if node is TabBar:
+		for index: int in node.tab_count:
+			if node.is_tab_hidden(index): continue
+			var tab_box: Rect2 = node.get_tab_rect(index)
+			tab_box.position += node.global_position + window_offset
+			result.append({"text":node.get_tab_title(index),"path":str(node.get_path()),"type":"Tab",
+				"disabled":node.is_tab_disabled(index),"index":index,
+				"rect":[tab_box.position.x,tab_box.position.y,tab_box.size.x,tab_box.size.y]})
+	elif node is Label:
+		var label_box: Rect2 = node.get_global_rect()
+		label_box.position += window_offset
+		result.append({"text":node.text,"path":str(node.get_path()),"type":"Label","disabled":true,
+			"rect":[label_box.position.x,label_box.position.y,label_box.size.x,label_box.size.y]})
+	elif node is SpinBox:
 		var spin_box: Rect2 = node.get_global_rect()
+		spin_box.position += window_offset
 		result.append({"text":str(node.name),"path":str(node.get_path()),"type":"SpinBox",
 			"disabled":not node.editable,"value":node.value,"minimum":node.min_value,"maximum":node.max_value,
 			"rect":[spin_box.position.x,spin_box.position.y,spin_box.size.x,spin_box.size.y]})
 	elif node is BaseButton:
 		var box: Rect2 = node.get_global_rect()
+		box.position += window_offset
 		var entry := {"text":str(node.get("text")) if node is Button else str(node.name),
 			"path":str(node.get_path()),"disabled":node.disabled,
 			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]}
@@ -300,4 +342,4 @@ func _collect_controls(node: Node, result: Array) -> void:
 			entry["options"] = options
 			entry["selected"] = node.selected
 		result.append(entry)
-	for child: Node in node.get_children(): _collect_controls(child, result)
+	for child: Node in node.get_children(true): _collect_controls(child, result, window_offset)

@@ -501,8 +501,21 @@ func _load_corpus_input() -> Dictionary:
 		return {"ok": false, "error": corpus_status}
 	var value: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
+	return _adopt_corpus(value)
+
+
+func _adopt_corpus(value: Variant) -> Dictionary:
 	var result: Dictionary = corpus.import_data(value, Adapter.validate_action)
 	corpus_status = "Imported unverified experiment hints" if result.get("ok", false) else "Corpus import refused: " + str(result.get("error", "invalid record"))
+	return result
+
+
+func import_memory_value(value: Variant) -> Dictionary:
+	if running or maintenance_running: return {"ok":false,"error":"Stop the current laboratory operation before importing memory"}
+	if not Adapter.verify_profile().get("ok",false): return {"ok":false,"error":"Verified disposable profile required"}
+	var result := _adopt_corpus(value)
+	if result.get("ok",false): corpus_loaded = true
+	changed.emit()
 	return result
 
 
@@ -700,7 +713,8 @@ func _write_fixed(path: String, value: Dictionary) -> bool:
 	var serialized := JSON.stringify(value, "", true) + "\n"
 	var byte_limit: int = Corpus.MAX_BYTES if path in [CORPUS_PATH, CORPUS_EXPORT_PATH] else Transcript.MAX_BYTES
 	var encoded_bytes := serialized.to_utf8_buffer().size()
-	if encoded_bytes > byte_limit or (path in [_run_archive, _candidate_archive] and _archive_bytes + encoded_bytes > MAX_PROFILE_EVIDENCE_BYTES):
+	var profile_limit := 64*1024*1024 if OS.has_feature("web") else MAX_PROFILE_EVIDENCE_BYTES
+	if encoded_bytes > byte_limit or (path in [_run_archive, _candidate_archive] and _archive_bytes + encoded_bytes > profile_limit):
 		last_error = "fixed evidence byte budget exceeded"
 		return false
 	if DirAccess.make_dir_recursive_absolute(OUTPUT_DIR) != OK:

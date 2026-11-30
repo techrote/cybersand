@@ -126,15 +126,28 @@ def verify_compiled_library(library: Path, threaded: bool) -> dict:
 def staged_application_inputs(stage: Path) -> dict[str, str]:
     """Content identity for application inputs, including untracked new scripts.
 
-    Godot import caches/UID sidecars are derived products; the exported PCK and
-    engine files are independently bound by SHA256SUMS. Native modules have their
-    own compiler manifests, so unused desktop binaries are not application inputs.
+    Godot's import cache and newly generated UID sidecars are derived products.
+    Tracked UID identities and all texture import settings remain source inputs;
+    an import parameter can change rendered pixels without changing its PNG.
+    The exported PCK and engine files are independently bound by SHA256SUMS.
+    Native modules have their own compiler manifests.
     """
-    excluded_suffixes = {".uid", ".import", ".wasm", ".dll", ".so", ".dylib", ".a"}
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "--", "godot"],
+                             text=True, capture_output=True, timeout=30)
+    if tracked.returncode == 0:
+        source_uids = {name.removeprefix("godot/") for name in tracked.stdout.split("\0")
+                       if name.endswith(".uid")}
+    else:
+        # A source archive has no Git index. Existing source sidecars are inputs;
+        # only additional IDs generated inside the disposable stage are omitted.
+        source_uids = {path.relative_to(ROOT / "godot").as_posix()
+                       for path in (ROOT / "godot").rglob("*.uid")}
+    excluded_suffixes = {".wasm", ".dll", ".so", ".dylib", ".a"}
     return {path.relative_to(stage).as_posix(): sha256(path)
             for path in sorted(stage.rglob("*"))
             if path.is_file() and ".godot" not in path.relative_to(stage).parts
             and path.suffix not in excluded_suffixes
+            and (path.suffix != ".uid" or path.relative_to(stage).as_posix() in source_uids)
             and path.name not in {"web-application-source.json", "export_presets.cfg"}}
 
 
@@ -145,8 +158,10 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
                              "tools/build_web.py", "tools/web/build_profile.json",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
-    # UID files are generated during editor scans, not authored source deltas.
-    dirty_paths = [line for line in status.stdout.splitlines() if not line.endswith(".uid")]
+    # New UID sidecars are generated during editor scans. A changed tracked
+    # identity is still a source delta, as are texture import settings.
+    dirty_paths = [line for line in status.stdout.splitlines()
+                   if not (line.startswith("?? ") and line.endswith(".uid"))]
     source = args.source_commit or output(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
     tree = subprocess.run(["git", "-C", str(ROOT), "rev-parse", source + "^{tree}"],
                           text=True, capture_output=True, timeout=30)

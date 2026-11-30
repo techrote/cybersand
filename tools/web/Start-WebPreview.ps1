@@ -25,7 +25,15 @@ try {
             if ($relative -eq '') { $relative = 'index.html' }
             $path = [IO.Path]::GetFullPath((Join-Path $root $relative))
             $allowed = $path.StartsWith($root,[StringComparison]::OrdinalIgnoreCase) -and [IO.File]::Exists($path)
-            if ($allowed) { $allowed = (([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) -eq 0) }
+            if ($allowed) {
+                # Refuse junctions/symlinks in every component, including a
+                # regular file reached through a linked parent directory.
+                $component = $path
+                while ($component.Length -gt $root.TrimEnd('\','/').Length) {
+                    if (([IO.File]::GetAttributes($component) -band [IO.FileAttributes]::ReparsePoint) -ne 0) { $allowed = $false; break }
+                    $component = [IO.Path]::GetDirectoryName($component)
+                }
+            }
             if (-not $allowed -or $context.Request.HttpMethod -notin @('GET','HEAD')) {
                 $response.StatusCode = 404
             } else {

@@ -291,12 +291,16 @@ func setup(controller: Control, recovery: Dictionary = {}) -> void:
 	_button(row,"−",func() -> void: zoom_by(1))
 	_button(row,"+",func() -> void: zoom_by(-1))
 	_actor_configuration_button = _button(row,"Configuration…",open_actor_composition)
+	if host.has_method(&"install_material_presentation_quality_control"):
+		host.call(&"install_material_presentation_quality_control",row)
 	_button(row,"Art batches",open_art_batches)
 	_button(row,"Batch Lab…",open_batch_lab)
 	_button(row,"Architecture…",open_architecture_lab)
 	_button(row,"Details",func() -> void: _details.visible = not _details.visible)
 	_button(row,"Menu [F2]",func() -> void:
-		if host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
+		if preload("res://goblin/web_goblin_profile.gd").requested():
+			preload("res://goblin/web_goblin_profile.gd").return_to_product()
+		elif host.has_method(&"request_persistent_exit"): host.call(&"request_persistent_exit","launcher")
 		else: get_tree().change_scene_to_file("res://feature_launcher.tscn"))
 	row = _row(self)
 	_picker(row,_tool,TOOL_NAMES)

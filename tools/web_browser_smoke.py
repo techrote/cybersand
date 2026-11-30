@@ -30,6 +30,10 @@ def main() -> int:
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
+    parser.add_argument('--scenario',choices=('workbench','persistence','tools'),default='workbench')
+    parser.add_argument('--residency-probe',action='store_true')
+    parser.add_argument('--memory-probe',action='store_true')
+    parser.add_argument('--render-quality',choices=('detailed','efficient'))
     parser.add_argument('--timeout-seconds',type=int,default=300)
     args = parser.parse_args()
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
@@ -57,10 +61,13 @@ def main() -> int:
     thread.start()
     command = [shutil.which('node') or 'node',str(ROOT/'tools/web/browser_smoke.mjs'),
                '--url',f'http://127.0.0.1:{server.server_port}/','--output',str(output),
-               '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000)]
+               '--browser',args.browser,'--timeout-ms',str(args.timeout_seconds*1000),'--scenario',args.scenario]
     if args.executable: command += ['--executable',str(args.executable.resolve())]
     if args.headed: command += ['--headed','true']
     if args.observe_only: command += ['--observe-only','true']
+    if args.residency_probe: command += ['--residency-probe','true']
+    if args.memory_probe: command += ['--memory-probe','true']
+    if args.render_quality: command += ['--render-quality',args.render_quality]
     (output/'process.json').write_text(json.dumps({'command':command,'served_directory':str(directory)},indent=2)+'\n')
     try:
         with (output/'process.log').open('w',encoding='utf-8') as log:

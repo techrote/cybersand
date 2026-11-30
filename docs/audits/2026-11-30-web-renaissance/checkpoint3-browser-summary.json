@@ -1,0 +1,2001 @@
+{
+  "schema": "cybersand-web-retained-browser-summary-v1",
+  "scope": "Intermediate source6cc7d542 automated browser evidence; not later-source or owner acceptance",
+  "run_id": 46403708343,
+  "all_six_ci_jobs": "success",
+  "reports_inspected": [
+    {
+      "artifact_id": 15370954039,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46403708343/artifacts/15370954039",
+      "report_json_sha256": "226f47c91bd19bedb298222d3dc69aab20db60a7248cc972da7f8df469e1aca8",
+      "report_digest_note": "Digest of the retained, consistently indented report copy; original report is in the linked artifact",
+      "archive_sha256": "2f6ea293a9099edab352f506f3706eb1ff7ab1754422c385254c3098eac50082",
+      "status": "passed",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "headless": false,
+      "build": {
+        "source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e",
+        "source_tree": "6b545237a8a218690e48b80a9caa43a470506279",
+        "has_local_changes": false,
+        "profile": "compat",
+        "application_inputs_sha256": "5e4396fd247f6ac3934d6b9cae578e5a7c7b9a9c75e27bdaced7561178daa591",
+        "godot": "4.7.stable.official.5b4e0cb0f",
+        "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "emscripten": "4.0.20",
+        "rapier": "0.35.2",
+        "rapier_sha256": "5ff6933670c1377c24dcbac30d67758a307165eacdcbd33b25bf01669577c4c2",
+        "web_template_sha256": "8fece6bd5c1b5ba1cff06f8b05d1b7bdfff35e423c59edd40e178e3ec87c84cd"
+      },
+      "native_wasm": {
+        "artifact": "libcybersand_native.web.nothreads.wasm",
+        "sha256": "962252c62d13f23d4e7f888b98e483e07779029c7b0c4fb3e85acef37d3e7910",
+        "size": 5127482,
+        "compiled_source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e"
+      },
+      "ordinary_checks": [
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true,
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "7b41218d9c6d3ef51ec954a31659cf74dfd98e0620c833392944fbeaf68db10f",
+          "colors": 85,
+          "lit_fraction": 0.05579434012853742
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true,
+          "failures": []
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true,
+          "clicked": {
+            "disabled": false,
+            "path": "/root/CyberSandFeatures/@ScrollContainer@7/@VBoxContainer@8/@Button@15",
+            "rect": [
+              48,
+              339,
+              1176,
+              44
+            ],
+            "text": "Development workbench \u2014 blank canvas, flyer fleet, materials and solver controls"
+          }
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true,
+          "backend": "native-phased"
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 0,
+            "paused": true,
+            "render_revision": 2,
+            "render_tick": 0,
+            "simulation_revision": 2,
+            "tick": 0,
+            "tick_ms": 0,
+            "worker_capacity": 1,
+            "workers_requested": 1
+          },
+          "start_error": 0
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true,
+          "actual": 1
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true,
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "13be9f819cac0f9fd4dcdc51367f9e6b768ba99d499be50b544baa374b95c400",
+          "colors": 92,
+          "lit_fraction": 0.026398108501182186
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true,
+          "ticks": 128
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true,
+          "count": 0
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "native_probe": {
+        "checks": [
+          {
+            "name": "Native classes registered",
+            "passed": true
+          },
+          {
+            "name": "Current private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Current exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Current actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Current actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Current exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Current process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Current native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "Wave private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Wave exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Wave actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Wave actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Wave exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Wave process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Wave native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Isolated Rapier manual-step and CCD capability",
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "ok": true,
+        "rapier": {
+          "ok": true,
+          "reason": "Manual-step/CCD probe passed",
+          "y": 72.5059432983398
+        },
+        "samples": [
+          {
+            "actual_workers": 1,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 32.9808333333333,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 2,
+              "logical_threads": 1,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "no-thread-runtime",
+              "resolved_workers": 1,
+              "threaded_runtime": false
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 1,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 36.0858333333333,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 2,
+              "logical_threads": 1,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "no-thread-runtime",
+              "resolved_workers": 1,
+              "threaded_runtime": false
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 1,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 46.4783333333333,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 2,
+              "logical_threads": 1,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "no-thread-runtime",
+              "resolved_workers": 1,
+              "threaded_runtime": false
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          },
+          {
+            "actual_workers": 1,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 47.3225,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 2,
+              "logical_threads": 1,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "no-thread-runtime",
+              "resolved_workers": 1,
+              "threaded_runtime": false
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          }
+        ],
+        "schema": "cybersand-web-native-probe-v1",
+        "scope": "private native Worlds; exact ordered level and physical hashes; not gameplay timing",
+        "terminal": true,
+        "threaded": false,
+        "web": true
+      },
+      "timing": {
+        "cold_launcher_ms": 13303.979099999999,
+        "launcher_to_workbench_ms": 67446.30369999999,
+        "brush_to_observed_revision_upper_bound_ms": 5497.067299999995,
+        "warm_launcher_ms": 11622.168200000015,
+        "elapsed_ms": 156418.7141
+      },
+      "running_sample": {
+        "native": {
+          "backend": "native-phased",
+          "error": "",
+          "failed": false,
+          "generation": 2,
+          "moves": 1215,
+          "paused": false,
+          "render_revision": 1396,
+          "render_tick": 160,
+          "simulation_revision": 1396,
+          "tick": 160,
+          "tick_ms": 10.94,
+          "ticks_per_second": 21.9190092607814,
+          "worker_capacity": 1,
+          "workers_requested": 1
+        },
+        "engine_fps": 2,
+        "browser": {
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)",
+          "workers_created": 0,
+          "workers_active": 0,
+          "canvas_pixels": [
+            1600,
+            1000
+          ],
+          "frame_time_ms": {
+            "samples": 17,
+            "median": 361.91999999999825,
+            "p95": 553.820000000007,
+            "p99": 553.820000000007,
+            "maximum": 597.7799999999988
+          }
+        }
+      },
+      "screenshots": [
+        {
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "7b41218d9c6d3ef51ec954a31659cf74dfd98e0620c833392944fbeaf68db10f",
+          "colors": 85,
+          "lit_fraction": 0.05579434012853742
+        },
+        {
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "13be9f819cac0f9fd4dcdc51367f9e6b768ba99d499be50b544baa374b95c400",
+          "colors": 92,
+          "lit_fraction": 0.026398108501182186
+        },
+        {
+          "label": "03-painted",
+          "file": "03-painted.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "36c6dc0a8a63c326692b55d780ca807e98b59c660a6ef61eb3928d83d81433a5",
+          "colors": 186,
+          "lit_fraction": 0.03145998033751229
+        },
+        {
+          "label": "04-running",
+          "file": "04-running.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "211ce3fe17d7e94395e336a46777f2d50cc80f49a427c7de2e47ae7a48ca532c",
+          "colors": 153,
+          "lit_fraction": 0.0341737286414196
+        },
+        {
+          "label": "05-returned-launcher",
+          "file": "05-returned-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "7d8055d026734d910dd99c7d275f8583cfb676febd5166372588cfe1a9306b01",
+          "colors": 84,
+          "lit_fraction": 0.05579434012853742
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "artifact_id": 15371013971,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46403708343/artifacts/15371013971",
+      "report_json_sha256": "c4fa4a3b4c3d9a151e8b5c404495f9e106f266f382183ee6b87832dbf259ec70",
+      "report_digest_note": "Digest of the retained, consistently indented report copy; original report is in the linked artifact",
+      "archive_sha256": "6ef9fc240e797b60c1737a4767684984143870cde3a8e0dce5537a8c697eb019",
+      "status": "passed",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "headless": false,
+      "build": {
+        "source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e",
+        "source_tree": "6b545237a8a218690e48b80a9caa43a470506279",
+        "has_local_changes": false,
+        "profile": "threaded",
+        "application_inputs_sha256": "9e35236b1d1a791e8f2cd872e5f7983986a52fbd3fce6eaf13290fd0532a61d2",
+        "godot": "4.7.stable.official.5b4e0cb0f",
+        "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "emscripten": "4.0.20",
+        "rapier": "0.35.2",
+        "rapier_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+        "web_template_sha256": "3d662d6fc639fb1d5a8538ff0b3792fa3bf03a0c191d87f5be1091be8c79ea71"
+      },
+      "native_wasm": {
+        "artifact": "libcybersand_native.web.threads.wasm",
+        "sha256": "50d1a4cccfe9a32ea09aee1786c00c2e24993ae87ee636df51e04f6452485840",
+        "size": 5132760,
+        "compiled_source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e"
+      },
+      "ordinary_checks": [
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true,
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "6b2afadc1125336d1d76fd3b419065d2b5d0489d66e0ba5712af8a6436c25559",
+          "colors": 85,
+          "lit_fraction": 0.054892465692208944
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true,
+          "failures": []
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true,
+          "clicked": {
+            "disabled": false,
+            "path": "/root/CyberSandFeatures/@ScrollContainer@7/@VBoxContainer@8/@Button@15",
+            "rect": [
+              48,
+              339,
+              1176,
+              44
+            ],
+            "text": "Development workbench \u2014 blank canvas, flyer fleet, materials and solver controls"
+          }
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true,
+          "backend": "native-phased"
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 0,
+            "paused": true,
+            "render_revision": 2,
+            "render_tick": 0,
+            "simulation_revision": 2,
+            "tick": 0,
+            "tick_ms": 0,
+            "worker_capacity": 4,
+            "workers_requested": 0
+          },
+          "start_error": 0
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true,
+          "actual": 4
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true,
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "13be9f819cac0f9fd4dcdc51367f9e6b768ba99d499be50b544baa374b95c400",
+          "colors": 92,
+          "lit_fraction": 0.026398108501182186
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true,
+          "ticks": 128
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true,
+          "count": 0
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "native_probe": {
+        "checks": [
+          {
+            "name": "Native classes registered",
+            "passed": true
+          },
+          {
+            "name": "Current private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Current exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Current actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Current actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Current exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Current process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Current native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "Current multiple native workers actually claim tasks",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "Wave private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Wave exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Wave actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Wave actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Wave exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Wave process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Wave native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "Wave multiple native workers actually claim tasks",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Isolated Rapier manual-step and CCD capability",
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "ok": true,
+        "rapier": {
+          "ok": true,
+          "reason": "Manual-step/CCD probe passed",
+          "y": 72.5059432983398
+        },
+        "samples": [
+          {
+            "actual_workers": 1,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 31.6491306666667,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 1,
+              "threaded_runtime": true
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 4,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 4,
+            "mean_native_tick_ms": 23.898272,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 96,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 4,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 4,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 4,
+              "threaded_runtime": true
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 1,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 43.92496,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 1,
+              "threaded_runtime": true
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          },
+          {
+            "actual_workers": 4,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 4,
+            "mean_native_tick_ms": 37.8675093333333,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 96,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 4,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 4,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 4,
+              "threaded_runtime": true
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          }
+        ],
+        "schema": "cybersand-web-native-probe-v1",
+        "scope": "private native Worlds; exact ordered level and physical hashes; not gameplay timing",
+        "terminal": true,
+        "threaded": true,
+        "web": true
+      },
+      "timing": {
+        "cold_launcher_ms": 17810.3306,
+        "launcher_to_workbench_ms": 73525.3896,
+        "brush_to_observed_revision_upper_bound_ms": 5291.472999999998,
+        "warm_launcher_ms": 19048.083799999993,
+        "elapsed_ms": 177399.1203
+      },
+      "running_sample": {
+        "native": {
+          "backend": "native-phased",
+          "error": "",
+          "failed": false,
+          "generation": 2,
+          "moves": 1215,
+          "paused": false,
+          "render_revision": 1396,
+          "render_tick": 160,
+          "simulation_revision": 1396,
+          "tick": 160,
+          "tick_ms": 8,
+          "ticks_per_second": 22.2342657828546,
+          "worker_capacity": 4,
+          "workers_requested": 0
+        },
+        "engine_fps": 2,
+        "browser": {
+          "renderer": "ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0), or similar",
+          "vendor": "Google Inc. (Microsoft)",
+          "workers_created": 32,
+          "workers_active": 32,
+          "canvas_pixels": [
+            1600,
+            1000
+          ],
+          "frame_time_ms": {
+            "samples": 17,
+            "median": 361.5799999999872,
+            "p95": 425.38000000000466,
+            "p99": 425.38000000000466,
+            "maximum": 613.9799999999814
+          }
+        }
+      },
+      "screenshots": [
+        {
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "6b2afadc1125336d1d76fd3b419065d2b5d0489d66e0ba5712af8a6436c25559",
+          "colors": 85,
+          "lit_fraction": 0.054892465692208944
+        },
+        {
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "13be9f819cac0f9fd4dcdc51367f9e6b768ba99d499be50b544baa374b95c400",
+          "colors": 92,
+          "lit_fraction": 0.026398108501182186
+        },
+        {
+          "label": "03-painted",
+          "file": "03-painted.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "9f22b9cd92c709e075b30a15398b441b1793d9bd1fd3be14a0ecaba00fcb44e4",
+          "colors": 185,
+          "lit_fraction": 0.03145998033751229
+        },
+        {
+          "label": "04-running",
+          "file": "04-running.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "1027fbd3e82eeb3e2a994f8eae8cba9b1eae663dbfe45e50997e6cfe4a6b7cb2",
+          "colors": 154,
+          "lit_fraction": 0.0341737286414196
+        },
+        {
+          "label": "05-returned-launcher",
+          "file": "05-returned-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "9f02ddd0e1ea13c88bd4f471e5f02b8a723b688df111077ee9572d7164fcb0cf",
+          "colors": 84,
+          "lit_fraction": 0.054892465692208944
+        }
+      ],
+      "page_errors": []
+    },
+    {
+      "artifact_id": 15371788422,
+      "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46403708343/artifacts/15371788422",
+      "report_json_sha256": "fc45f6f05a3db2559a58af86bb841ab5e544f4e2c401d03ffa36f7451921aea4",
+      "report_digest_note": "Digest of the retained, consistently indented report copy; original report is in the linked artifact",
+      "archive_sha256": "483d271974449c21beec3c27fce4fbc7e880ac801ce9453bb9002752e4bd4527",
+      "status": "passed",
+      "host": {
+        "platform": "linux",
+        "arch": "x64",
+        "node": "v22.23.5"
+      },
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "headless": true,
+      "build": {
+        "source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e",
+        "source_tree": "6b545237a8a218690e48b80a9caa43a470506279",
+        "has_local_changes": false,
+        "profile": "threaded",
+        "application_inputs_sha256": "9e35236b1d1a791e8f2cd872e5f7983986a52fbd3fce6eaf13290fd0532a61d2",
+        "godot": "4.7.stable.official.5b4e0cb0f",
+        "godot_cpp": "101ae38034304346a46ea9ea84ae156d3e860496",
+        "emscripten": "4.0.20",
+        "rapier": "0.35.2",
+        "rapier_sha256": "b4020962f6ff6c5f2c07436a94cdbf7b5e2096a5fc5832e4ff5526378ce88528",
+        "web_template_sha256": "3d662d6fc639fb1d5a8538ff0b3792fa3bf03a0c191d87f5be1091be8c79ea71"
+      },
+      "native_wasm": {
+        "artifact": "libcybersand_native.web.threads.wasm",
+        "sha256": "50d1a4cccfe9a32ea09aee1786c00c2e24993ae87ee636df51e04f6452485840",
+        "size": 5132760,
+        "compiled_source_commit": "6cc7d542eafd170e792521dabf18e775b3f7dc3e"
+      },
+      "ordinary_checks": [
+        {
+          "name": "real-browser-native-extension-available",
+          "ok": true
+        },
+        {
+          "name": "cross-origin-isolated",
+          "ok": true
+        },
+        {
+          "name": "launcher-visible-rendered-pixels",
+          "ok": true,
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "4f95e566ed3063bd0507f6418483169fb1fc0b95fc7a2dba0ab44fe06d096e75",
+          "colors": 85,
+          "lit_fraction": 0.05551809030119356
+        },
+        {
+          "name": "real-wasm-authority-parity-rejection-lifecycle",
+          "ok": true,
+          "failures": []
+        },
+        {
+          "name": "shared-modern-workbench-opened",
+          "ok": true,
+          "clicked": {
+            "disabled": false,
+            "path": "/root/CyberSandFeatures/@ScrollContainer@7/@VBoxContainer@8/@Button@15",
+            "rect": [
+              48,
+              339,
+              1176,
+              44
+            ],
+            "text": "Development workbench \u2014 blank canvas, flyer fleet, materials and solver controls"
+          }
+        },
+        {
+          "name": "authoritative-native-backend",
+          "ok": true,
+          "backend": "native-phased"
+        },
+        {
+          "name": "native-startup-not-failed",
+          "ok": true,
+          "native": {
+            "backend": "native-phased",
+            "error": "",
+            "failed": false,
+            "generation": 2,
+            "moves": 0,
+            "paused": true,
+            "render_revision": 2,
+            "render_tick": 0,
+            "simulation_revision": 2,
+            "tick": 0,
+            "tick_ms": 0,
+            "worker_capacity": 4,
+            "workers_requested": 0
+          },
+          "start_error": 0
+        },
+        {
+          "name": "profile-worker-policy",
+          "ok": true,
+          "actual": 4
+        },
+        {
+          "name": "workbench-visible-rendered-pixels",
+          "ok": true,
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "b20f9b0399f6598cf32056e7439df656403b2f8ff51b57632b6297123c9d9450",
+          "colors": 91,
+          "lit_fraction": 0.026333108541807163
+        },
+        {
+          "name": "real-pointer-changed-native-authority",
+          "ok": true
+        },
+        {
+          "name": "native-ticks-actually-progress",
+          "ok": true,
+          "ticks": 38
+        },
+        {
+          "name": "normal-navigation-session-closed",
+          "ok": true
+        },
+        {
+          "name": "warm-reload-source-identity-retained",
+          "ok": true
+        },
+        {
+          "name": "no-browser-runtime-exceptions",
+          "ok": true,
+          "count": 0
+        },
+        {
+          "name": "no-engine-browser-console-errors",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "native_probe": {
+        "checks": [
+          {
+            "name": "Native classes registered",
+            "passed": true
+          },
+          {
+            "name": "Current private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Current exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Current actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Current actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Current exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Current process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Current native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "Current multiple native workers actually claim tasks",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ malformed-length exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "C++ invalid-material exception preserves private World",
+            "passed": true
+          },
+          {
+            "name": "Wave private Worlds complete and retire",
+            "passed": true
+          },
+          {
+            "name": "Wave exact per-tick copied bytes and canonical physical hash parity",
+            "passed": true
+          },
+          {
+            "name": "Wave actually advances material with identical movement",
+            "passed": true
+          },
+          {
+            "name": "Wave actual native Water law matches request",
+            "passed": true
+          },
+          {
+            "name": "Wave exact bounded tick count",
+            "passed": true
+          },
+          {
+            "name": "Wave process worker setting untouched",
+            "passed": true
+          },
+          {
+            "name": "Wave native worker readback matches runtime profile",
+            "passed": true
+          },
+          {
+            "name": "Wave multiple native workers actually claim tasks",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Wave serialization boundaries refuse without changing physical state",
+            "passed": true
+          },
+          {
+            "name": "Isolated Rapier manual-step and CCD capability",
+            "passed": true
+          }
+        ],
+        "failures": [],
+        "ok": true,
+        "rapier": {
+          "ok": true,
+          "reason": "Manual-step/CCD probe passed",
+          "y": 72.5059432983398
+        },
+        "samples": [
+          {
+            "actual_workers": 1,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 4.90142933333333,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 1,
+              "threaded_runtime": true
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 4,
+            "empty_import_error": "Wrong world payload length",
+            "empty_import_refused": true,
+            "empty_import_retains_payload": true,
+            "global_setting_unchanged": true,
+            "hash_payload": "CYSD1-cell-state",
+            "hashes": [
+              "36be2214ac2bfaae3bdf06d7cba33c3492f3cc3dd11b1e8c33b86eae108ca7c4",
+              "354a83ade4f8d6f99649b85f420d6d173ba2db35af50a0c2a847293b01ae878f",
+              "062da2cf3e9c71608a16aedf5eb85ab5609f60c0c8002cc13dc4cfa367b7e8ca",
+              "62603874ca3efa3280a93dff3cffef6f82d1d61c888a38a262d2535c9ad463d5",
+              "e91e53610133135467e847aa93d7bdbe52f52faa510774661cd789e13ce1c1e8",
+              "84e9ca563ef040ae5218e1b5801b638713dc71441839d6b40b0cdd4bd684ed4c",
+              "e6e7a5b782595fcaa20a283d463a126a66765d834569b7c12696ed77b088d0e0",
+              "cff23208ab6b662bb02a6001f2696f5601741abeb4b3fdd64be8b1f648ed7939",
+              "8395a76f1f6a80a3bb69108f5e473973a63055252c15b1ab7fc367452851cc3e",
+              "317d0ff28b10e7952624c3785161a8a1e37d9cc7d7a9c7cb49899b8ca405b1f2",
+              "a789df8199fb9b735b89b182d7645285f55e3fa2e39ca77e802ad32f595bbad2",
+              "75c3ae937e50366439636ffeb07f7211109bb39439e4ba214ff5d80a64e933b8",
+              "e5a226dc926495d307c2f7789a59e1f898d9ee99ed13978b8875d4000242e049",
+              "8955221f175ed2416422f1b56a0406cefcb7d3de15d20e01203c841d7db7e426",
+              "44dbfab465ec7aea9580dcfb1a2c386c35218333b7ddd6f1c28aac36fb9aa9c4",
+              "5cef321c2ff9291c1cc0465ff5e8ecb0dce400a1c272502b797b5d973c6d721c",
+              "cbb11f249d840b49535b48e5358141b5545484d68ef21e000f06f1770fb9c2de",
+              "77b09dccff911c80fc63eb71c78b4d4c3d3de4a09d918ee05ef032bc0739669f",
+              "a5733f74d0a53ad8c4e200186f971546dbccc83eda1962b8b1375b2fbfae5c0b",
+              "78b79002046c00592f98da43c7eb5aebb633e19ccc20bbdb482f219b7a0b33a9",
+              "5039e0457e11cd81b2ff6b386bf9df79d36462c8673314992e55039a1fd20489",
+              "fb723e6382a5a0ba80994695d6393b064a5f3b0e38e0998f0bef9bd3bcf5219d",
+              "46bcff6d6beb3c992541295766ecbceec5b90f12e9890decc173e009ac6137d6",
+              "9f82af442db5a4e84072cf387de12a7271455665d07d657763f52adc73d4aed6"
+            ],
+            "material_import_refused": true,
+            "material_import_retains_payload": true,
+            "maximum_workers_observed": 2,
+            "mean_native_tick_ms": 8.421888,
+            "moves": 396186,
+            "ok": true,
+            "parallel_phases": 96,
+            "physical_hashes": [
+              "e1110fb29e8df393",
+              "c1d9412cae363bc5",
+              "ad258a0299717f88",
+              "c89a18d75c8d1c89",
+              "3003b0b73cd025b5",
+              "b9e7002eaf8ad916",
+              "4e1a68c29a75923f",
+              "6c3534722a8e135a",
+              "d3e16b3add28e131",
+              "1aab04bb098c89a6",
+              "e3e8ced1c5650a7a",
+              "5358e0b28dd2e097",
+              "5d3e96af8df0b146",
+              "85b6d1c1715ce5fa",
+              "e89e0198f6fa7123",
+              "26e46d989261bd28",
+              "b79a3838a73fd222",
+              "c29841d48a7099fb",
+              "7ef7adaa88aa520e",
+              "25b41a32aaf5350c",
+              "162b0db6dab01b62",
+              "52a517618e7bbba8",
+              "82248c24903ed204",
+              "72b77138b096a773"
+            ],
+            "requested_workers": 4,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 4,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 4,
+              "threaded_runtime": true
+            },
+            "ticks": 24,
+            "wave": false,
+            "wave_enabled": false
+          },
+          {
+            "actual_workers": 1,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 1,
+            "mean_native_tick_ms": 12.7975146666667,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 0,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 1,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 1,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 1,
+              "threaded_runtime": true
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          },
+          {
+            "actual_workers": 4,
+            "global_setting_unchanged": true,
+            "hash_payload": "material-grid",
+            "hashes": [
+              "12fe4b18f4704d8bf8aeedfe9080a89d4b56caef0da011410630fe6fdccc3db1",
+              "8d6b49318776966b884f58f9349fd9449144a67802b478c85ed0fc93103614ad",
+              "e6b366253329490642d9e6f66d3233bea3637c333978d8b6b3259df7a9a4283e",
+              "3160a4e842744515707f1f02bb1156b8ec5915b1f37a4b02f5a22e7ec7f02326",
+              "ddb934ee68c63fb7e9e993fd5513fedb8743217f1c5e9c734bbecaee84873774",
+              "7c8747e9f944968afc8395fc05a8844d97d0b02a29181f3641a613a7cd1b9cd1",
+              "5590f0513ab1456e4936c7d6dccade88243a5ee8341eff5e5b84045d894da302",
+              "099d669a7ebe1af912b3854a02cd0ac8f1e780c555a3db7af46d3aa63c9f2ee5",
+              "e55e1e9a543e5a9bc81f2133a1b0abd059b51fd6de7881a126b4ce79b6147119",
+              "077239b2e1a23b5cb94c2591128b692600df9274a5a7bf10ac191537782fc1c8",
+              "546b1e13f8f9e4b608ed661d7e7a9a4fd801ef3042b76ee3df3a7111ae1056f7",
+              "ada63acd0664566069b42d4095b89f74f61a82b6f8b74ca2167efbe2d89b1d7b",
+              "a3f7de63c71cff405199496977b42cda2f80d1e6aefc482e4f3ee0bf870f3616",
+              "ee52a1d0d87839efee3a2fc51c02deef0fa7271e2f874d04c439e910b569d300",
+              "ec4ae286b8d563bfdbf29b5ae505ae71ef298a6a1470a7547b5476f72a19069e",
+              "8a4dd0640327c8b95a2cff4b7792bf3db6525fd0d9e4ce8c102bc35333477b51",
+              "58f044482aac017724ff0f0ce5f3fb67dbaa38bb42362dbdd22e8b30d2943afd",
+              "9bc9a993eb83bad211707bb66efc1c36300c701345fe1784cc455a47b66d211a",
+              "42b4f39646a2c4d5af8c3f0625bfb1fab7a7a8a59284415d0bd295fc93ed4ac2",
+              "a79a71358f065f7e977f7393eda1e1ffd512c9d8065003d77be1a96dfa26ac5f",
+              "a540598069a7c607dcde1f6abb730819b22d5dabaabbac5f2e3db4b53afe19da",
+              "d825edf05e9532c8b72ec8ad81d3909e7bfec168f1c2c2dedf62bdfc61ef351f",
+              "210849ef709fd401f3386b71bf524c100b7072563c6c1d2c6a63d9bc63850ff9",
+              "a8a3dd3446119e38fccb9e3a552dc3c2fcfd458d4ac21b396d3b2667a399d8db"
+            ],
+            "legacy_save_error": "wave_flow_v1 CYSD1 state export is not admitted",
+            "legacy_save_refused": true,
+            "maximum_workers_observed": 3,
+            "mean_native_tick_ms": 22.749024,
+            "moves": 832458,
+            "ok": true,
+            "parallel_phases": 96,
+            "physical_hashes": [
+              "93a5201624e24745",
+              "95890ef0b53e6fa2",
+              "be0078340a004b4a",
+              "37bc2d133d7c2999",
+              "947816fded8961ed",
+              "dcf76ccca66815ee",
+              "d41c64ba2fbcc214",
+              "756f1372ab5f6b5d",
+              "6d25d39811186572",
+              "086b2cff28441fa2",
+              "94c4a2579c1bd578",
+              "55a6fa33a6a06598",
+              "0c9403b45bc81e55",
+              "0ef787bb6b22f25c",
+              "5f78f14051c825a4",
+              "1879ae8a1689e704",
+              "0a0e0f16c77afa2f",
+              "bb34b3538a1d93e5",
+              "13d78144a924b510",
+              "3a9b8dc97b97b4d9",
+              "e561bec1f4386891",
+              "97adcb4362401bb9",
+              "a756e7546894b39f",
+              "6713904dcd56e451"
+            ],
+            "physical_save_refused": true,
+            "requested_workers": 4,
+            "resolution": {
+              "auto_workers": 4,
+              "logical_threads": 4,
+              "ok": true,
+              "requested_workers": 4,
+              "resolution_source": "explicit-request-clamped-to-host",
+              "resolved_workers": 4,
+              "threaded_runtime": true
+            },
+            "save_refusal_retains_state": true,
+            "ticks": 24,
+            "wave": true,
+            "wave_enabled": true
+          }
+        ],
+        "schema": "cybersand-web-native-probe-v1",
+        "scope": "private native Worlds; exact ordered level and physical hashes; not gameplay timing",
+        "terminal": true,
+        "threaded": true,
+        "web": true
+      },
+      "timing": {
+        "cold_launcher_ms": 5524.845521,
+        "launcher_to_workbench_ms": 18454.321534000002,
+        "brush_to_observed_revision_upper_bound_ms": 86349.42159199998,
+        "warm_launcher_ms": 6194.993796999974,
+        "elapsed_ms": 307906.320013
+      },
+      "running_sample": {
+        "native": {
+          "backend": "native-phased",
+          "error": "",
+          "failed": false,
+          "generation": 2,
+          "moves": 1234,
+          "paused": false,
+          "render_revision": 1290,
+          "render_tick": 54,
+          "simulation_revision": 1290,
+          "tick": 54,
+          "tick_ms": 10.384896,
+          "ticks_per_second": 3.78801698706312,
+          "worker_capacity": 4,
+          "workers_requested": 0
+        },
+        "engine_fps": 1,
+        "browser": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "workers_created": 32,
+          "workers_active": 32,
+          "canvas_pixels": [
+            1600,
+            1000
+          ],
+          "frame_time_ms": {
+            "samples": 7,
+            "median": 1999.9199999999837,
+            "p95": 2049.9199999999837,
+            "p99": 2049.9199999999837,
+            "maximum": 2099.915000000008
+          }
+        }
+      },
+      "screenshots": [
+        {
+          "label": "01-launcher",
+          "file": "01-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "4f95e566ed3063bd0507f6418483169fb1fc0b95fc7a2dba0ab44fe06d096e75",
+          "colors": 85,
+          "lit_fraction": 0.05551809030119356
+        },
+        {
+          "label": "02-workbench-paused",
+          "file": "02-workbench-paused.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "b20f9b0399f6598cf32056e7439df656403b2f8ff51b57632b6297123c9d9450",
+          "colors": 91,
+          "lit_fraction": 0.026333108541807163
+        },
+        {
+          "label": "03-painted",
+          "file": "03-painted.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "e750201528b5cb0675e79453512a042b9b2fe7e84724d1ec9871a56c11bff4a6",
+          "colors": 186,
+          "lit_fraction": 0.03139498037813726
+        },
+        {
+          "label": "04-running",
+          "file": "04-running.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "9e539bd178f58423311c49f06b52edf99ddfe4c11250bdd210f7340379158657",
+          "colors": 150,
+          "lit_fraction": 0.034287478570325894
+        },
+        {
+          "label": "05-returned-launcher",
+          "file": "05-returned-launcher.png",
+          "width": 1600,
+          "height": 1000,
+          "sha256": "4b601e1fec82956f25a63eccfc2e0693ed262fb68ed8294d823efe7f386338d1",
+          "colors": 84,
+          "lit_fraction": 0.05551809030119356
+        }
+      ],
+      "page_errors": []
+    }
+  ]
+}

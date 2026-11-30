@@ -197,7 +197,7 @@ func mount(workbench: Control) -> void:
 	_field(row, "Size", _extent)
 	for side: int in [512, 1024, 2048]:
 		_extent.add_item("%d × %d" % [side, side], side)
-	_extent.select(1)
+	_extent.select(0 if OS.has_feature("web") else 1)
 	_extent.item_selected.connect(func(_i: int) -> void: _invalidate())
 	row = _row(root)
 	_architecture_button.text = "Architectural Generator…"
