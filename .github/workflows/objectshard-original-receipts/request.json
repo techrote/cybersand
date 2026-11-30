@@ -1,40 +1,20 @@
 {
-  "schema": "objectshard-original-receipt-observer-request-v1",
+  "schema": "objectshard-original-observer-diagnostic-request-v1",
   "ready_for_execution": true,
-  "application_source": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
-  "application_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
-  "observer_parent_sha": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
-  "lsan_observer_sha": "8178c6d0bbbc103cf3ddd7dc7430206ce32b2ad0",
-  "lsan_run_id": 46327180098,
-  "publisher_job_id": 141543389801,
-  "artifacts": {
-    "proof": {
-      "id": 15335229911,
-      "name": "objectshard-mainline-extracted-windows-46302121611-1",
-      "bytes": 111981177,
-      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
-    },
-    "custody": {
-      "id": 15329777795,
-      "name": "objectshard-mainline-package-custody-46302121611-1",
-      "bytes": 1456158,
-      "sha256": "59da1e9689a4aa22ef6397915a7b7b50c6815135bb72f7bc99bc3b50992bdc8f"
-    },
-    "runtime": {
-      "id": 15326488185,
-      "name": "objectshard-mainline-runtimes-windows-46302121611-1",
-      "bytes": 10943615,
-      "sha256": "2a1688b36ae618a9c741395d374abb7f593af8f914b52c6c341345bdaed9a44d"
-    }
+  "diagnostic_parent_sha": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "failed_run_id": 46329468674,
+  "failed_job_id": 141555696007,
+  "failed_observer_source": "0973a8103a671cdf716884f6b88fa296a1a740be",
+  "artifact": {
+    "id": 15337557066,
+    "name": "objectshard-original-receipt-observer-46329468674-1",
+    "bytes": 124740958,
+    "sha256": "8402772d7740b7e18b0e2fcb6e81893ab37665364bfd130fa51685a031713607"
   },
-  "manifest_sha256": "cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c",
-  "inner_archive": {
-    "bytes": 1506959596,
-    "sha256": "3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c"
+  "member": "records/observer-report.json",
+  "source_sha256": {
+    ".github/workflows/objectshard-original-receipt-observer.yml": "073cf7ba0151e9ac413c4af1295233454212e76c8b52b8a0d1b22ec66a8562e8",
+    ".github/workflows/objectshard-original-receipts/observer.py": "ba1b68350419131e64a4068eeb293cc30140b0761dd15507ebbba5096c63a4c1"
   },
-  "authority": "Execution candidate only: root must approve the final source and request before any commit. Read original receipts; no application, native, compiler or Windows observer execution. Preserve all earlier source outcomes.",
-  "observer_source_sha256": {
-    ".github/workflows/objectshard-original-receipt-observer.yml": "f921b168ec13ea3dd82a8e74a268348fa29a6de358e08c629bfc2d8b7b4fb5a8",
-    ".github/workflows/objectshard-original-receipts/observer.py": "1f5343ed666b00fd7b3d6240682691e0e48e3d65f8b1deb90ee55d703f8bff24"
-  }
+  "authority": "Approved diagnostic-only execution after independent source review. Authenticate and relay the unchanged original refusal report; no application reader or workload executes."
 }

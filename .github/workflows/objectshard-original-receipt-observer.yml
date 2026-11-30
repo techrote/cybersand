@@ -1,4 +1,4 @@
-name: ObjectShard original Windows receipt observer
+name: ObjectShard original observer refusal diagnostic
 on:
   push:
     branches: [integration/objectshard-m4-convergence-20261129]
@@ -8,12 +8,12 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: objectshard-original-receipts-${{ github.run_id }}
+  group: objectshard-original-refusal-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
-  receipts:
+  diagnostic:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUTF8: "1"
@@ -26,42 +26,32 @@ jobs:
       GIT_CONFIG_VALUE_1: lf
       GIT_ATTR_NOSYSTEM: "1"
     steps:
-      - name: Checkout the separate reviewed observer child
+      - name: Checkout the separate reviewed diagnostic child
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: observer
           fetch-depth: 2
           persist-credentials: false
           lfs: false
-      - name: Checkout exact application source and history
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 7c247eb927c474c33d4fb7fd9e16697e3b959f67
-          path: application
-          fetch-depth: 0
-          persist-credentials: false
-          lfs: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - name: Read authenticated original receipts only
+      - name: Read only the authenticated original observer refusal
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           python -B observer/.github/workflows/objectshard-original-receipts/observer.py \
-            --observer observer --source application \
+            --observer observer \
             --request observer/.github/workflows/objectshard-original-receipts/request.json \
-            --output "$RUNNER_TEMP/objectshard-original-receipt-observer"
-      - name: Preserve observer results, original archives and any refusal
+            --output "$RUNNER_TEMP/objectshard-original-refusal-diagnostic"
+      - name: Preserve original report bytes, custody and any diagnostic refusal
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: objectshard-original-receipt-observer-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/objectshard-original-receipt-observer/records/
-            ${{ runner.temp }}/objectshard-original-receipt-observer/incoming/
+          name: objectshard-original-refusal-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/objectshard-original-refusal-diagnostic/records/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
