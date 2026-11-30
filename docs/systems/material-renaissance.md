@@ -188,3 +188,36 @@ freshly extracted portable Windows ZIP. Publication of matching runtime bytes
 requires the explicit guarded publication request and passing source/performance
 and package evidence. A produced ZIP may remain HOLD while performance is being
 resolved. No workflow promotes Ready, merges main or declares owner acceptance.
+
+### Recorded graphical campaign 3
+
+[Campaign 3](https://github.com/techrote/cybersand/actions/runs/46471121778)
+executed source `32ebf5c13f860a185b66c370e9387002185ab4fb` with pinned Godot
+`4.7.stable.official.5b4e0cb0f` and Linux native runtime SHA256
+`3abc7ab7ade89105c510a7c4c8d5b931d8e84eeb3f6a1ec22be6860d68fa9c9d`.
+The ordinary Renaissance Workbench suite passed 185 headless checks and 207
+graphical checks. Both executions also passed the separate 391-check RAMCACHE
+suite. The [original Linux artifact](https://github.com/techrote/cybersand/actions/runs/46471121778/artifacts/15404930962)
+retains all process receipts, four before/after pairs and three detail frames.
+Its ZIP SHA256 is
+`583081b086062438bd128d37578c3f758fd0190fe6dc50e83d592bf113699161`.
+
+The principal and living-material lane independently inspected all eleven
+1600×900 Workbench frames. The complete overview boundaries and essential
+controls are visible. Before/after comparisons show rising gas, settling vapour,
+forked growth and wet vegetation; detail frames resolve pink flower accents,
+lilac mushroom caps and localized wire excitation. Sparse critters and early
+pollen transfer still need pause, zoom and Step during owner evaluation; late
+stills do not prove those interactions. X11/Mesa llvmpipe is a software renderer:
+roughly 140 ms median frame intervals and p95 up to 180 ms are recorded without
+a smooth-play or physical-GPU claim.
+
+The separate 161-slot atlas process **failed** because its inherited building
+stillness loop incorrectly extended beyond building ID 131 to the new animated
+materials. Eight new gas/gel/critter finishes triggered that inappropriate
+assertion. All 161 slots were captured and no shader compilation error or legacy
+building failure was reported. The successor test restores the original
+81–131 building boundary, retains all-slot coverage, and independently tests
+repeatable animation for those eight new finishes. The original failed receipt
+remains evidence; a new graphical process must qualify the correction before
+the Windows and publication gates can pass.

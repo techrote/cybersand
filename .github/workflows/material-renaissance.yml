@@ -9,8 +9,10 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: material-renaissance-${{ github.event_name }}-${{ github.event_name == 'push' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  # Complete each source-bound attempt so a harness correction cannot cancel
+  # the original native/performance evidence still being recorded.
+  group: material-renaissance-${{ github.event_name }}-${{ github.sha }}
+  cancel-in-progress: false
 
 # Draft/HOLD evaluator only. Source gates and target builds may run concurrently.
 # Owner artifacts still require successful source gates, actual target-OS and

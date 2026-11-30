@@ -305,6 +305,7 @@ func _run() -> void:
 	_expect(invalid.r > 0.6 and invalid.b > 0.6 and invalid.g < 0.35, "reserved ID 10 is not visibly invalid")
 
 	await _check_fidelity_pass_two(full)
+	await _check_renaissance_animation()
 	await _check_spatial_ambient()
 
 	if failures == 0:
@@ -461,7 +462,7 @@ func _check_fidelity_pass_two(full: Rect2i) -> void:
 	var animated_ids: Array[int] = [CyberCellWorld.PACKED_SNOW, CyberCellWorld.ALUMINIUM_PANEL,
 		CyberCellWorld.GOLD_LEAF, CyberCellWorld.BRASS_PANEL, CyberCellWorld.PHOSPHOR_PANEL]
 	var static_ids: Array[int] = []
-	for id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_MATERIAL + 1):
+	for id: int in range(CyberCellWorld.FIRST_BUILDING_MATERIAL, CyberCellWorld.LAST_BUILDING_MATERIAL + 1):
 		if not id in animated_ids:
 			static_ids.append(id)
 	var offset: int = 0
@@ -607,6 +608,29 @@ func _check_single_cell_emission() -> void:
 	_cell(spark, 10, 8, CyberCellWorld.SPARK, 255)
 	_expect((await _render_emission(spark, 1.0, output)).get_pixel(5, 4).get_luminance() > 0.1,
 		"single-cell Spark missed its downsampled bloom source")
+
+
+# These new gas, gel and critter finishes explicitly use presentation_time().
+# They are outside the building catalogue's stillness contract. The same time
+# must reproduce their pixels, while a changed time must animate each finish.
+func _check_renaissance_animation() -> void:
+	var ids: Array[int] = [CyberCellWorld.FUEL_GAS, CyberCellWorld.FLAMMABLE_VAPOUR,
+		CyberCellWorld.MORPH_GEL, CyberCellWorld.REPAIR_GEL, CyberCellWorld.GREY_GOO,
+		CyberCellWorld.NIBBLEBYTE, CyberCellWorld.BLOOMBOING, CyberCellWorld.COILVIPER]
+	var moving: Image = _blank()
+	var rects: Array[Rect2i] = []
+	for index: int in range(ids.size()):
+		var rect: Rect2i = Rect2i(index * 6, 0, 6, SIDE.y)
+		_block(moving, rect, ids[index])
+		rects.append(rect)
+	var early: Image = await _render(moving, moving, 0.0)
+	var repeat: Image = await _render(moving, moving, 0.0)
+	var later: Image = await _render(moving, moving, 11.7)
+	for index: int in range(ids.size()):
+		_expect(_difference(early, repeat, rects[index]) <= TOLERANCE,
+			"Renaissance material %d ignored fixed presentation time" % ids[index])
+		_expect(_difference(early, later, rects[index]) > TOLERANCE,
+			"Renaissance material %d lost its authored animation" % ids[index])
 
 
 # Every defined row reaches the real palette shader, including the animated
