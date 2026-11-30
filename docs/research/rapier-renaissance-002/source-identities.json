@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "mission": "RAPIER-RENAISSANCE-002",
+  "captured_at_utc": "2026-11-30T14:00:00Z",
+  "capture_note": "Snapshot taken during initial reconciliation; exact fetched refs are retained by commit identities, not moving branch labels.",
+  "primary": {
+    "repository": "https://github.com/techrote/cybersand",
+    "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904"
+  },
+  "supplementary_pull_requests": [
+    {
+      "number": 797,
+      "url": "https://github.com/techrote/cybersand/pull/797",
+      "title": "[Draft/HOLD] ObjectShard M4 resilience and source-bound Windows evaluation",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "integration/objectshard-m4-convergence-20261129",
+      "head_sha": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "merge_commit_sha": "916df7e85846bf43dfea5c90e0de165a39baa7dc",
+      "updated_at": "2026-11-30T11:30:07Z",
+      "merged_at": null
+    },
+    {
+      "number": 804,
+      "url": "https://github.com/techrote/cybersand/pull/804",
+      "title": "PERF-ENGINE-001 research: Wave cold-start acceleration (exact) and lockstep phase-lock finding [HOLD]",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "research/perf-engine-001",
+      "head_sha": "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "merge_commit_sha": "cf53711099d2164272b03ffa53d9dfe999f6f4f2",
+      "updated_at": "2026-11-30T13:37:23Z",
+      "merged_at": null
+    },
+    {
+      "number": 800,
+      "url": "https://github.com/techrote/cybersand/pull/800",
+      "title": "Time and narrow the Mixed2048 Workbench spawn freeze",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "perf/workbench-native-admission-phases",
+      "head_sha": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "merge_commit_sha": "a18ae0e7d9a1650f4a84634401656ea352d44c58",
+      "updated_at": "2026-11-30T03:08:16Z",
+      "merged_at": null
+    },
+    {
+      "number": 796,
+      "url": "https://github.com/techrote/cybersand/pull/796",
+      "title": "[Draft/HOLD] WB-ERGONOMICS-NETGRAPH-002 — Professional Workbench, bounded diagnostics and interaction",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "feat/wb-ergonomics-netgraph-001",
+      "head_sha": "16ec87059af34637e33e438fa556a6f6792d2689",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "merge_commit_sha": "63a9e7a5cda857226f80d22ef0aedc3aca0282fe",
+      "updated_at": "2026-11-29T20:59:08Z",
+      "merged_at": null
+    },
+    {
+      "number": 767,
+      "url": "https://github.com/techrote/cybersand/pull/767",
+      "title": "PUBPRES Workbench integration, stable physical actors and portable Windows evaluator",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "head": "codex/pubpres-playability-final-001-20261124",
+      "head_sha": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+      "base_sha": "50e3bcb839211eac2abe1e065750cbcba4d36f8c",
+      "merge_commit_sha": "ac17b84c269614e161a387eca255b3d8d199de12",
+      "updated_at": "2026-11-29T01:46:52Z",
+      "merged_at": "2026-11-29T01:45:03Z"
+    },
+    {
+      "number": 805,
+      "url": "https://github.com/techrote/cybersand/pull/805",
+      "title": "WEB-RENAISSANCE-001: current-main browser Workbench and platform restoration",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "integration/web-renaissance-001",
+      "head_sha": "995c9dd3755e42819a9c2fb4d46226bc813331a3",
+      "base_sha": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "merge_commit_sha": "5c93fc67f119000b5d94573d059222f2fb4963a5",
+      "updated_at": "2026-11-30T13:48:12Z",
+      "merged_at": null
+    }
+  ],
+  "pixelboats": {
+    "branch": "integration/pixelboats-001-hydromechanical",
+    "commit": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+    "pull_request": null,
+    "method": "git ls-remote; no matching PR returned in initial search"
+  },
+  "companion": {
+    "requested_branch": "research/rapier-renaissance-001",
+    "visible_at_initial_capture": false,
+    "other_ref": "research/rapier-renaissance-r01-concurrency-review",
+    "other_ref_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "rapier_addon": "v0.35.2",
+    "rapier_crate": "0.35.1",
+    "rapier_linux_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "native_linux_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "native_build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+    "native_inputs_verified": 123,
+    "native_input_mismatches": []
+  },
+  "evidence_classes": [
+    "measured-current-host",
+    "historical-measurement",
+    "source-inspection",
+    "experimental-variant",
+    "analytical-model",
+    "hypothesis",
+    "owner-observation"
+  ],
+  "disposition": "Draft/HOLD"
+}
