@@ -28,8 +28,9 @@ The transaction order is explicit:
 4. Process bounded equipment and rut requests; apply native cargo receipts to actual bucket mass.
 5. Publish the final body sample, including changed mass, inertia, centre of mass and friction.
 6. Advance one native semantic tick and accept its matching body responses.
-7. Reconcile changed hard-surface collider chunks.
-8. Advance Rapier once, refresh observations and append bounded telemetry.
+7. Apply amphibian thrust only against its current accepted native wet-occupancy receipt.
+8. Reconcile changed hard-surface collider chunks.
+9. Advance Rapier once, refresh observations and append bounded telemetry.
 
 A native refusal, stale packet, non-finite pose or collider-capacity violation pauses the Workshop with an explicit reason. A partial transaction is not a successful semantic step. Physics objects and APIs remain main-thread owned.
 
@@ -44,6 +45,8 @@ A native refusal, stale packet, non-finite pose or collider-capacity violation p
 `pixeltanks_objects.gd` reuses `CyberPhysicalActorRig` for independent crates and girders. At most sixteen can be authored into empty, non-overlapping space. They are actual Rapier bodies and native moving boundaries. A girder is a loose liftable beam, not a completed bridge-layer vehicle.
 
 Each physical part is registered through a small owner adapter, preserving the inherited per-owner part bound. There are no per-cell rigid bodies.
+
+Up to four complete machines share the actual World and clock. Their append-only identities own separate native cargo banks. The selected machine receives transient input; other machines continue suspension, servo, contact and native coupling. Equipment requests are batched once and routed by bank. Flattened body maps rebuild at explicit topology boundaries. Crane hooks target eligible loose objects and detached weights; another machine remains available to the recovery winch. Current hooks retain their own eligible target while competing hooks exclude it.
 
 ## Mobility fidelity
 
@@ -81,6 +84,12 @@ The bulldozer pushes eligible native grains into available destinations. The exc
 
 The anchor/winch is a bounded slack spring-damper tether, not a frozen chassis. It targets valid terrain or an independent body. Moving targets use local attachment geometry and equal/opposite forces. Support is rechecked geometrically, so harmless collider replacement does not detach a cable but removed support does. Sustained overload breaks the tether. Powered outriggers redistribute support through physical feet; loaded-machine stability is separately qualified.
 
+## Bounded amphibious convergence
+
+Mechanical-only hydro admission adds native Water occupancy sampling for opted-in hulls. The retained stateless accumulator supplies buoyancy, drag and torque around the actual centre of mass. Fluid gravity stays fixed under Pump/Unweight while assembly loading changes. The legacy Water pressure response is replaced for opted-in hulls to avoid double application.
+
+Water propulsion requires the exact current accepted wet receipt, with sample and session identity. Dry receipts, duplicates and stale topology sessions do not authorize thrust. Water inventory remains native-authoritative. No continuous fluid momentum field or reciprocal fluid-velocity feedback is claimed; the FreeMass flow proxy is zero. The native course exercises dry contact, partial immersion, floating support and shore exit.
+
 ## Worlds, authoring and navigation
 
 Canvas labels are height × width; engine vectors remain width,height. Eight selections range from 512×512 to 2048×8192. Principal targets are 1024×8192 and 2048×4096, each containing 8,388,608 cellular positions. Native admission uses an explicit mechanical-world flag, leaving ordinary limits unchanged.
@@ -103,7 +112,7 @@ Mechanical history is capped at 600 observations and terrain receipts at 240. Se
 
 A paused continuation binds canvas, native physical bytes, native cargo, vehicle definition, poses/velocities, ballast/trim, detached weights, articulated targets, support deployment and independent objects. The envelope has a length bound and SHA-256 integrity check; object deserialization is disabled.
 
-Restore constructs a fresh candidate, admits native extent/tick identity, validates complete mechanical state and reconciles native/equipment cargo count and mass before adoption. Refusal retains the running World. The admitted viewport stays in its original subtree because reparenting invokes body exit callbacks.
+Restore prevalidates typed envelope fields, constructs a fresh candidate, admits native extent/tick identity, validates every assembly and reconciles every native/equipment cargo bank before adoption. Refusal retains the running World. The admitted viewport stays in its original subtree because reparenting invokes body exit callbacks.
 
 Live recovery tethers and hooks are intentionally released on reopen. Articulated constraints are reconstructed; Rapier warm-start caches are not serialized. Held controls clear on pause, focus loss, reset, load and destruction. Native granular observer reconstruction cold-starts without changing the saved physical cell hash.
 

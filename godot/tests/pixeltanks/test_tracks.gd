@@ -53,6 +53,7 @@ func _run() -> void:
 		await _drivetrain_budget()
 		await _water_input_admission()
 		await _dynamic_support_reaction()
+		await _released_contact_characterization()
 		await _linked_track_lab()
 		for architecture: String in Definitions.ARCHITECTURES:
 			await _centipede(architecture)
@@ -668,3 +669,74 @@ func _maximum_authored_mass_restore(owner: Node2D) -> void:
 	check(heavy.bodies().is_empty() and restored.bodies().is_empty(), "maximum-mass owners fully destroy")
 	heavy.free()
 	restored.free()
+
+func _released_contact_characterization() -> void:
+	# Remove external gravity and drive to isolate the production mass split's
+	# first contact transition. This measures solver overlap correction; it is
+	# not a new force or a surrogate implementation of Drop Weight.
+	var fixture: Dictionary = _new_fixture("sampled", Vector2(100, 100), PackedInt32Array([-1000, 400, 4000, 32]))
+	if not fixture.ready:
+		_destroy(fixture)
+		return
+	await process_frame
+	var vehicle: Node2D = fixture.vehicle
+	check(vehicle.set_ballast(3.0) and vehicle.set_trim(0.7) and vehicle.release_ballast(), "release-contact fixture uses actual ballast split")
+	var parts: Array[RigidBody2D] = vehicle.bodies()
+	if parts.size() != 2:
+		check(false, "release-contact fixture owns exactly retained chassis and payload")
+		_destroy(fixture)
+		return
+	for body: RigidBody2D in parts:
+		body.gravity_scale = 0.0
+		body.linear_damp = 0.0
+		body.angular_damp = 0.0
+	var initial_poses: Array[Transform2D] = []
+	for body: RigidBody2D in parts:
+		initial_poses.append(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM))
+	var momentum_before: Dictionary = _pair_momentum(parts, Vector2(100, 100))
+	var initial_overlap: float = _release_overlap_area(parts, vehicle.body_sizes())
+	var maximum_speed: float = 0.0
+	var peak_energy: float = 0.0
+	var finite: bool = true
+	var trace: Array = []
+	for tick_index: int in range(30):
+		fixture.bridge.step()
+		vehicle.complete_step()
+		total_ticks += 1
+		var energy: float = 0.0
+		for body: RigidBody2D in parts:
+			var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			var omega: float = float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
+			finite = finite and pose.is_finite() and velocity.is_finite() and is_finite(omega)
+			maximum_speed = maxf(maximum_speed, velocity.length())
+			energy += 0.5 * body.mass * velocity.length_squared() + 0.5 * body.inertia * omega * omega
+		peak_energy = maxf(peak_energy, energy)
+		if tick_index % 5 == 0:
+			trace.append({"tick": tick_index + 1, "overlap_aabb_area": _release_overlap_area(parts, vehicle.body_sizes()), "kinetic_energy": energy})
+	var final_chassis: Transform2D = PhysicsServer2D.body_get_state(parts[0].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var final_payload: Transform2D = PhysicsServer2D.body_get_state(parts[1].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var momentum_after: Dictionary = _pair_momentum(parts, Vector2(100, 100))
+	check(finite, "actual post-release contact remains finite")
+	rows.append({"architecture": "sampled", "fixture": "released_contact_characterization",
+		"semantic_ticks": 30, "scope": "actual zero-gravity post-split Rapier contact; characterization only",
+		"initial_overlap_aabb_area": initial_overlap,
+		"final_overlap_aabb_area": _release_overlap_area(parts, vehicle.body_sizes()),
+		"chassis_displacement": final_chassis.origin - initial_poses[0].origin,
+		"payload_displacement": final_payload.origin - initial_poses[1].origin,
+		"maximum_linear_speed": maximum_speed, "peak_kinetic_energy": peak_energy,
+		"linear_momentum_error": Vector2(momentum_after.linear - momentum_before.linear).length(),
+		"angular_momentum_error": absf(float(momentum_after.angular) - float(momentum_before.angular)),
+		"trace": trace})
+	_destroy(fixture)
+	await process_frame
+
+func _release_overlap_area(parts: Array[RigidBody2D], sizes: PackedVector2Array) -> float:
+	var bounds: Array[Rect2] = []
+	for index: int in range(2):
+		var pose: Transform2D = PhysicsServer2D.body_get_state(parts[index].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var half: Vector2 = sizes[index] * 0.5
+		var extent := Vector2(absf(pose.x.x) * half.x + absf(pose.y.x) * half.y,
+			absf(pose.x.y) * half.x + absf(pose.y.y) * half.y)
+		bounds.append(Rect2(pose.origin - extent, extent * 2.0))
+	return bounds[0].intersection(bounds[1]).get_area() if bounds[0].intersects(bounds[1]) else 0.0

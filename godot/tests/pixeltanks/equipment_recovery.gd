@@ -282,6 +282,13 @@ func _hook_lifecycle() -> void:
 	admitted.append(payload)
 	equipment.set_grapple_targets(admitted)
 	_check(equipment.attach_grapple(),"hook may reattach after renewed ownership admission")
+	var continuation: Variant = JSON.parse_string(JSON.stringify(equipment.export_state()))
+	_check(continuation is Dictionary and equipment.restore_state(continuation)==OK,"live hook equipment state reopens through JSON")
+	_check(not bool(equipment.refresh_observation().grapple_attached) and equipment.attached_payload_bodies().is_empty(),
+		"reopening deliberately releases external attachment and assembly membership")
+	_check(int(equipment.refresh_observation().joint_count)==initial_joints,"reopening retires the live external pin")
+	_check(is_instance_valid(payload) and payload.is_inside_tree(),"reopening preserves independent payload ownership")
+	_check(equipment.attach_grapple(),"released continuation payload remains physically attachable")
 	owner.remove_child(payload)
 	equipment.advance({},DT)
 	_check(not bool(equipment.refresh_observation().grapple_attached),"leaving the scene releases payload attachment")

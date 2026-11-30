@@ -50,17 +50,15 @@ func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
 	var floor_body := StaticBody2D.new()
 	var floor_shape := CollisionShape2D.new()
 	var floor_rectangle := RectangleShape2D.new()
-	floor_rectangle.size = Vector2(700.0,8.0)
+	floor_rectangle.size = Vector2(258.0,8.0) if remove_support else Vector2(700.0,8.0)
 	floor_shape.shape = floor_rectangle
-	floor_body.position = Vector2(220.0,300.0)
+	floor_body.position = Vector2(-1.0,300.0) if remove_support else Vector2(220.0,300.0)
 	floor_body.add_child(floor_shape)
 	owner.add_child(floor_body)
 	var support_plate: StaticBody2D = null
 	if remove_support:
 		# A separate real ground plate supports the front foot at x~134.
 		# Removing it later leaves a 32-cell opening beside the track support.
-		floor_rectangle.size = Vector2(258.0,8.0)
-		floor_body.position = Vector2(-1.0,300.0)
 		support_plate = _ground_plate(owner,Vector2(144.0,300.0),Vector2(32.0,8.0))
 		_ground_plate(owner,Vector2(365.0,300.0),Vector2(410.0,8.0))
 	var vehicle = Vehicle.new()
@@ -102,6 +100,8 @@ func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
 		await process_frame
 		return {}
 	bridge.step()
+	var ground_pose: Transform2D = PhysicsServer2D.body_get_state(floor_body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+	_check(ground_pose.origin.distance_to(floor_body.global_position)<0.001,label+": authored static ground pose reaches physics")
 	var equipment_bodies: Array[RigidBody2D] = equipment.bodies()
 	vehicle.register_equipment_bodies(equipment_bodies)
 	# Establish support before loading. The earlier fixture began with an
@@ -149,6 +149,8 @@ func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
 	var post_removal_no_front_contact: int = 0
 	for tick: int in range(720):
 		if remove_support and tick==360:
+			_check(_has_contact(equipment._legs[1].body,support_plate.get_rid()),label+": loaded front foot contacts the specific removable plate")
+			_check(not _has_contact(equipment._legs[0].body,support_plate.get_rid()),label+": rear support remains on independent ground")
 			support_plate.free()
 			support_removed = true
 		vehicle.advance({"brake":true},DT)
@@ -209,6 +211,15 @@ func _case(deployed: bool, remove_support: bool = false) -> Dictionary:
 	return row
 
 
+
+
+
+func _has_contact(body: RigidBody2D, collider: RID) -> bool:
+	var state: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+	if state == null: return false
+	for index: int in range(state.get_contact_count()):
+		if state.get_contact_collider(index)==collider: return true
+	return false
 
 
 func _ground_plate(owner: Node2D, center: Vector2, size: Vector2) -> StaticBody2D:
