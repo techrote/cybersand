@@ -63,6 +63,28 @@ def subtract_cell(cover, cx=0, cy=0):
     return result
 
 
+def erosion_sequence(count, family, edits):
+    """Exact canonical publications for a connected plate's local top-edge erosion.
+
+    These are physics-only publications. Native admission remains an independently
+    measured layer; no caller is permitted to bypass its authoritative owner.
+    """
+    before, _, dimensions = fixture(count,family)
+    width,height = dimensions
+    mask = [[False]*width for _ in range(height)]
+    for x,y,w,h in before:
+        for cy in range(y,y+h):
+            for cx in range(x,x+w):mask[cy][cx]=True
+    result=[]
+    for at in range(edits):
+        assert at<width and mask[0][at]
+        mask[0][at]=False
+        cover=row_cover(mask)
+        assert len(cover)<=512, "sequence must retain the existing M4 shape ceiling"
+        result.append({"rectangles":cover,"oracle":oracle(cover,*dimensions),"erased_cell":[at,0]})
+    return result
+
+
 def oracle(cover, width=32, height=16):
     occupancy = [0] * (width * height)
     for x, y, w, h in cover:

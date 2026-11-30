@@ -6,7 +6,7 @@ var fixtures := 0
 
 func observation(name: String, rectangles: Array, position: Vector2, angle: float,
 		velocity: Vector2, omega: float, mass: float = 3.5, dt: float = DT,
-		density: float = .02, extra: Array = []) -> void:
+		density: float = .02, extra: Array = [], slam: float = 1.0) -> void:
 	fixtures += 1
 	var world: Variant = ClassDB.instantiate(&"CyberNativeCellWorld")
 	var sample := sample_at(position,angle,rectangles)
@@ -20,6 +20,7 @@ func observation(name: String, rectangles: Array, position: Vector2, angle: floa
 		sample.states[at+11]=inertia
 		sample.states[at+15]=dt
 	sample.bodies[0].hydromechanics.density=density
+	sample.bodies[0].hydromechanics.slam=slam
 	if not check(prepare(world,sample,extra,false),name+" prepared Current world"): return
 	var before: String = world.get_wave_flow_status().water_quantity
 	if not check(world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,1,1,false),name+" sample accepted"): return
@@ -34,7 +35,7 @@ func observation(name: String, rectangles: Array, position: Vector2, angle: floa
 	var wake: Dictionary = world.get_water_driver().get("wake",{})
 	check(int(wake.get("changed_faces",0))==0,name+" no Wave wake writes")
 	print("RR002_RESULT ",JSON.stringify(plain({"fixture":name,"classification":"actual supplementary native adapter; fixed Current observations; no Rapier",
-		"position":position,"angle":angle,"velocity":velocity,"omega":omega,"mass":mass,"inertia":inertia,"dt":dt,"density":density,
+		"position":position,"angle":angle,"velocity":velocity,"omega":omega,"mass":mass,"inertia":inertia,"dt":dt,"density":density,"slam":slam,
 		"rectangles":rectangles,"extra_material_rectangles":extra,"hydromechanics":h,"total_response":packet.rows[0],
 		"resistance_kinetic_energy_change":resistance_energy_change,"water_quantity":before,"local_material_census":census(world),
 		"union_mask":union_mask(world,rectangles.size()),"wake":wake})))
@@ -54,6 +55,9 @@ func run() -> void:
 	for cover: String in covers:
 		observation("moving_cover_"+cover,covers[cover],Vector2(128,96.5),.3,Vector2(20,5),.5)
 	observation("high_speed_passivity",single,Vector2(128,120),0,Vector2(200,100),10)
+	for slam: float in [0.0,1.0]:
+		observation("fully_submerged_down_slam_"+str(slam),single,Vector2(128,120),0,Vector2(0,20),0,3.5,DT,.02,[],slam)
+		observation("fully_submerged_up_slam_"+str(slam),single,Vector2(128,120),0,Vector2(0,-20),0,3.5,DT,.02,[],slam)
 	for hz: int in [30,60,120]:
 		observation("unclamped_dt_"+str(hz),single,Vector2(128,120),0,Vector2(20,5),.5,3.5,1.0/hz)
 		observation("small_mass_capacity_dt_"+str(hz),single,Vector2(128,120),0,Vector2.ZERO,0,.01,1.0/hz,.08)

@@ -98,7 +98,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Sealed package verification failed' }
       - name: Exercise actual portable launcher
         run: |
-          foreach ($fixture in @('app-actor-runner-512','app-water-4-512','app-mixed-workshop-1024')) {
+          foreach ($fixture in @('app-actor-runner-512','app-water-4-512','app-mixed-workshop-1024','app-terrain-edit-512','app-water-impact-reset-smoke-512')) {
             & "$env:RUNNER_TEMP/rr002-package/Run-Research.ps1" -Fixture $fixture -Headless
           }
       - name: Retain Windows package and research output
@@ -111,6 +111,9 @@ jobs:
             ${{ runner.temp }}/rr002-delivery/
             ${{ runner.temp }}/rr002-package/diagnostics/*/launch.json
             ${{ runner.temp }}/rr002-package/diagnostics/*/result.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/config.json
+            ${{ runner.temp }}/rr002-package/diagnostics/*/step-journal.jsonl
+            ${{ runner.temp }}/rr002-package/diagnostics/*/progress.json
             ${{ runner.temp }}/rr002-package/diagnostics/*/*stdout.txt
             ${{ runner.temp }}/rr002-package/diagnostics/*/*stderr.txt
           if-no-files-found: error

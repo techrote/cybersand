@@ -1,0 +1,527 @@
+{
+  "apparatus_sha256": "350f8461f6e690b3c01cff457cb693b6908b549a4e7894f9fe55fd7c49ae2323",
+  "checks": [
+    {
+      "kind": "instrumentation-only parity",
+      "mask": "static",
+      "passed": true,
+      "repeat": 0,
+      "workers": 1
+    },
+    {
+      "kind": "instrumentation-only parity",
+      "mask": "static_retained",
+      "passed": true,
+      "repeat": 0,
+      "workers": 1
+    },
+    {
+      "kind": "instrumentation-only parity",
+      "mask": "static_to_retained",
+      "passed": true,
+      "repeat": 0,
+      "workers": 1
+    },
+    {
+      "kind": "instrumentation-only parity",
+      "mask": "retained_to_static",
+      "passed": true,
+      "repeat": 0,
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 0,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 0,
+      "repeat": 1,
+      "variant": "native-phase-zero-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 0,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "retained_to_static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_to_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static_retained",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 4
+    },
+    {
+      "kind": "aligned phase and common suffix",
+      "mask": "static",
+      "passed": true,
+      "phase": 480,
+      "repeat": 1,
+      "variant": "native-phase-480-01",
+      "workers": 1
+    }
+  ],
+  "classification": "measured causal source-rebuilt diagnostic; explicit variant, not production qualification",
+  "common_final_water_quantity": 5819100,
+  "identities": {
+    "native-common-suffix-01": {
+      "binary_sha256": "8c1a9dd38df2a696009fa101f5269577e38763dc130ed4e2c27870b8b7d99f6c",
+      "classification": "standalone diagnostic build of unchanged accepted-main native World",
+      "metadata_sha256": "a0cbe7252c5001bdbf444d4b7020725b793af91345537bd9be99d25a0140b5c6",
+      "probe_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "raw_sha256": "3f0c5ce7ad58cc5899ecc43cbe99be5e199ef3a2c11fe9f99540ac8e365f4b8a",
+      "runner_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "runs": 16,
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+    },
+    "native-phase-480-01": {
+      "binary_sha256": "8fa99e61b7a53f2f08a3741e6b95aa341b1460d04e6410663b024f6a17706fbe",
+      "classification": "explicit diagnostic native variant: one Wave round/continuation-phase intervention",
+      "metadata_sha256": "1b18ff3fe5d24392ae4d4ed4ce853f75a61bdd6f8f8621df64c0479f22029f0e",
+      "probe_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "raw_sha256": "36ee6cc61d690c19b3e656d60f93779cc4133ba0d0e68dec0643432de8a955f7",
+      "runner_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "runs": 16,
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+    },
+    "native-phase-control-02": {
+      "binary_sha256": "8fa99e61b7a53f2f08a3741e6b95aa341b1460d04e6410663b024f6a17706fbe",
+      "classification": "explicit diagnostic native variant: one Wave round/continuation-phase intervention",
+      "metadata_sha256": "a7dc89d88f26b642a7e7e02d9ff32088a3f98097e5f14ef32e84ed5576b65db4",
+      "probe_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "raw_sha256": "1dfa39379b9b56f586b1cbf4e5bf052c24f29192c10e74048d524dd90a5f85fd",
+      "runner_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "runs": 4,
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+    },
+    "native-phase-zero-01": {
+      "binary_sha256": "8fa99e61b7a53f2f08a3741e6b95aa341b1460d04e6410663b024f6a17706fbe",
+      "classification": "explicit diagnostic native variant: one Wave round/continuation-phase intervention",
+      "metadata_sha256": "ff99caaeffebc75e2df6752247fd3065715ac662193cca88fad5d38457f668e5",
+      "probe_sha256": "e76b66d706596a6a672a762ada4e31dff3f4b06bd15c5f1c117b1fa8903e5673",
+      "raw_sha256": "940b295d4f2b073daef0633b57d7eaeb5fe34877d00ab3eb7cbfeabd73db7961",
+      "runner_sha256": "e6d330a9dbc52932563ebc140be49f16141d975ec21aa090ce129abda1b1accd",
+      "runs": 16,
+      "source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+    }
+  },
+  "limitations": [
+    "No live rigid bodies, Godot, Rapier, rendering or owner hardware",
+    "Same cells/flux with different suffix protocols need not have the same full continuation state",
+    "Two selected phases and one four-cell reactivation event do not qualify a general retention policy",
+    "Per-tick hashes perturb cache state; root artifact publication can add shared CPU/I/O noise during the coordinated block; no timing improvement claim uses these runs",
+    "The initial phase-control-01 build failed before execution because the research method was inserted inside an anonymous namespace; retained separately"
+  ],
+  "observations": "Aligning only Wave round removes the observed material/flux difference. Common suffixes also agree in the recorded full physical hash. Phase480 recovers the original repeated-prefix trajectory.",
+  "ordinary_control_comparisons": [
+    {
+      "a_mask": "static",
+      "b_mask": "static_retained",
+      "differing_cells": 535,
+      "differing_flux_faces": 1323,
+      "final_content_equal": false,
+      "final_physical_equal": false,
+      "first_content_divergence_tick": 240,
+      "flux_L1_delta": 264729,
+      "material_differences": 61,
+      "prefix_content_equal": true,
+      "prefix_physical_equal": false,
+      "prefix_rounds": [
+        480,
+        180
+      ],
+      "purpose": "original different-prefix/different-suffix control",
+      "repeat": 0,
+      "signed_water_quantity_delta": 0,
+      "state_a_differences": 535,
+      "state_b_differences": 0,
+      "temperature_differences": 0,
+      "water_COM_delta_a_minus_b": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "water_quantity_L1_delta": 698,
+      "water_quantity_max_cell_delta": 14,
+      "workers": 1
+    },
+    {
+      "a_mask": "static",
+      "b_mask": "retained_to_static",
+      "differing_cells": 535,
+      "differing_flux_faces": 1323,
+      "final_content_equal": false,
+      "final_physical_equal": false,
+      "first_content_divergence_tick": 240,
+      "flux_L1_delta": 264729,
+      "material_differences": 61,
+      "prefix_content_equal": true,
+      "prefix_physical_equal": false,
+      "prefix_rounds": [
+        480,
+        180
+      ],
+      "purpose": "different prefixes; common repeated suffix",
+      "repeat": 0,
+      "signed_water_quantity_delta": 0,
+      "state_a_differences": 535,
+      "state_b_differences": 0,
+      "temperature_differences": 0,
+      "water_COM_delta_a_minus_b": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "water_quantity_L1_delta": 698,
+      "water_quantity_max_cell_delta": 14,
+      "workers": 1
+    },
+    {
+      "a_mask": "static_to_retained",
+      "b_mask": "static_retained",
+      "differing_cells": 535,
+      "differing_flux_faces": 1323,
+      "final_content_equal": false,
+      "final_physical_equal": false,
+      "first_content_divergence_tick": 240,
+      "flux_L1_delta": 264729,
+      "material_differences": 61,
+      "prefix_content_equal": true,
+      "prefix_physical_equal": false,
+      "prefix_rounds": [
+        480,
+        180
+      ],
+      "purpose": "different prefixes; common retained suffix",
+      "repeat": 0,
+      "signed_water_quantity_delta": 0,
+      "state_a_differences": 535,
+      "state_b_differences": 0,
+      "temperature_differences": 0,
+      "water_COM_delta_a_minus_b": [
+        -0.0003320101046553591,
+        -1.0310872815383823e-06
+      ],
+      "water_quantity_L1_delta": 698,
+      "water_quantity_max_cell_delta": 14,
+      "workers": 1
+    },
+    {
+      "a_mask": "static",
+      "b_mask": "static_to_retained",
+      "differing_cells": 0,
+      "differing_flux_faces": 0,
+      "final_content_equal": true,
+      "final_physical_equal": false,
+      "first_content_divergence_tick": null,
+      "flux_L1_delta": 0,
+      "material_differences": 0,
+      "prefix_content_equal": true,
+      "prefix_physical_equal": true,
+      "prefix_rounds": [
+        480,
+        480
+      ],
+      "purpose": "common repeated prefix; different suffixes",
+      "repeat": 0,
+      "signed_water_quantity_delta": 0,
+      "state_a_differences": 0,
+      "state_b_differences": 0,
+      "temperature_differences": 0,
+      "water_COM_delta_a_minus_b": [
+        0.0,
+        0.0
+      ],
+      "water_quantity_L1_delta": 0,
+      "water_quantity_max_cell_delta": 0,
+      "workers": 1
+    },
+    {
+      "a_mask": "retained_to_static",
+      "b_mask": "static_retained",
+      "differing_cells": 0,
+      "differing_flux_faces": 0,
+      "final_content_equal": true,
+      "final_physical_equal": false,
+      "first_content_divergence_tick": null,
+      "flux_L1_delta": 0,
+      "material_differences": 0,
+      "prefix_content_equal": true,
+      "prefix_physical_equal": true,
+      "prefix_rounds": [
+        180,
+        180
+      ],
+      "purpose": "common retained prefix; different suffixes",
+      "repeat": 0,
+      "signed_water_quantity_delta": 0,
+      "state_a_differences": 0,
+      "state_b_differences": 0,
+      "temperature_differences": 0,
+      "water_COM_delta_a_minus_b": [
+        0.0,
+        0.0
+      ],
+      "water_quantity_L1_delta": 0,
+      "water_quantity_max_cell_delta": 0,
+      "workers": 1
+    }
+  ],
+  "passed": true,
+  "schema": "rr002.wave-phase-intervention-verification.v1"
+}

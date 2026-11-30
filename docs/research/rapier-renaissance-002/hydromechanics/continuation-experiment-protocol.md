@@ -12,6 +12,8 @@ related-documents: [README.md, native-active-environments.md, source-models.md]
 
 This checkpoint records the next experiments before execution. It does not turn predictions into observations. Previous [dry-mask evidence](native-active-environments.md) establishes redundant work and a later material-state difference, but its differing mask protocols continue after reactivation. The computational cross-review correctly identified that this does not isolate the idle prefix.
 
+**Execution follow-up:** this prospective protocol is preserved. Completed [continuation-phase findings](continuation-phase-findings.md) and [surface/wake/property findings](surface-and-wake-controls.md) record the actual observations, a failed research build and the gated first wake attempt separately.
+
 ## Common-suffix native World experiment
 
 All four conditions start from the same accepted-main native source, world cells, transient mask and seed/configuration. At semantic tick 240, four full Water cells are inserted at x=80…83, y=159 above the settled pool. The dry body mask remains 28 cells away from Water. The bounded run ends after tick 359. All writes use the normal native APIs, with no Godot or Rapier.

@@ -65,6 +65,7 @@ def run_process(command,cwd,env,log,timeout,monitor_path,interval):
  child=subprocess.Popen(command,cwd=cwd,env=env,stdout=log,stderr=subprocess.STDOUT)
  with monitor_path.open("w",encoding="utf-8") as monitor:
   monitor.write(json.dumps({"event":"begin","method":"Linux /proc/<pid>/status sampled by external runner",
+    "available":platform.system()=="Linux" and (Path("/proc")/str(child.pid)/"status").is_file(),
     "scope":"whole Godot process; resident threads are not simultaneous CPU demand", "interval_seconds":interval})+"\n")
   monitor.flush()
   while child.poll() is None:
@@ -93,7 +94,12 @@ def summarize(r):
              "apply_results_usec","publish_body_usec","active_bodies","native_contacts","native_displaced",
              "native_unresolved","scanned_cells","active_blocks","scheduler_jobs"):
   out[key]=dist([x[key] for x in rows if key in x])
- out["completion_interval_usec"]=dist([b["wall_usec"]-a["wall_usec"] for a,b in zip(rows,rows[1:])])
+ intervals=[b["wall_usec"]-a["wall_usec"] for a,b in zip(rows,rows[1:])]
+ deltas=[b.get("step",0)-a.get("step",0) for a,b in zip(rows,rows[1:])]
+ out["retained_sample_interval_usec"]=dist(intervals)
+ out["retained_sample_step_delta"]=dist(deltas)
+ if r.get("trace_stride",1)==1:out["completion_interval_usec"]=dist(intervals)
+ else:out["mean_completed_step_interval_within_retained_spans_usec"]=dist([v/d for v,d in zip(intervals,deltas) if d>0])
  out["native_completion_to_rapier_completion_usec"]=dist([
   x["wall_usec"]-x["native_completed_usec"] for x in rows if x.get("native_completed_usec",0)>0])
  out["native_handoff_to_rapier_completion_usec"]=dist([

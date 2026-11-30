@@ -27,7 +27,7 @@ def prepare(repo: pathlib.Path, target: pathlib.Path):
          "    void rr002_research_set_wave_round(std::uint32_t value) noexcept;\n"
          "    [[nodiscard]] std::uint32_t rr002_research_wave_round() const noexcept;\n"
          "#endif\n"),
-        (implementation, "// Whole mass units moved through a face in one round.",
+        (implementation, "void World::validate_wave_flow_config() const {",
          "#ifdef CYBERSAND_RR002_WAVE_PHASE\n"
          "void World::rr002_research_set_wave_round(std::uint32_t value) noexcept {\n"
          "    if (wave_ != nullptr) wave_->round = value;\n"
@@ -36,7 +36,7 @@ def prepare(repo: pathlib.Path, target: pathlib.Path):
          "    return wave_ != nullptr ? wave_->round : 0;\n"
          "}\n"
          "#endif\n\n"
-         "// Whole mass units moved through a face in one round.")]
+         "void World::validate_wave_flow_config() const {")]
     for path, old, new in modifications:
         before = path.read_bytes()
         text = before.decode()

@@ -21,11 +21,11 @@ qualification; this register implements none of them.
 |---|---|---|---|
 | C-01 | Large changing compounds: repeated wrapper housekeeping | Exact nested source path plus structural stage/reverse-removal controls | Test one narrowly instrumented or batched wrapper path against full transition behavior |
 | C-02 | Rigid masks above otherwise idle Water: avoidable versus semantically required work | Native dry-mask witness and visible-state/continuation counterexample | Establish a common-suffix oracle before proposing invalidation changes |
-| C-03 | Whole-application sample fences and callback pacing | Source ownership timeline; principal's controlled cap/CPU campaign | Separate phase alignment, native throughput and real input/publication latency |
-| C-04 | State transfer for many registered or sleeping bodies | Exact accepted-runtime phase times; direct-state substitution negative result | Measure a narrow batch or dirty-state prototype in a real application fixture |
+| C-03 | Whole-application sample fences and callback pacing | All-body/action/Wave trace agreement across callback controls, inclusive-gap and CPU differences | Qualify owner input/publication latency and graphical contention |
+| C-04 | State transfer for many registered or sleeping bodies | Direct-state substitution negative; exact method's many-proxy local cache positive with order controls | Test the narrow per-call cache in a real application fixture before a broader API |
 | C-05 | Cellular worker allocation and completion policy | Exact-header synthetic tasks with result oracles; source controls | Compare actual World scenes at 1/2/4/6 workers with process CPU and semantic checks |
-| C-06 | Empty-world retirement and overlapping candidate spaces | Repeated lifecycle control, exact per-world pool source | Account for resident resources and identify unnecessary reset construction diagnostically |
-| C-07 | Long or unequal-mass assemblies | Actual installed pin/error traces; energy/dt apparatus prepared | Compare quality per simulated second before exposing a new solver preset |
+| C-06 | Empty-world retirement and overlapping candidate spaces | Repeated lifecycle, matched eight-body world layouts, allocator reservation diagnostic | Track phase-aligned resources through repeated real owner adoption |
+| C-07 | Long or unequal-mass assemblies | Executed equal-duration error/energy tradeoffs and constant-count topology controls | Add contacts and measured actuator work before exposing a new solver preset |
 | C-08 | Observability and authoring | Distinct clocks, timer scopes and activity states already proven consequential | Make future qualification output carry identities and completed-work counts by construction |
 
 ## C-01 — Bound the cost of compound mutation
@@ -134,6 +134,15 @@ same completed work and physical response, expose its CPU tradeoff, and be teste
 on Windows and Linux. No application-wide frequency limit or timer fix is
 established by this computational lane's isolated fixture.
 
+The completed [callback review](callback-review.md) provides a stronger
+application witness. All six 600-step traces have equal selected body states,
+actions and material/Wave work at callback rates 60/120/240 while the physical
+step stays 1/60 second. Higher callback rates reduce an inclusive native-complete
+to physical-complete interval and increase throughput in this fixture, with
+higher whole-process CPU demand and overlapping 120/240 results. The interval
+includes feedback extraction and Main work, not only waiting. No best owner
+setting is selected; rendering and input-to-display response remain unmeasured.
+
 ## C-04 — Make state exchange proportional to necessary information
 
 At 512 free bodies, the isolated baseline's inclusive server step median was
@@ -144,8 +153,14 @@ continue. This identifies a scaling term in future hundreds-of-fragments scenes.
 It does not prove that transfer dominates today's few-body mixed Workbench.
 
 One direct-state object plus properties was slower than three state calls in the
-controlled readback phase. The next promising comparison is therefore a real
-batch or an explicit dirty-data contract, not a syntactic reduction in calls.
+controlled readback phase. A later exact-method control identifies a narrower
+opportunity: reading linear/angular velocity once per body within `pack_sample`
+instead of repeatedly per rectangle proxy. All 6,480 complete packet/history
+comparisons agree. At 16 bodies/eight proxies, both caller orders favor this
+local cache; at 128 bodies/one proxy, order reverses the apparent gain. The
+[advanced report](advanced-results.md) preserves that distinction. This per-call
+cache avoids a persistent invalidation contract and should be tested in the real
+application before a broader batch or dirty-state interface is proposed.
 An engine-backed packed state accessor might include pose, velocity, angular
 velocity, sleep state and measured mass properties at one declared boundary.
 
@@ -213,14 +228,31 @@ case for removing transactional staging. Future world partitioning would also
 need cross-world contact, joint, persistence and owner-transfer rules. Chunking
 terrain bodies inside one world already avoids creating a pool per terrain chunk.
 
+The executed matched-layout control keeps eight free bodies and their exact final
+states while increasing worlds from one to eight. Resident process threads grow
+22 to 85 on this host, then return to 13 after teardown. A Linux/glibc allocator
+diagnostic changes the eight-world virtual reservation from approximately four
+GiB to 144 MiB while resident increases remain about three MiB. Virtual size is
+not physical RAM or proof of a live thread leak. Real repeated adoption with
+within-process quiet-phase receipts is the next useful lifecycle experiment;
+there is no owner Windows allocator recommendation.
+
 ## C-07 — Select mechanical fidelity before selecting solver work
 
-Longer pin chains have larger observed anchor error, but a higher iteration count
-could reduce that error while changing numerical energy behavior. The prepared
-energy protocol pairs dt and iteration settings over equal physical duration,
+Longer pin chains have larger observed anchor error, and the executed energy
+controls demonstrate that lower anchor error can coexist with greater energy
+decrease. The energy protocol pairs dt and iteration settings over equal physical duration,
 checks actual inertia/COM and joint admission, and includes a heavy-tip case and
 freefall references. It reports both time per step and total time per simulated
 second. The resulting tradeoff should guide application-specific quality targets.
+
+The 30 Hz/eight-outer-iteration chain has smaller peak anchor error than the
+60 Hz/four-iteration chain but larger normalized energy decrease. More inner PGS
+iterations improve gap error without improving that energy measure. With body
+and pin counts held at 128 each, one long chain also costs substantially more
+and has larger anchor error than many short components. Component connectivity
+and mass ratios belong in the workload atlas; breaking a real assembly into
+different anchored systems is not a legitimate optimization of its mechanics.
 
 Production actors add contacts, motors, control assistance and lifecycle changes
 that the reduced chain omits. Apparent stiffness, responsiveness, force limits and

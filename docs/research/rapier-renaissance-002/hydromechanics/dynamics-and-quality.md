@@ -28,6 +28,8 @@ The corrected run completed fourteen trajectories and 7,255 apparatus checks wit
 
 Each dynamic body has the same 24 by 12 solid occupied area, mass 3.5, inertia 210 and centre of mass at its geometric centre. The inertia is the common analytic rectangle value, `mass*(24²+12²)/12`; it is not recalculated by summing float32 per-cover moments. All body shapes belong to a private, manually stepped Rapier space. The probe disables sleep and damping, sets body gravity scale to zero, and applies the common gravity impulse explicitly: `3.5*156/60 = 9.1` downward per step. A single current native sample supplies the response for that step. This isolates the force law and integrator; it does not exercise ordinary Workbench publication or presentation latency.
 
+A later [four-case backend readback](surface-and-wake-controls.md#actual-accepted-rapier-body-property-readback) verifies actual common mass, inertia, COM, effective gravity, damping and sleep policy. Those observations are separately archived rather than retrospectively inserted into these original trajectories.
+
 The three modes are deliberately different:
 
 * **Frozen Current reservoir:** actual native Water occupancy is fixed, no native World tick runs, overlap resolution is disabled, and only the native hydromechanical wrench is applied. Current-law Water supplies zero fluid velocity. The probe verifies that wake feedback changes zero faces.

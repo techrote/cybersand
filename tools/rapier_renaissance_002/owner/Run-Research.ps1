@@ -36,6 +36,9 @@ $project = Join-Path $out 'project'
 Copy-Item -LiteralPath (Join-Path $root 'source/godot') -Destination $project -Recurse
 $fixturePath = Join-Path $root ('source/tools/rapier_renaissance_002/fixtures/application/' + $Fixture + '.json')
 $config = Get-Content -LiteralPath $fixturePath -Raw | ConvertFrom-Json
+if ($Fixture -eq 'app-water-impact-longitudinal-512' -and -not $PSBoundParameters.ContainsKey('TimeoutSeconds')) {
+    $TimeoutSeconds = 6000
+}
 if ($Interactive) {
     $config | Add-Member -NotePropertyName owner_hold_seconds -NotePropertyValue 300 -Force
     $TimeoutSeconds = [Math]::Max($TimeoutSeconds,600)
@@ -78,6 +81,7 @@ $record = [ordered]@{
     application_source=$manifest.application_source; research_source=$manifest.research_source;
     started_at_utc=(Get-Date).ToUniversalTime().ToString('o'); fixture=$Fixture;
     interactive=[bool]$Interactive; headless=[bool]$Headless; private_profile=$env:APPDATA;
+    timeout_seconds=$TimeoutSeconds;
     godot_sha256=(Hash $godot); apparatus_sha256=(Hash $probe); config_sha256=(Hash $configPath);
     native_sha256=$manifest.runtime.native; rapier_sha256=$manifest.runtime.rapier;
     processors=@(Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors);

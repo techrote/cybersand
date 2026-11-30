@@ -84,21 +84,32 @@ def main():
             rows.append({"fixture":f["id"],"scope":f["scope"],"algorithm":name,"initial":initial,"final":final,
                 "retained_initial_rectangles":retained,"edit_count":len(f["erases"]),"peak_shapes":peak,
                 "sequential_full_replacement_shape_events":full_events,"sequential_exact_delta_shape_events":delta_events,
-                "admitted_under_fixture_cap":len(before)<=f["shape_cap"] and len(previous)<=f["shape_cap"]})
-        stable=row_cover(f["mask"]);peak=len(stable)
+                "initial_admitted":len(before)<=f["shape_cap"],"final_admitted":len(previous)<=f["shape_cap"],
+                "all_intermediates_admitted":peak<=f["shape_cap"]})
+        stable=row_cover(f["mask"]);initial_stable=[r[:] for r in stable];peak=len(stable);full_events=delta_events=0
         for at in f["erases"]:
+            previous=stable
             stable=subtract_cell(stable,at%f["width"],at//f["width"]);peak=max(peak,len(stable))
+            a,b=Counter(map(tuple,previous)),Counter(map(tuple,stable))
+            full_events+=len(previous)+len(stable)
+            delta_events+=sum((a-b).values())+sum((b-a).values())
         mask=[row[:] for row in f["mask"]]
         for at in f["erases"]:mask[at//f["width"]][at%f["width"]]=False
         rows.append({"fixture":f["id"],"algorithm":"stable_local_subtraction","scope":f["scope"],
                      "initial":metrics(f["mask"],row_cover(f["mask"])),"final":metrics(mask,stable),"peak_shapes":peak,
-                     "admitted_under_fixture_cap":peak<=f["shape_cap"]})
-    atomic_json(args.output,{"schema":"cybersand.rr002.structural.geometry-alternatives.v2","seed":SEED,
+                     "retained_initial_rectangles":sum((Counter(map(tuple,initial_stable))&Counter(map(tuple,stable))).values()),
+                     "edit_count":len(f["erases"]),"sequential_full_replacement_shape_events":full_events,
+                     "sequential_exact_delta_shape_events":delta_events,
+                     "initial_admitted":len(initial_stable)<=f["shape_cap"],"final_admitted":len(stable)<=f["shape_cap"],
+                     "all_intermediates_admitted":peak<=f["shape_cap"]})
+    atomic_json(args.output,{"schema":"cybersand.rr002.structural.geometry-alternatives.v3","seed":SEED,
         "evidence_class":"executed_independent_exact_geometry_reference_models",
         "apparatus_sha256":{name:sha(Path(__file__).parent/name) for name in ["geometry_representations.py","fixture_geometry.py","native_fixtures.py"]},
         "interpretation":"Counts are exact for these masks. No candidate CPU-time, BVH, solver, contact-quality or owner-hardware speedup is measured.",
         "limits":["Greedy packing is heuristic, not an optimum rectangle cover.","Internal edge length is geometric, not a measured contact count.",
                   "Shape-event counts do not include body-level invalidation, mass, allocation or deferred engine work.",
+                  "Sequence counts include all mathematical intermediates; when all_intermediates_admitted is false, the admitted native sequence performs less work.",
+                  "Version2 used one admission label for endpoint admission in repacking arms and peak admission in the local arm. Version3 separates these meanings explicitly.",
                   "Fewer shapes can increase edit-history churn; all alternatives retain exact nonoverlapping occupancy."],"results":rows,"ok":True})
     print(json.dumps({"output":str(args.output),"records":len(rows),"ok":True}))
 

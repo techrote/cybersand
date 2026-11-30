@@ -27,7 +27,7 @@ class ObservedMain extends "res://scripts/main.gd":
 	var trace_stride := 1
 	var callback_timing := true
 	var completed_observations := 0
-	var response_totals: Dictionary = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"age_histogram":{}}
+	var response_totals: Dictionary = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"unassociated_body_actions":0,"age_histogram":{}}
 	var journal: FileAccess
 	var journal_cycle := 0
 
@@ -38,7 +38,7 @@ class ObservedMain extends "res://scripts/main.gd":
 		physics_callbacks_seen = 0
 		process_callbacks_seen = 0
 		completed_observations = 0
-		response_totals = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"age_histogram":{}}
+		response_totals = {"associated_batches":0,"unassociated_batches":0,"body_actions":0,"refusals":0,"unassociated_body_actions":0,"age_histogram":{}}
 
 	func pause_after_callback() -> void:
 		var tick: int = physical_actor_session.tick if physical_actor_session != null else -1
@@ -114,6 +114,9 @@ class ObservedMain extends "res://scripts/main.gd":
 				and observed_snapshot.rigid_body_epoch==live_bridge._epoch
 			response_totals["associated_batches" if matched else "unassociated_batches"] += 1
 			for live_response: Dictionary in live_bridge.last_application.get("bodies",[]):
+				if not matched:
+					response_totals.unassociated_body_actions += 1
+					continue
 				response_totals.body_actions += 1
 				if live_response.has("refusal"): response_totals.refusals += 1
 				if matched and live_response.has("age"):
@@ -295,8 +298,8 @@ func workload_inventory() -> Dictionary:
 		"rendering_driver":RenderingServer.get_current_rendering_driver_name(),"display_server":DisplayServer.get_name(),
 		"contact_density":"unobserved; native contacts are not Rapier contact-pair counts"}
 
-func snapshot_receipt() -> Dictionary:
-	var s: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
+func snapshot_receipt(snapshot: CyberSimulationSnapshot = null) -> Dictionary:
+	var s: CyberSimulationSnapshot = snapshot if snapshot!=null else host.simulation_worker.take_latest_snapshot(0)
 	return {"serial":s.serial,"native_tick":s.tick_index,"paused":s.paused,"epoch":s.rigid_body_epoch,
 		"workbench_step_serial":s.lab_context.get("workbench_step_serial",-1),
 		"completed_sample":s.lab_context.get("workbench_completed_sample",-1),
@@ -319,7 +322,7 @@ func terrain_receipt() -> Dictionary:
 		"installed_revision":host.last_hard_surface_revision,
 		"pending_chunks":host.rapier_bridge.pending_hard_surface_chunks(),
 		"terrain_shapes":host.rapier_bridge.hard_surface_shape_count(),
-		"paint":host.simulation_worker.paint_state(),"native":snapshot_receipt(),
+		"paint":host.simulation_worker.paint_state(),"native":snapshot_receipt(snapshot),
 		"physical_tick":host.physical_actor_session.tick,"manual_steps":host.rapier_bridge.manual_step_count()}
 
 func all_body_states() -> Array[Dictionary]:
@@ -337,7 +340,7 @@ func all_body_states() -> Array[Dictionary]:
 func world_receipt() -> Dictionary:
 	var snapshot: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
 	var wave: Dictionary = snapshot.lab_context.get("wave_flow",{})
-	return {"native":snapshot_receipt(),"world_generation":snapshot.render_world_generation,
+	return {"native":snapshot_receipt(snapshot),"world_generation":snapshot.render_world_generation,
 		"water_quantity":wave.get("water_quantity",""),"wave_rounds":wave.get("rounds",-1),
 		"wave_ticks":wave.get("ticks",-1),"wave_storage_bytes":wave.get("storage_bytes",-1),
 		"godot_static_memory_bytes":OS.get_static_memory_usage()}
@@ -367,7 +370,7 @@ func longitudinal_cycles() -> Dictionary:
 		var before_epoch: int = host._physical_epoch
 		var before_world: Dictionary = world_receipt()
 		var before_states: Array[Dictionary] = all_body_states()
-		check(ui.select_instance(selected),"public longitudinal actor selection")
+		if not check(ui.select_instance(selected),"public longitudinal actor selection"): break
 		var reset_started: int = Time.get_ticks_usec()
 		var admitted: bool = ui.reset_selected()
 		var record: Dictionary = {"cycle":cycle+1,"selected_actor":selected,"before_world":before_world,
@@ -397,13 +400,22 @@ func longitudinal_cycles() -> Dictionary:
 		record["selected_spawn_error_pixels"] = Vector2(authored[0],authored[1]).distance_to(Vector2(selected_pose[0],selected_pose[1]))
 		check(float(record.selected_spawn_error_pixels)<0.001,"selected barrel returns to authored spawn")
 		var peer_displacement := 0.0
+		var peer_state_error := 0.0
 		for peer: int in range(4):
 			if peer==selected-1: continue
 			var a: Array = before_states[peer].position
 			var b: Array = record.after_states[peer].position
 			peer_displacement = maxf(peer_displacement,Vector2(a[0],a[1]).distance_to(Vector2(b[0],b[1])))
+			var previous: Dictionary = before_states[peer]
+			var current: Dictionary = record.after_states[peer]
+			for field: String in ["angle","angular_velocity"]:
+				peer_state_error = maxf(peer_state_error,absf(float(previous[field])-float(current[field])))
+			for axis: int in range(2):
+				peer_state_error = maxf(peer_state_error,absf(float(previous.velocity[axis])-float(current.velocity[axis])))
 		record["maximum_peer_position_change_pixels"] = peer_displacement
+		record["maximum_peer_angle_velocity_component_change"] = peer_state_error
 		check(peer_displacement<0.001,"reset retains unselected paused barrel positions")
+		check(peer_state_error<0.001,"reset retains unselected paused barrel rotation and velocities")
 		if not failures.is_empty():
 			records.append(record)
 			break
@@ -538,6 +550,7 @@ func lifecycle() -> Dictionary:
 	var acknowledged: bool = await until(func() -> bool:
 		var s: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
 		return s.paused and s.serial>int(native_before.serial) \
+			and s.rigid_body_epoch==int(native_before.epoch) and s.rigid_body_epoch==host._physical_epoch \
 			and int(s.lab_context.get("workbench_step_serial",-1))==requested_step_serial,10000)
 	check(acknowledged,"public Step acknowledged by its exact paused native step serial")
 	var native_after: Dictionary = snapshot_receipt()
@@ -643,7 +656,8 @@ func _run() -> void:
 		host.journal = FileAccess.open(output.get_base_dir().path_join("step-journal.jsonl"),FileAccess.WRITE)
 		check(host.journal!=null,"durable step journal opened")
 		if host.journal!=null:
-			host.journal.store_line(JSON.stringify({"event":"begin","schema":"rr002-step-journal-v1","config":config}))
+			host.journal.store_line(JSON.stringify({"event":"begin","schema":"rr002-step-journal-v1","config":config,
+				"scope":"completed-step observation before later body-publication fields; final result retains those fields"}))
 			host.journal.flush()
 	host.capture = true
 	if bool(config.get("pilot",false)):

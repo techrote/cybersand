@@ -1,0 +1,61 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7949,
+      "original_name": "adapter-common.gd",
+      "original_sha256": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a",
+      "stored_bytes": 7949,
+      "stored_name": "adapter-common.gd",
+      "stored_sha256": "18cd1f6f1e027a39bb5c32e903efbc0df30abb48f53f0ef20317916610e44e0a"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 71,
+      "original_name": "adapter-diagnostics.txt",
+      "original_sha256": "037dd8b42ca7058b62b5555724cff76b748c651cb2252ee73dac52a938d0ecd2",
+      "stored_bytes": 71,
+      "stored_name": "adapter-diagnostics.txt",
+      "stored_sha256": "037dd8b42ca7058b62b5555724cff76b748c651cb2252ee73dac52a938d0ecd2"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 29590,
+      "original_name": "adapter-metadata.json",
+      "original_sha256": "b2e23db8cbfabf89a54548f42966a214d0a333f134fd61096be7c37bd911512d",
+      "stored_bytes": 29590,
+      "stored_name": "adapter-metadata.json",
+      "stored_sha256": "b2e23db8cbfabf89a54548f42966a214d0a333f134fd61096be7c37bd911512d"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 5031,
+      "original_name": "adapter-probe.gd",
+      "original_sha256": "a5aff57087b0928d2668ca57093eadb73a1cdea18bc753767b8a54af323ac337",
+      "stored_bytes": 5031,
+      "stored_name": "adapter-probe.gd",
+      "stored_sha256": "a5aff57087b0928d2668ca57093eadb73a1cdea18bc753767b8a54af323ac337"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 20748,
+      "original_name": "adapter-results.jsonl",
+      "original_sha256": "f144c55f29c5ad128c9e2b41a4e5fafe1e7b862918c949e5f05b4ac15c6d3878",
+      "stored_bytes": 20748,
+      "stored_name": "adapter-results.jsonl",
+      "stored_sha256": "f144c55f29c5ad128c9e2b41a4e5fafe1e7b862918c949e5f05b4ac15c6d3878"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 7237,
+      "original_name": "adapter-runner.py",
+      "original_sha256": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29",
+      "stored_bytes": 7237,
+      "stored_name": "adapter-runner.py",
+      "stored_sha256": "d43ecbd3823d74f647b6f15c43485ae8744c55c32528f2dab153e5993d69da29"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "wake-order-02"
+}

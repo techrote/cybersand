@@ -62,7 +62,9 @@ def build(a):
  fixtures=sorted(p.stem for p in (out/"source/tools/rapier_renaissance_002/fixtures/application").glob("*.json"))
  commands={"Run Water Research.cmd":("app-water-4-512",False),"Run Mixed Research.cmd":("app-mixed-workshop-1024",False),
  "Run Runner Research.cmd":("app-actor-runner-512",False),"Open Interactive Water.cmd":("app-water-4-512",True),
- "Open Interactive Workshop.cmd":("app-mixed-workshop-1024",True)}
+ "Open Interactive Workshop.cmd":("app-mixed-workshop-1024",True),
+ "Run Terrain Research.cmd":("app-terrain-edit-512",False),
+ "Run Reset Smoke.cmd":("app-water-impact-reset-smoke-512",False)}
  for name,(fixture,interactive) in commands.items():
   text='@echo off\r\nsetlocal\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Run-Research.ps1" -Fixture '+fixture+(" -Interactive" if interactive else "")+' %*\r\nset "result=%errorlevel%"\r\nif not "%result%"=="0" pause\r\nexit /b %result%\r\n'
   write(out/name,text)

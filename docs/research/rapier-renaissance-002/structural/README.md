@@ -83,3 +83,9 @@ The final dossier will distinguish source-proven mechanisms, repeatable measurem
 ## Retained measurements after recovery
 
 The [measured findings](measured-findings.md) interpret the retained runtime, native geometry, admission and lifecycle observations. The [requirements and opportunities](requirements-and-opportunities.md) distinguish mandatory invariants from research hypotheses. Raw evidence and exact apparatus capsules are in [recovered-01](evidence/recovered-01/). The retained address/undefined checks cover both geometry and lifecycle apparatus; leak detection is explicitly disabled.
+
+## Representation and extension records
+
+- [Geometry alternatives](geometry-alternatives.md) compares exact cover counts, edit history, admission and coordinate-system consequences.
+- [Extended protocol](extended-protocol.md) registers pinned mutation, sustained erosion, sliding, storage-area admission and accepted-main terrain probes.
+- [Hydromechanical cross-review](cross-review-hydromechanics.md) now includes an independent reduction of the subsequent dynamic witness.

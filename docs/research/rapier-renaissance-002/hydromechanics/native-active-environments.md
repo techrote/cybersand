@@ -98,6 +98,8 @@ A source-backed candidate mechanism is Wave rounding phase. `advance_wave_flow` 
 
 ## Opportunity and qualification requirements
 
+The subsequent [52-run common-suffix and phase study](continuation-phase-findings.md) resolves the bounded reactivation mechanism: the idle prefix changes Wave's retained round phase, and aligning that one variable removes the material/flux difference. It also quantifies the difference at 535 cells and 698 Water quantity units of L1 distance while total quantity remains identical. This strengthens causal understanding without qualifying retention as a production optimisation.
+
 The candidate opportunity is reducing redundant geometry invalidation and consequent native work for unchanged dry boundaries. It is not yet ranked as a qualified optimisation. A successor must preserve intended wake, observation and future-state semantics, distinguish physical state from deterministic scheduling policy/cache maintenance, and retain correct behaviour after real geometry changes.
 
 The next experiment should record Wave rounds and per-cell differences, compare different idle prefixes with a common continuation, then separately align arithmetic phase or wake policy in explicitly labelled diagnostic variants. Retain reactivation, reactive-material contact and body movement cases. A faster path is not equivalent if it changes required deterministic continuation, drops observations or misses a real boundary change.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy an RR002 evidence directory with deterministic, lossless JSONL compression.
+"""Copy an RR002 evidence directory with deterministic, lossless JSON compression.
 
 Large trajectories are research data explicitly retained by this mission, not
 generated runtime binaries. The manifest binds both stored and original bytes.
@@ -19,7 +19,7 @@ def archive(source, destination):
         if not path.is_file():
             raise ValueError(f"Only flat evidence directories are accepted: {path}")
         original = path.read_bytes()
-        compressed = path.suffix == ".jsonl" and len(original) > 100_000
+        compressed = path.suffix in {".jsonl", ".json"} and len(original) > 100_000
         stored = gzip.compress(original, compresslevel=9, mtime=0) if compressed else original
         target = destination / (path.name + ".gz" if compressed else path.name)
         target.write_bytes(stored)
