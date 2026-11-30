@@ -89,8 +89,16 @@ jobs:
           renderer/rendering_method.mobile="gl_compatibility"
           EOF
           echo "CURRENT_PROJECT=$project" >> "$GITHUB_ENV"
+          set +e
           "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02/current/import.log 2>&1
+          code=$?
+          set -e
+          echo "$code" > build/r02/current/import.exit
           cat build/r02/current/import.log
+          grep -q 'PHYSICS ENGINE 2D: Rapier2D v0.35.2' build/r02/current/import.log
+          test -f "$project/.godot/extension_list.cfg"
+          cat "$project/.godot/extension_list.cfg" | tee build/r02/current/extension-list.txt
+          if [ "$code" -ne 0 ] && [ "$code" -ne 134 ]; then exit "$code"; fi
 
       - name: Execute current v0.35.2 patched suite
         id: current
@@ -140,8 +148,16 @@ jobs:
           renderer/rendering_method.mobile="gl_compatibility"
           EOF
           echo "CANDIDATE_PROJECT=$project" >> "$GITHUB_ENV"
+          set +e
           "$GODOT_BIN" --headless --editor --path "$project" --import > build/r02/candidate-import.log 2>&1
+          code=$?
+          set -e
+          echo "$code" > build/r02/candidate-import.exit
           cat build/r02/candidate-import.log
+          grep -q 'PHYSICS ENGINE 2D: Rapier2D v0.36.1' build/r02/candidate-import.log
+          test -f "$project/.godot/extension_list.cfg"
+          cat "$project/.godot/extension_list.cfg" | tee build/r02/candidate-extension-list.txt
+          if [ "$code" -ne 0 ] && [ "$code" -ne 134 ]; then exit "$code"; fi
 
       - name: Execute v0.36.1 default worker suite
         id: candidate_default
