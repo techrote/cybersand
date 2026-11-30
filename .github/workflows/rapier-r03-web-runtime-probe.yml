@@ -121,8 +121,7 @@ jobs:
               "evaluator_directory": str(directory),
           }, indent=2) + "\n")
           PY
-          (cd donor && python3 tools/package_web.py --directory "../extracted/$EVALUATOR_DIR" --output "/tmp/r03-resealed.zip")
-          rm -f /tmp/r03-resealed.zip
+          (cd donor && python3 -c 'import sys; from pathlib import Path; sys.path.insert(0, "tools"); from package_web import verify_export; print(verify_export(Path("../extracted") / sys.argv[1]))' "$EVALUATOR_DIR")
 
       - name: Run isolated actual-browser Rapier and ordinary interaction probe
         shell: bash
