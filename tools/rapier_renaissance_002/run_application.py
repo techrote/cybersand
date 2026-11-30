@@ -4,6 +4,10 @@ from __future__ import annotations
 import argparse, datetime as dt, gzip, hashlib, json, os
 from pathlib import Path
 import platform, shutil, statistics, subprocess, tempfile, time
+try:
+ import resource
+except ImportError:
+ resource=None
 
 ROOT=Path(__file__).resolve().parents[2]
 ACCEPTED_MAIN="2e8d81dd9510657e537e52a6e9e493e9576bf89c"
@@ -52,7 +56,11 @@ def summarize(r):
   x["wall_usec"]-x["native_completed_usec"] for x in rows if x.get("native_completed_usec",0)>0])
  out["native_handoff_to_rapier_completion_usec"]=dist([
   x["wall_usec"]-x["first_physics_handoff_usec"] for x in rows if x.get("first_physics_handoff_usec",0)>0])
- actions=[a for x in rows for a in x.get("native_response",{}).get("bodies",[])]
+ responses=[x.get("native_response",{}) for x in rows if "native_response" in x]
+ out["response_association"]={"explicitly_matched":sum(x.get("associated_with_observed_snapshot") is True for x in responses),
+   "explicitly_unmatched":sum(x.get("associated_with_observed_snapshot") is False for x in responses),
+   "historical_unobserved":sum("associated_with_observed_snapshot" not in x for x in responses)}
+ actions=[a for x in responses if x.get("associated_with_observed_snapshot",True) for a in x.get("bodies",[])]
  out["applied_sample_age"]=dist([a["age"] for a in actions if "age" in a])
  out["response_refusals"]={}
  for a in actions:
@@ -123,7 +131,9 @@ def main():
   if not meta["checkout_head"]:failures.append("Accepted control requires a verified source checkout")
  elif not args.candidate_label:failures.append("Experimental candidate needs an identity label")
  meta["preflight_failures"]=failures
+ (out/"metadata.json").write_text(json.dumps(meta,indent=2)+"\n")
  started=time.monotonic();success=False
+ usage_before=resource.getrusage(resource.RUSAGE_CHILDREN) if resource is not None else None
  try:
   with (out/"process.log").open("w",encoding="utf-8") as log:
    if failures:
@@ -134,6 +144,15 @@ def main():
      meta.update(exit_code=child.returncode,timed_out=False)
     except subprocess.TimeoutExpired:meta.update(exit_code=None,timed_out=True)
   meta["process_wall_seconds"]=time.monotonic()-started
+  if usage_before is not None:
+   usage_after=resource.getrusage(resource.RUSAGE_CHILDREN)
+   user_cpu=usage_after.ru_utime-usage_before.ru_utime
+   system_cpu=usage_after.ru_stime-usage_before.ru_stime
+   meta["child_process_cpu"]={"scope":"whole Godot process including startup, warm-up, measurement and teardown",
+    "user_seconds":user_cpu,"system_seconds":system_cpu,"total_seconds":user_cpu+system_cpu,
+    "average_occupied_cores":(user_cpu+system_cpu)/meta["process_wall_seconds"],
+    "method":"RUSAGE_CHILDREN delta around only the Godot subprocess; not a GPU measurement"}
+  else:meta["child_process_cpu"]={"scope":"unavailable on this runner platform"}
   meta["process_log_sha256"]=sha(out/"process.log")
   if (out/"result.json").exists():
    meta["result_sha256"]=sha(out/"result.json")

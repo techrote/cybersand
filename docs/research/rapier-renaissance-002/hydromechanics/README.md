@@ -1,0 +1,63 @@
+---
+title: RAPIER-RENAISSANCE-002 hydromechanical research
+status: Current
+document-kind: reference
+scope: Draft/HOLD application-specific Water and Pixelboats research, with source-pinned diagnostic experiments and no production qualification
+canonical-for: [rapier-renaissance-002-hydromechanics]
+last-reviewed: 2026-11-30
+related-documents: [source-models.md, continuity.md, ../README.md]
+---
+
+# Hydromechanics research dossier
+
+**Draft/HOLD. Research remains in progress through the full mission.** The currently strongest findings concern the application-side observation and integration model, before Rapier executes. They do not establish that a different physics backend would improve floating behaviour.
+
+The accepted-main application control is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. The independent, unmerged Pixelboats donor is `59913b22bfd2bd653718c95fc203d3cb18967d03`. Accepted-main material-contact impulses and the donor's opt-in displaced-volume hydromechanics are different models. This dossier keeps their evidence separate.
+
+## Navigation
+
+| Record | Purpose |
+| --- | --- |
+| [Models, source trace and causal findings](source-models.md) | What each layer computes, verified sampling effects, exact integration and interpretation |
+| [Continuity record](continuity.md) | Executor loss, unavailable earlier raw files and the boundary of the recovered work |
+| [Recovered native adapter metadata](evidence/adapter-recovered-02/adapter-metadata.json) | All 120 donor input checks, native/Godot hashes, exact probe/runner identities and host scope |
+| [Recovered native adapter results](evidence/adapter-recovered-02/adapter-results.jsonl) | 55 actual-native fixtures, including controls, mask hashes and material census |
+| [Integration model results](evidence/integration-01/integration-results.jsonl) | 240 new mathematical observations with separate reconstruction and quadrature errors |
+| [Integration validation](evidence/integration-01/integration-checks.json) | 108 analytical area, moment, reflection and additivity checks |
+| [First reconstruction failure](evidence/adapter-recovered-01/adapter-metadata.json) | Refused preparation caused by a malformed research definition hash; no physical observations were produced |
+
+## Principal verified findings
+
+**Actual supplementary native runtime:** a fully submerged 24 × 12 body has reconstructed wet area 288 in the open pool. A one-cell-wide finite wall at x = 141, with a full Water cell separating it from the body's right edge, changes that area to 144 and introduces a +27.456 angular impulse. Moving the same wall one cell farther away restores area 288 and zero angular impulse. These two wall fixtures have identical total Water quantity, identical body occupancy hashes and all immediate perimeter Water cells intact. The native row gauges explain the change. Neither Rapier, body motion, contact resolution nor thread scheduling participates in this observation. [Raw fixtures](evidence/adapter-recovered-02/adapter-results.jsonl)
+
+**Actual supplementary native runtime:** at the same flat partial immersion, exact rectangle partitions of the same 24 × 12 union produce wet areas 144, 157.6667, 159.84 and 144. The common mass is 3.5, inertia 210, COM and native Boolean occupancy mask are identical. The analytic flat-water displaced area is 156. Per-proxy midpoint grids account for this dependence on collider decomposition. This is not evidence that the current fixed Pixelboats hull changes its cover during play; it is a requirement for future geometry replacement and cross-backend comparisons. [Raw fixtures](evidence/adapter-recovered-02/adapter-results.jsonl)
+
+**Executed mathematical model:** denser midpoint integration reduces error relative to the reconstructed Water field, but error relative to an ideal sharp waterline is not monotonic. Across the defined 192 sampling cases, reducing spacing from 1 to 0.5 cells increases maximum absolute angular-impulse error relative to the sharp waterline from approximately 0.048 to 1.953. The denser rule is converging toward a smoothed reconstructed field; the coarser rule had partly cancelled that field's error. Exact integration of the reconstructed field is additive across the tested equivalent covers to floating-point precision. This supplies a useful research alternative without selecting it for production. [Model and summary](evidence/integration-01/integration-summary.json)
+
+**Scope clarification:** the four-strip hollow frame receives lift from its 128 occupied square cells whether its 160-cell interior is initially Water or Empty. The donor explicitly supplies solid-volume buoyancy and no trapped-air/flooding model. Empty cockpit markings or empty ObjectShard cells must not silently become displacement volume. [Source contract](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/docs/systems/pixelboats.md)
+
+## Runtime identity and recovery
+
+The recovered adapter run uses Godot `4.7.stable.official.5b4e0cb0f` and diagnostic native SHA-256 `1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc`. The donor's recorded GCC 14.2/binutils 2.44 toolchain differs from its release pin. Matching all declared source inputs and the library digest does not make that runtime production-qualified. No Rapier library is loaded in this probe; the fixture explicitly checks its absence. Hosted Linux evidence does not represent the owner's Windows/Ryzen/TITAN system.
+
+The host outage destroyed the first temporary worktree and its unpushed measurements. The 55-case recovered run is new execution with new apparatus identities, not a reconstruction of those raw files. Its preceding failed attempt is retained. Source changes and results now live both in persistent Git objects and in the isolated research evidence archive. [Continuity](continuity.md)
+
+## Reproduction
+
+The [adapter runner](../../../../tools/rapier_renaissance_002/hydromechanics/run_adapter.py) requires the exact diagnostic donor native library; it refuses a different digest and verifies every declared native input against the donor commit. It creates a temporary minimal project, copies the two apparatus files into the output directory, records Godot identity, and preserves refused runs.
+
+```sh
+python3 tools/rapier_renaissance_002/hydromechanics/run_adapter.py \
+  --godot /absolute/path/to/Godot_v4.7-stable_linux.x86_64 \
+  --library /absolute/path/to/source-matched-diagnostic-native.so \
+  --output /absolute/path/to/new-result-directory
+```
+
+The [exact integration model](../../../../tools/rapier_renaissance_002/hydromechanics/integration_model.py) uses Python's standard library and runs without Godot or a native binary:
+
+```sh
+python3 tools/rapier_renaissance_002/hydromechanics/integration_model.py \
+  --output /absolute/path/to/new-model-directory
+```
+
+The reconstructed accepted-main [native Water harness](../../../../tools/rapier_renaissance_002/hydromechanics/native_water_probe.cpp) and [runner](../../../../tools/rapier_renaissance_002/hydromechanics/run_native.py) are staged for the coordinated native timing window. At this checkpoint they have not yet compiled or executed. Their prescribed masks do not include live rigid-body dynamics or adapter overlap ejection.

@@ -5,12 +5,12 @@ document-kind: reference
 scope: Application-level fixtures, observation boundaries, lifecycle controls and reproduction
 canonical-for: [rr002-application-protocol]
 last-reviewed: 2026-11-30
-related-documents: [README.md, methodology.md, execution-continuity.md, ../../../architecture/cellular-rigid-body-coupling.md]
+related-documents: [README.md, methodology.md, execution-continuity.md, ../../architecture/rigid-body-and-cellular-coupling.md]
 ---
 
 # Ordinary Workbench experiments
 
-The observer in [application_probe.gd](../../../../tools/rapier_renaissance_002/application_probe.gd) instantiates the accepted main scene and derives an observation class from its actual main script. It calls the ordinary Workbench Apply, Play, Pause and Step methods. It does not substitute a simulation loop, inject per-frame body transforms, or infer completed physics work from display frames.
+The observer in [application_probe.gd](../../../tools/rapier_renaissance_002/application_probe.gd) instantiates the accepted main scene and derives an observation class from its actual main script. It calls the ordinary Workbench Apply, Play, Pause and Step methods. It does not substitute a simulation loop, inject per-frame body transforms, or infer completed physics work from display frames.
 
 The primary application source is `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. ObjectShard and Pixelboats experiments are separate supplementary sources; neither is silently inserted into these accepted-main fixtures.
 

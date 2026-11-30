@@ -1,0 +1,22 @@
+{
+  "schema": "rr002-campaign-request-v1",
+  "request_id": "hosted-control-portability-01",
+  "purpose": "Fresh accepted-main ordinary application evidence and portable Windows launcher verification; no owner-hardware qualification.",
+  "cases": [
+    {
+      "fixture": "app-empty-512"
+    },
+    {
+      "fixture": "app-rest-16-512"
+    },
+    {
+      "fixture": "app-actor-runner-512"
+    },
+    {
+      "fixture": "app-water-4-512"
+    },
+    {
+      "fixture": "app-mixed-workshop-1024"
+    }
+  ]
+}

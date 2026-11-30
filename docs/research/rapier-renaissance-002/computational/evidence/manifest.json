@@ -1,0 +1,125 @@
+{
+  "schema": "rr002-evidence-manifest-v1",
+  "records": [
+    {
+      "file": "pool-principal.json.gz",
+      "raw_sha256": "4de0856087c17092eb9207b570687615c136c028db0289fc9b63e6595a8bbc47",
+      "gzip_sha256": "d7c5bd03f0ca03cd6b25e421122d66d20e8f68af118f34d5be0ebc2da23d4fce",
+      "raw_bytes": 320241,
+      "gzip_bytes": 51558,
+      "schema": "rr002-worker-pool-experiment-v2",
+      "pass": true,
+      "runs": 36
+    },
+    {
+      "file": "recovered-pool-smoke.json.gz",
+      "raw_sha256": "1b598cdb1405b597d6beaa46e49c8f56bfdfb9eda04a377530900182b20426d3",
+      "gzip_sha256": "50c6fa0727b0a4e28bc0cfff342059741dabd33eb9bca47f69de42d2925e0c0f",
+      "raw_bytes": 8067,
+      "gzip_bytes": 2261,
+      "schema": "rr002-worker-pool-experiment-v2",
+      "pass": true,
+      "runs": 2
+    },
+    {
+      "file": "recovered-server-smoke.json.gz",
+      "raw_sha256": "ae9a0fd78bbbaa39ffec02f512f404d61e7d74c47b2fd2a0add5e70124501f63",
+      "gzip_sha256": "7c39da2c1727fce43c0be0e5464a9a40e570bab55e4a4a563e97aabc186ee3b8",
+      "raw_bytes": 14263,
+      "gzip_bytes": 4945,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 1
+    },
+    {
+      "file": "server-baseline.json.gz",
+      "raw_sha256": "afb99cc57594da32a02ad308ffbe927ea3ce4a03aee6bc52d9c810c5b5494103",
+      "gzip_sha256": "7da7947f2f742545a4b8ae2ddd9fe0a5bafbab2ba205ef852f38440727ece8c4",
+      "raw_bytes": 597873,
+      "gzip_bytes": 78701,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 27
+    },
+    {
+      "file": "server-constraints-unanchored-negative.json.gz",
+      "raw_sha256": "a3aa4c8de3d98d82c8d2285dc9eb4e2e92c3903b44e22da41b1be0cb7692937c",
+      "gzip_sha256": "3e28194ad27f0d5bb02c3440016c451a44b7b6e010ab466ae754f795ddb12a84",
+      "raw_bytes": 284980,
+      "gzip_bytes": 66821,
+      "schema": "rr002-server-experiment-v2",
+      "pass": false,
+      "runs": 12
+    },
+    {
+      "file": "server-constraints.json.gz",
+      "raw_sha256": "6a07071519397f56b4bcb79df79a40cc6fae805fd4757736a4db782b2857ccce",
+      "gzip_sha256": "cd165d35162e1b3af4c99112276f8463a8f8fbee63843c1565ab752c36b48663",
+      "raw_bytes": 301439,
+      "gzip_bytes": 83212,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 12
+    },
+    {
+      "file": "server-contacts.json.gz",
+      "raw_sha256": "29f59901c77d389354f6ae8b4bebdb29826a48314fd473b9d9e39f389d0a2354",
+      "gzip_sha256": "a2bb187dd1237c1a17fbb5f3d669241219c1bd3e4aabd9ca8a6aefbc1d7c0930",
+      "raw_bytes": 334913,
+      "gzip_bytes": 108224,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 9
+    },
+    {
+      "file": "server-lifecycle.json.gz",
+      "raw_sha256": "5263a980c84de5a6471e0955631981320e53cc208fd10b61d09d6f2587f7f841",
+      "gzip_sha256": "e450ccf5dbbed2d295422ae1376ef08555b64239fece76a7c6131fe6e7eb82b2",
+      "raw_bytes": 41405,
+      "gzip_bytes": 8711,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 6
+    },
+    {
+      "file": "server-readback.json.gz",
+      "raw_sha256": "20ccd41c257a2bdfa7c1577e1960259510fd7d262894c3e8114cbc5f1740456b",
+      "gzip_sha256": "ac165f4984a4dca658e63503a1b4ab7f9b128811caafffb55f1824525803271d",
+      "raw_bytes": 886813,
+      "gzip_bytes": 126267,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 36
+    },
+    {
+      "file": "server-sleeping-admission.json.gz",
+      "raw_sha256": "1f32d4f8b0479518c41384f2b86d88b765ca78135b42cc38a40ac21d8c1ad5bd",
+      "gzip_sha256": "a72a64f9d631ac5bfe199a53242d8ab70ab594fe261a3c589870c35b005bc7a2",
+      "raw_bytes": 466662,
+      "gzip_bytes": 56769,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 18
+    },
+    {
+      "file": "topology-default.json.gz",
+      "raw_sha256": "f6998939d0350ae850b9b6da9ececb768667731412ad6da5233aa6387c9a348f",
+      "gzip_sha256": "3108cf803833c121c57aec1df1b44abc3c10b92561c535855fe2a84a0c31a7c5",
+      "raw_bytes": 25876,
+      "gzip_bytes": 5459,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 3
+    },
+    {
+      "file": "topology-rayon1.json.gz",
+      "raw_sha256": "20da56c84ef9daaa8cdab6653b490ce943136f0ae4d764d955975b3044a65a3b",
+      "gzip_sha256": "134c74759f7eea5ede7210181e43ecf1e6d70cbeceba63ff020f0fdd94cb1a5b",
+      "raw_bytes": 25861,
+      "gzip_bytes": 5406,
+      "schema": "rr002-server-experiment-v2",
+      "pass": true,
+      "runs": 3
+    }
+  ]
+}

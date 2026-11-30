@@ -54,13 +54,13 @@ class ObservedMain extends "res://scripts/main.gd":
 		var t: int = Time.get_ticks_usec()
 		super.apply_latest_rigid_body_results(snapshot)
 		apply_usec = Time.get_ticks_usec()-t
-		observed_snapshot = snapshot
+		observed_snapshot = snapshot if snapshot!=null else latest_snapshot
 
 	func _publish_physical_body_state() -> void:
 		var t: int = Time.get_ticks_usec()
 		super._publish_physical_body_state()
 		if detailed and not rows.is_empty() and physical_actor_session!=null \
-				and int(rows.back().step)==physical_actor_session.tick:
+				and int(rows.back().step)==physical_actor_session.tick and not rows.back().has("publish_body_usec"):
 			rows.back()["publish_body_usec"] = Time.get_ticks_usec()-t
 			rows.back()["publication_timer_scope"] = "after_this_completed_step"
 
@@ -92,7 +92,8 @@ class ObservedMain extends "res://scripts/main.gd":
 				"apply_results_usec":apply_usec})
 			if observed_snapshot!=null:
 				var s: CyberSimulationSnapshot = observed_snapshot
-				row.merge({"native_tick":s.tick_index,"native_tick_ms":s.simulation_time_ms,
+				row.merge({"snapshot_serial":s.serial,"snapshot_epoch":s.rigid_body_epoch,
+					"native_tick":s.tick_index,"native_tick_ms":s.simulation_time_ms,
 					"worker_step_ms":s.worker_step_time_ms,"native_started_usec":s.last_native_tick_started_usec,
 					"native_completed_usec":s.last_native_tick_completed_usec,
 					"first_physics_handoff_usec":s.first_physics_handoff_usec,
@@ -104,6 +105,9 @@ class ObservedMain extends "res://scripts/main.gd":
 					"eligible_blocks":s.eligible_blocks_last_tick,"scheduler_jobs":s.scheduler_jobs_last_tick,
 					"native_worker_request":s.native_worker_request,"native_worker_capacity":s.scheduler_thread_capacity_hint})
 			var b: Variant = physical_actor_session.bridge
+			var associated: bool = observed_snapshot!=null \
+				and int(b.last_application.get("snapshot",-1))==observed_snapshot.serial \
+				and observed_snapshot.rigid_body_epoch==b._epoch
 			var responses: Array[Dictionary] = []
 			for response: Dictionary in b.last_application.get("bodies",[]):
 				var observed: Dictionary = {}
@@ -116,6 +120,7 @@ class ObservedMain extends "res://scripts/main.gd":
 				responses.append(observed)
 			row["native_response"] = {"accepted":b.last_application.get("accepted",false),
 				"refusal":b.last_application.get("refusal",""),"snapshot":b.last_application.get("snapshot",-1),
+				"associated_with_observed_snapshot":associated,"owner_epoch":b._epoch,"owner_session":b._session,
 				"current_published_sample":b._serial,"bodies":responses}
 			var states: Array[Dictionary] = []
 			for slot: int in range(mini(b._body_rids.size(),body_limit)):
@@ -124,7 +129,8 @@ class ObservedMain extends "res://scripts/main.gd":
 				var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 				var angular: float = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)
 				var state: Array = [pose.origin.x,pose.origin.y,pose.get_rotation(),velocity.x,velocity.y,angular]
-				states.append({"slot":slot,"state":state})
+				states.append({"slot":slot,"state":state,
+					"reported_sleeping":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)})
 				if slot==0: row["first_body"] = state
 				if not pose.is_finite() or not velocity.is_finite() or not is_finite(angular):
 					errors.append("nonfinite authoritative body state")
@@ -235,10 +241,115 @@ func workload_inventory() -> Dictionary:
 
 func snapshot_receipt() -> Dictionary:
 	var s: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
-	return {"serial":s.serial,"native_tick":s.tick_index,"paused":s.paused,
+	return {"serial":s.serial,"native_tick":s.tick_index,"paused":s.paused,"epoch":s.rigid_body_epoch,
 		"workbench_step_serial":s.lab_context.get("workbench_step_serial",-1),
 		"completed_sample":s.lab_context.get("workbench_completed_sample",-1),
 		"host_display_tick":host.latest_snapshot.tick_index}
+
+func first_body_state() -> Dictionary:
+	var bridge: Variant = host.physical_actor_session.bridge
+	var rid: RID = bridge._body_rids[0]
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+	return {"position":[pose.origin.x,pose.origin.y],"angle":pose.get_rotation(),
+		"velocity":[velocity.x,velocity.y],
+		"angular_velocity":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
+		"reported_sleeping":PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING)}
+
+func terrain_receipt() -> Dictionary:
+	var snapshot: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
+	return {"wall_usec":Time.get_ticks_usec(),"native_revision":snapshot.hard_surface_revision,
+		"required_revision":snapshot.lab_context.get("workbench_hard_surface_revision",-1),
+		"installed_revision":host.last_hard_surface_revision,
+		"pending_chunks":host.rapier_bridge.pending_hard_surface_chunks(),
+		"terrain_shapes":host.rapier_bridge.hard_surface_shape_count(),
+		"paint":host.simulation_worker.paint_state(),"native":snapshot_receipt(),
+		"physical_tick":host.physical_actor_session.tick,"manual_steps":host.rapier_bridge.manual_step_count()}
+
+func terrain_edit_and_authored_reload() -> Dictionary:
+	# This procedure authors a floor cut through the public brush path. It never
+	# edits a body pose, calls a native paint method directly or forces a wake.
+	var ui: Control = host.shared_workbench
+	var before: Dictionary = terrain_receipt()
+	var body_before: Dictionary = first_body_state()
+	var extent: int = int(config.get("extent",512))
+	var center := Vector2i(48,extent-92)
+	ui.applied.brush = 24
+	var admitted_at: int = Time.get_ticks_usec()
+	var accepted: bool = ui.paint(center,0)
+	var record: Dictionary = {"method":"ordinary Workbench paint / Play / Save / Load",
+		"before":before,"body_before":body_before,"paint_accepted":accepted,
+		"brush_center":[center.x,center.y],"brush_radius":24,"material":0,
+		"latency_scope":"frame-polled completion upper bound; not subsystem CPU time"}
+	if not check(accepted,"paused public floor erase admitted: "+ui.message): return record
+	var observations: Array[Dictionary] = []
+	var installed: bool = await until(func() -> bool:
+		var receipt: Dictionary = terrain_receipt()
+		if observations.size()<1800: observations.append(receipt)
+		return int(receipt.native_revision)>int(before.native_revision) \
+			and receipt.installed_revision==receipt.native_revision and receipt.pending_chunks==0 \
+			and not receipt.paint.get("busy",false) and not receipt.paint.get("legacy_busy",false),30000)
+	record["install_observations"] = observations
+	record["after_install"] = terrain_receipt()
+	record["admission_to_observed_install_usec"] = Time.get_ticks_usec()-admitted_at
+	check(installed,"edited native geometry revision fully installed")
+	check(host.rapier_bridge.manual_step_count()==int(before.manual_steps),"paused terrain edit performs no Rapier step")
+	if not installed: return record
+	var after_steps: int = clampi(int(config.get("post_edit_steps",30)),30,120)
+	var first: int = host.physical_actor_session.tick
+	host.rows = []
+	host.physics_callbacks = []
+	host.process_callbacks = []
+	host.started = Time.get_ticks_usec()
+	host.finished = 0
+	host.begin_step = first
+	host.end_step = first+after_steps
+	host.capture = true
+	if check(ui.toggle_pause() and not host.paused,"public Play after floor edit admitted"):
+		check(await until(func() -> bool: return not host.capture,30000),"post-edit physical window completed")
+	check(await until(func() -> bool:
+		return host.paused and host.simulation_worker.take_latest_snapshot(0).paused and not ui.busy(),10000),
+		"post-edit public Pause acknowledged")
+	record["post_edit_steps"] = host.rows
+	record["body_after"] = first_body_state()
+	record["post_edit_elapsed_usec"] = host.finished-host.started
+	var downward_motion: float = float(record.body_after.position[1])-float(body_before.position[1])
+	record["downward_displacement_pixels"] = downward_motion
+	check(downward_motion>5.0,"body falls through erased support during 30-step observation")
+	# A level save represents the authored start. Deliberately save after motion
+	# so that reload can distinguish that contract from a runtime checkpoint.
+	ui._name.text = "rr002-terrain-authored-start"
+	var authored: Dictionary = ui.applied.duplicate(true)
+	var saved: bool = ui.save_setup()
+	record["save_accepted"] = saved
+	if not check(saved,"public authored Save admitted: "+ui.message): return record
+	var saved_path: String = Setup._path(ui._name.text)
+	record["saved_setup_text"] = FileAccess.get_file_as_string(saved_path)
+	record["saved_setup_sha256"] = FileAccess.get_sha256(saved_path)
+	record["saved_authored_actor_spawns"] = authored.actors.duplicate(true)
+	var old_epoch: int = host._physical_epoch
+	var load_started: int = Time.get_ticks_usec()
+	var loaded: bool = ui.load_setup()
+	record["load_accepted"] = loaded
+	if not check(loaded,"public authored Load admitted: "+ui.message): return record
+	var adopted: bool = await until(func() -> bool:
+		return host._physical_epoch>old_epoch and host.pending_microscenario_apply.is_empty() \
+			and not ui.busy() and host.physical_actor_session!=null and host._physical_terrain_ready,30000)
+	check(adopted,"authored reload installs a new mechanical owner and terrain")
+	if not adopted: return record
+	record["load_adoption_usec"] = Time.get_ticks_usec()-load_started
+	record["old_epoch"] = old_epoch
+	record["new_epoch"] = host._physical_epoch
+	record["loaded_body"] = first_body_state()
+	record["loaded_terrain"] = terrain_receipt()
+	check(ui.applied.actors==authored.actors and ui.applied.edits==authored.edits,
+		"authored reload retains actor starts and edited terrain recipe")
+	var admitted_position := Vector2(result.admitted_first_body.position[0],result.admitted_first_body.position[1])
+	var loaded_position := Vector2(record.loaded_body.position[0],record.loaded_body.position[1])
+	record["reload_spawn_error_pixels"] = loaded_position.distance_to(admitted_position)
+	check(float(record.reload_spawn_error_pixels)<0.001,
+		"authored reload restores admitted spawn rather than the evolved live pose")
+	return record
 
 func lifecycle() -> Dictionary:
 	var ui: Control = host.shared_workbench
@@ -249,6 +360,7 @@ func lifecycle() -> Dictionary:
 	for i: int in range(5): await physics_frame
 	check(before==host.rapier_bridge.manual_step_count(),"pause retains actual manual Rapier step count")
 	var admitted: bool = ui.step_once()
+	var requested_step_serial: int = ui.step_serial
 	check(admitted,"ordinary paused Step admitted: "+ui.message)
 	if not admitted:
 		return {"step_admitted":false,"message":ui.message,"frame_error":host._workbench_frame_error,
@@ -258,10 +370,15 @@ func lifecycle() -> Dictionary:
 	check(completed and host.rapier_bridge.manual_step_count()==before+1,"one public Step completes exactly one actual Rapier step")
 	var acknowledged: bool = await until(func() -> bool:
 		var s: CyberSimulationSnapshot = host.simulation_worker.take_latest_snapshot(0)
-		return s.paused and s.serial>int(native_before.serial),10000)
+		return s.paused and s.serial>int(native_before.serial) \
+			and int(s.lab_context.get("workbench_step_serial",-1))==requested_step_serial,10000)
+	check(acknowledged,"public Step acknowledged by its exact paused native step serial")
+	var native_after: Dictionary = snapshot_receipt()
+	check(int(native_after.native_tick)==int(native_before.native_tick)+1,
+		"one public Step advances exactly one acknowledged native tick")
 	return {"manual_before":before,"manual_after_step":host.rapier_bridge.manual_step_count(),
 		"physical_tick_before":before_tick,"physical_tick_after":host.physical_actor_session.tick,
-		"native_before":native_before,"native_after":snapshot_receipt(),
+		"native_before":native_before,"native_after":native_after,"requested_step_serial":requested_step_serial,
 		"post_step_pause_acknowledged":acknowledged,"step_admitted":admitted,"step_completed":completed}
 
 func empty_native_window(warmup: int,measured: int) -> void:
@@ -340,6 +457,7 @@ func _run() -> void:
 		await finish()
 		return
 	result["measurement_clock"] = "physical_steps"
+	result["admitted_first_body"] = first_body_state()
 	var first: int = host.physical_actor_session.tick
 	host.begin_step = first+warmup
 	host.end_step = first+warmup+measured
@@ -367,6 +485,8 @@ func _run() -> void:
 		checkpoint.store_string(JSON.stringify(result,"\t")+"\n")
 		checkpoint.close()
 	if bool(config.get("lifecycle",true)) and failures.is_empty(): result["lifecycle"] = await lifecycle()
+	if bool(config.get("terrain_edit",false)) and failures.is_empty():
+		result["terrain_edit"] = await terrain_edit_and_authored_reload()
 	var hold: int = clampi(int(config.get("owner_hold_seconds",0)),0,900)
 	if hold>0 and failures.is_empty():
 		result["owner_interactive"] = {"requested_seconds":hold,"manual_start":host.rapier_bridge.manual_step_count(),

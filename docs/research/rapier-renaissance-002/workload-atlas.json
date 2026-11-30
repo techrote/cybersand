@@ -1,0 +1,313 @@
+{
+  "schema": "rr002-workload-atlas-v1",
+  "application_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "status": "Draft/HOLD",
+  "axes": [
+    "body_count",
+    "active_body_count",
+    "collider_count",
+    "collider_complexity",
+    "contact_density",
+    "constraint_density",
+    "geometry_mutation_frequency",
+    "body_creation_retirement_frequency",
+    "sleeping_ratio",
+    "spatial_queries",
+    "water_interaction",
+    "cellular_activity",
+    "native_load",
+    "render_load",
+    "stepping_mode",
+    "persistence"
+  ],
+  "measurement_rules": [
+    "Inventory admitted bodies/shapes/joints; actor count is not body count.",
+    "Wrapper active batch is not assumed equal to awake-body count.",
+    "Native contacts are not Rapier contact pairs.",
+    "Prospective values are hypotheses, never measured capacity."
+  ],
+  "families": [
+    {
+      "id": "empty-world",
+      "purpose": "Fixed native/application cost without mechanical entities",
+      "fixtures": [
+        "app-empty-512"
+      ],
+      "bodies": 0,
+      "clock": "native ticks; no hidden physical owner",
+      "persistence": "authored empty start"
+    },
+    {
+      "id": "resting-structures",
+      "purpose": "Sleep, drift and safe wake after edits",
+      "fixtures": [
+        "app-rest-1-512",
+        "app-rest-16-512",
+        "structural-rest"
+      ],
+      "bodies": [
+        1,
+        16
+      ],
+      "quality": [
+        "drift",
+        "jitter",
+        "penetration",
+        "wake"
+      ],
+      "contact_density": "floor contacts; actual pair count unobserved"
+    },
+    {
+      "id": "dense-dynamic-bodies",
+      "purpose": "Separate contact/solver cost from body-state transfer",
+      "fixtures": [
+        "computational-server"
+      ],
+      "parameters": {
+        "bodies": [
+          32,
+          128,
+          512
+        ],
+        "arrangement": [
+          "separated",
+          "contact-rich"
+        ],
+        "sleeping": [
+          "awake",
+          "sleeping"
+        ]
+      },
+      "scope": "bare PhysicsServer; application admission differs",
+      "quality": [
+        "finite state",
+        "contact plausibility",
+        "equal completed steps"
+      ]
+    },
+    {
+      "id": "complex-compound-bodies",
+      "purpose": "Measure shape count, canonical packing and whole mutation transition",
+      "fixtures": [
+        "structural-physics"
+      ],
+      "parameters": {
+        "shapes": [
+          1,
+          64,
+          256,
+          512
+        ],
+        "geometry": [
+          "same solid partition",
+          "canonical connected perforation"
+        ]
+      },
+      "scope": "solid partition isolates interface cost; canonical native packing would use one rectangle",
+      "quality": [
+        "exact occupied union",
+        "mass moments",
+        "post-mutation contact"
+      ]
+    },
+    {
+      "id": "mutable-terrain",
+      "purpose": "Observe local edit through native revision and installed mechanical terrain",
+      "fixtures": [
+        "public Workbench paint/Step"
+      ],
+      "mutation": "local edits to64-cell chunks",
+      "quality": [
+        "acknowledged revision",
+        "no stale contact after completion",
+        "paused ordering"
+      ],
+      "status": "application-specific fixture in development"
+    },
+    {
+      "id": "objectshard-structures",
+      "purpose": "Erosion, fracture, body split and shape lifecycle",
+      "source": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+      "fixtures": [
+        "structural native geometry",
+        "structural physics"
+      ],
+      "m4_limits": {
+        "shards": 16,
+        "cells_per_shard": 16384,
+        "total_cells": 65536,
+        "shapes_per_body": 512,
+        "live_edit_cells": 4096
+      },
+      "scope": "supplementary unmerged source",
+      "quality": [
+        "coverage",
+        "mass/COM/inertia",
+        "velocity continuity",
+        "capacity refusal",
+        "deferred splitting"
+      ]
+    },
+    {
+      "id": "physical-actors",
+      "purpose": "Articulation, contact, control and lifecycle",
+      "fixtures": [
+        "app-actor-runner-512",
+        "app-mixed-workshop-1024"
+      ],
+      "count_rule": "actual inventory; recovered runner smoke has6 bodies/5 joints",
+      "quality": [
+        "constraint error",
+        "response",
+        "one public Step",
+        "teardown"
+      ]
+    },
+    {
+      "id": "floating-bodies",
+      "purpose": "Buoyancy and torque invariance under equivalent geometry and surrounding boundary changes",
+      "source": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+      "fixtures": [
+        "hydro adapter",
+        "integration model"
+      ],
+      "parameters": {
+        "hull": [
+          24,
+          12
+        ],
+        "pose": [
+          "full",
+          "partial",
+          "rotated"
+        ],
+        "cover": [
+          "single",
+          "horizontal1+11",
+          "horizontal3+9",
+          "vertical1+23"
+        ]
+      },
+      "scope": "prescribed-pose wrench; not measured boat motion",
+      "quality": [
+        "same mask",
+        "force/torque",
+        "analytical area",
+        "same material quantity"
+      ]
+    },
+    {
+      "id": "pixelboats",
+      "purpose": "Use piloting as a generic coupling-quality instrument",
+      "source": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+      "parameters": [
+        "thrust",
+        "braking",
+        "angular response",
+        "entry",
+        "grounding",
+        "damage where supported"
+      ],
+      "quality": [
+        "owner feel",
+        "acceleration",
+        "settling",
+        "drift"
+      ],
+      "scope": "not a second Pixelboats implementation"
+    },
+    {
+      "id": "mechanical-assemblies",
+      "purpose": "Separate joint density from contact density and quantify compliance",
+      "fixtures": [
+        "explicit-static-anchor pin chains",
+        "runner/mixed actual joints"
+      ],
+      "parameters": {
+        "chain_bodies": [
+          2,
+          8,
+          32
+        ],
+        "controls": [
+          "joints enabled",
+          "same bodies joint-disabled"
+        ]
+      },
+      "quality": [
+        "installed joint type",
+        "anchor RMS/max",
+        "finite states"
+      ],
+      "prospective": [
+        "motors",
+        "elastic assemblies",
+        "articulated ships"
+      ]
+    },
+    {
+      "id": "mixed-active-environments",
+      "purpose": "Test mechanical conclusions under Water and reactive cellular load",
+      "fixtures": [
+        "app-water-4-512",
+        "app-reactive-4-512",
+        "app-mixed-workshop-1024",
+        "native_water_probe"
+      ],
+      "parameters": [
+        "static/moving masks",
+        "water/stone/quench/reactive",
+        "worker count"
+      ],
+      "quality": [
+        "material quantity where applicable",
+        "admitted work",
+        "body state",
+        "sample age",
+        "throughput"
+      ],
+      "scope": "reactive cases are not closed-system conservation controls"
+    },
+    {
+      "id": "workbench-editing",
+      "purpose": "Paused editing, manual steps, restoration and authoring persistence",
+      "fixtures": [
+        "public Pause/Step",
+        "save/reload procedure"
+      ],
+      "quality": [
+        "one actual step",
+        "edit acknowledgement",
+        "epoch ownership"
+      ],
+      "persistence": "authored starts differ from complete live-state snapshots"
+    }
+  ],
+  "future_workloads": [
+    {
+      "class": "large destructible environments",
+      "pressure": "local geometry cost, caps, fragment lifecycle and history",
+      "next": "connected masks and burst fragments"
+    },
+    {
+      "class": "machinery and multi-component ships",
+      "pressure": "constraint graph, mass ratio, water sampling and authoring",
+      "next": "joint/contact factorial with buoyant parts"
+    },
+    {
+      "class": "vegetation and mechanical organisms",
+      "pressure": "many constraints, compliance, damping, actuation",
+      "next": "bounded articulated chains"
+    },
+    {
+      "class": "hybrid rigid/deformable structures",
+      "pressure": "ownership, collision mutation, material transfer and persistence",
+      "next": "define representation/conservation contract before selecting engine"
+    },
+    {
+      "class": "persistent mechanical worlds",
+      "pressure": "retirement, identity reuse, replay and save semantics",
+      "next": "long-run lifecycle and explicit checkpoint design"
+    }
+  ]
+}

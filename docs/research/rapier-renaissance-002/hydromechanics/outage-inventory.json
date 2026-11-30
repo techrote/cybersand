@@ -1,0 +1,94 @@
+{
+  "schema": "rr002.hydromechanics.outage-inventory.v1",
+  "recorded_at_utc": "2026-11-30T14:38:00Z",
+  "disposition": "Draft/HOLD research; no production qualification",
+  "baseline_source": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "supplementary_source": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+  "local_checkpoint": {
+    "branch": "research/rr002-hydromechanics",
+    "commit": "48b1ad752",
+    "root_cherry_pick": "7571bb343",
+    "remote_fetch": "Not found at GitHub before this recovery checkpoint"
+  },
+  "identities": {
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "accepted_main_native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "accepted_rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "diagnostic_pixelboats_native_sha256": "1f970638adc33fcb8cd15d4d288d908d20ef6bb1f1f9b45f2c16b903c3d521dc",
+    "diagnostic_declared_inputs_verified": 120,
+    "diagnostic_input_mismatches": 0,
+    "diagnostic_status": "Supplementary non-production native runtime; recorded GCC14.2/binutils2.44 toolchain outside release pin"
+  },
+  "environment": {
+    "executor_failure": "exec-server rejected request (-32603): No such file or directory (os error 2)",
+    "confirmed_at_utc": "2026-11-30T14:34:48Z",
+    "owner_hardware_tested": false
+  },
+  "local_assets": [
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/hydro_model_probe.cpp",
+      "state": "Written; initial version compiled and executed; subsequent decomposition mode not executed before outage"
+    },
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/run_model.py",
+      "state": "Written; initial244-row model run succeeded; later runner edits local"
+    },
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/hydro_adapter_probe.gd",
+      "state": "Written; final54-case actual diagnostic native adapter run succeeded before outage; exact source snapshot retained locally with output"
+    },
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/run_adapter.py",
+      "state": "Written; verifies runtime and all120 declared source inputs; final version executed before outage"
+    },
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/native_water_probe.cpp",
+      "state": "Written but never compiled or executed; planned accepted-main active/reactive/mask study"
+    },
+    {
+      "path": "tools/rapier_renaissance_002/hydromechanics/run_native.py",
+      "state": "Written but never executed"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/README.md",
+      "state": "Initial checkpoint locally committed; later frontmatter/link corrections unavailable"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/source-models.md",
+      "state": "Written locally; uncommitted and inaccessible"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/model",
+      "rows": 244,
+      "scope": "Executed pure donor C++ wrench model plus research sampling/cadence transcription; no Godot/Rapier",
+      "retrieval_status": "Unavailable after executor failure"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/adapter",
+      "rows": 20,
+      "scope": "Executed supplementary native adapter; no Rapier",
+      "retrieval_status": "Unavailable after executor failure; initial local commit48b1ad752"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/adapter-expanded",
+      "rows": 42,
+      "scope": "Expanded actual native gauge/material/cavity controls",
+      "retrieval_status": "Unavailable after executor failure"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/adapter-covers",
+      "rows": 54,
+      "scope": "Actual native cover-equivalence controls",
+      "retrieval_status": "Unavailable after executor failure"
+    },
+    {
+      "path": "docs/research/rapier-renaissance-002/hydromechanics/evidence/adapter-covers-verified",
+      "rows": 54,
+      "scope": "Actual native cover-equivalence plus actual Boolean union-mask hashes and exact apparatus snapshots",
+      "retrieval_status": "Unavailable after executor failure; authoritative final local run"
+    }
+  ],
+  "interpretation_rule": "Counts and descriptions are investigator checkpoint inventory, not reconstructed raw evidence. Do not use the unavailable local files as downloadable evidence or treat this inventory as a substitute. New calculations performed after outage receive separate source and output."
+}
