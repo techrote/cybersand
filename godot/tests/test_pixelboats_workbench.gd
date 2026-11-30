@@ -243,6 +243,83 @@ func _flotation_and_drive() -> bool:
 	key(KEY_D,false)
 	return true
 
+func _physics_lab() -> bool:
+	if not await _load("mechanical_basin"): return false
+	var lab: RefCounted = ui.pixelboats.laboratory
+	var rig: Variant = ui.pixelboats.selected_rig()
+	lab.open()
+	await process_frame
+	check(is_instance_valid(lab.window) and lab.window.visible and lab.fields.size()>=20,
+		"Physics Lab exposes real vessel, constraint and flooding controls")
+	check(lab.preset.item_count==11,"eleven ordinary-runtime experiments are selectable")
+	check(ui.pixelboats._pilot_view,"new boating world opens the compact piloting view")
+	ui.pixelboats.set_pilot_view(false)
+	check(not ui.pixelboats._pilot_view and ui._tool.is_visible_in_tree(),"authoring tools remain accessible in the same live world")
+	ui.pixelboats.set_pilot_view(true)
+	var callback_hz := Engine.physics_ticks_per_second
+	var fixed_delta := float(host.physical_actor_session.bridge.fixed_delta())
+	lab.set_speed(1)
+	check(Engine.physics_ticks_per_second==30 and is_equal_approx(float(host.physical_actor_session.bridge.fixed_delta()),fixed_delta),
+		"half speed changes callback cadence while preserving the physical integration delta")
+	lab.set_speed(2)
+	check(Engine.physics_ticks_per_second==15,"quarter speed uses the ordinary engine callback control")
+	lab._restore_speed()
+	check(Engine.physics_ticks_per_second==callback_hz,"Lab restores the pre-existing callback cadence")
+	lab.fields.pump_multiplier.value = 2.8
+	lab.apply_fields()
+	check(is_equal_approx(float(rig.pixelboat_state().parameters.pump_multiplier),2.8),"Lab parameter editing reaches the selected runtime")
+	var mass_before := float(rig.pixelboat_state().hull_mass)
+	lab.preset.select(1)
+	lab.start_experiment()
+	check(lab.experiment_active and not host.paused,"Pump Oscillation starts the normal physical session")
+	if not await phase("Lab scheduled Pump hold",150): return false
+	var pumped: Dictionary = rig.pixelboat_state()
+	check(bool(rig._boat_state.get("pump",false)) and float(pumped.get("gravity_multiplier",1.0))>2.5,
+		"completed physical ticks deliver the scheduled Pump input and configured strength")
+	check(is_equal_approx(float(pumped.hull_mass),mass_before),"scheduled Pump preserves inertial mass")
+	check(ui.toggle_pause(),"pause scheduled excitation")
+	await process_frame
+	var held_tick := physical_tick()
+	for frame: int in range(12): await process_frame
+	check(physical_tick()==held_tick,"pause stops the experiment's physical clock")
+	check(is_equal_approx(float(rig.pixelboat_state().gravity_multiplier),1.0),"pause releases held effective-weight force")
+	check(ui.step_once(),"Lab single-step admits the ordinary Workbench step")
+	if not await until(func() -> bool: return physical_tick()>held_tick and not ui.step_pending,"single physical step acknowledged"): return false
+	check(physical_tick()==held_tick+1 and host.paused,"single-step completes once and leaves simulation paused")
+	check(ui.toggle_pause(),"resume experiment after manual step")
+	if not await phase("Lab scheduled Pump resumes",6): return false
+	lab.close()
+	host.test_focus = false
+	if not await phase("Lab focus-loss cancellation",6): return false
+	check(not lab.experiment_active and not lab.laboratory.is_running(),"application focus loss stops scheduled experiment input")
+	check(is_equal_approx(float(rig.pixelboat_state().gravity_multiplier),1.0),"focus-loss experiment cancellation neutralizes effective weight")
+	host.test_focus = true
+	lab.open()
+	lab.preset.select(5)
+	lab.start_experiment()
+	if not await phase("Lab ballast redistribution",280): return false
+	var redistributed: Dictionary = rig.pixelboat_state()
+	check(float(redistributed.hull_mass)>mass_before+1.0 and float(redistributed.parameters.trim)<-0.8,
+		"Lab ballast schedule changes actual inertial mass and longitudinal mass distribution")
+	lab.stop_experiment()
+	lab.refresh(host.tower_context)
+	var report: Dictionary = lab._last_report
+	check(int(report.get("body_count",0))==5 and int(report.get("collision_shapes",0))>=10 and int(report.get("joint_count",0))==8,
+		"Lab instruments the actual five bodies, collision shapes and eight carrying joints")
+	check(int(report.get("native_tick",-1))==native_tick() and int(report.get("tick",-1))==physical_tick(),
+		"Lab reports independently observed native and physical clocks")
+	var history: Array = lab.laboratory.snapshot().history
+	check(not history.is_empty() and history.size()<=900 and history.back().has("vx") and history.back().has("mass"),
+		"bounded Lab history contains actual velocity and mass samples")
+	var export_path := output.path_join("physics-lab.csv") if not output.is_empty() else "user://pixelboats-lab-runtime-test.csv"
+	check(lab.laboratory.export_csv(export_path),"actual Lab experiment samples export as CSV")
+	var exported := FileAccess.get_file_as_string(export_path)
+	check(exported.begins_with("physics_tick,native_tick,") and exported.count("\n")>=2,"CSV contains schema and measured rows")
+	if output.is_empty(): DirAccess.remove_absolute(export_path)
+	await capture("02b-physics-lab")
+	lab.close()
+	return true
+
 func _waves_edit_and_save() -> bool:
 	if not await _load("inlet"): return false
 	ui._camera.select(2)
@@ -362,7 +439,7 @@ func run() -> void:
 				await process_frame
 				await capture("00-boating-settings")
 				ui.pixelboats.close()
-			if await _flotation_and_drive() and await _waves_edit_and_save():
+			if await _flotation_and_drive() and await _physics_lab() and await _waves_edit_and_save():
 				await _impact_and_comparison()
 	finish()
 
@@ -376,7 +453,7 @@ func finish() -> void:
 		"native_file_sha256_at_exit":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+binary),
 		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"elapsed_usec":Time.get_ticks_usec()-start_usec,
 		"maximum_frame_gap_usec":max_frame_gap_usec,"phases":phases,"samples":samples,"screenshots":screenshots,
-		"paint_pointer_events":_paint_events,"owner_physical_acceptance":"pending","physical_flooding":"deferred solid displacement hull"}
+		"paint_pointer_events":_paint_events,"owner_physical_acceptance":"pending","physical_flooding":"separately qualified by native transfer, Workbench flooding and fresh-process voyage witnesses"}
 	var serializable: Dictionary = Catalog._json_value(record)
 	if not output.is_empty():
 		var file := FileAccess.open(output.path_join("pixelboats-workbench.json"),FileAccess.WRITE)

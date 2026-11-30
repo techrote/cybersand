@@ -2,7 +2,7 @@
 title: Opt-in rigid-body hydromechanics
 status: Current
 document-kind: contract
-scope: PIXELBOATS-001 branch implementation of bounded distributed buoyancy and wet-surface resistance; Draft/HOLD pending source qualification and owner evaluation
+scope: Pixelboats Renaissance candidate; bounded buoyancy, vessel loading and equipment; Draft/HOLD pending owner physical Windows evaluation
 canonical-for: [rigid-body-hydromechanics]
 last-reviewed: 2026-11-30
 related-documents: [../architecture/rigid-body-and-cellular-coupling.md, physical-actor-rigs.md, ../operations/workbench-water-lab.md, ../architecture/wave-flow-v1.md]
@@ -12,171 +12,239 @@ related-documents: [../architecture/rigid-body-and-cellular-coupling.md, physica
 
 ## Status and ownership
 
-PIXELBOATS-001 adds an opt-in hydromechanical response to ordinary Shared
-Workbench physical actors. The motorboat selects it through its copied authored
-definition. Other compatible Workbench bodies may opt in through their prepared
-actor settings. Existing actors and production Water defaults retain their
-previous behavior when that setting is absent. This source contract describes
-the candidate implementation; qualification evidence and physical owner
-acceptance are separate.
+Pixelboats uses ordinary Shared Workbench physical actors, native cellular Water
+and the existing Rapier owner. Hydromechanics remains opt-in; actors without an
+authored profile retain their existing material response. This contract
+describes the Renaissance candidate source. Automated qualification and the
+owner's physical Windows evaluation remain separate acceptance requirements.
 
-The native World remains the sole owner of Water and its quantity. Existing
-rectangle masks, swept overlap reconciliation, bounded ejection and ballistic
-spray retain their owners. Rapier retains each rigid body, mass and inertia. The
-new solver returns copied force/torque observations through the existing
-session, epoch, instance, generation and sample identity. It creates no cell
-owner, separate ocean, physics space or direct-velocity movement path.
+Native C++ exclusively owns external Water and vessel-local compartments.
+Godot owns copied controls, presentation and actual Rapier bodies. Native
+receipts carry session, epoch, instance, generation and sample identity. No
+separate ocean, per-cell physics object or velocity-based propulsion is used.
 
-Source: [pure wrench model](../../native/include/cybersand/hydromechanics.hpp),
+Sources: [pure wrench model](../../native/include/cybersand/hydromechanics.hpp),
+[fixed-capacity geometry](../../native/include/cybersand/hydromechanics_geometry.hpp),
 [native observations](../../godot/native_extension/workbench_hydromechanics.inc),
-[prepared-owner admission](../../godot/native_extension/workbench_granular_coupling.inc),
-and [main-thread response bridge](../../godot/scripts/workbench_physics_bridge.gd).
+[prepared admission](../../godot/native_extension/workbench_granular_coupling.inc),
+[response bridge](../../godot/scripts/workbench_physics_bridge.gd), and
+[vessel runtime](../../godot/scripts/pixelboat_runtime.gd).
 
 ## Buoyancy and the displaced waterline
 
-Each admitted rectangle contributes midpoint quadrature with exact area weights.
-The native adapter reconstructs submerged fraction from Water immediately beside
-the complete compound silhouette on each horizontal row. It interpolates the
-two exterior gauges across the body and vertically between cell centres. A
-gauge behind hard terrain or another body's mask contributes no inferred Water.
-Masked, unresolved stored overlap cells never become buoyancy authority.
+The adapter reconstructs the Water field from two exterior gauges beside the
+complete compound silhouette on each horizontal row. It interpolates between
+cell-centre rows and horizontally between the observed exterior points. Actual
+Water is known wet; empty air, gas and other liquids are known absence of Water.
+Terrain, foreign body masks and out-of-bounds positions are unknown. One unknown
+side uses the opposite observed gauge as a bounded one-sided estimate. Two
+unknown sides supply no inferred Water. Masked stored overlap never supplies lift.
 
-The lift impulse for a sample is `density × wet_area × gravity × sampled_dt`,
-directed upward. Its moment is taken around the actual sampled centre of mass.
-This gives distributed flotation, load-dependent draft, migration of the centre
-of buoyancy, pitching and genuine instability without an upright target or
-self-righting torque. Rotated shape samples move continuously through the
-reconstructed waterline instead of switching whole pixel forces at once.
+Each rotated rectangle is clipped into horizontal interpolation bands and the
+gauges' horizontal clamp regions. Fixed-capacity polygon moments integrate wet
+area and first moments exactly for that bilinear row field. Equivalent
+nonoverlapping rectangle covers therefore give equal lift and centre of
+buoyancy within floating-point tolerance. Local coordinates avoid large-world
+cancellation. This replaces the earlier cover-dependent midpoint volume rule.
 
-This is a local cross-section reconstruction. It is not an exact pressure field,
-continuum fluid solve or universal submerged-volume oracle. A wave shorter than
-the masked cross-section, a close wall, a narrow flooded cavity, and steep local
-surface discontinuities can make the two-gauge approximation inaccurate. The
-finite grid and existing ejection can raise the measured surface beside a body:
-its initial post-ejection draft is not necessarily the authored pre-body level.
+Upward impulse is `density × wet_area × gravity × sampled_dt`; its first
+moments supply torque around the actual sampled centre of mass. This gives
+load-dependent draft and asymmetric pitching without an upright target. Pump
+and Unweight change neither this Water gravity nor this buoyancy law.
 
-The first vessel is a **solid displacement hull** with six nonoverlapping
-rectangles, 49 × 12 cells overall. Its uniform-density centroid and moment of
-inertia are calculated from those same rectangles. The visible stepped keel,
-stern and rising bow correspond to actual collision and native occupancy. The
-cockpit styling supplies no interior compartment. Flooding, retained internal
-cargo Water, trapped-air pressure, slosh loading and drainage are deferred.
+This is a local cross-section reconstruction, not a pressure solver. Short
+waves beneath a wide hull, narrow cavities, two blocked gauges and abrupt
+surfaces remain approximations. One wall no longer automatically halves the
+lift of a fully immersed hull. Existing overlap ejection can raise the adjacent
+surface above the original authored waterline.
 
-## Relative resistance and water entry
+## Resistance, entry and material feedback
 
-Only exterior surfaces contribute resistance; shared rectangle seams are
-excluded. Point velocity includes the body's linear motion and angular motion
-about its centre of mass. Resistance uses that velocity relative to the
-observed Water flow. Normal pressure combines a small linear term and a
-quadratic speed term. Tangential skin resistance is smaller. A downward-facing
-wet surface adds tunable quadratic entry resistance, so a hard landing has a
-different deceleration and pitching response from a gentle entry.
+Only exposed perimeter samples contribute resistance; internal rectangle seams
+are excluded. Point velocity includes translation and rotation about the COM.
+Normal pressure combines linear and quadratic relative speed, tangential
+resistance is smaller, and a downward-facing wet surface adds quadratic entry
+resistance. Perimeter integration remains bounded midpoint sampling,
+independently of exact volume integration.
 
-The Wave family supplies retained face flux as an approximate horizontal flow
-observation. Conversion uses the neighbouring Water quantity, `1/4096` flux
-units, configured solver substeps and sampled body timestep; the inferred speed
-is bounded at two cells per sampled timestep. Inertial Water supplies its native
-q16 horizontal and vertical state. Current Water supplies zero retained-flow
-velocity because that family exposes no comparable persistent velocity field.
-All three may receive the same geometry-driven buoyancy and resistance, but
-their wave and current mechanics remain different.
+Wave Water supplies approximate horizontal velocity from retained face flux,
+quantity, solver substeps and sampled timestep. Inertial Water supplies its q16
+velocity. Current Water has no comparable retained field and supplies zero
+flow. These observations remain different approximations of different families;
+inferred flow is bounded to two cells per sampled timestep.
 
-The total resistance impulse is limited to avoid overshooting the minimum
-kinetic energy in the sampled mean-flow frame. Force and angular resistance
-share this calculation; angular damping is not a stabilizing angle controller.
-Nonuniform real flow can supply energy to a body. This approximation does not
-establish exact energy or momentum conservation across the two solvers.
+The resistance limiter avoids overshooting kinetic energy in the sampled
+mean-flow frame. A separate capacity bounds one result to `mass × 32`, using
+the greater of linear impulse and torque divided by radius of gyration. The
+receipt reports these scales. Nonuniform flow may supply energy; exact coupled
+energy and momentum conservation are not claimed.
 
-An additional numerical capacity limits a single hydromechanical result to a
-cost of `mass × 32`, where cost is the greater of linear impulse and torque
-divided by the body's radius of gyration. The receipt reports both the
-resistance limiter and this capacity scale. Reported component impulses include
-those scales and sum to the returned hydromechanical wrench. This capacity is
-separate from drag, buoyancy density and the existing granular/contact budgets.
+Existing native overlap, relocation, ejection and booked ballistic Water retain
+their owners. Bounded Wave wake feedback modifies retained flux once during
+accepted preparation, without creating quantity. Repeated pure readback does
+not advance the world or spend another impulse. The legacy constant Water
+boundary push is suppressed only for opted-in owners; other materials retain
+their existing response.
 
-## Reciprocity, wakes and spray
+## Vessel definitions and controls
 
-The unchanged native material displacement path handles the moving hull's
-occupancy. Optional ballistic spray remains actual booked Water transferred to
-the existing bounded parcel owner. An opted-in hull also applies the bounded
-horizontal Wave wake feedback owned by
-[the Water driver adapter](../../godot/native_extension/water_driver_coupling.inc).
-That feedback runs once during accepted coupling preparation, never in a
-readback. It changes retained face flux without creating Water quantity.
+[The shared profile](../../godot/scripts/pixelboat_profile.gd) supplies Workboat,
+Light Skiff, Heavy Barge, Experimental Hydrocraft and Flooding Test Vessel. It
+centralizes six nonoverlapping hull rectangles, mass, inertia, thrust, torque,
+attachments and capacities. Hull centroid/inertia derive from real geometry.
 
-The buoyancy/resistance readback itself is pure. Calling it twice neither spends
-another impulse nor changes material state. Existing Workbench response
-validation independently prevents duplicate, retired, stale or geometrically
-incompatible packets from reaching Rapier. The generic legacy constant Water
-boundary push is suppressed only for opted-in owners, whose Water response is
-provided by this model; other materials and unopted bodies keep their previous
-path. Bounded overlap reactions remain separately observable.
-
-Wakes and body reactions are reciprocal approximations with finite per-sample
-budgets, not an exact conservation proof. An ordinary liquid relocation, native
-retained flux, a ballistic Water parcel and a presentation-only marking remain
-different mechanisms.
-
-## Controls and prepared settings
-
-The boat is **Inlet Runner**, stable model ID `pixelboat_motor`, in the ordinary
-Shared Workbench's Pixelboats family. It is not offered by legacy F5 hosts that
-cannot publish compound hydromechanical geometry. The boat has no equipment,
-passengers, artificial gyro, ground motor or automatic velocity clamp.
+Each vessel has five real bodies and ten native rectangle proxies: a compound
+hull, two payloads, an anchor and a drogue. Eight actual PinJoint2D joints
+initially carry the four equipment bodies. Released equipment retains its mass,
+identity and velocity, and is never also counted in hull mass.
 
 | Control | Physical effect |
 | --- | --- |
-| W / Up / Space | Slew forward body-axis throttle toward full thrust |
-| A/D or Left/Right | Independent bounded anticlockwise/clockwise torque |
-| S / Down | Slew toward reverse thrust; astern maximum is 55% of forward |
-| Release | Slew throttle to zero, then coast through passive water resistance |
-| Shift | 1.5× thrust boost; no boost of steering torque |
-| Q / E | Trim the stern propulsor through ±12°, producing its real offset moment |
-| Workbench/Pixelboats reset | Restore the prepared authored start through the ordinary owner replacement |
+| W / Up | Slew forward body-axis thrust |
+| S / Down | Slew reverse thrust, with 55% forward authority |
+| A/D / Left/Right | Independent anticlockwise/clockwise pitch torque |
+| Left Ctrl | Pump: ramp attached-vessel effective gravity toward 2.5× |
+| Space | Unweight: ramp attached-vessel effective gravity toward 0.2× |
+| Ctrl and Space | Immediate neutral effective gravity |
+| Left Shift | Brace: bounded angular-velocity damping torque |
+| F | Kick: bounded stern impulse with cooldown |
+| X | Deploy/retract laboratory or physical anchor |
+| B | Cycle persistent actual ballast in four increments, then empty |
+| Q / E | Move ballast fore/aft, changing actual COM and inertia |
+| G | Release one of two physical payloads |
+| C | Deploy/retrieve the physical drogue |
+| V | Toggle bilge pumping, independently of Ctrl Pump |
 
-The propulsor uses a copied native 3 × 3 Water probe at its stern mounting point.
-Only actual unmasked Water contributes to that probe. Dry air supplies no
-propulsion. A stale probe expires after two controller advances. Cancelled
-input immediately clears unconsumed force and torque without erasing momentum.
-Forces are installed only for one ordinary Rapier step and then cleared.
-A/D steering adds at most 3,200 model torque units independently of water
-contact. This is an explicit player-actuated pitch assist, not an automatic
-righting force. Neutral steering adds zero torque.
+The stern propulsor uses a native 3 × 3 unmasked Water probe at its authored
+outboard foot. Air gives no normal thrust. The deeper foot avoids ordinary
+equipped-vessel trim leaving the propulsor mostly dry. Probe observations expire
+after two semantic advances. Steering remains deliberate player torque in air;
+neutral steering gives no angle correction. Brace damps spin without locking
+orientation. Kick is a distinct impulse and can act in air.
 
-| Prepared setting | Default | Admitted range |
-| --- | --- | --- |
-| Effective Water density | 0.02 | 0.002–0.08 |
-| Wet-surface drag multiplier | 1 | 0–4 |
-| Entry resistance multiplier | 1 | 0–4 |
-| Boat thrust multiplier | 1 | 0–3 |
-| Throttle slew, per second | 2.4 | 0.25–10 |
+Pump/Unweight apply additional force to the hull and currently carried gear.
+Detached bodies and cellular materials keep normal gravity. Inertial mass and
+inertia do not change. Release, focus loss, pause, reset and cancellation clear
+held actions and unconsumed constant forces/torques without erasing momentum.
+Each force installation lasts one ordinary Rapier step.
 
-The existing mass/inertia multipliers provide physical loading comparisons.
-Hydromechanical coefficients and the probe mount are immutable within a native
-prepared owner. A tuning change requires the existing fresh prepared-session
-transaction; malformed, nonfinite or changed live profiles are refused.
+The Lab's persistent `base_gravity_multiplier` (0.1–4) sets neutral effective
+weight. Pump and Unweight are absolute configured targets; simultaneous input
+returns to that configured neutral (normally 1), not their product. Focus loss
+clears held targets while preserving authored neutral weight. `angular_damping`
+(0–4, default 0.04) changes the actual hull's Rapier damping property.
+`anchor_offset_x` (±24 cells) and `anchor_offset_y` (±12) move the actual local
+tether fitting. Changing a loaded attachment can deliberately excite/break a
+constraint. All four settings persist; older saves resolve their default values.
 
-## Capacity and observations
+## Mass, ballast, trim and flooding
 
-Existing compound admission allows at most eight nonoverlapping rectangles per
-physical owner, each within the complete 128 × 128-cell shape envelope.
-Overlapping rectangles are refused before response calculation, so quadrature
-does not double-count their volume. A rotated admitted envelope spans less than
-182 rows; the adapter provides 192 rows including interpolation guards. Each
-rectangle uses at most 64 × 64 volume samples and 256 perimeter samples.
-Workspace is fixed-size stack storage with no tick-time allocation in the pure
-model. Godot dictionary publication follows the existing copied-results path.
+[The mass model](../../godot/scripts/pixelboat_mass.gd) calculates actual hull
+mass, weighted COM and parallel-axis inertia from dry hull, ballast and owned
+Water. Separate equipment masses are excluded. Telemetry distinguishes hull
+properties from attached assembly properties. Unchanged properties are not
+reinstalled each tick.
 
-The `hydromechanics` result identifies model
-`displaced-volume/wet-surface-v1` and reports wet area, total solid area, wetted
-surface, mean-flow proxy, buoyancy and resistance impulse/torque, capacity
-scales, sample counts and propulsor wetness. It is consumed only with the
-ordinary matching body response. A geometry/capacity refusal makes the complete
-native response invalid rather than silently omitting one body's force.
+Ballast addition/removal transfers from/to a deliberate comoving laboratory
+reservoir. Internal redistribution preserves linear and COM-frame spin angular
+momentum, invariant under a uniform translational velocity offset. The collider
+origin remains fixed during the instantaneous mass-map update; it does not
+resolve actuator movement or positional recoil. This approximation is not an
+exact global orbital-angular-momentum model of an internal moving weight.
 
-Regression routes:
-[standalone native mechanics](../../native/tests/test_hydromechanics.cpp),
-[actual native/Rapier witnesses](../../godot/tests/test_pixelboats_hydromechanics.gd),
-and [ordinary Workbench gameplay](../../godot/tests/test_pixelboats_workbench.gd).
-Hosted execution and graphical evidence qualify their exact source/runtime and
-conditions; the owner's Windows hardware experience remains the acceptance gate.
+[Native flooding](../../godot/native_extension/pixelboat_flooding.inc) owns two
+14 × 6 cellular compartments, 168 cells total. Submerged valves remove actual
+external quantity before admitting it. Bilge discharge places quantity in
+available external capacity before removing it internally. Rates/work are
+bounded; blocked discharge retains Water. Internal settling changes COM and
+inertia. This is a bounded moving reservoir, not general moving-world, hull
+fracture or trapped-air pressure infrastructure.
+
+Absolute receipts replace the Water mass contribution. Generation/revision
+deduplication prevents repeated addition; cumulative transfer counters account
+for skipped observations. Momentum uses estimated inlet flow and a comoving
+outlet, in the previous COM's translating frame. Representative transfer points
+are approximate. Exact Water quantity ownership is stronger than this
+approximate fluid/rigid momentum coupling.
+
+After full packet identity validation, mass receipts are delivered independently
+of force admission. A refused old wrench cannot suppress newer owned Water.
+Small delayed mass/inertia changes (at most 5%, with at most 0.25-cell COM travel)
+permit conservatively scaled/rebased forces within existing age/travel bounds.
+Large jumps refuse the old force until a fresh sample arrives.
+
+## Anchor, drogue and payload lifecycle
+
+[Equipment](../../godot/scripts/pixelboat_equipment.gd) uses a unilateral
+implicit spring-damper tether with slack, bounded force and optional breakage.
+The laboratory anchor attaches to a fixed world point while permitting hull
+rotation and slack movement. A physical anchor releases its carried body and
+receives equal/opposite forces at real attachment points. These force tethers
+are not reported as additional Rapier joints.
+
+The released drogue's resistance depends on its own actual wet fraction and
+relative flow, expiring with stale observations. Reversal can unload the
+tether. Retrieval reels to the authored carry point; only nearby bodies can be
+reattached. Two stow joints are rebuilt at the retained pose without teleporting.
+A broken tether leaves its real body present. Payload release removes two stow
+joints without changing body velocity or duplicating mass. Reset closes all
+five bodies and remaining joints through the ordinary actor lifecycle.
+
+Live payload release is supported. Replenishing payloads or growing the body
+roster requires a fresh prepared vessel; no live refill or fictitious inventory
+is exposed.
+
+## Parameters, persistence and capacity
+
+Water density (default 0.02, range 0.002–0.08), drag (0–4), entry multiplier
+(0–4), geometry and probe belong to a prepared owner; changing them requires
+fresh preparation. Bounded runtime parameters allow live thrust, torque,
+gravity, ballast, trim, Brace, Kick, tether, drogue, reel and flooding changes.
+Complete candidates are validated before mutation, including vessel ballast limits.
+
+Boat preparation reserves complete permitted ballast and all 168 Water cells
+at the selected density within the native mass limit 100 and inertia limit
+1,000,000. Oversized generic Workbench multipliers are refused at preparation
+instead of allowing a later valid valve or ballast action to exceed capacity.
+Restored aggregate properties are validated before changing any actual body.
+
+Voyage capture pauses/drains native work, completes the latest Water receipt
+through `prepare_pixelboat_checkpoint`, then captures retained poses/velocities
+and value-only vessel state. The paired native checkpoint owns compartment
+grids/counters. Restore installs mass/COM before its first native sample,
+reconstructs apparatus and establishes receipt counters without replaying old
+ingress. Held manoeuvres are not persisted. Wet-actor removal while preserving
+the external world is refused until Water is discharged. Full reset discards
+the complete paired world/compartment state.
+
+Current equipment saves retain each detached body's bounded 0.2-second release
+grace. Mature bodies resume collision immediately after restore. Older saves
+without this optional field keep the earlier short-grace fallback. Restowing
+one device does not reintroduce exclusions against mature detached payloads.
+
+Admission allows eight nonoverlapping rectangles within a 128 × 128 envelope,
+192 interpolation rows and 7,680 integrated volume pieces. Polygons have
+12-vertex fixed buffers; perimeter sampling is bounded at 256 samples per
+rectangle. Pure native workspace has no tick-time allocation. Capacity failures
+are explicit refusals, not silently omitted force components.
+
+The `displaced-volume/wet-surface-v1` receipt reports wet/total area, wetted
+perimeter, estimated flow, buoyancy/resistance impulses and torques, limit
+scales, propulsor wetness, unknown gauges and one-sided rows. Volume method is
+`exact-bilinear-row-polygon-moments`; `volume_samples` counts polygon pieces.
+Body/joint instrumentation counts actual objects, with force-tether loads separate.
+
+## Qualification routes and limits
+
+Regression routes are the
+[standalone model/geometry witnesses](../../native/tests/test_hydromechanics.cpp),
+[native wall/cover fixture](../../godot/tests/test_pixelboats_hydro_geometry.gd),
+[inherited native/Rapier witnesses](../../godot/tests/test_pixelboats_hydromechanics.gd),
+[advanced mechanics fixture](../../godot/tests/test_pixelboats_renaissance_mechanics.gd),
+and [Workbench gameplay](../../godot/tests/test_pixelboats_workbench.gd).
+
+They separate dry/wet propulsion, effective weight from inertia, Galilean
+invariance, delayed loading, real equipment topology and compound operation.
+A 1,800-step compound segment is 30 simulated seconds, not a long-duration soak.
+Headless Linux and diagnostic compiler results do not establish Windows
+performance or perceived quality. Owner physical evaluation remains the gate.

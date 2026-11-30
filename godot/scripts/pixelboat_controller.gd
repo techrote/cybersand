@@ -31,14 +31,14 @@ func configure(value: Dictionary,force: float=Profile.FORCE) -> bool:
 func cancel() -> void:
 	throttle=0.0
 	trim=0.0
-	gravity_multiplier=1.0
+	gravity_multiplier=float(tuning.base_gravity_multiplier)
 
 func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta: float,
 		angular_velocity: float=0.0,inertia: float=1.0) -> Dictionary:
 	var buttons:=normalized_buttons(action.get("boat",{}))
 	if buttons.is_empty() or not is_finite(delta) or delta<=0.0 or delta>0.1:
 		cancel()
-		return {"force":Vector2.ZERO,"torque":0.0,"gravity_multiplier":1.0,"valid":false}
+		return {"force":Vector2.ZERO,"torque":0.0,"gravity_multiplier":gravity_multiplier,"valid":false}
 	var move: Vector2=action.get("move",Vector2.ZERO)
 	throttle=move_toward(throttle,clampf(-move.y,-1.0,1.0),float(tuning.throttle_slew)*delta)
 	trim=clampf(float(action.get("trim",0.0)),-1.0,1.0)
@@ -52,10 +52,10 @@ func advance(action: Dictionary,angle: float,mount: Vector2,wetness: float,delta
 	var brace_torque: float=0.0
 	if bool(buttons.brace):
 		brace_torque=clampf(-angular_velocity*inertia*float(tuning.brace_damping),-inertia*12.0,inertia*12.0)
-	var target_gravity: float=1.0
+	var target_gravity: float=float(tuning.base_gravity_multiplier)
 	if bool(buttons.pump)!=bool(buttons.unweight):
 		target_gravity=float(tuning.pump_multiplier) if bool(buttons.pump) else float(tuning.unweight_multiplier)
-	if bool(buttons.pump) and bool(buttons.unweight): gravity_multiplier=1.0
+	if bool(buttons.pump) and bool(buttons.unweight): gravity_multiplier=float(tuning.base_gravity_multiplier)
 	else: gravity_multiplier=move_toward(gravity_multiplier,target_gravity,float(tuning.gravity_ramp)*delta)
 	return {"valid":true,"force":force,"torque":propulsion_torque+steering_torque+brace_torque,
 		"throttle":throttle,"trim_command":trim,"wetness":wetness,

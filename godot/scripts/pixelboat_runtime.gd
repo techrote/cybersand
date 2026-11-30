@@ -23,7 +23,7 @@ var last_transition: Dictionary={}
 var diagnostics: Dictionary={}
 var external_drives: Array[bool]=[]
 
-func configure(owner: Node2D,tuning: Dictionary) -> bool:
+func configure(owner: Node2D,tuning: Dictionary,water_density: float=0.02) -> bool:
 	rig=owner
 	settings=Profile.resolved_tuning(tuning)
 	if settings.is_empty(): return false
@@ -31,9 +31,18 @@ func configure(owner: Node2D,tuning: Dictionary) -> bool:
 	equipment.configure(rig,settings)
 	base_mass=rig._parts[0].mass
 	base_inertia=rig._parts[0].inertia
+	# Reserve all valid loading before committing a native owner. The 168-cell
+	# reservoir fits local x±14,y±3; its origin second moment bounds COM inertia.
+	var maximum_water: float=168.0*water_density
+	var water_bound: Dictionary={"mass":maximum_water,"center_of_mass_local":Vector2.ZERO,"inertia":maximum_water*205.0}
+	for sign_value: float in [-1.0,1.0]:
+		if base_mass<0.02 or Mass.properties(base_mass,base_inertia,float(equipment.geometry.ballast_capacity),_ballast_position(sign_value),water_bound).is_empty():
+			rig.fault="Vessel exceeds native capacity (mass 100, inertia 1000000) after reserving full ballast and compartments."
+			return false
 	mass_properties=Mass.properties(base_mass,base_inertia,0.0,Vector2.ZERO)
 	ballast=clampf(float(settings.ballast),0.0,float(equipment.geometry.ballast_capacity))
 	trim=float(settings.trim)
+	rig._parts[0].angular_damp=float(settings.angular_damping)
 	_apply_loading(false)
 	return not mass_properties.is_empty()
 
@@ -52,6 +61,7 @@ func parameters(value: Dictionary) -> bool:
 	trim=float(settings.trim)
 	rig._boat_controller.tuning=settings.duplicate(true)
 	equipment.settings=settings.duplicate(true)
+	rig._parts[0].angular_damp=float(settings.angular_damping)
 	return true
 
 static func _valid_flood_settings(value: Variant) -> bool:
@@ -164,9 +174,9 @@ func cancel() -> void:
 	previous_buttons.clear()
 	external_drives.clear()
 	equipment.cancel()
-	diagnostics["gravity_multiplier"]=1.0
+	diagnostics["gravity_multiplier"]=float(settings.base_gravity_multiplier)
 	for key: String in ["pump","unweight","brace"]: diagnostics[key]=false
-	if diagnostics.has("attached_mass"): diagnostics["effective_weight"]=float(diagnostics.attached_mass)*rig._gravity
+	if diagnostics.has("attached_mass"): diagnostics["effective_weight"]=float(diagnostics.attached_mass)*rig._gravity*float(settings.base_gravity_multiplier)
 
 func advance(action: Dictionary,dt: float) -> void:
 	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
@@ -273,7 +283,9 @@ func restore_state(value: Dictionary) -> bool:
 	var saved_mode: String=str(value.parameters.get("anchor_mode","laboratory"))
 	if saved_mode=="laboratory" and (value.equipment.anchor_state in ["physical","retrieving"] or 3 in value.equipment.detached_parts): return false
 	if saved_mode=="physical" and value.equipment.anchor_state=="laboratory": return false
-	var candidate: Dictionary=value.parameters.duplicate(true)
+	var candidate: Dictionary=Profile.resolved_tuning(value.parameters)
+	var water_loading: Dictionary={"mass":float(loading.mass),"inertia":float(loading.inertia),"center_of_mass_local":Vector2(loading.center_of_mass_local[0],loading.center_of_mass_local[1])}
+	if Mass.properties(base_mass,base_inertia,float(candidate.ballast),_ballast_position(float(candidate.trim)),water_loading).is_empty(): return false
 	var water: Dictionary=value.flood_settings.duplicate(true)
 	water.erase("version")
 	candidate.merge(water,true)
@@ -287,4 +299,3 @@ func restore_state(value: Dictionary) -> bool:
 	cancel()
 	rig._boat_controller.cancel()
 	return true
-

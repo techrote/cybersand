@@ -54,3 +54,50 @@ claimed as passing.
 This implementation review identifies an additive persistence contract.
 Independent adversarial review and physical Windows evaluation remain
 separate release gates. Nothing here authorizes automatic mainline merge.
+
+
+## Reviewed granular arrival continuation correction
+
+Immutable source commit `c8e0e8c8abc669721145578a5ed3c5e77702b127`
+changes `native/src/world_pressure.inc` from
+`13b5a2eeaa9ae7ba426efb2d7804512e7e00cc20947dcdb1c1418d1515239707`
+to `dce548625bac5c038927dd5ce8ca6cd4b7d0f79159ad6a6fda7b6a121e6362b2`.
+This is a second exact-source transition, not a frozen-lock update or a waiver.
+All changes relative to the first transition are in physical persistence.
+The water, material, pressure, transport, scheduling and collision kernels are
+unchanged; CYPS2 through CYPS5 writers retain their existing bytes.
+
+CYPS6 now records whether granular arrival witnesses and transient granular
+wrenches are enabled. Restore configures the private World before adopting the
+saved clock, preserving the public rule that arrival witnesses cannot be
+reconfigured after ticks. Each allocated arrival sidecar is represented by
+canonical ascending sparse index/stamp pairs, with a dense uint64 fallback
+above two-thirds occupancy. An empty water or terrain tile uses four bytes.
+Stored provenance can affect the first resumed grain/body contact and must not
+be silently zeroed. Decode rejects future stamps, invalid transport directions,
+duplicate/out-of-order sparse indexes and noncanonical dense/sparse choices.
+A stamp may equal the completed tick: the next semantic tick increments the
+clock before checking its preceding-tick arrival.
+
+The exact corrected source was compiled locally with GCC14 (diagnostic
+compiler drift from pinned publication) and executed using the shared rebuilt
+World object. `native/tests/test_wave_checkpoint.cpp` passed a real scheduled
+first-resumed grain contact with equal force/moment, a separately labelled dense
+encoding mechanism probe, and four populated Wave fixtures (spill on/off,
+transient occupancy on/off), each capturing after180 ticks and comparing128
+continued ticks across4→1 workers. Each compared exact physical hash, conserved
+water and canonical checkpoint encoding. The four source trajectories each
+span308 semantic ticks; the restored branches execute another512 continuation
+ticks, for1744 populated World.tick() calls in total. The contact fixture
+executes three further real ticks across its source and restored branch. This
+is a bounded correctness run, not a soak or owner Windows evidence.
+
+The adapter's checkpoint constructor and owner UI have separate qualification
+requirements. A tick-zero construction receipt describes the actual disposable
+bootstrap only; restored runtime tick, state SHA and physical facts are
+explicitly labelled separately. A local Godot checkpoint test found that the
+ordinary receipt constructor was incorrectly being called on restored ticks;
+the follow-up correction retains bootstrap facts without weakening the
+ordinary receipt invariant. Final owner lifecycle and Windows evidence must be
+read from the mission qualification ledger, not inferred from this source
+transition record.

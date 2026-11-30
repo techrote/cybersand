@@ -26,6 +26,7 @@ var start_physical := 0
 var first_x := 0.0
 var furthest_x := 0.0
 var edit_acknowledged := false
+var paint_evidence: Dictionary = {}
 var paint_events := 0
 var initial_counts: Dictionary = {}
 var final_counts: Dictionary = {}
@@ -85,7 +86,8 @@ func paint_far_edge() -> bool:
 	host.update_worker_frame_state()
 	ui.paint_editor.select_material(Setup.WALL)
 	ui._tool.select(0)
-	var before := int(ui.applied.edits.size())
+	var before_edits: Array = ui.applied.edits.duplicate(true)
+	var before_actions := int(ui.paint_editor.completed_actions)
 	await process_frame
 	await process_frame
 	var cell := Vector2i(8064,498)
@@ -104,7 +106,30 @@ func paint_far_edge() -> bool:
 		host.world_view.get_viewport().push_input(event,true)
 		await process_frame
 	if not check(paint_events>=event_before+2,"real viewport receives brush press/release"): return false
-	if not await until(func() -> bool: return ui.applied.edits.size()>before and ui._save_block_reason().is_empty(),"far-edge edit receipts settled"): return false
+	# A successful exact paint receipt can compact the complete authored recipe
+	# into fewer rectangles. Record count is not a native completion signal.
+	var settled: bool = await until(func() -> bool: return int(ui.paint_editor.completed_actions)>before_actions \
+		and ui.applied.edits!=before_edits and not ui.paint_editor.busy() \
+		and not ui.paint_editor.recovery_required() and ui._save_block_reason().is_empty(),"far-edge edit receipts settled")
+	var receipt: Dictionary = ui.paint_editor.last_receipt
+	paint_evidence={"completed_actions_before":before_actions,"completed_actions_after":ui.paint_editor.completed_actions,
+		"recipe_rectangles_before":before_edits.size(),"recipe_rectangles_after":ui.applied.edits.size(),
+		"recipe_changed":ui.applied.edits!=before_edits,"editor_busy":ui.paint_editor.busy(),
+		"recovery_required":ui.paint_editor.recovery_required(),"save_block_reason":ui._save_block_reason(),
+		"native_status":receipt.get("status","missing"),"native_applied":receipt.get("applied",0),
+		"native_requested":receipt.get("requested_cells",0),"native_generation":receipt.get("generation",-1)}
+	if not settled: return false
+	if not check(receipt.get("status")=="completed" and int(receipt.get("applied",0))>0 \
+		and int(receipt.get("applied",0))==int(receipt.get("requested_cells",-1)),"complete native far-edge paint receipt"): return false
+	var cells: PackedInt32Array = receipt.get("cells",PackedInt32Array())
+	var after: PackedInt32Array = receipt.get("after",PackedInt32Array())
+	var confirmed_target := false
+	if cells.size()==after.size()*3:
+		for index: int in after.size():
+			if Vector2i(cells[index*3],cells[index*3+1])==cell and after[index]==Setup.WALL:
+				confirmed_target=true
+	paint_evidence["exact_target_cell_confirmed"]=confirmed_target
+	if not check(confirmed_target,"native readback confirms the actual distant target cell became Wall"): return false
 	edit_acknowledged=true
 	ui._camera.select(1)
 	ui.set_camera(1)
@@ -206,7 +231,8 @@ func run() -> void:
 		return
 	var settings := Config.defaults("long_coast")
 	settings.enabled=false
-	if not check(ui.pixelboats.load_scene("long_coast",settings,Vector2i(WIDTH,HEIGHT)),"principal Long Coast selected through normal UI"):
+	var selected: bool = ui.pixelboats.load_scene("long_coast",settings,Vector2i(WIDTH,HEIGHT))
+	if not check(selected,"principal Long Coast selected through normal UI / "+str(ui.message)):
 		finish()
 		return
 	if not await until(installed,"principal world and physical roster acknowledged",180000):
@@ -227,7 +253,7 @@ func finish() -> void:
 		"platform":OS.get_name(),"godot":Engine.get_version_info(),"first_x":first_x,"furthest_x":furthest_x,"destination_x":WIDTH-208,
 		"semantic_ticks":native_tick()-start_native,"physical_ticks":physical_tick()-start_physical,"elapsed_usec":elapsed_usec,
 		"semantic_steps_per_second":float(native_tick()-start_native)*1000000.0/elapsed_usec,"render_fps":Engine.get_frames_per_second(),
-		"far_edge_paint_acknowledged":edit_acknowledged,"initial_counts":initial_counts,"final_counts":final_counts,
+		"far_edge_paint_acknowledged":edit_acknowledged,"paint_evidence":paint_evidence,"initial_counts":initial_counts,"final_counts":final_counts,
 		"initial_memory":initial_memory,"final_memory":final_memory,"crossings":crossings,"samples":samples,"physical_windows_qualification":"pending"}
 	var serialized: Dictionary = Catalog._json_value(result)
 	var output := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")

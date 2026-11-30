@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "scope": "Local Linux diagnostic native qualification; no physical Windows claim",
+  "source_commit": "c8e0e8c8abc669721145578a5ed3c5e77702b127",
+  "world_pressure_sha256": "dce548625bac5c038927dd5ce8ca6cd4b7d0f79159ad6a6fda7b6a121e6362b2",
+  "world_object_sha256": "2c655410bd607cae3610065eda8b1ba908b6fa95c119815e893dbb9dca413004",
+  "compiler": "GCC14.2.0, compiler drift from pinned CI",
+  "world_optimization": "O2",
+  "common_native_objects": "source-matched shared diagnostic extension build",
+  "wave_checkpoint": {
+    "result": "PASS",
+    "source_trajectories": 4,
+    "capture_tick_per_trajectory": 180,
+    "continued_ticks_per_trajectory": 128,
+    "additional_replay_ticks": 512,
+    "populated_world_tick_calls": 1744,
+    "worker_transition": "4_to_1",
+    "assertions": [
+      "exact physical hash",
+      "exact Water ledger",
+      "canonical checkpoint bytes",
+      "spill enabled and disabled",
+      "transient masks present and absent",
+      "real first-resumed arrival count/force/moment",
+      "dense provenance encoding",
+      "live reconfiguration guard retained"
+    ],
+    "log": "WAVE_CHECKPOINT dense_arrival_codec cells=16384 exact_encoding=true\nWAVE_CHECKPOINT arrival first_resumed_contact=1 exact_force=true exact_moment=true\nWAVE_CHECKPOINT continuation spill=0 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122048 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=1 masked=0 captured_tick=180 resumed_ticks=128 bytes=1122498 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=0 masked=1 captured_tick=180 resumed_ticks=128 bytes=1123328 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT continuation spill=1 masked=1 captured_tick=180 resumed_ticks=128 bytes=1124111 exact_hash=true exact_water=true worker_transition=4_to_1\nWAVE_CHECKPOINT PASS\n"
+  },
+  "wave_spill": {
+    "result": "PASS",
+    "tests": 47,
+    "failures": 0,
+    "log_sha256": "9915fd1b21b5a14b78b59f3803059ec85629dbe7cef564667301f7db3d6a6473"
+  },
+  "adapter_checkpoint": {
+    "result": "PASS",
+    "checks": 304,
+    "capture_tick": 96,
+    "resumed_ticks_per_branch": 96,
+    "native_bytes": 10046962,
+    "exact_native_state": true,
+    "driver_phase_retained": true,
+    "binary_sha256": "c403ae9c4f1c9a7a07568fc64f68d97592f6afb484985ab540a64ea144722bb5",
+    "source_note": "A14 preserves actual tick-zero bootstrap receipt facts separately from restored live facts."
+  },
+  "limitations": [
+    "Short bounded native runs are not a soak.",
+    "No GPU or rigid-body navigation was measured.",
+    "Native build provenance is available in the mission diagnostic build receipt."
+  ]
+}

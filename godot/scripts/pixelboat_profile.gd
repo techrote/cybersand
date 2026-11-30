@@ -13,6 +13,10 @@ const NUMERIC_LIMITS := {
 	"pump_multiplier":Vector2(1,4),
 	"unweight_multiplier":Vector2(0.1,1),
 	"gravity_ramp":Vector2(0.1,30),
+	"base_gravity_multiplier":Vector2(0.1,4),
+	"angular_damping":Vector2(0,4),
+	"anchor_offset_x":Vector2(-24,24),
+	"anchor_offset_y":Vector2(-12,12),
 	"brace_damping":Vector2(0,12),
 	"kick_impulse":Vector2(0,200),
 	"kick_cooldown":Vector2(0.1,10),
@@ -32,6 +36,7 @@ const NUMERIC_LIMITS := {
 static func boat_defaults() -> Dictionary:
 	return {"thrust_multiplier":1.0,"throttle_slew":2.4,"steering_torque":3200.0,
 		"pump_multiplier":2.5,"unweight_multiplier":0.2,"gravity_ramp":10.0,
+		"base_gravity_multiplier":1.0,"angular_damping":0.04,"anchor_offset_x":0.0,"anchor_offset_y":0.0,
 		"brace_damping":3.5,"kick_impulse":42.0,"kick_cooldown":0.8,"ballast":0.0,"trim":0.0,
 		"anchor_mode":"laboratory","tether_length":36.0,"tether_slack":4.0,"tether_stiffness":180.0,
 		"tether_damping":28.0,"tether_max_force":3500.0,"break_threshold":5000.0,"drogue_drag":8.0,"reel_speed":24.0}
@@ -158,4 +163,3 @@ static func definition(id: StringName = ID) -> Dictionary:
 			"Bounded vessel-local Water compartments exchange real material; no trapped-air pressure model.",
 			"Native waterline reconstruction and surface resistance are bounded approximations in cell units; exact momentum conservation is not claimed.",
 			"Two-dimensional pitch mechanics; finite physical payload and equipment. No passengers or structural destruction."]}
-

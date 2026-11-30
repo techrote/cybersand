@@ -93,7 +93,11 @@ paused owner boundary. Restoring a reservoir snapshot over unrelated external
 water would duplicate or remove total water and is not an admitted user action.
 Prepared restore validates every row and stages all owners before World adoption.
 It rejects missing, duplicate or mismatched owners, invalid quantities and
-non-finite credits. Only a fresh dry owner roster accepts a snapshot.
+non-finite credits. It recomputes mass, center of mass and inertia from the exact
+cells and immutable admitted Water density, then checks the saved loading fields
+against those independent values. Only a fresh dry owner roster accepts a
+snapshot. Checkpoint host installation adopts the restored native completed tick;
+the ordinary strict one-tick boundary guard remains in force after Play.
 
 A preserve-world actor deletion or vessel replacement must refuse while that actor
 owns internal water, until it has been pumped into the world. Full world reset
@@ -125,6 +129,9 @@ re-entry, anchored thrust, overload, ballast redistribution, payload release,
 drogue stability, progressive flooding, recovery and compound excitation.
 Reset equipment and the experiment before comparisons; toggles intentionally
 operate on the same actual runtime equipment as normal play.
+Flooding and recovery presets select 0.5 ballast explicitly. Their help asks for
+the Flooding Test Vessel when sinking is desired, because maximum displacement
+can support a fully flooded lighter configuration.
 
 The history ring holds at most 900 observations. is_running() avoids copying
 history in the physics loop. snapshot() provides chronological copied data for
@@ -167,7 +174,10 @@ Executable witnesses are supplied:
 - godot/tests/test_pixelboats_large_world.gd: actual piloting and far-edge
   painting in the principal world, with semantic ticks and region crossings.
 - godot/tests/test_pixelboats_voyage.gd: actual wet vessel save, separate-process
-  reopen, exact compartment comparison, apparatus topology and continued ticks.
+  reopen, exact compartment comparison, apparatus topology, refusal of an
+  inconsistent saved loading row and continued ticks. Qualification runs creator
+  and reopener sequentially, retains their original logs and saved bytes, and
+  verifies file hashes, source/runtime identity and process-lifetime nonces.
 
 Physical Windows quality, freely moving compound stress, save/reopen, sustained
 large-world traversal and a packaged evaluator remain independent integration

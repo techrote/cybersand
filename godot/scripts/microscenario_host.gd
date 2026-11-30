@@ -272,7 +272,11 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 	_timings.clear()
 	_timing_total_ms = 0.0
 	_timing_count = 0
-	_last_completed_tick = int(_world.get_tick_index()) if controlled_setup.has("workbench_continuation") else 0
+	# Both owner-preserving arrivals continue an existing native clock. Starting
+	# a checkpoint host at zero would trip the strict skipped-boundary guard on
+	# its first resumed tick, even though the World advanced exactly once.
+	_last_completed_tick = int(_world.get_tick_index()) if (controlled_setup.has("workbench_continuation") \
+		or controlled_setup.has("workbench_checkpoint")) else 0
 	# Controlled preparation already installed these exact final selections
 	# before native receipt capture. Ordinary constructors retain their old tail.
 	if controlled_setup.is_empty(): apply_interest()

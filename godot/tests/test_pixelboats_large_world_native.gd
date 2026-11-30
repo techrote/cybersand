@@ -242,7 +242,14 @@ func run() -> void:
 		quit(1)
 		return
 	bridge=ClassDB.instantiate(&"CyberDemoBridge")
+	var selected: String=""
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--canvas="): selected=argument.trim_prefix("--canvas=")
+	if not selected.is_empty() and not check(Canvas.extent(selected)!=Vector2i.ZERO,"known requested canvas"):
+		quit(1)
+		return
 	for preset: Dictionary in Canvas.presets():
+		if not selected.is_empty() and preset.id!=selected: continue
 		run_canvas(preset)
 		if not failures.is_empty(): break
 	print("PIXELBOATS_LARGE_WORLD_NATIVE ","PASS" if failures.is_empty() else "FAIL",

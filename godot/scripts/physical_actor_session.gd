@@ -1,6 +1,8 @@
 class_name CyberPhysicalActorSession
 extends Node2D
 
+const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
+
 signal input_cancelled(actor_id: int, actor_epoch: int)
 
 # ACT-004 main-thread owner. Only copied commands/observations/effects cross its
@@ -175,7 +177,7 @@ static func valid_definitions(definitions: Array) -> bool:
 			if not value.get("canvas_extent") is Vector2i: return false
 			if extent != Vector2i.ZERO and extent != value.canvas_extent: return false
 			extent = value.canvas_extent
-			if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048: return false
+			if extent.x < 1 or extent.y < 1 or extent.x > CanvasLimits.MAX_SIDE or extent.y > CanvasLimits.MAX_SIDE or extent.x*extent.y > CanvasLimits.MAX_CELLS: return false
 			if value.has("workbench_control"):
 				if not WorkbenchCatalog.control_error(str(model), value.workbench_control).is_empty(): return false
 				if value.workbench_control.policy == "ambient": ambient_slots += 1
@@ -1157,10 +1159,11 @@ func advance(delta: float) -> void:
 			return
 	if not is_finite(delta) or delta <= 0.0:
 		for index: int in range(_rigs.size()):
-			if is_flight_actor(index):
+			var boat := StringName(str(_definitions[index].model)) in Boats.IDS
+			if is_flight_actor(index) or boat:
 				cancel_input(index, epoch, StringName(str(_definitions[index].producer)))
 				_fallback_reasons[index] = "invalid_cadence"
-				last_error = "flight_requires_fixed_60_hz"
+				last_error = "boat_invalid_cadence" if boat else "flight_requires_fixed_60_hz"
 		return
 	if _has_flight:
 		_flight_prepared = true

@@ -47,12 +47,15 @@ func _draw() -> void:
 			_line(center,center+(impulse/dt*0.025).limit_length(100.0),Color("#74dbc8"),2.0)
 	if options.tethers:
 		var anchor_state := str(state.get("anchor_state","stowed"))
-		if anchor_state == "laboratory" and state.get("anchor_point") is Vector2:
-			_line(pose*Vector2(0,4),state.anchor_point,Color("#e6c887"))
-		elif anchor_state in ["physical","retrieving"]:
-			_part_tether(int(state.get("anchor_part",-1)),Vector2(0,4),Color("#e6c887"))
-		if str(state.get("drogue_state","stowed")) in ["deployed","retrieving"]:
-			_part_tether(int(state.get("drogue_part",-1)),Vector2(-16,1),Color("#86bce7"))
+		var anchor_attachment: Variant = state.get("anchor_attachment")
+		var drogue_attachment: Variant = state.get("drogue_attachment")
+		if anchor_attachment is Vector2 and anchor_attachment.is_finite():
+			if anchor_state == "laboratory" and state.get("anchor_point") is Vector2:
+				_line(pose*anchor_attachment,state.anchor_point,Color("#e6c887"))
+			elif anchor_state in ["physical","retrieving"]:
+				_part_tether(int(state.get("anchor_part",-1)),anchor_attachment,Color("#e6c887"))
+		if drogue_attachment is Vector2 and drogue_attachment.is_finite() and str(state.get("drogue_state","stowed")) in ["deployed","retrieving"]:
+			_part_tether(int(state.get("drogue_part",-1)),drogue_attachment,Color("#86bce7"))
 
 func _part_tether(part: int, local: Vector2, color: Color) -> void:
 	if part < 0 or part >= parts.size(): return

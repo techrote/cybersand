@@ -2,6 +2,7 @@ extends RefCounted
 
 # Aggregate about the hull geometric origin. A water receipt replaces loading.
 const MAX_MASS: float=100.0
+const MAX_INERTIA: float=1000000.0
 
 static func properties(base_mass: float,base_inertia: float,ballast: float,ballast_position: Vector2,flood: Dictionary={}) -> Dictionary:
 	var water_mass: float=float(flood.get("mass",0.0))
@@ -16,6 +17,7 @@ static func properties(base_mass: float,base_inertia: float,ballast: float,balla
 	var inertia: float=base_inertia+base_mass*center.length_squared()
 	inertia+=ballast*(20.0/12.0+ballast_position.distance_squared_to(center))
 	inertia+=water_inertia+water_mass*water_center.distance_squared_to(center)
+	if not is_finite(inertia) or inertia<0.01 or inertia>MAX_INERTIA: return {}
 	return {"mass":mass,"center_of_mass_local":center,"inertia":inertia,
 		"base_mass":base_mass,"ballast_mass":ballast,"water_mass":water_mass}
 
@@ -48,4 +50,3 @@ static func transition(previous: Dictionary,next: Dictionary,velocity: Vector2,a
 		"spin_angular_momentum":float(next.inertia)*new_angular,
 		"angular_momentum_about_hull_origin":float(next.inertia)*new_angular+new_center.cross(new_mass*new_velocity),
 		"momentum_residual":old_mass*velocity+added_mass*incoming_velocity-removed_mass*outgoing-new_mass*new_velocity}
-

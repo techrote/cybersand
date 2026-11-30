@@ -372,13 +372,15 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     config->maximum_rule_radius > kFineCore / 2)
                     throw std::invalid_argument("Fine scheduling cores do not fit this chunk geometry");
                 config->scheduling_core_size = kFineCore;
-                const auto per_chunk = static_cast<std::size_t>(config->chunk_size / kFineCore);
-                config->active_core_capacity = std::max(config->active_core_capacity,
-                    static_cast<std::size_t>(halo_columns) * per_chunk * static_cast<std::size_t>(halo_rows) * per_chunk);
             } else {
                 // Never inherit a previous build's fine geometry.
                 config->scheduling_core_size = cybersand::WorldConfig{}.scheduling_core_size;
             }
+            // Every admitted scheduling core may be physically active. The
+            // principal finite canvas exceeds the historical 1024-job pool.
+            const auto per_chunk=static_cast<std::size_t>(config->chunk_size/config->scheduling_core_size);
+            config->active_core_capacity=std::max(config->active_core_capacity,
+                static_cast<std::size_t>(halo_columns)*halo_rows*per_chunk*per_chunk);
         } else if (adapter->workbench_) {
             config->maximum_chunk_count = 128;
             config->active_chunk_capacity = 128;
@@ -751,9 +753,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // Binding a host digest does not establish a native definition compiler.
             input.setup.coverage = cybersand::setup::SetupCoverage::RegisteredDefinitionAndPayload;
             input.setup.gaps = cybersand::setup::kKnownSetupGaps;
-            if (material_baseline) {
-                // Exact reserve prevents geometric reallocation of a dense
-                // 2048-square baseline's temporary prepared tuples.
+            if (workbench) {
+                // One construction-time count avoids geometric reallocation
+                // of the large finite canvas's temporary prepared tuples.
                 input.cells.reserve(static_cast<std::size_t>(std::count_if(map.begin(),map.end(),
                     [](const Tuple& cell) { return cell.material != cybersand::Material::Empty; })));
             }
@@ -903,7 +905,13 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     throw std::invalid_argument("Workbench physical pose and hull sample disagree");
             }
         }
+        std::unique_ptr<cybersand::receipt::NativeFacts> checkpoint_bootstrap_facts;
         if (checkpoint) {
+            // Retain the real private tick-zero construction facts before its
+            // disposable bootstrap is replaced. The ordinary receipt contract
+            // remains tick-zero; restored live facts are recorded separately.
+            checkpoint_bootstrap_facts=std::make_unique<cybersand::receipt::NativeFacts>(
+                cybersand::receipt::capture_native_facts(*pending->world,prepared.setup().setup_descriptor()));
             CyberNativeCellWorld::stage_pixelboats_checkpoint(*pending,options["workbench_checkpoint"]);
             // CYPS6 restored witness sidecars before adopting its saved clock.
         }
@@ -1018,7 +1026,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         cybersand::receipt::HostExecution execution;
         execution.simulation_window_enabled = pending->window; execution.cadence_lod_enabled = pending->cadence;
         execution.pacing = pacing == "host_paced" ? cybersand::receipt::Pacing::HostPaced : cybersand::receipt::Pacing::FixedSteps;
-        const auto receipt = cybersand::receipt::build_applied_run_receipt(*facts, pending->setup, request,
+        const auto& construction_facts=checkpoint_bootstrap_facts ? *checkpoint_bootstrap_facts : *facts;
+        const auto receipt = cybersand::receipt::build_applied_run_receipt(construction_facts, pending->setup, request,
             intent == "exploratory" ? cybersand::receipt::RunIntent::Exploratory : cybersand::receipt::RunIntent::Controlled,
             cybersand::receipt::PlaneActivity::Active, execution, {},
             adapter->liquid_policy_session_generation_+1, prepared.setup().normalization_receipt());

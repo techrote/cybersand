@@ -34,6 +34,9 @@ func cancel() -> void:
 	previous_buttons.clear()
 	last_kick=Vector2.ZERO
 
+func anchor_attachment() -> Vector2:
+	return Vector2(geometry.anchor_attachment)+Vector2(float(settings.anchor_offset_x),float(settings.anchor_offset_y))
+
 func _pose(index: int) -> Transform2D:
 	return PhysicsServer2D.body_get_state(rig._parts[index].get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 
@@ -83,10 +86,15 @@ func _stow(part: int,require_near: bool=true) -> bool:
 		joint.anchor_b_local=pose.affine_inverse()*point
 		joint.initial_relative_angle=pose.get_rotation()-hull.get_rotation()
 		made+=1
-	for other: RigidBody2D in rig._parts:
-		if other!=rig._parts[part]:
+	for index: int in range(rig._parts.size()):
+		if index==part: continue
+		var other: RigidBody2D=rig._parts[index]
+		if not rig._detached.has(index) or float(rig._detached[index])<0.2:
 			other.add_collision_exception_with(rig._parts[part])
 			rig._parts[part].add_collision_exception_with(other)
+		else:
+			other.remove_collision_exception_with(rig._parts[part])
+			rig._parts[part].remove_collision_exception_with(other)
 	rig._detached.erase(part)
 	return made==2
 
@@ -95,7 +103,7 @@ func toggle_anchor() -> void:
 		if anchor_state=="laboratory": anchor_state="stowed"
 		else:
 			anchor_length=float(settings.tether_length)
-			anchor_point=_pose(0)*Vector2(geometry.anchor_attachment)+Vector2(0,anchor_length)
+			anchor_point=_pose(0)*anchor_attachment()+Vector2(0,anchor_length)
 			anchor_state="laboratory"
 		return
 	if anchor_state=="physical": anchor_state="retrieving"
@@ -180,7 +188,7 @@ func advance(action: Dictionary,dt: float,gravity_multiplier: float) -> Dictiona
 	anchor_load=0.0
 	drogue_load=0.0
 	if anchor_state=="laboratory":
-		var receipt:=_load_tether(forces,torques,-1,geometry.anchor_attachment,anchor_point,anchor_length,dt)
+		var receipt:=_load_tether(forces,torques,-1,anchor_attachment(),anchor_point,anchor_length,dt)
 		anchor_load=float(receipt.load)
 		if receipt.broken:
 			anchor_state="broken"
@@ -189,7 +197,7 @@ func advance(action: Dictionary,dt: float,gravity_multiplier: float) -> Dictiona
 		var retrieving: bool=anchor_state=="retrieving"
 		if retrieving: anchor_length=maxf(0.0,anchor_length-float(settings.reel_speed)*dt)
 		# Retrieve to the authored carry point, not the operational bow fitting.
-		var attachment: Vector2=rig._part_defs[anchor_part].offset if retrieving else geometry.anchor_attachment
+		var attachment: Vector2=rig._part_defs[anchor_part].offset if retrieving else anchor_attachment()
 		var receipt:=_load_tether(forces,torques,anchor_part,attachment,_pose(anchor_part).origin,anchor_length,dt)
 		anchor_load=float(receipt.load)
 		if receipt.broken:
@@ -222,18 +230,25 @@ func observation() -> Dictionary:
 	for part: int in payload_parts:
 		if not rig._detached.has(part): payload_count+=1
 	return {"anchor_state":anchor_state,"anchor_point":anchor_point,"anchor_length":anchor_length,
+		"anchor_attachment":Vector2(rig._part_defs[anchor_part].offset) if anchor_state=="retrieving" else anchor_attachment(),
+		"drogue_attachment":Vector2(rig._part_defs[drogue_part].offset) if drogue_state=="retrieving" else Vector2(geometry.drogue_attachment),
 		"anchor_load":anchor_load,"anchor_part":anchor_part,"drogue_state":drogue_state,"drogue_length":drogue_length,
-		"drogue_load":drogue_load,"drogue_part":drogue_part,"payload_count":payload_count,"payload_releases":releases,
+		"drogue_load":drogue_load,"drogue_part":drogue_part,"payload_count":payload_count,
+		"payload_releases":payload_parts.size()-payload_count,"equipment_releases":releases,
 		"constraint_breaks":breaks,"kick_cooldown":cooldown,"last_kick":last_kick,"last_release":last_release.duplicate(true),
 		"tether_law":"unilateral implicit spring-damper; force and overload bounded",
 		"body_count":rig._parts.size(),"joint_count":rig.physical_joint_count()}
 
 func export_state() -> Dictionary:
+	var detached: Array=rig._detached.keys()
+	var grace: Array=[]
+	for part: int in detached: grace.append(clampf(float(rig._detached[part]),0.0,0.2))
 	return {"anchor_state":anchor_state,"drogue_state":drogue_state,"anchor_point":[anchor_point.x,anchor_point.y],
-		"anchor_length":anchor_length,"drogue_length":drogue_length,"detached_parts":rig._detached.keys(),"kick_cooldown":cooldown}
+		"anchor_length":anchor_length,"drogue_length":drogue_length,"detached_parts":detached,"detached_grace_elapsed":grace,"kick_cooldown":cooldown}
 
 static func valid_state(value: Variant) -> bool:
-	if not value is Dictionary or value.size()!=7 or not value.has_all(["anchor_state","drogue_state","anchor_point","anchor_length","drogue_length","detached_parts","kick_cooldown"]): return false
+	if not value is Dictionary or value.size()<7 or value.size()>8 or not value.has_all(["anchor_state","drogue_state","anchor_point","anchor_length","drogue_length","detached_parts","kick_cooldown"]): return false
+	if value.size()==8 and not value.has("detached_grace_elapsed"): return false
 	if value.anchor_state not in ["stowed","laboratory","physical","retrieving","broken"] or value.drogue_state not in ["stowed","deployed","retrieving","broken"]: return false
 	for key: String in ["anchor_length","drogue_length","kick_cooldown"]:
 		if not (value[key] is float or value[key] is int) or not is_finite(float(value[key])) or float(value[key])<0.0 or float(value[key])>300.0: return false
@@ -249,6 +264,10 @@ static func valid_state(value: Variant) -> bool:
 	if value.anchor_state=="stowed" and seen.has(3): return false
 	if value.drogue_state in ["deployed","retrieving","broken"] and not seen.has(4): return false
 	if value.drogue_state=="stowed" and seen.has(4): return false
+	if value.has("detached_grace_elapsed"):
+		if not value.detached_grace_elapsed is Array or value.detached_grace_elapsed.size()!=value.detached_parts.size(): return false
+		for age: Variant in value.detached_grace_elapsed:
+			if not (age is float or age is int) or not is_finite(float(age)) or float(age)<0.0 or float(age)>0.2: return false
 	return true
 
 func can_restore_state(value: Dictionary) -> bool:
@@ -266,6 +285,15 @@ func restore_state(value: Dictionary) -> bool:
 	# have a different local pose from the original authored cradle.
 	for part: int in range(1,rig._parts.size()):
 		if part not in value.detached_parts: _stow(part,false)
+	for index: int in range(value.detached_parts.size()):
+		var part: int=value.detached_parts[index]
+		var age: float=float(value.detached_grace_elapsed[index]) if value.has("detached_grace_elapsed") else 0.0
+		rig._detached[part]=age
+		if age>=0.2:
+			for other: RigidBody2D in rig._parts:
+				if other==rig._parts[part]: continue
+				other.remove_collision_exception_with(rig._parts[part])
+				rig._parts[part].remove_collision_exception_with(other)
 	anchor_state=str(value.anchor_state)
 	drogue_state=str(value.drogue_state)
 	anchor_point=Vector2(value.anchor_point[0],value.anchor_point[1])
@@ -274,4 +302,3 @@ func restore_state(value: Dictionary) -> bool:
 	cooldown=float(value.kick_cooldown)
 	cancel()
 	return true
-

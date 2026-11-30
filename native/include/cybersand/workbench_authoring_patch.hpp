@@ -45,9 +45,8 @@ inline Receipt stage(const World& source, normalization::FinalSetupInput& input,
                      std::span<const Cell> patch, std::span<const Point> protected_cells,
                      Operation operation) {
     const auto& domain = input.setup.domain;
-    if (source.has_failed() || domain.x != 0 || domain.y != 0 || domain.width < 256 ||
-        domain.height < 256 || domain.width > 2048 || domain.height > 2048 ||
-        domain.width % 64 || domain.height % 64 ||
+    if (source.has_failed() || domain.x != 0 || domain.y != 0 ||
+        !workbench_canvas::valid(domain.width,domain.height,256) ||
         input.mass_bits != source.config().water_experiment_policy.mass_bits() ||
         input.ambient_temperature != source.config().ambient_temperature)
         throw std::invalid_argument("Authoring patch requires an unchanged finite retained Workbench");

@@ -106,5 +106,72 @@
       "8e9faee28",
       "85fb8ab72"
     ]
+  },
+  "archaeology_followup": {
+    "observed_utc": "2026-11-30T23:18:00Z",
+    "pixelboats_branches": [
+      {
+        "branch": "integration/pixelboats-001-hydromechanical",
+        "head": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+        "pr": 814
+      },
+      {
+        "branch": "integration/pixelboats-renaissance-001",
+        "head_at_review": "c8e0e8c8abc669721145578a5ed3c5e77702b127",
+        "pr": 816
+      }
+    ],
+    "owner_feedback_source": "https://github.com/techrote/cybersand/pull/814",
+    "owner_feedback_recovered": [
+      "Initial boat package was playable after fresh extraction.",
+      "Owner requested independent pitch torque and body-axis thrust; inherited99a282997 contains that correction.",
+      "Generated import sidecars were rejected by sealed payload verification. Reuse verified runnable copies, not weaker integrity checks."
+    ],
+    "accepted_reuse": [
+      {
+        "pr": 767,
+        "head": "a57e0c6cfbcba149b37792c2bc4e36eab6bda925",
+        "facility": "PUBPRES completed-physics presentation, bounded material publication and source-bound Windows packaging"
+      },
+      {
+        "pr": 745,
+        "head": "af45bfb332f9822780db9304779ff0cdf55661df",
+        "facility": "RAMCACHE value-only owner handoff and durable acknowledgements; actor-free persistent-area mode remains separate"
+      },
+      {
+        "pr": 785,
+        "head": "028450f7bd4efeff38c7b223a7a674c6d677f792",
+        "facility": "Strata shared Workbench authoring retained; no extra simulation planes required"
+      },
+      {
+        "pr": 776,
+        "head": "410ac8e5e613b1454928699dbc9a68cd035f0894",
+        "facility": "Strata002 predecessor functionality retained through acceptedmain"
+      }
+    ],
+    "independent_work_not_imported": [
+      {
+        "pr": 797,
+        "head": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+        "reason": "ObjectShard M4 remains Draft/HOLD; no hull fracture dependency"
+      },
+      {
+        "pr": 811,
+        "head": "469399ac95ff0c4c00b7ddf69ab49e77f62aaa19",
+        "reason": "Rapier research confirms pose/velocity reconstruction is not exact solver continuation; keep accepted0.35.2 and disclose approximation"
+      },
+      {
+        "pr": 815,
+        "head": "fea527512eb737730d41c0c8a1e2828bcb9431e8",
+        "reason": "Imminent performance convergence inspected. Independent passes do not qualify wholesale incorporation; no source copied at this checkpoint."
+      }
+    ]
+  },
+  "environment_recovery": {
+    "available_again_utc": "2026-11-30T22:43:00Z",
+    "workspace_recovered": true,
+    "original_logs_retained": true,
+    "development_build": "GCC14.2 WorldO2 adapter/generatorO0; non-qualifying",
+    "new_pinned_hosted_candidate_required": true
   }
 }

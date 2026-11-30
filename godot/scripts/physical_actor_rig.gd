@@ -512,7 +512,8 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		_create_joint(joint, origin, starting_angle)
 	if _boat_controller != null:
 		_boat_runtime=BoatRuntime.new()
-		if not _boat_runtime.configure(self,_boat_controller.tuning): return ERR_INVALID_DATA
+		var hydro: Dictionary=review_options.get("hydromechanics",definition.get("hydromechanics",BoatProfile.hydro_defaults()))
+		if not _boat_runtime.configure(self,_boat_controller.tuning,float(hydro.density)): return ERR_INVALID_DATA
 	for mount: Dictionary in _definition.get("mounts", []):
 		var instance: Dictionary = mount.duplicate(true)
 		instance["attached"] = true
@@ -2238,5 +2239,3 @@ func close() -> void:
 	_thrusters.clear()
 	_thrust_weights.clear()
 	_observation.clear()
-
-

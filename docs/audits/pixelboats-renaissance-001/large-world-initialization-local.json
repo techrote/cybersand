@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "qualification": "local_pinned_engine_gdscript",
+  "recorded_utc": "2026-11-30T22:51:00Z",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 7763",
+  "base_commit": "13b63bd868f63c13fa109b9868dae105249ae80e",
+  "source_sha256": {
+    "godot/scripts/workbench_setup.gd": "bcd58c63c5dfc7e72078a1e17dc2beea11542b4f1668892e6b1370abf030c9dc",
+    "godot/scripts/microscenario_contract.gd": "0cb8101ae1cc2f6e24cddc6d2b18bf0409b911866c0a4ff3255262faf4641bc2",
+    "godot/scripts/simulation_worker.gd": "af724520829165915e119df78a236c1479f1c397b9c0dcd291ac66e7a9a92803",
+    "godot/tests/test_pixelboats_canvas_contract.gd": "56a13aa338cc6b5e247b68262d116c18fa83ef1164120474a0ee32cddbca96a3",
+    "godot/tests/test_pixelboats_rectangle_sweep.gd": "fc8308a7f0983dbf0ece4e453cba7e6fa65d93fbec0c050640986d5ef24e3b40",
+    "godot/tests/test_pixelboats_render_capacity.gd": "b3423fed210fc2d6873ab4126f4e6cf2951393b127eb243fe6f1640939067931",
+    "godot/tests/test_pixelboats_large_world_native.gd": "3da54e34cb5bc1503c36bf69dadbad0f7acdda6ec32920c40fbb90e0fb5dd03d"
+  },
+  "tests": [
+    {
+      "name": "test_pixelboats_canvas_contract",
+      "exit_code": 0,
+      "wall_seconds": 0.7583027720102109
+    },
+    {
+      "name": "test_pixelboats_rectangle_sweep",
+      "exit_code": 0,
+      "wall_seconds": 3.990812932999688
+    },
+    {
+      "name": "test_pixelboats_render_capacity",
+      "exit_code": 0,
+      "wall_seconds": 2.135876628992264
+    }
+  ],
+  "checks": {
+    "canvas_contract": 53,
+    "rectangle_equivalence": 253,
+    "render_capacity": 10,
+    "large_native_script_parse_exit": 0
+  },
+  "construction_timings_usec": [
+    {
+      "height": 512,
+      "width": 512,
+      "original_cell_raster_usec": 23987,
+      "bounded_box_sweep_usec": 1486,
+      "rectangles": 94,
+      "stamps": 62
+    },
+    {
+      "height": 512,
+      "width": 768,
+      "original_cell_raster_usec": 33892,
+      "bounded_box_sweep_usec": 1903,
+      "rectangles": 101,
+      "stamps": 76
+    },
+    {
+      "height": 512,
+      "width": 2048,
+      "original_cell_raster_usec": 130445,
+      "bounded_box_sweep_usec": 4524,
+      "rectangles": 159,
+      "stamps": 148
+    },
+    {
+      "height": 1024,
+      "width": 1024,
+      "original_cell_raster_usec": 75873,
+      "bounded_box_sweep_usec": 2501,
+      "rectangles": 120,
+      "stamps": 96
+    },
+    {
+      "height": 1024,
+      "width": 2048,
+      "original_cell_raster_usec": 144170,
+      "bounded_box_sweep_usec": 5321,
+      "rectangles": 178,
+      "stamps": 160
+    },
+    {
+      "height": 1024,
+      "width": 4096,
+      "original_cell_raster_usec": 290923,
+      "bounded_box_sweep_usec": 11802,
+      "rectangles": 270,
+      "stamps": 288
+    },
+    {
+      "height": 1024,
+      "width": 8192,
+      "original_cell_raster_usec": 569826,
+      "bounded_box_sweep_usec": 26031,
+      "rectangles": 451,
+      "stamps": 544
+    }
+  ],
+  "scope": [
+    "Each original-raster and sweep measurement constructs the same actual Long Coast recipe in the same process and compares exact canonical rectangles.",
+    "Timings are one construction observation per size, not simulation or rendering throughput.",
+    "Native predecessor diagnostic binary supplied unchanged material policy metadata only. No native World ticks, rigid bodies or GPU rendering were exercised.",
+    "Simulation-worker source hash records the tested render-budget source before the unrelated capsule cap increase to512MiB.",
+    "Windows owner hardware remains unqualified."
+  ]
+}

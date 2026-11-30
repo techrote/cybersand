@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "result": "PASS",
+  "engine": "4.7.stable.official.5b4e0cb0f",
+  "native_binary_sha256": "fcc50512b83120861e0e25388a7ee679a52461f5baf540816b38672055413111",
+  "actor_admission": {
+    "checks": 163,
+    "actual_physics_ticks": 288,
+    "canvas_presets": 7,
+    "principal_vessel_types": 5,
+    "historical_extent": [
+      384,
+      256
+    ],
+    "real_rigid_bodies_per_session": 5,
+    "constructed_and_retired_sessions": 12,
+    "bounded_effects_far_x": 8000,
+    "log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)\nGodot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5\n"
+  },
+  "native_admission": {
+    "checks": 23,
+    "principal_extent": [
+      8192,
+      1024
+    ],
+    "resident_chunks_with_halo": 660,
+    "actual_native_ticks": 1,
+    "log": "PIXELBOATS_CANVAS_ADMISSION PASS checks=23 presets=7 principal_native_ticks=1 width=8192 height=1024 chunks=660 scope=construction_and_initial_schedule_not_voyage\n"
+  },
+  "source_sha256": {
+    "godot/tests/test_pixelboats_actor_canvas.gd": "fd556e8f22d3bdaf86ef7e3852fd7f7e7e2c80ca8f49e44a17b0f39f0d7e6ffd",
+    "native/tests/test_pixelboats_canvas_admission.cpp": "3946d880fd68ec4e7c9169478756a950b42c6d3b80796057ab82c0ce4b1b7b28",
+    "godot/scripts/physical_actor_session.gd": "1cb1dac9f2df6b411e4f30ed34c790cb7515837cfb95216faffb238484f396aa",
+    "godot/scripts/physical_actor_effects.gd": "b500482f054bc65dacedb0a598e2a341dcdef9968bf242b9da74980bc4b0c688",
+    "godot/scripts/actor_rig_effects.gd": "ecc03c0d965657d666b2461c78e1617af28430ad660f6352554db1d9633c39c8",
+    "native/include/cybersand/prepared_setup_identity.hpp": "5d1283cd90dc01435fa15d926cf1ccdc15cd40405bf860363c6f605564085cad",
+    "native/include/cybersand/water_normalization.hpp": "c1926f5bdb953f6d3164d5511173e141afb3e4cc82973ec09c31314662f998cf",
+    "native/include/cybersand/pressure_setup_capacity.hpp": "3800a6d13e8dd39c4e3ae90b3a2ce891467e67e5bb7f4f342ccdc46be60c78b8",
+    "native/include/cybersand/workbench_authoring_patch.hpp": "b26a6be7faadbe85ff3600c2c63ceceff75855d76aefacea24e6df6686bb8e8c",
+    "godot/native_extension/cyber_prepared_liquid_world.hpp": "fa8f3c2bf4bceab5de3a8cc1260a4e601ef3abc42dfc155542f00d6a8f83f254"
+  },
+  "limitations": [
+    "Actual Rapier actors at all far-end positions; no cellular sea or end-to-end voyage in this focused test.",
+    "Bounded effect adapter is explicitly sparse; separate native principal witness checks actual cellular edits.",
+    "Native admission runs one real tick; sustained populated performance and full voyage have separate witnesses.",
+    "Linux diagnostic evidence; physical Windows acceptance pending."
+  ]
+}

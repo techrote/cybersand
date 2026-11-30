@@ -49,6 +49,12 @@ func pure_witnesses() -> void:
 	check(slack.force==Vector2.ZERO and slack.load==0.0,"unilateral tether permits slack")
 	check(Vector2(taut.force).is_finite() and taut.load>0.0 and taut.load<=3500.0,"taut tether gives bounded physical force")
 	check(broken.broken and broken.force==Vector2.ZERO,"deliberate overload breaks rather than locking pose")
+	var retained: Dictionary={"anchor_state":"stowed","drogue_state":"stowed","anchor_point":[0.0,0.0],"anchor_length":0.0,"drogue_length":0.0,"detached_parts":[1],"kick_cooldown":0.0}
+	check(Gear.valid_state(retained),"older equipment state remains admitted")
+	retained.detached_grace_elapsed=[0.2]
+	check(Gear.valid_state(retained),"bounded release grace is persistable")
+	retained.detached_grace_elapsed=[0.21]
+	check(not Gear.valid_state(retained),"invalid grace cannot mutate restored equipment")
 
 func actor(mass: float=1.0,position: Vector2=Vector2(104,86),angle: float=0.0) -> Dictionary:
 	var result:=super.actor(mass,position,angle)
@@ -170,6 +176,93 @@ func flooding_witnesses() -> void:
 	check(float(recovered.water_mass)<water_mass,"bilge expels owned Water and reduces actual vessel mass")
 	metrics.flooding={"before":flooded,"after":recovered}
 
+func live_parameter_witness() -> void:
+	if session!=null:
+		session.close()
+		session.free()
+		session=null
+	var rejected:=Session.new()
+	host.add_child(rejected)
+	check(not rejected.configure([actor(28.0)],host.get_world_2d().space,11),"dry near-capacity hull is refused before future ballast or flooding could exceed native mass")
+	rejected.close()
+	rejected.free()
+	if not start_boat(1.0,Vector2(104,16)): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var body: RigidBody2D=rig.bodies()[0]
+	var original_mass: float=body.mass
+	check(rig.set_pixelboat_parameters({"base_gravity_multiplier":0.5,"angular_damping":0.75,"anchor_offset_x":6.0,"anchor_offset_y":-2.0}),"bounded independent laboratory parameters admitted")
+	if not steps(8): return
+	check(rig.pixelboat_state().gravity_multiplier==0.5 and body.mass==original_mass,"persistent neutral weight changes force balance without mass change")
+	check(is_equal_approx(body.angular_damp,0.75),"live angular damping reaches the real Rapier body property")
+	var attachment: Vector2=Vector2(rig._definition.boat_equipment.anchor_attachment)+Vector2(6,-2)
+	check(rig.pixelboat_state().anchor_attachment==attachment,"tether uses the edited actual local attachment")
+	var settings: Dictionary=rig.pixelboat_state().parameters
+	check(not rig.set_pixelboat_parameters({"angular_damping":NAN,"base_gravity_multiplier":2.0}) and rig.pixelboat_state().parameters==settings,"invalid parameter candidate cannot partially change force settings")
+	check(session.submit_workbench_action(101,{"move":Vector2.UP,"boat":{"pump":true,"brace":true}},{"q":false,"e":false,"s":false,"boost":false},false),"invalid cadence trial admits a held control lease")
+	session.advance(DT)
+	check(PhysicsServer2D.body_get_constant_force(body.get_rid())!=Vector2.ZERO,"trial installs an actual pending weight force")
+	session.advance(NAN)
+	check(session.last_error=="boat_invalid_cadence" and rig._boat_controller.gravity_multiplier==0.5,"invalid cadence revokes held controls to configured neutral")
+	for part: RigidBody2D in rig.bodies():
+		check(PhysicsServer2D.body_get_constant_force(part.get_rid())==Vector2.ZERO and PhysicsServer2D.body_get_constant_torque(part.get_rid())==0.0,"invalid cadence clears every actual unconsumed apparatus force")
+	session.set_suspended(true)
+	var legacy:=rig.export_pixelboat_state()
+	for key: String in ["base_gravity_multiplier","angular_damping","anchor_offset_x","anchor_offset_y"]: legacy.parameters.erase(key)
+	check(rig.restore_pixelboat_state(legacy),"older persisted vessel settings without new optional keys remain admitted")
+	check(rig._boat_controller.gravity_multiplier==1.0 and is_equal_approx(body.angular_damp,0.04),"older state restores explicit defaults without inheriting newer transient tuning")
+	check(rig.set_pixelboat_parameters({"base_gravity_multiplier":0.5}),"configured neutral remains editable while paused")
+	session.set_suspended(false)
+	if not steps(4,{"boat":{"pump":true,"unweight":true}}): return
+	check(rig.pixelboat_state().gravity_multiplier==0.5,"simultaneous held modifiers return configured neutral weight")
+
+func retrieval_witness() -> void:
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	check(rig.set_pixelboat_parameters({"anchor_mode":"physical"}),"retrieval selects actual anchor body")
+	if not pulse("anchor") or not pulse("drogue") or not steps(180): return
+	check(rig.physical_joint_count()==4 and rig._detached.size()==2,"deployed apparatus removes exactly four stow joints")
+	if not pulse("anchor") or not pulse("drogue") or not steps(180): return
+	var state: Dictionary=rig.pixelboat_state()
+	check(state.anchor_state=="stowed" and state.drogue_state=="stowed" and rig.physical_joint_count()==8 and rig._detached.is_empty(),"both devices retrieve to eight real joints")
+	var equipment: RefCounted=rig._boat_runtime.equipment
+	for part: int in [3,4]:
+		var distance: float=equipment._pose(part).origin.distance_to(equipment._pose(0)*Vector2(rig._part_defs[part].offset))
+		check(distance<=5.1,"retrieved device lies within physical stow tolerance")
+	session.set_suspended(true)
+	var retained: Array=session._retained_parts(0)
+	check(rig.restore_pixelboat_state(rig.export_pixelboat_state()),"retrieved apparatus reconstructs persisted stow joints")
+	check(retained==session._retained_parts(0) and rig.physical_joint_count()==8,"stow restore preserves all real poses and velocities")
+	session.set_suspended(false)
+	if not steps(60): return
+	check(rig.physical_joint_count()==8 and rig._detached.is_empty(),"reconstructed stow joints remain stable")
+	if not pulse("drop") or not steps(30) or not pulse("anchor") or not steps(90) or not pulse("anchor") or not steps(180): return
+	check(rig.pixelboat_state().anchor_state=="stowed" and rig.physical_joint_count()==6,"anchor can retrieve with an already detached physical payload")
+	check(not rig.bodies()[3].get_collision_exceptions().has(rig.bodies()[1]) and not rig.bodies()[1].get_collision_exceptions().has(rig.bodies()[3]),"restow does not permanently hide collisions with a mature detached payload")
+	var saved: Dictionary=rig.export_pixelboat_state()
+	check(saved.equipment.detached_grace_elapsed==[0.2],"save records expired release grace without unbounded history")
+
+func full_flood_recovery_witness() -> void:
+	chosen_model=&"pixelboat_flood_test"
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	var dry: Dictionary=rig.pixelboat_state()
+	var quantity: int=int(world.get_wave_flow_status().water_quantity)
+	check(rig.set_pixelboat_parameters({"ballast":0.5,"valve_mask":3,"ingress_per_second":32.0}),"known ballast and both real valves configured")
+	if not steps(600): return
+	var full: Dictionary=rig.pixelboat_state()
+	check(int(full.flooding.quantity)==int(full.flooding.capacity) and absf(float(full.water_mass)-3.36)<0.0001,"actual cellular compartments completely flood")
+	check(int(world.get_wave_flow_status().water_quantity)+int(full.flooding.quantity)==quantity,"moving full vessel conserves external plus internal integer Water")
+	check(full.position.y>dry.position.y+25.0 and full.linear_velocity.y>2.0,"full flooding causes actual loss of buoyant equilibrium")
+	check(absf(float(full.attached_mass)-float(dry.attached_mass)-0.5-float(full.water_mass))<0.0001,"full assembly mass counts Water and apparatus once")
+	check(rig.set_pixelboat_parameters({"valve_mask":0,"bilge":true,"bilge_per_second":64.0}),"sunk vessel starts bilge recovery")
+	if not steps(360): return
+	var recovered: Dictionary=rig.pixelboat_state()
+	check(recovered.flooding.quantity==0 and recovered.water_mass==0.0 and not rig.pixelboat_owns_water(),"bilge returns all owned Water")
+	check(int(world.get_wave_flow_status().water_quantity)==quantity,"full bilge recovery conserves exact quantity")
+	check(recovered.position.y<full.position.y-20.0 and recovered.position.y<110.0,"bilge alone restores flotation without pose reset")
+	metrics.full_flood={"dry_y":dry.position.y,"full_y":full.position.y,"full_vy":full.linear_velocity.y,"full_mass":full.attached_mass,"quantity":full.flooding.quantity,"water_mass":full.water_mass,"recovered_y":recovered.position.y}
+	chosen_model=Boat.ID
+
 func delayed_loading_witness() -> void:
 	if not start_boat() or not steps(180): return
 	var rig: CyberPhysicalActorRig=session._rigs[0]
@@ -233,6 +326,36 @@ func compound_witness() -> void:
 		"initial_body_count":5,"final_body_count":rig.bodies().size(),"initial_joints":initial_joints,
 		"final_joints":rig.physical_joint_count(),"final":rig.pixelboat_state()}
 
+func multiple_vessel_witness() -> void:
+	if session!=null:
+		session.close()
+		session.free()
+	world=ClassDB.instantiate(&"CyberNativeCellWorld")
+	session=Session.new()
+	host.add_child(session)
+	var second: Dictionary=actor(1.0,Vector2(230,86))
+	second.instance_id=102
+	if not check(session.configure([actor(),second],host.get_world_2d().space,11),"two actual equipped vessels share the existing physical owner"): return
+	var sample:=session.pack_workbench_sample()
+	check(sample.bodies.size()==10 and sample.states.size()==20*17,"two vessels charge ten actual bodies and twenty proxies")
+	if not check(prepare(sample),"native admits both real vessel compounds"): return
+	session.bridge.queue_hard_surface_chunk_snapshot(world.get_hard_surface_chunk_rectangles())
+	session.bridge.process_hard_surface_collider_budget(256,0)
+	for tick: int in 360:
+		var action: Dictionary={"move":Vector2.DOWN if tick>90 else Vector2.ZERO,"boat":{"drop":tick==160}}
+		if not session.submit_workbench_action(102,action,{"q":false,"e":false,"s":false,"boost":false},false):
+			check(false,"second vessel control lease"); return
+		if not real_step({"move":Vector2.UP if tick>90 else Vector2.ZERO,"boat":{"pump":tick<60,"drop":tick==120}}): return
+		if tick==30:
+			check(session._rigs[0].pixelboat_state().gravity_multiplier>2.0 and session._rigs[1].pixelboat_state().gravity_multiplier==1.0,"Pump remains vessel-specific with another active vessel")
+		for body: RigidBody2D in session._rigs[1].bodies():
+			var pose: Transform2D=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var velocity: Vector2=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
+			if not pose.origin.is_finite() or not velocity.is_finite(): check(false,"second assembly remains finite"); return
+	check(session.bodies().size()==10 and session._rigs[0].physical_joint_count()==6 and session._rigs[1].physical_joint_count()==6,"both released payloads remain in the bounded shared physical roster")
+	check(session._rigs[0].pixelboat_state().payload_count==1 and session._rigs[1].pixelboat_state().payload_count==1,"payload inventories remain independent")
+	metrics.multiple_vessels={"semantic_steps":360,"bodies":10,"proxies":20,"remaining_joints":12}
+
 func lifecycle_witnesses() -> void:
 	for model: StringName in Boat.IDS:
 		chosen_model=model
@@ -258,10 +381,14 @@ func run() -> void:
 	host=Node2D.new()
 	root.add_child(host)
 	if failures==0: control_witnesses()
+	if failures==0: live_parameter_witness()
 	if failures==0: equipment_witnesses()
 	if failures==0: flooding_witnesses()
+	if failures==0: full_flood_recovery_witness()
+	if failures==0: retrieval_witness()
 	if failures==0: delayed_loading_witness()
 	if failures==0: compound_witness()
+	if failures==0: multiple_vessel_witness()
 	if failures==0: lifecycle_witnesses()
 	if session!=null:
 		session.close()
@@ -276,5 +403,3 @@ func run() -> void:
 	print("PIXELBOATS_RENAISSANCE_METRICS ",JSON.stringify(plain(metrics)))
 	print("PIXELBOATS_RENAISSANCE_MECHANICS: %d checks, %d failures, %d semantic steps" % [checks,failures,semantic_steps])
 	quit(1 if failures else 0)
-
-

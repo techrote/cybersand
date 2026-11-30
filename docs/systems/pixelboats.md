@@ -202,6 +202,9 @@ Unweight re-entry, anchored thrust, overload, ballast redistribution, payload
 release, drogue stability, progressive flooding, bilge recovery and compound
 excitation. Scheduling uses actual physical ticks; skipped ticks are recorded.
 Reset the world and equipment for comparable repeated experiments.
+The flooding and recovery presets explicitly add 0.5 ballast. Select the Flooding
+Test Vessel to examine sinking; a vessel whose full displacement still supports
+its flooded mass is not expected to sink merely because a compartment is full.
 
 The panel exposes bounded control, tether, ballast, trim and transfer parameters,
 pause/step/speed controls, selectable overlays and a 900-sample history ring.
@@ -222,6 +225,12 @@ uses the existing prepared owner transaction for reopening. It resumes paused
 with held weight/Brace inputs neutral. Restore must not install reservoir water
 over an unrelated running World.
 
+The host adopts the saved native completed-tick boundary before continuing, while
+the new physical actor session begins a fresh local tick epoch. Absolute native
+and physical tick numbers therefore need not match after reopening. Exact cell
+quantities independently determine accepted Water mass, center of mass and
+inertia; a valid file checksum cannot authorize inconsistent loading fields.
+
 This is application continuation, not serialized Rapier solver caches or a promise
 of bit-identical future rigid-body trajectories. Existing persistent-area travel
 has its own narrower domain and must not infer support from the voyage format.
@@ -237,8 +246,13 @@ full-owner flooding witnesses. `test_pixelboats_large_world.gd` drives the real
 boat through ordinary input, paints the far edge and records measured progress,
 semantic ticks, region crossings and memory; route geometry tests are separate.
 `test_pixelboats_voyage.gd` saves a wet loaded vessel with released equipment,
-then launches a fresh Godot process to compare exact owned water, actual mass,
-all physical-part states, equipment topology and subsequent simulation.
+then a fresh Godot process compares exact owned water, actual mass, all
+physical-part states, equipment topology and subsequent simulation. The qualifier
+uses sequential `--voyage-create` and `--voyage-reopen` invocations so the creator
+has fully exited before restoration. Both original logs, native/source identity,
+file hashes and independent process-lifetime nonces bind that handoff. A
+well-formed file with deliberately inconsistent Water mass must leave the prior
+owners unchanged.
 
 The development session required recovery of unpublished source after an executor
 outage. Earlier passes do not qualify reconstructed or subsequently repaired

@@ -16,17 +16,36 @@ var phases: Array[Dictionary] = []
 var started := 0
 var path := ""
 var child_mode := false
+var create_only := false
 var fresh_process := false
 var child_result: Dictionary = {}
 var saved_native_tick := -1
 var saved_physical_tick := -1
+var saved_extent := Vector2i.ZERO
+var process_nonce := ""
+var parent_nonce := ""
+var parent_pid := -1
+var source_revision := ""
+var native_sha256 := ""
+var voyage_sha256 := ""
+var witness_sha256 := ""
 
 func _initialize() -> void:
 	started = Time.get_ticks_usec()
+	process_nonce = Crypto.new().generate_random_bytes(16).hex_encode()
+	source_revision = OS.get_environment("CYBERSAND_SOURCE_REVISION")
+	# Capture the loaded build identity before any lengthy world work. Another
+	# development process may atomically replace the disk library later.
+	var native_path := "res://addons/cybersand_native/bin/" + ("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")
+	native_sha256 = FileAccess.get_sha256(native_path)
 	var arguments := OS.get_cmdline_user_args()
 	var marker := arguments.find("--voyage-reopen")
 	if marker>=0 and marker+1<arguments.size():
 		child_mode = true
+		path = arguments[marker+1]
+	marker = arguments.find("--voyage-create")
+	if marker>=0 and marker+1<arguments.size():
+		create_only = true
 		path = arguments[marker+1]
 	run.call_deferred()
 
@@ -101,7 +120,7 @@ func read_voyage(source: String) -> Dictionary:
 func make_host() -> bool:
 	root.size=Vector2i(1920,1080)
 	set_meta("cybersand_feature","shared_workbench")
-	set_meta("cybersand_pixelboats_start","flooding_lab" if not child_mode else "mechanical_basin")
+	set_meta("cybersand_pixelboats_start","mechanical_basin")
 	host=load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
 	root.add_child(host)
@@ -122,10 +141,17 @@ func run() -> void:
 	await finish()
 
 func author_and_save() -> void:
+	# This witness isolates wet mechanical continuation. Principal-world size,
+	# native state and traversal have separate explicit large-world witnesses.
+	var selected: bool = ui.pixelboats.load_scene("flooding_lab",{},Vector2i(512,512))
+	if not check(selected,"select compact Flooding Lab through ordinary UI / "+str(ui.message)): return
+	if not await until(installed,"compact flooding owners acknowledged"): return
+	rig=ui.pixelboats.selected_rig()
 	var directory := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")
 	if directory.is_empty(): directory=OS.get_cache_dir().path_join("cybersand-pixelboats-voyage-"+str(OS.get_process_id()))
+	if not path.is_empty(): directory=path.get_base_dir()
 	DirAccess.make_dir_recursive_absolute(directory)
-	path=directory.path_join("wet-voyage.cyboat")
+	if path.is_empty(): path=directory.path_join("wet-voyage.cyboat")
 	check(rig.set_pixelboat_parameters({"valve_mask":0,"bilge":false,"ingress_per_second":32.0,"bilge_per_second":32.0,
 		"anchor_mode":"laboratory","ballast":0.5,"trim":-0.35}),"bounded ballast, trim and flood configuration")
 	if not check(ui.toggle_pause(),"Play ordinary Flooding Lab"): return
@@ -154,8 +180,14 @@ func author_and_save() -> void:
 	if packet.is_empty(): return
 	saved_native_tick=int(packet.capsule.completed_tick)
 	saved_physical_tick=int(packet.physical_tick)
+	saved_extent=packet.extent
 	state=rig.pixelboat_state()
-	var expected := {"pid":OS.get_process_id(),"hull_mass":state.hull_mass,"inertia":state.inertia,
+	check(not rig._parts[1].get_collision_exceptions().has(rig._parts[0]) \
+		and not rig._parts[0].get_collision_exceptions().has(rig._parts[1]),"mature released payload has ordinary hull collision before save")
+	voyage_sha256 = FileAccess.get_sha256(path)
+	var expected := {"pid":OS.get_process_id(),"process_nonce":process_nonce,
+		"source_revision":source_revision,"native_sha256":native_sha256,"voyage_sha256":voyage_sha256,
+		"saved_native_tick":saved_native_tick,"saved_extent":saved_extent,"hull_mass":state.hull_mass,"inertia":state.inertia,
 		"center_of_mass_local":state.center_of_mass_local,"attached_mass":state.attached_mass,
 		"body_count":host.physical_actor_session.bodies().size(),"joint_count":rig.physical_joint_count(),
 		"quantity":int(packet.capsule.flooding.quantity),"saved_physical_tick":physics_tick()}
@@ -163,7 +195,10 @@ func author_and_save() -> void:
 	if not check(file!=null,"write independent process expectation"): return
 	file.store_buffer(var_to_bytes(expected))
 	file.close()
+	witness_sha256 = FileAccess.get_sha256(path+".witness")
+	packet.clear()
 	await release_host()
+	if create_only: return
 	var output: Array = []
 	var arguments := PackedStringArray(["--headless","--path",ProjectSettings.globalize_path("res://"),
 		"--script","res://tests/test_pixelboats_voyage.gd","--","--voyage-reopen",path])
@@ -185,12 +220,43 @@ func reopen() -> void:
 	if packet.is_empty(): return
 	saved_native_tick=int(packet.capsule.completed_tick)
 	saved_physical_tick=int(packet.physical_tick)
+	saved_extent=packet.extent
 	var file := FileAccess.open(path+".witness",FileAccess.READ)
 	if not check(file!=null,"parent expectation file available"): return
 	var expected: Dictionary = bytes_to_var(file.get_buffer(file.get_length()))
 	file.close()
-	fresh_process=int(expected.get("pid",OS.get_process_id()))!=OS.get_process_id()
-	check(fresh_process,"new operating-system process")
+	parent_pid = int(expected.get("pid",-1))
+	parent_nonce = str(expected.get("process_nonce",""))
+	# A PID can be reused after a process exits, especially across isolated
+	# executor namespaces. The external qualifier also requires two successful
+	# sequential process receipts; this nonce binds their independent runtimes.
+	fresh_process = parent_nonce.length()==32 and process_nonce!=parent_nonce
+	check(fresh_process,"independent process lifetime nonce")
+	voyage_sha256 = FileAccess.get_sha256(path)
+	witness_sha256 = FileAccess.get_sha256(path+".witness")
+	check(voyage_sha256==str(expected.get("voyage_sha256","")),"original voyage bytes match creator witness")
+	check(source_revision==str(expected.get("source_revision","")),"same recorded source revision across processes")
+	check(not native_sha256.is_empty() and native_sha256==str(expected.get("native_sha256","")),"same actual native runtime across processes")
+	check(saved_native_tick==int(expected.get("saved_native_tick",-1)) and saved_physical_tick==int(expected.get("saved_physical_tick",-1)),"saved owner clocks match independent witness")
+	check(saved_extent==expected.get("saved_extent",Vector2i.ZERO),"saved canvas matches independent witness")
+	# A valid checksum and matching public loading fields cannot authorize
+	# mass that disagrees with the actual native compartment cells.
+	var malformed := packet.duplicate(true)
+	malformed.capsule.flooding.owners[0].mass += 0.25
+	malformed.bodies[1].boat.flood_loading.mass += 0.25
+	var invalid_path := path+".invalid-loading.cyboat"
+	file=FileAccess.open(invalid_path,FileAccess.WRITE)
+	if not check(file!=null,"write well-formed but inconsistent loading fixture"): return
+	file.store_buffer(Voyage.encode(malformed))
+	file.close()
+	malformed.clear()
+	var prior_generation := int(host.last_uploaded_world_generation)
+	var prior_extent: Vector2i = host.world_extent
+	var prior_mass := float(ui.body_state(1).mass)
+	check(ui.pixelboats.persistence.request_open(invalid_path),"loading-corrupt file reaches native prepared validation")
+	if not await until(func() -> bool: return ui.pixelboats.persistence.last_report.get("status")=="failed","native derived-loading rejection completes"): return
+	check(int(host.last_uploaded_world_generation)==prior_generation and host.world_extent==prior_extent,"refused checkpoint retains existing native owner")
+	check(absf(float(ui.body_state(1).mass)-prior_mass)<0.0001,"refused checkpoint retains existing physical owner")
 	if not check(ui.pixelboats.persistence.request_open(path),"ordinary Open voyage admitted"): return
 	if not await until(func() -> bool: return str(ui.pixelboats.persistence.last_report.get("status","")) in ["restored","failed"],"prepared restore acknowledged"): return
 	if not check(ui.pixelboats.persistence.last_report.get("status")=="restored","voyage restored / "+str(ui.pixelboats.persistence.last_report)): return
@@ -211,6 +277,13 @@ func reopen() -> void:
 	var saved: Dictionary = packet.bodies.get(1,{})
 	check(rig.export_pixelboat_state().parameters==saved.boat.parameters,"all lab parameters restored")
 	check(rig.export_pixelboat_state().flood_settings==saved.boat.flood_settings,"valves and bilge configuration restored")
+	var saved_equipment: Dictionary = saved.boat.equipment
+	var restored_equipment: Dictionary = rig.export_pixelboat_state().equipment
+	check(saved_equipment.has("detached_grace_elapsed") and restored_equipment.has("detached_grace_elapsed"),"detached collision-grace state captured")
+	if saved_equipment.has("detached_grace_elapsed") and restored_equipment.has("detached_grace_elapsed"):
+		check(saved_equipment.detached_grace_elapsed==restored_equipment.detached_grace_elapsed,"release collision-grace elapsed time preserved")
+	check(not rig._parts[1].get_collision_exceptions().has(rig._parts[0]) \
+		and not rig._parts[0].get_collision_exceptions().has(rig._parts[1]),"mature released payload receives no new hull-collision immunity on reopen")
 	check(ui.pixelboats.navigation.visited==packet.visited,"navigation progress restored")
 	var parts: Array = host.physical_actor_session.capture_workbench_assembly(1).get("parts",[])
 	check(parts.size()==saved.parts.size(),"complete independent body roster restored")
@@ -253,9 +326,13 @@ func release_host() -> void:
 func finish() -> void:
 	var result := {"suite":"pixelboats_voyage","passed":failures.is_empty(),"checks":checks,"failures":failures,
 		"fresh_process":fresh_process,"child_mode":child_mode,"pid":OS.get_process_id(),"path":path,
+		"creation_only":create_only,
 		"elapsed_usec":Time.get_ticks_usec()-started,"native_tick":native_tick(),"physical_tick":physics_tick(),
 		"saved_native_tick":saved_native_tick,"saved_physical_tick":saved_physical_tick,
-		"source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"platform":OS.get_name(),
+		"saved_extent":[saved_extent.x,saved_extent.y],
+		"source_revision":source_revision,"native_sha256":native_sha256,"platform":OS.get_name(),
+		"voyage_sha256":voyage_sha256,"witness_sha256":witness_sha256,
+		"process_nonce":process_nonce,"parent_nonce":parent_nonce,"parent_pid":parent_pid,
 		"headless":DisplayServer.get_name()=="headless","phases":phases,"child":child_result,
 		"physical_windows_qualification":"pending"}
 	var encoded: Dictionary = Catalog._json_value(result)

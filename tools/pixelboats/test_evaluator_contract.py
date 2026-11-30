@@ -18,12 +18,24 @@ class QualificationEvidence(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.path = self.root / "qualification.json"
+        voyage = self.root / "wet-voyage.cyboat"
+        witness = self.root / "wet-voyage.cyboat.witness"
+        voyage.write_bytes(b"synthetic custody fixture; not runtime evidence")
+        witness.write_bytes(b"synthetic process expectations")
+        shared = {"passed":True,"checks":50,"failures":[],"saved_native_tick":333,
+            "saved_physical_tick":332,"saved_extent":[512,512],"voyage_sha256":qualify.sha(voyage),
+            "witness_sha256":qualify.sha(witness),"source_revision":"a"*40,"native_sha256":"b"*64}
+        created = {**shared,"creation_only":True,"child_mode":False,"fresh_process":False,"pid":11,"process_nonce":"1"*32}
+        reopened = {**shared,"creation_only":False,"child_mode":True,"fresh_process":True,
+            "pid":22,"parent_pid":11,"process_nonce":"2"*32,"parent_nonce":"1"*32,"native_tick":453,"physical_tick":120}
         text = {
+            "test_pixelboats_actor_canvas": "PIXELBOATS_ACTOR_CANVAS PASS checks=163 actual_physics_ticks=288 ordinary_canvas_presets=7 principal_vessel_types=5\n",
             "test_pixelboats_hydro_geometry": "PIXELBOATS_HYDRO_GEOMETRY: 50 checks, 0 failures\n",
             "test_pixelboats_rectangle_sweep": "PIXELBOATS_RECTANGLES PASS checks=1000\n",
             "test_pixelboats_large_world_native": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=2000 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true\n",
             "test_pixelboats_flooding_workbench": 'PIXELBOATS_FLOODING_WORKBENCH_RESULT {"passed":true,"checks":50,"failures":[]}\n',
-            "test_pixelboats_voyage": 'PIXELBOATS_VOYAGE_RESULT {"passed":true,"checks":50,"failures":[],"fresh_process":true}\n',
+            "test_pixelboats_voyage_create": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(created)+"\n",
+            "test_pixelboats_voyage": "PIXELBOATS_VOYAGE_RESULT "+json.dumps(reopened)+"\n",
             "test_pixelboats_canvas_contract": "PIXELBOATS_CANVAS PASS assertions=47\n",
             "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true\n",
             "test_pixelboats_renaissance_contracts": "{\"suite\":\"pixelboats_renaissance_contracts\",\"checks\":100,\"failures\":0}\n",
@@ -37,7 +49,9 @@ class QualificationEvidence(unittest.TestCase):
             "test_pixelboats_workbench": 'PIXELBOATS_WORKBENCH_RESULT {"checks":128,"failures":[],"passed":true,"headless":false}\n',
         }
         self.report = {"schema":"cybersand-pixelboats-qualification-v1", "status":"passed",
-            "development":False,"completed":True,"results":[]}
+            "development":False,"completed":True,"results":[],"source_commit":"a"*40,"native_sha256":"b"*64,
+            "voyage_artifacts":{"voyage":{"path":voyage.name,"sha256":qualify.sha(voyage)},
+                                "witness":{"path":witness.name,"sha256":qualify.sha(witness)}}}
         for name, output in text.items():
             log = self.root / (name + ".log")
             log.write_text(output)
@@ -115,6 +129,23 @@ class QualificationEvidence(unittest.TestCase):
             ("test_pixelboats_workbench",'PIXELBOATS_WORKBENCH_RESULT {"checks":1,"passed":true,"failures":["force missing"]}\n'),
             ("test_pixelboats_worker","PIXELBOATS_WORKER: 23 checks, 0 failures\n"*2)):
             with self.subTest(name=name),self.assertRaises(ValueError):qualify.completion(name,text)
+
+    def test_voyage_requires_creator_process(self):
+        self.report["results"] = [row for row in self.report["results"] if row["name"] != "test_pixelboats_voyage_create"]
+        self.refused()
+
+    def test_voyage_original_handoff_bytes_are_required(self):
+        (self.root / "wet-voyage.cyboat").write_bytes(b"different saved state")
+        self.refused()
+
+    def test_rehashed_voyage_from_another_runtime_refuses(self):
+        row = next(row for row in self.report["results"] if row["name"] == "test_pixelboats_voyage")
+        receipt = dict(row["completion"], native_sha256="c"*64)
+        output = "PIXELBOATS_VOYAGE_RESULT "+json.dumps(receipt)+"\n"
+        log = self.root / row["log"]
+        log.write_text(output)
+        row.update(log_sha256=qualify.sha(log), completion=qualify.completion(row["name"],output))
+        self.refused()
 
 
 class SealedExtraction(unittest.TestCase):

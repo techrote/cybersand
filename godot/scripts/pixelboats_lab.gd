@@ -13,8 +13,8 @@ const PRESETS := [
 	{"id":"ballast_redistribution","label":"Ballast Redistribution","help":"Move real ballast fore and aft and measure changing equilibrium."},
 	{"id":"payload_release","label":"Payload Release","help":"Reset with both payloads attached. Two normal Drop actions release physical bodies."},
 	{"id":"drogue_stability","label":"Drogue Stability","help":"Reset with drogue stowed. Compare forward and reverse motion before and after deployment."},
-	{"id":"progressive_flooding","label":"Progressive Flooding","help":"Open one valve then both. Only actual external Water can enter the compartments."},
-	{"id":"flooding_recovery","label":"Flooding Recovery","help":"Flood the actual compartments, close valves and pump owned Water into the world."},
+	{"id":"progressive_flooding","label":"Progressive Flooding","help":"Set 0.5 ballast, open one valve then both. Select Flooding Test Vessel for sinking; only real external Water enters."},
+	{"id":"flooding_recovery","label":"Flooding Recovery","help":"Select Flooding Test Vessel for sinking. Set 0.5 ballast, flood actual compartments, close valves and bilge Water back to the world."},
 	{"id":"compound_excitation","label":"Compound Excitation","help":"Reset equipment. Combine normal thrust, weight changes, Brace, tether, payload and flooding."},
 ]
 const CSV_FIELDS := ["physics_tick","native_tick","elapsed_seconds","x","y","vx","vy","angular_velocity","attitude","mass","inertia","effective_weight","buoyancy_force_estimate","anchor_load","drogue_load","water_quantity","water_mass","render_fps","simulation_ms"]
@@ -131,11 +131,13 @@ func start(id: String, physics_tick: int) -> bool:
 			_movement(780,Vector2.ZERO)
 		"progressive_flooding":
 			_end = 1800
+			_parameters(0,{"ballast":0.5})
 			_parameters(120,{"valve_mask":1,"ingress_per_second":12.0})
 			_parameters(780,{"valve_mask":3})
 			_parameters(1620,{"valve_mask":0})
 		"flooding_recovery":
 			_end = 1560
+			_parameters(0,{"ballast":0.5})
 			_parameters(60,{"valve_mask":3,"ingress_per_second":16.0,"bilge_per_second":24.0})
 			_parameters(720,{"valve_mask":0,"bilge":true})
 			_parameters(1440,{"bilge":false})

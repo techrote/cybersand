@@ -635,6 +635,13 @@ $(BUILD_DIR)/test_workbench_canvas: native/tests/test_workbench_canvas.cpp nativ
 workbench-canvas-test: $(BUILD_DIR)/test_workbench_canvas
 	./$(BUILD_DIR)/test_workbench_canvas
 
+.PHONY: pixelboats-canvas-admission-test
+$(BUILD_DIR)/test_pixelboats_canvas_admission: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_pixelboats_canvas_admission.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(SIMULATION_SOURCES) native/tests/test_pixelboats_canvas_admission.cpp -o $@
+
+pixelboats-canvas-admission-test: $(BUILD_DIR)/test_pixelboats_canvas_admission
+	./$(BUILD_DIR)/test_pixelboats_canvas_admission
+
 # CYPS6 preserves Wave continuation, sparse scheduling and exact Water.
 .PHONY: wave-checkpoint-test wave-checkpoint-sanitize
 $(BUILD_DIR)/test_wave_checkpoint: $(SIMULATION_SOURCES) $(CORE_HEADERS) native/tests/test_wave_checkpoint.cpp | $(BUILD_DIR)

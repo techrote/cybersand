@@ -7,13 +7,17 @@ const Plot = preload("res://scripts/pixelboats_plot.gd")
 const Overlay = preload("res://scripts/pixelboats_overlay.gd")
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 const VESSEL_FIELDS: Array = [
+	["base_gravity_multiplier","Neutral weight ×",0.1,4,0.05,1],
 	["pump_multiplier","Pump ×",1,4,0.05,2.5],["unweight_multiplier","Unweight ×",0.1,1,0.05,0.2],
 	["gravity_ramp","Weight ramp / s",0.1,30,0.5,10],["thrust_multiplier","Thrust ×",0,3,0.05,1],
 	["throttle_slew","Throttle response",0.25,10,0.05,2.4],["steering_torque","Steering torque",0,12000,50,3200],
 	["ballast","Ballast mass",0,12,0.1,0],["trim","Fore / aft trim",-1,1,0.05,0],
+	["angular_damping","Hull angular damping",0,4,0.01,0.04],
 	["brace_damping","Brace damping",0,12,0.1,3.5],["kick_impulse","Kick impulse",0,200,1,42],
 	["kick_cooldown","Kick cooldown / s",0.1,10,0.1,0.8]]
 const TETHER_FIELDS: Array = [
+	["anchor_offset_x","Anchor fore / aft offset",-24,24,0.5,0],
+	["anchor_offset_y","Anchor vertical offset",-12,12,0.5,0],
 	["tether_length","Length",4,300,1,36],["tether_slack","Slack",0,100,1,4],
 	["tether_stiffness","Stiffness",1,1200,5,180],["tether_damping","Damping",0,150,1,28],
 	["tether_max_force","Force limit",50,12000,50,3500],["break_threshold","Break threshold / 0 disables",0,20000,100,5000],
@@ -108,7 +112,7 @@ func _build() -> void:
 	var body := _tab(tabs,"Vessel")
 	_caption(body,"Weight controls change force; ballast and flooding change inertial mass.",16)
 	_fields(body,VESSEL_FIELDS)
-	_caption(body,"Apply while paused or live. Accepted changes take effect at the next physical step. The runtime validates vessel capacity and mass properties. Pump + Unweight together request neutral effective weight.")
+	_caption(body,"Apply while paused or live. Accepted changes take effect at the next physical step. Neutral weight, Pump and Unweight are absolute vessel-gravity multipliers; holding both returns to the configured neutral weight. They preserve inertial mass. Hull angular damping is separate from held Brace.")
 	row = _row(body)
 	_button(row,"Apply vessel parameters",apply_fields)
 	_button(row,"Restore vessel defaults",reset_defaults)
@@ -116,7 +120,7 @@ func _build() -> void:
 	anchor_mode = OptionButton.new()
 	wb._picker(_row(body),anchor_mode,["Laboratory tether","Physical anchor"])
 	_fields(body,TETHER_FIELDS)
-	_caption(body,"X deploys or retrieves the selected anchor mode. C deploys or retrieves the wet drag body. Tethers can become slack, load and break; no vessel is frozen.")
+	_caption(body,"X deploys or retrieves the selected anchor mode. Attachment offsets are hull-local cells from its authored fitting. C deploys or retrieves the wet drag body. Tethers can become slack, load and break. The finite roster carries two physical payloads; replenish them by restoring the world start.")
 	_button(_row(body),"Apply constraint parameters",apply_fields)
 	body = _tab(tabs,"Flooding")
 	row = _row(body)
