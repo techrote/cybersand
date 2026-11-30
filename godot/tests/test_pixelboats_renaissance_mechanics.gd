@@ -18,8 +18,14 @@ func pure_witnesses() -> void:
 	var rotation: float=0.4
 	var shifted:=MassModel.transition(left,right,velocity,angular,rotation)
 	var momentum: Vector2=float(left.mass)*velocity
-	var angular_momentum: float=float(left.inertia)*angular+Vector2(left.center_of_mass_local).rotated(rotation).cross(momentum)
-	check(Vector2(shifted.linear_momentum).distance_to(momentum)<0.0001 and absf(float(shifted.angular_momentum_about_hull_origin)-angular_momentum)<0.0001,"internal mass motion preserves linear and angular momentum")
+	var angular_momentum: float=float(left.inertia)*angular
+	check(Vector2(shifted.linear_momentum).distance_to(momentum)<0.0001 and absf(float(shifted.spin_angular_momentum)-angular_momentum)<0.0001,"internal mass-map redistribution preserves linear and COM spin angular momentum")
+	var boost:=Vector2(200,-150)
+	var boosted:=MassModel.transition(left,right,velocity+boost,angular,rotation)
+	check(absf(float(boosted.angular_velocity)-float(shifted.angular_velocity))<0.0001 and Vector2(boosted.linear_velocity).distance_to(Vector2(shifted.linear_velocity)+boost)<0.0001,"internal redistribution is Galilean invariant under coasting")
+	var flowing:=MassModel.transition(left,left,velocity,angular,rotation,3.0,3.0,Vector2(-10,5),Vector2(-7,2),Vector2(6,1))
+	var flowing_boosted:=MassModel.transition(left,left,velocity+boost,angular,rotation,3.0,3.0,Vector2(-10,5)+boost,Vector2(-7,2),Vector2(6,1))
+	check(absf(float(flowing.angular_velocity)-float(flowing_boosted.angular_velocity))<0.0001 and Vector2(flowing_boosted.linear_velocity).distance_to(Vector2(flowing.linear_velocity)+boost)<0.0001,"simultaneous ingress and bilge are Galilean invariant")
 	var flooded:=MassModel.properties(3.5,700.0,1.2,Vector2(-8,2),{"mass":2.0,"center_of_mass_local":Vector2(-7,1),"inertia":12.0})
 	check(is_equal_approx(flooded.mass,left.mass+2.0) and flooded.center_of_mass_local.x<left.center_of_mass_local.x,"asymmetric real Water loading changes mass and COM")
 	var exchanged:=MassModel.transition(left,left,Vector2(20,0),0.0,0.0,20.0,20.0,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO)
@@ -109,10 +115,13 @@ func control_witnesses() -> void:
 	check(session.observation(0).velocity.x>2.0,"normal forward thrust moves actual equipped vessel")
 	if not steps(90,{"move":Vector2.DOWN}): return
 	check(session.observation(0).boat.throttle<0.0,"reverse authority is actual force demand")
-	if not steps(20,{"move":Vector2.RIGHT}): return
+	# An airborne trial isolates angular damping from wave and contact torque.
+	# The normal rough-water compound witness separately exercises Brace there.
+	if not start_boat(1.0,Vector2(104,16)) or not steps(20,{"move":Vector2.RIGHT}): return
 	var spin: float=absf(session.observation(0).angular_velocity)
-	if not steps(30,{"boat":{"brace":true}}): return
-	check(absf(session.observation(0).angular_velocity)<spin+0.1,"Brace damps actual angular motion")
+	if not steps(24,{"boat":{"brace":true}}): return
+	var braced_spin: float=absf(session.observation(0).angular_velocity)
+	check(spin>0.1 and braced_spin<spin*0.9 and braced_spin>0.0001,"Brace dissipates actual free angular motion without locking orientation")
 
 func equipment_witnesses() -> void:
 	if not start_boat() or not steps(180): return
@@ -160,6 +169,44 @@ func flooding_witnesses() -> void:
 	var recovered: Dictionary=rig.pixelboat_state()
 	check(float(recovered.water_mass)<water_mass,"bilge expels owned Water and reduces actual vessel mass")
 	metrics.flooding={"before":flooded,"after":recovered}
+
+func delayed_loading_witness() -> void:
+	if not start_boat() or not steps(180): return
+	var rig: CyberPhysicalActorRig=session._rigs[0]
+	check(rig.set_pixelboat_parameters({"valve_mask":1,"ingress_per_second":32.0}),"lag witness opens actual inlet")
+	var accepted_hull: int=0
+	for iteration: int in 120:
+		if not session.submit_workbench_action(101,{"move":Vector2.ZERO,"effort":1.0,"boat":{}},{"q":false,"e":false,"s":false,"boost":false},false):
+			check(false,"lag witness control lease"); return
+		session.advance(DT)
+		var sample:=session.pack_workbench_sample()
+		if not world.prepare_workbench_coupling(sample.states,sample.geometry,sample.bodies,sample.session,sample.epoch,true):
+			check(false,"lag witness native sample"); return
+		world.water_driver_before_tick()
+		if not world.simulation_tick(): check(false,"lag witness semantic tick"); return
+		var packet: Dictionary=world.workbench_coupling_results()
+		# Emulate an outstanding worker receipt while the main-thread owner
+		# installs a parameter change through the same runtime mass subsystem.
+		check(rig.set_pixelboat_parameters({"ballast":1.5,"trim":-0.6+iteration*0.01}),"lag witness parameter edit")
+		rig._boat_runtime._apply_loading()
+		session.apply_workbench_results(session.tick,packet)
+		var action: Dictionary={}
+		for candidate: Dictionary in session.bridge.last_application.bodies:
+			if int(candidate.id)==1: action=candidate
+		if iteration==0:
+			check(action.get("refusal")=="mass_properties_changed","large loading jump rejects old force")
+		elif not action.has("refusal"): accepted_hull+=1
+		var native: Dictionary={}
+		for row: Dictionary in packet.rows:
+			if int(row.id)==1: native=row.flooding
+		check(rig._boat_runtime.pending_flood.get("revision",-1)==native.get("revision",-2),"owned Water receipt survives force refusal/lag")
+		session.bridge.step()
+		session.complete_step()
+		semantic_steps+=1
+	if not steps(2): return
+	check(accepted_hull>=115,"continuous small trim updates retain bounded delayed hydro response")
+	check(rig.pixelboat_state().water_mass>0.0,"lagged flooding still reaches actual body mass")
+	metrics.delayed_loading={"iterations":120,"accepted_hull_wrenches":accepted_hull,"state":rig.pixelboat_state()}
 
 func compound_witness() -> void:
 	if not start_boat() or not steps(180): return
@@ -213,6 +260,7 @@ func run() -> void:
 	if failures==0: control_witnesses()
 	if failures==0: equipment_witnesses()
 	if failures==0: flooding_witnesses()
+	if failures==0: delayed_loading_witness()
 	if failures==0: compound_witness()
 	if failures==0: lifecycle_witnesses()
 	if session!=null:
@@ -228,3 +276,5 @@ func run() -> void:
 	print("PIXELBOATS_RENAISSANCE_METRICS ",JSON.stringify(plain(metrics)))
 	print("PIXELBOATS_RENAISSANCE_MECHANICS: %d checks, %d failures, %d semantic steps" % [checks,failures,semantic_steps])
 	quit(1 if failures else 0)
+
+

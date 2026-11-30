@@ -15,7 +15,68 @@ Accumulator response(Vec velocity={},double omega=0) {
 }
 double energy(Vec v,double w,double mass,double inertia) { return .5*(dot(v,v)*mass+w*w*inertia); }
 }
+void geometry_witnesses() {
+    namespace geo=cybersand::hydro::geometry;
+    const auto rectangle=[](double x0,double y0,double x1,double y1,double angle=0.) {
+        geo::Polygon out;out.size=4;
+        const double c=std::cos(angle),s=std::sin(angle);
+        const std::array<Vec,4> local{{{x0,y0},{x1,y0},{x1,y1},{x0,y1}}};
+        for (std::size_t i=0;i<4;++i)
+            out.vertices[i]={c*local[i].x-s*local[i].y,s*local[i].x+c*local[i].y};
+        return out;
+    };
+    const auto m=geo::moments(rectangle(-2.,-1.,2.,1.));
+    check(near(m.area,8.) && near(m.x,0.) && near(m.y,0.) &&
+        near(m.x2,32./3.) && near(m.y2,8./3.),"exact rectangle polygon moments");
+    geo::Polygon triangle;triangle.size=3;
+    triangle.vertices[0]={0,0};triangle.vertices[1]={2,0};triangle.vertices[2]={0,3};
+    const auto t=geo::moments(triangle);
+    check(near(t.area,3.) && near(t.x,2.) && near(t.y,3.) &&
+        near(t.x2y,1.2) && near(t.xy2,1.8),"exact triangular third-order moments");
+    const auto bilinear=geo::volume(rectangle(-2,-1,2,1),{.5,.1,.2,.03});
+    check(near(bilinear.wet_area,4.) && near(bilinear.wet_center.x,4./15.) &&
+        near(bilinear.wet_center.y,2./15.),"bilinear wet area and first moments");
+    const auto plane=[](const geo::Polygon& polygon,double level) {
+        geo::Volume out;
+        const std::array<geo::Polygon,3> pieces{{geo::clip(polygon,1,-256.,level-1.),
+            geo::clip(polygon,1,level-1.,level),geo::clip(polygon,1,level,256.)}};
+        const std::array<geo::Bilinear,3> fields{{{0,0,0,0},{1.-level,0,1,0},{1,0,0,0}}};
+        for (std::size_t i=0;i<3;++i) {
+            const auto value=geo::volume(pieces[i],fields[i]);
+            out.area+=value.area;out.wet_area+=value.wet_area;
+            out.wet_center=out.wet_center+value.wet_center*value.wet_area;
+        }
+        if (out.wet_area>0.) out.wet_center=out.wet_center*(1./out.wet_area);
+        return out;
+    };
+    const auto flat=plane(rectangle(-12,-6,12,6),0.);
+    check(near(flat.wet_area,156.) && near(flat.wet_center.x,0.),"flat half-cell immersion has analytic area 156");
+    for (double angle:std::array<double,7>{-.7,-.3,-.01,0.,.01,.3,.7}) {
+        for (double level:std::array<double,5>{-3.,-.5,0.,.5,3.}) {
+            const auto whole=plane(rectangle(-12,-6,12,6,angle),level);
+            for (unsigned cover=0;cover<3;++cover) {
+                geo::Volume sum;
+                const unsigned count=cover==0?2:cover==1?3:4;
+                for (unsigned i=0;i<count;++i) {
+                    geo::Polygon part;
+                    if (cover==0) part=rectangle(-12.,i?1.7:-6.,12.,i?6.:1.7,angle);
+                    else if (cover==1) {
+                        constexpr std::array<double,4> cuts{-6.,-2.3,1.7,6.};
+                        part=rectangle(-12.,cuts[i],12.,cuts[i+1],angle);
+                    } else part=rectangle(-12.+6.*i,-6.,-6.+6.*i,6.,angle);
+                    const auto value=plane(part,level);
+                    sum.area+=value.area;sum.wet_area+=value.wet_area;
+                    sum.wet_center=sum.wet_center+value.wet_center*value.wet_area;
+                }
+                check(near(sum.area,whole.area,1e-8) && near(sum.wet_area,whole.wet_area,1e-8) &&
+                    length(sum.wet_center-whole.wet_center*whole.wet_area)<1e-7,
+                    "equivalent rectangular covers preserve rotated plane volume and first moment");
+            }
+        }
+    }
+}
 int main() {
+    geometry_witnesses();
     auto calm=response();
     calm.volume({-4,2},40,.5); calm.volume({4,2},40,.5);
     auto q=calm.finish();
@@ -66,3 +127,4 @@ int main() {
     std::cout<<"HYDROMECHANICS: "<<checks<<" checks, "<<failures<<" failures\n";
     return failures?1:0;
 }
+

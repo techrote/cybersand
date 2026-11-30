@@ -116,7 +116,9 @@ static func definition(id: StringName = ID) -> Dictionary:
 		inertia+=weight*(rectangle.size.length_squared()/12.0+rectangle.center.length_squared())
 		var rect := Rect2(rectangle.center-rectangle.size*0.5,rectangle.size)
 		bounds=rect if index==0 else bounds.merge(rect)
-	var mount: Vector2 = Vector2(-26,4)*scale-centroid
+	# A submerged outboard foot retains Water contact with carried bow gear.
+	# Its native wetness still gates all normal thrust; this adds no air thrust.
+	var mount: Vector2 = Vector2(-26,8)*scale-centroid
 	var colour: Color=vessel.colour
 	var hull_bounds:=bounds
 	var parts: Array[Dictionary]=[{"id":"hull","offset":Vector2.ZERO,"size":bounds.size,"mass":hull_mass,"inertia":inertia,
@@ -156,3 +158,4 @@ static func definition(id: StringName = ID) -> Dictionary:
 			"Bounded vessel-local Water compartments exchange real material; no trapped-air pressure model.",
 			"Native waterline reconstruction and surface resistance are bounded approximations in cell units; exact momentum conservation is not claimed.",
 			"Two-dimensional pitch mechanics; finite physical payload and equipment. No passengers or structural destruction."]}
+

@@ -54,6 +54,10 @@ func run() -> void:
 	if not check(token>0 and bridge.commit_liquid_world(source,token),"source prepared / "+str(bridge.get_last_error())):
 		quit(1)
 		return
+	var capability: Dictionary=source.get_wave_flow_status()
+	check(capability.get("physical_save_supported",false) and capability.get("pixelboats_checkpoint_supported",false),
+		"native CYPS6 and Pixelboats capability reported")
+	check(not capability.get("legacy_owner_save_supported",true),"older application-owner Wave save remains separate")
 	check(source.set_water_driver({"enabled":true,"region":Rect2i(416,256,8,96),
 		"period_ticks":96,"amplitude":6.0,"current":0.25,"restart":true}).accepted,"driver configured")
 	for tick: int in 96:

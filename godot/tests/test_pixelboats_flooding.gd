@@ -64,6 +64,20 @@ func _initialize() -> void:
 	_expect(bool(world.call("diagnostic_fill_rect",Vector2i(255,0),Vector2i(1,127),58,0)),"right wall")
 	_expect(bool(world.call("diagnostic_fill_rect",Vector2i(1,48),Vector2i(254,79),3,0)),"real external Water")
 	initial_quantity = _quantity()
+	_expect(_sample(flood),"fresh native compartment roster")
+	var empty: Dictionary = world.call("get_pixelboat_flooding_state")
+	for field: String in ["mass","inertia","center_of_mass_local","water_density","quantity"]:
+		var malformed := empty.duplicate(true)
+		if field=="center_of_mass_local": malformed.owners[0][field]=Vector2(0.25,0)
+		elif field=="quantity": malformed.owners[0][field]=1
+		else: malformed.owners[0][field]=0.25
+		var refused: Dictionary = world.call("restore_pixelboat_flooding_state",malformed)
+		_expect(not bool(refused.get("accepted",true)),"restore rejects loading inconsistent with actual cells: "+field)
+		_expect(_quantity()==initial_quantity and int(world.call("get_pixelboat_flooding_state").quantity)==0,"malformed restore preserves both owners: "+field)
+	var incorrect_total := empty.duplicate(true)
+	incorrect_total.quantity=1
+	_expect(not bool(world.call("restore_pixelboat_flooding_state",incorrect_total).get("accepted",true)),"restore rejects contradictory total quantity")
+	_expect(bool(world.call("restore_pixelboat_flooding_state",empty).get("accepted",false)),"coherent fresh dry owner restore admitted")
 	_step()
 	_expect(int(latest.get("quantity",-1))==0,"closed dry hull")
 	var before: Dictionary = world.call("get_pixelboat_flooding_state")

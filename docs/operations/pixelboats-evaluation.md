@@ -27,6 +27,8 @@ Start with the compact Mechanical Basin and Workboat. **World / vessel** exposes
 seven canvas presets, including **1024 high × 8192 wide** as a normal selection.
 Selecting the principal canvas also selects Long Coast. Compact laboratories do
 not initialise the principal world. Press **P** after installation to play.
+Boating starts open a compact piloting view; **Authoring tools** restores the
+complete Workbench controls. Mouse-wheel zoom and the follow button remain available.
 
 The supported presets, expressed height × width, are 512×512, legacy 512×768,
 512×2048, 1024×1024, 1024×2048, 1024×4096 and 1024×8192. General canvas authoring
@@ -79,7 +81,7 @@ bodies remain in the finite physical roster until the world is reset.
 | G — Rough water | Select Wave Lab or a rough Long Coast region. Combine weight controls, thrust, constraints and ballast without hiding difficult combinations. |
 | H — Long Coast | Select 1024×8192 and traverse to the distant harbour. Watch region transitions, route progress, throughput and stalls. |
 | I — Authoring | Paint Water and terrain, including near the far edge. Pilot through the altered environment. |
-| J — Persistence | Evaluate authored save separately from live-voyage checkpoint continuation. Require an exact candidate receipt for the full live restore workflow before accepting it. |
+| J — Persistence | Save a live voyage after painting, flooding, changing trim and releasing equipment. Close the application, reopen the `.cyboat` file, then Play. Compare Water, hull mass, payload count, anchor/drogue state and navigation progress. |
 | K — Physics Lab | Apply bounded parameters, step, run presets, inspect measurements and export a session CSV. Verify correspondence with actual motion. |
 
 Long Coast uses ten landmarks, a continuous surface journey, varied depths,
@@ -91,7 +93,10 @@ profiles change mass, hull scale, thrust, torque and ballast capacity.
 
 Physics Lab parameters are validated before acceptance and take effect at the
 next physical step. The same runtime handles normal play and experiment schedules.
-History is limited to 900 observed samples; exports are explicit per session.
+Normal, half and quarter speed request 60, 30 and 15 physical callbacks per
+wall-clock second; each physical integration step remains 1/60 simulation second.
+Actual throughput can be lower under load. History is limited to 900 observed
+samples; exports are explicit per session.
 Unavailable measurements remain unavailable. Render FPS and cellular semantic
 steps per second are separate quantities.
 
@@ -103,9 +108,14 @@ resets both inventories. This is not a damage percentage or trapped-air model.
 
 Ordinary Workbench Save records an authored start. The native CYPS6 checkpoint
 additionally preserves Wave state, actuator phase and internal compartment cells.
-The live-voyage UI and complete fresh-process restore require their own end-to-end
-qualification; a native codec test alone is insufficient. Held manoeuvre inputs
-must never be restored as latched actions.
+**Save voyage** pauses both owners and writes the live cellular state, compartment
+water, current physical transforms and velocities, ballast, trim, equipment and
+camera into a checksummed `.cyboat` file. **Open voyage** stages a replacement and
+opens it paused. Held manoeuvre controls restart neutral. Deployed tethers and
+detached payloads reconstruct from their saved configuration and body poses.
+Rapier solver warm-start caches are rebuilt, so bit-identical future rigid-body
+trajectories are not promised. The complete fresh-process receipt remains a
+required release gate; a native codec test alone does not establish this workflow.
 
 ## Evidence, diagnostics and acceptance
 

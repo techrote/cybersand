@@ -73,3 +73,37 @@ A sparse dirty-patch capacity sized to the reserved finite chunk grid and
 halo replaces the historical 64-patch cap. This avoids forcing a full canvas
 render publication merely because more than 64 physically active chunks
 changed. Full initialization and requested refreshes remain explicit work.
+
+## Authored box compilation
+
+Box-only recipes use a vertical-boundary sweep. Each vertical band applies paint
+in authored order to sorted horizontal intervals; material zero erases. Equal
+adjacent intervals merge, then matching intervals on adjacent bands extend the
+same canonical rectangle. The result has the same rectangle order as the
+previous cell raster. Brush strokes and inputs exceeding four million bounded
+interval operations retain the original raster path. Native construction and
+runtime cellular resolution are unchanged.
+
+The witness `godot/tests/test_pixelboats_rectangle_sweep.gd` compares the new
+implementation with the retained independent cell-raster oracle for seeded
+overlaps, erasure, empty bands, brush fallback, and the actual Long Coast recipe
+at every selectable extent. Its timing rows measure authored rectangle
+construction only. They do not measure simulation throughput or render FPS.
+
+## Large-world qualification entry point
+
+`godot/tests/test_pixelboats_large_world_native.gd` creates the actual Long Coast
+material recipe at all seven presets, advances 64 warm-up and 128 measured native
+semantic ticks per preset with active finite-water forcing, checks the material
+publication bounds, and edits every internal 64-pixel terrain boundary. It
+measures native and render-packet latency separately and refuses a full-world
+terrain refresh or material publication during the local-edit checks. The
+principal world then makes a value-only binary disk checkpoint and checks exact
+native continuation for 16 ticks with four source workers and one restore
+worker. This is a bounded qualification run, not a soak test.
+
+Reported cell and Wave side storage are component counts, not process RSS. The
+native witness has no rigid bodies and no GPU; its rates must not be presented
+as rendered FPS or total gameplay throughput. Integrated voyage, flooding,
+Rapier constraints, and physical Windows evaluation are separate gates.
+

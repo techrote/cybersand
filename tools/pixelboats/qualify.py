@@ -25,7 +25,10 @@ FOCUSED = ("test_pixelboats_worker", "test_pixelboats_water_driver",
            "test_pixelboats_hydromechanics", "test_pixelboats_workbench",
            "test_pixelboats_canvas_contract", "test_pixelboats_checkpoint",
            "test_pixelboats_renaissance_contracts", "test_pixelboats_flooding",
-           "test_pixelboats_renaissance_mechanics", "test_pixelboats_large_world")
+           "test_pixelboats_renaissance_mechanics", "test_pixelboats_rectangle_sweep",
+           "test_pixelboats_hydro_geometry",
+           "test_pixelboats_large_world_native", "test_pixelboats_flooding_workbench",
+           "test_pixelboats_voyage", "test_pixelboats_large_world")
 REGRESSIONS = ("test_workbench_actor_catalog", "test_workbench_input",
                "test_workbench_physics_play", "test_workbench_wave",
                "test_workbench_wave_spill", "test_workbench_water_composition_native",
@@ -46,6 +49,29 @@ def driver_identity() -> dict[str, str]:
 
 
 def completion(name: str, output: str) -> dict:
+    if name == "test_pixelboats_hydro_geometry":
+        found = re.findall(r"^PIXELBOATS_HYDRO_GEOMETRY: (\d+) checks, 0 failures$", output, re.M)
+        if len(found) != 1 or int(found[0]) < 20:
+            raise ValueError("Missing real native wall-gauge and equivalent-cover witness")
+        return {"checks": int(found[0]), "failures": 0}
+    if name == "test_pixelboats_rectangle_sweep":
+        found = re.findall(r"^PIXELBOATS_RECTANGLES PASS checks=(\d+)$", output, re.M)
+        if len(found) != 1 or int(found[0]) < 100:
+            raise ValueError("Missing independent rectangle-raster oracle")
+        return {"checks": int(found[0]), "failures": 0}
+    if name == "test_pixelboats_large_world_native":
+        found = re.findall(r"^PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=(\d+) canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true$", output, re.M)
+        if len(found) != 1 or int(found[0]) < 100:
+            raise ValueError("Missing seven-canvas native operation and exact continuation")
+        return {"checks": int(found[0]), "failures": 0, "canvases": 7, "measured_ticks_per_canvas": 128}
+    if name in ("test_pixelboats_flooding_workbench", "test_pixelboats_voyage"):
+        prefix = "PIXELBOATS_FLOODING_WORKBENCH_RESULT " if name.endswith("flooding_workbench") else "PIXELBOATS_VOYAGE_RESULT "
+        rows = [json.loads(line[len(prefix):]) for line in output.splitlines() if line.startswith(prefix)]
+        if len(rows) != 1 or rows[0].get("passed") is not True or rows[0].get("failures") != [] or rows[0].get("checks", 0) < 20:
+            raise ValueError("Missing complete actual-owner receipt for " + name)
+        if name.endswith("voyage") and rows[0].get("fresh_process") is not True:
+            raise ValueError("Voyage must reopen in a fresh engine process")
+        return rows[0]
     if name == "test_pixelboats_canvas_contract":
         found = re.findall(r"^PIXELBOATS_CANVAS PASS assertions=(\d+)$", output, re.M)
         if len(found) != 1 or int(found[0]) < 40:
@@ -209,7 +235,7 @@ def main() -> int:
             profile = case_output / "profile"
             profile.mkdir()
             env = dict(os.environ,CYBERSAND_PIXELBOATS_OUTPUT=str(case_output),CYBERSAND_SOURCE_REVISION=source,
-                       GODOT_SILENCE_ROOT_WARNING="1")
+                       GODOT_SILENCE_ROOT_WARNING="1",CYBERSAND_MATERIAL_PUBLICATION="auto")
             env.update({key:str(profile) for key in ("APPDATA","LOCALAPPDATA","XDG_DATA_HOME","XDG_CONFIG_HOME")})
             row,bad = runner.run_case(str(engine),case,args.output,"pixelboats",env=env)
             try:

@@ -1,5 +1,6 @@
 extends Control
 const Camera = preload("res://scripts/pixel_camera_transform.gd")
+const CompartmentVisual = preload("res://scripts/pixelboats_compartment_visual.gd")
 var wb: Control
 var options := {"mass":false,"forces":false,"tethers":true,"compartments":false}
 var state: Dictionary = {}
@@ -29,6 +30,7 @@ func _line(a: Vector2,b: Vector2,color: Color,width: float = 1.5) -> void:
 
 func _draw() -> void:
 	if wb == null or state.is_empty(): return
+	CompartmentVisual.draw_owned_water(self,state.get("flooding",{}),pose,_point,bool(options.compartments))
 	var center: Vector2 = state.get("center_of_mass",pose.origin)
 	if not center.is_finite(): return
 	if options.mass:
@@ -51,13 +53,6 @@ func _draw() -> void:
 			_part_tether(int(state.get("anchor_part",-1)),Vector2(0,4),Color("#e6c887"))
 		if str(state.get("drogue_state","stowed")) in ["deployed","retrieving"]:
 			_part_tether(int(state.get("drogue_part",-1)),Vector2(-16,1),Color("#86bce7"))
-	if options.compartments:
-		for compartment: int in 2:
-			var corners := PackedVector2Array()
-			for local: Vector2 in [Vector2(-14+compartment*14,-3),Vector2(compartment*14,-3),
-					Vector2(compartment*14,3),Vector2(-14+compartment*14,3),Vector2(-14+compartment*14,-3)]:
-				corners.append(_point(pose*local))
-			draw_polyline(corners,Color(0.3,0.85,1.0,0.8),1.0,true)
 
 func _part_tether(part: int, local: Vector2, color: Color) -> void:
 	if part < 0 or part >= parts.size(): return

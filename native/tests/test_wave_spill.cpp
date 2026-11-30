@@ -128,9 +128,18 @@ void spill_is_off_by_default_and_admission_is_typed() {
     require(face_release.wave_flow_enabled(), "face release without spill refused under Wave");
     World hybrid(config(Mode::Hybrid));
     require(hybrid.wave_flow_enabled() && hybrid.ballistic_water_enabled(), "hybrid release was not admitted");
-    bool refused = false;
-    try { (void)hybrid.save_physical_state(); } catch (const std::logic_error&) { refused = true; }
-    require(refused && hybrid.physical_state_format_version() == 0U, "hybrid Wave World claimed exact persistence");
+    require(hybrid.physical_state_format_version() == 6U, "hybrid Wave World must use CYPS6");
+    const auto checkpoint = hybrid.save_physical_state();
+    auto restored = World::restore_physical_state(config(Mode::Hybrid), checkpoint);
+    require(restored->physical_state_hash() == hybrid.physical_state_hash() &&
+            restored->save_physical_state() == checkpoint,
+            "hybrid Wave physical checkpoint changed exact state or encoding");
+    (void)hybrid.tick();
+    (void)restored->tick();
+    require(restored->physical_state_hash() == hybrid.physical_state_hash(),
+            "empty hybrid Wave checkpoint continuation diverged");
+    // Populated reservoirs, live parcels, masks, coyote state and worker-count
+    // transitions are exercised by the dedicated wave-checkpoint-test target.
 }
 
 // Pinned from the unmodified base law (origin/experiment/waterlab-631-consolidated-ui,

@@ -2562,7 +2562,9 @@ std::vector<std::uint8_t> World::save_physical_state() const {
                                           (config_.ballistic_water.enabled ? 2U : 0U) |
                                           (inertial_parameters_.signed_vertical ? 4U : 0U) |
                                           (physical_state_format_version() == 5U ? 8U : 0U) |
-                                          (wave_ != nullptr ? 16U : 0U)));
+                                          (wave_ != nullptr ? 16U : 0U) |
+                                          (wave_ != nullptr && granular_arrival_enabled_ ? 32U : 0U) |
+                                          (wave_ != nullptr && transient_obstacles_->granular_wrenches ? 64U : 0U)));
         if (physical_state_format_version() == 5U) {
             out.put(PressureFlowParameters::kCapacityContractVersion);
             out.put(config_.pressure_gas_compartment_capacity);
@@ -2640,7 +2642,8 @@ std::vector<std::uint8_t> World::save_physical_state() const {
         const std::uint8_t flags = static_cast<std::uint8_t>((chunk.temperatures != nullptr ? 1U : 0U) |
                                                              (chunk.pressure != nullptr ? 2U : 0U) |
                                                              (chunk.inertial != nullptr ? 4U : 0U) |
-                                                             (chunk.wave != nullptr ? 8U : 0U));
+                                                             (chunk.wave != nullptr ? 8U : 0U) |
+                                                             (wave_ != nullptr && chunk.granular_arrivals != nullptr ? 16U : 0U));
         out.put(flags);
         out.put(static_cast<std::uint32_t>(chunk.activity_blocks.size()));
         for (const auto& block : chunk.activity_blocks) {
@@ -2675,6 +2678,22 @@ std::vector<std::uint8_t> World::save_physical_state() const {
             for (const auto v : wave.flux) out.put(v);
             for (const auto v : wave.weight) out.put(v);
             for (const auto v : wave.meta) out.put(v);
+        }
+        if (wave_ != nullptr && chunk.granular_arrivals != nullptr) {
+            const auto& arrivals=*chunk.granular_arrivals;
+            const auto nonzero=static_cast<std::uint32_t>(std::count_if(arrivals.begin(),arrivals.end(),
+                [](std::uint64_t stamp) { return stamp!=0; }));
+            // Empty water/terrain tiles need four bytes, not eight per cell.
+            // Dense provenance retains a fixed eight-byte-per-cell upper bound.
+            if (static_cast<std::size_t>(nonzero)*3U>arrivals.size()*2U) {
+                out.put(std::numeric_limits<std::uint32_t>::max());
+                for (const auto stamp : arrivals) out.put(stamp);
+            } else {
+                out.put(nonzero);
+                for (std::size_t index=0;index<arrivals.size();++index) if (arrivals[index]!=0) {
+                    out.put(static_cast<std::uint32_t>(index)); out.put(arrivals[index]);
+                }
+            }
         }
     }
     quantity_write(out, quantity_);
@@ -2815,7 +2834,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
         if (format == 5U && ((extensions & ~15U) != 0U || (extensions & 8U) == 0U ||
             ((extensions & 4U) != 0U && (extensions & 1U) == 0U)))
             refuse_state("unknown CYPS5 extension set");
-        if (format == 6U && ((extensions & ~18U) != 0U || (extensions & 16U) == 0U))
+        if (format == 6U && ((extensions & ~114U) != 0U || (extensions & 16U) == 0U))
             refuse_state("unknown CYPS6 Wave extension set");
     }
     // A high-capacity state must never silently upgrade an ordinary receiving
@@ -2866,6 +2885,13 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     config.settled_region_connectivity_enabled = false;
     auto world = std::make_unique<World>(config);
     auto& w = *world;
+    // Arrival provenance affects the first resumed granular/body contact.
+    // Configure private sidecars before the saved clock and chunks are adopted;
+    // the ordinary runtime setter retains its pre-first-tick restriction.
+    if (format == 6U) {
+        w.enable_granular_arrival_witness((extensions & 32U) != 0U);
+        w.enable_transient_granular_wrenches((extensions & 64U) != 0U);
+    }
     const auto maximum_water = w.config_.water_experiment_policy.maximum();
     const auto coherence_limit = w.config_.water_experiment_policy.coherence_ticks();
 
@@ -2943,8 +2969,11 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
             refuse_state("chunk coordinate overflow");
         if (w.find_chunk(coord) != nullptr) refuse_state("duplicate chunk");
         const auto flags = in.get<std::uint8_t>();
-        const auto allowed_flags = ((extensions & 1U) != 0U ? 7U : 3U) | (format == 6U ? 8U : 0U);
+        const auto allowed_flags = ((extensions & 1U) != 0U ? 7U : 3U) |
+            (format == 6U ? 8U : 0U) | ((extensions & 32U) != 0U ? 16U : 0U);
         if ((flags & ~allowed_flags) != 0U) refuse_state("unknown chunk flags");
+        if (((flags & 16U) != 0U) != w.granular_arrival_enabled_)
+            refuse_state("arrival witness sidecar presence mismatch");
         if (((flags & 8U) != 0U) != (w.wave_ != nullptr)) refuse_state("Wave sidecar presence mismatch");
         if (((flags & 4U)!=0U)!=w.inertial_enabled_) refuse_state("IN sidecar presence mismatch");
         if (((flags & 2U) != 0U) != (w.pressure_ != nullptr)) refuse_state("pressure sidecar presence mismatch");
@@ -3051,6 +3080,32 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 if (v<0 || v>WaveFlowParameters::kMaximumHead) refuse_state("invalid Wave column head");
             }
             for (auto& v : wave.meta) v=in.get<std::uint8_t>();
+        }
+        if ((flags & 16U) != 0U) {
+            auto& arrivals=*chunk.granular_arrivals;
+            const auto validate_stamp=[&](std::uint64_t stamp) {
+                const auto direction=stamp & 15U;
+                if (stamp!=0 && (direction<1U || direction>9U || direction==5U ||
+                    (stamp>>4)>w.tick_index_)) refuse_state("invalid arrival witness provenance");
+            };
+            const auto count=in.get<std::uint32_t>();
+            if (count==std::numeric_limits<std::uint32_t>::max()) {
+                std::size_t nonzero=0;
+                for (auto& stamp : arrivals) {
+                    stamp=in.get<std::uint64_t>(); validate_stamp(stamp); nonzero+=stamp!=0;
+                }
+                if (nonzero*3U<=arrivals.size()*2U) refuse_state("noncanonical dense arrival witness");
+            } else {
+                if (static_cast<std::size_t>(count)*3U>arrivals.size()*2U)
+                    refuse_state("arrival witness sparse capacity exceeded");
+                std::uint32_t previous=0;
+                for (std::uint32_t item=0;item<count;++item) {
+                    const auto index=in.get<std::uint32_t>(); const auto stamp=in.get<std::uint64_t>();
+                    if (index>=arrivals.size() || (item!=0 && index<=previous) || stamp==0)
+                        refuse_state("invalid arrival witness ordering");
+                    validate_stamp(stamp); arrivals[index]=stamp; previous=index;
+                }
+            }
         }
         chunk.dirty = true;
         chunk.dirty_min_x = 0;

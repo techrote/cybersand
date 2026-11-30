@@ -902,7 +902,8 @@ func busy() -> bool:
 	return (host.has_method(&"persistent_operation_allowed") and not str(host.call(&"persistent_operation_allowed","authoring",{})).is_empty()) \
 		or not host.pending_microscenario_apply.is_empty() or step_pending or host.simulation_worker.has_failed() \
 		or is_flatten_pending() or (paint_editor != null and paint_editor.busy()) \
-		or (reciprocal_panel != null and reciprocal_panel.busy())
+		or (reciprocal_panel != null and reciprocal_panel.busy()) \
+		or (pixelboats != null and pixelboats.persistence.busy())
 
 func persistent_stage_authoring(authoring: Dictionary) -> void:
 	_pending_generated = authoring.get("generated_packet",{}).duplicate(true)

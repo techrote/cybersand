@@ -653,7 +653,85 @@ static func physical_definitions(setup: Dictionary) -> Array:
 # Discs use the same integer circle and clipped extent as native paint_disc.
 # Coalesce each affected row; repeated edits over the same area do not consume
 # a rectangle for every historical stamp. Empty spans vanish from a blank recipe.
+# Box-only environment recipes can be compiled by row bands and intervals.
+# The output is the same canonical nonoverlapping run list as the cell oracle.
+# Bound unfavorable overlap work and fall back to the existing dense algorithm.
+static func _rectangles_boxes(setup: Dictionary) -> Dictionary:
+	var edges := {}
+	for stamp: Array in setup.edits:
+		if stamp.size() != 5: return {}
+		edges[int(stamp[1])] = true
+		edges[int(stamp[1])+int(stamp[3])] = true
+	if edges.is_empty(): return {"runs":[]}
+	var boundaries: Array = edges.keys()
+	boundaries.sort()
+	var runs: Array = []
+	var open := {}
+	var work := 0
+	for band: int in range(boundaries.size()-1):
+		var top := int(boundaries[band])
+		var bottom := int(boundaries[band+1])
+		var row: Array[Vector3i] = []
+		work += setup.edits.size()
+		if work > 4000000: return {}
+		for stamp: Array in setup.edits:
+			if int(stamp[1]) > top or int(stamp[1])+int(stamp[3]) <= top: continue
+			var left := int(stamp[0])
+			var right := left+int(stamp[2])
+			var material := int(stamp[4])
+			if row.is_empty() or left >= row[-1].y:
+				if material != 0:
+					if not row.is_empty() and left == row[-1].y and material == row[-1].z:
+						var tail := row[-1]
+						tail.y = right
+						row[-1] = tail
+					else:
+						row.append(Vector3i(left,right,material))
+				continue
+			work += row.size()
+			if work > 4000000: return {}
+			var changed: Array[Vector3i] = []
+			var inserted := false
+			for span: Vector3i in row:
+				if span.y <= left:
+					changed.append(span)
+				elif span.x >= right:
+					if not inserted:
+						if material != 0: changed.append(Vector3i(left,right,material))
+						inserted = true
+					changed.append(span)
+				else:
+					if span.x < left: changed.append(Vector3i(span.x,left,span.z))
+					if not inserted:
+						if material != 0: changed.append(Vector3i(left,right,material))
+						inserted = true
+					if span.y > right: changed.append(Vector3i(right,span.y,span.z))
+			if not inserted and material != 0: changed.append(Vector3i(left,right,material))
+			row = changed
+		var joined: Array[Vector3i] = []
+		for span: Vector3i in row:
+			if not joined.is_empty() and joined[-1].y == span.x and joined[-1].z == span.z:
+				var tail := joined[-1]
+				tail.y = span.y
+				joined[-1] = tail
+			else:
+				joined.append(span)
+		for span: Vector3i in joined:
+			var key := Vector3i(span.x,span.y-span.x,span.z)
+			var previous: int = open.get(key,-1)
+			if previous >= 0 and int(runs[previous+1])+int(runs[previous+3]) == top:
+				runs[previous+3] = int(runs[previous+3])+bottom-top
+				continue
+			if runs.size() >= MAX_RUNS*5:
+				return {"error":"Starting terrain exceeds the %d-rectangle construction budget." % MAX_RUNS}
+			open[key] = runs.size()
+			runs.append_array([span.x,top,span.y-span.x,bottom-top,span.z])
+	return {"runs":runs}
+
+
 static func rectangles(setup: Dictionary) -> Dictionary:
+	var boxes := _rectangles_boxes(setup)
+	if not boxes.is_empty(): return boxes
 	var size := extent_of(setup)
 	var rows := {}
 	for stamp: Array in setup.edits:
@@ -796,3 +874,4 @@ static func read_named(label: String) -> Dictionary:
 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
 	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
 	return {"setup":setup_data}
+

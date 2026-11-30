@@ -71,6 +71,21 @@ func accept_flood(value: Dictionary) -> bool:
 	pending_flood=value.duplicate(true)
 	return true
 
+func checkpoint(value: Dictionary) -> bool:
+	# Caller has paused and drained the cellular owner. Finish its latest
+	# transfer before serializing retained body velocities and mass.
+	var previous: Dictionary=pending_flood if not pending_flood.is_empty() else flood
+	var duplicate: bool=previous.has("generation") and value.get("generation")==previous.generation and value.get("revision")==previous.revision
+	if duplicate:
+		for key: String in ["mass","inertia","center_of_mass_local","ingress_total","discharge_total"]:
+			if previous.has(key) and value.get(key)!=previous[key]: return false
+	elif not accept_flood(value): return false
+	_apply_loading()
+	if not rig.fault.is_empty(): return false
+	rig.cancel()
+	rig.refresh_observation()
+	return true
+
 func owns_water() -> bool:
 	return float(flood.get("mass",0.0))>0.0 or float(pending_flood.get("mass",0.0))>0.0
 
@@ -149,6 +164,9 @@ func cancel() -> void:
 	previous_buttons.clear()
 	external_drives.clear()
 	equipment.cancel()
+	diagnostics["gravity_multiplier"]=1.0
+	for key: String in ["pump","unweight","brace"]: diagnostics[key]=false
+	if diagnostics.has("attached_mass"): diagnostics["effective_weight"]=float(diagnostics.attached_mass)*rig._gravity
 
 func advance(action: Dictionary,dt: float) -> void:
 	var buttons:=Controller.normalized_buttons(action.get("boat",{}))
@@ -205,6 +223,32 @@ func state() -> Dictionary:
 	result["flood_settings"]=flood_settings.duplicate(true)
 	result["flooding"]=flood.duplicate(true)
 	result["mass_properties"]=mass_properties.duplicate(true)
+	var body: RigidBody2D=rig._parts[0]
+	var pose: Transform2D=equipment._pose(0)
+	result["hull_mass"]=body.mass
+	result["inertia"]=body.inertia
+	result["center_of_mass_local"]=body.center_of_mass
+	result["center_of_mass"]=pose*body.center_of_mass
+	result["water_mass"]=float(flood.get("mass",0.0))
+	var attached_mass: float=0.0
+	var center:=Vector2.ZERO
+	for part: int in range(rig._parts.size()):
+		if rig._detached.has(part): continue
+		var item: RigidBody2D=rig._parts[part]
+		attached_mass+=item.mass
+		center+=(equipment._pose(part)*item.center_of_mass)*item.mass
+	if attached_mass>0.0: center/=attached_mass
+	var assembly_inertia: float=0.0
+	for part: int in range(rig._parts.size()):
+		if rig._detached.has(part): continue
+		var item: RigidBody2D=rig._parts[part]
+		var position: Vector2=equipment._pose(part)*item.center_of_mass
+		assembly_inertia+=item.inertia+item.mass*position.distance_squared_to(center)
+	result["attached_mass"]=attached_mass
+	result["assembly_center_of_mass"]=center
+	result["assembly_inertia"]=assembly_inertia
+	result["gravity_multiplier"]=rig._boat_controller.gravity_multiplier
+	result["effective_weight"]=attached_mass*rig._gravity*rig._boat_controller.gravity_multiplier
 	result.merge(equipment.observation(),true)
 	return result
 
@@ -218,7 +262,7 @@ func export_state() -> Dictionary:
 func restore_state(value: Dictionary) -> bool:
 	if value.size()!=5 or not value.has_all(["version","parameters","flood_settings","equipment","flood_loading"]): return false
 	if not value.version is int or value.version!=1 or not value.parameters is Dictionary or not Profile.validate_boat(value.parameters).is_empty(): return false
-	if not _valid_flood_settings(value.flood_settings) or not Equipment.valid_state(value.equipment): return false
+	if not _valid_flood_settings(value.flood_settings) or not value.equipment is Dictionary or not equipment.can_restore_state(value.equipment): return false
 	if not value.flood_loading is Dictionary or value.flood_loading.size()!=3 or not value.flood_loading.has_all(["mass","inertia","center_of_mass_local"]): return false
 	var loading: Dictionary=value.flood_loading
 	if not Profile._range(loading.mass,0.0,32.0) or not Profile._range(loading.inertia,0.0,10000.0): return false
@@ -226,6 +270,9 @@ func restore_state(value: Dictionary) -> bool:
 	for component: Variant in loading.center_of_mass_local:
 		if not Profile._range(component,-32.0,32.0): return false
 	if not rig._detached.is_empty(): return false
+	var saved_mode: String=str(value.parameters.get("anchor_mode","laboratory"))
+	if saved_mode=="laboratory" and (value.equipment.anchor_state in ["physical","retrieving"] or 3 in value.equipment.detached_parts): return false
+	if saved_mode=="physical" and value.equipment.anchor_state=="laboratory": return false
 	var candidate: Dictionary=value.parameters.duplicate(true)
 	var water: Dictionary=value.flood_settings.duplicate(true)
 	water.erase("version")
@@ -240,3 +287,4 @@ func restore_state(value: Dictionary) -> bool:
 	cancel()
 	rig._boat_controller.cancel()
 	return true
+

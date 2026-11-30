@@ -38,6 +38,8 @@ var _last_experiment_tick := -1
 var _last_observed_tick := -1
 var _last_report: Dictionary = {}
 var _message := "Live controls affect the selected vessel. Measurements use native cell units."
+var _prior_callback_hz := -1
+var speed: OptionButton
 
 func bind(panel: RefCounted) -> void:
 	owner = panel
@@ -94,6 +96,9 @@ func _build() -> void:
 	var row := _row(outer)
 	_button(row,"Play / pause",func() -> void: wb.toggle_pause())
 	_button(row,"Single step",func() -> void: wb.step_once())
+	speed = OptionButton.new()
+	wb._picker(row,speed,["Normal speed","Half speed","Quarter speed"],set_speed)
+	speed.tooltip_text = "Requests 60, 30 or 15 physical callbacks per wall-clock second. Each completed Rapier step retains its fixed 1/60 simulation delta; throughput can be lower under load."
 	_button(row,"Reset vessel",func() -> void: stop_experiment(); owner.reset_boat())
 	_button(row,"Restore world start",func() -> void: stop_experiment(); wb.restore_start())
 	_button(row,"Pilot and close",func() -> void: owner.pilot_boat(); close())
@@ -147,7 +152,7 @@ func _build() -> void:
 		toggle.button_pressed = str(pair[0]) == "tethers"
 		toggle.toggled.connect(_overlay_option.bind(str(pair[0])))
 		row.add_child(toggle)
-	_caption(body,"Force arrows are scaled and capped for legibility. Body and joint counts are measured. Collider count is unavailable until a native counter is exposed. Raw receipts keep their engine field names.")
+	_caption(body,"Force arrows are scaled and capped for legibility. Counts cover this Workbench's dynamic bodies, terrain bodies, collision shapes and carrying joints. Submission time measures CPU upload work, not GPU completion. Raw receipts retain engine field names.")
 	measurements = RichTextLabel.new()
 	measurements.custom_minimum_size = Vector2(640,330)
 	measurements.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -173,12 +178,14 @@ func close() -> void:
 
 func shutdown() -> void:
 	stop_experiment()
+	_restore_speed()
 	if is_instance_valid(overlay): overlay.queue_free()
 	if is_instance_valid(window): window.queue_free()
 	owner = null
 
 func installed() -> void:
 	stop_experiment()
+	if owner != null and owner._first_boat() == 0: _restore_speed()
 	laboratory = Laboratory.new()
 	_last_observed_tick = -1
 	_last_report.clear()
@@ -186,6 +193,19 @@ func installed() -> void:
 
 func _rig() -> Variant:
 	return owner.selected_rig() if owner != null else null
+
+func set_speed(index: int) -> void:
+	if owner == null or owner.wb == null or owner.wb.busy() or index < 0 or index > 2: return
+	if _prior_callback_hz < 0: _prior_callback_hz = Engine.physics_ticks_per_second
+	owner.wb._cancel()
+	owner.wb.host.engine_lab_set_rapier_hz([60,30,15][index])
+	_message = "Simulation speed requested; each physical step keeps its fixed 1/60-second integration."
+
+func _restore_speed() -> void:
+	if _prior_callback_hz >= 0:
+		Engine.physics_ticks_per_second = _prior_callback_hz
+		_prior_callback_hz = -1
+	if is_instance_valid(speed): speed.select(0)
 
 func _sync_fields() -> void:
 	var rig: Variant = _rig()
@@ -201,6 +221,9 @@ func _sync_fields() -> void:
 	bilge.set_pressed_no_signal(bool(flood.get("bilge",false)))
 
 func apply_fields() -> void:
+	if owner.wb.busy():
+		_message = "Finish the current owner transaction before changing parameters."
+		return
 	var rig: Variant = _rig()
 	if rig == null:
 		_message = "Select or place a Pixelboats vessel first."
@@ -214,6 +237,7 @@ func apply_fields() -> void:
 	_sync_fields()
 
 func reset_defaults() -> void:
+	if owner.wb.busy(): return
 	var rig: Variant = _rig()
 	if rig == null: return
 	var defaults: Dictionary = rig._definition.get("boat",Boat.boat_defaults()).duplicate(true)
@@ -251,7 +275,7 @@ func experimental_action() -> Dictionary:
 	if owner.wb.pilot_id() != experiment_actor or host.simulation_worker.has_failed() or not host.pending_microscenario_apply.is_empty():
 		stop_experiment()
 		return {}
-	if not host.get_window().has_focus() and not (is_instance_valid(window) and window.visible and window.has_focus()):
+	if not host._actor_window_has_focus() and not (is_instance_valid(window) and window.visible and window.has_focus()):
 		stop_experiment()
 		_message = "Experiment stopped after application focus loss."
 		return {}
@@ -281,6 +305,10 @@ func refresh(context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
 	var host: Control = owner.wb.host
+	if not is_instance_valid(overlay):
+		overlay = Overlay.new()
+		host.world_view.add_child(overlay)
+		overlay.bind(owner.wb)
 	var session: Variant = host.physical_actor_session
 	if session == null: return
 	var state: Dictionary = rig.pixelboat_state().duplicate(true)
@@ -290,8 +318,21 @@ func refresh(context: Dictionary) -> void:
 	state.tick = physics_tick
 	state.render_fps = Engine.get_frames_per_second()
 	state.hydro = rig._hydro_observation.duplicate(true)
-	state.physics_delta = 1.0/float(Engine.physics_ticks_per_second)
+	state.physics_delta = session.bridge.fixed_delta()
 	state.body_count = session.bodies().size()
+	var bridge: Variant = session.bridge
+	var dynamic_shapes := 0
+	for body: RigidBody2D in session.bodies(): dynamic_shapes += PhysicsServer2D.body_get_shape_count(body.get_rid())
+	state.collision_shapes = dynamic_shapes+bridge.hard_surface_shape_count()
+	state.terrain_bodies = bridge._hard_surface_chunk_bodies.size()+(1 if bridge._hard_surface_body.is_valid() else 0)
+	state.owned_bodies = int(state.body_count)+int(state.terrain_bodies)
+	state.physics_ms = bridge.last_step_time_ms()
+	state.collider_update_ms = bridge.last_hard_surface_build_time_ms()
+	state.upload_ms = host.upload_time_ms
+	state.cellular_ms = host.latest_snapshot.simulation_time_ms if host.latest_snapshot != null else null
+	var publication: Dictionary = host.material_publication_status()
+	state.submitted_bytes = publication.get("submitted_bytes")
+	state.publication_mode = publication.get("mode",publication.get("requested_mode","unavailable"))
 	var joints := 0
 	var contacts := 0
 	for actor_rig: Variant in session._rigs:
@@ -307,6 +348,7 @@ func refresh(context: Dictionary) -> void:
 		sample_context.native_tick = native_tick
 		sample_context.physics_delta = state.physics_delta
 		sample_context.render_fps = state.render_fps
+		sample_context.simulation_ms = state.cellular_ms
 		laboratory.observe(state,sample_context)
 	if is_instance_valid(overlay): overlay.present(state,rig,owner.wb.body_state(owner._first_boat()))
 	if not is_instance_valid(window) or not window.visible: return
@@ -316,9 +358,12 @@ func refresh(context: Dictionary) -> void:
 			["center_of_mass","World centre of mass"],["effective_weight","Effective weight"],["gravity_multiplier","Weight multiplier"],
 			["linear_velocity","Linear velocity"],["angular_velocity","Angular velocity"],["attitude","Attitude / radians"],
 			["anchor_load","Anchor load"],["drogue_load","Drogue load"],["payload_count","Remaining payloads"],
-			["water_mass","Internal water mass"],["body_count","Rapier body count"],["joint_count","Joint count"],
+			["water_mass","Internal water mass"],["body_count","Dynamic bodies"],["owned_bodies","Owned Rapier bodies including terrain"],
+			["collision_shapes","Collision shapes"],["joint_count","Carrying joints"],
 			["contact_count","Reported contacts"],["tick","Completed physical tick"],["native_tick","Native cellular tick"],
-			["render_fps","Render FPS"]]:
+			["render_fps","Render FPS"],["physics_ms","Rapier step / ms"],["cellular_ms","Native cellular step / ms"],
+			["collider_update_ms","Last collider maintenance / ms"],["upload_ms","CPU texture submission / ms"],
+			["submitted_bytes","Last texture submission / bytes"],["publication_mode","Publication path"]]:
 		lines.append(str(pair[1])+": "+_value(state.get(str(pair[0]))))
 	lines.append("Native hydromechanics receipt: "+JSON.stringify(state.get("hydro",{})))
 	lines.append("Native flooding receipt: "+JSON.stringify(state.get("flooding",{})))

@@ -185,7 +185,7 @@ var _world_change_inflight := false
 # only construction/edit admission is fenced. Never expose the mutable World.
 const MATERIAL_CAPTURE_MAX_BYTES := 8388608*2
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
-const PIXELBOATS_CHECKPOINT_MAX_BYTES := 256*1024*1024
+const PIXELBOATS_CHECKPOINT_MAX_BYTES := 512*1024*1024
 const PIXELBOATS_CHECKPOINT_TIMEOUT_USEC := 60000000
 var _material_capture_sequence := 0
 var _material_capture_request: Dictionary = {}
@@ -4994,12 +4994,18 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 		var data_offset_base: int = _pending_render_patch_cells.size()
 		var dirty_budget: int = maxi(CyberCellWorld.WORLD_WIDTH * CyberCellWorld.WORLD_HEIGHT, extent.x * extent.y) * 2
 		var baseline_metadata: int = RENDER_PATCH_METADATA_STRIDE if _pending_render_baseline_bytes > 0 else 0
+		# The large finite canvas can dirty more than 256 independent regions.
+		# Bound metadata by a conservative 64-pixel tile grid plus halo; the
+		# existing one-canvas dirty-byte budget remains independent and exact.
+		var patch_budget := MAX_PENDING_RENDER_PATCHES
+		if _workbench_extent != Vector2i.ZERO:
+			patch_budget = maxi(patch_budget,(extent.x/64+2)*(extent.y/64+2))
 		if packet_channels not in [1, 2] \
 				or (data_offset_base > 0 and packet_channels != _pending_render_channels) \
 				or packet_rectangles.size() % RENDER_PATCH_METADATA_STRIDE != 0 \
 				or data_offset_base - _pending_render_baseline_bytes + packet_cells.size() > dirty_budget \
 				or _pending_render_patch_rectangles.size() - baseline_metadata + packet_rectangles.size() \
-					> MAX_PENDING_RENDER_PATCHES * RENDER_PATCH_METADATA_STRIDE:
+					> patch_budget * RENDER_PATCH_METADATA_STRIDE:
 			_pending_render_recovery_required = true
 			return
 		if baseline_metadata > 0 and data_offset_base == _pending_render_baseline_bytes:

@@ -6,16 +6,25 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     const auto& body=current_bodies_[owner.first];
     using cybersand::hydro::Vec;
     using cybersand::gcr::length;
-    struct Fluid { double wet=0; Vec velocity{}; };
+    struct Fluid { double wet=0; Vec velocity{}; bool known=false; };
     struct Row { double left=0, right=0; Fluid a{}, b{}; bool valid=false; };
     constexpr int maximum_rows=192;
     std::array<Row,maximum_rows> rows{};
+    unsigned unknown_gauges=0,one_sided_rows=0;
     const auto fluid=[&](int x,int y) -> Fluid {
-        if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y) ||
-            world_->stored_material(x,y)!=cybersand::Material::Water) return {};
+        if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y)) return {};
+        const auto material=world_->stored_material(x,y);
+        if (material!=cybersand::Material::Water) {
+            const auto state=cybersand::material_definition(material).state;
+            // Real air/gas and another liquid are observed absence of Water.
+            // A solid/powder/foreign body obscures the gauge; it is not dry air.
+            return {0.,{},state==cybersand::MaterialState::Empty ||
+                state==cybersand::MaterialState::Gas || state==cybersand::MaterialState::Liquid};
+        }
         const double maximum=world_->config().water_experiment_policy.maximum();
         const double mass=world_->stored_state_a(x,y);
         Fluid result;
+        result.known=true;
         result.wet=world_->whole_cell_water_enabled() ? 1. : std::clamp(mass/maximum,0.,1.);
         if (world_->wave_flow_enabled()) {
             const double flux=.5*(static_cast<double>(world_->wave_flow_flux(x-1,y))+world_->wave_flow_flux(x,y));
@@ -31,7 +40,18 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     const auto blend=[](Fluid a,Fluid b,double t) {
         t=std::clamp(t,0.,1.);
-        return Fluid{a.wet+(b.wet-a.wet)*t,a.velocity*(1.-t)+b.velocity*t};
+        return Fluid{a.wet+(b.wet-a.wet)*t,a.velocity*(1.-t)+b.velocity*t,a.known||b.known};
+    };
+    const auto observe=[&](Row& row,int y) {
+        row.a=fluid(static_cast<int>(row.left),y);
+        row.b=fluid(static_cast<int>(row.right),y);
+        unknown_gauges+=static_cast<unsigned>(!row.a.known)+static_cast<unsigned>(!row.b.known);
+        if (row.a.known!=row.b.known) {
+            ++one_sided_rows;
+            // Bounded one-sided hydrostatic estimate. Never search through a
+            // blocking wall or invent support when both gauges are obscured.
+            if (row.a.known) row.b=row.a; else row.a=row.b;
+        }
     };
     double low_y=1e9,high_y=-1e9;
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
@@ -47,7 +67,8 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     // Reconstruct the water displaced by the masked solid from water beside its
     // exact compound silhouette. We interpolate the two exterior row gauges;
     // no water is read from hidden/retained overlap cells, and no cavity air is
-    // converted into water volume. A wall/foreign mask at a gauge is dry/unknown.
+    // converted into water volume. Blocked gauges carry explicit confidence;
+    // one visible side supplies the estimate when the other side is obscured.
     // This bounded cross-section approximation is deliberately not a pressure
     // solver and does not confer trapped-air/flooded-cargo mechanics.
     for (int row=0;row<row_count;++row) {
@@ -75,8 +96,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         if (!(left<right)) continue;
         auto& value=rows[row];
         value.left=std::floor(left)-1.; value.right=std::ceil(right)+1.; value.valid=true;
-        value.a=fluid(static_cast<int>(value.left),y);
-        value.b=fluid(static_cast<int>(value.right),y);
+        observe(value,y);
     }
     for (int row=0;row<row_count;++row) if (!rows[row].valid) {
         int nearest=-1;
@@ -86,8 +106,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         }
         if (nearest>=0) {
             rows[row].left=rows[nearest].left; rows[row].right=rows[nearest].right;
-            rows[row].a=fluid(static_cast<int>(rows[row].left),first_y+row);
-            rows[row].b=fluid(static_cast<int>(rows[row].right),first_y+row);
+            observe(rows[row],first_y+row);
             rows[row].valid=true;
         }
     }
@@ -121,15 +140,55 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
         const auto transform=[&](double x,double y) {
             return Vec{shape.center.x+c*x-s*y,shape.center.y+s*x+c*y};
         };
-        // At most 64x64 midpoint volume nodes per rectangle, with exact area
-        // weights. Rotation moves the quadrature continuously through the
-        // reconstructed waterline; force is not tied to a binary pixel count.
-        const int columns=std::max(1,static_cast<int>(std::ceil(width/2.)));
-        const int lines=std::max(1,static_cast<int>(std::ceil(height/2.)));
-        const double dx=width/columns,dy=height/lines;
-        for (int y=0;y<lines;++y) for (int x=0;x<columns;++x) {
-            const auto point=transform(-width*.5+(x+.5)*dx,-height*.5+(y+.5)*dy);
-            accumulation.volume(point,dx*dy,reconstructed(point).wet);
+        // Integrate the continuous row field exactly over the actual polygon.
+        // Each row band is bilinear in x/y; split at its four gauge clamps.
+        // Polygon moments make displacement additive across equivalent covers.
+        namespace geometry=cybersand::hydro::geometry;
+        geometry::Polygon polygon;
+        polygon.size=4;
+        const Vec origin{body.com.x,body.com.y};
+        polygon.vertices[0]=transform(-width*.5,-height*.5)-origin;
+        polygon.vertices[1]=transform( width*.5,-height*.5)-origin;
+        polygon.vertices[2]=transform( width*.5, height*.5)-origin;
+        polygon.vertices[3]=transform(-width*.5, height*.5)-origin;
+        const auto coefficient=[&](const Row& row,double local_x) -> std::array<double,2> {
+            if (!row.valid) return {0.,0.};
+            const double x=local_x+body.com.x;
+            if (x<=row.left) return {row.a.wet,0.};
+            if (x>=row.right) return {row.b.wet,0.};
+            const double slope=(row.b.wet-row.a.wet)/std::max(1.,row.right-row.left);
+            return {row.a.wet+slope*(body.com.x-row.left),slope};
+        };
+        for (int row=0;row+1<row_count;++row) {
+            const double bottom=first_y+row+.5-body.com.y;
+            const auto strip=geometry::clip(polygon,1,bottom,bottom+1.);
+            if (strip.size<3) continue;
+            double left=1e9,right=-1e9;
+            for (std::size_t vertex=0;vertex<strip.size;++vertex) {
+                left=std::min(left,strip.vertices[vertex].x);
+                right=std::max(right,strip.vertices[vertex].x);
+            }
+            if (!(left<right)) continue;
+            std::array<double,6> cuts{};
+            std::size_t cut_count=0;
+            cuts[cut_count++]=left;
+            cuts[cut_count++]=right;
+            for (const double cut:std::array<double,4>{rows[row].left,rows[row].right,rows[row+1].left,rows[row+1].right}) {
+                const double local=cut-body.com.x;
+                if (local>left && local<right) cuts[cut_count++]=local;
+            }
+            std::sort(cuts.begin(),cuts.begin()+static_cast<std::ptrdiff_t>(cut_count));
+            for (std::size_t tile=0;tile+1<cut_count;++tile) {
+                if (cuts[tile+1]-cuts[tile]<1e-12) continue;
+                const auto piece=geometry::clip(strip,0,cuts[tile],cuts[tile+1]);
+                const double middle=(cuts[tile]+cuts[tile+1])*.5;
+                const auto low=coefficient(rows[row],middle),high=coefficient(rows[row+1],middle);
+                const double offset=body.com.y-(first_y+row+.5);
+                const geometry::Bilinear field{low[0]+(high[0]-low[0])*offset,
+                    low[1]+(high[1]-low[1])*offset,high[0]-low[0],high[1]-low[1]};
+                const auto value=geometry::volume(piece,field);
+                if (value.area>0.) accumulation.volume(value.wet_center+origin,value.area,value.wet_area/value.area);
+            }
         }
         for (int face=0;face<4;++face) {
             const bool vertical=face%2==1;
@@ -171,5 +230,10 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     value["volume_samples"]=static_cast<std::int64_t>(result.volume_samples);
     value["surface_samples"]=static_cast<std::int64_t>(result.surface_samples);
     value["sample_rows"]=row_count;
+    value["unknown_gauges"]=static_cast<std::int64_t>(unknown_gauges);
+    value["one_sided_rows"]=static_cast<std::int64_t>(one_sided_rows);
+    value["volume_integration"]="exact-bilinear-row-polygon-moments";
+    value["volume_piece_capacity"]=8*maximum_rows*5;
     return value;
 }
+

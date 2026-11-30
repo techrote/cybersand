@@ -63,15 +63,15 @@ func _release(part: int) -> bool:
 	releases+=1
 	return true
 
-func _stow(part: int) -> bool:
+func _stow(part: int,require_near: bool=true) -> bool:
 	var hull: Transform2D=_pose(0)
 	var pose: Transform2D=_pose(part)
 	var target: Vector2=hull*Vector2(rig._part_defs[part].offset)
-	if pose.origin.distance_to(target)>5.0: return false
+	if require_near and pose.origin.distance_to(target)>5.0: return false
 	var made: int=0
 	for joint: Dictionary in rig._joints:
 		if int(joint.b)!=part: continue
-		if bool(joint.get("enabled",false)): return false
+		if is_instance_valid(joint.get("node")): joint.node.free()
 		var point: Vector2=pose*Vector2(-1.2 if made==0 else 1.2,0)
 		var pin:=PinJoint2D.new()
 		pin.position=rig.to_local(point)
@@ -251,9 +251,21 @@ static func valid_state(value: Variant) -> bool:
 	if value.drogue_state=="stowed" and seen.has(4): return false
 	return true
 
-func restore_state(value: Dictionary) -> bool:
+func can_restore_state(value: Dictionary) -> bool:
 	if not valid_state(value): return false
+	for part: int in range(1,rig._parts.size()):
+		if part in value.detached_parts: continue
+		var target: Vector2=_pose(0)*Vector2(rig._part_defs[part].offset)
+		if _pose(part).origin.distance_to(target)>8.0: return false
+	return true
+
+func restore_state(value: Dictionary) -> bool:
+	if not can_restore_state(value): return false
 	for part: int in value.detached_parts: _release(part)
+	# Rebind carried apparatus to its actual retained pose. Recovered gear can
+	# have a different local pose from the original authored cradle.
+	for part: int in range(1,rig._parts.size()):
+		if part not in value.detached_parts: _stow(part,false)
 	anchor_state=str(value.anchor_state)
 	drogue_state=str(value.drogue_state)
 	anchor_point=Vector2(value.anchor_point[0],value.anchor_point[1])
@@ -262,3 +274,4 @@ func restore_state(value: Dictionary) -> bool:
 	cooldown=float(value.kick_cooldown)
 	cancel()
 	return true
+

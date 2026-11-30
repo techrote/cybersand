@@ -90,7 +90,7 @@ func paint_far_edge() -> bool:
 	await process_frame
 	var cell := Vector2i(8064,498)
 	var content: Rect2 = host.view_content_rect()
-	var local := content.position+(Vector2(cell)+Vector2(0.5,0.5)-host.camera_origin.floor())*content.size/Vector2(host.current_view_size)
+	var local: Vector2 = content.position+(Vector2(cell)+Vector2(0.5,0.5)-host.camera_origin.floor())*content.size/Vector2(host.current_view_size)
 	if not check(content.has_point(local),"far-edge brush target in actual viewport"): return false
 	var position: Vector2 = host.world_view.get_global_transform_with_canvas()*local
 	var event_before := paint_events

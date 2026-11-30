@@ -3,7 +3,7 @@
 
 ## PIXELBOATS candidate
 
-**Draft/HOLD:** choose **Pixelboats — Wavy Inlet** in the launcher, or use `--pixelboats`, for the **Inlet Runner** in ordinary Shared Workbench. The [owner guide](docs/operations/pixelboats-evaluation.md) covers throttle, sea conditions, loading, reset and live environmental editing. [Generic hydromechanics](docs/systems/rigid-body-hydromechanics.md) and the [integration contract](docs/systems/pixelboats.md) distinguish implemented physical mechanisms from deferred flooding and pending physical owner acceptance.
+**Renaissance candidate / Draft/HOLD:** choose Pixelboats in the launcher, or use `--pixelboats`, for boating and Physics Lab in ordinary Shared Workbench. The [owner guide](docs/operations/pixelboats-evaluation.md) covers selectable canvases through 1024 high × 8192 wide, vessel selection, advanced controls, cellular flooding, live voyages and environmental editing. [Generic hydromechanics](docs/systems/rigid-body-hydromechanics.md), the [integration contract](docs/systems/pixelboats.md), and [conservative compartments](docs/systems/pixelboats-flooding-lab.md) distinguish implemented mechanisms, bounded approximations, source-specific qualification and pending physical owner acceptance.
 
 
 The owner-accepted RAMCACHE and Strata Theatre integration is documented in the [combined Workbench guide](docs/operations/ramcache-strata-integration.md). RAMCACHE remains an opt-in persistent-area mode; Strata starts in Classic and enhanced optical profiles remain optional.

@@ -19,6 +19,11 @@ class QualificationEvidence(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.path = self.root / "qualification.json"
         text = {
+            "test_pixelboats_hydro_geometry": "PIXELBOATS_HYDRO_GEOMETRY: 50 checks, 0 failures\n",
+            "test_pixelboats_rectangle_sweep": "PIXELBOATS_RECTANGLES PASS checks=1000\n",
+            "test_pixelboats_large_world_native": "PIXELBOATS_LARGE_WORLD_NATIVE PASS checks=2000 canvases=7 warmup_per_canvas=64 measured_per_canvas=128 no_gpu_fps_claim=true\n",
+            "test_pixelboats_flooding_workbench": 'PIXELBOATS_FLOODING_WORKBENCH_RESULT {"passed":true,"checks":50,"failures":[]}\n',
+            "test_pixelboats_voyage": 'PIXELBOATS_VOYAGE_RESULT {"passed":true,"checks":50,"failures":[],"fresh_process":true}\n',
             "test_pixelboats_canvas_contract": "PIXELBOATS_CANVAS PASS assertions=47\n",
             "test_pixelboats_checkpoint": "PIXELBOATS_CHECKPOINT PASS checks=200 captured_tick=96 resumed_ticks=96 bytes=1000 exact_native_state=true driver_phase_retained=true\n",
             "test_pixelboats_renaissance_contracts": "{\"suite\":\"pixelboats_renaissance_contracts\",\"checks\":100,\"failures\":0}\n",

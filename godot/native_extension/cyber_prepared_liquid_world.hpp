@@ -887,12 +887,16 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 if (!present) continue;
                 const auto& b=sample.proxies[sample.owners[slot].first];
                 // The legacy physical bridge samples float32. Its centre is the
-                // actual rigid origin, also COM for all admitted workbench rigs.
+                // actual rigid origin. Pixelboats can carry an authored local COM offset.
+                const auto& offset=sample.owners[slot].hydro_com_offset;
+                const double cosine=std::cos(b.rotation),sine=std::sin(b.rotation);
+                const double physical_com_x=physical.center.x+cosine*offset.x-sine*offset.y;
+                const double physical_com_y=physical.center.y+sine*offset.x+cosine*offset.y;
                 const auto near=[](double left,double right) {
                     const auto scale=std::max({1.,std::abs(left),std::abs(right)});
                     return std::abs(left-right)<=4.*std::numeric_limits<float>::epsilon()*scale;
                 };
-                if (!near(physical.center.x,b.com.x) || !near(physical.center.y,b.com.y) ||
+                if (!near(physical_com_x,b.com.x) || !near(physical_com_y,b.com.y) ||
                     !near(physical.rotation,b.rotation) || !near(physical.mass,b.mass) ||
                     !near(physical.angular_velocity,b.angular_velocity) ||
                     !near(physical.velocity.x,b.velocity.x) || !near(physical.velocity.y,b.velocity.y))
@@ -901,8 +905,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         }
         if (checkpoint) {
             CyberNativeCellWorld::stage_pixelboats_checkpoint(*pending,options["workbench_checkpoint"]);
-            pending->world->enable_transient_granular_wrenches(true);
-            pending->world->enable_granular_arrival_witness(response == "LA-SELECTIVE");
+            // CYPS6 restored witness sidecars before adopting its saved clock.
         }
         const auto& initial_proxies = workbench ? pending->workbench->sample.proxies : pending->initial_bodies;
         for (const auto& body : initial_proxies) if (body.valid && !checkpoint)
@@ -1004,9 +1007,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         // force whole-world fallback once a long coast has many active strips.
         // This bounded metadata capacity covers the finite canvas plus its halo.
         const auto chunk_side = static_cast<std::size_t>(pending->world->config().chunk_size);
-        const auto patch_capacity = std::max<std::size_t>(64,
+        const auto patch_capacity = workbench ? std::max<std::size_t>(64,
             (static_cast<std::size_t>(extent.x)/chunk_side+2) *
-            (static_cast<std::size_t>(extent.y)/chunk_side+2));
+            (static_cast<std::size_t>(extent.y)/chunk_side+2)) : std::size_t{64};
         pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, patch_capacity,
             static_cast<std::size_t>(extent.x) * extent.y * 2);
         pending->setup = prepared.setup().setup_descriptor();

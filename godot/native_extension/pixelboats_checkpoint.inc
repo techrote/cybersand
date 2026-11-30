@@ -1,7 +1,7 @@
 // PIXELBOATS-RENAISSANCE-001: exclusive-owner completed-boundary capture.
 // No mutable World handle escapes. All restoration work precedes adoption.
 namespace {
-constexpr std::int64_t kPixelboatsCheckpointMaximumBytes = 256LL*1024*1024;
+constexpr std::int64_t kPixelboatsCheckpointMaximumBytes = 512LL*1024*1024;
 }
 Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
     Dictionary result; result["ok"]=false;
@@ -13,12 +13,13 @@ Dictionary CyberNativeCellWorld::capture_pixelboats_checkpoint() const {
             throw std::invalid_argument("Pixelboats checkpoint requires a completed native tick");
         const auto bytes=world_->save_physical_state();
         if (bytes.size()>static_cast<std::size_t>(kPixelboatsCheckpointMaximumBytes))
-            throw std::length_error("Pixelboats checkpoint exceeds 256 MiB");
+            throw std::length_error("Pixelboats checkpoint exceeds 512 MiB");
         PackedByteArray payload;
         if (payload.resize(static_cast<std::int64_t>(bytes.size()))!=OK) throw std::bad_alloc();
         std::copy(bytes.begin(),bytes.end(),payload.ptrw());
         Dictionary capsule;
         capsule["schema"]=1; capsule["extent"]=extent_; capsule["bytes"]=payload;
+        capsule["workbench_response"]=workbench_->response;
         capsule["sha256"]=String(cybersand::Sha256::hex(cybersand::Sha256::of(bytes)).c_str());
         capsule["physical_hash"]=get_physical_state_hash();
         capsule["physical_hash_version"]=static_cast<std::int64_t>(world_->physical_state_hash_version());
@@ -54,9 +55,11 @@ void CyberNativeCellWorld::stage_pixelboats_checkpoint(PendingLiquidWorld& pendi
         saved.get("physical_format_version",Variant())!=Variant(6) ||
         saved.get("physical_hash_version",Variant())!=Variant(6) || !pending.workbench)
         throw std::invalid_argument("Incomplete or incompatible Pixelboats checkpoint capsule");
+    if (saved.get("workbench_response",Variant()) != Variant(pending.workbench->response))
+        throw std::invalid_argument("Pixelboats checkpoint contact response differs from its vessel setup");
     const PackedByteArray payload=saved["bytes"];
     if (payload.size()<40 || payload.size()>kPixelboatsCheckpointMaximumBytes)
-        throw std::invalid_argument("Pixelboats checkpoint outside 40 bytes..256 MiB");
+        throw std::invalid_argument("Pixelboats checkpoint outside 40 bytes..512 MiB");
     const std::span<const std::uint8_t> bytes{payload.ptr(),static_cast<std::size_t>(payload.size())};
     const String sha(cybersand::Sha256::hex(cybersand::Sha256::of(bytes)).c_str());
     if (sha!=String(saved["sha256"])) throw std::invalid_argument("Pixelboats checkpoint SHA-256 mismatch");

@@ -6,6 +6,8 @@
     "operations/pixelboats-evaluation.md",
     "systems/rigid-body-hydromechanics.md",
     "systems/pixelboats.md",
+    "systems/pixelboats-large-worlds.md",
+    "systems/pixelboats-flooding-lab.md",
     "operations/ramcache-strata-integration.md",
     "architecture/experimental-workbench-authoring-patch.md",
     "operations/swarm004-workbench-playtest.md",
@@ -919,3 +921,4 @@
     "external-caches": "Rebuild with policy and authority metadata; the repository evaluator reads no persistent cache."
   }
 }
+

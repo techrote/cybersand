@@ -1,4 +1,21 @@
+---
+title: Pixelboats compartments, environments and Physics Lab
+status: Current
+document-kind: reference
+scope: Native compartment ownership and transfer, bounded internal fluid approximation, scene recipes and experimental scheduler
+canonical-for: [pixelboats-compartments, pixelboats-environments, pixelboats-physics-lab]
+last-reviewed: 2026-11-30
+related-documents: [pixelboats.md, pixelboats-large-worlds.md, ../operations/pixelboats-evaluation.md, rigid-body-hydromechanics.md]
+---
+
 # Pixelboats compartments, environments and Physics Lab
+
+**Implemented candidate / Draft/HOLD.** Native authority is implemented by
+`native/include/cybersand/pixelboat_compartments.hpp` and
+`godot/native_extension/pixelboat_flooding.inc`. The scene and laboratory adapters
+are `pixelboats_scenes.gd` and `pixelboats_lab.gd`; the mechanical consumer is
+`pixelboat_runtime.gd`. Source behavior and source-matched runtime results are
+separate claims.
 
 ## Ownership and forces
 
@@ -132,7 +149,7 @@ It is not represented as byte-identical to the lost uncommitted implementation.
 All recovered blobs require fresh build, parser, conservation, compound mechanics
 and packaging qualification before acceptance.
 
-Three executable witnesses are supplied:
+Executable witnesses are supplied:
 
 - native/tests/test_pixelboat_compartments.cpp: finite capacity, independent
   rectangle inertia, asymmetric COM, 12,600 redistribution ticks, 10,000
@@ -144,6 +161,13 @@ Three executable witnesses are supplied:
 - godot/tests/test_pixelboats_renaissance_contracts.gd: all scene/canvas recipes,
   bounded driver regions, historic dimensions, authored route geometry, complete
   input schedules, duplicate-tick behavior and bounded explicit telemetry export.
+- godot/tests/test_pixelboats_flooding_workbench.gd: ordinary Workbench, actual
+  freely moving Rapier mass, asymmetric ingress under anchored Pump, Unweight,
+  wet-owner replacement refusal and bilge recovery.
+- godot/tests/test_pixelboats_large_world.gd: actual piloting and far-edge
+  painting in the principal world, with semantic ticks and region crossings.
+- godot/tests/test_pixelboats_voyage.gd: actual wet vessel save, separate-process
+  reopen, exact compartment comparison, apparatus topology and continued ticks.
 
 Physical Windows quality, freely moving compound stress, save/reopen, sustained
 large-world traversal and a packaged evaluator remain independent integration

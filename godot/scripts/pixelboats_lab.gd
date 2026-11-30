@@ -214,7 +214,7 @@ func observe(telemetry: Dictionary, context: Dictionary) -> void:
 	if position is Vector2 and position.is_finite():
 		row.x = position.x
 		row.y = position.y
-	var velocity: Variant = telemetry.get("velocity")
+	var velocity: Variant = telemetry.get("velocity",telemetry.get("linear_velocity"))
 	if velocity is Vector2 and velocity.is_finite():
 		row.vx = velocity.x
 		row.vy = velocity.y
@@ -251,3 +251,4 @@ func export_csv(path: String) -> bool:
 		file.store_csv_line(values)
 	file.close()
 	return true
+

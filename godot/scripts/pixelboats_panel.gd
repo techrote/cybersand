@@ -9,6 +9,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Canvas = preload("res://scripts/pixelboats_canvas.gd")
 const Navigation = preload("res://scripts/pixelboats_navigation.gd")
 const LaboratoryPanel = preload("res://scripts/pixelboats_lab_panel.gd")
+const Voyage = preload("res://scripts/pixelboats_persistence.gd")
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 
 var wb: Control
@@ -36,6 +37,7 @@ var vessel := OptionButton.new()
 var canvas_description := Label.new()
 var navigation: Control
 var laboratory := LaboratoryPanel.new()
+var persistence := Voyage.new()
 var _preferred_canvas := Canvas.DEFAULT
 var _preferred_vessel := str(Boat.ID)
 var _camera_target := Vector2.INF
@@ -57,16 +59,22 @@ var _last_measure_usec := 0
 var _last_native_tick := -1
 var _steps_per_second := 0.0
 var _metrics_identity := -1
+var _pilot_view := false
+var _hidden_authoring_rows: Array[Dictionary] = []
+var _view_button: Button
 
 func mount(workbench: Control) -> void:
 	wb = workbench
 	_load_preferences()
 	laboratory.bind(self)
+	persistence.bind(self)
 	strip = wb._row(wb)
 	strip.name = "PixelboatsControls"
 	wb.move_child(strip,1)
 	strip.hide()
 	wb._label(strip,"BOATING")
+	wb._button(strip,"Play / pause [P]",wb.toggle_pause)
+	wb._button(strip,"Step [.]",wb.step_once)
 	wb._picker(strip,sea,Config.SEAS.map(func(v: Dictionary) -> String: return v.label),
 		func(index: int) -> void: change_sea(str(Config.SEAS[index].id)))
 	wb._picker(strip,feel,Config.FEELS.map(func(v: Dictionary) -> String: return v.label),
@@ -75,6 +83,9 @@ func mount(workbench: Control) -> void:
 	wb._button(strip,"Reset boat",reset_boat)
 	wb._button(strip,"World / vessel…",open)
 	wb._button(strip,"Physics Lab / F9",open_lab)
+	wb._button(strip,"Save voyage…",persistence.choose_save)
+	wb._button(strip,"Open voyage…",persistence.choose_open)
+	_view_button = wb._button(strip,"Boating view",func() -> void: set_pilot_view(not _pilot_view))
 	metrics.text = "W/S thrust · A/D torque · Ctrl Pump · Space Unweight · X Anchor · F Kick · F9 Lab"
 	metrics.tooltip_text = Boat.controls()+" Brush / Eraser remain available during play."
 	strip.add_child(metrics)
@@ -194,6 +205,8 @@ func close() -> void:
 	if wb != null: wb.get_window().grab_focus()
 
 func shutdown() -> void:
+	set_pilot_view(false)
+	persistence.shutdown()
 	laboratory.shutdown()
 	# The detailed Window is lazy. Its not-yet-parented controls are Nodes,
 	# not reference-counted resources, and must be retired on ordinary exit.
@@ -290,7 +303,14 @@ func installed() -> void:
 	_steps_per_second = 0.0
 	var settings: Dictionary = wb.applied.get(Config.KEY,{})
 	strip.visible = not settings.is_empty() or _first_boat() > 0
+	if persistence.on_installed():
+		_spray_target.clear()
+		_launch_scene = ""
+		_installed_scene = str(settings.get("scene",""))
+		_sync_fields()
+		return
 	if settings.is_empty():
+		set_pilot_view(false)
 		if _spray_owned:
 			_spray_owned = false
 			_spray_target = _spray_restore.duplicate(true) if not _spray_restore.is_empty() else {"enabled":false,"jet_enabled":false}
@@ -313,6 +333,7 @@ func installed() -> void:
 	_sync_fields()
 	if not _launch_scene.is_empty():
 		_launch_scene = ""
+		set_pilot_view(true)
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
 		wb.message = "%s ready · P to play. W/S thrust, A/D torque, Ctrl Pump, Space Unweight. F9 opens Physics Lab. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
@@ -421,10 +442,11 @@ func _sync_fields() -> void:
 	response.set_value_no_signal(float(engine.throttle_slew))
 
 func pending() -> bool:
-	return _pending_driver > 0 or not _driver_install_pending.is_empty() or not _spray_target.is_empty()
+	return _pending_driver > 0 or not _driver_install_pending.is_empty() or not _spray_target.is_empty() or persistence.busy() or not persistence.restoring.is_empty()
 
 func refresh(context: Dictionary) -> void:
 	if wb == null or wb.applied.is_empty(): return
+	persistence.poll()
 	strip.visible = wb.applied.has(Config.KEY) or _first_boat() > 0
 	var driver: Dictionary = context.get("water_driver",{})
 	var receipt: Dictionary = driver.get("receipt",{})
@@ -478,6 +500,17 @@ func refresh(context: Dictionary) -> void:
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
 		"Paused" if wb.host.paused else "W/S thrust · A/D torque · Ctrl Pump · Space Unweight",
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
+	var rig: Variant = selected_rig()
+	if rig != null:
+		var mechanics: Dictionary = rig.pixelboat_state()
+		var flood: Dictionary = mechanics.get("flood_settings",{})
+		var action: Dictionary = rig._boat_state
+		var weight_name := "Pump + Unweight neutral" if bool(action.get("pump",false)) and bool(action.get("unweight",false)) else "Pump" if bool(action.get("pump",false)) else "Unweight" if bool(action.get("unweight",false)) else "Weight"
+		metrics.text += "\n%s %.2f×%s · Anchor %s · Drogue %s · Ballast %.1f · Trim %+.2f · Payload %d · Water %.2f · Bilge %s" % [
+			weight_name,float(mechanics.get("gravity_multiplier",1.0))," · Brace" if bool(action.get("brace",false)) else "",
+			str(mechanics.get("anchor_state","stowed")),str(mechanics.get("drogue_state","stowed")),
+			float(mechanics.get("ballast",0)),float(mechanics.get("trim",0)),int(mechanics.get("payload_count",0)),
+			float(mechanics.get("water_mass",0)),"on" if bool(flood.get("bilge",false)) else "off"]
 	metrics.tooltip_text = _status+"\nNative tick rate is measured independently of rendering. Reset boat retains evolved Water; Restore start rebuilds the authored scene."
 
 func _load_preferences() -> void:
@@ -519,6 +552,22 @@ func _update_canvas_description() -> void:
 func open_lab() -> void:
 	close()
 	laboratory.open()
+
+func set_pilot_view(enabled: bool) -> void:
+	if wb == null or enabled == _pilot_view: return
+	wb._cancel()
+	_pilot_view = enabled
+	if enabled:
+		for node: Node in wb.get_children():
+			if node == strip or not node is Control: continue
+			if node is HFlowContainer or node == wb.paint_editor or node == wb._details_scroll or node == wb._status:
+				_hidden_authoring_rows.append({"node":node,"visible":node.visible})
+				node.hide()
+	else:
+		for row: Dictionary in _hidden_authoring_rows:
+			if is_instance_valid(row.node): row.node.visible = row.visible
+		_hidden_authoring_rows.clear()
+	if is_instance_valid(_view_button): _view_button.text = "Authoring tools" if enabled else "Boating view"
 
 func selected_rig() -> Variant:
 	if wb == null or wb.host == null or wb.host.physical_actor_session == null: return null

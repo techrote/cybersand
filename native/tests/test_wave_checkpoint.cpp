@@ -4,6 +4,18 @@
 #include <iostream>
 #include <stdexcept>
 #include <vector>
+namespace cybersand {
+// Mechanism-only dense codec probe; the separate arrival fixture uses real ticks.
+class PrecisionProbe {
+public:
+    static void stamp_dense(World& world) {
+        world.tick_index_=1; world.completed_tick_index_=1; world.tick_in_progress_=true;
+        for (int y=0;y<128;++y) for (int x=0;x<128;x+=2)
+            world.move_cell(x,y,x+1,y,true,nullptr);
+        world.tick_in_progress_=false; world.tick_index_=2; world.completed_tick_index_=2;
+    }
+};
+}
 namespace {
 using namespace cybersand;
 void require(bool value,const char* why) { if (!value) throw std::runtime_error(why); }
@@ -76,8 +88,52 @@ void continuation(bool spill,bool masked) {
         <<" captured_tick=180 resumed_ticks=128 bytes="<<bytes.size()
         <<" exact_hash=true exact_water=true worker_transition=4_to_1\n";
 }
+void dense_arrival_codec() {
+    const auto execution=config(false,1);
+    World source(execution);
+    source.reserve_region({0,0,128,128});
+    for (int y=0;y<128;++y) for (int x=0;x<128;++x)
+        source.set(x,y,(x%2)==0?Material::Sand:Material::Salt);
+    source.enable_granular_arrival_witness(true);
+    source.enable_transient_granular_wrenches(true);
+    PrecisionProbe::stamp_dense(source);
+    const auto bytes=source.save_physical_state();
+    auto restored=World::restore_physical_state(execution,bytes);
+    require(restored->save_physical_state()==bytes,"dense arrival codec changed exact provenance");
+    require(restored->physical_state_hash()==source.physical_state_hash(),"dense arrival codec changed cells");
+    std::cout<<"WAVE_CHECKPOINT dense_arrival_codec cells=16384 exact_encoding=true\n";
+}
+void arrival_continuation() {
+    auto execution=config(false,4);
+    World source(execution);
+    source.configure_transient_obstacles({0,0,32,32});
+    source.set(10,9,Material::Sand);
+    source.enable_granular_arrival_witness(true);
+    source.enable_transient_granular_wrenches(true);
+    (void)source.tick();
+    require(source.stored_material(10,10)==Material::Sand,"scheduled arrival fixture did not fall");
+    for (int x=9;x<=11;++x)
+        require(source.set_transient_obstacle(x,11,1),"arrival contact mask refused");
+    const auto bytes=source.save_physical_state();
+    execution.worker_threads=1;
+    auto restored=World::restore_physical_state(execution,bytes);
+    require(restored->granular_arrival_storage_bytes()==source.granular_arrival_storage_bytes() &&
+        restored->granular_arrival_storage_bytes()>0,"arrival sidecars were not restored");
+    require(restored->save_physical_state()==bytes,"arrival checkpoint encoding changed");
+    (void)source.tick(); (void)restored->tick();
+    require(source.transient_arrival_count(1)==1 && restored->transient_arrival_count(1)==1,
+        "first resumed granular contact lost its once-only preceding-tick witness");
+    require(source.transient_arrival_impulse_y(1)==restored->transient_arrival_impulse_y(1) &&
+        source.transient_arrival_moment2(1)==restored->transient_arrival_moment2(1),
+        "resumed granular force or moment differs");
+    require(source.physical_state_hash()==restored->physical_state_hash(),"arrival continuation changed cells");
+    refuses([&]{restored->enable_granular_arrival_witness(false);},"live witness reconfiguration admitted");
+    std::cout<<"WAVE_CHECKPOINT arrival first_resumed_contact=1 exact_force=true exact_moment=true\n";
+}
 }
 int main() try {
+    dense_arrival_codec();
+    arrival_continuation();
     continuation(false,false); continuation(true,false);
     continuation(false,true); continuation(true,true);
     std::cout<<"WAVE_CHECKPOINT PASS\n";

@@ -2,97 +2,250 @@
 title: Pixelboats and generic hydromechanics
 status: Current
 document-kind: reference
-scope: Draft Pixelboats implementation, native Water-body coupling and shared Workbench ownership
+scope: Renaissance candidate controls, force and mass semantics, Workbench ownership, equipment lifecycle and qualification boundaries
 canonical-for: [pixelboats, workbench-hydromechanics]
 last-reviewed: 2026-11-30
-related-documents: [../operations/pixelboats-evaluation.md, ../architecture/wave-flow-v1.md, workbench-liquid-equipment.md]
+related-documents: [pixelboats-flooding-lab.md, pixelboats-large-worlds.md, ../operations/pixelboats-evaluation.md, rigid-body-hydromechanics.md, ../architecture/wave-flow-v1.md, workbench-liquid-equipment.md]
 ---
 
 # Pixelboats and generic hydromechanics
 
-**PIXELBOATS-001 candidate; Draft/HOLD.** The implementation starts from accepted
-main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. Unmerged ObjectShard M4,
-PERF-ENGINE-001 and Workbench-admission optimization branches are not dependencies.
-Qualification results belong to the dated candidate evidence, not this source
-contract. The [owner guide](../operations/pixelboats-evaluation.md) covers controls.
+**PIXELBOATS-RENAISSANCE-001 is an implemented candidate, Draft/HOLD.** Source
+describes the behavior below; it does not establish physical Windows acceptance,
+60 FPS on the target PC, successful end-to-end traversal or completed packaged
+qualification. The integration branch is `integration/pixelboats-renaissance-001`
+and the principal draft is [PR #816](https://github.com/techrote/cybersand/pull/816).
+The [baseline manifest](../audits/2026-11-30-pixelboats-renaissance-001/baseline-manifest.json)
+identifies predecessor `99a28299703b94bb4403b27c2cfcd88852e134f1` over accepted
+main `2e8d81dd9510657e537e52a6e9e493e9576bf89c`. Unmerged ObjectShard and Rapier
+research are not runtime dependencies. The [owner guide](../operations/pixelboats-evaluation.md)
+owns evaluator instructions and the remaining physical acceptance sequence.
 
 ## Shared gameplay ownership
 
-`pixelboat_motor` is an additive ordinary physical actor, **Inlet Runner**, in
-SetBoats. The existing Main, Shared Workbench, physical actor session, Rapier
-owner, native World, publication and environmental editing paths remain in use.
-`--pixelboats` selects a prepared authored inlet through this same host.
-The compound silhouette is shared by collision, body-mask and presentation.
+Pixelboats uses Main, Shared Workbench, the ordinary physical actor session,
+Rapier2D, native World, worker publication and environmental editing. The
+`--pixelboats` entry selects this workload; there is no secondary boating World
+or presentation-only ocean supplying buoyancy. Native C++ owns cellular material
+and compartments. Godot owns input, physical actors, UI and copied telemetry.
 
-Propulsion acts at the stern mount through force and torque. Throttle slews,
-reverse is weaker, Shift boosts thrust, and optional trim changes thrust angle.
-W/Space and S command body-axis thrust and A/D command independent bounded pitch
-torque (including airtime as an explicit gameplay assist). A copied native
-wetness observation gates the propulsor. Neutral steering adds no torque; there
-is no air thrust, direct velocity setter or automatic self-righting servo.
+`pixelboat_profile.gd` defines five mechanically different catalog actors:
+Workboat (`pixelboat_motor`), Light Skiff, Heavy Barge, Experimental Hydrocraft
+and Flooding Test Vessel. Profiles centralize hull dimensions, inertial loading,
+propulsion and equipment geometry. Each assembly has one compound hull, two
+independent payload bodies, a physical anchor body and a drogue body. Eight
+carrying pin joints initially hold the four apparatus bodies. The hull's
+nonoverlapping shapes are shared by collision, cellular masks and presentation.
+No cellular position becomes a separate Rapier body.
 
-## Generic Water-body response
+### Controls
 
-An explicit per-owner hydromechanical configuration enables distributed
-displaced-volume lift, relative-flow wet-surface resistance and entry resistance.
-The pure native wrench accumulator returns buoyancy, resistance, torque and
-numerical capacity scales separately. The adapter reconstructs a local waterline
-from bounded exterior observations around the admitted nonoverlapping shape
-union. It is an approximation in cell coordinates, not a pressure or trapped-air
-model. Defaults for existing actors remain unchanged.
+These bindings apply while piloting a Pixelboat. Workbench editing and existing
+modifier shortcuts retain their context; a shortcut chord must not leave a held
+boat action active.
 
-Continuous hull wake feedback acts on retained Wave Flow faces within explicit
-budgets. It accompanies existing displacement and ballistic-water mechanisms.
-Readback is immutable and cannot apply wake impulses. A changed wake requires a
-real Water turn before another interstitial physical completion. Exact momentum
-conservation is not asserted.
+| Action | Binding | Mechanical operation |
+| --- | --- | --- |
+| Forward / reverse | W / Up, S / Down | Slewed body-axis stern propulsion; reduced reverse authority |
+| Counterclockwise / clockwise pitch | A / Left, D / Right | Bounded steering torque |
+| Pump | Left Ctrl | Increased vessel effective weight while held |
+| Unweight | Space | Reduced vessel effective weight while held |
+| Anchor | X | Deploy/retract the selected anchor mechanism |
+| Ballast | B | Cycle persistent actual ballast mass |
+| Trim | Q / E | Move ballast along the hull |
+| Brace | Left Shift | Bounded angular damping while held |
+| Kick | F | Cooldown-limited stern impulse |
+| Drop Weight | G | Release an existing physical payload body |
+| Drogue | C | Deploy/retrieve the physical drag device |
+| Bilge | V | Toggle discharge of owned internal cellular Water |
+| Physics Lab | Panel entry | Live parameters, plots, experiments and explicit export |
 
-## Waves, currents and command lifetime
+Pump, Unweight and Brace are momentary. Pause, input revocation, focus loss,
+reset and teardown cancel held actions. Simultaneous Pump and Unweight request
+neutral weight. They do not change environmental cellular gravity. Space is
+Unweight; Shift is Brace. The predecessor's Space thrust and Shift boost
+bindings do not describe this candidate.
 
-The bounded native Water actuator changes retained horizontal flux on resident,
-wet, unmasked faces. It emits no material. Settings select a bounded region,
-period, periodic impulse amplitude and signed current impulse. Work is limited
-to 4,096 requested faces; numerical saturation and refused/dry/paused/masked
-faces are counted. The phase advances only at semantic simulation boundaries.
+## Forces, mass and momentum
 
-Main submits scalar/native-value settings through `queue_water_driver`. The
-existing worker owns a queue of at most eight requests. Admission returns a
-monotonic request ID; native application later returns an accepted/refused
-receipt carrying that ID and World generation. Paused boundaries can apply
-settings without advancing waves. World replacement retires queued requests and
-native generation changes revoke previous driver state. The immutable publication
-exposes current settings and receipts through `lab_context.water_driver`.
-An enabled driver pins persistent-area travel because its continuation is not
-part of that admitted save format.
+The controller applies propulsion at the stern rather than assigning velocity.
+Distributed native buoyancy, relative-flow drag and entry response act on the
+actual admitted hull. Water observations gate wet propulsion. Steering remains
+available as bounded pitch torque, including an explicit airborne control
+capability. This is planar two-dimensional rotation; there is no independent
+three-dimensional yaw or roll simulation.
 
-## Authored setup and limits
+Pump and Unweight add vessel-specific gravitational force while preserving
+inertial mass, rotational inertia and native hydrostatic gravity. Default
+targets are 2.5 and 0.2 times normal effective weight, with bounded transition
+ramps. The carried assembly receives the modifier; released payloads do not.
+Brace adds controlled angular resistance without fixing attitude. Kick applies
+one bounded impulse at the propulsion attachment and observes its cooldown.
 
-An optional, validated Setup-v2 `pixelboats` block stores scene, Water-law,
-named sea/feel selections and bounded wave settings. Live wave settings become
-saved authored values only after their matching native receipt is accepted.
-The inlet and five comparison starts are ordinary material recipes. They add no
-secondary World or decorative ocean surface. Existing actor configuration owns
-mass, inertia, buoyancy/drag/entry and propulsion tuning.
+Ballast and compartment Water change actual `RigidBody2D` mass, custom local
+center of mass and inertia. `pixelboat_mass.gd` composes absolute properties
+from the immutable dry hull, ballast position and a complete Water receipt;
+it does not repeatedly add the same incoming observation. Native dynamic-mass
+admission retains the immutable physical silhouette and re-expresses sampling
+geometry around the updated center of mass.
 
-The hull is solid and non-fracturing. Interior flooding, drainage, trapped air,
-slosh loading and structural destruction are not implemented. The existing
-Current and Inertial Water controls are comparison modes; the new periodic flux
-actuator requires Wave Flow. Changing those scenario selections does not promote
-a new global solver or change accepted production defaults.
+Internal ballast redistribution conserves linear momentum and spin angular
+momentum in the translating old-center-of-mass frame. A uniform change of
+reference velocity must not manufacture trim torque. The instantaneous update
+keeps the hull collider origin fixed: this is an explicit discrete approximation
+that avoids moving terrain contacts and attached pin anchors. It does not
+resolve a physical ballast actuator's finite trajectory. Laboratory ballast
+addition enters with the local body-point velocity; removal uses the outlet
+point velocity. Water transfer uses cumulative ingress and discharge, including
+simultaneous throughflow with unchanged final mass. Inlet velocity is estimated
+from available native flow; exact historical fluid momentum is not claimed.
 
-## Qualification routes
+Hydromechanical wrench admission and owned-Water receipt consumption have
+different lifetimes. A stale force must not prevent an already-completed native
+water transfer from reaching actual vessel mass. Receipts are generation and
+revision guarded. Small live mass/COM changes use bounded wrench compatibility;
+large changes refuse old forces until a fresh valid sample arrives.
 
-`test_pixelboats_worker.gd` checks mailbox limits, copied requests, actual
-application acknowledgments, pause semantics and stale-generation refusal.
-`test_pixelboats_water_driver.gd` exercises the real native actuator.
-`test_pixelboats_hydromechanics.gd` checks native forces and the physical boat;
-`test_pixelboats_workbench.gd` exercises the ordinary integrated route.
-The native Wave suite retains all previous assertions and adds material-neutral
-forcing, deterministic worker parity, boundary and capacity coverage. The pure
-hydromechanics regression separates dissipative drag from numerical bounds.
+## Anchor, drogue and payload lifecycle
 
-`tools/pixelboats/qualify.py` uses existing process watchdogs and diagnostic
-rejection, retains failures and binds results to actual candidate bytes. The
-Windows packager requires completed graphical source qualification and seals
-the complete payload. A separate fresh extraction must execute the delivered
-application. Neither automated success nor packaging constitutes owner acceptance.
+The laboratory anchor immediately defines a world attachment below the hull.
+The physical mode releases the existing anchor body, which retains its own
+collision and Water interaction. Both active tethers use a unilateral implicit
+spring-damper force law with slack, damping, force ceiling and optional overload
+failure. A slack rope applies no force. The boat can rotate, move within slack
+and load the tether through waves, propulsion or weight changes. This is an
+explicit force constraint, not a Rapier rope-joint API; reported joint counts
+count actual carrying pin joints separately.
+
+The drogue is a separate trailing body. Its resistance depends on native wetness
+and velocity relative to Water, with tether slack and reversal. Retrieval reels
+the device toward the attachment and rebinds its carrying pins only when close
+enough. Retraction is not an instantaneous pose reset. Both systems expose
+actual state and load telemetry; overload can legitimately break a tether.
+
+Drop Weight removes carrying joints from an existing payload body. Its identity,
+mass and solver velocity survive release, so the vessel cannot keep a duplicate
+copy of that load. The hull never included the independently represented payload
+mass. Detached bodies remain in the ordinary actor roster, interact with native
+materials and are cleaned up with that roster. Full reset retires bodies, joints,
+callbacks and native ownership together. Saved voyages reconstruct equipment
+state and carrying topology on fresh owners before continuing simulation.
+
+## Cellular flooding and bilge
+
+The [compartment contract](pixelboats-flooding-lab.md) owns detailed quantity,
+transfer and persistence semantics. Two native vessel-local 14 by 6 grids hold
+168 actual cellular quantities. A submerged open port transfers existing World
+Water into its associated compartment. Bilge transfers owned quantity back to a
+valid exterior Empty or Water location. Blocked outlets retain the water. The
+conservation measure is external plus all owned internal Water, rather than
+external World quantity alone.
+
+Owned Water contributes absolute mass, local center of mass and inertia; the
+solid hull continues to supply displacement. Conservative bounded redistribution
+approximates an internal free surface and changes trim-dependent loading. It is
+not a resolved sloshing velocity field, sealed-air pressure model, structural
+damage system or heat/solute transport. Pressure Flow compartments are unsupported;
+the selectable Pixelboats laws are Wave, Current and Inertial Water.
+
+Native receipts include exact total and compartment quantities, transfer ledgers,
+mass properties and a bounded 168-byte occupancy visualization. Ordinary play
+draws that owned distribution as a hull cutaway when individual cells are large
+enough to read. Optional compartment borders and mechanical overlays remain
+separate. The display does not query or advance World cells.
+
+Preserving the external World while replacing a wet owner is refused. Bilge the
+compartments first, or use explicit full-world reset, which discards both owners.
+This conservative admission rule currently limits wet vessel switching, deletion
+and other roster-rebuilding edits. Ordinary terrain and Water painting does not
+require deleting the vessel. There is no implicit water-destroying spill fallback.
+
+## Canvases, environments and navigation
+
+All displayed dimensions below are **height by width**; engine `Vector2i` values
+remain width, height. The shared canvas admission and large-world implementation
+are documented in [large worlds](pixelboats-large-worlds.md).
+
+| Preset | Purpose |
+| --- | --- |
+| 512 × 512 | Compact mechanical laboratory |
+| 512 × 768 | Historical Pixelboats channel |
+| 512 × 2048 | Lightweight channel |
+| 1024 × 1024 | Deep-water and flooding laboratory |
+| 1024 × 2048 | Small exploration world |
+| 1024 × 4096 | Substantial exploration world |
+| 1024 × 8192 | Principal Long Coast, 8,388,608 cellular positions |
+
+`pixelboats_scenes.gd` creates ordinary editable material recipes for Mechanical
+Basin, Wave Laboratory, Constraint Laboratory, Flooding Laboratory, Channel Run
+and Long Coast, and retains historical starts. Long Coast progresses through ten
+named reaches with a protected harbour, shoals, deep sound, submerged hazards,
+rough water, constructed waterworks, narrow passages and a destination harbour.
+Its elevated reservoir contains finite real Water; there is no hidden source
+painting. Landmarks feed a lightweight strip navigation aid and visited progress.
+Compact starts initialize without first allocating Long Coast.
+
+The native wave/current actuator changes retained wet-face flux without emitting
+material. The authored apparatus uses a bounded 16 by 128 region; generic driver
+admission retains its separate 4,096-face ceiling. Phase advances only at semantic
+World ticks. Mailbox receipts, request IDs and World generation distinguish
+requested settings from accepted application. Offscreen physical activity is not
+disabled by the camera. Terrain, water, sampling and presentation locality must
+be assessed separately; merely allocating the principal canvas is not a
+successful traversal or a performance result.
+
+## Physics Lab
+
+`pixelboats_lab.gd` schedules the same ordinary controls and parameter commands
+used during play. Its eleven presets exercise equilibrium, Pump oscillation,
+Unweight re-entry, anchored thrust, overload, ballast redistribution, payload
+release, drogue stability, progressive flooding, bilge recovery and compound
+excitation. Scheduling uses actual physical ticks; skipped ticks are recorded.
+Reset the world and equipment for comparable repeated experiments.
+
+The panel exposes bounded control, tether, ballast, trim and transfer parameters,
+pause/step/speed controls, selectable overlays and a 900-sample history ring.
+CSV export is explicit and per session. Missing measurements remain unavailable;
+native impulses divided by physical delta are labeled force estimates. Display
+FPS and semantic simulation throughput are distinct quantities. An experiment
+button is not independent physics and does not itself constitute qualification.
+
+## Persistence and editing
+
+Authored setup saves and live voyages have different scopes. A setup stores
+recipes and configuration; a material-ID flatten cannot preserve Wave fractional
+quantity or retained flux. The candidate `CYBOAT1` live-voyage route uses a paused
+native checkpoint, exact compartment grids, current physical-part poses and
+velocities, vessel parameters, equipment state, camera and navigation progress.
+`pixelboats_persistence.gd` validates bounded value data and a checksum, then
+uses the existing prepared owner transaction for reopening. It resumes paused
+with held weight/Brace inputs neutral. Restore must not install reservoir water
+over an unrelated running World.
+
+This is application continuation, not serialized Rapier solver caches or a promise
+of bit-identical future rigid-body trajectories. Existing persistent-area travel
+has its own narrower domain and must not infer support from the voyage format.
+Live voyages currently require Wave Flow. Save/open failures leave an explicit
+refusal; source inspection alone does not qualify the fresh-process workflow.
+
+## Qualification routes and remaining gates
+
+Existing native hydromechanics, Wave driver, mailbox and ordinary Workbench
+tests remain relevant. Renaissance adds pure compartment and mass laws, exact
+native flooding/bilge, all scene/canvas contracts, actual compound-mechanics and
+full-owner flooding witnesses. `test_pixelboats_large_world.gd` drives the real
+boat through ordinary input, paints the far edge and records measured progress,
+semantic ticks, region crossings and memory; route geometry tests are separate.
+`test_pixelboats_voyage.gd` saves a wet loaded vessel with released equipment,
+then launches a fresh Godot process to compare exact owned water, actual mass,
+all physical-part states, equipment topology and subsequent simulation.
+
+The development session required recovery of unpublished source after an executor
+outage. Earlier passes do not qualify reconstructed or subsequently repaired
+bytes. Dated logs and exact source/artifact identities determine which witnesses
+passed; this reference does not convert supplied tests into passing results.
+The full native/Godot regression, sustained principal-world operation, fresh
+process continuation and actual extracted Windows evaluator remain independent
+release gates. The Windows 11 Ryzen 5 5600X / TITAN RTX, 1920 × 1080 Compatibility
+rendering experience still requires owner physical evaluation. Keep the draft
+in **HOLD**, with no automatic mainline merge.

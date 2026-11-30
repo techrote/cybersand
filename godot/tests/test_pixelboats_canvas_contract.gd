@@ -2,6 +2,7 @@ extends SceneTree
 const Canvas = preload("res://scripts/pixelboats_canvas.gd")
 const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Contract = preload("res://scripts/microscenario_contract.gd")
 var failures: Array[String] = []
 var assertions := 0
 
@@ -17,6 +18,12 @@ func _initialize() -> void:
 		check(Canvas.extent(row.id) == row.extent,"extent lookup "+str(row.id))
 		check(Canvas.id_for(row.extent) == row.id,"identity "+str(row.id))
 		check(Limits.label(row.extent) == row.label,"height by width "+str(row.id))
+		check(Contract.validate(workbench_definition(row.extent)).get("ok",false),
+			"prepared scenario admission "+str(row.id)+" / "+str(Contract.validate(workbench_definition(row.extent))))
+	check(Contract.validate(workbench_definition(Vector2i(256,256))).get("ok",false),
+		"historical 256 native fixture remains admitted")
+	check(not Contract.validate(workbench_definition(Vector2i(8192,1088))).get("ok",false),
+		"scenario area overflow refused")
 	check(Canvas.extent(Canvas.PRINCIPAL) == Vector2i(8192,1024),"principal world dimensions")
 	var info := Canvas.describe(Vector2i(8192,1024))
 	check(info.cell_count == 8388608,"principal cellular positions")
@@ -35,3 +42,15 @@ func _initialize() -> void:
 	else:
 		for failure: String in failures: push_error(failure)
 	quit(0 if failures.is_empty() else 1)
+
+func workbench_definition(extent: Vector2i) -> Dictionary:
+	var definition:=Contract.base(Contract.WORKBENCH_ID)
+	definition.schema_version=2
+	definition["extent"]=[extent.x,extent.y]
+	definition["presentation"]={"title":"Canvas contract","instructions":"Finite authoring canvas",
+		"duration_ticks":600,"baseline":"workbench","profile":"canvas contract",
+		"regions":[{"id":"far_corner","label":"Far corner","region":[extent.x-16,extent.y-16,16,16]}]}
+	definition.interest={"policy":"fixed","region":[0,0,extent.x,extent.y]}
+	definition.execution.policy="fixed"
+	definition.execution.cadence_lod_enabled=false
+	return definition

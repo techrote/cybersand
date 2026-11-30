@@ -188,7 +188,9 @@ Dictionary CyberNativeCellWorld::get_pixelboat_flooding_state() const {
     return out;
 }
 bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,const Dictionary& saved,std::uint16_t quantum) {
-    if (!quantum || pixelboat_integer(saved,"version")!=1 || saved.get("owners",Variant()).get_type()!=Variant::ARRAY) return false;
+    if (!quantum || pixelboat_integer(saved,"version")!=1 ||
+        pixelboat_integer(saved,"cell_count")!=static_cast<std::int64_t>(cybersand::pixelboat::kCellCount) ||
+        saved.get("owners",Variant()).get_type()!=Variant::ARRAY) return false;
     const Array rows=saved["owners"];
     std::size_t expected=0;
     for (std::size_t id=1;id<target.sample.owners.size();++id) {
@@ -200,6 +202,7 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
     // a prepared World before adoption, paired with its exact external cells.
     auto prepared=std::make_unique<decltype(target.floods)>();
     std::array<bool,kWorkbenchBodies+1> seen{};
+    std::uint64_t total=0;
     for (int row_index=0;row_index<rows.size();++row_index) {
         if (rows[row_index].get_type()!=Variant::DICTIONARY) return false;
         const Dictionary row=rows[row_index];const auto instance=pixelboat_integer(row,"instance_id");
@@ -218,6 +221,23 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
             if (q<0 || q>quantum) return false;
             state.water.cells[i]=static_cast<std::uint16_t>(q);
         }
+        // A coherent cell grid and ledger are insufficient if a saved loading
+        // row advertises unrelated mass/COM. Verify derived properties before
+        // a physical owner can adopt them at the prepared boundary.
+        const auto properties=state.water.mass_properties(quantum,target.sample.owners[id].hydro.density);
+        const auto near=[](double a,double b) {
+            return std::isfinite(a) && std::isfinite(b) && std::abs(a-b)<=1e-6*std::max({1.,std::abs(a),std::abs(b)});
+        };
+        double mass=0,inertia=0,density=0;
+        if (!pixelboat_number(row,"mass",0,1000000,mass) || !pixelboat_number(row,"inertia",0,100000000,inertia) ||
+            !pixelboat_number(row,"water_density",0,1000000,density) ||
+            !near(mass,properties.mass) || !near(inertia,properties.inertia) ||
+            !near(density,target.sample.owners[id].hydro.density) ||
+            pixelboat_integer(row,"quantity")!=static_cast<std::int64_t>(state.water.quantity()) ||
+            row.get("center_of_mass_local",Variant()).get_type()!=Variant::VECTOR2) return false;
+        const Vector2 center=row["center_of_mass_local"];
+        if (!center.is_finite() || !near(center.x,properties.x) || !near(center.y,properties.y)) return false;
+        total+=state.water.quantity();
         for (int c=0;c<2;++c) {
             if (!std::isfinite(ingress[c]) || !std::isfinite(bilge[c]) || ingress[c]<0 || bilge[c]<0 ||
                 ingress[c]>2.*quantum || bilge[c]>2.*quantum) return false;
@@ -232,6 +252,7 @@ bool CyberNativeCellWorld::restore_pixelboat_flooding_value(Workbench& target,co
         state.cumulative_discharge=static_cast<std::uint64_t>(removed);
         seen[id]=true;
     }
+    if (pixelboat_integer(saved,"quantity")<0 || static_cast<std::uint64_t>(pixelboat_integer(saved,"quantity"))!=total) return false;
     target.floods=std::move(*prepared);return true;
 }
 Dictionary CyberNativeCellWorld::restore_pixelboat_flooding_state(const Dictionary& saved) {

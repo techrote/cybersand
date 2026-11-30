@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/hydromechanics_geometry.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -110,3 +111,4 @@ struct Accumulator {
     }
 };
 }
+

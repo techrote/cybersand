@@ -56,8 +56,9 @@ func run() -> void:
 	check(not Catalog.equipment_error("4ly_trainer", 0).is_empty(), "4LY cannot acquire equipment topology")
 	check(not Catalog.equipment_error(Fleet.stable_id(0), 0).is_empty(), "legacy fleet cannot acquire ACT005 mount")
 	check(not Catalog.equipment_error(Setup.BARREL, 0).is_empty(), "barrel cannot acquire equipment")
-	check(Catalog.default_control(str(Catalog.Boats.ID)).source=="human" and Catalog.proxy_count(str(Catalog.Boats.ID))==6,
-		"motorboat uses ordinary human control and its full compound mask budget")
+	check(Catalog.default_control(str(Catalog.Boats.ID)).source=="human" and Catalog.proxy_count(str(Catalog.Boats.ID))==10 \
+		and Catalog.definition(str(Catalog.Boats.ID)).parts.size()==5,
+		"motorboat uses ordinary human control with hull, two payloads, anchor and drogue masks")
 	check(not Catalog.equipment_error(str(Catalog.Boats.ID),0).is_empty(),"motorboat does not acquire an unimplemented equipment mount")
 	check(Catalog.equipment_error("crawler", 8).is_empty(), "compatible physical vacuum admitted")
 	check(not Catalog.equipment_error("crawler", 32).is_empty(), "unknown equipment refused")

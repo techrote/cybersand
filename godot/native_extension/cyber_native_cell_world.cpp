@@ -2792,7 +2792,12 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
         stages["storage_bytes"] = static_cast<std::int64_t>(wave.storage_bytes);
         out["column_probe"] = stages;
     }
-    out["physical_save_supported"] = !world_->wave_flow_enabled();
+    // Native CYPS6 and the older application-owner save have separate contracts.
+    out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
+        !config.settled_discovery_enabled;
+    out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && world_->wave_flow_enabled() &&
+        world_->physical_state_format_version()==6U && !world_->has_failed();
     out["extent"] = extent_;
     return out;
 } catch (const std::exception& error) {

@@ -966,10 +966,15 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# the accepted setup is recorded after native preparation and commit succeed.
 	var water_options: Dictionary = (workbench_water_options if apply_staged_water or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
+	if not pixelboat_checkpoint.is_empty():
+		if not pixelboat_checkpoint.get("restore_water_options",{}) is Dictionary:
+			microscenario_error = "Voyage Water settings must be a dictionary."
+			return false
+		water_options = pixelboat_checkpoint.get("restore_water_options",water_options).duplicate(true)
 	# An explicitly authored boating start restores its selected Water law and
 	# spray substrate. This is scenario-local; ordinary World defaults and live
 	# advanced-law comparisons retain their existing ownership and staging.
-	if not preserve_cells and candidate.get("pixelboats") is Dictionary:
+	if not preserve_cells and pixelboat_checkpoint.is_empty() and candidate.get("pixelboats") is Dictionary:
 		water_options = water_options.duplicate(true)
 		water_options["workbench_wave_flow"] = str(candidate.pixelboats.solver) == "wave"
 		water_options["workbench_ballistic"] = true

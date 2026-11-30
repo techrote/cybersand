@@ -42,6 +42,7 @@ try {
     $version = (& $console --version | Out-String).Trim()
     if ($LASTEXITCODE -ne 0 -or $version -cne $manifest.godot_version) { throw "Bundled Godot identity differs: $version" }
     $env:CYBERSAND_SOURCE_REVISION = $ExpectedSource
+    $env:CYBERSAND_MATERIAL_PUBLICATION = 'auto'
     Write-Output "Importing isolated project; logs: $logs"
     $process = Start-Process -FilePath $console -WorkingDirectory $runtime -ArgumentList @('--headless','--path',('"'+$project+'"'),'--editor','--quit') -RedirectStandardOutput (Join-Path $logs 'import.stdout.log') -RedirectStandardError (Join-Path $logs 'import.stderr.log') -PassThru -Wait
     if ($process.ExitCode -ne 0) { throw "Bundled project import failed: $($process.ExitCode)" }

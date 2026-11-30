@@ -7,6 +7,10 @@ const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
+# Delayed wrenches remain usable during smooth COM motion, but large loading
+# jumps must wait for a sample of the new plant.
+const MAX_DYNAMIC_PROPERTY_FRACTION: float = 0.05
+const MAX_DYNAMIC_COM_TRAVEL: float = 0.25
 const MAX_SESSION: int = 9007199254740991
 # Godot 4.7's static-variable script lifetime can retain unrelated preloaded
 # scripts or fault while retiring a stepped Rapier session. The main loop owns
@@ -216,6 +220,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	if not rows is Array or rows.size() != _members.size(): return _refuse("layout")
 	var seen: Dictionary = {}
 	var actions: Array[Dictionary] = []
+	var flooding_receipts: Array[Dictionary] = []
 	for row: Variant in rows:
 		if not row is Dictionary or not row.get("id") is int: return _refuse("body")
 		var slot: int = row.id - 1
@@ -234,7 +239,9 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 				if not hydro.get(key) is Vector2 or not Vector2(hydro[key]).is_finite(): return _refuse("hydromechanics")
 		elif row.has("hydromechanics"):
 			return _refuse("hydromechanics")
-		if row.has("flooding") and (not bool(member.get("dynamic_mass",false)) or not row.flooding is Dictionary): return _refuse("flooding")
+		if row.has("flooding"):
+			if not bool(member.get("dynamic_mass",false)) or not _valid_flood_receipt(row.flooding) or row.flooding.instance_id!=member.instance_id: return _refuse("flooding")
+			flooding_receipts.append({"slot":slot,"value":row.flooding.duplicate(true)})
 		if not row.get("sample") is int or row.sample < 0 or row.sample >= SAMPLE_SERIAL_LIMIT: return _refuse("sample")
 		for key: String in ["impulse","correction","com"]:
 			if not row.get(key) is Vector2 or not Vector2(row[key]).is_finite(): return _refuse("wrench")
@@ -257,24 +264,36 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var pose: Transform2D = direct.transform
 		if not pose.is_finite(): return _refuse("nonfinite_pose")
 		var current_com: Vector2=_bodies[slot].center_of_mass if _bodies[slot].center_of_mass_mode==RigidBody2D.CENTER_OF_MASS_MODE_CUSTOM else direct.center_of_mass_local
-		if bool(member.get("dynamic_mass",false)) and (not is_equal_approx(_bodies[slot].mass,float(sample.mass)) or not is_equal_approx(_bodies[slot].inertia,float(sample.inertia)) or current_com!=sample.local_com):
-			actions.append({"id":row.id,"sample":serial,"refusal":"mass_properties_changed"})
-			continue
+		var properties_scale: float=1.0
+		if bool(member.get("dynamic_mass",false)):
+			var mass_ratio: float=_bodies[slot].mass/float(sample.mass)
+			var inertia_ratio: float=_bodies[slot].inertia/float(sample.inertia)
+			if absf(mass_ratio-1.0)>MAX_DYNAMIC_PROPERTY_FRACTION or absf(inertia_ratio-1.0)>MAX_DYNAMIC_PROPERTY_FRACTION or current_com.distance_to(sample.local_com)>MAX_DYNAMIC_COM_TRAVEL:
+				actions.append({"id":row.id,"sample":serial,"refusal":"mass_properties_changed"})
+				continue
+			properties_scale=minf(1.0,minf(mass_ratio,inertia_ratio))
 		if not _within_sample_geometry(slot, sample.pose, pose):
 			actions.append({"id":row.id, "sample":serial, "refusal":"geometry"})
 			continue
 		var correction: Vector2 = row.correction
 		if correction.length_squared() <= MOTION_EPSILON_SQUARED: correction = Vector2.ZERO
 		var torque: float = float(row.torque) + (row.com - pose * current_com - correction).cross(row.impulse)
-		var scale: float = 1.0 / (1.0 + float(age) * 0.25)
+		var scale: float = properties_scale / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
-			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction,
+			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction, "dynamic_properties_scale":properties_scale,
 			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
 	_last_snapshot = snapshot_serial
 	_last_results_applied = 0
+	# Owned Water changes independently of whether an old force is still safe.
+	# Delivery is staged until the whole packet validates, and revision-deduped
+	# by the rig. Never lose mass accounting behind a wrench freshness guard.
+	for receipt: Dictionary in flooding_receipts:
+		var slot: int=receipt.slot
+		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null:
+			_hydro_rigs[slot].accept_pixelboat_flooding(receipt.value)
 	for action: Dictionary in actions:
 		if action.has("refusal"): continue
 		var slot: int = action.id - 1
@@ -282,11 +301,20 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		_apply(slot, action)
 		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.hydromechanics.is_empty():
 			_hydro_rigs[slot].accept_hydromechanical_observation(action.hydromechanics,int(_members[slot].part_index))
-		if slot<_hydro_rigs.size() and _hydro_rigs[slot]!=null and not action.flooding.is_empty():
-			_hydro_rigs[slot].accept_pixelboat_flooding(action.flooding)
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
+
+
+func _valid_flood_receipt(value: Variant) -> bool:
+	if not value is Dictionary or value.get("version")!=1 or not value.get("instance_id") is int: return false
+	for key: String in ["generation","revision","quantity","quantity_per_cell","ingress_total","discharge_total"]:
+		if not value.get(key) is int or int(value[key])<0: return false
+	if int(value.quantity_per_cell)<=0 or int(value.ingress_total)-int(value.discharge_total)!=int(value.quantity): return false
+	if not BoatProfile._range(value.get("mass"),0.0,32.0) or not BoatProfile._range(value.get("inertia"),0.0,10000.0): return false
+	for key: String in ["center_of_mass_local","incoming_velocity"]:
+		if not value.get(key) is Vector2 or not Vector2(value[key]).is_finite(): return false
+	return Vector2(value.center_of_mass_local).length()<=64.0
 
 
 func _within_sample_geometry(slot: int, sampled: Transform2D, current: Transform2D) -> bool:
@@ -328,3 +356,4 @@ func shutdown() -> void:
 	_actor_body_counts.clear()
 	_actor_instance_ids.clear()
 	super.shutdown()
+

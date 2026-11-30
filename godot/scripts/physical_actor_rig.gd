@@ -910,6 +910,9 @@ func pixelboat_flood_settings() -> Dictionary:
 func accept_pixelboat_flooding(value: Dictionary) -> bool:
 	return _boat_runtime!=null and _boat_runtime.accept_flood(value)
 
+func prepare_pixelboat_checkpoint(value: Dictionary) -> bool:
+	return _boat_runtime!=null and _boat_runtime.checkpoint(value)
+
 func pixelboat_owns_water() -> bool:
 	return _boat_runtime!=null and _boat_runtime.owns_water()
 
@@ -2235,4 +2238,5 @@ func close() -> void:
 	_thrusters.clear()
 	_thrust_weights.clear()
 	_observation.clear()
+
 

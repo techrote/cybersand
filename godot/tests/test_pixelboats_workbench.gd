@@ -202,10 +202,22 @@ func _flotation_and_drive() -> bool:
 	if not await phase("reverse and braking",180): return false
 	key(KEY_S,false)
 	check(float(ui.body_state(1).linear_velocity.x)<0.0,"reverse thrust overcomes coast and drives astern")
+	key(KEY_W,true)
+	key(KEY_CTRL,true)
+	key(KEY_SHIFT,true)
+	if not await phase("held thrust Pump and Brace before focus loss",24): return false
+	check(bool(ui.actor_observation(1).get("boat",{}).get("pump",false)),"Pump is active before focus cancellation")
 	host.test_focus = false
 	if not await phase("focus-loss neutral coasting",18): return false
 	var cancelled: Dictionary = ui.actor_observation(1)
-	check(cancelled.get("boat",{}).is_empty() and Vector2(cancelled.get("applied_impulse",Vector2.INF)).is_zero_approx(),"loss of window focus cancels physical propulsion")
+	var neutral: Dictionary = cancelled.get("boat",{})
+	check(cancelled.get("action",{}).is_empty() and Vector2(cancelled.get("applied_impulse",Vector2.INF)).is_zero_approx() \
+		and absf(float(neutral.get("throttle",0.0)))<0.0001 and is_equal_approx(float(neutral.get("gravity_multiplier",1.0)),1.0) \
+		and not bool(neutral.get("pump",false)) and not bool(neutral.get("unweight",false)) and not bool(neutral.get("brace",false)),
+		"loss of window focus cancels physical propulsion and held manoeuvres while passive telemetry remains")
+	key(KEY_W,false)
+	key(KEY_CTRL,false)
+	key(KEY_SHIFT,false)
 	host.test_focus = true
 	# Physical tuning goes through the same retained prepared-owner route used
 	# by ordinary actor configuration. No body mass is set by this witness.
