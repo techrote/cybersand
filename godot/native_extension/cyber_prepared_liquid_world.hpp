@@ -1270,8 +1270,35 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     adapter->render_snapshot_full_refresh_required_ = true;
     ++adapter->revision_; ++adapter->hard_surface_revision_;
     clock.lap("swap_duration_usec");
-    // The retired World is released here, exactly where scope exit released it.
-    pending.reset();
+    // The retired World is released here, exactly where scope exit released it,
+    // synchronously on this thread and in the member order the implicit
+    // destructor used (reverse declaration): candidate storage (receipt,
+    // setup, continuation values, bodies), then render exchange, World (with
+    // its worker pool), Workbench sample. The three owners are moved to locals
+    // only so each release can be timed; diagnostic sub-laps are nested inside
+    // retired_release_duration_usec.
+    {
+        using ReleaseClock = std::chrono::steady_clock;
+        const auto micros = [](ReleaseClock::time_point a, ReleaseClock::time_point b) {
+            return static_cast<std::int64_t>(std::chrono::duration_cast<std::chrono::microseconds>(b - a).count());
+        };
+        auto retired_exchange = std::move(pending->exchange);
+        auto retired_world = std::move(pending->world);
+        auto retired_workbench = std::move(pending->workbench);
+        const auto t0 = ReleaseClock::now();
+        pending.reset();
+        const auto t1 = ReleaseClock::now();
+        retired_exchange.reset();
+        const auto t2 = ReleaseClock::now();
+        retired_world.reset();
+        const auto t3 = ReleaseClock::now();
+        retired_workbench.reset();
+        const auto t4 = ReleaseClock::now();
+        clock.put("retired_release_candidate_storage_duration_usec", micros(t0, t1));
+        clock.put("retired_release_render_exchange_duration_usec", micros(t1, t2));
+        clock.put("retired_release_world_duration_usec", micros(t2, t3));
+        clock.put("retired_release_workbench_duration_usec", micros(t3, t4));
+    }
     clock.lap("retired_release_duration_usec");
     return true;
 }

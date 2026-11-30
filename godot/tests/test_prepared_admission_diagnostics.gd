@@ -112,6 +112,22 @@ func commit_ok(marks: Dictionary, token: int, label: String) -> void:
 	expect(marks.has("native_commit_retained_guard_duration_usec") and parts <= int(marks.get("native_commit_total_duration_usec",-1))
 		and int(marks.get("native_commit_total_duration_usec",1 << 40)) <= window and typed(marks),
 		label + ": direct native commit phases are disjoint, inside their total and inside the worker window")
+	var release_parts: int = 0
+	var release_present := true
+	for key: String in ["native_commit_retired_release_candidate_storage_duration_usec",
+			"native_commit_retired_release_render_exchange_duration_usec",
+			"native_commit_retired_release_world_duration_usec",
+			"native_commit_retired_release_workbench_duration_usec"]:
+		release_present = release_present and marks.get(key) is int and int(marks[key]) >= 0
+		release_parts += int(marks.get(key,0))
+	expect(release_present and release_parts <= int(marks.get("native_commit_retired_release_duration_usec",-1)),
+		label + ": retired-release sub-laps are present and nested inside the release interval")
+	print("PREPARED_ADMISSION_RELEASE %s total=%d storage=%d exchange=%d world=%d workbench=%d" % [label,
+		int(marks.get("native_commit_retired_release_duration_usec",-1)),
+		int(marks.get("native_commit_retired_release_candidate_storage_duration_usec",-1)),
+		int(marks.get("native_commit_retired_release_render_exchange_duration_usec",-1)),
+		int(marks.get("native_commit_retired_release_world_duration_usec",-1)),
+		int(marks.get("native_commit_retired_release_workbench_duration_usec",-1))])
 
 func run() -> void:
 	await worker_loop()
