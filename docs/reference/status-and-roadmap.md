@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-11-30
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -17,13 +17,22 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 ## ObjectShard M4 accepted-main convergence — 2026-11-29
 
 The [current dedicated integration](../operations/objectshard-mainline-convergence.md)
-joins accepted main `ac17b84c269614e161a387eca255b3d8d199de12` with preserved
+joins accepted main `2e8d81dd9510657e537e52a6e9e493e9576bf89c` with preserved
 M4 #754 `ccdfbfbe2ba12da2cdb6487efbf74bb3df303b0b`. Accepted PUBPRES publication
 and physical Actor Compose remain authoritative alongside structural material
 ownership. RAMCACHE and layered Strata keep explicit structural-owner refusal
 boundaries. The [integration ledger](../audits/objectshard-m4-mainline-convergence-20261129/README.md)
 records fresh source-specific qualification. Draft/HOLD, physical Windows
 acceptance and M5's separate successor scope remain unchanged.
+
+The [30 November acceptance-closure decision](../audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+records the three independent specialist dispositions for qualified application
+`7c247eb927c474c33d4fb7fd9e16697e3b959f67`. The 27-job delivery, source-matched
+runtimes, supplemental enabled structural LSan and corrected original-receipt
+observation are complete. Actual owner physical acceptance and applicable final
+admission checks remain required. Conditional merge authority is explicit;
+neither a merge nor mainline acceptance is claimed, and Structures stays off by
+default. The original #754 lineage and all failed evidence remain preserved.
 
 ## ObjectShard M4 live structural editing — 2026-11-28
 

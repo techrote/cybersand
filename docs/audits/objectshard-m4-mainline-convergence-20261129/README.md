@@ -10,6 +10,12 @@ related-documents: [../../research/objectshard-m4-workbench.md, ../../operations
 
 # ObjectShard M4 accepted-main convergence
 
+The subsequent [30 November acceptance-closure decision](acceptance-closure.md)
+records the qualified sequence-17 application, enabled structural LSan,
+corrected original-receipt observation, three independent specialist reports,
+owner acceptance gate and conditional merge authority. This dated earlier ledger
+and every failed checkpoint below retain their original scope and results.
+
 **Draft/HOLD. Engineering and qualification in progress. No merge, default
 activation or physical owner acceptance is claimed.**
 

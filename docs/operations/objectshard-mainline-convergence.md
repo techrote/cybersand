@@ -4,7 +4,7 @@ status: Current
 document-kind: runbook
 scope: Draft/HOLD integration of structural ownership with accepted publication, actors, camera and persistence boundaries
 canonical-for: [objectshard-m4-mainline-convergence-001]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-11-30
 related-documents: [objectshard-workbench-playtest.md, pubpres-mainline-convergence.md, ../research/objectshard-m4-workbench.md, ../audits/objectshard-m4-mainline-convergence-20261129/README.md]
 ---
 
@@ -19,6 +19,29 @@ owns exact application, runtime, campaign and evaluator identities. Earlier
 qualification of application `ba6d8de45bd4d38717d92bdece7153bff115c0f0` remains
 evidence for that predecessor. It does not qualify this union or establish
 physical acceptance of its Windows evaluator.
+
+## Acceptance closure — 30 November 2026
+
+The owner-authorized **M4-ACCEPTANCE-CLOSURE-001** commander's
+[acceptance decision](../audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+and three specialist reports now bind application
+`7c247eb927c474c33d4fb7fd9e16697e3b959f67`, its qualified sequence-17 Windows
+evaluator and source-matched publisher `3c62b816b41e9591209ae2b19338832f46955ab4`.
+All 27 original delivery jobs passed. Actual retained-binary LeakSanitizer
+execution and the corrected original-receipt observer close the two previously
+open evidence questions. The bounded observer repair changes no native/Godot
+implementation, evaluator, runtime, assertion, deadline or structural limit.
+
+**Current disposition remains Draft/HOLD:** actual owner physical acceptance of
+this exact application has not been supplied. Conditional commander merge
+authority is explicit, but the physical gate and applicable final-head checks
+must pass first. Hosted qualification alone establishes neither target-PC
+acceptance nor permission to enable Structures by default. The existing owner
+archive remains the relevant evaluator; evidence-only descendants do not require
+a replacement download. Final identities, gate status, original failure records
+and the nonblocking exceptional-cleanup finding are in the acceptance decision.
+
+## Accepted-main intake
 
 The original intake was `ac17b84c269614e161a387eca255b3d8d199de12`.
 The subsequent accepted PR #799 adds its exact first-2048 brush regression and

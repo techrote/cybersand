@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-29
+last-reviewed: 2026-11-30
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -772,6 +772,12 @@ RAMCACHE/Strata ownership boundaries. Its [evidence ledger](audits/objectshard-m
 records the separate source, runtime, campaign and Windows delivery. Keep the
 integration Draft/HOLD; physical owner acceptance and default activation remain
 separate.
+
+The [30 November acceptance-closure decision and three specialist reports](audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+close the enabled structural LSan and original-receipt review gaps for the exact
+qualified 7c247eb evaluator. Actual owner acceptance and applicable final branch
+checks remain mandatory before the conditionally authorized merge. No application
+or evaluator replacement is implied by the evidence-only observer correction.
 
 The [M4 ordinary Workbench contract](research/objectshard-m4-workbench.md) owns
 the Draft/HOLD same-World integration, Main-space physics, occupancy composition,

@@ -4,11 +4,31 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-11-30
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+## ObjectShard M4 acceptance closure — 2026-11-30
+
+The owner authorized Astra with exactly three concurrent Pro specialists to
+finish #797 through a conditional, exact-head guarded merge. The
+[acceptance decision and blocker ledger](../audits/objectshard-m4-mainline-convergence-20261129/acceptance-closure.md)
+records original-backed native, Workbench and delivery dispositions for frozen
+application `7c247eb927c474c33d4fb7fd9e16697e3b959f67`. All 27 delivery jobs passed;
+enabled structural LSan and the complete original-receipt observation are now
+resolved. The repaired observer changes only evidence tooling and retains the
+concurrent refusal diagnostic and all original failures.
+
+**Draft/HOLD remains because actual owner physical acceptance of the exact
+sequence-17 evaluator is absent; applicable final branch checks also remain
+explicit.** Download confirmation is not acceptance. The commander already has
+conditional merge authority and must not request it again, infer the physical
+witness, enable Structures by default, import #800 or start M5. Native/runtime
+source identity and the delivered archive remain unchanged. Use the linked
+decision for exact run/artifact/hash and final admission state; the dated entries
+below retain their original checkpoint scope.
 
 ## ObjectShard accepted-main convergence — 2026-11-29
 
