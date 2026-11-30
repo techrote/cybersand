@@ -201,7 +201,8 @@
     "operations/strata-workbench-evaluation.md",
     "systems/strata-optics.md",
     "operations/strata-optical-composition.md",
-    "operations/strata-optics-evaluation.md"
+    "operations/strata-optics-evaluation.md",
+    "research/rapier-renaissance-001/README.md"
   ],
   "navigation": [
     "README.md",

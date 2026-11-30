@@ -635,6 +635,13 @@ moving Above/Below, choosing viewpoints, editing native cells and capturing imag
 | Understand intent | [Product priorities](reference/product-intent-and-priorities.md), [principles](architecture/principles-and-non-goals.md), [ADRs](decisions) |
 | Maintain these docs | [Documentation and retrieval contract](operations/documentation-maintenance.md) |
 
+## Rapier Renaissance foundational research
+
+[RAPIER-RENAISSANCE-001](research/rapier-renaissance-001/README.md) owns the
+isolated physics investigation, live source identities, experimental laboratory
+and subsequent research recommendations. It remains Draft/HOLD and does not
+change the selected production backend or qualify an upgrade.
+
 ## Authority and status
 
 Executable source defines **Current** behavior. An **Approved** requirement may
