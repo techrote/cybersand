@@ -1,0 +1,2 @@
+# PERF-ENGINE-001D qualification batch (WSL g++ 13.3), 30 Nov 2026
+Binary file (standard input) matches

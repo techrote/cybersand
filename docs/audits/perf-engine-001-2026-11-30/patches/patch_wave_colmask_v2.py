@@ -6,7 +6,7 @@ Compared to W2 (001B):
   global endpoint such as `gy + 1` is ever formed. The strip-relative interval is
   obtained with the existing overflow-safe wave_clip_mask_axis from the
   representable global row of an occupied cell and a non-negative extent.
-* Storage lives in TransientObstacleState and is sized in
+* Storage lives in TransientObstacleState and is sized (Wave Worlds only) in
   configure_transient_obstacles (before any state is mutated), proportional to
   the already-dense body_ids field. The per-tick rebuild resets and refills only
   the columns of occupied cells: O(occupied), no tick-time allocation.
@@ -40,8 +40,11 @@ patch("native/src/world.cpp", [
     clear_transient_obstacles();
     transient_obstacles_->region = region;""",
      """    // W2v2: allocate before mutating any mask state (bounded by the dense field).
-    std::vector<std::uint64_t> column_first(static_cast<std::size_t>(width), std::numeric_limits<std::uint64_t>::max());
-    std::vector<std::uint64_t> column_last(static_cast<std::size_t>(width), 0U);
+    // Only Wave Worlds read them; others allocate nothing (the Wave path also
+    // falls back to the occupied rectangle when the arrays are absent).
+    const auto columns = wave_ != nullptr ? static_cast<std::size_t>(width) : std::size_t{0};
+    std::vector<std::uint64_t> column_first(columns, std::numeric_limits<std::uint64_t>::max());
+    std::vector<std::uint64_t> column_last(columns, 0U);
     (void)witness_discovery_rect(
         transient_obstacles_->region, soliding::ProducerReason::TransientMask, 0);
     clear_transient_obstacles();

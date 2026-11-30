@@ -249,6 +249,74 @@ void build_adversary(Builder& b) {
     for (std::int64_t i = 0; i < 4; ++i) b.rect(s / 2 + 200 + i * 80, s - 300 + i * 30, 40, 40, Material::Sand);
 }
 
+// PERF-ENGINE-001D reactive fixtures. Fronts are placed across 128-cell chunk and
+// 64-cell core boundaries on purpose. All use the authored material laws as-is.
+// Acid corrosion and ignition: Acid pools over Metal/Wood/Stone with Gunpowder pockets.
+void build_react_acid(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    for (std::int64_t i = 0; i < 6; ++i) {
+        const auto x = s / 12 + i * s / 7;
+        b.rect(x, s / 2, s / 10, s / 4, i % 3 == 0 ? Material::Metal : i % 3 == 1 ? Material::Wood : Material::Stone);
+        b.rect(x + 8, s / 2 + s / 12, s / 30, s / 30, Material::Gunpowder);
+        b.rect(x - 4, s / 2 - s / 10, s / 10 + 8, s / 12, Material::Acid);
+    }
+    b.rect(s / 12, s / 2 - s / 8, 12, 12, Material::Lava);  // Lava ignites (owner: Fire is weak)
+}
+// Lava meets Water: steam generation, condensation against Ice ceilings.
+void build_react_lava_water(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    b.rect(8, s - s / 4, s / 2, s / 4 - 8, Material::Water);
+    b.rect(s / 2 + 16, s / 3, s / 6, s / 3, Material::Lava);
+    b.rect(s / 2 + 8, s / 3 + s / 3, 8, s - s / 3 - s / 3 - 8, Material::Stone);
+    b.rect(8, s / 10, s - 16, s / 40, Material::Ice);
+    b.rect(s / 2 + 8, s / 3 + s / 6, 8, s / 12, Material::Empty);  // breach lets Lava reach Water
+}
+// Heterogeneous combustion front crossing chunk/core boundaries.
+void build_react_combustion(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    // Owner: Wood barely burns today; Coal/Oil/Gas/Plant/Gunpowder carry the front, Wood stays as inert fill.
+    const Material fuels[] = {Material::Coal, Material::Oil, Material::Plant, Material::Gas, Material::Gunpowder, Material::Wood};
+    for (std::int64_t y = s / 3; y < s - 8; y += 32)
+        for (std::int64_t x = 8; x < s - 8; x += 48)
+            b.rect(x, y, 40, 24, fuels[((x / 48) + (y / 32)) % 6]);
+    b.rect(120, s / 3 - 16, 24, 16, Material::Lava);
+    b.rect(s - 140, s - 60, 10, 10, Material::Lava);
+}
+// Layered and blended reactives: Sodium over Water, Gunpowder/Rocket stacks, Sparks.
+void build_react_layered(Builder& b) {
+    b.walls();
+    const auto s = b.side;
+    b.rect(8, s - s / 5, s / 3, s / 5 - 8, Material::Water);
+    b.rect(40, s - s / 5 - 40, s / 4, 24, Material::Sodium);
+    for (std::int64_t i = 0; i < 5; ++i) {
+        const auto x = s / 3 + 40 + i * s / 9;
+        b.rect(x, s / 2, s / 20, s / 6, Material::Gunpowder);
+        b.rect(x + 4, s / 2 - 24, s / 40, 24, Material::Rocket);
+        for (std::int64_t y = s / 2 + s / 6; y < s - 8; y += 12) b.rect(x, y, s / 20, 6, i % 2 ? Material::Sand : Material::Coal);
+    }
+    b.rect(s / 3 + 40, s / 2 - 40, 16, 16, Material::Lava);  // Lava ignites the stacks
+}
+// Compound: thermal, chemical, liquid, gaseous and explosive activity together.
+void build_react_compound(Builder& b) {
+    const auto s = b.side;
+    const auto quarter = s / 2;
+    Builder q{b.w, s};
+    q.walls();
+    // Four quadrants of the other fixtures, interacting across their shared edges.
+    for (std::int64_t y = s / 2; y < s - 8; y += 40) q.rect(8, y, quarter - 16, 20, y % 80 ? Material::Oil : Material::Coal);
+    q.rect(quarter, s / 2, quarter / 2, s / 4, Material::Water);
+    q.rect(quarter + quarter / 2, s / 2 - s / 8, quarter / 3, s / 8, Material::Lava);
+    q.rect(quarter / 4, s / 4, quarter / 2, s / 16, Material::Acid);
+    q.rect(quarter / 4, s / 4 + s / 16, quarter / 2, s / 16, Material::Metal);
+    q.rect(quarter + 64, s / 4, quarter / 4, s / 12, Material::Gunpowder);
+    q.rect(quarter + 64, s / 4 - 20, 12, 20, Material::Rocket);
+    q.rect(quarter + quarter / 3, s / 2 - 40, quarter / 5, 30, Material::Sodium);
+    q.rect(40, s / 2 - 20, 20, 20, Material::Lava);
+}
+
 struct Workload { const char* name; void (*build)(Builder&); };
 constexpr Workload kWorkloads[] = {
     {"sand_rain", build_sand_rain}, {"water_dam", build_dam}, {"wave_dam", build_dam}, {"pf_dam", build_dam},
@@ -257,6 +325,9 @@ constexpr Workload kWorkloads[] = {
     {"brine_inertial", build_brine},
     {"game_mixed", build_mixed_owner}, {"game_dam", build_dam}, {"game_adversary", build_adversary},
     {"wave_adversary", build_adversary},
+    {"react_acid", build_react_acid}, {"react_lava_water", build_react_lava_water},
+    {"react_combustion", build_react_combustion}, {"react_layered", build_react_layered},
+    {"react_compound", build_react_compound}, {"game_react_compound", build_react_compound},
 };
 
 WorldConfig config_for(const std::string& name, std::int64_t side, std::uint32_t workers, bool fine, bool serial, bool diag) {
@@ -357,6 +428,7 @@ int main(int argc, char** argv) {
         cfg.pubpres_task_completion_barrier = task_barrier;
         auto world = std::make_unique<World>(cfg);
         world->reserve_region({0, 0, side, side});
+        if (name.find("react") != std::string::npos) world->reserve_temperature_region({0, 0, side, side});
         Builder builder{*world, side};
         found->build(builder);
         if (bodies >= 0 && (bodies > 0 || std::getenv("ENGINE_BENCH_MASK"))) {
@@ -451,7 +523,7 @@ int main(int argc, char** argv) {
         if (profile) profile_start();
         std::vector<double> durations;
         durations.reserve(static_cast<std::size_t>(ticks));
-        double visited = 0, moved = 0, cores = 0, chunks = 0, blocks = 0, seen = 0;
+        double visited = 0, moved = 0, cores = 0, chunks = 0, blocks = 0, seen = 0, deferred = 0, dirty = 0, allocations = 0;
         for (int i = 0; i < ticks; ++i) {
             if (gap_us > 0) std::this_thread::sleep_for(std::chrono::microseconds(gap_us));
             move();
@@ -465,6 +537,9 @@ int main(int argc, char** argv) {
             cores += static_cast<double>(stats.scheduled_cores);
             chunks += static_cast<double>(stats.active_chunks_after);
             blocks += static_cast<double>(stats.active_blocks_after);
+            deferred += static_cast<double>(stats.deferred_events);
+            dirty += static_cast<double>(stats.dirty_chunks);
+            allocations += static_cast<double>(stats.chunk_allocations + stats.temperature_field_allocations);
             seen = std::max<double>(seen, stats.worker_threads_observed);
         }
         if (spikes) {
@@ -494,12 +569,12 @@ int main(int argc, char** argv) {
         const auto n = static_cast<double>(std::max(ticks, 1));
         std::printf("{\"workload\":\"%s\",\"diag\":%d,\"gap_us\":%d,\"task_barrier\":%d,\"side\":%lld,\"workers\":%u,\"fine\":%d,\"serial\":%d,\"warmup\":%d,\"ticks\":%d,"
                     "\"ticks_per_s\":%.2f,\"tick_mean_ms\":%.3f,\"tick_p50_ms\":%.3f,\"tick_p95_ms\":%.3f,\"tick_p99_ms\":%.3f,\"tick_max_ms\":%.3f,"
-                    "\"visited_per_tick\":%.0f,\"moved_per_tick\":%.0f,\"cores_per_tick\":%.1f,\"active_chunks\":%.1f,\"active_blocks\":%.1f,"
+                    "\"visited_per_tick\":%.0f,\"moved_per_tick\":%.0f,\"cores_per_tick\":%.1f,\"active_chunks\":%.1f,\"active_blocks\":%.1f,\"deferred_per_tick\":%.1f,\"dirty_chunks_per_tick\":%.1f,\"allocations\":%.0f,"
                     "\"workers_observed\":%.0f,\"build_ms\":%.1f,\"warmup_ms\":%.1f,\"hash_ms\":%.1f,\"destroy_ms\":%.1f,"
                     "\"rss_mb\":%.1f,\"peak_mb\":%.1f,\"rss_before_mb\":%.1f,\"physical_hash\":\"%016llx\"}\n",
                     name.c_str(), diag ? 1 : 0, gap_us, task_barrier ? 1 : 0, static_cast<long long>(side), workers, fine ? 1 : 0, serial ? 1 : 0, warmup, ticks,
                     1000.0 * ticks / std::max(total, 1e-9), total / n, pct(durations, 0.5), pct(durations, 0.95),
-                    pct(durations, 0.99), pct(durations, 1.0), visited / n, moved / n, cores / n, chunks / n, blocks / n,
+                    pct(durations, 0.99), pct(durations, 1.0), visited / n, moved / n, cores / n, chunks / n, blocks / n, deferred / n, dirty / n, allocations,
                     seen, ms(t0, t1), ms(t1, t2), ms(t4, t5), ms(t5, t6), mem.rss_mb, mem.peak_mb, before.rss_mb,
                     static_cast<unsigned long long>(digest));
     } catch (const std::exception& error) {
