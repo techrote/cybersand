@@ -221,6 +221,22 @@
   ],
   "excluded": [
     {
+      "path": "operations/material-renaissance/performance-results.md",
+      "reason": "Source-bound local Material Renaissance performance attempt, including unchanged-threshold failures and tail flags. Read explicitly through the documentation route; the registered gate and integrated material contract remain current authority, and hosted results require separate receipts."
+    },
+    {
+      "path": "operations/material-renaissance/persistence-qualification.md",
+      "reason": "Scoped native Material Renaissance continuation evidence for the existing supported CYPS2 family. Read explicitly through the integrated material contract and documentation route; this receipt does not expand persistence support or grant owner acceptance."
+    },
+    {
+      "path": "operations/material-renaissance/receipt-successor.md",
+      "reason": "Source-specific Material Renaissance receipt-oracle succession and immutable historical-vector custody. Read explicitly through the documentation route; preserve the distinction between archived measurements and the current independently encoded oracle."
+    },
+    {
+      "path": "operations/material-renaissance/godot-persistence-evidence.md",
+      "reason": "Scoped local Material Renaissance Godot HOT/WARM execution evidence and portable regression contract. Read explicitly through the documentation route; Linux, Windows, relocation and physical owner acceptance remain separate source-bound results."
+    },
+    {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
     },

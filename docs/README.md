@@ -37,6 +37,16 @@ results remain pending at this checkpoint; source and lane-local tests do not
 grant physical owner acceptance. [Focused retrieval questions](reference/retrieval-questions-material-renaissance.json)
 are additive to the unchanged frozen sets.
 
+Supplementary evidence is explicitly scoped: the
+[local performance attempt](operations/material-renaissance/performance-results.md)
+retains its throughput failures and tail flags;
+[native continuation](operations/material-renaissance/persistence-qualification.md)
+and [Godot HOT/WARM ownership](operations/material-renaissance/godot-persistence-evidence.md)
+record their executed persistence boundaries; and the
+[receipt successor](operations/material-renaissance/receipt-successor.md)
+preserves historical vectors separately from the current-source oracle. These
+notes do not substitute for hosted qualification or physical owner acceptance.
+
 ## Persistent authored areas · GEN-006
 
 The owner-accepted [RAMCACHE integration #745](https://github.com/techrote/cybersand/pull/745) preserves the #725/#734 predecessor lineage and provides [actual native HOT residency, WARM/COLD tiers, bounded write-behind and predictive preparation](systems/persistent-area-residency.md). Use the [RAM-cache owner guide](operations/persistent-area-ramcache-evaluation.md) and [source/performance ledger](audits/2026-11-22-gen006-ramcache.md). The broader #194 actor, streaming and recipe programme remains unfinished.
