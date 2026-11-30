@@ -151,6 +151,38 @@ void compartment_and_native_reactions() {
     check_exact(tank);
 }
 
+void cached_contacts_and_preview() {
+    auto cells = blank(7, 7);
+    fill(cells, 7, {1, 1, 5, 5}, Material::GypsumBoard);
+    fill(cells, 7, {2, 2, 3, 3}, Material::Empty);
+    Structure owner;
+    require(owner.configure(7,7,cells,{{"cargo",RegionKind::Compartment,{2,2,3,3}}},.00001).accepted,
+        "cached contact fixture configures");
+    require(owner.geometry().contact_probes.size() == 20, "only twenty exterior wall faces produce probes");
+    for (const auto& probe : owner.geometry().contact_probes) {
+        const auto x = probe.local_point.x + 3.;
+        const auto y = probe.local_point.y + 3.;
+        require(x == 0 || x == 6 || y == 0 || y == 6, "sealed interior cannot produce environmental probes");
+        require(owner.state().cells[probe.cell] == std::uint8_t(Material::GypsumBoard), "probe points to actual native target material");
+    }
+    const auto before = owner.state();
+    const auto rebuilds = owner.geometry_rebuilds();
+    const auto preview = owner.preview_contact(1,3,Material::Fire,0);
+    require(preview.accepted && preview.changed_cells == 1, "native preview identifies applicable existing reaction");
+    require(owner.state().cells == before.cells && owner.state().revision == before.revision &&
+        owner.state().pending.empty() && owner.geometry_rebuilds() == rebuilds,
+        "preview cannot mutate structure or trigger geometry rebuild");
+    require(!owner.preview_contact(1,3,Material::Fire,255).accepted, "native probability roll remains effective");
+    require(owner.react_contact(1,3,Material::Fire,0).accepted && owner.geometry().regions[0].breached,
+        "actual native reaction opens containment");
+    bool interior = false;
+    for (const auto& probe : owner.geometry().contact_probes)
+        interior = interior || (probe.local_point.x == 0. && probe.local_point.y == -1.);
+    require(interior, "revision rebuild exposes newly connected interior contact faces");
+    require(owner.geometry_rebuilds() == rebuilds+1, "one material mutation causes one probe/connectivity rebuild");
+    check_exact(owner);
+}
+
 void malformed_and_random_edits() {
     auto cells = blank(48, 20); fill(cells, 48, {4, 6, 40, 8}, Material::AluminiumPanel);
     Structure body;
@@ -186,7 +218,7 @@ void malformed_and_random_edits() {
 
 int main() {
     try {
-        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); malformed_and_random_edits();
+        exact_mass_properties(); mass_and_surface_changes(); connectivity_and_capacity(); compartment_and_native_reactions(); cached_contacts_and_preview(); malformed_and_random_edits();
         std::cout << "{\"suite\":\"aircraft_structure\",\"passed\":true,\"assertions\":" << checks << "}\n";
         return 0;
     } catch (const std::exception& error) {

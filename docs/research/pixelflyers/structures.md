@@ -140,9 +140,33 @@ The controlled Fire/GypsumBoard witness uses the actual native rule to produce
 Dust. Dust leaves the structural array and remains in the pending outbox. A
 second exposed layer can then react, creating a progressive containment breach.
 Sealed interior faces cannot receive outside-contact reactions until connected
-to the exterior. These checks qualify the native contact mechanism; automatic
-World sampling, full Wood combustion, heat conduction and crash-driven erosion
-need their own integrated evidence.
+to the exterior. `contact_candidates(maximum,cursor)` returns at most eight copied
+probes from native exterior-face geometry cached at revision time. The probe
+binds an aircraft cell, its actual material ID, revision and adjacent exterior
+point. Cyclic advancement follows acknowledged probe reads, including Empty
+observations, so throttled sampling cannot repeatedly inspect only one subset.
+
+`preview_contact` runs the same native pair-rule applicability check without
+changing cells, revisions or ledgers. The exclusive World worker supplies actual
+environmental material observations; main applies only matching target/revision
+events at the existing paused reconstruction boundary. This leaves World reads
+on the worker and permits source-preserving reactions without a second World
+owner. Source-consuming reactions remain refused. Compartment breach is the
+native flood-connectivity observation used by the payload leakage contract.
+Full Wood combustion, heat conduction and crash-driven erosion remain separate.
+
+## Finite canvas admission
+
+The native finite setup descriptor now admits sides through 8,192 cells with an
+independent 16,777,216-cell total-area ceiling. Native normalization and direct
+initial pressure-capacity scans enforce that area boundary as well. The legacy
+default preparation allowance remains 1,024 square; larger Workbench worlds
+must supply explicit limits. The standalone
+[`canvas admission test`](../../../native/tests/pixelflyers/test_flight_world_admission.cpp)
+checks all eight supported flight dimensions, over-side and over-area rejection,
+coordinate overflow and unchanged default limits using sparse native payloads.
+That unit test does not claim full-world allocation or traversal; the integrated
+Workbench environment gate supplies that evidence.
 
 ## Qualification and remaining acceptance
 
@@ -183,6 +207,17 @@ are in [`godot-structure-stage2.json`](evidence/structures/godot-structure-stage
 and [`native-coupling-stage2.json`](evidence/structures/native-coupling-stage2.json).
 The diagnostic build allowed local compiler drift; pinned CI delivery and owner
 evaluation remain separate.
+
+An additional 4,096-step actual native publication stress kept 128 rectangle
+proxies, changed mass/COM/inertia and rotation, and completed all 4,096 semantic
+World ticks with finite response values. This controlled adapter workload took
+2.498 seconds on the Linux test host; coupling p50/p95 was 314/392 microseconds,
+with a 1,579-microsecond maximum. It is neither full flight throughput nor a soak.
+See [`native-coupling-stress.json`](evidence/structures/native-coupling-stress.json).
+The existing six-actor, 16-body, 20-mask Workbench regression also passed all 351
+checks across 300 actual coupled steps and 59 material writes, recorded with the
+compound capacity witness in
+[`compound-capacity-stage2.json`](evidence/structures/compound-capacity-stage2.json).
 
 `tools/pixelflyers/native_manifest.py` reuses the repository's committed-source
 identity reader. Capture inputs before a source build, then run `sourcebuild`

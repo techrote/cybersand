@@ -55,6 +55,12 @@ func run() -> void:
 	var loaded: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	check(loaded is Dictionary and loaded.samples.size()==1024 and loaded.refused_samples==3,"export readback matches observations")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	var extreme := Lab.new()
+	check(extreme.begin("thrust_response"),"extreme finite observation session")
+	motion.velocity = Vector2(1.0e30,-1.0e30)
+	check(extreme.record(0,1.0/60.0,motion,{"drag":Vector2(-1.0e30,1.0e30)}),"finite large observations remain admitted")
+	var extreme_row: Dictionary = extreme.samples()[0]
+	check(is_finite(float(extreme_row.speed)) and is_finite(float(extreme_row.drag_magnitude)),"derived norms do not overflow Vector2 precision")
 	print("PIXELFLYERS_LAB_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"presets":Lab.IDS.size(),"samples":summary.samples_recorded,"retained":summary.samples_retained,
 		"scope":"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime."}))
 	quit(1 if failures>0 else 0)

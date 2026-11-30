@@ -101,6 +101,16 @@ The pure geometry test establishes force consequences of supplied area/centroid
 changes; the native structure and integrated aircraft tests must establish the
 actual cell-to-body path.
 
+The actual aircraft owner updates cargo mass, COM and inertia only after the
+worker acknowledges the transferred inventory. At a COM change it preserves body
+origin and angular velocity, correcting COM linear velocity by
+`omega × rotated(new_com - old_com)`. This preserves surviving material-point
+velocity; it does not promise fluid momentum continuation for at-rest whole-cell
+deposition. Receipts share the worker's one-million-value modular counter.
+Duplicate, stale and ambiguous half-window receipts cannot change ownership or
+mass. Repeated parcel acknowledgements are filtered against the still-owned
+native outbox before atomic settlement.
+
 Propulsion availability scales the engine budget. Optional translation assistance
 shares that budget with manual thrust, so assistance cannot bypass an injured
 engine or create a second full thrust supply. Resource exhaustion is communicated
@@ -170,7 +180,10 @@ The [flight evidence record](../research/pixelflyers/evidence/flight/README.md)
 separates helper invariants from actual retained-Rapier motion. It includes
 independent force/torque and gravity oracles, common-start flight-model comparison,
 unpowered glide, updraft interaction, airbrake response, one-cell-wall CCD at
-1000 cells/s, and a 300-second actual physics run. These are Linux-host results
-with pinned source/runtime hashes. They do not establish rendered large-world
-throughput, native material conservation, combined aircraft lifecycle, Windows
+1000 cells/s, and a 300-second actual physics run. Native witnesses add live wing
+removal, actual collider/mass/COM/inertia updates, surviving material velocity,
+native World cargo transfer, modular replay rejection and mixed debris ACKs.
+Force-only route calibration supplies measured inputs for integrated traversal.
+These Linux-host results have pinned source/runtime identities. They do not
+establish rendered large-world throughput, combined aircraft lifecycle, Windows
 packaging or physical TITAN RTX playability. Those remain integrated mission gates.

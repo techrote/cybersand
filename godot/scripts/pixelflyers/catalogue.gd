@@ -10,7 +10,7 @@ const FRAGMENT := "pxf_fragment"
 const PATH := "res://authoring/pixelflyers/catalogue.json"
 const CACHE := &"pixelflyers_catalogue_values_v1"
 const RECORD_KEYS := ["id","name","description","model","geometry","mass","thrust","torque","wing","payload","material","speed","color"]
-const STATE_KEYS := ["version","model","structure","flight","atmosphere","payload","ballast","ballast_offset","trim","flaps","airbrake","glide","assistance","elapsed","energy","unlimited_energy"]
+const STATE_KEYS := ["version","model","structure","flight","atmosphere","payload","ballast","ballast_offset","trim","flaps","airbrake","glide","assistance","elapsed","energy","unlimited_energy","environment_damage"]
 
 static func _registry() -> Dictionary:
 	var loop := Engine.get_main_loop()
@@ -37,7 +37,7 @@ static func _integer(value: Variant, low: int, high: int) -> bool:
 	return _number(value) and floorf(float(value)) == float(value) and float(value)>=low and float(value)<=high
 
 static func valid_record(value: Variant) -> bool:
-	if not value is Dictionary or value.size()!=RECORD_KEYS.size(): return false
+	if not value is Dictionary or value.size()!=RECORD_KEYS.size()+(1 if value.has("hydromechanics") else 0): return false
 	for key: String in RECORD_KEYS:
 		if not value.has(key): return false
 	for key: String in ["id","name","description","model","geometry","color"]:
@@ -55,6 +55,11 @@ static func valid_record(value: Variant) -> bool:
 		if not _number(value[key]) or float(value[key])<float(ranges[key][0]) or float(value[key])>float(ranges[key][1]): return false
 	if not _integer(value.payload,0,Payload.MAX_CAPACITY) or not _integer(value.material,0,255) or int(value.material) not in Payload.MATERIALS: return false
 	if value.geometry=="glider" and float(value.thrust)!=0.0: return false
+	if value.has("hydromechanics"):
+		if value.geometry!="floatplane" or not value.hydromechanics is Dictionary or value.hydromechanics.size()!=3: return false
+		var hydro_ranges := {"density":[0.002,0.08],"drag":[0.0,4.0],"slam":[0.0,4.0]}
+		for key: String in hydro_ranges:
+			if not value.hydromechanics.has(key) or not _number(value.hydromechanics[key]) or float(value.hydromechanics[key])<float(hydro_ranges[key][0]) or float(value.hydromechanics[key])>float(hydro_ranges[key][1]): return false
 	return true
 
 static func ids() -> Array[String]:
@@ -100,8 +105,17 @@ static func _initial(id: String) -> Dictionary:
 		if entry.geometry == "floatplane":
 			_paint(cells,size,Rect2i(12,15,2,5),28)
 			_paint(cells,size,Rect2i(32,15,2,5),28)
-			_paint(cells,size,Rect2i(8,20,30,3),7)
+			# A broad real material pontoon has enough displaced area to
+			# support the loaded aircraft at the shared water density. The
+			# earlier narrow skid capsized nose-down in actual Water tests.
+			_paint(cells,size,Rect2i(2,16,44,8),7)
 		regions = [{"id":"main_wing","kind":"aerodynamic","rect":[10,7,28,4]}, {"id":"tail","kind":"aerodynamic","rect":[2,5,4,10]}, {"id":"engine","kind":"propulsion","rect":[37,11,7,4]}, {"id":"cargo","kind":"compartment","rect":[16,11,14,4]}]
+	if entry.geometry == "floatplane":
+		regions.append({"id":"float","kind":"structure","rect":[2,16,44,8]})
+	if id == "pxf_icarus":
+		# Fictional native Fire/GypsumBoard reaction specimen; Wood ignition
+		# requires local thermal state, which this contact adapter does not own.
+		_paint(cells,size,Rect2i(14,8,22,3),107)
 	var structure := Structure.new()
 	if not bool(structure.configure(size,cells,regions).get("accepted",false)): return {}
 	var scale: float = 0.00001 * float(entry.mass) / float(structure.snapshot().mass)
@@ -133,7 +147,7 @@ static func _initial(id: String) -> Dictionary:
 	if not bool(loaded_properties.get("valid",false)): return {}
 	var loaded_center: Vector2 = loaded_properties.center_of_mass
 	flight.thrust_offset = [float(loaded_center.x),-5.0] if entry.geometry == "hover" else [16.5,float(loaded_center.y)]
-	return {"version":VERSION,"model":id,"structure":structure.export_state(),"flight":flight,"atmosphere":Atmosphere.default_config(),"payload":payload.snapshot(),"ballast":0.0,"ballast_offset":[0.0,0.0],"trim":0.0,"flaps":false,"airbrake":false,"glide":entry.geometry == "glider","assistance":"manual","elapsed":0.0,"energy":100.0,"unlimited_energy":true}
+	return {"version":VERSION,"model":id,"structure":structure.export_state(),"flight":flight,"atmosphere":Atmosphere.default_config(),"payload":payload.snapshot(),"ballast":0.0,"ballast_offset":[0.0,0.0],"trim":0.0,"flaps":false,"airbrake":false,"glide":entry.geometry == "glider","assistance":"manual","elapsed":0.0,"energy":100.0,"unlimited_energy":true,"environment_damage":false}
 
 static func initial_state(id: String) -> Dictionary:
 	if not ClassDB.class_exists("CyberAircraftStructure"): return {}
@@ -160,7 +174,7 @@ static func validate_state(value: Variant, id: String) -> String:
 	if not value.ballast_offset is Array or value.ballast_offset.size()!=2: return "Ballast offset."
 	for number: Variant in value.ballast_offset:
 		if not (number is float or number is int) or not is_finite(float(number)) or absf(float(number))>64.0: return "Ballast offset."
-	for key: String in ["flaps","airbrake","glide","unlimited_energy"]:
+	for key: String in ["flaps","airbrake","glide","unlimited_energy","environment_damage"]:
 		if not value[key] is bool: return "Aircraft switch type."
 	if value.assistance not in Flight.ASSISTANCE: return "Aircraft assistance mode."
 	return ""
@@ -187,7 +201,7 @@ static func definition(id: String, state: Dictionary = {}) -> Dictionary:
 	return {"id":StringName(id),"name":str(entry.name),"description":str(entry.description),"controls":"W/S thrust • A/D torque • Ctrl pump • Space unweight • Shift brace • F boost • V dispense","color":color,"equipment_preparation":"none","equipment_managed":true,
 		"parts":[{"id":"chassis","offset":Vector2.ZERO,"size":bounds.size,"mass":float(properties.mass),"center_of_mass":properties.center_of_mass,"inertia":maxf(0.01,float(properties.inertia)),"angle":0.0,"shape":"rectangle_union","collision_rects":geometry.collision_rects,"native_mask":"matching_rectangle_union","friction":0.65,"bounce":0.02,"role":"hull","color":color}],
 		"joints":[],"mounts":[],"bounds":bounds,"body_size":bounds.size,"spawn_floor_clearance":bounds.end.y+3.0,"spawn_radius":maxf(bounds.size.x,bounds.size.y)*0.5+2.0,"part_count":1,
-		"profile":{"movement":"pixelflyers","gravity":float(state.flight.gravity),"air_drag":0.0,"angular_drag":0.0},"pixelflyers":state.duplicate(true),"material_runs":geometry.material_runs,"initial_speed":float(entry.speed),"limitations":"Planar game-scale aerodynamics; whole-cell cargo begins at rest; structure changes reconstruct at a safe boundary."}
+		"profile":{"movement":"pixelflyers","gravity":float(state.flight.gravity),"air_drag":0.0,"angular_drag":0.0},"pixelflyers":state.duplicate(true),"material_runs":geometry.material_runs,"initial_speed":float(entry.speed),"limitations":["Planar game-scale aerodynamics.","Whole-cell cargo begins at rest.","Structure changes reconstruct at a safe boundary."]}
 
 static func input_valid(value: Variant) -> bool:
 	if not value is Dictionary: return false

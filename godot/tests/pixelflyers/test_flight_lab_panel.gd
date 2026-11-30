@@ -55,6 +55,7 @@ func run() -> void:
 	check(panel.widgets.canvas.item_count==8 and panel.widgets.environment.item_count==7,"all declared canvases and environments available")
 	check(panel.widgets.experiment.item_count==16,"sixteen actual apparatus presets discoverable")
 	check(panel.tabs.get_tab_count()==5,"five bounded laboratory pages")
+	check(panel.widgets.has("environment_damage"),"native environmental material coupling is explicitly selectable")
 	var call_count := workbench.calls.size()
 	panel.widgets.weather.select(4)
 	panel._stage_weather()
@@ -95,6 +96,16 @@ func run() -> void:
 	check(panel._telemetry.text.contains("3.20") and panel._telemetry.text.contains("Semantic tick 42"),"actual mass and semantic tick displayed independently of render FPS")
 	check(panel._material_state.text.contains(str(state.payload.stock)),"material ledger observed")
 	check(panel._map.has_aircraft and panel._map.aircraft_position==motion.position,"sparse navigation uses actual observed position")
+	workbench.snapshot.state.atmosphere = Atmosphere.preset("thermals",Vector2(512,512))
+	panel.refresh()
+	panel._sync_staged_controls()
+	panel.widgets.wind_x.value = 12.0
+	panel._apply_weather()
+	request = workbench.calls[-1]
+	check(request[2].configuration.regions==workbench.snapshot.state.atmosphere.regions,"wind adjustment preserves authored thermal regions")
+	workbench.snapshot.observation.pixelflyers["leaking"] = true
+	panel.refresh()
+	check(panel._material_state.text.contains("breached; releases while running"),"actual native containment flag is visible")
 	panel.start_recording()
 	check(panel._recorder.samples().is_empty(),"recorder waits for a measured physical-time interval")
 	workbench.snapshot.semantic_tick = 43

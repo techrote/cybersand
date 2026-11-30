@@ -1,5 +1,5 @@
 {
-	"assertions": 55335,
+	"assertions": 55360,
 	"cases": [
 		{
 			"collider_count": 7,
@@ -7984,7 +7984,7 @@
 		}
 	],
 	"catalogue_data_sha256": "3c0f348893ade52dfdc79d4f219a3efc25ea7c7759ce0a1480847877f60b2763",
-	"catalogue_source_sha256": "fca53eb1bd1d9482f9a153bee9c2926e31a8dae303e6ddaaf397b99132eaa37e",
+	"catalogue_source_sha256": "f67fc2824d986f532cf4bed2a14b908029c70954843b95ce78927717be042719",
 	"engine": "4.7-stable (official)",
 	"failures": [],
 	"flight_source_sha256": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
@@ -7992,5 +7992,5 @@
 	"physics_engine": "Rapier2D",
 	"scope": "actual authored aircraft structures, colliders, mass properties and Rapier flight; no native World/rendering",
 	"suite": "pixelflyers_catalogue_physics",
-	"wall_seconds": 5.384585
+	"wall_seconds": 5.030761
 }

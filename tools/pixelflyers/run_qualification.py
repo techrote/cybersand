@@ -8,12 +8,17 @@ import os
 from pathlib import Path
 import subprocess
 import time
+from gate_records import application_result
 
 SUITES = [
     ("pixelflyers/test_flight_model.gd",120),
     ("pixelflyers/test_flight_physics.gd",180),
     ("pixelflyers/test_catalogue_flight.gd",180),
     ("pixelflyers/test_aircraft_structure.gd",90),
+    ("pixelflyers/test_aircraft_native_coupling.gd",120),
+    ("pixelflyers/test_flight_mass_transition.gd",120),
+    ("pixelflyers/test_flight_routes.gd",120),
+    ("pixelflyers/test_aircraft_hydromechanics.gd",180),
     ("pixelflyers/test_material_flight.gd",120),
     ("pixelflyers/test_payload_environment.gd",90),
     ("pixelflyers/test_lab_apparatus.gd",60),
@@ -33,7 +38,7 @@ def run(args: argparse.Namespace) -> dict:
     args.output.mkdir(parents=True,exist_ok=True)
     suites = SUITES + ([("pixelflyers/test_flight_workbench.gd",900)] if args.include_host else [])
     native = args.project / "addons/cybersand_native/bin" / ("cybersand_native.windows.x86_64.dll" if os.name=="nt" else "libcybersand_native.linux.x86_64.so")
-    receipt = {"schema":"pixelflyers-executed-gates-v1","source_commit":os.environ.get("CYBERSAND_SOURCE_REVISION","unprovided"),"native_sha256":sha(native),"godot_version":subprocess.check_output([str(args.godot),"--version"],text=True,timeout=30).strip(),"platform":os.name,"scope":"actual packaged Godot/Rapier/native tests; no physical Windows acceptance","cases":[]}
+    receipt = {"schema":"pixelflyers-executed-gates-v1","source_commit":os.environ.get("CYBERSAND_SOURCE_REVISION","unprovided"),"native_sha256":sha(native),"godot_version":subprocess.check_output([str(args.godot),"--version"],text=True,timeout=30).strip(),"platform":os.name,"scope":"actual Godot/Rapier/native tests; workflow records extracted-package custody; no physical Windows acceptance","cases":[]}
     for suite,timeout in suites:
         path = args.project / "tests" / suite
         if not path.is_file():
@@ -42,11 +47,19 @@ def run(args: argparse.Namespace) -> dict:
         log = args.output / (suite.replace("/","-").removesuffix(".gd")+".log")
         begun = time.monotonic()
         command = [str(args.godot),"--headless","--path",str(args.project),"--script","res://tests/"+suite]
+        if suite == "pixelflyers/test_flight_workbench.gd":
+            command += ["--", "--pixelflyers"]
         try:
             with log.open("w",encoding="utf-8") as stream:
                 process = subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout)
             text = log.read_text(encoding="utf-8",errors="replace")
             result = {"suite":suite,"passed":process.returncode==0 and "SCRIPT ERROR" not in text and "Parse Error" not in text,"exit_code":process.returncode,"wall_seconds":round(time.monotonic()-begun,6),"test_sha256":sha(path),"log_sha256":sha(log)}
+            try:
+                completion = application_result(suite,text)
+                result["executed_assertions"] = completion.get("checks",completion.get("assertions",0))
+            except ValueError as error:
+                result["passed"] = False
+                result["reason"] = str(error)
         except subprocess.TimeoutExpired:
             result = {"suite":suite,"passed":False,"reason":"bounded deadline exceeded","wall_seconds":round(time.monotonic()-begun,6),"log_sha256":sha(log)}
         receipt["cases"].append(result)

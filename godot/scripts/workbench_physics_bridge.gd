@@ -4,6 +4,7 @@ extends "res://scripts/rapier_physics_bridge.gd"
 # stable identity above this bounded body map. Compound proxies own occupancy
 # only, never duplicate inertia, drive, history or impulse authority.
 const MaterialAircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
+const AircraftCatalogue = preload("res://scripts/pixelflyers/catalogue.gd")
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const MAX_AGE: int = 1
 const MAX_CORNER_TRAVEL: float = 0.5
@@ -60,6 +61,11 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 				"generation":epoch, "first_proxy":first, "count":rectangles.size(),
 				"budget":float(definition.workbench_options.budget)})
 			if material_geometry: _members[-1]["material_geometry"] = true
+			if material_geometry:
+				var hydro: Dictionary = AircraftCatalogue.record(str(definition.get("model",""))).get("hydromechanics",{})
+				if not hydro.is_empty():
+					_members[-1]["hydromechanics"] = hydro.duplicate(true)
+					_members[-1]["hydromechanical_probe"] = Vector2.ZERO
 			_rects.append(rectangles)
 			for rect: Dictionary in rectangles:
 				_geometry.append_array(PackedFloat64Array([rect.center.x, rect.center.y, rect.size.x, rect.size.y]))

@@ -10,6 +10,8 @@ const Flight = preload("res://scripts/pixelflyers/flight_model.gd")
 const Experiments = preload("res://scripts/pixelflyers/lab_experiments.gd")
 const WEATHER := ["clear","crosswind","gusts","thermals","storm","shear"]
 const WEATHER_LABELS := ["Clear","Crosswind","Gusts","Thermal updraft","Storm field","Altitude shear"]
+const FLIGHT_FIELDS := ["max_thrust","torque","angular_damping","aero_scale","wing_area","body_drag_coefficient","pump_multiplier","unweight_multiplier"]
+const FLIGHT_LABELS := ["Maximum thrust","Steering torque","Angular damping","Aerodynamic force scale","Lumped wing area","Body drag coefficient","Pump weight multiplier","Unweight multiplier"]
 
 var workbench: Control
 var host: Control
@@ -22,6 +24,7 @@ var _snapshot: Dictionary = {}
 var _status: Label
 var _aircraft_note: Label
 var _environment_note: Label
+var _navigation_status: Label
 var _experiment_note: Label
 var _telemetry: RichTextLabel
 var _material_state: RichTextLabel
@@ -35,6 +38,7 @@ var _recording := false
 var _record_identity := ""
 var _record_last_tick := -1
 var _record_last_time := -1.0
+var _staged_atmosphere: Dictionary = {}
 
 class NavigationStrip extends Control:
 	var extent := Vector2i(512,512)
@@ -160,6 +164,7 @@ func open() -> void:
 	if not _mounted: return
 	if workbench.has_method("_cancel"): workbench.call("_cancel")
 	refresh()
+	_sync_staged_controls()
 	WindowPolicy.open(self)
 
 func _close() -> void:
@@ -261,6 +266,7 @@ func _slider(parent: Control,key: String,caption: String,low: float,high: float,
 	slider.value_changed.connect(value.set_value_no_signal)
 	value.value_changed.connect(slider.set_value_no_signal)
 	widgets[key] = value
+	widgets[key+"_slider"] = slider
 
 func _build_deck(parent: Control) -> void:
 	var ids := Aircraft.ids()
@@ -286,9 +292,10 @@ func _build_deck(parent: Control) -> void:
 	_map.custom_minimum_size = Vector2(450,110)
 	_map.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(_map)
+	_navigation_status = _note(parent,"Select an aircraft to see distances to nearby landmarks.")
 	_note(parent,"Dots show authored landmarks; the bright marker is the observed aircraft position. This overview does not scan the cellular World.")
 	_section(parent,"FLIGHT CONTROLS")
-	_note(parent,"W / Up thrust · S / Down reverse where supported · A / D torque\nCtrl Pump · Space Unweight · Shift Brace · F Boost · R Airbrake · T Flaps\nB Ballast · Q / E Trim · G Drop Weight · V Material dispensing\nBoth Pump and Unweight restore neutral effective gravity. The flight model uses forces and torque.")
+	_note(parent,"W / Up thrust · S / Down reverse where supported · A / D torque\nCtrl Pump · Space Unweight · Shift Brace · F Boost · R Airbrake · T Flaps\nB Ballast · Q / E Trim · G Drop Weight · V Dispense · C Collect material\nBoth Pump and Unweight restore neutral effective gravity. The flight model uses forces and torque.")
 
 func _build_flight(parent: Control) -> void:
 	_options(parent,"model","Force model",Flight.MODELS,["Thrust driven","Lumped lift and drag","Distributed surfaces"])
@@ -300,6 +307,14 @@ func _build_flight(parent: Control) -> void:
 	_switch(switches,"glide","Glide / propulsion off","glide")
 	_switch(switches,"airbrake","Airbrake","airbrake")
 	_switch(switches,"flaps","Variable surfaces","flaps")
+	_switch(parent,"unlimited_energy","Unlimited laboratory energy","unlimited_energy")
+	_section(parent,"PROPULSION AND RESPONSE TUNING")
+	_options(parent,"flight_field","Parameter",FLIGHT_FIELDS,FLIGHT_LABELS).item_selected.connect(func(_index: int) -> void: _stage_flight_parameter())
+	_slider(parent,"flight_value","Staged value",0.0,5000.0,1.0,640.0)
+	_button(parent,"Apply selected flight parameter",func() -> void:
+		_edit("flight",{"field":str(_selected("flight_field")),"value":float(widgets.flight_value.value)}))
+	_note(parent,"Tuning uses the same bounded runtime force model. The wing-area control affects lumped lift; distributed surfaces retain their authored areas and surviving material fractions.")
+	_section(parent,"MASS AND TRIM")
 	_slider(parent,"ballast","Additional inertial mass",0.0,20.0,0.1,0.0)
 	_button(parent,"Apply actual ballast",func() -> void: _edit("ballast",{"value":widgets.ballast.value}))
 	_slider(parent,"trim","Aerodynamic trim",-1.0,1.0,0.05,0.0)
@@ -317,11 +332,14 @@ func _build_flight(parent: Control) -> void:
 
 func _build_material(parent: Control) -> void:
 	_note(parent,"Material removal updates the native local cells, collision geometry, mass properties and surviving aerodynamic regions at Workbench's safe reconstruction boundary.")
+	_switch(parent,"environment_damage","Environmental material reactions (experimental)","environment_damage")
+	_note(parent,"Enable contact-driven material failure to let nearby native materials react with exposed aircraft cells. Reactions use the existing simulation rules and can pause briefly while the changed structure is installed.")
 	var actions := HFlowContainer.new()
 	parent.add_child(actions)
 	_button(actions,"Remove wing material",func() -> void: _edit("damage_wing"))
 	_button(actions,"Cut tail connection",func() -> void: _edit("cut_tail"))
 	_button(actions,"Detach components",func() -> void: _edit("fragment"))
+	_button(actions,"Breach cargo compartment",func() -> void: _edit("breach_cargo"))
 	_button(actions,"Restore airframe",func() -> void: _edit("restore"))
 	_section(parent,"PAYLOAD AND MASS")
 	var payload_actions := HFlowContainer.new()
@@ -408,6 +426,7 @@ func _call_workbench(method: String, arguments: Array, label: String) -> Variant
 func _stage_weather() -> void:
 	var extent: Vector2i = _snapshot.get("extent",Vector2i(2048,1024))
 	var config := Atmosphere.preset(str(_selected("weather")),Vector2(extent))
+	_staged_atmosphere = config.duplicate(true)
 	_set_range("density",float(config.density))
 	_set_range("wind_x",float(config.wind[0]))
 	_set_range("wind_y",float(config.wind[1]))
@@ -420,12 +439,49 @@ func _set_range(key: String, value: float) -> void:
 
 func _apply_weather() -> void:
 	var extent: Vector2i = _snapshot.get("extent",Vector2i(2048,1024))
-	var config := Atmosphere.preset(str(_selected("weather")),Vector2(extent))
+	var config: Dictionary = _staged_atmosphere.duplicate(true) if not _staged_atmosphere.is_empty() \
+		else Atmosphere.preset(str(_selected("weather")),Vector2(extent))
 	config.density = float(widgets.density.value)
 	config.minimum_density = minf(float(config.minimum_density),float(config.density))
 	config.wind = [float(widgets.wind_x.value),float(widgets.wind_y.value)]
 	config.turbulence = float(widgets.turbulence.value)
 	_edit("atmosphere",{"configuration":config})
+
+func _select_value(key: String,value: Variant) -> void:
+	var select: OptionButton = widgets[key]
+	for index: int in select.item_count:
+		if select.get_item_metadata(index)==value:
+			select.select(index)
+			return
+
+func _stage_flight_parameter() -> void:
+	var key := str(_selected("flight_field"))
+	var limits: Array = Flight.LIMITS[key]
+	var increment := 0.0001 if key=="aero_scale" else 0.05 if key in ["angular_damping","body_drag_coefficient","pump_multiplier","unweight_multiplier"] else 1.0
+	for name_value: String in ["flight_value","flight_value_slider"]:
+		var control: Range = widgets[name_value]
+		control.min_value = float(limits[0])
+		control.max_value = minf(float(limits[1]),5000.0)
+		control.step = increment
+	var profile: Dictionary = _snapshot.get("state",{}).get("flight",Flight.default_profile())
+	_set_range("flight_value",float(profile.get(key,0.0)))
+
+func _sync_staged_controls() -> void:
+	var state: Dictionary = _snapshot.get("state",{})
+	if state.is_empty(): return
+	_select_value("model",state.get("flight",{}).get("model","thrust"))
+	_select_value("assistance",state.get("assistance","manual"))
+	_set_range("ballast",float(state.get("ballast",0.0)))
+	_set_range("trim",float(state.get("trim",0.0)))
+	_stage_flight_parameter()
+	var config: Dictionary = state.get("atmosphere",{})
+	if config.is_empty(): return
+	_staged_atmosphere = config.duplicate(true)
+	_set_range("density",float(config.density))
+	_set_range("wind_x",float(config.wind[0]))
+	_set_range("wind_y",float(config.wind[1]))
+	_set_range("turbulence",float(config.turbulence))
+	_select_value("weather",_snapshot.get("environment",{}).get("weather","clear"))
 
 func _experiment(action: String) -> void:
 	_call_workbench("pixelflyers_experiment",[str(_selected("experiment")),action],"Experiment "+action)
@@ -455,8 +511,14 @@ func observe(value: Dictionary) -> void:
 	var structure: Dictionary = aircraft.get("structure",{})
 	var cargo: Dictionary = aircraft.get("payload",{})
 	var motion := _motion(observation,aircraft,value.get("extent",Vector2i.ZERO))
-	if _telemetry!=null: _telemetry.text = _telemetry_text(value,observation,aircraft,motion)
-	if _material_state!=null: _material_state.text = _material_text(structure,cargo,aircraft.get("payload_receipt",{}))
+	if _telemetry!=null:
+		_telemetry.text = _telemetry_text(value,observation,aircraft,motion)
+		if aircraft.has("energy"):
+			_telemetry.text += "\nAbstract propulsion energy: %s / 100 · %s" % [_number(aircraft.energy),"unlimited laboratory supply" if bool(aircraft.get("unlimited_energy",false)) else "finite resource"]
+	if _material_state!=null:
+		_material_state.text = _material_text(structure,cargo,aircraft.get("payload_receipt",{}),observation)
+		if aircraft.has("leaking"):
+			_material_state.text += "\nCargo leak flag: "+("breached; releases while running" if bool(aircraft.leaking) else "inactive")
 	if _vectors!=null:
 		_vectors.values = force
 		_vectors.queue_redraw()
@@ -466,8 +528,18 @@ func observe(value: Dictionary) -> void:
 		_map.has_aircraft = motion.get("position") is Vector2
 		if _map.has_aircraft: _map.aircraft_position = motion.position
 		_map.queue_redraw()
+		if _map.has_aircraft and _navigation_status!=null:
+			var nearest: Array = []
+			for landmark: Dictionary in _map.landmarks:
+				if landmark.get("position") is Vector2:
+					nearest.append({"label":str(landmark.get("label",landmark.get("id","Landmark"))),
+						"distance":Vector2(landmark.position).distance_to(motion.position)})
+			nearest.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.distance<b.distance)
+			var captions: PackedStringArray = []
+			for index: int in mini(3,nearest.size()): captions.append("%s: %.0f cells" % [nearest[index].label,nearest[index].distance])
+			_navigation_status.text = "Nearby · "+" · ".join(captions)
 	_syncing = true
-	for key: String in ["glide","airbrake","flaps"]:
+	for key: String in ["glide","airbrake","flaps","unlimited_energy","environment_damage"]:
 		if widgets.has(key) and state.has(key): widgets[key].set_pressed_no_signal(bool(state[key]))
 	_syncing = false
 	if _recording: _record(value,observation,aircraft,motion)
@@ -504,13 +576,23 @@ static func _telemetry_text(value: Dictionary, observation: Dictionary, aircraft
 		_number(force.get("aerodynamic_usec")),str(value.get("semantic_tick","unavailable")),str(value.get("native_tick","unavailable")),
 		_number(value.get("render_fps")),str(experiment.get("id","none")),str(experiment.get("tick",0)),"running" if bool(experiment.get("running",false)) else "idle"]
 
-static func _material_text(structure: Dictionary, cargo: Dictionary, receipt: Dictionary) -> String:
+static func _material_text(structure: Dictionary, cargo: Dictionary, receipt: Dictionary, observation: Dictionary = {}) -> String:
 	if structure.is_empty(): return "No material-backed aircraft is selected."
+	var rectangles := 0
+	var rectangle_counted := false
+	for part: Dictionary in observation.get("parts",[]):
+		if part.get("collision_rects") is Array:
+			rectangles += part.collision_rects.size()
+			rectangle_counted = true
+	var transfer := "none"
+	if not receipt.is_empty():
+		transfer = "%s: %s / %s cells; %s" % [str(receipt.get("operation","")),str(receipt.get("accepted","?")),
+			str(receipt.get("requested","?")),str(receipt.get("refusal","")) if not str(receipt.get("refusal","")).is_empty() else "accepted"]
 	return "Material cells %s   Geometry revision %s\nStructural mass %s   Components %s   Collider rectangles %s\nPayload stock %s / %s   Material ID %s\nSupplied %s + collected %s − released %s = stock\nLast transfer %s   Pending detached material %s" % [
 		str(structure.get("occupied_cells","unavailable")),str(structure.get("revision","unavailable")),_number(structure.get("mass")),
-		str(structure.get("component_count","unavailable")),str(structure.get("collider_count","unavailable")),str(cargo.get("stock","unavailable")),
+		str(structure.get("component_count","unavailable")),str(rectangles) if rectangle_counted else "unavailable",str(cargo.get("stock","unavailable")),
 		str(cargo.get("capacity","unavailable")),str(cargo.get("material","unavailable")),str(cargo.get("supplied","unavailable")),
-		str(cargo.get("collected","unavailable")),str(cargo.get("released","unavailable")),str(receipt.get("status",receipt.get("reason","none"))),
+		str(cargo.get("collected","unavailable")),str(cargo.get("released","unavailable")),transfer,
 		str(structure.get("pending_material_cells","unavailable"))]
 
 func start_recording() -> void:

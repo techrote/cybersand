@@ -951,10 +951,10 @@
 			"max_angular_speed": 0.0,
 			"max_speed": 0.608958959579468,
 			"name": "sustained_hover",
-			"physics_median_usec": 42,
-			"physics_p95_usec": 83,
+			"physics_median_usec": 46,
+			"physics_p95_usec": 101,
 			"scope": "actual Rapier single-body flight; no native World/rendering",
-			"semantic_steps_per_wall_second": 7751.70429832003,
+			"semantic_steps_per_wall_second": 6963.85834893109,
 			"steps": 18000,
 			"trace": [
 				{
@@ -1088,7 +1088,7 @@
 					]
 				}
 			],
-			"wall_seconds": 2.32207
+			"wall_seconds": 2.584774
 		}
 	],
 	"engine": "4.7-stable (official)",
@@ -1099,5 +1099,5 @@
 	"rapier_runtime_path": "res://addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
 	"rapier_runtime_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
 	"suite": "pixelflyers_flight_physics",
-	"wall_seconds": 3.908637
+	"wall_seconds": 4.209829
 }

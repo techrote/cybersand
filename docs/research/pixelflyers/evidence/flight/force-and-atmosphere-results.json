@@ -52,9 +52,9 @@
 		},
 		"compound": {
 			"duration_semantic_seconds": 60.0,
-			"max_usec": 427,
+			"max_usec": 749,
 			"median_usec": 57,
-			"p95_usec": 88,
+			"p95_usec": 91,
 			"scope": "force-helper stress; not actual-body or native-world soak",
 			"steps": 3600
 		},
@@ -74,5 +74,5 @@
 	},
 	"passed": true,
 	"suite": "pixelflyers_flight_model",
-	"wall_seconds": 0.294829
+	"wall_seconds": 0.295276
 }

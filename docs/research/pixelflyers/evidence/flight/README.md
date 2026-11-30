@@ -2,7 +2,7 @@
 title: PixelFlyers flight and atmospheric qualification
 status: Current
 document-kind: evidence
-scope: Dated Linux helper and actual-Rapier flight measurements, separate from integrated World, rendering, Windows and owner acceptance
+scope: Dated Linux force, actual-Rapier flight, native material and live cargo measurements, separate from rendered integrated-world and Windows owner acceptance
 canonical-for: [pixelflyers-flight-evidence]
 last-reviewed: 2026-11-30
 related-documents: [../../../../systems/pixelflyers-flight.md]
@@ -117,18 +117,18 @@ PIXELFLYERS_FLIGHT_REPORT=/tmp/flight-physics.json godot --headless --path godot
 ```
 
 The physics fixture refuses to qualify any backend other than actual Rapier2D.
-The recorded run used an isolated temporary Godot project which preloaded the
-identical repository files and pinned library; full-application integration is a
-separate gate. Remaining scope includes actual native structural editing,
-material conservation, body population/lifecycle, large-world native traversal,
-render presentation, Workbench save/load, packaged Windows execution and owner
-physical responsiveness/appearance. Passing these flight fixtures alone does not
-satisfy those gates or authorize a merge.
+The force/physics/catalogue fixtures use an isolated temporary Godot project
+preloading identical repository files and the pinned library. The live cargo
+and route fixtures run the actual repository AircraftRig in its project. Native
+structural editing and explicit World transfer are qualified below. Integrated
+body population/lifecycle, large-world native traversal, render presentation,
+Workbench save/load, packaged Windows execution and owner physical evaluation
+remain separate gates. Passing these fixtures does not authorize a merge.
 
 
 ## Actual material and catalogue witnesses
 
-[Native material flight](native-material-flight-results.json) passes 2,413
+[Native material flight](native-material-flight-results.json) passes 4,227
 assertions. A native 48×20 aircraft owner contains aluminium and plywood cells.
 Removing 33 actual wing cells changes mass from 5.058 to 4.860, moves the native
 COM, changes inertia and reduces main-wing occupancy to 30/63. With identical
@@ -140,7 +140,18 @@ balance error. Geometry rebuild count is one for the intact case and two for
 the modified case across all flight ticks. This is an actual material-to-flight
 witness, while transfer into the surrounding native World is separately tested.
 
-[Catalogue qualification](catalogue-flight-results.json) passes 55,335
+A third case removes those same 33 cells **during flight at step 180**, replaces
+actual Rapier colliders at an inactive-space boundary, updates mass/COM/inertia,
+and continues to step 900. Origin, orientation and angular velocity are continuous.
+Maximum surviving material-point velocity error is 0.000003815 cells/s. The native
+outbox owns removed mass 0.198. Assigning pending parcels their pre-cut rigid-field
+velocity closes linear/angular momentum accounting within 0.00003412/0.00001624,
+including each square cell's spin inertia. This oracle does **not** claim that
+later at-rest World deposition preserves momentum. The damaged path changes
+substantially and remains finite; post-damage stability is not promised. Exactly
+two geometry builds occur across the complete 900-step run.
+
+[Catalogue qualification](catalogue-flight-results.json) passes 55,360
 assertions across **23 actual 1,200-step cases** using the authored ten-aircraft
 catalogue, its real native structures, compound colliders, payload mass, COM and
 inertia. Each aircraft runs powered/unpowered; ALBATROSS, STRATUS and ICARUS
@@ -163,5 +174,111 @@ role; the models are mechanically differentiated rather than cosmetic copies.
 
 Catalogue record/state validation additionally refuses nonfinite mass, Boolean
 capacity/version and invalid identities without partially accepting a catalogue.
-These tests still exclude the native world surrounding the aircraft, Workbench
-presentation, packaging and Windows owner evaluation.
+Limitations match Workbench's array contract; environmental reaction opt-in is a
+strict Boolean, false by default. These catalogue cases exclude the surrounding
+native World, Workbench presentation, packaging and Windows owner evaluation.
+
+## Live cargo and acknowledgement boundaries
+
+[Live flight mass results](live-flight-mass-results.json) pass **1,550 checks**
+through actual AircraftRig, Rapier, PayloadOwner and native cellular World. The
+body rotates at 1.3 rad/s while Water leaves its compartment. The first four-cell
+transfer changes mass 5.248 to 5.216; further release/collection updates actual
+Rapier mass, inertia and COM. Surviving material-point velocity stays continuous
+within 0.000016 cells/s. Accepted transfers do not change body origin/orientation.
+
+This discovered an integration defect: the worker wrapped its one-million-value
+counter, while the aircraft treated zero as stale forever. At 60 samples/second
+that occurs after about 4 hours 38 minutes. The corrected owner uses the worker's
+modular freshness rule. The test injects near-boundary serials; it is **not** a
+four-hour soak. Actual transfers across 999998, 999999, 0, 1 and 2 now remain
+consistent. Duplicates, out-of-range values, pre-wrap packets and ambiguous
+half-window packets cannot restore old stock or change physical state. The
+initial failure remains in `development/live-mass-before-wrap-fix.json`.
+
+A second native witness delivers two removed wing cells in split batches. The
+second actual worker receipt combines an old acknowledgement with a newly
+delivered parcel. The aircraft settles only the parcel still owned by its
+outbox. Both materials exist in native World cells, the outbox drains, exactly
+two cells are released, and neither body mass nor released material is debited
+twice. Later repeated receipts remain safe.
+
+The actual rig continues through clear, crosswind, thermal, storm and shear
+fields after cargo changes. Assistance-only hover consumes finite energy.
+Exhaustion disables manual and assisted propulsion; cancellation clears sustained
+force/torque and held controls. This excludes World/body contact and rendered
+Workbench operation. Emitted whole cells start at rest under the transfer contract.
+
+## Force-only route calibration
+
+[Flight route results](flight-route-results.json) pass **5,113 checks** with
+actual AircraftRig, native aircraft geometry and Rapier, using precise SKYLINE
+and STRATOS atmosphere configurations. They provide reproducible inputs for
+the separate full-host traversal qualification:
+
+| Route | Explicit setup; W held throughout | Steps | Destination | Peak speed |
+|---|---|---:|---|---:|
+| SKYLINE reduced thrust | KESTREL, default spawn, max thrust 210, trim 0.20, manual | 1,732 | (7901.73, 169.24) | 265.66 cells/s |
+| SKYLINE high speed | KESTREL, authored initial y=280, stock thrust 2100, trim 0.74, altitude assistance | 550 | (7911.07, 260.84) | 846.86 cells/s |
+| STRATOS vertical | HELIX, default spawn, stock thrust, ordinary gravity, attitude assistance | 265 | (482.72, 197.64) | 549.01 cells/s |
+
+These routes do not use pose steering, velocity writes, Boost or global-gravity
+changes. The first explicitly reduces thrust for a longer traversal; it is not
+a stock maximum-speed result. The high-speed route stays at y=260.29–280.0 while
+sampling the ridge updraft. The vertical route rises more than 1,500 cells through
+changing density and wind shear. Every semantic step is checked against authored
+Wall rectangles expanded by the complete aircraft box. That is a route-planning
+approximation, not proof of native collider availability or collision correctness.
+These fixtures do not allocate the large native worlds. Only full-host witnesses
+can qualify traversal, region activity, publication and terrain/material contact.
+
+## Opt-in Water hydromechanics and PELICAN calibration
+
+The reviewed companion hydromechanical core is selectively ported from
+`59913b22bfd2bd653718c95fc203d3cb18967d03`, without boat controls or Water drivers.
+`hydromechanics-native-build.json` binds the clean 119-file native source roster
+at `6aa0e3d8e4787a6924067dd9af0f7f8e838348a0` to the diagnostic Linux runtime
+`8225d836469c391130b58601938e7993f6024e0f66d650da82c69485a5cdf9c6`.
+The build records GCC 14.2 toolchain drift; it is not a pinned release build.
+
+`native-hydromechanics-properties.json` records **6,019 passing checks** in both
+normal and ASAN/UBSAN executions. LeakSanitizer is explicitly unavailable under
+the executor's ptrace environment; its failed invocation is retained and is not
+reported as a leak pass.
+
+The actual Water calibration uses native material geometry, the actual
+AircraftRig, native CurrentWater and Rapier, with no scripted position changes.
+Nine cases each run at least 600 physical steps. The initial narrow pontoon
+produced buoyancy but allowed a nose-down attitude; that result remains in
+`development/hydro-narrow-pontoon.json`. Authoring a real 44 by 8 cell pontoon,
+while preserving loaded mass **5.024** and fluid density **0.02**, produced the
+following measured results in the **31,533-check** calibration retained as
+`development/hydro-broad-pontoon-calibration.json`:
+
+| Actual physical case | End position y | End attitude, radians | Physical mass |
+|---|---:|---:|---:|
+| Native legacy Water response, same broad pontoon | 236.00, basin floor | −0.000015 | 5.024 |
+| Opted-in broad pontoon | 118.65, floating | 0.0534 | 5.024 |
+| All 352 pontoon cells removed | 129.92 | 0.4560 | 3.577 |
+| Two additional mass units of ballast | 121.17 | 0.0852 | 7.024 |
+| Unweight held, same inertial mass | 116.78 | −0.0300 | 5.024 |
+
+All wet cases retain exactly **15,177,600 native Water quantity units** before
+and after. Removed pontoon cells remain explicitly owned by the native material
+outbox. Full-immersion measurements change from **614** occupied cells to **262**
+after float removal. The copied hydrostatic impulses follow those actual areas.
+The entry/exit sequence first floats for 600 steps, then uses bounded rotational
+control and ordinary aircraft thrust; it leaves the water by step **730** and
+records 30 dry steps. This is a force-driven recovery witness, not a conventional
+seaplane takeoff certification. Effective air density is zero in these isolated
+Water experiments, and flooding/trapped air are absent.
+
+The current test adds explicit outcome assertions and source-hash stability
+checks beyond that calibration. Its final exact-source run is tracked separately
+from the retained development results. The entire readback call, including
+ordinary contact processing, took approximately 77–90 microseconds at the median
+and 120–158 microseconds at p95 across the wet opted-in calibration cases. These
+are observed Linux executor measurements, not owner-hardware frame-rate claims.
+
+See `docs/systems/pixelflyers-hydromechanics.md` for force ownership, approximation
+limits, and the single-application receipt contract.

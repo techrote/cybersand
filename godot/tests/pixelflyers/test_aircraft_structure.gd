@@ -145,6 +145,12 @@ func test_actual_physics() -> void:
 	var combined: Dictionary = Structure.combine_mass_properties(after, [{"mass": 2.0, "center": Vector2(12, 0), "inertia": 1.0}])
 	expect(combined.valid and is_equal_approx(combined.mass, after.mass + 2.0), "cargo adds actual mass")
 	expect(combined.center_of_mass.x > after.center_of_mass.x and combined.inertia > after.inertia, "cargo offsets alter COM and inertia")
+	expect(not Structure.combine_mass_properties({"mass":1.0,"center_of_mass":Vector2(1e30,0),"inertia":1.0},[]).valid,
+		"finite authored coordinates cannot overflow a squared mass moment into a valid state")
+	expect(not Structure.combine_mass_properties(after,[{"mass":1.0,"center":Vector2(1e30,0)}]).valid,
+		"cargo mass moment overflow refuses before physics publication")
+	expect(not Structure.combine_mass_properties({"mass":1.0,"inertia":1e308},[{"mass":1.0,"inertia":1e308}]).valid,
+		"individually finite inertias cannot overflow their accumulated property")
 
 
 func test_fragment_momentum() -> void:
@@ -212,6 +218,45 @@ func test_material_flight_consequence() -> void:
 		"remaining_area_fraction": fraction}
 
 
+func test_native_contact_sampling() -> void:
+	var structure = Structure.new()
+	var cells := PackedByteArray()
+	cells.resize(49)
+	for y: int in range(1,6):
+		for x: int in range(1,6):
+			if x in [1,5] or y in [1,5]: cells[y*7+x] = 107 # Existing GypsumBoard.
+	expect(structure.configure(Vector2i(7,7),cells,[{"id":"cargo","kind":"compartment","rect":[2,2,3,3]}]).accepted,
+		"native exterior-probe ring configures")
+	var before: Dictionary = structure.export_state()
+	var probes: Array = structure.contact_candidates(8,0)
+	expect(probes.size()==8,"native contact view has the explicit eight-probe bound")
+	if probes.size()!=8: return
+	expect(structure.contact_candidates(9,0).is_empty() and structure.contact_candidates(8,-1).is_empty(),
+		"invalid probe capacity/cursor refused")
+	expect(structure.mechanical_state().contact_probe_count==20,"sealed internal faces excluded from cached probes")
+	var seen := {}
+	for cursor: int in [0,8,16]:
+		for probe: Dictionary in structure.contact_candidates(8,cursor):
+			seen[str(probe.cell)+str(probe.local_point)] = true
+			expect(int(probe.target)==107 and int(probe.revision)==structure.revision(),
+				"probe binds actual native material and current revision")
+	expect(seen.size()==20,"acknowledged cyclic cursor reaches every native exterior face")
+	var chosen: Dictionary = probes[0]
+	var preview: Dictionary = structure.preview_contact(chosen.cell,6,0) # Native Fire ID.
+	expect(preview.accepted and preview.changed_cells==1,"actual native read-only reaction preview")
+	expect(structure.export_state()==before,"preview and copied probes never change native material state")
+	probes[0].target = 1
+	expect(structure.contact_candidates(1,0)[0].target==107,"caller cannot forge cached native probe targets")
+	var rebuilds: int = structure.mechanical_state().geometry_rebuilds
+	for cursor: int in range(100): structure.contact_candidates(8,cursor)
+	expect(structure.mechanical_state().geometry_rebuilds==rebuilds,"contact sampling never rebuilds unchanged geometry")
+	expect(structure.react_contact(chosen.cell,6,0).accepted,"previewed native reaction commits through same owner")
+	expect(structure.snapshot().occupied_cells==15 and structure.snapshot().pending_material_cells==1,
+		"reaction changes actual structural material and owns its product")
+	metrics["native_contact_probes"] = {"initial_faces":20,"cyclic_faces_observed":seen.size(),
+		"geometry_rebuilds_during_reads":0,"pending_products":1}
+
+
 func run() -> void:
 	if not ClassDB.class_exists("CyberAircraftStructure"):
 		push_error("PIXELFLYERS_STRUCTURE requires a source-matched native build containing CyberAircraftStructure")
@@ -223,6 +268,7 @@ func run() -> void:
 	test_actual_physics()
 	test_fragment_momentum()
 	test_material_flight_consequence()
+	test_native_contact_sampling()
 	host.free()
 	print(JSON.stringify({"suite": "pixelflyers_structure_runtime", "passed": failures == 0,
 		"assertions": assertions, "failures": failures, "metrics": metrics}))

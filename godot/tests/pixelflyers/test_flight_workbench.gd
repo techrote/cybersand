@@ -5,6 +5,9 @@ extends SceneTree
 # existing Workbench input harness. No body, material or World is a mock.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Baseline = preload("res://scripts/workbench_material_baseline.gd")
+const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
+const Payload = preload("res://scripts/pixelflyers/payload.gd")
+const Atmosphere = preload("res://scripts/pixelflyers/atmosphere.gd")
 const INPUT_KEYS := [KEY_W,KEY_S,KEY_A,KEY_D,KEY_CTRL,KEY_SPACE,KEY_SHIFT,KEY_F,KEY_V,KEY_C]
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
@@ -15,6 +18,11 @@ var failures: Array[String] = []
 var stages: Array = []
 var started_usec := 0
 var save_name := ""
+var diagnostics: Array = []
+var native_sha256_start := ""
+
+func native_path() -> String:
+	return "res://addons/cybersand_native/bin/"+("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")
 
 func _initialize() -> void: run.call_deferred()
 
@@ -23,6 +31,7 @@ func check(ok: bool,label: String) -> bool:
 	if not ok:
 		failures.append(label)
 		push_error("PIXELFLYERS_WORKBENCH: "+label)
+		write_checkpoint()
 	return ok
 
 func until(predicate: Callable,label: String,timeout_ms: int = 20000) -> bool:
@@ -31,11 +40,30 @@ func until(predicate: Callable,label: String,timeout_ms: int = 20000) -> bool:
 	while Time.get_ticks_msec()<deadline:
 		if predicate.call(): return true
 		if is_instance_valid(host) and host.simulation_worker!=null and host.simulation_worker.has_failed(): break
+		if is_instance_valid(host) and (not host._workbench_frame_error.is_empty() \
+				or (not host.microscenario_error.is_empty() and host.pending_microscenario_apply.is_empty())): break
 		await process_frame
 	var detail := ""
 	if is_instance_valid(ui): detail += " / "+str(ui.message)
 	if is_instance_valid(host): detail += " / "+str(host.microscenario_error)+" / "+str(host._workbench_frame_error)
+	if is_instance_valid(host) and is_instance_valid(ui):
+		diagnostics.append({"wait":label,"epoch":host._physical_epoch,"paused":host.paused,
+			"pending_request_keys":host.pending_microscenario_apply.keys(),
+			"physical_candidate":host._pending_physical_candidate!=null,"physical_terrain_ready":host._physical_terrain_ready,
+			"flight_pending":ui.pixel_flight.pending.duplicate(true),"workbench_busy":ui.busy(),
+			"latest_native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else -1,
+			"latest_paused":host.latest_snapshot.paused if host.latest_snapshot!=null else false,
+			"material_apply_serial":host._microscenario_request_serial})
 	return check(false,label+" deadline/native failure"+detail)
+
+func write_checkpoint() -> void:
+	var path := OS.get_environment("PIXELFLYERS_WORKBENCH_EVIDENCE")
+	if path.is_empty(): return
+	var file := FileAccess.open(path+".partial",FileAccess.WRITE)
+	if file!=null:
+		file.store_string(JSON.stringify({"complete":false,"checks":checks,"failures":failures,
+			"diagnostics":diagnostics,"stages":stages,"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0},"\t"))
+		file.close()
 
 func key(code: Key,down: bool) -> void:
 	var event := InputEventKey.new()
@@ -64,8 +92,12 @@ func pause() -> bool:
 	if not host.paused and not ui.toggle_pause(): return check(false,"pause request accepted")
 	host.update_worker_frame_state()
 	var serial: int = host.simulation_worker.workbench_pause_request_serial()
-	return await until(func() -> bool: return host.latest_snapshot!=null and host.latest_snapshot.paused \
+	var settled: bool = await until(func() -> bool: return host.latest_snapshot!=null and host.latest_snapshot.paused \
 		and int(host.latest_snapshot.lab_context.get("workbench_pause_ack_serial",-1))>=serial,"native paused transfer boundary")
+	# Match the production edit fence: consume the acknowledged copied payload
+	# before treating UI telemetry as the stable pre-transaction state.
+	if settled: host.apply_latest_rigid_body_results(host.latest_snapshot)
+	return settled
 
 func install(id: String,extent: Vector2i,model: String) -> bool:
 	var epoch: int = host._physical_epoch
@@ -83,8 +115,79 @@ func install(id: String,extent: Vector2i,model: String) -> bool:
 
 func edit(operation: String,values: Dictionary = {}) -> bool:
 	var epoch: int = host._physical_epoch
+	var generation: int = host.latest_snapshot.render_world_generation
+	var started := Time.get_ticks_usec()
+	var retune := operation in ["flight","model","atmosphere","trim","flaps","airbrake","glide","assistance","unlimited_energy","environment_damage"]
 	if not check(ui.pixelflyers_edit(operation,values),"request safe edit "+operation): return false
-	return await until(func() -> bool: return ready() and host._physical_epoch>epoch,"completed retained edit "+operation,30000)
+	if not await until(func() -> bool:
+		if not ready(): return false
+		if not retune: return host._physical_epoch>epoch
+		var state: Dictionary = ui.pixelflyers_snapshot().state
+		match operation:
+			"flight": return is_equal_approx(float(state.flight.get(str(values.field),INF)),float(values.value))
+			"model": return str(state.flight.model)==str(values.model)
+			"atmosphere": return state.atmosphere==values.configuration
+			"trim": return is_equal_approx(float(state.trim),float(values.value))
+			"assistance": return str(state.assistance)==str(values.value)
+			_: return bool(state.get(operation,not bool(values.enabled)))==bool(values.enabled)
+		,"completed safe edit "+operation,30000): return false
+	stages.append({"stage":"aircraft_edit","operation":operation,"retune":retune,
+		"epoch_before":epoch,"epoch_after":host._physical_epoch,
+		"world_generation_before":generation,"world_generation_after":host.latest_snapshot.render_world_generation,
+		"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0})
+	return true
+
+func aircraft_material_counts() -> Dictionary:
+	var counts: Dictionary = {}
+	for actor: Dictionary in ui.applied.actors:
+		var state: Dictionary = host.physical_actor_session.capture_aircraft_state(int(actor.id))
+		if state.is_empty(): continue
+		for value: Variant in state.structure.get("cells",[]):
+			var material := int(value)
+			if material>0: counts[material] = int(counts.get(material,0))+1
+		for parcel: Dictionary in state.structure.get("pending",[]):
+			var material := int(parcel.material)
+			counts[material] = int(counts.get(material,0))+1
+		var cargo: Dictionary = state.get("payload",{})
+		if int(cargo.get("stock",0))>0:
+			var material := int(cargo.material)
+			counts[material] = int(counts.get(material,0))+int(cargo.stock)
+	return counts
+
+func material_ledger(label: String) -> Dictionary:
+	# Request an owned native material copy through the existing worker mailbox.
+	# Never read the mutable World from this main-thread test. Retry only if an
+	# outbox acknowledgement changed source ownership during that bounded copy.
+	for attempt: int in 8:
+		if not await pause(): return {}
+		var owned_before := aircraft_material_counts()
+		var worker = host.simulation_worker
+		var request: Dictionary = worker.material_capture_request(int(host.latest_snapshot.render_world_generation))
+		if not check(request.get("ok",false),"native material accounting copy requested: "+label): return {}
+		var token := int(request.token)
+		if not await until(func() -> bool: return not worker.material_capture_poll(token).is_empty(),"native material accounting copy: "+label):
+			worker.material_capture_cancel(token)
+			return {}
+		var capture: Dictionary = worker.material_capture_poll(token)
+		worker.material_capture_finish(token,false)
+		if not check(capture.get("ok",false),"complete native material accounting plane: "+label): return {}
+		await process_frame
+		await process_frame
+		host.apply_latest_rigid_body_results(host.latest_snapshot)
+		var owned_after := aircraft_material_counts()
+		if owned_before!=owned_after: continue
+		var cells: PackedByteArray = capture.cells
+		var counts: Dictionary = {}
+		for offset: int in range(0,cells.size(),2):
+			var material := int(cells.decode_u16(offset))
+			if material>0: counts[material] = int(counts.get(material,0))+1
+		var total := counts.duplicate()
+		for material: int in owned_after: total[material] = int(total.get(material,0))+int(owned_after[material])
+		return {"label":label,"world":counts,"aircraft_and_pending":owned_after,"total":total,
+			"world_sha256":capture.sha256,"world_generation":capture.generation,"native_tick":host.latest_snapshot.tick_index,
+			"capture_attempts":attempt+1}
+	check(false,"source ownership settles for material accounting: "+label)
+	return {}
 
 func launcher() -> bool:
 	if not check("--pixelflyers" in OS.get_cmdline_user_args(),"test launched through explicit --pixelflyers argument"): return false
@@ -146,15 +249,28 @@ func compact_flight() -> bool:
 		"mass_before":cargo_before.observation.pixelflyers.mass,"mass_after":cargo_after.observation.pixelflyers.mass,
 		"native_receipt":cargo_after.observation.pixelflyers.payload_receipt})
 	var stock := int(payload.stock)
+	var world_before_ballast: Dictionary = await material_ledger("before ballast")
 	if not await edit("ballast",{"value":1.0}): return false
+	var world_after_ballast: Dictionary = await material_ledger("after ballast")
+	stages.append({"stage":"retained_cargo","before":payload,"after":ui.pixelflyers_snapshot().state.payload})
 	check(int(ui.pixelflyers_snapshot().state.payload.stock)==stock,"retained reconstruction cannot refill acknowledged cargo")
+	if world_before_ballast.is_empty() or world_after_ballast.is_empty(): return false
+	check(world_before_ballast.world==world_after_ballast.world and world_before_ballast.total==world_after_ballast.total,
+		"actual World and aircraft material counts survive ballast reconstruction")
+	stages.append({"stage":"ballast_material_conservation","before":world_before_ballast,"after":world_after_ballast})
 	if not await edit("replace",{"model":"pxf_icarus"}): return false
 	var intact: Dictionary = ui.pixelflyers_snapshot()
+	check(intact.state.structure.cells.has(107),"ICARUS contains its explicit native GypsumBoard reaction specimen")
+	var world_before_geometry: Dictionary = await material_ledger("before geometry removal")
 	if not await edit("damage_wing"): return false
 	var damaged: Dictionary = ui.pixelflyers_snapshot()
+	var world_after_geometry: Dictionary = await material_ledger("after geometry removal")
 	check(int(damaged.observation.pixelflyers.structure.occupied_cells)<int(intact.observation.pixelflyers.structure.occupied_cells),"Workbench material operation removes actual structure cells")
 	check(float(damaged.observation.pixelflyers.mass)<float(intact.observation.pixelflyers.mass),"material geometry changes mechanical mass")
 	stages.append({"stage":"geometry","before":intact.observation.pixelflyers.structure,"after":damaged.observation.pixelflyers.structure})
+	if world_before_geometry.is_empty() or world_after_geometry.is_empty(): return false
+	check(world_before_geometry.total==world_after_geometry.total,"World plus local structure, pending debris and cargo conserve actual material identities after wing removal")
+	stages.append({"stage":"geometry_material_conservation","before":world_before_geometry,"after":world_after_geometry})
 	if not await edit("cut_tail"): return false
 	check(host.physical_actor_session.bodies().size()>1 and ui.applied.actors.size()>1,"disconnected aircraft material becomes independent physical fragments")
 	return await persistence()
@@ -177,9 +293,20 @@ func persistence() -> bool:
 	if not check(ui.load_setup(),"saved flight snapshot reopen requested"): return false
 	if not await until(func() -> bool: return ready() and host._physical_epoch>epoch,"saved snapshot reconstructed",90000): return false
 	var after: Dictionary = ui.pixelflyers_snapshot()
+	# The file contains JSON arrays/numbers, while native export contains packed
+	# byte/int arrays. Compare canonical admitted native state, not Variant types.
+	var persisted_structure := Structure.new()
+	check(persisted_structure.restore(expected.structure).get("accepted",false),"saved local structure independently restores through native validation")
+	var canonical_structure: Dictionary = persisted_structure.export_state()
+	stages.append({"stage":"persistence_local_state",
+		"expected_structure_sha256":JSON.stringify(canonical_structure,"",true,true).sha256_text(),
+		"actual_structure_sha256":JSON.stringify(after.state.structure,"",true,true).sha256_text(),
+		"expected_pending_cells":canonical_structure.get("pending",[]).size(),
+		"actual_pending_cells":after.state.structure.get("pending",[]).size(),
+		"expected_payload":expected.payload,"actual_payload":after.state.payload})
 	check(ui.applied.actors.size()==actors,"fragment population survives snapshot reconstruction")
 	check(after.state.payload==expected.payload,"cargo ledger survives save and reopen exactly")
-	check(after.state.structure==expected.structure,"damaged local material and ownership outbox survive save and reopen")
+	check(after.state.structure==canonical_structure,"damaged local material and ownership outbox survive save and reopen")
 	check(after.state.atmosphere==expected.atmosphere,"authored atmosphere survives save and reopen")
 	check(host.paused,"reopened mechanical relationships start paused")
 	stages.append({"stage":"persistence","actors":actors,"baseline_bytes":loaded.baseline.cells.size(),
@@ -188,36 +315,175 @@ func persistence() -> bool:
 
 func large_worlds() -> bool:
 	print("PIXELFLYERS_WORKBENCH_STAGE principal large worlds")
-	for recipe: Array in [["skyline",Vector2i(8192,1024),"pxf_kestrel"],["stratos",Vector2i(4096,2048),"pxf_stratus"]]:
-		if not await install(recipe[0],recipe[1],recipe[2]): return false
-		var before: Dictionary = ui.pixelflyers_snapshot()
-		var start := Time.get_ticks_usec()
-		if not check(ui.toggle_pause(),"start principal world physical flight"): return false
-		if not await physics_steps(3,"principal world input rearm"): return false
-		key(KEY_W,true)
-		key(KEY_F,true)
-		if not await physics_steps(90,"principal world sustained actual flight"): return false
-		if not await pause(): return false
-		var after: Dictionary = ui.pixelflyers_snapshot()
-		check(Vector2(after.observation.position).is_finite() and Vector2(after.observation.velocity).is_finite(),"large-world physical values remain finite")
-		check(Vector2(after.observation.position).distance_to(before.observation.position)>20.0,"principal world has meaningful aircraft movement")
-		check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"principal world retains native/presentation consistency")
-		stages.append({"stage":"large_world_flight","environment":recipe[0],"extent":[recipe[1].x,recipe[1].y],
-			"start_position":[before.observation.position.x,before.observation.position.y],
-			"end_position":[after.observation.position.x,after.observation.position.y],
-			"velocity":[after.observation.velocity.x,after.observation.velocity.y],
-			"physical_steps":int(after.semantic_tick)-int(before.semantic_tick),
-			"native_steps":int(after.native_tick)-int(before.native_tick),
-			"wall_seconds":float(Time.get_ticks_usec()-start)/1000000.0,
-			"note":"Short integrated principal-world flight witness, not full-world traversal or a soak."})
+	if not await install("skyline",Vector2i(8192,1024),"pxf_kestrel"): return false
+	# Explicit Flight Lab tuning; native world, CCD and timestep stay ordinary.
+	if not await edit("flight",{"field":"max_thrust","value":210.0}): return false
+	if not await edit("trim",{"value":0.20}): return false
+	if not await edit("assistance",{"value":"manual"}): return false
+	if not await trajectory("skyline_horizontal","x",8192.0*0.96,3600): return false
+	if not await install("stratos",Vector2i(4096,2048),"pxf_helix"): return false
+	if not await edit("assistance",{"value":"attitude"}): return false
+	if not await trajectory("stratos_vertical","y",204.8,1200): return false
 	return true
+
+func environmental_failure() -> bool:
+	print("PIXELFLYERS_WORKBENCH_STAGE containment / environmental reactions")
+	if not await install("aerolab",Vector2i(512,512),"pxf_icarus"): return false
+	if not await edit("breach_cargo"): return false
+	var before: Dictionary = ui.pixelflyers_snapshot()
+	check(bool(before.observation.pixelflyers.leaking),"native exterior connectivity reports breached cargo containment")
+	var actor_id: int = ui.selected_id()
+	var stock := int(before.state.payload.stock)
+	ui.release_pilot()
+	if not check(ui.select_instance(0),"observer can leave the leaking aircraft unselected"): return false
+	if not check(ui.toggle_pause(),"resume unpiloted containment witness"): return false
+	if not await until(func() -> bool:
+		return int(host.physical_actor_session.capture_aircraft_state(actor_id).payload.stock)<=stock-4,
+		"unselected breached compartment releases actual Water",10000): return false
+	if not await pause(): return false
+	if not check(ui.select_instance(actor_id),"inspect leaking aircraft after autonomous transfer"): return false
+	var after: Dictionary = ui.pixelflyers_snapshot()
+	var cargo: Dictionary = after.state.payload
+	check(ui.pilot_id()==0 and after.observation.pixelflyers.held.is_empty(),"leakage does not require a pilot or held dispensing input")
+	check(int(cargo.stock)==int(cargo.supplied)+int(cargo.collected)-int(cargo.released),"autonomous leakage maintains exact material ownership ledger")
+	check(after.observation.pixelflyers.payload==cargo,"paused leakage telemetry exposes the acknowledged cargo ledger")
+	check(is_equal_approx(float(after.observation.pixelflyers.mass),float(ui.body_state(actor_id).mass)),"paused leakage mass telemetry matches the live physical body")
+	check(float(after.observation.pixelflyers.mass)<float(before.observation.pixelflyers.mass),"acknowledged leakage reduces actual mechanical mass")
+	check(int(after.observation.pixelflyers.payload_receipt.get("requested",0))==1,"breach leakage remains bounded to one cell per accepted sample")
+	stages.append({"stage":"compartment_leak","stock_before":stock,"stock_after":cargo.stock,
+		"mass_before":before.observation.pixelflyers.mass,"mass_after":after.observation.pixelflyers.mass,
+		"compartments":after.observation.pixelflyers.structure.compartments,"receipt":after.observation.pixelflyers.payload_receipt,
+		"unpiloted":true,"unselected_during_release":true})
+	# A finite, actual native Fire reservoir surrounds an initially stationary
+	# aircraft. Zero base gravity and zero initial velocity are authored initial
+	# conditions; all contact observations, reactions and rebuilds use production
+	# owners. No direct World read, injected contact or runtime pose correction.
+	if not await install("aerolab",Vector2i(512,512),"pxf_icarus"): return false
+	var candidate: Dictionary = ui.applied.duplicate(true)
+	candidate.edits = [[0,500,512,12,1],[100,120,100,140,6]]
+	candidate.actors[0].spawn = [150.0,160.0]
+	candidate.actors[0]["pixelflyers_motion"] = {"velocity":[0.0,0.0],"angular_velocity":0.0}
+	candidate.actors[0].pixelflyers.flight.gravity = 0.0
+	candidate.actors[0].pixelflyers.flight.model = "thrust"
+	candidate.actors[0].pixelflyers.environment_damage = true
+	candidate.actors[0].pixelflyers.atmosphere = Atmosphere.default_config()
+	var empty_cargo := Payload.new()
+	empty_cargo.configure({"capacity":64,"stock":0})
+	candidate.actors[0].pixelflyers.payload = empty_cargo.snapshot()
+	var epoch: int = host._physical_epoch
+	if not check(ui.apply(candidate),"author actual finite Fire contact fixture"): return false
+	if not await until(func() -> bool: return ready() and host._physical_epoch>epoch,"native Fire fixture installed"): return false
+	var intact: Dictionary = ui.pixelflyers_snapshot()
+	check(intact.state.structure.cells.has(107),"ICARUS contains its explicit native GypsumBoard reaction specimen")
+	var world_before: Dictionary = await material_ledger("before environmental reaction")
+	if world_before.is_empty(): return false
+	check(int(world_before.world.get(6,0))>0,"environmental fixture contains actual native Fire cells")
+	if not check(ui.toggle_pause(),"run actual source-preserving environmental reaction"): return false
+	var reaction_deadline := Time.get_ticks_msec()+20000
+	var reaction_found := false
+	var contact_trace: Array = []
+	var last_scan := -2
+	while Time.get_ticks_msec()<reaction_deadline:
+		var copied: Dictionary = host.latest_snapshot.lab_context.get("pixelflyers_payload",{})
+		for receipt: Dictionary in copied.get("actors",[]):
+			var scanned_sample := int(receipt.get("contacts_sample",-1))
+			if scanned_sample!=last_scan and contact_trace.size()<40:
+				contact_trace.append({"sample":copied.get("sample",-1),"contacts_sample":scanned_sample,
+					"contacts_scanned":receipt.get("contacts_scanned",0),"contacts":receipt.get("contacts",[]).duplicate(true),
+					"semantic_tick":host.physical_actor_session.tick,"native_tick":host.latest_snapshot.tick_index,
+					"body":ui.body_state(ui.selected_id()).duplicate(true)})
+				last_scan = scanned_sample
+		for row: Dictionary in ui.pixel_flight.environment_reactions:
+			if int(row.contact.get("environment_material",-1))==6 and bool(row.result.get("accepted",false)) and int(row.result.get("changed_cells",0))>0:
+				reaction_found = true
+		if reaction_found and ready(): break
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		await process_frame
+	check(reaction_found,"actual worker Fire contact commits native structural material reaction")
+	if not await until(ready,"environmental geometry reconstruction settles"): return false
+	if not await pause(): return false
+	var damaged: Dictionary = ui.pixelflyers_snapshot()
+	check(int(damaged.observation.pixelflyers.structure.occupied_cells)<int(intact.observation.pixelflyers.structure.occupied_cells),"native Fire reaction changes real aircraft geometry")
+	check(float(damaged.observation.pixelflyers.mass)<float(intact.observation.pixelflyers.mass),"native Fire reaction changes actual rigid-body mass")
+	var world_after: Dictionary = await material_ledger("after environmental reaction")
+	stages.append({"stage":"environmental_reaction","reactions":ui.pixel_flight.environment_reactions.duplicate(true),
+		"before":intact.observation.pixelflyers.structure,"after":damaged.observation.pixelflyers.structure,
+		"contact_trace":contact_trace,"environment_damage":intact.state.environment_damage,
+		"start_position":intact.observation.position,"end_position":damaged.observation.position,
+		"world_before":world_before,"world_after":world_after,
+		"scope":"Finite native Fire evolves normally; sampled source-preserving pair reaction changes local geometry through the acknowledged pause boundary. No full thermodynamic aircraft model."})
+	return reaction_found
+
+func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> bool:
+	var before: Dictionary = ui.pixelflyers_snapshot()
+	var start := Time.get_ticks_usec()
+	if not check(ui.toggle_pause(),"start principal trajectory "+label): return false
+	if not await physics_steps(3,"principal world input rearm"): return false
+	key(KEY_W,true)
+	var deadline := Time.get_ticks_msec()+180000
+	var reached := false
+	var path: Array = []
+	var bands: Dictionary = {}
+	var observed_steps := -1
+	var visible_observations := 0
+	var missing_observations := 0
+	var maximum_speed := 0.0
+	var maximum_native_ms := 0.0
+	var maximum_copy_ms := 0.0
+	var minimum_y := INF
+	var maximum_y := -INF
+	while Time.get_ticks_msec()<deadline:
+		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
+		var tick: int = host.physical_actor_session.tick
+		var state: Dictionary = ui.body_state(ui.selected_id())
+		if state.is_empty() or not Vector2(state.position).is_finite() or not Vector2(state.linear_velocity).is_finite(): break
+		var point: Vector2 = state.position
+		if point.x<0 or point.y<0 or point.x>host.world_extent.x or point.y>host.world_extent.y: break
+		maximum_speed = maxf(maximum_speed,Vector2(state.linear_velocity).length())
+		minimum_y = minf(minimum_y,point.y)
+		maximum_y = maxf(maximum_y,point.y)
+		maximum_native_ms = maxf(maximum_native_ms,float(host.latest_snapshot.worker_step_time_ms))
+		maximum_copy_ms = maxf(maximum_copy_ms,float(host.latest_snapshot.snapshot_copy_time_ms))
+		bands[int(floorf((point.x if axis=="x" else point.y)/64.0))] = true
+		if tick!=observed_steps:
+			if host.workbench_presentation_frame.get("poses",{}).has(0): visible_observations += 1
+			else: missing_observations += 1
+			if path.is_empty() or tick-int(path[-1].tick)>=60:
+				path.append({"tick":tick,"position":[point.x,point.y],"velocity":[state.linear_velocity.x,state.linear_velocity.y],
+					"native_tick":host.latest_snapshot.tick_index,"active_blocks":host.latest_snapshot.active_blocks_last_tick,
+					"worker_step_ms":host.latest_snapshot.worker_step_time_ms,"hard_surface_revision":host.latest_snapshot.hard_surface_revision})
+			observed_steps = tick
+		if (axis=="x" and point.x>=target) or (axis=="y" and point.y<=target): reached=true; break
+		if tick-int(before.semantic_tick)>=maximum_steps: break
+		await process_frame
+	if not await pause(): return false
+	var after: Dictionary = ui.pixelflyers_snapshot()
+	var elapsed := float(Time.get_ticks_usec()-start)/1000000.0
+	check(reached,"principal force-only trajectory reaches destination: "+label)
+	check(Vector2(after.observation.position).is_finite() and Vector2(after.observation.velocity).is_finite(),"principal trajectory remains numerically finite: "+label)
+	check(visible_observations>20,"principal trajectory publishes actual aircraft presentation poses: "+label)
+	check(not host.simulation_worker.has_failed() and host._workbench_frame_error.is_empty(),"principal trajectory retains native/presentation consistency: "+label)
+	stages.append({"stage":"principal_world_traversal","case":label,"reached":reached,"extent":[host.world_extent.x,host.world_extent.y],
+		"aircraft":after.observation.model,"force_model":after.state.flight.model,"maximum_thrust":after.state.flight.max_thrust,
+		"trim":after.state.trim,"assistance":after.state.assistance,"pump":false,"unweight":false,"boost":false,
+		"start_position":[before.observation.position.x,before.observation.position.y],"end_position":[after.observation.position.x,after.observation.position.y],
+		"maximum_speed":maximum_speed,"minimum_y":minimum_y,"maximum_y":maximum_y,"spatial_bands_64_cells":bands.size(),
+		"physical_steps":int(after.semantic_tick)-int(before.semantic_tick),"native_steps":int(after.native_tick)-int(before.native_tick),
+		"wall_seconds":elapsed,"semantic_steps_per_wall_second":float(int(after.semantic_tick)-int(before.semantic_tick))/maxf(0.0001,elapsed),
+		"maximum_native_step_ms":maximum_native_ms,"maximum_snapshot_copy_ms":maximum_copy_ms,
+		"visible_pose_observations":visible_observations,"missing_pose_observations":missing_observations,"path":path,
+		"scope":"Actual force-only main/worker/Rapier traversal; explicit profile, ordinary native world, no pose steering. CPU publication evidence; headless rendering is not physical visual qualification."})
+	return reached
 
 func run() -> void:
 	started_usec = Time.get_ticks_usec()
+	native_sha256_start = FileAccess.get_sha256(native_path())
 	root.size = Vector2i(1920,1080)
 	root.gui_embed_subwindows = true
 	if await launcher():
-		if await compact_flight(): await large_worlds()
+		if "--pixelflyers-principal-only" in OS.get_cmdline_user_args(): await large_worlds()
+		elif "--pixelflyers-failure-only" in OS.get_cmdline_user_args(): await environmental_failure()
+		elif await compact_flight() and await environmental_failure() and "--pixelflyers-compact-only" not in OS.get_cmdline_user_args(): await large_worlds()
 	await finish()
 
 func finish() -> void:
@@ -229,10 +495,11 @@ func finish() -> void:
 		await process_frame
 		await process_frame
 		check(not is_instance_id_valid(owner_id) and not worker._thread.is_started(),"final teardown joins actual simulation owner")
-	var result := {"checks":checks,"failures":failures,"stages":stages,
+	var result := {"complete":true,"checks":checks,"failures":failures,"stages":stages,"diagnostics":diagnostics,
 		"wall_seconds":float(Time.get_ticks_usec()-started_usec)/1000000.0,
 		"runtime":Engine.get_version_info().string,"display":DisplayServer.get_name(),
-		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"),
+		"native_sha256":FileAccess.get_sha256(native_path()),"native_sha256_start":native_sha256_start,
+		"principal_worlds_requested":"--pixelflyers-compact-only" not in OS.get_cmdline_user_args(),
 		"scope":"Actual launcher and Workbench/native/Rapier integration; only input focus predicate overridden for headless operation. No Windows physical qualification or rendered screenshot."}
 	var path := OS.get_environment("PIXELFLYERS_WORKBENCH_EVIDENCE")
 	if not path.is_empty():

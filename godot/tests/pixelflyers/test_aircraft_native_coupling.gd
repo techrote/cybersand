@@ -9,6 +9,7 @@ var bridge: Variant
 var world: Variant
 var checked: Dictionary
 var observations: Array[Dictionary] = []
+var stress_result: Dictionary = {}
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -21,7 +22,7 @@ func check(ok: bool, label: String) -> bool:
 	return ok
 
 func sample(count: int, material: bool, serial: int = 1, origin := Vector2(180,80),
-		com_local := Vector2.ZERO, mass: float = 5.0, inertia: float = 1000.0) -> Dictionary:
+		com_local := Vector2.ZERO, mass: float = 5.0, inertia: float = 1000.0, angle: float = 0.0) -> Dictionary:
 	var value := {"session":711,"epoch":711,"states":PackedFloat64Array(),
 		"geometry":PackedFloat64Array(),"bodies":[],"generic":PackedFloat32Array()}
 	var centers: Array[Vector2] = []
@@ -33,14 +34,15 @@ func sample(count: int, material: bool, serial: int = 1, origin := Vector2(180,8
 	mean /= count
 	for index: int in count:
 		var local: Vector2 = centers[index]-mean
-		var position: Vector2 = origin+local
-		var com: Vector2 = origin+com_local
-		value.states.append_array(PackedFloat64Array([index+1,position.x,position.y,0,
+		var position: Vector2 = origin+local.rotated(angle)
+		var com: Vector2 = origin+com_local.rotated(angle)
+		value.states.append_array(PackedFloat64Array([index+1,position.x,position.y,angle,
 			1,1,80,0,0,mass,serial,inertia,com.x,com.y,0.4,DT,711]))
 		value.geometry.append_array(PackedFloat64Array([local.x-com_local.x,local.y-com_local.y,1,1]))
 	# Generic initial state has one physical owner, while states has all proxy
 	# rectangles. Its copied centre is the actual COM required by native prep.
-	value.generic = PackedFloat32Array([1,origin.x+com_local.x,origin.y+com_local.y,0,32,16,80,0,0,mass,serial])
+	var generic_com := origin+com_local.rotated(angle)
+	value.generic = PackedFloat32Array([1,generic_com.x,generic_com.y,angle,32,16,80,0,0,mass,serial])
 	value.bodies.append({"id":1,"instance_id":711,"generation":711,"first_proxy":1,"count":count,
 		"budget":20.0,"gravity":92.0,"external_drive":false})
 	if material: value.bodies[0].material_geometry = true
@@ -152,6 +154,45 @@ func fast_sweep() -> void:
 		"first live over-budget sweep refuses without poisoning World")
 	check(live(sample(1,true,2,Vector2(81.5,100.5))),"first-sample refusal permits bounded retry")
 
+func repeated_publication() -> void:
+	var count := clampi(int(OS.get_environment("PIXELFLYERS_COUPLING_STRESS")),0,16384)
+	if count == 0: return
+	var initial := sample(128,true,1,Vector2(256,140),Vector2(0,0.3),4.0,1000.0)
+	if not check(install(initial,PackedInt32Array([0,240,512,8,1,150,80,30,60,2])),
+		"maximum proxy stress prepares actual native World"): return
+	var durations: Array[int] = []
+	var tick_us := 0
+	var completed := 0
+	var largest_impulse := 0.0
+	var started := Time.get_ticks_usec()
+	for step: int in count:
+		var phase := float(step)*TAU/512.0
+		var center := Vector2(256+100*sin(phase),100+40*cos(phase))
+		var local := Vector2(0.7*sin(2*phase),0.3*cos(phase))
+		var value := sample(128,true,step+2,center,local,4+0.3*sin(phase),1000+10*cos(phase),0.25*sin(phase))
+		var began := Time.get_ticks_usec()
+		if not check(live(value),"stress sample admission at "+str(step)): break
+		durations.append(Time.get_ticks_usec()-began)
+		var rows: Array = world.workbench_coupling_results().rows
+		if not check(rows.size()==1 and Vector2(rows[0].impulse).is_finite() and is_finite(float(rows[0].torque)),
+			"finite maximum-proxy response at "+str(step)): break
+		largest_impulse = maxf(largest_impulse,Vector2(rows[0].impulse).length())
+		began = Time.get_ticks_usec()
+		if not check(world.simulation_tick(),"real semantic World tick at "+str(step)): break
+		tick_us += Time.get_ticks_usec()-began
+		completed += 1
+	var elapsed := Time.get_ticks_usec()-started
+	durations.sort()
+	check(completed==count and world.get_tick_index()==count,"exact requested native semantic steps completed")
+	stress_result = {"requested_steps":count,"completed_native_steps":completed,
+		"physical_owners":1,"collider_proxies":128,"wall_seconds":float(elapsed)/1000000.0,
+		"native_steps_per_wall_second":float(completed)*1000000.0/maxi(1,elapsed),
+		"native_tick_seconds":float(tick_us)/1000000.0,"largest_contact_impulse":largest_impulse,
+		"coupling_p50_us":durations[durations.size()/2] if not durations.is_empty() else -1,
+		"coupling_p95_us":durations[int(durations.size()*0.95)] if not durations.is_empty() else -1,
+		"coupling_max_us":durations.back() if not durations.is_empty() else -1,
+		"scope":"controlled native publication stress with actual material ticks; no Rapier flight/render/soak claim"}
+
 func run() -> void:
 	if not check(ClassDB.class_exists("CyberDemoBridge"),"actual native extension present"):
 		quit(1)
@@ -163,9 +204,10 @@ func run() -> void:
 	admission()
 	changing_mass()
 	fast_sweep()
+	repeated_publication()
 	var evidence := {"checks":checks,"failures":failures,"godot":Engine.get_version_info().string,
-		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so"),
-		"sweeps":observations,"scope":"controlled actual native coupling; no flight or desktop claims"}
+		"native_sha256":FileAccess.get_sha256("res://addons/cybersand_native/bin/"+("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so")),
+		"sweeps":observations,"stress":stress_result,"scope":"controlled actual native coupling; no flight or desktop claims"}
 	print("PIXELFLYERS_NATIVE_COUPLING ",JSON.stringify(evidence))
 	var path := OS.get_environment("PIXELFLYERS_COUPLING_EVIDENCE")
 	if not path.is_empty():

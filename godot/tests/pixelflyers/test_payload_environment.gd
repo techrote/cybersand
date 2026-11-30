@@ -182,6 +182,7 @@ func run() -> void:
 	fire_suppression()
 	worker_ownership()
 	debris_transfer()
+	atmospheric_contacts()
 	recipes()
 	var result := {"suite":"pixelflyers-payload-environment/v1","checks":checks,"failures":failures,
 		"elapsed_ms":float(Time.get_ticks_usec()-started)/1000.0,"engine":Engine.get_version_info(),
@@ -235,3 +236,64 @@ func debris_transfer() -> void:
 	check(recovered.acknowledge_materials(result.actors[0].debris_accepted).accepted and recovered.snapshot().pending_material_cells==0,"retry has exactly one acknowledgement")
 	records.append({"kind":"native_structure_to_world","released_cells":recovered.snapshot().released_material_cells,
 		"world_material_cells":material_count(world,114),"structure_mass_error":recovered.snapshot().mass_balance_error})
+
+func atmospheric_contacts() -> void:
+	var world := native_world()
+	world.emit_disc(50,50,0,6)
+	var owner := Owner.new()
+	var input := sample(1)
+	input.pixelflyers[0].operation = ""
+	input.pixelflyers[0].contacts = [{"cell":Vector2i(2,3),"point":Vector2(50.5,50.5),"target":7,"revision":4}]
+	var result := owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==0 and result.actors[0].contacts_sample==-1,"new contact owner begins its bounded sampling interval")
+	input.states[10] = 16
+	check(owner.pending(input,false),"environment contact sampling remains pending when pilot emissions are cancelled")
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==1 and result.actors[0].contacts_scanned==1 and result.actors[0].contacts_sample==16,"actual contact read carries a cursor acknowledgement")
+	var contact: Dictionary = result.actors[0].contacts[0]
+	check(contact.cell==[2,3] and contact.environment_material==6 and contact.structure_revision==4 and contact.sample==16 \
+		and contact.roll==posmod(16*73+2*31+3*97+17,256),"actual Fire observation is bound to material cell, geometry revision, pose sample and deterministic roll")
+	check(world.stored_material_at(50,50)==6 and result.actors[0].state.stock==16,"read-only contact sampling neither consumes environment nor dispenses cargo")
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==0 and result.actors[0].contacts_sample==16,"duplicate pose replays copied contact acknowledgement without another read")
+	input.states[10] = 17
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==0 and result.actors[0].contacts_sample==16,"coalesced publications retain last scan receipt through cooldown")
+	input.states[10] = 31
+	result = owner.consume(world,Vector2i(128,128),input,false,false)
+	check(result.contact_reads==0,"paused environment cannot create a new reaction contact")
+	input.states[10] = 32
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==1 and result.actors[0].contacts_sample==32,"running environmental sampling resumes independently of pilot input")
+	input.states[10] = 47
+	input.pixelflyers[0].contacts[0].point = Vector2(-1,50)
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==1 and result.actors[0].contacts_scanned==1 and result.actors[0].contacts.is_empty(),"out-of-world candidates consume bounded cursor budget without fabricating contact")
+	input.states[10] = 62
+	input.pixelflyers[0].contacts[0].cell = Vector2i(64,0)
+	result = owner.consume(world,Vector2i(128,128),input,false,true)
+	check(result.refusal=="contact_value" and owner._last_samples[1]==47,"invalid contact envelope refuses before touching owner sample state")
+	# Nine actors compete for a 64-read budget. The ninth remains due and is
+	# served next sample while already-served actors are in their cooldown.
+	var population := Owner.new()
+	input = sample(1)
+	input.pixelflyers.clear()
+	input.bodies.clear()
+	for id: int in range(1,10):
+		var entry: Dictionary = sample(1).pixelflyers[0]
+		entry.instance_id = id
+		entry.operation = ""
+		entry.contacts = []
+		for index: int in 8: entry.contacts.append({"cell":Vector2i(index,id),"point":Vector2(50.5,50.5),"target":7,"revision":1})
+		input.pixelflyers.append(entry)
+		input.bodies.append({"actor_instance_id":id,"actor_slot":id-1})
+	population.consume(world,Vector2i(128,128),input,false,true)
+	input.states[10] = 16
+	result = population.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==64 and result.actors[-1].contacts_scanned==0,"population contact reads honor the global budget")
+	input.states[10] = 17
+	result = population.consume(world,Vector2i(128,128),input,false,true)
+	check(result.contact_reads==8 and result.actors[-1].contacts_scanned==8 and result.actors[-1].contacts_sample==17,"budget-deferred aircraft receives service without cursor aliasing")
+	check(world.stored_material_at(50,50)==6,"all contact observations preserve their actual environmental source")
+	records.append({"kind":"native_environment_contact","first_contact":contact,"actors":9,"maximum_reads_per_sample":64,
+		"deferred_actor_scan_sample":result.actors[-1].contacts_sample,"environment_material_after":world.stored_material_at(50,50)})

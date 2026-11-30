@@ -30,6 +30,7 @@ func run_case(id: String, powered: bool, throttle: float = 0.5) -> Dictionary:
 	var definition: Dictionary = Catalog.definition(id,state)
 	check(not definition.is_empty(), id + " complete physical definition")
 	if definition.is_empty(): return {"id":id,"error":"definition"}
+	check(definition.limitations is Array and not definition.limitations.is_empty(),id+" limitations match Workbench catalogue value contract")
 	var part: Dictionary = definition.parts[0]
 	var structure = Structure.new()
 	check(structure.restore(state.structure).accepted, id + " native material state restores")
@@ -131,9 +132,23 @@ func run() -> void:
 	malformed=Catalog.record("pxf_wisp")
 	malformed.id="../../outside"
 	check(not Catalog.valid_record(malformed),"invalid aircraft identifier refused")
+	malformed=Catalog.record("pxf_pelican")
+	check(Catalog.valid_record(malformed) and malformed.has("hydromechanics"),"PELICAN explicitly authors bounded native Water parameters")
+	malformed.hydromechanics.density=NAN
+	check(not Catalog.valid_record(malformed),"nonfinite water density refused")
+	malformed=Catalog.record("pxf_pelican")
+	malformed.hydromechanics.extra=1
+	check(not Catalog.valid_record(malformed),"unknown water parameter refused")
+	malformed=Catalog.record("pxf_wisp")
+	malformed.hydromechanics={"density":0.02,"drag":1.0,"slam":1.0}
+	check(not Catalog.valid_record(malformed),"ordinary thrust aircraft cannot silently opt into float hull hydromechanics")
 	var state: Dictionary=Catalog.initial_state("pxf_wisp")
 	state.version=true
 	check(not Catalog.validate_state(state,"pxf_wisp").is_empty(),"Boolean state version refused")
+	state=Catalog.initial_state("pxf_wisp")
+	check(not state.environment_damage,"environmental material reactions default to explicit experimental opt-in")
+	state.environment_damage=1
+	check(not Catalog.validate_state(state,"pxf_wisp").is_empty(),"environmental damage opt-in requires a Boolean")
 	for id: String in Catalog.ids():
 		for powered: bool in [false,true]:
 			cases.append(run_case(id,powered))

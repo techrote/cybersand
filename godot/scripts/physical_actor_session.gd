@@ -817,7 +817,7 @@ func pack_workbench_sample() -> Dictionary:
 	packet["pixelflyers"] = []
 	for slot: int in range(_rigs.size()):
 		if not Aircraft.has_model(str(_definitions[slot].model)): continue
-		packet.pixelflyers.append(_rigs[slot].payload_intent(int(_definitions[slot].instance_id),epoch,not _suspended and not _commands[slot].is_empty() and tick<_deadlines[slot]))
+		packet.pixelflyers.append(_rigs[slot].payload_intent(int(_definitions[slot].instance_id),epoch,not _suspended and not _commands[slot].is_empty() and tick<_deadlines[slot],not _suspended))
 	packet["emitters"] = []
 	packet["equipment_frame"] = equipment_frame()
 	packet["equipment_requests"] = drain_equipment_requests()
@@ -841,12 +841,30 @@ func capture_aircraft_state(instance_id: int) -> Dictionary:
 	if slot<0 or not Aircraft.has_model(str(_definitions[slot].model)): return {}
 	return _rigs[slot].capture_aircraft_state()
 
+func retune_pixelflyers(instance_id: int, state: Dictionary) -> String:
+	var slot := slot_for_instance(instance_id)
+	if not _active or not _suspended or slot<0 or not Aircraft.has_model(str(_definitions[slot].model)):
+		return "Live retuning requires the paused aircraft owner."
+	var error: String = _rigs[slot].retune(state)
+	if not error.is_empty(): return error
+	_definitions[slot].pixelflyers = state.duplicate(true)
+	return ""
+
 func ingest_pixelflyers_payload(packet: Dictionary) -> void:
 	if not _active or not bridge is WorkbenchBridge or packet.get("session",-1)!=bridge._session or packet.get("epoch",-1)!=epoch: return
 	for receipt: Dictionary in packet.get("actors",[]):
 		var slot := slot_for_instance(int(receipt.get("instance_id",0)))
 		if slot<0 or not Aircraft.has_model(str(_definitions[slot].model)) or int(receipt.get("generation",-1))!=epoch: continue
 		_rigs[slot].accept_payload(receipt,int(packet.get("sample",-1)))
+
+func drain_pixelflyers_contacts() -> Array:
+	var result: Array = []
+	if not _active or _suspended: return result
+	for slot: int in range(_rigs.size()):
+		if not Aircraft.has_model(str(_definitions[slot].model)): continue
+		var contacts: Array = _rigs[slot].drain_environment_contacts()
+		if not contacts.is_empty(): result.append({"instance_id":int(_definitions[slot].instance_id),"contacts":contacts})
+	return result
 
 func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	if not _active or not bridge is WorkbenchBridge: return 0

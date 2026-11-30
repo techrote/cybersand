@@ -3,6 +3,7 @@
 #include "cybersand/material.hpp"
 #include "cybersand/material_rules.hpp"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -42,6 +43,7 @@ struct RegionState {
 };
 struct Parcel { std::uint64_t serial = 0; std::uint16_t index = 0; Material material = Material::Empty; };
 struct Component { std::vector<std::uint16_t> cells; double mass = 0; Point center; };
+struct ContactProbe { std::uint16_t cell = 0; Point local_point; };
 struct Geometry {
     std::uint32_t occupied_cells = 0;
     double mass = 0, inertia = 0, density_sum = 0;
@@ -50,6 +52,7 @@ struct Geometry {
     std::vector<Component> components;
     std::vector<RegionState> regions;
     std::vector<std::uint8_t> exterior_surface;
+    std::vector<ContactProbe> contact_probes;
     std::size_t primary_component = 0;
 };
 struct Result {
@@ -172,18 +175,30 @@ public:
     // Only existing native pair reactions that preserve the source are
     // admitted. A consuming source needs an atomic two-owner World transfer.
     // No substitute combustion/temperature law is implemented here.
-    Result react_contact(int x, int y, Material source, std::uint8_t roll) {
+    // Preview validates actual native rule applicability without changing cells,
+    // revision or ledgers. Geometry/collider capacity is checked on commit.
+    [[nodiscard]] Result preview_contact(int x, int y, Material source, std::uint8_t roll) const {
         if (!configured_ || x < 0 || y < 0 || x >= state_.width || y >= state_.height ||
             !valid_material(static_cast<std::uint16_t>(source))) return refuse("invalid_contact");
-        const auto index = static_cast<std::uint16_t>(y * state_.width + x);
         const auto old = material_at(x, y);
         if (old == Material::Empty) return refuse("contact_target_empty");
         if (!exposed(x, y)) return refuse("contact_target_not_exposed");
         const auto reaction = MaterialRules::pair_reaction(source, old, roll);
         if (!reaction) return refuse("no_admitted_pair_reaction");
         if (reaction->source_product != source) return refuse("source_product_requires_atomic_world_transfer");
+        auto result = accepted(reaction->target_product == old ? 0U : 1U,
+            reaction->target_product == old ? 0. : cell_mass(old));
+        result.reaction_rule = reaction->rule_index;
+        return result;
+    }
+
+    Result react_contact(int x, int y, Material source, std::uint8_t roll) {
+        const auto preview = preview_contact(x, y, source, roll);
+        if (!preview.accepted || !preview.changed_cells) return preview;
+        const auto index = static_cast<std::uint16_t>(y * state_.width + x);
+        const auto old = material_at(x, y);
+        const auto reaction = MaterialRules::pair_reaction(source, old, roll);
         const auto product = reaction->target_product;
-        if (product == old) return accepted();
         if (state_.revision >= kMaximumSerial || state_.next_serial >= kMaximumSerial) return refuse("serial_exhausted");
         const bool remains = product != Material::Empty && material_definition(product).state == MaterialState::Solid;
         const bool parcel = product != Material::Empty && !remains;
@@ -430,9 +445,17 @@ inline Geometry Structure::build_geometry(const std::vector<std::uint8_t>& cells
     result.exterior_surface.assign(cells.size(), 0);
     for (std::size_t index = 0; index < cells.size(); ++index) if (cells[index]) {
         const int x = int(index % state_.width), y = int(index / state_.width);
-        bool surface = x == 0 || y == 0 || x == state_.width - 1 || y == state_.height - 1;
-        visit_neighbors(static_cast<std::uint16_t>(index), [&](std::uint16_t next) { surface = surface || seen[next]; });
-        result.exterior_surface[index] = surface;
+        const auto center = local_point(static_cast<std::uint16_t>(index));
+        for (const auto direction : {std::array<int,2>{-1,0},{1,0},{0,-1},{0,1}}) {
+            const int nx = x + direction[0], ny = y + direction[1];
+            const bool outside = nx < 0 || ny < 0 || nx >= state_.width || ny >= state_.height;
+            if (!outside && !seen[std::size_t(ny) * state_.width + nx]) continue;
+            result.exterior_surface[index] = 1;
+            // The adjacent exterior cell centre is sampled by the World owner;
+            // the worker still rejects a point covered by any actual rigid mask.
+            result.contact_probes.push_back({static_cast<std::uint16_t>(index),
+                {center.x + direction[0], center.y + direction[1]}});
+        }
     }
     for (const auto& region : state_.regions) {
         RegionState observed; observed.definition = region;

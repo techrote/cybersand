@@ -1990,7 +1990,7 @@ func _interstitial_workbench_response(sample: int) -> bool:
 	_mutex.lock()
 	var clear: bool = _workbench_emitters.is_empty() and _workbench_source_commands.is_empty() \
 		and _workbench_equipment_commands.is_empty() and _water_spray_requests.is_empty() \
-		and (_pixelflyers_payload_cancelled or not _pixelflyers_payloads.pending(_workbench_consumed_sample))
+		and not _pixelflyers_payloads.pending(_workbench_consumed_sample,not _pixelflyers_payload_cancelled)
 	_mutex.unlock()
 	return clear
 
@@ -2012,7 +2012,7 @@ func _consume_workbench_emissions(paused: bool, sample: Dictionary) -> void:
 		for entry: Dictionary in payload_sample.get("pixelflyers",[]):
 			if _pixelflyers_cancelled_instances.has(int(entry.get("instance_id",-1))): entry["operation"] = ""
 	var payload_receipt: Dictionary = _pixelflyers_payloads.consume(_world,_workbench_extent,payload_sample,
-		not paused and not _paused and not _pixelflyers_payload_cancelled)
+		not paused and not _paused and not _pixelflyers_payload_cancelled,not paused and not _paused)
 	if payload_receipt.get("halt_required",false):
 		_simulation_failed = true
 		_workbench_refusal = "PixelFlyers material transfer requires quarantine."
@@ -2963,7 +2963,7 @@ func material_capture_request(expected_generation: int, capacity_bytes: int = MA
 		reason = "Wait for the native canvas transaction."
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
 	elif capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES:
-		reason = "Insufficient or unsupported material staging capacity (maximum 8 MiB)."
+		reason = "Insufficient or unsupported material staging capacity (maximum 32 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,

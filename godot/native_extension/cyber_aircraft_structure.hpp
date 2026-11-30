@@ -47,6 +47,29 @@ public:
         return receipt(owner_.react_contact(cell.x, cell.y, static_cast<cybersand::Material>(source),
             static_cast<std::uint8_t>(roll)));
     }
+    Dictionary preview_contact(Vector2i cell, std::int64_t source, std::int64_t roll) const {
+        if (source < 0 || source > 255 || roll < 0 || roll > 255) return refusal("invalid_contact");
+        return receipt(owner_.preview_contact(cell.x, cell.y, static_cast<cybersand::Material>(source),
+            static_cast<std::uint8_t>(roll)));
+    }
+    Array contact_candidates(std::int64_t maximum, std::int64_t cursor) const {
+        Array result;
+        if (!owner_.configured() || maximum < 0 || maximum > 8 || cursor < 0) return result;
+        const auto& probes = owner_.geometry().contact_probes;
+        const auto count = std::min(probes.size(), static_cast<std::size_t>(maximum));
+        if (!count) return result;
+        const auto first = static_cast<std::uint64_t>(cursor) % probes.size();
+        for (std::size_t i = 0; i < count; ++i) {
+            const auto& probe = probes[(first + i) % probes.size()];
+            Dictionary item;
+            item["cell"] = Vector2i(probe.cell % owner_.state().width, probe.cell / owner_.state().width);
+            item["local_point"] = vector(probe.local_point);
+            item["target"] = static_cast<std::int64_t>(owner_.state().cells[probe.cell]);
+            item["revision"] = static_cast<std::int64_t>(owner_.revision());
+            result.append(item);
+        }
+        return result;
+    }
     Dictionary acknowledge_materials(const PackedInt64Array& serials) {
         if (serials.size() > static_cast<std::int64_t>(cybersand::aircraft::kMaximumPending)) return refusal("ack_capacity");
         std::vector<std::uint64_t> values;
@@ -117,6 +140,7 @@ public:
         answer["cell_balance_error"] = owner_.cell_balance_error();
         answer["geometry_rebuilds"] = static_cast<std::int64_t>(owner_.geometry_rebuilds());
         answer["geometry_update_us"] = owner_.last_update_microseconds();
+        answer["contact_probe_count"] = static_cast<std::int64_t>(geometry.contact_probes.size());
         answer["primary_component"] = static_cast<std::int64_t>(geometry.primary_component);
         Array rectangles, components, regions, surfaces, compartments, render;
         for (const auto& rect : geometry.rectangles) rectangles.append(rectangle(rect, state));
@@ -253,6 +277,8 @@ protected:
         ClassDB::bind_method(D_METHOD("remove_rect", "rect"), &CyberAircraftStructure::remove_rect);
         ClassDB::bind_method(D_METHOD("remove_disc", "center", "radius"), &CyberAircraftStructure::remove_disc);
         ClassDB::bind_method(D_METHOD("react_contact", "cell", "material", "roll"), &CyberAircraftStructure::react_contact);
+        ClassDB::bind_method(D_METHOD("preview_contact", "cell", "material", "roll"), &CyberAircraftStructure::preview_contact);
+        ClassDB::bind_method(D_METHOD("contact_candidates", "maximum", "cursor"), &CyberAircraftStructure::contact_candidates);
         ClassDB::bind_method(D_METHOD("pending_parcels", "maximum"), &CyberAircraftStructure::pending_parcels);
         ClassDB::bind_method(D_METHOD("acknowledge_materials", "serials"), &CyberAircraftStructure::acknowledge_materials);
         ClassDB::bind_method(D_METHOD("extract_fragments", "maximum", "minimum_cells"), &CyberAircraftStructure::extract_fragments);

@@ -18,6 +18,8 @@ var experiment := {"id":"","tick":0,"running":false,"start_tick":0,"events":[],"
 var _save_name := ""
 var _prepared_experiment := {}
 var _camera_lead := Vector2.ZERO
+var _environment_reaction_times := {}
+var environment_reactions: Array = []
 
 func mount(owner: Control) -> void:
 	workbench = owner
@@ -57,6 +59,8 @@ func load_environment(id: String, extent: Vector2i, model: String) -> bool:
 		candidate.actors[0].spawn_rotation_degrees = rad_to_deg(float(_prepared_experiment.initial_angle))
 		candidate.actors[0]["pixelflyers_motion"] = {"velocity":[_prepared_experiment.initial_velocity.x,_prepared_experiment.initial_velocity.y],"angular_velocity":0.0}
 		candidate.actors[0].pixelflyers.atmosphere = Atmosphere.preset(str(_prepared_experiment.weather),Vector2(scene.extent))
+		var initial_controls := Experiments.controls_at(str(_prepared_experiment.id),0)
+		candidate.actors[0].pixelflyers.assistance = str(initial_controls.get("assistance","manual"))
 	var ok: bool = workbench.apply(candidate)
 	if ok:
 		environment = scene
@@ -80,7 +84,7 @@ func snapshot() -> Dictionary:
 	var session = host.physical_actor_session
 	var id: int = workbench.selected_id()
 	var slot: int = session.slot_for_instance(id) if session!=null else -1
-	return {"observation":session._view(slot,false) if slot>=0 else {},"state":session.capture_aircraft_state(id) if slot>=0 else {},"environment":environment.duplicate(true),"extent":host.world_extent,"paused":host.paused,"semantic_tick":session.tick if session!=null else 0,"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else 0,"render_fps":Engine.get_frames_per_second(),"experiment":experiment.duplicate(true),"status":workbench.message}
+	return {"observation":session._view(slot,false) if slot>=0 else {},"state":session.capture_aircraft_state(id) if slot>=0 else {},"environment":environment.duplicate(true),"extent":host.world_extent,"paused":host.paused,"semantic_tick":session.tick if session!=null else 0,"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else 0,"render_fps":Engine.get_frames_per_second(),"experiment":experiment.duplicate(true),"environment_reactions":environment_reactions.duplicate(true),"status":workbench.message}
 
 func queue(operation: String, values: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction.")
@@ -108,7 +112,9 @@ func poll() -> void:
 			if workbench.save_setup(): workbench.message = "Saved flight material snapshot, aircraft geometry, cargo, atmosphere and rigid motion. Fluid pressure/heat/timers restart on reopen."
 		elif not workbench.is_flatten_pending():
 			_save_name = ""
-	if pending.is_empty(): return
+	if pending.is_empty():
+		_poll_environment_contacts()
+		return
 	var host = workbench.host
 	if host.simulation_worker.has_failed():
 		pending = {}
@@ -138,6 +144,20 @@ func poll() -> void:
 		_commit_edit(str(request.operation),request.values,bool(request.resume))
 	applying = false
 
+func _poll_environment_contacts() -> void:
+	if workbench.busy() or workbench.host.paused or not _save_name.is_empty(): return
+	var session = workbench.host.physical_actor_session
+	if session==null: return
+	var eligible: Array = []
+	for row: Dictionary in session.drain_pixelflyers_contacts():
+		var state: Dictionary = session.capture_aircraft_state(int(row.instance_id))
+		var now := float(state.get("elapsed",0.0))
+		var previous := float(_environment_reaction_times.get(int(row.instance_id),-1.0))
+		if now>=previous and now-previous<0.25: continue
+		_environment_reaction_times[int(row.instance_id)] = now
+		eligible.append(row)
+	if not eligible.is_empty(): queue("environment_reaction",{"actors":eligible})
+
 func _capture_all(candidate: Dictionary, motion: bool) -> void:
 	var session = workbench.host.physical_actor_session
 	if session==null: return
@@ -158,6 +178,7 @@ func _capture_all(candidate: Dictionary, motion: bool) -> void:
 func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 	var candidate: Dictionary = workbench.applied.duplicate(true)
 	_capture_all(candidate,false)
+	if operation=="environment_reaction": return _commit_environment_reactions(candidate,values.get("actors",[]),resume)
 	var id: int = workbench.selected_id()
 	var actor: Dictionary = workbench.actor(candidate,id)
 	if actor.is_empty() or not actor.has("pixelflyers"): return workbench.refuse("Select a material aircraft.")
@@ -181,7 +202,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 		"ballast": state.ballast = clampf(float(values.get("value",0.0)),0.0,20.0)
 		"trim": state.trim = clampf(float(values.get("value",0.0)),-1.0,1.0)
 		"trim_mass": state.ballast_offset = [clampf(float(values.get("value",0.0)),-20.0,20.0),0.0]
-		"glide", "flaps", "airbrake", "unlimited_energy": state[operation] = bool(values.get("enabled",false))
+		"glide", "flaps", "airbrake", "unlimited_energy", "environment_damage": state[operation] = bool(values.get("enabled",false))
 		"assistance": state.assistance = str(values.get("value","manual"))
 		"flight":
 			var field := str(values.get("field",""))
@@ -190,6 +211,10 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 		"damage_wing":
 			var receipt: Dictionary = material.remove_rect(Rect2i(24,8,12,3))
 			if not bool(receipt.get("accepted",false)): return workbench.refuse(str(receipt.get("reason","Material edit refused.")))
+			modified_structure = true
+		"breach_cargo":
+			var receipt: Dictionary = material.remove_rect(Rect2i(16,11,2,4))
+			if not bool(receipt.get("accepted",false)): return workbench.refuse(str(receipt.get("reason","Compartment edit refused.")))
 			modified_structure = true
 		"cut_tail", "fragment":
 			if operation=="cut_tail":
@@ -231,9 +256,54 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 	if modified_structure: state.structure = material.export_state()
 	var error := Setup.validate(candidate,false)
 	if not error.is_empty(): return workbench.refuse(error)
+	if operation in ["model","atmosphere","trim","glide","flaps","airbrake","unlimited_energy","environment_damage","assistance","flight"]:
+		var retuned: String = workbench.host.physical_actor_session.retune_pixelflyers(id,state)
+		if not retuned.is_empty(): return workbench.refuse(retuned)
+		workbench.applied = candidate
+		workbench.message = "Applied aircraft %s; live World, geometry, cargo and motion retained." % operation.replace("_"," ")
+		if resume and workbench.host.paused: workbench.toggle_pause()
+		return true
 	var result: bool = workbench.apply(candidate,true,0,false,resume,{}, {},false)
 	if result: workbench.message = "Applying aircraft %s through the retained World boundary." % operation.replace("_"," ")
 	return result
+
+func _commit_environment_reactions(candidate: Dictionary, actors: Array, resume: bool) -> bool:
+	var changed := false
+	environment_reactions = []
+	for row: Dictionary in actors:
+		var actor: Dictionary = workbench.actor(candidate,int(row.get("instance_id",0)))
+		if actor.is_empty() or not actor.has("pixelflyers") or not bool(actor.pixelflyers.get("environment_damage",false)): continue
+		var material := Structure.new()
+		if not bool(material.restore(actor.pixelflyers.structure).get("accepted",false)): continue
+		var original := material.snapshot()
+		var original_revision := material.revision()
+		var actor_changed := false
+		for contact: Dictionary in row.get("contacts",[]):
+			if environment_reactions.size()>=64: break
+			if int(contact.get("structure_revision",-1))!=original_revision: continue
+			var cell := Vector2i(int(contact.cell[0]),int(contact.cell[1]))
+			var index: int = cell.y*int(original.size.x)+cell.x
+			if index<0 or index>=original.cells.size() or int(original.cells[index])!=int(contact.target): continue
+			var receipt: Dictionary = material.react_contact(cell,int(contact.environment_material),int(contact.roll))
+			environment_reactions.append({"instance_id":int(actor.id),"contact":contact.duplicate(true),"result":receipt.duplicate(true)})
+			actor_changed = actor_changed or (bool(receipt.get("accepted",false)) and int(receipt.get("changed_cells",0))>0)
+		if not actor_changed: continue
+		var used: Dictionary = Setup.ActorCatalog.resource_usage(candidate.actors)
+		var available: int = mini(8,int(candidate.sandbox_capacity.logical_limit)-candidate.actors.size())
+		available = mini(available,int((int(candidate.sandbox_capacity.proxy_limit)-int(used.proxies))/128))
+		available = mini(available,int(candidate.sandbox_capacity.body_limit)-int(used.bodies))
+		if available>0:
+			for fragment: RefCounted in material.extract_fragments(available,4): _append_fragment(candidate,actor,fragment,actor.pixelflyers)
+		actor.pixelflyers.structure = material.export_state()
+		changed = true
+	if not changed:
+		if resume and workbench.host.paused: workbench.toggle_pause()
+		return true
+	var error := Setup.validate(candidate,false)
+	if not error.is_empty(): return workbench.refuse("Environmental reaction retained unchanged: "+error)
+	var accepted: bool = workbench.apply(candidate,true,0,false,resume,{}, {},false)
+	if accepted: workbench.message = "Applying measured environmental material reactions, exact geometry and mass."
+	return accepted
 
 func _append_fragment(candidate: Dictionary, parent: Dictionary, fragment: RefCounted, source: Dictionary, offset: Vector2 = Vector2.ZERO) -> void:
 	var id: int = int(candidate.next_id)
@@ -248,6 +318,7 @@ func _append_fragment(candidate: Dictionary, parent: Dictionary, fragment: RefCo
 	state.flight.torque = 0.0
 	state.glide = true
 	state.assistance = "manual"
+	state.environment_damage = false
 	state.ballast = 0.0
 	state.ballast_offset = [0.0,0.0]
 	var cargo := Payload.new()
@@ -265,11 +336,14 @@ func save_snapshot(name: String) -> bool:
 	return queue("save",{"name":name})
 
 func key(event: InputEvent) -> bool:
-	if not selected() or not event is InputEventKey: return false
+	if not event is InputEventKey or workbench.host.paused: return false
+	var pilot := int(workbench.pilot_id())
+	if not Aircraft.has_model(str(workbench.actor(workbench.applied,pilot).get("model",""))): return false
 	var focus = workbench.get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode in preload("res://scripts/pixelflyers/input.gd").KEYS: return true
 	if event.keycode==KEY_B or event.keycode==KEY_G:
+		if pilot!=workbench.selected_id(): return false
 		if event.pressed and not event.echo:
 			var state: Dictionary = snapshot().state
 			edit("ballast",{"value":fmod(float(state.get("ballast",0.0))+1.0,6.0)}) if event.keycode==KEY_B else edit("drop_weight")

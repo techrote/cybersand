@@ -133,20 +133,23 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 	_last_tick = tick
 	_last_usec = now
 	var row := {"tick":tick,"dt":dt,"position":[motion.position.x,motion.position.y],
-		"velocity":[motion.velocity.x,motion.velocity.y],"speed":Vector2(motion.velocity).length()}
+		"velocity":[motion.velocity.x,motion.velocity.y],"speed":_length(motion.velocity)}
 	for key: String in ["angle","angular_velocity","mass","inertia","altitude","terrain_altitude"]:
 		_copy_scalar(row,motion,key,key)
 	if _previous_tick>=0 and tick-_previous_tick==1:
-		var acceleration: Vector2 = (Vector2(motion.velocity)-_previous_velocity)/dt
-		row["acceleration"] = [acceleration.x,acceleration.y]
-		row["acceleration_magnitude"] = acceleration.length()
+		var ax := (float(motion.velocity.x)-float(_previous_velocity.x))/dt
+		var ay := (float(motion.velocity.y)-float(_previous_velocity.y))/dt
+		var magnitude := sqrt(ax*ax+ay*ay)
+		if is_finite(ax) and is_finite(ay) and is_finite(magnitude):
+			row["acceleration"] = [ax,ay]
+			row["acceleration_magnitude"] = magnitude
 	_previous_velocity = motion.velocity
 	_previous_tick = tick
 	for key: String in ["lift","drag","thrust","effective_weight","relative_velocity"]:
 		if forces.get(key) is Vector2 and Vector2(forces[key]).is_finite():
 			var value: Vector2 = forces[key]
 			row[key] = [value.x,value.y]
-			row[key+"_magnitude"] = value.length()
+			row[key+"_magnitude"] = _length(value)
 	for key: String in ["aerodynamic_usec","aerodynamic_torque","stabilisation_torque","gravity_multiplier"]:
 		_copy_scalar(row,forces,key,key)
 	for key: String in ["occupied_cells","mass","material_mass","detached_material_mass","pending_material_cells","pending_material_mass","component_count","collider_count","revision","geometry_update_us","mass_balance_error","cell_balance_error"]:
@@ -170,6 +173,13 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 static func _copy_scalar(target: Dictionary, source: Dictionary, key: String, output: String) -> void:
 	var value: Variant = source.get(key)
 	if (value is int or value is float) and is_finite(float(value)): target[output] = value
+
+static func _length(value: Vector2) -> float:
+	# Vector2 may use float32: squaring a finite large component in that type
+	# overflows before sqrt. GDScript floats keep this derived metric finite.
+	var x := float(value.x)
+	var y := float(value.y)
+	return sqrt(x*x+y*y)
 
 func samples() -> Array:
 	var result: Array = []

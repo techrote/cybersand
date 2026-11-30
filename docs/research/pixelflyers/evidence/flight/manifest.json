@@ -1,22 +1,28 @@
 {
   "mission": "PIXELFLYERS-AEROGENESIS-001",
   "lane": "flight and atmosphere",
-  "recorded_utc": "2026-11-30T22:52:59.759794+00:00",
+  "recorded_utc": "2026-11-30T23:13:12.113270+00:00",
   "source_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
-  "source_context_commit": "144e1cf805e6921e3de0259759c501cda0b7ee3e",
+  "source_context_commit": "7906cc4a439a0424f7e108fa696b5e90ad308136",
   "source_identity_rule": "sha256 of exact tested files; context commit may precede uncommitted lane delta",
   "source_files": {
     "godot/scripts/pixelflyers/flight_model.gd": "fb5793e9ef2cb57f87f6e33c1b3cfa7bfa39b21d41b13c23450311ab9af71733",
     "godot/scripts/pixelflyers/atmosphere.gd": "0058404a290d7e4e2a8fbabfc67fa5879ca9bc9f1334ed8e909f04623d48a8cd",
-    "godot/scripts/pixelflyers/catalogue.gd": "fca53eb1bd1d9482f9a153bee9c2926e31a8dae303e6ddaaf397b99132eaa37e",
+    "godot/scripts/pixelflyers/catalogue.gd": "f67fc2824d986f532cf4bed2a14b908029c70954843b95ce78927717be042719",
     "godot/authoring/pixelflyers/catalogue.json": "3c0f348893ade52dfdc79d4f219a3efc25ea7c7759ce0a1480847877f60b2763",
-    "godot/scripts/pixelflyers/aircraft_structure.gd": "bf9185e6e221ec2248f482dedb5364cd5864f802657bc2a0f15b26fd72966a48",
-    "native/include/cybersand/aircraft_structure.hpp": "4204e1aff462c5bd614acccd3faf1766ee1997ed92181df9c32f52acc998f27d",
-    "godot/native_extension/cyber_aircraft_structure.hpp": "2e69673917426eee80544ce71c4177b03243ef01a90c0c02fe230c51f9bb3dc9",
+    "godot/scripts/pixelflyers/aircraft_structure.gd": "3e2684df26c94a3bd3ae1d2ab25703197067a74905044477738afe9f40f6f689",
+    "native/include/cybersand/aircraft_structure.hpp": "a7824ecca98a69334bf73402231d6e63c6a248a61b170cace9b9e55babb97644",
+    "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
     "godot/tests/pixelflyers/test_flight_model.gd": "5a4c835e60d1992ba798d857fcc0590af195b760ffb92f1340207e2e771ab28d",
     "godot/tests/pixelflyers/test_flight_physics.gd": "2b2312866f18da4d5facdc386bd0709fe3dfe4eb6025be10051b29ce11d2af89",
-    "godot/tests/pixelflyers/test_material_flight.gd": "947c6d0ed0c8521ad39421efb3d574875a4cc85f5d5bcdd7299bccb754d02a9c",
-    "godot/tests/pixelflyers/test_catalogue_flight.gd": "34ab19450fc4e626f96911bddcf45cb0c4cbf22bbedbb97e19da6acde2da63c5"
+    "godot/tests/pixelflyers/test_material_flight.gd": "c70b9771b41658317d37dfaba2ea304dd4dc02b1164862328746a3b9680a88fd",
+    "godot/tests/pixelflyers/test_catalogue_flight.gd": "489ecfd1f87ec5f80cf5b5e93a0b3576ab7abd6dff500c0ede27f8eedf4b4db2",
+    "godot/scripts/pixelflyers/aircraft_rig.gd": "392b5d5a908a1eefa9bc986c29267c2e546e31b405d3af90c881bde349cdae9e",
+    "godot/scripts/pixelflyers/payload_owner.gd": "76e6cc88f4bb668c5ce1f4f1e82291b6ccfe8c84d7de7b5429f46b69cd338563",
+    "godot/scripts/pixelflyers/payload.gd": "3df173c86efcccb2f7169f8b87c5d20aa6e5a7e8b94f0b4c226334b57bed90df",
+    "godot/scripts/pixelflyers/environments.gd": "8806bc204b7d0833bab6c5907b5d4a838aa2acec4fc511fdd8b81ca77aebcdac",
+    "godot/tests/pixelflyers/test_flight_mass_transition.gd": "ca4b0f689cd728ee146469088dd017b55c347ca9bf28bd2981636d7d2d02b4fb",
+    "godot/tests/pixelflyers/test_flight_routes.gd": "8e62368832452ae2c206ea1f56cfa1c3f734afac956661f9a496511b3bcdfd05"
   },
   "host": {
     "os": "Linux-6.18.57-x86_64-with-glibc2.41",
@@ -27,19 +33,32 @@
     "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_flight_model.gd",
     "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_flight_physics.gd",
     "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_material_flight.gd",
-    "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_catalogue_flight.gd"
+    "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_catalogue_flight.gd",
+    "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_flight_mass_transition.gd",
+    "PIXELFLYERS_FLIGHT_REPORT=<output.json> <pinned-Godot-4.7> --headless --path godot --script res://tests/pixelflyers/test_flight_routes.gd"
   ],
   "execution": {
-    "project": "isolated temporary Godot project preloading exact repository scripts and main-pinned Rapier binary",
+    "project": "force/physics/material/catalogue in isolated preload project; live cargo/routes in actual repository project; exact repository sources and main-pinned Rapier",
     "engine": "4.7-stable (official)",
-    "native_world": false,
+    "native_world": "live-flight-mass-results.json only; no World/body contacts",
     "rendering": false,
-    "native_aircraft_structure": true
+    "native_aircraft_structure": true,
+    "native_runtime_sha256": "3765aa9dc806eb9fe5722f4ab0ae5517c5659ab509f43fba78549be4d59a345f"
   },
   "results": {
-    "catalogue-flight-results.json": "de2d00a3e09d8ff0ec9179792ac29ae9460edafed025e19b2b1902cbabdbbc9f",
-    "native-material-flight-results.json": "0a9525f3083e1f0daecf1d8e623641b01f7110ea1f7d5051b6a1d89ba64c126c",
-    "rapier-flight-results.json": "3270928d0624b6fee1326f9b0b77951289a01fda4eb57362ef3b541a69105cbc",
-    "force-and-atmosphere-results.json": "8cf84477a3cd98cb26e9a010b6de5215616b9289e510afa762144fd8b91299a3"
+    "force-and-atmosphere-results.json": "21de9aa8840ff4cfb971d561bf7490d491e4599b840e23c1189c5146bebe0680",
+    "rapier-flight-results.json": "d54dcaf986add236fd997920684fa3c87094160377646121d2cf20a4052af52c",
+    "catalogue-flight-results.json": "6abaabc8d11c2c672c2d8636a3f35b5c0415cd7b5f51107763879fd8a644eca2",
+    "native-material-flight-results.json": "6fe9d79c562360e99738c0dd97f5dad8c032b05e9f4aa9e2b03725ae564506ae",
+    "live-flight-mass-results.json": "b169f88ab521944443399cf47f51457eaf5fe0da9c828d2d86d163b25c060d7a",
+    "flight-route-results.json": "2723b9859421e7c5dc9ecf592dc3445a8a79a6eb3790dadbb5ebc70e9a2670cd"
+  },
+  "qualification_counts": {
+    "force-and-atmosphere-results.json": 7264,
+    "rapier-flight-results.json": 23753,
+    "catalogue-flight-results.json": 55360,
+    "native-material-flight-results.json": 4227,
+    "live-flight-mass-results.json": 1550,
+    "flight-route-results.json": 5113
   }
 }

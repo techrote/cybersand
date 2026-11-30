@@ -9,6 +9,9 @@ const MAX_PER_ACTOR := 8
 const MAX_PER_SAMPLE := 64
 const SAMPLE_SERIAL_LIMIT := 1000000
 const MAX_DEBRIS_HISTORY := 8192
+const CONTACT_INTERVAL := 15
+const MAX_CONTACTS_PER_ACTOR := 8
+const MAX_CONTACTS_PER_SAMPLE := 64
 var _session := 0
 var _epoch := 0
 var _actors := {}
@@ -17,6 +20,9 @@ var _latest := {}
 var _debris_ids := {}
 var _debris_accepted := {}
 var _debris_refused := {}
+var _contact_samples := {}
+var _contacts := {}
+var _contact_scans := {}
 
 func reset() -> void:
 	_session = 0
@@ -27,6 +33,9 @@ func reset() -> void:
 	_debris_ids.clear()
 	_debris_accepted.clear()
 	_debris_refused.clear()
+	_contact_samples.clear()
+	_contacts.clear()
+	_contact_scans.clear()
 
 static func _serial(sample: Dictionary) -> int:
 	var states: Variant = sample.get("states")
@@ -41,7 +50,7 @@ func _fresh(id: int, serial: int) -> bool:
 
 # Read-only check used by the existing interstitial native-response path.
 # A real pending transfer must receive a normal native turn and publication.
-func pending(sample: Dictionary) -> bool:
+func pending(sample: Dictionary, include_operations: bool = true) -> bool:
 	var entries: Variant = sample.get("pixelflyers",[])
 	if not entries is Array: return true
 	var serial := _serial(sample)
@@ -49,11 +58,21 @@ func pending(sample: Dictionary) -> bool:
 	for entry: Variant in entries:
 		if not entry is Dictionary: return true
 		var id := int(entry.get("instance_id",-1))
-		if not _actors.has(id) or not entry.get("debris",[]).is_empty() or (not str(entry.get("operation","")).is_empty() and _fresh(id,serial)):
+		var probes: Variant = entry.get("contacts",[])
+		if not probes is Array: return true
+		var debris: Variant = entry.get("debris",[])
+		if not debris is Array: return true
+		if not _actors.has(id) or not debris.is_empty() or (include_operations and not str(entry.get("operation","")).is_empty() and _fresh(id,serial)) \
+				or (not probes.is_empty() and _fresh(id,serial) and _contact_due(id,serial)):
 			return true
 	return false
 
-func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operations: bool) -> Dictionary:
+func _contact_due(id: int, serial: int) -> bool:
+	if not _contact_samples.has(id): return true
+	var distance := posmod(serial-int(_contact_samples[id]),SAMPLE_SERIAL_LIMIT)
+	return distance>=CONTACT_INTERVAL and distance<SAMPLE_SERIAL_LIMIT/2
+
+func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operations: bool, allow_environment: bool = false) -> Dictionary:
 	var entries: Variant = sample.get("pixelflyers",[])
 	if not entries is Array or entries.size()>MAX_ACTORS: return _refused("entry_capacity")
 	if entries.is_empty(): return receipt()
@@ -80,6 +99,13 @@ func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operatio
 			if not parcel is Dictionary or not Payload._integer(parcel.get("serial"),1,9007199254740991) \
 				or not Payload._integer(parcel.get("material"),1,255) or not parcel.get("point") is Vector2 \
 				or not Vector2(parcel.point).is_finite(): return _refused("debris_value")
+		var probes: Variant = entry.get("contacts",[])
+		if not probes is Array or probes.size()>MAX_CONTACTS_PER_ACTOR: return _refused("contact_capacity")
+		for probe: Variant in probes:
+			if not probe is Dictionary or not probe.get("cell") is Vector2i or probe.cell.x<0 or probe.cell.y<0 \
+					or probe.cell.x>=64 or probe.cell.y>=64 or not probe.get("point") is Vector2 \
+					or not Vector2(probe.point).is_finite() or not Payload._integer(probe.get("target"),1,255) \
+					or not Payload._integer(probe.get("revision"),1,9007199254740991): return _refused("contact_value")
 		var operation: Variant = entry.get("operation","")
 		if not operation is String or not operation in ["","release","collect","provision"]: return _refused("operation")
 		if not Payload._integer(entry.get("count",1),1,MAX_PER_ACTOR): return _refused("rate")
@@ -92,6 +118,7 @@ func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operatio
 		_session = session
 		_epoch = epoch
 	var remaining := MAX_PER_SAMPLE
+	var contact_budget := MAX_CONTACTS_PER_SAMPLE
 	_debris_accepted.clear()
 	_debris_refused.clear()
 	var outcomes := []
@@ -105,7 +132,15 @@ func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operatio
 				outcomes.append({"instance_id":id,"refusal":"configuration: "+error})
 				continue
 			_actors[id] = inventory
+			_contact_samples[id] = serial
 		var inventory: RefCounted = _actors[id]
+		if allow_environment and _fresh(id,serial) and _contact_due(id,serial) and contact_budget>0:
+			var sampled := _sample_contacts(world,extent,id,serial,entry.get("contacts",[]),contact_budget)
+			contact_budget -= int(sampled.attempted)
+			if int(sampled.attempted)>0:
+				_contacts[id] = sampled.contacts
+				_contact_samples[id] = serial
+				_contact_scans[id] = {"sample":serial,"scanned":int(sampled.attempted)}
 		var debris_result := _transfer_debris(world,extent,id,entry.get("debris",[]),remaining,_fresh(id,serial))
 		remaining -= int(debris_result.attempted)
 		_debris_accepted[id] = debris_result.accepted
@@ -143,7 +178,8 @@ func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operatio
 		halt = halt or bool(transfer.get("halt_required",false))
 		if halt: break
 	_latest = {"session":_session,"epoch":_epoch,"sample":serial,"outcomes":outcomes,
-		"halt_required":halt,"refusal":"native_transfer_failure" if halt else ""}
+		"halt_required":halt,"refusal":"native_transfer_failure" if halt else "",
+		"contact_reads":MAX_CONTACTS_PER_SAMPLE-contact_budget}
 	return receipt()
 
 func _refused(reason: String) -> Dictionary:
@@ -160,7 +196,34 @@ func receipt() -> Dictionary:
 		result.actors.append({"instance_id":id,"generation":_epoch,"telemetry":inventory.telemetry(),
 			"state":inventory.snapshot(),"receipt":inventory.last_receipt.duplicate(true),
 			"debris_accepted":_debris_accepted.get(id,PackedInt64Array()).duplicate(),
-			"debris_refused":_debris_refused.get(id,[]).duplicate(true)})
+			"debris_refused":_debris_refused.get(id,[]).duplicate(true),
+			"contacts":_contacts.get(id,[]).duplicate(true),
+			"contacts_scanned":int(_contact_scans.get(id,{}).get("scanned",0)),
+			"contacts_sample":int(_contact_scans.get(id,{}).get("sample",-1))})
+	return result
+
+# Read-only environmental observations. The main owner may apply only a native
+# source-preserving reaction after checking revision/target and its pause fence.
+func _sample_contacts(world: Object, extent: Vector2i, id: int, serial: int, probes: Array, budget: int) -> Dictionary:
+	var result := {"attempted":0,"contacts":[]}
+	if world==null or not is_instance_valid(world) or not world.has_method(&"material_at") \
+			or not world.has_method(&"rigid_body_id_at") or world.has_failed(): return result
+	var seen: Dictionary = {}
+	for probe: Dictionary in probes:
+		if int(result.attempted)>=budget: break
+		result.attempted += 1
+		var point := Vector2i(Vector2(probe.point).floor())
+		if not Rect2i(Vector2i.ZERO,extent).has_point(point): continue
+		if int(world.rigid_body_id_at(point.x,point.y))!=0: continue
+		var material := int(world.material_at(point.x,point.y))
+		if material<=0 or material>255: continue
+		var cell: Vector2i = probe.cell
+		var identity := Vector3i(cell.x,cell.y,material)
+		if seen.has(identity): continue
+		seen[identity] = true
+		result.contacts.append({"cell":[cell.x,cell.y],"target":int(probe.target),
+			"environment_material":material,"roll":posmod(serial*73+cell.x*31+cell.y*97+(id%256)*17,256),
+			"structure_revision":int(probe.revision),"sample":serial,"world_cell":[point.x,point.y]})
 	return result
 
 # Immutable material parcels are settlement, not a held action: a paused owner

@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/ci")]
 from package_explore001_candidate import committed_archive, stage_project_archive, stage_vc_runtime, stage_generator_profiles
 from run_windows_godot_regressions import GODOT_SHA512, GODOT_VERSION
 from native_candidate_identity import verify as verify_candidate
+from native_manifest import verify as verify_native_manifest
 MANIFEST = "PIXELFLYERS-MANIFEST.json"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 RAPIER = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
@@ -59,6 +60,9 @@ def verify(directory: Path) -> dict:
     for name in [NATIVE, RAPIER, "Godot_v4.7-stable_win64.exe", "Godot_v4.7-stable_win64_console.exe", "vcruntime140.dll"]:
         need((directory / name).read_bytes().startswith(b"MZ"), "Missing Windows PE dependency: " + name)
     need(digest(directory / NATIVE) == manifest["native"]["sha256"], "Native provenance differs from DLL")
+    build = json.loads((directory / "godot/addons/cybersand_native/runtime-provenance.json").read_text(encoding="utf-8"))
+    need(build.get("sha256") == manifest["native"]["sha256"] and build.get("source_commit") == manifest["source_commit"]
+         and build.get("source_inputs") == manifest["native"]["source_inputs"], "Fresh native build record differs from packaged inputs")
     return manifest
 
 
@@ -66,6 +70,9 @@ def build(args: argparse.Namespace) -> dict:
     source = git("rev-parse", "HEAD")
     need(source == args.source_sha, "Package source must equal checked-out commit")
     candidate = verify_candidate(ROOT, args.native)
+    fresh_native = args.native / "runtime-provenance.json"
+    verify_native_manifest(ROOT, "windows", args.native / Path(NATIVE).name,
+                           json.loads(fresh_native.read_text(encoding="utf-8")))
     need(candidate["source_commit"] == source, "Native source differs from package source")
     need(digest(args.godot_zip, "sha512") == GODOT_SHA512, "Official Godot checksum mismatch")
     for name, expected in NOTICE_HASHES.items():
@@ -87,6 +94,7 @@ def build(args: argparse.Namespace) -> dict:
     json_write(args.output / "NATIVE-CANDIDATE.json", candidate)
     historical = args.output / "godot/addons/cybersand_native/runtime-provenance.json"
     historical.rename(historical.with_name("retained-runtime-provenance.reference.json"))
+    shutil.copyfile(fresh_native, historical)
     guide = args.output / "docs/operations/pixelflyers-evaluation.md"
     need(guide.is_file(), "Owner guide missing")
     shutil.copyfile(guide, args.output / "READ-ME.md")

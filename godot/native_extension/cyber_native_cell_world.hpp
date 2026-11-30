@@ -4,6 +4,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
+#include "cybersand/hydromechanics.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -286,6 +287,8 @@ private:
         double budget = 20, gravity = 0;
         bool external_drive = false;
         bool material_geometry = false;
+        cybersand::hydro::Config hydro{};
+        Vector2 hydro_probe{};
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -348,6 +351,7 @@ private:
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
     Dictionary workbench_body_result(std::size_t id) const;
+    Dictionary workbench_hydromechanics(std::size_t id) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

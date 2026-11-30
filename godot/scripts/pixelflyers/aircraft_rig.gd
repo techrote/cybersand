@@ -21,6 +21,9 @@ var _mass_revision := 0
 var _last_velocity := Vector2.ZERO
 var _acceleration := Vector2.ZERO
 var _last_dt := 1.0/60.0
+var _contact_cursor := 0
+var _last_contacts_sample := -1
+var _environment_contacts: Array = []
 
 func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnation: int = 1,
 		_review_fleet_index: int = -1, _review_options: Dictionary = {},
@@ -154,27 +157,71 @@ func _publish_observation() -> void:
 	if _parts.is_empty(): return
 	var body: RigidBody2D = _parts[0]
 	_observation["pixelflyers"] = {"model":str(rig_id),"flight_model":str(_aircraft_state.get("flight",{}).get("model","")),"forces":_flight_forces.duplicate(true),"atmosphere":_air_sample.duplicate(true),"structure":structure.mechanical_state(),"payload":_aircraft_state.get("payload",{}).duplicate(true),"payload_receipt":_cargo_receipt.duplicate(true),"mass":body.mass,"inertia":body.inertia,"center_of_mass":body.center_of_mass,"acceleration":_acceleration,"ballast":float(_aircraft_state.get("ballast",0.0)),"energy":float(_aircraft_state.get("energy",100.0)),"unlimited_energy":bool(_aircraft_state.get("unlimited_energy",true)),"trim":float(_aircraft_state.get("trim",0.0)),"glide":bool(_aircraft_state.get("glide",false)),"elapsed":float(_aircraft_state.get("elapsed",0.0)),"mass_revision":_mass_revision,"held":_held.duplicate(true)}
+	_observation.pixelflyers["leaking"] = compartment_leaking()
+	_observation.pixelflyers["environment_damage"] = bool(_aircraft_state.get("environment_damage",false))
 
 func capture_aircraft_state() -> Dictionary:
 	var result := _aircraft_state.duplicate(true)
 	result.structure = structure.export_state()
 	return result
 
-func payload_intent(instance_id: int, generation: int, enabled: bool) -> Dictionary:
+func retune(state: Dictionary) -> String:
+	if not configured or not fault.is_empty(): return "Reset the stopped aircraft before retuning."
+	var error := Aircraft.validate_state(state,str(rig_id))
+	if not error.is_empty(): return error
+	var current := capture_aircraft_state()
+	for key: String in current:
+		if key not in ["flight","atmosphere","trim","flaps","airbrake","glide","assistance","unlimited_energy","environment_damage"] and current[key]!=state[key]:
+			return "Physical or owned material state requires reconstruction: "+key
+	if float(state.flight.gravity)!=float(current.flight.gravity): return "Base gravity requires reconstruction."
+	var next_flight := Aero.new()
+	var next_atmosphere := Air.new()
+	if not next_flight.configure(state.flight) or not next_atmosphere.configure(state.atmosphere): return "Invalid live flight settings."
+	cancel()
+	flight = next_flight
+	atmosphere = next_atmosphere
+	_aircraft_state = state.duplicate(true)
+	_flight_forces = {}
+	_air_sample = {}
+	_definition = Aircraft.definition(str(rig_id),state)
+	refresh_observation()
+	return ""
+
+func compartment_leaking() -> bool:
+	if int(_aircraft_state.get("payload",{}).get("stock",0))<=0: return false
+	for compartment: Dictionary in structure.mechanical_state().get("compartments",[]):
+		if bool(compartment.get("breached",false)): return true
+	return false
+
+func drain_environment_contacts() -> Array:
+	var result := _environment_contacts
+	_environment_contacts = []
+	return result
+
+func payload_intent(instance_id: int, generation: int, enabled: bool, running: bool = true) -> Dictionary:
 	if not configured: return {}
 	_refresh_states()
 	var operation := ""
 	if enabled:
 		if bool(_held.get("dispense",false)): operation = "release"
 		elif bool(_held.get("collect",false)): operation = "collect"
+	var leaking := running and compartment_leaking()
+	if leaking: operation = "release"
 	var pose: Transform2D = _transforms[0]
 	var debris: Array = []
 	for parcel: Dictionary in structure.pending_parcels(8):
 		debris.append({"serial":int(parcel.serial),"material":int(parcel.material),"point":pose*Vector2(parcel.local_position)})
-	return {"instance_id":instance_id,"generation":generation,"payload":_aircraft_state.payload.duplicate(true),"operation":operation,"outlet":pose*Vector2(0.0,18.0),"count":4,"debris":debris}
+	var contacts: Array = []
+	if running and bool(_aircraft_state.get("environment_damage",false)):
+		for probe: Dictionary in structure.contact_candidates(8,_contact_cursor):
+			contacts.append({"cell":probe.cell,"point":pose*Vector2(probe.local_point),"target":probe.target,"revision":probe.revision})
+	return {"instance_id":instance_id,"generation":generation,"payload":_aircraft_state.payload.duplicate(true),"operation":operation,"outlet":pose*Vector2(0.0,18.0),"count":1 if leaking else 4,"debris":debris,"contacts":contacts}
 
 func accept_payload(receipt: Dictionary, sample: int) -> bool:
-	if sample<=_last_payload_sample or not receipt.get("state") is Dictionary: return false
+	if sample < 0 or sample >= 1000000 or not receipt.get("state") is Dictionary: return false
+	if _last_payload_sample >= 0:
+		var distance := posmod(sample - _last_payload_sample, 1000000)
+		if distance == 0 or distance >= 500000: return false
 	var cargo := Cargo.new()
 	if not cargo.restore(receipt.state).is_empty(): return false
 	var structural := structure.mechanical_state()
@@ -184,8 +231,32 @@ func accept_payload(receipt: Dictionary, sample: int) -> bool:
 	_aircraft_state.payload = receipt.state.duplicate(true)
 	_cargo_receipt = receipt.get("receipt",{}).duplicate(true)
 	_last_payload_sample = sample
+	var contact_sample := int(receipt.get("contacts_sample",-1))
+	var contact_distance := posmod(contact_sample-_last_contacts_sample,1000000)
+	var fresh_contacts := contact_sample>=0 and contact_sample<1000000 and posmod(sample-contact_sample,1000000)<500000 and (_last_contacts_sample<0 or (contact_distance>0 and contact_distance<500000))
+	if fresh_contacts:
+		_contact_cursor = posmod(_contact_cursor+clampi(int(receipt.get("contacts_scanned",0)),0,8),maxi(1,int(structure.mechanical_state().get("contact_probe_count",1))))
+		_last_contacts_sample = contact_sample
+	if fresh_contacts and bool(_aircraft_state.get("environment_damage",false)):
+		for contact: Dictionary in receipt.get("contacts",[]):
+			if int(contact.get("sample",-1))!=contact_sample: continue
+			if int(contact.get("structure_revision",-1))!=structure.revision(): continue
+			var cell := Vector2i(int(contact.cell[0]),int(contact.cell[1]))
+			var preview: Dictionary = structure.preview_contact(cell,int(contact.environment_material),int(contact.roll))
+			if bool(preview.get("accepted",false)) and int(preview.get("changed_cells",0))>0 and _environment_contacts.size()<8:
+				_environment_contacts.append(contact.duplicate(true))
 	var serials: Variant = receipt.get("debris_accepted",PackedInt64Array())
-	if serials is PackedInt64Array and not serials.is_empty(): structure.acknowledge_materials(serials)
+	if serials is PackedInt64Array and not serials.is_empty():
+		# Receipts may repeat already settled parcels. Native acknowledgement is
+		# atomic, so only pass serials still owned by this structure's outbox.
+		var pending: Dictionary = {}
+		for parcel: Dictionary in structure.pending_parcels(8192): pending[int(parcel.serial)] = true
+		var newly_accepted := PackedInt64Array()
+		for serial: int in serials:
+			if pending.has(serial):
+				newly_accepted.append(serial)
+				pending.erase(serial)
+		if not newly_accepted.is_empty(): structure.acknowledge_materials(newly_accepted)
 	var body: RigidBody2D = _parts[0]
 	if is_equal_approx(body.mass,float(properties.mass)) and body.center_of_mass == properties.center_of_mass and is_equal_approx(body.inertia,float(properties.inertia)): return true
 	var rid := body.get_rid()

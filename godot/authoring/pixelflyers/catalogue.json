@@ -109,7 +109,7 @@
     {
       "id": "pxf_pelican",
       "name": "PELICAN",
-      "description": "Experimental float-equipped aircraft using the existing native liquid/body coupling. Flooding and seaplane performance are not qualified.",
+      "description": "Experimental float-equipped aircraft with opt-in native displaced-volume buoyancy and wet-surface resistance. Flooding and seaplane performance require qualification.",
       "model": "lumped",
       "geometry": "floatplane",
       "mass": 4.0,
@@ -119,12 +119,17 @@
       "payload": 128,
       "material": 3,
       "speed": 170.0,
-      "color": "e6ddc4"
+      "color": "e6ddc4",
+      "hydromechanics": {
+        "density": 0.02,
+        "drag": 1.0,
+        "slam": 1.0
+      }
     },
     {
       "id": "pxf_icarus",
       "name": "ICARUS",
-      "description": "Material-geometry laboratory aircraft with inspectable wing, tail, engine and cargo regions.",
+      "description": "Material laboratory aircraft with a fictional GypsumBoard wing specimen: native Fire contact can convert wing cells to Dust when environmental reactions are enabled. Inspect wing, tail, engine and cargo regions.",
       "model": "surfaces",
       "geometry": "plane",
       "mass": 2.7,

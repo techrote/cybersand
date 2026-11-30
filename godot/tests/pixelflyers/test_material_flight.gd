@@ -119,6 +119,111 @@ func run_case(damaged: bool) -> Dictionary:
 	body.free()
 	return result
 
+func material_point_velocity(state: Dictionary, point: Vector2) -> Vector2:
+	var radius: Vector2 = (point-Vector2(state.center_of_mass)).rotated(float(state.angle))
+	return Vector2(state.velocity)+Vector2(-radius.y,radius.x)*float(state.angular_velocity)
+
+func live_geometry_change() -> Dictionary:
+	var structure: RefCounted = structure_fixture()
+	var original: Dictionary = structure.snapshot()
+	var body := body_fixture(original)
+	var model := Flight.new()
+	var profile := Flight.default_profile("surfaces")
+	profile.max_thrust = 0.0
+	var scale: float = float(original.mass)/2.0
+	for surface: Dictionary in profile.surfaces: surface.area = float(surface.area)*scale
+	profile.body_drag_area = float(profile.body_drag_area)*scale
+	check(model.configure(profile),"live modification uses the same flight model")
+	var field := {"valid":true,"density":1.0,"wind":Vector2(12,-8)}
+	var change := {}
+	var trace: Array = []
+	var current := observe(body)
+	var maximum_omega := 0.0
+	for tick: int in range(900):
+		if tick==180:
+			var before: Dictionary = current.duplicate(true)
+			var before_force := model.advance(before,{"glide":true},field,DT,structure.mechanical_state())
+			var removed: Dictionary = structure.remove_rect(Rect2i(25,5,11,3))
+			check(removed.accepted and removed.changed_cells==33,"mid-flight edit removes actual native wing cells")
+			var geometry: Dictionary = structure.snapshot()
+			var corrected := Structure.velocity_after_com_shift(before.velocity,float(before.angular_velocity),
+				float(before.angle),before.center_of_mass,geometry.center_of_mass)
+			# The space is explicitly inactive outside these manual steps. This is
+			# the same safe-boundary geometry replacement contract used by Workbench.
+			for collider: Node in body.get_children():
+				body.remove_child(collider)
+				collider.free()
+			for rectangle: Dictionary in geometry.collision_rects:
+				var shape := RectangleShape2D.new()
+				shape.size = rectangle.size
+				var collider := CollisionShape2D.new()
+				collider.shape = shape
+				collider.position = rectangle.center
+				body.add_child(collider)
+			body.mass = geometry.mass
+			body.inertia = geometry.inertia
+			body.center_of_mass = geometry.center_of_mass
+			PhysicsServer2D.body_set_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,corrected)
+			current = observe(body)
+			var after_force := model.advance(current,{"glide":true},field,DT,structure.mechanical_state())
+			check(Vector2(before.position).distance_to(current.position)<0.000001
+				and absf(float(before.angle)-float(current.angle))<0.000001,"live collider edit preserves pose")
+			check(absf(float(before.angular_velocity)-float(current.angular_velocity))<0.000001,"live edit preserves angular velocity")
+			var maximum_error := 0.0
+			for point: Vector2 in [Vector2.ZERO,Vector2(-20,-2),Vector2(10,-3),Vector2(19,0)]:
+				maximum_error = maxf(maximum_error,material_point_velocity(before,point).distance_to(material_point_velocity(current,point)))
+			check(maximum_error<0.0001,"remaining material velocity field is continuous through COM shift")
+			check(body.get_child_count()==geometry.collision_rects.size(),"every rebuilt collider corresponds to remaining native geometry")
+			check(is_equal_approx(float(PhysicsServer2D.body_get_param(body.get_rid(),PhysicsServer2D.BODY_PARAM_MASS)),float(geometry.mass)),"live native mass is actual Rapier mass")
+			check(is_equal_approx(float(PhysicsServer2D.body_get_param(body.get_rid(),PhysicsServer2D.BODY_PARAM_INERTIA)),float(geometry.inertia)),"live native inertia is actual Rapier inertia")
+			check(absf(float(after_force.aerodynamic_torque)-float(before_force.aerodynamic_torque))>1.0,"live geometry change immediately changes actual aerodynamic torque")
+			# Accounting oracle: if the removed parcels inherit the pre-cut rigid
+			# velocity field, remaining body + parcels conserve linear and angular
+			# momentum. Parcels remain in the actual native ownership outbox here;
+			# this is not a claim about later at-rest cellular World deposition.
+			var old_momentum: Vector2 = Vector2(before.velocity)*float(before.mass)
+			var new_momentum: Vector2 = Vector2(current.velocity)*float(current.mass)
+			var old_radius: Vector2 = Vector2(before.center_of_mass).rotated(float(before.angle))
+			var new_radius: Vector2 = Vector2(current.center_of_mass).rotated(float(current.angle))
+			var old_angular: float = float(before.inertia)*float(before.angular_velocity)+old_radius.cross(old_momentum)
+			var new_angular: float = float(current.inertia)*float(current.angular_velocity)+new_radius.cross(new_momentum)
+			var removed_mass := 0.0
+			for parcel: Dictionary in structure.pending_parcels(64):
+				var mass: float = float(parcel.mass)
+				var point: Vector2 = parcel.local_position
+				var momentum: Vector2 = material_point_velocity(before,point)*mass
+				removed_mass += mass
+				new_momentum += momentum
+				new_angular += point.rotated(float(before.angle)).cross(momentum)+mass*float(before.angular_velocity)/6.0
+			var linear_error: float = old_momentum.distance_to(new_momentum)
+			var angular_error: float = absf(old_angular-new_angular)
+			check(absf(float(before.mass)-float(current.mass)-removed_mass)<0.000001,"native outbox accounts for every removed unit of mass")
+			check(linear_error<0.001,"rigid-field momentum accounting closes after live cut")
+			check(angular_error<0.005,"rigid-field angular momentum accounting includes cell spin inertia")
+			change = {"at_tick":tick,"before":before,"after":current.duplicate(true),"force_before":before_force,
+				"force_after":after_force,"removed_cells":removed.changed_cells,"removed_mass":removed_mass,
+				"collider_count":body.get_child_count(),"point_velocity_error":maximum_error,
+				"linear_momentum_error":linear_error,"angular_momentum_error":angular_error,
+				"momentum_scope":"remaining rigid body and pending parcels assigned pre-cut material-point velocity; not at-rest World transfer"}
+		var force := model.advance(current,{"glide":true},field,DT,structure.mechanical_state())
+		check(force.valid,"live edited geometry produces admitted forces")
+		PhysicsServer2D.body_set_constant_force(body.get_rid(),force.total_force)
+		PhysicsServer2D.body_set_constant_torque(body.get_rid(),force.total_torque)
+		ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_step",root_owner.get_world_2d().space,DT)
+		ClassDB.class_call_static(&"RapierPhysicsServer2D",&"space_flush_queries",root_owner.get_world_2d().space)
+		PhysicsServer2D.body_set_constant_force(body.get_rid(),Vector2.ZERO)
+		PhysicsServer2D.body_set_constant_torque(body.get_rid(),0.0)
+		current = observe(body)
+		check(Vector2(current.position).is_finite() and Vector2(current.velocity).is_finite()
+			and is_finite(float(current.angular_velocity)),"physical motion remains finite through live geometry change")
+		maximum_omega = maxf(maximum_omega,absf(float(current.angular_velocity)))
+		if tick%60==59: trace.append({"tick":tick+1,"state":current.duplicate(true),"lift":force.lift,"aero_torque":force.aerodynamic_torque})
+	var result := {"case":"live_wing_removal","steps":900,"semantic_seconds":15.0,"change":change,
+		"end":current,"trace":trace,"max_angular_speed":maximum_omega,"geometry_rebuilds":structure.mechanical_state().geometry_rebuilds}
+	check(int(result.geometry_rebuilds)==2,"mid-flight edit causes one bounded geometry cache revision")
+	body.free()
+	return result
+
 func json_value(value: Variant) -> Variant:
 	if value is Vector2 or value is Vector2i:
 		return [float(value.x), float(value.y)]
@@ -153,7 +258,9 @@ func run() -> void:
 	check(absf(float(damaged.initial_force.aerodynamic_torque) - float(intact.initial_force.aerodynamic_torque)) > 1.0, "actual centroid change modifies initial aerodynamic torque")
 	check(Vector2(damaged.end.position).distance_to(intact.end.position) > 20.0, "native material change produces observable real flight trajectory difference")
 	check(damaged.geometry_rebuilds <= 2 and intact.geometry_rebuilds <= 1, "unchanged geometry does not rescan every flight tick")
-	cases = [intact, damaged]
+	await process_frame
+	var live := live_geometry_change()
+	cases = [intact, damaged, live]
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,

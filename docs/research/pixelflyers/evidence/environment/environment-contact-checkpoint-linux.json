@@ -1,0 +1,67 @@
+{
+  "native_sha256": "8225d836469c391130b58601938e7993f6024e0f66d650da82c69485a5cdf9c6",
+  "source_sha256": {
+    "godot/scripts/pixelflyers/payload.gd": "3df173c86efcccb2f7169f8b87c5d20aa6e5a7e8b94f0b4c226334b57bed90df",
+    "godot/scripts/pixelflyers/payload_owner.gd": "f05235be323dea93cd36ec6a56dd7e4d1077cefa75d91639218cd6531122ee1b",
+    "godot/scripts/pixelflyers/environments.gd": "8806bc204b7d0833bab6c5907b5d4a838aa2acec4fc511fdd8b81ca77aebcdac",
+    "godot/scripts/pixelflyers/lab_experiments.gd": "df25e273015c41c2e3080fb0f06f1476ec13acd9aee4d88603ed9df2febc8ec2",
+    "godot/scripts/pixelflyers/flight_lab_panel.gd": "6abfe05c2af9db9ad67d557e45f65b16dcde95f85839242df7d20ef83703261e",
+    "godot/scripts/simulation_worker.gd": "9fe10d4f1ed0f099822c3632c91af271ccb7a7344ce634548e48530fd2c4884f",
+    "godot/tests/pixelflyers/test_payload_environment.gd": "9eeaa52099db32afca901a45310d38eac6d1f442177fc7f9cf1e20c91ab537ee",
+    "godot/tests/pixelflyers/test_lab_apparatus.gd": "6285848fe75a16f10ea46ae366bd4b113d9f7ecd8fd191fb6847ac59c0995bc0",
+    "godot/tests/pixelflyers/test_flight_lab_panel.gd": "2092e1ae57466b92addcefc01f70aeb343e1b43e92a30191d8d6b2f86d29a2ea",
+    "godot/tests/test_physical_actor_effect_cancellation.gd": "54ba0f1548886384e3f15c68fc8d10b55043817a04afa3f7e8a89bac7e997a5d",
+    "godot/tests/test_workbench_failure_containment.gd": "40ed4ec4f2fe4c87bc90f36bcfd05a02cc177c71b81406e126812d3294ac37dc"
+  },
+  "tests": [
+    {
+      "test": "pixelflyers/test_payload_environment.gd",
+      "exit_code": 0,
+      "wall_seconds": 10.450340463008615,
+      "errors": [],
+      "result_lines": [
+        "PIXELFLYERS_PAYLOAD_RESULT {\"checks\":2852,\"elapsed_ms\":591.9,\"failures\":0}"
+      ]
+    },
+    {
+      "test": "pixelflyers/test_lab_apparatus.gd",
+      "exit_code": 0,
+      "wall_seconds": 0.5668112540006405,
+      "errors": [],
+      "result_lines": [
+        "PIXELFLYERS_LAB_RESULT {\"checks\":1761,\"failures\":0,\"presets\":16,\"retained\":1024,\"samples\":1400,\"scope\":\"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime.\"}"
+      ]
+    },
+    {
+      "test": "pixelflyers/test_flight_lab_panel.gd",
+      "exit_code": 0,
+      "wall_seconds": 0.46564938699884806,
+      "errors": [],
+      "result_lines": [
+        "PIXELFLYERS_PANEL_RESULT {\"checks\":27,\"failures\":0,\"scope\":\"Window policy, catalogue discovery, command ownership, copied native-backed telemetry and bounded recording. No rendered Windows or trajectory claim.\"}"
+      ]
+    },
+    {
+      "test": "test_physical_actor_effect_cancellation.gd",
+      "exit_code": 0,
+      "wall_seconds": 1.8729226659925189,
+      "errors": [],
+      "result_lines": [
+        "Physical actor effect cancellation: 15 checks, 0 failures"
+      ]
+    },
+    {
+      "test": "test_workbench_failure_containment.gd",
+      "exit_code": 0,
+      "wall_seconds": 8.045850572001655,
+      "errors": [],
+      "result_lines": [
+        "WORKBENCH_FAILURE_CONTAINMENT {\"checks\":79,\"failures\":[],\"observations\":[{\"case\":\"prepublication_fault\",\"error\":\"diagnostic_fill_rect failed: experimental Water state out of domain\",\"failure_count\":1,\"late_fault_injected\":false,\"previous_tick\":0,\"published_tick\":0},{\"case\":\"late_publication_fault\",\"error\":\"diagnostic_fill_rect failed: experimental Water state out of domain\",\"failure_count\":1,\"late_fault_injected\":true,\"previous_tick\":0,\"published_tick\":0},{\"case\":\"running_owner\",\"error\":\"simulation_tick failed: active scheduling-core capacity exhausted\",\"failure_count\":1,\"native\":{\"active_chunks\":4,\"capacity_refusals\":0,\"chunks\":36,\"completed_tick\":0,\"construction_options\":{\"pressure_gas_compartment_capacity\":1024,\"workbench_ballistic\":true,\"workbench_face_budget\":48,\"workbench_face_min_height\":6,\"workbench_face_period\":3,\"workbench_face_release\":false,\"workbench_face_speed\":192,\"workbench_fine_cores\":false,\"workbench_inertial_signed\":false},\"enabled\":true,\"extent\":\"(512, 512)\",\"healthy\":true,\"last_solved_chunks\":0,\"last_tasks\":0,\"maximum_participants\":0,\"native_tick_ms\":0.0,\"parameters\":{\"active_rows\":32,\"adhesion_shift\":1,\"body_push\":0,\"body_push_by_mass\":0,\"calm\":128,\"calm_damp_shift\":8,\"coast\":32,\"damp_shift\":16,\"deep_gain\":32,\"empty_pour_shift\":2,\"floor_gain\":1024,\"flow_share_shift\":1,\"flux_smoothing\":16,\"gain\":32,\"gain_confined\":4,\"level_shift\":3,\"maximum_mass\":32000,\"rest_head\":1,\"sleep_after\":90,\"stick\":128,\"stiffness\":256,\"wake_peak\":1},\"physical_save_supported\":false,\"pressure_gas_compartment_capacity\":1024,\"resident_cell_bytes\":5907456,\"rounds\":0,\"scheduling_core_size\":64,\"session_generation\":3,\"spill\":{\"blobs\":1,\"coyote_ticks\":4,\"deep_draw\":27,\"deferred_deposits\":0,\"deposited_units\":0,\"draw\":127,\"draw_head\":255,\"enabled\":true,\"fall\":5,\"falling_cells\":0,\"falling_units\":0,\"full_face\":true,\"in_flight_units\":0,\"launch_budget\":128,\"launch_capacity_skips\":0,\"launch_deferrals\":0,\"launch_min\":16,\"launch_ms_per_tick\":0.0,\"launch_refusals\":0,\"launch_speed\":256,\"launched_parcels\":0,\"launched_units\":0,\"parcel_advance_ms\":0.0,\"parcels\":true,\"parcels_capacity\":4096,\"parcels_live\":0,\"parcels_peak\":0,\"relief_units\":0,\"share_shift\":1,\"sheet_rate\":64,\"spill_faces\":0,\"spill_units\":0,\"stream\":128,\"stream_draw\":0,\"stream_share\":0},\"storage_bytes\":7732648,\"substeps\":2,\"task_completion\":{\"completed_dispatches\":0,\"completed_tasks\":0,\"mode\":\"all_workers\",\"schema\":\"PUBPRES-TASK-COMPLETION-V1\"},\"ticks\":0,\"transport_configured\":false,\"version\":2,\"water_cells\":11200,\"water_quantity\":\"2856000\",\"workers_observed\":0,\"workers_requested\":4}}],\"real_workbench\":true,\"recovered_ticks\":4,\"sections\":{\"late_publication_fault\":true,\"prepublication_fault\":true,\"restore_recovery\":true,\"running_owner_failure\":true}}"
+      ]
+    }
+  ],
+  "peak_child_resident_kib": 622928,
+  "recorded_at_utc": "2026-11-30T23:38:19.461393+00:00",
+  "source_parent_commit": "fcfe28fffb1be20c12d98aae15ebf3fd6bdd0e73",
+  "scope": "Source digests bind the working source used for each test; native binary identity is explicit. The full main-scene failure/traversal test is a separate pending gate."
+}

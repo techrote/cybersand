@@ -61,7 +61,7 @@ func mechanical_state() -> Dictionary:
 		"occupied_cells", "initial_cells", "occupancy_fraction", "component_count",
 		"aerodynamic_surfaces", "propulsion_fraction", "compartments",
 		"pending_material_cells", "pending_material_mass", "detached_material_mass",
-		"geometry_rebuilds", "geometry_update_us", "mass_balance_error", "cell_balance_error"]:
+		"geometry_rebuilds", "geometry_update_us", "contact_probe_count", "mass_balance_error", "cell_balance_error"]:
 		if _snapshot.has(key):
 			result[key] = _snapshot[key]
 	return result.duplicate(true)
@@ -83,6 +83,22 @@ func react_contact(cell: Vector2i, environmental_material: int, probability_roll
 	if _native == null:
 		return _unconfigured()
 	return _native.call("react_contact", cell, environmental_material, probability_roll)
+
+
+func preview_contact(cell: Vector2i, environmental_material: int, probability_roll: int) -> Dictionary:
+	if _native == null:
+		return _unconfigured()
+	if not _native.has_method(&"preview_contact"):
+		return {"accepted":false,"reason":"native_reaction_preview_unavailable"}
+	return _native.call("preview_contact", cell, environmental_material, probability_roll)
+
+
+func contact_candidates(maximum: int = 8, cursor: int = 0) -> Array:
+	# A cyclic bounded view of native revision-cached exterior faces. Main only
+	# transforms these copied points; the worker alone reads actual World cells.
+	if _native == null or not _native.has_method(&"contact_candidates"):
+		return []
+	return _native.call("contact_candidates", maximum, cursor)
 
 
 func pending_parcels(maximum: int = 64) -> Array:
@@ -149,6 +165,8 @@ static func combine_mass_properties(structural: Dictionary, additions: Array) ->
 		return {"valid": false, "reason": "mass_addition_capacity"}
 	var weighted: Vector2 = center * mass
 	var moment_origin: float = inertia + mass * center.length_squared()
+	if not weighted.is_finite() or not is_finite(moment_origin):
+		return {"valid": false, "reason": "mass_property_overflow"}
 	for item: Variant in additions:
 		if not item is Dictionary:
 			return {"valid": false, "reason": "invalid_mass_addition"}
@@ -162,8 +180,13 @@ static func combine_mass_properties(structural: Dictionary, additions: Array) ->
 		mass += extra_mass
 		weighted += Vector2(extra_center) * extra_mass
 		moment_origin += extra_inertia + extra_mass * Vector2(extra_center).length_squared()
+		if not is_finite(mass) or not weighted.is_finite() or not is_finite(moment_origin):
+			return {"valid": false, "reason": "mass_property_overflow"}
 	if mass <= 0.0:
 		return {"valid": false, "reason": "empty_body"}
 	center = weighted / mass
+	var centered_inertia: float = moment_origin - mass * center.length_squared()
+	if not center.is_finite() or not is_finite(centered_inertia):
+		return {"valid": false, "reason": "mass_property_overflow"}
 	return {"valid": true, "mass": mass, "center_of_mass": center,
-		"inertia": maxf(0.0, moment_origin - mass * center.length_squared())}
+		"inertia": maxf(0.0, centered_inertia)}
