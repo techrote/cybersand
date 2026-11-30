@@ -67,6 +67,8 @@ An authored setup save is also different from a saved evolved mechanical/fluid c
 
 Paddles and turbines need vertical and tangential fluid-relative motion, feedback at their working surface and an energy-accounting policy. Gates need pressure differences across connected regions. Pumps need explicit fluid transfer and work. Flooding ships need interior connectivity and moving Water mass. These are application representations and coupling requirements; higher rigid-body solver quality alone does not supply them. A succession of bounded instruments is preferable to assuming one generic “boat” demonstration qualifies all future hydraulic machinery.
 
+The [vehicle and ship requirements](vehicles-and-ships.md) develop this distinction with source-pinned mass/COM admission rules, seven theoretical loading cases, effective preset inertia, trim torque and explicit proposed instrument scales. The [owner piloting record](quality-and-owner-procedures.md#a-matched-pixelboats-piloting-record) separates release, reverse, trim and public cancellation so that controller semantics are not misdiagnosed as fluid or solver latency.
+
 ## Reproduction
 
 Run the source-pinned analytical reference from a checkout containing donor object `59913b22bfd2bd653718c95fc203d3cb18967d03`:

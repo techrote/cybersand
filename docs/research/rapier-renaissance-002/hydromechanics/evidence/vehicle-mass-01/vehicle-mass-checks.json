@@ -1,0 +1,138 @@
+{
+  "all_passed": true,
+  "assertions": 33,
+  "checks": [
+    {
+      "id": "rig_mass_scales_mass",
+      "passed": true
+    },
+    {
+      "id": "rig_compound_inertia_scales_mass",
+      "passed": true
+    },
+    {
+      "id": "rig_extra_inertia_factor",
+      "passed": true
+    },
+    {
+      "id": "rig_fixed_compound_com",
+      "passed": true
+    },
+    {
+      "id": "native_mass_and_inertia_immutable",
+      "passed": true
+    },
+    {
+      "id": "native_compound_area_centroid_at_com",
+      "passed": true
+    },
+    {
+      "id": "native_geometry_from_com",
+      "passed": true
+    },
+    {
+      "id": "controller_trim_limit",
+      "passed": true
+    },
+    {
+      "id": "controller_reverse_multiplier",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_parallel_axis",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_stern_high_parallel_axis",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_bow_high_parallel_axis",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_high_parallel_axis",
+      "passed": true
+    },
+    {
+      "id": "default_root_0",
+      "passed": true
+    },
+    {
+      "id": "default_root_1",
+      "passed": true
+    },
+    {
+      "id": "uniform_mass_1.6_root_0",
+      "passed": true
+    },
+    {
+      "id": "uniform_mass_1.6_root_1",
+      "passed": true
+    },
+    {
+      "id": "curated_loaded_root_0",
+      "passed": true
+    },
+    {
+      "id": "curated_loaded_root_1",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_root_0",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_root_1",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_stern_high_root_0",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_stern_high_root_1",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_bow_high_root_0",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_bow_high_root_1",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_high_root_0",
+      "passed": true
+    },
+    {
+      "id": "point_cargo_centre_high_root_1",
+      "passed": true
+    },
+    {
+      "id": "trim_rotation_invariance_-12.0",
+      "passed": true
+    },
+    {
+      "id": "trim_rotation_invariance_-10.091573239917196",
+      "passed": true
+    },
+    {
+      "id": "trim_rotation_invariance_0.0",
+      "passed": true
+    },
+    {
+      "id": "trim_rotation_invariance_12.0",
+      "passed": true
+    },
+    {
+      "id": "zero_torque_trim_within_source_limit",
+      "passed": true
+    },
+    {
+      "id": "zero_torque_trim_residual",
+      "passed": true
+    }
+  ]
+}

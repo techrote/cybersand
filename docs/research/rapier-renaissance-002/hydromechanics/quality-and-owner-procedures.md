@@ -48,6 +48,29 @@ Run each comparison from a reset authored setup. Record the same camera, simulat
 
 For the supplementary Pixelboats donor, controls and actual launch/package conventions are described in its [source-pinned owner guide](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/docs/operations/pixelboats-evaluation.md). This RR002 lane has not produced or qualified that donor's Windows executable package. Do not relabel the hosted Linux diagnostic library as a Windows control. Accepted-main ordinary application evaluation is coordinated by the principal investigator's package.
 
+## A matched Pixelboats piloting record
+
+Use the donor's separate evaluation package only when its recorded source/runtime is available and verified. Its owner guide names `Open Pixelboats.cmd`; the shared Workbench route selects **Inlet Runner** and **Pilot inspected**. Record the actual launch route and source identity. A package from another branch is a new research condition. The public controls are D/Right forward, A/Left reverse, Shift gentle throttle, Q/E propulsor trim and P pause. Focus must remain with the simulation; entering a text field or revoking the pilot can cancel controller state.
+
+For an initial comparison, choose **Still-water harbour**, **Balanced**, **Wave**, driver off. Wait for the requested setup and tuning to be reported as applied. Record mass, inertia, drag, density, entry coefficient, thrust multiplier and slew; the [vehicle reference](vehicles-and-ships.md) explains their interaction. Start a fresh authored scene for each condition. **Reset selected** repeats a body drop into the evolving Water and is a different experiment from restarting the whole scene. A hull-tuning application retains live terrain and poses while restarting the controller, so it does not by itself supply a matched physical initial state. [Panel transaction source](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/godot/scripts/pixelboats_panel.gd)
+
+| Bounded observation | Action and condition | What to record and compare |
+|---|---|---|
+| Neutral reference | Leave the newly admitted boat unpowered for a stated semantic interval, such as five seconds | Mean height/pitch, residual oscillation, native force components and wetness; record the chosen interval rather than calling it a universal settling criterion |
+| Gentle launch | Hold Shift+D for one semantic second, then release both keys for two seconds | Requested input, throttle, thrust, forward speed and pitch. Note whether the response is predictable before deciding whether it is too weak or too strong |
+| Full launch and coast | From the same authored start, hold D for one second and release for two | The default throttle needs about 0.4167 seconds to reach full and the same duration to return from full to neutral; the initial coast interval still contains positive thrust |
+| Reversal | From a repeated full-forward state, hold A for one second | Full forward to full reverse takes about 0.8333 seconds; identify when throttle crosses zero, when velocity crosses zero, and whether the propulsor becomes dry |
+| Trim direction | From repeated moderate-forward states, apply Q or E for one-half semantic second, then release | Compare force-vector and angular response signs. Equal opposing trim commands do not supply equal opposing torques because the stern mount is below the COM; record wetness and fluid torque |
+| Entry and recovery | Load the Water-entry chamber; repeat one full authored start, then one Reset selected into the evolved pool | Entry-resistance and cap contributions, peak vertical/angular speed, spray/quantity accounting and any changing Water state |
+| Driven Water | Load wave tank or opposing-current channel with one recorded sea preset and driver phase | Compare neutral, forward and reverse at matched driver phase; report failed matching instead of treating visually similar waves as the same forcing |
+| Grounding | Approach the same shore at gentle input, release, then reverse | Identify the first hard contact, persistent thrust, friction/sliding and whether apparent loss of support precedes contact |
+
+The example durations define a reproducible initial observation, not pass thresholds. If manual timing is approximate, retain measured input events and semantic sample counts rather than labelling the interval exact. Requested input, controller output, native component wrenches and presentation time are separate signals; fields absent from the current evaluator remain explicitly unmeasured.
+
+Keep the simulation running through the launch/coast/reverse sequence. Public Pause, loss of pilot or focus cancellation is not equivalent to releasing D: [rig cancellation](https://github.com/techrote/cybersand/blob/59913b22bfd2bd653718c95fc203d3cb18967d03/godot/scripts/physical_actor_rig.gd) clears future actuator state immediately while preserving momentum. A pause inserted to inspect a throttle transient can therefore change that transient. Use a recorded trace or conduct a separately labelled pause/resume comparison.
+
+Evaluate one variable at a time before trying curated feel combinations. **Low-drag comparison** keeps the source mass/inertia/thrust factors unchanged; **Loaded** changes mass, effective inertia and drag together. After the isolated controls, the inlet and overtopping scene provide the practical question: can the owner anticipate the next motion while handling waves, contacts and presentation together? Retain a short explanation of each preference, especially when it conflicts with the quantitative measures.
+
 ## Observation record
 
 Use [owner-observation-template.json](../../../../tools/rapier_renaissance_002/hydromechanics/owner-observation-template.json) for each condition. Populate exact source/runtime digests, chosen fixture, tuning and sample identities before interpreting the result. The template deliberately uses `null` for unmeasured values. It separates the owner's judgement from quantitative evidence and asks for a concrete competing explanation.
@@ -61,9 +84,12 @@ The standard-library Python models run on Windows without Godot or a native bina
 ```powershell
 py -3 tools/rapier_renaissance_002/hydromechanics/integration_model.py --output C:\RR002Research\flat-model
 py -3 tools/rapier_renaissance_002/hydromechanics/row_field_integration.py --output C:\RR002Research\row-field-model
+py -3 tools/rapier_renaissance_002/hydromechanics/wake_replay.py --raw docs/research/rapier-renaissance-002/hydromechanics/evidence/wake-order-03/adapter-results.jsonl --output C:\RR002Research\wake-replay
 ```
 
 Each command executes a fixed bounded set of cases and refuses to reuse an existing output directory. It writes machine-readable observations, checks and source identities. These calculations test geometry and integration assumptions; they do not measure Windows physics throughput or reproduce the native Water solver. The source-pinned Pixelboat analytic model additionally requires Git access to the recorded donor object; its [dossier](pixelboats-research-instrument.md) gives the command and interpretation.
+
+The wake replay consumes the committed native observations and independently reconstructs the twelve axis-aligned witnesses. Its counterfactuals are mathematical controls, not deployable Water variants. Windows execution can verify the apparatus and evidence reduction without implying that a Windows native runtime has been qualified.
 
 Native adapters currently require the exact recorded Linux diagnostic library. Porting the adapter runner to admit a separately identified Windows source-matched build is a successor task; deleting its digest guard is not a valid port. Before calling a new run comparable, bind its native build inputs, toolchain and binary to the same fixture contract.
 

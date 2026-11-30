@@ -1,0 +1,27 @@
+{
+  "cases": 12,
+  "checks": 150,
+  "classification": "executed source-equation model cross-checked against retained native measurements",
+  "limitations": [
+    "Axis-aligned fully submerged exact rectangular unions only",
+    "No native tick, new native measurement or Rapier execution",
+    "Uniform initially stationary Water mass255 and Wave substeps1 are explicit probe conditions",
+    "All-candidates counterfactual relaxes existing research-model budgets only; not a production recommendation",
+    "Pre-feedback observation changes transaction semantics and leaves the different fluid feedback fields intact",
+    "No combined fluid/body momentum calibration or whole-application performance claim"
+  ],
+  "model_sha256": "4612e691f2b8dc491cbcf49f8e368cd213431eac433e8170974cd52e882f3776",
+  "passed": true,
+  "python": "3.12.14",
+  "raw_name": "adapter-results.jsonl",
+  "raw_sha256": "507adf85f7063f80b55791d20c75cdf752a2cedeb88a6a1e92af5dfeb9a26e28",
+  "recorded_utc": "2026-11-30T16:45:58.198780+00:00",
+  "schema": "rr002.wake-source-replay.v1",
+  "source_donor": "59913b22bfd2bd653718c95fc203d3cb18967d03",
+  "source_paths": [
+    "godot/native_extension/water_driver_coupling.inc",
+    "godot/native_extension/workbench_hydromechanics.inc",
+    "native/include/cybersand/hydromechanics.hpp",
+    "native/include/cybersand/wave_flow.hpp"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 18568,
+      "original_name": "wake-replay-checks.json",
+      "original_sha256": "5cf8c8235fc320900f5ecf3b545270753f18a5cdaea3897c34ec812a1fbd42a6",
+      "stored_bytes": 18568,
+      "stored_name": "wake-replay-checks.json",
+      "stored_sha256": "5cf8c8235fc320900f5ecf3b545270753f18a5cdaea3897c34ec812a1fbd42a6"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 1360,
+      "original_name": "wake-replay-metadata.json",
+      "original_sha256": "a44479380c1096efbdfb3dd473a525e0178ad794b499d20247069a77c914de1e",
+      "stored_bytes": 1360,
+      "stored_name": "wake-replay-metadata.json",
+      "stored_sha256": "a44479380c1096efbdfb3dd473a525e0178ad794b499d20247069a77c914de1e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 86301,
+      "original_name": "wake-replay-results.json",
+      "original_sha256": "ac66df090a86be7b5b06f95529993c99ab23aca21e575e81e0b8e0712ed94652",
+      "stored_bytes": 86301,
+      "stored_name": "wake-replay-results.json",
+      "stored_sha256": "ac66df090a86be7b5b06f95529993c99ab23aca21e575e81e0b8e0712ed94652"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 12938,
+      "original_name": "wake-replay.py",
+      "original_sha256": "4612e691f2b8dc491cbcf49f8e368cd213431eac433e8170974cd52e882f3776",
+      "stored_bytes": 12938,
+      "stored_name": "wake-replay.py",
+      "stored_sha256": "4612e691f2b8dc491cbcf49f8e368cd213431eac433e8170974cd52e882f3776"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "wake-replay-01"
+}

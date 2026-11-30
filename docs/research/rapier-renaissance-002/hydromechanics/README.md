@@ -23,9 +23,14 @@ The accepted-main application control is `2e8d81dd9510657e537e52a6e9e493e9576bf8
 | [General row-field integration](row-field-alternative.md) | Executed bilinear-field integration alternative; preserves observation bias while removing tested cover dependence |
 | [Active and reactive native workloads](native-active-environments.md) | 94 native runs, redundant mask work, reactive material activity and a failed continuation-equivalence control |
 | [Causal continuation phase](continuation-phase-findings.md) | 52 further native runs isolate idle-history divergence to Wave round phase, with common-suffix and accessor-only controls |
-| [Surface, wake and body-property controls](surface-and-wake-controls.md) | Resistance/cavity/capacity observations, budget-dependent wake order and actual backend mass/I/COM readback |
+| [Surface, wake and body-property controls](surface-and-wake-controls.md) | Resistance/cavity/capacity observations, budget-dependent wake order, independent source-equation replay and actual backend mass/I/COM readback |
+| [Multi-owner wake protocol](multi-owner-wake-protocol.md) | Recorded source-model predictions and prepared eight-body native controls for the shared feedback budget |
 | [Computational cross-review](cross-review-computational.md) | Independent raw-record reduction, semantic-clock interpretation and fluid-specific sleeping requirements |
+| [Principal synthesis cross-review](cross-review-principal.md) | Integrated-claim review and precise Water-quantity/census qualifications |
+| [Frozen performance-mission reconciliation](cross-review-perf-wave.md) | Exact no-op elision versus changed continuation phase, external parity evidence and a source-proved moving-fixture coverage gap |
 | [Pixelboats as a research instrument](pixelboats-research-instrument.md) | Source-pinned controller/representation analysis and executed ideal hydrostatic references |
+| [Vehicle loading and future ships](vehicles-and-ships.md) | Mass/COM authoring constraints, executed cargo/trim references and staged prospective hydraulic instruments |
+| [Accepted Water resting load](accepted-water-resting-load.md) | Independent reduction of a principal application record, legacy load derivation and explicit wake policy |
 | [Quality and owner procedures](quality-and-owner-procedures.md) | Defined physical measures, portable mathematical apparatus and concise owner observations |
 | [Requirements and opportunities](requirements-and-opportunities.md) | Mandatory contracts, physical-quality expectations, architecture tradeoffs and successor missions |
 | [Continuation experiment protocol](continuation-experiment-protocol.md) | Pre-execution common-suffix, phase-intervention, surface/wake and backend-property controls |

@@ -1,0 +1,52 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 2227,
+      "original_name": "multi-owner-checks.json",
+      "original_sha256": "a1e9d5e3d5731b5b26d7e42b69c97fa1b8f7f9f80dc0d77c34a42e77c7d7e555",
+      "stored_bytes": 2227,
+      "stored_name": "multi-owner-checks.json",
+      "stored_sha256": "a1e9d5e3d5731b5b26d7e42b69c97fa1b8f7f9f80dc0d77c34a42e77c7d7e555"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 1023,
+      "original_name": "multi-owner-metadata.json",
+      "original_sha256": "a79199de3decd7f90c174acf0326d4f890c363634ff725818f61c03af4630d7a",
+      "stored_bytes": 1023,
+      "stored_name": "multi-owner-metadata.json",
+      "stored_sha256": "a79199de3decd7f90c174acf0326d4f890c363634ff725818f61c03af4630d7a"
+    },
+    {
+      "compression": "gzip mtime=0",
+      "original_bytes": 135572,
+      "original_name": "multi-owner-predictions.json",
+      "original_sha256": "e0c31f47c25b342d6fa3035e788c73df443a2805f3b21cca26bda001c8518240",
+      "stored_bytes": 4835,
+      "stored_name": "multi-owner-predictions.json.gz",
+      "stored_sha256": "31aa6ebc272084381edd122d4affff7db216fa41f350a0dbfaf6c6912ba14c8d"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 7281,
+      "original_name": "multi-owner-wake-model.py",
+      "original_sha256": "a91cd1edba9725b6a28d485c4e50c23815dc8de54e39eda946301c96b6a8d80e",
+      "stored_bytes": 7281,
+      "stored_name": "multi-owner-wake-model.py",
+      "stored_sha256": "a91cd1edba9725b6a28d485c4e50c23815dc8de54e39eda946301c96b6a8d80e"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 12938,
+      "original_name": "wake-replay.py",
+      "original_sha256": "4612e691f2b8dc491cbcf49f8e368cd213431eac433e8170974cd52e882f3776",
+      "stored_bytes": 12938,
+      "stored_name": "wake-replay.py",
+      "stored_sha256": "4612e691f2b8dc491cbcf49f8e368cd213431eac433e8170974cd52e882f3776"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "multi-owner-prediction-02"
+}

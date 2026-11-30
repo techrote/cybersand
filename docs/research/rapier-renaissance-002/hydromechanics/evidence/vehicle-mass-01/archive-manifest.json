@@ -1,0 +1,79 @@
+{
+  "archiver_sha256": "86f2891f17511180f609cec54d14b77f746ab7e2dae3b3828d1ad26652b3a518",
+  "files": [
+    {
+      "compression": "none",
+      "original_bytes": 7693,
+      "original_name": "integration_model.py",
+      "original_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927",
+      "stored_bytes": 7693,
+      "stored_name": "integration_model.py",
+      "stored_sha256": "8830622dfa1e544e6bf8086fe50c073ea4095dd89839d2c29076ad3841e98927"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 6028,
+      "original_name": "pixelboat_analytic_reference.py",
+      "original_sha256": "8433bb45cdc36771f46ef9426c645b88842eaaa1cec2c7f73dfd1152db38cc40",
+      "stored_bytes": 6028,
+      "stored_name": "pixelboat_analytic_reference.py",
+      "stored_sha256": "8433bb45cdc36771f46ef9426c645b88842eaaa1cec2c7f73dfd1152db38cc40"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 1430,
+      "original_name": "pixelboat_controller.gd",
+      "original_sha256": "dc699dee31642d5c9c65c5bdd6a28c0997d36065c9b884f7655d3b72c22439b9",
+      "stored_bytes": 1430,
+      "stored_name": "pixelboat_controller.gd",
+      "stored_sha256": "dc699dee31642d5c9c65c5bdd6a28c0997d36065c9b884f7655d3b72c22439b9"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 4679,
+      "original_name": "pixelboat_profile.gd",
+      "original_sha256": "8866a7882a3ef543481a84f149f3aa5a119085c4860ec9351554fc1c8da8ccb6",
+      "stored_bytes": 4679,
+      "stored_name": "pixelboat_profile.gd",
+      "stored_sha256": "8866a7882a3ef543481a84f149f3aa5a119085c4860ec9351554fc1c8da8ccb6"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 6131,
+      "original_name": "pixelboats_config.gd",
+      "original_sha256": "36f49aec69fee2ca62cb95e42eed6648c289ceb37a6b166e3525e63bc0efa062",
+      "stored_bytes": 6131,
+      "stored_name": "pixelboats_config.gd",
+      "stored_sha256": "36f49aec69fee2ca62cb95e42eed6648c289ceb37a6b166e3525e63bc0efa062"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 2623,
+      "original_name": "vehicle-mass-checks.json",
+      "original_sha256": "705b7c51308299e38c3cc9148623181deec48ca4205c9ef4066c7cb9d63c99d8",
+      "stored_bytes": 2623,
+      "stored_name": "vehicle-mass-checks.json",
+      "stored_sha256": "705b7c51308299e38c3cc9148623181deec48ca4205c9ef4066c7cb9d63c99d8"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 18255,
+      "original_name": "vehicle-mass-reference.json",
+      "original_sha256": "446dd8670b6b857c46efb02f2a7b311c6e06adbee4c9b288ac413346d1321829",
+      "stored_bytes": 18255,
+      "stored_name": "vehicle-mass-reference.json",
+      "stored_sha256": "446dd8670b6b857c46efb02f2a7b311c6e06adbee4c9b288ac413346d1321829"
+    },
+    {
+      "compression": "none",
+      "original_bytes": 10945,
+      "original_name": "vehicle_mass_reference.py",
+      "original_sha256": "d88e54fbd0be48f9cca037c3eb6e3c387acf48be501817f212059a306355c05f",
+      "stored_bytes": 10945,
+      "stored_name": "vehicle_mass_reference.py",
+      "stored_sha256": "d88e54fbd0be48f9cca037c3eb6e3c387acf48be501817f212059a306355c05f"
+    }
+  ],
+  "schema": "rr002.lossless-evidence-archive.v1",
+  "source_directory_name": "vehicle-mass-01"
+}

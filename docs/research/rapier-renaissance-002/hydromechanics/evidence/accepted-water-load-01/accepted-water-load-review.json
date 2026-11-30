@@ -1,0 +1,220 @@
+{
+  "all_passed": false,
+  "apparatus_sha256": "e6cf57d7069aad681e8db1138139cf400756695a20cc50e1de234551f6918b22",
+  "assertions": 12,
+  "assumptions_not_instrumented_here": [
+    "All eight top faces touch full Water",
+    "Wet side loading cancels and the bottom abuts the hard basin floor rather than Water",
+    "Other recorded displacement/contact/spray terms have no net impulse in this state"
+  ],
+  "checks": [
+    {
+      "id": "accepted_associated_response",
+      "passed": true
+    },
+    {
+      "id": "four_bodies",
+      "passed": true
+    },
+    {
+      "id": "source_records_top_water_load",
+      "passed": true
+    },
+    {
+      "id": "source_explicitly_wakes_nonzero_response",
+      "passed": true
+    },
+    {
+      "id": "body_1_response_equals_closed_form_binary32",
+      "passed": false
+    },
+    {
+      "id": "body_2_response_equals_closed_form_binary32",
+      "passed": false
+    },
+    {
+      "id": "body_3_response_equals_closed_form_binary32",
+      "passed": false
+    },
+    {
+      "id": "body_4_response_equals_closed_form_binary32",
+      "passed": false
+    },
+    {
+      "id": "body_0_reported_awake",
+      "passed": true
+    },
+    {
+      "id": "body_1_reported_awake",
+      "passed": true
+    },
+    {
+      "id": "body_2_reported_awake",
+      "passed": true
+    },
+    {
+      "id": "body_3_reported_awake",
+      "passed": true
+    }
+  ],
+  "classification": "independent source derivation and existing application record reduction",
+  "conditional_prediction": {
+    "boundary_downward_impulse": 1.52,
+    "combined_binary32": 1.9199999570846558,
+    "combined_downward_impulse": 1.92,
+    "wave_contact_downward_impulse": 0.4
+  },
+  "interpretation": "The source-derived legacy boundary/contact load exactly matches all four recorded total impulses; individual components require a diagnostic capture. Repeated accepted nonzero loads explicitly wake the bodies. This is not donor Archimedean buoyancy or a demonstrated Rapier sleeping defect.",
+  "observed": {
+    "body_states": [
+      {
+        "reported_sleeping": false,
+        "slot": 0,
+        "state": [
+          107.402420043945,
+          431.001129150391,
+          -2.82160408460186e-06,
+          -2.96786595299636e-08,
+          0.0,
+          -3.45390427369807e-09
+        ]
+      },
+      {
+        "reported_sleeping": false,
+        "slot": 1,
+        "state": [
+          207.880874633789,
+          431.001129150391,
+          -1.83045654011948e-06,
+          0.0,
+          0.0,
+          -8.30176871691179e-10
+        ]
+      },
+      {
+        "reported_sleeping": false,
+        "slot": 2,
+        "state": [
+          308.028656005859,
+          431.001129150391,
+          1.46602758377412e-06,
+          1.82541430859828e-08,
+          -1.48393297649818e-08,
+          2.47336640057938e-09
+        ]
+      },
+      {
+        "reported_sleeping": false,
+        "slot": 3,
+        "state": [
+          408.00927734375,
+          431.001129150391,
+          1.93519099411787e-06,
+          1.8238125676362e-08,
+          -1.48393297649818e-08,
+          2.47279952070301e-09
+        ]
+      }
+    ],
+    "native_contacts": 880,
+    "native_displaced": 0,
+    "native_response": {
+      "accepted": true,
+      "associated_with_observed_snapshot": true,
+      "bodies": [
+        {
+          "age": 0,
+          "correction": [
+            0.0,
+            0.0
+          ],
+          "id": 1,
+          "impulse": [
+            0.0,
+            1.91999995708466
+          ],
+          "instance_id": 1,
+          "sample": 41341,
+          "torque": 0.0
+        },
+        {
+          "age": 0,
+          "correction": [
+            0.0,
+            0.0
+          ],
+          "id": 2,
+          "impulse": [
+            0.0,
+            1.91999995708466
+          ],
+          "instance_id": 2,
+          "sample": 41341,
+          "torque": 0.0
+        },
+        {
+          "age": 0,
+          "correction": [
+            0.0,
+            0.0
+          ],
+          "id": 3,
+          "impulse": [
+            0.0,
+            1.91999995708466
+          ],
+          "instance_id": 3,
+          "sample": 41341,
+          "torque": 0.0
+        },
+        {
+          "age": 0,
+          "correction": [
+            0.0,
+            0.0
+          ],
+          "id": 4,
+          "impulse": [
+            0.0,
+            1.91999995708466
+          ],
+          "instance_id": 4,
+          "sample": 41341,
+          "torque": 0.0
+        }
+      ],
+      "current_published_sample": 41341,
+      "owner_epoch": 1,
+      "owner_session": 1,
+      "refusal": "",
+      "snapshot": 50515
+    },
+    "native_unresolved": 448,
+    "step": 41340
+  },
+  "original_journal": "/workspace/scratch/8f6ce17f0b95/rr002-evidence/application/longitudinal-01/step-journal.jsonl",
+  "original_line_sha256": "ebad07f9252f35e0da1b0d3367de274288ccc7ec9f11e0836fe1c7865bd8d5f3",
+  "recorded_utc": "2026-11-30T17:20:55.750522+00:00",
+  "schema": "rr002.accepted-water-load-review.v1",
+  "selected_step": 41340,
+  "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "source_sha256": {
+    "godot/native_extension/cyber_native_cell_world.cpp": "b1fd6f02787d3293795a681feb0893aadb7935c655fa61ec17a27b58ef47faf9",
+    "godot/native_extension/workbench_granular_coupling.inc": "db15dcc8cc55d4d197ab05ba127a6f38d30b4d1d88dbfc717435e3ac46645881",
+    "godot/scripts/physical_actor_catalog.gd": "a2d9a1d683ed07d344a9205b17c89e9ff0306f2e97723b748a3b2726dc4f02a8",
+    "godot/scripts/physical_actor_rig.gd": "694af757cc295e724d3d480f22444647f59a863ed06a1e568de1f4de2f912a16",
+    "godot/scripts/workbench_physics_bridge.gd": "005cb66e6cea4337420e22453984c78ff32d75aa74ccf7722ae84e2fb0da04d8",
+    "godot/scripts/workbench_water_comparison_scenes.gd": "e2127c0da8ce3469054305631f7313a8d7a336723229214ce16e803accc371a4",
+    "native/include/cybersand/material.hpp": "3e40f970e3205853a43643b4163041935ccd64d8a018d35a7473c3f95a1d0375",
+    "native/src/world.cpp": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+  },
+  "source_values": {
+    "barrel_height": 14.0,
+    "barrel_width": 8.0,
+    "boundary_gain": 0.19,
+    "contact_gain": 0.025,
+    "water_density": 1000.0,
+    "wave_substeps": 2
+  }
+}

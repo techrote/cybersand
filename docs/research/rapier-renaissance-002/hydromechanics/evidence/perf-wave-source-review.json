@@ -1,0 +1,217 @@
+{
+  "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "candidate_sources": {
+    "native/src/world.cpp": {
+      "bytes": 290786,
+      "sha256": "a605e469a39b76511a0180c0e8d404796fe83c6e83cc21cb345d17546a853516"
+    },
+    "native/src/world_pressure.inc": {
+      "bytes": 173587,
+      "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+    },
+    "native/src/world_wave.inc": {
+      "bytes": 124374,
+      "sha256": "1730708ea1a50429cc0719024bf67ade959fe0c8974f48339fd27a015df79684"
+    }
+  },
+  "checks": [
+    {
+      "baseline_sha256": "bbf88b43bd9a8460dacd8b11416aa981edaf241f301ccfc55039573be610a020",
+      "candidate_sha256": "bbf88b43bd9a8460dacd8b11416aa981edaf241f301ccfc55039573be610a020",
+      "check": "legacy_wave_identity_unchanged",
+      "passed": true
+    },
+    {
+      "baseline_sha256": "3666b35dc6d3008e0983e1b2b2276c000dad5eb9e56870b708e4456122eda7aa",
+      "candidate_sha256": "3666b35dc6d3008e0983e1b2b2276c000dad5eb9e56870b708e4456122eda7aa",
+      "check": "wave_wake_semantics_unchanged",
+      "passed": true
+    },
+    {
+      "baseline_sha256": "bb7a7ca2139a2e15e6567dde66e4f52f29baf09ac94b6681b12c679be204389d",
+      "candidate_sha256": "bb7a7ca2139a2e15e6567dde66e4f52f29baf09ac94b6681b12c679be204389d",
+      "check": "active_solve_set_and_task_construction_unchanged",
+      "passed": true
+    },
+    {
+      "baseline_sha256": "d73c6458c4053ed8ef5bbf3d9c9cb52ba0c505ba64fc61dcb861edde530ac1cc",
+      "candidate_sha256": "d73c6458c4053ed8ef5bbf3d9c9cb52ba0c505ba64fc61dcb861edde530ac1cc",
+      "check": "rounds_dispatch_quiet_and_owner_reduction_unchanged",
+      "passed": true
+    },
+    {
+      "baseline_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+      "candidate_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+      "check": "versioned_physical_hash_source_unchanged",
+      "passed": true
+    },
+    {
+      "baseline_sha256": "b3be98b92c4f26d194f366bd284f3c1f1ce5a5fc6b234ae3498433cfbc6287fc",
+      "candidate_sha256": "b3be98b92c4f26d194f366bd284f3c1f1ce5a5fc6b234ae3498433cfbc6287fc",
+      "check": "set_transient_obstacle_semantics_unchanged",
+      "passed": true
+    },
+    {
+      "check": "legacy_identity_includes_phase",
+      "passed": true
+    },
+    {
+      "check": "physical_identity_includes_phase",
+      "passed": true
+    },
+    {
+      "check": "clear_mask_still_wakes_wave",
+      "passed": true
+    },
+    {
+      "check": "unchanged_no_tasks_phase_gate",
+      "passed": true
+    },
+    {
+      "check": "retained_external_oracle_summaries",
+      "passed": true
+    },
+    {
+      "check": "oracle_compares_all_recorded_channels",
+      "passed": true
+    },
+    {
+      "check": "source_rejects_zero_body_id",
+      "passed": true
+    },
+    {
+      "check": "moving_fixture_uses_refused_zero_id_to_erase",
+      "passed": true
+    },
+    {
+      "check": "moving_api_contract_model",
+      "passed": true
+    }
+  ],
+  "classification": "new source-only review and external evidence reconciliation; no new native measurements",
+  "conclusions": [
+    "RR002 retained-mask phase divergence does not refute the frozen exact-elision candidate",
+    "Wave v2 leaves solve/task selection, no-task return, round dispatch, quiet/woken reduction and hashed phase unchanged in the reviewed sections",
+    "New derived certificates must remain correctly invalidated; source review is not a general correctness proof",
+    "The frozen --move-bodies harness attempts erase via rejected body_id0, so it grows a trail rather than testing genuine vacated cells",
+    "That coverage limitation does not invalidate parity for the executed workload, mask relocation, or separate graphical evidence",
+    "No current timing, owner-hardware validation, candidate build, production acceptance or active branch edit is claimed"
+  ],
+  "external_oracle_summary": {
+    "all_eight_channels_reported": true,
+    "comparisons": 48,
+    "qualification": "Reported summaries and comparison implementation inspected; original per-tick traces are not re-executed or independently replayed here",
+    "unique_cases": 22,
+    "workers": [
+      1,
+      3,
+      6,
+      12
+    ]
+  },
+  "frozen_performance": "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19",
+  "identities": {
+    "2e8d81dd9510657e537e52a6e9e493e9576bf89c:native/src/world.cpp": {
+      "bytes": 289588,
+      "git_blob": "bfb31bea0bc5262a8e77ccbcddd4d2fd3a91047c",
+      "sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10"
+    },
+    "2e8d81dd9510657e537e52a6e9e493e9576bf89c:native/src/world_pressure.inc": {
+      "bytes": 173587,
+      "git_blob": "fee930949698c2b208fa95cb4d58f4231bcd35cb",
+      "sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817"
+    },
+    "2e8d81dd9510657e537e52a6e9e493e9576bf89c:native/src/world_wave.inc": {
+      "bytes": 113964,
+      "git_blob": "5f1d0e47e3d59594dbd5ea5f259225754e22d36b",
+      "sha256": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:docs/audits/perf-engine-001-2026-11-30/oracle-v2-channels.jsonl": {
+      "bytes": 9805,
+      "git_blob": "131bc4e2d94a3d8ed8b77755984f9f02e1e0b40a",
+      "sha256": "ac5d47b2d322fc9e153761512c13b12e1c2a45e8c2932db3c4af075b79ddd65b"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:docs/audits/perf-engine-001-2026-11-30/patches/patch_wave_colmask_v2.py": {
+      "bytes": 6878,
+      "git_blob": "cb9681afad4bc3761f4150196b9966b93df3288e",
+      "sha256": "8c7b60d99c3f0ba2a6a87dca00df27f652c0618d7aadb2ae49792eb4dc938e2d"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:docs/audits/perf-engine-001-2026-11-30/patches/patch_wave_fluxapply_v2.py": {
+      "bytes": 5402,
+      "git_blob": "813fa1e2d5b03a3d8b3705d04e6bac52ac5c12d9",
+      "sha256": "8ed00245cc8f974e72e642130d0a0b0315e89e428626bb780d592feaad11e9b6"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:docs/audits/perf-engine-001-2026-11-30/patches/patch_wave_nowet.py": {
+      "bytes": 8264,
+      "git_blob": "b8f9523ba899a98b9b2f4289e95fffac1b2c2049",
+      "sha256": "d05219ef8f275beb0f6f4a0082c1b6b4b0e6cf90ef74c92c700b96ea4419aac7"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:docs/audits/perf-engine-001-2026-11-30/patches/patch_wave_trim.py": {
+      "bytes": 10809,
+      "git_blob": "0a39eb9c7a70e53cc33ac7374d455337a6ef9bde",
+      "sha256": "3ae9f4309708aa8cf4332fcb0cbcef3265ea199aa13e3d496699dec8c13e95ad"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:tools/perf_engine/engine_bench.cpp": {
+      "bytes": 32353,
+      "git_blob": "8e2be2e057579413d027d4c30902c5821883b0f5",
+      "sha256": "02a50f03937817d53d2fe2acc902a4aaad7ca497c2b107f63a9cd2f56575facd"
+    },
+    "ecaeb2e1c82908e1c0f368363a4b79ac1ab83b19:tools/perf_engine/wave_oracle.py": {
+      "bytes": 6571,
+      "git_blob": "eeb279fb47a63160c0ec9b104980636c50153152",
+      "sha256": "11c8fa250c2fecd992cb47c903a3dace7e715ebc3a7ca139d050a7d206603efc"
+    }
+  },
+  "moving_mask_contract_model": [
+    {
+      "after_calls": 1,
+      "occupied_cells": 272,
+      "x_span": [
+        0,
+        16
+      ]
+    },
+    {
+      "after_calls": 2,
+      "occupied_cells": 288,
+      "x_span": [
+        0,
+        17
+      ]
+    },
+    {
+      "after_calls": 3,
+      "occupied_cells": 304,
+      "x_span": [
+        0,
+        18
+      ]
+    }
+  ],
+  "passed": true,
+  "patch_logs": [
+    {
+      "exit": 0,
+      "patch": "patch_wave_nowet.py",
+      "stdout": "W1 nowet patched <temporary source copy>/native/src/world_wave.inc\n"
+    },
+    {
+      "exit": 0,
+      "patch": "patch_wave_colmask_v2.py",
+      "stdout": "W2v2 colmask patched <temporary source copy>\n"
+    },
+    {
+      "exit": 0,
+      "patch": "patch_wave_trim.py",
+      "stdout": "W3 trim patched <temporary source copy>/native/src/world_wave.inc\n"
+    },
+    {
+      "exit": 0,
+      "patch": "patch_wave_fluxapply_v2.py",
+      "stdout": "W4v2 flux/apply patched <temporary source copy>/native/src/world_wave.inc\n"
+    }
+  ],
+  "recorded_utc": "2026-11-30T16:53:42.220212+00:00",
+  "reviewer_source_sha256": "43c67dccab665ea85560e990df306af014575f213e124df88381f1bd7525339b",
+  "schema": "rr002.perf-wave-source-review.v1"
+}
