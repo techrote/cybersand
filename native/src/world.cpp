@@ -1,5 +1,6 @@
 #include "cybersand/world.hpp"
 #include "cybersand/bit_rows.hpp"
+#include "cybersand/fnv_zero_run.hpp"
 #include "cybersand/precision_storage.hpp"
 #include "cybersand/water_normalization.hpp"
 #include <exception>
@@ -19,6 +20,8 @@
 #include <chrono>
 #include <condition_variable>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <limits>
 #include <mutex>
 #include <stdexcept>
@@ -104,6 +107,20 @@ void hash_integer(std::uint64_t& hash, Integer value) noexcept {
         bits = static_cast<Unsigned>(bits >> 8U);
     }
 }
+
+// The physical-state stream (World::physical_state_hash_impl) is written once
+// against either sink: std::uint64_t, the original serial per-byte evaluation
+// retained as the regression oracle, or ZeroRunFnv1a, the exact batched
+// evaluation used in production. Both consume the identical byte stream.
+void hash_byte(ZeroRunFnv1a& hash, std::uint8_t byte) noexcept { hash.byte(byte); }
+
+template <typename Integer>
+void hash_integer(ZeroRunFnv1a& hash, Integer value) noexcept {
+    hash.integer(value);
+}
+
+[[nodiscard]] std::uint64_t hash_value(std::uint64_t hash) noexcept { return hash; }
+[[nodiscard]] std::uint64_t hash_value(ZeroRunFnv1a& hash) noexcept { return hash.value(); }
 
 struct RelativeCell {
     std::int8_t x;
