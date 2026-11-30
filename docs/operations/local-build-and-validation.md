@@ -680,9 +680,11 @@ retains the earlier 35-minute cancellation and preceding successful durations.
 **Current:** the [GDExtension workflow](../../.github/workflows/gdextension.yml)
 builds the pinned Linux runtime once on GitHub-hosted `ubuntu-24.04`, verifies its
 ABI/runtime floor and publishes that exact extension plus the pinned Rapier Linux
-runtime as a short-lived artifact. Four isolated GitHub-hosted regression jobs
-restore the same source/runtime identity and run deterministic subsets of the
-Godot suite. Each shard performs its own clean headless import. Active external
+runtime as a short-lived artifact. The source-derived execution plan determines
+how many isolated regression jobs restore that source/runtime identity and run
+deterministic subsets of the Godot suite. Each shard performs its own clean
+headless import; the workflow permits up to eight Linux shards concurrently.
+The shard count and concurrency cap are separate values. Active external
 or self-hosted runner routing is rejected by the repository policy checker.
 
 The local/default invocation remains serial. Linux rendered-output tests need a
@@ -695,15 +697,23 @@ LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 GALLIVM_PERF=nopt xvfb-run -a \
   --output build/godot-regressions --keep-going
 ```
 
-CI uses `--shard-count 4 --shard-index 0..3`. The runner still discovers every
-`godot/tests/test_*.gd` automatically and explicitly includes
+CI passes the Linux plan's `shard_count` and each matrix `shard` index to the
+runner. Inspect the plan for the actual checkout before reproducing an assigned
+shard; a historical fixed count does not describe the current inventory:
+
+```sh
+python3 tools/ci/godot_job_plan.py --output build/execution-plan.json
+```
+
+The runner discovers every `godot/tests/test_*.gd` automatically and includes
 `profile_native_world.gd`, `profile_scheduler.gd` and scene startup. Approximate
 historical timings only influence deterministic scheduling; they are not test
 thresholds. Unknown/new tests receive a conservative default weight and must appear
 exactly once in the union of shards.
 
-`test_*_render.gd` cases automatically request the compatibility renderer; other
-cases and import remain headless. Explicit skips are required-case failures,
+`test_*_render.gd` and the explicitly registered graphical cases request the
+compatibility renderer; the remaining cases and import stay headless. Explicit
+skips are required-case failures,
 including the former headless pixel-test skip. `--keep-going` records the rest of
 the assigned cases after test failure, while import failure stops immediately.
 Read each record and the final completion/status fields in `timings.json` before
@@ -711,9 +721,14 @@ claiming a pass. The [test-selection guide](testing-validation-and-replay.md#ci-
 owns these acceptance rules.
 
 The initial migration PR proved exact serial/sharded coverage equivalence on the
-same source/runtime/Godot identity. That serial lane is now opt-in only via
-`GDEXT_SERIAL_EQUIVALENCE=1`; ordinary PRs use the sharded gate. The active workflow
-uses literal GitHub-hosted runner labels and pinned build inputs; source/runtime
+same source/runtime/Godot identity. That is historical evidence. The optional
+`GDEXT_SERIAL_EQUIVALENCE` workflow lane was retired; setting that variable no
+longer schedules a comparison. Current admitted runs require the
+[Linux coverage reader](../../tools/ci/verify_linux_godot_shards.py) to validate
+the complete planned inventory and original source-bound shard receipts. The
+local serial invocation above remains available for diagnostics. The active
+workflow uses literal GitHub-hosted runner labels and pinned build inputs;
+source/runtime
 identity and the required exact-head gates are independent of shard scheduling.
 Current build jobs set `SCONS_JOBS=2` directly; the
 [repository provider policy](github-development-and-release.md) owns the runner
