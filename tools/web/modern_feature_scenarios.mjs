@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {PNG} from 'pngjs';
 
 // Capture the scenario module when loaded, before an independent lane can
 // edit the working tree while a long browser run is already in flight.
@@ -164,8 +165,23 @@ export async function runModernFeatureScenarios({page,report,output,deadline,
     await selectOption(item=>item.options.includes('512 × 512'),text=>text==='512 × 512');
     await selectOption(item=>item.options.includes('gen007-deepworks'),text=>text==='gen007-deepworks');
     await snapshot('modern-generator-form');
+    const previewStarted=performance.now();
     await clickControl(/^Generate preview$/);
-    await waitState(()=>window.cybersand.controls.some(item=>item.text==='Install into workbench'&&!item.disabled));
+    // Native authoring is substantially slower than a UI transition on the
+    // software-rendered threaded runner: the retained ddc922c run completed
+    // its verified 512 preview in 93.88 seconds, after the generic 90-second
+    // UI timeout. Give this operation an explicit bounded budget and still
+    // fail immediately on a visible refusal. Installation and native source
+    // identity/progression checks below are unchanged.
+    await page.waitForFunction(()=>window.cybersand.controls.some(item=>
+      (item.text==='Install into workbench'&&!item.disabled)||
+      (item.type==='Label'&&item.text.startsWith('Refused · '))),null,limit(180000));
+    const previewState=await current();
+    const previewRefusal=previewState.controls.find(item=>item.type==='Label'&&item.text.startsWith('Refused · '));
+    if(previewRefusal)throw new Error('Native generator refused the requested preview: '+previewRefusal.text);
+    report.modern_generator_preview={elapsed_ms:performance.now()-previewStarted,budget_ms:180000,
+      status:previewState.controls.find(item=>item.type==='Label'&&item.text.startsWith('Verified native proposal'))?.text,
+      scope:'Ordinary Generate preview click to observed verified native proposal; correctness budget, not responsiveness acceptance'};
     await snapshot('modern-generator-verified-preview');await capture('07-modern-generator-preview');
     const generationBefore=(await current()).native.generation;
     await clickControl(/^Install into workbench$/);
@@ -370,6 +386,11 @@ export async function runMaterialAuditionScenario(context) {
   return runModernFeatureScenarios({...context,materialOnly:true});
 }
 
+export async function runWaveVisualScenario(context) {
+  context.report.qualification_scope='ordinary-wave-water-brush-and-paused-overview-render; unrelated advanced sections deliberately omitted';
+  return runAdvancedFeatureScenarios({...context,waveVisualOnly:true});
+}
+
 /** Owner diagnostic export through the existing ten-second Engine Lab capture.
  * This checks original report transport and actual counters, not hardware speed.
  */
@@ -434,7 +455,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
  * first route, so a later feature failure preserves its completed evidence.
  */
 export async function runAdvancedFeatureScenarios({page,report,output,deadline,
-  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
+  clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase,waveVisualOnly=false}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
   const current=()=>page.evaluate(()=>window.cybersand);
@@ -492,6 +513,114 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     report.modern_downloads ||= [];report.modern_downloads.push(record);
     check('advanced-portable-download-'+filename,bytes.length>64&&bytes.length<=64*1024*1024,record);
     return {path,value:decode(bytes.toString('utf8'))};
+  }
+
+  async function runWaveFlowSection() {
+    setPhase?.('advanced-wave-flow-water');
+    const beforeWaveGeneration=(await current()).native.generation;
+    await clickControl(/^New blank$/);
+    await page.waitForFunction(before=>window.cybersand.workbench.ready&&
+      window.cybersand.native.generation>before,beforeWaveGeneration,limit(120000));
+    await setPaused(true);await clickControl(/^Water Lab/);
+    await clickControl(/^Solvers & scenes$/);
+    await option((await current()).controls.find(row=>row.options?.includes('Wave Flow · default')),
+      'Wave Flow · default');
+    const waveStaged=await snapshot('advanced-wave-staged-before-native-apply');
+    await clickControl(/^Apply solver \/ tuning$/);
+    await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
+      window.cybersand.native.generation>generation&&window.cybersand.wave_flow?.enabled===true&&
+      window.cybersand.wave_flow.healthy===true,waveStaged.native.generation,limit(120000));
+    const waveApplied=await snapshot('advanced-wave-native-law-applied');
+    check('advanced-wave-native-law-acknowledged',waveApplied.wave_flow.enabled&&waveApplied.wave_flow.healthy&&
+      waveApplied.wave_flow.version>0&&waveApplied.wave_flow.water_cells===0,
+      {native:waveApplied.wave_flow});
+    await capture('20-wave-native-configuration');await clickControl(/^Close Water Lab$/);
+    await setPaused(true);
+    const waterPicker=(await current()).controls.find(row=>row.options?.some(text=>/ · 3$/.test(text)));
+    await option(waterPicker,waterPicker.options.find(text=>/ · 3$/.test(text)));
+    const waterBefore=await snapshot('advanced-wave-before-water-brush');
+    const waterCanvas=await page.locator('canvas').boundingBox();
+    const [waterX,waterY,waterW,waterH]=waterBefore.world_view_rect;
+    const waterPoint=(x,y)=>({x:waterCanvas.x+(waterX+waterW*x)*waterCanvas.width/waterBefore.viewport[0],
+      y:waterCanvas.y+(waterY+waterH*y)*waterCanvas.height/waterBefore.viewport[1]});
+    const waterA=waterPoint(.42,.30),waterB=waterPoint(.58,.36);
+    await page.mouse.move(waterA.x,waterA.y);await page.mouse.down();
+    await page.mouse.move(waterB.x,waterB.y,{steps:10});await page.mouse.up();
+    await page.waitForFunction(({revision,actions,quantity})=>window.cybersand.native.simulation_revision>revision&&
+      window.cybersand.workbench.paint_actions>actions&&window.cybersand.wave_flow?.water_cells>0&&
+      Number(window.cybersand.wave_flow.water_quantity)>quantity,
+      {revision:waterBefore.native.simulation_revision,actions:waterBefore.workbench.paint_actions,
+        quantity:Number(waterBefore.wave_flow.water_quantity)},limit(90000));
+    const waterPainted=await snapshot('advanced-wave-water-brush-native-quantity');
+    check('advanced-wave-ordinary-pointer-adds-real-water',waterPainted.workbench.brush_material===3&&
+      waterPainted.wave_flow.enabled&&waterPainted.wave_flow.water_cells>0,
+      {before:waterBefore.wave_flow,painted:waterPainted.wave_flow});
+    await capture('21-wave-painted-water');
+    await setPaused(false);
+    await page.waitForFunction(({tick,revision})=>window.cybersand.native.tick>tick+24&&
+      window.cybersand.native.simulation_revision>revision&&window.cybersand.wave_flow?.ticks>24,
+      {tick:waterPainted.native.tick,revision:waterPainted.native.simulation_revision},limit(120000));
+    await setPaused(true);const waterMoved=await snapshot('advanced-wave-actual-water-progression');
+    check('advanced-wave-native-water-progresses-and-conserves-quantity',
+      waterMoved.wave_flow.enabled&&waterMoved.wave_flow.healthy&&!waterMoved.native.failed&&
+      waterMoved.wave_flow.water_quantity===waterPainted.wave_flow.water_quantity&&
+      waterMoved.wave_flow.rounds>waterPainted.wave_flow.rounds&&
+      waterMoved.native.simulation_revision>waterPainted.native.simulation_revision,
+      {painted:waterPainted.wave_flow,after:waterMoved.wave_flow,
+        ticks:waterMoved.native.tick-waterPainted.native.tick,moves_last_tick:waterMoved.native.moves});
+    await capture('22-wave-water-after-native-ticks');
+    report.modern_features.push({feature:'Wave Flow Water in shared Workbench',status:'passed',
+      scope:'Explicit ordinary Water Lab law selection and native Apply acknowledgement, real Water palette brush with increased native cells/quantity, actual Wave rounds and authoritative revision progression, conserved native Water quantity in a blank 512 World',
+      water_quantity:waterMoved.wave_flow.water_quantity,water_cells:waterMoved.wave_flow.water_cells,
+      ticks:waterMoved.native.tick-waterPainted.native.tick,rounds:waterMoved.wave_flow.rounds});
+
+  }
+
+  if(waveVisualOnly) {
+    await setPaused(true);
+    await runWaveFlowSection();
+    // Reproduce at least the original 66 completed ticks, then compare camera
+    // projections of the same paused authority. No extra tick or paint may
+    // turn a missing-render failure into a different World state.
+    if((await current()).native.tick<66) {
+      await setPaused(false);
+      await page.waitForFunction(()=>window.cybersand.native.tick>=66,null,limit(90000));
+      await setPaused(true);
+    }
+    const free=await snapshot('wave-free-crop-before-overview');
+    await page.mouse.move(2,2);await capture('wave-free-crop-paused');
+    await option((await current()).controls.find(row=>row.options?.includes('Overview')),'Overview');
+    const overview=await snapshot('wave-overview-same-paused-world');
+    check('wave-overview-keeps-exact-paused-native-state',
+      free.native.paused&&overview.native.paused&&overview.native.generation===free.native.generation&&
+      overview.native.tick===free.native.tick&&overview.native.simulation_revision===free.native.simulation_revision&&
+      overview.wave_flow.water_quantity===free.wave_flow.water_quantity,
+      {before:free.native,after:overview.native,water_quantity:overview.wave_flow.water_quantity});
+    await page.mouse.move(2,2);await capture('wave-full-world-paused');
+    const png=PNG.sync.read(readFileSync(join(output,'wave-full-world-paused.png')));
+    const canvas=await page.locator('canvas').boundingBox(),view=overview.world_view_rect,viewport=overview.viewport;
+    const left=Math.max(0,Math.ceil(canvas.x+view[0]*canvas.width/viewport[0]));
+    const top=Math.max(0,Math.ceil(canvas.y+view[1]*canvas.height/viewport[1]));
+    const right=Math.min(png.width,Math.floor(canvas.x+(view[0]+view[2])*canvas.width/viewport[0]));
+    const bottom=Math.min(png.height,Math.floor(canvas.y+(view[1]+view[3])*canvas.height/viewport[1]));
+    let blue=0;const bounds=[png.width,png.height,-1,-1];
+    for(let y=top;y<bottom;y++)for(let x=left;x<right;x++) {
+      const i=(y*png.width+x)*4,r=png.data[i],g=png.data[i+1],b=png.data[i+2];
+      if(b>60&&b-r>25&&b-g>12) {
+        blue++;bounds[0]=Math.min(bounds[0],x);bounds[1]=Math.min(bounds[1],y);
+        bounds[2]=Math.max(bounds[2],x);bounds[3]=Math.max(bounds[3],y);
+      }
+    }
+    check('wave-full-world-displays-retained-water-pixels',blue>32,
+      {water_colored_pixels:blue,pixel_bounds:bounds,world_crop:[left,top,right-left,bottom-top],
+        rgb_test:'B>60, B-R>25, B-G>12; blank world contains only painted Water; pointer outside World',
+        native_water_cells:overview.wave_flow.water_cells,native_water_quantity:overview.wave_flow.water_quantity});
+    report.wave_visual={free_native:free.native,overview_native:overview.native,
+      quantity:overview.wave_flow.water_quantity,blue_pixels:blue,pixel_bounds:bounds,
+      scope:'Same paused World before and after ordinary Overview; visible Water pixels plus retained native authority'};
+    await page.keyboard.press('F2');
+    await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
+    return;
   }
 
   setPhase?.('advanced-gentek-composition');
@@ -590,63 +719,7 @@ export async function runAdvancedFeatureScenarios({page,report,output,deadline,
     stage:completed.id,native_result:completed.native_result,
     scope:'Actual zero-write native inspection, explicit stage approval, verified native changed cells/readback and portable session reopen with fresh approval required; one representative stage, not all plans'});
 
-  setPhase?.('advanced-wave-flow-water');
-  const beforeWaveGeneration=(await current()).native.generation;
-  await clickControl(/^New blank$/);
-  await page.waitForFunction(before=>window.cybersand.workbench.ready&&
-    window.cybersand.native.generation>before,beforeWaveGeneration,limit(120000));
-  await setPaused(true);await clickControl(/^Water Lab/);
-  await clickControl(/^Solvers & scenes$/);
-  await option((await current()).controls.find(row=>row.options?.includes('Wave Flow · default')),
-    'Wave Flow · default');
-  const waveStaged=await snapshot('advanced-wave-staged-before-native-apply');
-  await clickControl(/^Apply solver \/ tuning$/);
-  await page.waitForFunction(generation=>window.cybersand.workbench.ready&&
-    window.cybersand.native.generation>generation&&window.cybersand.wave_flow?.enabled===true&&
-    window.cybersand.wave_flow.healthy===true,waveStaged.native.generation,limit(120000));
-  const waveApplied=await snapshot('advanced-wave-native-law-applied');
-  check('advanced-wave-native-law-acknowledged',waveApplied.wave_flow.enabled&&waveApplied.wave_flow.healthy&&
-    waveApplied.wave_flow.version>0&&waveApplied.wave_flow.water_cells===0,
-    {native:waveApplied.wave_flow});
-  await capture('20-wave-native-configuration');await clickControl(/^Close Water Lab$/);
-  await setPaused(true);
-  const waterPicker=(await current()).controls.find(row=>row.options?.some(text=>/ · 3$/.test(text)));
-  await option(waterPicker,waterPicker.options.find(text=>/ · 3$/.test(text)));
-  const waterBefore=await snapshot('advanced-wave-before-water-brush');
-  const waterCanvas=await page.locator('canvas').boundingBox();
-  const [waterX,waterY,waterW,waterH]=waterBefore.world_view_rect;
-  const waterPoint=(x,y)=>({x:waterCanvas.x+(waterX+waterW*x)*waterCanvas.width/waterBefore.viewport[0],
-    y:waterCanvas.y+(waterY+waterH*y)*waterCanvas.height/waterBefore.viewport[1]});
-  const waterA=waterPoint(.42,.30),waterB=waterPoint(.58,.36);
-  await page.mouse.move(waterA.x,waterA.y);await page.mouse.down();
-  await page.mouse.move(waterB.x,waterB.y,{steps:10});await page.mouse.up();
-  await page.waitForFunction(({revision,actions,quantity})=>window.cybersand.native.simulation_revision>revision&&
-    window.cybersand.workbench.paint_actions>actions&&window.cybersand.wave_flow?.water_cells>0&&
-    Number(window.cybersand.wave_flow.water_quantity)>quantity,
-    {revision:waterBefore.native.simulation_revision,actions:waterBefore.workbench.paint_actions,
-      quantity:Number(waterBefore.wave_flow.water_quantity)},limit(90000));
-  const waterPainted=await snapshot('advanced-wave-water-brush-native-quantity');
-  check('advanced-wave-ordinary-pointer-adds-real-water',waterPainted.workbench.brush_material===3&&
-    waterPainted.wave_flow.enabled&&waterPainted.wave_flow.water_cells>0,
-    {before:waterBefore.wave_flow,painted:waterPainted.wave_flow});
-  await capture('21-wave-painted-water');
-  await setPaused(false);
-  await page.waitForFunction(({tick,revision})=>window.cybersand.native.tick>tick+24&&
-    window.cybersand.native.simulation_revision>revision&&window.cybersand.wave_flow?.ticks>24,
-    {tick:waterPainted.native.tick,revision:waterPainted.native.simulation_revision},limit(120000));
-  await setPaused(true);const waterMoved=await snapshot('advanced-wave-actual-water-progression');
-  check('advanced-wave-native-water-progresses-and-conserves-quantity',
-    waterMoved.wave_flow.enabled&&waterMoved.wave_flow.healthy&&!waterMoved.native.failed&&
-    waterMoved.wave_flow.water_quantity===waterPainted.wave_flow.water_quantity&&
-    waterMoved.wave_flow.rounds>waterPainted.wave_flow.rounds&&
-    waterMoved.native.simulation_revision>waterPainted.native.simulation_revision,
-    {painted:waterPainted.wave_flow,after:waterMoved.wave_flow,
-      ticks:waterMoved.native.tick-waterPainted.native.tick,moves_last_tick:waterMoved.native.moves});
-  await capture('22-wave-water-after-native-ticks');
-  report.modern_features.push({feature:'Wave Flow Water in shared Workbench',status:'passed',
-    scope:'Explicit ordinary Water Lab law selection and native Apply acknowledgement, real Water palette brush with increased native cells/quantity, actual Wave rounds and authoritative revision progression, conserved native Water quantity in a blank 512 World',
-    water_quantity:waterMoved.wave_flow.water_quantity,water_cells:waterMoved.wave_flow.water_cells,
-    ticks:waterMoved.native.tick-waterPainted.native.tick,rounds:waterMoved.wave_flow.rounds});
+  await runWaveFlowSection();
 
   // The existing Configuration status already reads accepted actor commands.
   // Use that visible UI and published physical bodies; do not issue hidden
