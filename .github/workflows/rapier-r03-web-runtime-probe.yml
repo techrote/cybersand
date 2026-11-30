@@ -154,3 +154,157 @@ jobs:
             evidence
             candidate-selection.json
           if-no-files-found: warn
+
+
+  firefox-windows-candidate:
+    name: Godot Rapier 0.36.1 / ${{ matrix.profile }} / Windows Firefox donor evaluator
+    runs-on: windows-2022
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - profile: compat
+            evaluator_artifact: 15380309005
+            candidate_artifact: 15387716695
+            evaluator_dir: CyberSand-Web-compat
+          - profile: threaded
+            evaluator_artifact: 15380427783
+            candidate_artifact: 15387517084
+            evaluator_dir: CyberSand-Web-threaded
+    env:
+      DONOR_SHA: 028f378c4bad681da10eee1bc22a1b1c4dfaa200
+      R03_BUILD_SHA: b73a36b7876813c4e022b7315ed187af5e6e04e0
+      R03_BUILD_RUN: "46437112276"
+      UPSTREAM_SHA: 7bd25b62de20078419f059e6a157df5ded350902
+
+    steps:
+      - name: Check out exact WEB-RENAISSANCE donor harness read-only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.DONOR_SHA }}
+          path: donor
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: donor/tools/web/package-lock.json
+
+      - name: Install pinned Firefox harness dependencies
+        shell: pwsh
+        run: |
+          npm ci --prefix donor/tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node donor/tools/web/node_modules/playwright/cli.js install firefox
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Download exact donor evaluator and R03 candidate build artifacts
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVALUATOR_ARTIFACT: ${{ matrix.evaluator_artifact }}
+          CANDIDATE_ARTIFACT: ${{ matrix.candidate_artifact }}
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          New-Item -ItemType Directory -Force downloads,evaluator-outer,extracted,candidate | Out-Null
+          foreach ($pair in @(@("evaluator",$env:EVALUATOR_ARTIFACT), @("candidate",$env:CANDIDATE_ARTIFACT))) {
+            $name = $pair[0]
+            $id = $pair[1]
+            curl.exe --fail --location -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/artifacts/$id/zip" --output "downloads/$name.zip"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python -m zipfile -e downloads/evaluator.zip evaluator-outer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $inner = "evaluator-outer/$env:EVALUATOR_DIR.zip"
+          if (Test-Path $inner) {
+            python -m zipfile -e $inner extracted
+          } else {
+            Copy-Item evaluator-outer/* extracted -Recurse -Force
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m zipfile -e downloads/candidate.zip candidate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "extracted/$env:EVALUATOR_DIR/godot_rapier.wasm")) { throw "Missing donor Rapier side module" }
+          if (-not (Test-Path "candidate/export/godot_rapier.wasm")) { throw "Missing R03 candidate Rapier side module" }
+
+      - name: Replace only Rapier side module and verify scratch package
+        shell: pwsh
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          Copy-Item candidate/export/godot_rapier.wasm "extracted/$env:EVALUATOR_DIR/godot_rapier.wasm" -Force
+          @'
+          import hashlib, json, os
+          from pathlib import Path
+          directory = Path("extracted") / os.environ["EVALUATOR_DIR"]
+          digest = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+          info_path = directory / "build-info.json"
+          info = json.loads(info_path.read_text())
+          info["rapier"] = "0.36.1-r03-candidate"
+          info["rapier_sha256"] = digest(directory / "godot_rapier.wasm")
+          info["rapier_r03"] = {
+              "disposition": "research-only-not-selected",
+              "upstream_commit": os.environ["UPSTREAM_SHA"],
+              "source_build_commit": os.environ["R03_BUILD_SHA"],
+              "source_build_run": os.environ["R03_BUILD_RUN"],
+              "profile": os.environ["PROFILE"],
+              "donor_application_commit": os.environ["DONOR_SHA"],
+              "method": "Windows Firefox scratch substitution; only separately loaded Rapier side module replaced",
+          }
+          info_path.write_text(json.dumps(info, indent=2) + "\n")
+          inventory = []
+          for p in sorted(p for p in directory.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+              inventory.append(f"{digest(p)}  {p.relative_to(directory).as_posix()}\n")
+          (directory / "SHA256SUMS").write_text("".join(inventory))
+          Path("candidate-selection-windows.json").write_text(json.dumps({
+              "profile": os.environ["PROFILE"],
+              "donor_commit": os.environ["DONOR_SHA"],
+              "upstream_commit": os.environ["UPSTREAM_SHA"],
+              "r03_build_commit": os.environ["R03_BUILD_SHA"],
+              "r03_build_run": os.environ["R03_BUILD_RUN"],
+              "rapier_sha256": info["rapier_sha256"],
+          }, indent=2) + "\n")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location donor
+          python -c "import sys; from pathlib import Path; sys.path.insert(0, 'tools'); from package_web import verify_export; print(verify_export(Path('../extracted') / sys.argv[1]))" "$env:EVALUATOR_DIR"
+          $verify = $LASTEXITCODE
+          Pop-Location
+          if ($verify -ne 0) { exit $verify }
+
+      - name: Execute actual headed Windows Firefox candidate
+        shell: pwsh
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          python donor/tools/web_browser_smoke.py --directory "extracted/$env:EVALUATOR_DIR" --browser firefox --headed --output "evidence/firefox-$env:PROFILE" --timeout-seconds 600 --observation-note "R03 research candidate: frozen donor evaluator with only Godot Rapier side module replaced by source-built upstream 0.36.1; not a production package."
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Execute Windows Firefox hosting control
+        shell: pwsh
+        env:
+          PROFILE: ${{ matrix.profile }}
+          EVALUATOR_DIR: ${{ matrix.evaluator_dir }}
+        run: |
+          if ($env:PROFILE -eq "threaded") {
+            python donor/tools/web_browser_smoke.py --directory "extracted/$env:EVALUATOR_DIR" --browser firefox --headed --without-isolation --expect-isolation-refusal --output "evidence/plain-firefox-$env:PROFILE" --timeout-seconds 120 --observation-note "R03 threaded candidate negative hosting control."
+          } else {
+            python donor/tools/web_browser_smoke.py --directory "extracted/$env:EVALUATOR_DIR" --browser firefox --headed --without-isolation --output "evidence/plain-firefox-$env:PROFILE" --timeout-seconds 600 --observation-note "R03 compatibility candidate plain-host control with actual Rapier probe."
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Retain Windows Firefox research evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-r03-firefox-windows-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            evidence
+            candidate-selection-windows.json
+          if-no-files-found: warn
