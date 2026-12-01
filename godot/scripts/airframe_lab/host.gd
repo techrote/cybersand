@@ -104,6 +104,9 @@ func _make_body(props: Dictionary, rects: Array, motion: Dictionary, fragment_id
 	body.max_contacts_reported = 16
 	body.can_sleep = false
 	var next := _at_com(motion, body.center_of_mass)
+	if Codec.encode_motion(next).is_empty():
+		body.free()
+		return null
 	body.transform = global_transform.affine_inverse() * Transform2D(float(next.angle), Vector2(next.position))
 	body.set_meta("intended_motion", next)
 	body.set_meta("initial_velocity", next.velocity)
@@ -137,6 +140,8 @@ func _activate(body: RigidBody2D) -> void:
 	body.collision_mask = 1
 
 func _freeze(body: RigidBody2D) -> void:
+	body.constant_force = Vector2.ZERO
+	body.constant_torque = 0.0
 	if body.freeze:
 		return
 	body.set_meta("intended_motion", _motion(body))
@@ -246,7 +251,8 @@ func _seal_parcels(snapshot: Dictionary, motions: Dictionary, previous: Dictiona
 		if previous.has(serial):
 			var retained: Dictionary = previous[serial]
 			if not retained.get("position") is Vector2 or not retained.get("velocity") is Vector2 \
-				or not Vector2(retained.position).is_finite() or not Vector2(retained.velocity).is_finite():
+				or not _bounded_vector(Vector2(retained.position), Codec.MAX_POSITION) \
+				or not _bounded_vector(Vector2(retained.velocity), Codec.MAX_VELOCITY):
 				return {"accepted": false, "reason": "invalid_retained_parcel_placement"}
 			sealed[serial] = retained.duplicate(true)
 			continue
@@ -261,7 +267,13 @@ func _seal_parcels(snapshot: Dictionary, motions: Dictionary, previous: Dictiona
 		sealed[serial] = {
 			"position": Vector2(motion.position) + center.rotated(float(motion.angle)),
 			"velocity": Vector2(motion.velocity) + Vector2(-offset.y, offset.x) * float(motion.angular_velocity)}
+		if not _bounded_vector(sealed[serial].position, Codec.MAX_POSITION) \
+			or not _bounded_vector(sealed[serial].velocity, Codec.MAX_VELOCITY):
+			return {"accepted": false, "reason": "derived_parcel_placement_outside_persistence_bounds"}
 	return {"accepted": true, "placements": sealed}
+
+func _bounded_vector(value: Vector2, limit: float) -> bool:
+	return value.is_finite() and absf(value.x) <= limit and absf(value.y) <= limit
 
 func _discard_stage(stage: Dictionary) -> void:
 	var staged_gear: Node2D = stage.get("gear")
@@ -368,6 +380,15 @@ func _reserve_cohort(candidate: RefCounted, motions: Dictionary, previous_parcel
 		stage.parent.get_node("Matter").configure(final_snapshot, 0)
 	for id: int in stage.fragments:
 		stage.fragments[id].get_node("Matter").configure(final_snapshot, id)
+	# Qualify every replacement against the actual solver matrix before retiring
+	# any old owner. Masks remain zero and no solver step occurs during this fence.
+	var qualified: Array = stage.allocated.duplicate()
+	if is_instance_valid(stage.gear):
+		qualified.append_array(stage.gear.wheels())
+	for body: RigidBody2D in qualified:
+		if not _thaw(body):
+			return _stage_refusal(stage, "provisional_physical_mass_synchronization_refused")
+		_freeze(body)
 	stage.accepted = true
 	stage.reason = "cohort_reserved"
 	stage.collider_slots = collider_slots
@@ -599,8 +620,8 @@ func _apply_water_proxy() -> void:
 		# Water density uses the fixture's 1e-5 mass scale; rectangular-area
 		# immersion is a visible neutral approximation, not native fluid solve.
 		var displaced_mass: float = float(mass_cells) * 0.01 * submerged
-		body.apply_central_force(Vector2(0.0, -displaced_mass * GRAVITY)
-			- Vector2(motion.velocity) * body.mass * submerged * 2.0)
+		body.constant_force += Vector2(0.0, -displaced_mass * GRAVITY) \
+			- Vector2(motion.velocity) * body.mass * submerged * 2.0
 
 func _physics_process(_delta: float) -> void:
 	if native == null:
@@ -625,13 +646,19 @@ func _physics_process(_delta: float) -> void:
 		gear.before_step(generation)
 	steps += 1
 	_observe_contacts()
+	# The pinned backend's apply_force path applies an impulse immediately;
+	# persistent forces integrate alongside gravity across the same substeps.
+	# Publish a complete force budget each tick, including the zero-force case.
+	for body: RigidBody2D in _all_bodies():
+		body.constant_force = Vector2.ZERO
+		body.constant_torque = 0.0
 	if forces_enabled and is_instance_valid(parent_body):
 		last_forces = native.forces(pressure, control)
 		if bool(last_forces.get("accepted", false)):
 			var angle: float = float(_motion(parent_body).angle)
-			parent_body.apply_central_force(Vector2(last_forces.force).rotated(angle))
-			parent_body.apply_central_force(Vector2(trim_thrust * _propulsion_scale(), 0.0).rotated(angle))
-			parent_body.apply_torque(float(last_forces.torque) + trim_torque)
+			parent_body.constant_force = (Vector2(last_forces.force) \
+				+ Vector2(trim_thrust * _propulsion_scale(), 0.0)).rotated(angle)
+			parent_body.constant_torque = float(last_forces.torque) + trim_torque
 	if water_enabled:
 		_apply_water_proxy()
 	physics_microseconds = float(Time.get_ticks_usec() - started)

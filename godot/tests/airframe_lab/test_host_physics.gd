@@ -382,6 +382,36 @@ func _run_invalid_restore() -> void:
 	var native_values: Dictionary = good.duplicate(true)
 	native_values.native.cells[0][1] = 999
 	variations.append({"label": "invalid_native_custody", "value": native_values})
+	# This is a semantically valid native save with one subminimum fragment.
+	# Rejection happens after actual parent reservation, so it exercises rollback
+	# of provisional physical owners rather than merely rejecting malformed JSON.
+	var tiny: Dictionary = good.duplicate(true)
+	tiny.native.mass_scale = 0.000000001
+	tiny.gear = {}
+	var retained_fragment_cell: bool = false
+	var next_serial: int = int(tiny.native.next_parcel_serial)
+	for row: Array in tiny.native.cells:
+		if int(row[1]) != 2:
+			continue
+		if not retained_fragment_cell:
+			retained_fragment_cell = true
+			continue
+		row[0] = 0
+		row[1] = 3
+		row[3] = next_serial
+		next_serial += 1
+	tiny.native.next_parcel_serial = next_serial
+	var probe: RefCounted = ClassDB.instantiate(&"CyberAirframeLab")
+	var tiny_receipt: Dictionary = probe.restore_state(tiny.native)
+	_expect(bool(tiny_receipt.get("accepted", false)), "subminimum physical fixture is valid authoritative native state")
+	if bool(tiny_receipt.get("accepted", false)):
+		tiny.parcels = []
+		for parcel: Dictionary in probe.snapshot().pending_debris:
+			var location: Vector2 = Host.ORIGIN + Vector2(parcel.center)
+			tiny.parcels.append({"serial": int(parcel.serial), "position": [location.x, location.y], "velocity": [0.0, 0.0]})
+		var decoded: Dictionary = Host.Codec.validate_session(tiny)
+		_expect(bool(decoded.get("accepted", false)), "subminimum fixture passes complete application-state decoding")
+		variations.append({"label": "valid_native_below_physical_admission", "value": tiny})
 	for variation: Dictionary in variations:
 		var before: String = JSON.stringify(_host.export_session())
 		var owners: Array[int] = _body_ids()
