@@ -120,11 +120,20 @@ func run_recipe(index: int) -> bool:
 		if not check(panel.session.selected==stage_index,"next action selects the correct stage"): return false
 		if index==1 and stage_index==count-1 and panel.stage_list.visible:
 			await process_frame
+			check(panel.stage_list.get_selected_items()==PackedInt32Array([stage_index]),"explicit Next-stage navigation selects the later stage")
+			if DisplayServer.get_name()!="headless":
+				await RenderingServer.frame_post_draw
+				var drawn_row: Rect2=panel.stage_list.get_item_rect(stage_index)
+				var stage_style: StyleBox=panel.stage_list.get_theme_stylebox("panel")
+				var row_top: float=drawn_row.position.y-stage_style.get_offset().y
+				var page_start: float=panel.stage_list.get_v_scroll_bar().value
+				var page_size: float=panel.stage_list.get_v_scroll_bar().page
+				check(drawn_row.size.y>0.0 and page_size>0.0 and row_top>=page_start and row_top+drawn_row.size.y<=page_start+page_size,"rendered later-stage row is inside the actual scroll page")
 			var explicit_stage_scroll: float=panel.stage_list.get_v_scroll_bar().value
-			check(explicit_stage_scroll>0.0 and panel.stage_list.get_selected_items()==PackedInt32Array([stage_index]),"explicit Next-stage navigation reveals the later selected stage")
 			panel._refresh_session()
 			await process_frame
-			check(is_equal_approx(panel.stage_list.get_v_scroll_bar().value,explicit_stage_scroll) and panel.session.selected==stage_index,"passive refresh preserves the inspected stage and its scroll position")
+			if DisplayServer.get_name()!="headless": await RenderingServer.frame_post_draw
+			check(is_equal_approx(panel.stage_list.get_v_scroll_bar().value,explicit_stage_scroll) and panel.session.selected==stage_index,"passive refresh preserves the inspected stage and stored scroll position")
 		check(not panel.stage_list.get_item_text(stage_index).begins_with("assembly-"),"ordered stage review presents a human-readable action")
 		if stage_index==count-1:
 			prefix_before_last=(await wb.capture_batch_source(region)).config.source_cells

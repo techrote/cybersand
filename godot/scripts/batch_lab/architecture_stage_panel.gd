@@ -1607,7 +1607,10 @@ func _refresh_session() -> void:
 	else:
 		for index: int in summary.stages.size(): stage_list.set_item_text(index,str(summary.stages[index].title)+" · "+str(summary.stages[index].state))
 	if not summary.stages.is_empty():
-		stage_list.select(summary.selected)
+		# ItemList.select cancels a pending draw-time ensure-visible request.
+		# A passive refresh must not reselect the same row after explicit navigation.
+		if stage_list.get_selected_items()!=PackedInt32Array([int(summary.selected)]):
+			stage_list.select(summary.selected)
 		stage_list.get_v_scroll_bar().value=scroll_value
 		var selected: Dictionary = summary.stages[summary.selected]
 		var identity := "%d/%s" % [int(summary.revision),str(selected.id)]
