@@ -1,11 +1,10 @@
 # Observer provenance experiment
 
-**Disposition: isolated candidate, not promoted.** The production selector is
-unchanged. The native microbenchmark passed before the executor became
-unavailable. The first completed Web run emitted passing correctness and timing
-rows but its raw package omitted an empty Godot global-script cache and emitted
-startup errors. That run remains failed. The stager includes the required empty
-cache now; a clean source-bound hosted Web run is the next gate.
+**Disposition: API optimisation retained for the Draft-HOLD branch after clean native, Chromium and Firefox gates. Whole-application A/B remains a separate gate.**
+The exact two-entry digest-cache candidate is prepared in the production selector.
+It changes diagnostic provenance work only. The first local completed Web run and
+the first hosted packaging attempt remain failed; neither is relabelled as a
+successful result.
 
 ## Source recovery boundary
 
@@ -13,14 +12,30 @@ The executor became unavailable before this apparatus was published. The
 candidate was reconstructed exactly and its SHA256 matches the measured
 candidate, `b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339`.
 The stager, probe, packer and browser runner were reconstructed from their
-recorded edits. Their current bytes require new CI validation; an earlier pass
-is not automatically assigned to reconstructed apparatus.
+recorded edits. At that checkpoint their bytes required new CI validation; an earlier pass
+was not automatically assigned to reconstructed apparatus.
 
 [recovery-summary.json](provenance-receipts/recovery-summary.json) preserves only
 values explicitly observed in earlier tool outputs, including failed attempts.
 The original full raw local receipts were not accessible at this checkpoint.
-Raw samples and missing receipt hashes have not been invented. Fresh hosted
-artifacts should preserve the full reports and source manifests.
+Raw samples and missing receipt hashes were not invented.
+
+The executor subsequently returned. Every original receipt named in
+[summary.json](provenance-receipts/summary.json) was recovered and its SHA-256
+verified, including the original minimal candidate patch. The stager, packer,
+probe and runner also match the earlier recorded source hashes exactly.
+[restoration-verification.json](provenance-receipts/restoration-verification.json)
+records those checks. The historical recovery summary is retained unchanged;
+its unavailable-at-that-checkpoint statements are not claims that the raw files
+remain missing.
+
+The clean hosted follow-up on source `e7128423804e302fe843685145e70c5812259109`
+passed on both browsers. Its original receipts, hashes and selection decision are
+in [hosted-e712-summary.json](provenance-receipts/hosted-e712-summary.json).
+The same staged PCK SHA-256
+`9779e8586141171f3045128bee682cd2aa09c0c96f4b3bb612cf930690ed63b2`
+ran on both hosts. Its engine comes from the sealed `f70455b5` compatibility
+export; it contains the isolated experiment, not the full product application.
 
 ## Measured cause and candidate
 
@@ -103,7 +118,55 @@ An earlier native invocation refused incorrect static-reflection syntax before
 timing; that was corrected. An earlier Web invocation found no installed browser
 and measured nothing. Neither failure is relabelled as a successful benchmark.
 
-## Reproduce without changing the production selector
+## Clean hosted result and selection
+
+[Run 46564557340](https://github.com/techrote/cybersand/actions/runs/46564557340)
+completed the native gate and both actual-browser jobs. Each browser passed all
+91 dictionary/mutation checks and all 12 timing arms, with no page errors or
+request failures. Three cases each retain 24 samples per arm; every timed
+baseline/candidate dictionary comparison was exact. Medians are elapsed
+milliseconds in ABBA order:
+
+| Browser / case | Baseline A1 | Candidate B1 | Candidate B2 | Baseline A2 |
+|---|---:|---:|---:|---:|
+| Chromium native-detailed variant | 4.25 | 1.00 | 1.00 | 4.00 |
+| Chromium Web-detailed variant | 4.00 | 1.00 | 1.00 | 4.00 |
+| Chromium Web-efficient variant | 4.05 | 1.10 | 1.00 | 4.00 |
+| Firefox native-detailed variant | 36.0 | 10.0 | 10.0 | 36.0 |
+| Firefox Web-detailed variant | 36.0 | 10.0 | 11.0 | 36.0 |
+| Firefox Web-efficient variant | 36.0 | 10.0 | 10.5 | 36.0 |
+
+The label “native-detailed” identifies a selector case inside the Web microbench;
+it does not mean that browser executed native machine code. Chromium 141 used
+headless Linux/SwiftShader on an AMD EPYC 7763 cloud host. Firefox 142 used
+headless cloud Windows 2025 software ANGLE on an Intel Xeon Platinum 8573C.
+Both exposed four logical CPUs. They are separate hosts; comparisons use the
+baseline/candidate arms within each run.
+
+The Web-efficient mean of the two candidate-arm medians is 73.9% lower than
+the mean of the two baseline-arm medians in Chromium, and 71.5% lower in Firefox.
+That is a reduction in this diagnostic API's elapsed cost. It is not an FPS,
+World-tick, rendering or input-latency speedup. Firefox's longest measured
+four-call batch falls from 154 ms in a baseline arm to 51 ms or less in candidate
+arms, but four calls per batch is an experiment choice, not normal observer
+cadence. Every receipt retains p95, p99, max and first-call timing separately.
+
+The promoted bytes have SHA-256
+`b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339`.
+The cache remains bounded to two code strings plus their digests, retains no
+Shader/RID, and refreshes the backing-file digest each call. The ordinary app's
+inspection section also performs other work. Only a complete-source app A/B can
+show how much of its observer cost and responsiveness this change recovers.
+
+The preceding hosted run
+[46562598488](https://github.com/techrote/cybersand/actions/runs/46562598488)
+passed native validation but both browser jobs failed with ENOENT before launch:
+adding a native report beside the staged directory changed upload-artifact's
+common root. The follow-up places the native report inside the stage after
+packing, preserving the served `web/` directory. Those failed jobs provide zero
+browser windows and no performance result.
+
+## Reproduce in an isolated stage
 
 Use a fresh output directory, fetch the baseline commit in the checkout, and
 use the compatibility runtime from an exact sealed export. The staging
@@ -117,10 +180,10 @@ python3 tools/web/stage_provenance_lab.py \
   --engine-runtime-dir "$COMPAT_EXPORT"
 
 "$GODOT_BIN" --headless --path "$RUNNER_TEMP/provenance-lab" \
-  -- --provenance-lab-output="$RUNNER_TEMP/provenance-native.json"
+  --script res://pack.gd
 
 "$GODOT_BIN" --headless --path "$RUNNER_TEMP/provenance-lab" \
-  --script res://pack.gd
+  -- --provenance-lab-output="$RUNNER_TEMP/provenance-lab/native.json"
 
 node tools/web/run_provenance_lab_browser.mjs \
   --directory="$RUNNER_TEMP/provenance-lab/web" \
@@ -135,7 +198,8 @@ The same staged PCK can run on cloud Chromium/Linux and Firefox/Windows;
 comparisons stay within each host/browser run. Cloud Windows is not the owner's
 physical Windows/Firefox/TITAN RTX environment.
 
-Preserve the fixed global-class-cache file, all staged source hashes, native
+Pack before native correctness runs mutate temporary resources. Preserve the
+fixed global-class-cache file, all staged source hashes, native
 validation and original browser reports. A subsequent whole-application
 comparison is required before translating this microbenchmark reduction into a
 user-visible improvement.

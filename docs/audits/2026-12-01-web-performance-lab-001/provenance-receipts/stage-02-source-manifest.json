@@ -1,0 +1,59 @@
+{
+  "schema": "cybersand-provenance-lab-source-v1",
+  "baseline_commit": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "candidate_checkout_head": "10fe9d560f3d0ada9d06bbcd6055ae22329482bb",
+  "original_selector_inputs": {
+    "baseline": {
+      "sha256": "7e6517940aa107a9bbe9754e5db83e2d6a8fb861e9677d67ed980257fff20f20",
+      "bytes": 5384
+    },
+    "candidate": {
+      "sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339",
+      "bytes": 6135
+    }
+  },
+  "selector_adaptation": "Remove exactly the first class_name declaration; no algorithm edit in staging",
+  "scope": "Isolated GDScript provenance API cost and exact dictionary equality. No World, Rapier, rendering throughput or whole-application result.",
+  "inputs": {
+    "baseline_selector.gd": {
+      "sha256": "52a2ac98d9a91ed634a79c4fa257297124d25fd5d7bd699d721963cc42f5a78d",
+      "bytes": 5354
+    },
+    "candidate_selector.gd": {
+      "sha256": "d22fe6b50996f3dc335e567ae471df3d307e1eef3b5563583b7e49aaf145e4f6",
+      "bytes": 6105
+    },
+    "shaders/material_palette.gdshader": {
+      "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+      "bytes": 128622
+    },
+    "probe.gd": {
+      "sha256": "580667fa99eb9d35ff460330b5734bb77deb71242a3f8043b217b6eb36da2707",
+      "bytes": 9582
+    },
+    "pack.gd": {
+      "sha256": "68e642f271fa659a98ba96564149f56def0b03169da837d2d161cf0e9241bc2d",
+      "bytes": 1279
+    },
+    "project.godot": {
+      "sha256": "8f27cd56cb8a7926a08d6e4ff93bce4ce93f77153d8d844ca4375fa9cf5ef4cf",
+      "bytes": 294
+    },
+    "main.tscn": {
+      "sha256": "6cf46d9d4703fb4cd5ddfe84692aa0fcb6212b70fda7ab75dd524df1b55cdbcc",
+      "bytes": 155
+    }
+  },
+  "engine_runtime": {
+    "donor_application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+    "godot": "4.7.stable.official.5b4e0cb0f",
+    "build_info_sha256": "0e6b81d9ebeb110ef7d5489e3b87f4537033f5976e417b34b05a32e8b877bd16",
+    "files": {
+      "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+      "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+      "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+      "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    }
+  }
+}

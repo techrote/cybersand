@@ -1,0 +1,58 @@
+{
+  "schema": "cybersand-provenance-experiment-v1",
+  "disposition": "candidate-not-promoted-pending-clean-hosted-Web-run",
+  "baseline_commit": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+  "baseline_selector_sha256": "7e6517940aa107a9bbe9754e5db83e2d6a8fb861e9677d67ed980257fff20f20",
+  "candidate_selector_sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339",
+  "native": {
+    "status": "passed",
+    "checks": 91,
+    "trials": 12,
+    "clock": "elapsed wall; includes preemption",
+    "platform": "Linux headless pinned Godot4.7 editor/debug engine",
+    "final_apparatus_recheck": {
+      "status": "passed",
+      "checks": 91,
+      "trials": 12,
+      "receipt": "native-03.json",
+      "changes": "dynamic selector loads avoid absent standalone preloads during product imports; packed stager now includes empty global class cache"
+    },
+    "final_package_check": {
+      "status": "passed",
+      "pck_sha256": "5e57022709d8de1e752ca32ab34dc4d1415e9dc78dbf4eeaa702ad55a99e7ee3",
+      "scope": "PCK created with empty global script cache; no clean Web execution yet"
+    }
+  },
+  "Web": {
+    "status": "failed",
+    "reason": "Raw PCK omitted global_script_class_cache.cfg; startup errors retained although all91 checks and12 timing arms completed",
+    "browser": "Chromium141.0.7390.37 headless SwiftShader",
+    "timings": "exploratory failed-run only; not a promotion gate"
+  },
+  "earlier_failures": [
+    {
+      "stage": "native-01",
+      "reason": "Probe reflected static cache using Candidate.get(); GDScript parse refusal. Changed to typed GDScript resource reflection in stage02.",
+      "owned_process_exit": 130,
+      "evidence": "Tool-returned parse output; no original log file"
+    },
+    {
+      "stage": "chromium-02",
+      "reason": "Existing local executable absent; no browser measurement"
+    }
+  ],
+  "source_scope": "No native World, Rapier, shader draw, upload, or application speed measurement; source and file provenance semantics unchanged; source/variant exact digest cache bounded to2 entries, no Shader resource retention; backing-file digest is always refreshed",
+  "files": {
+    "chromium-02-missing-executable.json": "9e3053cdb0c331f648209205578490fb08c29d3b2247758141f91cdf788762fa",
+    "chromium-03-cache-packaging-failure.json": "0c13afa3c53f260d4526443ebba3fdd1d81461f8bbfa7c7d5001927f88d6f60d",
+    "code-cache-candidate.gd": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339",
+    "code-cache-candidate.patch": "ee67dba57d9d94fadd3f8372016e59eba1d7b803a72be8777c419acaed747170",
+    "native-02.json": "62f9151b2f5ca93a689fe07ce67b79962ccefac8431e4e00767a5b0bed527b9a",
+    "native-02.log": "ef9a3dd01906674842cef4f0a0a672e638320c1abf35e775615c6b591fd30148",
+    "native-03.json": "0b8407d8fc7178c0584e895259e50c1ad6bdc5d66ac236e15dfe5df8862d0f82",
+    "native-03.log": "3b0ad17cde3635ade2de6c5e234ade2127029300c7c1fc998140de30a72584e8",
+    "stage-02-source-manifest.json": "4352f7b4aceb986742a827f2af47ac027c248920388ae5d18bc3d7153c66e670",
+    "stage-03-source-manifest.json": "61d34aac773d18167a7913d00cd8439b13fcda75a742cb76acf4e92044429e95",
+    "stage-03-pack.log": "2bce03738bb881374c013a110febcc1cc4fe70eb604ab8e5f86036f090c80393"
+  }
+}

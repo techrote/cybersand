@@ -1,0 +1,47 @@
+{
+  "schema": "cybersand-provenance-browser-run-v1",
+  "status": "failed",
+  "browser": "chromium",
+  "started_utc": "2026-12-01T02:11:36.341Z",
+  "scope": "Isolated source-bound Godot diagnostic provenance API elapsed times; no native World, rendering throughput or whole-application speed claim",
+  "host": {
+    "platform": "linux",
+    "release": "6.18.57",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 9
+  },
+  "loadavg_before": [
+    2.45,
+    2.16,
+    2.3
+  ],
+  "console": [],
+  "page_errors": [],
+  "request_failures": [],
+  "resource_sha256": {
+    "index.html": "94e51db6632f109f3131322d249650c989906991e0e006a39c576e1edee4b5e1",
+    "index.pck": "06e2d6c5a26b396d5f84ca0cb86708fbabca61cce93f6b62e075f4c9ce5937a6",
+    "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+    "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+    "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2"
+  },
+  "runner_sha256": "d284965aa309e88b5c4b6ede129bbb126dfc7f918f3ceb455f226ce9302bcfbc",
+  "launch": {
+    "headless": true,
+    "args": [
+      "--no-sandbox",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "error": "Error: browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1194/chrome-linux/headless_shell\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝",
+  "elapsed_seconds": 0.0051081749999999605,
+  "loadavg_after": [
+    2.45,
+    2.16,
+    2.3
+  ]
+}

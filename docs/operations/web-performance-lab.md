@@ -17,6 +17,32 @@ This lab supplies independently consumable measurement tools and qualified
 optimisations. Material laws, fixed simulation quanta, persistence and Rapier
 ownership retain their existing contracts in the [Web runbook](web-threading.md).
 
+## Measured baseline and selective handoff
+
+The [principal report](../audits/2026-12-01-web-performance-lab-001/principal-report.md)
+connects the source-bound findings, implemented changes, negative experiments and
+integration limits. Its current baseline uses source `7aa12f43`; later experiments
+identify their own source and harness separately. The frozen intake remains
+`83f68cca`, even while the integration owner's branch advances.
+
+- [Current WASM core](../audits/2026-12-01-web-performance-lab-001/wasm-core-7aa-results.md):
+  twelve workloads, compiler/worker controls, cold costs, full phase distributions
+  and explicit host differences.
+- [Actual browser application](../audits/2026-12-01-web-performance-lab-001/hosted-browser-analysis.md):
+  compatibility/threaded Firefox and Chromium, semantic/process/drawn rates,
+  ordinary Water and actual Rapier, scheduling tails and bounded input witnesses.
+- [Rendering, upload and replacement](../audits/2026-12-01-web-performance-lab-001/hosted-7aa-render-memory.md):
+  exact raster/byte checks, separate API clocks and capacity reuse with live-memory
+  limitations.
+- [Physical A/B protocol](../audits/2026-12-01-web-performance-lab-001/physical-ab-protocol.md):
+  an integration supplement awaiting owner hardware, not an owner evaluator.
+
+A bounded diagnostic code-digest cache earned isolated native/browser promotion;
+whole-application qualification is independently identified in the report.
+Both dry-arithmetic experiments and the shader candidate remain unpromoted.
+Performance thresholds are descriptive rather than tight CI gates. Original
+failed runs remain part of the evidence.
+
 ## Native tick cost across workers
 
 [The corpus](../../tools/web/performance_lab_corpus.json) identifies exact finite

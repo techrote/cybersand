@@ -1,0 +1,86 @@
+{
+  "schema": "cybersand-provenance-restoration-verification-v1",
+  "status": "passed",
+  "observed_date": "2026-12-01",
+  "scope": "Actual recovered workspace bytes match the original recorded receipt and apparatus hashes. This extends, and does not rewrite, the earlier recovery checkpoint. No missing raw data reconstructed.",
+  "original_manifest_sha256": "2c63b27f3029d86e6bfa18378232dd663f9e356f65b9a483300a9a6f834f8a02",
+  "checks": [
+    {
+      "file": "chromium-02-missing-executable.json",
+      "sha256": "9e3053cdb0c331f648209205578490fb08c29d3b2247758141f91cdf788762fa",
+      "matches_original_record": true
+    },
+    {
+      "file": "chromium-03-cache-packaging-failure.json",
+      "sha256": "0c13afa3c53f260d4526443ebba3fdd1d81461f8bbfa7c7d5001927f88d6f60d",
+      "matches_original_record": true
+    },
+    {
+      "file": "code-cache-candidate.gd",
+      "sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339",
+      "matches_original_record": true
+    },
+    {
+      "file": "code-cache-candidate.patch",
+      "sha256": "ee67dba57d9d94fadd3f8372016e59eba1d7b803a72be8777c419acaed747170",
+      "matches_original_record": true
+    },
+    {
+      "file": "native-02.json",
+      "sha256": "62f9151b2f5ca93a689fe07ce67b79962ccefac8431e4e00767a5b0bed527b9a",
+      "matches_original_record": true
+    },
+    {
+      "file": "native-02.log",
+      "sha256": "ef9a3dd01906674842cef4f0a0a672e638320c1abf35e775615c6b591fd30148",
+      "matches_original_record": true
+    },
+    {
+      "file": "native-03.json",
+      "sha256": "0b8407d8fc7178c0584e895259e50c1ad6bdc5d66ac236e15dfe5df8862d0f82",
+      "matches_original_record": true
+    },
+    {
+      "file": "native-03.log",
+      "sha256": "3b0ad17cde3635ade2de6c5e234ade2127029300c7c1fc998140de30a72584e8",
+      "matches_original_record": true
+    },
+    {
+      "file": "stage-02-source-manifest.json",
+      "sha256": "4352f7b4aceb986742a827f2af47ac027c248920388ae5d18bc3d7153c66e670",
+      "matches_original_record": true
+    },
+    {
+      "file": "stage-03-source-manifest.json",
+      "sha256": "61d34aac773d18167a7913d00cd8439b13fcda75a742cb76acf4e92044429e95",
+      "matches_original_record": true
+    },
+    {
+      "file": "stage-03-pack.log",
+      "sha256": "2bce03738bb881374c013a110febcc1cc4fe70eb604ab8e5f86036f090c80393",
+      "matches_original_record": true
+    },
+    {
+      "file": "tools/web/stage_provenance_lab.py",
+      "sha256": "f0aeecfd58d389a6453823ee71f163b56fdaca21c87b9b0bb9260749248d6d19",
+      "matches_pre_outage_record": true
+    },
+    {
+      "file": "tools/web/pack_provenance_lab.gd",
+      "sha256": "68e642f271fa659a98ba96564149f56def0b03169da837d2d161cf0e9241bc2d",
+      "matches_pre_outage_record": true
+    },
+    {
+      "file": "tools/web/run_provenance_lab_browser.mjs",
+      "sha256": "11ca5a5579714e689f91edab6afd5e0bd3321d54b3297d6f8ca912866b5c4b40",
+      "matches_pre_outage_record": true
+    },
+    {
+      "file": "godot/tests/web_provenance_lab.gd",
+      "sha256": "3d6943310f607dd14322b1ebcea7f560e4fb1f19a3439dd1cca39c2fe0bc4741",
+      "matches_pre_outage_record": true
+    }
+  ],
+  "original_patch_preserved": true,
+  "production_candidate_sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339"
+}

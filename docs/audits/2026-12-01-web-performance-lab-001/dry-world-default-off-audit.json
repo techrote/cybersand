@@ -1,0 +1,44 @@
+{
+  "schema": "cybersand-dry-world-preprocess-v1",
+  "baseline_commit": "a69e2d6ef244cc857eea6fd1baa6da75369a9dfc",
+  "current_wave_sha256": "1801af4a80411c7edb3904507491f79aa7200c396b74224ec04c9e2aed45bb83",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "ordinary_preprocessed_translation_unit_equal": true,
+  "rows": [
+    {
+      "name": "ordinary-a69",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-DNDEBUG",
+        "-E",
+        "-P",
+        "-I/workspace/scratch/564703dc8dae/cybersand/native/include",
+        "-I/workspace/scratch/564703dc8dae/cybersand/native/src",
+        "/tmp/cybersand-dry-world-preprocess/world_baseline.cpp",
+        "-o",
+        "/tmp/cybersand-dry-world-preprocess/ordinary-a69.ii"
+      ],
+      "bytes": 4104667,
+      "sha256": "29c82cc591a2aef7ccb0f32e7edfa7bedbb712b2019de747a8fd7818a62083b6"
+    },
+    {
+      "name": "ordinary-dry-world-source",
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-DNDEBUG",
+        "-E",
+        "-P",
+        "-I/workspace/scratch/564703dc8dae/cybersand/native/include",
+        "-I/workspace/scratch/564703dc8dae/cybersand/native/src",
+        "/workspace/scratch/564703dc8dae/cybersand/native/src/world.cpp",
+        "-o",
+        "/tmp/cybersand-dry-world-preprocess/ordinary-dry-world-source.ii"
+      ],
+      "bytes": 4104667,
+      "sha256": "29c82cc591a2aef7ccb0f32e7edfa7bedbb712b2019de747a8fd7818a62083b6"
+    }
+  ],
+  "scope": "Preprocessing only, no runtime/performance qualification."
+}

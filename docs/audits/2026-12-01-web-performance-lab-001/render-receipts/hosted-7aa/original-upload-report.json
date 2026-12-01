@@ -1,0 +1,2026 @@
+{
+  "schema": "cybersand-render-browser-run-v1",
+  "status": "passed",
+  "browser": "chromium",
+  "started_utc": "2026-12-01T02:34:40.925Z",
+  "scope": "Isolated source-bound Godot palette raster or RG8/RGBA8 texture-upload apparatus; no native World or whole-application speed claim",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.23.5"
+  },
+  "loadavg_before": "4.93 2.50 1.00 1/276 3387",
+  "console": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, GDExtension support."
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x29fc0a791200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x29fc0a791200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x29fc0a791200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x29fc0a791200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    },
+    {
+      "type": "log",
+      "text": "WEB_UPLOAD_LAB {\"adapter\":\"WebKit WebGL\",\"display_server\":\"web\",\"engine\":{\"build\":\"official\",\"hash\":\"5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88\",\"hex\":263936,\"major\":4,\"minor\":7,\"patch\":0,\"status\":\"stable\",\"string\":\"4.7-stable (official)\",\"timestamp\":0},\"failures\":[],\"ok\":true,\"phase\":\"complete\",\"renderer\":\"opengl3\",\"schema\":\"cybersand-web-upload-lab-v1\",\"scope\":\"Isolated Godot RG8 or RGBA8 ImageTexture creation/update API clocks. RG8 matches the product material-plane byte layout; synthetic payload preparation does not measure native rendering. No World, Rapier or simulation rate. CPU upload admission is not GPU completion. Cloud only.\",\"source_manifest\":{\"apparatus\":\"upload\",\"baseline_source\":\"83f68cca90dc3b221eed54a39c63d74be24ebdf4\",\"candidate_checkout_head\":\"7aa12f4393c093304c96c2404069780439c3de67\",\"candidate_local_delta_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"candidate_palette_changed_from_baseline\":false,\"candidate_source_kind\":\"checkout_file\",\"engine_runtime\":{\"donor_application_source\":\"7aa12f4393c093304c96c2404069780439c3de67\",\"donor_build_info_sha256\":\"597e2a38aa53e6eff8f96436ba3ae914d34b61025b314524aa97c02d3a509e34\",\"files\":{\"index.audio.position.worklet.js\":\"be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8\",\"index.audio.worklet.js\":\"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3\",\"index.js\":\"631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154\",\"index.side.wasm\":\"85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2\",\"index.wasm\":\"d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a\"},\"godot\":\"4.7.stable.official.5b4e0cb0f\",\"scope\":\"Only the listed unchanged engine files were reused. No CyberSand native module, Rapier module, product PCK or evaluator acceptance is inherited.\"},\"inputs\":{\".godot/global_script_class_cache.cfg\":{\"bytes\":202.0,\"sha256\":\"51f09f777bf0ab5ff1aed30fc17588e32b0121594e25aad7562a3e069c0694d1\"},\"baseline.gdshader.txt\":{\"bytes\":128622.0,\"sha256\":\"cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a\"},\"candidate.gdshader.txt\":{\"bytes\":128622.0,\"sha256\":\"cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a\"},\"pack_render_lab.gd\":{\"bytes\":2014.0,\"sha256\":\"d5711743a405be6dbad7bee3eb90ed9a95f403f2ef322363a3a651b17539b083\"},\"scripts/material_appearance_lut.gd\":{\"bytes\":22597.0,\"sha256\":\"1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a\"},\"tests/web_render_lab.gd\":{\"bytes\":13022.0,\"sha256\":\"792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3\"},\"tests/web_upload_lab.gd\":{\"bytes\":11017.0,\"sha256\":\"6128b484484cb2c607b81d8397acb2cbb016399fff4ffb01c531cac1eb8fc156\"}},\"main_script\":\"tests/web_upload_lab.gd\",\"schema\":\"cybersand-render-lab-source-v1\",\"scope\":\"Exact isolated renderer or RG8/RGBA8 upload apparatus. The upload entry uses only its own script, not the retained palette/LUT inputs. No whole application/native runtime is built by this helper.\"},\"terminal\":true,\"upload_trials\":[{\"after_retirement\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":40304640},\"after_uploads\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":40304640},\"before\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":40304640},\"channels\":2,\"cold\":{\"create_texture_api_usec\":500,\"image_prepare_usec\":100,\"memory\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":40304640},\"payload_prepare_usec\":1900,\"readback\":{\"bytes\":524288,\"exact\":true,\"expected_sha256\":\"6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae\",\"readback_and_equality_usec\":100900,\"readback_api_usec\":100200,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"surface_and_two_callbacks_usec\":39400},\"distribution_usec\":{\"image_prepare_usec\":{\"count\":16,\"max\":0,\"median\":0.0,\"p95\":0,\"p99\":0},\"payload_prepare_usec\":{\"count\":16,\"max\":2200,\"median\":800.0,\"p95\":2200,\"p99\":2200},\"texture_prepare_usec\":{\"count\":16,\"max\":2200,\"median\":800.0,\"p95\":2200,\"p99\":2200},\"two_draw_callback_wait_usec\":{\"count\":16,\"max\":78700,\"median\":32550.0,\"p95\":78700,\"p99\":78700},\"update_api_usec\":{\"count\":16,\"max\":700,\"median\":100.0,\"p95\":700,\"p99\":700}},\"format\":\"RG8\",\"measured_count\":16,\"ok\":true,\"payload_bytes\":524288,\"pixels\":262144,\"samples\":[{\"image_prepare_usec\":0,\"ordinal\":3,\"payload_bytes\":524288,\"payload_prepare_usec\":600,\"seed\":111,\"texture_prepare_usec\":600,\"two_draw_callback_wait_usec\":32700,\"update_api_usec\":200},{\"image_prepare_usec\":0,\"ordinal\":4,\"payload_bytes\":524288,\"payload_prepare_usec\":700,\"seed\":130,\"texture_prepare_usec\":700,\"two_draw_callback_wait_usec\":32100,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":5,\"payload_bytes\":524288,\"payload_prepare_usec\":900,\"seed\":149,\"texture_prepare_usec\":900,\"two_draw_callback_wait_usec\":32400,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":6,\"payload_bytes\":524288,\"payload_prepare_usec\":700,\"seed\":168,\"texture_prepare_usec\":700,\"two_draw_callback_wait_usec\":34100,\"update_api_usec\":200},{\"image_prepare_usec\":0,\"ordinal\":7,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":187,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":30500,\"update_api_usec\":700},{\"image_prepare_usec\":0,\"ordinal\":8,\"payload_bytes\":524288,\"payload_prepare_usec\":900,\"seed\":206,\"texture_prepare_usec\":900,\"two_draw_callback_wait_usec\":33000,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":9,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":225,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":32100,\"update_api_usec\":0},{\"image_prepare_usec\":0,\"ordinal\":10,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":244,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":31800,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":11,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":12,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":33200,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":12,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":31,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":32000,\"update_api_usec\":200},{\"image_prepare_usec\":0,\"ordinal\":13,\"payload_bytes\":524288,\"payload_prepare_usec\":700,\"seed\":50,\"texture_prepare_usec\":700,\"two_draw_callback_wait_usec\":31400,\"update_api_usec\":200},{\"image_prepare_usec\":0,\"ordinal\":14,\"payload_bytes\":524288,\"payload_prepare_usec\":900,\"seed\":69,\"texture_prepare_usec\":900,\"two_draw_callback_wait_usec\":31900,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":15,\"payload_bytes\":524288,\"payload_prepare_usec\":700,\"seed\":88,\"texture_prepare_usec\":700,\"two_draw_callback_wait_usec\":34600,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":16,\"payload_bytes\":524288,\"payload_prepare_usec\":900,\"seed\":107,\"texture_prepare_usec\":900,\"two_draw_callback_wait_usec\":40800,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":17,\"payload_bytes\":524288,\"payload_prepare_usec\":800,\"seed\":126,\"texture_prepare_usec\":800,\"two_draw_callback_wait_usec\":36100,\"update_api_usec\":100},{\"image_prepare_usec\":0,\"ordinal\":18,\"payload_bytes\":524288,\"payload_prepare_usec\":2200,\"seed\":145,\"texture_prepare_usec\":2200,\"two_draw_callback_wait_usec\":78700,\"update_api_usec\":100}],\"scope\":\"Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.\",\"side\":512,\"viewport_size\":[128,128],\"warm_readback\":{\"bytes\":524288,\"exact\":true,\"expected_sha256\":\"b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c\",\"readback_and_equality_usec\":457200,\"readback_api_usec\":457000,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"warmup\":[{\"image_prepare_usec\":0,\"ordinal\":0,\"payload_bytes\":524288,\"payload_prepare_usec\":600,\"seed\":54,\"texture_prepare_usec\":600,\"two_draw_callback_wait_usec\":41600,\"update_api_usec\":500},{\"image_prepare_usec\":0,\"ordinal\":1,\"payload_bytes\":524288,\"payload_prepare_usec\":600,\"seed\":73,\"texture_prepare_usec\":600,\"two_draw_callback_wait_usec\":31700,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":2,\"payload_bytes\":524288,\"payload_prepare_usec\":900,\"seed\":92,\"texture_prepare_usec\":900,\"two_draw_callback_wait_usec\":30800,\"update_api_usec\":200}],\"warmup_count\":3},{\"after_retirement\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":58064896},\"after_uploads\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":58064896},\"before\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":40304640},\"channels\":2,\"cold\":{\"create_texture_api_usec\":4400,\"image_prepare_usec\":0,\"memory\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":48365568},\"payload_prepare_usec\":5200,\"readback\":{\"bytes\":2097152,\"exact\":true,\"expected_sha256\":\"98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530\",\"readback_and_equality_usec\":95900,\"readback_api_usec\":95400,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"surface_and_two_callbacks_usec\":19700},\"distribution_usec\":{\"image_prepare_usec\":{\"count\":16,\"max\":100,\"median\":0.0,\"p95\":100,\"p99\":100},\"payload_prepare_usec\":{\"count\":16,\"max\":7200,\"median\":3950.0,\"p95\":7200,\"p99\":7200},\"texture_prepare_usec\":{\"count\":16,\"max\":7200,\"median\":3950.0,\"p95\":7200,\"p99\":7200},\"two_draw_callback_wait_usec\":{\"count\":16,\"max\":32100,\"median\":28600.0,\"p95\":32100,\"p99\":32100},\"update_api_usec\":{\"count\":16,\"max\":1300,\"median\":400.0,\"p95\":1300,\"p99\":1300}},\"format\":\"RG8\",\"measured_count\":16,\"ok\":true,\"payload_bytes\":2097152,\"pixels\":1048576,\"samples\":[{\"image_prepare_usec\":0,\"ordinal\":3,\"payload_bytes\":2097152,\"payload_prepare_usec\":4900,\"seed\":111,\"texture_prepare_usec\":4900,\"two_draw_callback_wait_usec\":29100,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":4,\"payload_bytes\":2097152,\"payload_prepare_usec\":3200,\"seed\":130,\"texture_prepare_usec\":3200,\"two_draw_callback_wait_usec\":28100,\"update_api_usec\":1300},{\"image_prepare_usec\":0,\"ordinal\":5,\"payload_bytes\":2097152,\"payload_prepare_usec\":3200,\"seed\":149,\"texture_prepare_usec\":3200,\"two_draw_callback_wait_usec\":29600,\"update_api_usec\":300},{\"image_prepare_usec\":0,\"ordinal\":6,\"payload_bytes\":2097152,\"payload_prepare_usec\":3100,\"seed\":168,\"texture_prepare_usec\":3100,\"two_draw_callback_wait_usec\":30300,\"update_api_usec\":300},{\"image_prepare_usec\":0,\"ordinal\":7,\"payload_bytes\":2097152,\"payload_prepare_usec\":6200,\"seed\":187,\"texture_prepare_usec\":6200,\"two_draw_callback_wait_usec\":27400,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":8,\"payload_bytes\":2097152,\"payload_prepare_usec\":4300,\"seed\":206,\"texture_prepare_usec\":4300,\"two_draw_callback_wait_usec\":28000,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":9,\"payload_bytes\":2097152,\"payload_prepare_usec\":3900,\"seed\":225,\"texture_prepare_usec\":3900,\"two_draw_callback_wait_usec\":28900,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":10,\"payload_bytes\":2097152,\"payload_prepare_usec\":7200,\"seed\":244,\"texture_prepare_usec\":7200,\"two_draw_callback_wait_usec\":24500,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":11,\"payload_bytes\":2097152,\"payload_prepare_usec\":3300,\"seed\":12,\"texture_prepare_usec\":3300,\"two_draw_callback_wait_usec\":31200,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":12,\"payload_bytes\":2097152,\"payload_prepare_usec\":2500,\"seed\":31,\"texture_prepare_usec\":2500,\"two_draw_callback_wait_usec\":30700,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":13,\"payload_bytes\":2097152,\"payload_prepare_usec\":5400,\"seed\":50,\"texture_prepare_usec\":5400,\"two_draw_callback_wait_usec\":28300,\"update_api_usec\":400},{\"image_prepare_usec\":100,\"ordinal\":14,\"payload_bytes\":2097152,\"payload_prepare_usec\":4600,\"seed\":69,\"texture_prepare_usec\":4700,\"two_draw_callback_wait_usec\":25800,\"update_api_usec\":200},{\"image_prepare_usec\":0,\"ordinal\":15,\"payload_bytes\":2097152,\"payload_prepare_usec\":3600,\"seed\":88,\"texture_prepare_usec\":3600,\"two_draw_callback_wait_usec\":31700,\"update_api_usec\":300},{\"image_prepare_usec\":0,\"ordinal\":16,\"payload_bytes\":2097152,\"payload_prepare_usec\":4200,\"seed\":107,\"texture_prepare_usec\":4200,\"two_draw_callback_wait_usec\":26200,\"update_api_usec\":400},{\"image_prepare_usec\":0,\"ordinal\":17,\"payload_bytes\":2097152,\"payload_prepare_usec\":2600,\"seed\":126,\"texture_prepare_usec\":2600,\"two_draw_callback_wait_usec\":32100,\"update_api_usec\":300},{\"image_prepare_usec\":0,\"ordinal\":18,\"payload_bytes\":2097152,\"payload_prepare_usec\":4000,\"seed\":145,\"texture_prepare_usec\":4000,\"two_draw_callback_wait_usec\":27400,\"update_api_usec\":300}],\"scope\":\"Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.\",\"side\":1024,\"viewport_size\":[128,128],\"warm_readback\":{\"bytes\":2097152,\"exact\":true,\"expected_sha256\":\"8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31\",\"readback_and_equality_usec\":463400,\"readback_api_usec\":463000,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"warmup\":[{\"image_prepare_usec\":0,\"ordinal\":0,\"payload_bytes\":2097152,\"payload_prepare_usec\":1500,\"seed\":54,\"texture_prepare_usec\":1500,\"two_draw_callback_wait_usec\":10800,\"update_api_usec\":700},{\"image_prepare_usec\":0,\"ordinal\":1,\"payload_bytes\":2097152,\"payload_prepare_usec\":5100,\"seed\":73,\"texture_prepare_usec\":5100,\"two_draw_callback_wait_usec\":27200,\"update_api_usec\":1700},{\"image_prepare_usec\":0,\"ordinal\":2,\"payload_bytes\":2097152,\"payload_prepare_usec\":5000,\"seed\":92,\"texture_prepare_usec\":5000,\"two_draw_callback_wait_usec\":25500,\"update_api_usec\":400}],\"warmup_count\":3},{\"after_retirement\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":109707264},\"after_uploads\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":109707264},\"before\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":58064896},\"channels\":2,\"cold\":{\"create_texture_api_usec\":4700,\"image_prepare_usec\":0,\"memory\":{\"godot_static_bytes\":null,\"scope\":\"Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim\",\"wasm_linear_capacity_bytes\":91422720},\"payload_prepare_usec\":10500,\"readback\":{\"bytes\":8388608,\"exact\":true,\"expected_sha256\":\"31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141\",\"readback_and_equality_usec\":165100,\"readback_api_usec\":163000,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"surface_and_two_callbacks_usec\":15200},\"distribution_usec\":{\"image_prepare_usec\":{\"count\":16,\"max\":0,\"median\":0.0,\"p95\":0,\"p99\":0},\"payload_prepare_usec\":{\"count\":16,\"max\":25400,\"median\":14850.0,\"p95\":25400,\"p99\":25400},\"texture_prepare_usec\":{\"count\":16,\"max\":25400,\"median\":14850.0,\"p95\":25400,\"p99\":25400},\"two_draw_callback_wait_usec\":{\"count\":16,\"max\":56300,\"median\":16350.0,\"p95\":56300,\"p99\":56300},\"update_api_usec\":{\"count\":16,\"max\":4400,\"median\":1400.0,\"p95\":4400,\"p99\":4400}},\"format\":\"RG8\",\"measured_count\":16,\"ok\":true,\"payload_bytes\":8388608,\"pixels\":4194304,\"samples\":[{\"image_prepare_usec\":0,\"ordinal\":3,\"payload_bytes\":8388608,\"payload_prepare_usec\":18700,\"seed\":111,\"texture_prepare_usec\":18700,\"two_draw_callback_wait_usec\":16500,\"update_api_usec\":4400},{\"image_prepare_usec\":0,\"ordinal\":4,\"payload_bytes\":8388608,\"payload_prepare_usec\":22100,\"seed\":130,\"texture_prepare_usec\":22100,\"two_draw_callback_wait_usec\":19600,\"update_api_usec\":1500},{\"image_prepare_usec\":0,\"ordinal\":5,\"payload_bytes\":8388608,\"payload_prepare_usec\":20400,\"seed\":149,\"texture_prepare_usec\":20400,\"two_draw_callback_wait_usec\":14300,\"update_api_usec\":1300},{\"image_prepare_usec\":0,\"ordinal\":6,\"payload_bytes\":8388608,\"payload_prepare_usec\":13300,\"seed\":168,\"texture_prepare_usec\":13300,\"two_draw_callback_wait_usec\":15400,\"update_api_usec\":1300},{\"image_prepare_usec\":0,\"ordinal\":7,\"payload_bytes\":8388608,\"payload_prepare_usec\":20900,\"seed\":187,\"texture_prepare_usec\":20900,\"two_draw_callback_wait_usec\":10300,\"update_api_usec\":4300},{\"image_prepare_usec\":0,\"ordinal\":8,\"payload_bytes\":8388608,\"payload_prepare_usec\":13600,\"seed\":206,\"texture_prepare_usec\":13600,\"two_draw_callback_wait_usec\":16500,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":9,\"payload_bytes\":8388608,\"payload_prepare_usec\":14200,\"seed\":225,\"texture_prepare_usec\":14200,\"two_draw_callback_wait_usec\":19200,\"update_api_usec\":1500},{\"image_prepare_usec\":0,\"ordinal\":10,\"payload_bytes\":8388608,\"payload_prepare_usec\":25400,\"seed\":244,\"texture_prepare_usec\":25400,\"two_draw_callback_wait_usec\":10400,\"update_api_usec\":1300},{\"image_prepare_usec\":0,\"ordinal\":11,\"payload_bytes\":8388608,\"payload_prepare_usec\":13000,\"seed\":12,\"texture_prepare_usec\":13000,\"two_draw_callback_wait_usec\":16200,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":12,\"payload_bytes\":8388608,\"payload_prepare_usec\":13100,\"seed\":31,\"texture_prepare_usec\":13100,\"two_draw_callback_wait_usec\":14600,\"update_api_usec\":1300},{\"image_prepare_usec\":0,\"ordinal\":13,\"payload_bytes\":8388608,\"payload_prepare_usec\":17800,\"seed\":50,\"texture_prepare_usec\":17800,\"two_draw_callback_wait_usec\":14700,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":14,\"payload_bytes\":8388608,\"payload_prepare_usec\":13500,\"seed\":69,\"texture_prepare_usec\":13500,\"two_draw_callback_wait_usec\":20300,\"update_api_usec\":2000},{\"image_prepare_usec\":0,\"ordinal\":15,\"payload_bytes\":8388608,\"payload_prepare_usec\":20100,\"seed\":88,\"texture_prepare_usec\":20100,\"two_draw_callback_wait_usec\":9500,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":16,\"payload_bytes\":8388608,\"payload_prepare_usec\":12300,\"seed\":107,\"texture_prepare_usec\":12300,\"two_draw_callback_wait_usec\":18900,\"update_api_usec\":1500},{\"image_prepare_usec\":0,\"ordinal\":17,\"payload_bytes\":8388608,\"payload_prepare_usec\":12400,\"seed\":126,\"texture_prepare_usec\":12400,\"two_draw_callback_wait_usec\":26300,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":18,\"payload_bytes\":8388608,\"payload_prepare_usec\":15500,\"seed\":145,\"texture_prepare_usec\":15500,\"two_draw_callback_wait_usec\":56300,\"update_api_usec\":1300}],\"scope\":\"Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.\",\"side\":2048,\"viewport_size\":[128,128],\"warm_readback\":{\"bytes\":8388608,\"exact\":true,\"expected_sha256\":\"3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859\",\"format_conversion_used\":false,\"observed_format_enum\":3,\"observed_sha256\":\"3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859\",\"readback_and_equality_usec\":500900,\"readback_api_usec\":498200,\"requested_format\":\"RG8\",\"requested_format_enum\":3,\"scope\":\"Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals.\"},\"warmup\":[{\"image_prepare_usec\":0,\"ordinal\":0,\"payload_bytes\":8388608,\"payload_prepare_usec\":5900,\"seed\":54,\"texture_prepare_usec\":5900,\"two_draw_callback_wait_usec\":16500,\"update_api_usec\":4800},{\"image_prepare_usec\":100,\"ordinal\":1,\"payload_bytes\":8388608,\"payload_prepare_usec\":12600,\"seed\":73,\"texture_prepare_usec\":12700,\"two_draw_callback_wait_usec\":18600,\"update_api_usec\":1400},{\"image_prepare_usec\":0,\"ordinal\":2,\"payload_bytes\":8388608,\"payload_prepare_usec\":11700,\"seed\":92,\"texture_prepare_usec\":11700,\"two_draw_callback_wait_usec\":21400,\"update_api_usec\":1300}],\"warmup_count\":3}],\"web\":true}"
+    }
+  ],
+  "page_errors": [],
+  "request_failures": [],
+  "resource_sha256": {
+    "index.html": "bbfa0212018017a4d7b3d22ecba6a7ec6f357d8375f4dbdfcbc6b80fb0e444ac",
+    "index.pck": "0c0fc1a6e7bfd60695550667c28cbad898088c516975ffd1688f342fe1572f4d",
+    "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+    "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+    "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2"
+  },
+  "runner_sha256": "a4ff66b3c0dc220f0a447f3821adb3a045589da7c84dd821f249621526b99fe5",
+  "launch": {
+    "headless": true,
+    "args": [
+      "--no-sandbox",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browser_version": "141.0.7390.37",
+  "url": "http://127.0.0.1:40315/?frames=16&format=rg8",
+  "latest_original_receipt": {
+    "adapter": "WebKit WebGL",
+    "display_server": "web",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "ok": true,
+    "phase": "complete",
+    "renderer": "opengl3",
+    "schema": "cybersand-web-upload-lab-v1",
+    "scope": "Isolated Godot RG8 or RGBA8 ImageTexture creation/update API clocks. RG8 matches the product material-plane byte layout; synthetic payload preparation does not measure native rendering. No World, Rapier or simulation rate. CPU upload admission is not GPU completion. Cloud only.",
+    "source_manifest": {
+      "apparatus": "upload",
+      "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+      "candidate_checkout_head": "7aa12f4393c093304c96c2404069780439c3de67",
+      "candidate_local_delta_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_palette_changed_from_baseline": false,
+      "candidate_source_kind": "checkout_file",
+      "engine_runtime": {
+        "donor_application_source": "7aa12f4393c093304c96c2404069780439c3de67",
+        "donor_build_info_sha256": "597e2a38aa53e6eff8f96436ba3ae914d34b61025b314524aa97c02d3a509e34",
+        "files": {
+          "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+          "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+          "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+          "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+          "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+        },
+        "godot": "4.7.stable.official.5b4e0cb0f",
+        "scope": "Only the listed unchanged engine files were reused. No CyberSand native module, Rapier module, product PCK or evaluator acceptance is inherited."
+      },
+      "inputs": {
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 202,
+          "sha256": "51f09f777bf0ab5ff1aed30fc17588e32b0121594e25aad7562a3e069c0694d1"
+        },
+        "baseline.gdshader.txt": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "candidate.gdshader.txt": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "pack_render_lab.gd": {
+          "bytes": 2014,
+          "sha256": "d5711743a405be6dbad7bee3eb90ed9a95f403f2ef322363a3a651b17539b083"
+        },
+        "scripts/material_appearance_lut.gd": {
+          "bytes": 22597,
+          "sha256": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+        },
+        "tests/web_render_lab.gd": {
+          "bytes": 13022,
+          "sha256": "792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3"
+        },
+        "tests/web_upload_lab.gd": {
+          "bytes": 11017,
+          "sha256": "6128b484484cb2c607b81d8397acb2cbb016399fff4ffb01c531cac1eb8fc156"
+        }
+      },
+      "main_script": "tests/web_upload_lab.gd",
+      "schema": "cybersand-render-lab-source-v1",
+      "scope": "Exact isolated renderer or RG8/RGBA8 upload apparatus. The upload entry uses only its own script, not the retained palette/LUT inputs. No whole application/native runtime is built by this helper."
+    },
+    "terminal": true,
+    "upload_trials": [
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 500,
+          "image_prepare_usec": 100,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 40304640
+          },
+          "payload_prepare_usec": 1900,
+          "readback": {
+            "bytes": 524288,
+            "exact": true,
+            "expected_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "readback_and_equality_usec": 100900,
+            "readback_api_usec": 100200,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 39400
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 2200,
+            "median": 800,
+            "p95": 2200,
+            "p99": 2200
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 2200,
+            "median": 800,
+            "p95": 2200,
+            "p99": 2200
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 78700,
+            "median": 32550,
+            "p95": 78700,
+            "p99": 78700
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 700,
+            "median": 100,
+            "p95": 700,
+            "p99": 700
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 524288,
+        "pixels": 262144,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 111,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 32700,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 130,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 149,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 32400,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 168,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 34100,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 187,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 30500,
+            "update_api_usec": 700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 206,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 33000,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 225,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 0
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 244,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 31800,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 12,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 33200,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 31,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 32000,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 50,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 31400,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 14,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 69,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 31900,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 88,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 34600,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 107,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 40800,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 126,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 36100,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 2200,
+            "seed": 145,
+            "texture_prepare_usec": 2200,
+            "two_draw_callback_wait_usec": 78700,
+            "update_api_usec": 100
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 512,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 524288,
+          "exact": true,
+          "expected_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "readback_and_equality_usec": 457200,
+          "readback_api_usec": 457000,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 54,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 41600,
+            "update_api_usec": 500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 1,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 73,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 31700,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 92,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 30800,
+            "update_api_usec": 200
+          }
+        ],
+        "warmup_count": 3
+      },
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 4400,
+          "image_prepare_usec": 0,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 48365568
+          },
+          "payload_prepare_usec": 5200,
+          "readback": {
+            "bytes": 2097152,
+            "exact": true,
+            "expected_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "readback_and_equality_usec": 95900,
+            "readback_api_usec": 95400,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 19700
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 100,
+            "median": 0,
+            "p95": 100,
+            "p99": 100
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 7200,
+            "median": 3950,
+            "p95": 7200,
+            "p99": 7200
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 7200,
+            "median": 3950,
+            "p95": 7200,
+            "p99": 7200
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 32100,
+            "median": 28600,
+            "p95": 32100,
+            "p99": 32100
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 1300,
+            "median": 400,
+            "p95": 1300,
+            "p99": 1300
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 2097152,
+        "pixels": 1048576,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4900,
+            "seed": 111,
+            "texture_prepare_usec": 4900,
+            "two_draw_callback_wait_usec": 29100,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3200,
+            "seed": 130,
+            "texture_prepare_usec": 3200,
+            "two_draw_callback_wait_usec": 28100,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3200,
+            "seed": 149,
+            "texture_prepare_usec": 3200,
+            "two_draw_callback_wait_usec": 29600,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3100,
+            "seed": 168,
+            "texture_prepare_usec": 3100,
+            "two_draw_callback_wait_usec": 30300,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 6200,
+            "seed": 187,
+            "texture_prepare_usec": 6200,
+            "two_draw_callback_wait_usec": 27400,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4300,
+            "seed": 206,
+            "texture_prepare_usec": 4300,
+            "two_draw_callback_wait_usec": 28000,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3900,
+            "seed": 225,
+            "texture_prepare_usec": 3900,
+            "two_draw_callback_wait_usec": 28900,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 7200,
+            "seed": 244,
+            "texture_prepare_usec": 7200,
+            "two_draw_callback_wait_usec": 24500,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3300,
+            "seed": 12,
+            "texture_prepare_usec": 3300,
+            "two_draw_callback_wait_usec": 31200,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 2500,
+            "seed": 31,
+            "texture_prepare_usec": 2500,
+            "two_draw_callback_wait_usec": 30700,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5400,
+            "seed": 50,
+            "texture_prepare_usec": 5400,
+            "two_draw_callback_wait_usec": 28300,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 100,
+            "ordinal": 14,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4600,
+            "seed": 69,
+            "texture_prepare_usec": 4700,
+            "two_draw_callback_wait_usec": 25800,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3600,
+            "seed": 88,
+            "texture_prepare_usec": 3600,
+            "two_draw_callback_wait_usec": 31700,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4200,
+            "seed": 107,
+            "texture_prepare_usec": 4200,
+            "two_draw_callback_wait_usec": 26200,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 2600,
+            "seed": 126,
+            "texture_prepare_usec": 2600,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4000,
+            "seed": 145,
+            "texture_prepare_usec": 4000,
+            "two_draw_callback_wait_usec": 27400,
+            "update_api_usec": 300
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 1024,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 2097152,
+          "exact": true,
+          "expected_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "readback_and_equality_usec": 463400,
+          "readback_api_usec": 463000,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 1500,
+            "seed": 54,
+            "texture_prepare_usec": 1500,
+            "two_draw_callback_wait_usec": 10800,
+            "update_api_usec": 700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 1,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5100,
+            "seed": 73,
+            "texture_prepare_usec": 5100,
+            "two_draw_callback_wait_usec": 27200,
+            "update_api_usec": 1700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5000,
+            "seed": 92,
+            "texture_prepare_usec": 5000,
+            "two_draw_callback_wait_usec": 25500,
+            "update_api_usec": 400
+          }
+        ],
+        "warmup_count": 3
+      },
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 109707264
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 109707264
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 4700,
+          "image_prepare_usec": 0,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 91422720
+          },
+          "payload_prepare_usec": 10500,
+          "readback": {
+            "bytes": 8388608,
+            "exact": true,
+            "expected_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "readback_and_equality_usec": 165100,
+            "readback_api_usec": 163000,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 15200
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 25400,
+            "median": 14850,
+            "p95": 25400,
+            "p99": 25400
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 25400,
+            "median": 14850,
+            "p95": 25400,
+            "p99": 25400
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 56300,
+            "median": 16350,
+            "p95": 56300,
+            "p99": 56300
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 4400,
+            "median": 1400,
+            "p95": 4400,
+            "p99": 4400
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 8388608,
+        "pixels": 4194304,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 18700,
+            "seed": 111,
+            "texture_prepare_usec": 18700,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 4400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 22100,
+            "seed": 130,
+            "texture_prepare_usec": 22100,
+            "two_draw_callback_wait_usec": 19600,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20400,
+            "seed": 149,
+            "texture_prepare_usec": 20400,
+            "two_draw_callback_wait_usec": 14300,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13300,
+            "seed": 168,
+            "texture_prepare_usec": 13300,
+            "two_draw_callback_wait_usec": 15400,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20900,
+            "seed": 187,
+            "texture_prepare_usec": 20900,
+            "two_draw_callback_wait_usec": 10300,
+            "update_api_usec": 4300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13600,
+            "seed": 206,
+            "texture_prepare_usec": 13600,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 14200,
+            "seed": 225,
+            "texture_prepare_usec": 14200,
+            "two_draw_callback_wait_usec": 19200,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 25400,
+            "seed": 244,
+            "texture_prepare_usec": 25400,
+            "two_draw_callback_wait_usec": 10400,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13000,
+            "seed": 12,
+            "texture_prepare_usec": 13000,
+            "two_draw_callback_wait_usec": 16200,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13100,
+            "seed": 31,
+            "texture_prepare_usec": 13100,
+            "two_draw_callback_wait_usec": 14600,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 17800,
+            "seed": 50,
+            "texture_prepare_usec": 17800,
+            "two_draw_callback_wait_usec": 14700,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 14,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13500,
+            "seed": 69,
+            "texture_prepare_usec": 13500,
+            "two_draw_callback_wait_usec": 20300,
+            "update_api_usec": 2000
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20100,
+            "seed": 88,
+            "texture_prepare_usec": 20100,
+            "two_draw_callback_wait_usec": 9500,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12300,
+            "seed": 107,
+            "texture_prepare_usec": 12300,
+            "two_draw_callback_wait_usec": 18900,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12400,
+            "seed": 126,
+            "texture_prepare_usec": 12400,
+            "two_draw_callback_wait_usec": 26300,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 15500,
+            "seed": 145,
+            "texture_prepare_usec": 15500,
+            "two_draw_callback_wait_usec": 56300,
+            "update_api_usec": 1300
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 2048,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 8388608,
+          "exact": true,
+          "expected_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "readback_and_equality_usec": 500900,
+          "readback_api_usec": 498200,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 5900,
+            "seed": 54,
+            "texture_prepare_usec": 5900,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 4800
+          },
+          {
+            "image_prepare_usec": 100,
+            "ordinal": 1,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12600,
+            "seed": 73,
+            "texture_prepare_usec": 12700,
+            "two_draw_callback_wait_usec": 18600,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 11700,
+            "seed": 92,
+            "texture_prepare_usec": 11700,
+            "two_draw_callback_wait_usec": 21400,
+            "update_api_usec": 1300
+          }
+        ],
+        "warmup_count": 3
+      }
+    ],
+    "web": true
+  },
+  "result": {
+    "adapter": "WebKit WebGL",
+    "display_server": "web",
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "ok": true,
+    "phase": "complete",
+    "renderer": "opengl3",
+    "schema": "cybersand-web-upload-lab-v1",
+    "scope": "Isolated Godot RG8 or RGBA8 ImageTexture creation/update API clocks. RG8 matches the product material-plane byte layout; synthetic payload preparation does not measure native rendering. No World, Rapier or simulation rate. CPU upload admission is not GPU completion. Cloud only.",
+    "source_manifest": {
+      "apparatus": "upload",
+      "baseline_source": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+      "candidate_checkout_head": "7aa12f4393c093304c96c2404069780439c3de67",
+      "candidate_local_delta_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_palette_changed_from_baseline": false,
+      "candidate_source_kind": "checkout_file",
+      "engine_runtime": {
+        "donor_application_source": "7aa12f4393c093304c96c2404069780439c3de67",
+        "donor_build_info_sha256": "597e2a38aa53e6eff8f96436ba3ae914d34b61025b314524aa97c02d3a509e34",
+        "files": {
+          "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+          "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+          "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+          "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+          "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+        },
+        "godot": "4.7.stable.official.5b4e0cb0f",
+        "scope": "Only the listed unchanged engine files were reused. No CyberSand native module, Rapier module, product PCK or evaluator acceptance is inherited."
+      },
+      "inputs": {
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 202,
+          "sha256": "51f09f777bf0ab5ff1aed30fc17588e32b0121594e25aad7562a3e069c0694d1"
+        },
+        "baseline.gdshader.txt": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "candidate.gdshader.txt": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "pack_render_lab.gd": {
+          "bytes": 2014,
+          "sha256": "d5711743a405be6dbad7bee3eb90ed9a95f403f2ef322363a3a651b17539b083"
+        },
+        "scripts/material_appearance_lut.gd": {
+          "bytes": 22597,
+          "sha256": "1033dbe5e61e330578aa8a3bb2d3d7c98a8b7b4c42775b91d50b5a87fd443b0a"
+        },
+        "tests/web_render_lab.gd": {
+          "bytes": 13022,
+          "sha256": "792cce6feef3f11792bf2955e97519713e32a27c08e015bbcd48382b542f1ea3"
+        },
+        "tests/web_upload_lab.gd": {
+          "bytes": 11017,
+          "sha256": "6128b484484cb2c607b81d8397acb2cbb016399fff4ffb01c531cac1eb8fc156"
+        }
+      },
+      "main_script": "tests/web_upload_lab.gd",
+      "schema": "cybersand-render-lab-source-v1",
+      "scope": "Exact isolated renderer or RG8/RGBA8 upload apparatus. The upload entry uses only its own script, not the retained palette/LUT inputs. No whole application/native runtime is built by this helper."
+    },
+    "terminal": true,
+    "upload_trials": [
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 500,
+          "image_prepare_usec": 100,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 40304640
+          },
+          "payload_prepare_usec": 1900,
+          "readback": {
+            "bytes": 524288,
+            "exact": true,
+            "expected_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "6192eb8f622b83d9b0e530070edbb7c88e65f74afe74678fb65e504f309174ae",
+            "readback_and_equality_usec": 100900,
+            "readback_api_usec": 100200,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 39400
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 2200,
+            "median": 800,
+            "p95": 2200,
+            "p99": 2200
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 2200,
+            "median": 800,
+            "p95": 2200,
+            "p99": 2200
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 78700,
+            "median": 32550,
+            "p95": 78700,
+            "p99": 78700
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 700,
+            "median": 100,
+            "p95": 700,
+            "p99": 700
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 524288,
+        "pixels": 262144,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 111,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 32700,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 130,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 149,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 32400,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 168,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 34100,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 187,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 30500,
+            "update_api_usec": 700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 206,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 33000,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 225,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 0
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 244,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 31800,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 12,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 33200,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 31,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 32000,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 50,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 31400,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 14,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 69,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 31900,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 700,
+            "seed": 88,
+            "texture_prepare_usec": 700,
+            "two_draw_callback_wait_usec": 34600,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 107,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 40800,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 800,
+            "seed": 126,
+            "texture_prepare_usec": 800,
+            "two_draw_callback_wait_usec": 36100,
+            "update_api_usec": 100
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 2200,
+            "seed": 145,
+            "texture_prepare_usec": 2200,
+            "two_draw_callback_wait_usec": 78700,
+            "update_api_usec": 100
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 512,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 524288,
+          "exact": true,
+          "expected_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "b443d1c8bbdb626fd7e7a5cfb75472aa1fedcffcbfe90e83a636f75fde19896c",
+          "readback_and_equality_usec": 457200,
+          "readback_api_usec": 457000,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 54,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 41600,
+            "update_api_usec": 500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 1,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 600,
+            "seed": 73,
+            "texture_prepare_usec": 600,
+            "two_draw_callback_wait_usec": 31700,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 524288,
+            "payload_prepare_usec": 900,
+            "seed": 92,
+            "texture_prepare_usec": 900,
+            "two_draw_callback_wait_usec": 30800,
+            "update_api_usec": 200
+          }
+        ],
+        "warmup_count": 3
+      },
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 40304640
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 4400,
+          "image_prepare_usec": 0,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 48365568
+          },
+          "payload_prepare_usec": 5200,
+          "readback": {
+            "bytes": 2097152,
+            "exact": true,
+            "expected_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "98e664d88d5d1331141a13f1d8f5ddfeaac676358410ee6daf39e7d1cac0a530",
+            "readback_and_equality_usec": 95900,
+            "readback_api_usec": 95400,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 19700
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 100,
+            "median": 0,
+            "p95": 100,
+            "p99": 100
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 7200,
+            "median": 3950,
+            "p95": 7200,
+            "p99": 7200
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 7200,
+            "median": 3950,
+            "p95": 7200,
+            "p99": 7200
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 32100,
+            "median": 28600,
+            "p95": 32100,
+            "p99": 32100
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 1300,
+            "median": 400,
+            "p95": 1300,
+            "p99": 1300
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 2097152,
+        "pixels": 1048576,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4900,
+            "seed": 111,
+            "texture_prepare_usec": 4900,
+            "two_draw_callback_wait_usec": 29100,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3200,
+            "seed": 130,
+            "texture_prepare_usec": 3200,
+            "two_draw_callback_wait_usec": 28100,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3200,
+            "seed": 149,
+            "texture_prepare_usec": 3200,
+            "two_draw_callback_wait_usec": 29600,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3100,
+            "seed": 168,
+            "texture_prepare_usec": 3100,
+            "two_draw_callback_wait_usec": 30300,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 6200,
+            "seed": 187,
+            "texture_prepare_usec": 6200,
+            "two_draw_callback_wait_usec": 27400,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4300,
+            "seed": 206,
+            "texture_prepare_usec": 4300,
+            "two_draw_callback_wait_usec": 28000,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3900,
+            "seed": 225,
+            "texture_prepare_usec": 3900,
+            "two_draw_callback_wait_usec": 28900,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 7200,
+            "seed": 244,
+            "texture_prepare_usec": 7200,
+            "two_draw_callback_wait_usec": 24500,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3300,
+            "seed": 12,
+            "texture_prepare_usec": 3300,
+            "two_draw_callback_wait_usec": 31200,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 2500,
+            "seed": 31,
+            "texture_prepare_usec": 2500,
+            "two_draw_callback_wait_usec": 30700,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5400,
+            "seed": 50,
+            "texture_prepare_usec": 5400,
+            "two_draw_callback_wait_usec": 28300,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 100,
+            "ordinal": 14,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4600,
+            "seed": 69,
+            "texture_prepare_usec": 4700,
+            "two_draw_callback_wait_usec": 25800,
+            "update_api_usec": 200
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 3600,
+            "seed": 88,
+            "texture_prepare_usec": 3600,
+            "two_draw_callback_wait_usec": 31700,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4200,
+            "seed": 107,
+            "texture_prepare_usec": 4200,
+            "two_draw_callback_wait_usec": 26200,
+            "update_api_usec": 400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 2600,
+            "seed": 126,
+            "texture_prepare_usec": 2600,
+            "two_draw_callback_wait_usec": 32100,
+            "update_api_usec": 300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 4000,
+            "seed": 145,
+            "texture_prepare_usec": 4000,
+            "two_draw_callback_wait_usec": 27400,
+            "update_api_usec": 300
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 1024,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 2097152,
+          "exact": true,
+          "expected_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "8e0abf8eda8549f6dc3b8835c7f00bb46777a6ad7ba3cb3ec53897d4724c6b31",
+          "readback_and_equality_usec": 463400,
+          "readback_api_usec": 463000,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 1500,
+            "seed": 54,
+            "texture_prepare_usec": 1500,
+            "two_draw_callback_wait_usec": 10800,
+            "update_api_usec": 700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 1,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5100,
+            "seed": 73,
+            "texture_prepare_usec": 5100,
+            "two_draw_callback_wait_usec": 27200,
+            "update_api_usec": 1700
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 2097152,
+            "payload_prepare_usec": 5000,
+            "seed": 92,
+            "texture_prepare_usec": 5000,
+            "two_draw_callback_wait_usec": 25500,
+            "update_api_usec": 400
+          }
+        ],
+        "warmup_count": 3
+      },
+      {
+        "after_retirement": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 109707264
+        },
+        "after_uploads": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 109707264
+        },
+        "before": {
+          "godot_static_bytes": null,
+          "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+          "wasm_linear_capacity_bytes": 58064896
+        },
+        "channels": 2,
+        "cold": {
+          "create_texture_api_usec": 4700,
+          "image_prepare_usec": 0,
+          "memory": {
+            "godot_static_bytes": null,
+            "scope": "Godot tracked allocations and WASM addressable capacity only; no native live-use, physical commitment, GPU residency or process RSS claim",
+            "wasm_linear_capacity_bytes": 91422720
+          },
+          "payload_prepare_usec": 10500,
+          "readback": {
+            "bytes": 8388608,
+            "exact": true,
+            "expected_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "format_conversion_used": false,
+            "observed_format_enum": 3,
+            "observed_sha256": "31fa17d42c08360b75dd666f5661efa39d456573f946b511e63ad0c5ad834141",
+            "readback_and_equality_usec": 165100,
+            "readback_api_usec": 163000,
+            "requested_format": "RG8",
+            "requested_format_enum": 3,
+            "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+          },
+          "surface_and_two_callbacks_usec": 15200
+        },
+        "distribution_usec": {
+          "image_prepare_usec": {
+            "count": 16,
+            "max": 0,
+            "median": 0,
+            "p95": 0,
+            "p99": 0
+          },
+          "payload_prepare_usec": {
+            "count": 16,
+            "max": 25400,
+            "median": 14850,
+            "p95": 25400,
+            "p99": 25400
+          },
+          "texture_prepare_usec": {
+            "count": 16,
+            "max": 25400,
+            "median": 14850,
+            "p95": 25400,
+            "p99": 25400
+          },
+          "two_draw_callback_wait_usec": {
+            "count": 16,
+            "max": 56300,
+            "median": 16350,
+            "p95": 56300,
+            "p99": 56300
+          },
+          "update_api_usec": {
+            "count": 16,
+            "max": 4400,
+            "median": 1400,
+            "p95": 4400,
+            "p99": 4400
+          }
+        },
+        "format": "RG8",
+        "measured_count": 16,
+        "ok": true,
+        "payload_bytes": 8388608,
+        "pixels": 4194304,
+        "samples": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 3,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 18700,
+            "seed": 111,
+            "texture_prepare_usec": 18700,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 4400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 4,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 22100,
+            "seed": 130,
+            "texture_prepare_usec": 22100,
+            "two_draw_callback_wait_usec": 19600,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 5,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20400,
+            "seed": 149,
+            "texture_prepare_usec": 20400,
+            "two_draw_callback_wait_usec": 14300,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 6,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13300,
+            "seed": 168,
+            "texture_prepare_usec": 13300,
+            "two_draw_callback_wait_usec": 15400,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 7,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20900,
+            "seed": 187,
+            "texture_prepare_usec": 20900,
+            "two_draw_callback_wait_usec": 10300,
+            "update_api_usec": 4300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 8,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13600,
+            "seed": 206,
+            "texture_prepare_usec": 13600,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 9,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 14200,
+            "seed": 225,
+            "texture_prepare_usec": 14200,
+            "two_draw_callback_wait_usec": 19200,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 10,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 25400,
+            "seed": 244,
+            "texture_prepare_usec": 25400,
+            "two_draw_callback_wait_usec": 10400,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 11,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13000,
+            "seed": 12,
+            "texture_prepare_usec": 13000,
+            "two_draw_callback_wait_usec": 16200,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 12,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13100,
+            "seed": 31,
+            "texture_prepare_usec": 13100,
+            "two_draw_callback_wait_usec": 14600,
+            "update_api_usec": 1300
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 13,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 17800,
+            "seed": 50,
+            "texture_prepare_usec": 17800,
+            "two_draw_callback_wait_usec": 14700,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 14,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 13500,
+            "seed": 69,
+            "texture_prepare_usec": 13500,
+            "two_draw_callback_wait_usec": 20300,
+            "update_api_usec": 2000
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 15,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 20100,
+            "seed": 88,
+            "texture_prepare_usec": 20100,
+            "two_draw_callback_wait_usec": 9500,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 16,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12300,
+            "seed": 107,
+            "texture_prepare_usec": 12300,
+            "two_draw_callback_wait_usec": 18900,
+            "update_api_usec": 1500
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 17,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12400,
+            "seed": 126,
+            "texture_prepare_usec": 12400,
+            "two_draw_callback_wait_usec": 26300,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 18,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 15500,
+            "seed": 145,
+            "texture_prepare_usec": 15500,
+            "two_draw_callback_wait_usec": 56300,
+            "update_api_usec": 1300
+          }
+        ],
+        "scope": "Fresh ImageTexture per extent; warm updates reuse one Image and texture with new synthetic known payloads. RG8 is the product's 2-byte/cell format; RGBA8 is a 4-byte/pixel control. Two draw callbacks separate updates without certifying GPU completion.",
+        "side": 2048,
+        "viewport_size": [
+          128,
+          128
+        ],
+        "warm_readback": {
+          "bytes": 8388608,
+          "exact": true,
+          "expected_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "format_conversion_used": false,
+          "observed_format_enum": 3,
+          "observed_sha256": "3c2b9e901b796f7208f3587d86d1644e5c44aee5d21dd0cf234f90f13c1e9859",
+          "readback_and_equality_usec": 500900,
+          "readback_api_usec": 498200,
+          "requested_format": "RG8",
+          "requested_format_enum": 3,
+          "scope": "Actual texture.get_image readback API can block for prior GPU work. Its elapsed time is separate from upload admission and frame waits; equality/hashing are outside measured upload intervals."
+        },
+        "warmup": [
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 0,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 5900,
+            "seed": 54,
+            "texture_prepare_usec": 5900,
+            "two_draw_callback_wait_usec": 16500,
+            "update_api_usec": 4800
+          },
+          {
+            "image_prepare_usec": 100,
+            "ordinal": 1,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 12600,
+            "seed": 73,
+            "texture_prepare_usec": 12700,
+            "two_draw_callback_wait_usec": 18600,
+            "update_api_usec": 1400
+          },
+          {
+            "image_prepare_usec": 0,
+            "ordinal": 2,
+            "payload_bytes": 8388608,
+            "payload_prepare_usec": 11700,
+            "seed": 92,
+            "texture_prepare_usec": 11700,
+            "two_draw_callback_wait_usec": 21400,
+            "update_api_usec": 1300
+          }
+        ],
+        "warmup_count": 3
+      }
+    ],
+    "web": true
+  },
+  "startup": {
+    "scope": "Isolated renderer; no simulation or product evaluator"
+  },
+  "browser_observations": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "hardware_concurrency": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "wasm_linear_capacity_bytes": 109707264,
+    "scope": "WASM linear capacity is not native live bytes or process RSS; renderer identity is browser-reported"
+  },
+  "elapsed_seconds": 6.362637163,
+  "loadavg_after": "4.85 2.52 1.02 7/348 3463"
+}

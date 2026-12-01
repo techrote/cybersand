@@ -1,0 +1,190 @@
+{
+  "schema": "cybersand-envelope-figure-v1",
+  "source_commit": "7aa12f4393c093304c96c2404069780439c3de67",
+  "run_id": 46559615117,
+  "inputs": {
+    "compat": {
+      "artifact_id": 15445712990,
+      "relative_path": "web-performance-build-compat-7aa12f4393c093304c96c2404069780439c3de67-1/cybersand/cybersand/build/phase-summary/campaign-05.json",
+      "sha256": "0e35fc28dbc4dbdea93a69bfc9ddce8b8e3a1d663efcab73ad9c2dcd96d468bc"
+    },
+    "threaded": {
+      "artifact_id": 15445388829,
+      "relative_path": "web-performance-build-threaded-7aa12f4393c093304c96c2404069780439c3de67-1/cybersand/cybersand/build/phase-summary/campaign-02.json",
+      "sha256": "88ac93c508fa7146509ad4909933add0fdb938f6c1560c8976f2830a8703a1e7"
+    }
+  },
+  "scope": "Within-profile descriptive p50s from original hosted summaries; distinct hosts across panels. No browser/GPU/owner hardware inference. Cold first-tick p50 uses two repetitions and excludes construction.",
+  "workers": [
+    {
+      "fixture": "wave512",
+      "label": "Wave512",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        9.63072,
+        5.996032,
+        5.464576,
+        5.907968
+      ]
+    },
+    {
+      "fixture": "representative1024",
+      "label": "Mixed1024",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        74.045952,
+        41.61152,
+        34.500608,
+        35.642112
+      ]
+    },
+    {
+      "fixture": "dense2048",
+      "label": "Dense2048",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        322.501632,
+        172.207104,
+        146.660096,
+        147.481856
+      ]
+    },
+    {
+      "fixture": "current-mixed1024",
+      "label": "Current1024",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        14.475008,
+        8.003584,
+        7.504384,
+        7.665152
+      ]
+    },
+    {
+      "fixture": "near-empty512",
+      "label": "Near-empty512",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        1.514496,
+        1.160704,
+        1.398528,
+        1.510144
+      ]
+    },
+    {
+      "fixture": "sparse2048",
+      "label": "Sparse2048",
+      "worker_counts": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "tick_p50_ms": [
+        2.925312,
+        2.041856,
+        2.176,
+        2.33088
+      ]
+    }
+  ],
+  "cold_warm": [
+    {
+      "fixture": "empty512",
+      "label": "Empty512",
+      "cold_first_tick_p50_ms": 14.39347,
+      "warm_tick_p50_ms": 0.00617,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    },
+    {
+      "fixture": "near-empty512",
+      "label": "Near-empty512",
+      "cold_first_tick_p50_ms": 22.214905,
+      "warm_tick_p50_ms": 1.220098,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    },
+    {
+      "fixture": "wave512",
+      "label": "Wave512",
+      "cold_first_tick_p50_ms": 28.062078,
+      "warm_tick_p50_ms": 7.102394,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    },
+    {
+      "fixture": "current-mixed1024",
+      "label": "Current1024",
+      "cold_first_tick_p50_ms": 28.640695,
+      "warm_tick_p50_ms": 10.010609,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    },
+    {
+      "fixture": "representative1024",
+      "label": "Mixed1024",
+      "cold_first_tick_p50_ms": 70.118535,
+      "warm_tick_p50_ms": 59.666828,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    },
+    {
+      "fixture": "sparse2048",
+      "label": "Sparse2048",
+      "cold_first_tick_p50_ms": 132.882094,
+      "warm_tick_p50_ms": 2.313687,
+      "warmup": 100,
+      "measured_ticks_per_repeat": 60,
+      "repeats": 2
+    },
+    {
+      "fixture": "dense2048",
+      "label": "Dense2048",
+      "cold_first_tick_p50_ms": 306.827914,
+      "warm_tick_p50_ms": 254.84742,
+      "warmup": 4,
+      "measured_ticks_per_repeat": 16,
+      "repeats": 2
+    },
+    {
+      "fixture": "resting1024",
+      "label": "Resting1024",
+      "cold_first_tick_p50_ms": 52.785077,
+      "warm_tick_p50_ms": 0.007605,
+      "warmup": 200,
+      "measured_ticks_per_repeat": 120,
+      "repeats": 2
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "schema": "cybersand-render-memory-original-receipt-manifest-v1",
+  "source_commit": "7aa12f4393c093304c96c2404069780439c3de67",
+  "run_id": 46559615117,
+  "scope": "Original bytes copied from immutable run artifacts; all copied files and 36 individual sample files verified. No rerun or reconstructed raw sample files. Artifact ZIP digests remain the integration commander-verified download identities.",
+  "artifacts": [
+    {
+      "id": 15445914386,
+      "name": "web-performance-renderer-7aa12f4393c093304c96c2404069780439c3de67-1",
+      "size_in_bytes": 37012,
+      "digest": "sha256:f5e979406efee64f565fdd39025a2cff71c48cb7ae2c5aa979b8735da901757e",
+      "created_at": "2026-12-01T02:34:49Z",
+      "expires_at": "2027-03-01T02:15:00Z",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15445914386/zip",
+      "ui_url": "https://github.com/techrote/cybersand/actions/runs/46559615117/artifacts/15445914386",
+      "source_commit": "7aa12f4393c093304c96c2404069780439c3de67"
+    },
+    {
+      "id": 15445928709,
+      "name": "web-performance-memory-compat-7aa12f4393c093304c96c2404069780439c3de67-1",
+      "size_in_bytes": 232571,
+      "digest": "sha256:7404230097df08409c2f74d79df67db4a86b769c80fa3720230e0664477bc8c0",
+      "created_at": "2026-12-01T02:31:32Z",
+      "expires_at": "2027-03-01T02:15:00Z",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15445928709/zip",
+      "ui_url": "https://github.com/techrote/cybersand/actions/runs/46559615117/artifacts/15445928709",
+      "source_commit": "7aa12f4393c093304c96c2404069780439c3de67"
+    },
+    {
+      "id": 15445649176,
+      "name": "web-performance-memory-threaded-7aa12f4393c093304c96c2404069780439c3de67-1",
+      "size_in_bytes": 233623,
+      "digest": "sha256:a0dc12d0d60b62d79cf31e68078a6018bba6c3e1360691ffde6a32d1aef08c65",
+      "created_at": "2026-12-01T02:31:31Z",
+      "expires_at": "2027-03-01T02:15:00Z",
+      "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15445649176/zip",
+      "ui_url": "https://github.com/techrote/cybersand/actions/runs/46559615117/artifacts/15445649176",
+      "source_commit": "7aa12f4393c093304c96c2404069780439c3de67"
+    }
+  ],
+  "files": [
+    {
+      "path": "render-receipts/hosted-7aa/original-memory-compat-report.json",
+      "sha256": "2a305a61e52f2f54a45060d5f59101091c4c781de51197b2c8a413e76b5d7a1f",
+      "bytes": 221224,
+      "artifact_id": 15445928709,
+      "artifact_entry": "report.json"
+    },
+    {
+      "path": "render-receipts/hosted-7aa/original-memory-compat-terminal.json",
+      "sha256": "448b0c7e0055802c84639ba3d2a8d6e85963f27c1471b24a3011b50253508e3f",
+      "bytes": 178845,
+      "artifact_id": 15445928709,
+      "artifact_entry": "terminal-original.json"
+    },
+    {
+      "path": "render-receipts/hosted-7aa/original-memory-threaded-report.json",
+      "sha256": "60ece6b74495bc3ed241b220102740766f3df13902d1d65bbf9001d7a0593037",
+      "bytes": 221204,
+      "artifact_id": 15445649176,
+      "artifact_entry": "report.json"
+    },
+    {
+      "path": "render-receipts/hosted-7aa/original-memory-threaded-terminal.json",
+      "sha256": "b3c3c39945d58734e1afeee88e6d0b8a1c81ec9ce95689a433662d364fe0399f",
+      "bytes": 178977,
+      "artifact_id": 15445649176,
+      "artifact_entry": "terminal-original.json"
+    },
+    {
+      "path": "render-receipts/hosted-7aa/original-renderer-report.json",
+      "sha256": "9b0029dc93a4d20754b8158033f1e300a05fdeba9e1ae10ded1aeb2761b77c1c",
+      "bytes": 194845,
+      "artifact_id": 15445914386,
+      "artifact_entry": "render-lab/report.json"
+    },
+    {
+      "path": "render-receipts/hosted-7aa/original-upload-report.json",
+      "sha256": "eeb5450b597c20e561a54edaabddfce198a103c981a8045a5a0df46743dae206",
+      "bytes": 97924,
+      "artifact_id": 15445914386,
+      "artifact_entry": "upload-lab/report.json"
+    }
+  ],
+  "checks": [
+    {
+      "name": "compat-sealed-source",
+      "ok": true
+    },
+    {
+      "name": "compat-terminal-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-embedded-source-manifest-binding",
+      "ok": true
+    },
+    {
+      "name": "compat-host-checks-pass",
+      "ok": true
+    },
+    {
+      "name": "compat-complete-original-samples",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/001.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/001.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/002.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/002.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/003.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/003.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/004.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/004.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/005.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/005.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/006.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/006.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/007.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/007.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/008.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/008.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/009.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/009.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/010.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/010.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/011.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/011.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/012.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/012.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/013.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/013.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/014.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/014.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/015.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/015.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/016.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/016.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/017.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/017.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/018.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "compat-samples/018.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "compat-workers-match-resolution",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-memory-compat-report.json",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-memory-compat-terminal.json",
+      "ok": true
+    },
+    {
+      "name": "threaded-sealed-source",
+      "ok": true
+    },
+    {
+      "name": "threaded-terminal-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-embedded-source-manifest-binding",
+      "ok": true
+    },
+    {
+      "name": "threaded-host-checks-pass",
+      "ok": true
+    },
+    {
+      "name": "threaded-complete-original-samples",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/001.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/001.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/002.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/002.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/003.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/003.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/004.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/004.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/005.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/005.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/006.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/006.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/007.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/007.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/008.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/008.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/009.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/009.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/010.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/010.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/011.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/011.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/012.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/012.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/013.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/013.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/014.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/014.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/015.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/015.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/016.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/016.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/017.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/017.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/018.json-original-hash",
+      "ok": true
+    },
+    {
+      "name": "threaded-samples/018.json-terminal-equality",
+      "ok": true
+    },
+    {
+      "name": "threaded-workers-match-resolution",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-memory-threaded-report.json",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-memory-threaded-terminal.json",
+      "ok": true
+    },
+    {
+      "name": "renderer-full-original-status",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-renderer-report.json",
+      "ok": true
+    },
+    {
+      "name": "renderer-full-parity-exact",
+      "ok": true
+    },
+    {
+      "name": "renderer-distinct-raster-count",
+      "ok": true
+    },
+    {
+      "name": "renderer-full-count",
+      "ok": true
+    },
+    {
+      "name": "upload-full-original-status",
+      "ok": true
+    },
+    {
+      "name": "retained-original-byte-identical-original-upload-report.json",
+      "ok": true
+    },
+    {
+      "name": "upload-all-readbacks-exact",
+      "ok": true
+    }
+  ]
+}

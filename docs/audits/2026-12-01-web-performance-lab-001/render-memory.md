@@ -10,6 +10,14 @@ related-documents: [../../operations/web-performance-lab.md, render-memory-summa
 
 # Renderer and memory investigation
 
+**Hosted follow-up:** Source `7aa12f4393c093304c96c2404069780439c3de67`
+subsequently completed 23 Web pixel comparisons, 24 draw timing arms,
+RG8 upload at 512/1024/2048, and 18 replacements in each native Web profile.
+The [hosted results and source-bound receipts](hosted-7aa-render-memory.md)
+update the pending hosted qualifications below. The shader remains on hold.
+The following local and partial-run results remain retained as historical
+evidence and are not replaced by the later run.
+
 **Research / Draft-HOLD. The shader candidate is not promoted.** Exact raster
 comparisons passed on native software OpenGL and actual Chromium WebGL2.
 Timing evidence is mixed, and the longer Web experiment crashed after seven

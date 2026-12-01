@@ -1,0 +1,4357 @@
+{
+  "after_all_retired": {
+    "godot_static_bytes": null,
+    "raw_observation": {
+      "godot_static_bytes": 0,
+      "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+      "wasm_linear_capacity_bytes": 466223104,
+      "wasm_linear_limit_bytes": 2147483648
+    },
+    "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+    "wasm_linear_capacity_bytes": 466223104,
+    "wasm_linear_limit_bytes": 2147483648
+  },
+  "before": {
+    "godot_static_bytes": null,
+    "raw_observation": {
+      "godot_static_bytes": 0,
+      "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+      "wasm_linear_capacity_bytes": 120586240,
+      "wasm_linear_limit_bytes": 2147483648
+    },
+    "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+    "wasm_linear_capacity_bytes": 120586240,
+    "wasm_linear_limit_bytes": 2147483648
+  },
+  "cancelled": false,
+  "completed_samples": 18,
+  "expected_samples": 18,
+  "failures": [],
+  "largest_sample_identity": {
+    "round": 0,
+    "side": 2048,
+    "wave": true
+  },
+  "largest_sample_wall_usec": 520955,
+  "ok": true,
+  "progress": {
+    "phase": "complete"
+  },
+  "progress_publication_usec": 48150,
+  "progress_publications": 40,
+  "requested_rounds": 3,
+  "retired_memory_change": {
+    "comparison": "last complete round retirement minus first complete round retirement",
+    "godot_static_bytes_delta": null,
+    "scope": "Trend only. Godot allocations include intentionally retained sample receipts. Reuse/fragmentation/cache growth remain possible; no leak verdict.",
+    "wasm_linear_capacity_bytes_delta": 0,
+    "wasm_linear_limit_bytes_delta": 0
+  },
+  "rounds": [
+    {
+      "complete": true,
+      "completed_samples": 6,
+      "intentionally_retained_sample_receipts": 6,
+      "retired": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "round": 0,
+      "round_wall_usec": 1935805
+    },
+    {
+      "complete": true,
+      "completed_samples": 6,
+      "intentionally_retained_sample_receipts": 12,
+      "retired": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "round": 1,
+      "round_wall_usec": 1482805
+    },
+    {
+      "complete": true,
+      "completed_samples": 6,
+      "intentionally_retained_sample_receipts": 18,
+      "retired": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "round": 2,
+      "round_wall_usec": 1482955
+    }
+  ],
+  "samples": [
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 144703488,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 144703488,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 120586240,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 120586240,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 46700,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 96315,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 391130,
+      "temperature": "first_pass",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 4.78,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 173670400,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 173670400,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 23420,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 153490,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 241980,
+      "temperature": "first_pass",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 2.845,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 208404480,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 208404480,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 14055,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 273165,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 351900,
+      "temperature": "first_pass",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 2.3,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 15715,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 83970,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 174580,
+      "temperature": "first_pass",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 16,
+        "last_tasks": 8,
+        "maximum_participants": 1,
+        "native_tick_ms": 9.135,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.00333333333333333,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 7885368,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 13510,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 133880,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 226675,
+      "temperature": "first_pass",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 64,
+        "last_tasks": 16,
+        "maximum_participants": 1,
+        "native_tick_ms": 16.73,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.00333333333333333,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 21795384,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 388497408,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 388497408,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 19005,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 321790,
+      "render_channels": 2,
+      "round": 0,
+      "sample_wall_usec": 520955,
+      "temperature": "first_pass",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 256,
+        "last_tasks": 32,
+        "maximum_participants": 1,
+        "native_tick_ms": 28.885,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.005,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 70383032,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 12850,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 68135,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 133535,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 1.97,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 15475,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 99415,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 163320,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 2.16,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 12965,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 202420,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 269920,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 2.59,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 15885,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 88130,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 159190,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 16,
+        "last_tasks": 8,
+        "maximum_participants": 1,
+        "native_tick_ms": 9.855,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 7885368,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 11375,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 136120,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 228495,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 64,
+        "last_tasks": 16,
+        "maximum_participants": 1,
+        "native_tick_ms": 14.61,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.00166666666666667,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 21795384,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 11340,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 320945,
+      "render_channels": 2,
+      "round": 1,
+      "sample_wall_usec": 496720,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 256,
+        "last_tasks": 32,
+        "maximum_participants": 1,
+        "native_tick_ms": 28.585,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 70383032,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 13405,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 64215,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 132995,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 1.595,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 11245,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 96565,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 164480,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 1.96,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 18075,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7263,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          10,
+          9,
+          11,
+          10
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 86,
+          "active_chunks": 8,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2401,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 40,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2889,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 198470,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 268805,
+      "temperature": "repeated_replacement",
+      "wave": false,
+      "wave_status": {
+        "active_chunks": 8,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": false,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": false,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 0,
+        "last_tasks": 0,
+        "maximum_participants": 0,
+        "native_tick_ms": 2.095,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 0,
+          "calm": 512,
+          "calm_damp_shift": 3,
+          "coast": 16,
+          "damp_shift": 7,
+          "deep_gain": 0,
+          "empty_pour_shift": 2,
+          "floor_gain": 0,
+          "flow_share_shift": 1,
+          "flux_smoothing": 0,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 30,
+          "stick": 512,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": true,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 0,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 0,
+          "deep_draw": 0,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 64,
+          "draw_head": 255,
+          "enabled": false,
+          "fall": 3,
+          "falling_cells": 0,
+          "falling_units": 0,
+          "full_face": false,
+          "in_flight_units": 0,
+          "launch_budget": 256,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": false,
+          "parcels_capacity": 0,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 0,
+          "share_shift": 1,
+          "sheet_rate": 0,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 0,
+        "substeps": 1,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 0,
+        "transport_configured": true,
+        "version": 2,
+        "water_cells": 840,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 11620,
+      "extent": [
+        512,
+        512
+      ],
+      "full_render_bytes": 524288,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 5907456,
+          "resident_chunks": 36,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 87705,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 145940,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 36,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(512, 512)",
+        "healthy": true,
+        "last_solved_chunks": 16,
+        "last_tasks": 8,
+        "maximum_participants": 1,
+        "native_tick_ms": 9.705,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 5907456,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.00333333333333333,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 7885368,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 12825,
+      "extent": [
+        1024,
+        1024
+      ],
+      "full_render_bytes": 2097152,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 128,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 128,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 16409600,
+          "resident_chunks": 100,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 136910,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 231595,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 100,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(1024, 1024)",
+        "healthy": true,
+        "last_solved_chunks": 64,
+        "last_tasks": 16,
+        "maximum_participants": 1,
+        "native_tick_ms": 14.845,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 16409600,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0.00333333333333333,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 21795384,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    },
+    {
+      "after_commit": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_default_constructor": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_native_render_copy": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "after_retirement": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "before": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "candidate_and_predecessor_live": {
+        "godot_static_bytes": null,
+        "raw_observation": {
+          "godot_static_bytes": 0,
+          "scope": "Godot tracked allocations and WebAssembly linear capacity; neither is process RSS or total native live allocation",
+          "wasm_linear_capacity_bytes": 466223104,
+          "wasm_linear_limit_bytes": 2147483648
+        },
+        "scope": "Positive whole-byte observations only. Missing, zero, negative, fractional or non-finite counters are unavailable (null), never zero allocation. Godot tracked bytes exclude native/browser/driver allocations; WASM linear capacity is not physical committed/resident memory or live use.",
+        "wasm_linear_capacity_bytes": 466223104,
+        "wasm_linear_limit_bytes": 2147483648
+      },
+      "completed_ticks": 3,
+      "default_1024_constructor_usec": 13660,
+      "extent": [
+        2048,
+        2048
+      ],
+      "full_render_bytes": 8388608,
+      "moves": 7975,
+      "native_statistics": {
+        "completed_tick": 3,
+        "limits": {
+          "active_chunks": 324,
+          "active_cores": 1024,
+          "deferred_events": 1024,
+          "maximum_chunks": 324,
+          "maximum_explosion_radius": 64
+        },
+        "ok": true,
+        "phase_jobs_last_tick": [
+          9,
+          9,
+          11,
+          9
+        ],
+        "scope": "completed native tick counts and current storage; worker_threads_observed is maximum distinct task-claiming participants in one dispatch, not utilization",
+        "unavailable": [
+          "total heap allocations",
+          "per-worker utilization",
+          "per-worker time share",
+          "pending queue occupancy/high-water",
+          "per-cell sleeping status"
+        ],
+        "values": {
+          "active_blocks_after": 70,
+          "active_chunks": 7,
+          "chunk_allocations": 0,
+          "deferred_events_processed": 0,
+          "moved_cells": 2777,
+          "resident_cell_bytes": 53167104,
+          "resident_chunks": 324,
+          "scheduled_cores": 38,
+          "temperature_field_allocations": 0,
+          "visited_cells": 2049,
+          "worker_threads_observed": 1
+        }
+      },
+      "ok": true,
+      "prepare_usec": 311860,
+      "render_channels": 2,
+      "round": 2,
+      "sample_wall_usec": 520280,
+      "temperature": "repeated_replacement",
+      "wave": true,
+      "wave_status": {
+        "active_chunks": 7,
+        "capacity_refusals": 0,
+        "chunks": 324,
+        "completed_tick": 3,
+        "construction_options": {
+          "pressure_gas_compartment_capacity": 1024,
+          "workbench_ballistic": true,
+          "workbench_face_budget": 48,
+          "workbench_face_min_height": 6,
+          "workbench_face_period": 3,
+          "workbench_face_release": false,
+          "workbench_face_speed": 192,
+          "workbench_fine_cores": false,
+          "workbench_inertial_signed": false
+        },
+        "enabled": true,
+        "extent": "(2048, 2048)",
+        "healthy": true,
+        "last_solved_chunks": 256,
+        "last_tasks": 32,
+        "maximum_participants": 1,
+        "native_tick_ms": 32.495,
+        "parameters": {
+          "active_rows": 32,
+          "adhesion_shift": 1,
+          "body_push": 256,
+          "body_push_by_mass": 1,
+          "calm": 128,
+          "calm_damp_shift": 8,
+          "coast": 32,
+          "damp_shift": 16,
+          "deep_gain": 32,
+          "empty_pour_shift": 2,
+          "floor_gain": 1024,
+          "flow_share_shift": 1,
+          "flux_smoothing": 16,
+          "gain": 32,
+          "gain_confined": 4,
+          "level_shift": 3,
+          "maximum_mass": 32000,
+          "rest_head": 1,
+          "sleep_after": 90,
+          "stick": 128,
+          "stiffness": 256,
+          "wake_peak": 1
+        },
+        "physical_save_supported": false,
+        "pressure_gas_compartment_capacity": 1024,
+        "resident_cell_bytes": 53167104,
+        "rounds": 6,
+        "scheduling_core_size": 64,
+        "session_generation": 2,
+        "spill": {
+          "blobs": 1,
+          "coyote_ticks": 4,
+          "deep_draw": 64,
+          "deferred_deposits": 0,
+          "deposited_units": 0,
+          "draw": 127,
+          "draw_head": 255,
+          "enabled": true,
+          "fall": 3,
+          "falling_cells": 900,
+          "falling_units": 214200,
+          "full_face": true,
+          "in_flight_units": 0,
+          "launch_budget": 128,
+          "launch_capacity_skips": 0,
+          "launch_deferrals": 0,
+          "launch_min": 16,
+          "launch_ms_per_tick": 0,
+          "launch_refusals": 0,
+          "launch_speed": 256,
+          "launched_parcels": 0,
+          "launched_units": 0,
+          "parcel_advance_ms": 0,
+          "parcels": true,
+          "parcels_capacity": 4096,
+          "parcels_live": 0,
+          "parcels_peak": 0,
+          "relief_units": 1635,
+          "share_shift": 1,
+          "sheet_rate": 64,
+          "spill_faces": 0,
+          "spill_units": 0,
+          "stream": 128,
+          "stream_draw": 0,
+          "stream_share": 0
+        },
+        "storage_bytes": 70383032,
+        "substeps": 2,
+        "task_completion": {
+          "completed_dispatches": 0,
+          "completed_tasks": 0,
+          "mode": "all_workers",
+          "schema": "PUBPRES-TASK-COMPLETION-V1"
+        },
+        "ticks": 3,
+        "transport_configured": false,
+        "version": 2,
+        "water_cells": 900,
+        "water_quantity": "214200",
+        "workers_observed": 1,
+        "workers_requested": 1
+      },
+      "workers": 1
+    }
+  ],
+  "scheduling_scope": "Cancellation and the 600-second budget are checked between logical samples. Each sample includes three native ticks separated by process-frame yields, and atomic constructor/adoption/render-copy calls. Largest sample wall duration is not maximum uninterrupted browser work. Progress publication cost is separate and cumulative through the previous completed publication.",
+  "schema": "cybersand-web-memory-replacement-v1",
+  "scope": "Private native Current/Wave owner replacement; no ordinary gameplay or GPU residency claim. WASM capacity is not native live allocation, physically committed/resident bytes or browser RSS. Godot tracked bytes cover only Godot allocations. Retired-capacity growth alone cannot establish a leak.",
+  "source_files": {
+    "envelope_probe_sha256": "7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446",
+    "fixture_sha256": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+    "replacement_probe_sha256": "e3e59cc1dc059e46d7a5953b6be73439727b2a593217cf53c4c803a866d728d2",
+    "worker_benchmark_sha256": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121"
+  },
+  "source_identity": {
+    "files": {
+      "envelope_probe_sha256": "7d8c111df1005b89c13d589b458fb737192cdf2c9ffabfd67b4d46b266cf9446",
+      "fixture_sha256": "1ebcc019ed88f29a10367d22bc0e6d537ebfcc9268863d398880f7c360e4c248",
+      "replacement_probe_sha256": "e3e59cc1dc059e46d7a5953b6be73439727b2a593217cf53c4c803a866d728d2",
+      "worker_benchmark_sha256": "9028c48f440f3ee436403fa4b65e209094514ecceb274c6a1cbc6d81b539f121"
+    },
+    "kind": "embedded_application_source_manifest",
+    "manifest_sha256": "f646c4fb3ae43418b34dede0e838e1fd9d10356bfaaedde7ebb39bf1808ad30c",
+    "scope": "Embedded manifest values identify original source bytes, not compiled GDScript bytecode. Readable source projects hash their existing files directly. Missing identities stay null.",
+    "source_commit": "7aa12f4393c093304c96c2404069780439c3de67"
+  },
+  "terminal": true,
+  "threaded": false,
+  "wall_usec": 4928150,
+  "web": true,
+  "worker_resolution": {
+    "auto_workers": 2,
+    "logical_threads": 1,
+    "ok": true,
+    "requested_workers": 0,
+    "resolution_source": "no-thread-runtime",
+    "resolved_workers": 1,
+    "threaded_runtime": false
+  }
+}

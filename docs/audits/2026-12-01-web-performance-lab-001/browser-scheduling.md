@@ -15,6 +15,13 @@ it changes no native material law, fixed quantum, worker default, Rapier owner,
 application scheduling setting or persistence identity. WEB-RENAISSANCE-002
 continues to own product integration and the browser candidate.
 
+The source-bound hosted campaign now completed all four browser/profile jobs.
+[Hosted browser analysis](hosted-browser-analysis.md) and its
+[machine-readable summary](hosted-browser-summary.json) retain the actual
+empty/Wave512, real-Rapier, natural-sleep, input and observer comparisons, plus
+the independent worker/pacing follow-up. Earlier local failures below remain
+separate historical receipts.
+
 ## What the apparatus measures
 
 The opt-in [browser probe](../../../tools/web/performance_lab_browser.mjs) starts
@@ -48,6 +55,14 @@ Probe callback elapsed costs are recorded separately. They exclude the browser's
 delivery overhead, result serialization and the measurement's wider observer
 effect. A low callback-cost total alone does not prove zero perturbation; a
 probe-OFF/probe-ON comparison is a separate experiment.
+
+The later application A/B harness also samples the already-published previous
+observer inspection, control collection, serialization and bridge-publication
+costs. These four values are copied in milliseconds with missing/invalid values
+left null. The carrying observation sequence is not presented as the execution
+sequence of those previous completed sections. Original `7aa12f43` reports have
+those detailed sections at endpoints only; no later sampling is retroactively
+assigned to those earlier windows.
 
 ## Reproducible viewport experiment
 
@@ -152,8 +167,9 @@ The extended source passed 16 Node contracts: the prior 12 plus three actor
 fixture/readback guards and an independent raster count of the Water recipe.
 Pinned Godot 4.7/Rapier 0.35.2 also validated actual read-only RID sleep state,
 the 64-part bound and ordinary Setup admission. These checks establish fixture
-and observer behavior; browser actor/Water throughput still requires a separate
-source-bound run.
+and observer behavior. The subsequent source-bound application run at `7aa12f43`
+completed actor and Water windows on all four browser/profile jobs; the linked
+hosted analysis records their measured scope and limits.
 
 ## Local execution and retained failures
 

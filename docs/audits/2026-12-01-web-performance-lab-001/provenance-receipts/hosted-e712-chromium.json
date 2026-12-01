@@ -1,0 +1,2257 @@
+{
+  "schema": "cybersand-provenance-browser-run-v1",
+  "status": "passed",
+  "browser": "chromium",
+  "started_utc": "2026-12-01T02:58:49.230Z",
+  "scope": "Isolated source-bound Godot diagnostic provenance API elapsed times; no native World, rendering throughput or whole-application speed claim",
+  "host": {
+    "platform": "linux",
+    "release": "7.0.0-1020-azure",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpus": 4
+  },
+  "loadavg_before": [
+    0.78,
+    0.22,
+    0.07
+  ],
+  "console": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, GDExtension support."
+    }
+  ],
+  "page_errors": [],
+  "request_failures": [],
+  "resource_sha256": {
+    "index.html": "94e51db6632f109f3131322d249650c989906991e0e006a39c576e1edee4b5e1",
+    "index.pck": "9779e8586141171f3045128bee682cd2aa09c0c96f4b3bb612cf930690ed63b2",
+    "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+    "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a",
+    "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2"
+  },
+  "runner_sha256": "11ca5a5579714e689f91edab6afd5e0bd3321d54b3297d6f8ca912866b5c4b40",
+  "launch": {
+    "headless": true,
+    "args": [
+      "--no-sandbox",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browser_version": "141.0.7390.37",
+  "url": "http://127.0.0.1:42875/",
+  "latest_original_receipt": {
+    "checks": [
+      {
+        "name": "unchanged:opengl3:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3:efficient",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3_angle:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3_angle:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3_angle:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3_angle:efficient",
+        "ok": true
+      },
+      {
+        "name": "unchanged:webgl2:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:webgl2:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:webgl2:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:webgl2:efficient",
+        "ok": true
+      },
+      {
+        "name": "mutable files created",
+        "ok": true
+      },
+      {
+        "name": "mutable source initial",
+        "ok": true
+      },
+      {
+        "name": "mutable source initially bound",
+        "ok": true
+      },
+      {
+        "name": "mutable file changed",
+        "ok": true
+      },
+      {
+        "name": "same object and code, changed backing file",
+        "ok": true
+      },
+      {
+        "name": "changed file invalidates file custody",
+        "ok": true
+      },
+      {
+        "name": "loaded source changed",
+        "ok": true
+      },
+      {
+        "name": "old variant loses source custody",
+        "ok": true
+      },
+      {
+        "name": "variant regenerated",
+        "ok": true
+      },
+      {
+        "name": "regenerated variant regains source custody",
+        "ok": true
+      },
+      {
+        "name": "variant changed",
+        "ok": true
+      },
+      {
+        "name": "variant mutation invalidates custody",
+        "ok": true
+      },
+      {
+        "name": "quality changed",
+        "ok": true
+      },
+      {
+        "name": "quality is freshly classified",
+        "ok": true
+      },
+      {
+        "name": "resource path changed",
+        "ok": true
+      },
+      {
+        "name": "path reads actual current file",
+        "ok": true
+      },
+      {
+        "name": "equal code in independent resource",
+        "ok": true
+      },
+      {
+        "name": "equal code does not steal source path",
+        "ok": true
+      },
+      {
+        "name": "caller mutates returned dictionary",
+        "ok": true
+      },
+      {
+        "name": "returned dictionary cannot poison digest",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 0",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 1",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 2",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 3",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 4",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 5",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 6",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 7",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 8",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 9",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 10",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 11",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 12",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 13",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 14",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 15",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 16",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 17",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 18",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 19",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 20",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 21",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 22",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 23",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 24",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 25",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 26",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 27",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 28",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 29",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 30",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 31",
+        "ok": true
+      },
+      {
+        "name": "digest cache stores at most two code snapshots",
+        "ok": true
+      },
+      {
+        "name": "digest cache contains only code and digest values",
+        "ok": true
+      },
+      {
+        "name": "digest cache contains only code and digest values",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:baseline:4",
+        "ok": true
+      }
+    ],
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "measurement": {
+      "clock": "Time.get_ticks_usec elapsed wall time; includes preemption",
+      "cold_scope": "first call per arm is separate, but is not application cold startup or guaranteed empty OS cache",
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "samples_per_arm": 24,
+      "yield_after_calls": 4
+    },
+    "ok": true,
+    "phase": "complete",
+    "platform": {
+      "debug": false,
+      "display_server": "web",
+      "name": "Web",
+      "rendering_driver": "opengl3",
+      "web": true
+    },
+    "schema": "cybersand-provenance-lab-v1",
+    "scope": "Isolated source-bound GDScript diagnostic provenance elapsed time. No World, Rapier, rendering, GPU completion or whole-application rate. Cloud only.",
+    "source_manifest": {
+      "baseline_commit": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+      "candidate_checkout_head": "e7128423804e302fe843685145e70c5812259109",
+      "engine_runtime": {
+        "build_info_sha256": "61a776b380adaddabe6efc50a4fab3ecc55da59fb03d81a254f8a5eb6c8c95a4",
+        "donor_application_source": "f70455b50cf54e7caaa85b82b343cb11b9b4b26c",
+        "files": {
+          "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+          "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+          "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+          "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+          "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+        },
+        "godot": "4.7.stable.official.5b4e0cb0f"
+      },
+      "inputs": {
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 8,
+          "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+        },
+        "baseline_selector.gd": {
+          "bytes": 5354,
+          "sha256": "52a2ac98d9a91ed634a79c4fa257297124d25fd5d7bd699d721963cc42f5a78d"
+        },
+        "candidate_selector.gd": {
+          "bytes": 6105,
+          "sha256": "d22fe6b50996f3dc335e567ae471df3d307e1eef3b5563583b7e49aaf145e4f6"
+        },
+        "main.tscn": {
+          "bytes": 155,
+          "sha256": "6cf46d9d4703fb4cd5ddfe84692aa0fcb6212b70fda7ab75dd524df1b55cdbcc"
+        },
+        "pack.gd": {
+          "bytes": 1279,
+          "sha256": "68e642f271fa659a98ba96564149f56def0b03169da837d2d161cf0e9241bc2d"
+        },
+        "probe.gd": {
+          "bytes": 9799,
+          "sha256": "3d6943310f607dd14322b1ebcea7f560e4fb1f19a3439dd1cca39c2fe0bc4741"
+        },
+        "project.godot": {
+          "bytes": 294,
+          "sha256": "8f27cd56cb8a7926a08d6e4ff93bce4ce93f77153d8d844ca4375fa9cf5ef4cf"
+        },
+        "shaders/material_palette.gdshader": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        }
+      },
+      "original_selector_inputs": {
+        "baseline": {
+          "bytes": 5384,
+          "sha256": "7e6517940aa107a9bbe9754e5db83e2d6a8fb861e9677d67ed980257fff20f20"
+        },
+        "candidate": {
+          "bytes": 6135,
+          "sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339"
+        }
+      },
+      "schema": "cybersand-provenance-lab-source-v1",
+      "scope": "Isolated GDScript provenance API cost and exact dictionary equality. No World, Rapier, rendering throughput or whole-application result.",
+      "selector_adaptation": "Remove exactly the first class_name declaration; no algorithm edit in staging"
+    },
+    "terminal": true,
+    "trials": [
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 6.8,
+          "median": 4.25,
+          "p95": 6.7,
+          "p99": 6.8
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 26.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          4,
+          4.1,
+          4.1,
+          4.1,
+          4,
+          4.1,
+          3.9,
+          4.1,
+          4.4,
+          4.1,
+          4.2,
+          4.8,
+          6.5,
+          6.6,
+          6.1,
+          6.7,
+          6.1,
+          6.8,
+          6.6,
+          5.9,
+          4.3,
+          3.9,
+          4.1,
+          5.3
+        ],
+        "warmup_first_call_ms": 8.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.8,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 1.8
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.4,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          1,
+          1.5,
+          1.8,
+          1.1,
+          0.9,
+          1.1,
+          0.9,
+          1,
+          1.1,
+          1,
+          1,
+          1,
+          1.1,
+          1.1,
+          1.7,
+          1.2,
+          1.8,
+          1,
+          1,
+          0.9,
+          1.6,
+          1,
+          0.9,
+          1
+        ],
+        "warmup_first_call_ms": 2.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.7,
+          "median": 1,
+          "p95": 1.6,
+          "p99": 1.7
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          1,
+          0.9,
+          1,
+          1,
+          1.6,
+          1,
+          0.9,
+          1,
+          1.6,
+          1,
+          1,
+          1,
+          1.7,
+          1.3,
+          1,
+          1.1,
+          1.6,
+          1,
+          1,
+          1,
+          1.1,
+          1,
+          0.9,
+          0.9
+        ],
+        "warmup_first_call_ms": 1.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 6.7,
+          "median": 4,
+          "p95": 5.2,
+          "p99": 6.7
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 18.5,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          6.7,
+          3.9,
+          3.9,
+          4,
+          4.3,
+          4.1,
+          3.8,
+          4,
+          4.1,
+          4,
+          3.9,
+          3.8,
+          5.1,
+          3.9,
+          4,
+          4,
+          4.8,
+          3.9,
+          3.9,
+          4.1,
+          5.2,
+          4.1,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.1,
+          "median": 4,
+          "p95": 5,
+          "p99": 5.1
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.2,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          4,
+          4,
+          3.9,
+          4,
+          4.6,
+          4,
+          4.1,
+          3.9,
+          5,
+          4,
+          3.9,
+          4,
+          4.6,
+          4,
+          4,
+          4.2,
+          5.1,
+          4,
+          4,
+          4.1,
+          4.7,
+          4,
+          4,
+          4
+        ],
+        "warmup_first_call_ms": 4
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.8,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 1.8
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 4.8,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          1,
+          1,
+          1,
+          1.1,
+          1.4,
+          1.1,
+          1,
+          1,
+          1.2,
+          1,
+          1,
+          1,
+          1.8,
+          0.9,
+          1,
+          1,
+          1.7,
+          1.1,
+          1,
+          1,
+          1.8,
+          1,
+          1.1,
+          0.9
+        ],
+        "warmup_first_call_ms": 3.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 2,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 2
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          1.2,
+          0.9,
+          1.1,
+          1.1,
+          1.1,
+          1,
+          1,
+          1,
+          1.4,
+          1.1,
+          1,
+          0.9,
+          1.7,
+          1.1,
+          1,
+          0.9,
+          1.8,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1.1
+        ],
+        "warmup_first_call_ms": 1.8
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.5,
+          "median": 4,
+          "p95": 5,
+          "p99": 5.5
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.3,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          4.1,
+          4,
+          3.9,
+          4.1,
+          4.8,
+          4.1,
+          3.9,
+          4,
+          4.5,
+          4.2,
+          4,
+          4,
+          5.5,
+          3.9,
+          3.9,
+          3.9,
+          4.7,
+          4,
+          4,
+          3.9,
+          5,
+          4,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.5,
+          "median": 4.05,
+          "p95": 5.5,
+          "p99": 5.5
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.7,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          4,
+          4.1,
+          3.9,
+          4,
+          5.1,
+          4.2,
+          3.9,
+          4.1,
+          4.6,
+          4,
+          4.1,
+          3.9,
+          5.5,
+          3.9,
+          4.1,
+          4.2,
+          4.8,
+          3.9,
+          3.9,
+          4.1,
+          5.5,
+          4,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 2.1,
+          "median": 1.1,
+          "p95": 2,
+          "p99": 2.1
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.5,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          2.1,
+          1.1,
+          1.2,
+          1.1,
+          1.8,
+          1.3,
+          1.1,
+          1,
+          1.7,
+          1.1,
+          1,
+          1,
+          1.8,
+          1,
+          1,
+          1.1,
+          1.3,
+          1,
+          1,
+          1.2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "warmup_first_call_ms": 2.1
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.9,
+          "median": 1,
+          "p95": 1.9,
+          "p99": 1.9
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          1.2,
+          1.2,
+          1,
+          1,
+          1.7,
+          1,
+          1,
+          1.1,
+          1.7,
+          1,
+          1,
+          1,
+          1.9,
+          1,
+          1,
+          1,
+          1.9,
+          1,
+          1.1,
+          1,
+          1.8,
+          1,
+          1.1,
+          1
+        ],
+        "warmup_first_call_ms": 1.2
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.3,
+          "median": 4,
+          "p95": 5.2,
+          "p99": 5.3
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.4,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          4.4,
+          4,
+          4.2,
+          4,
+          5.3,
+          3.9,
+          4.1,
+          4,
+          4.6,
+          4,
+          4,
+          3.9,
+          5.2,
+          4,
+          3.9,
+          4.1,
+          4.6,
+          4,
+          3.9,
+          4.1,
+          5,
+          4,
+          4,
+          4
+        ],
+        "warmup_first_call_ms": 4.6
+      }
+    ]
+  },
+  "result": {
+    "checks": [
+      {
+        "name": "unchanged:opengl3:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3:efficient",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3_angle:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3_angle:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:opengl3_angle:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:opengl3_angle:efficient",
+        "ok": true
+      },
+      {
+        "name": "unchanged:webgl2:detailed",
+        "ok": true
+      },
+      {
+        "name": "bound:webgl2:detailed",
+        "ok": true
+      },
+      {
+        "name": "unchanged:webgl2:efficient",
+        "ok": true
+      },
+      {
+        "name": "bound:webgl2:efficient",
+        "ok": true
+      },
+      {
+        "name": "mutable files created",
+        "ok": true
+      },
+      {
+        "name": "mutable source initial",
+        "ok": true
+      },
+      {
+        "name": "mutable source initially bound",
+        "ok": true
+      },
+      {
+        "name": "mutable file changed",
+        "ok": true
+      },
+      {
+        "name": "same object and code, changed backing file",
+        "ok": true
+      },
+      {
+        "name": "changed file invalidates file custody",
+        "ok": true
+      },
+      {
+        "name": "loaded source changed",
+        "ok": true
+      },
+      {
+        "name": "old variant loses source custody",
+        "ok": true
+      },
+      {
+        "name": "variant regenerated",
+        "ok": true
+      },
+      {
+        "name": "regenerated variant regains source custody",
+        "ok": true
+      },
+      {
+        "name": "variant changed",
+        "ok": true
+      },
+      {
+        "name": "variant mutation invalidates custody",
+        "ok": true
+      },
+      {
+        "name": "quality changed",
+        "ok": true
+      },
+      {
+        "name": "quality is freshly classified",
+        "ok": true
+      },
+      {
+        "name": "resource path changed",
+        "ok": true
+      },
+      {
+        "name": "path reads actual current file",
+        "ok": true
+      },
+      {
+        "name": "equal code in independent resource",
+        "ok": true
+      },
+      {
+        "name": "equal code does not steal source path",
+        "ok": true
+      },
+      {
+        "name": "caller mutates returned dictionary",
+        "ok": true
+      },
+      {
+        "name": "returned dictionary cannot poison digest",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 0",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 1",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 2",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 3",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 4",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 5",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 6",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 7",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 8",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 9",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 10",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 11",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 12",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 13",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 14",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 15",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 16",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 17",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 18",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 19",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 20",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 21",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 22",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 23",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 24",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 25",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 26",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 27",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 28",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 29",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 30",
+        "ok": true
+      },
+      {
+        "name": "temporary source revision 31",
+        "ok": true
+      },
+      {
+        "name": "digest cache stores at most two code snapshots",
+        "ok": true
+      },
+      {
+        "name": "digest cache contains only code and digest values",
+        "ok": true
+      },
+      {
+        "name": "digest cache contains only code and digest values",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result native_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact native_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_detailed:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:baseline:1",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:candidate:2",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:candidate:3",
+        "ok": true
+      },
+      {
+        "name": "trial first result web_efficient:baseline:4",
+        "ok": true
+      },
+      {
+        "name": "all measured results exact web_efficient:baseline:4",
+        "ok": true
+      }
+    ],
+    "engine": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "failures": [],
+    "measurement": {
+      "clock": "Time.get_ticks_usec elapsed wall time; includes preemption",
+      "cold_scope": "first call per arm is separate, but is not application cold startup or guaranteed empty OS cache",
+      "order": [
+        "baseline",
+        "candidate",
+        "candidate",
+        "baseline"
+      ],
+      "samples_per_arm": 24,
+      "yield_after_calls": 4
+    },
+    "ok": true,
+    "phase": "complete",
+    "platform": {
+      "debug": false,
+      "display_server": "web",
+      "name": "Web",
+      "rendering_driver": "opengl3",
+      "web": true
+    },
+    "schema": "cybersand-provenance-lab-v1",
+    "scope": "Isolated source-bound GDScript diagnostic provenance elapsed time. No World, Rapier, rendering, GPU completion or whole-application rate. Cloud only.",
+    "source_manifest": {
+      "baseline_commit": "83f68cca90dc3b221eed54a39c63d74be24ebdf4",
+      "candidate_checkout_head": "e7128423804e302fe843685145e70c5812259109",
+      "engine_runtime": {
+        "build_info_sha256": "61a776b380adaddabe6efc50a4fab3ecc55da59fb03d81a254f8a5eb6c8c95a4",
+        "donor_application_source": "f70455b50cf54e7caaa85b82b343cb11b9b4b26c",
+        "files": {
+          "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+          "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+          "index.js": "631bbecee5e5136b5f29ed7dedb31a5d022d65da4b639b6e52a48d0c5e3d3154",
+          "index.side.wasm": "85473bead1cf62c408d034189fae423594c45fef403fc0707a72bb8e2b87a6d2",
+          "index.wasm": "d37e06f7126849a81fa099f1cf89f0d8ccbb87502b8c857492490dff66fad95a"
+        },
+        "godot": "4.7.stable.official.5b4e0cb0f"
+      },
+      "inputs": {
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 8,
+          "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+        },
+        "baseline_selector.gd": {
+          "bytes": 5354,
+          "sha256": "52a2ac98d9a91ed634a79c4fa257297124d25fd5d7bd699d721963cc42f5a78d"
+        },
+        "candidate_selector.gd": {
+          "bytes": 6105,
+          "sha256": "d22fe6b50996f3dc335e567ae471df3d307e1eef3b5563583b7e49aaf145e4f6"
+        },
+        "main.tscn": {
+          "bytes": 155,
+          "sha256": "6cf46d9d4703fb4cd5ddfe84692aa0fcb6212b70fda7ab75dd524df1b55cdbcc"
+        },
+        "pack.gd": {
+          "bytes": 1279,
+          "sha256": "68e642f271fa659a98ba96564149f56def0b03169da837d2d161cf0e9241bc2d"
+        },
+        "probe.gd": {
+          "bytes": 9799,
+          "sha256": "3d6943310f607dd14322b1ebcea7f560e4fb1f19a3439dd1cca39c2fe0bc4741"
+        },
+        "project.godot": {
+          "bytes": 294,
+          "sha256": "8f27cd56cb8a7926a08d6e4ff93bce4ce93f77153d8d844ca4375fa9cf5ef4cf"
+        },
+        "shaders/material_palette.gdshader": {
+          "bytes": 128622,
+          "sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        }
+      },
+      "original_selector_inputs": {
+        "baseline": {
+          "bytes": 5384,
+          "sha256": "7e6517940aa107a9bbe9754e5db83e2d6a8fb861e9677d67ed980257fff20f20"
+        },
+        "candidate": {
+          "bytes": 6135,
+          "sha256": "b18b08ff044ef830ca6e47f810dfc289dae325a657c3a1c048ae98836ae02339"
+        }
+      },
+      "schema": "cybersand-provenance-lab-source-v1",
+      "scope": "Isolated GDScript provenance API cost and exact dictionary equality. No World, Rapier, rendering throughput or whole-application result.",
+      "selector_adaptation": "Remove exactly the first class_name declaration; no algorithm edit in staging"
+    },
+    "terminal": true,
+    "trials": [
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 6.8,
+          "median": 4.25,
+          "p95": 6.7,
+          "p99": 6.8
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 26.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          4,
+          4.1,
+          4.1,
+          4.1,
+          4,
+          4.1,
+          3.9,
+          4.1,
+          4.4,
+          4.1,
+          4.2,
+          4.8,
+          6.5,
+          6.6,
+          6.1,
+          6.7,
+          6.1,
+          6.8,
+          6.6,
+          5.9,
+          4.3,
+          3.9,
+          4.1,
+          5.3
+        ],
+        "warmup_first_call_ms": 8.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.8,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 1.8
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.4,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          1,
+          1.5,
+          1.8,
+          1.1,
+          0.9,
+          1.1,
+          0.9,
+          1,
+          1.1,
+          1,
+          1,
+          1,
+          1.1,
+          1.1,
+          1.7,
+          1.2,
+          1.8,
+          1,
+          1,
+          0.9,
+          1.6,
+          1,
+          0.9,
+          1
+        ],
+        "warmup_first_call_ms": 2.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.7,
+          "median": 1,
+          "p95": 1.6,
+          "p99": 1.7
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          1,
+          0.9,
+          1,
+          1,
+          1.6,
+          1,
+          0.9,
+          1,
+          1.6,
+          1,
+          1,
+          1,
+          1.7,
+          1.3,
+          1,
+          1.1,
+          1.6,
+          1,
+          1,
+          1,
+          1.1,
+          1,
+          0.9,
+          0.9
+        ],
+        "warmup_first_call_ms": 1.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "native_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 6.7,
+          "median": 4,
+          "p95": 5.2,
+          "p99": 6.7
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 18.5,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "full_crossfade",
+          "variant_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a"
+        },
+        "sample_ms": [
+          6.7,
+          3.9,
+          3.9,
+          4,
+          4.3,
+          4.1,
+          3.8,
+          4,
+          4.1,
+          4,
+          3.9,
+          3.8,
+          5.1,
+          3.9,
+          4,
+          4,
+          4.8,
+          3.9,
+          3.9,
+          4.1,
+          5.2,
+          4.1,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.1,
+          "median": 4,
+          "p95": 5,
+          "p99": 5.1
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.2,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          4,
+          4,
+          3.9,
+          4,
+          4.6,
+          4,
+          4.1,
+          3.9,
+          5,
+          4,
+          3.9,
+          4,
+          4.6,
+          4,
+          4,
+          4.2,
+          5.1,
+          4,
+          4,
+          4.1,
+          4.7,
+          4,
+          4,
+          4
+        ],
+        "warmup_first_call_ms": 4
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.8,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 1.8
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 4.8,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          1,
+          1,
+          1,
+          1.1,
+          1.4,
+          1.1,
+          1,
+          1,
+          1.2,
+          1,
+          1,
+          1,
+          1.8,
+          0.9,
+          1,
+          1,
+          1.7,
+          1.1,
+          1,
+          1,
+          1.8,
+          1,
+          1.1,
+          0.9
+        ],
+        "warmup_first_call_ms": 3.5
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 2,
+          "median": 1,
+          "p95": 1.8,
+          "p99": 2
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.1,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          1.2,
+          0.9,
+          1.1,
+          1.1,
+          1.1,
+          1,
+          1,
+          1,
+          1.4,
+          1.1,
+          1,
+          0.9,
+          1.7,
+          1.1,
+          1,
+          0.9,
+          1.8,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1.1
+        ],
+        "warmup_first_call_ms": 1.8
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "web_detailed",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.5,
+          "median": 4,
+          "p95": 5,
+          "p99": 5.5
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.3,
+        "provenance": {
+          "procedural_finishes": true,
+          "quality": "detailed",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade",
+          "variant_sha256": "94928084633b8c0f6597c9a75a2281687c30ff3811bf87273ebbfb751c6f21f1"
+        },
+        "sample_ms": [
+          4.1,
+          4,
+          3.9,
+          4.1,
+          4.8,
+          4.1,
+          3.9,
+          4,
+          4.5,
+          4.2,
+          4,
+          4,
+          5.5,
+          3.9,
+          3.9,
+          3.9,
+          4.7,
+          4,
+          4,
+          3.9,
+          5,
+          4,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 1,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.5,
+          "median": 4.05,
+          "p95": 5.5,
+          "p99": 5.5
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.7,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          4,
+          4.1,
+          3.9,
+          4,
+          5.1,
+          4.2,
+          3.9,
+          4.1,
+          4.6,
+          4,
+          4.1,
+          3.9,
+          5.5,
+          3.9,
+          4.1,
+          4.2,
+          4.8,
+          3.9,
+          3.9,
+          4.1,
+          5.5,
+          4,
+          3.9,
+          4
+        ],
+        "warmup_first_call_ms": 4.3
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 2,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 2.1,
+          "median": 1.1,
+          "p95": 2,
+          "p99": 2.1
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5.5,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          2.1,
+          1.1,
+          1.2,
+          1.1,
+          1.8,
+          1.3,
+          1.1,
+          1,
+          1.7,
+          1.1,
+          1,
+          1,
+          1.8,
+          1,
+          1,
+          1.1,
+          1.3,
+          1,
+          1,
+          1.2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "warmup_first_call_ms": 2.1
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 3,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 1.9,
+          "median": 1,
+          "p95": 1.9,
+          "p99": 1.9
+        },
+        "implementation": "candidate",
+        "maximum_four_call_batch_ms": 5,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          1.2,
+          1.2,
+          1,
+          1,
+          1.7,
+          1,
+          1,
+          1.1,
+          1.7,
+          1,
+          1,
+          1,
+          1.9,
+          1,
+          1,
+          1,
+          1.9,
+          1,
+          1.1,
+          1,
+          1.8,
+          1,
+          1.1,
+          1
+        ],
+        "warmup_first_call_ms": 1.2
+      },
+      {
+        "all_dictionaries_exact": true,
+        "arm": 4,
+        "case": "web_efficient",
+        "elapsed_ms": {
+          "count": 24,
+          "max": 5.3,
+          "median": 4,
+          "p95": 5.2,
+          "p99": 5.3
+        },
+        "implementation": "baseline",
+        "maximum_four_call_batch_ms": 17.4,
+        "provenance": {
+          "procedural_finishes": false,
+          "quality": "efficient",
+          "source_bound": true,
+          "source_file_bound": true,
+          "source_file_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "source_path": "res://shaders/material_palette.gdshader",
+          "source_sha256": "cfa8158749e7ab5094dbff0d0f383d8533f0d3a410e4e45553a29d0b28bc2b9a",
+          "variant": "web_bounded_crossfade_efficient",
+          "variant_sha256": "f4ccd4e59b265e8ec0bcc3803cc952782dd0c8538e483dc364a2134f3af65279"
+        },
+        "sample_ms": [
+          4.4,
+          4,
+          4.2,
+          4,
+          5.3,
+          3.9,
+          4.1,
+          4,
+          4.6,
+          4,
+          4,
+          3.9,
+          5.2,
+          4,
+          3.9,
+          4.1,
+          4.6,
+          4,
+          3.9,
+          4.1,
+          5,
+          4,
+          4,
+          4
+        ],
+        "warmup_first_call_ms": 4.6
+      }
+    ]
+  },
+  "startup": {
+    "scope": "Isolated provenance API; no product simulation"
+  },
+  "browser_observations": {
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "hardware_concurrency": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "wasm_linear_capacity_bytes": 48365568,
+    "scope": "WASM linear capacity is not native live bytes or process RSS; renderer identity is browser-reported"
+  },
+  "elapsed_seconds": 3.437679842,
+  "loadavg_after": [
+    0.96,
+    0.26,
+    0.09
+  ]
+}
