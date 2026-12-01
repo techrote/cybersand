@@ -1,0 +1,119 @@
+# PixelTanks terrain, custody and observer review
+
+This review concerns the native/material slice executed at
+[797d72b4341bec2b1a8e122191d004664a9aba5e](https://github.com/techrote/cybersand/commit/797d72b4341bec2b1a8e122191d004664a9aba5e).
+It supports PIXELTANKS-GENESIS-001, epic #817 and Draft PR #818. It does not
+qualify unexecuted later source or replace owner physical Windows evaluation.
+
+## Evidence and disposition
+
+[Native job 142265942473](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265942473)
+passes 4,328 focused terrain assertions in both release and ASan/UBSan, 192
+retained native core tests and 117 pure hydromechanics checks.
+[Linux job 142265941923](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142265941923)
+and [Windows job 142273091857](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142273091857)
+each pass 117 terrain-binding checks and 74 shared loaded-fleet checks. Both
+broader platform jobs fail the same Physics Lab anchor-load experiment; package
+sealing is skipped. This is positive subsystem evidence with overall Draft/HOLD.
+
+The numerical results, exact source and original artifact hashes are retained
+in [the evidence record](../../evidence/pixeltanks/genesis-terrain-hydro-cargo-797d72b.json).
+No owner-hardware, render-FPS or general cross-platform trajectory claim follows
+from these hosted tests.
+
+## Material authority
+
+| Challenge | Implemented boundary | Executed witness |
+| --- | --- | --- |
+| Duplicate or missing material | Push uses existing native relocation; collect/release transfer one Powder tuple between World and one bounded native cargo bank. | Exact grain totals through 3,600 native ticks and 1,477 transfer events. |
+| Metadata loss | Parcel retains material, state A, state B and temperature. Liquid/gas/agent/hard material cargo is refused. | All nine admitted Powder species retain all four tuple fields through 27 transfers; liquid fixtures remain unchanged. |
+| Crossing walls or bodies | Sources under transient masks are refused. Hard/non-Powder paths, destination masks, world bounds and diagonal hard corners stop displacement. | Native obstacle, corner, bounds and blocked-cargo cases. |
+| Same grain moved repeatedly by one scan | Push visits the leading side first; destinations lie ahead of the remaining scan. | Native tuple-transport and repeated-operation cases. |
+| Stale equipment command replay | The facade checks each cargo owner's monotonic local ID before assigning the shared native ID. Native IDs are separately monotonic. | The two-machine test replays a real receipt and retains exact parcels and the native sequence. |
+| Cross-machine cargo spending | Each machine has a separate bank; receipts are routed by that bank. | Both excavators retain their own cargo through selection, save/reopen and independent unloading. |
+
+World material and native cargo have separate explicit custody. Natural
+reactions continue only for material in the World. Powder reactions are paused
+while held; release resumes the normal native rules. The cargo tuple does not
+promise to serialize transient scheduler or contact-observation history.
+Between-tick native writes use the existing scheduler admission semantics.
+
+The command preallocates its bounded touched chunk/temperature region before
+transferring material. The tests exercise admission refusal and bounded capacity,
+but do not claim recovery from process termination or arbitrary allocator
+failure during an external-owner mutation.
+
+## Mechanical tick boundary
+
+The actual runtime sequence is controls and mechanical forces, previewed
+occupancy, bounded tool commands and cargo receipts, final physical sampling,
+native tick, accepted native response, incremental hard colliders, then Rapier.
+The preview changes only current occupancy; it consumes no response serial and
+does not perform material reconciliation. The final sample sees the real mass,
+inertia and COM after material receipts.
+
+Mechanical owners admit changing mass, inertia, friction and a consistent
+COM-relative geometry offset. Proxy sizes, topology and identities remain
+fixed within that coupling roster. Ordinary Workbench owners retain their
+immutable contract. The exact native/Godot tests exercise both the mechanical
+admission and ordinary refusal paths.
+
+Raster/cargo/probe bounds are finite. One material command scans at most 625
+candidate cells, modifies at most 64 and searches at most 12 cells per path.
+The facade admits eight commands per batch. Support probes span at most 192
+cells at half-cell resolution; they do not scan the complete canvas. Rendering
+uses a bounded material/RGBA crop without computing the World state hash.
+Optional ruts currently run only for the selected runtime machine.
+
+## Persistence and observer reconstruction
+
+CYPS persists physical cellular authority. Cargo, vehicle definitions and
+mechanical poses live in the enclosing PixelTanks continuation. Rapier handles,
+solver caches, previous contact observations and live recovery tethers are
+reconstructed or deliberately released; none is fabricated from saved material.
+
+The optional observer flag enables existing granular-arrival observation on
+the unexposed tick-zero restoration candidate before installing saved native
+time. Default callers remain opted out. A paired native regression restores
+tick 30 with observation disabled/enabled, verifies identical physical hashes
+and CYPS bytes, then verifies 24 identical continuation ticks without bodies.
+The restored World allocates 262,144 bytes of observer storage in that fixture.
+
+The [explicit protected-source transition](2026-11-30-pixeltanks-observer-restoration-transition.md)
+passes the existing [Documentation and provenance job](https://github.com/techrote/cybersand/actions/runs/46537134280/job/142265966019).
+The compatibility lock and checker logic are unchanged. This confirms source
+provenance and the tested observer-only behavior; it does not assert bitwise
+Rapier replay across a save/reopen boundary.
+
+The two-machine runtime witness reconstructs 12 physical bodies once, preserves
+both loaded inventories, rejects a corrupted secondary mass transactionally and
+retires old/final physical owners. On Linux it carries 52+50 Sand cells and
+retains a total of 1,413; on Windows it carries 53+21 and retains 1,415.
+The tests paint at the actual tool mouth, so differing physical trajectories
+can produce differing authored counts. Each run independently conserves its
+own exact ledger.
+
+## Remaining mechanical limits
+
+The support/friction constants, ground-pressure estimate and slip-induced
+displacement budget are explicit model approximations. Pressure is force per
+two-dimensional contact length, not Pa. Raw Clay currently remains an immobile
+native solid. There is no independent compaction, cohesive-soil or pore-pressure
+law.
+
+Tool commands move actual cells at the articulated tool pose, but do not compute
+a cutting-energy budget or an equal and opposite tool impulse per transferred
+grain. Joint dynamics and nearby native contacts remain physical. Force-limited
+cutting and a complete exchange of grain/tool momentum remain terramechanics
+work.
+
+The hydro component conserves material ownership but computes a modeled body
+wrench. Current/FreeMass Water has no continuous fluid velocity field receiving
+an equal and opposite propulsor or drag impulse. The tested scope includes
+actual Water sampling, bounded displaced-volume buoyancy, wet propulsion,
+ballast/topology changes and land–water–land traversal; it excludes closed
+total fluid/rigid momentum, flooding and trapped-air mechanics.
+
+No further native custody or observer defect was found in this review's stated
+scope. The retained limitations belong in continuation qualification, and the
+broader failing anchor gate and physical Windows evaluation remain separate.

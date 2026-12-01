@@ -786,6 +786,99 @@
       "failures": 0,
       "scope": "Header-only force/energy/immersion model; no native World or rendered result",
       "containing_job_conclusion": "success"
+    },
+    {
+      "commit": "3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403",
+      "run_id": 46539914673,
+      "job_id": 142275589633,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46539914673/job/142275589633",
+      "suite": "tracks",
+      "summary": {
+        "name": "tracks",
+        "checks": 338,
+        "failures": [],
+        "semantic_ticks": 28687,
+        "wall_ms": null,
+        "source": "3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403"
+      },
+      "retained_rows": [
+        {
+          "architecture": "sampled",
+          "ballast": 40,
+          "dry_mass": 80,
+          "expected_mass": 120,
+          "fixture": "maximum_mass_persistence",
+          "restored_mass": 120,
+          "scope": "actual Rapier mass properties and fresh JSON restoration; no traversal stability claim"
+        }
+      ],
+      "containing_job_conclusion": "failure",
+      "other_suite_reason": "New equipment-outrigger support-removal contact-loss assertion; track suite passed"
+    },
+    {
+      "commit": "0e89f025edeaa8a2c9dabc8637460a446a6c381b",
+      "run_id": 46540997653,
+      "job_id": 142279314280,
+      "url": "https://github.com/techrote/cybersand/actions/runs/46540997653/job/142279314280",
+      "suite": "tracks",
+      "summary": {
+        "name": "tracks",
+        "checks": 344,
+        "failures": [],
+        "semantic_ticks": 28717,
+        "wall_ms": null,
+        "source": "0e89f025edeaa8a2c9dabc8637460a446a6c381b"
+      },
+      "retained_rows": [
+        {
+          "angular_momentum_error": null,
+          "architecture": "sampled",
+          "chassis_displacement": "(0.0, 0.0)",
+          "final_overlap_aabb_area": 0,
+          "fixture": "released_contact_characterization",
+          "initial_overlap_aabb_area": 0,
+          "linear_momentum_error": 0,
+          "maximum_linear_speed": 0,
+          "payload_displacement": "(0.0, 0.0)",
+          "peak_kinetic_energy": 0,
+          "scope": "actual zero-gravity post-split Rapier contact; characterization only",
+          "semantic_ticks": 30,
+          "trace": [
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 1
+            },
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 6
+            },
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 11
+            },
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 16
+            },
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 21
+            },
+            {
+              "kinetic_energy": 0,
+              "overlap_aabb_area": 0,
+              "tick": 26
+            }
+          ]
+        }
+      ],
+      "containing_job_conclusion": "success",
+      "qualification_note": "All actual bodies finite. Null angular_momentum_error is an observer defect: cached inverse inertia was zero before the new payload's first server step. That field is unqualified at this checkpoint; zero overlap, movement, linear momentum error and kinetic energy are retained observations."
     }
   ]
 }

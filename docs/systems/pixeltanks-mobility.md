@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: PIXELTANKS-GENESIS-001 mechanics and retained qualification evidence
 canonical-for: [pixeltanks-mobility]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [pixeltanks.md, pixeltanks-terrain.md, pixeltanks-equipment.md]
 ---
 
@@ -442,6 +442,22 @@ Whole-World Water inventory remained unchanged through these operations.
 This establishes the bounded shared ownership and continuation contract; it
 does not qualify arbitrary amphibious assemblies or physical Windows feel.
 
+The corresponding
+[Windows job 142273091857](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142273091857)
+also passed all 33 amphibious assertions using the same source-bound extension
+and ordinary course. It completed 2,534 coupled ticks in 11.528 seconds,
+observed 570 qualifying floating ticks, 1,918 wet-thrust ticks and 2,033
+partial-immersion ticks, then regained dry support at tick 2,500. Its final
+position was (951.745, 343.060). All 9,720,600 native Water inventory units
+survived traversal, release, fleet reconstruction and reopening. The original
+Windows report is included alongside Linux in the same evidence JSON.
+
+The two systems share the same initial immersion/floating onset and pass the
+same semantic criteria, but their later trajectories and event-triggered
+loading timings differ. Cross-platform lockstep is not asserted. Hosted
+Windows execution also remains distinct from the owner's physical evaluation
+on the Ryzen 5 5600X/TITAN RTX target.
+
 ## Independent dynamic support
 
 The same candidate's
@@ -460,3 +476,49 @@ point-velocity query uses the actual measured local COM. Static courses and
 the existing linked/CENTIPEDE gates remained green. This closes an otherwise
 incorrect one-sided-force path for traversable girders, payloads and other
 independent dynamic supports.
+
+
+## Persistence boundary qualification
+
+The authorable dry-mass and ballast bounds allow an actual combined chassis
+mass of 120. An earlier generic 80-mass row check incorrectly refused that
+valid state. Preflight now derives retained mass from the authored dry chassis
+and saved ballast, validates fixed wheel/link mass, and separately bounds
+released mass by the vehicle's ballast capacity. Retained/released identity
+must match the owned topology. Existing payload mass cannot silently change
+during an in-place restore.
+
+The four-payload limit applies to the total reconstructed population, including
+already owned released objects. In-place restoration does not remove live
+owned payloads; the ordinary runtime reconstructs a fresh continuation
+candidate when topology shrinks. Invalid mass, ownership, nonfinite state or
+excess payload count is refused before any pose or mass mutation.
+
+At `3cc2881d744ca4e4e1ad0e4d6bda86c66b0e9403`,
+[run 46539914673, job 142275589633](https://github.com/techrote/cybersand/actions/runs/46539914673/job/142275589633),
+the track suite passed 338 assertions over 28,687 ticks. An actual 80-mass
+chassis with 40 ballast reopened through JSON into a fresh owner with mass
+120 and finite inertia. Corrupted retained mass, payload identity/mass and a
+fifth released object were refused atomically. This establishes valid
+configuration persistence; it does not claim that every extreme combination
+of allowed suspension and mass parameters is stable during traversal.
+
+
+A further isolated release-contact characterization at
+`0e89f025edeaa8a2c9dabc8637460a446a6c381b`,
+[job 142279314280](https://github.com/techrote/cybersand/actions/runs/46540997653/job/142279314280),
+ran 30 real Rapier ticks with external gravity/drive removed. The authored
+ballast point is three cells above the chassis roof, leaving a one-cell gap
+for the four-cell-square released object. Measured initial/final hull overlap,
+body displacement, linear speed and kinetic energy were zero. No temporary
+collision filter or release-position change was needed. This resolves the
+suspected initial penetration by evidence rather than adding a compensating
+mechanism.
+
+The first characterization's angular-momentum field was null because its
+observer divided by a newly added body's not-yet-initialized inverse inertia.
+That field is explicitly unqualified in the retained original report; actual
+body states remained finite. The observer repair uses explicit authored
+inertia, with initialized direct-state inertia for AUTO shapes, and adds a
+finite momentum gate. It must receive its own hosted result before that new
+measurement is accepted.

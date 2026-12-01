@@ -111,6 +111,12 @@ Blade and bucket commands use the same native operations. A tool offers contact
 points outside protected transient masks; no ordinary material edit is
 authorized to erase a foreign body footprint.
 
+The material transfer is bounded engineering work at the actual tool pose.
+It does not calculate a cutting-energy budget or an equal and opposite tool
+impulse for each transferred grain. Powered joint dynamics and nearby native
+contacts remain physical; force-limited cutting and a closed momentum exchange
+belong to the continuing terramechanics work.
+
 The optional track facade requests a small rearward/upward displacement only
 for a displaceable contact with positive load and nontrivial slip. It acts every
 six native ticks, with at most four commands and one to three cells per contact.
@@ -534,3 +540,28 @@ has SHA-256
 The broader Linux qualifier still fails a Physics Lab anchor-load witness;
 these passing material and hydromechanics gates do not override that failure
 or the owner physical Windows requirement.
+
+
+### Windows execution of the same material and hydro source
+
+[Windows job 142273091857](https://github.com/techrote/cybersand/actions/runs/46537128064/job/142273091857)
+also passes all 117 binding, 74 loaded-fleet and 33 amphibian assertions.
+The binding reports the same 0/32/64 displaced areas and -3.328 full/Pump
+buoyancy impulse. The two excavators collect 53 and 21 Sand cells, retain their
+respective native model masses 1.325 and 0.525 through reopening, then release
+all 74. Their authored World plus cargo total remains exactly 1,415 cells
+through the 720-tick run, which takes 2.431552 seconds.
+
+The Windows amphibian reaches dry return at tick 2,500 and finishes the complete
+2,534-tick witness in 11.527985 seconds, again retaining 9,720,600 native Water
+quantity units and zero dry thrust. Physical trajectories, tool-mouth positions
+and resulting collection counts differ across platforms; each platform checks
+its own exact material ledger. General cross-platform trajectory determinism
+has not been established.
+
+The [Windows source archive](https://github.com/techrote/cybersand/actions/runs/46537128064/artifacts/15435776902)
+has SHA-256
+`9ebd4eaa229cf42693ff29a2b610921edf1b779843eb0614314965fd042227b7`.
+The same Physics Lab anchor-load assertion fails on Windows, so source3 package
+sealing and independent extraction are skipped. The passing subsystem results
+remain automated hosted evidence, separate from owner physical qualification.

@@ -80,7 +80,8 @@ func _run() -> void:
 			"max_mass":max_mass,"max_loading":max_loading,"min_loading":min_loading,
 			"max_cargo":max_cargo,"tether_ticks":tether_ticks,"max_tension":max_tension,
 			"attached_ticks":attached_ticks,"final_position":final.position,
-			"material":final.material.totals,"body_count":final.body_count,"joint_count":final.vehicle.joint_count})
+			"material":final.material.totals,"body_count":final.body_count,"vehicle_joint_count":final.vehicle.joint_count,
+			"equipment_joint_count":final.equipment.joint_count,"joint_count":int(final.vehicle.joint_count)+int(final.equipment.joint_count)})
 		print("PIXELTANKS_EXPERIMENT_PROGRESS "+JSON.stringify(rows[-1]))
 		runtime.close()
 		runtime.free()

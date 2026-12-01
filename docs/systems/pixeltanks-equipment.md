@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: PIXELTANKS-GENESIS-001 equipment candidate; source implementation and explicit qualification limits
 canonical-for: [pixeltanks-equipment]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [physical-actor-rigs.md]
 ---
 
@@ -45,7 +45,11 @@ Outriggers use two parallel GrooveJoint2D constraints for each foot. An axial
 spring-damper actuator applies opposite impulses to the foot and the chassis
 mount. Its stiffness is bounded by the step duration and reduced mass. The feet
 remain collidable, carry mass, and can redistribute load. No chassis freeze or
-orientation lock is part of deployment.
+orientation lock is part of deployment. The current actuator budget is
+max(100, 2 × current chassis mass × configured gravity), so ballast also changes
+this normalized support budget. It is a controller approximation, not a rated
+hydraulic-cylinder capacity; independently authored hardware force limits remain
+an explicit calibration extension.
 
 The host includes all equipment bodies in the shared bridge before starting
 the session. Equipment reports sizes and native proxy rectangles in that same
@@ -311,3 +315,65 @@ stability assistance, not unlimited payload capacity, every terrain condition,
 or native-world Crane Load completion. The latter has its own evolving-runtime
 gate. Structured source/run-bound records are retained in
 [equipment development evidence](../research/pixeltanks-genesis-001/equipment-development-evidence.json).
+
+### Actual selectable machinery workloads
+
+The source-matched Linux run at source 797d72b executed all sixteen selectable
+Lab schedules for 16,080 synchronized native/Rapier ticks. The Excavation
+schedule collected and released 96 native cells; the Bulldozing schedule
+conservatively relocated 676 cells. The compound schedule remained finite
+while collecting 340 cells, releasing 87, cycling Pump/Unweight, changing
+ballast and trim, operating joints/supports and releasing a payload.
+
+The dedicated actual Crane Load gate passed all 13 checks over 1,080 native
+ticks. It used the real authored six-mass heavy crate, unfrozen ATLAS platform,
+powered joints, deployed supports and ordinary input schedule. The crate rose
+16.17 cells; mean holding-phase chassis tilt was 0.04305 radians (2.47 degrees),
+and maximum hook-anchor separation was 0.02744 cell. The release retired its
+lifting joint, left the independently owned object in the World and preserved
+body count and native/physical clock agreement. Headless wall time was 2.087
+seconds; this is a simulation witness, not owner-hardware rendering FPS.
+
+That run's broad preset gate had one failure: Anchored Full Torque stayed
+attached for 780 ticks but carried zero tension. Its recipe drove toward the
+right-hand anchor, so the tension-only cable correctly became slack. The
+catalogue correction commands reverse drive away from the same raised anchor;
+Kick/Pump timing and the actual-load assertion are unchanged. This recipe
+correction requires its later source-bound passing run.
+
+The dedicated loaded save/reopen/full-unload gate also passed at this source,
+this time collecting 15 cells, retaining all 15 across reopen, raising the
+mouth approximately 12.08 cells and emptying cargo within five further native
+ticks. Its total Sand inventory remained exactly 1,250 cells. Geometry changes
+can alter the number of cells captured; conservation and complete release are
+asserted for each run's actual admitted inventory.
+
+### Loss of ground support and external-body contracts
+
+At [source 0e89f02](https://github.com/techrote/cybersand/commit/0e89f025edeaa8a2c9dabc8637460a446a6c381b),
+[development job 142279314280](https://github.com/techrote/cybersand/actions/runs/46540997653/job/142279314280)
+passed 116 focused equipment checks, 50 loaded-actuator checks, 62 recovery
+checks and 47 coupled outrigger checks.
+
+The support-loss arm first verified that the loaded front foot contacted the
+specific removable ground plate while the rear foot used independent ground.
+Removing that actual collider caused 269 ticks without front-foot contact and
+a peak chassis tilt of 1.045 radians. The machine remained finite and retained
+its lifting constraint, with maximum hook-anchor separation 0.18413 cell.
+This is a qualified physical failure of support, not an automatic self-righting
+claim. The earlier source4 fixture initially failed to remove all support
+because it changed an already inserted static body's scene pose without
+synchronizing its server pose; the corrected fixture authors static geometry
+before insertion and verifies its admitted pose and actual contact identity.
+
+Recovery now reads automatic COM from the selected physics backend as well
+as supporting custom COM. A real offset-collider target measured local COM
+(0,6), spun at 1.5 radians/second, and produced 95.9999999999997 units of reel
+tension against the independent physical expectation of 96. This excludes
+false axial damping caused by treating an offset body's origin as its COM.
+
+Live-hook JSON reopen is also exercised: the external attachment deliberately
+releases, its pin is retired, the independent payload survives, and the same
+physical payload can be attached again. A blade, crane or equipment-free
+assembly cannot restore nonzero native bucket cargo; this prevents inventory
+from being represented without a physical excavation carrier.

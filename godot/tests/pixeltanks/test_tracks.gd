@@ -636,8 +636,11 @@ func _pair_momentum(parts: Array[RigidBody2D], origin: Vector2) -> Dictionary:
 		var pose: Transform2D = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var velocity: Vector2 = PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
 		var omega: float = float(PhysicsServer2D.body_get_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY))
-		var mass: float = 1.0 / direct.inverse_mass
-		var inertia: float = 1.0 / direct.inverse_inertia
+		var mass: float = body.mass
+		# A newly added body can have zero cached inverse inertia before its
+		# first server integration. Explicit authored inertia is authoritative;
+		# AUTO shapes use the already initialized direct-state measurement.
+		var inertia: float = body.inertia if body.inertia > 0.0 else 1.0 / direct.inverse_inertia
 		var momentum: Vector2 = velocity * mass
 		linear += momentum
 		angular += inertia * omega + (pose * direct.center_of_mass_local - origin).cross(momentum)
@@ -718,15 +721,20 @@ func _released_contact_characterization() -> void:
 	var final_payload: Transform2D = PhysicsServer2D.body_get_state(parts[1].get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
 	var momentum_after: Dictionary = _pair_momentum(parts, Vector2(100, 100))
 	check(finite, "actual post-release contact remains finite")
+	var linear_error: float = Vector2(momentum_after.linear - momentum_before.linear).length()
+	var angular_error: float = absf(float(momentum_after.angular) - float(momentum_before.angular))
+	check(is_finite(linear_error) and is_finite(angular_error) and linear_error < 0.0005 and angular_error < 0.02, "post-release momentum observer is finite and conserved")
+	check(initial_overlap == 0.0 and _release_overlap_area(parts, vehicle.body_sizes()) == 0.0, "roof-mounted ballast releases with a physical hull gap")
+	check(maximum_speed < 0.00001 and peak_energy < 0.00000001, "zero-gravity release adds no overlap-correction launch energy")
 	rows.append({"architecture": "sampled", "fixture": "released_contact_characterization",
-		"semantic_ticks": 30, "scope": "actual zero-gravity post-split Rapier contact; characterization only",
+		"semantic_ticks": 30, "scope": "actual zero-gravity post-split Rapier contact; roof-mounted mass split",
 		"initial_overlap_aabb_area": initial_overlap,
 		"final_overlap_aabb_area": _release_overlap_area(parts, vehicle.body_sizes()),
 		"chassis_displacement": final_chassis.origin - initial_poses[0].origin,
 		"payload_displacement": final_payload.origin - initial_poses[1].origin,
 		"maximum_linear_speed": maximum_speed, "peak_kinetic_energy": peak_energy,
-		"linear_momentum_error": Vector2(momentum_after.linear - momentum_before.linear).length(),
-		"angular_momentum_error": absf(float(momentum_after.angular) - float(momentum_before.angular)),
+		"linear_momentum_error": linear_error,
+		"angular_momentum_error": angular_error,
 		"trace": trace})
 	_destroy(fixture)
 	await process_frame
