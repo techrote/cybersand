@@ -335,6 +335,78 @@ The complete host's 1,136 process/solve/flush samples give Linux p50/p95
 70.884 milliseconds include mutation/host work. These tails are explicit;
 the medians are not isolated physics cost or a guaranteed frame budget.
 
+## Final cloud delivery at 0bc0b6e9
+
+The complete [runtime campaign 46564174843](https://github.com/techrote/cybersand/actions/runs/46564174843)
+passed on both hosted platforms at executable source
+0bc0b6e9d70fe225113280188385c3a494a1f6b8. Both source projects again passed
+194,057 bridge, 255 codec, 656 crash and 878 host assertions. The
+[Linux evidence and principal visual review](evidence/airframe-final-linux-0bc0b6e9.json)
+and [Windows package evidence](evidence/airframe-final-windows-0bc0b6e9.json)
+record exact engine/native/stage identities and explicit verdicts.
+Subsequent handoff/evidence edits do not change the qualified executable files.
+
+### Rendered evaluator and portable application
+
+The [Linux artifact](https://github.com/techrote/cybersand/actions/runs/46564174843/artifacts/15447323092)
+contains the actual 1440 by 900 evaluator PNG, software OpenGL receipts and
+runtime logs. The capture identifies RapierPhysicsServer2D, one separated wing
+and zero material error. Its visible ledger is 464 initial cells:
+338 parent, 119 fragment and seven pending parcels. The principal inspected the
+derived preview: controls and readouts are readable, the separated section and
+surviving aircraft are visible, and the live metrics panel scrolls.
+
+PNG SHA-256:
+415ea7d1932f095410558fc74ed0d3dd70237f38ce1a3eef134686b147da8b8f.
+
+The [Windows artifact](https://github.com/techrote/cybersand/actions/runs/46564174843/artifacts/15447018035)
+contains the inner portable archive `airframe-windows.zip`, its receipt,
+source/extracted test results and the staged project. The inner archive is
+87,634,827 bytes with 39 authored payload files. Extract that inner ZIP and use
+`Airframe-Destruction-Lab/launch.cmd`; it selects its bundled engine/project
+and stores application data locally. The payload includes verified engine and
+native binaries, selected Rapier, app-local runtime dependencies and their
+notices. It is a private research evaluator, not a published release.
+
+Portable ZIP SHA-256:
+56801930dd278dd49c52c02d8cfb1325d8df1cc012447a35cba311b92c9578f9.
+
+Qualification used a new extraction path containing spaces. Both missing-engine
+probes refused with exit three; a real Godot exit 37 propagated unchanged.
+All four suites repeated successfully through the bundled launcher, and the
+ordinary evaluator scene started and exited zero. The pristine inventory and
+post-smoke authored payload/archive checks passed. This is cloud execution,
+not physical owner Windows or GPU acceptance.
+
+Earlier graphical failures remain separate evidence: ea41c24f reported an ALSA
+open error on the audio-less runner; 2c085083 passed source/extracted suites but
+its ordinary scene exposed a capture-variable type-inference parse error.
+The final source uses the Dummy capture audio driver and explicit Boolean
+capture verdict. Future process timeouts retain captured output and a failed
+structured campaign. No earlier failed/cancelled run is relabelled as passing.
+
+Artifacts are retained for 90 days. Committed source, hashes, contracts and build
+instructions remain the durable reproduction path.
+
+### Documentation and retrieval qualification
+
+The [scoped documentation run 46562948417](https://github.com/techrote/cybersand/actions/runs/46562948417)
+passed provider policy, documentation, default repository identity, historical
+M11, complete-branch whitespace and both retrieval evaluations at 2c085083.
+Its [retained review](evidence/airframe-destruction-documentation-review-2c085083.json)
+records 201 documents, 361 canonical claims, 4,717 links, 826 heading anchors,
+18 historical records and 28 historical source hashes. Default repository
+checking here does not assert runtime materialization.
+
+The unchanged frozen lexical set hit canonical documents first for 19 of
+33 questions and within five for 31. The additive airframe set hit first for
+11 of twelve and within five for all twelve. First-hit factual review found
+six chunks insufficient to cover every expected qualifier; one first result
+belongs to a different flight programme. Those gaps remain recorded.
+Consult the relevant canonical sections rather than treating a document-path
+hit as answer correctness. This is a development lexical baseline, not an
+embedding-system or held-out retrieval claim.
+
 ## Selective integration disposition
 
 | Donor | Disposition | Adoption condition |

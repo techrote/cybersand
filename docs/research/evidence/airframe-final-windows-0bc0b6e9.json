@@ -1,0 +1,122 @@
+{
+  "schema": "cybersand-airframe-windows-package-review-v1",
+  "source_commit": "0bc0b6e9d70fe225113280188385c3a494a1f6b8",
+  "workflow_run": 46564174843,
+  "windows_job": 142358860883,
+  "workflow_job_conclusion": "success",
+  "artifact_id": 15447018035,
+  "artifact_url": "https://github.com/techrote/cybersand/actions/runs/46564174843/artifacts/15447018035",
+  "package_build": {
+    "schema": "cybersand-airframe-portable-windows-v1",
+    "status": "assembled",
+    "source_commit": "0bc0b6e9d70fe225113280188385c3a494a1f6b8",
+    "archive": "airframe-windows.zip",
+    "archive_sha256": "56801930dd278dd49c52c02d8cfb1325d8df1cc012447a35cba311b92c9578f9",
+    "archive_bytes": 87634827,
+    "manifest_sha256": "40c22bbb6947d27a9dc19845c5c2f87083cf1c26ec8ff4772f5cb019667f47ee",
+    "payload_files": 39,
+    "native_sha256": "7a5ac5b36044fc0a9d82c9ffca9c94bded38b321ef31aff46a10aa95848b1dab",
+    "physical_owner_acceptance": false
+  },
+  "source_campaign": {
+    "status": "passed",
+    "engine": "4.7.stable.official.5b4e0cb0f",
+    "engine_sha256": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+    "native_sha256": "7a5ac5b36044fc0a9d82c9ffca9c94bded38b321ef31aff46a10aa95848b1dab",
+    "stage_receipt_sha256": "80ffc4d913b729463b25a846df4eade4c5f6e12ccfab08fdd9c233ef02473cab",
+    "suites": [
+      {
+        "suite": "native_bridge",
+        "status": "passed",
+        "exit_code": 0,
+        "assertions": 194057,
+        "failures": []
+      },
+      {
+        "suite": "session_codec",
+        "status": "passed",
+        "exit_code": 0,
+        "assertions": 255,
+        "failures": []
+      },
+      {
+        "suite": "crash_physics",
+        "status": "passed",
+        "exit_code": 0,
+        "assertions": 656,
+        "failures": []
+      },
+      {
+        "suite": "host_physics",
+        "status": "passed",
+        "exit_code": 0,
+        "assertions": 878,
+        "failures": []
+      }
+    ]
+  },
+  "package_qualification": {
+    "status": "passed",
+    "extraction": "D:\\a\\cybersand\\cybersand\\build\\airframe-lab\\Fresh Extraction With Spaces\\Airframe-Destruction-Lab",
+    "pristine_verified": true,
+    "immutable_payload_verified_after_smoke": true,
+    "probes": [
+      {
+        "case": "missing-console",
+        "exit_code": 3,
+        "passed": true
+      },
+      {
+        "case": "missing-gui",
+        "exit_code": 3,
+        "passed": true
+      },
+      {
+        "case": "nonzero-exit",
+        "exit_code": 37,
+        "passed": true
+      },
+      {
+        "case": "ordinary-evaluator",
+        "exit_code": 0,
+        "passed": true
+      }
+    ],
+    "suites": [
+      {
+        "suite": "native_bridge",
+        "passed": true,
+        "exit_code": 0,
+        "assertions": 194057,
+        "failures": [],
+        "errors": []
+      },
+      {
+        "suite": "session_codec",
+        "passed": true,
+        "exit_code": 0,
+        "assertions": 255,
+        "failures": [],
+        "errors": []
+      },
+      {
+        "suite": "crash_physics",
+        "passed": true,
+        "exit_code": 0,
+        "assertions": 656,
+        "failures": [],
+        "errors": []
+      },
+      {
+        "suite": "host_physics",
+        "passed": true,
+        "exit_code": 0,
+        "assertions": 878,
+        "failures": [],
+        "errors": []
+      }
+    ]
+  },
+  "physical_owner_acceptance": false,
+  "scope": "Actual GitHub-hosted Windows source and fresh extracted evaluator execution. No owner physical flight-feel acceptance or release claim."
+}
