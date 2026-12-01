@@ -27,9 +27,9 @@ function environment({longtasks = false, ...options} = {}) {
     setTimeout: (callback, delay) => { const id = nextId++; timers.set(id, {callback, at: time + delay}); return id; },
     clearTimeout: id => timers.delete(id), PerformanceObserver: Observer,
     cybersand: {scene: 'main', uptime_ms: 200, observation_clock: {sequence: 1},
-      process_frames: 40, physics_ticks_per_second: 60, max_physics_steps_per_frame: 2,
+      process_frames: 40, frames_drawn: 39, physics_ticks_per_second: 60, max_physics_steps_per_frame: 2,
       main_paused: true, native: {tick: 10, generation: 3, worker_capacity: 4, worker_participation: 2},
-      owner_status: {synchronous_turns: 50}, actors: {physical_tick: 8},
+      owner_status: {synchronous_turns: 50}, actors: {physical_tick: 8, actor_session_id: '18446744073709551615', actor_epoch: 4},
       last_uploaded_revision: 5, last_uploaded_render_snapshot_serial: 20},
     engine: {rtenv: {PThread: {runningWorkers: [1, 2, 3], unusedWorkers: [4, 5], pthreads: {a: 1, b: 2}}}},
   };
@@ -76,6 +76,19 @@ test('each measurement window excludes startup and earlier-condition callback hi
   const second = env.stop();
   assert.deepEqual(second.raf_interval_ms.samples_ms, [16]);
   assert.equal(second.label, 'second');
+});
+
+test('OFF-arm endpoint reads start no timers and lightweight input status has no timing histories', () => {
+  const env = environment();
+  assert.equal(env.api.endpoint().application.native_ticks, 10);
+  assert.deepEqual(env.pending(), {raf: 0, timers: 0});
+  env.api.start(); env.api.armInput('pause', {witness: 'pause-state'});
+  assert.equal(env.api.inputStatus().armed_label, 'pause');
+  env.fire('pointerup', {target: {tagName: 'canvas'}, timeStamp: 1000});
+  const status = JSON.parse(JSON.stringify(env.api.inputStatus()));
+  assert.equal(status.armed_label, null);
+  assert.deepEqual(Object.keys(status.events[0]), ['label', 'status', 'witness', 'event_to_witness_plus_two_raf_ms']);
+  env.stop();
 });
 
 test('bounded rings disclose truncation and preserve all-sample maximum separately', () => {
@@ -126,12 +139,14 @@ test('application deltas use observer time and freeze when the window ends', () 
   env.context.cybersand.uptime_ms = 700;
   env.context.cybersand.native.tick = 20;
   env.context.cybersand.process_frames = 45;
+  env.context.cybersand.frames_drawn = 43;
   env.setTime(1800);
   const result = env.stop();
   assert.equal(result.wall_ms, 800);
   assert.equal(result.application_observation_interval_ms, 500);
   assert.equal(result.application_rates.native_ticks.per_second, 20);
   assert.equal(result.application_rates.process_callbacks.per_second, 10);
+  assert.equal(result.application_rates.engine_frames_drawn.per_second, 8);
   assert.equal(result.application_rates.physics_callbacks.per_second, null);
   env.context.cybersand.native.tick = 100;
   env.context.document.visibilityState = 'hidden';
@@ -161,6 +176,28 @@ test('optional native task-claimant dictionaries retain their own tick and world
   env.context.cybersand.native.worker_participation = {};
   env.api.start();
   assert.equal(env.stop().application_start.native_task_claimants_last_sample, null);
+});
+
+test('actor step rate requires a lossless unchanged actor session and epoch independent of the World', () => {
+  const env = environment(); env.api.start();
+  env.context.cybersand.actors.physical_tick = 18;
+  env.context.cybersand.uptime_ms = 1200;
+  assert.equal(env.stop().application_rates.actor_physics_steps.per_second, 10);
+  env.api.start();
+  env.context.cybersand.actors.actor_epoch++;
+  env.context.cybersand.actors.physical_tick = 30;
+  env.context.cybersand.uptime_ms = 2200;
+  const replaced = env.stop();
+  assert.equal(replaced.same_world, true);
+  assert.equal(replaced.same_actor_owner, false);
+  assert.equal(replaced.application_rates.actor_physics_steps.completed, null);
+  env.context.cybersand.actors.actor_session_id = 2 ** 54;
+  env.api.start();
+  assert.equal(env.stop().application_start.actor_owner_identity, null);
+  env.context.cybersand.actors.actor_session_id = '18446744073709551615';
+  env.context.cybersand.actors.actor_epoch = '9007199254740993';
+  env.api.start();
+  assert.equal(env.stop().application_start.actor_owner_identity.epoch, '9007199254740993');
 });
 
 test('input probe observes a real listener, delayed revision witness and two later RAFs', () => {

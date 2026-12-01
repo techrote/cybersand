@@ -65,6 +65,9 @@ def main() -> int:
     parser.add_argument("--modes", default="paused,running")
     parser.add_argument("--viewports", default="1280x800,640x400,640x400,1280x800")
     parser.add_argument("--render-quality", choices=("efficient", "detailed"))
+    parser.add_argument("--input-probe", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--overhead", action="store_true")
+    parser.add_argument("--overhead-window-ms", type=int, default=4000)
     args = parser.parse_args()
     if not 30 <= args.timeout_seconds <= 1800:
         parser.error("The outer deadline must be 30–1800 seconds")
@@ -106,7 +109,10 @@ def main() -> int:
                        "--browser", args.browser, "--window-ms", str(args.window_ms),
                        "--timeout-ms", str(args.timeout_seconds * 1000),
                        "--warmup-ticks", str(args.warmup_ticks), "--entry", args.entry,
-                       "--modes", args.modes, "--viewports", args.viewports]
+                       "--modes", args.modes, "--viewports", args.viewports,
+                       "--input-probe", str(args.input_probe).lower(),
+                       "--overhead", str(args.overhead).lower(),
+                       "--overhead-window-ms", str(args.overhead_window_ms)]
             if args.executable:
                 command.extend(("--executable", str(args.executable.resolve())))
             if args.fixture:
@@ -148,6 +154,7 @@ def main() -> int:
                     if code == 0:
                         wrapper["status"] = "missing-report"
                         code = 1
+                wrapper["return_code"] = code
                 return code
             finally:
                 if process is not None:

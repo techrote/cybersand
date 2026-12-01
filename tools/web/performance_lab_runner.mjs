@@ -15,6 +15,7 @@ if (!args.has('--url') || !args.has('--output')) {
   throw new Error('Usage: --url URL --output NEW_DIR [--browser chromium|firefox] [--window-ms 8000] '
     + '[--viewports 1280x800,640x400,640x400,1280x800] [--modes paused,running] '
     + '[--fixture authored-start.cybersand] [--entry workbench|wave] [--warmup-ticks 120] '
+    + '[--input-probe true|false] [--overhead true|false] [--overhead-window-ms 4000] '
     + '[--timeout-ms 600000] [--headed true] [--executable PATH]');
 }
 const browserName = args.get('--browser') ?? 'chromium';
@@ -22,9 +23,18 @@ if (!['chromium', 'firefox'].includes(browserName)) throw new Error('Unknown bro
 const windowMs = Number(args.get('--window-ms') ?? 8000);
 const timeoutMs = Number(args.get('--timeout-ms') ?? 600000);
 const warmupTicks = Number(args.get('--warmup-ticks') ?? 120);
+const booleanArgument = (name, fallback) => {
+  const value = args.get(name) ?? fallback;
+  if (!['true', 'false'].includes(value)) throw new Error('Expected true|false for ' + name);
+  return value === 'true';
+};
+const inputProbe = booleanArgument('--input-probe', 'true');
+const overheadProbe = booleanArgument('--overhead', 'false');
+const overheadWindowMs = Number(args.get('--overhead-window-ms') ?? 4000);
 if (!Number.isInteger(windowMs) || windowMs < 1000 || windowMs > 60000
   || !Number.isInteger(timeoutMs) || timeoutMs < 30000 || timeoutMs > 1800000
-  || !Number.isInteger(warmupTicks) || warmupTicks < 0 || warmupTicks > 1200) {
+  || !Number.isInteger(warmupTicks) || warmupTicks < 0 || warmupTicks > 1200
+  || !Number.isInteger(overheadWindowMs) || overheadWindowMs < 1000 || overheadWindowMs > 10000) {
   throw new Error('Invalid bounded measurement duration, timeout or warmup count');
 }
 const sizes = (args.get('--viewports') ?? '1280x800,640x400,640x400,1280x800').split(',').map(value => {
@@ -68,6 +78,9 @@ const report = {
     viewports: sizes, modes, entry, warmup_ticks: warmupTicks, headless: args.get('--headed') !== 'true'},
   harness_sources: {},
 };
+report.options.input_probe = inputProbe;
+report.options.observer_overhead_probe = overheadProbe;
+report.options.observer_overhead_window_ms = overheadWindowMs;
 for (const filename of ['performance_lab_runner.mjs', 'performance_lab_browser.mjs']) {
   const bytes = readFileSync(new URL(filename, import.meta.url));
   report.harness_sources[filename] = sha256(bytes);
@@ -81,7 +94,7 @@ const check = (name, ok, detail = {}) => {
 };
 let browser, page, phase = 'startup', closing = false;
 const snapshot = () => page.evaluate(() => {
-  const canvas = document.querySelector('canvas'), gl = canvas?.getContext('webgl2');
+  const canvas = document.querySelector('canvas'), gl = window.cybersand ? canvas?.getContext('webgl2') : null;
   const debug = gl?.getExtension('WEBGL_debug_renderer_info');
   let wasmBytes = null;
   try { wasmBytes = engine?.rtenv?.HEAPU8?.buffer?.byteLength ?? null; } catch { /* not initialized */ }
@@ -144,7 +157,7 @@ async function setPaused(wanted) {
   {paused: wanted, frame: before.process_frames}, {timeout: remaining(60000), polling: 100});
 }
 const phaseSummary = receipt => {
-  const keys = ['native_tick_ms', 'worker_step_ms', 'owner_turn_ms', 'process_cpu_ms',
+  const keys = ['native_tick_ms', 'worker_step_ms', 'owner_turn_ms', 'process_elapsed_ms',
     'material_consumption_ms', 'render_exchange_ms', 'snapshot_copy_ms', 'upload_ms',
     'rapier_step_ms', 'rapier_flush_ms', 'collider_build_ms', 'previous_observer_cost_ms'];
   const samples = receipt.subsampled_completed_phases.samples;
@@ -157,7 +170,76 @@ const phaseSummary = receipt => {
   }));
 };
 
+async function measureInputLatency() {
+  // This action episode starts after every throughput/overhead window ends.
+  // Deliberately run first so the recorded pause response is under actual load.
+  phase = 'input-pause-preparation';
+  await setPaused(false);
+  await freshObservation(2);
+  report.input_latency = {status: 'running',
+    scope: 'Ordinary Play/Pause pointer event while running. Listener to observed pause-state witness plus two later RAF callbacks; includes observer delay, not GPU completion or physical input-to-photon latency.',
+    before: await snapshot()}; save();
+  phase = 'input-pause-under-load';
+  await startBrowserSchedulingWindow(page, 'input-pause-under-load', {kind: 'input-latency-proxy'});
+  await page.evaluate(() => window.__cybersandPerfScheduling.armInput('ordinary-pause',
+    {witness: 'pause-state', eventType: 'pointerup', timeoutMs: 10000}));
+  await clickControl(/Play \/ Pause/);
+  await page.waitForFunction(() => window.__cybersandPerfScheduling.inputStatus().events.some(row =>
+    row.label === 'ordinary-pause' && row.status !== 'pending'), null,
+  {timeout: remaining(30000), polling: 100});
+  const receipt = await finishBrowserSchedulingWindow(page);
+  report.input_latency.scheduling = receipt;
+  report.input_latency.after = await snapshot();
+  const witness = receipt.input_events.find(row => row.label === 'ordinary-pause');
+  report.input_latency.status = witness?.status ?? 'event-not-observed'; save();
+  check('ordinary-pause-event-observed-with-bounded-proxy', witness?.status === 'observed'
+    && witness.before.paused === false && report.input_latency.after.application.main_paused === true,
+  {witness});
+  await setPaused(true);
+}
+
+async function measureObserverOverhead(world) {
+  phase = 'observer-overhead-preparation';
+  await setPaused(true);
+  await freshObservation(2);
+  report.observer_overhead = {schema: 'cybersand-browser-observer-overhead-v1', conditions: [],
+    order: ['off', 'on', 'on', 'off'], requested_window_ms: overheadWindowMs,
+    scope: 'Incremental scheduling-probe OFF/ON ABBA on one paused native World. The existing application observer and test-mode control metadata remain unchanged in both arms. This does not measure all Engine Lab or application-observer overhead.'}; save();
+  const endpoint = () => page.evaluate(() => window.__cybersandPerfScheduling.endpoint());
+  for (const [index, mode] of ['off', 'on', 'on', 'off'].entries()) {
+    phase = 'observer-overhead-' + (index + 1) + '-' + mode;
+    const before = await endpoint();
+    if (mode === 'on') await startBrowserSchedulingWindow(page, phase, {kind: 'observer-overhead'});
+    await page.evaluate(duration => new Promise(resolve => setTimeout(resolve, duration)), overheadWindowMs);
+    const scheduling = mode === 'on' ? await finishBrowserSchedulingWindow(page) : null;
+    const after = await endpoint();
+    const interval = after.application.observation_uptime_ms - before.application.observation_uptime_ms;
+    const completed = after.application.process_callbacks - before.application.process_callbacks;
+    const row = {order: index + 1, mode, before, after, scheduling,
+      browser_wall_ms: after.browser_now_ms - before.browser_now_ms,
+      application_observation_interval_ms: interval,
+      process_callbacks: completed,
+      process_callbacks_per_second: interval > 0 && completed >= 0 ? completed * 1000 / interval : null};
+    report.observer_overhead.conditions.push(row); save();
+    check(phase + '-stable-paused-authority', before.application.world_generation === world
+      && after.application.world_generation === world && before.application.paused && after.application.paused
+      && before.application.native_ticks === after.application.native_ticks
+      && before.visibility === 'visible' && after.visibility === 'visible'
+      && interval > 0 && completed > 0);
+  }
+  const rateMeans = Object.fromEntries(['off', 'on'].map(mode => {
+    const rates = report.observer_overhead.conditions.filter(row => row.mode === mode)
+      .map(row => row.process_callbacks_per_second);
+    return [mode, rates.reduce((sum, value) => sum + value, 0) / rates.length];
+  }));
+  report.observer_overhead.comparison = {mean_process_callbacks_per_second: rateMeans,
+    on_over_off_rate: rateMeans.off > 0 ? rateMeans.on / rateMeans.off : null,
+    scope: 'Two windows per arm; advisory comparison with raw ordered observations, no tight regression threshold or general zero-overhead claim.'};
+  save();
+}
+
 try {
+  save();
   const response = await fetch(new URL('build-info.json', url));
   if (!response.ok) throw new Error('The served evaluator has no source identity');
   report.build_info = await response.json();
@@ -195,8 +277,17 @@ try {
   await installBrowserSchedulingProbe(page);
   const coldStarted = performance.now();
   await page.goto(url.toString(), {waitUntil: 'load', timeout: remaining(120000)});
-  await waitState(() => window.cybersand?.scene?.endsWith('feature_launcher.tscn')
-    && window.cybersand.process_frames > 4);
+  await waitState(() => {
+    if (window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames > 4) return true;
+    const notice = document.querySelector('#status-notice');
+    return notice && notice.getBoundingClientRect().height > 0
+      && /required.*missing|WebGL2|Cross Origin Isolation|SharedArrayBuffer/i.test(notice.textContent);
+  });
+  const startupState = await state();
+  if (!startupState?.scene?.endsWith('feature_launcher.tscn')) {
+    report.startup.engine_refusal = await page.locator('#status-notice').textContent();
+    throw new Error('Required browser capability unavailable: ' + report.startup.engine_refusal);
+  }
   report.startup.cold_launcher_ms = performance.now() - coldStarted;
   report.startup.launcher = await snapshot();
   check('real-native-extension-available', report.startup.launcher.application.capabilities.native_available === true);
@@ -278,6 +369,9 @@ try {
   await page.setViewportSize({width: 1280, height: 800});
   await freshObservation(2);
   await setPaused(true);
+  if (overheadProbe) await measureObserverOverhead(world);
+  if (inputProbe) await measureInputLatency();
+  phase = 'finish';
   check('no-browser-runtime-exceptions', report.page_errors.length === 0, {count: report.page_errors.length});
   const errors = report.console.filter(row => row.type === 'error' && !/favicon.*404/.test(row.text));
   check('no-engine-console-errors', errors.length === 0, {errors});

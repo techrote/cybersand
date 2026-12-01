@@ -71,7 +71,9 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       owner_turns: finite(state.owner_status?.synchronous_turns),
       process_callbacks: finite(state.process_frames),
       physics_callbacks: finite(state.physics_frames),
+      engine_frames_drawn: finite(state.frames_drawn),
       actor_physics_steps: finite(state.actors?.physical_tick),
+      actor_owner_identity: actorIdentity(state.actors),
       native_worker_capacity: finite(state.native?.worker_capacity),
       native_task_claimants_last_sample: taskClaimants(state.native),
       native_task_claimant_sample_tick: finite(state.native?.worker_participation?.completed_tick),
@@ -83,6 +85,15 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       upload_revision: finite(state.last_uploaded_revision ?? state.host_costs?.upload_revision),
       native_failed: state.native?.failed ?? null,
     };
+  }
+
+  function actorIdentity(actors) {
+    const session = actors?.actor_session_id, epoch = actors?.actor_epoch;
+    // A JSON-rounded Godot ObjectID is not a usable lifetime identity.
+    const lossless = value => typeof value === 'string' && /^(0|[1-9][0-9]*)$/.test(value)
+      ? value : typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? String(value) : null;
+    const sessionId = lossless(session), epochId = lossless(epoch);
+    return sessionId !== null && epochId !== null ? {session_id: sessionId, epoch: epochId} : null;
   }
 
   function taskClaimants(native) {
@@ -120,7 +131,7 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       worker_task_claimant_sample_tick: finite(native.worker_participation?.completed_tick),
       native_tick_ms: finite(native.tick_ms), worker_step_ms: finite(native.worker_step_ms),
       owner_turn_ms: finite(state.owner_status?.synchronous_turn_last_ms),
-      process_cpu_ms: finite(costs.process_last_ms),
+      process_elapsed_ms: finite(costs.process_last_ms),
       material_consumption_ms: finite(costs.material_consumption_last_ms),
       render_exchange_ms: finite(native.render_exchange_ms), snapshot_copy_ms: finite(native.snapshot_copy_ms),
       upload_ms: finite(costs.upload_last_ms), upload_serial: finite(costs.upload_serial),
@@ -256,9 +267,13 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       && startCounters.world_generation !== null
       && startCounters.world_generation === endCounters.world_generation
       && startCounters.scene === endCounters.scene;
+    const firstActor = startCounters.actor_owner_identity, lastActor = endCounters.actor_owner_identity;
+    const sameActor = Boolean(sameWorld && firstActor && lastActor
+      && firstActor.session_id === lastActor.session_id && firstActor.epoch === lastActor.epoch);
     const rates = {};
-    for (const key of ['native_ticks', 'owner_turns', 'process_callbacks', 'physics_callbacks', 'actor_physics_steps']) {
-      const delta = sameWorld ? numericDelta(startCounters[key], endCounters[key]) : null;
+    for (const key of ['native_ticks', 'owner_turns', 'process_callbacks', 'physics_callbacks', 'engine_frames_drawn', 'actor_physics_steps']) {
+      const admitted = sameWorld && (key !== 'actor_physics_steps' || sameActor);
+      const delta = admitted ? numericDelta(startCounters[key], endCounters[key]) : null;
       rates[key] = {completed: delta, per_second: delta !== null && applicationInterval > 0
         ? delta * 1000 / applicationInterval : null};
     }
@@ -280,7 +295,7 @@ export function browserSchedulingProbeBootstrap(options = {}) {
         full_duration_ms: supportsLongTasks ? current.longtask_full_duration_ms.receipt() : null},
       application_start: startCounters, application_end: endCounters,
       application_observation_interval_ms: applicationInterval,
-      application_rates: rates, same_world: Boolean(sameWorld),
+      application_rates: rates, same_world: Boolean(sameWorld), same_actor_owner: sameActor,
       pool_samples: current.pool_samples.slice(), pool_samples_dropped: current.pool_samples_dropped,
       subsampled_completed_phases: {nominal_sample_interval_ms: poolPeriodMs,
         samples: current.phase_samples.slice(), samples_dropped: current.phase_samples_dropped,
@@ -295,6 +310,7 @@ export function browserSchedulingProbeBootstrap(options = {}) {
         timer: 'Monotonic timer lateness and spacing; includes main-thread work and host/browser scheduling. Not pure idle time.',
         longtasks: 'Long Tasks API where implemented; absence of support is unavailable, not zero blocking. Overlap clips to the measurement window.',
         application_rates: 'Deltas of copied application counters over their own observation uptime. Endpoint telemetry is subsampled; these are not per-tick timings.',
+        engine_draws: 'Copied Engine.get_frames_drawn counter when the application exposes it. Engine drawn-frame count is distinct from browser RAF opportunities, GPU completion and physical scanout.',
         workers: 'PThread running/unused/registered entries describe ownership metadata, not executing workers, CPU occupancy, or utilization.',
         input: 'Canvas event listener to observed witness plus two later RAF callbacks. Includes application observer delay; no GPU/scanout fence. Upload-revision causality requires a controlled paused fixture with no competing edits.',
         overhead: 'Elapsed time inside probe callbacks; excludes browser delivery overhead, instrumentation perturbation, result serialization and caller polling. Use separate probe OFF/ON windows for observer-effect measurement.',
@@ -350,6 +366,15 @@ export function browserSchedulingProbeBootstrap(options = {}) {
       if (armedInput) throw new Error('An input probe is already armed');
       armedInput = {label: String(label).slice(0, 160), witness, eventType,
         timeoutMs: integer(timeoutMs, 10000, 100, 60000)};
+    },
+    inputStatus() {
+      return {active: current?.active ?? false, armed_label: armedInput?.label ?? null,
+        events: (current?.input_events ?? []).map(row => ({label: row.label, status: row.status,
+          witness: row.witness, event_to_witness_plus_two_raf_ms: row.event_to_witness_plus_two_raf_ms}))};
+    },
+    endpoint() {
+      // No timers, histories or long-task observer are activated by this read.
+      return {browser_now_ms: now(), application: appCounters(), visibility: document.visibilityState};
     },
     read() {
       if (!current) return {schema: this.schema, status: 'not-started'};

@@ -1,0 +1,283 @@
+{
+  "schema": "cybersand-web-performance-lab-browser-local-receipt-v1",
+  "date": "2026-12-01",
+  "scope": "Retained-source application attempts plus independently hashed new harness. Zero completed measurement conditions, no performance speedup or memory-leak claim.",
+  "attempts": [
+    {
+      "attempt": "baseline-compat-chromium-viewport-abba",
+      "application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+      "profile": "compat",
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "status": "failed",
+      "external_termination": null,
+      "completed_conditions": 0,
+      "page_errors": [
+        {
+          "phase": "startup",
+          "error": "browser renderer crashed"
+        },
+        {
+          "phase": "startup",
+          "error": "browser disconnected"
+        }
+      ],
+      "wrapper_status": "failed",
+      "wrapper_return_code": 1,
+      "harness_sources": {
+        "performance_lab_runner.mjs": "c89974bb8a7a6d6e854754556b443360a650d7f549fa3f565cabbb10f732d427",
+        "performance_lab_browser.mjs": "88fbf9874b454fdab8a5898104de6c5f38e2c43d5c7e0b7f3f265d74d9eb88a0",
+        "served-SHA256SUMS": "4079ef660248310d0e35c8321df4683113d1e612fcc64c0e322847c3894aec3f",
+        "served-web-application-source.json": "c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8"
+      },
+      "files": {
+        "process.log": {
+          "bytes": 524,
+          "sha256": "fd6e76e94c9c03f1fd556bc79c0510c5b5e13acfc8db48a08435475a89f3a14d"
+        },
+        "report.json": {
+          "bytes": 20275,
+          "sha256": "421fe3f3c96c1d1137286190024db6cea74a0ba0563671807c979df52aa640ee"
+        },
+        "harness-performance_lab_runner.mjs": {
+          "bytes": 19245,
+          "sha256": "c89974bb8a7a6d6e854754556b443360a650d7f549fa3f565cabbb10f732d427"
+        },
+        "runner-wrapper.json": {
+          "bytes": 1127,
+          "sha256": "ef0ac9a6765d6674b3960d725cdfb864b324caa4bbe7150b51cae2fe0acee0ba"
+        },
+        "harness-performance_lab_browser.mjs": {
+          "bytes": 20869,
+          "sha256": "88fbf9874b454fdab8a5898104de6c5f38e2c43d5c7e0b7f3f265d74d9eb88a0"
+        }
+      }
+    },
+    {
+      "attempt": "baseline-compat-chromium-viewport-abba-retry",
+      "application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+      "profile": "compat",
+      "browser": "chromium",
+      "browser_version": "141.0.7390.37",
+      "status": "running",
+      "external_termination": {
+        "schema": "cybersand-web-performance-lab-external-termination-v1",
+        "disposition": "interrupted-after-renderer-crash",
+        "command_session_exit_status": 130,
+        "reason": "DEBUG=pw:browser stderr retained repeated GPU process exits with exit_code=9 and report page_errors retained browser renderer crash. The owned attempt was stopped with Ctrl-C before its 600-second deadline.",
+        "measurement_windows_completed": 0,
+        "source_commit": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+        "profile": "compat",
+        "browser": "Chromium 141.0.7390.37 headless shell",
+        "claim_boundary": "Killed/crashed browser processes; the evidence does not identify the killer or prove a native leak. Original report and logs are retained without rewriting."
+      },
+      "completed_conditions": 0,
+      "page_errors": [
+        {
+          "phase": "startup",
+          "error": "browser renderer crashed"
+        }
+      ],
+      "wrapper_status": "running",
+      "wrapper_return_code": null,
+      "harness_sources": {
+        "performance_lab_runner.mjs": "c89974bb8a7a6d6e854754556b443360a650d7f549fa3f565cabbb10f732d427",
+        "performance_lab_browser.mjs": "88fbf9874b454fdab8a5898104de6c5f38e2c43d5c7e0b7f3f265d74d9eb88a0",
+        "served-SHA256SUMS": "4079ef660248310d0e35c8321df4683113d1e612fcc64c0e322847c3894aec3f",
+        "served-web-application-source.json": "c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8"
+      },
+      "files": {
+        "process.log": {
+          "bytes": 7412,
+          "sha256": "f530f21ddcbecabc47ef456b8d613a9a0609ae9e4152ab63c62273c58d95378c"
+        },
+        "report.json": {
+          "bytes": 20195,
+          "sha256": "37a278e07c46c0856b0b9a542d7178bf967c1efc6e6e31d4b19a48d046939ca0"
+        },
+        "termination.json": {
+          "bytes": 743,
+          "sha256": "93e655fbc2be34f381fba5608341963de3ffafa884efc461391f8c003be42655"
+        },
+        "harness-performance_lab_runner.mjs": {
+          "bytes": 19245,
+          "sha256": "c89974bb8a7a6d6e854754556b443360a650d7f549fa3f565cabbb10f732d427"
+        },
+        "runner-wrapper.json": {
+          "bytes": 1012,
+          "sha256": "f19c517f30147b6f11cd04df5c98506f00bedbb340b4b2a721620bbb8a839a20"
+        },
+        "harness-performance_lab_browser.mjs": {
+          "bytes": 20869,
+          "sha256": "88fbf9874b454fdab8a5898104de6c5f38e2c43d5c7e0b7f3f265d74d9eb88a0"
+        }
+      }
+    },
+    {
+      "attempt": "baseline-compat-firefox-viewport-abba",
+      "application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+      "profile": "compat",
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "status": "failed",
+      "external_termination": null,
+      "completed_conditions": 0,
+      "page_errors": [
+        {
+          "phase": "startup",
+          "error": "browser renderer crashed"
+        }
+      ],
+      "wrapper_status": "failed",
+      "wrapper_return_code": 1,
+      "harness_sources": {
+        "performance_lab_runner.mjs": "127f7ab876adfc49f875eb951fbcf36f1112142183ca32bc5df7c829125ba756",
+        "performance_lab_browser.mjs": "59c3bc867728692985f14b9d2caecb9da38bf11c02a85af85e8f49d618643ef1",
+        "served-SHA256SUMS": "4079ef660248310d0e35c8321df4683113d1e612fcc64c0e322847c3894aec3f",
+        "served-web-application-source.json": "c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8"
+      },
+      "files": {
+        "process.log": {
+          "bytes": 7754,
+          "sha256": "02da5a2d79ebaa8c9725b07a525f0b8afefe638b7bee18e0e303155efa652e79"
+        },
+        "report.json": {
+          "bytes": 20713,
+          "sha256": "66127ddaa2fa7828ad94d39445be6fd2a0c275e9c4e2d5a272163d6dd18097c6"
+        },
+        "harness-performance_lab_runner.mjs": {
+          "bytes": 19444,
+          "sha256": "127f7ab876adfc49f875eb951fbcf36f1112142183ca32bc5df7c829125ba756"
+        },
+        "runner-wrapper.json": {
+          "bytes": 1125,
+          "sha256": "a86e72ab4729ed031c23a3538237ea0a7a2ec69f00e82f2c1b07dadcc7e3f39a"
+        },
+        "harness-performance_lab_browser.mjs": {
+          "bytes": 21302,
+          "sha256": "59c3bc867728692985f14b9d2caecb9da38bf11c02a85af85e8f49d618643ef1"
+        }
+      }
+    },
+    {
+      "attempt": "baseline-compat-firefox-headed-viewport-abba",
+      "application_source": "e3b76fd4a500c9671946823a6c67f74bd314b685",
+      "application_navigation_completed": false,
+      "profile": "compat",
+      "browser": "firefox",
+      "browser_version": "142.0.1",
+      "status": "failed",
+      "external_termination": null,
+      "completed_conditions": 0,
+      "error": {
+        "phase": "startup",
+        "message": "Error: browserContext.newPage: Target page, context or browser has been closed",
+        "stack": "browserContext.newPage: Target page, context or browser has been closed\n    at /workspace/scratch/564703dc8dae/cybersand/tools/web/performance_lab_runner.mjs:183:24"
+      },
+      "page_errors": [],
+      "wrapper_status": "failed",
+      "wrapper_return_code": 1,
+      "wrapper_wall_seconds": 3.517625280000175,
+      "launch_options": {
+        "headless": false,
+        "timeout": 60000,
+        "firefoxUserPrefs": {
+          "webgl.force-enabled": true,
+          "webgl.disabled": false,
+          "gfx.webrender.software": true
+        }
+      },
+      "display_receipt": {
+        "schema": "cybersand-web-lab-owned-display-v1",
+        "display": "127.0.0.1:96",
+        "xorg_command": [
+          "Xorg",
+          ":96",
+          "-config",
+          "/workspace/scratch/564703dc8dae/render-lab/xorg.conf",
+          "-nolock",
+          "-noreset",
+          "-nolisten",
+          "local",
+          "-nolisten",
+          "unix",
+          "-listen",
+          "tcp",
+          "-ac"
+        ],
+        "xorg_config_sha256": "d09b5e8e3f986a82036239b8438d0b7299814f66b82842c6d13562fdc271b9b8",
+        "software_gl_requested": true,
+        "status": "failed",
+        "browser_wrapper_return_code": 1,
+        "owned_xorg_exit_code": 0
+      },
+      "harness_sources": {
+        "performance_lab_runner.mjs": "f745699e3a2e097b8b89e5033046fbe8f450343541d1101e392db02511b7499f",
+        "performance_lab_browser.mjs": "3da7b296a01548ecdbb5536c7e2430128cdebfd0226885e6aad1725fd916dd18",
+        "served-SHA256SUMS": "4079ef660248310d0e35c8321df4683113d1e612fcc64c0e322847c3894aec3f",
+        "served-web-application-source.json": "c34f7f30ab6f7bb9935eb642195a113d26f85026112ac72d64bf4c2706d07ab8"
+      },
+      "claim_boundary": "Headed Firefox with software GL requested; the browser died before newPage/navigation. No observed application renderer, simulation throughput, input latency or memory-leak claim.",
+      "files": {
+        "report.json": {
+          "bytes": 19995,
+          "sha256": "71aec800152547b804a0d58069fc79f0a4a0fe1339b2497a78b33c0d9a517ab2"
+        },
+        "runner-wrapper.json": {
+          "bytes": 1160,
+          "sha256": "8d83fcb67ab486f9424498294c4ca269af3647209df7619bc8c147737cce6201"
+        },
+        "process.log": {
+          "bytes": 2707,
+          "sha256": "6093b35902558f1a9bcaa016abd35a874d2330c1608b65e312e8d7bcf67a5b23"
+        },
+        "display-receipt.json": {
+          "bytes": 543,
+          "sha256": "fd2d3a11c0ed43388d300028615dc5f130558dde54dcfb1b57a631c6489ae99d"
+        },
+        "xorg.log": {
+          "bytes": 2068,
+          "sha256": "72fa497c2583ddd5e08438c95e2ec24eaecc56f2acbd8fe8c22e085a1521a007"
+        },
+        "xorg.conf": {
+          "bytes": 571,
+          "sha256": "d09b5e8e3f986a82036239b8438d0b7299814f66b82842c6d13562fdc271b9b8"
+        },
+        "harness-performance_lab_browser.mjs": {
+          "bytes": 22205,
+          "sha256": "3da7b296a01548ecdbb5536c7e2430128cdebfd0226885e6aad1725fd916dd18"
+        },
+        "harness-performance_lab_runner.mjs": {
+          "bytes": 20029,
+          "sha256": "f745699e3a2e097b8b89e5033046fbe8f450343541d1101e392db02511b7499f"
+        }
+      }
+    }
+  ],
+  "local_contract_verification": {
+    "commands": [
+      {
+        "command": "node --test tools/web/test_performance_lab_browser.mjs",
+        "exit_code": 0,
+        "tests": 12,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "command": "node --check tools/web/performance_lab_runner.mjs",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 -m py_compile tools/web/run_performance_lab.py",
+        "exit_code": 0
+      }
+    ],
+    "scope": "Actual local Node deterministic clocks/events and syntax checks after executor restoration; no browser throughput pass.",
+    "source_sha256": {
+      "tools/web/performance_lab_browser.mjs": "b972ae42fa5ff81534d8a13a10e0cdd40e686edf1bcf5615ce6f939a8630c6c1",
+      "tools/web/performance_lab_runner.mjs": "2f636667286f111f97855cac4079c90d4703600e89f9820254cf555dde91b9cf",
+      "tools/web/run_performance_lab.py": "0452b82716c9cf86976ab6ef43ef2b74577f9fc135c355b35a689060674746c0",
+      "tools/web/test_performance_lab_browser.mjs": "d04ca40d6587b77db40e0ab4afbc62a8824c23d7501ebf3a58f47ee80beede44"
+    }
+  }
+}
