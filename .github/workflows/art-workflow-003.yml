@@ -51,6 +51,13 @@ jobs:
           python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/test_creative_workflow_003.py
+      - name: Evaluate focused creative workflow retrieval routes
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-creative-workflow.json --output evidence/creative-workflow-retrieval.json
+          python -c "import json; from pathlib import Path; print('CREATIVE_WORKFLOW_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/creative-workflow-retrieval.json').read_text()), sort_keys=True))"
       - name: Authenticate Linux Godot
         if: runner.os == 'Linux'
         shell: bash
@@ -98,7 +105,7 @@ jobs:
           set -euo pipefail
           extra=()
           if [ "$RUNNER_OS" = "Windows" ]; then
-            extra=(--include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow)
+            extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
           python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
       - name: Checkout pristine packaging source
@@ -137,6 +144,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Source-bound packaging refused' }
           python tools/package_creative_workflow_003.py zip --output build/CyberSand-Creative-Workflow-003-Windows
           if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
+          python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
+          if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
       - name: Upload Windows evaluator for independent extraction
         if: runner.os == 'Windows' && success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -188,6 +197,13 @@ jobs:
           python -c "import sys,json; from pathlib import Path; sys.path.insert(0,'tools/ci'); from check_repository import verify_runtime; root=Path('.').resolve(); errors=[e for p in (root/'godot/addons/cybersand_native').glob('runtime-provenance*.json') for e in verify_runtime(root,json.loads(p.read_text()))]; report={'scope':'native source/runtime identity','errors':errors}; Path('evidence/source-runtime.json').write_text(json.dumps(report,indent=2)); print(report); sys.exit(bool(errors))"
           python tools/ci/check_ci_provider_policy.py
           python tools/ci/test_creative_workflow_003.py
+      - name: Evaluate focused creative workflow retrieval routes
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/docs/retrieval_eval.py --queries docs/reference/retrieval-questions-creative-workflow.json --output evidence/creative-workflow-retrieval.json
+          python -c "import json; from pathlib import Path; print('CREATIVE_WORKFLOW_RETRIEVAL ' + json.dumps(json.loads(Path('evidence/creative-workflow-retrieval.json').read_text()), sort_keys=True))"
       - name: Authenticate Linux Godot
         if: runner.os == 'Linux'
         shell: bash
@@ -235,7 +251,7 @@ jobs:
           set -euo pipefail
           extra=()
           if [ "$RUNNER_OS" = "Windows" ]; then
-            extra=(--include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow)
+            extra=(--include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png)
           fi
           python tools/ci/report_creative_workflow_003.py --summary evidence/workflow-headless/summary.json --summary evidence/workflow-displayed/summary.json --source "$GITHUB_SHA" --tree "${{ steps.source_identity.outputs.tree }}" "${extra[@]}"
       - name: Checkout pristine packaging source
@@ -274,6 +290,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Source-bound packaging refused' }
           python tools/package_creative_workflow_003.py zip --output build/CyberSand-Creative-Workflow-003-Windows
           if ($LASTEXITCODE -ne 0) { throw 'Archive verification failed' }
+          python -c "import hashlib,json; from pathlib import Path; p=Path('build/CyberSand-Creative-Workflow-003-Windows'); m=json.loads((p/'candidate-manifest.json').read_text()); z=p.with_suffix('.zip'); print('WORKFLOW_PORTABLE_PACKAGE ' + json.dumps({'source_commit':m['source_commit'],'source_tree':m['source_tree'],'archive_sha256':z.with_suffix('.zip.sha256').read_text().split()[0],'archive_bytes':z.stat().st_size,'manifest_sha256':hashlib.sha256((p/'candidate-manifest.json').read_bytes()).hexdigest(),'immutable_file_count':len(m['files_sha256'])},sort_keys=True))"
+          if ($LASTEXITCODE -ne 0) { throw 'Portable identity recording failed' }
       - name: Upload Windows evaluator for independent extraction
         if: runner.os == 'Windows' && success()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -310,7 +328,9 @@ jobs:
         run: |
           $zip = (Resolve-Path 'downloaded/CyberSand-Creative-Workflow-003-Windows.zip').Path
           $expected = ((Get-Content ($zip + '.sha256') -Raw) -split '\s+')[0]
-          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Archive hash mismatch' }
+          $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw 'Archive hash mismatch' }
+          Write-Output ('WORKFLOW_EXTRACTED_ARCHIVE ' + (@{sha256=$actual; bytes=(Get-Item $zip).Length; expected_source=$env:GITHUB_SHA} | ConvertTo-Json -Compress))
           $destination = Join-Path $env:RUNNER_TEMP 'Independent Workflow Installation'
           Expand-Archive $zip $destination
           'PACKAGE=' + (Join-Path $destination 'CyberSand-Creative-Workflow-003-Windows') | Out-File -Append $env:GITHUB_ENV
@@ -338,7 +358,7 @@ jobs:
         shell: pwsh
         run: |
           Set-Location $env:PACKAGE
-          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --include-logs --frame-limit 8 --frame-case test_art_workflow_extension --frame-case test_art_workflow_mode_comparison --frame-case test_architecture_assembly_workflow
+          python tools/ci/report_creative_workflow_003.py --summary "$env:EVIDENCE/headless/summary.json" --summary "$env:EVIDENCE/displayed/summary.json" --source "$env:GITHUB_SHA" --tree "${{ needs.windows-source.outputs.application_tree }}" --include-logs --frame-limit 8 --frame-file test_art_workflow_extension/02-art-finite-plan-review.png --frame-file test_art_workflow_extension/03-art-finite-plan-verified.png --frame-file test_art_workflow_extension/04-art-notebook-compact.png --frame-file test_architecture_assembly_workflow/00-default-region-recipe.png --frame-file test_art_workflow_mode_comparison/art-mode-structured-verified.png --frame-file test_architecture_assembly_workflow/04-compatible-next-part.png --frame-file test_architecture_assembly_workflow/05-native-twin-bearing-span.png --frame-file test_architecture_assembly_workflow/06-native-twin-bearing-compact.png
           if ($LASTEXITCODE -ne 0) { throw 'Independent original evidence replay failed' }
       - name: Retain independent original receipts and screenshots
         if: always()

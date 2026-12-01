@@ -117,39 +117,52 @@ def read_summary(path: Path, expected_source: str, expected_tree: str) -> tuple[
     return report, raw_logs
 
 
-def frame_records(path: Path, report: dict, cases: list[str], limit: int) -> list[dict]:
+def frame_records(path: Path, report: dict, cases: list[str], limit: int,
+                  files: list[str] | None = None) -> list[dict]:
     if type(limit) is not int or not 0 <= limit <= MAX_FRAMES:
         raise ValueError("Frame review limit must be 0 through 8")
     if not report["graphical"] or not limit:
         return []
-    if set(cases) - {case["name"] for case in report["cases"]}:
+    inventory = {case["name"]: case for case in report["cases"]}
+    if set(cases) - set(inventory):
         raise ValueError("Requested frame case did not execute")
-    results = []
-    for case in report["cases"]:
-        if cases and case["name"] not in cases:
-            continue
-        count = 0
-        for relative, expected in sorted(case["artifacts_sha256"].items()):
-            if not relative.endswith(".png"):
+    selected = []
+    if files:
+        if len(files) > limit or len(set(files)) != len(files):
+            raise ValueError("Exact frame selection exceeds its bound or repeats a frame")
+        for item in files:
+            name, separator, relative = item.partition("/")
+            if not separator or name not in inventory or (cases and name not in cases):
+                raise ValueError("Requested frame case did not execute or was not selected")
+            contained(contained(path.parent, name), relative)
+            expected = inventory[name]["artifacts_sha256"].get(relative)
+            if not relative.endswith(".png") or expected is None:
+                raise ValueError("Exact frame was not recorded in the original campaign")
+            selected.append((name, relative, expected))
+    else:
+        for case in report["cases"]:
+            if cases and case["name"] not in cases:
                 continue
-            raw = bounded_read(contained(contained(path.parent, case["name"]), relative), MAX_FRAME_BYTES)
-            if digest(raw) != expected:
-                raise ValueError("Frame changed or exceeds the bounded review export")
-            if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
-                raise ValueError("Original frame is not PNG")
-            width, height = struct.unpack(">II", raw[16:24])
-            if not 1 <= width <= 8192 or not 1 <= height <= 8192:
-                raise ValueError("Original frame dimensions exceed review bounds")
-            results.append({"case": case["name"], "file": relative,
-                            "sha256": expected, "width": width, "height": height,
-                            "source_commit": report["source"]["commit"],
-                            "mime": "image/png",
-                            "base64": base64.b64encode(raw).decode("ascii")})
-            count += 1
-            if len(results) == limit:
-                return results
-            if count == 2:
-                break
+            names = sorted(relative for relative in case["artifacts_sha256"]
+                           if relative.endswith(".png"))[:2]
+            for relative in names:
+                selected.append((case["name"], relative, case["artifacts_sha256"][relative]))
+        selected = selected[:limit]
+    results = []
+    for name, relative, expected in selected:
+        raw = bounded_read(contained(contained(path.parent, name), relative), MAX_FRAME_BYTES)
+        if digest(raw) != expected:
+            raise ValueError("Frame changed or exceeds the bounded review export")
+        if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
+            raise ValueError("Original frame is not PNG")
+        width, height = struct.unpack(">II", raw[16:24])
+        if not 1 <= width <= 8192 or not 1 <= height <= 8192:
+            raise ValueError("Original frame dimensions exceed review bounds")
+        results.append({"case": name, "file": relative,
+                        "sha256": expected, "width": width, "height": height,
+                        "source_commit": report["source"]["commit"],
+                        "mime": "image/png",
+                        "base64": base64.b64encode(raw).decode("ascii")})
     return results
 
 
@@ -161,6 +174,8 @@ def main() -> None:
     parser.add_argument("--include-logs", action="store_true")
     parser.add_argument("--frame-case", action="append", default=[])
     parser.add_argument("--frame-limit", type=int, default=0)
+    parser.add_argument("--frame-file", action="append", default=[],
+                        help="Exact recorded case/relative.png; at most the requested frame limit")
     args = parser.parse_args()
     if any(re.fullmatch(r"[0-9a-f]{40}", item) is None for item in (args.source, args.tree)):
         raise ValueError("Complete application source and tree SHAs are required")
@@ -172,7 +187,7 @@ def main() -> None:
         if args.include_logs:
             for log in logs:
                 print("WORKFLOW_ORIGINAL_LOG " + json.dumps(log, sort_keys=True), flush=True)
-        for frame in frame_records(path, report, args.frame_case, args.frame_limit):
+        for frame in frame_records(path, report, args.frame_case, args.frame_limit, args.frame_file):
             print("WORKFLOW_ORIGINAL_FRAME " + json.dumps(frame, sort_keys=True), flush=True)
 
 

@@ -439,6 +439,19 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
                 evidence_report.frame_records(path, report, ["not-executed"], 1)
             with self.assertRaises(ValueError):
                 evidence_report.frame_records(path, report, [case_name], 9)
+            later = root / case_name / "zz-later-compact.png"
+            later.write_bytes(png)
+            value["cases"][0]["artifacts_sha256"][later.name] = digest(png)
+            path.write_text(json.dumps(value), encoding="utf-8")
+            report, _ = evidence_report.read_summary(path, SOURCE, TREE)
+            exact = evidence_report.frame_records(path, report, [], 1, [case_name + "/" + later.name])
+            self.assertEqual(exact[0]["file"], later.name)
+            self.assertEqual(evidence_report.base64.b64decode(exact[0]["base64"]), png)
+            for selection in ([case_name + "/not-recorded.png"], [case_name + "/../outside.png"],
+                              ["not-executed/frame.png"], [case_name + "/process.log"],
+                              [case_name + "/" + later.name] * 2):
+                with self.assertRaises(ValueError):
+                    evidence_report.frame_records(path, report, [], 1, selection)
             frame.write_bytes(png + b"changed")
             with self.assertRaisesRegex(ValueError, "Frame changed"):
                 evidence_report.frame_records(path, report, [case_name], 1)
