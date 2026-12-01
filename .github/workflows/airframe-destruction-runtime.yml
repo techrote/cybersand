@@ -29,11 +29,19 @@ jobs:
           python3 tools/airframe_lab/bootstrap.py
           python3 tools/airframe_lab/build.py --godot-cpp build/airframe-lab/toolchain/godot-cpp
           python3 tools/airframe_lab/fetch_engine.py --output build/airframe-lab/engine
-          python3 tools/airframe_lab/stage_project.py --tests-only
+          python3 tools/airframe_lab/stage_project.py
       - name: Actual reconstruction and crash apparatus
         run: |
-          python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --suite session_codec --output build/airframe-lab/session_codec-results
-          python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --suite crash_physics --output build/airframe-lab/crash_physics-results
+          python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --output build/airframe-lab/godot-results
+      - name: Render the actual evaluator under software OpenGL
+        env:
+          AIRFRAME_PRINT_PREVIEW: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+          python3 -m pip install Pillow==11.3.0
+          xvfb-run -a -s '-screen 0 1600x1000x24' python3 tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_linux.x86_64 --capture --output build/airframe-lab/render-results
       - name: Retain source-bound runtime evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -64,13 +72,11 @@ jobs:
           if errorlevel 1 exit /b 1
           python tools/airframe_lab/fetch_engine.py --output build/airframe-lab/engine
           if errorlevel 1 exit /b 1
-          python tools/airframe_lab/stage_project.py --tests-only
+          python tools/airframe_lab/stage_project.py
           if errorlevel 1 exit /b 1
       - name: Actual reconstruction and crash apparatus
         run: |
-          python tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_win64_console.exe --suite session_codec --output build/airframe-lab/session_codec-results
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_win64_console.exe --suite crash_physics --output build/airframe-lab/crash_physics-results
+          python tools/airframe_lab/run_godot.py --engine build/airframe-lab/engine/Godot_v4.7-stable_win64_console.exe --output build/airframe-lab/godot-results
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain source-bound runtime evidence
         if: always()

@@ -228,6 +228,8 @@ static func _pair(value: Variant) -> bool:
 
 
 func _wheel_motion(wheel: RigidBody2D) -> Dictionary:
+	if wheel.freeze and wheel.has_meta("intended_motion"):
+		return wheel.get_meta("intended_motion").duplicate(true)
 	var pose: Transform2D = PhysicsServer2D.body_get_state(wheel.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM)
 	var velocity: Vector2 = Vector2(wheel.get_meta("initial_velocity", Vector2.ZERO)) if wheel.freeze \
 		else Vector2(PhysicsServer2D.body_get_state(wheel.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY))

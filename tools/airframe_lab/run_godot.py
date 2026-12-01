@@ -41,7 +41,7 @@ def main():
         if result.returncode==0 and len(lines)==1 and not errors:
             try:
                 row["result"]=json.loads(lines[0],parse_constant=lambda x: (_ for _ in ()).throw(ValueError(x)))
-                if row["result"].get("status","passed") in ["pass","passed","PASS","ok"]:
+                if row["result"].get("status","passed") in ["pass","passed","PASS","ok"] and row["result"].get("passed",True) is True:
                     row["status"]="passed"
             except (ValueError,AttributeError) as exc: row["error"]=str(exc)
         if suite=="capture" and row["status"]=="passed":
@@ -51,6 +51,11 @@ def main():
             if im.size!=(1440,900) or not colors or len(colors)<64:
                 row["status"]="failed"; row["error"]="Empty or wrong-size rendered evaluator"
             row["image_sha256"]=sha(out/"evaluator.png")
+            if os.environ.get("AIRFRAME_PRINT_PREVIEW")=="1":
+                import base64, io
+                preview=im.resize((960,600)); buffer=io.BytesIO()
+                preview.save(buffer,format="JPEG",quality=82)
+                print("AIRFRAME_PREVIEW_JPEG_BASE64="+base64.b64encode(buffer.getvalue()).decode(),flush=True)
         rows.append(row); print(output,flush=True)
     report=dict(schema=1,status="passed" if all(r["status"]=="passed" for r in rows) else "failed",
         engine=version,engine_sha256=sha(engine),platform=platform.platform(),native_sha256=stage["native"]["binary_sha256"],
