@@ -9,7 +9,7 @@
     },
     "platform": "windows",
     "schema": "pixelflyers-native-build-inputs-v1",
-    "source_commit": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+    "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
     "source_inputs": {
       "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
       "godot/native_extension/cyber_demo_bridge.hpp": "0e8580ff109174d86825e34747f45af60fd34ca520eda95ce6e6eee9bea2b1b2",
@@ -131,9 +131,9 @@
       "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
       "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
     },
-    "source_tree": "1324da08d0b53a57c1edfb06b7cf558f3bdf3845"
+    "source_tree": "81be289b72dac2ce47a3c009c8379adb50467682"
   },
-  "build_commit": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+  "build_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
   "build_inputs": {
     "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
     "godot/native_extension/cyber_demo_bridge.hpp": "0e8580ff109174d86825e34747f45af60fd34ca520eda95ce6e6eee9bea2b1b2",
@@ -255,7 +255,7 @@
     "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
     "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
   },
-  "build_log_sha256": "a7032e460fff721785d02264419d430e359a9b8587d29c460f2022d03bdfb6e4",
+  "build_log_sha256": "0ce4b1f576745724730fedbf6640f69fd59905c7b43b2f77dcd627587ae1b93b",
   "builder_inputs": {
     "third_party/native-toolchain.lock.json": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
     "tools/build_native_extension_windows.sh": "8839324c107ead3f5c4c68a261452f967d3f671391043a5eb27a7f6681e22e52",
@@ -264,15 +264,15 @@
   "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
   "godot_version": "4.7.stable.official.5b4e0cb0f",
   "kind": "source-built-pixelflyers-draft-runtime",
-  "manifest_created_utc": "2026-12-01T01:40:13.355550+00:00",
+  "manifest_created_utc": "2026-12-01T02:10:47.291836+00:00",
   "platform": "windows x86_64",
   "qualification": {
     "claimed_by_this_manifest": true,
     "execution": {
-      "native_sha256": "64579da6827e9f981df9d09de777ee85e1ee16784a3ff568fe5a315068c03fe6",
+      "native_sha256": "aac095f4e7f6242c7f93906256f220499700be4cc76640ce19df2e61c99c6ea1",
       "native_units": null,
       "platform": "windows",
-      "receipt_sha256": "cfb2c0a161c7d2893684292262a005aed9fa813035637edb4dae9bf9894fe66e",
+      "receipt_sha256": "65ed2bb1b614b15a475b206973fc018c0a835f6a569228dea2bd5cf54dfd83d3",
       "rendered_application": {
         "capture_count": 8,
         "context": {
@@ -281,7 +281,7 @@
           "engine": "4.7-stable (official)",
           "vendor": "Google Inc. (Microsoft)"
         },
-        "log_sha256": "4f86fce10ca85b12025817a52a88f6e25fb56e621bf7aa3afa99d38c74ce8e64",
+        "log_sha256": "551a1805fc206b86ee81434a91b47be356220c4cfd13690d48fba7c19721ea3a",
         "principal_material_probe_count": 12,
         "principal_runs": [
           {
@@ -291,11 +291,11 @@
               8192,
               1024
             ],
-            "native_steps": 63,
+            "native_steps": 61,
             "paused": true,
-            "physical_steps": 62,
+            "physical_steps": 60,
             "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
-            "wall_seconds": 41.422671
+            "wall_seconds": 36.943278
           },
           {
             "aircraft": "pxf_helix",
@@ -304,28 +304,28 @@
               4096,
               2048
             ],
-            "native_steps": 61,
+            "native_steps": 62,
             "paused": true,
-            "physical_steps": 60,
+            "physical_steps": 61,
             "scope": "Actual native World and force-driven Rapier simulation followed by a paused real renderer capture; no high-speed traversal or owner-hardware performance claim.",
-            "wall_seconds": 45.942715
+            "wall_seconds": 47.765288
           }
         ],
-        "receipt_sha256": "57891f71ff2c351ebdb336e7e6225fa87434300ec2d4a3a70e0746d0e8da6fcb",
+        "receipt_sha256": "536d85c43510c82ccd2926b771b931f6baa04bec74f5e4bbb38f746764db3b3f",
         "schema": "pixelflyers-rendered-application-v2",
-        "verified_sha256": "0db3c608c6b9a23051afc574de35d415749223339e23f983c2b78b2abb996f9e"
+        "verified_sha256": "143c6647e1dd1a8131e0e558fabcefa2f1cf2cd2d1955ad78b61854241339207"
       },
-      "source_commit": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+      "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
       "suite_count": 19
     },
     "scope": "Recorded application and native gates; no owner physical qualification",
     "workflow_attempt": "1",
-    "workflow_run": "46554436424"
+    "workflow_run": "46558130924"
   },
   "schema_version": 1,
-  "sha256": "64579da6827e9f981df9d09de777ee85e1ee16784a3ff568fe5a315068c03fe6",
+  "sha256": "aac095f4e7f6242c7f93906256f220499700be4cc76640ce19df2e61c99c6ea1",
   "size": 7059456,
-  "source_commit": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+  "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
   "source_input_hash_kind": "sha256-canonical-lf",
   "source_inputs": {
     "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
@@ -448,15 +448,15 @@
     "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
     "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
   },
-  "source_tree": "1324da08d0b53a57c1edfb06b7cf558f3bdf3845",
+  "source_tree": "81be289b72dac2ce47a3c009c8379adb50467682",
   "status": "validated-development-runtime",
-  "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\nLLD 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4) (compatible with GNU linkers)\nf2a6f98c73bfba560074eef5421f01015da1eefeb47ac73f6c7d76bc3e95b2bb  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a\n",
-  "toolchain_record_sha256": "b7c1aae01d10713f1ed46725fda06882333334e9571aef613441a07808292e42",
+  "toolchain": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/llvm-mingw/bin\nConfiguration file: /home/runner/work/_temp/llvm-mingw/bin/x86_64-w64-windows-gnu.cfg\nLLD 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4) (compatible with GNU linkers)\n6d5bd7db1d93a6557aca3f5c38c192a2b11bd4c566c7bea8b58d60b21687eb2d  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.windows.template_debug.x86_64.a\n",
+  "toolchain_record_sha256": "ae069a42ad88494212960809884730365c677d99aa2b1eb97d02800f41de7f5f",
   "validated_platform": "windows",
   "workflow_observation": {
     "GITHUB_REPOSITORY": "techrote/cybersand",
     "GITHUB_RUN_ATTEMPT": "1",
-    "GITHUB_RUN_ID": "46554436424",
-    "GITHUB_SHA": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7"
+    "GITHUB_RUN_ID": "46558130924",
+    "GITHUB_SHA": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0"
   }
 }
