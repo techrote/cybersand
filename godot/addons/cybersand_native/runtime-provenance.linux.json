@@ -9,7 +9,7 @@
     },
     "platform": "linux",
     "schema": "pixelflyers-native-build-inputs-v1",
-    "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+    "source_commit": "1e7a15181c68348c081015ee47a1e123494d92b3",
     "source_inputs": {
       "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
       "godot/native_extension/cyber_demo_bridge.hpp": "0e8580ff109174d86825e34747f45af60fd34ca520eda95ce6e6eee9bea2b1b2",
@@ -131,9 +131,9 @@
       "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
       "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
     },
-    "source_tree": "81be289b72dac2ce47a3c009c8379adb50467682"
+    "source_tree": "68479ee9b438e669885c5d1ac892ff985217c17f"
   },
-  "build_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+  "build_commit": "1e7a15181c68348c081015ee47a1e123494d92b3",
   "build_inputs": {
     "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
     "godot/native_extension/cyber_demo_bridge.hpp": "0e8580ff109174d86825e34747f45af60fd34ca520eda95ce6e6eee9bea2b1b2",
@@ -255,7 +255,7 @@
     "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
     "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
   },
-  "build_log_sha256": "86dcebe6c6437b15a15fbd555bf3fa4e808a5860ab91a493953851b408b12a95",
+  "build_log_sha256": "b53eb549b4d78ab3d6b630a092d3f02a0e573abee0d0e0f499b40ae94df1b087",
   "builder_inputs": {
     "third_party/native-toolchain.lock.json": "1d279b5fb4a09ae668c963dce794a3d7b7eac7d95aa88dc48fdf48189fc84414",
     "tools/build_native_extension.sh": "4bc6bc179c763b3bd64d2a59c536e73ecb6b7d6677806b8457f3a5b747ec64a7",
@@ -264,32 +264,33 @@
   "godot_cpp_commit": "101ae38034304346a46ea9ea84ae156d3e860496",
   "godot_version": "4.7.stable.official.5b4e0cb0f",
   "kind": "source-built-pixelflyers-draft-runtime",
-  "manifest_created_utc": "2026-12-01T02:12:17.163898+00:00",
+  "manifest_created_utc": "2026-12-01T03:07:10.010578+00:00",
   "platform": "linux x86_64",
   "qualification": {
     "claimed_by_this_manifest": true,
     "execution": {
+      "live_rendered_lab": null,
       "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
       "native_units": {
         "case_count": 10,
         "native_inputs_sha256": "10276455ba87a05b406b5c2e7c1d539b98d9579b40e6bc232959520c522d7c56",
-        "receipt_sha256": "210a986a056861425676829e56b27d8d2d0adcde146dbb2eb50e655b54b98f6b",
-        "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0"
+        "receipt_sha256": "482d2e15daf6c82031a7bb86cdcb4bae4e13e0387775b1fbc0bc098ac5d01228",
+        "source_commit": "1e7a15181c68348c081015ee47a1e123494d92b3"
       },
       "platform": "linux",
-      "receipt_sha256": "abace63ff342411d3f8bf56bf95908fd0f152572a28826ed8ed9e05b6372497d",
+      "receipt_sha256": "17dbcd01509b4badad9e5b979d4d6bd8c0909c07012cb645dbdb307b35c973bf",
       "rendered_application": null,
-      "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+      "source_commit": "1e7a15181c68348c081015ee47a1e123494d92b3",
       "suite_count": 19
     },
     "scope": "Recorded application and native gates; no owner physical qualification",
     "workflow_attempt": "1",
-    "workflow_run": "46558130924"
+    "workflow_run": "46565135298"
   },
   "schema_version": 1,
   "sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
   "size": 5839440,
-  "source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+  "source_commit": "1e7a15181c68348c081015ee47a1e123494d92b3",
   "source_input_hash_kind": "sha256-canonical-lf",
   "source_inputs": {
     "godot/native_extension/cyber_aircraft_structure.hpp": "60e044e56054fa1f37a0719f2f712da05d099283d89b351a1360ffb05a7cf910",
@@ -412,7 +413,7 @@
     "native/src/world_quantity.inc": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
     "native/src/world_wave.inc": "9993b94ef76fcbab33dd332952b009fda29fdb3b7ae4ba6712aab1672f071585"
   },
-  "source_tree": "81be289b72dac2ce47a3c009c8379adb50467682",
+  "source_tree": "68479ee9b438e669885c5d1ac892ff985217c17f",
   "status": "validated-development-runtime",
   "toolchain": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nGNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\nbc5f860471475c745ebad2b45988607a15c9a35c6996b0f08fea37570e6ef666  /home/runner/work/_temp/godot-cpp/bin/libgodot-cpp.linux.template_debug.x86_64.a\n",
   "toolchain_record_sha256": "2b1bd368392c9fc676520fa1be428d6662261ea97526df121f732960d8d09331",
@@ -420,7 +421,7 @@
   "workflow_observation": {
     "GITHUB_REPOSITORY": "techrote/cybersand",
     "GITHUB_RUN_ATTEMPT": "1",
-    "GITHUB_RUN_ID": "46558130924",
-    "GITHUB_SHA": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0"
+    "GITHUB_RUN_ID": "46565135298",
+    "GITHUB_SHA": "1e7a15181c68348c081015ee47a1e123494d92b3"
   }
 }
