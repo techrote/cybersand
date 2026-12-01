@@ -323,13 +323,46 @@ receipts are preserved below; these are not relabeled by later commits.
 | Compatibility | [15442153166](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15442153166) | `3517bb8fe664a1e02623240c4dc211e43436cca137a1953318f06ae08dfc0614` |
 | Threaded | [15442172858](https://github.com/techrote/cybersand/actions/runs/46554831244/artifacts/15442172858) | `6008f3aaefcec9b32235a620ff4c631cd3b3131ec504298c5bb59c78ae3afe2e` |
 
-The existing Windows preview uses HTTP.sys through HttpListener. Its
-administrator-run CI transport checks do not establish non-elevated operation on
-a fresh owner machine without a namespace reservation. A bounded loopback
-transport correction and actual standard-user proof are in progress.
-A small shell offset also addresses the observed collapsed Browser controls
-overlap with the existing Launcher button. Final delivery requires freshly
-sealed bytes and source-bound qualification of these corrections.
+The held `afe40dae` Windows package uses HTTP.sys through HttpListener.
+Its administrator-run checks did not establish non-elevated owner launch.
+The successor now uses bounded IPv4/IPv6 loopback sockets, preserving the exact
+payload preflight, localhost origin, MIME/isolation headers and complete streamed
+files. Collapsed Browser tools has moved above the existing Launcher button
+without resizing the canvas. These production changes still require a fresh
+sealed application and full source-bound qualification.
+
+### Standard-user preview convergence
+
+The maintained fast gate at
+[`d9d53f61`, run 46568447831](https://github.com/techrote/cybersand/actions/runs/46568447831)
+passed **38/38 checks, 19 per profile**. It used clearly synthetic sealed
+transport fixtures with WASM/PCK inputs larger than two 64 KiB write chunks.
+Each copied standalone harness and actual PowerShell preview ran as the exact
+new ordinary account: both process tokens were non-elevated and lacked enabled
+Administrators membership. Independent native SID enumeration established actual
+Users membership and absence from Administrators. Both accounts and owned
+directories were removed. No owner elevation or URLACL change is involved.
+
+The original [artifact 15449387206](https://github.com/techrote/cybersand/actions/runs/46568447831/artifacts/15449387206)
+is 18,515 bytes, ZIP SHA256
+`3606f0b93f2b0f93f18af4a7b22023194573b224259e3c5bfa7bc2d4bd8d1f54`.
+This proves the actual Windows transport and privilege contract with synthetic
+bytes. The two final Windows core jobs must repeat it on the real exported
+payload, then run ordinary Firefox through the bundled PowerShell server.
+
+Three fixture-setup failures remain original failed evidence. They occurred
+before any standard-user preview launched and never qualify an application:
+
+| Source / run | Setup outcome | Original artifact ZIP SHA256 |
+|---|---|---|
+| `c42ec126`, [46566450886](https://github.com/techrote/cybersand/actions/runs/46566450886) | Legacy account-command confirmation failed; no account created | [15448795494](https://github.com/techrote/cybersand/actions/runs/46566450886/artifacts/15448795494), `a339b6360790f92ceafd6b364dc949220b4ea761c8726d38f76036234d72853a` |
+| `ba0a93d0`, [46566956232](https://github.com/techrote/cybersand/actions/runs/46566956232) | Account created and removed; expected Users membership absent | [15448701571](https://github.com/techrote/cybersand/actions/runs/46566956232/artifacts/15448701571), `c0fe04c8442a260776fce07a674be8b0a1ef1b21954357280c62acea5e3b7dc2` |
+| `5ac49be0`, [46567451277](https://github.com/techrote/cybersand/actions/runs/46567451277) | Provider IsMember returned false after Add; account and directory removed | [15448367119](https://github.com/techrote/cybersand/actions/runs/46567451277/artifacts/15448367119), `8c7f443bf1bc2203c948c0c1b2f85dbe63a0ba67511ce4bbc5aa892a6816e631` |
+
+The correction uses noninteractive account creation and complete local
+`NetLocalGroupGetMembers` SID readback. It records both membership views and
+retains the independent exact-SID and actual-token constraints. It does not
+weaken a failed assertion or alter the production preview to suit CI.
 
 The package's [20-minute owner guide](tools/web/OWNER-TESTING.txt) targets Windows
 11, Firefox, Ryzen 5 5600X, TITAN RTX and 1920×1080. It covers launch, painting,

@@ -113,7 +113,7 @@ jobs:
         run: |
           source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
           "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$WEB_PROFILE"
-      - name: Verify original native checkpoint archive contracts
+      - name: Verify native browser, diagnostic and input contracts
         if: matrix.profile == 'compat'
         shell: bash
         run: |
@@ -267,7 +267,7 @@ jobs:
           node --test tools/web/test_browser_shell.mjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/web/test_browser_shell_dom.mjs --browser firefox --headed true --output evidence/browser-shell-dom
-      - name: Execute actual extracted Windows Firefox evaluator
+      - name: Execute extracted Windows Firefox through its bundled preview
         env:
           WEB_PROFILE: ${{ matrix.profile }}
         run: |
