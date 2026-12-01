@@ -158,6 +158,8 @@ controls, experiments, package integrity and local diagnostic collection.
 
 The completed `72f2a1b7022e` checkpoint adds 239 full-host checks per platform, actual 4,000-cell/s native terrain contact controls and 6,000-step mixed native World operation. All 19 application suites pass on both platforms, all 10 normal/sanitized native gates pass, and 8 rendered captures / 12 GPU probes pass. Runtime publication succeeds as immediate child `8932b7b60542005feb87409d2ab7dd20f9e33faa`. See [the qualification review](../research/pixelflyers/qualification.md) and its source-bound original receipts for scope and remaining limitations.
 
+The completed `ebe764370d82` PixelFlyers workflow adds 251 full-host checks on each platform and the 1,800-step, ten-aircraft native-owner/Rapier population witness (95,783 flight assertions per platform). Fresh native-completion and cumulative Wave profiles explicitly report missing observations and same-owner intervals. Its verified runtime publication is `d20df7a2c4aa80f91a21aeff5d5f50944b31dfd0`; an unchanged Linux binary remains verified. Broader CI's missing documentation-corpus and generated script-registry declarations are corrected in the following candidate, together with focused Lab input lifecycle and measured assistance presentation.
+
 The a8f989 actual Windows headless SKYLINE route crossed about 7,210 cells in 1,812
 physical steps, peaking at 266.13 cells/s, with 31.61 semantic steps per wall second.
 It explicitly used reduced 210 thrust. STRATOS climbed about 1,500 cells in 270

@@ -147,6 +147,46 @@ def verify_rendered(directory, manifest, source):
             "principal_material_probe_count":sum(len(row["material_probe"]["samples"]) for row in captures
                                                   if row["name"].endswith("-principal"))}
 
+def verify_live_rendered(directory, manifest, source):
+    directory = directory/"live-rendered"
+    verified_path,receipt_path,log = directory/"verified.json",directory/"receipt.json",directory/"live-rendered.log"
+    need(all(path.is_file() for path in (verified_path,receipt_path,log)),
+         "Live Flight Lab evidence is missing")
+    verified = json.loads(verified_path.read_text(encoding="utf-8"))
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    need(receipt.get("schema")==gate_records.LIVE_RENDERED_RECORD[2] and receipt.get("passed") is True and
+         verified.get("passed") is True and receipt.get("failures")==[],"Live Flight Lab application did not pass")
+    for record in (receipt,verified):
+        need(record.get("source_commit")==source and record.get("native_sha256")==manifest["sha256"],
+             "Live Flight Lab source or native runtime differs")
+    need(receipt.get("native_sha256_start")==manifest["sha256"],"Live Flight Lab native runtime changed during execution")
+    need(verified.get("test_sha256")==gates.sha(ROOT/"godot/tests/pixelflyers/test_flight_lab_live_rendered.gd"),
+         "Live Flight Lab test source differs")
+    need(verified.get("base_test_sha256")==gates.sha(ROOT/"godot/tests/pixelflyers/test_flight_rendered.gd"),
+         "Live Flight Lab inherited rendering source differs")
+    need(verified.get("schema")=="pixelflyers-live-lab-verification-v1" and
+         verified.get("source_sha256")=={name:gates.sha(ROOT/"godot"/name) for name in gate_records.LIVE_RENDERED_SOURCES},
+         "Live Flight Lab executed source roster differs")
+    need(verified.get("receipt_sha256")==gates.sha(receipt_path) and verified.get("log_sha256")==gates.sha(log),
+         "Live Flight Lab completion receipt or original log differs")
+    text = log.read_text(encoding="utf-8",errors="replace")
+    need(gate_records.live_rendered_result(text)==receipt,
+         "Live Flight Lab terminal result differs from receipt")
+    context = receipt.get("context",{})
+    need(context==verified.get("context") and str(context.get("display","")).lower()=="windows" and
+         str(context.get("engine","")).startswith("4.7-stable") and bool(context.get("adapter")),
+         "Live Flight Lab witness lacks an actual Windows display/engine context")
+    captures = receipt["captures"]
+    for row in captures:
+        need(all(type(row.get(key)) is int and 400<=row[key]<=4096 for key in ("width","height")) and
+             type(row.get("sampled_colors")) is int and row["sampled_colors"]>=16,"Invalid live Flight Lab image measurements")
+        path = directory/(row["name"]+".png")
+        need(path.is_file() and row.get("sha256")==gates.sha(path),"Live Flight Lab frame bytes differ")
+        verify_png(path,row["width"],row["height"])
+    return {"verified_sha256":gates.sha(verified_path),"receipt_sha256":gates.sha(receipt_path),
+            "log_sha256":gates.sha(log),"capture_count":len(captures),"context":context,
+            "schema":gate_records.LIVE_RENDERED_RECORD[2]}
+
 def verify_execution(directory, platform, manifest, source):
     receipt = json.loads((directory/"qualification.json").read_text(encoding="utf-8"))
     need(receipt.get("schema")=="pixelflyers-executed-gates-v1" and receipt.get("passed") is True, "Application qualification did not pass")
@@ -183,6 +223,7 @@ def stage(args):
         execution = verify_execution(evidence,platform,manifest,args.source)
         execution["native_units"] = verify_native_execution(evidence,manifest,args.source) if platform=="linux" else None
         execution["rendered_application"] = verify_rendered(evidence,manifest,args.source) if platform=="windows" else None
+        execution["live_rendered_lab"] = verify_live_rendered(evidence,manifest,args.source) if platform=="windows" else None
         manifest["validated_platform"] = platform
         manifest["status"] = "validated-development-runtime"
         manifest["qualification"] = {"claimed_by_this_manifest":True,"scope":"Recorded application and native gates; no owner physical qualification", "execution":execution,"workflow_run":os.environ["GITHUB_RUN_ID"],"workflow_attempt":os.environ["GITHUB_RUN_ATTEMPT"]}

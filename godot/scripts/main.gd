@@ -7034,7 +7034,16 @@ func _publish_workbench_keyboard() -> void:
 		return
 	var gesture: bool = shared_workbench.actor_interaction != null \
 		and shared_workbench.actor_interaction.actively_manipulating()
-	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not _actor_window_has_focus() \
+	# A requested experiment may be observed in its own focused Lab Window.
+	# This grants no keyboard authority to unrelated windows or other vehicles.
+	var flight_scripted: bool = shared_workbench.pixel_flight.pilot_controls_active() \
+		and bool(shared_workbench.pixel_flight.experiment.running)
+	var input_has_focus: bool = _actor_window_has_focus() \
+		or (flight_scripted and shared_workbench.pixel_flight.experiment_window_has_focus())
+	if flight_scripted and not input_has_focus:
+		shared_workbench.pixel_flight.experiment_control("","stop")
+		shared_workbench.message = "Flight experiment stopped because both flight and Lab windows lost focus."
+	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not input_has_focus \
 		or (shared_workbench.actor_interaction != null and shared_workbench.actor_interaction.blocks_human_input()) \
 		or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:
 		if not _actor_input_rearm:
@@ -7054,9 +7063,14 @@ func _publish_workbench_keyboard() -> void:
 	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
 		var input = preload("res://scripts/pixelflyers/input.gd")
 		if _actor_input_rearm:
-			if input.active(): return
+			# Scripted controls do not sample physical keys. Stop still cancels
+			# and rearms the manual pilot until all held keys are released.
+			if not flight_scripted and input.active(): return
 			_actor_input_rearm = false
-		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if bool(shared_workbench.pixel_flight.experiment.running) else input.sample()
+		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample()
+		# Completion/refusal already cancelled its command. Do not reacquire
+		# authority with an empty or previously active experiment action.
+		if flight_scripted and not bool(shared_workbench.pixel_flight.experiment.running): return
 		if paused: return
 		physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
 		return

@@ -1,0 +1,45 @@
+{
+  "schema": "pixelflyers-integration-bootstrap-review-v1",
+  "base_source": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+  "observed_failures": [
+    {
+      "source": "72f2a1b7022e3a3a71c061ba2c25fd018b4847d7",
+      "run": 46554443156,
+      "jobs": [
+        142327027103,
+        142327027190
+      ],
+      "cause": "Pinned Godot4.7 import rewrote tracked global_script_class_cache.cfg because two new named PixelFlyers classes were absent. Strict clean-source admission correctly refused subsequent Art collaborative qualification."
+    },
+    {
+      "source": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+      "run": 46558136955,
+      "job": 142338307707,
+      "cause": "New research/pixelflyers/qualification.md had no retrieval corpus or explicit exclusion entry."
+    }
+  ],
+  "registry_repair": {
+    "path": "godot/.godot/global_script_class_cache.cfg",
+    "added_classes": [
+      "CyberPixelFlyersAtmosphere",
+      "CyberPixelFlyersFlightModel"
+    ],
+    "existing_classes_preserved": 127,
+    "resulting_classes": 129,
+    "artifact_id": 15442078645,
+    "artifact_sha256": "c76180303ccc72860e81ded0ad5ed667bed4f2f723c81c0edc76066e97b32a32",
+    "original_admission_file": "art-collaborative-headless/source-admission-failure.json",
+    "original_import_unstaged_diff_sha256": "82a9b19d3b36c18c13f64f34928d5a8809c8225bb0bf621b400218241c5a24d5",
+    "proposed_git_diff_sha256": "82a9b19d3b36c18c13f64f34928d5a8809c8225bb0bf621b400218241c5a24d5",
+    "diff_identical": true,
+    "scope": "The exact proposed registry diff matches the retained hash of the actual pinned Linux import diff. No clean-source check is relaxed; subsequent complete Art qualification remains required."
+  },
+  "documentation_repair": {
+    "path": "docs/reference/retrieval-corpus.json",
+    "added_document": "research/pixelflyers/qualification.md",
+    "local_checker_documents": 208,
+    "local_checker_new_document_error_resolved": true,
+    "local_checker_exit_code": 1,
+    "remaining_local_errors": "Six expected-fact references to the companion workspace are absent in this scratch checkout. This local result is not a full documentation pass; the normal CI job stages that pinned workspace and must pass."
+  }
+}

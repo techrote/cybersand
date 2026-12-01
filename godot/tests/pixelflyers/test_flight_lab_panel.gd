@@ -164,7 +164,7 @@ func run() -> void:
 	check(flight.configure(state.flight),"actual flight model configured")
 	field.configure(state.atmosphere)
 	var atmosphere := field.sample(motion.position,1.0)
-	var forces := flight.advance(motion,{"thrust":0.7},atmosphere,1.0/60.0,structure.mechanical_state())
+	var forces := flight.advance(motion,{"thrust":0.7,"assistance":"hover"},atmosphere,1.0/60.0,structure.mechanical_state())
 	check(bool(forces.get("valid",false)),"displayed force vectors come from production model")
 	var observation := {"model":"pxf_icarus","run_id":"panel-witness","epoch":1,"instance_id":1,
 		"simulation_time_seconds":42.0/60.0,
@@ -177,6 +177,27 @@ func run() -> void:
 		"experiment":{"id":"thrust_response","tick":42,"running":true},"status":""}
 	panel.refresh()
 	check(panel._telemetry.text.contains("3.20") and panel._telemetry.text.contains("Semantic tick 42"),"actual mass and semantic tick displayed independently of render FPS")
+	var assistance_entry: Vector2 = Vector2.ZERO
+	for entry: Dictionary in forces.forces:
+		if entry.kind=="assistance": assistance_entry = entry.force
+	check(assistance_entry.length()>0.0 and assistance_entry==forces.assistance_force,
+		"assistance telemetry is the actual post-budget force submitted by the production model")
+	check(panel._telemetry.text.contains("Assistance force "+FlightPanel._vector(assistance_entry))
+		and panel._telemetry.text.contains("Assistance mode hover"),"actual assistance force and mode are visible")
+	panel._vectors.size = Vector2(450,190)
+	var arrows: Dictionary = panel._vectors.diagram_vectors()
+	check(arrows.has("assistance_force") and Vector2(arrows.assistance_force).dot(assistance_entry)>0.0
+		and Vector2(arrows.effective_weight).y>0.0 and Vector2(arrows.assistance_force).y<0.0,
+		"force diagram includes bounded upward assistance alongside downward effective weight")
+	panel._vectors.values = {"thrust":Vector2(10,0),"assistance_force":Vector2(INF,0)}
+	var finite_arrows: Dictionary = panel._vectors.diagram_vectors()
+	check(not finite_arrows.has("assistance_force") and finite_arrows.has("thrust")
+		and Vector2(finite_arrows.thrust).is_finite() and Vector2(finite_arrows.thrust).x>0.0,
+		"unavailable assistance cannot suppress other valid measured arrows")
+	panel.refresh()
+	panel._select_value("history_metric","assistance_force_magnitude")
+	panel._refresh_history()
+	check(panel._history.metric=="assistance_force_magnitude","assistance force magnitude is selectable in bounded history")
 	check(panel._material_state.text.contains(str(state.payload.stock)),"material ledger observed")
 	check(panel._map.has_aircraft and panel._map.aircraft_position==motion.position,"sparse navigation uses actual observed position")
 	check(not panel._telemetry.text.contains("Measured timings") and not panel._telemetry.text.contains("Accepted Water coupling"),"missing performance and Water receipts remain absent")
@@ -234,6 +255,8 @@ func run() -> void:
 	check(measured_row.timing.native_completed_usec==120000 and measured_row.timing.native_age_usec==120000
 		and measured_row.snapshot_publication_usec==700.0,"panel recording retains copied clock identity and separate publication measurements")
 	check(measured_row.hydro_buoyancy_impulse==[0.0,-4.0] and measured_row.hydro_response_scale==0.25,"recording neither reapplies response scaling nor converts an impulse into a force")
+	check(measured_row.assistance_force==[assistance_entry.x,assistance_entry.y] and measured_row.assistance_force_magnitude>0.0,
+		"panel recording preserves the actual assistance force without reapplying force caps")
 	check(not measured_row.has("snapshot_copy_usec") and not measured_row.has("memory_bytes"),"invalid timing and unavailable process-memory fields remain absent from export")
 	panel.refresh()
 	check(panel._recorder.samples().size()==1,"repeated UI refresh cannot duplicate a semantic sample")

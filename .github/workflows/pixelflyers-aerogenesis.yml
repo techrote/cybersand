@@ -190,6 +190,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Actual Compatibility rendering qualification failed' }
           & (Join-Path $Installed 'Verify-Package.ps1')
           if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during rendered run' }
+      - name: Qualify focused live Flight Lab input and measured displays
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $Installed = Join-Path $env:RUNNER_TEMP 'PixelFlyers installed'
+          $env:CYBERSAND_SOURCE_REVISION = '${{ github.sha }}'
+          python tools/pixelflyers/run_live_rendered.py --godot (Join-Path $Installed 'Godot_v4.7-stable_win64_console.exe') --project (Join-Path $Installed 'godot') --output installed-evidence/live-rendered
+          if ($LASTEXITCODE -ne 0) { throw 'Focused live Flight Lab qualification failed' }
+          & (Join-Path $Installed 'Verify-Package.ps1')
+          if ($LASTEXITCODE -ne 0) { throw 'Immutable package changed during live Lab run' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:

@@ -185,3 +185,45 @@ The [programme roadmap](../../operations/pixelflyers-programme.md) identifies
 existing mechanisms, remaining source areas and qualification obligations.
 Owner physical Windows evaluation is the next acceptance gate. Keep PR #820
 draft and mainline unchanged.
+
+## Later measured checkpoint: ebe764
+
+[Workflow 46558130924](https://github.com/techrote/cybersand/actions/runs/46558130924)
+completes all four PixelFlyers jobs for source
+`ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0`, followed by runtime child
+`d20df7a2c4aa80f91a21aeff5d5f50944b31dfd0`. The Linux library remains byte-identical;
+its new manifest and the Windows runtime are independently verified.
+
+Both platforms pass 251 full-host checks and 95,783 flight assertions. The
+additional isolated population runs 1,800 steps / 18,000 aircraft updates with
+all ten production airframes, ten bodies and 42 shapes, and returns body/shape/
+joint counts exactly to baseline. See [the pinned population record](evidence/flight/mixed-population-pinned-ebe764-2026-12-01.json).
+
+The complete source-bound [Linux profiles](evidence/environment/ebe764-linux-native-profile-analysis.json)
+and [Windows profiles](evidence/environment/ebe764-windows-native-profile-analysis.json)
+retain four raw profiles, cumulative Wave endpoints and derived checks. Linux
+mixed-World throughput is 59.97 semantic steps/wall-second; Windows is 52.27.
+Stock SKYLINE is 28.96 / 20.33 and STRATOS is 22.55 / 15.21 respectively.
+No simulation algorithm or dimensions were reduced. Hosted variance is not an
+optimization claim.
+
+Only 58–70% of native completions were observed by the Linux physical-step
+sampler. Its distributions describe those observed completions. All retained
+large-world top-16 tails occur during early native ticks; this does not establish
+an epoch-reset cause. Cumulative Wave stages cover complete measured intervals,
+with column dispatch the largest measured Wave stage. Stage times include worker
+dispatch/barriers, so they do not identify pure arithmetic cost. The following
+candidate partitions the same routes after the first observed native tick at or
+after 90, labels the exact boundary and retains both incomplete-coverage counters.
+It does not call that boundary proven sleep or steady state.
+
+The historical column-tiling prototype remains rejected and unavailable; the
+native adapter explicitly refuses its switch and a focused test checks refusal.
+No rejected implementation is imported or enabled to improve these numbers.
+
+Broader CI separately exposed the missing report-corpus entry and the two named
+flight classes absent from the tracked portable script registry. The exact
+registry repair matches the SHA-256 of the actual pinned Godot import diff.
+[The integration repair record](evidence/checkpoints/integration-bootstrap-review.json)
+retains those failures and distinguishes the prepared corrections from subsequent
+complete regression passes. Neither strict gate is relaxed.

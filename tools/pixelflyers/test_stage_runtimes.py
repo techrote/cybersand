@@ -401,5 +401,165 @@ class StagerTests(unittest.TestCase):
                 gate_records.native_result("aircraft_structure", text)
 
 
+    def live_receipt(self):
+        directory = self.evidence / "live-rendered"
+        directory.mkdir(exist_ok=True)
+        for name in gate_records.LIVE_RENDERED_SOURCES:
+            path = self.root / "godot" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists(): path.write_text("# synthetic source: "+name+"\n")
+        base = self.rendered_receipt()["captures"][0]
+        captures = []
+        for index,name in enumerate(("live-telemetry","live-history","reset-telemetry")):
+            row = copy.deepcopy(base)
+            row["name"] = name
+            path = directory/(name+".png")
+            path.write_bytes(png(400,400,index))
+            row["sha256"] = gates.sha(path)
+            epoch,step = (4,0) if index==2 else (3,38)
+            row["publication"].update({"epoch":epoch,"physical_epoch":epoch,"session":epoch,
+                                       "physical_step":step,"selected_step":step,"native_tick":40+index})
+            captures.append(row)
+        observations = []
+        phases = ("prepared","scripted_ctrl","scripted_space","manual_held_after_stop","fresh_manual_pump")
+        for index,(phase,tick) in enumerate(zip(phases,(0,18,36,42,49))):
+            observations.append({"phase":phase,"physical_tick":tick,"native_tick":tick+1,"epoch":3,
+                                 "main_focus":index>=3,"lab_focus":index<3,"lab_embedded":False,
+                                 "experiment_running":index in (1,2),"position":[100,200-index*10],
+                                 "velocity":[0,-10],"thrust":[0,-10] if index in (1,2) else [0,0],
+                                 "assistance_force":[0,-2],"mass":4.0,"force_valid":index>0,
+                                 "input_rearm":index in (0,3),"gravity_multiplier":2.0 if index==4 else 1.0,
+                                 "boost_active":False})
+        rows = [{"tick":tick,"position":[100,200-tick],"velocity":[0,-10],
+                 "assistance_force":[0,-2],"assistance_force_magnitude":2.0} for tick in (12,24,36)]
+        return {"schema":gate_records.LIVE_RENDERED_RECORD[2],"source_commit":self.source,
+                "native_sha256":self.manifest["sha256"],"native_sha256_start":self.manifest["sha256"],
+                "checks":100,"passed":True,"failures":[],"wall_seconds":2.0,"captures":captures,
+                "context":{"display":"Windows","adapter":"synthetic test fixture","engine":"4.7-stable (official)",
+                           "version":{"major":4,"minor":7,"patch":0,"status":"stable"}},
+                "observations":observations,
+                "history":{"rows":rows,"summary":{"experiment":"thrust_response","samples_retained":3,
+                                                  "samples_recorded":3,"last_tick":36},
+                           "paused_tick":38,"recording_before_reset":True,"retained_after_paused_refresh":3,
+                           "assistance_arrow":[0,-20],"expected_assistance_arrow":[0,-20]},
+                "reset":{"old_identity":"fixture:3:1","new_identity":"fixture:4:1","recording":False,
+                         "retained_samples":4,"new_forces_empty":True,"new_tick":0}}
+
+    def save_live(self, receipt):
+        directory = self.evidence/"live-rendered"
+        write_json(directory/"receipt.json",receipt)
+        (directory/"live-rendered.log").write_text(gate_records.LIVE_RENDERED_RECORD[0]+json.dumps(receipt)+"\n")
+        sources = {name:gates.sha(self.root/"godot"/name) for name in gate_records.LIVE_RENDERED_SOURCES}
+        verified = {"schema":"pixelflyers-live-lab-verification-v1","passed":True,
+                    "source_commit":receipt["source_commit"],"native_sha256":receipt["native_sha256"],
+                    "test_sha256":sources[gate_records.LIVE_RENDERED_SOURCES[0]],
+                    "base_test_sha256":sources[gate_records.LIVE_RENDERED_SOURCES[1]],"source_sha256":sources,
+                    "receipt_sha256":gates.sha(directory/"receipt.json"),
+                    "log_sha256":gates.sha(directory/"live-rendered.log"),"context":receipt["context"]}
+        write_json(directory/"verified.json",verified)
+        return verified
+
+    def verify_live(self):
+        return subject.verify_live_rendered(self.evidence,self.manifest,self.source)
+
+    def test_live_native_window_flight_history_and_reset_are_bound(self):
+        self.save_live(self.live_receipt())
+        self.assertEqual(self.verify_live()["capture_count"],3)
+
+
+    def test_live_success_flag_cannot_cover_invalid_mechanical_evidence(self):
+        original = self.live_receipt()
+        changes = [
+            ("capture missing",lambda r:r["captures"].pop()),
+            ("phase missing",lambda r:r["observations"].pop()),
+            ("phase repeated",lambda r:r["observations"].__setitem__(1,r["observations"][2])),
+            ("physical tick stale",lambda r:r["observations"][1].__setitem__("physical_tick",0)),
+            ("native tick stale",lambda r:r["observations"][1].__setitem__("native_tick",1)),
+            ("insufficient steps",lambda r:r["observations"][1].__setitem__("physical_tick",17)),
+            ("embedded",lambda r:r["observations"][1].__setitem__("lab_embedded",True)),
+            ("wrong focus",lambda r:r["observations"][1].__setitem__("main_focus",True)),
+            ("no thrust",lambda r:r["observations"][1].__setitem__("thrust",[0,0])),
+            ("script disarmed",lambda r:r["observations"][1].__setitem__("input_rearm",True)),
+            ("Pump leaks",lambda r:r["observations"][1].__setitem__("gravity_multiplier",2.0)),
+            ("Boost leaks",lambda r:r["observations"][1].__setitem__("boost_active",True)),
+            ("nonfinite",lambda r:r["observations"][1].__setitem__("position",[float("nan"),0])),
+            ("no movement",lambda r:r["observations"][2].__setitem__("position",r["observations"][0]["position"])),
+            ("wrong direction",lambda r:r["observations"][2].__setitem__("position",[100,210])),
+            ("invalid mass",lambda r:r["observations"][1].__setitem__("mass",0)),
+            ("manual latch",lambda r:r["observations"][3].__setitem__("input_rearm",False)),
+            ("fresh Pump absent",lambda r:r["observations"][4].__setitem__("gravity_multiplier",1.0)),
+            ("single history",lambda r:r["history"].__setitem__("rows",r["history"]["rows"][:1])),
+            ("duplicate history",lambda r:r["history"]["rows"][1].__setitem__("tick",12)),
+            ("future history",lambda r:r["history"]["rows"][-1].__setitem__("tick",100)),
+            ("history nonfinite",lambda r:r["history"]["rows"][0].__setitem__("assistance_force",[float("nan"),0])),
+            ("magnitude mismatch",lambda r:r["history"]["rows"][0].__setitem__("assistance_force_magnitude",3)),
+            ("arrow mismatch",lambda r:r["history"].__setitem__("assistance_arrow",[0,20])),
+            ("summary mismatch",lambda r:r["history"]["summary"].__setitem__("samples_retained",2)),
+            ("paused duplicate",lambda r:r["history"].__setitem__("retained_after_paused_refresh",4)),
+            ("same reset identity",lambda r:r["reset"].__setitem__("new_identity",r["reset"]["old_identity"])),
+            ("reset recording",lambda r:r["reset"].__setitem__("recording",True)),
+            ("reset stale force",lambda r:r["reset"].__setitem__("new_forces_empty",False)),
+            ("stale reset epoch",lambda r:r["captures"][2]["publication"].update({"epoch":3,"physical_epoch":3})),
+            ("wrong authority",lambda r:r["captures"][0]["publication"].__setitem__("actor_authority","unowned")),
+            ("different engine",lambda r:r["context"]["version"].__setitem__("patch",2)),
+            ("headless",lambda r:r["context"].__setitem__("display","headless")),
+            ("native drift",lambda r:r.__setitem__("native_sha256_start","b"*64)),
+            ("no assertions",lambda r:r.__setitem__("checks",0)),
+            ("elapsed nonfinite",lambda r:r.__setitem__("wall_seconds",float("nan"))),
+            ("fractional extent",lambda r:r["captures"][0]["publication"].__setitem__("texture_extent",[512.0,512.0])),
+        ]
+        for label,change in changes:
+            with self.subTest(mode=label):
+                receipt = copy.deepcopy(original)
+                change(receipt)
+                self.save_live(receipt)
+                with self.assertRaises(ValueError): self.verify_live()
+
+
+    def test_live_all_inherited_and_runtime_source_inputs_are_bound(self):
+        receipt = self.live_receipt()
+        for name in gate_records.LIVE_RENDERED_SOURCES:
+            with self.subTest(source=name):
+                path=self.root/"godot"/name
+                original=path.read_bytes()
+                self.save_live(receipt)
+                path.write_bytes(original+b"# substituted\n")
+                with self.assertRaises(ValueError): self.verify_live()
+                path.write_bytes(original)
+        for key in ("test_sha256","base_test_sha256","source_sha256"):
+            verified=self.save_live(receipt)
+            verified.pop(key)
+            write_json(self.evidence/"live-rendered/verified.json",verified)
+            with self.assertRaises(ValueError): self.verify_live()
+        for key in ("source_commit","native_sha256"):
+            bad=copy.deepcopy(receipt)
+            bad[key]="c"*(40 if key=="source_commit" else 64)
+            self.save_live(bad)
+            with self.assertRaises(ValueError): self.verify_live()
+
+    def test_live_original_logs_receipts_and_png_bytes_are_required(self):
+        receipt = self.live_receipt()
+        directory=self.evidence/"live-rendered"
+        for name in ("receipt.json","verified.json","live-rendered.log"):
+            self.save_live(receipt)
+            path=directory/name
+            data=path.read_bytes()
+            path.unlink()
+            with self.assertRaises(ValueError): self.verify_live()
+            path.write_bytes(data)
+        for tail in (gate_records.LIVE_RENDERED_RECORD[0]+json.dumps(receipt)+"\n","ERROR: broken render\n"):
+            verified=self.save_live(receipt)
+            log=directory/"live-rendered.log"
+            log.write_text(log.read_text()+tail)
+            verified["log_sha256"]=gates.sha(log)
+            write_json(directory/"verified.json",verified)
+            with self.assertRaises(ValueError): self.verify_live()
+        for data in (b"not PNG",png(400,400)[:-4]+b"BAD!",png(400,400)[:-12]):
+            path=directory/"live-telemetry.png"
+            path.write_bytes(data)
+            receipt["captures"][0]["sha256"]=gates.sha(path)
+            self.save_live(receipt)
+            with self.assertRaises(ValueError): self.verify_live()
+
 if __name__ == "__main__":
     unittest.main()

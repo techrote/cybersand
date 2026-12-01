@@ -1,0 +1,33 @@
+{
+  "schema": "pixelflyers-assistance-presentation-compatibility-v1",
+  "base_source_commit": "ebe764370d82e31856bf3f77f6e2b5d9bb5e79f0",
+  "source_blobs": {
+    "godot/scripts/pixelflyers/flight_lab_panel.gd": "60275fbfdee717f7bae3df91eabf3632acdc0229",
+    "godot/scripts/pixelflyers/lab_experiments.gd": "befbffc75b5b89aeaf09745aaa63f184ed66ec53",
+    "godot/tests/pixelflyers/test_flight_lab_panel.gd": "62bf67a257774f943e4891c594417a908a25c43e",
+    "godot/tests/pixelflyers/test_lab_apparatus.gd": "57d431a3e7173e8853dac03d4c89d5bc0ce8a099"
+  },
+  "scope": "Named source blobs on installed Godot 4.7.2 compatibility preflight only; local checkout has other integration edits. No native World, renderer qualification or physical Windows claim. Pinned Godot 4.7 CI remains authoritative.",
+  "mechanical_contract": "Existing Flight.advance assistance_force is copied after propulsion budgeting and the global force cap. Overlay scales only arrow lengths in world axes; telemetry/export retain the returned vector in game force units. No force is applied by this presentation path.",
+  "engine_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+  "native_sha256": "2d9b4190ddeaae7eeece1c6e3d0f7518c68ebdf347870ab336f0dbd8005ab978",
+  "tests": [
+    {
+      "suite": "test_lab_apparatus.gd",
+      "exit_code": 0,
+      "wall_seconds": 0.569424923999577,
+      "peak_child_rss_kib": 100680,
+      "log_sha256": "c4a86d0b432e1ee85fa335148ed80e51457dafd2927b00d33053c9f3e35799a2",
+      "raw_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELFLYERS_LAB_RESULT {\"checks\":1817,\"failures\":0,\"presets\":16,\"retained\":1024,\"samples\":1400,\"scope\":\"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime.\"}\n"
+    },
+    {
+      "suite": "test_flight_lab_panel.gd",
+      "exit_code": 0,
+      "wall_seconds": 4.168692582999938,
+      "peak_child_rss_kib": 317584,
+      "log_sha256": "cfe81210fdd134a46c42352819215860e2df7ef1779d7ebb58612fda6b1a72c0",
+      "raw_log": "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.2.stable.official, safeguards balanced)\nGodot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m\nPIXELFLYERS_PANEL_RESULT {\"checks\":66,\"failures\":0,\"scope\":\"Window policy, named snapshot dispatch, actual owner admission fences and visible material-only limits, command ownership, native-backed aircraft telemetry, supplied measurement/Water receipt presentation and bounded recording. File persistence is qualified separately; no rendered Windows or trajectory claim.\"}\n"
+    }
+  ]
+}

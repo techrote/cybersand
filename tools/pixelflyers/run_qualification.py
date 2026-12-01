@@ -10,6 +10,9 @@ import subprocess
 import time
 from gate_records import application_result
 
+# Keep the complete bounded host terminal record visible as timing evidence grows.
+MAX_CONSOLE_RECORD_CHARS = 262144
+
 SUITES = [
     ("pixelflyers/test_flight_model.gd",120),
     ("pixelflyers/test_flight_physics.gd",180),
@@ -60,7 +63,7 @@ def run(args: argparse.Namespace) -> dict:
                 completion = application_result(suite,text)
                 result["executed_assertions"] = completion.get("checks",completion.get("assertions",0))
                 terminal = json.dumps(completion,separators=(",",":"))
-                if len(terminal)<=131072:
+                if len(terminal)<=MAX_CONSOLE_RECORD_CHARS:
                     print("PIXELFLYERS_SUITE_COMPLETION "+suite+" "+terminal,flush=True)
             except ValueError as error:
                 result["passed"] = False
@@ -71,7 +74,7 @@ def run(args: argparse.Namespace) -> dict:
         print(json.dumps(result),flush=True)
         if not result["passed"] and log.is_file():
             print("PIXELFLYERS_FAILURE_LOG "+suite,flush=True)
-            print(log.read_text(encoding="utf-8",errors="replace")[-131072:],flush=True)
+            print(log.read_text(encoding="utf-8",errors="replace")[-MAX_CONSOLE_RECORD_CHARS:],flush=True)
         (args.output/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     receipt["passed"] = all(case["passed"] for case in receipt["cases"])
     (args.output/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")

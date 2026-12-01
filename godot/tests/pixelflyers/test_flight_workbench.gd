@@ -570,6 +570,23 @@ func check_wave_interval(before: Dictionary,after: Dictionary,label: String) -> 
 			valid = valid and int(after.column_probe[stage_key])>=int(before.column_probe[stage_key])
 	check(valid,"actual monotone Wave stage counters span one completed owner interval "+label)
 
+func observe_native_profiles(whole: Variant,later: Variant,middle: Dictionary,sample: Dictionary,label: String) -> void:
+	whole.observe(sample)
+	if not middle.is_empty():
+		later.observe(sample)
+		return
+	var identity: Dictionary = sample.get("timing",{})
+	if not bool(identity.get("native_completion_valid",false)) or int(identity.get("native_tick",-1))<90: return
+	if later.begin({"case":label,"split_rule":"First valid observed native tick at least90; not a sleep-state detection."},identity):
+		middle.merge(copied_wave_profile())
+
+func check_profile_split(before: Dictionary,middle: Dictionary,after: Dictionary,later: Dictionary,label: String) -> void:
+	check(int(later.get("accepted_native_samples",0))>10 and later.get("boundary_change",{}).is_empty()
+		and int(later.get("baseline_native_tick",-1))==int(middle.get("native_tick",-2)),
+		"later interval retains an explicit measured native baseline "+label)
+	check_wave_interval(before,middle,label+" initial interval")
+	check_wave_interval(middle,after,label+" later interval")
+
 func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> bool:
 	var before: Dictionary = ui.pixelflyers_snapshot()
 	var start := Time.get_ticks_usec()
@@ -579,6 +596,8 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 	check(native_profile.begin({"case":label,"extent":[host.world_extent.x,host.world_extent.y],
 		"sampling_starts_after_input_rearm":true},native_timing_sample().get("timing",{})),"start bounded native profile "+label)
 	var wave_profile_before := copied_wave_profile()
+	var later_profile = preload("res://scripts/pixelflyers/native_timing_profile.gd").new()
+	var wave_profile_middle: Dictionary = {}
 	key(KEY_W,true)
 	var deadline := Time.get_ticks_msec()+180000
 	var reached := false
@@ -610,7 +629,7 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		maximum_copy_ms = maxf(maximum_copy_ms,float(host.latest_snapshot.snapshot_copy_time_ms))
 		bands[int(floorf((point.x if axis=="x" else point.y)/64.0))] = true
 		if tick!=observed_steps:
-			native_profile.observe(native_timing_sample())
+			observe_native_profiles(native_profile,later_profile,wave_profile_middle,native_timing_sample(),label)
 			var bridge = host.physical_actor_session.bridge
 			var counts: Dictionary = bridge.collider_counts()
 			for metric: String in ["body_count","body_collider_count","terrain_collider_count","collider_count"]:
@@ -632,8 +651,11 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 	if not await pause(): return false
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	var elapsed := float(Time.get_ticks_usec()-start)/1000000.0
-	var native_timing: Dictionary = native_profile.finish(native_timing_sample())
+	var final_native_sample := native_timing_sample()
+	var native_timing: Dictionary = native_profile.finish(final_native_sample)
+	var later_native_timing: Dictionary = later_profile.finish(final_native_sample)
 	var wave_profile_after := copied_wave_profile()
+	check_profile_split(wave_profile_before,wave_profile_middle,wave_profile_after,later_native_timing,label)
 	check(int(native_timing.accepted_native_samples)>20 and native_timing.boundary_change.is_empty(),
 		"principal route samples fresh native completions in one owner generation "+label)
 	check_wave_interval(wave_profile_before,wave_profile_after,label)
@@ -651,7 +673,8 @@ func trajectory(label: String,axis: String,target: float,maximum_steps: int) -> 
 		"maximum_speed":maximum_speed,"minimum_y":minimum_y,"maximum_y":maximum_y,"spatial_bands_64_cells":bands.size(),
 		"physical_steps":int(after.semantic_tick)-int(before.semantic_tick),"native_steps":int(after.native_tick)-int(before.native_tick),
 		"wall_seconds":elapsed,"semantic_steps_per_wall_second":float(int(after.semantic_tick)-int(before.semantic_tick))/maxf(0.0001,elapsed),
-		"native_timing_profile":native_timing,"wave_profile_before":wave_profile_before,"wave_profile_after":wave_profile_after,
+		"native_timing_profile":native_timing,"later_native_timing_profile":later_native_timing,
+		"wave_profile_before":wave_profile_before,"wave_profile_middle":wave_profile_middle,"wave_profile_after":wave_profile_after,
 		"maximum_worker_step_ms":maximum_worker_ms,"maximum_snapshot_copy_ms":maximum_copy_ms,
 		"maximum_rapier_step_ms":maximum_rapier_step_ms,"maximum_rapier_flush_ms":maximum_rapier_flush_ms,
 		"peak_collider_counts":peak_counts,"collider_count_observations":count_observations,
@@ -708,6 +731,8 @@ func integrated_mixed_operation() -> bool:
 	check(native_profile.begin({"case":"integrated_mixed_operation","extent":[512,512],
 		"sampling_starts_after_input_rearm":true},native_timing_sample().get("timing",{})),"start bounded mixed native profile")
 	var wave_profile_before := copied_wave_profile()
+	var later_profile = preload("res://scripts/pixelflyers/native_timing_profile.gd").new()
+	var wave_profile_middle: Dictionary = {}
 	key(KEY_V,true)
 	var deadline := Time.get_ticks_msec()+240000
 	var observed_tick := -1
@@ -719,7 +744,7 @@ func integrated_mixed_operation() -> bool:
 		var tick: int = host.physical_actor_session.tick
 		if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty(): break
 		if tick!=observed_tick:
-			native_profile.observe(native_timing_sample())
+			observe_native_profiles(native_profile,later_profile,wave_profile_middle,native_timing_sample(),"mixed operation")
 			observed_tick = tick
 			observed_samples += 1
 			var counts: Dictionary = host.physical_actor_session.bridge.collider_counts()
@@ -750,8 +775,11 @@ func integrated_mixed_operation() -> bool:
 	var after: Dictionary = ui.pixelflyers_snapshot()
 	var completed_steps: int = int(after.semantic_tick)-int(before.semantic_tick)
 	var cargo: Dictionary = after.state.payload
-	var native_timing: Dictionary = native_profile.finish(native_timing_sample())
+	var final_native_sample := native_timing_sample()
+	var native_timing: Dictionary = native_profile.finish(final_native_sample)
+	var later_native_timing: Dictionary = later_profile.finish(final_native_sample)
 	var wave_profile_after := copied_wave_profile()
+	check_profile_split(wave_profile_before,wave_profile_middle,wave_profile_after,later_native_timing,"mixed operation")
 	check(int(native_timing.accepted_native_samples)>100 and native_timing.boundary_change.is_empty(),
 		"mixed workload samples fresh native completions in one physical owner")
 	check_wave_interval(wave_profile_before,wave_profile_after,"mixed operation")
@@ -786,7 +814,8 @@ func integrated_mixed_operation() -> bool:
 		"payload_before":before.state.payload,"payload_after":cargo,
 		"godot_tracked_static_initial_bytes":initial_memory,"godot_tracked_static_peak_bytes":maximum_memory,
 		"godot_tracked_static_final_bytes":int(Performance.get_monitor(Performance.MEMORY_STATIC)),
-		"native_timing_profile":native_timing,"wave_profile_before":wave_profile_before,"wave_profile_after":wave_profile_after,
+		"native_timing_profile":native_timing,"later_native_timing_profile":later_native_timing,
+		"wave_profile_before":wave_profile_before,"wave_profile_middle":wave_profile_middle,"wave_profile_after":wave_profile_after,
 		"timings":statistics,"trace":traces,
 		"scope":"Actual Main, native cellular AEROLAB, seeded atmosphere, four authored aircraft, detached native material fragments, actual cargo and Rapier/PUBPRES.100simulated seconds; measured wall duration, not a long-wall soak or owner-PC performance claim. Static allocator is not process RSS."})
 	return failures.is_empty()

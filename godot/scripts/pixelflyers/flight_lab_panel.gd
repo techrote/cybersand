@@ -96,22 +96,36 @@ class ForceView extends Control:
 	var values: Dictionary = {}
 	var enabled := true
 	const COLORS := {"thrust":Color(0.9,0.64,0.3),"lift":Color(0.35,0.9,0.65),
-		"drag":Color(0.95,0.45,0.45),"effective_weight":Color(0.65,0.7,0.95)}
+		"drag":Color(0.95,0.45,0.45),"effective_weight":Color(0.65,0.7,0.95),
+		"assistance_force":Color(0.3,0.85,0.95)}
+
+	func diagram_vectors() -> Dictionary:
+		# Existing receipt forces, in world axes. All arrows share one scale;
+		# unavailable/nonfinite components cannot hide the other measured forces.
+		var components: Dictionary = {}
+		var largest: float = 1.0
+		for key: String in COLORS:
+			var value: Variant = values.get(key)
+			if not value is Vector2 or not value.is_finite(): continue
+			var magnitude: float = sqrt(float(value.x)*float(value.x)+float(value.y)*float(value.y))
+			if magnitude<0.0001: continue
+			components[key] = value
+			largest = maxf(largest,magnitude)
+		var arrows: Dictionary = {}
+		var available: float = maxf(0.0,minf(size.x,size.y))*0.36
+		for key: String in components:
+			var force: Vector2 = components[key]
+			arrows[key] = Vector2(float(force.x)/largest*available,float(force.y)/largest*available)
+		return arrows
 
 	func _draw() -> void:
 		draw_style_box(NavigationStrip._background(),Rect2(Vector2.ZERO,size))
 		if not enabled: return
 		var centre := size*0.5
-		var largest := 1.0
-		for key: String in COLORS:
-			if values.get(key) is Vector2: largest = maxf(largest,Vector2(values[key]).length())
 		draw_circle(centre,4.0,Color.WHITE)
-		var available := minf(size.x,size.y)*0.36
-		for key: String in COLORS:
-			if not values.get(key) is Vector2: continue
-			var force: Vector2 = values[key]
-			if not force.is_finite() or force.length()<0.0001: continue
-			var arrow := force/largest*available
+		var arrows: Dictionary = diagram_vectors()
+		for key: String in arrows:
+			var arrow: Vector2 = arrows[key]
 			var ending := centre+arrow
 			draw_line(centre,ending,COLORS[key],2.0,true)
 			var back := -arrow.normalized()*7.0
@@ -387,8 +401,8 @@ func _build_experiments(parent: Control) -> void:
 	_button(record_controls,"Stop recording",stop_recording)
 	_button(record_controls,"Export JSON log",func() -> void: _save_dialog.popup_centered_ratio(0.7))
 	_record_status = _note(parent,"Recording is off. History retains at most 1,024 observations; export is explicit.")
-	_options(parent,"history_metric","History metric",["speed","altitude","mass","lift_magnitude","drag_magnitude","payload_stock","aerodynamic_usec"],
-		["Speed","Altitude above canvas bottom","Aircraft mass","Lift magnitude","Drag magnitude","Payload cells","Aerodynamic calculation µs"]).item_selected.connect(func(_index: int) -> void: _refresh_history())
+	_options(parent,"history_metric","History metric",["speed","altitude","mass","lift_magnitude","drag_magnitude","assistance_force_magnitude","payload_stock","aerodynamic_usec"],
+		["Speed","Altitude above canvas bottom","Aircraft mass","Lift magnitude","Drag magnitude","Assistance force magnitude","Payload cells","Aerodynamic calculation µs"]).item_selected.connect(func(_index: int) -> void: _refresh_history())
 	_history = HistoryPlot.new()
 	_history.custom_minimum_size = Vector2(450,150)
 	_history.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -410,7 +424,7 @@ func _build_telemetry(parent: Control) -> void:
 	_vectors.custom_minimum_size = Vector2(450,190)
 	parent.add_child(_vectors)
 	toggle.toggled.connect(func(value: bool) -> void: _vectors.enabled=value; _vectors.queue_redraw())
-	_note(parent,"Orange thrust · green lift · red drag · violet effective weight. Diagram arrows share a current-frame force scale. Atmosphere and aerodynamic values are game-scale planar approximations.")
+	_note(parent,"Orange thrust · green lift · red drag · violet effective weight · cyan assistance. Diagram arrows share a current-frame force scale. Atmosphere and aerodynamic values are game-scale planar approximations.")
 
 func _build_export() -> void:
 	_save_dialog = FileDialog.new()
@@ -597,11 +611,12 @@ static func _telemetry_text(value: Dictionary, observation: Dictionary, aircraft
 	var atmosphere: Dictionary = aircraft.get("atmosphere",{})
 	var velocity: Variant = motion.get("velocity")
 	var experiment: Dictionary = value.get("experiment",{})
-	return "%s · %s · %s\nPosition %s   Altitude %s cells above canvas bottom\nVelocity %s   Speed %s cells/s\nAngular velocity %s rad/s   Acceleration %s\nMass %s   Inertia %s   Centre of mass %s\nThrust %s   Lift %s\nDrag %s   Effective weight %s\nRelative airflow %s   Local wind %s   Density %s\nAero calculation %s µs   Semantic tick %s   Native tick %s\nRender FPS %s   Experiment %s · tick %s · %s" % [
+	return "%s · %s · %s\nPosition %s   Altitude %s cells above canvas bottom\nVelocity %s   Speed %s cells/s\nAngular velocity %s rad/s   Acceleration %s\nMass %s   Inertia %s   Centre of mass %s\nThrust %s   Lift %s\nDrag %s   Effective weight %s\nAssistance force %s   Assistance mode %s\nRelative airflow %s   Local wind %s   Density %s\nAero calculation %s µs   Semantic tick %s   Native tick %s\nRender FPS %s   Experiment %s · tick %s · %s" % [
 		str(observation.get("model","")),str(aircraft.get("flight_model","")),"paused" if bool(value.get("paused",false)) else "running",
 		_vector(motion.get("position")),_number(motion.get("altitude")),_vector(velocity),_number(velocity.length() if velocity is Vector2 else null),
 		_number(motion.get("angular_velocity")),_vector(aircraft.get("acceleration")),_number(motion.get("mass")),_number(motion.get("inertia")),_vector(aircraft.get("center_of_mass")),
 		_vector(force.get("thrust")),_vector(force.get("lift")),_vector(force.get("drag")),_vector(force.get("effective_weight")),
+		_vector(force.get("assistance_force")),str(force.get("assistance","unavailable")),
 		_vector(force.get("relative_velocity")),_vector(atmosphere.get("wind")),_number(atmosphere.get("density")),
 		_number(force.get("aerodynamic_usec")),str(value.get("semantic_tick","unavailable")),str(value.get("native_tick","unavailable")),
 		_number(value.get("render_fps")),str(experiment.get("id","none")),str(experiment.get("tick",0)),"running" if bool(experiment.get("running",false)) else "idle"]

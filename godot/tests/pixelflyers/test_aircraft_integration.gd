@@ -4,6 +4,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Session = preload("res://scripts/physical_actor_session.gd")
 const Rig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
 const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
+const InputLifecycle = preload("res://tests/pixelflyers/input_lifecycle_fixture.gd")
 var failures: Array[String] = []
 var checks := 0
 func check(ok: bool, message: String) -> void:
@@ -61,7 +62,8 @@ func run() -> void:
 		session.free()
 	contact_receipt_replay(owner)
 	owner.free()
-	print(JSON.stringify({"checks":checks,"failures":failures,"scope":"actual Workbench Session/Rapier + native aircraft owner; cellular World qualified separately"}))
+	var input_lifecycle: Dictionary = InputLifecycle.new().run(self,check)
+	print(JSON.stringify({"checks":checks,"failures":failures,"scope":"actual Workbench Session/Rapier + native aircraft owner; cellular World qualified separately","input_lifecycle":input_lifecycle}))
 	quit(0 if failures.is_empty() else 1)
 
 func contact_receipt_replay(owner: Node2D) -> void:

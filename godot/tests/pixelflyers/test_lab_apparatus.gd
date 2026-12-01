@@ -266,8 +266,12 @@ func run() -> void:
 	var hydro := {"sample":7,"snapshot":11,"age":0,"response_scale":0.25,"fixed_delta":1.0/60.0,
 		"native":{"impulse":Vector2(0,-3),"buoyancy_impulse":Vector2(0,-4),"resistance_impulse":Vector2(0,1),
 		"buoyancy_torque":0.5,"wet_area":20.0,"area":100.0,"volume_samples":16,"capacity_scale":NAN,"mean_flow":Vector2(INF,0)}}
-	check(measured.record(0,1.0/60.0,motion,{}, {}, {},performance,hydro),"supplied performance and accepted Water receipt fields are recorded")
+	var assisted: Dictionary = model.advance(motion,{"assistance":"hover"},field.sample(motion.position,0.0),1.0/60.0)
+	check(assisted.get("valid",false) and Vector2(assisted.assistance_force).length()>0.0,"production assistance force is available for observation")
+	check(measured.record(0,1.0/60.0,motion,assisted, {}, {},performance,hydro),"supplied performance and accepted Water receipt fields are recorded")
 	var measured_row: Dictionary = measured.samples()[0]
+	check(measured_row.assistance_force==[assisted.assistance_force.x,assisted.assistance_force.y] and measured_row.assistance_force_magnitude>0.0,
+		"recorder copies post-budget assistance force and its magnitude without altering mechanics")
 	check(measured_row.step_usec==12.5 and measured_row.body_collider_count==6 and measured_row.active_blocks==4 and measured_row.scanned_cells==96,"observed timings and counts retain their source units")
 	check(measured_row.snapshot_publication_usec==700.0 and measured_row.timing.native_tick==12 and measured_row.timing.native_age_usec==3000,
 		"export retains native completion identity and age beside separate publication cost")
@@ -282,6 +286,9 @@ func run() -> void:
 	check(measured.record(1,1.0/60.0,motion),"subsequent observation can omit unavailable instrumentation")
 	var absent: Dictionary = measured.samples()[1]
 	check(not absent.has("step_usec") and not absent.has("hydro_sample") and not absent.has("godot_tracked_static_bytes") and not absent.has("timing"),"missing observations do not repeat stale measurements")
+	check(not absent.has("assistance_force") and not absent.has("assistance_force_magnitude"),"missing assistance receipt is absent rather than a fabricated zero")
+	check(measured.record(2,1.0/60.0,motion,{"assistance_force":Vector2(INF,0)}),"invalid vector does not reject otherwise valid kinematics")
+	check(not measured.samples()[2].has("assistance_force"),"nonfinite assistance vector is omitted from export")
 	print("PIXELFLYERS_LAB_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"presets":Lab.IDS.size(),"samples":summary.samples_recorded,"retained":summary.samples_retained,
 		"scope":"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime."}))
 	quit(1 if failures>0 else 0)

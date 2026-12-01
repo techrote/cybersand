@@ -468,6 +468,9 @@ func camera_target(target: Vector2) -> Vector2:
 	_camera_lead = _camera_lead.lerp(desired,1.0-exp(-5.0*minf(workbench.get_process_delta_time(),0.1)))
 	return target+_camera_lead
 
+func experiment_window_has_focus() -> bool:
+	return bool(experiment.running) and is_instance_valid(panel) and panel.visible and panel.has_focus()
+
 func experiment_control(id: String, action: String = "prepare") -> bool:
 	if action=="stop":
 		experiment.running = false
@@ -527,5 +530,6 @@ func experimental_input() -> Dictionary:
 		experiment.events.append({"tick":int(experiment.tick),"operation":operation,"accepted":accepted,"reason":workbench.message})
 		if not accepted:
 			experiment.running = false
-			break
+			workbench.host.cancel_playable_course_input()
+			return {}
 	return controls

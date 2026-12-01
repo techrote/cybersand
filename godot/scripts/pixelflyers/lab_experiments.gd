@@ -146,7 +146,7 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 			row["acceleration_magnitude"] = magnitude
 	_previous_velocity = motion.velocity
 	_previous_tick = tick
-	for key: String in ["lift","drag","thrust","effective_weight","relative_velocity"]:
+	for key: String in ["lift","drag","thrust","effective_weight","assistance_force","relative_velocity"]:
 		if forces.get(key) is Vector2 and Vector2(forces[key]).is_finite():
 			var value: Vector2 = forces[key]
 			row[key] = [value.x,value.y]

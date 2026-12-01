@@ -211,3 +211,167 @@ def rendered_result(text: str) -> dict:
                  "Principal GPU/CPU/authored material identity differs or a probe repeats")
             observed.add(key)
     return result
+
+
+LIVE_RENDERED_RECORD = ("PIXELFLYERS_LIVE_LAB_RESULT ", "schema", "pixelflyers-live-lab-rendered-v1")
+LIVE_RENDERED_CAPTURES = {"live-telemetry", "live-history", "reset-telemetry"}
+LIVE_RENDERED_SOURCES = (
+    "tests/pixelflyers/test_flight_lab_live_rendered.gd",
+    "tests/pixelflyers/test_flight_rendered.gd",
+    "scripts/main.gd",
+    "scripts/pixelflyers/workbench_flight.gd",
+    "scripts/pixelflyers/flight_lab_panel.gd",
+    "scripts/pixelflyers/lab_experiments.gd",
+)
+
+
+def _live_vector(value, count=2):
+    return (isinstance(value, list) and len(value) == count and
+            all(type(item) in (int, float) and math.isfinite(item) for item in value))
+
+
+def _live_number(value, minimum=None):
+    return (type(value) in (int, float) and math.isfinite(value) and
+            (minimum is None or value >= minimum))
+
+
+def _live_publication(capture):
+    """The same completed-owner invariants; the separate eight-frame v2 stays unchanged."""
+    published = capture.get("publication", {})
+    need(isinstance(published, dict) and published.get("valid") is True and
+         published.get("terrain_ready") is True and published.get("actor_authority") == "completed_physics",
+         "Live capture lacks completed-physics publication")
+    extent = published.get("extent")
+    need(isinstance(extent, list) and len(extent) == 2 and
+         all(type(side) is int and 512 <= side <= 8192 and side % 64 == 0 for side in extent) and
+         extent[0] * extent[1] <= 16777216 and
+         all(isinstance(published.get(key), list) and len(published[key]) == 2 and
+             all(type(side) is int for side in published[key]) and published[key] == extent
+             for key in ("cpu_image_extent", "texture_extent")),
+         "Live capture CPU/GPU World dimensions differ")
+    minimums = {"session": 1, "epoch": 1, "physical_epoch": 1, "world_generation": 0,
+                "native_world_generation": 0, "material_revision": 0, "upload_serial": 0,
+                "instance_id": 1, "body_index": 0, "part_count": 1, "selected_step": 0,
+                "physical_step": 0, "native_tick": 0, "native_snapshot_serial": 0}
+    need(all(type(published.get(key)) is int and published[key] >= lower for key, lower in minimums.items()) and
+         published["epoch"] == published["physical_epoch"] and
+         published["world_generation"] == published["native_world_generation"] and
+         published["selected_step"] <= published["physical_step"],
+         "Live capture owner/pose identity is incoherent")
+    for key in ("pose", "camera_mapping", "screen_transform"):
+        transform = published.get(key)
+        need(isinstance(transform, dict) and all(_live_vector(transform.get(axis)) for axis in ("x", "y", "origin")),
+             "Live capture transform is missing or nonfinite")
+    camera = published["camera_mapping"]
+    need(abs(camera["x"][0] * camera["y"][1] - camera["x"][1] * camera["y"][0]) >= 0.00001,
+         "Live capture camera is singular")
+    need(_live_vector(published.get("camera_origin")) and _live_vector(published.get("aircraft_screen")) and
+         _live_vector(published.get("content_rect"), 4) and all(side > 0 for side in published["content_rect"][2:]) and
+         isinstance(published.get("view_size"), list) and len(published["view_size"]) == 2 and
+         all(type(side) is int and side > 0 for side in published["view_size"]),
+         "Live capture camera framing is invalid")
+    return published
+
+
+def live_rendered_result(text: str) -> dict:
+    """Read actual native-Window flight, measured history and reset evidence."""
+    reject_errors(text)
+    result = json_record(text, LIVE_RENDERED_RECORD)
+    successful_counts(result)
+    need(result.get("passed") is True and result.get("failures") == [] and
+         type(result.get("checks")) is int and result["checks"] >= 40,
+         "Live Flight Lab assertions did not execute successfully")
+    need(isinstance(result.get("source_commit"), str) and re.fullmatch(r"[0-9a-f]{40}", result["source_commit"]) and
+         isinstance(result.get("native_sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", result["native_sha256"]) and
+         result.get("native_sha256_start") == result["native_sha256"],
+         "Live Flight Lab source/native identity is absent or changed")
+    need(_live_number(result.get("wall_seconds"), 0) and result["wall_seconds"] > 0,
+         "Live Flight Lab elapsed time is invalid")
+    context = result.get("context", {})
+    version = context.get("version", {}) if isinstance(context, dict) else {}
+    need(isinstance(version, dict) and [version.get(key) for key in ("major", "minor", "patch")] == [4, 7, 0] and
+         all(type(version.get(key)) is int for key in ("major", "minor", "patch")) and version.get("status") == "stable" and
+         context.get("display") == "Windows" and isinstance(context.get("adapter"), str) and bool(context["adapter"].strip()),
+         "Live Flight Lab requires actual Windows display and pinned Godot 4.7")
+    captures = result.get("captures")
+    need(isinstance(captures, list) and len(captures) == 3 and all(isinstance(row, dict) for row in captures) and
+         {row.get("name") for row in captures} == LIVE_RENDERED_CAPTURES,
+         "Live Flight Lab captures are missing, repeated or substituted")
+    publications = {row["name"]: _live_publication(row) for row in captures}
+    observations = result.get("observations")
+    phases = ["prepared", "scripted_ctrl", "scripted_space", "manual_held_after_stop", "fresh_manual_pump"]
+    need(isinstance(observations, list) and len(observations) == len(phases) and
+         all(isinstance(row, dict) for row in observations) and [row.get("phase") for row in observations] == phases,
+         "Live Flight Lab observed phases are missing, repeated or reordered")
+    initial = observations[0]
+    previous_physical = previous_native = -1
+    for index, row in enumerate(observations):
+        need(all(type(row.get(key)) is int and row[key] >= (1 if key == "epoch" else 0)
+                 for key in ("physical_tick", "native_tick", "epoch")) and row["epoch"] == initial["epoch"] and
+             row["physical_tick"] > previous_physical and row["native_tick"] > previous_native,
+             "Live Flight Lab observations do not advance one actual owner")
+        previous_physical, previous_native = row["physical_tick"], row["native_tick"]
+        need(all(_live_vector(row.get(key)) for key in ("position", "velocity", "thrust", "assistance_force")) and
+             _live_number(row.get("mass"), 0) and row["mass"] > 0,
+             "Live Flight Lab mechanics are missing or nonfinite")
+        need(all(type(row.get(key)) is bool for key in
+                 ("main_focus", "lab_focus", "lab_embedded", "experiment_running", "force_valid", "input_rearm")) and
+             row["lab_embedded"] is False, "Live Flight Lab lacks native Window observations")
+        if index in (1, 2):
+            need(row["lab_focus"] is True and row["main_focus"] is False and row["experiment_running"] is True and
+                 row["input_rearm"] is False and row["force_valid"] is True and math.hypot(*row["thrust"]) > 1.0 and
+                 _live_number(row.get("gravity_multiplier")) and abs(row["gravity_multiplier"] - 1.0) <= 1e-6 and
+                 row.get("boost_active") is False, "Physical held keys leaked into the focused Lab script or thrust was absent")
+        elif index in (3, 4):
+            need(row["main_focus"] is True and row["lab_focus"] is False and row["experiment_running"] is False and
+                 row["force_valid"] is True and row.get("boost_active") is False and
+                 row["input_rearm"] is (index == 3) and _live_number(row.get("gravity_multiplier")) and
+                 abs(row["gravity_multiplier"] - (1.0 if index == 3 else 2.0)) <= 1e-6,
+                 "Live Flight Lab Stop/release/manual-Pump boundary is invalid")
+    second = observations[2]
+    need(second["physical_tick"] >= observations[1]["physical_tick"] + 18 and
+         observations[1]["physical_tick"] >= initial["physical_tick"] + 18 and
+         math.dist(second["position"], initial["position"]) > 1.0 and second["position"][1] < initial["position"][1],
+         "Live Flight Lab did not execute both force-driven movement phases")
+    history = result.get("history", {})
+    rows = history.get("rows") if isinstance(history, dict) else None
+    need(isinstance(rows, list) and 2 <= len(rows) <= 1024 and all(isinstance(row, dict) for row in rows) and
+         history.get("recording_before_reset") is True and
+         type(history.get("retained_after_paused_refresh")) is int and history["retained_after_paused_refresh"] == len(rows) and
+         type(history.get("paused_tick")) is int and history["paused_tick"] >= second["physical_tick"],
+         "Live Flight Lab history/paused sampling evidence is incomplete")
+    previous = -1
+    for row in rows:
+        need(type(row.get("tick")) is int and previous < row["tick"] <= history["paused_tick"] and
+             _live_vector(row.get("position")) and _live_vector(row.get("velocity")) and
+             _live_vector(row.get("assistance_force")) and _live_number(row.get("assistance_force_magnitude"), 0),
+             "Live Flight Lab history contains duplicate, future or nonfinite observations")
+        magnitude = math.hypot(*row["assistance_force"])
+        need(abs(magnitude - row["assistance_force_magnitude"]) <= 1e-5 * max(1.0, magnitude),
+             "Live assistance history magnitude differs from the measured vector")
+        previous = row["tick"]
+    summary = history.get("summary", {})
+    need(isinstance(summary, dict) and summary.get("experiment") == "thrust_response" and
+         type(summary.get("samples_retained")) is int and summary["samples_retained"] == len(rows) and
+         type(summary.get("samples_recorded")) is int and summary["samples_recorded"] >= len(rows) and
+         summary.get("last_tick") == rows[-1]["tick"],
+         "Live Flight Lab history summary differs from its actual rows")
+    arrow, expected = history.get("assistance_arrow"), history.get("expected_assistance_arrow")
+    need(_live_vector(arrow) and _live_vector(expected) and math.hypot(*expected) > 0 and
+         math.dist(arrow, expected) <= 1e-5 * max(1.0, math.hypot(*expected)),
+         "Live assistance arrow differs from the common-scale runtime force")
+    reset = result.get("reset", {})
+    need(isinstance(reset, dict) and all(isinstance(reset.get(key), str) and bool(reset[key])
+         for key in ("old_identity", "new_identity")) and reset["old_identity"] != reset["new_identity"] and
+         reset.get("recording") is False and reset.get("new_forces_empty") is True and
+         type(reset.get("retained_samples")) is int and len(rows) <= reset["retained_samples"] <= 1024 and
+         type(reset.get("new_tick")) is int and reset["new_tick"] >= 0,
+         "Live Flight Lab reconstruction retained stale recording or forces")
+    for name in ("live-telemetry", "live-history"):
+        need(publications[name]["epoch"] == initial["epoch"] and
+             publications[name]["physical_step"] >= history["paused_tick"],
+             "Live Lab capture differs from the measured force/history owner")
+    need(publications["reset-telemetry"]["epoch"] > initial["epoch"] and
+         publications["reset-telemetry"]["physical_step"] >= reset["new_tick"],
+         "Live reset capture does not belong to the new physical owner")
+    return result
