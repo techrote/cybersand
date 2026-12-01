@@ -59,6 +59,10 @@ The shared fixture exposes `setup(parent, kind, options)`, `step(input)`,
 `observation()` and `shutdown()`, plus its `viewport`, `chassis`, `machine` and
 optional external `payload`. Options include fixed frame, floor, gravity,
 payload mass/dimensions/COM, lifetime generation and bounded component spec.
+An optional real pedestal, custom chassis size and outboard telescopic boom
+support matched free-platform stability experiments. The outboard apparatus
+explicitly raises its moment admission limit to 60,000 model units; this is a
+labelled experimental load and does not change ordinary component defaults.
 The fixture alone advances its private bridge; components never advance it.
 
 ## Actuation and manoeuvres
@@ -66,7 +70,10 @@ The fixture alone advances its private bridge; components never advance it.
 All target changes use finite rates. Slider default speed is 18 cells/second;
 rotary speed is one radian/second. Rotary limits default to -1.3 through +1.3
 radians. Default force/torque budgets are 3,500 and 24,000 model units, with a
-30,000-unit power budget. Applied impulses are reciprocal internal forces or
+30,000-unit sampled power budget. Power uses the measured speed before applying
+the impulse (`force × speed` or `torque × angular speed`); it is not a rigorous
+bound on discrete kinetic-energy change, particularly from rest. Applied
+impulses are reciprocal internal forces or
 torques. Model quantities are not calibrated SI hydraulic ratings.
 
 | Input | Physical operation | Disposition |
@@ -128,8 +135,9 @@ idempotent and does not free external payloads.
 ## Executed cloud evidence and retained failures
 
 The focused [actual-Rapier suite](../../../godot/tests/machinery_lab/crane_tools.gd)
-ran with Godot 4.7 stable and Rapier 0.35.2 on cloud Linux on 2026-12-01. Its fifth
-development execution completed **171 assertions and all 12 declared result
+ran with Godot 4.7 stable and Rapier 0.35.2 on cloud Linux on 2026-12-01. Its
+development execution and post-executor-restart repetition completed
+**171 assertions and all 12 declared result
 rows**, without failures or script errors. The suite requires its complete case
 count and assertion floor, preventing a GDScript early-return error from being
 mistaken for successful testing. Final source-bound campaign evidence remains
@@ -156,15 +164,96 @@ a fixed reaction frame, 600 attached steps and 90 released steps per case:
 | 40 | 28 × 19.6 | -10 | 0.75 cells | 2.43238 cells | 0.64188 rad | REJECT for holding and hook integrity |
 
 The original second execution failed the **unchanged two-cell hook limit** for
-the 40-unit case. That raw failed result is retained with the mission evidence.
-The current corpus treats it as an explicit negative oracle and still records
+the 40-unit case. The executor restart erased the temporary original raw file;
+the recovered repetition reproduces the same negative oracle in retained
+mission evidence. The current corpus still records
 `two_cell_hook_acceptance: false`. It is not promoted by a relaxed threshold.
 The 40-unit actuator saturated on all 600 attached steps; the 12-unit case
 saturated on 391. Both remained finite and retained their external payloads,
 which subsequently fell when deliberately released.
 
-These experiments do not qualify unrestricted payloads, mobile-crane tipping,
+These experiments do not qualify unrestricted payloads, general mobile-crane tipping,
 all terrain, three-dimensional turret motion, owner handling feel or native
 cellular excavation. The recovery lane owns loaded support comparisons; the
 excavation lane owns native material custody. The additive telescope, attachment
 and ballast primitives remain separately consumable by the integration owner.
+
+## Physical ballast stability and sustained operation
+
+The separate [stability and soak suite](../../../godot/tests/machinery_lab/ballast_stability_soak.gd)
+adds a freely moving four-body, five-joint platform on a 24-cell-wide rigid
+pedestal. Chassis mass is ten, counterweight three, telescope 0.75 and external
+payload four, for a constant 17.75 model mass units. The telescope extends
+40 cells and the physical ballast travels to either end of its -18/+18-cell
+rail. Only the sign of counterweight motion differs between the matched
+prepared cases. Each moves the ballast for 120 steps, settles for 180, then
+attaches the same real load and operates for 720 steps at 60 Hz.
+
+The first cold-loaded trial started with the load already attached and moved
+the ballast afterward. It exceeded the preregistered 0.15-radian peak-tilt
+limit despite ultimately recovering. Both this failure and the distinct
+prepared-before-load protocol remain executable; the suite emits a separate
+`cold_loaded_stability` row whose unchanged `peak_tilt_acceptance` is false.
+Testing the preparation protocol does not relabel the cold-loaded result as
+acceptable. Raw first, prepared and final trial records are retained with the
+mission evidence, subject to the integration owner's final source-bound
+campaign packaging.
+
+The final development run completed **50 checks and all six rows**, with no
+failures or script warnings/errors. Terminal JSON and the separately written
+result agreed exactly. This is the follow-up source delta to checkpoint
+`d6aeb9a3`, using the fixture additions and new test linked above:
+
+| Physical protocol | Peak tilt | Mean final 120-step tilt | Pedestal contact steps | Unchanged 0.15-radian peak criterion |
+|---|---:|---:|---:|---|
+| Prepare inward ballast before attaching load | 0.00774 rad | 0.000109 rad | 720 / 720 | Pass |
+| Prepare outward ballast before attaching load | 3.14122 rad | 3.14012 rad | 93 / 720 | Fail; matched destabilizing control |
+| Load attached before inward ballast moves | 0.21448 rad | 0.000108 rad | 720 / 720 | Fail; retained cold-loaded negative case |
+
+This establishes a physical consequence of movable ballast in one prescribed
+support geometry. It is an **EXPERIMENTAL** stability manoeuvre with an explicit
+preparation requirement, not qualification of arbitrary mobile cranes or
+deformable-ground support. No chassis pose, gravity or mass changes during the
+operation. A separate free, zero-gravity impulse witness measured zero total
+linear-momentum residual and a 0.00001174 model-unit angular-momentum residual
+across the reciprocal actuator/Kick action.
+
+Two loaded sustained-operation cases exercise telescope and elevation for
+30,000 actual fixed 1/60-second steps each: 500 simulated seconds per component.
+They reverse direction every 240 steps and repeatedly invoke bounded Pump and
+Kick where supported. Each carries a two-unit independent payload on a fixed
+reaction frame. Every 120 manual steps the harness yields a process frame to
+flush frame-owned resources; the semantic timestep and count remain unchanged.
+The rolling timing history stays at 3,600 entries, and only six checkpoint
+records are retained. Both case bodies, constraints and private spaces retire
+after operation. Godot's allocation monitor is recorded as a narrow diagnostic;
+it does not establish process RSS or total native-memory bounds. Continuously
+driven soak bodies do not sleep; the focused suite separately checks sleep and
+commanded wake.
+
+| Loaded sustained case | Registered bodies / joints | Maximum hook error | Maximum limit error | Step p95 / p99 |
+|---|---:|---:|---:|---:|
+| Telescope, 30,000 steps | 3 / 3 | 0.12585 cells | 0.04218 cells | 0.126 / 0.301 ms |
+| Elevation, 30,000 steps | 3 / 2 | 0.13923 cells | 0.00284 rad | 0.099 / 0.170 ms |
+
+Both actual payloads remained attached; all sampled poses/velocities remained
+finite and commanded efforts stayed within their caps. Timing percentiles use
+the final 3,600 samples. Godot reported allocation changes of 52,440 bytes for
+the first soak and 5,168 for the second, including bounded observation and
+checkpoint records. These narrow measurements do not justify a global memory
+leak claim. The total suite wall time was 6.73 seconds on this hosted run.
+
+Run the sustained suite with the selected native/Rapier libraries materialized:
+
+```sh
+godot --headless --path godot \
+  --script res://tests/machinery_lab/ballast_stability_soak.gd \
+  -- --machinery-output=/absolute/evidence/ballast-stability-soak.json
+```
+
+`MACHINERY_BALLAST_STABILITY_SOAK_RESULT` is the complete terminal record.
+It requires six result rows, including the explicit cold-loaded negative case;
+the qualification runner also checks both 30,000-step counts, fixed deltas,
+3,600-sample timing windows, terminal/output agreement and absence of script
+errors. Hosted wall-time percentiles are apparatus evidence, not a hardware
+performance promise or owner physical acceptance.

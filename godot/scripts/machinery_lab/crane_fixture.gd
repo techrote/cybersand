@@ -12,6 +12,8 @@ var scene: Node2D
 var chassis: RigidBody2D
 var payload: RigidBody2D
 var machine: Node2D
+var boom: Node2D
+var support: StaticBody2D
 var bridge: RefCounted
 var kind: String = ""
 var fault: String = ""
@@ -42,10 +44,14 @@ func setup(parent: Node, requested_kind: String, options: Dictionary = {}) -> Er
 	camera.zoom = Vector2(3.0, 3.0)
 	scene.add_child(camera)
 	var gravity: float = float(options.get("gravity", 0.0 if kind == "turret_azimuth" else 156.0))
-	chassis = _body(Vector2(185.0, 200.0), Vector2(48.0, 8.0), 10.0, gravity, Vector2.ZERO, Color("#647e94"))
+	var chassis_size: Vector2 = options.get("chassis_size", Vector2(48.0, 8.0))
+	chassis = _body(Vector2(185.0, 200.0), chassis_size, 10.0, gravity, Vector2.ZERO, Color("#647e94"))
 	chassis.freeze = bool(options.get("fixed_base", true))
-	if bool(options.get("floor", true)):
-		_floor(232.0)
+	if options.has("pedestal_width"):
+		support = _floor(215.0, float(options.pedestal_width), 22.0)
+		if bool(options.get("floor", true)): _floor(265.0)
+	elif bool(options.get("floor", true)):
+		support = _floor(232.0)
 	var admitted: Error
 	if _is_baseline:
 		machine = Equipment.new()
@@ -66,13 +72,27 @@ func setup(parent: Node, requested_kind: String, options: Dictionary = {}) -> Er
 		return admitted
 	_bodies = [chassis]
 	_bodies.append_array(machine.bodies())
-	_sizes = PackedVector2Array([Vector2(48.0, 8.0)])
+	_sizes = PackedVector2Array([chassis_size])
 	_sizes.append_array(machine.body_sizes())
+	if bool(options.get("outboard_load", false)):
+		boom = Tools.new()
+		scene.add_child(boom)
+		var boom_spec: Dictionary = Tools.default_spec("telescope")
+		boom_spec.gravity = gravity
+		boom_spec.initial = 40.0
+		# Deliberate stability-lab load; explicit rating differs from the new
+		# component's ordinary 24,000-unit moment envelope.
+		boom_spec.attachment_moment_limit = 60000.0
+		if boom.configure(chassis, boom_spec, int(options.get("generation", 1)), scene.get_world_2d().space) != OK:
+			fault = "Outboard laboratory boom admission failed."
+			return ERR_CANT_CREATE
+		_bodies.append_array(boom.bodies())
+		_sizes.append_array(boom.body_sizes())
 	var payload_mass: float = float(options.get("payload_mass", 0.0))
 	if payload_mass > 0.0:
 		var size: Vector2 = options.get("payload_size", Vector2(6.0, 6.0))
 		var com: Vector2 = options.get("payload_com", Vector2.ZERO)
-		var socket: Vector2 = Tools.pose(machine.bodies()[machine._bucket_index]).origin + Vector2.DOWN * 8.0 if _is_baseline else machine.socket_point()
+		var socket: Vector2 = Tools.pose(machine.bodies()[machine._bucket_index]).origin + Vector2.DOWN * 8.0 if _is_baseline else (boom.socket_point() if boom != null else machine.socket_point())
 		payload = _body(socket + Vector2(0.0, size.y * 0.5), size, payload_mass, gravity, com, Color("#d3a666"))
 		_bodies.append(payload)
 		_sizes.append(size)
@@ -83,7 +103,8 @@ func setup(parent: Node, requested_kind: String, options: Dictionary = {}) -> Er
 		return admitted
 	bridge.step()
 	if payload != null:
-		var attached: bool = machine.attach_grapple() if _is_baseline else machine.attach_tool(payload,
+		var carrier: Node2D = boom if boom != null else machine
+		var attached: bool = machine.attach_grapple() if _is_baseline else carrier.attach_tool(payload,
 			{"id": "fixture-payload", "socket": Vector2(0.0, -_sizes[-1].y * 0.5)}, int(options.get("generation", 1)))
 		if not attached:
 			fault = "Physical payload socket did not attach."
@@ -120,25 +141,27 @@ func _body(position_value: Vector2, size: Vector2, mass_value: float, gravity: f
 	return body
 
 
-func _floor(y: float) -> void:
+func _floor(y: float, width: float = 480.0, height: float = 8.0) -> StaticBody2D:
 	var floor_body := StaticBody2D.new()
-	floor_body.position = Vector2(200.0, y)
+	floor_body.position = Vector2(185.0, y)
 	var collider := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(480.0, 8.0)
+	shape.size = Vector2(width, height)
 	collider.shape = shape
 	floor_body.add_child(collider)
 	var graphic := Polygon2D.new()
-	graphic.polygon = PackedVector2Array([Vector2(-240, -4), Vector2(240, -4), Vector2(240, 4), Vector2(-240, 4)])
+	graphic.polygon = PackedVector2Array([Vector2(-width * 0.5, -height * 0.5), Vector2(width * 0.5, -height * 0.5), Vector2(width * 0.5, height * 0.5), Vector2(-width * 0.5, height * 0.5)])
 	graphic.color = Color("#364b48")
 	floor_body.add_child(graphic)
 	scene.add_child(floor_body)
+	return floor_body
 
 
 func step(input: Dictionary = {}) -> Dictionary:
 	if _closed or bridge == null or not fault.is_empty(): return {"fault": fault}
 	var begin: int = Time.get_ticks_usec()
 	machine.advance(input, DT)
+	if boom != null: boom.advance({}, DT)
 	bridge.step()
 	var usec: int = Time.get_ticks_usec() - begin
 	if timings.size() >= 3600: timings.remove_at(0)
@@ -156,6 +179,10 @@ func observation() -> Dictionary:
 	result["fixture_kind"] = kind
 	result["fixed_reaction_frame"] = chassis.freeze
 	result["total_body_count"] = _bodies.size()
+	result["total_joint_count"] = int(result.get("joint_count", 0))
+	if boom != null:
+		result["outboard_boom"] = boom.observation()
+		result["total_joint_count"] += int(result.outboard_boom.joint_count)
 	result["chassis_angle"] = Tools.pose(chassis).get_rotation()
 	result["chassis_position"] = Tools.pose(chassis).origin
 	result["solver_ms"] = _timing_summary.duplicate()
@@ -181,6 +208,7 @@ func shutdown() -> void:
 	_closed = true
 	if bridge != null: bridge.shutdown()
 	if is_instance_valid(machine): machine.shutdown()
+	if is_instance_valid(boom): boom.shutdown()
 	if is_instance_valid(viewport): viewport.queue_free()
 	_bodies.clear()
 	_sizes.clear()

@@ -36,7 +36,7 @@ SUITES = {
     "test_recovery": ("MACHINERY_RECOVERY_RESULT ", 250),
     "test_recovery_scenarios": ("MACHINERY_RECOVERY_SCENARIOS_RESULT ", 50),
     "coupled_custody": ("MACHINERY_COUPLED_CUSTODY ", 12),
-    "ballast_stability_soak": ("MACHINERY_BALLAST_STABILITY_SOAK_RESULT ", 35),
+    "ballast_stability_soak": ("MACHINERY_BALLAST_STABILITY_SOAK_RESULT ", 50),
     "soak": ("MACHINERY_SOAK ", 1),
     "graphical": ("MACHINERY_GRAPHICAL ", 1),
     "native_o2": ("MACHINERY_EXCAVATION_NATIVE_RESULT ", 10000),
@@ -161,8 +161,18 @@ def completion(name: str, output: str) -> dict:
             raise ValueError("Missing multi-machine solver stress in full soak")
     if name == "ballast_stability_soak":
         rows = result.get("rows", [])
-        if not isinstance(rows, list) or len(rows) != 5 or not all(isinstance(row, dict) for row in rows):
+        if not isinstance(rows, list) or len(rows) != 6 or not all(isinstance(row, dict) for row in rows):
             raise ValueError("Incomplete physical ballast and loaded-actuator corpus")
+        cold = [row for row in rows if row.get("case") == "cold_loaded_stability"]
+        prepared = [row for row in rows if row.get("case") == "ballast_stability"]
+        if (len(cold) != 1 or cold[0].get("protocol") != "load_present_before_counterweight_motion"
+                or cold[0].get("peak_tilt_bound_rad") != 0.15
+                or cold[0].get("peak_tilt_acceptance") is not False
+                or not isinstance(cold[0].get("peak_tilt"), (int, float))
+                or cold[0]["peak_tilt"] <= 0.15
+                or len(prepared) != 2 or any(row.get("protocol") != "counterweight_prepared_before_load"
+                                           for row in prepared)):
+            raise ValueError("Cold-load failure and prepared-load comparison must both remain explicit")
         loaded = [row for row in rows if row.get("case") == "loaded_long_soak"]
         if len(loaded) != 2 or {row.get("kind") for row in loaded} != {"telescope", "turret_elevation"}:
             raise ValueError("Missing loaded telescope or turret soak")
