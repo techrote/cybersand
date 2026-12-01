@@ -88,7 +88,7 @@ def main() -> int:
                     [HERE / "Cargo.toml", HERE / "Cargo.lock", HERE / "src/main.rs",
                      HERE / "versions/v035/Cargo.toml", HERE / "versions/v036/Cargo.toml", Path(__file__)]},
               "processes": {}, "self": {}, "cross": {},
-              "scope": "Raw-core Linux fixture evidence. No Godot adapter, Web, Windows, physical or production acceptance."}
+              "scope": "Raw-core sequential fixture evidence on the recorded platform. No Godot adapter, Web, physical or production acceptance."}
     lock = tomllib.loads((HERE / "Cargo.lock").read_text())
     result["packages"] = [{key: p[key] for key in ("name", "version", "checksum") if key in p}
                           for p in lock["package"] if p["name"] in

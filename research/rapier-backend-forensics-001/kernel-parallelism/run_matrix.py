@@ -17,6 +17,7 @@ import platform
 import shutil
 import subprocess
 import time
+from case_oracles import assess
 
 
 def sha(data: bytes) -> str:
@@ -45,7 +46,11 @@ def main() -> None:
     parser.add_argument("--target-dir", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cargo", default="cargo")
+    parser.add_argument("--build-timeout", type=int, default=300)
+    parser.add_argument("--case-timeout", type=int, default=20)
     args = parser.parse_args()
+    if args.build_timeout <= 0 or args.case_timeout <= 0:
+        parser.error("process deadlines must be positive")
     here = Path(__file__).resolve().parent
     work = args.work_dir.resolve()
     if work == here or here in work.parents:
@@ -58,8 +63,8 @@ def main() -> None:
     builds: list[dict] = []
     cases: list[dict] = []
 
-    def checked(command: list[str], name: str, timeout: int = 300) -> dict:
-        item = process(command, raw, name, timeout)
+    def checked(command: list[str], name: str) -> dict:
+        item = process(command, raw, name, args.build_timeout)
         if item["exit_code"] != 0:
             failure = {k:v for k,v in item.items() if k not in {"stdout", "stderr"}}
             failure["stderr_excerpt"] = item["stderr"][-1200:]
@@ -73,7 +78,9 @@ def main() -> None:
             previous["status"] = "PREPARATION_FAILED"
             previous.setdefault("preparation_failures", []).append(failure)
             args.output.parent.mkdir(parents=True,exist_ok=True)
-            args.output.write_text(json.dumps(previous,indent=2)+"\n")
+            pending = args.output.with_suffix(".pending.json")
+            pending.write_text(json.dumps(previous,indent=2)+"\n")
+            pending.replace(args.output)
             raise RuntimeError(json.dumps(item, indent=2))
         return item
 
@@ -86,24 +93,28 @@ def main() -> None:
     source = Path(rapier["manifest_path"]).parent
     assert rapier["version"] == "0.36.1"
     relative = Path("src/pipeline/physics_pipeline/substep.rs")
-    original = (source / relative).read_text()
-    assert sha(original.encode()) == "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447"
+    original_bytes = (source / relative).read_bytes()
+    original = original_bytes.decode("utf-8")
+    assert sha(original_bytes) == "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447"
     before = "        if integration_parameters.dt <= 0.0 {\n"
     after = before + "            self.join_deferred_bvh_optimize(broad_phase);\n"
     assert original.count(before) == 1
     patched = original.replace(before, after)
     patch = "".join(difflib.unified_diff(original.splitlines(keepends=True), patched.splitlines(keepends=True),
-                                      fromfile="a/" + str(relative), tofile="b/" + str(relative)))
+                                      fromfile="a/" + relative.as_posix(), tofile="b/" + relative.as_posix()))
     assert patch == (here / "patches/rapier-0.36.1-zero-dt-join.patch").read_text()
     candidate_source = work / "rapier2d-0.36.1-zero-dt-join"
     shutil.copytree(source, candidate_source, dirs_exist_ok=True)
-    (candidate_source / relative).write_text(patched)
+    (candidate_source / relative).write_text(patched, encoding="utf-8", newline="\n")
+    candidate_file_sha256 = sha((candidate_source / relative).read_bytes())
+    assert candidate_file_sha256 == sha(patched.encode("utf-8"))
     candidate = work / "candidate-fixture"
     candidate.mkdir(exist_ok=True)
     shutil.copytree(here / "src", candidate / "src", dirs_exist_ok=True)
     shutil.copy2(here / "Cargo.lock", candidate / "Cargo.lock")
     (candidate / "Cargo.toml").write_text(manifest.read_text() +
-        "\n[patch.crates-io]\nrapier2d = { path = " + json.dumps(str(candidate_source)) + " }\n")
+        "\n[patch.crates-io]\nrapier2d = { path = " + json.dumps(str(candidate_source)) + " }\n",
+        encoding="utf-8", newline="\n")
     checked([args.cargo, "metadata", "--offline", "--format-version", "1", "--manifest-path",
              str(candidate / "Cargo.toml")], "candidate-metadata")
 
@@ -116,38 +127,28 @@ def main() -> None:
             "host":{"system":platform.system(),"machine":platform.machine(),
                     "cargo":compiler["stdout"].strip(),"rustc":rustc["stdout"].strip()},
             "baseline_lock_sha256":sha((here / "Cargo.lock").read_bytes()),
-            "patch_sha256":sha(patch.encode()),"builds":builds,"cases":cases,
+            "patch_sha256":sha(patch.encode()),
+            "upstream_file_sha256":sha(original_bytes), "candidate_file_sha256":candidate_file_sha256,
+            "builds":builds,"cases":cases,
             "summary":{"cases_observed":len(cases),"oracle_matches":sum(c["oracle_pass"] for c in cases),
                        "timeouts":sum(c["timed_out"] for c in cases)}},indent=2)+"\n")
         pending.replace(args.output)
 
     checkpoint()
 
-    def execute(binary: Path, name: str, arguments: list[str], oracle: str) -> None:
-        item = process([str(binary), *arguments], raw, name)
+    def execute(binary: Path, name: str, arguments: list[str], oracle: str, parallel: bool) -> None:
+        item = process([str(binary), *arguments], raw, name, args.case_timeout)
         stdout, stderr = item.pop("stdout"), item.pop("stderr")
         item.update(name=name, oracle=oracle, binary_sha256=sha(binary.read_bytes()),
                     observed=None, oracle_pass=False)
-        if item["exit_code"] == 0 and not item["timed_out"]:
+        if stdout.strip():
             try:
                 data = json.loads(stdout)
                 item["observed"] = data
-                if oracle == "released-zero-dt-miss":
-                    item["oracle_pass"] = (data["rows"][0]["bvh_leaves"] == 0
-                        and data["rows"][0]["live_position_hits"] == 0
-                        and not data["rows"][0]["query_contract_pass"]
-                        and all(row["query_contract_pass"] for row in data["rows"][1:]))
-                elif oracle == "all-queries-visible":
-                    item["oracle_pass"] = all(row["query_contract_pass"] for row in data["rows"])
-                    if data["mode"] == "query-overlay":
-                        item["oracle_pass"] &= data["overlay_next_step_snapshot_equal_to_no_query_control"]
-                elif oracle == "exact-bvh-and-pair-order":
-                    item["oracle_pass"] = all(row["serialized_bvh_equal"] and row["pair_sequence_equal"]
-                        and row["changed_pair_sequence_equal"] for row in data["rows"])
-                elif oracle == "serial-kernel-does-not-help-unrelated":
-                    item["oracle_pass"] = (not data["unrelated_job_executed_before_serial_kernel_return"]
-                                           and data["sentinel_completed_after_release"])
-            except (ValueError, KeyError, TypeError) as exc:
+                item["oracle_errors"] = assess(data, arguments, oracle, parallel)
+                item["oracle_pass"] = (item["exit_code"] == 0 and not item["timed_out"]
+                                       and not item["oracle_errors"])
+            except (ValueError, KeyError, TypeError, IndexError) as exc:
                 item["parse_error"] = str(exc)
         if stderr:
             item["stderr_excerpt"] = stderr[-4000:]
@@ -176,15 +177,16 @@ def main() -> None:
                             name = f"{variant}-{feature}-t{threads}-{mode}-n{count}-{kind}"
                             oracle = "released-zero-dt-miss" if variant == "released" and mode == "zero-dt" \
                                 else "all-queries-visible"
-                            execute(query_bin, name, [mode, str(count), str(count // 2), kind, "3", str(threads)], oracle)
+                            execute(query_bin, name, [mode, str(count), str(count // 2), kind, "3", str(threads)], oracle,
+                                    feature == "parallel")
                 if variant == "released":
                     for count in [1, 512, 513, 2048, 2049, 8192]:
                         execute(bvh_bin, f"{variant}-{feature}-t{threads}-bvh-n{count}",
-                                ["compare", str(count), str(threads)], "exact-bvh-and-pair-order")
+                                ["compare", str(count), str(threads)], "exact-bvh-and-pair-order", feature == "parallel")
             if variant == "released" and feature == "parallel":
                 for count in [2048, 8192]:
                     execute(bvh_bin, f"serial-queue-witness-n{count}", ["queued-job", str(count), "2"],
-                            "serial-kernel-does-not-help-unrelated")
+                            "serial-kernel-does-not-help-unrelated", True)
 
     payload = {
         "schema": "rapier-backend-kernel-matrix-v1", "status":"COMPLETE",
@@ -200,7 +202,8 @@ def main() -> None:
         "published_rapier_vcs":json.loads((source / ".cargo_vcs_info.json").read_text()),
         "baseline_lock_sha256":sha((here / "Cargo.lock").read_bytes()),
         "candidate_lock_sha256":sha((candidate / "Cargo.lock").read_bytes()),
-        "patch_sha256":sha(patch.encode()), "builds":builds, "cases":cases,
+        "patch_sha256":sha(patch.encode()), "upstream_file_sha256":sha(original_bytes),
+        "candidate_file_sha256":candidate_file_sha256, "builds":builds, "cases":cases,
         "summary":{"cases":len(cases), "oracle_matches":sum(c["oracle_pass"] for c in cases),
                    "timeouts":sum(c["timed_out"] for c in cases),
                    "retained_expected_negative_controls":sum(c["oracle"] == "released-zero-dt-miss" for c in cases)},
@@ -210,7 +213,9 @@ def main() -> None:
                   "Collision-only refresh is not qualified as an interchangeable dynamics operation.",
                   "The query overlay is a public-core-API analogue of the addon, not execution of its FFI."]}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2) + "\n")
+    pending = args.output.with_suffix(".pending.json")
+    pending.write_text(json.dumps(payload, indent=2) + "\n")
+    pending.replace(args.output)
     print(json.dumps(payload["summary"], sort_keys=True), flush=True)
     if payload["summary"]["oracle_matches"] != len(cases):
         raise SystemExit(1)

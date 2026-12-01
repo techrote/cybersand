@@ -47,6 +47,11 @@ def main() -> None:
     logs.mkdir(exist_ok=True)
     artifacts.mkdir(exist_ok=True)
     target = work / "target"
+    source_hashes = {
+        str(p.relative_to(here)): digest(p.read_bytes())
+        for p in [here / "Cargo.toml", here / "Cargo.lock", here / "src/lib.rs",
+                  here / "src/main.rs", here / "run-wasm.mjs", here / "run_matrix.py"]
+    }
     native_prefix = "windows" if os.name == "nt" else "linux"
     env = os.environ.copy()
     if args.jobs < 1:
@@ -67,22 +72,31 @@ def main() -> None:
                          "--config", "profile.release.package.rapier2d.codegen-units=256"]
     report = {
         "schema": "cybersand-rapier-backend-platform-probe/v1",
+        "fixture_revision": "bounded-step-trace-v2",
         "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "scope": "Raw Rapier kernel; no Godot integration or owner physical qualification",
         "host": platform.platform(),
         "ticks": args.ticks,
         "environment": {"CARGO_BUILD_JOBS": str(args.jobs), "RAYON_NUM_THREADS": "4"},
-        "commands": [], "artifacts": {}, "runs": {},
+        "commands": [], "artifacts": {}, "runs": {}, "source_sha256": source_hashes,
     }
     if args.resume and args.output.exists():
         report = json.loads(args.output.read_text())
         if report["ticks"] != args.ticks:
             raise SystemExit("Resume tick count must match checkpoint")
+        for name in ("Cargo.toml", "Cargo.lock", "src/lib.rs", "src/main.rs", "run-wasm.mjs"):
+            if report.get("source_sha256", {}).get(name) != source_hashes[name]:
+                raise SystemExit("Resume source differs: " + name + "; use a new output, preserving history")
         report.setdefault("resumptions_utc", []).append(dt.datetime.now(dt.timezone.utc).isoformat())
     report.setdefault("invocations", []).append({
         "utc": dt.datetime.now(dt.timezone.utc).isoformat(), "only": args.only,
         "native_only": args.native_only, "low_memory": args.low_memory,
         "profile_overrides": profile_overrides, "cargo_prefix": cargo_prefix,
+        "source_sha256": source_hashes,
+        "compiler_environment": {key: value for key, value in env.items()
+                                 if key.startswith("CARGO_PROFILE_") or key in (
+                                     "RUSTC", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER",
+                                     "RUSTUP_TOOLCHAIN", "CARGO_TARGET_DIR")},
     })
 
     def checkpoint() -> None:
@@ -94,6 +108,7 @@ def main() -> None:
     def command(label: str, cmd: list[str], timeout: int = 600, flags: str = ""):
         command_env = env.copy()
         command_env.pop("RUSTFLAGS", None)
+        command_env.pop("CARGO_ENCODED_RUSTFLAGS", None)
         if flags:
             command_env["RUSTFLAGS"] = flags
         start = time.monotonic()
@@ -106,7 +121,8 @@ def main() -> None:
                 if os.name != "nt":
                     os.killpg(process.pid, signal.SIGKILL)
                 else:
-                    process.kill()
+                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
                 stdout, stderr = process.communicate()
                 status, timed_out = None, True
         raw = stdout + b"\n--- STDERR ---\n" + stderr
@@ -133,6 +149,7 @@ def main() -> None:
             raise SystemExit("Resource failure; preserve checkpoint and resume after capacity recovery")
         return status, stdout.decode(errors="replace")
 
+    checkpoint()
     for label, cmd in [("rustc_version", ["rustc", "-Vv"]),
                        ("cargo_version", ["cargo", "-V"]),
                        ("node_version", ["node", "--version"])]:
@@ -154,6 +171,25 @@ def main() -> None:
         checkpoint()
         return dest
 
+    def preserve_trace(label: str, record: dict) -> None:
+        fields = record.pop("trace_fields", None)
+        trace = record.pop("trace", None)
+        valid = (isinstance(fields, list) and len(fields) == 16
+                 and isinstance(trace, list) and len(trace) == args.ticks
+                 and all(isinstance(row, list) and len(row) == len(fields)
+                         and all(isinstance(value, int) and 0 <= value <= 0xffffffff for value in row)
+                         for row in trace))
+        if valid:
+            valid = f"{(trace[-1][1] << 32) | trace[-1][0]:016x}" == record.get("digest")
+        trace_document = {"schema": "rapier-platform-step-trace/v1", "fields": fields,
+                          "rows": trace, "scope": "per-tick category digests and body-zero samples"}
+        data = (json.dumps(trace_document, separators=(",", ":")) + "\n").encode()
+        path = artifacts / (label + ".trace.json")
+        path.write_bytes(data)
+        record["trace_receipt"] = {"file": path.name, "sha256": digest(data),
+                                   "bytes": len(data), "ticks": len(trace) if isinstance(trace, list) else 0,
+                                   "valid_and_matches_final_digest": valid}
+
     def build_native(label: str, features: list[str], thread_counts: list[int]):
         if all(f"{label}_threads{threads}_repeat{repeat}" in report["runs"]
                for threads in thread_counts for repeat in range(2)):
@@ -169,6 +205,7 @@ def main() -> None:
                 status, output = command(key, [str(executable), str(args.ticks), str(threads)], 45)
                 if status == 0:
                     report["runs"][key] = json.loads(output)
+                    preserve_trace(key, report["runs"][key])
                     checkpoint()
 
     if args.only == "all":
@@ -193,6 +230,8 @@ def main() -> None:
                                 str(args.ticks), "2"], 45)
         if status == 0:
             report["runs"][label] = json.loads(output)
+            for index, record in enumerate(report["runs"][label].get("records", [])):
+                preserve_trace(f"{label}_repeat{index}", record)
             checkpoint()
 
     if not args.native_only and args.only in ("all", "windows_msvc_typecheck"):
@@ -200,11 +239,7 @@ def main() -> None:
                 "x86_64-pc-windows-msvc", "--features", "parallel", "--lib"])
     if args.only in ("all", "reject_determinism_simd8"):
         command("reject_determinism_simd8", [*cargo_prefix, "check", "--locked", "--features", "simd8", "--lib"])
-    report["source_sha256"] = {
-        str(p.relative_to(here)): digest(p.read_bytes())
-        for p in [here / "Cargo.toml", here / "Cargo.lock", here / "src/lib.rs",
-                  here / "src/main.rs", here / "run-wasm.mjs", here / "run_matrix.py"]
-    }
+    report["source_sha256"] = source_hashes
     expected_native = [
         f"{native_prefix}_deterministic_threads0_repeat{repeat}" for repeat in range(2)
     ] + [
@@ -222,6 +257,9 @@ def main() -> None:
                     and record.get("finite_values") == 1)
 
     checks = {"eight_native_runs_match": all(valid(record) for record in native)}
+    checks["eight_native_trace_exports_consistent"] = all(
+        record and record.get("trace_receipt", {}).get("valid_and_matches_final_digest")
+        for record in native)
     if not args.native_only:
         for label in ("wasm_deterministic", "wasm_simd128_deterministic", "wasm_parallel_deterministic"):
             result = report["runs"].get(label, {})
@@ -231,6 +269,9 @@ def main() -> None:
             checks[label + "_no_imports_or_shared_memory"] = bool(
                 result and result.get("imports") == [] and result.get("shared_memory") is False
             )
+            checks[label + "_trace_exports_consistent"] = bool(
+                result.get("records") and all(record.get("trace_receipt", {}).get(
+                    "valid_and_matches_final_digest") for record in result["records"]))
         parallel_wasm = report["runs"].get("wasm_parallel_deterministic", {})
         checks["wasm_parallel_is_single_thread_fallback"] = (
             parallel_wasm.get("current_rayon_threads") == 1

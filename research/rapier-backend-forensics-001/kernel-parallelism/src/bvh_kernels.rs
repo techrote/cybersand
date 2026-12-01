@@ -70,7 +70,6 @@ fn run(count: u32, threads: usize) {
         let candidate_changed_pairs = serial_pairs::<true>(&candidate);
         let exact_order = pairs == candidate_pairs;
         let exact_changed_order = changed_pairs == candidate_changed_pairs;
-        assert!(same_bytes && exact_order && exact_changed_order, "BVH kernel divergence");
         rows.push(json!({"cycle":cycle, "leaves":serial.leaf_count(),
             "serialized_bvh_equal":same_bytes, "pair_sequence_equal":exact_order,
             "changed_pair_sequence_equal":exact_changed_order,
@@ -82,7 +81,11 @@ fn run(count: u32, threads: usize) {
     }
     println!("{}", json!({"schema":"rapier-backend-bvh-kernels-v1",
         "rapier":rapier2d::VERSION,"parallel_feature":cfg!(feature="parallel"),
+        "comparison":if cfg!(feature="parallel") { "serial-vs-parallel" } else { "serial-self-control" },
         "threads":threads,"input_leaves":count,"rows":rows}));
+    assert!(rows.iter().all(|row| row["serialized_bvh_equal"] == true
+        && row["pair_sequence_equal"] == true && row["changed_pair_sequence_equal"] == true),
+        "BVH kernel divergence; JSON observations were emitted before this assertion");
 }
 
 #[cfg(feature = "parallel")]
@@ -112,16 +115,24 @@ fn queued_job_probe(count: u32) {
         bvh.optimize_incremental(&mut workspace);
         bvh.refit_without_resolve(&mut workspace);
         let pairs = serial_pairs::<false>(&bvh);
-        (sentinel.load(Ordering::SeqCst), bvh.leaf_count(), pairs.len())
+        let before_yield = sentinel.load(Ordering::SeqCst);
+        // Positive instrumentation control: U is eligible in this same pool.
+        // The reserved worker remains blocked until the install has returned.
+        rapier2d::rayon::yield_now();
+        let after_yield = sentinel.load(Ordering::SeqCst);
+        (before_yield, after_yield, bvh.leaf_count(), pairs.len())
     });
     release_tx.send(()).unwrap();
     sentinel_rx.recv_timeout(Duration::from_secs(5)).unwrap();
-    assert!(!result.0, "serial BVH operations executed unrelated Rayon work");
-    println!("{}", json!({"schema":"rapier-backend-bvh-serial-queue-v1",
-        "rapier":rapier2d::VERSION,"threads":2,"input_leaves":count,
+    println!("{}", json!({"schema":"rapier-backend-bvh-serial-queue-v2",
+        "rapier":rapier2d::VERSION,"parallel_feature":true,"threads":2,"input_leaves":count,
+        "occupied_worker_acknowledged":true,
         "unrelated_job_executed_before_serial_kernel_return":result.0,
-        "leaf_count":result.1,"pairs":result.2,
-        "sentinel_completed_after_release":true}));
+        "explicit_yield_control_executed_marker":result.1,
+        "leaf_count":result.2,"pairs":result.3,
+        "sentinel_received_after_kernel":true}));
+    assert!(!result.0, "serial BVH operations executed unrelated Rayon work");
+    assert!(result.1, "explicit Rayon yield did not execute the eligible queued marker");
 }
 
 fn main() {

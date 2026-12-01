@@ -62,6 +62,19 @@ pub const STAT_NAMES: [&str; 14] = [
 ];
 static STATS: [AtomicUsize; 14] = [const { AtomicUsize::new(0) }; 14];
 
+// Bounded diagnostic storage: no per-tick heap allocation and no physics input change.
+// Digests localize differing categories; body zero is a sample, not a full world dump.
+pub const TRACE_FIELDS: [&str; 16] = [
+    "digest_lo", "digest_hi", "pose_digest_lo", "pose_digest_hi",
+    "velocity_digest_lo", "velocity_digest_hi", "sleep_digest_lo", "sleep_digest_hi",
+    "query_collider_index", "query_toi_bits", "sleeping_count",
+    "body0_x_bits", "body0_y_bits", "body0_angle_bits", "body0_vx_bits", "body0_vy_bits",
+];
+const MAX_TICKS: usize = 4096;
+static TRACE: [AtomicUsize; MAX_TICKS * TRACE_FIELDS.len()] =
+    [const { AtomicUsize::new(0) }; MAX_TICKS * TRACE_FIELDS.len()];
+static TRACE_TICKS: AtomicUsize = AtomicUsize::new(0);
+
 fn mix(hash: &mut u64, word: u32) {
     for byte in word.to_le_bytes() {
         *hash ^= u64::from(byte);
@@ -72,6 +85,7 @@ fn mix(hash: &mut u64, word: u32) {
 /// Finite falling/contact/sleep specimen. Dedicated pools are native probes only.
 pub fn run(ticks: u32, threads: usize) -> u64 {
     assert!((128..=4096).contains(&ticks));
+    TRACE_TICKS.store(0, Ordering::Relaxed);
     let alloc_start = ALLOCS.load(Ordering::Relaxed);
     let realloc_start = REALLOCS.load(Ordering::Relaxed);
     PEAK_BYTES.store(LIVE_BYTES.load(Ordering::Relaxed), Ordering::Relaxed);
@@ -117,6 +131,11 @@ pub fn run(ticks: u32, threads: usize) -> u64 {
         }
         world.step();
         mix(&mut hash, tick);
+        let mut pose_hash = 0xcbf2_9ce4_8422_2325;
+        let mut velocity_hash = 0xcbf2_9ce4_8422_2325;
+        let mut sleep_hash = 0xcbf2_9ce4_8422_2325;
+        let mut sleeping_at_tick = 0;
+        let mut body0 = [0; 5];
         for (index, handle) in handles.iter().enumerate() {
             let body = &world.bodies[*handle];
             let p = body.translation();
@@ -127,15 +146,42 @@ pub fn run(ticks: u32, threads: usize) -> u64 {
                 finite &= value.is_finite();
                 mix(&mut hash, value.to_bits());
             }
-            mix(&mut hash, body.is_sleeping() as u32);
+            let asleep = body.is_sleeping() as u32;
+            mix(&mut hash, asleep);
+            mix(&mut pose_hash, index as u32);
+            for value in [p.x, p.y, angle] { mix(&mut pose_hash, value.to_bits()); }
+            mix(&mut velocity_hash, index as u32);
+            for value in [v.x, v.y, body.angvel()] { mix(&mut velocity_hash, value.to_bits()); }
+            mix(&mut sleep_hash, index as u32);
+            mix(&mut sleep_hash, asleep);
+            sleeping_at_tick += asleep;
+            if index == 0 {
+                body0 = [p.x.to_bits(), p.y.to_bits(), angle.to_bits(), v.x.to_bits(), v.y.to_bits()];
+            }
         }
         let ray = Ray::new(Vector::new(0.0, 20.0), Vector::new(0.0, -1.0));
+        let mut query_index = u32::MAX;
+        let mut query_toi = u32::MAX;
         if let Some((handle, toi)) = world.cast_ray(&ray, 40.0, true, QueryFilter::default()) {
             query_hits += 1;
             mix(&mut hash, handle.into_raw_parts().0);
             mix(&mut hash, toi.to_bits());
+            query_index = handle.into_raw_parts().0;
+            query_toi = toi.to_bits();
         } else {
             mix(&mut hash, u32::MAX);
+        }
+        let trace_values = [
+            hash as u32, (hash >> 32) as u32,
+            pose_hash as u32, (pose_hash >> 32) as u32,
+            velocity_hash as u32, (velocity_hash >> 32) as u32,
+            sleep_hash as u32, (sleep_hash >> 32) as u32,
+            query_index, query_toi, sleeping_at_tick,
+            body0[0], body0[1], body0[2], body0[3], body0[4],
+        ];
+        let start = tick as usize * TRACE_FIELDS.len();
+        for (slot, value) in TRACE[start..start + TRACE_FIELDS.len()].iter().zip(trace_values) {
+            slot.store(value as usize, Ordering::Relaxed);
         }
         if tick == 63 {
             first_allocs = ALLOCS.load(Ordering::Relaxed) - tick_alloc_start;
@@ -156,6 +202,7 @@ pub fn run(ticks: u32, threads: usize) -> u64 {
     for (dst, value) in STATS.iter().zip(values) {
         dst.store(value, Ordering::Relaxed);
     }
+    TRACE_TICKS.store(ticks as usize, Ordering::Relaxed);
     hash
 }
 
@@ -165,6 +212,17 @@ pub extern "C" fn probe_run(ticks: u32) -> u64 { run(ticks, 0) }
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_stat(index: u32) -> u32 {
     STATS.get(index as usize).map(|v| v.load(Ordering::Relaxed) as u32).unwrap_or(u32::MAX)
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_trace_len() -> u32 { TRACE_TICKS.load(Ordering::Relaxed) as u32 }
+
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_trace(tick: u32, field: u32) -> u32 {
+    if tick as usize >= TRACE_TICKS.load(Ordering::Relaxed) || field as usize >= TRACE_FIELDS.len() {
+        return u32::MAX;
+    }
+    TRACE[tick as usize * TRACE_FIELDS.len() + field as usize].load(Ordering::Relaxed) as u32
 }
 
 /// 0 = parallel absent, 1 = pool created, 2 = native thread creation refused.

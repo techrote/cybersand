@@ -15,6 +15,7 @@ import platform
 import subprocess
 import time
 import tomllib
+from case_oracles import assess
 
 
 def digest(path: Path) -> str:
@@ -56,7 +57,7 @@ def main() -> None:
                            "checksum":x.get("checksum")} for x in graph["package"]],
         "manifests":{str(f.relative_to(a.graph_root)):f.read_text() for f in a.graph_root.rglob("Cargo.toml")},
         "fixture_source_sha256":{str(f.relative_to(here)):digest(f) for f in (here/"src").glob("*.rs")},
-        "observer_sha256":digest(Path(__file__)),
+        "observer_sha256":digest(Path(__file__)), "assessor_sha256":digest(here / "case_oracles.py"),
         "query_binary_sha256":digest(query_bin),"bvh_binary_sha256":digest(bvh_bin)}
 
     def save() -> None:
@@ -87,25 +88,14 @@ def main() -> None:
               "timeout_seconds":20,"elapsed_seconds":round(time.monotonic()-start,6),"oracle":oracle,
               "stdout_sha256":hashlib.sha256(out).hexdigest(),"stderr_sha256":hashlib.sha256(err).hexdigest(),
               "oracle_pass":False,"observed":None}
-        if code==0 and not timed_out:
-            data=json.loads(out)
-            item["observed"]=data
-            if oracle=="released-zero-dt-miss":
-                item["oracle_pass"]=(data["rows"][0]["bvh_leaves"]==0 and data["rows"][0]["live_position_hits"]==0
-                    and not data["rows"][0]["query_contract_pass"]
-                    and all(row["query_contract_pass"] for row in data["rows"][1:]))
-            elif oracle=="all-queries-visible":
-                item["oracle_pass"]=all(row["query_contract_pass"] for row in data["rows"])
-                if data["mode"]=="query-overlay":
-                    item["oracle_pass"] &= data["overlay_next_step_snapshot_equal_to_no_query_control"]
-            elif oracle=="exact-bvh-and-pair-order":
-                item["oracle_pass"]=all(row["serialized_bvh_equal"] and row["pair_sequence_equal"]
-                    and row["changed_pair_sequence_equal"] for row in data["rows"])
-            elif oracle=="serial-kernel-does-not-help-unrelated":
-                item["oracle_pass"]=(not data["unrelated_job_executed_before_serial_kernel_return"]
-                    and data["sentinel_completed_after_release"])
-            if "parallel_feature" in data:
-                item["oracle_pass"] &= data["parallel_feature"]==a.parallel
+        if out.strip():
+            try:
+                data=json.loads(out)
+                item["observed"]=data
+                item["oracle_errors"]=assess(data,args,oracle,a.parallel)
+                item["oracle_pass"]=(code==0 and not timed_out and not item["oracle_errors"])
+            except (ValueError,KeyError,TypeError,IndexError) as exc:
+                item["parse_error"]=str(exc)
         if err:item["stderr_excerpt"]=err.decode(errors="replace")[-2000:]
         payload["cases"].append(item)
         save()

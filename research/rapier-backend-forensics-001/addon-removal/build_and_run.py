@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build paired addon 0.36.1 controls outside the application and run the fixture.
+"""Build controlled addon 0.36.1 variants outside the application and run the fixture.
 
 Requires a clean extracted source tree at the exact recorded upstream commit,
 Rust/Cargo on PATH and pinned Godot 4.7 Linux. No runtime is installed into CyberSand.
@@ -27,6 +27,9 @@ EXPECTED = {
 GODOT_SHA = "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
 SOURCE_FINGERPRINT = "d1544712c1e09a99b1694bb428d53ceaf1f9f01e6707f7bfd71d1ace75b0d358"
 FEATURES = "serde-serialize,parallel,single-dim2,api-4-7,register-docs"
+VARIANTS = {"stock": None, "anchor-lifetime": "anchor-lifetime.patch",
+            "anchor-and-placement": "anchor-and-placement.patch",
+            "anchor-placement-refresh": "anchor-placement-refresh.patch"}
 
 
 def digest(path):
@@ -56,7 +59,13 @@ def main():
     p.add_argument("--repeat", type=int, default=3)
     p.add_argument("--workers", default="1,4")
     p.add_argument("--only", help="A single measurement for initial apparatus validation")
+    p.add_argument("--variants", default=",".join(VARIANTS),
+                   help="Ordered comma-separated variants, beginning with stock")
     a = p.parse_args()
+    variants = a.variants.split(",")
+    if not variants or variants[0] != "stock" or len(set(variants)) != len(variants) or any(
+            v not in VARIANTS for v in variants):
+        p.error("Use unique known variants, starting with stock")
     a.source, a.godot, a.work_dir, a.output = [
         x.resolve() for x in (a.source, a.godot, a.work_dir, a.output)]
     if platform.system() != "Linux":
@@ -93,11 +102,13 @@ def main():
               "source_sha256": {name: digest(a.source / name) for name in EXPECTED},
               "source_fingerprint_files": source_count,
               "source_fingerprint_sha256": source_sha,
-              "patch_sha256": digest(HERE / "anchor-lifetime.patch"),
+              "patch_sha256": {name: digest(HERE / patch) for name, patch in VARIANTS.items()
+                               if patch and name in variants},
+              "variants": variants,
               "godot_sha256": digest(a.godot), "host": platform.platform(),
               "rustc": subprocess.check_output(["rustc", "-vV"], text=True),
               "started_utc": datetime.now(timezone.utc).isoformat(), "stages": [],
-              "scope": "paired causal experiment; no production runtime or upstream publication"}
+              "scope": "controlled source variants; no production runtime or upstream publication"}
     receipt = a.output / "build-receipt.json"
 
     def checkpoint():
@@ -124,17 +135,22 @@ def main():
             raise SystemExit(1)
 
     checkpoint()
-    for variant in ["stock", "anchor-lifetime"]:
-        if variant == "anchor-lifetime":
-            run(["git", "apply", "--check", str(HERE / "anchor-lifetime.patch")], "patch-check")
-            run(["git", "apply", str(HERE / "anchor-lifetime.patch")], "patch-apply")
+    modified_path = Path("src/bodies/rapier_collision_object_impl.rs")
+    for variant in variants:
+        # Each cumulative patch starts from stock; dependencies reuse one target.
+        shutil.copyfile(a.source / modified_path, source / modified_path)
+        patch = VARIANTS[variant]
+        if patch:
+            run(["git", "apply", "--check", str(HERE / patch)], variant + "-patch-check")
+            run(["git", "apply", str(HERE / patch)], variant + "-patch-apply")
         run(["cargo", "build", "--release", "--locked", "--no-default-features",
              "--features", FEATURES], variant + "-build")
         lib = a.output / ("libgodot_rapier-" + variant + ".so")
         shutil.copyfile(a.work_dir / "target/release/libgodot_rapier.so", lib)
         report[variant] = {"library_sha256": digest(lib),
                            "library_bytes": lib.stat().st_size,
-                           "changed_source_sha256": digest(source / "src/bodies/rapier_collision_object_impl.rs")}
+                           "changed_source_sha256": digest(source / modified_path),
+                           "source_fingerprint_sha256": source_fingerprint(source)[1]}
         checkpoint()
         command = [sys.executable, str(HERE / "run.py"), "--godot", str(a.godot),
                    "--library", str(lib), "--output", str(a.output / variant),
@@ -142,11 +158,21 @@ def main():
                    "--repeat", str(a.repeat), "--workers", a.workers]
         if a.only:
             command += ["--only", a.only]
-        if variant == "anchor-lifetime":
-            command += ["--require-removal-correct"]
         run(command, variant + "-measure", timeout=1800)
+        observations = json.loads((a.output / variant / "campaign.json").read_text())
+        report[variant]["observation_summary"] = {
+            "apparatus_ok": observations["apparatus_ok"],
+            "row_count": observations["row_count"],
+            "topology_correct_rows": sum(bool(r.get("topology_correct"))
+                                         for r in observations["rows"]),
+            "removal_cases_correct": observations["removal_cases_correct"],
+            "campaign_sha256": digest(a.output / variant / "campaign.json"),
+        }
+        checkpoint()
     report["finished_utc"] = datetime.now(timezone.utc).isoformat()
-    report["apparatus_and_scoped_candidate_pass"] = True
+    report["apparatus_completed"] = True
+    report["interpretation"] = ("Process success gates measurement completion. Each source variant's "
+        "topology observations remain independent, including expected negative controls.")
     checkpoint()
 
 
