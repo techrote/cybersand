@@ -3,17 +3,27 @@ case RuleKernel::Megaflora: {
     namespace mf = megaflora;
     const auto bits = state_b(x,y);
     const auto tissue = mf::role(bits);
+    auto next_bits=bits;
+    // Anchor has no parent: bit3 records that it has grown real tissue.
+    bool established=tissue==mf::Role::Anchor&&(bits&8U)!=0U;
     unsigned energy = state_a(x,y);
-    bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false;
+    bool hot=false, chemical=false, moist=false, inhibited=false, anchored=false, rooted=false;
     for (const auto offset : kMooreNeighbours) {
         const auto m=cursor.visible(x+offset.x,y+offset.y);
         hot=hot||is_hot(m);
         chemical=chemical||m==Material::Acid||m==Material::ToxicSludge;
         moist=moist||mf::wet(m); inhibited=inhibited||m==Material::InhibitorCell;
+        const auto neighbour_bits=state_b(x+offset.x,y+offset.y);
+        rooted=rooted||(m==material&&mf::role(neighbour_bits)==mf::Role::Root&&
+            mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y));
+        if(tissue==mf::Role::Anchor&&mf::is_flora(m)&&mf::role(neighbour_bits)!=mf::Role::Anchor&&
+            mf::parent(neighbour_bits)==mf::direction(-offset.x,-offset.y)) established=true;
         const auto s=MaterialRules::descriptor(m).state;
-        anchored=anchored||(!mf::is_flora(m)&&m!=Material::Empty&&
+        const bool depleted=m==Material::Wood&&state_a(x+offset.x,y+offset.y)==255U;
+        anchored=anchored||(!mf::is_flora(m)&&m!=Material::Empty&&m!=Material::Dust&&!depleted&&
             (s==MaterialState::Solid||s==MaterialState::Powder));
     }
+    if(established) next_bits=mf::encode(mf::Role::Anchor,1,mf::phase(bits));
     const bool aquatic=material==Material::GiantKelp||material==Material::FloatingFern||material==Material::FanCoral;
     if(tissue!=mf::Role::Anchor) {
         const auto p=mf::parent(bits);
@@ -22,7 +32,7 @@ case RuleKernel::Megaflora: {
         if(!mf::is_flora(pm)) {
             if(tissue==mf::Role::Root && anchored && energy>=8U)
                 return write_kernel_cell(x,y,material,static_cast<std::uint16_t>(energy-8U),
-                    mf::encode(mf::Role::Anchor,0,mf::phase(bits)),effects);
+                    mf::encode(mf::Role::Anchor,1,mf::phase(bits)),effects);
             const bool timber=tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Twig;
             return write_kernel_cell(x,y,timber?Material::Wood:Material::Dust,timber?255U:0U,0,effects);
         }
@@ -33,10 +43,23 @@ case RuleKernel::Megaflora: {
         }
         return write_kernel_cell(x,y,chemical?Material::Dust:Material::Fire,chemical?0U:24U,0,effects);
     }
-    if(inhibited || (tissue==mf::Role::Anchor && !(anchored||(aquatic&&moist)))) return false;
+    // Exact child roots keep an established crown attached after root growth
+    // replaces the adjacent soil. Support is directed toward root descendants,
+    // never back through a parent. Exhausted unsupported root tips retire and
+    // wake their parents, so excavating all terrain cannot leave a root cycle
+    // acting as a permanent floating anchor. Funded tips may explore first.
+    if(tissue==mf::Role::Anchor&&!(anchored||rooted||(aquatic&&moist))) {
+        if(established) return write_kernel_cell(x,y,
+            material<=Material::LatticeTree?Material::Wood:Material::Dust,
+            material<=Material::LatticeTree?255U:0U,0,effects);
+        return false;
+    }
+    if(inhibited) return false;
     mf::Context ctx;
     ctx.species=material; ctx.x=static_cast<int>(x); ctx.y=static_cast<int>(y);
-    ctx.energy=static_cast<std::uint8_t>(energy); ctx.state=bits;
+    ctx.energy=static_cast<std::uint8_t>(energy);
+    // The establishment marker cannot alter a seed's morphology heading.
+    ctx.state=tissue==mf::Role::Anchor?mf::encode(tissue,0,mf::phase(bits)):bits;
     for(int dy=-1;dy<=1;++dy) for(int dx=-1;dx<=1;++dx) {
         auto& n=ctx.cells[static_cast<std::size_t>((dy+1)*3+dx+1)];
         n.material=cursor.visible(x+dx,y+dy);
@@ -46,9 +69,12 @@ case RuleKernel::Megaflora: {
     if(material<=Material::LatticeTree) plan=mf::woody_plan(ctx);
     else if(material<=Material::FloatingFern) plan=mf::colony_plan(ctx);
     else plan=mf::fungal_plan(ctx);
+    if(tissue==mf::Role::Root&&!anchored&&!rooted&&!(aquatic&&moist)&&
+        (energy<=8U||plan.count==0U))
+        return write_kernel_cell(x,y,Material::Dust,0,0,effects);
     bool changed=false;
     // Receiver-owned uptake respects local inhibition and exact donor debit.
-    if(energy<=63U) for(const auto offset:kMooreNeighbours) {
+    if(energy<=63U && (tissue==mf::Role::Root || plan.count!=0U)) for(const auto offset:kMooreNeighbours) {
         const auto tx=x+offset.x,ty=y+offset.y;
         const auto m=cursor.visible(tx,ty);
         if(m==Material::NanoFeed) {
@@ -100,7 +126,7 @@ case RuleKernel::Megaflora: {
         const bool own_young_canopy=material<=Material::LatticeTree&&target==material&&
             (tissue==mf::Role::Stem||tissue==mf::Role::Branch||tissue==mf::Role::Anchor)&&
             (bud.role==mf::Role::Stem||bud.role==mf::Role::Branch)&&
-            !(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction])&&
+            (tissue==mf::Role::Anchor||!(bud.dx==mf::kDx[parent_direction]&&bud.dy==mf::kDy[parent_direction]))&&
             (target_role==mf::Role::Foliage||target_role==mf::Role::Twig||
              (bud.role==mf::Role::Stem&&target_role==mf::Role::Branch&&mf::phase(target_bits)==3U));
         const unsigned carried=own_young_canopy?state_a(tx,ty):0U;
@@ -111,6 +137,7 @@ case RuleKernel::Megaflora: {
         if(write_kernel_cell(tx,ty,child,static_cast<std::uint16_t>(credit+bootstrap+carried),
             mf::encode(bud.role,mf::direction(-bud.dx,-bud.dy),bud.phase),effects)) {
             energy-=1U+bootstrap; changed=true;
+            if(tissue==mf::Role::Anchor) next_bits=mf::encode(tissue,1,mf::phase(bits));
         }
     }
     unsigned total_weight=0;
@@ -151,7 +178,7 @@ case RuleKernel::Megaflora: {
             }
         }
     }
-    if(energy!=state_a(x,y)) changed=write_kernel_cell(x,y,material,
-        static_cast<std::uint16_t>(energy),bits,effects)||changed;
+    if(energy!=state_a(x,y)||next_bits!=bits) changed=write_kernel_cell(x,y,material,
+        static_cast<std::uint16_t>(energy),next_bits,effects)||changed;
     return changed;
 }

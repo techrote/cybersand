@@ -115,6 +115,25 @@ void specimens() {
     for(unsigned i=0;i<silhouettes.size();++i) for(unsigned j=i+1;j<silhouettes.size();++j)
         require(silhouettes[i]!=silhouettes[j],"fungal families share an identical occupied silhouette");
 }
+void terminal_foliage_cannot_steal_wound_resource() {
+    World w(config()); prepare(w);
+    rectangle(w,62,62,5,5,Material::Wall);
+    require(w.set_cell_state(64,65,Material::TowerFungus,0,encode(Role::Anchor,0,0)),
+            "terminal food parent");
+    require(w.set_cell_state(64,64,Material::TowerFungus,0,encode(Role::Foliage,4,1)),
+            "terminal food leaf");
+    w.set(64,63,Material::NanoFeed);
+    // The feeder is adjacent only to paid, terminal Foliage. Its live parent
+    // is two cells away and cannot claim this source through a radius1 port.
+    // Consuming here would park all192 credits permanently in a non-growing
+    // sidewall, stealing nourishment from a later active wound at this site.
+    for(unsigned tick=0;tick<32;++tick) (void)w.tick();
+    require(w.stored_material(64,63)==Material::NanoFeed,
+            "terminal foliage consumed a finite feed source");
+    require(w.stored_state_a(64,64)==0U,
+            "terminal foliage trapped growth credit without an outgoing port");
+}
+
 void support_loss_and_refeeding() {
     World w(config()); prepare(w);
     w.set(256,429,Material::TowerFungus);
@@ -124,13 +143,26 @@ void support_loss_and_refeeding() {
     for(unsigned tick=0;tick<256;++tick) (void)w.tick();
     capture(w,"fungal-tower-severed");
     require(count(w,Material::TowerFungus,411)==0U,"severed crown retained live attached tissue");
+    require(w.stored_material(256,412)==Material::TowerFungus &&
+            role(w.stored_state_b(256,412))==Role::Stem,
+            "cut erased the intended living wound receiver");
     rectangle(w,1,411,side-2,1,Material::Empty);
     rectangle(w,255,408,3,4,Material::Empty);
+    // NanoFeed follows the existing powder rules. A single support pixel
+    // retains this grain against the cut collar, instead of letting its first
+    // diagonal fall carry the resource away before the sleeping wound wakes.
+    w.set(254,413,Material::Wall);
     w.set(255,412,Material::NanoFeed);
     const auto bound=potential(w);
     for(unsigned tick=0;tick<256;++tick) (void)w.tick();
     capture(w,"fungal-tower-refed");
     require(potential(w)<=bound,"refed tissue minted resource");
+    if(count(w,Material::TowerFungus,411)==0U)
+        for(int y=408;y<=414;++y) for(int x=255;x<=257;++x)
+            std::cerr<<"FUNGAL_WOUND x="<<x<<" y="<<y
+                     <<" material="<<static_cast<unsigned>(w.stored_material(x,y))
+                     <<" energy="<<w.stored_state_a(x,y)
+                     <<" state="<<static_cast<unsigned>(w.stored_state_b(x,y))<<'\n';
     require(count(w,Material::TowerFungus,411)>0U,"surviving connected tissue did not regrow after feeding");
 }
 void worker_parity_and_continuation() {
@@ -229,6 +261,7 @@ int main(int argc,char** argv) {
         if(argc>2) throw std::runtime_error("usage: test_megaflora_fungal [capture-directory]");
         if(argc==2) captures=argv[1];
         specimens();
+        terminal_foliage_cannot_steal_wound_resource();
         support_loss_and_refeeding();
         worker_parity_and_continuation();
         masked_parent_is_paused_and_real_severing_is_not();

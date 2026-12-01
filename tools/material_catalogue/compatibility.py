@@ -212,6 +212,29 @@ LABORATORY_SUCCESSOR: dict | None = {'disposition': 'Draft/HOLD',
  'record': 'docs/audits/2026-12-01-material-renaissance002-capability-fallback-correction.md',
  'source_commit': '31d704d494ff0d777bda25e210c0cec2d2749467'}
 
+# MEGAFLORA-001 is a third explicit, append-only successor. Both earlier
+# admission routes execute unchanged against their exact retained source views.
+# A source checkpoint is filled only after the integrated source is published;
+# pending closure deliberately refuses schema4, including coherent source edits.
+MEGAFLORA_PREDECESSOR = "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4"
+MEGAFLORA_NAMES = (
+    "broad-oak", "spire-tree", "blue-conifer", "drywood-tree", "mangrove-tree", "lattice-tree",
+    "meadow-grass", "marsh-reed", "bramble-shrub", "climbing-vine", "carpet-moss", "giant-kelp",
+    "floating-fern", "myco-network", "tower-fungus", "fan-coral", "prism-flora", "weave-flora",
+    "lantern-bloom",
+)
+MEGAFLORA_HARD_IDS = frozenset((167, 168, 169, 170, 171, 172, 175, 176, 181, 182, 183, 184))
+MEGAFLORA_SOURCE_ROLES = {
+    **LABORATORY_SOURCE_ROLES,
+    "native/include/cybersand/megaflora.hpp": "compact cellular morphology and resource contract",
+    "native/include/cybersand/megaflora_woody.hpp": "bounded woody morphology plans",
+    "native/include/cybersand/megaflora_colonies.hpp": "bounded landscape colony morphology plans",
+    "native/include/cybersand/megaflora_fungal.hpp": "bounded fungal and alien morphology plans",
+    "native/src/world_megaflora.inc": "local resource, support, damage and growth authority",
+}
+MEGAFLORA_INPUTS = frozenset((*MEGAFLORA_SOURCE_ROLES, *NATIVE_CAPABILITY_INPUTS))
+MEGAFLORA_SUCCESSOR: dict | None = None
+
 # Git variables that would redirect `git -C <repository>` to another repository
 # or index (they are exported inside hooks and `git rebase -x`).
 GIT_LOCATION_VARIABLES = frozenset(("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
@@ -1481,6 +1504,240 @@ def laboratory_catalogue_successor(root: Path, lock: dict, targets: dict[str, st
             "disposition": "Draft/HOLD", "runtime_execution": False, "prior_identity_successor": prior}
 
 
+def _megaflora_world_prefix(before: bytes, after: bytes) -> None:
+    """Remove only the new-family dispatch/projection, then compare old World.
+
+    New morphology lives in separately pinned files. An append-only catalogue
+    cannot authorize an edit to an older movement, chemistry or scheduling law.
+    The new renderer branch is entered only for the new-family predicate.
+    """
+    old, current = lf(before), lf(after)
+    for header in ("megaflora.hpp", "megaflora_woody.hpp", "megaflora_colonies.hpp", "megaflora_fungal.hpp"):
+        line = f'#include "cybersand/{header}"\n'.encode()
+        if current.count(line) != 1:
+            raise CompatibilityError("megaflora successor: exact new-family include set required")
+        current = current.replace(line, b"", 1)
+    for line in (b"        case RuleKernel::Megaflora:\n", b'#include "world_megaflora.inc"\n'):
+        if current.count(line) != 1:
+            raise CompatibilityError("megaflora successor: exact new-family dispatcher extension required")
+        current = current.replace(line, b"", 1)
+    projection = re.compile(
+        rb"(?m)^            auto colour = MaterialRules::descriptor\(material\)\.rgba;\n"
+        rb"            if \(megaflora::is_flora\(material\)\) \{\n"
+        rb"(?:[^\n]*\n)*?            \}\n")
+    current, matches = projection.subn(
+        b"            const auto colour = MaterialRules::descriptor(material).rgba;\n", current)
+    if matches != 1 or current != old:
+        raise CompatibilityError("megaflora successor: old World kernels and scheduling must remain byte-identical")
+
+
+def megaflora_successor_facts(before_sources: dict[str, bytes], current_sources: dict[str, bytes]) -> dict:
+    """Narrow schema-3 to schema-4 source transition; no execution claim."""
+    before = _catalogue_json(before_sources["materials/catalogue/catalogue.json"])
+    after = _catalogue_json(current_sources["materials/catalogue/catalogue.json"])
+    top = {"schema_id", "schema_version", "scope", "native"}
+    if (set(before) != top or set(after) != top or type(before["schema_version"]) is not int
+            or type(after["schema_version"]) is not int or before["schema_version"] != 3
+            or after["schema_version"] != 4 or before["schema_id"] != "cybersand.material-catalogue.shadow"
+            or after["schema_id"] != before["schema_id"] or before["scope"] != "current-shadow"
+            or after["scope"] != before["scope"]):
+        raise CompatibilityError("megaflora successor: only schema 3 to schema 4 current-shadow is admitted")
+    old, new = before["native"], after["native"]
+    sections = {"identity", "materials", "capabilities", "appearance", "interactions"}
+    if not isinstance(old, dict) or not isinstance(new, dict) or set(old) != sections or set(new) != sections:
+        raise CompatibilityError("megaflora successor: exact native source sections required")
+    old_identity = {"allocated_slots": 167, "reserved_ids": [10],
+                    "aliases": [{"namespace": "native_enum", "name": "Gas", "target": 4}]}
+    if (_canonical(old["identity"]) != _canonical(old_identity)
+            or _canonical(new["identity"]) != _canonical(dict(old_identity, allocated_slots=186))):
+        raise CompatibilityError("megaflora successor: only IDs 167..185 may be appended; Invalid10 and aliases are retained")
+    if (not isinstance(old["materials"], list) or len(old["materials"]) != 167
+            or not isinstance(new["materials"], list) or len(new["materials"]) != 186
+            or _canonical(new["materials"][:167]) != _canonical(old["materials"])):
+        raise CompatibilityError("megaflora successor: first 167 material IDs and complete descriptor rows must be unchanged")
+    if (not isinstance(old["interactions"], dict) or len(old["interactions"].get("pairs", [])) != 56
+            or len(old["interactions"].get("specialized", [])) != 19
+            or _canonical(new["interactions"]) != _canonical(old["interactions"])):
+        raise CompatibilityError("megaflora successor: all 56 compact pairs and 19 specialized records/ordinals must be unchanged")
+    for index, (name, row) in enumerate(zip(MEGAFLORA_NAMES, new["materials"][167:]), 167):
+        if (not isinstance(row, dict) or set(row) != set(old["materials"][0])
+                or type(row["id"]) is not int or row["id"] != index or row["name"] != name
+                or row["valid"] is not True or row["current_rule_available"] is not True
+                or row["kernel"] != 33 or row["maximum_write_radius"] != 1
+                or row["state"] != 1 or row["movable"] is not False
+                or row["initial_state_b"] != 0 or row["density_motion"] != 0
+                or row["accepts_density_exchange"] is not False or row["lateral_flow"] != 0
+                or row["viscosity_index"] != 0):
+            raise CompatibilityError(f"megaflora successor: unauthorized appended descriptor at ID {index}")
+        for field, maximum in (("state", 5), ("density", 65535), ("kernel", 33),
+                               ("initial_state_a", 255), ("initial_state_b", 255),
+                               ("maximum_write_radius", 1), ("density_motion", 2),
+                               ("lateral_flow", 2), ("viscosity_index", 255)):
+            if type(row[field]) is not int or not 0 <= row[field] <= maximum:
+                raise CompatibilityError(f"megaflora successor: ID {index} {field} exceeds its admitted carrier/radius")
+        if (not isinstance(row["rgba"], list) or len(row["rgba"]) != 4
+                or any(type(value) is not int or not 0 <= value <= 255 for value in row["rgba"])):
+            raise CompatibilityError(f"megaflora successor: ID {index} has invalid byte color fields")
+    for section in ("capabilities", "appearance"):
+        rows, old_rows = new[section], old[section]
+        if (not isinstance(rows, list) or not isinstance(old_rows, list)
+                or len(rows) != 256 or len(old_rows) != 256
+                or _canonical(rows[:167]) != _canonical(old_rows[:167])
+                or _canonical(rows[186:]) != _canonical(old_rows[186:])):
+            raise CompatibilityError(f"megaflora successor: {section} changes outside IDs 167..185 are not admitted")
+        for index, row in enumerate(rows):
+            if (not isinstance(row, dict) or set(row) != set(old_rows[index])
+                    or type(row["id"]) is not int or row["id"] != index):
+                raise CompatibilityError(f"megaflora successor: malformed {section} byte-ID row {index}")
+            if section == "capabilities" and any(type(row[key]) is not bool for key in row if key != "id"):
+                raise CompatibilityError("megaflora successor: capability flags must be booleans")
+            if section == "appearance" and (type(row["visual_state_source"]) is not int
+                                             or row["visual_state_source"] not in (0, 1, 2)):
+                raise CompatibilityError("megaflora successor: appearance must use existing compact state")
+    for row in new["capabilities"][167:186]:
+        if (row["valid"] is not True or row["current_rule"] is not True
+                or row["hard_surface"] is not (row["id"] in MEGAFLORA_HARD_IDS)
+                or row["granular_support"] is not False or row["free_leveling_liquid"] is not False
+                or row["pair_participant"] is not False):
+            raise CompatibilityError("megaflora successor: new capabilities must match the explicit nineteen-material allocation")
+    if any(row["visual_state_source"] != 2 for row in new["appearance"][167:186]):
+        raise CompatibilityError("megaflora successor: structural role must use the existing StateB projection")
+
+    header = "native/include/cybersand/material.hpp"
+    old_header, new_header = lf(before_sources[header]), lf(current_sources[header])
+    appended = [("".join(word.title() for word in name.split("-")), str(index))
+                for index, name in enumerate(MEGAFLORA_NAMES, 167)]
+    if _material_enum(new_header) != _material_enum(old_header) + appended:
+        raise CompatibilityError("megaflora successor: native enum must preserve old assignments and append the authorized IDs")
+    definitions = rb"kMaterialDefinitions\{\{(.*?)\n\}\};"
+    old_def, new_def = re.search(definitions, old_header, re.S), re.search(definitions, new_header, re.S)
+    if (old_def is None or new_def is None or not new_def[1].startswith(old_def[1].rstrip())
+            or not re.search(rb"std::array<MaterialDefinition, 186> kMaterialDefinitions", new_header)
+            or re.findall(rb'\{\s*"([^"]+)"', new_def[1])[167:] != [name.encode() for name in MEGAFLORA_NAMES]
+            or not re.search(rb"kLastMaterial\s*=\s*Material::LanternBloom;", new_header)):
+        raise CompatibilityError("megaflora successor: native descriptors must retain the first 167 rows and append exactly nineteen")
+    # This route admits literal new descriptors only. A coherent source repin
+    # must not claim kernel33/radius1 in JSON while dispatching another kernel
+    # or initial carrier in C++. This is source parity, not compiled execution.
+    appended_literals = "".join(
+        '{"' + row["name"] + '",MaterialState::Solid,' + str(row["density"]) + ',{'
+        + ",".join(str(channel) for channel in row["rgba"])
+        + '},false,true,true,RuleKernel::Megaflora,' + str(row["initial_state_a"])
+        + ',0,1,DensityMotion::None,false,LateralFlowMode::None,0},'
+        for row in new["materials"][167:]).encode()
+    native_append = new_def[1][len(old_def[1].rstrip()):]
+    if re.sub(rb"\s+", b"", native_append) != appended_literals:
+        raise CompatibilityError("megaflora successor: new native literal descriptors must match the nineteen authored rows")
+    kernels = rb"enum class RuleKernel\s*:\s*std::uint8_t\s*\{(.*?)\n\};"
+    old_kernels, new_kernels = re.search(kernels, old_header, re.S), re.search(kernels, new_header, re.S)
+    if (old_kernels is None or new_kernels is None
+            or re.sub(rb"\s+", b"", new_kernels[1]) != re.sub(rb"\s+", b"", old_kernels[1]) + b"Megaflora,"):
+        raise CompatibilityError("megaflora successor: native kernel ordinals must preserve their prefix and append only Megaflora")
+    # Everything outside the three admitted declarations and last-ID binding
+    # remains exact, including descriptor carrier types and old lookup helpers.
+    stripped = new_header
+    for pattern in (rb"enum class Material\s*:\s*std::uint8_t\s*\{.*?\n\};", kernels, definitions):
+        retained = re.search(pattern, old_header, re.S)
+        if retained is None:
+            raise CompatibilityError("megaflora successor: retained native declaration unavailable")
+        stripped = re.sub(pattern, lambda _: retained[0], stripped, count=1, flags=re.S)
+    stripped = stripped.replace(b"std::array<MaterialDefinition, 186>", b"std::array<MaterialDefinition, 167>")
+    stripped = re.sub(rb"kLastMaterial\s*=\s*Material::LanternBloom;",
+                      b"kLastMaterial = Material::NutrientVein;", stripped, count=1)
+    if stripped != old_header:
+        raise CompatibilityError("megaflora successor: old descriptor carriers and helpers must remain byte-identical")
+
+    fixed = (
+        "native/include/cybersand/precision_storage.hpp", "native/include/cybersand/interaction_rules.hpp",
+        "native/include/cybersand/material_rules.hpp", "native/src/material_rules.cpp",
+        "native/include/cybersand/quantity_ledger.hpp", "native/src/world_quantity.inc",
+        "native/src/world_pressure.inc", "native/src/world_inertial.inc",
+        "native/include/cybersand/transport_policy.hpp", "native/include/cybersand/water_experiment_policy.hpp",
+        "native/include/cybersand/liquid_solver_policy.hpp", "native/src/world_living_kernels.inc",
+        "native/src/material_renaissance_exotic.inc", "native/src/material_renaissance002_artistic.inc",
+        "native/src/material_renaissance002_living.inc",
+    )
+    for name in fixed:
+        if lf(current_sources[name]) != lf(before_sources[name]):
+            raise CompatibilityError(f"megaflora successor: retained storage/ordinal/law owner changed: {name}")
+    _megaflora_world_prefix(before_sources["native/src/world.cpp"], current_sources["native/src/world.cpp"])
+    return {"from_schema": 3, "to_schema": 4, "retained_material_rows": 167,
+            "appended_ids": list(range(167, 186)), "appended_kernels": [33], "invalid_id": 10,
+            "retained_pair_rules": 56, "retained_specialized_rules": 19,
+            "material_id_bits": 8, "maximum_write_radius": 1,
+            "explicit_new_hard_surface_ids": sorted(MEGAFLORA_HARD_IDS)}
+
+
+def megaflora_catalogue_successor(root: Path, lock: dict, targets: dict[str, str],
+                                  repository: Path = ROOT) -> dict:
+    route = MEGAFLORA_SUCCESSOR
+    expected = {"predecessor_commit", "source_commit", "inputs_lf_sha256", "record", "mission", "disposition"}
+    if not isinstance(route, dict) or set(route) != expected:
+        raise CompatibilityError("megaflora successor: no complete code-pinned identity checkpoint (Draft/HOLD)")
+    predecessor, commit = route["predecessor_commit"], route["source_commit"]
+    if predecessor != MEGAFLORA_PREDECESSOR:
+        raise CompatibilityError("megaflora successor: predecessor must be the retained #823 source checkpoint")
+    if type(commit) is not str or not re.fullmatch(r"[0-9a-f]{40}", commit) or commit == predecessor:
+        raise CompatibilityError("megaflora successor: expected a full successor source commit")
+    if route["mission"] != "MEGAFLORA-001" or route["disposition"] != "Draft/HOLD":
+        raise CompatibilityError("megaflora successor: MEGAFLORA-001 Draft/HOLD is the only admitted disposition")
+    pins = route["inputs_lf_sha256"]
+    if not isinstance(pins, dict) or set(pins) != MEGAFLORA_INPUTS:
+        raise CompatibilityError("megaflora successor: exact protected/generated source inventory required")
+    prior_source = LABORATORY_SUCCESSOR.get("source_commit") if isinstance(LABORATORY_SUCCESSOR, dict) else None
+    if type(prior_source) is not str or not re.fullmatch(r"[0-9a-f]{40}", prior_source):
+        raise CompatibilityError("megaflora successor: earlier laboratory checkpoint is incomplete")
+    if (not _is_ancestor(repository, prior_source, predecessor)
+            or not _is_ancestor(repository, predecessor, commit)
+            or not _is_ancestor(repository, commit, "HEAD")):
+        raise CompatibilityError("megaflora successor: #823 checkpoint and source commit must remain in HEAD ancestry")
+    before = {name: _retained_file(repository, predecessor, name) for name in LABORATORY_INPUTS}
+    # The existing guard executes unchanged against its exact old source view.
+    # If #823's custody is broken, the new family cannot waive that failure.
+    with tempfile.TemporaryDirectory(prefix="catalogue-retained-823-") as directory:
+        retained_root = Path(directory)
+        for name, data in before.items():
+            destination = retained_root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        prior = laboratory_catalogue_successor(retained_root, lock, targets, repository)
+    current = {}
+    facts = [predecessor, commit, route["mission"], "Draft/HOLD", prior["source_commit"]]
+    for name, expected_sha in sorted(pins.items()):
+        if type(expected_sha) is not str or not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+            raise CompatibilityError(f"megaflora successor: invalid LF SHA-256 for {name}")
+        if sha(_retained_file(repository, commit, name)) != expected_sha:
+            raise CompatibilityError(f"megaflora successor: pin differs from retained source: {name}")
+        path = root / name
+        if path.is_symlink() or not path.is_file():
+            raise CompatibilityError(f"megaflora successor: required regular source unavailable: {name}")
+        current[name] = path.read_bytes()
+        if sha(current[name]) != expected_sha:
+            raise CompatibilityError(f"megaflora successor: LF source-byte drift: {name}; a further identity checkpoint is required")
+        facts.extend((name, expected_sha))
+        if name in before:
+            facts.append(sha(before[name]))
+    _successor_record(repository, route["record"], facts)
+    identity = megaflora_successor_facts(before, current)
+    consumers = native_capability_consumers(root)
+    if consumers != [NATIVE_CAPABILITY_CONSUMER]:
+        raise CompatibilityError("megaflora successor: unadmitted native capability consumer(s): " + ", ".join(consumers))
+    catalogue = _catalogue_json(current["materials/catalogue/catalogue.json"])
+    generated = lf(current[NATIVE_CAPABILITY_HEADER]).decode("utf-8")
+    for field, symbol in (("hard_surface", "kHardSurface"), ("granular_support", "kGranularSupport")):
+        words = [0] * 4
+        for row in catalogue["native"]["capabilities"]:
+            if row[field]:
+                words[row["id"] >> 6] |= 1 << (row["id"] & 63)
+        match = re.search(rf"\b{symbol}\s*\{{\{{(.*?)\}}\}};", generated, re.S)
+        actual = [] if match is None else re.findall(r"0x([0-9a-fA-F]{16})ULL", match[1])
+        if [int(word, 16) for word in actual] != words:
+            raise CompatibilityError(f"megaflora successor: generated {field} mask is stale or inferred")
+    return {**identity, "predecessor_commit": predecessor, "source_commit": commit,
+            "input_count": len(pins), "record": route["record"], "mission": route["mission"],
+            "disposition": "Draft/HOLD", "runtime_execution": False, "prior_identity_successor": prior}
+
+
 def check(root: Path = ROOT, lock_path: Path | None = None,
           baseline_repository: Path = ROOT, transitions=None) -> dict:
     path = lock_path or root / LOCK
@@ -1497,7 +1754,9 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
     authored = root / "materials/catalogue/catalogue.json"
     if authored.is_file():
         schema = _catalogue_json(authored.read_bytes()).get("schema_version")
-        if schema == 3:
+        if schema == 4:
+            successor = megaflora_catalogue_successor(root, actual_lock, targets, baseline_repository)
+        elif schema == 3:
             successor = laboratory_catalogue_successor(root, actual_lock, targets, baseline_repository)
         elif schema == 2:
             successor = catalogue_successor(root, actual_lock, targets, baseline_repository)
@@ -1539,7 +1798,8 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
                             "input_count": len(NATIVE_CAPABILITY_INPUTS), "identity_transition": True,
                             "record": successor["record"], "issue": 807, "disposition": "Draft/HOLD"}
     return {"status": "PASS", "baseline": BASELINE,
-            "protected_sources": (len(LABORATORY_SOURCE_ROLES) if successor and successor["to_schema"] == 3
+            "protected_sources": (len(MEGAFLORA_SOURCE_ROLES) if successor and successor["to_schema"] == 4
+                                  else len(LABORATORY_SOURCE_ROLES) if successor and successor["to_schema"] == 3
                                   else len(SOURCE_ROLES) if successor else len(LEGACY_SOURCE_ROLES)),
             "catalogue_digest": catalogue_digest(current),
             "capability_digest": capability_digest(current["docs/reference/liquid-solver-capability-matrix.json"]),

@@ -59,9 +59,9 @@ const RECIPES: Dictionary = {
 		"It follows local contact and finite resources; it cannot coat a remote disconnected wall.",
 	],
 	178: [
-		"Plant Giant Kelp on a shallow submerged bank and leave some open space around the fronds.",
-		"Long bending stalks carry broad side fronds through the wet margin.",
-		"Growth moves existing Water into a local vacancy; it never deletes Water to make room.",
+		"Dab Giant Kelp at a shallow, broken Water edge over soil.",
+		"Stalk and frond tips extend only while touching Water or Brine; dry fronts stop.",
+		"Existing Water moves into a nearby Empty cell. A fully filled neighborhood blocks new underwater growth.",
 	],
 	179: [
 		"Dab Floating Fern directly above a Water surface.",

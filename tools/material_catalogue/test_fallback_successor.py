@@ -1,4 +1,4 @@
-"""Current fallback literals preserve the frozen132-row prefix; no physics claim."""
+"""Retained #823 fallback literals preserve the frozen132-row prefix; no physics claim."""
 from __future__ import annotations
 import copy
 import json
@@ -6,6 +6,10 @@ from pathlib import Path
 import tempfile
 import unittest
 import check_native_parity as parity
+
+# Keep this 167-row fixture exact after later append-only catalogue missions.
+# Current MEGAFLORA source has its own independent fixture and assertions.
+RETAINED_SOURCE = "f0b331c7a04dcf0cb62b1583ffb54f3e61e5f0e4"
 
 class FallbackSuccessorFacts(unittest.TestCase):
     def setUp(self):
@@ -16,8 +20,9 @@ class FallbackSuccessorFacts(unittest.TestCase):
             relative=Path('godot/scripts')/name
             destination=self.root/relative
             destination.parent.mkdir(parents=True,exist_ok=True)
-            destination.write_bytes((parity.ROOT/relative).read_bytes())
-        self.native=json.loads((parity.ROOT/'materials/catalogue/catalogue.json').read_text())['native']
+            destination.write_bytes(parity.compatibility._retained_file(parity.ROOT,RETAINED_SOURCE,relative.as_posix()))
+        self.native=json.loads(parity.compatibility._retained_file(
+            parity.ROOT,RETAINED_SOURCE,'materials/catalogue/catalogue.json'))['native']
         self.lock=parity.compatibility.read_lock(parity.ROOT/parity.compatibility.LOCK)
 
     def replace(self,name,before,after):

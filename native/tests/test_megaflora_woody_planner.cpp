@@ -39,6 +39,8 @@ void local_boundaries_and_species() {
                 require(bud.dx>=-1&&bud.dx<=1&&bud.dy>=-1&&bud.dy<=1&&
                     (bud.dx!=0||bud.dy!=0),"proposal escaped Moore neighborhood");
                 require(bud.phase<4U,"child escaped compact phase field");
+                if (bud.role==Role::Foliage&&bud.phase==3U)
+                    require(bud.weight==0U,"terminal leaf retained a packet-siphoning weight");
                 require(bud.species==Material::Empty||bud.species==c.species,
                     "planner silently crossed species identity");
                 for (unsigned j=0;j<i;++j)

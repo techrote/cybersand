@@ -117,6 +117,47 @@ void ecology_boundaries() {
         dry.cells[6].material = Material::Water;
         require(colony_plan(dry).count > 0U,"wet contact did not admit an aquatic seed");
     }
+    for (const auto tissue : {Role::Stem, Role::Branch, Role::Twig}) {
+        Context kelp; kelp.species = Material::GiantKelp; kelp.energy = 255U;
+        kelp.x = 64; kelp.y = 96; kelp.state = encode(tissue,4,tissue == Role::Stem ? 2U : 0U);
+        require(colony_plan(kelp).count == 0U,"kelp front extended into unbounded dry air");
+        kelp.cells[3].material = Material::Water;
+        const auto wet_plan = colony_plan(kelp);
+        require(wet_plan.count > 0U,"wet kelp front lost active growth");
+        const auto child = wet_plan.buds[0];
+        const auto index = static_cast<std::size_t>((child.dy+1)*3+child.dx+1);
+        kelp.cells[3].material = Material::Empty;
+        kelp.cells[index] = Neighbour{kelp.species,0U,
+            encode(child.role,direction(-child.dx,-child.dy),child.phase)};
+        const auto dry_plan = colony_plan(kelp);
+        require(dry_plan.count == 1U && port(dry_plan,child.dx,child.dy),
+                "dry kelp stranded an exact existing child or admitted a new dry port");
+        kelp.cells[index].state = encode(child.role,direction(child.dx,child.dy),child.phase);
+        require(colony_plan(kelp).count == 0U,"kelp adopted a neighbouring colony as its own child");
+        kelp.cells[3].material = Material::Brine;
+        require(colony_plan(kelp).count > 0U,"restored wet contact did not wake kelp morphology");
+    }
+    Context bridge_kelp; bridge_kelp.species = Material::GiantKelp;
+    bridge_kelp.energy = 255U; bridge_kelp.x = 50; bridge_kelp.y = 99;
+    for (unsigned dry_steps = 0; dry_steps < 3U; ++dry_steps) {
+        bridge_kelp.state = encode(Role::Stem,4,dry_steps);
+        const auto plan = colony_plan(bridge_kelp);
+        if (dry_steps == 2U) {
+            require(plan.count == 0U,"kelp dry bridge wrapped its finite phase budget");
+        } else {
+            require(plan.count == 1U && plan.buds[0].role == Role::Stem &&
+                    plan.buds[0].phase == dry_steps+1U,"kelp bridge lost its finite dry-step debit");
+        }
+    }
+    bridge_kelp.state = encode(Role::Stem,4,2);
+    bridge_kelp.cells[0].material = Material::Water;
+    bridge_kelp.cells[1].material = Material::Glass;
+    const auto avoided = colony_plan(bridge_kelp);
+    bool around = false;
+    for (unsigned i = 0; i < avoided.count; ++i)
+        around |= avoided.buds[i].role == Role::Stem && avoided.buds[i].dx != 0 &&
+                  avoided.buds[i].dy == -1 && avoided.buds[i].phase == 0U;
+    require(around,"wet kelp cannot turn locally around a blocked upward port");
 }
 } // namespace
 

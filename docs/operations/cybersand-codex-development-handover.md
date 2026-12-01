@@ -10,6 +10,12 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+## MEGAFLORA-001 — 2026-12-01
+
+The [cellular landscape mission](megaflora/mission.md) is Draft/HOLD on [PR #827](https://github.com/techrote/cybersand/pull/827), stacked on pinned #823. The owner positively evaluated #813 and requested larger, more varied foliage. Preserve that successful predecessor and its separately failed automated sparse-rest gate. Nineteen appended candidate species use existing two-byte living state, local parent links, finite nutrient packets, existing Water transport and activity wakeups. No plant entities or vehicle/Rapier programme implementation is introduced.
+
+All execution is cloud-only. First hosted native builds compiled, exposed a bad Reed fixture, undersized trees, root-crown self-blocking and a fungal refeeding problem. Later source fixes require their own executions. The ordinary graphical application test exposed a stale scenario material bound on Save/reopen. Original failures and source identities stay in the mission ledger; earlier passes do not qualify the revised union. Do not merge or mark Ready.
+
 ## MATERIAL-RENAISSANCE-001 — 2026-11-30
 
 [Issue #807](https://github.com/techrote/cybersand/issues/807) authorizes this

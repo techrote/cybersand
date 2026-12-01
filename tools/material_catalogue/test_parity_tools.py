@@ -37,7 +37,7 @@ class ReportOutputSafetyTests(unittest.TestCase):
         self.repository_inputs = sorted({
             self.root / parity.SOURCE, self.root / parity.CANDIDATE,
             self.root / parity.compatibility.LOCK, self.root / parity.ORACLE,
-            *(self.root / relative for relative in parity.compatibility.LABORATORY_SOURCE_ROLES),
+            *(self.root / relative for relative in parity.compatibility.MEGAFLORA_SOURCE_ROLES),
             *(self.root / relative for relative in parity.compatibility.NATIVE_CAPABILITY_INPUTS),
             *(self.root / "tools/material_catalogue" / name for name in (
                 "check_native_parity.py", "compatibility.py", "compiler.py")),

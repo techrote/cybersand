@@ -73,7 +73,7 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "tools/material_catalogue/lab_native_probe.cpp",
     "tools/ci/portable_lld.py",
     "tools/ci/portable_compiler_utf8.py",
-    *compatibility.LABORATORY_SOURCE_ROLES,
+    *compatibility.MEGAFLORA_SOURCE_ROLES,
 )))
 
 
@@ -330,7 +330,7 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
             )
     if synthetic:
         source["scope"] = "isolated-synthetic"
-        native["identity"]["allocated_slots"] = 168
+        native["identity"]["allocated_slots"] = 187
         native["materials"].append(copy.deepcopy(descriptor))
         native["capabilities"][186] = copy.deepcopy(native["capabilities"][template_id])
         native["capabilities"][186]["id"] = 186

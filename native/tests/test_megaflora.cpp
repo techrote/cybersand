@@ -37,13 +37,13 @@ void continuation_and_workers(){
  World a(config(1)),b(config(4));setup(a,512,256);setup(b,512,256);
  for(auto* w:{&a,&b}){rect(*w,1,180,510,35,Material::PackedEarth);for(int x=32;x<490;x+=48)w->set(x,179,static_cast<Material>(167+((x/48)%19)));}
  unsigned observed=0;
- for(int i=0;i<192;++i){a.tick();observed=std::max(observed,b.tick().worker_threads_observed);check(a.content_hash()==b.content_hash(),"one/four worker growth parity");}
+ for(int i=0;i<192;++i){(void)a.tick();observed=std::max(observed,b.tick().worker_threads_observed);check(a.content_hash()==b.content_hash(),"one/four worker growth parity");}
  const auto snapshot=a.save_physical_state();auto restored=World::restore_physical_state(config(),snapshot);
- for(int i=0;i<128;++i){a.tick();restored->tick();check(a.content_hash()==restored->content_hash(),"save/reload continuation");}
+ for(int i=0;i<128;++i){(void)a.tick();(void)restored->tick();check(a.content_hash()==restored->content_hash(),"save/reload continuation");}
  std::cout<<"MEGA_REPLAY bytes="<<snapshot.size()<<" workers_observed="<<observed<<'\n';
 }
 void aquatic_conservation(){
- World w(config());setup(w);rect(w,1,128,254,1,Material::Wall);rect(w,40,110,160,18,Material::Water);w.set(100,127,Material::GiantKelp);w.set(101,127,Material::Empty);const auto q=water(w);for(int i=0;i<256;++i){w.tick();check(water(w)==q,"aquatic growth lost exact Water");}
+ World w(config());setup(w);rect(w,1,128,254,1,Material::Wall);rect(w,40,110,160,18,Material::Water);w.set(100,127,Material::GiantKelp);w.set(101,127,Material::Empty);const auto q=water(w);for(int i=0;i<256;++i){(void)w.tick();check(water(w)==q,"aquatic growth lost exact Water");}
  World full(config());setup(full);rect(full,62,62,5,5,Material::Wall);rect(full,63,63,3,3,Material::Water);full.set(64,64,Material::GiantKelp);const auto fixed=water(full);ticks(full,40);check(count(full,Material::GiantKelp)==1,"sealed full pool admitted growth");check(water(full)==fixed,"sealed pool changed Water quantity");
 }
 }

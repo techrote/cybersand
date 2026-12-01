@@ -4,6 +4,9 @@
 #include <cstdint>
 namespace cybersand::megaflora {
 enum class Role : std::uint8_t { Anchor, Root, Stem, Branch, Twig, Foliage, Dead, Dormant };
+// Anchor has no parent. Its bit3 records established growth; planners receive
+// an Anchor with parent bits normalized to zero. Other roles use all three
+// parent bits for the exact Moore neighbour that supports them.
 inline constexpr std::array<int,8> kDx{0,1,1,1,0,-1,-1,-1};
 inline constexpr std::array<int,8> kDy{-1,-1,0,1,1,1,0,-1};
 [[nodiscard]] constexpr Role role(std::uint8_t b) noexcept { return static_cast<Role>(b&7U); }

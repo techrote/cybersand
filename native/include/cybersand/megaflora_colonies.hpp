@@ -280,14 +280,36 @@ inline Plan kelp(const Context& c) noexcept {
     const auto ph = phase(c.state);
     const int h = heading(c, 950U);
     if (r == Role::Anchor) {
-        if (!moist(c)) return p;
         add(p, 0, 1, Role::Root, 0U, 1U);
         add(p, 0, -1, Role::Stem, 0U, 20U);
     } else if (r == Role::Root) {
         rhizome(p, c, Role::Stem, 17U, 16U, true);
     } else if (r == Role::Stem) {
-        const int bend = (static_cast<unsigned>(c.y) & 15U) == 0U ? h : 0;
-        add(p, bend, -1, Role::Stem, (ph + 1U) & 3U, 18U);
+        // An exact child retains its born phase after nearby Water moves.
+        // For new growth, phase counts consecutive dry continuation steps.
+        // A wet contact resets the allowance; it never wraps in dry air.
+        bool leader = false;
+        for (unsigned direction_index = 0; direction_index < 8U; ++direction_index) {
+            const int dx = kDx[direction_index], dy = kDy[direction_index];
+            const auto& child = c.at(dx,dy);
+            if (child.material == c.species && role(child.state) == Role::Stem &&
+                parent(child.state) == direction(-dx,-dy)) {
+                add(p,dx,dy,Role::Stem,phase(child.state),18U);
+                leader = true;
+                break;
+            }
+        }
+        if (!leader && (moist(c) || ph < 2U)) {
+            const int bend = (static_cast<unsigned>(c.y) & 15U) == 0U ? h : 0;
+            const std::array<int,3> candidates = bend == 0
+                ? std::array<int,3>{0,h,-h} : std::array<int,3>{h,0,-h};
+            for (const int dx : candidates) {
+                const auto target = c.at(dx,-1).material;
+                if (target != Material::Empty && target != Material::Water) continue;
+                add(p,dx,-1,Role::Stem,moist(c) ? 0U : ph+1U,18U);
+                break;
+            }
+        }
         if ((static_cast<unsigned>(c.y) + hash(c.x, 0, 951U)) % 9U == 0U) {
             add(p, -1, 0, Role::Branch, 0U, 5U);
             add(p, 1, 0, Role::Branch, 0U, 5U);
@@ -302,6 +324,26 @@ inline Plan kelp(const Context& c) noexcept {
     } else if (r == Role::Twig && ph < 2U) {
         add(p, h, -1, Role::Twig, ph + 1U, 4U);
         add(p, 0, 1, Role::Foliage, 2U, 0U);
+    }
+    if (r != Role::Root && !moist(c)) {
+        // Fronds require a wet front. Stipes may bridge at most two dry
+        // continuation steps to navigate a porous bank, then stop. A wet
+        // seed cannot become a hundreds-of-pixels airborne tree. Exact
+        // existing child ports still carry finite resource after Water moves.
+        Plan existing;
+        existing.aquatic = true;
+        for (unsigned i = 0; i < p.count; ++i) {
+            const auto& bud = p.buds[i];
+            const auto& child = c.at(bud.dx,bud.dy);
+            const bool owned = child.material == c.species && role(child.state) == bud.role &&
+                phase(child.state) == bud.phase &&
+                parent(child.state) == direction(-bud.dx,-bud.dy);
+            const bool short_bridge = r == Role::Stem && bud.role == Role::Stem &&
+                ph < 2U && bud.phase == ph+1U;
+            if (owned || short_bridge)
+                add(existing,bud.dx,bud.dy,bud.role,bud.phase,bud.weight);
+        }
+        return existing;
     }
     return p;
 }

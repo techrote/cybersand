@@ -114,6 +114,51 @@ void resource_backpressure_and_dormancy() {
     require(stats.active_blocks_after==0U,"blocked finite packet remained continuously active");
 }
 
+void established_roots_and_total_excavation() {
+    World w(configuration());
+    w.reserve_region({0,0,128,128});
+    w.set_simulation_region(RectI64{0,0,128,128});
+    rect(w,0,0,128,1,Material::Wall); rect(w,0,127,128,1,Material::Wall);
+    rect(w,0,0,1,128,Material::Wall); rect(w,127,0,1,128,Material::Wall);
+    rect(w,60,65,9,40,Material::PackedEarth);
+    w.set(64,64,Material::BroadOak);
+    advance(w,256);
+    for(int dx=-1;dx<=1;++dx)
+        require(w.stored_material(64+dx,65)==Material::BroadOak&&
+            mf::role(w.stored_state_b(64+dx,65))==mf::Role::Root,
+            "anchor did not replace its three adjacent soil contacts with roots");
+    // A single sixteen-credit packet produces at most seven thick stems.
+    // The ninth stem proves a second export after all three soil contacts
+    // became the anchor's own root tissue.
+    require(w.stored_material(64,55)==Material::BroadOak&&
+        mf::role(w.stored_state_b(64,55))==mf::Role::Stem,
+        "own roots invalidated anchor support and stranded its remaining supply");
+    for(int y=1;y<127;++y) for(int x=1;x<127;++x)
+        if(w.stored_material(x,y)==Material::PackedEarth) w.set(x,y,Material::Empty);
+    const auto stats=advance(w,8192);
+    unsigned roots=0,aerial=0;
+    for(int y=1;y<127;++y) for(int x=1;x<127;++x) {
+        if(w.stored_material(x,y)!=Material::BroadOak) continue;
+        const auto role=mf::role(w.stored_state_b(x,y));
+        roots+=role==mf::Role::Root;
+        aerial+=role>=mf::Role::Stem&&role<=mf::Role::Foliage;
+    }
+    std::cout<<"WOODY_EXCAVATION roots="<<roots<<" aerial="<<aerial
+        <<" active_blocks="<<stats.active_blocks_after<<'\n';
+    require(roots==0U,"fully excavated root system retained a floating support cycle");
+    require(aerial==0U,"uprooted crown remained alive after its entire root support retired");
+
+    World isolated(configuration());
+    isolated.reserve_region({0,0,128,128});
+    isolated.set_simulation_region(RectI64{0,0,128,128});
+    isolated.set(64,64,Material::BroadOak);
+    advance(isolated,64);
+    require(isolated.stored_state_a(64,64)==material_definition(Material::BroadOak).initial_state_a&&
+        isolated.stored_material(64,63)==Material::Empty&&
+        isolated.stored_material(64,65)==Material::Empty,
+        "root support fix allowed a fresh isolated seed to germinate without substrate");
+}
+
 void wood_differentiation_prevents_canopy_overrun() {
     for (bool competing:{false,true}) {
         World w(configuration()); enclosed_fixture(w);
@@ -172,6 +217,29 @@ void wood_differentiation_prevents_canopy_overrun() {
             w.stored_state_a(64,63)==7U,
             "differentiation rewrote its own parent and introduced a support cycle");
     }
+}
+
+void masked_support_is_not_a_cut() {
+    World w(configuration()); enclosed_fixture(w);
+    require(w.set_cell_state(64,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+        "masked support anchor");
+    require(w.set_cell_state(64,64,Material::BroadOak,0U,mf::encode(mf::Role::Stem,4U,0U)),
+        "masked support stem");
+    require(w.set_cell_state(64,63,Material::BroadOak,0U,mf::encode(mf::Role::Twig,4U,3U)),
+        "masked support dependent twig");
+    advance(w,16);
+    w.configure_transient_obstacles({0,0,128,128});
+    require(w.set_transient_obstacle(64,64,1U),"masked support obstacle admission");
+    advance(w,32);
+    require(w.stored_material(64,63)==Material::BroadOak&&
+        mf::role(w.stored_state_b(64,63))==mf::Role::Twig,
+        "temporary body mask falsely severed an existing support parent");
+    w.clear_transient_obstacles(); advance(w,16);
+    require(w.stored_material(64,63)==Material::BroadOak,
+        "clearing a body mask did not restore the supported tissue");
+    w.set(64,64,Material::Empty); advance(w,32);
+    require(w.stored_material(64,63)==Material::Wood,
+        "actual parent erasure was incorrectly treated as temporary occlusion");
 }
 
 void growth_and_continuation(int steps) {
@@ -267,7 +335,9 @@ int main(int argc,char** argv) {
         const int steps=argc>2?std::stoi(argv[2]):4096;
         if (steps<1||steps>32768) throw std::runtime_error("ticks must be 1..32768");
         resource_backpressure_and_dormancy();
+        established_roots_and_total_excavation();
         wood_differentiation_prevents_canopy_overrun();
+        masked_support_is_not_a_cut();
         growth_and_continuation(steps);
         depleted_residue_does_not_refuel();
         std::cout<<"MEGAFLORA_WOODY checks="<<checks<<" PASS\n";
