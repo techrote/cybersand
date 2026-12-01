@@ -4,11 +4,17 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
 # CyberSand documentation
+
+**WEB-RENAISSANCE-002 — browser convergence, Draft/HOLD:** the
+[successor handover](../WEB-RENAISSANCE-002-HANDOVER.md) distinguishes predecessor
+runtime evidence, current implementation, exact-source qualification and the
+20-minute Windows Firefox owner evaluation. The [first cost record](audits/2026-12-01-web-renaissance-002-performance.md)
+separates native owner work from callback, rendering and observer costs.
 
 **WEB-RENAISSANCE-001 — modern Web integration, Draft/HOLD:** the
 [Web platform runbook](operations/web-threading.md) covers the shared launcher

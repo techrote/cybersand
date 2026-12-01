@@ -4,7 +4,7 @@ document-kind: runbook
 canonical-for: [web-worker-profiles, worker-reference-benchmark]
 status: Current
 scope: Compatibility/threaded Web build and hosting, fixed worker policy, synchronous ownership, and reference-test interpretation
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [github-development-and-release.md, rapier-2d-migration-runbook.md, ../architecture/simulation-tick-and-threading.md, ../reference/configuration-reference.md, ../reference/validation-evidence.md]
 ---
 
@@ -20,7 +20,9 @@ to the browser instead of sleeping or spinning. Pthreads parallelize a native
 tick; they do not create desktop-style asynchronous owner/render execution.
 
 The [WEB-RENAISSANCE-001 handover](../../WEB-RENAISSANCE-001-HANDOVER.md) owns the
-mission's exact admission baseline, delivery evidence and continuation tasks.
+predecessor's exact admission baseline, delivery evidence and continuation tasks.
+The [WEB-RENAISSANCE-002 handover](../../WEB-RENAISSANCE-002-HANDOVER.md)
+records successor checkpoints without relabelling those original runtime bytes.
 No export, native-only test or HTTP check establishes owner browser acceptance.
 
 Source identity is in the [checkpoint](source-checkpoint-and-recovery.md), dated
@@ -105,6 +107,29 @@ for HTML, JavaScript, WASM and PCK responses. Serve `.wasm` as
 service, private credential or local filesystem mount is required. Standard
 static hosts without configurable cross-origin isolation may only support the
 compatibility profile; test the actual host rather than inferring support.
+
+## Browser controls and portable recovery
+
+The browser panel offers fullscreen, crisp or filtered canvas interpolation,
+return to application focus, current origin, exact packaged source/native
+declarations and a downloadable diagnostic JSON. Interpolation preserves Godot's
+adaptive sizing, input coordinates and native state. The Web adapter releases
+observed held keys and cancelled pointer buttons on canvas blur, after the scene
+owner cancels gestures. Actual browser focus remains a qualification gate.
+
+Storage status distinguishes unavailable, evictable and browser-protected
+storage. Requesting persistence is a user gesture and may be refused; it is
+not a checkpoint backup or atomic publication acknowledgement. Keep portable
+downloads and the matching runtime. Mouse/keyboard are the qualified target;
+touch editing remains limited. No service worker caches application files:
+immutable version directories and whole-version hosting preserve clear identity.
+
+Both extracted preview servers check SHA256SUMS and application/native/Rapier
+identity before listening. A missing side module, changed file, malformed
+declaration or mixed source fails with an instruction to re-extract the matching
+evaluator. Python's copied verifier needs no repository and creates no unsealed
+bytecode cache. Windows uses built-in PowerShell 5.1. A busy port is reported;
+the preview never silently changes the origin of persistent storage.
 
 ## Shared application and explicit browser capabilities
 
@@ -210,17 +235,20 @@ retains its original full crossfade.
 The GitHub-hosted [Web workflow](../../.github/workflows/web-demo.yml) builds both
 profiles, packages each independently and runs actual Linux Chromium and headed
 Windows Firefox against the extracted evaluators. Draft PRs remain Draft; the
-integration branch push is an explicit qualification trigger. The separate
+predecessor integration branch push remains an explicit qualification trigger.
+Successor pushes request the full matrix only when the head commit contains
+`[web-qualify]`; ordinary incremental commits stay lightweight. Manual dispatch
+and a non-draft pull request retain the existing full qualification path. The separate
 [toolchain workflow](../../.github/workflows/web-toolchain.yml) prewarms a
 verified cache rather than publishing an expiring compiler artifact dependency.
 
-Four core browser/profile jobs are complemented by sixteen independent feature
+Four core browser/profile jobs are complemented by eighteen independent feature
 jobs: Windows Firefox compatibility and Linux Chromium threaded each run
 `tools`, `advanced-tools`, `envelopes`, `launcher-features`, `persistent-backup`
-`persistence-adversarial`, `engine-capture` and `wave-visual`. Each job retains original outcomes, screenshots,
+`persistence-adversarial`, `engine-capture`, `wave-visual` and `browser-shell`. Each job retains original outcomes, screenshots,
 harness sources and export seals even on failure. The authoring and focused capture/visual
 routes explicitly omit duplicated core interaction; the separate core jobs
-remain required. Both feature matrices allow two simultaneous jobs on independent hosted machines. A positive subset is not an aggregate pass.
+remain required. Both feature matrices allow four simultaneous jobs on independent hosted machines. A positive subset is not an aggregate pass.
 
 The compatibility storage gates also execute `--engine-filesystem-probe` in
 both browsers. That isolated real-engine regression deliberately reproduces the
@@ -320,6 +348,27 @@ observation scope: a whole-gesture upper bound, and a short-click upper bound
 to a submitted material revision followed by two RAF callbacks. The observer's
 500 ms sampling interval remains part of those upper bounds. Hosted
 software GPU results are not the owner's physical Windows/Firefox acceptance.
+
+The dedicated `--scenario performance --skip-native-probe --skip-core-interaction`
+route first completes isolated private native reference Worlds in the launcher,
+then measures ordinary Workbench pacing from identical downloaded/imported
+authored starts. It has explicit 720-second reference and 360-second application
+phase budgets inside a 1,350-second route budget. Existing feature-route budgets
+are unchanged. Warm reload removes the private performance query.
+
+Threaded reference requests 1/2/4/6/Auto workers; compatibility requests one.
+Each admitted 480/960 case uses ten warmup and 120 measured ticks. Raw native
+samples, actual task claimants, separate export/hash time and terminal authored
+level hashes are retained. Claimants do not establish simultaneous occupancy.
+Pacing comparisons preserve fixed quanta and distinguish completed semantic work
+from wall time and process/presentation opportunities. Both profiles run
+sequentially on each hosted machine; this is not physical owner acceptance.
+
+The observer caches property names with weak scene ownership and invalidation on
+schema/script changes, while reading values fresh. Control transforms and list
+paths are reused only within one traversal. The paired legacy-collector fixture
+compares exact ordered output, real input and elapsed costs; timing improvements
+must be reported with their instrumentation scope.
 
 ## Reference benchmark and parity checks
 

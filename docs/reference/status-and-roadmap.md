@@ -4,11 +4,21 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-01
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## WEB-RENAISSANCE-002 — 2026-12-01
+
+**Implemented successor under qualification; Draft/HOLD:** [PR #824](https://github.com/techrote/cybersand/pull/824)
+continues #805 over unchanged accepted main. Monotonic diagnostic clocks,
+source-bound browser controls, canvas focus release, portable payload validation
+and stronger composed routes are implemented. The [successor handover](../../WEB-RENAISSANCE-002-HANDOVER.md)
+keeps exact runtime/evidence gates separate; the [performance record](../audits/2026-12-01-web-renaissance-002-performance.md)
+does not claim owner-hardware speed or native-worker occupancy. Fixed semantics,
+persistence compatibility and unrelated held programme boundaries remain.
 
 ## WEB-RENAISSANCE-001 — 2026-11-30
 

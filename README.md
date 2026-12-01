@@ -188,6 +188,11 @@ exact 4.7 pin. Desktop has an asynchronous simulation owner; Web ticks are
 synchronous even with internal pthreads. Rapier objects stay on the main thread.
 The GDScript fallback has different material semantics.
 
+The **WEB-RENAISSANCE-002** [successor handover](WEB-RENAISSANCE-002-HANDOVER.md)
+tracks monotonic captures, browser presentation/focus controls, portable package
+verification and separately scoped performance qualification. It remains
+**Draft/HOLD pending the owner's Windows Firefox playtest**.
+
 The **WEB-RENAISSANCE-001** integration restores the shared modern launcher and
 Workbench in both compatibility and threaded Web exports. The Web Workbench
 starts at512 ×512, offers larger worlds explicitly, uses the current native
