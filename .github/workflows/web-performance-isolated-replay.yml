@@ -1,0 +1,265 @@
+name: Web performance isolated replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/web-performance-lab-001]
+
+permissions:
+  contents: read
+  actions: read
+
+# Exact 7aa application and harness, independent of the threaded build matrix.
+# This is a research replay; no product promotion or owner-hardware acceptance.
+env:
+  RETAINED_SOURCE: 7aa12f4393c093304c96c2404069780439c3de67
+  RETAINED_RUN: '46559615117'
+  RETAINED_ARTIFACT: '15445712990'
+  RETAINED_DIGEST: sha256:c96eca4ce29d5d0c711eb40d32fb9665740245d48103161c6b0f730027007ec1
+  GIT_LFS_SKIP_SMUDGE: '1'
+
+jobs:
+  memory-compat:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-isolated]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7aa12f4393c093304c96c2404069780439c3de67
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and memory harness
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+          node --check tools/web/run_memory_replacement_lab.mjs
+          python3 -m py_compile tools/web/run_memory_replacement_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 15445712990
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Verify immutable artifact and sealed application
+        id: evaluator
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys, urllib.request, zipfile
+          sys.path.insert(0, "tools")
+          from package_web import verify_export
+          artifact_id = int(os.environ["RETAINED_ARTIFACT"])
+          request = urllib.request.Request(
+              "https://api.github.com/repos/techrote/cybersand/actions/artifacts/" + str(artifact_id),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "Accept": "application/vnd.github+json"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              metadata = json.load(response)
+          if (metadata["id"] != artifact_id
+                  or metadata["digest"] != os.environ["RETAINED_DIGEST"]
+                  or metadata["workflow_run"]["id"] != int(os.environ["RETAINED_RUN"])
+                  or metadata["workflow_run"]["head_sha"] != os.environ["RETAINED_SOURCE"]):
+              raise SystemExit("Immutable artifact identity mismatch")
+          archives = list(pathlib.Path("build/download").rglob("CyberSand-Web-compat.zip"))
+          if len(archives) != 1:
+              raise SystemExit("Expected exactly one compatibility evaluator")
+          archive = archives[0]
+          zipfile.ZipFile(archive).extractall("build/evaluator")
+          directory = pathlib.Path("build/evaluator/CyberSand-Web-compat")
+          identity = verify_export(directory)
+          checked_out = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if (identity["source_commit"] != os.environ["RETAINED_SOURCE"]
+                  or identity["profile"] != "compat" or checked_out != os.environ["RETAINED_SOURCE"]):
+              raise SystemExit("Application or harness source identity mismatch")
+          receipt = {
+              "schema": "cybersand-isolated-replay-identity-v1",
+              "application_source": identity["source_commit"], "profile": identity["profile"],
+              "harness_commit": checked_out, "workflow_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"], "hosted_os": os.environ["RUNNER_OS"],
+              "artifact_id": artifact_id, "artifact_run": int(os.environ["RETAINED_RUN"]),
+              "artifact_digest": metadata["digest"],
+              "evaluator_zip_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+              "source_manifest_sha256": hashlib.sha256((directory / "web-application-source.json").read_bytes()).hexdigest(),
+              "scope": "Exact retained application and independently identified workflow; cloud evidence only."}
+          pathlib.Path("build/replay-identity.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Repeated private Current and Wave retirement
+        run: python3 tools/web/run_memory_replacement_lab.py --directory build/evaluator/CyberSand-Web-compat --output build/memory-lab --browser chromium --timeout-seconds 900
+      - name: Print original memory outcome and partial progress
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("build/memory-lab")
+          for name in ("runner-wrapper.json", "report.json", "terminal-original.json"):
+              path = root / name
+              if not path.is_file():
+                  continue
+              value = json.loads(path.read_text())
+              if name == "report.json":
+                  keys = ("status", "error", "build_info", "sample_files", "checks", "terminal_file", "latest_progress", "latest_browser_boundary")
+              elif name == "terminal-original.json":
+                  keys = ("ok", "cancelled", "failures", "completed_samples", "expected_samples", "rounds", "retired_memory_change", "largest_sample_wall_usec", "progress_publication_usec", "source_files", "source_identity")
+              else:
+                  keys = tuple(value)
+              print(json.dumps({"file": name, "receipt": {key: value.get(key) for key in keys}}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-isolated-memory-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/memory-lab/
+            build/replay-identity.json
+          retention-days: 90
+          if-no-files-found: error
+
+  renderer-upload:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf-isolated]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7aa12f4393c093304c96c2404069780439c3de67
+          fetch-depth: 0
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-compat-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Prepare pinned editor
+        run: python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and isolated harness
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+          node --check tools/web/run_render_lab_browser.mjs
+          python3 -m py_compile tools/web/stage_render_lab.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: 15445712990
+          run-id: 46559615117
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/download
+      - name: Verify immutable engine donor and source identity
+        id: evaluator
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys, urllib.request, zipfile
+          sys.path.insert(0, "tools")
+          from package_web import verify_export
+          artifact_id = int(os.environ["RETAINED_ARTIFACT"])
+          request = urllib.request.Request(
+              "https://api.github.com/repos/techrote/cybersand/actions/artifacts/" + str(artifact_id),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "Accept": "application/vnd.github+json"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              metadata = json.load(response)
+          if (metadata["id"] != artifact_id
+                  or metadata["digest"] != os.environ["RETAINED_DIGEST"]
+                  or metadata["workflow_run"]["id"] != int(os.environ["RETAINED_RUN"])
+                  or metadata["workflow_run"]["head_sha"] != os.environ["RETAINED_SOURCE"]):
+              raise SystemExit("Immutable artifact identity mismatch")
+          archives = list(pathlib.Path("build/download").rglob("CyberSand-Web-compat.zip"))
+          if len(archives) != 1:
+              raise SystemExit("Expected exactly one compatibility evaluator")
+          archive = archives[0]
+          zipfile.ZipFile(archive).extractall("build/evaluator")
+          directory = pathlib.Path("build/evaluator/CyberSand-Web-compat")
+          identity = verify_export(directory)
+          checked_out = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if (identity["source_commit"] != os.environ["RETAINED_SOURCE"]
+                  or identity["profile"] != "compat" or checked_out != os.environ["RETAINED_SOURCE"]):
+              raise SystemExit("Application or harness source identity mismatch")
+          receipt = {
+              "schema": "cybersand-isolated-replay-identity-v1",
+              "donor_application_source": identity["source_commit"], "profile": identity["profile"],
+              "harness_commit": checked_out, "workflow_commit": os.environ["GITHUB_SHA"],
+              "workflow_ref": os.environ["GITHUB_WORKFLOW_REF"], "hosted_os": os.environ["RUNNER_OS"],
+              "artifact_id": artifact_id, "artifact_run": int(os.environ["RETAINED_RUN"]),
+              "artifact_digest": metadata["digest"],
+              "evaluator_zip_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+              "source_manifest_sha256": hashlib.sha256((directory / "web-application-source.json").read_bytes()).hexdigest(),
+              "scope": "Only pinned Godot engine files enter isolated PCKs. No donor native/Rapier module, product PCK or evaluator acceptance is inherited."}
+          pathlib.Path("build/replay-identity.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Stage actual palette baseline and preserved candidate
+        run: |
+          mkdir -p build/shader-candidate/godot/shaders
+          git show 83f68cca90dc3b221eed54a39c63d74be24ebdf4:godot/shaders/material_palette.gdshader > build/shader-candidate/godot/shaders/material_palette.gdshader
+          git apply --directory=build/shader-candidate docs/audits/2026-12-01-web-performance-lab-001/settled-history-candidate.patch
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          receipt = json.loads(pathlib.Path("docs/audits/2026-12-01-web-performance-lab-001/settled-history-candidate.json").read_text())
+          candidate = pathlib.Path("build/shader-candidate/godot/shaders/material_palette.gdshader")
+          if hashlib.sha256(candidate.read_bytes()).hexdigest() != receipt["candidate_shader_sha256"]:
+              raise SystemExit("Preserved candidate hash mismatch")
+          PY
+          python3 tools/web/stage_render_lab.py --output build/render-stage --engine-runtime-dir build/evaluator/CyberSand-Web-compat --candidate-shader build/shader-candidate/godot/shaders/material_palette.gdshader
+          "$GODOT_BIN" --headless --path build/render-stage --script res://pack_render_lab.gd
+      - name: Actual WebGL raster parity and draw-only ABBA
+        run: node tools/web/run_render_lab_browser.mjs --directory=build/render-stage/web --output=build/render-lab --browser=chromium --frames=24 --timeout-ms=240000
+      - name: Independent RG8 upload in a fresh browser for each extent
+        if: (success() || failure()) && steps.evaluator.outcome == 'success'
+        run: |
+          python3 tools/web/stage_render_lab.py --apparatus upload --output build/upload-stage --engine-runtime-dir build/evaluator/CyberSand-Web-compat
+          "$GODOT_BIN" --headless --path build/upload-stage --script res://pack_render_lab.gd
+          upload_status=0
+          for side in 512 1024 2048; do
+            if ! node tools/web/run_render_lab_browser.mjs --directory=build/upload-stage/web --output="build/upload-lab-$side" --browser=chromium --frames=16 --case="$side" --format=rg8 --timeout-ms=180000; then
+              upload_status=1
+            fi
+          done
+          exit "$upload_status"
+      - name: Print original rendering and upload outcomes
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          paths = [pathlib.Path("build/render-lab/report.json")]
+          paths += sorted(pathlib.Path("build").glob("upload-lab-*/report.json"))
+          for path in paths:
+              if not path.is_file():
+                  continue
+              value = json.loads(path.read_text())
+              result = value.get("result") or value.get("latest_original_receipt") or {}
+              print(json.dumps({"file": str(path), "status": value.get("status"),
+                  "error": value.get("error"), "browser": value.get("browser_version"),
+                  "browser_observations": value.get("browser_observations"),
+                  "source_manifest": result.get("source_manifest"),
+                  "parity_cases": len(result.get("parity", [])),
+                  "render_trials": result.get("render_trials"), "upload_trials": result.get("upload_trials")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-isolated-renderer-upload-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/render-lab/
+            build/upload-lab-*/
+            build/render-stage/source-manifest.json
+            build/upload-stage/source-manifest.json
+            build/replay-identity.json
+            ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
+          retention-days: 90
+          if-no-files-found: error
