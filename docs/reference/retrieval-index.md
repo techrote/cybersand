@@ -10,6 +10,12 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Physics coupling experiments
+
+For granular/fluid/reactive specimens, accounting and failed approximations,
+read the [Physics Coupling Lab handoff](../research/physics-coupling-lab-001.md).
+This research does not own production architecture.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)
