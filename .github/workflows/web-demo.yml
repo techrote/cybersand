@@ -44,13 +44,13 @@ jobs:
       GIT_LFS_SKIP_SMUDGE: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Verify both portable preview profiles without a Godot export
+      - name: Verify both portable previews as actual standard Windows users
         run: |
           python tools/ci/check_ci_provider_policy.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $result = 0
           foreach ($profile in @('compat','threaded')) {
-            python tools/web/test_windows_preview.py --synthetic-fixture --profile $profile --output "evidence/windows-preview-contracts-$profile.json"
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -SyntheticFixture -Profile $profile -Output "evidence/windows-preview-contracts-$profile.json"
             if ($LASTEXITCODE -ne 0) { $result = $LASTEXITCODE }
           }
           exit $result
@@ -273,7 +273,7 @@ jobs:
         run: |
           python -m zipfile -e "downloaded/CyberSand-Web-$env:WEB_PROFILE.zip" extracted
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/web/test_windows_preview.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --output "evidence/windows-preview-$env:WEB_PROFILE.json"
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/web/test_windows_standard_user.ps1 -Directory "extracted/CyberSand-Web-$env:WEB_PROFILE" -Output "evidence/windows-preview-$env:WEB_PROFILE.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$env:WEB_PROFILE" --browser firefox --output "evidence/firefox-$env:WEB_PROFILE" --timeout-seconds 600 --headed --windows-preview
       - name: Verify browser storage ownership and atomic publication

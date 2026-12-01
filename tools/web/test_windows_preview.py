@@ -159,7 +159,7 @@ def qualify_streaming(directory: Path, url: str, port: int, checks: list[dict]) 
     checks.append({'name':'actual-powershell-unrelated-host-refused','ok':True,'http_status':status})
     # A browser's speculative idle connection must not occupy the only serving loop.
     with socket.create_connection(('127.0.0.1',port),timeout=2):
-        with urllib.request.urlopen(url,timeout=2) as response:
+        with urllib.request.urlopen(f'http://127.0.0.1:{port}/',timeout=2) as response:
             if response.read() != (directory/'index.html').read_bytes():
                 raise RuntimeError('Idle connection interfered with an ordinary file request')
     checks.append({'name':'actual-powershell-idle-connection-does-not-block-files','ok':True})
@@ -194,6 +194,8 @@ def expect_package_refusal(folder: Path, output: Path, label: str, reason: str) 
                 try:
                     with urllib.request.urlopen(f'http://localhost:{port}/',timeout=.5):
                         raise RuntimeError('Damaged evaluator began serving HTTP: '+label)
+                except urllib.error.HTTPError as response:
+                    raise RuntimeError('Damaged evaluator served HTTP '+str(response.code)+': '+label) from response
                 except (OSError,urllib.error.URLError):
                     pass
                 time.sleep(.05)
@@ -283,6 +285,10 @@ def create_synthetic_evaluator(destination: Path, profile: str) -> Path:
     try:
         fixture.set_profile(profile)
         fixture.add_shell()
+        # Several server write chunks, still synthetic transport bytes without Godot execution.
+        for name in ('index.wasm','index.pck'):
+            (fixture.export/name).write_bytes(('owned-synthetic-transport:'+name+'\n').encode()+bytes(range(256))*513)
+        fixture.seal()
         destination.mkdir(parents=True,exist_ok=True)
         archive = destination/'synthetic-evaluator.zip'
         package(fixture.export,archive)
