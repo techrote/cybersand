@@ -216,6 +216,10 @@
   ],
   "excluded": [
     {
+      "path": "research/track-lab-001/articulated-repeatability-audit.md",
+      "reason": "Dated TRACK-LAB-001 local-versus-hosted repeatability discrepancy audit; explicitly linked from the mission evidence record, with sampled repeatability and unresolved cross-host cause kept separate."
+    },
+    {
       "path": "research/track-lab-001/mission.md",
       "reason": "Dated TRACK-LAB-001 Draft/HOLD experiment and delivery record; explicitly linked from the canonical track laboratory, with source/platform evidence and owner acceptance kept separate."
     },
