@@ -604,7 +604,7 @@ func _build_snap(parent: Node) -> void:
 	_button(row,"Inspect native target connectors",inspect_snap_targets)
 	row.add_child(target_connector)
 	target_connector.custom_minimum_size.x=260
-	target_connector.item_selected.connect(func(_index: int) -> void: _invalidate_snap_poses(); _clear_next_parts("Target changed. Search this native target again."); _describe_snap_target())
+	target_connector.item_selected.connect(func(_index: int) -> void: _invalidate_snap_poses(); _clear_next_parts("Library suggestions cleared for this target. Find compatible library parts to refresh them."); _describe_snap_target())
 	_button(row,"Find bounded snap poses",find_snap_poses)
 	var recommendations:=VBoxContainer.new()
 	parent.add_child(recommendations)

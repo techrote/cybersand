@@ -103,6 +103,9 @@ func run() -> void:
 	check(snap_unchanged.config.source_cells==foundation_actual.config.source_cells,"inspecting contacts and searching poses performs zero native writes")
 	panel.tabs.current_tab=0
 	await panel._reveal_module_control(panel.snap_button)
+	# ScrollContainer repositions children during its queued layout pass.
+	await process_frame
+	if DisplayServer.get_name()!="headless": await RenderingServer.frame_post_draw
 	var snap_scroll: ScrollContainer=panel._snap_body.get_parent().get_parent() as ScrollContainer
 	check(snap_scroll!=null and panel.snap_list.is_visible_in_tree() and panel.snap_button.is_visible_in_tree() and not panel.snap_button.disabled and snap_scroll.get_global_rect().encloses(panel.snap_list.get_global_rect()) and snap_scroll.get_global_rect().encloses(panel.snap_button.get_global_rect()),"selected candidate and enabled snap-proposal control are visibly framed before capture")
 	await screenshot("collaborative-native-snap","Bounded pose candidates against currently inspected native foundation contacts; still proposals.")
