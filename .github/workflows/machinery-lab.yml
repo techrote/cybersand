@@ -1,0 +1,344 @@
+name: MACHINERY-LAB-001 source-bound cloud qualification
+
+on:
+  push:
+    branches: [research/pixeltanks-machinery-lab-001]
+    paths:
+      - '.github/workflows/machinery-lab.yml'
+      - 'tools/machinery_lab/**'
+      - 'godot/scripts/machinery_lab/**'
+      - 'godot/tests/machinery_lab/**'
+      - 'godot/machinery_lab.tscn'
+      - 'godot/scripts/pixeltanks/**'
+      - 'native/tests/test_machinery_excavation.cpp'
+      - 'native/src/**'
+      - 'native/include/**'
+      - 'godot/native_extension/**'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Full campaign or explicitly limited published components
+        type: choice
+        required: true
+        default: full
+        options: [full, components]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: machinery-lab-${{ github.ref }}
+  cancel-in-progress: false
+
+# Research / Draft-HOLD. None of these jobs merges, publishes an owner package,
+# promotes architecture, or claims physical Windows evaluation.
+env:
+  GODOT_CPP_COMMIT: 101ae38034304346a46ea9ea84ae156d3e860496
+  GODOT_SHA256: 0b1a6c54c2c619c12e169fe9241edda4b81080b519451cec2984bf0d2c6cb73c
+  LLVM_MINGW_SHA256: cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65
+  CYBERSAND_CI_WATCHDOG_SCALE: '1'
+
+jobs:
+  scope:
+    name: Explicit source scope and evidence-parser refusal checks
+    if: github.ref == 'refs/heads/research/pixeltanks-machinery-lab-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      campaign: ${{ steps.scope.outputs.campaign }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Validate provider, parser and explicit campaign scope
+        id: scope
+        env:
+          REQUESTED_SCOPE: ${{ github.event.inputs.scope || 'auto' }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 tools/ci/check_ci_provider_policy.py > evidence/provider.json
+          python3 -m py_compile tools/machinery_lab/qualify.py
+          python3 - <<'PY'
+          import json, os, pathlib, runpy, subprocess
+          module = runpy.run_path("tools/machinery_lab/qualify.py")
+          completion = module["completion"]
+          valid = 'MACHINERY_CONTRACTS {"checks":21,"failures":[]}\n'
+          assert completion("contracts", valid)["checks"] == 21
+          bad = [
+              "", valid + valid, valid + "unexpected trailer\n",
+              valid.replace('"checks":21', '"checks":true'),
+              valid.replace('"checks":21', '"checks":0'),
+              valid.replace('"failures":[]', '"failures":["lost payload"]'),
+              valid.replace('"failures":[]', '"failures":0'),
+              valid.replace('"checks":21', '"checks":21,"checks":22'),
+              valid.replace('"checks":21', '"checks":21,"sample":NaN'),
+              valid.replace('"checks":21', '"checks":21,"sample":1e999'),
+              "SCRIPT ERROR: forced parse failure\n" + valid,
+              valid + "WARNING: ObjectDB instances leaked at exit\n",
+              valid + "WARNING: 1 resources still in use at exit\n",
+              "SKIP missing native runtime\n" + valid,
+              valid.replace('"failures":[]', '"failures":[],"owner_physically_qualified":true'),
+          ]
+          for index, value in enumerate(bad):
+              try:
+                  completion("contracts", value)
+              except (ValueError, TypeError):
+                  continue
+              raise AssertionError(f"Parser accepted invalid completion {index}")
+          pathlib.Path("evidence/parser-refusals.json").write_text(
+              json.dumps({"checks": len(bad) + 1, "failures": [], "scope": "receipt parser only"}, indent=2) + "\n")
+          required = [f"godot/tests/machinery_lab/{name}.gd" for name in
+                      (*module["DEFAULT_SUITES"], "soak", "graphical")]
+          missing = [name for name in required if not pathlib.Path(name).is_file()]
+          requested = os.environ["REQUESTED_SCOPE"]
+          campaign = ("components" if missing else "full") if requested == "auto" else requested
+          receipt = {"requested": requested, "selected": campaign, "missing_full_campaign_inputs": missing,
+                     "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                     "owner_physically_qualified": False}
+          pathlib.Path("evidence/scope.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("MACHINERY_CAMPAIGN_SCOPE " + json.dumps(receipt))
+          if campaign == "full" and missing:
+              raise SystemExit("Explicit full campaign refuses missing fixtures; no silent downgrade")
+          if campaign == "components":
+              for name in ("excavation", "crane_tools"):
+                  if not pathlib.Path(f"godot/tests/machinery_lab/{name}.gd").is_file():
+                      raise SystemExit("Requested component fixture missing: " + name)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("campaign=" + campaign + "\n")
+          PY
+      - name: Retain scope and refusal checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-scope-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  linux:
+    name: Exact-source Linux native, sequential machinery and graphical evidence
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Authenticate Linux build dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p evidence build/candidate-linux
+          git rev-parse HEAD > evidence/source-commit.txt
+          git rev-parse HEAD^{tree} > evidence/source-tree.txt
+          git lfs install --local
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so,godot/tools/gentek_reciprocal' --exclude=''
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          g++-13 --version > evidence/linux-toolchain.txt
+          ld --version >> evidence/linux-toolchain.txt
+      - name: Compile, attest and install native bytes from this checkout
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          CYBERSAND_REAL_CXX: /usr/bin/g++-13
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/libcybersand_native.linux.x86_64.so
+        run: |
+          set -euo pipefail
+          timeout 1800 bash tools/build_pinned_godot_cpp.sh linux > evidence/build-godot-cpp.log 2>&1
+          timeout 1200 bash tools/build_native_extension.sh > evidence/build-native.log 2>&1
+          python3 tools/ci/run_workbench_actor_qualification.py record --platform linux --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-linux --toolchain evidence/linux-toolchain.txt
+          python3 tools/ci/run_workbench_actor_qualification.py install --platform linux --candidate build/candidate-linux
+          bash tools/check_linux_runtime_floor.sh > evidence/linux-abi-floor.log
+      - name: Authenticate official Godot and provision hosted display
+        run: |
+          set -euo pipefail
+          timeout 600 curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip > evidence/godot-download.log 2>&1
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/godot"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64" >> "$GITHUB_ENV"
+          bash tools/ci/prepare_linux_display.sh > evidence/display-provision.log 2>&1
+      - name: Execute explicitly scoped sequential fixtures
+        env:
+          MACHINERY_SCOPE: ${{ needs.scope.outputs.campaign }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '2'
+          GALLIVM_PERF: nopt
+        run: |
+          set -euo pipefail
+          if [[ "$MACHINERY_SCOPE" == full ]]; then
+            xvfb-run --auto-servernum --server-args='-screen 0 1280x800x24 -nolisten tcp' \
+              python3 tools/machinery_lab/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux --graphical --soak
+          else
+            python3 tools/machinery_lab/qualify.py --godot "$GODOT_BIN" --candidate build/candidate-linux --output evidence/linux-components --suite excavation --suite crane_tools
+          fi
+      - name: Retain native candidate, logs, receipts and graphical PNGs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-linux-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            build/candidate-linux/
+          if-no-files-found: error
+          retention-days: 90
+
+  native:
+    name: Native excavation ${{ matrix.variant }} from actual CORE_SOURCES
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [o2, sanitize]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Compile and execute conservation, reconstruction and lifecycle witnesses
+        run: |
+          python3 tools/machinery_lab/qualify.py --native-variant ${{ matrix.variant }} --compiler g++-13 --build-timeout 3000 --timeout 600 --output evidence/native-${{ matrix.variant }}
+      - name: Retain full compile command, source identity and sanitizer output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-native-${{ matrix.variant }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows_build:
+    name: Independent pinned Windows cross-build from identical source
+    needs: scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      artifact_attempt: ${{ steps.identity.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Authenticate Windows build toolchain
+        id: identity
+        run: |
+          set -euo pipefail
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          mkdir -p evidence build/candidate-windows
+          git rev-parse HEAD > evidence/source-commit.txt
+          python3 -m venv "$RUNNER_TEMP/scons"
+          "$RUNNER_TEMP/scons/bin/python" -m pip install --require-hashes -r tools/requirements-build.txt > evidence/scons.log 2>&1
+          mkdir -p "$RUNNER_TEMP/godot-cpp"
+          git -C "$RUNNER_TEMP/godot-cpp" init
+          git -C "$RUNNER_TEMP/godot-cpp" remote add origin https://github.com/godotengine/godot-cpp.git
+          timeout 600 git -C "$RUNNER_TEMP/godot-cpp" fetch --depth=1 origin "$GODOT_CPP_COMMIT" > evidence/godot-cpp-fetch.log 2>&1
+          git -C "$RUNNER_TEMP/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/godot-cpp" rev-parse HEAD)" = "$GODOT_CPP_COMMIT"
+          timeout 1200 curl -fL --retry 3 -o "$RUNNER_TEMP/llvm-mingw.tar.xz" https://github.com/mstorsjo/llvm-mingw/releases/download/20260826/llvm-mingw-20260826-ucrt-ubuntu-22.04-x86_64.tar.xz > evidence/llvm-download.log 2>&1
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/llvm-mingw.tar.xz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/llvm-mingw.tar.xz" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          test -e "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar" || ln -s llvm-ar "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-gcc-ar"
+          "$RUNNER_TEMP/llvm-mingw/bin/x86_64-w64-mingw32-g++" --version > evidence/windows-toolchain.txt
+      - name: Build and attest Windows native
+        env:
+          GODOT_CPP_ROOT: ${{ runner.temp }}/godot-cpp
+          SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
+          SCONS_JOBS: '2'
+          LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
+          WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
+          CYBERSAND_NATIVE_OUTPUT: ${{ runner.temp }}/cybersand_native.windows.x86_64.dll
+        run: |
+          set -euo pipefail
+          timeout 1800 bash tools/build_pinned_godot_cpp.sh windows > evidence/build-godot-cpp.log 2>&1
+          timeout 1200 bash tools/build_native_extension_windows.sh > evidence/build-native.log 2>&1
+          python3 tools/ci/run_workbench_actor_qualification.py record --platform windows --binary "$CYBERSAND_NATIVE_OUTPUT" --output build/candidate-windows --toolchain evidence/windows-toolchain.txt
+          python3 tools/ci/native_candidate_identity.py build/candidate-windows --create
+      - name: Transfer same-run source-bound Windows candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-windows-candidate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/candidate-windows/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve original cross-build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-windows-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+
+  windows:
+    name: Windows cloud smoke (no owner physical acceptance)
+    needs: [scope, windows_build]
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: machinery-windows-candidate-${{ github.sha }}-${{ github.run_id }}-${{ needs.windows_build.outputs.artifact_attempt }}
+          path: build/candidate-windows
+      - name: Install exact candidate and retained Rapier
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          git lfs install --local
+          if ($LASTEXITCODE -ne 0) { throw 'Git LFS setup failed' }
+          git lfs pull --include='godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll,godot/tools/gentek_reciprocal.exe' --exclude=''
+          if ($LASTEXITCODE -ne 0) { throw 'Retained dependency acquisition failed' }
+          python tools/ci/run_workbench_actor_qualification.py install --platform windows --candidate build/candidate-windows
+          if ($LASTEXITCODE -ne 0) { throw 'Native source or byte identity mismatch' }
+      - name: Authenticate official Windows Godot
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-win47.zip'
+          curl.exe -fL --retry 3 -o $zip 'https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Godot download failed' }
+          $expected = '41645a908eb3181d6f2d1201ed7b6d6f095f6a23aaed8903d5d255277cc8d142814f3e6817f865b3cac142c39b8aff99280091d3bbdaa301517730b3ba0522b9'
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash.ToLowerInvariant() -ne $expected) { throw 'Pinned engine archive mismatch' }
+          $output = Join-Path $env:RUNNER_TEMP 'godot-win47'
+          Expand-Archive -Path $zip -DestinationPath $output
+          'GODOT_EXE=' + (Join-Path $output 'Godot_v4.7-stable_win64_console.exe') | Out-File -Append -FilePath $env:GITHUB_ENV
+      - name: Execute scoped headless cloud machinery
+        shell: pwsh
+        env:
+          MACHINERY_SCOPE: ${{ needs.scope.outputs.campaign }}
+        run: |
+          $arguments = @('tools/machinery_lab/qualify.py', '--godot', $env:GODOT_EXE, '--candidate', 'build/candidate-windows', '--output', 'evidence/windows')
+          if ($env:MACHINERY_SCOPE -eq 'components') {
+            $arguments += @('--suite', 'excavation', '--suite', 'crane_tools')
+          }
+          python @arguments
+          if ($LASTEXITCODE -ne 0) { throw 'Windows cloud qualification failed' }
+      - name: Retain original Windows engine evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: machinery-windows-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

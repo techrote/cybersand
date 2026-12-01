@@ -1,0 +1,177 @@
+---
+title: Bounded machinery laboratory contracts
+status: Current
+document-kind: reference
+scope: MACHINERY-LAB-001 additive prototypes, ownership boundaries and experimentally bounded integration contracts
+canonical-for: [machinery-laboratory-contract]
+last-reviewed: 2026-12-01
+related-documents: [pixeltanks-equipment.md, pixeltanks-terrain.md, ../operations/machinery-lab.md, ../research/machinery-lab-001/README.md]
+---
+
+# Bounded machinery laboratory
+
+**Research / Draft-HOLD.** MACHINERY-LAB-001 supplies reusable machinery to
+the PixelTanks integration owner. It began from frozen GENESIS source
+`170a962f5f89a31f16fed8eb39b0db1f69643926`, uses Godot 4.7 and the selected
+repaired Rapier 0.35.2 backend, and changes no native terrain implementation or
+physics scheduler. [PR #831](https://github.com/techrote/cybersand/pull/831)
+targets the integration branch. No mainline merge or physical owner acceptance
+is implied.
+
+The useful foundation is **bounded actuators, explicit attachments, material
+custody and real reaction forces**. Cellular material remains native material.
+Coherent machinery remains a bounded rigid assembly. Supports and counterweights
+change leverage; their benefit depends on actual footing and preparation.
+
+## Authority and transaction
+
+[machinery_runtime.gd](../../godot/scripts/machinery_lab/machinery_runtime.gd)
+derives from the existing PixelTanks runtime. Small construction seams select
+laboratory equipment and a matching fresh continuation owner. The default
+Workshop still constructs its original equipment and runtime. Components do not
+advance the clock.
+
+The inherited main-thread transaction consumes controls, prepares body occupancy,
+executes ordered native material commands, admits receipts, audits custody,
+samples changed rigid mass, advances the native World, applies its response,
+refreshes terrain colliders, and advances the admitted Rapier space once at
+1/60 second. A refused or unowned receipt stops before another native tick or
+Rapier step. This does not roll back an already executed cellular command: it
+leaves an explicit failed transaction which cannot silently resume.
+
+## Mechanical primitives
+
+| Primitive | Representation | Contract |
+| --- | --- | --- |
+| Excavator | Chassis → boom → stick → bucket, three powered hinges | Existing equipment and native cargo bank |
+| Blade | Powered limited hinge and physical implement | Existing native push plus local grade guidance |
+| Telescope | One carriage, two longitudinal groove anchors | One moving body, two guide joints |
+| Turret baseline | One limited rotary body and pin | Separate 2D top-view azimuth and side-view elevation specimens |
+| Stabilisers | Guided feet with reciprocal reactions | Actual footing and load transfer |
+| Hook/tool socket | Pin to an independently owned body | Same space/lifetime, proximity and explicit load envelope |
+| Winch | Tension-only reciprocal endpoint impulses | Physical surface or explicitly admitted rigid target |
+| Ballast | Physical mass on a finite rail | Actual COM movement; jettison retires rail constraints |
+
+Targets are finite rates, angles or extensions. Observations expose actual pose,
+target error, bounded effort, saturation, sleep/wake and limit behavior. The new
+slider defaults to 18 cells/s, rotary target rate to one radian/s. Quantities use
+model mass, cellular distance and seconds; they are not calibrated SI hydraulic
+ratings. Applied actuator effort is measured, but full solver constraint reaction
+is unavailable. See the [articulation contract](../research/machinery-lab-001/cranes-and-articulated-tools.md)
+for exact limits, failure envelopes and reconstruction rules.
+
+The [control interpreter](../../godot/scripts/machinery_lab/controls.gd) provides
+one selected actuator and context actions. It separates held input from edges and
+clears them on pause, focus loss and replacement. The laboratory does not expose
+the inherited gravity-modulation experiments as its Pump or Unweight operation.
+
+## Excavator bucket capture, payload accounting and dumping
+
+The excavator bucket captures cellular material, carries its native identity and
+state, then dumps only the quantity that native placement accepts.
+[Excavation supervision](../research/machinery-lab-001/excavation.md) proposes
+commands and observes the existing MechanicalTerrain result. There are eight
+existing cargo banks, each bounded to 512 cells. Captured cells retain material
+ID, both native state fields and stored temperature. Chemistry is paused in
+cargo; retained temperature is not a thermal storage simulation.
+
+There is no competing inventory. Copied manifests verify:
+
+`initial carried + collected = currently carried + deposited`
+
+For bucket commands, removed material is recorded as collected; carried material
+remains in native cargo until successful deposition. Imported cargo becomes the
+fresh observer's explicit initial carried amount.
+An unavailable audit never implies zero loss. Duplicate, future or contradictory
+receipts are refused. Native occupancy, material eligibility, reach, obstruction
+and capacity remain the native owner's responsibility.
+
+Grade guidance reads at most 169 local cells around the measured blade tip and
+proposes at most four one-cell pushes within six cells. It cannot grade remote
+terrain. Profiles support levels, ramps and trenches. Displaced matter remains
+native and can form berms. Loose matter subsequently settles: stable earthworks,
+strength, compaction and material-dependent anchor capacity belong to
+TERRAMECHANICS-LAB. No frozen-ground shortcut or second soil model is supplied.
+
+## Anchors, recovery and Brace
+
+[Recovery](../research/machinery-lab-001/recovery.md) requires a real surface ray
+or an allowlisted dynamic target. An empty allowlist admits no dynamic target.
+Weak references, actual space membership and World generations reject stale
+attachments. Removed support, destroyed/withdrawn targets and World replacement
+release before further force. Same-World equivalent collider replacement retains
+the inherited narrow surface tolerance; a new World inherits no live attachment.
+
+Each winch admits at most 32 dynamic targets. A host refresh that exceeds that
+capacity or otherwise refuses explicitly releases the tether and withdraws the
+previous dynamic allowlist. It cannot retain permission to pull a body after
+that body's ownership changes. A full four-vehicle fleet with all released
+ballast and loose-object slots occupied can exceed this admission budget; the
+prototype reports `target_refresh_refused` and requires a smaller target set.
+Admissions are refreshed before each equipment owner advances in the existing
+serial fleet order. If an earlier crane claims a load, a later winch cannot
+apply a new impulse using the pre-claim list. An impulse legitimately applied
+before a later claim is not retroactively undone; the physics owner still steps
+the space once after the machinery transaction.
+
+The default endpoint controller caps applied force at 12,000 model units,
+positive retraction power at 60,000 and reel speed at 16 cells/s. Consecutive
+excess demand breaks the default cable after three steps. Equal/opposite impulses
+include both lever arms. Explicit release wins over simultaneous attach/reel.
+
+Direct tension adds zero bodies and joints. A nine-point line uses identical
+endpoint physics and approximate visual sag. The segmented reference adds
+2–12 bodies and one more joint than links. It is not a rated retracting winch,
+and no wrapping advantage has been demonstrated.
+
+The laboratory's Brace recipe is to deploy physical feet with B and release the
+joint controls so their bounded motors hold the selected targets. Deployment
+and target holding are explicit operations; there is no new combined `brace`
+command. The graphical laboratory does not send the inherited vehicle's `brace`
+flag, which changes damping and is outside this physical-support experiment.
+A matched loaded witness measures real contact and load transfer; removing a
+support plate removes the benefit. Deformable footing remains unqualified.
+
+## Attachments and unusual manoeuvres
+
+The small socket contract requires sockets within two cells, a live independent
+body in the same space/lifetime, and an unclaimed target. Defaults limit attached
+mass to four, gravitational moment to 24,000 and COM lever to 128 cells. The
+envelope is rechecked during operation; overload releases the pin while retaining
+the body. This does not retroactively rate the inherited crane for arbitrary loads.
+
+Pump is an experimental 0.25-second 1.5× effort burst with a one-second retrigger
+interval. Its power check samples pre-impulse velocity, so it does not establish
+an exact discrete kinetic-energy bound from rest. Unweight moves a physical
+counterweight while total mass and gravity remain unchanged. Kick applies a
+reciprocal slider impulse, default maximum 18 with a 0.85-second retrigger
+interval. Its obstacle-crossing usefulness remains unqualified. Drop Weight
+retires the rail constraints and preserves the body, mass and velocity; a dropped
+weight can still rest on its carrier.
+
+## Reconstruction, retirement and measurement
+
+Snapshots contain semantic settings, finite public poses/velocities, targets,
+native cargo and explicit released state. They contain no RIDs or opaque solver
+caches. A private continuation candidate validates native/vehicle/equipment
+consistency before adoption. External hooks/tethers release and held controls
+clear. A bare graphical fixture reconstructs the moving chassis before its tool.
+
+Constraints retire before bodies and the bridge before its space. Qualification
+checks repeated creation, operation, malformed-state refusal, fresh-owner adoption
+and retired body/World identities. No complete native allocator leak proof is
+inferred from object-identity checks alone.
+
+Telemetry retains at most 4,096 samples and reports nearest-rank p50/p95/p99,
+body/joint populations, capped reported contacts and sleep/wake transitions. The
+tool fixture keeps a separate 3,600-sample control-plus-bridge window. Rapier
+space-step, whole-bridge, component-control and coupled-native timings have
+different scopes and must not be conflated. Shared-host timing is not target
+hardware acceptance.
+
+Use the [laboratory guide](../operations/machinery-lab.md) for scenes and controls
+and the [decision packet](../research/machinery-lab-001/README.md) for dispositions.
+Pixelboats, PixelFlyers and other coherent-body hosts may reuse the natural
+actuator, attachment, anchor, winch and ballast interfaces through their existing
+world owner. They must supply admission, ground semantics and qualification; no
+universal plugin framework or alternate track/terrain architecture is added.

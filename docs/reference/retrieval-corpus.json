@@ -1,0 +1,983 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-01",
+  "scope": "Explicit current-answer corpus; status and scope must accompany every chunk. Historical records are separately routed, never silently mixed into current answers.",
+  "documents": [
+    "operations/ramcache-strata-integration.md",
+    "architecture/experimental-workbench-authoring-patch.md",
+    "operations/swarm004-workbench-playtest.md",
+    "operations/swarm005-workbench-playtest.md",
+    "operations/swarm456-unified-mainline.md",
+    "operations/swarm456-owner-acceptance.md",
+    "operations/swarm45-mainline-integration.md",
+    "systems/gentek-reciprocal-assembly.md",
+    "operations/swarm006-workbench-playtest.md",
+    "operations/swarm006-integration-finisher.md",
+    "systems/gentek-negotiated-recovery.md",
+    "operations/art-workbench-collaborative-evaluation.md",
+    "systems/art-owned-proposal-transport.md",
+    "systems/art-native-context-proposals.md",
+    "operations/art-workbench-final-evaluation.md",
+    "operations/world-steer-first-model-trial.md",
+    "systems/architecture-proposal-owner-seam.md",
+    "systems/native-curated-parts.md",
+    "systems/native-detail-jobs.md",
+    "systems/native-module-connections-v2.md",
+    "systems/architecture-planning-and-composition.md",
+    "operations/world-steer-collaborative-architecture.md",
+    "operations/world-steer-architecture.md",
+    "systems/native-architectural-modules.md",
+    "systems/architectural-knowledge-and-evaluation.md",
+    "systems/architecture-staged-construction.md",
+    "operations/world-steer-batch-lab.md",
+    "operations/wb-art-paint-integrated-candidate.md",
+    "operations/pubpres-integration-evaluation.md",
+    "operations/pubpres-playability-evaluation.md",
+    "operations/pubpres-completion-001.md",
+    "operations/pubpres-playability-final-001.md",
+    "operations/pubpres-mainline-convergence.md",
+    "operations/gen008-flatten-qualification.md",
+    "systems/workbench-direct-art-batches.md",
+    "systems/workbench-art-providers.md",
+    "MATERIAL_LAB.md",
+    "architecture/chunk-tile-and-buffer-model.md",
+    "architecture/data-ownership-and-lifetimes.md",
+    "architecture/determinism-and-boundary-transfers.md",
+    "architecture/item-authored-material-programs.md",
+    "architecture/material-authoring-catalogue-plan.md",
+    "architecture/module-boundaries.md",
+    "architecture/overview.md",
+    "architecture/principles-and-non-goals.md",
+    "architecture/rendering-and-gameplay-bridges.md",
+    "architecture/rigid-body-and-cellular-coupling.md",
+    "architecture/liquid-solver-family-policy.md",
+    "architecture/liquid-prepared-setup-and-receipts.md",
+    "architecture/liquid-state-transition-matrix.md",
+    "architecture/lcb-pressure-inertial-handoff.md",
+    "architecture/pressure-flow-v1.md",
+    "architecture/ballistic-water-v1.md",
+    "architecture/wave-flow-v1.md",
+    "operations/wave-flow-evaluation.md",
+    "operations/workbench-water-lab.md",
+    "architecture/inertial-cellular-v1.md",
+    "architecture/simulation-tick-and-threading.md",
+    "architecture/shared-workbench-authoring-data.md",
+    "decisions/ADR-001-native-simulation-core.md",
+    "decisions/ADR-002-double-buffered-tile-jobs.md",
+    "decisions/ADR-003-godot-bridge-and-immutable-snapshots.md",
+    "decisions/ADR-004-interest-region-and-reconfiguration.md",
+    "decisions/ADR-005-water-model.md",
+    "decisions/ADR-006-gpu-compute-deferral.md",
+    "decisions/ADR-007-rigid-body-cellular-coupling.md",
+    "decisions/ADR-008-bounded-approximate-fidelity.md",
+    "decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+    "decisions/ADR-010-failed-tick-quarantine.md",
+    "decisions/ADR-011-granular-interaction-policy.md",
+    "operations/configuration-and-capacity-budgets.md",
+    "operations/current-and-historical-validation.md",
+    "operations/cybersand-codex-development-handover.md",
+    "operations/development-claims-remediation-programme.md",
+    "operations/documentation-maintenance.md",
+    "operations/github-development-and-release.md",
+    "operations/gameplay-recording.md",
+    "operations/local-build-and-validation.md",
+    "operations/play-desktop-manual-qualification.md",
+    "operations/physics-characterisation-plan.md",
+    "operations/physics-characterisation.md",
+    "operations/profiling-observability-and-performance.md",
+    "operations/microscenario-reference-pack.md",
+    "operations/rapier-2d-migration-runbook.md",
+    "operations/source-checkpoint-and-recovery.md",
+    "operations/testing-validation-and-replay.md",
+    "operations/troubleshooting.md",
+    "operations/web-threading.md",
+    "reference/configuration-reference.md",
+    "reference/glossary.md",
+    "reference/interfaces-and-message-contracts.md",
+    "reference/invariants.md",
+    "reference/level-saves-and-replay.md",
+    "reference/product-intent-and-priorities.md",
+    "reference/status-and-roadmap.md",
+    "reference/validation-evidence.md",
+    "research/lumped-gas-region-pressure-bookkeeping.md",
+    "research/bounded-decompression-impulse-events.md",
+    "research/sandspiel-performance-and-material-port.md",
+    "systems/activity-dirty-regions-and-waking.md",
+    "systems/actor-control-prototypes.md",
+    "systems/actor-rigs.md",
+    "systems/actor-usables.md",
+    "systems/workbench-liquid-equipment.md",
+    "systems/granular-interaction-policy.md",
+    "systems/player-environment-profiles-and-traversal.md",
+    "systems/material-appearance-and-rendering.md",
+    "systems/materials-and-rule-kernels.md",
+    "systems/intermaterial-interactions.md",
+    "systems/smoke-heat-pressure-roadmap.md",
+    "systems/themed-construction-materials.md",
+    "systems/water-design.md",
+    "systems/world-storage-and-interest-region.md",
+    "operations/experiment-tower.md",
+    "operations/microscenarios-programme.md",
+    "operations/water-feel-lab-experiment.md",
+    "systems/flow-transport-and-profiles.md",
+    "operations/architecture-programme.md",
+    "operations/water-hybrid-pressure-extension-programme.md",
+    "operations/lcb-water-comparison-and-fixtures.md",
+    "operations/lcb-manual-comparison-ux.md",
+    "operations/lcb-scenario-catalogue.md",
+    "operations/architecture-programme-water-feel-addendum.md",
+    "operations/cell-layout-experiment.md",
+    "operations/liquid-characterization.md",
+    "operations/state-precision-experiment.md",
+    "operations/microscenarios.md",
+    "operations/soliding-programme.md",
+    "operations/soliding-stage3b-production-plan.md",
+    "architecture/soliding-lifecycle.md",
+    "systems/settled-region-discovery.md",
+    "operations/soliding-measurement.md",
+    "operations/soliding-macro-fracture-fixture.md",
+    "operations/soliding-stage3-freeze.md",
+    "operations/neon-reliquary-demo.md",
+    "operations/blacksite-nine-demo.md",
+    "systems/procedural-world-generation.md",
+    "systems/procedural-generation-fields-and-modifiers.md",
+    "systems/thunderbowl-control-reference.md",
+    "systems/material-visual-pattern-library.md",
+    "reference/material-effects-register.md",
+    "systems/building-material-catalogue.md",
+    "operations/physical-actor-programme.md",
+    "systems/depth-layers-and-parallax.md",
+    "systems/physical-actor-rigs.md",
+    "systems/physical-free-flight.md",
+    "systems/physical-flight-lab.md",
+    "operations/deepworks-exhibition.md",
+    "systems/player-control-playground.md",
+    "systems/paint-editor-bounded-shapes.md",
+    "systems/procedural-typed-spatial-fields.md",
+    "reference/procedural-spatial-operators.md",
+    "systems/procedural-hierarchical-generation.md",
+    "decisions/ADR-013-canonical-semantic-generation.md",
+    "systems/procedural-semantic-planes.md",
+    "operations/semantic-depth-authoring.md",
+    "decisions/ADR-014-semantic-plane-admission.md",
+    "systems/generation-workbench-2.md",
+    "systems/explore001-generated-playable-maps.md",
+    "operations/explore001-desktop-playtest.md",
+    "operations/procedural-qualification.md",
+    "architecture/pressure-optimization.md",
+    "operations/atlas-agent-runner.md",
+    "operations/ci-execution-and-performance.md",
+    "operations/ci-engineering-closure-001/FINAL-DECISION-PACKET.md",
+    "operations/ci-campaign-coordination.md",
+    "operations/publication-custody.md",
+    "operations/material-catalogue-shadow.md",
+    "operations/materials-lab-authoring.md",
+    "systems/material-audition.md",
+    "systems/material-audition-consumers.md",
+    "operations/material-liveness-investigation.md",
+    "systems/architectural-generator.md",
+    "operations/architectural-generator-playtest.md",
+    "decisions/2026-11-14-owner-authoring-intent.md",
+    "systems/workbench-actor-composition.md",
+    "operations/workbench-actor-composition.md",
+    "operations/gentek80-evaluation.md",
+    "tools/art-pipeline-unification.md",
+    "tools/world-art-preview.md",
+    "tools/world-art-capture.md",
+    "tools/world-art-evaluation.md",
+    "systems/persistent-authored-areas.md",
+    "decisions/ADR-015-persistent-authored-areas.md",
+    "operations/persistent-areas-evaluation.md",
+    "systems/persistent-area-residency.md",
+    "operations/persistent-area-ramcache-evaluation.md",
+    "decisions/ADR-016-persistent-area-native-residency.md",
+    "systems/ambient-actors.md",
+    "operations/ambient-workbench.md",
+    "systems/ambient-living-inhabitants.md",
+    "operations/ambient-living-workbench.md",
+    "systems/strata-workbench.md",
+    "systems/strata-environments.md",
+    "systems/strata-authoring.md",
+    "operations/strata-workbench-evaluation.md",
+    "systems/strata-optics.md",
+    "operations/strata-optical-composition.md",
+    "operations/strata-optics-evaluation.md",
+    "operations/pixeltanks-programme.md",
+    "systems/pixeltanks.md",
+    "systems/pixeltanks-terrain.md",
+    "systems/pixeltanks-equipment.md",
+    "operations/pixeltanks-evaluation.md",
+    "systems/pixeltanks-mobility.md",
+    "operations/pixeltanks-owner-checklist.md",
+    "systems/pixeltanks-track-lab.md",
+    "systems/machinery-lab.md",
+    "operations/machinery-lab.md",
+    "research/machinery-lab-001/README.md",
+    "research/machinery-lab-001/excavation.md",
+    "research/machinery-lab-001/recovery.md",
+    "research/machinery-lab-001/cranes-and-articulated-tools.md",
+    "research/machinery-lab-001/comparative-evaluator.md",
+    "systems/terramechanics-lab.md",
+    "operations/terramechanics-lab-evaluation.md"
+  ],
+  "navigation": [
+    "README.md",
+    "reference/retrieval-index.md",
+    "../README.md",
+    "../AGENTS.md",
+    "../CONTRIBUTING.md",
+    "../third_party/README.md",
+    "../godot/native_extension/README.md",
+    "../.github/pull_request_template.md"
+  ],
+  "excluded": [
+    {
+      "path": "audits/swarm006-finisher-native-review.md",
+      "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
+    },
+    {
+      "path": "audits/swarm006-finisher-science-review.md",
+      "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
+    },
+    {
+      "path": "audits/swarm006-finisher-workbench-review.md",
+      "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
+    },
+    {
+      "path": "audits/swarm006-finisher-platform-review.md",
+      "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
+    },
+    {
+      "path": "research/gip014-goblin-002-decision.md",
+      "reason": "Branch-scoped GIP-014-goblin-002 Draft/HOLD owner decision packet, exact experimental source and qualification results; read explicitly, not accepted production authority."
+    },
+    {
+      "path": "research/goblin002-replay-delivery-handover.md",
+      "reason": "Draft/HOLD goblin successor implementation and qualification handover; not accepted production authority."
+    },
+    {
+      "path": "research/gip014-goblin-002.md",
+      "reason": "Branch-scoped GIP-014-goblin-002 Draft/HOLD developer laboratory, source and qualification ledger. Explicit research retrieval only."
+    },
+    {
+      "path": "research/goblin002-gameplay-handover.md",
+      "reason": "Branch-scoped GIP-014-goblin-002 Draft/HOLD specialist handover; inspect explicitly for experimental gameplay QA, not accepted product behavior."
+    },
+    {
+      "path": "research/goblin002-exploration-handover.md",
+      "reason": "Branch-scoped GIP-014-goblin-002 Draft/HOLD specialist handover; inspect explicitly for experimental gameplay QA, not accepted product behavior."
+    },
+    {
+      "path": "research/gip014-goblin-gameplay-qa.md",
+      "reason": "Branch-scoped GIP-014 developer-only in-game QA candidate, Draft/HOLD. Read explicitly for goblin implementation, qualification and unsupported-action boundaries; it is not ordinary accepted Workbench behavior."
+    },
+    {
+      "path": "research/gentek-classic-001.md",
+      "reason": "Branch-scoped Draft/HOLD PR #624 sampler catalogue and qualification scope. Read directly for explicit CLASSIC research reviews; the Architectural Generator contract remains the canonical home for accepted controls and runtime publication requirements."
+    },
+    {
+      "path": "audits/2026-11-08-explore001-integration-qa.md",
+      "reason": "Dated Draft source review and qualification checkpoint; canonical generated-map contract and playtest guide preserve candidate/publication/human acceptance boundaries."
+    },
+    {
+      "path": "audits/2026-11-04-workbench394-ready-validation.md",
+      "reason": "Dated owner acceptance, accepted-main pressure reconciliation and exact resulting-source qualification. Retrieve current controls through the player playground guide and transition rules through the material shadow guide."
+    },
+    {
+      "path": "audits/2026-11-04-workbench394-cleanup.md",
+      "reason": "Dated PR394 lifetime, tuning, runtime and corrected log evidence. Retrieve current controls through the player playground guide."
+    },
+    {
+      "path": "audits/2026-11-04-workbench394-material-source-transition.md",
+      "reason": "Exact three-consumer admission evidence and source review. The material catalogue shadow guide owns the transition mechanism."
+    },
+    {
+      "path": "audits/2026-11-04-workbench-boundary-and-pacing.md",
+      "reason": "Source-matched developer workbench edge conversions and timing evidence. Retrieve controls and ownership through the player playground and simulation threading guides."
+    },
+    {
+      "path": "audits/2026-11-04-workbench-live-editing.md",
+      "reason": "Dated owner feedback, desktop runtime, live conversion, recovery and source review evidence. Current controls belong to the player playground guide."
+    },
+    {
+      "path": "audits/2026-11-04-workbench-consolidation.md",
+      "reason": "Dated #391 source, platform, acceptance and compatibility evidence. Retrieve through the player playground controls."
+    },
+    {
+      "path": "audits/2026-11-04-mat-auth371-integration.md",
+      "reason": "Dated A-only adopted-main reconciliation, compiler repair and integration evidence. Retrieve through the shadow guide and validation ledger with exact source/backend limits; final hosted and merge outcomes belong to PR371."
+    },
+    {
+      "path": "audits/2026-11-03-lcb-reassessment.md",
+      "reason": "Dated #359 current-main source/evidence reassessment and bounded successor handovers. Retrieve through policy, IN, comparison, scenario, validation and onboarding contracts; historical performance/platform receipts retain exact source qualification."
+    },
+    {
+      "path": "audits/2026-11-01-render-copy-production-reconciliation.md",
+      "reason": "Dated current-main R source selection, differential, runtime and graphical qualification. Retrieve through the bridge contract and validation ledger; historical stack results and new execution retain distinct identities."
+    },
+    {
+      "path": "audits/2026-10-18-act002-actor-rigs.md",
+      "reason": "Dated ACT-002 source/runtime, preserved failure and scoped rig validation evidence; retrieve explicitly through the rig contract or validation ledger, not as a default Current runtime contract"
+    },
+    {
+      "path": "audits/2026-10-18-act001-actor-control-prototypes.md",
+      "reason": "Dated ACT-001 source/runtime and scoped prototype validation evidence; retrieve explicitly through the actor contract or validation ledger, not as a default Current runtime contract"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/2026-09-08-documentation-audit.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/2026-09-08-performance-history.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/m11/github-migration-validation.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/m11/m10-independent-audit-report.redacted.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/m11/m11-completion-report.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/m11/README.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "audits/pre-rag-rewrite-2026-09-08/README.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "BUILD_ID.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "LARGE_WORLD_PROOF.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "NEXT_MILESTONE.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "PERFORMANCE.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "STATUS.md",
+      "reason": "Retained historical record or legacy milestone route; use only for explicitly historical questions"
+    },
+    {
+      "path": "README.md",
+      "reason": "Current navigation, not an answer owner"
+    },
+    {
+      "path": "reference/retrieval-index.md",
+      "reason": "Current question routing, not repeated answer content"
+    },
+    {
+      "path": "audits/2026-09-08-foundation-diagnostics.md",
+      "reason": "Dated audit/evaluation record; retrieve explicitly, not as a current contract"
+    },
+    {
+      "path": "audits/2026-09-08-retrieval-evaluation.md",
+      "reason": "Dated audit/evaluation record; retrieve explicitly, not as a current contract"
+    },
+    {
+      "path": "audits/2026-09-08-structural-documentation-audit.md",
+      "reason": "Dated audit/evaluation record; retrieve explicitly, not as a current contract"
+    },
+    {
+      "path": "audits/2026-09-08-github-milestone.md",
+      "reason": "Dated publication/reconstruction record; not a default current contract"
+    },
+    {
+      "path": "audits/2026-09-08-issue-1-failed-ticks.md",
+      "reason": "Dated issue #1 evidence; use only with recorded source/artifact/platform scope"
+    },
+    {
+      "path": "audits/2026-09-08-validation-reconciliation.md",
+      "reason": "Dated publication/integrity evidence; not a current contract owner"
+    },
+    {
+      "path": "audits/2026-09-09-physics-characterisation.md",
+      "reason": "Dated issue #9 measured evidence, explicitly routed with source/artifact/platform scope; not a default current contract"
+    },
+    {
+      "path": "audits/2026-09-09-issue-10-granular-policy.md",
+      "reason": "Dated issue #10 acceptance and retained failures; retrieve with its source/artifact/platform scope"
+    },
+    {
+      "path": "audits/2026-09-09-issue-13-transport.md",
+      "reason": "Dated checkpoint evidence; not a current-answer contract"
+    },
+    {
+      "path": "operations/architecture-programme-source-ledger.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/cell-layout.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/compact-motion.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/decision-review.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/fractional-presentation.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/liquid-characterization.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/soliding-supplement.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/sparse-motion.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "operations/architecture-programme-prompts/state-precision.md",
+      "reason": "Dated source synthesis or issue execution prompt; retrieve explicitly through the architecture programme, not as Current runtime policy"
+    },
+    {
+      "path": "audits/2026-09-18-microscenarios-interactions-programme.md",
+      "reason": "Dated planning/RAG reconciliation record; retrieve explicitly for the 2026-09-18 MicroScenarios sequencing decision, not as a default Current runtime contract"
+    },
+    {
+      "path": "operations/soliding-stage3-spark-connectivity.md",
+      "reason": "Issue execution packet; retrieve explicitly through the canonical Stage-3 freeze, not as a default Current runtime contract"
+    },
+    {
+      "path": "operations/soliding-stage3-spark-measurement.md",
+      "reason": "Issue execution packet; retrieve explicitly through the canonical Stage-3 freeze, not as a default Current runtime contract"
+    },
+    {
+      "path": "operations/soliding-stage3-spark-producer.md",
+      "reason": "Issue execution packet; retrieve explicitly through the canonical Stage-3 freeze, not as a default Current runtime contract"
+    },
+    {
+      "path": "operations/soliding-stage3-spark-verification.md",
+      "reason": "Issue execution packet; retrieve explicitly through the canonical Stage-3 freeze, not as a default Current runtime contract"
+    },
+    {
+      "path": "operations/soliding-stage3b-astra-review.md",
+      "reason": "Issue architecture-review packet; retrieve explicitly through the soliding programme and Stage-3A exit review, not as implemented Current behavior"
+    },
+    {
+      "path": "audits/issue-12-2026-09-19/luna-stage3-draft-review.md",
+      "reason": "Dated rejected-draft review; retrieve explicitly for the interrupted substitute-worker record, not as a default Current contract"
+    },
+    {
+      "path": "audits/2026-09-19-issue-26-registration.md",
+      "reason": "Dated issue #26 preregistration and frozen experiment contract; retrieve explicitly with the issue #26 evidence, not as a default Current runtime contract"
+    },
+    {
+      "path": "audits/2026-09-19-issue-26-water-leveling.md",
+      "reason": "Dated issue #26 characterization/candidate evidence; current conclusions are mirrored into Water/roadmap/architecture contracts and this audit is retrieved explicitly for measurements"
+    },
+    {
+      "path": "audits/2026-09-19-issue-26-post-merge-review.md",
+      "reason": "Dated independent review of #26 evidence/apparatus and the #49 corrective gate; retrieve explicitly when interpreting #26 or executing #45"
+    },
+    {
+      "path": "audits/2026-09-19-issue-29-int000.md",
+      "reason": "Dated issue #29 implementation/equivalence evidence; retrieve explicitly with its source/runtime/check scope, not as a default Current contract"
+    },
+    {
+      "path": "audits/2026-09-20-development-claims-closure-audit.md",
+      "reason": "Dated REM-001 closure/claims intake audit; retrieve explicitly for frozen F01-F19 evidence, while the Current remediation programme owns live status"
+    },
+    {
+      "path": "audits/2026-09-20-issue-49-water-apparatus-v2-registration.md",
+      "reason": "Dated issue #49 preregistration freezing successor apparatus-v2 metric, fixture, runner and acceptance semantics before corrected results; retrieve explicitly when auditing the correction contract"
+    },
+    {
+      "path": "audits/2026-09-20-issue-49-water-apparatus-v2-baseline.md",
+      "reason": "Dated source-matched issue #49 Current-Water successor-apparatus evidence; retrieve explicitly for corrected measurements/provenance while Current routing is mirrored into Water/roadmap/architecture contracts"
+    },
+    {
+      "path": "audits/2026-09-24-cybersand-recovery-audit.md",
+      "reason": "Dated REC-008 final recovery audit; retrieve explicitly for the 2026-09-20 through 2026-09-22 CI/Stage-3B incident and exact recovery evidence, while Current routing lives in operations/reference contracts"
+    },
+    {
+      "path": "audits/2026-10-18-blacksite-nine.md",
+      "reason": "Dated Blacksite Nine source/runtime, route-continuity and rendered-scene evidence; retrieve explicitly through the scene guide or validation ledger, not as a default Current runtime contract"
+    },
+    {
+      "path": "audits/2026-10-18-gen002-fields-and-aggregates.md",
+      "reason": "Dated GEN-002 source/runtime, compatibility-oracle and scoped field/modifier evidence; retrieve explicitly through the generation field contract, not as a default Current runtime contract"
+    },
+    {
+      "path": "audits/2026-10-18-gen001-procedural-generation.md",
+      "reason": "Dated GEN-001 procedural-generation source and validation checkpoint; retrieve explicitly with its source/artifact/platform limits, while Current generation semantics belong to the canonical subsystem contract"
+    },
+    {
+      "path": "audits/2026-10-18-act003-thunderbowl-control-lab.md",
+      "reason": "Dated ACT-003 source/runtime, preserved failure, schema and bounded arena evidence; retrieve explicitly through the Thunderbowl contract or validation ledger, not as a default Current control contract"
+    },
+    {
+      "path": "audits/2026-10-18-owner-actor-observations.md",
+      "reason": "Verbatim dated owner observations; current implementation and planned follow-up are separately scoped in the physical actor programme."
+    },
+    {
+      "path": "audits/2026-10-18-combined-features-and-physical-trial.md",
+      "reason": "Dated local validation and preserved failures; current behavior belongs to the physical actor programme and hosted final gates remain separate."
+    },
+    {
+      "path": "audits/2026-10-18-depth-parallax-prototypes.md",
+      "reason": "Historical original and reconstructed depth prototype evidence; fresh integration validation is recorded separately."
+    },
+    {
+      "path": "audits/2026-10-18-depth-integration-validation.md",
+      "reason": "Fresh dated reconstructed-depth integration evidence; runtime semantics remain in the depth contract."
+    },
+    {
+      "path": "audits/2026-10-18-act004-articulated-actors.md",
+      "reason": "Dated ACT-004 source/runtime, preserved tuning failures and scoped articulated-actor validation; retrieve explicitly through the physical actor contract or validation ledger, not as a default Current runtime contract."
+    },
+    {
+      "path": "audits/2026-10-19-act005-physical-usables.md",
+      "reason": "Dated ACT-005 implementation progress, source/runtime identities, preserved failures and physical-usable validation. Retrieve explicitly through the physical actor/usable contracts or validation ledger; checkpoints do not substitute for final acceptance."
+    },
+    {
+      "path": "audits/2026-10-20-deepworks-exhibition.md",
+      "reason": "Dated Deepworks source/runtime, native apparatus, preserved failures and actual rendered-image evidence; retrieve explicitly through the exhibition guide or validation ledger, not as the default Current map or depth contract."
+    },
+    {
+      "path": "audits/2026-10-20-player-control-playground.md",
+      "reason": "Dated player playground source/runtime, native field and actual Linux mechanical/lifecycle evidence; retrieve explicitly with its platform and human acceptance limits. Current controls and ownership belong to the player playground contract."
+    },
+    {
+      "path": "audits/2026-10-21-player-playground-pr189-completion.md",
+      "reason": "Dated PR #189 original-head and first-completion hosted evidence, GEN-003/GEN-004 integrations, quick-tap timing correction and separately tracked final gates. Retrieve explicitly through the player playground contract or validation ledger with its source/artifact/platform qualifications; prior green results do not certify a later combined tree."
+    },
+    {
+      "path": "audits/2026-10-21-gen004-hierarchical-generation.md",
+      "reason": "Dated GEN-004 source, semantic/raster validation, runtime publication and acceptance evidence; retrieve explicitly with its platform and source scope, not as a default Current contract"
+    },
+    {
+      "path": "audits/2026-10-22-water-exit-acknowledgement.md",
+      "reason": "Dated post-merge Windows Water controller failure and scoped correction evidence; retrieve explicitly through the Tower contract or validation ledger, not as a default current message contract."
+    },
+    {
+      "path": "audits/2026-10-24-lcb001-residual-shared-contract.md",
+      "reason": "Dated unmerged residual #200 native setup, normalization, typed receipt, quantity-accounting and scoped Windows execution evidence. Retrieve explicitly through the native prepared-setup contract or navigation with its source, artifact, platform and remaining acceptance limits; it is not a default Current contract or full-host qualification."
+    },
+    {
+      "path": "audits/2026-10-23-physical-actor-timeouts.md",
+      "reason": "Dated physical actor timeout investigation and stress evidence; retrieve through the build/validation guide with its unresolved root-cause and platform qualifiers."
+    },
+    {
+      "path": "audits/2026-10-23-physical-actor-timeout-handover.md",
+      "reason": "Dated paused investigation handover, hosted frequencies and uncompiled repair candidate; retrieve explicitly through the development handover, not as a confirmed physics diagnosis."
+    },
+    {
+      "path": "audits/2026-10-24-physical-actor-bvh-validation.md",
+      "reason": "Dated engine-dump attribution and paired Rapier experiment evidence; retrieve explicitly through the build guide or handover with its acceptance limits."
+    },
+    {
+      "path": "audits/2026-10-24-issue-233-physical-regression-timeouts.md",
+      "reason": "Admitted dated diagnostic campaign, timing records and retained failures; retrieve through the timeout procedure with its original source/runtime identities and no-native-stack causal limit."
+    },
+    {
+      "path": "audits/2026-10-24-issue-234-physical-hang-repair.md",
+      "reason": "Dated integrated repair admission and source-bound qualification; retrieve through the build/test guides with exact source/runtime/platform identities, separate prior campaigns and explicit remaining uncertainty."
+    },
+    {
+      "path": "audits/2026-10-24-lcb003-controlled-host-slice.md",
+      "reason": "Dated source-only #202 controlled host preparation, local Windows headless artifact/normal-controller evidence and explicit remaining platform/publication/UX gaps; retrieve through the canonical prepared-setup host section."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-liquid-comparison-ui.md",
+      "reason": "Dated unmerged normal UI/source runtime checkpoint; retrieve explicitly for measured local Windows coverage, while canonical UX and constructor matrix own Current/Planned status"
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-sampled-exploratory-host.md",
+      "reason": "Dated unmerged sampled/exploratory source and local Windows runtime evidence; canonical prepared host and UX matrix own Current coverage and remaining qualification"
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-articulated-host.md",
+      "reason": "Dated unmerged articulated-owner preparation and local Windows source/runtime evidence; canonical prepared-host contract and constructor matrix own actual coverage and remaining full-host/platform gaps."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-integrated-inertial-host.md",
+      "reason": "Dated accepted-main/IN adapter and scoped local Windows host evidence; canonical prepared-host contract and UX constructor matrix own implemented readback, explicit geometry and remaining qualification gaps."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-tower-constructor.md",
+      "reason": "Dated ordinary Tower constructor and scoped Windows native headless evidence; canonical prepared host contract and constructor matrix own actual retained controls, refusal and remaining full host/platform gaps."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-qualified-host-observation.md",
+      "reason": "Dated scoped Windows qualified host/runtime observation, controlled process-module evidence and retained failed harnesses; canonical prepared-host contract owns value scopes and remaining owner/publication/browser gaps."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-owner-observation.md",
+      "reason": "Dated bounded owner transaction/compact publication/local Windows proof and registry repair; canonical prepared-host contract owns current adoption/refusal/restart and remaining full host/platform scope."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-water-feel-constructor.md",
+      "reason": "Dated bounded ordinary Water Feel family routing/local Windows proof; canonical prepared-host contract and UX matrix own current sampler/ack/source/blind/body restrictions and remaining qualification."
+    },
+    {
+      "path": "audits/2026-10-25-lcb001-shared-contract-acceptance.md",
+      "reason": "Dated accepted #246 source/tree and Windows/Linux execution, independent receipts, preserved failures and remaining host ownership. Retrieve explicitly through canonical setup/receipt, pressure or validation pages with those source/platform limits; this is not a default contract or full-host qualification."
+    },
+    {
+      "path": "audits/2026-10-25-lcb002-pressure-variants.md",
+      "reason": "Dated pressure-variant source, retained failures, cost evidence and actual Windows/Linux publication, later accepted on main through #253. Retrieve via the optimization contract with exact source/platform limits and slower cases; it does not establish universal speedup or complete product acceptance."
+    },
+    {
+      "path": "audits/2026-10-25-lcb005-standalone-adapter.md",
+      "reason": "Dated local Windows-only standalone IN binding/readback and explicit-radius proof; retrieve through the IN reference with native base/delta, retained failures and pending published/full-host/platform gates. It is not a default or full #212 acceptance."
+    },
+    {
+      "path": "audits/2026-10-25-lcb005-pressure-union-integration.md",
+      "reason": "Dated combined-source integration, native oracles, corrected Windows/Linux publication and retained failures; the exact parent250 later passes full gates and merges as main dc915f2b. Retrieve through IN/pressure routes with source/platform and full-host qualifiers. Parent proof is not Water successor or product acceptance."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-combined-host-web-prerequisite.md",
+      "reason": "Dated combined app/DLL, native Web-apparatus and actual Rapier proof; retrieve explicitly with source/platform/failure limits, not as default actual browser or published-runtime acceptance"
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-water-reference-body.md",
+      "reason": "Dated unmerged desktop reference-body transaction and actual ordinary unpaused feedback, preserved moving-mask native failure and fresh local DLL proof; canonical host/UX routes own current scope, Web body/host-mask/publication gaps and unchanged false full-match eligibility"
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-thermal-level-preparation.md",
+      "reason": "Dated local Windows native CYSD thermal/preparation/refusal proof; canonical prepared-setup contract owns API identity and thermal limits. Ordinary importer/host/released platforms remain open."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-ordinary-demo-host.md",
+      "reason": "Dated unmerged local Windows four-demo constructor/retained-recipe/quarantine-refusal evidence. Canonical prepared setup and UX matrix own current scope; no final browser, runtime publication, complete host or Brine IN rest-contact qualification follows."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-synchronous-reference-body.md",
+      "reason": "Dated unmerged actual Windows synchronous Physics Pit body transaction, retained apparatus failures and native/Rapier feedback proof. Canonical prepared setup and constructor matrix own current admission, same-label imported refusal and final platform/full-host limits."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-synchronous-water-reference-body.md",
+      "reason": "Dated unmerged native Windows synchronous Water Feel body transaction and actual-family/feedback proof, preserved apparatus failures and corrected PhysicsPit label-only coverage. Canonical host/UX routes own current source, refusal/restart, old-runtime and final Web/publication/full-host limits."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-desktop-native-default-host.md",
+      "reason": "Dated unmerged native-default owner/capacity/local Windows proof and preserved shutdown counterevidence. Canonical prepared setup and UX own current scope; final union, source-matched platforms, Web and full-host acceptance remain explicit."
+    },
+    {
+      "path": "audits/2026-10-25-water-inertial-registration.md",
+      "reason": "Prospective isolated Water IN adapter/carrier/stencil and test registration; retrieve through the IN canonical contract, never as runtime or Gate D acceptance."
+    },
+    {
+      "path": "audits/2026-10-25-water-inertial-native.md",
+      "reason": "Dated isolated native proof, exact Current behavior/identity reduction and preserved failures. Later Windows/Linux publications and worker activity/pool lifecycle repairs are separately bound through the IN/release contracts; full ready-PR, scientific and host/Web qualification remain open."
+    },
+    {
+      "path": "audits/2026-10-25-water-inertial-publication.md",
+      "reason": "Dated actual Water sequence1 and native-repair sequence2 Windows/Linux publications, independent567-input/artifact/LFS/lease/floor review and preserved historical unarmed/local/composite failures. Retrieve through release/IN contracts; scoped publication does not establish final ready-PR, scientific or host/Web acceptance."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-final-integration.md",
+      "reason": "Dated unmerged application integration and actual scoped003 Windows/Linux publication atsource5f02/run40226343524/bot0c9b1977:72 actual processes,native80/build535 matched ledgers,642 policy assertions perOS and source/runtime/floor/LFS/lease review. Earlier compiled18d/tested3d local proof, failed matrix/A-B/helper correction and unarmed/mismatch records keep historical scope. Current prepared setup and UX own identity, normalization/refusal and constructor support; final exact-head CI, remaining constructors, scientific/manual/packaged acceptance remain separate. Additional Web/browser/shader work is owner-deferred until after the epic, preserving functional results and rendering failures without fallback. The later two-test identity correction preserves failed Linux40232042725, actual published/development Windows controls and unverified full-host bindings; Native80/compiled139 remain exact with two explicit historical535 test differences, no runtime rewrite and new final-head acceptance still required."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-web-common-water.md",
+      "reason": "Dated source-bound native and actualcompat77/threaded76 terminal POST functional proof for six body-free Water and four mixed arms. Canonical host/UX routes retain ordinary rendered/manual/body-bearing browser, combined desktop provenance, remaining constructors and scientific/full-host gates."
+    },
+    {
+      "path": "audits/2026-10-25-lcb003-trial-body-constructors.md",
+      "reason": "Dated isolated desktop single-trial-body source/runtime, preserved Rapier freeze/pose and exact-comparison failures,117 local Windows checks and prior-snapshot published-runtime replay. Retrieve through prepared-owner/UX contracts; positive FM/CY/PF feedback does not establish other constructors, IN trial play, final platforms, full-host or scientific acceptance. Later corrected-App dc2 consumption preserves ten Trial files and two incoming identity tests; Native80/139 match, historical535 now has six changes plus six new paths/current541. Ad3 117/86 and App38/29 evidence retain separate sources; no engine test at the merge."
+    },
+    {
+      "path": "audits/2026-11-04-mat354-preregistration.md",
+      "reason": "Prospective MAT354 Phase A fixtures, measurements and stop conditions, with dated apparatus corrections and retained failures. Retrieve through the investigation guide; registration is not runtime qualification."
+    },
+    {
+      "path": "audits/2026-11-04-mat354-findings.md",
+      "reason": "Dated real-World MAT354 source/executable/raw-result and independent-review evidence. Retrieve through the investigation guide and validation ledger with exact attempt/platform limits; cooling starvation, mutual heating and legacy yielding rest remain distinct."
+    },
+    {
+      "path": "audits/2026-11-04-mat354-correction-admission.md",
+      "reason": "Dated ranked MAT354 implementation proposal, not an implemented scheduler or admitted physical-law change. Canonical programme and compatibility guides preserve separate owner authorization, protected-source transition and runtime qualification."
+    },
+    {
+      "path": "audits/2026-11-06-coupling-lockstep-feasibility.md",
+      "reason": "Dated preregistered COUPLING-LOCKSTEP-001 feasibility evidence: async run-to-run races, opt-in lockstep same-host bit identity, Windows/Linux divergence sources and cost. Canonical current routing belongs to the determinism, threading, coupling and interface contracts."
+    },
+    {
+      "path": "audits/2026-11-15-wave-mt-001-completion.md",
+      "reason": "Dated PR #618 completion evidence: repaired native source, protected-source transitions, exact-source runtime publication, target-OS execution, Windows evaluation package, raw complete-tick benchmarks and independent acceptance. Retrieve current law and controls through the canonical Wave Flow contract and evaluation guide; pending or historical results never imply final-head qualification."
+    },
+    {
+      "path": "audits/2026-11-15-wave-mt-001-wave-flow.md",
+      "reason": "Dated experimental-branch evidence for WAVE-MT-001 wave_flow_v1: baseline and source-matched tick matrix, interference probes, negative results. Retrieve the law, limits and controls through the wave flow reference."
+    },
+    {
+      "path": "audits/2026-11-05-wcx-ballistic-water.md",
+      "reason": "Dated experimental-branch evidence for WCX-001/002, BW-001 and IN-B1. Retrieve the design, controls and limits through the ballistic Water reference."
+    },
+    {
+      "path": "audits/2026-11-06-whole-engine-bench.md",
+      "reason": "Dated #406 branch evidence for the bench-canvas start, the workbench hard-surface pacing defect and three exact per-cell engine speedups. Retrieve the contracts through the threading, profiling and configuration pages."
+    },
+    {
+      "path": "audits/2026-11-06-pf-ballistic-tick-cost.md",
+      "reason": "Dated #406 branch evidence for PressureFlow cached_dormant with ballistic Water, face release and impact spray, its serial gas-topology cost and three exact speedups. Retrieve the contracts through the PressureFlow architecture and configuration pages."
+    },
+    {
+      "path": "audits/2026-11-06-stress-canvas.md",
+      "reason": "Dated #406 branch evidence for the stress-canvas start, box stamps with merged construction rectangles, the distinct-core capacity correction and the per-tick MicroScenario summary copy. Retrieve the contracts through the configuration, capacity and player-control pages."
+    },
+    {
+      "path": "audits/2026-11-06-workbench-pf-tick-cost.md",
+      "reason": "Dated #406 branch evidence for the workbench lock-step pacing defect, exact parallel PressureFlow head preparation and the opt-in fine-core geometry. Retrieve the contract through the threading and PressureFlow architecture pages."
+    },
+    {
+      "path": "architecture/in-tools-gameplay-admission.md",
+      "reason": "Planned #361 renewed current-main admission design, not implemented gameplay. Excluded from ordinary Current behavior retrieval."
+    },
+    {
+      "path": "operations/in-tools-fixtures-and-playtest.md",
+      "reason": "Six unexecuted #361 v2 fixture concepts. They remain Planned/NOT_RUN and are not gameplay acceptance evidence."
+    },
+    {
+      "path": "audits/2026-11-07-in-tools-361-source-authority-renewal.md",
+      "reason": "Dated #404 A01 and #508 current-main source lock evidence. Source admission does not qualify new Windows/native runtime or human gameplay."
+    },
+    {
+      "path": "audits/2026-11-09-in-tools-361-workbench-equipment.md",
+      "reason": "Dated #361 Draft-branch Windows/WSL Linux evidence for the workbench liquid equipment. Retrieve the contract through the workbench liquid equipment system page; hosted CI and human acceptance remain open."
+    },
+    {
+      "path": "operations/workbench-water-lab.md",
+      "reason": "Draft-only PR #661 integrated Water Lab UI research. This is a stacked unmerged UI candidate, not accepted Workbench behavior; retrieve current Wave Flow semantics through the existing canonical evaluation guide until owner acceptance."
+    },
+    {
+      "path": "audits/2026-11-20-workbench-actor-composition.md",
+      "reason": "Dated WB-ACTOR-COMPOSE-001 source/runtime qualification, failures and owner acceptance boundaries. Retrieve current candidate capabilities through the composition contract and owner procedure."
+    },
+    {
+      "path": "research/gentek-showcase-megatruss-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-showcase-cathedral-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-showcase-megablock-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-metabolist-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "operations/gentek-interlaced-viaduct.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "operations/gentek-rosework-showcase.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-interlock-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-suspended-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "operations/gentek-showcase-integration-001.md",
+      "reason": "Draft/HOLD Gentek research/evidence on unmerged #624/#663–#671 branches; explicit retrieval via the integration record only, not accepted-main runtime authority."
+    },
+    {
+      "path": "research/gentek-80-integration-001.md",
+      "reason": "Draft/HOLD integration source reconciliation and dated qualification; not accepted-main or merge authority."
+    },
+    {
+      "path": "research/ambient-001/authoring-ledger.md",
+      "reason": "Dated AMBIENT-001 Draft/HOLD source and qualification evidence; current module and owner answers belong to systems/ambient-actors.md and operations/ambient-workbench.md. Read directly for explicit evidence review."
+    },
+    {
+      "path": "research/ambient-001/behaviour-ledger.md",
+      "reason": "Dated AMBIENT-001 Draft/HOLD source and qualification evidence; current module and owner answers belong to systems/ambient-actors.md and operations/ambient-workbench.md. Read directly for explicit evidence review."
+    },
+    {
+      "path": "research/ambient-001/mission-ledger.md",
+      "reason": "Dated AMBIENT-001 Draft/HOLD source and qualification evidence; current module and owner answers belong to systems/ambient-actors.md and operations/ambient-workbench.md. Read directly for explicit evidence review."
+    },
+    {
+      "path": "research/ambient-001/perception-ledger.md",
+      "reason": "Dated AMBIENT-001 Draft/HOLD source and qualification evidence; current module and owner answers belong to systems/ambient-actors.md and operations/ambient-workbench.md. Read directly for explicit evidence review."
+    },
+    {
+      "path": "research/ambient-002/mission-ledger.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/behaviour-ledger.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/perception-ledger.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/authoring-ledger.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/decision-packet.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/integration-ledger.md",
+      "reason": "Dated AMBIENT-002 Draft/HOLD source, experiments and qualification evidence. Read directly for explicit evidence review; canonical configuration and ownership answers belong to systems/ambient-living-inhabitants.md and operations/ambient-living-workbench.md."
+    },
+    {
+      "path": "research/ambient-002/independent-science-review.md",
+      "reason": "Dated independent AMBIENT-002 source, apparatus and preflight review; inspect directly for scientific evidence. It does not establish accepted-main behavior or complete platform/gameplay qualification."
+    },
+    {
+      "path": "research/ambient-002/recovery-negative-review.md",
+      "reason": "Dated independent review of canonical 83a3 physical obstacle oscillation and a copied-value reproduction. Read directly for the retained negative evidence and bounded correction proposal; it does not qualify a later recovery implementation."
+    },
+    {
+      "path": "research/ambient-002/curiosity-preregistration.md",
+      "reason": "Dated preregistration for a supplementary one-trait physical contrast. Read directly for experiment design and source scope; it is not accepted application behavior or a completed result."
+    },
+    {
+      "path": "research/ambient-002/curiosity-results.md",
+      "reason": "Dated six-episode curiosity-only physical contrast and retained novelty-grid limitation. Read directly for source-bound evidence; it does not establish universal personality effects or owner acceptance."
+    },
+    {
+      "path": "research/ambient-002/evidence/full83a3-independent/independent-review.md",
+      "reason": "Dated independent review of the retained AMBIENT-002 83a physical baseline. Read directly for original evidence; later application qualification is recorded separately."
+    },
+    {
+      "path": "research/ambient-002/evidence/native-thin-a725/README.md",
+      "reason": "Dated actual-native thin-patch perception probe, costs and incomplete-coverage counterexample. Read directly for experiment scope; it is not a production performance guarantee."
+    },
+    {
+      "path": "research/ambient-002/evidence/local-83a-complete/README.md",
+      "reason": "Reconstruction instructions for exact retained baseline evidence bytes. Read directly for evidence custody; it does not qualify the later application."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-83a-independent/scientific-findings.md",
+      "reason": "Dated source-bound hosted baseline science and negative outcomes. Read directly for explicit comparative review; it is not the final application result."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-a725-independent/scientific-findings.md",
+      "reason": "Dated final application physical science, paired ablations, elapsed costs and retained counterexamples. Read directly for evidence review; owner acceptance and hardware playfeel remain separate."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-a725-complete/README.md",
+      "reason": "Reconstruction instructions and hashes for the exact complete final Linux evidence artifact. Read directly for durable raw-trace custody."
+    },
+    {
+      "path": "research/ambient-002/graphical-watch-review.md",
+      "reason": "Dated sustained native Workbench observation with separately identified observer and frozen application. Read directly for actual sampled graphics, behavior and presentation limits; it is not physical Windows/NVIDIA acceptance."
+    },
+    {
+      "path": "research/ambient-002/evidence/sustained-2eea3dbb/README.md",
+      "reason": "Restoration and source identities for the original a725/2ee sustained graphical observation, including the retained home-rest recharge mismatch. Read directly for dated evidence; later corrections have separate qualifications."
+    },
+    {
+      "path": "research/ambient-002/home-recharge-observation.md",
+      "reason": "Dated source-bound ordinary Workbench confirmation of selected-home-rest recharge, with original graphics and retained limits. Read directly for evidence; it is not physical Windows/NVIDIA acceptance."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-50c6-independent/scientific-findings.md",
+      "reason": "Dated final50c6 source-bound physical programme, original evidence and comparison. Read directly for explicit scientific review; it does not establish owner hardware acceptance or change canonical runtime contracts."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-50c6-independent/old-to-new-comparison.md",
+      "reason": "Dated final50c6 source-bound physical programme, original evidence and comparison. Read directly for explicit scientific review; it does not establish owner hardware acceptance or change canonical runtime contracts."
+    },
+    {
+      "path": "research/ambient-002/evidence/hosted-50c6-complete/README.md",
+      "reason": "Dated final50c6 source-bound physical programme, original evidence and comparison. Read directly for explicit scientific review; it does not establish owner hardware acceptance or change canonical runtime contracts."
+    },
+    {
+      "path": "operations/gentek80-physical-owner-acceptance.md",
+      "reason": "Draft/HOLD current-mainline offline Windows owner evaluation and physical acceptance tooling. Hosted CI is not physical Windows 11/NVIDIA approval; the page must not become accepted-main runtime guidance until owner qualification."
+    },
+    {
+      "path": "research/pixeltanks-genesis-001/equipment-qualification.md",
+      "reason": "Dated exact-source PIXELTANKS-GENESIS-001 Linux and Windows equipment qualification, retained failures and acceptance limits. Read directly through the canonical equipment contract or programme for evidence review; it does not establish later-source qualification, sealed evaluator acceptance or owner hardware approval."
+    },
+    {
+      "path": "audits/2026-11-30-pixeltanks-observer-restoration-transition.md",
+      "reason": "Dated PixelTanks protected-source transition and observer restoration review, with exact retained source ancestry and compatibility boundaries. Read explicitly for source admission evidence; current ownership and continuation behavior belong to the PixelTanks systems and terrain contracts."
+    },
+    {
+      "path": "audits/2026-11-30-pixeltanks-terrain-review.md",
+      "reason": "Dated source-bound PixelTanks native terrain, cargo, hydromechanics and observer review. Original Linux/Windows results and failed experiment retain their tested source; current material contracts and programme disposition remain separately retrievable."
+    },
+    {
+      "path": "audits/2026-12-01-pixeltanks-observation.md",
+      "reason": "Dated PixelTanks Windows process-tree observation repair and hosted rendering measurement scope. Read explicitly for observer validation; console-parent measurements and hosted throughput are not owner-device performance acceptance."
+    },
+    {
+      "path": "audits/2026-12-01-pixeltanks-genesis.md",
+      "reason": "Dated PIXELTANKS-GENESIS-001 integration closeout, exact source/platform qualification and evaluator custody. Read explicitly for evidence and final Draft/HOLD disposition; the canonical programme, subsystem contracts and owner guide remain current-answer routes, and physical Windows acceptance remains a separate owner action."
+    },
+    {
+      "path": "research/track-lab-001/articulated-repeatability-audit.md",
+      "reason": "Dated TRACK-LAB-001 local-versus-hosted repeatability discrepancy audit; explicitly linked from the mission evidence record, with sampled repeatability and unresolved cross-host cause kept separate."
+    },
+    {
+      "path": "research/track-lab-001/mission.md",
+      "reason": "Dated TRACK-LAB-001 Draft/HOLD experiment and delivery record; explicitly linked from the canonical track laboratory, with source/platform evidence and owner acceptance kept separate."
+    },
+    {
+      "path": "research/track-lab-001/raycast.md",
+      "reason": "Dated TRACK-LAB-001 raycast mechanism evidence; explicitly linked from the canonical track laboratory and mission record, not accepted production authority."
+    },
+    {
+      "path": "research/track-lab-001/wheels.md",
+      "reason": "Dated TRACK-LAB-001 wheel and bogie mechanism evidence; explicitly linked from the canonical track laboratory and mission record, not accepted production authority."
+    },
+    {
+      "path": "research/track-lab-001/continuous-articulated.md",
+      "reason": "Dated TRACK-LAB-001 continuous and articulated mechanism evidence, including negative reference specimens; explicitly linked from the canonical track laboratory and mission record."
+    },
+    {
+      "path": "research/machinery-lab-001/final-qualification.md",
+      "reason": "Exact-source MACHINERY-LAB-001 cloud evidence snapshot for b5c04e0 and run46567223558, explicitly linked from the indexed decision packet and operator guide. Read directly for this cohort; canonical machinery contracts, controls and comparative recommendations remain in the indexed current documents. Draft/HOLD, not production or physical-owner acceptance."
+    },
+    {
+      "path": "research/pixeltanks-mechanogenesis-preflight-001/README.md",
+      "reason": "Dated integration-preparation record for #841; source reconciliation and contact projection, not combined runtime qualification or owner acceptance."
+    }
+  ],
+  "integration_note": "Retains scene, generation, actor, sampled and physical actor-usable, Thunderbowl, physical-actor and presentation routes; historical questions remain separately scoped. Deepworks routes cover full-size four-plane exhibitions, independent native source schedules and parameterized depth dimensions; its dated audit remains explicitly scoped. Player playground adds seven human movement presets, native material-field authority and circular-wheel approximation routes; dated execution remains separately scoped. GEN-003 typed-spatial and operator-reference routes from main are retained alongside player playground routes. GEN-004 hierarchy and ADR-013 canonical routes coexist with the player and GEN-003 routes; both GEN-004 and player completion audits remain explicitly excluded from ordinary retrieval. The accepted main #246 native prepared-setup, normalization, typed receipt and exact quantity contract is an explicit Current route. Its earlier local checkpoint and final accepted source/platform audit remain excluded from default retrieval; native-v1 full-host qualification and #202 ownership remain explicit. The #201 optimization contract is an explicit branch-Current route; its dated evidence remains separately scoped, with historical execution1/2 and current execution3, actual host/platform gates and no universal speedup kept explicit. The combined #212 source also retains the IN canonical route and separately qualified standalone adapter evidence; fresh combined-source proof is required before publication. The #202 canonical host extensions and separately excluded dated UI/actor/observation/Tower/Water Feel records are retained; earlier application/runtime seals are not relabelled as combined-source qualification. The native CYSD thermal preparation API and LCB-CYSD-PREP-01 are retained with ordinary importer/host and final qualification still open. Moving-mask repair and LCB-MASK-GAS-01 are retained. Historical pressure LCB10/LCB11 aliases remain under the existing LCB-MAIN-ACCEPTANCE-01/LCB-PRESSURE-OPT-01 IDs with exact query wording; all current source requires fresh matching publication. The bounded ordinary synchronous four-demo recipe route and LCB-ORDINARY-DEMO-01 are additive; its dated proof remains excluded and source-qualified, with imported labels, healthy-World recovery and remaining constructors/platforms explicit. Authored synchronous Physics Pit and LCB-SYNC-BODY-01 are additive routes; their local Windows proof is separately excluded and does not qualify actual Wasm/visual, other physical constructors, same-policy quarantine recovery or final publication. Synchronous supported-body Water Feel and LCB-SYNC-WATER-BODY-01 are additive current routes with separately excluded local Windows evidence; actual native family readback supersedes older label-only PhysicsPit coverage without rewriting its hashes or claiming final source-matched/Web acceptance. Final application union and LCB-HOST-UNION-01 add exact immutable default namespaces, both whole-cell future-source refusals and strict Water005/native-Web functional evidence; dated integration results remain excluded and publication/browser/scientific gates stay separate. The separate actual common-Water Web record qualifies source4948 terminal functional execution on both profiles; ordinary visual/manual/body-bearing browser and final desktop publication remain separate. Post-publication identity regressions now test actual manifest/path equality in either artifact state while preserving full-host/module/script qualification; original publication and failed Linux evidence remain source-bound. All151 query strings and other150 question objects remain unchanged; only the existing UNION fact is appended. Corrected Appdc2 Trial consumption retains incoming151 question objects plus the separate Trial question/frozen32. Combined historical535 now has six changed entries and six new Trial paths/current541; actual engine proofs remain scoped to ad3 and the App correction overlay. The 2026-11-03 #359 checkpoint supersedes former pending-merge availability claims: four families and App/Trial/PLAY integration are landed at 89020b9e; comparison fairness, full-host profiling and human acceptance remain separate. Eight additive reassessment questions exercise material admission, IN limits, actual worker counts, scenario reuse and parked PR ownership; frozen32 and existing157 challenge objects are unchanged. The 2026-11-04 MAT354 Phase A route records merged shadow foundation7ef4856e and tests/tooling/documentation-only admission. Separate dated registration, findings and correction design remain excluded. Eight additive MAT354 questions preserve frozen32 and challenge157; no production implementation, final campaign or unexecuted platform pass follows from this navigation update. PIXELTANKS-GENESIS-001 retains the canonical programme, mechanical, mobility, equipment, terrain and owner-evaluation routes in current retrieval with explicit Draft/HOLD scope. Dated machinery qualification, native restoration review, resource observation and mission closeout records are excluded from ordinary answers and linked for explicit evidence review; they do not imply later-source or physical owner acceptance.",
+  "historical-isolation": {
+    "policy": "historical-isolation-v1",
+    "excluded-prefixes": [
+      "history/",
+      "audits/"
+    ],
+    "opt-in-manifest": "history/engineering/retrieval-corpus.json",
+    "link-expansion": false,
+    "chunk-authority-required": true,
+    "external-caches": "Rebuild with policy and authority metadata; the repository evaluator reads no persistent cache."
+  }
+}

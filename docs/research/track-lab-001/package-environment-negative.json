@@ -1,0 +1,45 @@
+{
+  "schema": "cybersand-track-package-environment-negative-v1",
+  "source_sha": "7f36e9a24887308b05d267a475794eab9ab88d8f",
+  "run_id": 46564175998,
+  "job_id": 142358847250,
+  "artifact_id": 15447293548,
+  "platform": "Windows hosted",
+  "qualification": {
+    "focused_suites": 7,
+    "campaign_reports": 10,
+    "rendered_architectures": 5,
+    "portable_package_qualified": false
+  },
+  "failure_boundary": "Existing VC runtime stager invoked through PowerShell 7 -> Python -> Windows PowerShell 5.1",
+  "process": {
+    "command": [
+      "powershell.exe",
+      "-NoLogo",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "D:\\a\\cybersand\\cybersand\\tools\\ci\\stage_windows_vc_runtime.ps1",
+      "-Output",
+      "D:\\a\\_temp\\track-lab-work\\vc-runtime",
+      "-License",
+      "D:\\a\\_temp\\track-lab-work\\microsoft-licenses\\Visual-C-Runtime.docx",
+      "-DeveloperLicense",
+      "D:\\a\\_temp\\track-lab-work\\microsoft-licenses\\Visual-Studio.docx"
+    ],
+    "cwd": "D:\\a\\_temp\\track-lab-work",
+    "errors": [],
+    "exit_code": 1,
+    "log": "D:\\a\\_temp\\track-lab-evidence\\stage-vc-runtime.log",
+    "log_sha256": "5d4cb157c60b23b8046a3647c5a1165768c030d97da182e344b6a080e2506ae4",
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "wall_seconds": 5.547
+  },
+  "log": "D:\\a\\cybersand\\cybersand\\tools\\ci\\stage_windows_vc_runtime.ps1 : The term 'Get-FileHash' is not recognized as the name \nof a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, \nverify that the path is correct and try again.\n    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [stage_windows_vc_runtime.ps1], CommandNotFoundExc \n   eption\n    + FullyQualifiedErrorId : CommandNotFoundException,stage_windows_vc_runtime.ps1\n \n",
+  "documented_cause": "Inherited PowerShell 7 PSModulePath can select incompatible Utility modules in Windows PowerShell launched through an intermediate process.",
+  "documentation": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-7.6",
+  "correction": "Remove PSModulePath only from the child process environment; generated CMD uses setlocal and clears PSModulePath before Windows PowerShell. Runtime, existing VC stager and signature checks unchanged.",
+  "corrected_native_qualification": "pending next hosted run"
+}

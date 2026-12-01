@@ -1,0 +1,157 @@
+name: Documentation and provenance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  consistency:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: workspace/source
+    steps:
+      - name: Check out pinned companion workspace documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 6a58311982941b75f46e22109a0829e5acb83c7e
+          path: workspace
+      - name: Check out current source and complete audited history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: workspace/source
+          lfs: true
+          fetch-depth: 0
+      - name: Validate active CI provider policy
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_ci_provider_policy.py
+      - name: Test CI provider policy checker
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/ci -p test_ci_provider_policy.py
+      - name: Validate Actions syntax with pinned actionlint
+        timeout-minutes: 10
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 60 --max-time 300 \
+            -o "$RUNNER_TEMP/actionlint.tar.gz" \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/actionlint" actionlint
+          "$RUNNER_TEMP/actionlint/actionlint" -shellcheck='' -pyflakes=''
+      - name: Audit workflow inventory and scheduling policies
+        timeout-minutes: 10
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ci-audit"
+          "$RUNNER_TEMP/ci-audit/bin/python" -m pip install --require-hashes -r tools/requirements-ci-audit.txt
+          "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/test_ci_scheduling_policy.py
+          "$RUNNER_TEMP/ci-audit/bin/python" tools/ci/check_ci_scheduling_policy.py --output build/ci-workflow-inventory.json
+          python3 tools/ci/test_ci_run_metrics.py
+      - name: Retain machine-readable workflow inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-workflow-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/ci-workflow-inventory.json
+          if-no-files-found: error
+          retention-days: 90
+      # CI-OPT-002: reject invalid docs or stale runtime identity before native
+      # compilation, preserving the original materialization and Draft policy.
+      - name: Validate current documentation
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_docs.py
+      - name: Validate dependency pins and published runtime provenance
+        if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_repository.py --require-materialized
+      - name: Verify read-only CI coordination and publication custody contracts
+        timeout-minutes: 10
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_ci_campaign_status.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_publication_custody.py
+      - name: Verify soliding object reuse and original compiler contracts
+        run: |
+          command -v g++
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_soliding_build_inventory.py --output build/soliding-build-inventory.json
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_soliding_build_reuse.py
+      - name: Retain soliding build contract evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: soliding-build-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/soliding-build-inventory.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Check LCB capability matrix is source-derived
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/derive_capability_matrix.py --check
+      - name: Check LCB policy wire/hash contract vectors
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/policy_contract.py --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lcb -p test_policy_contract.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/native_policy_artifacts.py --check
+      - name: Check native LCB setup and run receipt canonical vectors
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/water_normalization_contract.py --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/liquid_run_receipt_contract.py --check
+      - name: Check material catalogue shadow compatibility
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compiler.py --check
+          # Aggregate suite compiles and executes multiple independent native Worlds.
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py'
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/check_native_parity.py --output build/material-catalogue/native-parity.json
+      - name: Check LCB scenario definitions and registry are source-derived
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/scenario_catalogue.py --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py build --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --version v2 --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --version v3 --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --version v4 --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --version v5 --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/lcb_registry.py reledger --version v6 --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lcb -p test_lcb_registry.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/lcb/physics_contracts.py --check
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lcb -p test_inertial_contract.py
+      - name: Verify retained M11 records against their audited Git revision
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/check_m11_consistency.py
+      - name: Test validation failure contracts
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/ci -p test_validation_contracts.py
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/ci/test_native_dependency_root.py
+      - name: Test soliding evidence integrity contracts
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/experiments -p test_soliding_baseline_reduction.py
+      - name: Test coupled-lockstep evidence reducer contracts
+        run: timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 -m unittest discover -s tools/lockstep -p test_reduce_coupling_lockstep.py
+      - name: Evaluate current retrieval routes
+        id: retrieval
+        run: |
+          mkdir -p build/retrieval
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --output build/retrieval/frozen.json
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/retrieval/challenges.json
+      - name: Validate Git LFS objects and whitespace
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" git lfs fsck
+          git diff --check HEAD
+      - name: Retain retrieval evidence
+        if: always() && steps.retrieval.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: retrieval-${{ github.run_id }}
+          path: workspace/source/build/retrieval/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain material catalogue parity evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: material-catalogue-parity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workspace/source/build/material-catalogue/
+          if-no-files-found: ignore
+          retention-days: 90

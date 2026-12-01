@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "mission": "TRACK-LAB-001",
+  "date_utc": "2026-12-01",
+  "disposition": "Research / Draft-HOLD",
+  "platform": "Linux x86_64 cloud host",
+  "custody": {
+    "report_origin": "Complete JSON report reconstructed from retained execution-tool output after executor became unavailable. No omitted values were inferred.",
+    "original_local_json": "/tmp/track-lab-raycast-qualified.json",
+    "source_recovery": "Test reconstructed from published source and retained edits; SHA256 exactly matches the hash measured before executor outage.",
+    "complete_original_file_bytes_available": false,
+    "source_revision_base": "7b507379c0a2ca70b4169bfa1c997a131901fabd"
+  },
+  "source_files": {
+    "godot/track_lab/models/raycast_track.gd": {
+      "sha256": "7efe8d055407a56b7810362d2f77b7946d7535c4844e913d6d344e88fcd7f34b",
+      "git_blob": "f1285f7974ea1fea525a2411e5a9e4d3da9709d8"
+    },
+    "godot/track_lab/tests/test_raycast_track.gd": {
+      "sha256": "f982bdd2f669d87b89ec9f939048ac34f86734cdedbc1e27804859718fda7ae5",
+      "git_blob": "e17b446a91792739e331b4d3fa965203291d1878"
+    },
+    "godot/scripts/rapier_physics_bridge.gd": {
+      "sha256": "1757daa7dd0038462f720d6c30c0e7d26bd37f943879310f200633139f4ad4b3",
+      "git_blob": "c92d89ae454879565e5ab42ece704cd336e6aa9c"
+    }
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "rapier_version": "0.35.2",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+    "native_cell_world_used": false
+  },
+  "command": "TRACK_LAB_RAYCAST_REPORT=<output.json> <pinned Godot 4.7> --headless --path godot --script res://track_lab/tests/test_raycast_track.gd",
+  "timeout_seconds": 120,
+  "qualified_report": {
+    "backend": "Rapier2D",
+    "checks": 79,
+    "failures": [],
+    "godot": {
+      "build": "official",
+      "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+      "hex": 263936,
+      "major": 4,
+      "minor": 7,
+      "patch": 0,
+      "status": "stable",
+      "string": "4.7-stable (official)",
+      "timestamp": 0
+    },
+    "model": "raycast",
+    "physical_owner_qualification": false,
+    "rows": [
+      {
+        "braked_diagnostics": {
+          "belt_speed_source": "virtual_command",
+          "contact_stations": 4,
+          "damaged_suspension": -1,
+          "damping_velocity_source": "successive_rigid_poses",
+          "drive_power_bound_used": 0,
+          "fault": "",
+          "footprint_rows": 8,
+          "grip_scale": 1,
+          "lost_wheel": -1,
+          "model": "raycast",
+          "normal_load_source": "unilateral_spring_estimate",
+          "normal_rejections": 0,
+          "pose_velocity": "(0.0, 0.0)",
+          "ray_count": 4,
+          "side_profile_yaw_supported": false,
+          "sleep_source": "pose_quiescence_and_force_balance",
+          "suspension_saturated": 0,
+          "track_thrown": false,
+          "wake_requested": false,
+          "maximum_slip": 0.0000376827083528042,
+          "normal_load": 935.711675018072,
+          "quiet_ticks": 51,
+          "raw_velocity": "(0.003057, 0.974551)",
+          "sleeping_before": false,
+          "traction_absolute": 0.222985597327352,
+          "traction_applied": 0.222985597327352
+        },
+        "braked_velocity": "(0.003673, 0.97454)",
+        "driven_position": "(246.8423, 168.1267)",
+        "last_position": "(96.38342, 245.1686)",
+        "maximum_traction_fraction": 0.0181223469640219,
+        "settled_diagnostics": {
+          "belt_speed_source": "virtual_command",
+          "contact_stations": 4,
+          "damaged_suspension": -1,
+          "damping_velocity_source": "successive_rigid_poses",
+          "drive_power_bound_used": 0,
+          "fault": "",
+          "footprint_rows": 8,
+          "grip_scale": 1,
+          "lost_wheel": -1,
+          "model": "raycast",
+          "normal_load_source": "unilateral_spring_estimate",
+          "normal_rejections": 0,
+          "pose_velocity": "(0.0, 0.0)",
+          "ray_count": 4,
+          "side_profile_yaw_supported": false,
+          "sleep_source": "pose_quiescence_and_force_balance",
+          "suspension_saturated": 0,
+          "track_thrown": false,
+          "wake_requested": false,
+          "maximum_slip": 0,
+          "normal_load": 935.711669921875,
+          "quiet_ticks": 628,
+          "raw_velocity": "(0.0, 0.0)",
+          "sleeping_before": true,
+          "traction_absolute": 0,
+          "traction_applied": 0
+        },
+        "settled_position": "(100.0, 168.1266)",
+        "settled_velocity": "(0.0, 0.0)",
+        "specimen": "flat_damage_sleep"
+      },
+      {
+        "distance_cells": 3.58712768554688,
+        "input": 0.02,
+        "specimen": "crawl",
+        "speed_cells_per_second": 0.915421843528748,
+        "ticks": 240
+      },
+      {
+        "normal_load": 0,
+        "rejected_rays": 4,
+        "specimen": "wall"
+      },
+      {
+        "normal_load": 0,
+        "rejected_rays": 4,
+        "specimen": "ceiling"
+      },
+      {
+        "angular_momentum_residual": 0.000244140625,
+        "dynamic_footprints": 8,
+        "linear_momentum_residual": 9.83024960987677e-7,
+        "specimen": "dynamic_support"
+      },
+      {
+        "drift_cells": 0,
+        "hold_ticks": 600,
+        "last_velocity": "(-29.2886, 3.903174)",
+        "neutral_descent_cells": 29.9518127441406,
+        "slope": 0.1,
+        "specimen": "gentle_slope_hold"
+      },
+      {
+        "distance_cells": 0,
+        "hull_contacts": 0,
+        "hull_y": 175.00065612793,
+        "peak_landing_contacts": 2,
+        "ray_contacts": 0,
+        "ray_spacing_cells": 10,
+        "specimen": "negative_thin_ledge_alias",
+        "traversed": false,
+        "width_cells": 2
+      },
+      {
+        "final_x": 387.344451904297,
+        "final_y": 168.126571655273,
+        "input": 0.7,
+        "maximum_slip": 0.00254646443432149,
+        "raw_velocity": "(32.06363, 0.974997)",
+        "specimen": "step_clearance",
+        "step_height_cells": 4,
+        "ticks": 600,
+        "traversed": true
+      },
+      {
+        "final_x": 139.826889038086,
+        "final_y": 168.134948730469,
+        "input": 0.7,
+        "maximum_slip": 0.999995478260333,
+        "raw_velocity": "(-0.000084, 0.973644)",
+        "specimen": "step_clearance",
+        "step_height_cells": 12,
+        "ticks": 600,
+        "traversed": false
+      },
+      {
+        "final_x": 139.826950073242,
+        "final_y": 168.134948730469,
+        "input": 0.7,
+        "maximum_slip": 0.999996755775682,
+        "raw_velocity": "(-0.000062, 0.974381)",
+        "specimen": "step_clearance",
+        "step_height_cells": 20,
+        "ticks": 600,
+        "traversed": false
+      }
+    ],
+    "schema_version": 1,
+    "ticks": 7928
+  },
+  "development_evidence_scope": "Preserved original failures from complete retained tool reports. Full test-source identities were not frozen for the first two development variants. Their ticks field omitted four isolated manual steps; final qualified counter includes them.",
+  "development_reports": [
+    {
+      "id": "endpoint_velocity_damping_and_brake_failure",
+      "model_sha256": "92f04301e102469bd4d0c5f5c944c69549d2882229b0f432b96eb582dcf284bc",
+      "report": {
+        "backend": "Rapier2D",
+        "checks": 55,
+        "failures": [
+          "spring-damper converges to rest",
+          "force-balanced quiescence reaches actual sleeping body",
+          "bounded braking stops real motion",
+          "bounded static brake holds actual gentle slope"
+        ],
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "model": "raycast",
+        "physical_owner_qualification": false,
+        "rows": [
+          {
+            "braked_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "explicit_force_balance_quiescence",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0.663083910942078,
+              "normal_load": 935.707612991333,
+              "quiet_ticks": 0,
+              "sleeping_before": false,
+              "traction_absolute": 220,
+              "traction_applied": 220
+            },
+            "braked_velocity": "(0.286728, 0.974578)",
+            "driven_position": "(246.8558, 167.985)",
+            "last_position": "(97.39709, 245.9774)",
+            "maximum_traction_fraction": 0.0181053156066949,
+            "settled_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "explicit_force_balance_quiescence",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0,
+              "normal_load": 935.707672119141,
+              "quiet_ticks": 0,
+              "sleeping_before": false,
+              "traction_absolute": 0,
+              "traction_applied": 0
+            },
+            "settled_position": "(100.0, 167.9849)",
+            "settled_velocity": "(0.0, 0.974288)",
+            "specimen": "flat_damage_sleep"
+          },
+          {
+            "distance_cells": 3.56564331054688,
+            "input": 0.02,
+            "specimen": "crawl",
+            "speed_cells_per_second": 0.915420532226562,
+            "ticks": 240
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "wall"
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "ceiling"
+          },
+          {
+            "angular_momentum_residual": 0,
+            "dynamic_footprints": 8,
+            "linear_momentum_residual": 9.83024960987677e-7,
+            "specimen": "dynamic_support"
+          },
+          {
+            "drift_cells": 0.773674249649048,
+            "hold_ticks": 600,
+            "last_velocity": "(-29.48071, 3.922355)",
+            "neutral_descent_cells": 30.35595703125,
+            "slope": 0.1,
+            "specimen": "gentle_slope_hold"
+          }
+        ],
+        "schema_version": 1,
+        "ticks": 4441
+      }
+    },
+    {
+      "id": "apply_force_equivalent_negative_control",
+      "report": {
+        "backend": "Rapier2D",
+        "checks": 55,
+        "failures": [
+          "spring-damper converges to rest",
+          "force-balanced quiescence reaches actual sleeping body",
+          "bounded braking stops real motion",
+          "bounded static brake holds actual gentle slope"
+        ],
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "model": "raycast",
+        "physical_owner_qualification": false,
+        "rows": [
+          {
+            "braked_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "explicit_force_balance_quiescence",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0.663083910942078,
+              "normal_load": 935.707612991333,
+              "quiet_ticks": 0,
+              "sleeping_before": false,
+              "traction_absolute": 220,
+              "traction_applied": 220
+            },
+            "braked_velocity": "(0.286728, 0.974578)",
+            "driven_position": "(246.8558, 167.985)",
+            "last_position": "(97.39709, 245.9774)",
+            "maximum_traction_fraction": 0.0181053156066949,
+            "settled_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "explicit_force_balance_quiescence",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0,
+              "normal_load": 935.707672119141,
+              "quiet_ticks": 0,
+              "sleeping_before": false,
+              "traction_absolute": 0,
+              "traction_applied": 0
+            },
+            "settled_position": "(100.0, 167.9849)",
+            "settled_velocity": "(0.0, 0.974288)",
+            "specimen": "flat_damage_sleep"
+          },
+          {
+            "distance_cells": 3.56564331054688,
+            "input": 0.02,
+            "specimen": "crawl",
+            "speed_cells_per_second": 0.915420532226562,
+            "ticks": 240
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "wall"
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "ceiling"
+          },
+          {
+            "angular_momentum_residual": 0.000244140625,
+            "dynamic_footprints": 8,
+            "linear_momentum_residual": 9.83024960987677e-7,
+            "specimen": "dynamic_support"
+          },
+          {
+            "drift_cells": 0.773674249649048,
+            "hold_ticks": 600,
+            "last_velocity": "(-29.48071, 3.922355)",
+            "neutral_descent_cells": 30.35595703125,
+            "slope": 0.1,
+            "specimen": "gentle_slope_hold"
+          }
+        ],
+        "schema_version": 1,
+        "ticks": 4441
+      }
+    },
+    {
+      "id": "sleeping_contact_observer_failure",
+      "report": {
+        "backend": "Rapier2D",
+        "checks": 79,
+        "failures": [
+          "retained thin ledge has actual hull contact but no ray traction"
+        ],
+        "godot": {
+          "build": "official",
+          "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+          "hex": 263936,
+          "major": 4,
+          "minor": 7,
+          "patch": 0,
+          "status": "stable",
+          "string": "4.7-stable (official)",
+          "timestamp": 0
+        },
+        "model": "raycast",
+        "physical_owner_qualification": false,
+        "rows": [
+          {
+            "braked_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "damping_velocity_source": "successive_rigid_poses",
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "pose_velocity": "(0.0, 0.0)",
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "pose_quiescence_and_force_balance",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0.0000376827083528042,
+              "normal_load": 935.711675018072,
+              "quiet_ticks": 51,
+              "raw_velocity": "(0.003057, 0.974551)",
+              "sleeping_before": false,
+              "traction_absolute": 0.222985597327352,
+              "traction_applied": 0.222985597327352
+            },
+            "braked_velocity": "(0.003673, 0.97454)",
+            "driven_position": "(246.8423, 168.1267)",
+            "last_position": "(96.38342, 245.1686)",
+            "maximum_traction_fraction": 0.0181223469640219,
+            "settled_diagnostics": {
+              "belt_speed_source": "virtual_command",
+              "contact_stations": 4,
+              "damaged_suspension": -1,
+              "damping_velocity_source": "successive_rigid_poses",
+              "drive_power_bound_used": 0,
+              "fault": "",
+              "footprint_rows": 8,
+              "grip_scale": 1,
+              "lost_wheel": -1,
+              "model": "raycast",
+              "normal_load_source": "unilateral_spring_estimate",
+              "normal_rejections": 0,
+              "pose_velocity": "(0.0, 0.0)",
+              "ray_count": 4,
+              "side_profile_yaw_supported": false,
+              "sleep_source": "pose_quiescence_and_force_balance",
+              "suspension_saturated": 0,
+              "track_thrown": false,
+              "wake_requested": false,
+              "maximum_slip": 0,
+              "normal_load": 935.711669921875,
+              "quiet_ticks": 628,
+              "raw_velocity": "(0.0, 0.0)",
+              "sleeping_before": true,
+              "traction_absolute": 0,
+              "traction_applied": 0
+            },
+            "settled_position": "(100.0, 168.1266)",
+            "settled_velocity": "(0.0, 0.0)",
+            "specimen": "flat_damage_sleep"
+          },
+          {
+            "distance_cells": 3.58712768554688,
+            "input": 0.02,
+            "specimen": "crawl",
+            "speed_cells_per_second": 0.915421843528748,
+            "ticks": 240
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "wall"
+          },
+          {
+            "normal_load": 0,
+            "rejected_rays": 4,
+            "specimen": "ceiling"
+          },
+          {
+            "angular_momentum_residual": 0.000244140625,
+            "dynamic_footprints": 8,
+            "linear_momentum_residual": 9.83024960987677e-7,
+            "specimen": "dynamic_support"
+          },
+          {
+            "drift_cells": 0,
+            "hold_ticks": 600,
+            "last_velocity": "(-29.2886, 3.903174)",
+            "neutral_descent_cells": 29.9518127441406,
+            "slope": 0.1,
+            "specimen": "gentle_slope_hold"
+          },
+          {
+            "distance_cells": 0,
+            "hull_contacts": 0,
+            "hull_y": 175.00065612793,
+            "ray_contacts": 0,
+            "ray_spacing_cells": 10,
+            "specimen": "negative_thin_ledge_alias",
+            "traversed": false,
+            "width_cells": 2
+          },
+          {
+            "final_x": 387.344451904297,
+            "final_y": 168.126571655273,
+            "input": 0.7,
+            "maximum_slip": 0.00254646443432149,
+            "raw_velocity": "(32.06363, 0.974997)",
+            "specimen": "step_clearance",
+            "step_height_cells": 4,
+            "ticks": 600,
+            "traversed": true
+          },
+          {
+            "final_x": 139.826889038086,
+            "final_y": 168.134948730469,
+            "input": 0.7,
+            "maximum_slip": 0.999995478260333,
+            "raw_velocity": "(-0.000084, 0.973644)",
+            "specimen": "step_clearance",
+            "step_height_cells": 12,
+            "ticks": 600,
+            "traversed": false
+          },
+          {
+            "final_x": 139.826950073242,
+            "final_y": 168.134948730469,
+            "input": 0.7,
+            "maximum_slip": 0.999996755775682,
+            "raw_velocity": "(-0.000062, 0.974381)",
+            "specimen": "step_clearance",
+            "step_height_cells": 20,
+            "ticks": 600,
+            "traversed": false
+          }
+        ],
+        "schema_version": 1,
+        "ticks": 7924
+      }
+    }
+  ],
+  "graphical_status": {
+    "initial_evaluator_sha256": "66c0ca0fe121b2d09d20c531f4d57f605ae5fa17580f56f4ce6a9f487b7ec2cc",
+    "headless_scene_startup": "passed 12 frames",
+    "headless_capture_attempt": "timed out after 20 seconds without frame_post_draw",
+    "successor_evaluator_git_blob": "71f7575c0af6689c489766b08440cca2187de638",
+    "successor_status": "UI admission/capture corrections await hosted qualification",
+    "physical_owner_qualification": false
+  }
+}

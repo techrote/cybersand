@@ -1,0 +1,109 @@
+{
+  "scope": "Local documentation and deterministic lexical retrieval checks after evidence persistence; not runtime qualification",
+  "inputs_before": {
+    "docs/reference/retrieval-corpus.json": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+    "docs/reference/retrieval-questions.json": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+    "docs/reference/retrieval-challenges.json": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+    "docs/reference/retrieval-questions-machinery-lab.json": "b788a44c726b9c7cd8f94896afca2ebe8123454dba8b1955957a2987506d5cfb",
+    "docs/systems/machinery-lab.md": "84865c18564da285d94f604785d57355b0ddb59d3a40d28bb006b8e4e853530f",
+    "docs/operations/machinery-lab.md": "80667e7668b3639fcff8dc467845958ca5aaf8988997bfda9cb30312f4725ac5",
+    "docs/research/machinery-lab-001/README.md": "95023cc7e5f3cd931838f59f90c23c1ef89fe35a4f5a77254d8fdfab18a325c6",
+    "docs/research/machinery-lab-001/comparative-evaluator.md": "7a193d9574ad83e72aed95aeff0c68f794a27b9352a4cec7436a8f1bafbe6e71"
+  },
+  "inputs_after": {
+    "docs/reference/retrieval-corpus.json": "9b20195538b2272e31f9e59216aaa8956a917a1b148afa3bab32282688d3e986",
+    "docs/reference/retrieval-questions.json": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+    "docs/reference/retrieval-challenges.json": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+    "docs/reference/retrieval-questions-machinery-lab.json": "b788a44c726b9c7cd8f94896afca2ebe8123454dba8b1955957a2987506d5cfb",
+    "docs/systems/machinery-lab.md": "84865c18564da285d94f604785d57355b0ddb59d3a40d28bb006b8e4e853530f",
+    "docs/operations/machinery-lab.md": "80667e7668b3639fcff8dc467845958ca5aaf8988997bfda9cb30312f4725ac5",
+    "docs/research/machinery-lab-001/README.md": "95023cc7e5f3cd931838f59f90c23c1ef89fe35a4f5a77254d8fdfab18a325c6",
+    "docs/research/machinery-lab-001/comparative-evaluator.md": "7a193d9574ad83e72aed95aeff0c68f794a27b9352a4cec7436a8f1bafbe6e71"
+  },
+  "inputs_changed_during_run": [],
+  "results": [
+    {
+      "name": "final-docs",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/ci/check_docs.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/retrieval-final/final-docs.json"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 1,
+      "wall_seconds": 1.448,
+      "log": "final-docs.log"
+    },
+    {
+      "name": "final-repository",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/ci/check_repository.py",
+        "--json",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/retrieval-final/final-repository.json"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 1,
+      "wall_seconds": 1.991,
+      "log": "final-repository.log"
+    },
+    {
+      "name": "final-frozen",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/docs/retrieval_eval.py",
+        "--output",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/retrieval-final/final-frozen.json"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.843,
+      "log": "final-frozen.log"
+    },
+    {
+      "name": "final-challenges",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/docs/retrieval_eval.py",
+        "--output",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/retrieval-final/final-challenges.json",
+        "--queries",
+        "docs/reference/retrieval-challenges.json"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 2.754,
+      "log": "final-challenges.log"
+    },
+    {
+      "name": "final-focused",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "tools/docs/retrieval_eval.py",
+        "--output",
+        "/workspace/scratch/14fa72afadf7/machinery-evidence/retrieval-final/final-focused.json",
+        "--queries",
+        "docs/reference/retrieval-questions-machinery-lab.json"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.64,
+      "log": "final-focused.log"
+    },
+    {
+      "name": "final-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.796,
+      "log": "final-whitespace.log"
+    }
+  ],
+  "m11_prior_receipt": "m11.json",
+  "historical_isolation_prior_log": "historical-isolation.log"
+}

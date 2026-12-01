@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "reviewed": "2026-11-28",
+  "scope": "Additive authored development questions for the convergence canonical page; not held-out evidence. Predecessor questions remain unchanged.",
+  "questions": [
+    {
+      "id": "PUBPRESMAIN-01",
+      "query": "Which PUBPRES architecture is selected for the ordinary mainline integration evaluator?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "The evaluator uses stock Godot 4.7 Safe rendering, Full two-slot material publication, Early physical delivery and all-worker native completion. Ordinary actors draw above material using physical owner poses.",
+        "Accepted main50e3bcb and owner-evaluated9f2127 retain distinct source roles; earlier rejected experimental defaults remain unselected."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-02",
+      "query": "What caused the measured spawn preparation cost and what does the transport cache retain?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "Repeated identical transport expansion is a measured local CPU cost; fresh pixels are not established as the cause of the owner observation.",
+        "One validated immutable profile and39529 integers/hash are retained; every call validates and changed profiles recompile. NoWorld, RID, owner or history is cached."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-03",
+      "query": "How does the A621 material-history comparison hold a submerged Barrel when the next native response is late?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "Exact same owner/geometry/World endpoints can be revalidated against current/previous material histories under24000-cell/2ms limits.",
+        "The original100ms proof deadline cannot renew and no extra physical step is admitted; legitimate occlusion/expiry still withhold."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-04",
+      "query": "Do hosted PUBPRES jobs or an explicit native overlay prove the delivered Windows application is physically accepted?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "An overlay is not production publication; four-path guarded publication and fresh remote bytes are independently verified.",
+        "The actual downloaded innerZIP and shipped launcher undergo independent extraction, feature, authored-reopen and collector qualification. HostedANGLE never provesTITANRTX scanout or owner acceptance."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-05",
+      "query": "How are RAMCACHE Strata and ObjectShard treated in PUBPRES mainline convergence?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "RAMCACHE andStrata accepted behavior is reconciled; the existing persistent host still refuses layeredStrata saves because its format owns onePlayWorld.",
+        "ObjectShard remains separate; a frozen read-only merge preview and handover do not establish combined-source compatibility."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-06",
+      "query": "Why did portable Windows Materials Lab compilation fail in a Unicode installation, and is the recovery evaluator qualified?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "The exact original compiler population contains ld; Unicode paths reproduce collect2 linker discovery failure with inherited GNU search overrides empty.",
+        "Copied GNU tools use verified per-process UTF-8 manifests; pinned LLVM LLD 23.1.0 and its bundled DLL/license closure avoid the remaining GNU BFD Unicode file-opening failure without an owner locale, installation or system PATH change.",
+        "Application a621611baeb6ff442954e402300c6e576b8a010c passed complete independent Windows extraction in run 46182063990, including actual Materials Lab compilation and fresh-process reopen; focused offline authoring is a separate passed gate.",
+        "The A621 package passed delivery gates and later showed actor strobing on the target machine. The owner authorized merge after the flicker fix. Incomplete general performance cohorts remain open."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "PUBPRESMAIN-07",
+      "query": "Why do running Actor Workshop parts blink in the A621 evaluator, and what controls actor visibility now?",
+      "canonical": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "facts": [
+        "A per-frame material scan deadline and rotating body order repeatedly withheld valid actors during ordinary play.",
+        "The approved ordinary overlay uses the installed physical actor owner for drawing, Follow and picking. Actors can be visible in front of material."
+      ],
+      "sources": [
+        "operations/pubpres-mainline-convergence.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}
