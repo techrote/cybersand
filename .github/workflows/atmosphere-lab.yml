@@ -1,0 +1,230 @@
+name: Atmosphere Lab cloud qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/atmosphere-lab.yml
+      - godot/scripts/atmosphere_lab/**
+      - godot/tests/atmosphere_lab/**
+      - godot/scenes/atmosphere_lab.tscn
+      - tools/atmosphere_lab/**
+      - docs/operations/atmosphere-lab-evaluation.md
+      - docs/systems/atmosphere-lab.md
+      - docs/research/atmosphere-lab/**
+      - docs/reference/retrieval-questions-atmosphere.json
+      - docs/reference/retrieval-corpus.json
+      - third_party/godot-runtime.lock.json
+      - tools/ci/run_windows_godot_regressions.py
+      - tools/world_art_evaluation_package.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atmosphere-lab-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: "1"
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: "false"
+  GODOT_SILENCE_ROOT_WARNING: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  linux:
+    name: Linux deterministic fields and rendered specimens
+    if: >-
+      github.head_ref == 'research/pixelflyers-atmosphere-lab-001' ||
+      github.ref == 'refs/heads/research/pixelflyers-atmosphere-lab-001'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out exact source head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          lfs: false
+      - name: Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install pinned PNG decoder
+        run: python -m pip install Pillow==13.0.0
+      - name: Provider policy and Python syntax
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          python -m compileall -q tools/atmosphere_lab
+      - name: Harness acceptance regressions
+        run: python -m unittest discover -s tools/atmosphere_lab -p 'test_*.py'
+      - name: Create external evidence directory
+        run: mkdir -p "$RUNNER_TEMP/atmosphere-work/evidence"
+      - name: Restore and verify pinned runtime
+        id: runtime
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$GITHUB_WORKSPACE/tools/atmosphere_lab/runtime.py" \
+            --platform linux --output runtime --github-env "$GITHUB_ENV" \
+            2>&1 | tee evidence/runtime-restore.log
+          cp runtime/ENGINE.json evidence/runtime-identity.json
+      - name: Qualify deterministic components and 18000-tick endurance
+        if: ${{ always() && steps.runtime.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$GITHUB_WORKSPACE/tools/atmosphere_lab/qualify.py" \
+            --godot "$ATMOSPHERE_GODOT" --output evidence/software --long-ticks 18000 \
+            2>&1 | tee evidence/software-command.log
+      - name: Install graphical capture dependencies
+        id: graphics
+        if: ${{ always() && steps.runtime.outcome == 'success' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libegl1
+      - name: Render all 13 specimens
+        if: ${{ always() && steps.runtime.outcome == 'success' && steps.graphics.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          xvfb-run -a -s "-screen 0 1600x1000x24" \
+            python "$GITHUB_WORKSPACE/tools/atmosphere_lab/capture.py" \
+            --godot "$ATMOSPHERE_GODOT" --output evidence/rendered \
+            2>&1 | tee evidence/render-command.log
+      - name: Focused atmospheric retrieval routes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/atmosphere-work/evidence"
+          python tools/docs/retrieval_eval.py \
+            --queries docs/reference/retrieval-questions-atmosphere.json \
+            --output "$RUNNER_TEMP/atmosphere-work/evidence/retrieval-atmosphere.json" \
+            2>&1 | tee "$RUNNER_TEMP/atmosphere-work/evidence/retrieval-command.log"
+          python - "$RUNNER_TEMP/atmosphere-work/evidence/retrieval-atmosphere.json" <<'PY'
+          import json, sys
+          summary = json.load(open(sys.argv[1], encoding="utf-8"))["summary"]
+          print(json.dumps(summary, sort_keys=True))
+          if summary["questions"] < 1 or summary["canonical_hit_at_k"] != summary["questions"]:
+              raise SystemExit("Every focused question must retrieve its canonical document within the top five")
+          PY
+      - name: Preserve Linux software evidence and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atmosphere-linux-software-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/atmosphere-work/evidence/software/
+            ${{ runner.temp }}/atmosphere-work/evidence/software-command.log
+            ${{ runner.temp }}/atmosphere-work/evidence/runtime-restore.log
+            ${{ runner.temp }}/atmosphere-work/evidence/runtime-identity.json
+            ${{ runner.temp }}/atmosphere-work/evidence/retrieval*
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve Linux actual rendering evidence and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atmosphere-linux-rendered-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/atmosphere-work/evidence/rendered/
+            ${{ runner.temp }}/atmosphere-work/evidence/render-command.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  windows:
+    name: Windows fields, rendering and extracted portable launcher
+    if: >-
+      github.head_ref == 'research/pixelflyers-atmosphere-lab-001' ||
+      github.ref == 'refs/heads/research/pixelflyers-atmosphere-lab-001'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out exact source head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          lfs: false
+      - name: Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install pinned PNG decoder
+        run: python -m pip install Pillow==13.0.0
+      - name: Provider policy and Python syntax
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m compileall -q tools/atmosphere_lab
+          exit $LASTEXITCODE
+      - name: Harness acceptance regressions
+        run: python -m unittest discover -s tools/atmosphere_lab -p 'test_*.py'
+      - name: Create external evidence directory
+        run: New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/atmosphere-work/evidence" | Out-Null
+      - name: Restore and verify pinned runtime
+        id: runtime
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$env:GITHUB_WORKSPACE/tools/atmosphere_lab/runtime.py" --platform windows --output runtime --github-env "$env:GITHUB_ENV" 2>&1 | Tee-Object evidence/runtime-restore.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          Copy-Item runtime/ENGINE.json evidence/runtime-identity.json
+      - name: Qualify deterministic components and 18000-tick endurance
+        if: ${{ always() && steps.runtime.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$env:GITHUB_WORKSPACE/tools/atmosphere_lab/qualify.py" --godot "$env:ATMOSPHERE_GODOT" --output evidence/software --long-ticks 18000 2>&1 | Tee-Object evidence/software-command.log
+          exit $LASTEXITCODE
+      - name: Render all 13 specimens on actual Windows renderer
+        if: ${{ always() && steps.runtime.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$env:GITHUB_WORKSPACE/tools/atmosphere_lab/capture.py" --godot "$env:ATMOSPHERE_GODOT" --output evidence/rendered 2>&1 | Tee-Object evidence/render-command.log
+          exit $LASTEXITCODE
+      - name: Package and qualify the actual extracted Windows launchers
+        if: ${{ always() && steps.runtime.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/atmosphere-work
+        run: |
+          python "$env:GITHUB_WORKSPACE/tools/atmosphere_lab/package.py" --runtime "$env:ATMOSPHERE_RUNTIME" --output packages --require-clean-source --qualify-launchers --evidence evidence/launcher 2>&1 | Tee-Object evidence/package-command.log
+          exit $LASTEXITCODE
+      - name: Preserve Windows software evidence and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atmosphere-windows-software-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/atmosphere-work/evidence/software/
+            ${{ runner.temp }}/atmosphere-work/evidence/software-command.log
+            ${{ runner.temp }}/atmosphere-work/evidence/runtime-restore.log
+            ${{ runner.temp }}/atmosphere-work/evidence/runtime-identity.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve Windows actual rendering evidence and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atmosphere-windows-rendered-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/atmosphere-work/evidence/rendered/
+            ${{ runner.temp }}/atmosphere-work/evidence/render-command.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve portable ZIP and launcher qualification, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atmosphere-windows-portable-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/atmosphere-work/packages/*.zip
+            ${{ runner.temp }}/atmosphere-work/packages/*.sha256
+            ${{ runner.temp }}/atmosphere-work/packages/package-receipt.json
+            ${{ runner.temp }}/atmosphere-work/evidence/launcher/*.json
+            ${{ runner.temp }}/atmosphere-work/evidence/launcher/*.log
+            ${{ runner.temp }}/atmosphere-work/evidence/package-command.log
+          if-no-files-found: warn
+          retention-days: 30
