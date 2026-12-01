@@ -19,6 +19,7 @@ var brief := {"objective":"","style":"","complexity":"balanced","variation":0.25
 var context: Dictionary = {}
 var policy: Dictionary = {}
 var compiled: Dictionary = {}
+var _admitted_executable_fingerprint := ""
 # Disclosure preparation is independent of an admitted proposal's immutable
 # capture. Only acknowledged stage readback advances execution_context.
 var proposal_context: Dictionary = {}
@@ -181,6 +182,8 @@ func _history(kind: String) -> void:
 
 func _publish() -> void:
 	if not is_instance_valid(view): return
+	var projection_current := _admitted_geometry_current() and preview.matches_compiled(compiled)
+	var source_current := not stale and _construction_current()
 	var changed := 0
 	var current_verified := false
 	for receipt: Dictionary in receipts:
@@ -189,8 +192,8 @@ func _publish() -> void:
 			changed += maxi(0,int(receipt.get("changed",0)))
 			current_verified = bool(receipt.get("verified",false))
 	var facts := {"request_dispatched":request_dispatched,"proposal_admitted":not compiled.is_empty(),
-		"preview_ready":bool(preview_result.get("ok",false)),"native_changed":changed,
-		"native_verified":current_verified}
+		"preview_ready":bool(preview_result.get("ok",false)) and projection_current and source_current,"native_changed":changed,
+		"native_verified":current_verified and source_current and projection_current}
 	view.set_request_state({"message":status,"busy":busy(),"can_stop":busy(),
 		"workflow":Workflow.presentation(workflow_state,facts),"model_request_count":model_request_count})
 	if compiled.is_empty(): return
@@ -205,20 +208,21 @@ func _publish() -> void:
 				and int(receipt.get("proposal_generation",-1)) == proposal_generation:
 			display.native_results.append(receipt.duplicate(true))
 	display.proposal_generation = proposal_generation
-	display.can_refresh = stage_index == 0 and not stale and not busy()
-	display.can_resolve = stage_index == 0 and not stale and not busy() and bool(preview_result.get("geometry_ok",false)) \
+	display.source_current = source_current
+	display.can_refresh = stage_index == 0 and not stale and not busy() and (preview_result.is_empty() or projection_current)
+	display.can_resolve = stage_index == 0 and not stale and not busy() and projection_current and bool(preview_result.get("geometry_ok",false)) \
 		and bool(compiled.get("requires_resolution",false))
 	display.approval_reason = "Finish or Stop the active operation." if busy() else \
-		("Source or constraints changed; inspect and revise." if stale else \
+		("Source, geometry or constraints changed; edit / revalidate locally against current context." if stale or not projection_current else \
 		("Resolve the listed owner decisions or accept them explicitly as assumptions." if bool(compiled.get("requires_resolution",false)) else \
 		("No native stage remains; use Undo/Redo or start a new proposal." if stage_index >= compiled.get("stages",[]).size() else \
 		("Prepare a conflict-free zero-write preview before approval." if not bool(preview_result.get("ok",false)) else ""))))
-	display.can_approve = not busy() and not _direct_pending() and not stale and bool(preview_result.get("ok",false)) \
+	display.can_approve = not busy() and not _direct_pending() and not stale and projection_current and bool(preview_result.get("ok",false)) \
 		and not bool(compiled.get("requires_resolution",true)) and stage_index < compiled.get("stages",[]).size()
 	display.can_review_plan = display.can_approve and compiled.get("stages",[]).size()-stage_index > 1 and workflow_mode in ["rapid","guided"]
 	display.sequence = plan_sequence.snapshot()
 	display.preview_inspection = _preview_inspection
-	display.can_stage_preview = not busy() and not stale and bool(preview_result.get("geometry_ok",false)) \
+	display.can_stage_preview = not busy() and not stale and projection_current and bool(preview_result.get("geometry_ok",false)) \
 		and preview.result.get("context_digest","") == compiled.get("context_digest","") and _construction_current()
 	display.can_skip = not busy() and not stale and stage_index < compiled.get("stages",[]).size()
 	view.set_proposal(display,lineage)
@@ -615,6 +619,10 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 		view.set_recovery(_recovery_text,str(candidate.error))
 		_refuse("proposal_compile",str(candidate.error)+" Edit and revalidate locally; the last admitted proposal is retained.")
 		return candidate
+	var candidate_fingerprint := PlanReview.executable_fingerprint(candidate)
+	if candidate_fingerprint.is_empty():
+		_refuse("proposal_executable_identity","The compiled proposal exceeds its immutable executable identity bound.")
+		return {"ok":false,"error":"The compiled proposal cannot be safely bound to its preview."}
 	var ticket := generation
 	_revoke_sequence("A newly admitted proposal requires a new finite-plan review.")
 	if ticket != generation: return {"ok":false,"error":"Proposal admission was cancelled; earlier geometry is retained."}
@@ -622,6 +630,7 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 		lineage.append({"label":"Revision %d · %s" % [lineage.size()+1,compiled.proposal.title],"snapshot":compiled.duplicate(true)})
 		if lineage.size() > MAX_REVISIONS: lineage.pop_front()
 	compiled = candidate
+	_admitted_executable_fingerprint = candidate_fingerprint
 	proposal_context = captured.duplicate(true)
 	proposal_policy = constraints.duplicate(true)
 	execution_context = proposal_context.duplicate(true)
@@ -637,6 +646,11 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 	panel.provider.log_event("collaboration_proposal",{"origin":origin,"compiled":_audit_proposal(candidate)})
 	if ticket != generation or revision != proposal_generation:
 		return {"ok":false,"error":"Proposal preparation was cancelled; admitted geometry remains available without preview or approval."}
+	if not _admitted_geometry_current():
+		stale = true
+		_clear_prediction("Executable geometry changed during proposal admission.")
+		_refuse("proposal_changed_during_admission","Geometry changed during admission. Revalidate the typed proposal locally before preparing a preview.")
+		return {"ok":false,"error":"The compiled geometry changed during admission; no preview or native approval was prepared."}
 	_publish_inspection()
 	refresh_preview()
 	return {"ok":true,"proposal_digest":compiled.proposal_digest}
@@ -679,9 +693,21 @@ func _audit_proposal(value: Dictionary) -> Dictionary:
 	return {"proposal":value.proposal,"proposal_digest":value.proposal_digest,"source":value.source,
 		"context_digest":value.context_digest,"policy_digest":value.policy_digest,"budget":value.budget,"diff":value.diff}
 
+func _admitted_geometry_current() -> bool:
+	return not _admitted_executable_fingerprint.is_empty() \
+		and PlanReview.executable_fingerprint(compiled) == _admitted_executable_fingerprint
+
 func refresh_preview() -> void:
 	if busy() or _direct_pending() or compiled.is_empty(): return
+	if not _admitted_geometry_current() or (not preview_result.is_empty() and not preview.matches_compiled(compiled)):
+		stale = true
+		_clear_prediction("Executable geometry changed after its preview.")
+		_refuse("preview_commands_changed","Geometry changed since preview. Edit / revalidate locally to compile it again; refreshing cannot bless changed executable input.")
+		return
+	var preview_ticket := generation
+	var preview_revision := proposal_generation
 	_revoke_sequence("A refreshed preview requires a new finite-plan review.")
+	if preview_ticket != generation or preview_revision != proposal_generation: return
 	if stage_index > 0 or stale or _state().get("source",{}) != compiled.get("source",{}):
 		_refuse("preview_dependency_changed","This preview belongs to the original proposal source. Continue by approving the next verified stage, or inspect and revise after a source change."); return
 	if not _construction_current():
@@ -698,6 +724,11 @@ func approve_next(from_plan: bool = false) -> void:
 		return
 	if stage_index >= compiled.stages.size():
 		if from_plan: _revoke_sequence("No remaining stage belongs to this finite approval.")
+		return
+	if not _admitted_geometry_current() or not preview.matches_compiled(compiled):
+		stale = true
+		_clear_prediction("Executable geometry changed after its preview.")
+		_refuse("approval_projection_changed","Geometry changed since preview. Edit / revalidate locally before native approval.")
 		return
 	var live := _state()
 	var current_policy := _construction_policy()
@@ -719,29 +750,53 @@ func approve_next(from_plan: bool = false) -> void:
 		admission_fingerprint = str(admission_review.get("fingerprint",""))
 		var taken: Dictionary = plan_sequence.take_stage(admission_review,get_instance_id(),Time.get_ticks_msec())
 		if not taken.get("ok",false) or int(taken.get("stage_index",-1)) != stage_index:
+			if str(taken.get("reason_code","")) in ["sequence_changed","stage_changed"] or not _construction_current() or not preview.matches_compiled(compiled):
+				stale = true
+				_clear_prediction("The finite plan or actual native source changed before stage admission.")
 			_refuse("finite_plan_stage",str(taken.get("error","Finite-plan stage identity changed."))); return
 	else: _revoke_sequence("Owner selected a separate stage approval.")
 	if ticket != generation or revision != proposal_generation: return
 	panel.provider.log_event("collaboration_stage_approval",{"proposal_digest":compiled.proposal_digest,"stage":stage.id,
 		"source":execution_context.source,"policy_digest":compiled.policy_digest,"requested":prediction.requested,
 		"approval_kind":"finite_plan" if from_plan else "single_stage"})
-	if ticket != generation or revision != proposal_generation or _direct_pending() \
-			or not _construction_current():
-		_revoke_sequence("Construction changed during admission; no remaining plan authority.")
+	# Cancellation and replacement keep the owner's terminal state. Contention
+	# and source drift publish their own refusal before this admission becomes idle.
+	if ticket != generation or revision != proposal_generation: return
+	if _direct_pending():
+		_refuse("approval_operation_changed","Another owner operation started during approval. Finish or Stop it before reviewing construction again.")
+		return
+	if not _construction_current():
+		stale = true
+		_clear_prediction("Actual native source or owner constraints changed during approval.")
+		_refuse("approval_source_changed","Native source or creative constraints changed during approval. Inspect and revalidate locally before further construction.")
+		return
+	if stage_index != admission_stage or not _admitted_geometry_current() or not preview.matches_compiled(compiled):
+		stale = true
+		_clear_prediction("The selected stage or executable geometry changed during approval.")
+		_refuse("approval_projection_changed","The approved stage or geometry changed during its audit. Revalidate locally before any native work.")
 		return
 	if from_plan:
 		# Audit observers may synchronously cancel or edit a review. Recheck the
 		# immutable executable plan after callbacks, immediately before admission.
 		var final_review := _live_plan_review()
 		var final_clock: Dictionary = plan_sequence.check_deadline(get_instance_id(),Time.get_ticks_msec())
-		if not final_clock.get("ok",false) or not final_review.get("ok",false) \
-				or final_review.get("plan_fingerprint","") != plan_sequence.snapshot().get("plan_fingerprint","") \
-				or str(final_review.get("fingerprint","")) != admission_fingerprint or stage_index != admission_stage:
+		var review_changed := not final_review.get("ok",false) \
+			or final_review.get("plan_fingerprint","") != plan_sequence.snapshot().get("plan_fingerprint","") \
+			or str(final_review.get("fingerprint","")) != admission_fingerprint or stage_index != admission_stage
+		if not final_clock.get("ok",false) or review_changed:
+			if review_changed:
+				stale = true
+				_clear_prediction("The reviewed plan or native source changed during approval.")
 			_refuse("finite_plan_changed_at_admission","The finite plan, source or deadline changed during approval. Review it again.")
 			return
 	var answer: Dictionary = panel.executor.submit_guarded(stage.operations,stage.scope,stage.guards,stage.allowed,
 		execution_context.source,bool(compiled.allow_destructive),int(stage.budget.candidate_cells))
-	if answer.get("status","") != "queued": _refuse("native_stage_admission",str(answer.get("reason","Native stage refused."))); return
+	if answer.get("status","") != "queued":
+		if not _construction_current():
+			stale = true
+			_clear_prediction("Native admission observed a changed source or owner policy.")
+		_refuse("native_stage_admission",str(answer.get("reason","Native stage refused.")))
+		return
 	running_batch = int(panel.executor.batch_sequence)
 	stage_status[stage.id] = "executing"
 	_clear_prediction("Prediction hidden during native construction.")
@@ -889,8 +944,18 @@ func poll() -> void:
 	if preview.active:
 		preview.poll()
 		if not preview.active:
-			preview_result = preview.result.duplicate(true)
+			var preview_ticket := generation
+			var preview_revision := proposal_generation
+			var completed_preview := preview.result.duplicate(true)
+			preview_result = completed_preview.duplicate(true)
 			panel.provider.log_event("collaboration_preview",preview_result)
+			# Stop, replacement, refresh or explicitly approved work retires this old completion UI.
+			if preview_ticket != generation or preview_revision != proposal_generation or _operation_busy(): return
+			if preview.result != completed_preview or preview_result != completed_preview or not _admitted_geometry_current() or not preview.matches_compiled(compiled):
+				stale = true
+				_clear_prediction("Preview inputs or completion changed during its audit.")
+				_refuse("preview_completion_changed","The geometry or preview changed during completion. Revalidate locally before review or construction.")
+				return
 			if preview_result.get("ok",false) or preview_result.get("geometry_ok",false):
 				if overlay != null: overlay.show_difference(proposal_context.region,proposal_context._capture.materials,preview.predicted_materials())
 				_preview_inspection = "Whole-plan prediction · cyan additions, amber replacements, red removals. No native material has been written by this preview."
@@ -965,7 +1030,7 @@ func _revoke_sequence(reason: String) -> void:
 			"plan_fingerprint":prior.get("plan_fingerprint",""),"verified_stages":prior.get("verified_stages",[])})
 
 func _live_plan_review() -> Dictionary:
-	if compiled.is_empty() or stale or not _construction_current() or not preview_result.get("ok",false):
+	if compiled.is_empty() or stale or not _construction_current() or not preview_result.get("ok",false) or not _admitted_geometry_current() or not preview.matches_compiled(compiled):
 		return {"ok":false,"error":"The current proposal, preview, native source or owner policy changed."}
 	var live_policy := _construction_policy()
 	if live_policy.has("error"): return {"ok":false,"error":str(live_policy.error)}
@@ -1081,6 +1146,11 @@ func show_stage_prediction(index: int, expected_generation: int) -> Dictionary:
 		stale = true
 		_clear_prediction("Stage prediction is unavailable because native source or owner constraints changed.")
 		_refuse("stage_preview_stale","Inspect fresh context and revalidate the proposal before showing its native prediction.")
+		return {"ok":false,"error":status,"zero_native_writes":true}
+	if not _admitted_geometry_current() or not preview.matches_compiled(compiled):
+		stale = true
+		_clear_prediction("The executable geometry differs from its retained projection.")
+		_refuse("stage_preview_changed","Edit / revalidate the changed geometry before inspecting its projected native result.")
 		return {"ok":false,"error":status,"zero_native_writes":true}
 	if not preview_result.get("geometry_ok",false) or preview.result.get("context_digest","") != compiled.get("context_digest",""):
 		return {"ok":false,"error":"A complete conflict-free geometry preview is required.","zero_native_writes":true}

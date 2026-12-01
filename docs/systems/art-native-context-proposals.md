@@ -244,6 +244,23 @@ These values are predictions, never native receipts. `zero_native_writes`
 describes this preview's authority; it does not claim that another system or
 the owner could not change the World while the preview was being prepared.
 
+The session pins an executable-input fingerprint immediately after successful
+compilation and before emitting its observable admission audit. The private
+preview retains the same fingerprint over its copied input: typed proposal,
+ordered expanded stages, operations, bounds, budgets, source, policy and owner
+decisions. Individual approval, finite-plan review and stage lenses require both
+identities to match. Preparing a later disclosure packet is outside this identity
+and does not invalidate reusable geometry.
+
+If executable host data changes after admission, refreshing a projection cannot
+legitimize it, including before a first preview exists. The session refuses and
+requires explicit local typed-proposal correction/recompilation or a fresh
+admission. A copied old material projection cannot authorize changed commands.
+Observable preview-completion and native-approval audits also have generation,
+admission and executable-input checks after callbacks: Stop remains Cancelled,
+a replacement keeps its own preview, and a real source change publishes stale
+refusal before the session can be observed as idle.
+
 ## Execution remains under native ownership
 
 The collaborative host requires explicit native construction approval and exact
@@ -361,7 +378,13 @@ palette refusal, one finite approval with three separate readbacks, Undo/Redo,
 pre-dispatch cancellation, genuine within-stage partial-prefix Stop, actual
 source drift, copied stage lenses, and post-audit plan/cursor mutation or grant-only
 revocation. Current workflow facts and displayed results both use the admission
-identity; prior receipts cannot supply verification for newly reused geometry.
+identity and the current native source; prior receipts cannot supply verification
+for newly reused geometry or material changed by Undo/Redo or manual editing.
+Acknowledged counts and original verified receipts remain visible as historical
+facts without asserting present occupancy. The regression also exercises first-
+admission and individual-stage audit mutation, explicit safe recompilation,
+benign disclosure reinspection, preview-audit Stop/replacement, and current-source
+verification after history changes.
 Runtime/platform results belong to the source-specific workflow qualification
 record; the test's presence alone is not a passing or owner-acceptance claim.
 

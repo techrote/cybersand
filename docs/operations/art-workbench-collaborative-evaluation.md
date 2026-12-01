@@ -123,6 +123,24 @@ the newly admitted proposal. Genuine-model quality and physical Windows
 appearance/interaction remain separate owner evaluation gates.
 
 
+### Recover after a changed source or local correction
+
+Changing only the native-summary or knowledge options for a later model request
+does not change an admitted proposal's private capture or geometry. Review the
+existing proposal and continue its native route without another inference call.
+A real native edit, changed owner constraints or changed executable geometry
+retires the affected preview/approval instead. **Refresh preview** cannot approve
+changed commands against old predicted material. Use **Edit / revalidate locally**
+to compile a corrected typed proposal, then inspect its fresh zero-write preview
+and give a new construction approval.
+
+After Undo/Redo, the original receipts remain evidence of work that actually
+occurred. The current-source header says **Readback: not verified** until current
+material is freshly established; a matching-looking redo does not restore an
+old source identity or approval. Receipt counts describe acknowledged changes,
+not current occupied cells. Cancelling as a preview finishes keeps **Cancelled**
+and clears its overlay; a replacement proposal presents its own projection.
+
 ## Open the portable evaluator
 
 For the recovered combined application, extract the entire

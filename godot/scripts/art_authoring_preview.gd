@@ -3,9 +3,11 @@ extends RefCounted
 ## copied native materials. Only the ordinary Art executor may later mutate.
 const Context = preload("res://scripts/art_world_context.gd")
 const Plan = preload("res://scripts/art_batch_plan.gd")
+const PlanReview = preload("res://scripts/creative_plan_review.gd")
 var active := false
 var result: Dictionary = {}
 var _compiled: Dictionary = {}
+var _executable_fingerprint := ""
 var _materials := PackedInt32Array()
 var _region := Rect2i()
 var _extent := Vector2i()
@@ -30,6 +32,7 @@ func configure(compiled: Dictionary, context: Dictionary) -> bool:
 	var configure_started := Time.get_ticks_usec()
 	if active: return false
 	_visual_planes.clear()
+	_executable_fingerprint = ""
 	if not compiled.get("ok",false) or not context.get("ok",false) \
 			or not context.has("_capture") or compiled.get("context_digest") != context.get("digest") \
 			or compiled.get("source") != context.get("source") \
@@ -46,6 +49,10 @@ func configure(compiled: Dictionary, context: Dictionary) -> bool:
 		result = {"ok":false,"status":"refused","error":"Missing copied native material plane.","zero_native_writes":true}
 		return false
 	_compiled = compiled.duplicate(true)
+	_executable_fingerprint = PlanReview.executable_fingerprint(_compiled)
+	if _executable_fingerprint.is_empty():
+		result = {"ok":false,"status":"refused","error":"The admitted executable proposal exceeds its immutable preview bound.","zero_native_writes":true}
+		return false
 	_region = capture.region
 	_materials = capture.materials.duplicate()
 	if _materials.size() != _region.size.x*_region.size.y:
@@ -162,6 +169,7 @@ func _finish(status: String, error: String) -> void:
 		"decision_required":status == "needs_decision",
 		"proposal_digest":_compiled.get("proposal_digest",""),"context_digest":_compiled.get("context_digest",""),
 		"policy_digest":_compiled.get("policy_digest",""),"source":_compiled.get("source",{}).duplicate(),
+		"executable_fingerprint":_executable_fingerprint,
 		"stages":_stages.duplicate(true),"requested":_requested,"predicted_changed":_changed,
 		"predicted_unchanged":_unchanged,"conflict_count":_conflict_count,"conflicts":_conflicts.duplicate(true),
 		"conflicts_omitted":maxi(0,_conflict_count-_conflicts.size()),
@@ -190,3 +198,7 @@ func visual_cache_bytes() -> int:
 	var bytes := 0
 	for plane: PackedInt32Array in _visual_planes: bytes += plane.size()*4
 	return bytes
+
+func matches_compiled(compiled: Dictionary) -> bool:
+	return not _executable_fingerprint.is_empty() \
+		and _executable_fingerprint == PlanReview.executable_fingerprint(compiled)

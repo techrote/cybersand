@@ -1006,7 +1006,10 @@ func _show_stage(index: int) -> void:
 	_proposal_text += "State: "+str(_displayed_value.get("stage_status",{}).get(_selected_stage_id,"proposed"))+"\n"
 	var next_stage := int(_displayed_value.get("current_stage",0))
 	_proposal_text += "Inspecting stage %d. " % [index+1]
-	_proposal_text += "All native stages are verified; this remains the original proposal.\n" if next_stage >= stages.item_count else "Native approval targets stage %d. Inspection does not change execution order.\n" % [next_stage+1]
+	if next_stage >= stages.item_count:
+		_proposal_text += "All native stages have verified receipts; the current source still matches.\n" if bool(_displayed_value.get("source_current",false)) else "All original stages have verified receipts; later history or edits require a fresh inspection of current material.\n"
+	else:
+		_proposal_text += "Native approval targets stage %d. Inspection does not change execution order.\n" % [next_stage+1]
 	if not stage.get("depends_on", []).is_empty():
 		_proposal_text += "After: " + _readable(stage.depends_on) + "\n"
 	_proposal_text += "\nHost budget\n" + _readable(stage.get("budget", {}))
@@ -1377,6 +1380,6 @@ func _preview_overview(value: Dictionary) -> String:
 func _native_overview(results: Array) -> String:
 	var lines: Array[String] = []
 	for receipt: Dictionary in results:
-		lines.append("• %s · %s · %d actual changes · %d excluded / %d refused · %s" % [str(receipt.get("stage","stage")),str(receipt.get("status","unknown")),int(receipt.get("changed",0)),int(receipt.get("excluded",0)),int(receipt.get("refused",0)),"VERIFIED readback" if bool(receipt.get("verified",false)) else "NOT VERIFIED"])
-	lines.append("These receipts belong to this admitted proposal. Earlier constructions remain in native history and session traffic.")
+		lines.append("• %s · %s · %d actual changes · %d excluded / %d refused · %s" % [str(receipt.get("stage","stage")),str(receipt.get("status","unknown")),int(receipt.get("changed",0)),int(receipt.get("excluded",0)),int(receipt.get("refused",0)),"VERIFIED at capture" if bool(receipt.get("verified",false)) else "NOT VERIFIED"])
+	lines.append("These are acknowledged changes from this admission, retained after Undo/Redo or later edits. Current-source verification is reported above; receipts do not assert current occupancy.")
 	return "\n".join(lines)

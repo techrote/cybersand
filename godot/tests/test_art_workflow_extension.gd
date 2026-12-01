@@ -54,6 +54,13 @@ func run() -> void:
 	var initial_source := source()
 	var initial_capture: String = session.proposal_context.digest
 	var initial_digest: String = session.compiled.proposal_digest
+	var initial_executable: String = session.preview_result.executable_fingerprint
+	options.native = false
+	options.knowledge = false
+	if not await inspect(): finish(); return
+	check(session.context.digest!=initial_capture and session.proposal_context.digest==initial_capture,"later disclosure preparation changes its own packet while retaining the admitted proposal capture")
+	check(session.preview_result.executable_fingerprint==initial_executable and session.preview.matches_compiled(session.compiled),"omitting native and knowledge disclosure preserves the exact proposal-bound executable projection")
+	check(source()==initial_source and dispatches==0 and not server.is_connection_available(),"benign disclosure reinspection grants neither model dispatch nor native construction")
 	check(view.plan_review_button.visible and not view.plan_review_button.disabled,"Guided exposes finite plan review beside the current proposal")
 	view.stage_toggle.button_pressed = true
 	view.stages.select(1)
@@ -159,10 +166,13 @@ func run() -> void:
 	await until(settled,"finite-plan last stage Undo completes")
 	var undone := await observe(Rect2i(48,24,80,8))
 	check(undone.materials.count(0)==640,"native Undo removes only the final stage's roof")
+	check(session.stale and view.notice.text.contains("Readback: not verified"),"Undo retires current-source verification without promoting retained receipts into present material proof")
+	check(session.receipts.size()==3 and session.receipts.back().verified and view.notice.text.contains("Native changed: 3840"),"Undo preserves the actual acknowledged construction receipts and change counts")
 	view.redo_button.pressed.emit()
 	await until(settled,"finite-plan last stage Redo completes")
 	var restored := await observe(Rect2i(0,0,192,160))
 	check(Context.hash_materials(restored.materials)==final_material_hash,"native Redo restores the exact verified finite-plan geometry")
+	check(view.notice.text.contains("Readback: not verified"),"matching material after Redo does not silently restore the earlier source identity or approval")
 	var before_reuse := source()
 	check(session.reuse_notebook_proposal(entry_id).ok,"saved geometry starts a fresh local native capture")
 	await until(func() -> bool: return not session.busy(),"saved geometry fresh admission and preview complete")
@@ -210,6 +220,59 @@ func run() -> void:
 	repair.store_buffer(valid_bytes)
 	repair.close()
 	check(session.notebook.read().ok,"restoring the original verified bytes recovers notebook access")
+	# No previous projection exists on the first admission audit. Pin the
+	# compiler output before observers can edit its executable dictionary.
+	if not await inspect(): finish(); return
+	var first_packet := local_packet(352,88)
+	var first_source := source()
+	var first_count := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_proposal"')
+	var first_armed := {"value":true}
+	var mutate_first_admission := func() -> void:
+		if first_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_proposal"') > first_count:
+			first_armed.value = false
+			session.compiled.stages[0].operations[0].x0 += 1
+	panel.provider.traffic_changed.connect(mutate_first_admission)
+	var first_answer: Dictionary = session.admit_proposal(first_packet,"first-admission executable identity challenge")
+	panel.provider.traffic_changed.disconnect(mutate_first_admission)
+	check(not first_armed.value and not first_answer.ok and session.stale and session.preview_result.is_empty(),"first-admission audit mutation is refused before a trusted preview can be minted")
+	session.refresh_preview()
+	check(not session.preview.active and source()==first_source and not session.review_remaining_plan().ok,"Refresh and finite review cannot bless changed commands when there was no previous preview")
+	check(session.correct_proposal(JSON.stringify(first_packet)).ok,"explicit local recompile recovers a first-admission mutation")
+	if not await wait_preview(): finish(); return
+	check(session.preview.matches_compiled(session.compiled) and source()==first_source,"recompiled first admission has a matching zero-write projection and no authority")
+	# A synchronous Stop during the observable preview-completion audit must
+	# keep Cancelled and its cleared overlay after the old callback returns.
+	var preview_count := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_preview"')
+	var preview_stop_armed := {"value":true}
+	var stop_preview_audit := func() -> void:
+		if preview_stop_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_preview"') > preview_count:
+			preview_stop_armed.value = false
+			session.stop("Owner cancelled during preview completion audit")
+	panel.provider.traffic_changed.connect(stop_preview_audit)
+	check(session.admit_proposal(local_packet(352,104),"preview-completion cancellation challenge").ok,"preview cancellation control admits only local typed geometry")
+	await until(func() -> bool: return not session.busy(),"preview-completion Stop settles without a resurrected continuation")
+	panel.provider.traffic_changed.disconnect(stop_preview_audit)
+	for tick: int in 3: await process_frame
+	check(not preview_stop_armed.value and session.workflow_state=="cancelled" and not session.overlay.enabled,"Stop in preview audit remains Cancelled with its prediction cleared")
+	check(not session.compiled.is_empty() and not session.stale and source()==first_source,"cancelled preview retains reusable geometry without native writes")
+	# A replacement proposal starts its own preview in that same observable
+	# boundary; old completion must not paint or publish into the replacement.
+	var replacement_count := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_preview"')
+	var replacement_armed := {"value":true,"ok":false}
+	var replacement := local_packet(384,104)
+	replacement.title = "Replacement owns its own projection"
+	var replace_preview_audit := func() -> void:
+		if replacement_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_preview"') > replacement_count:
+			replacement_armed.value = false
+			replacement_armed.ok = session.admit_proposal(replacement,"explicit replacement during preview audit").ok
+	panel.provider.traffic_changed.connect(replace_preview_audit)
+	var before_replacement: int = session.proposal_generation
+	check(session.admit_proposal(local_packet(352,120),"old preview replacement challenge").ok,"old preview begins before its explicit replacement")
+	await until(func() -> bool: return not session.busy(),"replacement's own finite preview completes")
+	panel.provider.traffic_changed.disconnect(replace_preview_audit)
+	check(not replacement_armed.value and replacement_armed.ok and session.proposal_generation==before_replacement+2,"preview audit replacement keeps a distinct new admission generation")
+	check(session.compiled.proposal.title==replacement.title and session.preview_result.proposal_digest==session.compiled.proposal_digest and session.preview.matches_compiled(session.compiled),"only the replacement's compiled input and projection are presented after the old callback retires")
+	check(session.workflow_state=="construction_approval" and session.overlay.enabled and source()==first_source,"replacement preview awaits fresh approval with zero native changes")
 	# Stop after actual native acknowledgement: never submit the second stage.
 	if not await prepare_local(local_packet(272,16)): finish(); return
 	review = session.review_remaining_plan()
@@ -231,6 +294,7 @@ func run() -> void:
 	if not check(review.get("ok",false),"mutation control reviews exact current plan"): finish(); return
 	var approvals_before := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_stage_approval"')
 	var mutation_armed := {"value":true}
+	var pristine_mutation_proposal: Dictionary = session.compiled.proposal.duplicate(true)
 	var mutation := func() -> void:
 		if mutation_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_stage_approval"') > approvals_before:
 			mutation_armed.value = false
@@ -242,6 +306,35 @@ func run() -> void:
 	panel.provider.traffic_changed.disconnect(mutation)
 	check(not mutation_armed.value and source()==before_mutation and session.running_batch<0,"post-audit immutable plan check refuses changed geometry before any native write")
 	check(session.plan_sequence.snapshot().state=="revoked","mutation retires all remaining finite authority")
+	check(not session.preview.matches_compiled(session.compiled) and not session.review_remaining_plan().ok,"a fresh review cannot combine changed compiled geometry with an old material projection")
+	session.approve_next()
+	session.refresh_preview()
+	check(source()==before_mutation and session.stale and not session.preview.active and session._last_refusal.code=="preview_commands_changed","ordinary approval and Refresh cannot bless changed executable input or write native material")
+	check(session.correct_proposal(JSON.stringify(pristine_mutation_proposal)).ok,"explicit local typed-proposal revalidation recompiles the original geometry")
+	if not await wait_preview(): finish(); return
+	check(session.preview.matches_compiled(session.compiled) and not session.stale and source()==before_mutation,"safe recompilation restores a fresh matching zero-write projection before authority")
+	review = session.review_remaining_plan()
+	if not check(review.get("ok",false),"recompiled geometry receives a fresh finite review"): finish(); return
+	check(session.approve_reviewed_plan(review.fingerprint).ok,"recovered geometry requires a separate fresh construction approval")
+	await until(settled,"recompiled recovery completes actual guarded stages and readback")
+	check(session.stage_index==2 and session.receipts.back().verified,"recovered projection verifies actual native material through the original construction path")
+	var recovered := await observe(Rect2i(272,40,24,8))
+	check(recovered.materials.count(58)==128 and recovered.materials.count(0)==64,"safe recovery installs the two original blocks rather than the audit-mutated footprint")
+	# The retained individual-stage route obeys the same post-audit executable
+	# projection identity; finite-plan authority is not its only safety fence.
+	if not await prepare_local(local_packet(368,40)): finish(); return
+	var individual_count := FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_stage_approval"')
+	var individual_armed := {"value":true}
+	var individual_mutation := func() -> void:
+		if individual_armed.value and FileAccess.get_file_as_string(panel.provider.log_path).count('"kind":"collaboration_stage_approval"') > individual_count:
+			individual_armed.value = false
+			session.compiled.stages[0].operations[0].x0 += 1
+	panel.provider.traffic_changed.connect(individual_mutation)
+	var individual_source := source()
+	var individual_batch: int = panel.executor.batch_sequence
+	view.approve_button.pressed.emit()
+	panel.provider.traffic_changed.disconnect(individual_mutation)
+	check(not individual_armed.value and session.stale and panel.executor.batch_sequence==individual_batch and source()==individual_source,"individual-stage post-audit guard refuses changed commands before any native submission")
 	# Equal material hashes cannot authorize a cursor change after review.
 	panel.focus_selection(Rect2i(0,0,192,160))
 	var zero_change := packet([block(32,128,8,8)],"Zero-change cursor control")
@@ -296,7 +389,12 @@ func run() -> void:
 	check(session.approve_reviewed_plan(review.fingerprint).ok,"source-drift control explicitly approves the reviewed sequence")
 	await until(settled,"real source change retires the finite remainder")
 	panel.provider.traffic_changed.disconnect(real_drift)
-	check(not drift_armed.value and drift_armed.queued and session.stale and not session.plan_sequence.snapshot().active,"actual native source drift retires remaining finite authority")
+	var drift_retired: bool = not drift_armed.value and drift_armed.queued and session.stale and not session.plan_sequence.snapshot().active
+	if not drift_retired:
+		print("ART_WORKFLOW_DRIFT_STATE ",JSON.stringify({"armed":drift_armed,"stale":session.stale,"sequence":session.plan_sequence.snapshot(),
+			"phase":session.workflow_state,"status":session.status,"actual_source":source(),"expected_source":session.execution_context.get("source",{}),"last_refusal":session._last_refusal}))
+	check(drift_retired,"actual native source drift retires remaining finite authority")
+	check(view.notice.text.contains("Readback: not verified"),"real source drift retires current-source proof while preserving the verified prefix receipt")
 	var future_cells := await observe(Rect2i(320,64,8,8))
 	check(future_cells.materials.count(0)==64,"native source drift leaves the second planned stage entirely untouched")
 	var drift_cell := await observe(Rect2i(420,100,1,1))
