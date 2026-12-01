@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   linux-app:
-    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001' || (github.event_name == 'pull_request' && github.head_ref == 'integration/material-convergence-preflight-001' && github.base_ref == 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:

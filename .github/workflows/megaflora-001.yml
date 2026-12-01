@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   linux:
-    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001' || (github.event_name == 'pull_request' && github.head_ref == 'integration/material-convergence-preflight-001' && github.base_ref == 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -20,6 +20,11 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Convergence preflight package and clean-inventory contracts
+        if: github.event_name == 'pull_request' && github.head_ref == 'integration/material-convergence-preflight-001' && github.base_ref == 'main'
+        run: |
+          python3 -m unittest discover -s tools/ci -p test_materials_lab_package.py
+          PYTHONPATH=tools/ci python3 -m unittest test_worldgen_build_inventory.MakeCleanTests
       - name: Linux native invariants and captures
         run: python3 tools/megaflora/qualify.py --compiler g++-13 --verify-local-reads --scale-profile all --scale-seconds 180
       - name: Retain exact source and all original outcomes
@@ -37,7 +42,7 @@ jobs:
           path: build/megaflora-qualified
           if-no-files-found: warn
   windows:
-    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001'
+    if: github.head_ref == 'research/megaflora-001' || github.ref == 'refs/heads/research/megaflora-001' || (github.event_name == 'pull_request' && github.head_ref == 'integration/material-convergence-preflight-001' && github.base_ref == 'main')
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
