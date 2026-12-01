@@ -280,7 +280,8 @@ func _refresh() -> void:
 	if not _update_times.is_empty():
 		var ordered: Array[int] = _update_times.duplicate(); ordered.sort()
 		p95 = float(ordered[mini(ordered.size() - 1, floori(ordered.size() * 0.95))]) / 1000.0
-	_status.text = "Simulation update p95 %.2f ms  ·  %d cached vectors  ·  active material is discarded on departure" % [p95, diag.cache.samples]
+	var timing_text: String = "Simulation update p95 not sampled" if _update_times.is_empty() else "Simulation update p95 %.2f ms" % p95
+	_status.text = timing_text + "  ·  %d cached vectors  ·  active material is discarded on departure" % int(diag.cache.samples)
 	if not _last_event.is_empty(): _status.text += "  ·  " + _last_event
 
 func _input(event: InputEvent) -> void:

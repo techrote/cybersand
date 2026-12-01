@@ -169,8 +169,66 @@ The revised specimens use localized wet volumes and source-driven humidity to
 form cloud structure. The thermal-street dose is strengthened locally so rising
 columns still develop clouds at tick 240. Cloud laws and residency budgets are
 unchanged. The density diagnostic now separates blue-to-amber cloud extinction
-from natural shading and violet puffs. Corrected graphical qualification remains
-pending; successful software and launch checks alone do not establish it.
+from natural shading and violet puffs.
+
+### Qualified hosted checkpoint
+
+Clean source `710e304bd87f1844a851a53d0e05ab7ed82c01a8` passed
+[hosted campaign 46560373685](https://github.com/techrote/cybersand/actions/runs/46560373685)
+on both Linux and Windows. The [retained checkpoint index](evidence/hosted-710e304.json)
+records source hashes, artifact identities, campaign receipts and individual image
+hashes. The accompanying
+[Documentation/provenance run 46560373690](https://github.com/techrote/cybersand/actions/runs/46560373690)
+also passed, including current documentation, provider/action syntax, retained M11,
+repository/LFS identity and retrieval checks. Its historical and source-only
+checks do not imply current native runtime acceptance.
+
+| Gate | Linux hosted | Windows hosted |
+|---|---|---|
+| Godot semantic suites | 11 passed / 1,220 assertions | 11 passed / 1,220 assertions |
+| Python harness acceptance tests | 16 passed | 16 passed |
+| Endurance route | 18,000 ticks / 600 simulated seconds | 18,000 ticks / 600 simulated seconds |
+| Actual rendered specimens | 16/16 decoded at 1440 × 900 | 16/16 decoded at 1440 × 900 |
+| Actual extracted portable launchers | Not a Linux packaging claim | 13/13 cases passed |
+
+The graphical campaign captures all thirteen Natural specimens and the additional
+vertical-flow, cloud-density and heat modes at tick 240 (eight semantic seconds).
+Independent review decoded all 32 PNGs and checked their archive, manifest and
+source identities. The cloud bank is localized in clear surrounding air; vapour
+forms a curved fading trail; four faint thermal-street cloud groups develop; fire
+smoke and ground dust participate in the same wind. The storm frame shows useful
+precipitation and flow diagnostics, with a modest cloud at this time. These static
+frames complement the dynamics tests; they are not time-series proof by themselves.
+Vector and lattice controls are implemented and headless/input-tested, but this
+gallery does not separately qualify those overlays enabled.
+
+Windows records a 1028 × 749 OS window while producing the required 1440 × 900
+framebuffer. The prior incorrect-resolution failure remains retained. The earlier
+captured timing label reads `0.00 ms` because batch capture did not collect the
+interactive timing samples; subsequent evaluator source correctly says
+`not sampled` when that sample list is empty. The measured performance receipt
+below is the timing authority, not either image label.
+
+Review/download routes for this qualified checkpoint:
+
+- [Linux software receipts](https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15446086756)
+  and [Windows software receipts](https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445053482).
+- [Linux rendered gallery](https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445218025)
+  and [Windows rendered gallery](https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445972214).
+- [Windows portable evaluator and launcher receipts](https://github.com/techrote/cybersand/actions/runs/46560373685/artifacts/15445817655).
+
+The inner evaluator ZIP is `CyberSand Atmosphere Lab 710e304bd87f.zip`, SHA256
+`f16df8296cc26740a4552d9035dc60168912b69c87fdb609c57bd9502647b2a2`.
+Its launcher qualification covers verification, headless and graphical scene
+startup, editor startup, actual exit-code propagation and eight changed/missing
+payload refusals, including paths with spaces and an unrelated working directory.
+The artifact wrapper has a different digest recorded in the checkpoint index.
+Hosted artifacts have thirty-day retention, expiring on 2026-12-31; committed
+source, structured local receipts and this checkpoint index remain available.
+
+This is a source-specific qualified checkpoint, not an attestation of future
+edits. The draft PR links the latest source-sensitive campaign. The final delivery
+retains **Research / Draft-HOLD** and the absence of owner physical flight evaluation.
 
 ## Measured performance and traversal
 
@@ -222,10 +280,12 @@ material discard; they do not promise persistent remote weather.
 
 ## Integration recommendation
 
-Adopt the analytical wind module and `air_sample(position)` first. Consumers can
-use local velocity, density proxy, positive-up flow and turbulence without a
-cloud renderer or particulate pool. Add the scalar window and puff pool only where
-material participation or visibility is useful. Use copied source observations
+Adopt standalone `Wind.sample(position, tick)` first when only ambient flow is
+needed. It provides velocity, density proxy, positive-up flow and turbulence
+without allocating cloud or particulate components. Adopt the composed
+`AtmosphereWorld` when material participation or visibility is useful;
+its `air_sample(position)` avoids puff scanning but the composed owner still
+allocates the scalar window and puff pool. Use copied source observations
 through the optional bridge; retain per-target refusal/partial-admission receipts.
 
 Default local budgets are 640 cloud cells, 1,024 puffs, 32 persistent emitters and

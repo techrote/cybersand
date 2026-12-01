@@ -59,8 +59,15 @@ if atmosphere.configure({"focus": Vector2(1024, 512)}):
 ```
 
 The integration owner, `PIXELFLYERS-AEROGENESIS-001` or its explicit successor,
-decides how this relative air velocity enters lift, drag and control response.
+receives ambient air velocity in world coordinates. It derives aircraft-relative
+motion from air and aircraft velocities, then decides how that enters lift, drag
+and control response.
 The laboratory applies no forces and introduces no aircraft dependency.
+
+For wind-only adoption, instantiate the standalone `Wind` module and call
+`sample(position, tick)` with the owner's semantic tick. The composed
+`AtmosphereWorld` allocates cloud and plume components even when its air-only query
+is used; `air_sample` avoids scanning the puff pool, not allocating that pool.
 
 Aircraft queries always evaluate the analytical field directly. `cached` and
 `analytic` transport modes affect only cloud/puff advection. The default transport
