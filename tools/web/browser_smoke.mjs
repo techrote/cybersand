@@ -11,6 +11,8 @@ import {runModernFeatureScenarios,runAdvancedFeatureScenarios,runWorldEnvelopeSc
 import {runPersistenceAdversarialScenarios} from './persistence_adversarial_scenarios.mjs';
 import {runPersistentBackupScenarios} from './persistent_backup_scenarios.mjs';
 import {runLauncherFeatureScenarios} from './launcher_feature_scenarios.mjs';
+import {runBrowserShellScenario} from './browser_shell_scenario.mjs';
+import {collectReferencePerformance,runPerformanceScenario} from './performance_scenarios.mjs';
 
 const args = new Map();
 for (let i=2;i<process.argv.length;i+=2) args.set(process.argv[i],process.argv[i+1]);
@@ -23,19 +25,19 @@ const scenario = args.get('--scenario') || 'workbench';
 const withoutIsolation = args.get('--without-isolation') === 'true';
 const expectIsolationRefusal = args.get('--expect-isolation-refusal') === 'true';
 const skipCoreInteraction = args.get('--skip-core-interaction') === 'true';
-const nativeProbeRequested = !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
+const nativeProbeRequested = scenario!=='performance' && !expectIsolationRefusal && args.get('--skip-native-probe') !== 'true';
 mkdirSync(output,{recursive:true});
 const started = performance.now();
 const report = {schema:'cybersand-browser-qualification-v1',status:'running',browser:browserName,
   host:{platform:process.platform,arch:process.arch,node:process.version},headless:args.get('--headed')!=='true',
-  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
+  qualification_scope:expectIsolationRefusal?'threaded-required-isolation-refusal':observeOnly?'diagnostic-launcher-only':scenario==='persistence'?'ordinary-persistent-areas':scenario==='persistence-adversarial'?'ordinary-two-tab-profile-exclusion-and-transfer':scenario==='persistent-backup'?'ordinary-native-checkpoint-download-independent-restore':scenario==='browser-shell'?'ordinary-browser-controls-focus-fullscreen-files':scenario==='performance'?'isolated-native-reference-and-ordinary-pacing-comparison':scenario==='tools'?'ordinary-generators-materials-strata':scenario==='materials'?'ordinary-material-audition-only':scenario==='engine-capture'?'ordinary-native-physical-engine-capture-download':scenario==='wave-visual'?'ordinary-wave-same-state-camera-visual-discrimination':scenario==='advanced-tools'?'ordinary-architecture-composition':scenario==='envelopes'?'ordinary-1024-2048-world-envelopes':scenario==='goblin'?'isolated-goblin-control-campaign':scenario==='launcher-features'?'ordinary-launcher-native-gameplay-and-exploration':'ordinary-modern-workbench',
   checks:[],observations:[],console:[],page_errors:[],browser_process_events:[],request_failures:[],screenshots:[],build_info:null};
 report.native_probe_requested=nativeProbeRequested;
 report.requested_isolation_headers=!withoutIsolation;
 report.observation_note=args.get('--observation-note')||null;
 report.core_interaction={omitted:skipCoreInteraction,reason:skipCoreInteraction?'Explicit feature-debugging omission; no basic brush/file roundtrip pass is claimed':null};
 if(skipCoreInteraction)report.qualification_scope+='; basic interaction explicitly omitted';
-report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs'].map(name=>{
+report.harness_sources=Object.fromEntries(['browser_smoke.mjs','modern_feature_scenarios.mjs','persistence_adversarial_scenarios.mjs','persistent_backup_scenarios.mjs','launcher_feature_scenarios.mjs','browser_shell_scenario.mjs','performance_scenarios.mjs'].map(name=>{
   const bytes=readFileSync(new URL(name,import.meta.url));
   writeFileSync(output+'/harness-'+name,bytes);
   return [name,createHash('sha256').update(bytes).digest('hex')];
@@ -243,6 +245,7 @@ try {
     },true);
   });
   url.searchParams.set('web_test','1');
+  if(scenario==='performance')url.searchParams.set('web_performance_test','1');
   if(scenario==='goblin')url.pathname=new URL('goblin.html',url).pathname;
   if(nativeProbeRequested)url.searchParams.set('web_native_test','1');
   if(args.get('--render-quality'))url.searchParams.set('render_quality',args.get('--render-quality'));
@@ -273,6 +276,7 @@ try {
   check('real-browser-native-extension-available',launcher.capabilities.native_available);
   check(withoutIsolation?'compatibility-works-without-isolation-headers':'cross-origin-isolated',
     launcher.capabilities.cross_origin_isolated===!withoutIsolation);
+  if(scenario==='performance')report.cold_startup_scope='Includes isolated native reference startup; not a normal product cold-load comparison';
   const launcherImage=await capture('01-launcher');
   check(scenario==='goblin'?'isolated-goblin-visible-rendered-pixels':'launcher-visible-rendered-pixels',launcherImage.colors>=20&&launcherImage.lit_fraction>0.01,launcherImage);
   if(nativeProbeRequested){
@@ -414,7 +418,7 @@ try {
     await snapshot('persistent-owner-closed');
     phase='intentional-reload';
     const reopenUrl=new URL(page.url());
-    for(const key of ['web_native_test','web_residency_test','web_memory_test'])reopenUrl.searchParams.delete(key);
+    for(const key of ['web_native_test','web_residency_test','web_memory_test','web_performance_test'])reopenUrl.searchParams.delete(key);
     await page.goto(reopenUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn')&&window.cybersand.process_frames>4);
     phase='persistent-reopen';
@@ -442,6 +446,7 @@ try {
     report.status='passed';
   }
   else {
+    if(scenario==='performance')await collectReferencePerformance({page,report,output,deadline,check,setPhase:value=>{phase=value;}});
     phase='ordinary-workbench';
     const launchAt=performance.now();
     const clicked=await clickControl(/Development workbench|Shared Workbench/i);
@@ -567,6 +572,10 @@ try {
       {generation:imported.native.generation,extent:imported.extent,message:imported.workbench.message});
     await capture('05-imported-start');
     }
+    if(scenario==='browser-shell')await runBrowserShellScenario({page,report,output,deadline,
+      setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
+    if(scenario==='performance')await runPerformanceScenario({page,report,output,deadline,
+      clickControl,setPaused,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='tools')await runModernFeatureScenarios({page,report,output,deadline,
       clickControl,setPaused,waitState,snapshot,capture,check,setPhase:value=>{phase=value;}});
     if(scenario==='materials')await runMaterialAuditionScenario({page,report,output,deadline,

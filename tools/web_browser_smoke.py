@@ -32,7 +32,7 @@ def main() -> int:
     parser.add_argument('--executable',type=Path)
     parser.add_argument('--headed',action='store_true')
     parser.add_argument('--observe-only',action='store_true',help='Diagnostic launcher observation; never a complete pass')
-    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','engine-capture','wave-visual','envelopes','goblin','launcher-features'),default='workbench')
+    parser.add_argument('--scenario',choices=('workbench','persistence','persistence-adversarial','persistent-backup','tools','advanced-tools','materials','engine-capture','wave-visual','envelopes','goblin','launcher-features','browser-shell','performance'),default='workbench')
     parser.add_argument('--engine-filesystem-probe',action='store_true',help='Run the pinned engine IDBFS scratch regression without an application main or renderer')
     parser.add_argument('--residency-probe',action='store_true')
     parser.add_argument('--memory-probe',action='store_true')
@@ -46,8 +46,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_seconds < 30 or args.timeout_seconds > 1800:
         parser.error('Browser deadline must be between 30 and 1800 seconds')
-    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','materials','engine-capture','wave-visual','envelopes'):
-        parser.error('--skip-core-interaction applies only to tools, advanced-tools, materials, engine-capture, wave-visual, or envelopes')
+    if args.skip_core_interaction and args.scenario not in ('tools','advanced-tools','materials','engine-capture','wave-visual','envelopes','performance'):
+        parser.error('--skip-core-interaction applies only to tools, advanced-tools, materials, engine-capture, wave-visual, envelopes, or performance')
+    if args.scenario == 'performance' and (args.residency_probe or args.memory_probe or args.observe_only):
+        parser.error('The isolated performance route cannot share other private probes or observation-only mode')
     directory, output = args.directory.resolve(), args.output.resolve()
     if (output/'report.json').exists(): parser.error('Use a fresh evidence output directory')
     output.mkdir(parents=True,exist_ok=True)

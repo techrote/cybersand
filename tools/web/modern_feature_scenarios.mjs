@@ -458,7 +458,7 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   clickControl:hostClickControl,setPaused,waitState,snapshot,capture,check,setPhase}) {
   const clickControl=acknowledgedControlClick(page,deadline,hostClickControl);
   const limit=maximum=>({timeout:Math.min(deadline(),maximum)});
-  report.qualification_scope='ordinary-engine-lab-capture-and-download; diagnostic correctness, not a performance acceptance threshold';
+  report.qualification_scope='ordinary-engine-lab-clock-and-pose-download-pause-navigation; diagnostic correctness, not a performance acceptance threshold';
   report.engine_capture_scenario={sha256:scenarioSourceSha256,
     input_scope:'Ordinary mouse, keyboard and original browser download; read-only telemetry'};
   setPhase?.('engine-lab-original-capture-download');
@@ -531,6 +531,104 @@ export async function runEngineCaptureScenario({page,report,output,deadline,
   await page.keyboard.press('F2');
   await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
   check('engine-capture-focused-dialog-returns-to-launcher',true);
+
+  // A fresh ordinary session gives the pose writer a new native/actor owner.
+  // Explicit pause must not consume, extend or restart its wall deadline.
+  setPhase?.('engine-lab-paused-original-pose-download');
+  await clickControl(/Development workbench|Shared Workbench/i);
+  await waitState(()=>window.cybersand?.native&&window.cybersand.scene?.endsWith('main.tscn')&&
+    window.cybersand.workbench?.ready);
+  await setPaused(true);
+  await clickControl(/^Place at X\/Y$/);
+  await waitState(()=>window.cybersand.actors?.workbench_bodies?.length>0);
+  await setPaused(false);
+  await clickControl(/^Engine Lab/);
+  await clickControl(/^Trace poses: manual$/);
+  await waitState(()=>window.cybersand.engine_capture?.kind==='pose_trace'&&
+    window.cybersand.engine_capture.active===true);
+  const poseArmed=await snapshot('engine-pose-active-before-explicit-pause');
+  await setPaused(true);
+  const posePaused=await snapshot('engine-pose-explicitly-paused');
+  check('engine-pose-remains-active-after-explicit-pause',
+    posePaused.main_paused&&posePaused.native.paused&&posePaused.engine_capture.active===true&&
+    posePaused.engine_capture.started_usec===poseArmed.engine_capture.started_usec,
+    {clock:posePaused.engine_capture,native_tick:posePaused.native.tick});
+  await waitState(()=>window.cybersand.engine_capture?.kind==='pose_trace'&&
+    window.cybersand.engine_capture.active===false&&
+    window.cybersand.engine_capture.completion_reason==='deadline');
+  const poseDone=await snapshot('engine-pose-wall-deadline-while-paused');
+  check('engine-pose-wall-deadline-does-not-step-paused-native-world',
+    poseDone.main_paused&&poseDone.native.paused&&poseDone.native.tick===posePaused.native.tick&&
+    poseDone.native.generation===posePaused.native.generation,
+    {paused_tick:posePaused.native.tick,completed_tick:poseDone.native.tick,
+      clock:poseDone.engine_capture});
+  await capture('engine-lab-paused-pose-ready');
+  const posePending=page.waitForEvent('download',limit(30000));
+  await clickControl(/^Download latest capture$/);
+  const poseDownload=await posePending,posePath=join(output,'engine-lab-original-pose.jsonl');
+  await poseDownload.saveAs(posePath);
+  const poseBytes=readFileSync(posePath),rows=poseBytes.toString('utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line));
+  const header=rows[0],summary=rows.at(-1),frames=rows.filter(row=>row.type==='frame');
+  const poseArtifact={file:'engine-lab-original-pose.jsonl',suggested_filename:poseDownload.suggestedFilename(),
+    bytes:poseBytes.length,sha256:createHash('sha256').update(poseBytes).digest('hex')};
+  report.modern_downloads.push(poseArtifact);
+  check('engine-pose-original-jsonl-preserves-actual-sample-accounting',
+    poseBytes.length>64&&poseBytes.length<=64*1024*1024&&
+    header.type==='header'&&header.schema==='cybersand-pose-trace-v1'&&
+    summary.type==='summary'&&summary.schema===header.schema&&
+    summary.frames===frames.length&&summary.frames>0&&summary.dropped>=0,
+    {artifact:poseArtifact,frames:summary.frames,dropped:summary.dropped,duplicates:summary.duplicates});
+  const poseIdentity=header.settings?.web_capture_identity,poseClock=summary.capture_clock;
+  check('engine-pose-original-header-identifies-web-application-and-native-module',
+    header.settings.identity_status==='manifest-declared'&&
+    /manifest declarations/.test(header.settings.identity_scope)&&
+    header.settings.source_commit===build.source_commit&&
+    header.settings.native_sha256===build.water_runtime.sha256&&
+    poseIdentity?.status==='manifest-declared'&&poseIdentity.profile===build.profile&&
+    poseIdentity.native.wasm_sha256===build.water_runtime.sha256&&
+    poseIdentity.application.inputs_sha256===build.application_inputs_sha256&&
+    poseIdentity.application.source_commit===build.source_commit&&
+    poseIdentity.application.has_local_changes===build.has_local_changes,
+    {settings:header.settings,scope:'Packaged declarations in original JSONL; not a hash of executing WASM'});
+  check('engine-pose-finishes-on-first-wall-deadline-callback-while-paused',
+    poseClock?.schema==='engine-lab-monotonic-clock-v1'&&poseClock.kind==='pose_trace'&&
+    poseClock.started_usec===poseArmed.engine_capture.started_usec&&
+    poseClock.deadline_usec-poseClock.started_usec===10000000&&
+    poseClock.completion_reason==='deadline'&&poseClock.first_callback_after_deadline===true&&
+    poseClock.previous_callback_usec<poseClock.deadline_usec&&
+    poseClock.last_callback_usec>=poseClock.deadline_usec&&
+    poseClock.completed_usec>=poseClock.last_callback_usec&&
+    poseClock.wall_elapsed_seconds>=10,
+    {clock:poseClock});
+  report.engine_pose_capture={artifact:poseArtifact,header,summary};
+
+  // F2 must retire an active owner, including the focused embedded Lab.
+  // Remain on the launcher beyond that owner's abandoned wall deadline so a
+  // late callback cannot quietly act on a replacement scene before reload.
+  setPhase?.('engine-lab-navigation-interrupts-active-capture');
+  await setPaused(false);
+  await clickControl(/^Measure while I fly$/);
+  await waitState(()=>window.cybersand.engine_capture?.kind==='benchmark'&&
+    window.cybersand.engine_capture.active===true);
+  const interrupted=await snapshot('engine-capture-active-before-f2');
+  const retiredDeadlineUptime=interrupted.uptime_ms+
+    Math.max(0,interrupted.engine_capture.remaining_usec)/1000+1000;
+  check('engine-capture-navigation-starts-from-active-wall-owner',
+    interrupted.engine_capture.active===true&&interrupted.engine_capture.remaining_usec>0,
+    {clock:interrupted.engine_capture});
+  await page.keyboard.press('F2');
+  await waitState(()=>window.cybersand.scene==='res://feature_launcher.tscn');
+  await page.waitForFunction(until=>window.cybersand.scene==='res://feature_launcher.tscn'&&
+    window.cybersand.uptime_ms>=until,retiredDeadlineUptime,limit(30000));
+  const retired=await snapshot('engine-capture-retired-owner-deadline-passed');
+  check('engine-capture-f2-retires-owner-through-original-deadline',
+    retired.scene==='res://feature_launcher.tscn'&&!retired.engine_capture?.active&&
+    !retired.controls.some(row=>row.text==='Measure while I fly'),
+    {interrupted_clock:interrupted.engine_capture,launcher_uptime_ms:retired.uptime_ms,
+      required_launcher_uptime_ms:retiredDeadlineUptime,
+      scope:'Ordinary focused F2; original owner deadline passed before warm reload; console gate remains strict'});
+  report.engine_capture_interruption={clock:interrupted.engine_capture,
+    retired_launcher_uptime_ms:retired.uptime_ms,required_launcher_uptime_ms:retiredDeadlineUptime};
 }
 
 /** Optional second route: actual native Gentek composition and staged Architecture.

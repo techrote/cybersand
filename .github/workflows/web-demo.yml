@@ -96,6 +96,8 @@ jobs:
           "$GODOT_BIN" --headless --path godot --script res://tests/test_engine_lab_capture_clock.gd 2>&1 | tee build/qualification/engine-lab-capture-clock.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_observation_clock.gd 2>&1 | tee build/qualification/web-observation-clock.log
           "$GODOT_BIN" --headless --path godot --script res://tests/test_web_synchronous_owner.gd 2>&1 | tee build/qualification/web-synchronous-owner.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_focus_input.gd 2>&1 | tee build/qualification/web-focus-input.log
+          "$GODOT_BIN" --headless --path godot --script res://tests/test_web_capture_identity.gd 2>&1 | tee build/qualification/web-capture-identity.log
       - name: Package portable evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -125,6 +127,8 @@ jobs:
             build/qualification/engine-lab-capture-clock.log
             build/qualification/web-observation-clock.log
             build/qualification/web-synchronous-owner.log
+            build/qualification/web-focus-input.log
+            build/qualification/web-capture-identity.log
           retention-days: 90
           if-no-files-found: warn
 
@@ -152,6 +156,10 @@ jobs:
         with:
           name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
           path: downloaded
+      - name: Verify browser controls in the real Chromium DOM
+        run: |
+          node --test tools/web/test_browser_shell.mjs
+          node tools/web/test_browser_shell_dom.mjs --browser chromium --output evidence/browser-shell-dom
       - name: Execute actual extracted Chromium evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -217,6 +225,11 @@ jobs:
         with:
           name: cybersand-web-${{ matrix.profile }}-${{ github.sha }}
           path: downloaded
+      - name: Verify browser controls in the real Firefox DOM
+        run: |
+          node --test tools/web/test_browser_shell.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/test_browser_shell_dom.mjs --browser firefox --headed true --output evidence/browser-shell-dom
       - name: Execute actual extracted Windows Firefox evaluator
         env:
           WEB_PROFILE: ${{ matrix.profile }}
@@ -268,9 +281,9 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -312,9 +325,9 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
-        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual]
+        scenario: [tools, advanced-tools, envelopes, launcher-features, persistent-backup, persistence-adversarial, engine-capture, wave-visual, browser-shell]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -348,6 +361,89 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: web-extended-chromium-threaded-${{ matrix.scenario }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  performance-chromium-linux:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Chromium
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cybersand-web-*-${{ github.sha }}
+          path: downloaded
+          merge-multiple: true
+      - name: Compare equal native work and visible pacing on one Chromium host
+        shell: bash
+        run: |
+          result=0
+          for profile in compat threaded; do
+            python3 -m zipfile -e "downloaded/CyberSand-Web-$profile.zip" extracted
+            python3 tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$profile" \
+              --browser chromium --scenario performance --skip-native-probe --skip-core-interaction \
+              --timeout-seconds 1350 --output "evidence/performance-chromium-$profile" \
+              --observation-note 'Both profiles run sequentially on this hosted VM. Isolated native reference uses equal work; rendered pacing uses equal initial layout and wall windows. Physical owner input/display latency is unqualified.' || result=$?
+          done
+          exit "$result"
+      - name: Retain raw reference and application performance samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-performance-chromium-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
+
+  performance-firefox-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned Firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/web/node_modules/playwright/cli.js install firefox
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cybersand-web-*-${{ github.sha }}
+          path: downloaded
+          merge-multiple: true
+      - name: Compare equal native work and visible pacing on one Firefox host
+        run: |
+          $result = 0
+          foreach ($profile in @('compat','threaded')) {
+            python -m zipfile -e "downloaded/CyberSand-Web-$profile.zip" extracted
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python tools/web_browser_smoke.py --directory "extracted/CyberSand-Web-$profile" --browser firefox --headed --scenario performance --skip-native-probe --skip-core-interaction --timeout-seconds 1350 --output "evidence/performance-firefox-$profile" --observation-note 'Both profiles run sequentially on this hosted VM. Isolated native reference uses equal work; rendered pacing uses equal initial layout and wall windows. Physical owner input/display latency is unqualified.'
+            if ($LASTEXITCODE -ne 0) { $result = $LASTEXITCODE }
+          }
+          exit $result
+      - name: Retain raw reference and application performance samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: web-performance-firefox-${{ github.run_attempt }}
           path: evidence
           retention-days: 90
           compression-level: 0
