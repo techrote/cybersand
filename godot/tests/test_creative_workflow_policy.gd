@@ -31,7 +31,7 @@ func run() -> void:
 	check(not Policy.modes()[0].native_execution_automatic, "caller mutation cannot contaminate mode catalogue")
 	for state: String in Policy.STATE_IDS:
 		var view: Dictionary = Policy.presentation(state)
-		check(not view.evidence.request_dispatched and not view.evidence.proposal_admitted and not view.evidence.preview_ready and not view.evidence.native_verified and view.evidence.native_changed == 0,
+		check(not view.evidence.request_dispatched and not view.evidence.proposal_admitted and not view.evidence.preview_ready and not view.evidence.preview_retained and not view.evidence.native_verified and view.evidence.native_changed == 0,
 			state + " label alone invents no request, proposal, preview or native evidence")
 	var claim := Policy.presentation("completed", {"predicted_changed":9000, "model_verified":true, "model_receipt":{"verified":true}})
 	check(claim.label == "Result awaiting verification" and claim.next_action == "inspect_result" and not claim.evidence.native_verified and claim.evidence.native_changed == 0,
@@ -41,6 +41,24 @@ func run() -> void:
 	var ready := Policy.presentation("ready", {"proposal_admitted":true, "preview_ready":true})
 	check(ready.approval_kind == "native_construction" and ready.next_action == "approve_stage" and not ready.evidence.request_dispatched,
 		"offline native proposal can offer stage approval without claiming an external request")
+	var retained := Policy.presentation("completed", {"proposal_admitted":true, "preview_ready":true, "preview_retained":true, "native_changed":37, "native_verified":true})
+	check(retained.evidence_text.contains("Preview: original prediction retained") and not retained.evidence_text.contains("ready (zero writes)"),
+		"native completion identifies its original projection without implying a fresh approval preview")
+	check(retained.evidence.preview_ready and retained.evidence.native_changed == 37 and retained.evidence.native_verified and not retained.evidence.request_dispatched,
+		"retained prediction wording preserves actual accounting and grants no request")
+	var remaining := Policy.presentation("ready", {"proposal_admitted":true, "preview_ready":true, "preview_retained":true})
+	check(remaining.approval_kind == ready.approval_kind and remaining.next_action == ready.next_action and not remaining.evidence.native_verified and remaining.evidence.native_changed == 0,
+		"projection custody changes no native approval or verification semantics")
+	var missing_preview := Policy.presentation("ready", {"proposal_admitted":true, "preview_retained":true})
+	check(not missing_preview.evidence.preview_retained and missing_preview.evidence_text.contains("Preview: not ready") and missing_preview.approval_kind == "none",
+		"a retained flag cannot invent a missing preview or construction approval")
+	var absent_fact := Policy.presentation("completed", {"preview_ready":true, "native_changed":37, "native_verified":true})
+	check(not absent_fact.evidence.preview_retained and absent_fact.evidence_text.contains("Preview: ready (zero writes)"),
+		"native phase and counts do not invent an absent projection-custody fact")
+	for invalid_fact: Variant in ["true",1]:
+		var wrong_type := Policy.presentation("ready", {"proposal_admitted":true, "preview_ready":true, "preview_retained":invalid_fact})
+		check(not wrong_type.evidence.preview_retained and wrong_type.evidence_text.contains("Preview: ready (zero writes)"),
+			"only an explicit boolean host fact changes retained-projection wording")
 	var terminal := Policy.presentation("cancelled", {"native_changed":37, "native_verified":true})
 	check(terminal.evidence.native_changed == 37 and terminal.summary.contains("does not imply rollback"), "cancelled construction preserves its acknowledged prefix")
 	check(Policy.presentation("refused", {"reason":"Protected native cells changed"}).reason == "Protected native cells changed", "precise host refusal reason survives presentation")

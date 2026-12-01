@@ -83,6 +83,7 @@ static func presentation(state: String, facts: Dictionary = {}) -> Dictionary:
 		"request_dispatched":facts.get("request_dispatched", false) == true,
 		"proposal_admitted":facts.get("proposal_admitted", false) == true,
 		"preview_ready":facts.get("preview_ready", false) == true,
+		"preview_retained":facts.get("preview_ready", false) == true and facts.get("preview_retained", false) is bool and facts.get("preview_retained", false) == true,
 		"native_changed":maxi(0, int(facts.get("native_changed", 0))),
 		"native_verified":facts.get("native_verified", false) == true,
 	}
@@ -99,6 +100,10 @@ static func presentation(state: String, facts: Dictionary = {}) -> Dictionary:
 		label = "Inspect proposal"
 		next_action = "inspect"
 		approval_kind = "none"
+	# Only the owning session identifies its retained original projection.
+	var preview_label: String = "not ready"
+	if evidence.preview_ready:
+		preview_label = "original prediction retained" if evidence.preview_retained else "ready (zero writes)"
 	return {
 		"state":current, "label":label, "summary":summary, "next_action":next_action,
 		"approval_kind":approval_kind, "can_cancel":bool(item[4]), "recovery_action":str(item[5]),
@@ -106,7 +111,7 @@ static func presentation(state: String, facts: Dictionary = {}) -> Dictionary:
 		"evidence_text":"Request: %s · Proposal: %s · Preview: %s · Native changed: %d · Readback: %s" % [
 			"dispatched" if evidence.request_dispatched else "not dispatched",
 			"admitted" if evidence.proposal_admitted else "not admitted",
-			"ready (zero writes)" if evidence.preview_ready else "not ready",
+			preview_label,
 			evidence.native_changed, "verified" if evidence.native_verified else "not verified"],
 		"reason":str(facts.get("reason", "")).left(1024),
 	}
