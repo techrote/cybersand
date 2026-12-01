@@ -4,8 +4,8 @@ status: Current
 document-kind: guide
 scope: Current pinned backend verification and change procedure; migration history and coupling semantics are linked separately
 canonical-for: [rapier-dependency-validation, rapier-packaging]
-last-reviewed: 2026-10-24
-related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../reference/validation-evidence.md, web-threading.md]
+last-reviewed: 2026-12-01
+related-documents: [../architecture/rigid-body-and-cellular-coupling.md, ../reference/validation-evidence.md, web-threading.md, rapier-adversarial-lab.md]
 ---
 
 # Rapier2D dependency and validation runbook
@@ -66,6 +66,13 @@ Wrong project selection needs activation/restart. A valid backend with material
 overlap needs a coupling fixture, not a dependency upgrade. Inspect direct server
 state when SceneTree transform timing differs. Native pool workers never call
 Rapier or Godot APIs.
+
+For neutral destruction, machinery, high-speed, contact and lifecycle stress,
+use the [Rapier adversarial laboratory](rapier-adversarial-lab.md). It provides
+source-bound direct/bridge/owned target runs, fixed service envelopes and strict
+hostile-control evaluation. It remains Research / Draft-HOLD; its workloads do
+not decide scheduler, ownership, persistence or production integration, and its
+receipts do not extend the historical qualification above without new execution.
 
 ## Web packaging and browser fixture
 

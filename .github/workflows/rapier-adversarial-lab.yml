@@ -1,0 +1,373 @@
+name: Rapier adversarial laboratory (research only)
+
+# This does not join the ordinary production or pull-request gates. A research
+# branch push runs smoke only; the more expensive corpus/matrix/soak is explicit.
+on:
+  push:
+    branches: [research/rapier-adversarial-lab-001]
+    paths:
+      - .github/workflows/rapier-adversarial-lab.yml
+      - godot/qualification/rapier_adversarial/**
+      - tools/ci/run_rapier_adversarial.py
+      - tools/ci/test_rapier_adversarial.py
+      - tools/ci/rapier_adversarial_policy.json
+      - godot/scripts/rapier_physics_bridge.gd
+      - godot/scripts/rapier_owned_session.gd
+      - godot/addons/godot-rapier2d/**
+      - godot/addons/cybersand_native/**
+      - third_party/godot-runtime.lock.json
+  workflow_dispatch:
+    inputs:
+      coverage:
+        description: Smoke only, or smoke plus full corpus, pathological matrix and soak
+        type: choice
+        options: [full, smoke]
+        default: full
+        required: true
+      adapter:
+        description: Physics adapter to exercise; owned requires the candidate implementation
+        type: choice
+        options: [direct, bridge, owned]
+        default: direct
+        required: true
+      target_commit:
+        description: Optional full lowercase 40-character candidate commit; blank uses this workflow commit
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+# Preserve every started campaign, including failed/partial evidence. A new push
+# must not cancel a running measurement or a manually requested comparison.
+concurrency:
+  group: rapier-adversarial-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  GIT_LFS_SKIP_SMUDGE: '1'
+  PYTHONUNBUFFERED: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  RAPIER_COVERAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.coverage || 'smoke' }}
+  RAPIER_ADAPTER: ${{ inputs.adapter || 'direct' }}
+  RAPIER_TARGET_COMMIT: ${{ inputs.target_commit || github.sha }}
+
+jobs:
+  linux:
+    name: linux source-bound rigid-body corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    steps:
+      - name: Check out this exact laboratory source
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          lfs: false
+      - name: Prepare Python
+        timeout-minutes: 3
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate source selection and evidence reader
+        id: reader
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-adversarial/bootstrap
+          python - <<'PYCODE'
+          import hashlib, json, os, pathlib, re, subprocess
+          selected = os.environ['RAPIER_TARGET_COMMIT']
+          if not re.fullmatch(r'[0-9a-f]{40}', selected):
+              raise SystemExit('target_commit must be a full lowercase Git commit SHA')
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if actual != os.environ['GITHUB_SHA']:
+              raise SystemExit('Laboratory checkout differs from workflow source')
+          workflow = pathlib.Path('.github/workflows/rapier-adversarial-lab.yml')
+          record = {'lab_commit': actual, 'target_commit': selected,
+                    'coverage': os.environ['RAPIER_COVERAGE'], 'adapter': os.environ['RAPIER_ADAPTER'],
+                    'workflow_sha256': hashlib.sha256(workflow.read_bytes()).hexdigest(),
+                    'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'owner_physical_acceptance': False}
+          pathlib.Path('build/rapier-adversarial/bootstrap/request.json').write_text(json.dumps(record, indent=2) + '\n')
+          PYCODE
+          python tools/ci/check_ci_provider_policy.py
+          python -m unittest discover -s tools/ci -p test_rapier_adversarial.py 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+      - name: Check out the exact target without replacing the laboratory
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.RAPIER_TARGET_COMMIT }}
+          path: target
+          fetch-depth: 1
+          lfs: false
+      - name: Materialize only the target platform's committed runtime objects
+        id: lfs
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --root ../target \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so \
+            --include godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so \
+            --expected-source "$RAPIER_TARGET_COMMIT" \
+            --allowance-seconds 420 --output build/rapier-adversarial/bootstrap/lfs
+      - name: Prepare hash-verified official Godot 4.7 for Linux
+        id: engine
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --retry-max-time 180 --connect-timeout 30 --max-time 180 \
+            --output "$RUNNER_TEMP/rapier-adversarial-godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          python - <<'PYCODE'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          lock = json.loads(pathlib.Path('third_party/godot-runtime.lock.json').read_text())
+          if lock['godot_version'] != '4.7.stable.official.5b4e0cb0f':
+              raise SystemExit('This laboratory workflow requires pinned Godot 4.7')
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rapier-adversarial-godot.zip'
+          data = archive.read_bytes()
+          if len(data) != lock['editor']['size'] or hashlib.sha256(data).hexdigest() != lock['editor']['sha256']:
+              raise SystemExit('Official Linux Godot archive differs from the repository lock')
+          directory = archive.with_suffix('')
+          with zipfile.ZipFile(archive) as bundle:
+              if bundle.testzip() is not None:
+                  raise SystemExit('Official Linux Godot ZIP integrity failure')
+              bundle.extractall(directory)
+          binary = directory / 'Godot_v4.7-stable_linux.x86_64'
+          binary.chmod(0o755)
+          version = subprocess.check_output([str(binary), '--version'], text=True, timeout=30).strip()
+          if version != lock['godot_version']:
+              raise SystemExit('Official Linux Godot version mismatch: ' + version)
+          identity = {'version': version, 'archive_sha256': hashlib.sha256(data).hexdigest(),
+                      'archive_size': len(data), 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()}
+          pathlib.Path('build/rapier-adversarial/bootstrap/godot.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYCODE
+      - name: Verify target identity and selected runtime bytes
+        id: ready
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python - <<'PYCODE'
+          import json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools/ci')
+          from run_rapier_adversarial import verify_lfs
+          root = pathlib.Path('../target').resolve()
+          actual = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+          if actual != os.environ['RAPIER_TARGET_COMMIT']:
+              raise SystemExit('Target checkout differs from requested source')
+          result = verify_lfs(root, root / 'godot', actual)
+          pathlib.Path('build/rapier-adversarial/bootstrap/runtime-verification.json').write_text(json.dumps(result, indent=2) + '\n')
+          PYCODE
+      - name: Repeated smoke and hostile-control sensitivity
+        id: smoke
+        timeout-minutes: 10
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/smoke
+      # A physical FAIL must stay a failing step, while the remaining independent
+      # workloads still run. Do not add continue-on-error or mask the exit code.
+      - name: Complete registered workload corpus
+        id: corpus
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 30
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite corpus --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
+            --output build/rapier-adversarial/corpus
+      - name: Body-count, shape, contact and mass-ratio matrix
+        id: matrix
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 30
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite matrix --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
+            --output build/rapier-adversarial/matrix
+      - name: Long world-replacement soak at 128 bodies
+        id: soak
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 12
+        run: |
+          # Retain the registered 36000 steps: ten simulated minutes. No step
+          # override or shortening is used to make an overloaded candidate pass.
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite soak --bodies 128 --seed 1701 --repeat 1 --timeout 600 \
+            --output build/rapier-adversarial/soak
+      - name: Preserve original receipts, failures and partial process evidence
+        if: always()
+        timeout-minutes: 8
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-adversarial-linux-${{ env.RAPIER_ADAPTER }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            source/build/rapier-adversarial/
+            !source/build/rapier-adversarial/**/project/**
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+
+  windows:
+    name: windows source-bound rigid-body corpus
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    steps:
+      - name: Check out this exact laboratory source
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          lfs: false
+      - name: Prepare Python
+        timeout-minutes: 3
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate source selection and evidence reader
+        id: reader
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          mkdir -p build/rapier-adversarial/bootstrap
+          python - <<'PYCODE'
+          import hashlib, json, os, pathlib, re, subprocess
+          selected = os.environ['RAPIER_TARGET_COMMIT']
+          if not re.fullmatch(r'[0-9a-f]{40}', selected):
+              raise SystemExit('target_commit must be a full lowercase Git commit SHA')
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if actual != os.environ['GITHUB_SHA']:
+              raise SystemExit('Laboratory checkout differs from workflow source')
+          workflow = pathlib.Path('.github/workflows/rapier-adversarial-lab.yml')
+          record = {'lab_commit': actual, 'target_commit': selected,
+                    'coverage': os.environ['RAPIER_COVERAGE'], 'adapter': os.environ['RAPIER_ADAPTER'],
+                    'workflow_sha256': hashlib.sha256(workflow.read_bytes()).hexdigest(),
+                    'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                    'owner_physical_acceptance': False}
+          pathlib.Path('build/rapier-adversarial/bootstrap/request.json').write_text(json.dumps(record, indent=2) + '\n')
+          PYCODE
+          python tools/ci/check_ci_provider_policy.py
+          python -m unittest discover -s tools/ci -p test_rapier_adversarial.py 2>&1 | tee build/rapier-adversarial/bootstrap/evidence-reader.log
+      - name: Check out the exact target without replacing the laboratory
+        timeout-minutes: 3
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.RAPIER_TARGET_COMMIT }}
+          path: target
+          fetch-depth: 1
+          lfs: false
+      - name: Materialize only the target platform's committed runtime objects
+        id: lfs
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          python tools/ci/materialize_lfs.py --root ../target \
+            --include godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll \
+            --include godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll \
+            --expected-source "$RAPIER_TARGET_COMMIT" \
+            --allowance-seconds 420 --output build/rapier-adversarial/bootstrap/lfs
+      - name: Prepare hash-verified official Godot 4.7 for Windows
+        id: engine
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --retry-max-time 180 --connect-timeout 30 --max-time 180 \
+            --output "$RUNNER_TEMP/rapier-adversarial-godot.zip" \
+            https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip
+          python - <<'PYCODE'
+          import json, os, pathlib, sys
+          sys.path.insert(0, 'tools/ci')
+          # Established helper verifies the pinned archive SHA-512, ZIP integrity,
+          # console/engine hashes and exact 4.7 version before returning a path.
+          from run_windows_godot_regressions import prepare_godot
+          binary, identity = prepare_godot(pathlib.Path(os.environ['RUNNER_TEMP']) / 'rapier-adversarial-godot.zip')
+          if identity['version'] != '4.7.stable.official.5b4e0cb0f':
+              raise SystemExit('This laboratory workflow requires pinned Godot 4.7')
+          pathlib.Path('build/rapier-adversarial/bootstrap/godot.json').write_text(json.dumps(identity, indent=2) + '\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as output:
+              output.write('GODOT_BIN=' + str(binary) + '\n')
+          PYCODE
+      - name: Verify target identity and selected runtime bytes
+        id: ready
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          python - <<'PYCODE'
+          import json, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'tools/ci')
+          from run_rapier_adversarial import verify_lfs
+          root = pathlib.Path('../target').resolve()
+          actual = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+          if actual != os.environ['RAPIER_TARGET_COMMIT']:
+              raise SystemExit('Target checkout differs from requested source')
+          result = verify_lfs(root, root / 'godot', actual)
+          pathlib.Path('build/rapier-adversarial/bootstrap/runtime-verification.json').write_text(json.dumps(result, indent=2) + '\n')
+          PYCODE
+      - name: Repeated smoke and hostile-control sensitivity
+        id: smoke
+        timeout-minutes: 10
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite smoke --bodies 32 --seed 1701 --repeat 2 --timeout 180 \
+            --output build/rapier-adversarial/smoke
+      # A physical FAIL must stay a failing step, while the remaining independent
+      # workloads still run. Do not add continue-on-error or mask the exit code.
+      - name: Complete registered workload corpus
+        id: corpus
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 30
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite corpus --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
+            --output build/rapier-adversarial/corpus
+      - name: Body-count, shape, contact and mass-ratio matrix
+        id: matrix
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 30
+        run: |
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite matrix --bodies 32 --seed 1701 --repeat 1 --timeout 180 \
+            --output build/rapier-adversarial/matrix
+      - name: Long world-replacement soak at 128 bodies
+        id: soak
+        if: ${{ always() && steps.ready.outcome == 'success' && env.RAPIER_COVERAGE == 'full' }}
+        timeout-minutes: 12
+        run: |
+          # Retain the registered 36000 steps: ten simulated minutes. No step
+          # override or shortening is used to make an overloaded candidate pass.
+          python tools/ci/run_rapier_adversarial.py --godot "$GODOT_BIN" \
+            --target-root ../target --adapter "$RAPIER_ADAPTER" \
+            --suite soak --bodies 128 --seed 1701 --repeat 1 --timeout 600 \
+            --output build/rapier-adversarial/soak
+      - name: Preserve original receipts, failures and partial process evidence
+        if: always()
+        timeout-minutes: 8
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rapier-adversarial-windows-${{ env.RAPIER_ADAPTER }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            source/build/rapier-adversarial/
+            !source/build/rapier-adversarial/**/project/**
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
