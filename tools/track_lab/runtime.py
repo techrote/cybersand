@@ -149,13 +149,19 @@ def allowance(name: str) -> float:
 
 
 def run(command: list[str], *, cwd: Path, log: Path, seconds: float,
-        env: dict | None = None, expected: int | None = 0, scan: bool = True) -> dict:
+        env: dict | None = None, expected: int | None = 0, scan: bool = True,
+        drop_env: tuple[str, ...] = ()) -> dict:
     """Keep full diagnostics and kill only this invocation's process tree on timeout."""
     log.parent.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     timed_out = False
+    # Windows PowerShell launched through Python must rebuild its own module path.
+    # See Microsoft about_PSModulePath: intermediate processes retain PowerShell 7 paths.
+    removed = {key.casefold() for key in drop_env}
+    environment = {key: value for key, value in {**os.environ, **(env or {})}.items()
+                   if key.casefold() not in removed}
     with log.open("w", encoding="utf-8") as stream:
-        process = subprocess.Popen(command, cwd=cwd, env={**os.environ, **(env or {})},
+        process = subprocess.Popen(command, cwd=cwd, env=environment,
                                    stdout=stream, stderr=subprocess.STDOUT,
                                    start_new_session=(os.name != "nt"))
         try:
@@ -171,7 +177,7 @@ def run(command: list[str], *, cwd: Path, log: Path, seconds: float,
     text = log.read_text(encoding="utf-8", errors="replace")
     errors = ERRORS.findall(text) if scan else []
     record = {"command": command, "cwd": str(cwd), "exit_code": code,
-              "timeout_seconds": seconds, "timed_out": timed_out,
+              "timeout_seconds": seconds, "timed_out": timed_out, "dropped_environment_names": list(drop_env),
               "wall_seconds": round(time.monotonic() - started, 6),
               "log": str(log), "log_sha256": sha256(log), "errors": errors}
     write_json(log.with_suffix(".process.json"), record)

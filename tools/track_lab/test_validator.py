@@ -3,6 +3,7 @@
 import copy
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 import qualify
 import runtime
@@ -22,6 +23,18 @@ class ValidatorTests(unittest.TestCase):
     def validate(self, report=None):
         return qualify.validate_campaign(report or self.report, self.terminal,
                                           "wheels", self.catalog, self.source)
+
+    def test_child_module_path_is_removed_without_losing_other_environment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = runtime.run([sys.executable, "-c",
+                "import os; assert not any(k.casefold() == 'psmodulepath' for k in os.environ); "
+                "assert os.environ['TRACK_LAB_ENV_KEEP'] == 'present'; print('CHILD_ENV_PASS')"],
+                cwd=root, log=root/"child.log", seconds=10,
+                env={"pSmOdUlEpAtH":"incompatible module path", "TRACK_LAB_ENV_KEEP":"present"},
+                drop_env=("PSModulePath",))
+            self.assertEqual(result["exit_code"], 0)
+            self.assertEqual(result["dropped_environment_names"], ["PSModulePath"])
 
     def test_only_configured_exact_crlf_checkout_is_admitted(self):
         source = b"first\nsecond\n"

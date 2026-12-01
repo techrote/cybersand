@@ -44,6 +44,8 @@ The side-profile propulsion command is `(left+right)/2`. Its rotation is pitch, 
 
 The full catalogue has 42 common cases: fourteen terrain courses, seven control probes, five hull-bevel sensitivities, six additional materials, four damage probes and six suspension sensitivities. Flat, slopes, four-cell stairs, eight-cell steps, ditch, ridge, rubble, alternating bumps, narrow ledges, small/large drops, wall and wide gap are fixed polygons. The steep slope is explicitly engine-limited. A wall refusal is useful success evidence even though its traversal outcome is incomplete.
 
+The common hill/descent probe reaches the ramp toe after unbraked settling; it must not be cited as an equal full-grade hold or controlled-descent comparison. Separate focused slope specimens and phase-resolved pose data carry narrower claims.
+
 The micro-positioning profile holds brake for 120 ticks, drives +0.02 for 12 ticks, holds until 300, drives −0.02 for 12 ticks, then holds through 599. It measures a small move, stop and return. Distances remain cell units: no cells-per-metre conversion establishes centimetre accuracy. The original rectangular hull is retained; five separate cases apply a matched four-cell lower-corner bevel without changing total mass, dimensions, initial COM/inertia or controls.
 
 ## Traction and material scope

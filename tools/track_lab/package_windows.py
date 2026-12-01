@@ -20,7 +20,7 @@ MS_LICENSES = [
     ("https://visualstudio.microsoft.com/wp-content/uploads/2021/11/Visual-Studio-2022-Enterprise-Professional-License-EN.docx",
      "Visual-Studio.docx", 63513, "9c0cd52b20db9d081854c75bd1b50c75514b8f8cb09c8cad15e89d90b97b5bf3"),
 ]
-CMD = '@echo off\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch-Track-Lab.ps1" %*\r\nexit /b %errorlevel%\r\n'
+CMD = '@echo off\r\nsetlocal\r\nset "PSModulePath="\r\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Launch-Track-Lab.ps1" %*\r\nexit /b %errorlevel%\r\n'
 README = """CyberSand TRACK-LAB-001 -- research / Draft-HOLD
 ================================================
 Extract the complete ZIP into a writable folder, then double-click
@@ -83,7 +83,8 @@ def build_and_qualify(project, engine_dir, staged, identity, engine_identity, wo
             "-Output", str(vc), "-License", str(licenses / MS_LICENSES[0][1]),
             "-DeveloperLicense", str(licenses / MS_LICENSES[1][1])],
            cwd=work, log=output / "stage-vc-runtime.log",
-           env={"GITHUB_SHA": identity["source_sha"]}, seconds=rt.allowance("operation_seconds"))
+           env={"GITHUB_SHA": identity["source_sha"]}, drop_env=("PSModulePath",),
+           seconds=rt.allowance("operation_seconds"))
     vc_record = json.loads((vc / "vc-runtime-provenance.json").read_text(encoding="utf-8"))
     if vc_record["authenticode"]["status"] != "Valid" or "Microsoft Corporation" not in vc_record["authenticode"]["signer_subject"]:
         raise RuntimeError("VC runtime lacks the required verified Microsoft signature")
