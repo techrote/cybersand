@@ -143,21 +143,53 @@ private:
     Sha256 hash_;
 };
 
+// Streaming canonical final-cell payload: the header binds the cell count,
+// then each cell contributes exactly the per-field little-endian bytes of
+// integer(x), integer(y), material, state_a, state_b and temperature
+// (22 bytes), staged in bounded batches so whole-World payloads hash in bulk.
+class PayloadHashWriter {
+public:
+    PayloadHashWriter(std::uint8_t mass_bits, std::int16_t ambient_temperature, const SetupDomain& domain,
+                      std::uint64_t cell_count) noexcept {
+        out_.tag("cybersand-lcb-final-cell-payload-v1");
+        out_.integer(std::uint16_t{1});
+        out_.integer(mass_bits);
+        out_.integer(ambient_temperature);
+        out_.integer(domain.x); out_.integer(domain.y); out_.integer(domain.width); out_.integer(domain.height);
+        out_.integer(cell_count);
+    }
+    void cell(std::int64_t x, std::int64_t y, Material material, std::uint16_t state_a, std::uint8_t state_b,
+              std::int16_t temperature) noexcept {
+        // One local cursor: byte stores never alias the batch counter.
+        auto* cursor = batch_.data() + used_;
+        const auto put = [&cursor](std::uint64_t value, int width) noexcept {
+            for (int index = 0; index < width; ++index) *cursor++ = static_cast<std::uint8_t>(value >> (8 * index));
+        };
+        put(static_cast<std::uint64_t>(x), 8); put(static_cast<std::uint64_t>(y), 8);
+        put(static_cast<std::uint8_t>(material), 1);
+        put(state_a, 2); put(state_b, 1);
+        put(static_cast<std::uint16_t>(temperature), 2);
+        used_ += kCellBytes;
+        if (used_ == batch_.size()) { out_.bytes(batch_); used_ = 0; }
+    }
+    Sha256::Digest finish() noexcept {
+        if (used_ != 0U) out_.bytes({batch_.data(), used_});
+        used_ = 0;
+        return out_.finish();
+    }
+private:
+    static constexpr std::size_t kCellBytes = 22U, kBatchCells = 512U;
+    CanonicalHash out_;
+    std::array<std::uint8_t, kCellBytes * kBatchCells> batch_{};
+    std::size_t used_ = 0;
+};
+
 inline Sha256::Digest native_payload_hash(std::uint8_t mass_bits,
                                 std::int16_t ambient_temperature, const SetupDomain& domain,
                                 std::span<const FinalSetupCell> row_major_cells) noexcept {
-    CanonicalHash out;
-    out.tag("cybersand-lcb-final-cell-payload-v1");
-    out.integer(std::uint16_t{1});
-    out.integer(mass_bits);
-    out.integer(ambient_temperature);
-    out.integer(domain.x); out.integer(domain.y); out.integer(domain.width); out.integer(domain.height);
-    out.integer(static_cast<std::uint64_t>(row_major_cells.size()));
-    for (const auto& cell : row_major_cells) {
-        out.integer(cell.x); out.integer(cell.y);
-        out.integer(static_cast<std::uint8_t>(cell.material));
-        out.integer(cell.state_a); out.integer(cell.state_b); out.integer(cell.temperature);
-    }
+    PayloadHashWriter out(mass_bits, ambient_temperature, domain, static_cast<std::uint64_t>(row_major_cells.size()));
+    for (const auto& cell : row_major_cells)
+        out.cell(cell.x, cell.y, cell.material, cell.state_a, cell.state_b, cell.temperature);
     return out.finish();
 }
 } // namespace detail
@@ -331,8 +363,12 @@ public:
         } else {
             result.cells_ = std::move(cells);
         }
-        result.payload_hash_ = detail::native_payload_hash(input.mass_bits, result.ambient_temperature_,
-                                                          result.descriptor_.domain, result.cells_);
+        // Without the rule the final cells are exactly the hashed "before"
+        // cells (moved, not changed), so their payload digest is identical.
+        result.payload_hash_ = apply_rule
+            ? detail::native_payload_hash(input.mass_bits, result.ambient_temperature_,
+                                          result.descriptor_.domain, result.cells_)
+            : payload_before;
         result.setup_hash_ = setup::prepared_setup_identity(result.descriptor_, result.payload_hash_);
         if (apply_rule)
             result.receipt_ = Receipt(input.mass_bits, input.setup.seed, before, result.setup_hash_,

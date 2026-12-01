@@ -589,6 +589,63 @@ REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
     "issue": 717, "pr": 767},)
 
 
+
+# Read-only bulk stored-lane copy for construction-time payload capture.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "bb3a7c70b26c8a844aee528e15a63028cc044623cd5e3d370595c6312d3acbab",
+    "source_commit": "7ec79993450f405ed47ed4f81d9350ac11a54658",
+    "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
+    "issue": 717, "pr": 800},)
+
+
+# Review correction: refuse host-unrepresentable stored-cell extents before writing.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "bb3a7c70b26c8a844aee528e15a63028cc044623cd5e3d370595c6312d3acbab",
+    "to_lf_sha256": "95d0409161d854aa11d6f1620645ae702ba379d1c76a72563f1a0f70239fc71c",
+    "source_commit": "26c67d21e078c996cb8b025b42cbab5459d9b62b",
+    "record": "docs/audits/2026-11-29-world-copy-stored-cells-transition.md",
+    "issue": 717, "pr": 800},)
+
+
+# WB800-03: bound hard-surface bit copies by host size and representable coordinates.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "95d0409161d854aa11d6f1620645ae702ba379d1c76a72563f1a0f70239fc71c",
+    "to_lf_sha256": "ff834290732d8c83dafd35a35dc3b865e43e820ad377834bb9a740b8a1892972",
+    "source_commit": "0b374c087e3b59d6dcba0d0ad901bc5a7c43b6ff",
+    "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
+    "issue": 717, "pr": 800},)
+
+
+# WB800-03B: derive hard-surface word and bit before narrowing the bit offset.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "ff834290732d8c83dafd35a35dc3b865e43e820ad377834bb9a740b8a1892972",
+    "to_lf_sha256": "d1652272d189640aa7af647a9bb2f521746a6f94edc4aec99616a36c68ce4dc3",
+    "source_commit": "6ed7bad0465037c3f8db92e90fa6557bc34f24f7",
+    "record": "docs/audits/2026-11-29-world-hard-surface-bits-transition.md",
+    "issue": 717, "pr": 800},)
+
+
+# WB800-06A: evaluate the unchanged physical-state stream with exact zero-run FNV-1a.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "d1652272d189640aa7af647a9bb2f521746a6f94edc4aec99616a36c68ce4dc3",
+    "to_lf_sha256": "ef6923075e79557dee0d070d75acf6ef2406b12a72c5d4a90152067d7974327a",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},
+    {"path": "native/src/world_pressure.inc",
+    "from_lf_sha256": "70c617cea5556bb6121aba3b09af37ee7774fb6c08719dcf60b7042b72566817",
+    "to_lf_sha256": "96a5a9b0de19509d0719dfc831131fb515835e0001852d57854ab1a95d022a85",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},
+    {"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "7c9fe1be85ae43d1be57b144ea631f0832f9bfbf23d2231dcc3e868c431eee97",
+    "source_commit": "6fedc4f448fa4bd11c0ff5a3ba445af3d133c2ab",
+    "record": "docs/audits/2026-11-30-world-physical-hash-zero-run-transition.md",
+    "issue": 717, "pr": 800},)
+
 # Complete the inherited owner-evaluated shader transition without altering it.
 REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "from_lf_sha256": "c63cc54c572a1c5a3cd26cc3480057f6fcbb4a0280764cafa27cea06ed706057",
