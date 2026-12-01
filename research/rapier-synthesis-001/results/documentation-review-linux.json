@@ -1,6 +1,6 @@
 {
   "schema": "cybersand-rapier-synthesis-documentation-review/v1",
-  "created_utc": "2026-12-01T00:26:25.185637+00:00",
+  "created_utc": "2026-12-01T00:36:47.038110+00:00",
   "source_commit": "deb53e5ed02b1ef84f311dc3ce89256fbe72519e",
   "source_tree": "c842746b28cc496defa6a93ac9dfdc15ef4aba67",
   "scope": "Local Linux documentation, lexical retrieval, current runtime identity and retained historical integrity. No engine execution or physical acceptance.",
@@ -8,8 +8,8 @@
   "python": "3.12.14",
   "documentation_delta": {
     "path": "docs/architecture/rapier-owned-physics-sessions.md",
-    "git_blob": "74f5cd8cab52c022ee7bc7619a0499ad982ae1c5",
-    "change": "document-kind: architecture -> contract; no architecture prose changed"
+    "git_blob": "fa9578da10aba5ebd22864ad24ef9f13d4e6e85b",
+    "change": "document-kind: contract; root clarification that leases cover owned participants only; root added opt-in owner evaluation scene controls and smoke boundaries"
   },
   "source_sha256": {
     "tools/ci/check_docs.py": "69cec3189b81770c26b368884f37c6351a5a2a150ac0c57aa06cfec9e5e55e5e",
@@ -21,7 +21,15 @@
     "docs/reference/retrieval-corpus.json": "a3b3d942c49a38a14b220b75ab587f67c243584eb9039859602748d753ca3565",
     "docs/reference/retrieval-questions.json": "1043d3660cce5ba7a5ddb648ec793030f8b7c31885b34548e8c5f7dfd3e7f8d3",
     "docs/reference/retrieval-challenges.json": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
-    "docs/architecture/rapier-owned-physics-sessions.md": "e288407963d3531644d96624ae64a0165f1dd716a09abc656206d5311072a748"
+    "docs/architecture/rapier-owned-physics-sessions.md": "578ab8641973131487de9885b637b3bde8880d753afa0bfcc498c0514ed9e91d",
+    "tools/rapier_synthesis/package_windows.py": "abdb2c6eb5d68190b887cded4240144a9709d18abbeed3a3231122eb4e7ca744",
+    "tools/rapier_synthesis/qualify.py": "305ab6ae6e8bc52f3a47ae04409ba977762a645da667ad03c61afb6a6254e9e4",
+    "godot/scripts/rapier_synthesis_workshop.gd": "d1b5f0b77c66ae7e29a711047caa3b731bf9c3fb52e28b1b3f51c45809751ac9",
+    "godot/rapier_synthesis.tscn": "332d50a6e864daf053aa2f8cf83c80ea0ec2caa0c3597a5efc660d1ba6b88733",
+    "tools/package_explore001_candidate.py": "3a6b16ab728c4897ef9f91ebb7e5ae9f2d096f729c45eecc81ae0cbd98bb4393",
+    "tools/package_wave_flow_candidate.py": "0c7786bcf9b365ff3d3c71494fc0c1502eabbc8c54fbfb0c5ed3b701358cfb56",
+    "tools/pubpres_final/prepare_windows_dependencies.ps1": "9d424f6347601087f32840099cbf60cb58a9c809ebd3fdcd1ce93415f7f86d2c",
+    "tools/ci/run_windows_godot_regressions.py": "efa0af63383349e4e1497288fc3490c20ac6df1279c6df491f1216bfe2b29a64"
   },
   "documentation_corpus": [
     {
@@ -116,8 +124,8 @@
     },
     {
       "path": "docs/architecture/rapier-owned-physics-sessions.md",
-      "sha256": "e288407963d3531644d96624ae64a0165f1dd716a09abc656206d5311072a748",
-      "bytes": 15578
+      "sha256": "578ab8641973131487de9885b637b3bde8880d753afa0bfcc498c0514ed9e91d",
+      "bytes": 16443
     },
     {
       "path": "docs/architecture/rendering-and-gameplay-bridges.md",
@@ -1164,7 +1172,7 @@
   },
   "final_checks": [
     {
-      "command": "python3 tools/ci/check_docs.py --json build/rapier-synthesis/doc-review/docs-fixed.json",
+      "command": "python3 tools/ci/check_docs.py --json build/rapier-synthesis/doc-review/docs-workshop.json",
       "exit_code": 0,
       "result": {
         "status": "passed",
@@ -1185,7 +1193,7 @@
       }
     },
     {
-      "command": "python3 tools/ci/check_repository.py --json build/rapier-synthesis/doc-review/repository-fixed.json",
+      "command": "python3 tools/ci/check_repository.py --json build/rapier-synthesis/doc-review/repository-workshop.json",
       "exit_code": 0,
       "result": {
         "status": "passed",
@@ -1240,7 +1248,7 @@
       }
     },
     {
-      "command": "python3 tools/ci/check_m11_consistency.py --json build/rapier-synthesis/doc-review/m11-restored.json",
+      "command": "python3 tools/ci/check_m11_consistency.py --json build/rapier-synthesis/doc-review/m11-workshop.json",
       "exit_code": 0,
       "result": {
         "status": "passed",
@@ -1266,7 +1274,7 @@
   ],
   "retrieval": {
     "frozen": {
-      "command": "python3 tools/docs/retrieval_eval.py --output build/rapier-synthesis/doc-review/retrieval-frozen-fixed.json",
+      "command": "python3 tools/docs/retrieval_eval.py --output build/rapier-synthesis/doc-review/retrieval-frozen-workshop.json",
       "exit_code": 0,
       "summary": {
         "questions": 36,
@@ -1284,7 +1292,7 @@
       ]
     },
     "challenges": {
-      "command": "python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/rapier-synthesis/doc-review/retrieval-challenges-fixed.json",
+      "command": "python3 tools/docs/retrieval_eval.py --queries docs/reference/retrieval-challenges.json --output build/rapier-synthesis/doc-review/retrieval-challenges-workshop.json",
       "exit_code": 0,
       "summary": {
         "questions": 165,
@@ -1420,7 +1428,37 @@
       "Historical M11 integrity does not qualify current runtime execution.",
       "Concurrent application and runner edits are outside these documentation claims.",
       "Owner physical Windows and actual browser qualification remain outstanding."
-    ]
+    ],
+    "package": {
+      "source_git_blob": "8d3c719d2a32c3a6020800b8edf629ed7ca8ca3a",
+      "execution_performed_by_review_lane": false,
+      "blocking_defects_found": [],
+      "checked": [
+        "Refuses non-Windows assembly and noncommitted/missing scene identity.",
+        "Requires completed passing committed-source Windows qualification and clean source hashes equal to custody_after.",
+        "Revalidates selected Windows native/Rapier provenance, exact engine archive and qualified console bytes.",
+        "Stages committed project bytes and validates every materialized LFS payload; current workflow includes the required Windows reciprocal runtime.",
+        "Pins the four omitted regenerated Rapier import descriptors; rejects changed baseline input bytes after smoke; removes only new admitted editor sidecars.",
+        "Smoke executes packaged owner fixture and actual F2 scene transition and parses exactly one successful terminal report.",
+        "Manifest inventories payload, qualification, engine/runtime/dependency/helper identities; ZIP readback checks manifest-listed bytes.",
+        "Owner physical acceptance is explicitly false in package manifest and receipt."
+      ],
+      "limits": [
+        "Static source review only; Windows package assembly/smoke belongs to hosted exact-candidate gate.",
+        "Smoke invokes packaged Godot binaries directly; it does not invoke the generated human PowerShell/CMD launcher.",
+        "Manifest byte inventory is provenance/integrity evidence, not a cryptographic signer identity or physical-device acceptance."
+      ]
+    },
+    "workshop_lifetime": {
+      "source_git_blob": "5081af40a1d8e21eda673844e896d367ca9e65fb",
+      "blocking_defects_found": [],
+      "checked": [
+        "Retained response and publication retire before old owner shutdown, lease release and viewport/body free.",
+        "Replacement submits an old-generation command to the fresh session and requires generation refusal.",
+        "Next-sequence/next-step command submission occurs only after terrain-install backlog clears.",
+        "Exit witness retains weak scene reference and scalar space ID, then checks actual launcher scene plus scene/lease release."
+      ]
+    }
   },
   "ok": true,
   "workflow_source_sha256": {
@@ -1533,7 +1571,7 @@
     ".github/workflows/pubpres-warp-transition.yml": "440799c48356a3fc075bdacfe0a84e1777cce9ac5f6cfeff524697ac738aebb7",
     ".github/workflows/ramcache-strata-integration.yml": "0dd3dcce1ab6059f032e28d5a8a1bcba0dfd9ccba55df66ee12df473c4bf2c91",
     ".github/workflows/rapier-bvh-build.yml": "4a0e145c473f2cdef64263ee1e5b64d0c974e68c15d505944ee22364776d831d",
-    ".github/workflows/rapier-synthesis-001.yml": "a66b786aa6fd6090733613c28c5f7cac39c49dd718d87726a02e933f66bb6e60",
+    ".github/workflows/rapier-synthesis-001.yml": "fda3fdf62dd8d59501e89199ae5bc696f1f58dd1f8f3b0d003a9bbb50307e7b3",
     ".github/workflows/release-hashes.yml": "eed63cf18a6e44dda1c44469c5974fd448331b120c984174ff800b79ef16cfd0",
     ".github/workflows/render-copy-runtime-publication.yml": "0389500bf23b722052d36dba3242908b4688efadd8cd03d433a1547b7efbc0c3",
     ".github/workflows/script-hotpath-godot.yml": "8f96eef6ea3786f7c432e5c530f15131edc481add3caa618078f8bf8e8cc80b9",
@@ -1577,5 +1615,14 @@
     ".github/workflows/world-art-physical-nvidia-acceptance.yml": "4da2a57d328483aea768fd4e04699da4de5d88bc07c56b3f4181266f1fb3d194",
     ".github/workflows/world-art-preview.yml": "710eee70318da7731c929f982b3ad8d9c6760cea764dbc76f2fc0e87e2d48a5f",
     ".github/workflows/world-steer-batch-qualification.yml": "5cca42081b68e0d60619754935aa62e1387347f58c2ed0f989bc5360f60d2c59"
+  },
+  "previous_review": {
+    "git_blob": "f4e6aaa9857b8014774a37fb49e4286e86e458ea",
+    "documentation_delta": {
+      "path": "docs/architecture/rapier-owned-physics-sessions.md",
+      "git_blob": "74f5cd8cab52c022ee7bc7619a0499ad982ae1c5",
+      "change": "document-kind: architecture -> contract; no architecture prose changed"
+    },
+    "reason": "Root added explicit legacy-adapter exclusion and owner evaluation scene section; this follow-up rechecks current documentation and statically reviews package source."
   }
 }

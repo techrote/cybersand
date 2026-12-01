@@ -27,6 +27,21 @@ def inventory(root):
             if path.is_file() and path != root / "physics-package.json" and ".godot" not in path.parts}
 
 
+def clean_generated_products(output, baseline):
+    observed = inventory(output)
+    if any(observed.get(path) != digest for path, digest in baseline.items()):
+        raise ValueError("Packaged immutable input changed during smoke")
+    generated = {}
+    for path, digest in observed.items():
+        if path not in baseline:
+            if not path.startswith("godot/") or not path.endswith((".uid", ".import")):
+                raise ValueError("Unexpected packaged smoke product: " + path)
+            generated[path] = digest
+            (output / path).unlink()
+    shutil.rmtree(output / "godot/.godot", ignore_errors=True)
+    return generated
+
+
 def checked(command, log, marker=None, timeout=180):
     from qualify import terminal_report
     row = {"command": command, "timeout_seconds": timeout, "ok": False}
@@ -105,7 +120,8 @@ def main():
         shutil.copyfile(args.engine_notices / name, output / ("Godot-" + name))
     vc_sha = desktop.stage_vc_runtime(args.vc_runtime, output)
     shutil.copyfile(args.qualification, output / "hosted-qualification.json")
-    launcher = """$ErrorActionPreference = 'Stop'
+    launcher = """param([switch]$Smoke)
+$ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = $PSScriptRoot
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $root 'physics-package.json') | ConvertFrom-Json
@@ -120,31 +136,23 @@ foreach ($file in $manifest.files_sha256.PSObject.Properties) {
 $engine = Join-Path $root '__ENGINE__'
 & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') --editor --quit
 if ($LASTEXITCODE -ne 0) { throw 'Physics workshop import failed' }
-& $engine --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 '__SCENE__'
+if ($Smoke) {
+    & $engine --headless --audio-driver Dummy --path (Join-Path $root 'godot') '__SCENE__' -- --rapier-synthesis-smoke
+} else {
+    & $engine --path (Join-Path $root 'godot') --rendering-method gl_compatibility --resolution 1920x1080 '__SCENE__'
+}
 exit $LASTEXITCODE
 """.replace("__SOURCE__", source).replace("__ENGINE__", console.name).replace("__SCENE__", args.scene)
     (output / "Start Physics Workshop.ps1").write_text(launcher, encoding="utf-8", newline="\r\n")
-    (output / "Open Physics Workshop.cmd").write_text('@echo off\nsetlocal\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start Physics Workshop.ps1"\nif errorlevel 1 pause\n', encoding="utf-8", newline="\r\n")
+    (output / "Open Physics Workshop.cmd").write_text('@echo off\nsetlocal\npowershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start Physics Workshop.ps1" %*\nset "rapier_exit=%errorlevel%"\nif not "%rapier_exit%"=="0" if /i not "%~1"=="-Smoke" pause\nexit /b %rapier_exit%\n', encoding="utf-8", newline="\r\n")
     (output / "READ-ME.md").write_text("# CyberSand physics workshop\n\nDraft/HOLD for owner evaluation. Extract this ZIP into a new directory, then open **Open Physics Workshop.cmd**. The launcher verifies shipped file hashes, imports the project, and opens the physics scene at 1920×1080 using the compatibility renderer.\n\nThe intended physical target is Windows 11, Ryzen 5 5600X and TITAN RTX. Hosted qualification is recorded separately and does not establish owner physical acceptance.\n\nSource: " + source + "\n\nThe architecture and workload reports are included under docs/. Save observations and reproducible failures alongside this source identity.\n", encoding="utf-8")
     baseline = inventory(output)
     smoke_dir = archive.parent / (archive.stem + "-smoke")
     smoke_dir.mkdir(parents=True, exist_ok=False)
     base = [str(output / console.name), "--headless", "--audio-driver", "Dummy", "--path", str(output / "godot")]
     smoke = [checked(base + ["--editor", "--quit"], smoke_dir / "import.log"),
-             checked(base + ["--script", "res://tests/test_rapier_owned_session.gd"], smoke_dir / "owned-session.log", "RAPIER_OWNED_SESSION_TEST "),
-             checked(base + [args.scene, "--", "--rapier-synthesis-smoke"], smoke_dir / "workshop-scene.log", "RAPIER_SYNTHESIS_WORKSHOP_SMOKE")]
-    observed = inventory(output)
-    if any(observed.get(path) != digest for path, digest in baseline.items()):
-        raise ValueError("Packaged immutable input changed during smoke")
-    # Remove only new editor products; committed authored descriptors remain.
-    generated = {}
-    for path, digest in observed.items():
-        if path not in baseline:
-            if not path.startswith("godot/") or not path.endswith((".uid", ".import")):
-                raise ValueError("Unexpected packaged smoke product: " + path)
-            generated[path] = digest
-            (output / path).unlink()
-    shutil.rmtree(output / "godot/.godot", ignore_errors=True)
+             checked(base + ["--script", "res://tests/test_rapier_owned_session.gd"], smoke_dir / "owned-session.log", "RAPIER_OWNED_SESSION_TEST ")]
+    generated = clean_generated_products(output, baseline)
     manifest = {"schema": "cybersand-rapier-synthesis-windows-package/v1", "source_commit": source,
                 "disposition": "Draft/HOLD", "owner_physical_acceptance": False, "scene": args.scene,
                 "engine": engine, "runtime": runtime, "vc_runtime_sha256": vc_sha,
@@ -152,6 +160,17 @@ exit $LASTEXITCODE
                 "package_helper_sha256": {name: sha(ROOT / name) for name in helpers},
                 "omitted_regenerated_imports_sha256": omitted, "removed_generated_smoke_products": generated,
                 "files_sha256": inventory(output)}
+    (output / "physics-package.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # Exercise the same CMD and manifest-verifying PowerShell entry point that
+    # the owner receives. The watchdog owns its entire Windows process tree.
+    from qualify import execute
+    launcher_command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c",
+                        str(output / "Open Physics Workshop.cmd"), "-Smoke"]
+    launcher_receipt = execute("owner-launcher", launcher_command, smoke_dir, 240, "RAPIER_SYNTHESIS_WORKSHOP_SMOKE")
+    if launcher_receipt["status"] != "pass": raise RuntimeError("Actual package launcher smoke failed")
+    launcher_generated = clean_generated_products(output, manifest["files_sha256"])
+    manifest.update(owner_launcher_smoke=launcher_receipt, removed_launcher_products=launcher_generated,
+                    files_sha256=inventory(output))
     (output / "physics-package.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as bundle:
