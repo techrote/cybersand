@@ -12,9 +12,12 @@ import json
 from pathlib import Path
 import statistics
 
+from run_performance_native import CORPUS, finite_numbers, validate_row
+
 
 def compare(a: dict, b: dict) -> dict:
     errors = []
+    fixtures = {f["id"]: f for f in json.loads(CORPUS.read_text())["fixtures"]}
     for label, campaign in (("baseline", a), ("candidate", b)):
         if campaign.get("schema") != "cybersand-web-performance-campaign-v1" or campaign.get("status") != "complete":
             errors.append(label + " campaign is incomplete or failed")
@@ -22,6 +25,13 @@ def compare(a: dict, b: dict) -> dict:
             errors.append(label + " lacks stable source identity")
         if not campaign.get("binaries") or campaign.get("parity_failures"):
             errors.append(label + " lacks runtime identity or has parity failures")
+        build = campaign.get("build_receipt", {})
+        if (build.get("status") != "complete" or build.get("source_unchanged") is not True
+                or build.get("source", {}).get("inputs_sha256") != campaign.get("source", {}).get("inputs_sha256")
+                or build.get("binaries") != campaign.get("binaries")):
+            errors.append(label + " build/source/executable join is incomplete")
+        if not finite_numbers(campaign):
+            errors.append(label + " contains a non-finite numeric observation")
     if a.get("corpus_sha256") != b.get("corpus_sha256"):
         errors.append("corpus identities differ")
 
@@ -32,6 +42,14 @@ def compare(a: dict, b: dict) -> dict:
                 errors.append("failed row cannot be silently excluded")
                 continue
             key = tuple(receipt.get(k) for k in ("fixture", "requested_workers", "warmup", "ticks"))
+            if key[0] not in fixtures:
+                errors.append("unknown corpus fixture")
+                continue
+            row_errors = validate_row(receipt.get("native"), fixtures[key[0]], key[1], key[2], key[3],
+                                      campaign.get("build_receipt"))
+            if row_errors:
+                errors.extend([str(key) + ": " + error for error in row_errors])
+                continue
             grouped.setdefault(key, []).append(receipt)
         return grouped
 
