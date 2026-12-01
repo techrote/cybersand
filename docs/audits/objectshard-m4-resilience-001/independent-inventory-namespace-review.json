@@ -1,0 +1,87 @@
+{
+  "frozen_correction_review": {
+    "cases": [
+      {
+        "all_raw_payloads_verified": true,
+        "case": "test_object_shard_m4_resilience",
+        "files": 134,
+        "mapped_manifest_sha256": "9f27ee0b4109d3e74daefe3b045cc90e99feac7e9ca054817cfa285cc0a617a8",
+        "original_receipt_sha256": "131c0e6e77160ebf90ca185a20f7c782251bf11a8631eedd3012a2a61a7cdb4f"
+      },
+      {
+        "all_raw_payloads_verified": true,
+        "case": "test_object_shard_m4_coupled_recovery",
+        "files": 36,
+        "mapped_manifest_sha256": "3dca4f1b4a0d9ecc9fbe6fee8678ad3775d85b6877d8624e446c3e03a106037f",
+        "original_receipt_sha256": "2a0e03ba65a29b86eb709842f892f271ef9549171af035d8dc9f741c87a13a45"
+      }
+    ],
+    "checks": [
+      "170 real previously executed raw payloads are preserved in separate case namespaces",
+      "former Windows-host receipt paths resolve from relocated case-relative evidence",
+      "namespace reuse rejects before writing",
+      "one-byte raw material mutation rejects",
+      "receipt claiming another case rejects",
+      "packaged focused copy retains case inventory; complete payload manifest hashes all copied files"
+    ],
+    "input_bytes_unchanged": true,
+    "package_sha256": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5",
+    "reviewed_commit": "a26fb8aa2bc018d76ace901df4a705d0b1a80369",
+    "runner_sha256": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "schema": "objectshard-resilience-inventory-namespace-independent-review-v1",
+    "scope": "Read-only source review and direct execution of the exact two helper function ASTs over 170 previously executed raw payloads. Receipt path strings were rebound in memory for the relocation control; originals were unchanged. No physical rerun or new full application qualification claim.",
+    "verdict": "pass"
+  },
+  "input_reports_sha256": {
+    "motion-evidence/hosted-cross-case-inventory-collision.json": "39f08ee19439ed82d1ac641b370d8dd856d9925ca44343bbb8254924b7845e5b",
+    "motion-evidence/inventory-namespace-independent/review-final.json": "cbc0dc44459d1c4ba665facbb793c5ef9d8b48afef8778b36500934982aa39ac"
+  },
+  "original_source_derived_failure": {
+    "different_content": 24,
+    "examples": [
+      {
+        "bytes_equal": false,
+        "coupled_sha256": "a1990e8405b3dd76b3c5014810afccc53c4131aeac9499228492ae55e58e3f7e",
+        "full_resilience_sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd",
+        "name": "inventory-000-owner-1-materials.bin"
+      },
+      {
+        "bytes_equal": true,
+        "coupled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "full_resilience_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "name": "inventory-000-parcels-float64.bin"
+      },
+      {
+        "bytes_equal": false,
+        "coupled_sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd",
+        "full_resilience_sha256": "b765847077e5f87f2b755c3c16bb9dbe96de534806cdff380046f500043b45fe",
+        "name": "inventory-000-rendered-rg8.bin"
+      },
+      {
+        "bytes_equal": false,
+        "coupled_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+        "full_resilience_sha256": "0f439d73346d5b09a48c7acbe9a36bbf953f8ae2a069f6273cf2f4a0e1dc6f3d",
+        "name": "inventory-000-stored-materials.bin"
+      }
+    ],
+    "local_input_sets": [
+      "/workspace/scratch/6a8f33b896e6/qualification-evidence/coupled-final-nine/test_object_shard_m4_resilience/inventory",
+      "/workspace/scratch/6a8f33b896e6/qualification-evidence/coupled-fixed-pair-three-worlds-1/inventory"
+    ],
+    "matching_names": 27,
+    "observation": "Source-derived shared directory collision, using independently executed existing per-case raw samples. No new physical run.",
+    "process_local_filename_source": "godot/tests/support/object_shard_m4_workbench_fixture.gd _retain_inventory_bytes",
+    "schema": "objectshard-resilience-cross-case-inventory-collision-v1",
+    "shared_directory_source": "tools/objectshard_resilience/run_focus.py main environment CYBERSAND_TEST_ARTIFACT_DIR"
+  },
+  "retained_control_output": {
+    "gzip_mtime": 0,
+    "gzip_sha256": "20068a6cd5a3edccad3dd3c048c4041d8d0f13cd3cddead78f4dd5131c835074",
+    "path": "docs/audits/objectshard-m4-resilience-001/logs/inventory-namespace-independent-control.log.gz",
+    "raw_bytes": 1782,
+    "raw_sha256": "cbc0dc44459d1c4ba665facbb793c5ef9d8b48afef8778b36500934982aa39ac",
+    "scope": "Exact review-final.json bytes also printed to stdout by the actual independent helper control; no reconstructed execution or extra test."
+  },
+  "schema": "objectshard-resilience-independent-inventory-namespace-review-v1",
+  "scope": "Artifact namespace and custody only; no additional physical run. Existing execution receipts and raw material samples retain their original source identities."
+}

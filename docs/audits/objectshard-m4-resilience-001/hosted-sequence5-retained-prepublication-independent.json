@@ -1,0 +1,69 @@
+{
+  "application": {
+    "source_commit": "b6d10b965a1b5c50ce22f885785f7abdc5523f89",
+    "source_tree": "1e093e37de763fb474f1ead15efef6db8d1387e8"
+  },
+  "application_scope": "Exact local prepublication candidate b6d10b965a1b5c50ce22f885785f7abdc5523f89. This audit commit changes documentation only; the eventual published identity must retain its distinct application binding.",
+  "both_platform_maps_identical_to_respective_original_build": true,
+  "common_cross_platform_files": 134,
+  "complete_input_count_per_platform": 135,
+  "complete_original_reader_result": {
+    "gzip_bytes": 8123,
+    "gzip_sha256": "4055f0e5d9a19a75ad600bd70d74de7cc8fdf3fbdfa99c0c8b9679f2d8624cb8",
+    "path": "logs/hosted5-retained-prepublication-b-independent.json.gz",
+    "raw_bytes": 37739,
+    "raw_sha256": "b18fb3ad6a781829c5eebfbd53f7b6d2e082f0f34bcf996839c5fcf90b8963d1"
+  },
+  "native_input_count": 127,
+  "original_application": {
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+  },
+  "original_provider_selector": {
+    "full_integrated_qualification": "deferred until owner physical retest",
+    "merge_authorized": false,
+    "phase": "retained",
+    "request_sequence": 5,
+    "retained_runtime": {
+      "artifacts": {
+        "linux": {
+          "id": 15361785197,
+          "job_id": 141735928798,
+          "name": "objectshard-resilience-runtime-linux-46385873527-1",
+          "sha256": "0d8a482d7b11c337ddfa1e7873433d3ce77836629b7aeff04256f509f6dee22f"
+        },
+        "windows": {
+          "id": 15360338588,
+          "job_id": 141735929152,
+          "name": "objectshard-resilience-runtime-windows-46385873527-1",
+          "sha256": "1782ca345ec100bf0d2f270e4622fb3c9684de9243dcee79ba23737b7721b1f2"
+        }
+      },
+      "run_attempt": 1,
+      "run_id": 46385873527,
+      "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+    },
+    "runtime_publication": false,
+    "runtime_source": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "schema": "objectshard-m4-resilience-campaign-v1"
+  },
+  "platform_specific_build_entrypoints": [
+    "tools/build_native_extension.sh",
+    "tools/build_native_extension_windows.sh"
+  ],
+  "platforms": {
+    "linux": {
+      "binary_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+      "checked_source_files": 127,
+      "original_manifest_sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4"
+    },
+    "windows": {
+      "binary_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+      "checked_source_files": 127,
+      "original_manifest_sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395"
+    }
+  },
+  "schema": "objectshard-m4-resilience-sequence5-retained-independent-v1",
+  "scope": "Read-only original runtime/source/build-input binding replay; no new execution, build, physics, admission, or production runtime promotion.",
+  "status": "passed"
+}

@@ -1,0 +1,3 @@
+# Preserve the authenticated Windows receipt's BOM and CRLF bytes.
+# Its raw Git blob and original artifact hash must remain identical.
+/original-runtime-modules.json -text

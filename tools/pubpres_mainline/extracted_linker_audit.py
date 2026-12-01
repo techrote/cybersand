@@ -18,6 +18,10 @@ from typing import Any
 
 SCHEMA = "pubpres-mainline-extracted-linker-audit-v1"
 MANIFEST = "PUBPRES-MAINLINE-EVALUATOR.json"
+MANIFEST_SCHEMA = "pubpres-mainline-windows-evaluator-v1"
+EXTRACTED_SCHEMA = "pubpres-mainline-extracted-evaluator-v1"
+QUALIFICATION_MANIFEST = "pubpres-mainline-qualification.json"
+QUALIFICATION_SCHEMA = "pubpres-mainline-cross-feature-v1"
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MARKER = "MAT_WB_EVIDENCE "
 
@@ -293,11 +297,11 @@ def audit(installation: Path, output: Path) -> dict:
     require(installation.is_dir() and output.is_dir(), "Installation and output must be existing directories")
     manifest_path = installation / MANIFEST
     manifest = read_json(manifest_path, "Evaluator manifest")
-    require(manifest.get("schema") == "pubpres-mainline-windows-evaluator-v1",
+    require(manifest.get("schema") == MANIFEST_SCHEMA,
             "Unexpected evaluator manifest schema")
     manifest_sha = sha_file(manifest_path)
     extracted = read_json(output / "extracted-verification.json", "Extracted verification record")
-    require(extracted.get("schema") == "pubpres-mainline-extracted-evaluator-v1"
+    require(extracted.get("schema") == EXTRACTED_SCHEMA
             and extracted.get("status") == "passed"
             and extracted.get("source_commit") == manifest.get("source_commit")
             and extracted.get("source_tree") == manifest.get("source_tree")
@@ -305,15 +309,15 @@ def audit(installation: Path, output: Path) -> dict:
             "Independent extracted qualification is not complete or is bound to another package")
 
     lab_root = output / "lab"
-    cross_feature = read_json(lab_root / "pubpres-mainline-qualification.json",
+    cross_feature = read_json(lab_root / QUALIFICATION_MANIFEST,
                               "Extracted Lab cross-feature record")
-    require(cross_feature.get("schema") == "pubpres-mainline-cross-feature-v1"
+    require(cross_feature.get("schema") == QUALIFICATION_SCHEMA
             and cross_feature.get("status") == "passed" and cross_feature.get("mode") == "lab"
             and cross_feature.get("platform") == "windows"
             and cross_feature.get("source") == {"source_commit": manifest.get("source_commit"),
                                                   "source_tree": manifest.get("source_tree")}
             and extracted.get("extracted_modes", {}).get("lab", {}).get("record_sha256")
-                == sha_file(lab_root / "pubpres-mainline-qualification.json"),
+                == sha_file(lab_root / QUALIFICATION_MANIFEST),
             "Extracted Lab cross-feature record is incomplete or belongs to another source")
     lab_root = lab_root / "original"
     lab_record = read_json(lab_root / "integration.json", "Extracted original Lab integration record")

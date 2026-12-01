@@ -1,0 +1,9 @@
+{
+  "schema": "objectshard-bounded-transport-v1-checkout-scope-correction",
+  "prior_review_sha256": "ec2e2c5eb86f4591d50d6642b702ab962210877c242efa461368087ad05654c1",
+  "finding": "The V1 workflow performs one transport-child checkout per job without sparse paths. That physically materializes inherited repository/application files, even though the driver imports no application code and executes no application, semantic reader, native binary or compiler.",
+  "correction": "The prior review phrase 'No application checkout' is too broad for the V1 working tree. The accurate V1 statement is 'No separate frozen-application checkout or application execution'.",
+  "proposed_narrow_change": "Root may authorize a separate workflow-only revision that uses non-cone sparse checkout of the exact three new transport files in both jobs; source/index/parent and original data guards remain unchanged. No such revised source or execution is claimed by this note.",
+  "preserved": "V1 source/review remain immutable; target original observer/proof pins, full source/codec review and all pending actual byte-admission limits remain unchanged.",
+  "application_executions": 0
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "objectshard-resilience-original-log-custody-v1",
+  "scope": "Lossless original development process outputs, preserving failed controls and corrected actual execution. Not full CI or owner acceptance.",
+  "logs": [
+    {
+      "original": "qualification-evidence/baseline/fire.log",
+      "archive": "baseline-fire.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 4844,
+      "raw_sha256": "d088711e2669d4641268f96ab5718621e6ef099a960ac933f9b1ceea0cc3efb4",
+      "archive_bytes": 1310,
+      "archive_sha256": "d05969900482aad666bd82f17c8fbad85038a9c5e8efe58d391bc1e71fb16a0c"
+    },
+    {
+      "original": "qualification-evidence/fire-fixed/fire.log",
+      "archive": "fire-fixed-fire.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 4430,
+      "raw_sha256": "8407b6b9b8be1b03078496278ddae8156c8dbcaf3f6bfced2ec92d2068421119",
+      "archive_bytes": 982,
+      "archive_sha256": "44238e2a087fa04d4f7ce3904b623b088e1d3cf2d850368ef3dc17421d989f46"
+    },
+    {
+      "original": "qualification-evidence/baseline/workbench.log",
+      "archive": "baseline-workbench.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 26148,
+      "raw_sha256": "756015e02c082c34f1ba7b74ecaeebd4436b311b18550d6ef0cee6ba51230e35",
+      "archive_bytes": 5419,
+      "archive_sha256": "60ad788f6e0841bbf889cadc1d96315ae2abdef1e99e3317739b9780f4655322"
+    },
+    {
+      "original": "qualification-evidence/combined-first/workbench.log",
+      "archive": "combined-first-workbench.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 31340,
+      "raw_sha256": "d43fc152a984e0e261139e10274c3447bb98488826d9e2acee691bb5c45e056b",
+      "archive_bytes": 6128,
+      "archive_sha256": "0a4442ac8f92ce6ca6c0eefedbb997d7e954aedae7b9fac9c202852a30e47220"
+    },
+    {
+      "original": "qualification-evidence/combined-contact-census-1/workbench.log",
+      "archive": "combined-contact-census-1-workbench.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 41368,
+      "raw_sha256": "bfdae66b43d70abe2dbc732089e81d999c526563bf25d386a88c32d1fd04349b",
+      "archive_bytes": 7267,
+      "archive_sha256": "78f046f2cbd8b9c07af20d36449b76e77b643b8c7509bae17f823326b3f1d3f4"
+    },
+    {
+      "original": "qualification-evidence/combined-contact-census-2/workbench.log",
+      "archive": "combined-contact-census-2-workbench.log.gz",
+      "encoding": "gzip; exact original process log bytes",
+      "raw_bytes": 3829924,
+      "raw_sha256": "a3c785d9f09fbe021e9b6d88419428f48e45cf619d1038bf880abe1a0359fa46",
+      "archive_bytes": 166341,
+      "archive_sha256": "f68c79fd39922205cdcbdc37c5bf6ea3835ccd5b4b17bc8fae3e42863251e5f4"
+    }
+  ]
+}

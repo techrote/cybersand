@@ -1,0 +1,219 @@
+{
+  "original_evidence": {
+    "inputs.json": {
+      "gzip_bytes": 5808,
+      "gzip_sha256": "ad31b618518401e4dbefb8eb66cb5e58eddd8c642062e72d2042c4136fb65f10",
+      "path": "logs/hosted5-native-inputs.json.gz",
+      "raw_bytes": 13138,
+      "raw_sha256": "27736e1d69f0ecd22c417622ef41a7151d3e6f6239df6bd5867748d2c7715169"
+    },
+    "provider-job.log": {
+      "gzip_bytes": 26589,
+      "gzip_sha256": "f90c46ad043bfd30d4fd808ea1422dbc7bd89b9fc5f00b7ee895c9c2ec34fe4f",
+      "path": "logs/hosted5-native-job.log.gz",
+      "raw_bytes": 150308,
+      "raw_sha256": "948f52c2e3802fc27a965cd1a919d1409722ca2b0edffac920314712ece581ab"
+    },
+    "summary.json": {
+      "gzip_bytes": 1423,
+      "gzip_sha256": "5d0e73a3dc1f5c5ccc688bef7338f21ccb9c73046510c045868086f73dc68d32",
+      "path": "logs/hosted5-native-summary.json.gz",
+      "raw_bytes": 13448,
+      "raw_sha256": "12b0348ea4a90931845abc554cf85567129a8ab2a641d451d68bfe5c40066ccb"
+    },
+    "test-admission.log": {
+      "gzip_bytes": 204,
+      "gzip_sha256": "d01bad63463e8f1aad6d24491e342936c407807646ecebbde473097bb35a095f",
+      "path": "logs/hosted5-native-test-admission.log.gz",
+      "raw_bytes": 242,
+      "raw_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb"
+    },
+    "test-contact.log": {
+      "gzip_bytes": 66,
+      "gzip_sha256": "e752286a37d0e958ce79d5830ac179228045da50723abd3a5eb07a5475eac70c",
+      "path": "logs/hosted5-native-test-contact.log.gz",
+      "raw_bytes": 46,
+      "raw_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7"
+    },
+    "test-coordinator.log": {
+      "gzip_bytes": 1199,
+      "gzip_sha256": "49f07a52dc87bac96184656b9b3b303db9f55fe74aae71bd2946512db371db43",
+      "path": "logs/hosted5-native-test-coordinator.log.gz",
+      "raw_bytes": 7301,
+      "raw_sha256": "43f36df514debaa8f7ef25ee0cbf6c336b9d5fd38d256deb3a5912168f85946e"
+    },
+    "test-external_fire.log": {
+      "gzip_bytes": 44,
+      "gzip_sha256": "826639ff6a43b6f683b61c6ae3adad440d00c84d006ec08fa82f7a249ad068c7",
+      "path": "logs/hosted5-native-test-external_fire.log.gz",
+      "raw_bytes": 24,
+      "raw_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+    },
+    "test-material_census.log": {
+      "gzip_bytes": 42,
+      "gzip_sha256": "21ab450e5567e16de5a25b2c54af57ced3fdf99f4da220189b2d0b8f8523a162",
+      "path": "logs/hosted5-native-test-material_census.log.gz",
+      "raw_bytes": 22,
+      "raw_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54"
+    }
+  },
+  "provider_job": {
+    "check_run_url": "https://api.github.com/repos/techrote/cybersand/check-runs/141755549289",
+    "completed_at": "2026-11-30T09:36:33Z",
+    "conclusion": "success",
+    "created_at": "2026-11-30T09:33:57Z",
+    "head_branch": "integration/objectshard-m4-convergence-20261129",
+    "head_sha": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+    "html_url": "https://github.com/techrote/cybersand/actions/runs/46391722977/job/141755549289",
+    "id": 141755549289,
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "name": "Focused native contact displacement and sanitizers",
+    "node_id": "CR_kwDOUHiL-88AAAAhAUoGaQ",
+    "run_attempt": 1,
+    "run_id": 46391722977,
+    "run_url": "https://api.github.com/repos/techrote/cybersand/actions/runs/46391722977",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions",
+    "runner_id": 1000168849,
+    "runner_name": "GitHub Actions 1000168849",
+    "started_at": "2026-11-30T09:33:59Z",
+    "status": "completed",
+    "steps": [
+      {
+        "completed_at": "2026-11-30T09:34:01Z",
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "started_at": "2026-11-30T09:34:00Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T09:34:24Z",
+        "conclusion": "success",
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "started_at": "2026-11-30T09:34:01Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T09:36:24Z",
+        "conclusion": "success",
+        "name": "Authenticate bounded campaign and execute focused native assertions",
+        "number": 3,
+        "started_at": "2026-11-30T09:34:24Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T09:36:32Z",
+        "conclusion": "success",
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "number": 4,
+        "started_at": "2026-11-30T09:36:24Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T09:36:32Z",
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 8,
+        "started_at": "2026-11-30T09:36:32Z",
+        "status": "completed"
+      },
+      {
+        "completed_at": "2026-11-30T09:36:32Z",
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 9,
+        "started_at": "2026-11-30T09:36:32Z",
+        "status": "completed"
+      }
+    ],
+    "url": "https://api.github.com/repos/techrote/cybersand/actions/jobs/141755549289",
+    "workflow_name": "ObjectShard M4 focused resilience and portable evaluator"
+  },
+  "result": {
+    "archive_bytes": 75871400,
+    "artifact_id": 15364906062,
+    "artifact_sha256": "5abd0910938a408ce3a7dfd47f1252304c0bae0dadf1683d59202754315c7201",
+    "checks": 128752,
+    "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "custody_unit_tests": {
+      "source": "native-job.log",
+      "status": "passed",
+      "tests": 27
+    },
+    "elapsed_seconds": 118.16033719799998,
+    "failures": 0,
+    "flags": [
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-DCYBERSAND_WAVE_VERIFY_EMPTY_DERIVED"
+    ],
+    "input_digest": "c6b1a8d4ad689901af59f78da53edbab1b6b16119a316d25cee02d8021093e1c",
+    "job_id": 141755549289,
+    "job_seconds": 154.0,
+    "leak_sanitizer": false,
+    "native_inputs_manifest_sha256": "27736e1d69f0ecd22c417622ef41a7151d3e6f6239df6bd5867748d2c7715169",
+    "native_job_log_sha256": "948f52c2e3802fc27a965cd1a919d1409722ca2b0edffac920314712ece581ab",
+    "native_summary_sha256": "12b0348ea4a90931845abc554cf85567129a8ab2a641d451d68bfe5c40066ccb",
+    "provider_job_timing_evidence": "provider-jobs-native-completed.json",
+    "run_attempt": 1,
+    "run_id": 46391722977,
+    "sanitizers": true,
+    "schema": "objectshard-hosted-native-independent-replay-v1",
+    "scope": "Independent provider/receipt/frozen-input/executable/log custody replay of hosted five-suite ASan/UBSan execution. No extra native execution, Godot/Rapier, Windows or owner acceptance claim.",
+    "source_commit": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+    "source_files_verified": 102,
+    "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a",
+    "status": "passed",
+    "suites": {
+      "admission": {
+        "binary_sha256": "95a4216e8de8e3e5cb69af2e0972722cfe2f34c47872eca9bfcfe3ea7cb38efe",
+        "checks": 28092,
+        "elapsed_seconds": 1.3363696590000131,
+        "failures": 0,
+        "log_sha256": "0c2146664d17b4b84bafc5991477b1ca0ba6d1b105078c4b9920bbc8b1bad4bb"
+      },
+      "contact": {
+        "binary_sha256": "095e263a7907d65abf1d149a9ca920f643dd6c4e5323029b3277a2932fc4ec5f",
+        "checks": 81255,
+        "elapsed_seconds": 0.10701505499997666,
+        "failures": 0,
+        "log_sha256": "51f393c131c2d1f86e6dfbe04fdcb5f941472d12c8ea781bcad3b582ae8a35d7"
+      },
+      "coordinator": {
+        "binary_sha256": "95d873615ae8e38e928f84f1354e3dc8a344064a5fc1ffae3340a397931e1773",
+        "checks": 12122,
+        "elapsed_seconds": 14.755929648000006,
+        "failures": 0,
+        "log_sha256": "43f36df514debaa8f7ef25ee0cbf6c336b9d5fd38d256deb3a5912168f85946e"
+      },
+      "external_fire": {
+        "binary_sha256": "445f17a66fa7885c27da7548fe7b78cd735b1c2b4865a151c058362553b86fa6",
+        "checks": 7261,
+        "elapsed_seconds": 1.3380573069999855,
+        "failures": 0,
+        "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+      },
+      "material_census": {
+        "binary_sha256": "77d27063f6540ac3d3e0da5587f61deaea383056e8601c8c427a31d43755af75",
+        "checks": 22,
+        "elapsed_seconds": 0.053497648000018216,
+        "failures": 0,
+        "log_sha256": "bc98dfa5150a268ac350e75a7f7cdc254bb8eb5d575fdfc0b1fadc09b5f0ae54"
+      }
+    }
+  },
+  "schema": "objectshard-m4-resilience-hosted5-native-independent-v1",
+  "scope": "Original hosted native execution and independent custody only. Linux27 Python controls are distinct from the later Windows Git-reference newline failure. No Windows physical, evaluator completion, full admission or owner acceptance is claimed."
+}

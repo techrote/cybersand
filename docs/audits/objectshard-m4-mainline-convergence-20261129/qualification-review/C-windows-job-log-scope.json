@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "bounded_existing_terminal_log_scope",
+  "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+  "job_id": 141496888884,
+  "run_id": 46302121611,
+  "run_attempt": 1,
+  "original_log_sha256": "5882bc1f26fb3b4f28d9e5704b5439bddac1900d31de2f81b0b17557175d7e25",
+  "original_log_utf8_bytes": 165364,
+  "step7_printed_scope": {
+    "line": 1260,
+    "status": "passed",
+    "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "archive": {
+      "bytes": 1506959596,
+      "sha256": "3b7ca40720429c3e9e78c738e93086b5103dbd48fde0c083a36b91126a31cb6c"
+    }
+  },
+  "step8_printed_scope": {
+    "line": 1291,
+    "status": "passed",
+    "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "audit": "D:\\a\\_temp\\mainline-extracted\\extracted-linker-audit.json"
+  },
+  "per_case_launcher_collector_module_populations_printed": false,
+  "limitations": [
+    "No individual fresh case counts, module hashes, held identities, PNG or raw inventory admission follows from the printed aggregate alone.",
+    "The original uploaded ZIP remains the required evidence source; provider success and source-derived expected counts are separate.",
+    "No new provider read was performed for this bounded scope extraction."
+  ]
+}

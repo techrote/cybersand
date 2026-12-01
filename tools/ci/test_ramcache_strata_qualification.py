@@ -436,18 +436,19 @@ class IntegrationControls(unittest.TestCase):
             IsWindowVisible=mock.Mock(return_value=True), PostMessageW=mock.Mock(return_value=True),
             EnumWindows=mock.Mock(side_effect=lambda callback, argument: callback(4242, argument)))
         reader = SimpleNamespace(final_rows=mock.Mock(return_value=[engine]))
+        tree = SimpleNamespace(latest={(engine["pid"], engine["start_id"]): dict(engine)})
         with mock.patch.object(package.cold.ctypes, "WinDLL", create=True, return_value=user), \
              mock.patch.object(package.cold.ctypes, "WINFUNCTYPE", create=True, return_value=lambda fn: fn):
-            result = package.cold.close_persistent_window(values[0]["cwd"], reader, ready, 1800000050.0)
+            result = package.cold.close_persistent_window(values[0]["cwd"], reader, tree, ready, 1800000050.0)
             self.assertEqual(result["pid"], engine["pid"])
             user.PostMessageW.assert_called_once_with(4242, 0x0010, 0, 0)
             user.PostMessageW.reset_mock()
             reader.final_rows.side_effect = [[engine], []]
-            self.reject(lambda: package.cold.close_persistent_window(values[0]["cwd"], reader, ready, 1800000050.0))
+            self.reject(lambda: package.cold.close_persistent_window(values[0]["cwd"], reader, tree, ready, 1800000050.0))
             user.PostMessageW.assert_not_called()
             reader.final_rows.side_effect = None
             reader.final_rows.return_value = [dict(engine, image_path=r"C:\unrelated\Godot.exe")]
-            self.assertIsNone(package.cold.close_persistent_window(values[0]["cwd"], reader, ready, 1800000050.0))
+            self.assertIsNone(package.cold.close_persistent_window(values[0]["cwd"], reader, tree, ready, 1800000050.0))
             user.PostMessageW.assert_not_called()
 
     def test_persistent_cmd_readiness_and_original_observation_hashes(self):

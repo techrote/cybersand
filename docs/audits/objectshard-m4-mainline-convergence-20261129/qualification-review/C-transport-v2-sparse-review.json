@@ -1,0 +1,63 @@
+{
+  "schema": "objectshard-bounded-original-byte-transport-v2-independent-delta-review",
+  "status": "source_approved_pending_root_lease_activation_and_actual_transport",
+  "review_tree": "ca41f02b4857588447d19794e0315c50a749b068",
+  "parent_commit": "f66bd850410eee1458d9af746b82f3245108603e",
+  "immutable_prior_reviews": {
+    "full_v1": {
+      "bytes": 9151,
+      "sha256": "ec2e2c5eb86f4591d50d6642b702ab962210877c242efa461368087ad05654c1"
+    },
+    "checkout_scope_correction": {
+      "bytes": 1172,
+      "sha256": "0f782e8a09bf22502aa865a1f0811212754bb7f1bc5f3b691be056d5710a7005"
+    },
+    "independent_codec_controls": {
+      "controls": 27,
+      "sha256": "aca8ee8c14c84a62c0bc8467d5725212d5e3351b716276ad6fea2d2f555e859f"
+    }
+  },
+  "exact_files": [
+    {
+      "name": "workflow",
+      "blob": "e940186e5d2d5e14ae60e84a21e969ff420e4ba8",
+      "bytes": 5676,
+      "sha256": "55b4cc3d251b86680a9e5dfb10f7fb5ad93e5e4262fdc6d5a7513f1afb372f2a",
+      "valid": true
+    },
+    {
+      "name": "request",
+      "blob": "9f55cb5faca6388cf108001e2c5b63822fb49840",
+      "bytes": 1365,
+      "sha256": "9a9331119dd8e29e07f5895c486d1f40af7b23fbc147767106cfa79b110eaa21",
+      "valid": true
+    },
+    {
+      "name": "driver",
+      "blob": "141054110e251b3c119697e26644955969bab0d3",
+      "bytes": 42637,
+      "sha256": "db3ac75b833adbb71aed106aea7ccaff772291bbaf3b7b2b2ace6fce118bf1f6",
+      "valid": true
+    }
+  ],
+  "predicates": {
+    "workflow_delta_exact": true,
+    "insertions": 2,
+    "request_delta_only_workflow_pin": true,
+    "driver_unchanged": true,
+    "nontruncated": true
+  },
+  "delta": "Both prepare and relay checkouts add exactly sparse-checkout-cone-mode:false and three anchored workflow/transport.py/request.json paths. Removing those two identical insertions reproduces V1 workflow bytes exactly. Request changes only the workflow SHA256. Driver, original artifact/proof targets, codec, report/selection/ten-inventory population, every source/original guard and relay framing remain byte-identical.",
+  "tree": "Complete nontruncated V1 and V2 trees contain9542 entries each. Only workflow and request blob identities change between them; unchanged driver141054110e251b3c119697e26644955969bab0d3. Over exact f66 parent only the same three new transport paths exist; inherited application/native/docs/observers remain unchanged.",
+  "checkout_scope": "This addresses the V1 physical-checkout wording error. The reviewed workflow requests only three transport working files; Git parent/tree/index metadata remains available for exact source custody. Actual hosted materialization has not yet been observed.",
+  "allowed_activation": "Root may change only ready_for_execution and authority after authenticating the unchanged live parent/branch lease. This static approval does not authorize C to commit, update refs or dispatch.",
+  "required_actual_admission": "Exact source/run/attempt terminal prepare and all declared segment successes; original report/selection bytes; every chunk/frame/segment/global/file offset and hash; decoded-original length/SHA/CRC against original selected rows; all ten inventories and seven PNGs. Provider transport success alone is not independent image/module/RID/raw quantity review.",
+  "preserved_limits": "No application checkout of the7c project, application/native/compiler execution, or original semantic-reader rerun is introduced. Existing45bf semantic outcomes and failed0973/diagnostic189/unexecutedV6/eight-inventory erratum remain distinct. Concurrent f66 authority text is not adopted.",
+  "actual_execution_claims": {
+    "application": 0,
+    "native": 0,
+    "compiler": 0,
+    "transport_python": 0,
+    "synthetic_JS_data_controls_only": 27
+  }
+}

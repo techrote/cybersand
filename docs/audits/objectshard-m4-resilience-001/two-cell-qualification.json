@@ -1,0 +1,233 @@
+{
+  "schema": "objectshard-m4-two-cell-supplemental-qualification-v1",
+  "status": "executed and passed",
+  "application": {
+    "source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "source_tree": "0096f3e78dcec1661d46cc156b6c61081c587bb8"
+  },
+  "fixture": {
+    "path": "docs/audits/objectshard-m4-resilience-001/fixtures/test_object_shard_m4_two_cell_collision.gd",
+    "sha256": "927f3566e571f68f9401d721d8140328426a892435cdf13bacb61ee39d9fd2eb",
+    "separately_hashed_external_harness": true,
+    "part_of_packaged_application_commit": false
+  },
+  "runtime": {
+    "runtime_source_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "runtime_build_commit": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "runtime_provenance": {
+      "path": "godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "sha256": "eeefc7d207ab286a4c1fb8f200b56883337df8178883ddf83e67b59eb62522f5"
+    },
+    "cybersand_runtime": {
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "size": 6242376
+    },
+    "rapier_runtime": {
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416
+    },
+    "github_run": 46361405820,
+    "linux_artifact": 15351345671,
+    "linux_artifact_sha256": "853c13acf2a77a4c421e366dd6f29d64e2e83ecdb64278e2664344ae0a804666"
+  },
+  "engine": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0,
+    "executable_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+  },
+  "source_custody": {
+    "schema": "objectshard-resilience-executed-source-v1",
+    "tracked_file_count": 8900,
+    "committed_inventory_sha256": "cb2c2a8461b800687f8d387859b45e468a95c87df39b02b4eb75c654e439c68a",
+    "native_overlays_sha256": {
+      "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3",
+      "godot/addons/cybersand_native/runtime-provenance.linux.json": "eeefc7d207ab286a4c1fb8f200b56883337df8178883ddf83e67b59eb62522f5"
+    },
+    "policy": "all tracked blobs; exact LFS materializations; reviewed generated imports; no executable shadows",
+    "extension_descriptors_sha256": {
+      "godot/addons/cybersand_native/cybersand_native.gdextension": "9f02ab03e73abbe65eed39c55dd6af9bd7c35953893165067e0dcafa570297c7",
+      "godot/addons/godot-rapier2d/godot-rapier2d.gdextension": "2b8b2115e94ca5d1a1494b6052dbf65f0fff7b4acce752d4c8367350a820eb14"
+    }
+  },
+  "author_execution": {
+    "cwd": "/workspace/scratch/6a8f33b896e6/cybersand-motion-final",
+    "argv": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "godot",
+      "--script",
+      "/workspace/scratch/6a8f33b896e6/cybersand-motion/docs/audits/objectshard-m4-resilience-001/fixtures/test_object_shard_m4_two_cell_collision.gd"
+    ],
+    "returncode": 0,
+    "log": "/workspace/scratch/6a8f33b896e6/motion-evidence/two-cell-hosted-runtime-01.log",
+    "log_sha256": "56581ca1f9b2530b8d4551574c4325440dbf6239b3b15b2a17497ac49d162de4",
+    "input_record": "/workspace/scratch/6a8f33b896e6/motion-evidence/two-cell-frozen-app-inputs.json",
+    "input_record_sha256": "6baf7d9abcc8c073cf5dfb0fcc08176b7afa5f9601750432ebed1bc6592b1e3c",
+    "checks": 9086,
+    "failures": [],
+    "actual_physical_segments": 2400,
+    "native_pose_acknowledgements": 2400,
+    "remote_fire_refreshes": 600,
+    "cases": [
+      {
+        "initial_horizontal_velocity": 0.5,
+        "contact_segments": 5,
+        "acknowledged_contact_segments": 5,
+        "peak_angular_velocity": 90.1518249511719,
+        "maximum_segment_rotation": 0.374534368515015,
+        "completed_native_intervals": 120,
+        "material_cells": 2,
+        "healthy": true,
+        "first_contact": {
+          "physical_step": 359,
+          "native_tick": 90,
+          "reported_contacts": 4,
+          "mass": 2.0,
+          "inertia": 0.833333333333333,
+          "native_applied": true,
+          "pose_echo_complete": true
+        }
+      },
+      {
+        "initial_horizontal_velocity": 0.6,
+        "contact_segments": 4,
+        "acknowledged_contact_segments": 4,
+        "peak_angular_velocity": 100.507858276367,
+        "maximum_segment_rotation": 0.41726279258728,
+        "completed_native_intervals": 120,
+        "material_cells": 2,
+        "healthy": true,
+        "first_contact": {
+          "physical_step": 359,
+          "native_tick": 90,
+          "reported_contacts": 4,
+          "mass": 2.0,
+          "inertia": 0.833333333333333,
+          "native_applied": true,
+          "pose_echo_complete": true
+        }
+      },
+      {
+        "initial_horizontal_velocity": 0.7,
+        "contact_segments": 4,
+        "acknowledged_contact_segments": 4,
+        "peak_angular_velocity": 103.818695068359,
+        "maximum_segment_rotation": 0.430903434753418,
+        "completed_native_intervals": 120,
+        "material_cells": 2,
+        "healthy": true,
+        "first_contact": {
+          "physical_step": 359,
+          "native_tick": 90,
+          "reported_contacts": 4,
+          "mass": 2.0,
+          "inertia": 0.833333333333333,
+          "native_applied": true,
+          "pose_echo_complete": true
+        }
+      },
+      {
+        "initial_horizontal_velocity": 0.8,
+        "contact_segments": 4,
+        "acknowledged_contact_segments": 4,
+        "peak_angular_velocity": 99.6874160766602,
+        "maximum_segment_rotation": 0.413881127034323,
+        "completed_native_intervals": 120,
+        "material_cells": 2,
+        "healthy": true,
+        "first_contact": {
+          "physical_step": 359,
+          "native_tick": 90,
+          "reported_contacts": 2,
+          "mass": 2.0,
+          "inertia": 0.833333333333333,
+          "native_applied": true,
+          "pose_echo_complete": true
+        }
+      },
+      {
+        "initial_horizontal_velocity": 0.9,
+        "contact_segments": 7,
+        "acknowledged_contact_segments": 7,
+        "peak_angular_velocity": 98.031135559082,
+        "maximum_segment_rotation": 0.407052397727966,
+        "completed_native_intervals": 120,
+        "material_cells": 2,
+        "healthy": true,
+        "first_contact": {
+          "physical_step": 359,
+          "native_tick": 90,
+          "reported_contacts": 2,
+          "mass": 2.0,
+          "inertia": 0.833333333333333,
+          "native_applied": true,
+          "pose_echo_complete": true
+        }
+      }
+    ]
+  },
+  "independent_execution": {
+    "reviewer": "specialist-B",
+    "status": "passed",
+    "report": "/workspace/scratch/6a8f33b896e6/dense-two-cell-independent/independent-report.json",
+    "report_sha256": "394a39e427cd0450ce525f5cd63d27bf19535dfbed2ac106b640826bc5423af2",
+    "command": {
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "godot",
+        "--script",
+        "/workspace/scratch/6a8f33b896e6/cybersand-motion/docs/audits/objectshard-m4-resilience-001/fixtures/test_object_shard_m4_two_cell_collision.gd"
+      ],
+      "cwd": "/workspace/scratch/6a8f33b896e6/cybersand-motion-final",
+      "returncode": 0,
+      "seconds": 9.499712823000664,
+      "log": "two-cell-independent.log",
+      "log_sha256": "8fade61d59ee8fa8aadd1b05fca6727e046d3b99e00a4f0ca37986099901dd26",
+      "natural_completion": true
+    },
+    "cold_import": {
+      "argv": [
+        "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "godot",
+        "--editor",
+        "--quit"
+      ],
+      "cwd": "/workspace/scratch/6a8f33b896e6/cybersand-motion-final",
+      "returncode": 0,
+      "seconds": 8.39992348800024,
+      "log": "cold-import.log",
+      "log_sha256": "c73bba13e2a22441eacce31d98ad0f083a5e3a881ee3201c84d082540c5a4ce1",
+      "natural_completion": true
+    },
+    "checks": 9086,
+    "failures": [],
+    "actual_physical_segments": 2400,
+    "native_pose_acknowledgements": 2400,
+    "complete_source_runtime_projection_verified_before_and_after": true
+  },
+  "proved": [
+    "Two connected native Wood carriers with mass 2 and inertia 5/6 fall under actual gravity into native-installed physical terrain.",
+    "Direct reported Rapier contact collider RIDs match installed native terrain; every contact segment and every other completed segment has a genuine exact native applied-pose acknowledgement.",
+    "Collision-induced rotation starts from zero angular velocity; all five cases retain exactly two Wood cells and advance one semantic tick per four acknowledged physical segments.",
+    "Remote Fire keeps the corrected Fire contact validator active. Reusing an already acknowledged physical pose is refused without clock replay or inventory loss."
+  ],
+  "limits": [
+    "This external Linux fixture is additional evidence against the frozen application/runtime, not a change to either production tree.",
+    "It is an adversarial approximation, not an exact replay of either owner snapshot.",
+    "It is not a Workbench presentation test, Windows execution, full integrated admission campaign, or owner acceptance."
+  ]
+}

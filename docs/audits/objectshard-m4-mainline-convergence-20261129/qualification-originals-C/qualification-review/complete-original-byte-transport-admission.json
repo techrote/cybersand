@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "source": "98c9686dab677db6197d63ce1e766f3fce3479c7",
+  "run_id": 46337130023,
+  "job_count": 13,
+  "segment_count": 12,
+  "manifest_sha256": "70e5938b9ba54d0eedc4e74d823a8d0c7f3d73b1f2fd937da8dbeeab9bafb9f3",
+  "all_original_files": 103,
+  "all_original_bytes": 9008998,
+  "all_original_concatenated_sha256": "10dab28d5ace3be4a86cebcbfc6bbe629ce99b8f31ac68583e4ea7623de958c4",
+  "selected_original_files": 101,
+  "selected_original_bytes": 8935259,
+  "selected_original_concatenated_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+  "all_file_size_sha256_crc_pass": true,
+  "empty_originals": 10,
+  "original_report_sha256": "ca4f8b6432b82394901433e2cddc3068384fe770e8da481f76d85a389e79bfdd",
+  "original_selection_sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1",
+  "original_report_exact_integer_lexemes": 18,
+  "scope": "Complete selected original-byte admission via authenticated bounded provider logs; independent semantic/raw/RID/PNG/module review follows. No application/native/compiler or semantic reader re-execution by this transport."
+}

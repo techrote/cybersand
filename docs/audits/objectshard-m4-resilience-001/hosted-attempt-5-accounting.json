@@ -1,0 +1,67 @@
+{
+  "schema": "objectshard-resilience-focused-provider-accounting-v1",
+  "application": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+  "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a",
+  "run_id": 46391722977,
+  "run_attempt": 1,
+  "jobs": [
+    {
+      "id": 141755548932,
+      "name": "Exact candidate runtime windows",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:33:59Z",
+      "completed_at": "2026-11-30T09:34:30Z",
+      "seconds": 31
+    },
+    {
+      "id": 141755549289,
+      "name": "Focused native contact displacement and sanitizers",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:33:59Z",
+      "completed_at": "2026-11-30T09:36:33Z",
+      "seconds": 154
+    },
+    {
+      "id": 141755549399,
+      "name": "Exact candidate runtime linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:33:59Z",
+      "completed_at": "2026-11-30T09:34:30Z",
+      "seconds": 31
+    },
+    {
+      "id": 141755848333,
+      "name": "Focused Windows physics and complete portable package",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-30T09:34:33Z",
+      "completed_at": "2026-11-30T09:35:15Z",
+      "seconds": 42
+    },
+    {
+      "id": 141755848396,
+      "name": "Focused actual Linux Workbench and Rapier",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-30T09:34:34Z",
+      "completed_at": "2026-11-30T09:41:07Z",
+      "seconds": 393
+    },
+    {
+      "id": 141759392190,
+      "name": "Independent extracted Windows evaluator",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-11-30T09:41:08Z",
+      "completed_at": "2026-11-30T09:41:07Z",
+      "seconds": 0
+    }
+  ],
+  "focused_job_seconds": 651,
+  "automatic_pr_costs_included": false,
+  "full_integrated_campaign_executed": false,
+  "scope": "Completed provider job durations; no billed-minute or elapsed-wall-time equivalence. Windows physical/package/extracted execution did not occur because exact Git-reference preflight failed."
+}

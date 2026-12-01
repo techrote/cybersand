@@ -1,0 +1,27 @@
+{
+  "schema": "objectshard-checkpoint-C-performance-population-addendum-v1",
+  "status": "approved_with_explicit_fixed_progress_population_label",
+  "candidate": {
+    "tree": "6933bfc75da99e4778254f8af04c70752d188f0e",
+    "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-checkpoint-20261130.md",
+    "blob": "9e0697b42e9acaf6851f7e5f3ddcb879c7a94d50",
+    "bytes": 27951,
+    "sha256": "546130701e4666d82cadbcac36d0920950d6692530dd2294e09c809d045f4e69"
+  },
+  "prior_review": {
+    "tree": "25259ef2c5c0da5c19b3f1695a382541f579607d",
+    "path": "qualification-review/root-checkpoint-bounded-peer.json",
+    "blob": "fbcbfdb0d7a6cb020b97e8c7a822f3f81c74a11f",
+    "bytes": 3656,
+    "sha256": "8b0848a2936eb571ce20f49d655090e58e6735ec2445fc799400b7072170e975",
+    "readback_exact": true
+  },
+  "correction": {
+    "original": "Candidate-only rendered profiles had Linux draw rates around 5.06-5.57/s and Windows 5.75-6.70/s over the measured scenario windows.",
+    "recommended": "The 13 fixed-progress candidate profiles per OS had Linux draw rates around 5.06-5.57/s and Windows 5.75-6.70/s over the measured scenario windows.",
+    "reason": "The quoted draw-rate and reported p95 ranges describe the thirteen fixed-progress profiles per OS. The separate statement that numeric CPU/RSS was unavailable applies to all twenty-one Windows profiles. The original reported ranges and the no-raw-timestamp-vector qualification remain unchanged."
+  },
+  "late_peer_confirmation": "A independently confirmed that the paused-window snapshot counter is M4 owner snapshot calls and separately identified this thirteen-versus-twenty-one population distinction. C reread the exact candidate paragraph against the already sealed source-specific profile scope; no new arithmetic or performance execution was performed.",
+  "disposition": "C approves the remaining assigned fresh-identity, original-byte, ten-inventory, scalar/RID/input, historical-failure and Draft/HOLD scope. The two earlier wording corrections and this population label are the complete C wording requests. This does not supersede any independent native/source detail raised by A.",
+  "authority": "Unreferenced review data only. No documentation/application source, ref, CI or workload mutation."
+}

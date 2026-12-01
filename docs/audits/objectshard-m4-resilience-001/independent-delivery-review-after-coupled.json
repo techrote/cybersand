@@ -1,0 +1,56 @@
+{
+  "application_under_review": {
+    "source_commit": "50901be3e69e8cb77d4d21af69073e6db07a18e9",
+    "source_tree": "9f652a2d339382f93066aa8779647c090f50963c"
+  },
+  "ci_runs_triggered": 0,
+  "fresh_phase_request": {
+    "actual_current_request_phase": "retained",
+    "actual_current_request_sequence": 3,
+    "phase": "build",
+    "proposed_request_validation": "passed",
+    "remote_execution": false,
+    "sequence": 4,
+    "stale_runtime_source_negative": "Fresh builds cannot borrow retained runtime identity"
+  },
+  "inputs_sha256": {
+    ".github/workflows/objectshard-m4-resilience.yml": "c564953f61fc0a1b6f5007b5ddbd74be9afdf013c73fb30615e39a1c06fe7dcd",
+    "godot/scripts/object_shard_constraint_geometry.gd": "311973c84580aa6d156cfe7574d4aaac51be76cbb6ce672022cf003c8235d34d",
+    "tools/objectshard_resilience/extracted.py": "a9e3edc107d3685c0b9e9fa53c0346b5441d4107fb1f2cec54ad35dc770f55cc",
+    "tools/objectshard_resilience/launcher.py": "86175f4926bde40ad53cb1bfbe1561a1be1c971d6b8fe27183d6350b8be45566",
+    "tools/objectshard_resilience/package.py": "1643c3953fd1987777dcf310adbe53769ae4da36bed8b70521ebc01fa87216f1",
+    "tools/objectshard_resilience/request.py": "c50adc99d602ed192f46f5196bbcb8cc9ad578bdde318b03488d98ee2db7a4ff",
+    "tools/objectshard_resilience/run_focus.py": "b67f130acd616ef11c7efd82dfdc67962d3b49f5c56b761f1fd3151cdcbb7961",
+    "tools/objectshard_resilience/source_custody.py": "829a09467ebb9bd8792f04c78953f6748a94b49bfdfa44ff27df1f4030738d99",
+    "tools/objectshard_resilience/support.py": "6cb363f2d64b1a59b9f71d158ff3ae799b5406cbd5329229065a9eeffd95cea5"
+  },
+  "new_helper": {
+    "actual_committed_bytes_match": true,
+    "git_blob": "72b57dc6cc6b1350f28f3b503e5afb23e729f602",
+    "path": "godot/scripts/object_shard_constraint_geometry.gd",
+    "tracked_inventory_count": 8938
+  },
+  "original_runtime_negative": {
+    "exact_reason": "Native runtime source differs: godot/native_extension/cyber_native_cell_world.cpp",
+    "original_bytes_unchanged": true,
+    "original_source": "ebbdb88cda89cb86e1b3656abae7466a30ab8d60",
+    "reader": "common.runtime_record",
+    "result": "rejected",
+    "sha256": "542414aa236511c1264a30d515375726ea3f529112722909f36f967eae64aec3"
+  },
+  "packaging_edits": false,
+  "remaining_gates": [
+    "Update request to fresh sequence4 build after candidate freeze; current request remains originalseq3retained.",
+    "Add final independently executable coupled fixture to CASES after actual joined coverage succeeds.",
+    "Run fresh source-matched Linux/Windows runtimes and complete focused+independent extracted jobs; not claimed by this static/negative review."
+  ],
+  "reviewed_bindings": [
+    "Complete committed-tree source staging and full tracked blob projection include new helper automatically.",
+    "Qualified pre/post source byte equality plus native overlays bind test execution to source.",
+    "Old source/provenance trees are deleted before staging new application and admitted runtime.",
+    "Complete payload SHA256 census includes source helper, dependencies, actual native overlay and full qualification receipts.",
+    "Extracted run authenticates provider artifact identity, actual shipped CMD commands, actual live GUI native/Rapier/VC module paths+hashes, and repeats complete focused CASES from shipped source/runtime only.",
+    "Scope remains focused/Draft/HOLD/default Structures off; no inherited owner or full campaign acceptance."
+  ],
+  "schema": "objectshard-m4-independent-delivery-review-v2"
+}

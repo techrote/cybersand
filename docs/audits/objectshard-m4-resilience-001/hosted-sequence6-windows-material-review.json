@@ -1,0 +1,367 @@
+{
+  "accounting_review_status": "passed",
+  "complete_independent_report": {
+    "gzip_bytes": 3830,
+    "gzip_sha256": "32592e95f8b0f7d205b2689b6247b10e9a697e712b91e56f664125180a9c9c3c",
+    "path": "logs/hosted6-windows-failed-material-independent.json.gz",
+    "raw_bytes": 28572,
+    "raw_sha256": "4401e7e5545ad337847bf97a7e8c28a54f4a405d0c012795c5681f44e46d937b"
+  },
+  "complete_inventory_reports_recounted": 21,
+  "coupled_cases": [
+    {
+      "completed_ack_counter_delta": 846,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 129,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 33
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 131,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 42
+        }
+      ],
+      "observed_ack_recoveries": 844,
+      "ticks": 201
+    },
+    {
+      "completed_ack_counter_delta": 830,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 359,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 879
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 361,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 888
+        }
+      ],
+      "observed_ack_recoveries": 830,
+      "ticks": 201
+    },
+    {
+      "completed_ack_counter_delta": 838,
+      "groups": [
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 5,
+          "motion_lease": 588,
+          "native_tick": 127,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 1709
+        },
+        {
+          "charged_pair_queries": 424,
+          "contact_segments": 2,
+          "departure_pairs": 0,
+          "motion_lease": 590,
+          "native_tick": 129,
+          "owners": [
+            1,
+            2
+          ],
+          "sequence": 1718
+        }
+      ],
+      "observed_ack_recoveries": 836,
+      "ticks": 201
+    }
+  ],
+  "disposition": "Draft/HOLD",
+  "failed_case": {
+    "checks": 4216,
+    "failures": [
+      "thermally released small fragments genuinely fall into Water after live support erosion"
+    ],
+    "floor_open_tick": 154,
+    "later_second_combined_and_editing": "not executed",
+    "native_ticks": [
+      23,
+      646
+    ],
+    "observer_small_fragment_travel": 0,
+    "physical_observed_fragment_travel": [
+      {
+        "euclidean_travel": 75.7119101715864,
+        "final_observed_actual_pose": [
+          153.784042358398,
+          462.000427246094
+        ],
+        "first_observed_actual_pose": [
+          148.747299194336,
+          386.456237792969
+        ],
+        "first_observed_tick": 154,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 7
+      },
+      {
+        "euclidean_travel": 77.66353633635379,
+        "final_observed_actual_pose": [
+          132.349975585938,
+          462.00048828125
+        ],
+        "first_observed_actual_pose": [
+          150.637268066406,
+          386.520690917969
+        ],
+        "first_observed_tick": 155,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 8
+      },
+      {
+        "euclidean_travel": 81.67210099117112,
+        "final_observed_actual_pose": [
+          215.773376464844,
+          462.000518798828
+        ],
+        "first_observed_actual_pose": [
+          184.114501953125,
+          386.714080810547
+        ],
+        "first_observed_tick": 157,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 9
+      },
+      {
+        "euclidean_travel": 75.44548679062682,
+        "final_observed_actual_pose": [
+          219.842742919922,
+          462.000457763672
+        ],
+        "first_observed_actual_pose": [
+          216.447463989258,
+          386.631408691406
+        ],
+        "first_observed_tick": 159,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 11
+      },
+      {
+        "euclidean_travel": 77.5008932100273,
+        "final_observed_actual_pose": [
+          253.354400634766,
+          463.872222900391
+        ],
+        "first_observed_actual_pose": [
+          251.094116210938,
+          386.404296875
+        ],
+        "first_observed_tick": 159,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 12
+      },
+      {
+        "euclidean_travel": 76.83201459256082,
+        "final_observed_actual_pose": [
+          265.419128417969,
+          462.000518798828
+        ],
+        "first_observed_actual_pose": [
+          253.082809448242,
+          386.165344238281
+        ],
+        "first_observed_tick": 161,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 13
+      },
+      {
+        "euclidean_travel": 0.008309710132324738,
+        "final_observed_actual_pose": [
+          147.028854370117,
+          390.005615234375
+        ],
+        "first_observed_actual_pose": [
+          147.035369873047,
+          390.000457763672
+        ],
+        "first_observed_tick": 161,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 14
+      },
+      {
+        "euclidean_travel": 70.98724365234398,
+        "final_observed_actual_pose": [
+          157.0,
+          462.000457763672
+        ],
+        "first_observed_actual_pose": [
+          157.0,
+          391.013214111328
+        ],
+        "first_observed_tick": 171,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 15
+      },
+      {
+        "euclidean_travel": 70.91123168831075,
+        "final_observed_actual_pose": [
+          210.073257446289,
+          462.00048828125
+        ],
+        "first_observed_actual_pose": [
+          210.0,
+          391.089294433594
+        ],
+        "first_observed_tick": 173,
+        "geometry_revision": 1,
+        "mass": 1.0,
+        "owner": 16
+      }
+    ]
+  },
+  "focused_record_sha256": "286c66fa0e66f25ea20043c6d7b154cafe8eea8ebccc4b477602e8b580985e02",
+  "independent_checks": 3659,
+  "material_cases": [
+    {
+      "acknowledged_recoveries": 345,
+      "kind": "water",
+      "native_ticks": 181,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 10444800,
+      "water_quanta_before": 10444800,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "acknowledged_recoveries": 345,
+      "kind": "mixed",
+      "native_ticks": 181,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 7311360,
+      "water_quanta_before": 7311360,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "acknowledged_recoveries": 104,
+      "kind": "exhausted",
+      "native_ticks": 26,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 51222615,
+      "water_quanta_before": 51222615,
+      "wood_after": 9,
+      "wood_before": 9
+    },
+    {
+      "acknowledged_recoveries": 300,
+      "kind": "exhausted_multiple",
+      "native_ticks": 25,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 51218025,
+      "water_quanta_before": 51218025,
+      "wood_after": 27,
+      "wood_before": 27
+    },
+    {
+      "acknowledged_recoveries": 349,
+      "kind": "water",
+      "native_ticks": 181,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 10444800,
+      "water_quanta_before": 10444800,
+      "wood_after": 1634,
+      "wood_before": 1634
+    },
+    {
+      "acknowledged_recoveries": 0,
+      "kind": "lava",
+      "native_ticks": 622,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 0,
+      "water_quanta_before": 0,
+      "wood_after": 42,
+      "wood_before": 96
+    },
+    {
+      "acknowledged_recoveries": 0,
+      "kind": "combined",
+      "native_ticks": 623,
+      "recovery_failures": 0,
+      "terminal_hold": "",
+      "water_quanta_after": 2098021,
+      "water_quanta_before": 2093040,
+      "wood_after": 42,
+      "wood_before": 96
+    }
+  ],
+  "original_coupled_passed_log_sha256": "2b0ff5b1ee73d964b05f0c005e60281e62e9adc60aa065fd492deb90d90b230d",
+  "original_evidence_custody": {
+    "archive_sha256": "5cfb36d3c5eef75bc01da8436d5d3c79655585641752e3b76a5a99bd572bd041",
+    "custodian": "C retains the byte-identical original Windows ZIP separately; no second ZIP is copied by this review.",
+    "provider_artifact_id": 15365304673,
+    "provider_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15365304673/zip"
+  },
+  "original_failed_log_sha256": "a96c40dc2d7e0c790edb3d7aefd7baae848c74c168a3d0c61ddbe8cdcdd5252a",
+  "physical_owner_accepted": false,
+  "predicate_dependencies": {
+    "replay_coupled_three_worlds.py": "20002d1e87f421c39a755e9740a113d63fc20a4bae91cc343a9a8f84f15c8082",
+    "replay_hosted4_windows_material.py": "443af09db73bd6f962d1fc5c4c004d692048b1f8d060696f180c595b300195b5"
+  },
+  "provider_archive_sha256": "5cfb36d3c5eef75bc01da8436d5d3c79655585641752e3b76a5a99bd572bd041",
+  "provider_artifact_id": 15365304673,
+  "qualification_status": "failed",
+  "raw_files_recounted": 134,
+  "reader": {
+    "command": "python3 -B fixtures/replay_hosted6_failed_windows_material.py --evidence <original-extraction>/resilience-focused --archive <original-provider.zip> --output <review.json>",
+    "path": "fixtures/replay_hosted6_failed_windows_material.py",
+    "sha256": "27d3e9a846b60ef7cd700b805bfa54ff166297af1fb0406fab220d96bcbb4b64"
+  },
+  "runtime_build_source": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "schema": "objectshard-source6-windows-failed-observer-independent-material-review-v1",
+  "scope": "Original failed qualification remains failed. Raw material/parcel/presentation recount and recorded full Water quantity ledger joins reveal no material or ownership loss in the retained seven adverse intervals and three separate coupled Worlds. Observed actual fragment endpoints contradict the zero test observer scalar; captured starting-anchor map was not retained, so the diagnosed lagging-frame observer cause must be verified separately. No new engine run or acceptance claim.",
+  "source": {
+    "source_commit": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+    "source_tree": "9373bf00f95d266bcfef26c29d1ca1ab19a60dc6"
+  }
+}

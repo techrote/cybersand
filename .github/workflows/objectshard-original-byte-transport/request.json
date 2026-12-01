@@ -1,0 +1,24 @@
+{
+  "schema": "objectshard-original-byte-transport-request-v1",
+  "ready_for_execution": true,
+  "parent_sha": "f66bd850410eee1458d9af746b82f3245108603e",
+  "original_run_id": 46332659266,
+  "original_job_id": 141565813842,
+  "original_artifact": {
+    "id": 15339055645,
+    "name": "objectshard-acceptance-receipt-observer-46332659266-1",
+    "bytes": 124752548,
+    "sha256": "214a3d9104f2ef372a39138da88535941ae3e512f4225e8536a3fe5e9ce06833"
+  },
+  "original_proof": {
+    "id": 15335229911,
+    "name": "objectshard-mainline-extracted-windows-46302121611-1",
+    "bytes": 111981177,
+    "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+  },
+  "source_sha256": {
+    ".github/workflows/objectshard-original-byte-transport.yml": "55b4cc3d251b86680a9e5dfb10f7fb5ad93e5e4262fdc6d5a7513f1afb372f2a",
+    ".github/workflows/objectshard-original-byte-transport/transport.py": "db3ac75b833adbb71aed106aea7ccaff772291bbaf3b7b2b2ace6fce118bf1f6"
+  },
+  "authority": "Approved artifact-only original-byte transport after root and independent source review. Preserve the exact successful45bf report, complete selection and original7c proof bytes. Require every source, artifact, segment and decoded original hash. No application checkout/import, semantic-reader replay, native/compiler execution, merge or default activation."
+}

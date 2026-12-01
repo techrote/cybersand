@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "approved_native_scope",
+  "scope": "Read-only final checkpoint review; no application, native workload, compiler, semantic reader, commit, ref or runtime mutation.",
+  "reviewed_document": {
+    "tree": "5d415b87ef163093a53a33a247e1f310f0498362",
+    "path": "docs/audits/objectshard-m4-mainline-convergence-20261129/qualification-checkpoint-20261130.md",
+    "blob": "8bb7a129dcee285d419315f61feb9cbc0e81528b",
+    "utf8_bytes": 29099,
+    "sha256": "1e5e030ca4f61ddd026f1ef67bb0c1a78595083ab07d7115da840a3aac024bea",
+    "independent_complete_blob_read_and_sha256": true
+  },
+  "application": {
+    "commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594",
+    "accepted_main": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "release_state": "Draft/HOLD; no physical acceptance, default activation or merge authorization"
+  },
+  "findings": {
+    "native_limits": "Correctly distinguishes 16 structural bodies, 16384 bounding-box cells per body, min(65536, attached-domain area) total admission, and 512 collision rectangles per body from generic Registry ceilings, occupied quantities and process memory.",
+    "publication": "Correctly describes the opportunity for an already-completed matching ordinary packet before a newer structural interval is acquired, without an extra tick or forced upload.",
+    "performance": "Uses the recorded ordinary Play medians, 12 headless structural timing actions, 13 fixed-progress profiles per OS for draw rates/p95, and exact native/Rapier/owner-snapshot paused counters. Overlapping clocks, absent raw frame vectors, sampled resource scope, unavailable Windows CPU/RSS and native storage lower-bound limitations remain explicit.",
+    "leak_sanitizer": "The six exact retained structural binaries total 141169 checks; World is a separate 192-case control. Genuine clean/free and 73-byte leak outcomes, current hosted loader equality, unchanged 3600-second per-target and 7200-second aggregate watchdogs, and the original producer-host/library and extension coverage limits are stated correctly.",
+    "loaded_module": "Matches the independently admitted original module JSON and scoped native identity. PID7304 is an intentionally terminated direct GUI probe, with null cleanup exit code and no creation-time or CPU/WorkingSet measurement. No natural exit or live-memory image hash is inferred.",
+    "inventories": "Preserves the eight-count observer cardinality error and complete ten-inventory correction. The ten-inventory/88-file material census and screenshots remain attributed to the independently completed C/root reviews.",
+    "exceptional_cleanup": "The known admitted-lifetime readback exception remains a qualification-launcher cleanup risk on a refused run, without a native authority change, successful qualification bypass, actual injected-read-error execution in this thread or observed leftover-process claim.",
+    "custody": "The additional whole-archive recovery is described as hash/ZIP custody without an application rerun or silent independent loader-member semantic replay."
+  },
+  "optional_precision": {
+    "blocking": false,
+    "current_cleanup_wording_accepted": true,
+    "exact_source_order": "kill_owned_tree first attempts held Popen root termination; admitted_lifetime_rows then materializes strict Reader.final_rows before entering the child loop. A persistent admitted-lifetime read exception can prevent that loop from starting.",
+    "source_blob": "f3b4f5454b639350c24cd9f5989c5771a8c76045",
+    "source_sha256": "0a40b8c862885c8f7395a089699ca1badda44758a1a13cacd2152b701a6f7a2e",
+    "sealed_source_note_sha256": "1ded92860013da636a52c708638f6d11f35433efefc457159ba387326a2e178d"
+  },
+  "review_object_boundary": {
+    "documentation_only_review_tree": true,
+    "selected_blob_count": 1,
+    "absent_application_paths_are_not_deletions": true,
+    "full_branch_application_equality_not_inferred_from_review_tree": true,
+    "final_branch_lease_and_documentation_only_commit_remain_root_owned": true
+  },
+  "changed_original_records": false,
+  "new_execution": false,
+  "source_or_runtime_fix_claim": false
+}

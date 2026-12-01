@@ -1,0 +1,800 @@
+{
+  "application": {
+    "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "source_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594"
+  },
+  "initial_committed_blobs_verified": 8787,
+  "initial_git_identity_scope": "Exact cached HEAD attributes; separate raw hashes and declared-text CRLF canonical Git identities",
+  "new_application_execution": false,
+  "observer_commit": "45bf21a220f4aeb3de8fb0d43ddec5214220118a",
+  "observer_host": "linux",
+  "observer_source_sha256": {
+    ".github/workflows/objectshard-acceptance-receipt-observer.yml": "83872572e09b163698ab59e31630a221459e0648c94559cae6b2090f2b7648aa",
+    ".github/workflows/objectshard-acceptance-receipts/observer.py": "5b85f428e8da069d50975498d4da31ad907e1dcf0177079655fd9859896242f4",
+    ".github/workflows/objectshard-acceptance-receipts/request.json": "c95864f545cb52b863861a08f6d6ec550a96ff02e66dd4146c88306e7861ed01"
+  },
+  "original_archives_unchanged": true,
+  "original_inputs_unchanged": true,
+  "original_relay": {
+    "bytes": 8935259,
+    "concatenated_original_sha256": "4478cba031b940913bb7052965f4c86ec9c724f8e78d420e45b2ba0319a19ae5",
+    "file_count": 101,
+    "inventory_count": 10,
+    "ordered_rows_sha256": "5fa0a7737887cd958cf882ef2be5e39418182ddc0cd6b6d379a57c19514fc349",
+    "proof_artifact": {
+      "bytes": 111981177,
+      "id": 15335229911,
+      "name": "objectshard-mainline-extracted-windows-46302121611-1",
+      "sha256": "79d679cf280109a7c4d55d41c8f4cbb195906348c32a110d0d7604ed15afca8f"
+    },
+    "proof_member_inventory_sha256": "cdb4f5824bf0b7099126cea57ab075d3a24481f2327b985c2732e6393a310427",
+    "selection_sha256": "d20bd21ed9046844402e2580f607c3e3803d04eb25f28a0216fb2781e13eaec1",
+    "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+    "source_tree": "0ec5027547e506010ce4da909b4dcbeb4a87a594"
+  },
+  "outstanding": [
+    "Human visual review of the original rendered images",
+    "Unavailable external B/C raw inventory, exact 12-scalar and seven-RID peer reducers",
+    "Independent loaded-module semantic replay beyond original receipt hash binding",
+    "Retrospective independent rehash of the unavailable old Windows post-run installation",
+    "Windows linker execution; only original successful provider/receipt custody is observed",
+    "Physical owner/NVIDIA acceptance, default enablement, merge and M5"
+  ],
+  "prior_lsan_conclusion": "success",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "requalification": false,
+  "schema": "objectshard-original-receipt-observer-v1",
+  "scopes": {
+    "feature_lab": {
+      "result": {
+        "declared_entries": 3,
+        "reader": "unmodified qualification.verify and inherited semantic readers",
+        "record_sha256": "771775f9fd0dad8e20f891a03a709160e7e38541e22054dd90384430513beb3c"
+      },
+      "status": "passed"
+    },
+    "feature_ramcache": {
+      "result": {
+        "declared_entries": 12,
+        "reader": "unmodified qualification.verify and inherited semantic readers",
+        "record_sha256": "978c0d3c693b8caab6abce97cac9013c5f5edbc67c0501cdf0df3efa3ad589b2"
+      },
+      "status": "passed"
+    },
+    "feature_shared": {
+      "result": {
+        "declared_entries": 19,
+        "reader": "unmodified qualification.verify and inherited semantic readers",
+        "record_sha256": "de714561c437012ec5715be7c0a1a19e9a2963399511fe911c42693ea883f059"
+      },
+      "status": "passed"
+    },
+    "feature_strata": {
+      "result": {
+        "declared_entries": 10,
+        "reader": "unmodified qualification.verify and inherited semantic readers",
+        "record_sha256": "654272a804c75908b07eeff8beec1e3d8b0c133d792ab8d73f5facbf2688072f"
+      },
+      "status": "passed"
+    },
+    "m4_committed_receipt_gate": {
+      "result": {
+        "cases": 71,
+        "display": 38,
+        "headless": 33,
+        "original_record_sha256": "1e82a9e342ccc2b606d613e5cdaa8aa75e1a12ec31813352bffffc33b23e3d7f",
+        "routes": {
+          "compound_cases": [
+            "test_object_shard_mainline_actor_publication",
+            "test_object_shard_mainline_live_publication",
+            "test_object_shard_mainline_capacity"
+          ],
+          "controlled_cases": [
+            "test_object_shard_mainline_controlled_boundary",
+            "test_object_shard_mainline_input_identity"
+          ]
+        },
+        "scope": "Unmodified committed gate and route readers, not unavailable external raw/RID reducers"
+      },
+      "status": "passed"
+    },
+    "original_collector_bytes": {
+      "result": {
+        "archive_sha256": "3c837c09b4e43741b92d57974567bd013cf45d0dde74c263450feb9e51626147",
+        "files": 17,
+        "jsonl_rows": 103,
+        "scope": "Original diagnostic snapshot only; no collector creation or payload census"
+      },
+      "status": "passed"
+    },
+    "original_final_record_bindings_only": {
+      "result": {
+        "limitation": "No old Windows post-run tree is available here. Module semantics and Windows linker execution are not replayed.",
+        "module_receipt_sha256": "c8acb0d4b27c749d135d2a362bbf4ddadcaf5c2f53625b88f662c68db7439562",
+        "original_final_payload_success_record": true
+      },
+      "status": "passed"
+    },
+    "original_launcher_and_profile_receipts": {
+      "result": {
+        "ordinary": {
+          "admission": {
+            "extent": [
+              2048,
+              2048
+            ],
+            "source_revision": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+            "strata_enabled": false,
+            "workbench_script": "res://scripts/shared_workbench.gd",
+            "worker_id": "-9223371945100179949",
+            "world_generation": 2
+          },
+          "application_seconds": 79.4912948,
+          "engine_process_ids": [
+            1260,
+            8180
+          ],
+          "engine_process_instances": [
+            {
+              "exit_filetime_100ns": 134404605883589966,
+              "pid": 1260,
+              "start_id": 134404605771847798
+            },
+            {
+              "exit_filetime_100ns": 134404606678343733,
+              "pid": 8180,
+              "start_id": 134404605883834740
+            }
+          ],
+          "importer_seconds": 11.2032897,
+          "portable_python_pid": 8120,
+          "pubpres_startup": {
+            "adapter": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "ambient_sources_absent": true,
+            "authored_actor_count": 0,
+            "authored_setup_sha256": "c5c60c8f9fc3900de2ceac32ba042096cef8da1ac0e921015798c89665c9eef1",
+            "coupling_clock_enabled": true,
+            "coupling_clock_requested": "1",
+            "coupling_only_completions": null,
+            "display_server": "Windows",
+            "empty_effects_enabled": true,
+            "empty_effects_requested": "1",
+            "engine": {
+              "build": "official",
+              "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+              "hex": 263936,
+              "major": 4,
+              "minor": 7,
+              "patch": 0,
+              "status": "stable",
+              "string": "4.7-stable (official)",
+              "timestamp": 0
+            },
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "extent": [
+              2048,
+              2048
+            ],
+            "flight_pacing_enabled": true,
+            "flight_pacing_requested": "1",
+            "main_sha256": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+            "material_deadline": {
+              "accepted_uploads": 0,
+              "cancellations": 0,
+              "consumptions": 0,
+              "deadline_usec": -1,
+              "enabled": false,
+              "interval_usec": 0,
+              "last_cancel": "textures_recreated",
+              "last_offer_result": "",
+              "next_upload_usec": -1,
+              "offers": 0,
+              "pending_count": 0,
+              "pending_generation": -1,
+              "pending_serial": -1,
+              "physical_credit": false,
+              "replaced_offers": 0,
+              "requested_hz": 0,
+              "schema": "pubpres-material-deadline-v1"
+            },
+            "material_publication": {
+              "backend": "full",
+              "backend_submit_usec": 578,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 799,
+              "driver": "opengl3_angle",
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "2",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 7964,
+              "logical_source_format": "RG8",
+              "mode": "full",
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 8388608,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "material_revision": 2,
+            "native_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+            "native_tick": 0,
+            "observer_sha256": "891f13096f272f05033ded8cb0a35f57d43eed9a2b582ab646714eaa9955f59f",
+            "override_sha256": "07b911faf0b25dcd962de5597bd1065118b603418efaa14565901c203572c218",
+            "physical_acceptance": "HOLD",
+            "platform": "Windows",
+            "process_id": 8180,
+            "profile": "D:/a/_temp/Owner (ObjectShard) \u03a9/nested/CyberSand Workbench/userdata/roaming/Godot/app_userdata/Cyber Sand Reference Sandbox",
+            "project_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+            "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "ready": true,
+            "recovery": {
+              "actor_authority": "physical_owner",
+              "actor_visibility_uses_material_clearance": false,
+              "actual_submission_api_available": true,
+              "actual_submission_enabled": false,
+              "actual_submission_requested": "0",
+              "engine_capability": {},
+              "material_step_interval_requested": "0",
+              "render_lookahead_requested": "0",
+              "sample_idle_api_available": true,
+              "sample_idle_enabled": false,
+              "sample_idle_requested": "0",
+              "schema": "pubpres-recovery-owner-readback-v1",
+              "scope": "Observed effective application policy after native startup, not physical performance or display acceptance.",
+              "submission": {
+                "candidate_ready": false,
+                "committed_count": 0,
+                "connected": false,
+                "enabled": false,
+                "engine_atomic_admission": false,
+                "refusal": "",
+                "requested": false,
+                "schema": "pubpres-actual-submission-v1"
+              },
+              "task_completion": {
+                "completed_dispatches": 0,
+                "completed_tasks": 0,
+                "mode": "all_workers",
+                "schema": "PUBPRES-TASK-COMPLETION-V1"
+              },
+              "task_completion_requested": "0",
+              "water_api_available": true,
+              "water_enabled": false,
+              "water_enabled_scope": "Effective material-dependent actor composition. The physical owner overlay draws above the material plane.",
+              "water_requested": "1"
+            },
+            "render_driver": "opengl3_angle",
+            "render_thread_inline": true,
+            "same_frame_continuation": {
+              "carried_time_credit": false,
+              "disabled_reason": "",
+              "enabled": false,
+              "maximum_attempts_per_process_frame": 1,
+              "maximum_mailbox_reads_per_attempt": 1,
+              "mode": "off",
+              "new_physics_callbacks": 0,
+              "requested": false,
+              "version": 1,
+              "wait_usec": 0
+            },
+            "scene": "ordinary",
+            "scene_material_witness": {},
+            "schema": "pubpres-recovery-owner-start-v1",
+            "scope": "Observed ordinary installed native World and uploaded material; no gameplay or physical-device acceptance.",
+            "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+            "user_directory_policy": {
+              "application_name": "Cyber Sand Reference Sandbox",
+              "use_custom_user_dir": false
+            },
+            "wave_flow": {
+              "active_chunks": 0,
+              "capacity_refusals": 0,
+              "chunks": 324,
+              "completed_tick": 0,
+              "construction_options": {
+                "pressure_gas_compartment_capacity": 1024,
+                "workbench_ballistic": true,
+                "workbench_face_budget": 48,
+                "workbench_face_min_height": 6,
+                "workbench_face_period": 3,
+                "workbench_face_release": false,
+                "workbench_face_speed": 192,
+                "workbench_fine_cores": false,
+                "workbench_inertial_signed": false
+              },
+              "enabled": true,
+              "extent": "(2048, 2048)",
+              "healthy": true,
+              "last_solved_chunks": 0,
+              "last_tasks": 0,
+              "maximum_participants": 0,
+              "native_tick_ms": 0.0,
+              "parameters": {
+                "active_rows": 32,
+                "adhesion_shift": 1,
+                "body_push": 256,
+                "body_push_by_mass": 1,
+                "calm": 128,
+                "calm_damp_shift": 8,
+                "coast": 32,
+                "damp_shift": 16,
+                "deep_gain": 32,
+                "empty_pour_shift": 2,
+                "floor_gain": 1024,
+                "flow_share_shift": 1,
+                "flux_smoothing": 16,
+                "gain": 32,
+                "gain_confined": 4,
+                "level_shift": 3,
+                "maximum_mass": 32000,
+                "rest_head": 1,
+                "sleep_after": 90,
+                "stick": 128,
+                "stiffness": 256,
+                "wake_peak": 1
+              },
+              "physical_save_supported": false,
+              "pressure_gas_compartment_capacity": 1024,
+              "resident_cell_bytes": 53167104,
+              "rounds": 0,
+              "scheduling_core_size": 64,
+              "session_generation": 2,
+              "spill": {
+                "blobs": 1,
+                "coyote_ticks": 4,
+                "deep_draw": 64,
+                "deferred_deposits": 0,
+                "deposited_units": 0,
+                "draw": 127,
+                "draw_head": 255,
+                "enabled": true,
+                "fall": 3,
+                "falling_cells": 0,
+                "falling_units": 0,
+                "full_face": true,
+                "in_flight_units": 0,
+                "launch_budget": 128,
+                "launch_capacity_skips": 0,
+                "launch_deferrals": 0,
+                "launch_min": 16,
+                "launch_ms_per_tick": 0.0,
+                "launch_refusals": 0,
+                "launch_speed": 256,
+                "launched_parcels": 0,
+                "launched_units": 0,
+                "parcel_advance_ms": 0.0,
+                "parcels": true,
+                "parcels_capacity": 4096,
+                "parcels_live": 0,
+                "parcels_peak": 0,
+                "relief_units": 0,
+                "share_shift": 1,
+                "sheet_rate": 64,
+                "spill_faces": 0,
+                "spill_units": 0,
+                "stream": 128,
+                "stream_draw": 0,
+                "stream_share": 0
+              },
+              "storage_bytes": 69325992,
+              "substeps": 2,
+              "task_completion": {
+                "completed_dispatches": 0,
+                "completed_tasks": 0,
+                "mode": "all_workers",
+                "schema": "PUBPRES-TASK-COMPLETION-V1"
+              },
+              "ticks": 0,
+              "transport_configured": false,
+              "version": 2,
+              "water_cells": 0,
+              "water_quantity": "0",
+              "workers_observed": 0,
+              "workers_requested": 4
+            },
+            "world_generation": 2
+          },
+          "rendering_backend": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)"
+        },
+        "persistent": [
+          {
+            "admission": {
+              "area": "a",
+              "revision": 3,
+              "session": "19f65c285cd25ec8926e755a4b941509"
+            },
+            "application_seconds": 18.9767077,
+            "engine_process_ids": [
+              3904,
+              6608
+            ],
+            "engine_process_instances": [
+              {
+                "exit_filetime_100ns": 134404607088520422,
+                "pid": 3904,
+                "start_id": 134404607041621283
+              },
+              {
+                "exit_filetime_100ns": 134404607278088501,
+                "pid": 6608,
+                "start_id": 134404607088741699
+              }
+            ],
+            "importer_seconds": 4.7064059,
+            "normal_window_close": {
+              "hwnd": 655440,
+              "image_path": "D:\\a\\_temp\\Owner (ObjectShard) \u03a9\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+              "message": "WM_CLOSE",
+              "message_id": 16,
+              "pid": 6608,
+              "posted": true,
+              "posted_unix_seconds": 1795987125.2194521,
+              "readiness": {
+                "area": "a",
+                "revision": 3,
+                "session": "19f65c285cd25ec8926e755a4b941509"
+              },
+              "readiness_line_sha256": "6c0009f1f37cc5e7fcf82832c8b841e3ca477360995dcfac19177bb56334b81c",
+              "ready_observed_unix_seconds": 1795987125.2174494,
+              "schema": "ramcache-strata-persistent-close-v1",
+              "start_id": 134404607088741699,
+              "visible": true,
+              "window_owner_pid": 6608
+            },
+            "portable_python_pid": 7216,
+            "profile": {
+              "active_area": "a",
+              "files_sha256": {
+                "area-a-5c50cb3bcb5848ac48df6af50229f56e.cypa": "22f19e0de0bc9c646cac35cb94b255f572e6967f9519b922d9b5724756f391d5",
+                "area-a-f3f6bbda72a3f226dd2bb2e823ca2889.cypa": "45ac1d037913486e1f91cb56b5762646eba9500a3879232a06c50abd3690fcc8",
+                "area-b-3dee90a0b2b3ae01fb2bbdd31ad3f065.cypa": "828e72d992420a651de941a185b1a273e9407702303f9a003e5ab8caabde4501",
+                "area-c-b588b7646343cd80c3a8786d589cf43a.cypa": "f39c7fdcd4449f6cd42f112804528348eb3cd60e358658e21dd653dcec690356",
+                "current.cypm": "9c62d511d6ca08bec6d24c4158525087a2fe0037e76f31527e63b44e1e21f7cb",
+                "previous.cypm": "373f6a79376e5feb6d454497d393d6f60f81fb4779451651dfbfd765fe0931c2",
+                "profile.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "manifest_sha256": "9c62d511d6ca08bec6d24c4158525087a2fe0037e76f31527e63b44e1e21f7cb",
+              "native_areas": {
+                "a": {
+                  "area_id": "a",
+                  "authored_source_sha256": "1aa944a13ac05cba84e975a8699efdbf1e4126abeab2048e83f578d380c3693c",
+                  "authoring_sha256": "18ee747341e4d99d1cdb848c72546175ff401700c7d67678843542b650057fa7",
+                  "blob": "area-a-5c50cb3bcb5848ac48df6af50229f56e.cypa",
+                  "completed_tick": 21,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 3,
+                  "incarnation": "8846faa720b4a523fbcec40029ba2fb2",
+                  "mutation_generation": 26,
+                  "native_format_version": 2,
+                  "native_sha256": "b789eac6bb27ccad0bd63322ca900e45bb906af3a2a5b819cfd86ffd520b4da2",
+                  "physical_hash": "5b41bfdf72f4d88d",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "22f19e0de0bc9c646cac35cb94b255f572e6967f9519b922d9b5724756f391d5"
+                },
+                "b": {
+                  "area_id": "b",
+                  "authored_source_sha256": "d49359be37c287adbc0dab237366b65b468d06099a5777ed278b65504f07553a",
+                  "authoring_sha256": "2ad449408c7b915aa75a552b301d178e8049acb05334cd4499787473858fc39a",
+                  "blob": "area-b-3dee90a0b2b3ae01fb2bbdd31ad3f065.cypa",
+                  "completed_tick": 0,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 1,
+                  "incarnation": "5618d440e783f9037734a1fe74595670",
+                  "mutation_generation": 3,
+                  "native_format_version": 2,
+                  "native_sha256": "28c6880aac6649c95e5a6c028c86e2e34f40123819f0293cd2a084ac5e2f7a6a",
+                  "physical_hash": "01aa27acdbb755c7",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "828e72d992420a651de941a185b1a273e9407702303f9a003e5ab8caabde4501"
+                },
+                "c": {
+                  "area_id": "c",
+                  "authored_source_sha256": "862193f3ef54fb8783acefb6d287d10bf2236faa9b90b38acd54a512baf23a52",
+                  "authoring_sha256": "77e17deda0f96e06ef4481b16ab146ab013ab4558238a3d59576d6f2c550cacf",
+                  "blob": "area-c-b588b7646343cd80c3a8786d589cf43a.cypa",
+                  "completed_tick": 0,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 1,
+                  "incarnation": "e2719c0f0ede93a1f8643cc6417b8d1f",
+                  "mutation_generation": 4,
+                  "native_format_version": 2,
+                  "native_sha256": "90f85b6e124ba7ec9644fbe6b69a63ded90acda3e6b3910eb8db3a89e18dacb9",
+                  "physical_hash": "2ac1f2130574c7c9",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "f39c7fdcd4449f6cd42f112804528348eb3cd60e358658e21dd653dcec690356"
+                }
+              },
+              "revision": 4,
+              "session_id": "19f65c285cd25ec8926e755a4b941509"
+            },
+            "rendering_backend": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "source_identity_scope": "verified exact launcher and package payload; existing readiness marker"
+          },
+          {
+            "admission": {
+              "area": "a",
+              "revision": 6,
+              "session": "19f65c285cd25ec8926e755a4b941509"
+            },
+            "application_seconds": 15.8259258,
+            "engine_process_ids": [
+              4552,
+              6232
+            ],
+            "engine_process_instances": [
+              {
+                "exit_filetime_100ns": 134404607690521334,
+                "pid": 4552,
+                "start_id": 134404607642667593
+              },
+              {
+                "exit_filetime_100ns": 134404607848501112,
+                "pid": 6232,
+                "start_id": 134404607690750669
+              }
+            ],
+            "importer_seconds": 4.8020616,
+            "normal_window_close": {
+              "hwnd": 589880,
+              "image_path": "D:\\a\\_temp\\Owner (ObjectShard) \u03a9\\nested\\CyberSand Workbench\\Godot_v4.7-stable_win64.exe",
+              "message": "WM_CLOSE",
+              "message_id": 16,
+              "pid": 6232,
+              "posted": true,
+              "posted_unix_seconds": 1795987182.5788276,
+              "readiness": {
+                "area": "a",
+                "revision": 6,
+                "session": "19f65c285cd25ec8926e755a4b941509"
+              },
+              "readiness_line_sha256": "03998b385919e9c7c0174da546c0729cb90677e08b1895a5587f58c778f886e1",
+              "ready_observed_unix_seconds": 1795987182.5738266,
+              "schema": "ramcache-strata-persistent-close-v1",
+              "start_id": 134404607690750669,
+              "visible": true,
+              "window_owner_pid": 6232
+            },
+            "portable_python_pid": 7340,
+            "profile": {
+              "active_area": "a",
+              "files_sha256": {
+                "area-a-3f6862610e5833b260cc630d72c9060b.cypa": "978f3aac14098875047cbff62e83a634d70234020007458e034abc5e1f22380c",
+                "area-a-b91e5f2353126a7d2dacae39cfa4b2f3.cypa": "1610e251534ec78bb24637def23c1641aaf6b78a1f73f9219f08c38e231824f2",
+                "area-b-3dee90a0b2b3ae01fb2bbdd31ad3f065.cypa": "828e72d992420a651de941a185b1a273e9407702303f9a003e5ab8caabde4501",
+                "area-c-b588b7646343cd80c3a8786d589cf43a.cypa": "f39c7fdcd4449f6cd42f112804528348eb3cd60e358658e21dd653dcec690356",
+                "current.cypm": "7d7bc0cac1e7cb4e232a78ae4679d8614af923c364758ae6ff843a4cfdf372ba",
+                "previous.cypm": "984be412be03e2fe1241a537de489baee64d6e8028046501a4b6eb714bf06835",
+                "profile.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "manifest_sha256": "7d7bc0cac1e7cb4e232a78ae4679d8614af923c364758ae6ff843a4cfdf372ba",
+              "native_areas": {
+                "a": {
+                  "area_id": "a",
+                  "authored_source_sha256": "1aa944a13ac05cba84e975a8699efdbf1e4126abeab2048e83f578d380c3693c",
+                  "authoring_sha256": "18ee747341e4d99d1cdb848c72546175ff401700c7d67678843542b650057fa7",
+                  "blob": "area-a-3f6862610e5833b260cc630d72c9060b.cypa",
+                  "completed_tick": 50,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 5,
+                  "incarnation": "8846faa720b4a523fbcec40029ba2fb2",
+                  "mutation_generation": 36,
+                  "native_format_version": 2,
+                  "native_sha256": "6044650a4fbded0b63d81c19a9e48448763ae0fac6f3587c763e504139700404",
+                  "physical_hash": "86f95e149e925817",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "978f3aac14098875047cbff62e83a634d70234020007458e034abc5e1f22380c"
+                },
+                "b": {
+                  "area_id": "b",
+                  "authored_source_sha256": "d49359be37c287adbc0dab237366b65b468d06099a5777ed278b65504f07553a",
+                  "authoring_sha256": "2ad449408c7b915aa75a552b301d178e8049acb05334cd4499787473858fc39a",
+                  "blob": "area-b-3dee90a0b2b3ae01fb2bbdd31ad3f065.cypa",
+                  "completed_tick": 0,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 1,
+                  "incarnation": "5618d440e783f9037734a1fe74595670",
+                  "mutation_generation": 3,
+                  "native_format_version": 2,
+                  "native_sha256": "28c6880aac6649c95e5a6c028c86e2e34f40123819f0293cd2a084ac5e2f7a6a",
+                  "physical_hash": "01aa27acdbb755c7",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "828e72d992420a651de941a185b1a273e9407702303f9a003e5ab8caabde4501"
+                },
+                "c": {
+                  "area_id": "c",
+                  "authored_source_sha256": "862193f3ef54fb8783acefb6d287d10bf2236faa9b90b38acd54a512baf23a52",
+                  "authoring_sha256": "77e17deda0f96e06ef4481b16ab146ab013ab4558238a3d59576d6f2c550cacf",
+                  "blob": "area-c-b588b7646343cd80c3a8786d589cf43a.cypa",
+                  "completed_tick": 0,
+                  "extent": [
+                    512,
+                    512
+                  ],
+                  "generation": 1,
+                  "incarnation": "e2719c0f0ede93a1f8643cc6417b8d1f",
+                  "mutation_generation": 4,
+                  "native_format_version": 2,
+                  "native_sha256": "90f85b6e124ba7ec9644fbe6b69a63ded90acda3e6b3910eb8db3a89e18dacb9",
+                  "physical_hash": "2ac1f2130574c7c9",
+                  "physical_hash_version": 2,
+                  "physics_profile_sha256": "417a2ba1da024bdd78f837c27183c65171ca9f0194fd85e73f2de4f84bf6b41c",
+                  "policy_sha256": "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
+                  "sha256": "f39c7fdcd4449f6cd42f112804528348eb3cd60e358658e21dd653dcec690356"
+                }
+              },
+              "revision": 7,
+              "session_id": "19f65c285cd25ec8926e755a4b941509"
+            },
+            "rendering_backend": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+            "source_identity_scope": "verified exact launcher and package payload; existing readiness marker"
+          }
+        ],
+        "structural": {
+          "application_seconds": 49.6983969,
+          "engine_process_ids": [
+            860,
+            6048
+          ],
+          "engine_process_instances": [
+            {
+              "exit_filetime_100ns": 134404608265734291,
+              "pid": 860,
+              "start_id": 134404608214045662
+            },
+            {
+              "exit_filetime_100ns": 134404608762490340,
+              "pid": 6048,
+              "start_id": 134404608265973952
+            }
+          ],
+          "importer_seconds": 5.1876734,
+          "portable_python_pid": 5172,
+          "rendering_backend": "OpenGL API OpenGL ES 3.0 (ANGLE 2.1.1 git hash: aaebda1c5a40) - Compatibility - Using Device: Google Inc. (Microsoft) - ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11-10.0.20348.5756)",
+          "structural_startup": {
+            "actor_authority": "physical_owner",
+            "authored_setup_sha256": "0b68dafb7c4761dfb14178c08465a2151b6698f1de862866bfeb07ac8da7774e",
+            "display_server": "Windows",
+            "engine_sha256": "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8",
+            "main_sha256": "0933d97a85ce4f0b5ef899a8bae4136ecd835f1675de31ada9f8bf0def9abe51",
+            "material_publication": {
+              "backend": "full",
+              "backend_submit_usec": 48,
+              "byte_scope": "submitted_bytes counts CPU staging uploads; target write bytes are estimates, not measured bandwidth",
+              "candidate_tiles": 1,
+              "content_cache_usec": 7,
+              "driver": "opengl3_angle",
+              "fallback_reason": "",
+              "full_image_slots": 2,
+              "full_image_slots_requested": "2",
+              "gpu_storage_format": "RG8",
+              "image_patch_usec": 981,
+              "logical_source_format": "RG8",
+              "mode": "full",
+              "policy": "",
+              "requested_mode": "full",
+              "submitted_bytes": 524288,
+              "tile_assembly_usec": 0,
+              "tile_count": 1,
+              "timing_aliases": "tile_assembly=atlas_assembly; backend_submit=staging_upload+gpu_blit_submit; do not add aliases twice",
+              "timing_scope": "elapsed wall calls including possible waits/descheduling; not GPU completion",
+              "updated_tiles": 1
+            },
+            "material_revision": 3,
+            "native_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+            "observer_sha256": "291d05444cfd6aebe328871994dd393b166f6d8ede380046907fb0da1f2aa7a2",
+            "paused": true,
+            "physical_acceptance": "HOLD",
+            "platform": "Windows",
+            "process_id": 6048,
+            "project_sha256": "722e9d1180764a2cd942610ba44275d5ba457ed5e64ed2fa35caa46fb97c2efa",
+            "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+            "ready": true,
+            "render_serial": 3,
+            "render_thread_inline": true,
+            "renderer": "opengl3_angle",
+            "scene": "tower",
+            "schema": "objectshard-mainline-owner-start-v1",
+            "scope": "Actual authored structural Workbench admission; body motion and physical acceptance are separate.",
+            "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+            "structural_attached": false,
+            "structural_enabled": true,
+            "world_generation": 3
+          }
+        },
+        "windows_api_calls_in_this_observer": false
+      },
+      "status": "passed"
+    },
+    "portable_compiler_receipt": {
+      "result": {
+        "scope": "Original compiler identity/argv/source receipt only; no compilation or version command",
+        "snapshot_sha256": "b8739a5553f4d49f8e98fe6582fa22d784d05b00b45cf358455a382927676902",
+        "source_digest": "06f3d4a489c2d61d6628c2145eef882cb3fe1b91424f5d433d5dc706fcf18a52"
+      },
+      "status": "passed"
+    },
+    "running_workshop_receipt": {
+      "result": {
+        "checks": 18,
+        "new_graphical_execution": false,
+        "receipt_sha256": "3a90d8aedce83bd92b10263004ad4e6125d24b3a7df1649702b5356ed1d574c3"
+      },
+      "status": "passed"
+    },
+    "source_and_runtime_custody": {
+      "native_execution": false,
+      "native_input_count": 127,
+      "native_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+      "offline_target": "windows",
+      "original_build_receipt_sha256": "00ec7f8c782c500beb041c24cebe950c5884cba249e9160f0d6b5f033c1d8dec",
+      "rapier_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+      "status": "passed"
+    }
+  },
+  "source_after": {
+    "declared_overlays": {
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll": {
+        "after_bytes": 7363584,
+        "after_sha256": "43867b3772f3095639f04a0ba6c803bcd071179bcaabfa6ee291c120b0e37ad2",
+        "before_sha256": "7a43dc316fa9606d10baf3b8878b08666823a9fba2adf06b41e4145fe0eff43f",
+        "reason": "Original source-bound scoped C native artifact"
+      },
+      "godot/addons/cybersand_native/runtime-provenance.json": {
+        "after_bytes": 33752,
+        "after_sha256": "8c48deb7cb940b24f222713827443095000bbeca0ed2e28b90220ce9a95769ec",
+        "before_sha256": "7d542e126d560bbc3add127c0542cf2c09fd58a2ceb55477f2ed0c60b85f0575",
+        "reason": "Exact original derived qualification overlay"
+      },
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll": {
+        "after_bytes": 9987072,
+        "after_sha256": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7",
+        "before_sha256": "6672da180bcdc8d0380b1dbebe85e7deb05f6c764ffd0e9b26460766c9a82c5d",
+        "reason": "Exact source-pinned Rapier bytes; never loaded"
+      },
+      "godot/override.cfg": {
+        "after_bytes": 84,
+        "after_sha256": "07b911faf0b25dcd962de5597bd1065118b603418efaa14565901c203572c218",
+        "before_sha256": null,
+        "reason": "Exact shipped Windows CRLF safe-render override"
+      }
+    },
+    "index_sha256": "4ae47eec87b62e4b92e0b43269e17e861a7badf1ca636eef051569029482dfb2",
+    "tracked_changed": [
+      "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+      "godot/addons/cybersand_native/runtime-provenance.json",
+      "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+    ]
+  },
+  "status": "narrow_original_receipt_replay_passed",
+  "whole_evaluator_independently_requalified": false
+}

@@ -1,0 +1,31 @@
+{
+  "code_review": {
+    "additional_windows_path_review": [
+      "Other JSON/readme/checksum text outputs are parsed or authenticated by their produced byte hashes.",
+      "Native runtime overlay uses canonical write_bytes; committed source is restored from exact Git blob bytes.",
+      "CMD launchers retain explicit CRLF and quoted space/Unicode path handling.",
+      "Private read-only deletion remains bounded; original ZIP is only read.",
+      "Raw inventory validation resolves per-case portable paths, not former absolute runner paths."
+    ],
+    "correction": "Both temporary base and final successor HEAD/loose-ref anchors use exact ASCII SHA plus LF bytes. Existing strict verifier remains unchanged.",
+    "limits": "Inspection plus Linux unit execution does not establish completed Windows full packaging, updater, launch, module inspection or physical execution. Those remain hosted gates.",
+    "result": "no blocker"
+  },
+  "inputs_sha256": {
+    ".github/workflows/objectshard-m4-resilience.yml": "e4f03f315c2639755c2ce598e5f6861383bb8378ebdab0bf87ed5e1224f54b56",
+    "tools/objectshard_resilience/evaluator_update.py": "e21311c8f6bcf7e8b61feb50cfaf8770053330287bb56b85be7f667e52e69927",
+    "tools/objectshard_resilience/test_evaluator_update.py": "8eda5381e1a867aca6e3a6f4b057e8fe339bf73f3a3fcb27a27d8c8fddefbfaf"
+  },
+  "log_sha256": "9f21de0e8b80ffac1cccab854f6731d6b247df9e99cf7da542cd1b3fc8cb7148",
+  "production_native_or_godot_change": false,
+  "retained_log": {
+    "decoded_log_sha256": "9f21de0e8b80ffac1cccab854f6731d6b247df9e99cf7da542cd1b3fc8cb7148",
+    "gzip_sha256": "43295cc4ecf6a2c1a0ed8775e94aa8dea6d9bd5923cf8edcb155ec4222f2ed57",
+    "path": "logs/sequence6-anchor-independent-controls.log.gz"
+  },
+  "returncode": 0,
+  "schema": "objectshard-resilience-canonical-anchor-independent-review-v1",
+  "scope": "Linux execution of nine focused controls plus explicit exact-byte HEAD/ref assertions; actual Windows full nine-control completion remains pending hosted --require-windows test",
+  "status": "passed",
+  "wall_seconds": 0.6225026309984969
+}

@@ -1,0 +1,195 @@
+{
+  "artifact_bytes": 2058842,
+  "artifact_id": 15365304673,
+  "artifact_sha256": "5cfb36d3c5eef75bc01da8436d5d3c79655585641752e3b76a5a99bd572bd041",
+  "cases": [
+    {
+      "log_sha256": "91f9536f019b9fc5edd8a6ac49b1dd90e2010da6eb0c9c352c44d99e408d8e3b",
+      "name": "import",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 10.562000000000012
+    },
+    {
+      "checks": 710,
+      "failures": [],
+      "log_sha256": "82bf902102b7581f2bbb97f08e081b80358d6fd11669d7dd20a2724f187ae5cb",
+      "name": "test_object_shard_m4_constraint_bridge",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 3.7970000000000255
+    },
+    {
+      "checks": 97,
+      "failures": [],
+      "log_sha256": "4d41e20be91a59bb6f31f59979235c72b9051cb129a2e7861eaac6b509ad5c54",
+      "name": "test_object_shard_m4_motion_recovery",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.375
+    },
+    {
+      "checks": 110,
+      "failures": [],
+      "log_sha256": "750c5211663d63342c23fb2fc566eea71b609ec78455b6f3eaabbd6e5bc2da70",
+      "name": "test_object_shard_m4_completed_sample",
+      "natural_completion": true,
+      "raw_files_preserved": 4,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 123.09400000000005
+    },
+    {
+      "checks": 12805,
+      "failures": [],
+      "log_sha256": "976c6d74e660981ccf5d5e8b4010619cede56ea3f6a32f91c4961739b1bb425d",
+      "name": "test_object_shard_m4_resilience_fire",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.390999999999963
+    },
+    {
+      "checks": 4216,
+      "failures": [
+        "thermally released small fragments genuinely fall into Water after live support erosion"
+      ],
+      "log_sha256": "a96c40dc2d7e0c790edb3d7aefd7baae848c74c168a3d0c61ddbe8cdcdd5252a",
+      "name": "test_object_shard_m4_resilience",
+      "natural_completion": false,
+      "raw_files_preserved": 94,
+      "returncode": 1,
+      "timed_out": false,
+      "wall_seconds": 182.063
+    },
+    {
+      "checks": 340,
+      "failures": [],
+      "log_sha256": "2b0ff5b1ee73d964b05f0c005e60281e62e9adc60aa065fd492deb90d90b230d",
+      "name": "test_object_shard_m4_coupled_recovery",
+      "natural_completion": true,
+      "raw_files_preserved": 36,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 100.45399999999995
+    },
+    {
+      "checks": 8471,
+      "failures": [],
+      "log_sha256": "f67b48b0e37b0ba4b07571fa577f9a616996b0f57bb99cdfa9b9cc95a5e319d6",
+      "name": "test_object_shard_m4_small_fragment_chain",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.8900000000001
+    },
+    {
+      "checks": 6223,
+      "failures": [],
+      "log_sha256": "c647084b44a9af44a7692e8f3de49630be337f56b61d8f870ee0aab54146b01f",
+      "name": "test_object_shard_m4_sparse_parent_motion",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 4.0470000000000255
+    },
+    {
+      "checks": 49,
+      "failures": [],
+      "log_sha256": "afef63b65d2538ae38c58217cc05899e4ba51e230dab8aa6c819af5b3c401e8b",
+      "name": "test_object_shard_m4_same_world_physical_chain",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.890999999999849
+    },
+    {
+      "checks": 11,
+      "failures": [],
+      "log_sha256": "76d7ec9ac918fbb1a8626f14b0e41cc8348d4a4613fe30bbbdd98bb0367276bc",
+      "name": "test_object_shard_m4_disabled_input",
+      "natural_completion": true,
+      "raw_files_preserved": 0,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 10.7650000000001
+    }
+  ],
+  "checks_in_original_executions": 33032,
+  "disposition": "Draft/HOLD",
+  "failure": {
+    "actual_fragment7": {
+      "endpoint_distance": 75.7119101715864,
+      "first_observation": {
+        "geometry_revision": 1,
+        "id": 7,
+        "mass": 1.0,
+        "native_tick": 154,
+        "rotation": -0.0498577766120434,
+        "x": 148.747299194336,
+        "y": 386.456237792969
+      },
+      "last_actual_physics": {
+        "body_generation": 1,
+        "generation": 1,
+        "geometry_digest": "15734200264716542311",
+        "geometry_revision": 1,
+        "id": 7,
+        "mass": 1.0,
+        "rotation": 7.85394674936403,
+        "x": 153.784042358398,
+        "y": 462.000427246094
+      }
+    },
+    "after_tick": 646,
+    "assertions": [
+      "thermally released small fragments genuinely fall into Water after live support erosion"
+    ],
+    "before_tick": 23,
+    "checks": 4216,
+    "correction_scope": "Test-only same-physical-roster motion tracker with id/generation/body_generation/geometry_revision/digest binding. No production simulation change; retain >8 travel,120 ticks, thermal release, live erosion, material/Water and clock assertions.",
+    "failed_case": "first combined thermal/Water interval; seventh authored adverse case",
+    "floor_open_tick": 154,
+    "held_reason": "",
+    "implementation_seam": "Thermal discovery reads actual physical diagnostics, but released_positions freezes a different native frame ID set once and only those IDs can later contribute travel.",
+    "motion_recovery_failures": 0,
+    "observation_limit": "Original released_positions and the opening native-frame map were not retained; their exact missing-ID state is inferred from the seam. Independent controlled delayed-native-frame reproduction supplies that map explicitly.",
+    "recorded_small_fragment_travel": 0.0,
+    "thermal_fragments_observed": 9
+  },
+  "full_integrated_qualification": "deferred",
+  "job_id": 141761778909,
+  "not_executed": [
+    "second combined interval",
+    "live erosion responsiveness phase",
+    "ordinary live Water input phase",
+    "full evaluator packaging",
+    "authenticated update packaging",
+    "independent extracted Windows execution"
+  ],
+  "original_evidence_path": "logs/hosted-sequence6-windows-original-evidence.zip",
+  "physical_owner_accepted": false,
+  "provider_log": {
+    "decoded_utf8_lf_sha256": "af0abbc49bddbdab26fbb3ae162b7c52c6e293338058c223ebbf27b8f755d4fb",
+    "gzip_sha256": "b38cbdcba898961f37247769105923b236e6e42f40c3b0db209b63e99b698a7b",
+    "normalization": "Connector decoded provider log; CRLF normalized before deterministic gzip.",
+    "path": "logs/hosted-sequence6-windows-provider-job.log.gz"
+  },
+  "qualification_status": "failed; nine other suites passed; no retrospective all-ten pass",
+  "raw_files_preserved": 134,
+  "run_id": 46393473924,
+  "schema": "objectshard-m4-hosted-sequence6-windows-thermal-observer-failure-v1",
+  "source_commit": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+  "source_tree": "9373bf00f95d266bcfef26c29d1ca1ab19a60dc6",
+  "windows_preflight": "Executed and passed all nine controls, including actual read-only Git packs and exact canonical anchors."
+}

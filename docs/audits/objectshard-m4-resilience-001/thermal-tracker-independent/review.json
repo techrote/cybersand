@@ -1,0 +1,115 @@
+{
+  "schema": "objectshard-m4-resilience-thermal-tracker-independent-review-v1",
+  "status": "passed",
+  "scope": "Independent read-only review and value-only execution of the exact corrected fixture helper. This does not grant a physical or owner-acceptance pass to source6 Windows.",
+  "source6_application": "fca186a5ebbaae34889a4cb17e9fc6671e50c33e",
+  "source6_failed_log_sha256": "a96c40dc2d7e0c790edb3d7aefd7baae848c74c168a3d0c61ddbe8cdcdd5252a",
+  "corrected_test_sha256": "9811d1698132a8ac5561abe3372894abaf45928630c9fb6dec90114ee720ee74",
+  "controls": {
+    "checks": 20,
+    "failures": 0,
+    "wall_seconds": 0.7665793800006213,
+    "old_frozen_native_id_map_travel": 0.0,
+    "same_physical_roster_travel": 75.7119101715864,
+    "unchanged_before_after_source_hashes": true,
+    "main_world_or_physics_execution": false
+  },
+  "exact_observation": {
+    "case": "first combined case (seventh retained case)",
+    "native_ticks": [
+      23,
+      646
+    ],
+    "support_open_tick": 154,
+    "thermal_body_id": 7,
+    "physical_discovery_xy": [
+      148.747299194336,
+      386.456237792969
+    ],
+    "physical_final_xy": [
+      153.784042358398,
+      462.000427246094
+    ],
+    "old_recorded_travel": 0.0
+  },
+  "inference_limit": "The opening runtime.frame.shards ID map was not recorded. The source mixes live RID discovery with a one-time native-frame ID map, which can omit the new ID permanently. The negative control supplies this missing map synthetically and uses captured physical x/y endpoints; matching discovery generation/digest are also control values, not recovered opening evidence.",
+  "review": [
+    "Discovery and travel now use the same actual RID diagnostic roster; no native or simulation production path changes.",
+    "Anchors begin only at or after the actual live support-erosion opening. Later discovered physical fragments start at their first eligible observation.",
+    "ID, shard generation, body generation, geometry revision and geometry digest pin each track. Missing, replaced, non-small or nonfinite physical observations cannot inherit or fabricate distance.",
+    "Existing >8px and >=120 native-tick requirements, live erosion, native thermal destruction, inventory/clock checks and no-hold gates remain.",
+    "Bounded numeric anchor/last evidence is retained in the per-case record; no successful native ACK is manufactured."
+  ],
+  "negative_controls": [
+    "stationary",
+    "before opening",
+    "unopened support",
+    "missing actual physical body",
+    "native-only later position cannot substitute",
+    "undiscovered thermal body",
+    "changed generation",
+    "changed body generation",
+    "changed geometry revision",
+    "changed digest",
+    "zero mass",
+    "mass above two",
+    "nonfinite position"
+  ],
+  "historical_control_failure": "The first author harness attempt failed parsing because a Script class was queried for resource_path. Corrected only the harness hash-location expression; retained its original log. No helper or physical implementation failed in that attempt.",
+  "replay_command": "godot --headless --path <exact-source-project>/godot --script <audit>/thermal-tracker-independent/control.gd -- <audit>/thermal-tracker-independent/captured-endpoints.json",
+  "logs": [
+    {
+      "path": "control.log.gz",
+      "sha256": "510ba1e7d46b09faa93f1ee3f82db157e0f994025ad616909be1c8f891465c53",
+      "bytes": 1180,
+      "raw_sha256": "b9d9b9c94bd01a2a9b3a9f46fbfa6b565d16ba610476c773f693cafb455ff000",
+      "raw_bytes": 2883
+    },
+    {
+      "path": "harness-parse-error.log.gz",
+      "sha256": "59484c78d99264407fe7f9dac3ff341d9b0aac544e07c10cdf90729b81152f80",
+      "bytes": 417,
+      "raw_sha256": "59117d6f401a5198c0fce7c80217d8215b011d0620cd1b866a0a9218b7e61799",
+      "raw_bytes": 699
+    },
+    {
+      "path": "source6-windows-resilience.log.gz",
+      "sha256": "9768edb60ae0681a5da387ec0c22137a83884b20bbfb68b0aa9918b6cef5e35c",
+      "bytes": 154909,
+      "raw_sha256": "a96c40dc2d7e0c790edb3d7aefd7baae848c74c168a3d0c61ddbe8cdcdd5252a",
+      "raw_bytes": 4468379
+    }
+  ],
+  "files": [
+    {
+      "path": "captured-endpoints.json",
+      "sha256": "875ca8c67a723c481c763ec5fb9122ea4878d916ab37083c8361bbd64e61b548",
+      "bytes": 1805
+    },
+    {
+      "path": "control.gd",
+      "sha256": "81427d4a7944e8afa15c48cfca948b2b4e03d58d01e9eef40ec9e3e59fa282f4",
+      "bytes": 5612
+    },
+    {
+      "path": "control.log.gz",
+      "sha256": "510ba1e7d46b09faa93f1ee3f82db157e0f994025ad616909be1c8f891465c53",
+      "bytes": 1180
+    },
+    {
+      "path": "harness-parse-error.log.gz",
+      "sha256": "59484c78d99264407fe7f9dac3ff341d9b0aac544e07c10cdf90729b81152f80",
+      "bytes": 417
+    },
+    {
+      "path": "run.json",
+      "sha256": "701879f7ef4a21e43126d2d05e895f9a47724c00356de66030e8df432fb1d08c",
+      "bytes": 2737
+    },
+    {
+      "path": "source6-windows-resilience.log.gz",
+      "sha256": "9768edb60ae0681a5da387ec0c22137a83884b20bbfb68b0aa9918b6cef5e35c",
+      "bytes": 154909
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+  "files_sha256": {
+    "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+    "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+    "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65",
+    "godot/tests/test_object_shard_m4_coupled_recovery.gd": "a6f338bdf722a9de35e8907130b22384b8a1e9b56ba234924b07788611f07640",
+    "godot/tests/fixtures/object_shard_m4_fixed_eroded_pair.json": "2911d3b74b56c1f96a05ff2a4bbaa319310d569d40c95547682764ddd1d541cd",
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "tools/objectshard_resilience/package.py": "f5e0a9859b538cb79aeb9ef3c9e55dc2ead600cfdc6919b0da857d45856ee9b5"
+  }
+}

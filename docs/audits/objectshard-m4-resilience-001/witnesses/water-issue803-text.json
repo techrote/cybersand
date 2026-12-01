@@ -1,0 +1,715 @@
+{
+	"capabilities": {
+		"attached": true,
+		"held_reason": "",
+		"host": "ordinary-workbench",
+		"max_bodies": 16,
+		"max_body_area": 16384,
+		"max_total_area": 65536,
+		"mode": "same-world",
+		"native_attached": true,
+		"native_instance_id": -9223371945939040702,
+		"operations": [
+			"erase",
+			"ignite",
+			"inspect"
+		],
+		"outcome": "AttachedToOrdinaryMainPhysics",
+		"owner": "simulation-worker",
+		"owner_epoch": 4,
+		"physical_fragmentation": true,
+		"relocation_probe_budget": 1048576,
+		"relocation_radius": 64,
+		"session": 2,
+		"settled_reabsorption": true,
+		"shard_session": 2,
+		"transport_generation": 4,
+		"worker_exclusive": true,
+		"worker_instance_id": -9223371946509466116,
+		"world_generation": 6,
+		"world_incarnation": 2
+	},
+	"captured_utc": "2026-11-30T03:45:04Z",
+	"editing": {
+		"coalesced_waits": 0,
+		"counts": {},
+		"cross_owner_atomic": false,
+		"epoch": 13,
+		"events_dropped": 0,
+		"foreign_events_ignored": 0,
+		"identity": {
+			"owner_epoch": 4,
+			"port_generation": 6,
+			"session": 2,
+			"shard_session": 2,
+			"transport_generation": 4,
+			"world_generation": 6,
+			"world_incarnation": 2
+		},
+		"max_events": 256,
+		"max_pending": 32,
+		"native_session_metrics": {
+			"batch_changed_cells": 0,
+			"batch_edits": 0,
+			"batch_geometry_ns": 0,
+			"batch_geometry_rebuilds": 0,
+			"batch_mutation_ns": 0,
+			"batch_requested_cells": 0,
+			"batch_target_ns": 0,
+			"fragment_refusals": 0,
+			"fragments": 0,
+			"scope": "cumulative current native coordinator session; islands are geometry observations, not committed fragment counts"
+		},
+		"native_totals": {},
+		"pending": {},
+		"pending_capacity_drops": 0,
+		"pending_count": 0,
+		"recent": [],
+		"retired": false,
+		"schema": "objectshard-live-edit-diagnostics-v1",
+		"scope": "bounded current-session input and authenticated execution observations; no live-state checkpoint or hardware presentation proof",
+		"sequence": 0,
+		"timing_scope": "monotonic Main observations; native timing fields remain separately labelled and must not be summed with enclosing spans"
+	},
+	"package_manifest_sha256": "cbed5b36e9d7525622ecdfbef9d5df081a86b7a689f9fa8fa31b4eb879555c6c",
+	"platform": {
+		"adapter": "NVIDIA TITAN RTX",
+		"adapter_vendor": "NVIDIA",
+		"display_backend": "Windows",
+		"godot": {
+			"build": "official",
+			"hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+			"hex": 263936,
+			"major": 4,
+			"minor": 7,
+			"patch": 0,
+			"status": "stable",
+			"string": "4.7-stable (official)",
+			"timestamp": 0
+		},
+		"logical_processors": 12,
+		"os": "Windows",
+		"os_version": "10.0.26300",
+		"processor": "AMD Ryzen 5 5600X 6-Core Processor",
+		"rendering_driver": "opengl3",
+		"rendering_method": "gl_compatibility",
+		"vsync_mode": 1,
+		"window_mode": 0,
+		"window_size": [
+			1920,
+			1080
+		]
+	},
+	"probe": {
+		"cadence": {
+			"body_count_scope": "owned material bodies including sleeping; no awake-body inference",
+			"capacity_dropped_intervals": 0,
+			"cohort_capacity": 64,
+			"display_backend": "Windows",
+			"hardware_present_verified": false,
+			"native_progress_delivery": [],
+			"percentile_scope": "most_recent_bounded_intervals_per_workload",
+			"post_draw_intervals": [],
+			"progress_scope": "main_observed_native_progress_may_coalesce_ticks_not_worker_execution_cadence",
+			"render_scope": "renderer_post_draw_callback"
+		},
+		"enabled": false,
+		"epoch": 1,
+		"events_retained": 0,
+		"frame_serial_coherence_proven": false,
+		"input_to_post_draw_causally_proven": false,
+		"no_additive_stage_total": true,
+		"post_draw_callbacks_after_upload": 0,
+		"proven_presented_uploads": 0,
+		"schema": "objectshard-m4-workbench-latency-v1",
+		"scope": "ordinary_Workbench_opt_in_main_thread_observation",
+		"stages": {},
+		"worker_metrics": {}
+	},
+	"runtime": {
+		"attached": true,
+		"body_count": 7,
+		"control_timing": {
+			"activated": {
+				"delivery": {
+					"calls": 26,
+					"max_usec": 3627,
+					"usec": 27057
+				},
+				"owner_service": {
+					"calls": 26,
+					"max_usec": 24,
+					"usec": 408
+				},
+				"publication_copy": {
+					"calls": 26,
+					"max_usec": 1240,
+					"usec": 20123
+				},
+				"queue": {
+					"calls": 26,
+					"max_usec": 2264,
+					"usec": 29474
+				}
+			},
+			"complete": {
+				"delivery": {
+					"calls": 3228,
+					"max_usec": 8259,
+					"usec": 3552964
+				},
+				"owner_service": {
+					"calls": 3228,
+					"max_usec": 1563,
+					"usec": 1092650
+				},
+				"publication_copy": {
+					"calls": 3228,
+					"max_usec": 2334,
+					"usec": 3304756
+				},
+				"queue": {
+					"calls": 3228,
+					"max_usec": 3172,
+					"usec": 2886224
+				}
+			},
+			"geometry": {
+				"delivery": {
+					"calls": 104,
+					"max_usec": 3439,
+					"usec": 109271
+				},
+				"owner_service": {
+					"calls": 104,
+					"max_usec": 1622,
+					"usec": 95496
+				},
+				"publication_copy": {
+					"calls": 104,
+					"max_usec": 1447,
+					"usec": 108841
+				},
+				"queue": {
+					"calls": 104,
+					"max_usec": 2471,
+					"usec": 94144
+				}
+			},
+			"motion": {
+				"delivery": {
+					"calls": 12910,
+					"max_usec": 36659,
+					"usec": 23419609
+				},
+				"owner_service": {
+					"calls": 12910,
+					"max_usec": 4777,
+					"usec": 21109489
+				},
+				"publication_copy": {
+					"calls": 12910,
+					"max_usec": 2333,
+					"usec": 3871945
+				},
+				"queue": {
+					"calls": 12910,
+					"max_usec": 2834,
+					"usec": 11759378
+				}
+			},
+			"reserved": {
+				"delivery": {
+					"calls": 26,
+					"max_usec": 5172,
+					"usec": 46411
+				},
+				"owner_service": {
+					"calls": 26,
+					"max_usec": 1907,
+					"usec": 26234
+				},
+				"publication_copy": {
+					"calls": 26,
+					"max_usec": 2245,
+					"usec": 26959
+				},
+				"queue": {
+					"calls": 26,
+					"max_usec": 1540,
+					"usec": 11529
+				}
+			},
+			"terrain": {
+				"delivery": {
+					"calls": 26,
+					"max_usec": 4948,
+					"usec": 38731
+				},
+				"owner_service": {
+					"calls": 26,
+					"max_usec": 1361,
+					"usec": 21678
+				},
+				"publication_copy": {
+					"calls": 26,
+					"max_usec": 1189,
+					"usec": 19883
+				},
+				"queue": {
+					"calls": 26,
+					"max_usec": 2104,
+					"usec": 26084
+				}
+			}
+		},
+		"control_timing_scope": "exact serial queue, owner native-call service, snapshot/receipt copy and Main delivery spans; distinct from ordinary snapshot receipt_delivery and not additive to Main/worker stage totals",
+		"controls_completed": 16320,
+		"deferred_world_uploads": 459,
+		"enabled": true,
+		"has_live_inventory": true,
+		"held_reason": "NativeControlRefused:motion",
+		"last_motion_permit": {
+			"lease": 3228,
+			"ok": true,
+			"outcome": "MotionReserved"
+		},
+		"main_cost_scope": "cumulative lifetime stage counters; phases do not overlap; pump includes waits and these stages",
+		"main_costs": {
+			"owner_control_admission": {
+				"calls": 16321,
+				"max_usec": 672,
+				"usec": 928070
+			},
+			"pose_packet_capture": {
+				"calls": 12911,
+				"max_usec": 1491,
+				"usec": 2249322
+			},
+			"rapier_segment": {
+				"calls": 12911,
+				"max_usec": 1499,
+				"usec": 1597223
+			}
+		},
+		"material_preparation": {
+			"before_draw_usec": 13185,
+			"elapsed_usec": 128585,
+			"empty_alpha": 0.0,
+			"first_draw_usec": 49089,
+			"image_size": "(2, 2)",
+			"occupied_rgba": [
+				0.270588248968124,
+				0.200000002980232,
+				0.152941182255745,
+				1.0
+			],
+			"rendered": true,
+			"runs": 1,
+			"scope": "opt-in process-local shared shader preparation; no native owner, body or simulation clock",
+			"shader_instance_id": -9223371708658866796,
+			"started_usec": 6809166,
+			"state": "ready",
+			"status_frame_completed": true,
+			"target_size": "(2, 2)",
+			"temporary_viewport_retired": true
+		},
+		"motion_lease": 3228,
+		"motion_permit_refusal_kinds": {
+			"InstalledFrameChanged": 11,
+			"NativeGeometryPending": 9,
+			"OwnerBusy": 117,
+			"OwnerCommandPending": 5
+		},
+		"motion_permit_waits_recovered": 96,
+		"motion_permits_refused": 25,
+		"native_instance_id": -9223371945939040702,
+		"native_pose_acknowledgements": 142131,
+		"native_pose_echo_checks": 142131,
+		"native_tick": 83,
+		"owner_replacements": 3,
+		"pending_kind": "",
+		"pending_serial": 0,
+		"phase": "Held",
+		"physical_intervals": 3226,
+		"physical_steps": 12911,
+		"physics": {
+			"awaiting_native": false,
+			"bodies": [
+				{
+					"active": true,
+					"angular_velocity": 0.0,
+					"backend_rotation": 0.0,
+					"body_generation": 1,
+					"com_x": 27.6444664001465,
+					"com_y": 48.6776008605957,
+					"generation": 1,
+					"geometry_digest": "9476688088844111056",
+					"geometry_revision": 1,
+					"id": 1,
+					"inertia": 1518024.375,
+					"last_geometry_step": 92,
+					"last_geometry_usec": 0,
+					"mass": 1509.0,
+					"motion_radius": 60.7555236877627,
+					"motion_reference": "(27.64447, 48.6776)",
+					"nominal_rotation_headroom": 0.2,
+					"nominal_translation_headroom": 1.52625274658203,
+					"reported_contacts": 0,
+					"rotation": 0.0,
+					"rotation_radius": 114.546933612384,
+					"segment_rotation_limit": 0.2,
+					"shape_count": 24,
+					"sleeping": false,
+					"vx": 0.0,
+					"vy": 148.424835205078,
+					"x": 119.0,
+					"y": 345.545043945313
+				},
+				{
+					"active": true,
+					"angular_velocity": 1.87663316726685,
+					"backend_rotation": 0.0017071005422622,
+					"body_generation": 1,
+					"com_x": 13.0128717422485,
+					"com_y": 20.5435638427734,
+					"generation": 1,
+					"geometry_digest": "1295706778339317420",
+					"geometry_revision": 1,
+					"id": 2,
+					"inertia": 51629.375,
+					"last_geometry_step": 96,
+					"last_geometry_usec": 0,
+					"mass": 505.0,
+					"motion_radius": 24.3181589681948,
+					"motion_reference": "(13.01287, 20.54356)",
+					"nominal_rotation_headroom": 0.168722780545553,
+					"nominal_translation_headroom": 2.09691352844238,
+					"reported_contacts": 4,
+					"rotation": 0.0017071005422622,
+					"rotation_radius": 43.2666153055679,
+					"segment_rotation_limit": 0.2,
+					"shape_count": 39,
+					"sleeping": false,
+					"vx": 16.6731491088867,
+					"vy": 112.961334228516,
+					"x": 206.046295166016,
+					"y": 391.042297363281
+				},
+				{
+					"active": true,
+					"angular_velocity": 0.0,
+					"backend_rotation": 0.0,
+					"body_generation": 1,
+					"com_x": 41.8659782409668,
+					"com_y": 4.91494846343994,
+					"generation": 1,
+					"geometry_digest": "10079519003653159882",
+					"geometry_revision": 1,
+					"id": 3,
+					"inertia": 112760.890625,
+					"last_geometry_step": 100,
+					"last_geometry_usec": 0,
+					"mass": 388.0,
+					"motion_radius": 43.3086434485496,
+					"motion_reference": "(41.86598, 4.914948)",
+					"nominal_rotation_headroom": 0.2,
+					"nominal_translation_headroom": 1.60479227701823,
+					"reported_contacts": 0,
+					"rotation": 0.0,
+					"rotation_radius": 69.8569967862919,
+					"segment_rotation_limit": 0.2,
+					"shape_count": 19,
+					"sleeping": false,
+					"vx": 0.0,
+					"vy": 143.712463378906,
+					"x": 161.0,
+					"y": 313.672485351563
+				},
+				{
+					"active": true,
+					"angular_velocity": 0.0,
+					"backend_rotation": 0.0,
+					"body_generation": 1,
+					"com_x": 2.29999995231628,
+					"com_y": 1.89999997615814,
+					"generation": 1,
+					"geometry_digest": "13203219492994151178",
+					"geometry_revision": 1,
+					"id": 4,
+					"inertia": 4.83333349227905,
+					"last_geometry_step": 104,
+					"last_geometry_usec": 0,
+					"mass": 5.0,
+					"motion_radius": 3.42052627529741,
+					"motion_reference": "(2.3, 1.9)",
+					"nominal_rotation_headroom": 0.624695047554424,
+					"nominal_translation_headroom": 1.64415995279948,
+					"reported_contacts": 0,
+					"rotation": 0.0,
+					"rotation_radius": 6.40312423743285,
+					"segment_rotation_limit": 0.624695047554424,
+					"shape_count": 2,
+					"sleeping": false,
+					"vx": 0.0,
+					"vy": 141.350402832031,
+					"x": 133.0,
+					"y": 311.295166015625
+				},
+				{
+					"active": true,
+					"angular_velocity": -0.979722201824188,
+					"backend_rotation": 0.00213577575050294,
+					"body_generation": 1,
+					"com_x": 10.5588235855103,
+					"com_y": 9.8705883026123,
+					"generation": 1,
+					"geometry_digest": "3930955601258080828",
+					"geometry_revision": 1,
+					"id": 5,
+					"inertia": 14097.3984375,
+					"last_geometry_step": 108,
+					"last_geometry_usec": 0,
+					"mass": 170.0,
+					"motion_radius": 22.8192301893816,
+					"motion_reference": "(10.55882, 9.870588)",
+					"nominal_rotation_headroom": 0.183671296636264,
+					"nominal_translation_headroom": 3.69365558624268,
+					"reported_contacts": 8,
+					"rotation": 0.00213577575050294,
+					"rotation_radius": 37.0135110466435,
+					"segment_rotation_limit": 0.2,
+					"shape_count": 5,
+					"sleeping": false,
+					"vx": -18.0088882446289,
+					"vy": -3.67814564704895,
+					"x": 186.003997802734,
+					"y": 419.979522705078
+				},
+				{
+					"active": true,
+					"angular_velocity": 0.0,
+					"backend_rotation": 0.0,
+					"body_generation": 1,
+					"com_x": 3.59090900421143,
+					"com_y": 3.59090900421143,
+					"generation": 1,
+					"geometry_digest": "3814726221101985512",
+					"geometry_revision": 1,
+					"id": 6,
+					"inertia": 25.6515159606934,
+					"last_geometry_step": 112,
+					"last_geometry_usec": 0,
+					"mass": 11.0,
+					"motion_radius": 5.07831233761248,
+					"motion_reference": "(3.590909, 3.590909)",
+					"nominal_rotation_headroom": 0.433860915637312,
+					"nominal_translation_headroom": 1.72309290568034,
+					"reported_contacts": 0,
+					"rotation": 0.0,
+					"rotation_radius": 9.21954445729289,
+					"segment_rotation_limit": 0.433860915637312,
+					"shape_count": 4,
+					"sleeping": false,
+					"vx": 0.0,
+					"vy": 136.61442565918,
+					"x": 188.0,
+					"y": 338.658599853516
+				},
+				{
+					"active": true,
+					"angular_velocity": 0.0,
+					"backend_rotation": 0.0,
+					"body_generation": 1,
+					"com_x": 3.09999990463257,
+					"com_y": 2.29999995231628,
+					"generation": 1,
+					"geometry_digest": "196546791677931735",
+					"geometry_revision": 1,
+					"id": 7,
+					"inertia": 6.83333349227905,
+					"last_geometry_step": 116,
+					"last_geometry_usec": 0,
+					"mass": 5.0,
+					"motion_radius": 3.86005181312376,
+					"motion_reference": "(3.1, 2.3)",
+					"nominal_rotation_headroom": 0.554700196225229,
+					"nominal_translation_headroom": 1.7626579284668,
+					"reported_contacts": 0,
+					"rotation": 0.0,
+					"rotation_radius": 7.21110255092798,
+					"segment_rotation_limit": 0.554700196225229,
+					"shape_count": 2,
+					"sleeping": false,
+					"vx": 0.0,
+					"vy": 134.240524291992,
+					"x": 155.0,
+					"y": 338.399658203125
+				}
+			],
+			"events": [
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 1,
+					"kind": "BodyActivated",
+					"physics_step": 92
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 2,
+					"kind": "BodyActivated",
+					"physics_step": 96
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 3,
+					"kind": "BodyActivated",
+					"physics_step": 100
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 4,
+					"kind": "BodyActivated",
+					"physics_step": 104
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 5,
+					"kind": "BodyActivated",
+					"physics_step": 108
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 6,
+					"kind": "BodyActivated",
+					"physics_step": 112
+				},
+				{
+					"detail": {
+						"geometry_revision": 1
+					},
+					"id": 7,
+					"kind": "BodyActivated",
+					"physics_step": 116
+				}
+			],
+			"last_completed_semantic_tick": -1,
+			"last_error": "",
+			"last_physics_session": 2,
+			"last_sampled_pose_serial": 12911,
+			"motion": {},
+			"motion_phase": "Idle",
+			"motion_refused": false,
+			"operation_sequence": 0,
+			"physics_steps": 332,
+			"segment_sequence": 0,
+			"session": 2
+		},
+		"physics_ready": false,
+		"publication_sequence": 6836,
+		"pump_budget_exhaustions": 7235,
+		"pump_calls": 60394,
+		"pump_operation_exhaustions": 0,
+		"pump_usec_max": 10659,
+		"pump_usec_total": 76919208,
+		"pump_waits": 37317,
+		"reabsorption_receipt": {},
+		"receipt": {
+			"detail": {
+				"accepted_pose_serials": [],
+				"applied": false,
+				"detail": "actual motion segment refused; no semantic tick advanced",
+				"generation": 0,
+				"id": 0,
+				"native_instance_id": -9223371945939040702,
+				"ok": false,
+				"outcome": "DestinationUnavailable",
+				"phase": "Suspended",
+				"semantic_tick": 83,
+				"session": 0,
+				"transaction": 0,
+				"workbench_epoch": 4,
+				"workbench_sample_applied": true,
+				"workbench_session": 4
+			},
+			"ok": false,
+			"outcome": "NativeControlRefused:motion"
+		},
+		"redundant_readiness_receipts_suppressed": 3422,
+		"save_scope": "authored-start-only; moving inventory is never serialized as World cells",
+		"shared_main_space_id": 37697,
+		"worker_profile": {
+			"actor_work": {
+				"due_effects": 0,
+				"due_usables": 0,
+				"pending_effects": 0,
+				"pending_usables": 0
+			},
+			"compact_motion_receipts": 9684,
+			"counter_scope": "cumulative ordinary worker lifetime",
+			"frame_copy_calls": 3424,
+			"frame_copy_max_usec": 912,
+			"frame_copy_scope": "Main copied publication including mutex wait; excludes control receipt copy",
+			"frame_copy_usec": 783216,
+			"full_motion_publications": 3227,
+			"motion_fence": {
+				"completed_sample": 413,
+				"current_sample": 413,
+				"due_sample": -1,
+				"lease": 3228,
+				"ordinary_refusal": "",
+				"owner_busy": false,
+				"prepared_sample": 413,
+				"reused_prepared_samples": 3226,
+				"tick_due": false
+			},
+			"segment_idle_polls": 43717,
+			"segment_service_turns": 12911,
+			"snapshot_calls": 10087,
+			"snapshot_max_usec": 2417,
+			"snapshot_scope": "native coordinator snapshot plus Godot dictionary and packed-array marshalling",
+			"snapshot_usec": 7439783
+		},
+		"world_generation": 6
+	},
+	"schema": "objectshard-m4-workbench-diagnostics-v1",
+	"scope": "explicit local diagnostic snapshot; native progression and renderer callbacks are distinct; physical monitor presentation is not verified",
+	"source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+	"source_scope": "launcher/environment identity; unavailable is not a source claim",
+	"visible_observation": {
+		"owner_epoch": 4,
+		"publication_sequence": 6835,
+		"render_serial": 1326,
+		"session": 2,
+		"shard_session": 2,
+		"transport_generation": 4,
+		"world_generation": 6,
+		"world_incarnation": 2,
+		"world_revision": 2362
+	},
+	"workload": {
+		"camera_mode": "Free camera",
+		"camera_origin": [
+			0.0,
+			208.909729003906
+		],
+		"paused": false,
+		"scene_id": "owner_tower",
+		"view_size": [
+			480,
+			270
+		]
+	}
+}

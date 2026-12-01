@@ -617,6 +617,23 @@ REVIEWED_TRANSITIONS += ({"path": "godot/scripts/transport_profiles.gd",
     "issue": 717, "pr": 767},)
 
 
+# OBJECTSHARD-M4-MAINLINE-CONVERGENCE-001: reviewed integration of the
+# accepted publication/World authority and preserved structural owner. The
+# frozen catalogue/identity lock remains unchanged; both parents are retained.
+REVIEWED_TRANSITIONS += ({'path': 'native/src/world.cpp', 'from_lf_sha256': '9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10', 'to_lf_sha256': 'cac855c750df5cc1c6e7e00692f6b60183303ffdd6074ad98f7740066d02ea52', 'source_commit': 'ba1c448aeb9cc0a9b67c988adb1821b3eec78ac7', 'record': 'docs/audits/objectshard-m4-mainline-convergence-20261129/material-transition.md', 'issue': 797, 'pr': 797},
+ {'path': 'godot/shaders/material_palette.gdshader', 'from_lf_sha256': '57053b4c0aab9b9c7a811c017e0df752bfd1388319d5f7dfd49ff65677330f36', 'to_lf_sha256': '3594ed50dee819728c66c60c033a474a127fc174c0ceba857160a61513966762', 'source_commit': 'ba1c448aeb9cc0a9b67c988adb1821b3eec78ac7', 'record': 'docs/audits/objectshard-m4-mainline-convergence-20261129/material-transition.md', 'issue': 797, 'pr': 797},)
+
+
+# M4-RESILIENCE-001 adds a bounded read-only resident census. Removing that
+# single definition reconstructs the complete prior quantity implementation.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world_quantity.inc",
+    "from_lf_sha256": "4ff7dd56d93d389cb3451dae82619edf0934d2bed5703ce673e1a5d95310d489",
+    "to_lf_sha256": "2fdc75a0e4d03c5c2d0212a8c241cf6dca59ebc4b18f0900110a3b67ae3da6b5",
+    "source_commit": "27e4f4db851d5b970e2110047b1b9cfd26ddff16",
+    "record": "docs/audits/objectshard-m4-resilience-001/material-census-transition.md",
+    "issue": 803, "pr": 797},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

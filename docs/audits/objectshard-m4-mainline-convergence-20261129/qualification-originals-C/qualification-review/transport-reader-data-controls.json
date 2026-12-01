@@ -1,0 +1,420 @@
+{
+  "frame": {
+    "scope": "Synthetic reader data controls only; no hosted, application, native or compiler execution",
+    "tests": [
+      {
+        "name": "valid bounded timestamped/BOM manifest frame",
+        "pass": true
+      },
+      {
+        "name": "missing chunk",
+        "pass": true
+      },
+      {
+        "name": "duplicated chunk",
+        "pass": true
+      },
+      {
+        "name": "wrong chunk offset",
+        "pass": true
+      },
+      {
+        "name": "wrong global offset",
+        "pass": true
+      },
+      {
+        "name": "wrong chunk hash",
+        "pass": true
+      },
+      {
+        "name": "wrong footer source",
+        "pass": true
+      },
+      {
+        "name": "wrong footer count",
+        "pass": true
+      },
+      {
+        "name": "missing terminal",
+        "pass": true
+      },
+      {
+        "name": "truncated base64",
+        "pass": true
+      }
+    ]
+  },
+  "codec": {
+    "schema": 1,
+    "status": "independent_pure_data_codec_controls_passed",
+    "application_executions": 0,
+    "observer_executions": 0,
+    "codec_spec": "Nonzero byte literal; zero followed by a positive uint32 little-endian run length; select only if encoded bytes are strictly fewer than raw bytes.",
+    "decoder_source": "function decodeZeroRun32LE(encoded, originalLength) {\n if(!(encoded instanceof Uint8Array))throw Error(\"encoded bytes required\");\n if(!Number.isSafeInteger(originalLength)||originalLength<0||originalLength>2*1024*1024)throw Error(\"decoded length outside bound\");\n if(encoded.length>2*1024*1024)throw Error(\"encoded length outside bound\");\n const output=new Uint8Array(originalLength);let inputAt=0,outputAt=0;\n while(inputAt<encoded.length){\n   const byte=encoded[inputAt++];\n   if(byte!==0){if(outputAt>=originalLength)throw Error(\"literal overruns original\");output[outputAt++]=byte;continue;}\n   if(inputAt+4>encoded.length)throw Error(\"truncated zero token\");\n   const run=(encoded[inputAt]+encoded[inputAt+1]*256+encoded[inputAt+2]*65536+encoded[inputAt+3]*16777216);\n   inputAt+=4;\n   if(run===0)throw Error(\"zero length run\");\n   if(run>originalLength-outputAt)throw Error(\"zero run overruns original\");\n   outputAt+=run;\n }\n if(outputAt!==originalLength)throw Error(\"decoded original is short\");\n return output;\n}",
+    "encoder_source": "function chooseZeroRun32LE(original) {\n if(!(original instanceof Uint8Array)||original.length>2*1024*1024)throw Error(\"original bytes outside bound\");\n const encoded=[];let at=0;\n while(at<original.length){\n   if(original[at]!==0){encoded.push(original[at++]);continue;}\n   const start=at;while(at<original.length&&original[at]===0)at++;\n   const run=at-start;\n   encoded.push(0,run&255,(run>>>8)&255,(run>>>16)&255,(run>>>24)&255);\n }\n return encoded.length<original.length\n   ? {codec:\"zero-run32le\",bytes:Uint8Array.from(encoded)}\n   : {codec:\"raw\",bytes:original.slice()};\n}",
+    "controls": [
+      {
+        "label": "empty",
+        "kind": "explicit vector",
+        "encoded": [],
+        "originalBytes": 0,
+        "pass": true
+      },
+      {
+        "label": "literal bytes including255",
+        "kind": "explicit vector",
+        "encoded": [
+          1,
+          65,
+          255
+        ],
+        "originalBytes": 3,
+        "pass": true
+      },
+      {
+        "label": "one zero token",
+        "kind": "explicit vector",
+        "encoded": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "originalBytes": 1,
+        "pass": true
+      },
+      {
+        "label": "zero token boundaries",
+        "kind": "explicit vector",
+        "encoded": [
+          65,
+          0,
+          6,
+          0,
+          0,
+          0,
+          66
+        ],
+        "originalBytes": 8,
+        "pass": true
+      },
+      {
+        "label": "little endian256",
+        "kind": "explicit vector",
+        "encoded": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "originalBytes": 256,
+        "pass": true
+      },
+      {
+        "label": "little endian65536",
+        "kind": "explicit vector",
+        "encoded": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "originalBytes": 65536,
+        "pass": true
+      },
+      {
+        "label": "two disjoint runs",
+        "kind": "explicit vector",
+        "encoded": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          17,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "originalBytes": 6,
+        "pass": true
+      },
+      {
+        "label": "marker only",
+        "kind": "required refusal",
+        "encoded": [
+          0
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "truncated zero token"
+      },
+      {
+        "label": "one token byte missing",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "truncated zero token"
+      },
+      {
+        "label": "two token bytes missing",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          1,
+          0
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "truncated zero token"
+      },
+      {
+        "label": "three token bytes missing",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          1
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "truncated zero token"
+      },
+      {
+        "label": "zero length run",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "originalBytes": 0,
+        "pass": true,
+        "error": "zero length run"
+      },
+      {
+        "label": "run exceeds remaining",
+        "kind": "required refusal",
+        "encoded": [
+          65,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "originalBytes": 2,
+        "pass": true,
+        "error": "zero run overruns original"
+      },
+      {
+        "label": "literal exceeds extent",
+        "kind": "required refusal",
+        "encoded": [
+          1,
+          2
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "literal overruns original"
+      },
+      {
+        "label": "short decoded extent",
+        "kind": "required refusal",
+        "encoded": [
+          1
+        ],
+        "originalBytes": 2,
+        "pass": true,
+        "error": "decoded original is short"
+      },
+      {
+        "label": "extra token after complete",
+        "kind": "required refusal",
+        "encoded": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "zero run overruns original"
+      },
+      {
+        "label": "uint32 max refused",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          255,
+          255,
+          255,
+          255
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "zero run overruns original"
+      },
+      {
+        "label": "high bit unsigned count",
+        "kind": "required refusal",
+        "encoded": [
+          0,
+          0,
+          0,
+          0,
+          128
+        ],
+        "originalBytes": 1,
+        "pass": true,
+        "error": "zero run overruns original"
+      },
+      {
+        "label": "negative length",
+        "kind": "required refusal",
+        "encoded": [],
+        "originalBytes": -1,
+        "pass": true,
+        "error": "decoded length outside bound"
+      },
+      {
+        "label": "fractional length",
+        "kind": "required refusal",
+        "encoded": [],
+        "originalBytes": 0.5,
+        "pass": true,
+        "error": "decoded length outside bound"
+      },
+      {
+        "label": "above decoded cap",
+        "kind": "required refusal",
+        "encoded": [],
+        "originalBytes": 2097153,
+        "pass": true,
+        "error": "decoded length outside bound"
+      },
+      {
+        "label": "empty raw fallback",
+        "kind": "fallback and exact roundtrip",
+        "original": [],
+        "codec": "raw",
+        "encoded": [],
+        "pass": true
+      },
+      {
+        "label": "all nonzero raw fallback",
+        "kind": "fallback and exact roundtrip",
+        "original": [
+          1,
+          2,
+          3
+        ],
+        "codec": "raw",
+        "encoded": [
+          1,
+          2,
+          3
+        ],
+        "pass": true
+      },
+      {
+        "label": "isolated zero raw fallback",
+        "kind": "fallback and exact roundtrip",
+        "original": [
+          0
+        ],
+        "codec": "raw",
+        "encoded": [
+          0
+        ],
+        "pass": true
+      },
+      {
+        "label": "equal-size representation uses raw",
+        "kind": "fallback and exact roundtrip",
+        "original": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "codec": "raw",
+        "encoded": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pass": true
+      },
+      {
+        "label": "strictly shorter run selected",
+        "kind": "fallback and exact roundtrip",
+        "original": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "codec": "zero-run32le",
+        "encoded": [
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        "pass": true
+      },
+      {
+        "label": "mixed compressible",
+        "kind": "fallback and exact roundtrip",
+        "original": [
+          65,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          66
+        ],
+        "codec": "zero-run32le",
+        "encoded": [
+          65,
+          0,
+          6,
+          0,
+          0,
+          0,
+          66
+        ],
+        "pass": true
+      }
+    ],
+    "control_count": 27,
+    "limits": [
+      "Decoded and encoded per-file length bounded to2MiB before output allocation.",
+      "Consumer must separately verify encoded SHA/length, complete segment offsets and original decoded SHA/length against authenticated original selection.",
+      "These counterexamples are transport-only data checks, not original evidence or application/native/compiler coverage."
+    ]
+  }
+}

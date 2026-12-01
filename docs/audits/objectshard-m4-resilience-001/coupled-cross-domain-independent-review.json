@@ -1,0 +1,123 @@
+{
+  "schema": "objectshard-m4-coupled-cross-domain-independent-review-v1",
+  "reviewer": "Specialist B: native ownership/material recovery author; independent reviewer of A physical guards, C actual joined evidence and principal delivery custody",
+  "disposition": "Draft/HOLD. Focused local implementation and independent checks passed; fresh pinned hosted runtime/Windows delivery, actual owner acceptance and full final admission remain pending.",
+  "physical_guard": {
+    "scope": "Independent actual Rapier guard-only fixture with explicit fixture native-proof values; not the actual joined native World campaign",
+    "argv": [
+      "/workspace/scratch/6a8f33b896e6/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/workspace/scratch/6a8f33b896e6/cybersand-motion/godot",
+      "--audio-driver",
+      "Dummy",
+      "--script",
+      "res://tests/test_object_shard_m4_constraint_bridge.gd"
+    ],
+    "source_commit": "f748cf7abffa1d1592eec4d117a2012af978e1cb",
+    "files_sha256": {
+      "godot/scripts/object_shard_physics_bridge.gd": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+      "godot/scripts/object_shard_constraint_geometry.gd": "9baaaeaa5d9fbf4ec51a676707e99360c75a4ae23793b008b4dfa9abafe3b3aa",
+      "godot/tests/test_object_shard_m4_constraint_bridge.gd": "07f86c8780cb56ce69cabe146a38e3eac9ce63dee00016cfb137145b511a4a65"
+    },
+    "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "returncode": 0,
+    "seconds": 1.0191766419993655,
+    "log_sha256": "a9281d21bb9aab9ac6c9b87c54da71526777d7396be1b2f159dd84168a4d964b",
+    "files_unchanged": true,
+    "checks": 710,
+    "failures": [],
+    "retained_log": {
+      "path": "logs/coupled-final-guard-b-independent.log.gz",
+      "raw_bytes": 76133,
+      "raw_sha256": "a9281d21bb9aab9ac6c9b87c54da71526777d7396be1b2f159dd84168a4d964b",
+      "gzip_bytes": 6662,
+      "gzip_sha256": "4279027a7606c2db646d3961bf5aa87b76605366377cc92145d98d825e979ae8",
+      "mtime": 0
+    }
+  },
+  "joined_native_physics": {
+    "record": "coupled-three-world-independent-replay.json",
+    "sha256": "81e88503207ca006a5014ea0a442f1566d2b6a1fb36cbb677833337b56e7933b",
+    "independent_original_raw_directory_checks": 1389,
+    "independent_durable_archive_replay_checks": 1393,
+    "fresh_worlds": 3,
+    "native_ticks_each": 201,
+    "native_group_ack_events": 6,
+    "actual_initial_contact_shape_pairs": 15,
+    "running_window_observed_ack_recoveries": 2466,
+    "completed_ack_counter_delta_including_pause_drain": 2490,
+    "wood_cells_each_inventory": 1586,
+    "water_quanta_each_inventory": 10444800,
+    "native_runtime_sha256": "3b32f8104b5445888f3ef27b81d93fe48c361dd10479764f9c1dd0d9c3ca715e",
+    "native_runtime_scope": "Root frozen ae263285 build, local GCC14 development drift, not the final pinned hosted runtime",
+    "tested_bridge_sha256": "b0e8eceea9b70f9469c9de5a0f3e84200c1e98025d8fbb84bec5f50ced7c0c9a",
+    "final_bridge_sha256": "3e1937181380801a9b8e423b9870bc0c60f83f5791ff9460565767d360bbe3ec",
+    "diagnostic_delta": "Only two returned diagnostic outcome labels differ: final SynchronizedExistingContactSeparates when departing_pairs>0, and CurrentStructuralGroupConstraintCertified. Replacing only those labels reconstructs tested b0e8ecee bytes exactly. All geometry, path, ownership and mutation code is byte-identical.",
+    "final_guard_commit": "f748cf7abffa1d1592eec4d117a2012af978e1cb"
+  },
+  "native_authority": {
+    "qualification": "native-coupled-qualification.json",
+    "selected_native_asan_ubsan_checks": 128752,
+    "production_input_digest": "2bce0c19dc5704f4fb9797524e0679628213a19edc08ca607fdad1feffe64936",
+    "finite_basin_reconstructions": [
+      "eroded-native-reconstruction.json",
+      "fixed-pair-native-reconstruction.json"
+    ],
+    "review": "Complete sorted selected owner set is checked against native-owned previous poses and the same pending lease/contact lineage. Complete pose roster is unique and bounded before fixed-array access. Each selected member is stopped awake, each outsider keeps actual kinematics, and a member can be constrained once per completed physical interval. Private actual-contact history preserves both original elapsed excursion and corrective paths, commits once, and fences ordinary progression until resolved. No material/tick/actor replay is fabricated."
+  },
+  "physical_math_review": [
+    "Every internal current-shape pair is visited under the same 65,536 query budget shared with initial strict probes, group discovery and foreign guards. Unsupported/late/foreign/new colliders remain strict refusals; selected RIDs are not disabled.",
+    "The strict separating certificate uses one fixed axis and one order per interval at both endpoints, subtracting a second-derivative sagitta bound and scalar-double rounding allowance. Actual measured conformal bases and bounded norm drift are retained.",
+    "Existing-contact continuation first proves actual initial overlap on every SAT direction, selects the uniquely closest minimum-depth direction, requires strict previous-pose separation on that direction, and bounds every corner-pair derivative nonnegative over the whole synchronized path. It cannot authorize a new pair contact or deeper initial penetration.",
+    "Constant cardinal-basis translation accepts exact grid tangency only after error-free TwoSum residual checks on finite endpoint operations; it adds no penetration epsilon.",
+    "Previously observed static floor contact is usable only when the installed floor and structural geometry predate the bound prior actual observation, cover the complete footprint and retain exact identity. The complete corrective path cannot exceed the previously observed contact depth.",
+    "Selected group bodies are written and reread as actual RID states before native continuation. Main performs no additional physical step or ordinary actor sample. Native failure after physical mutation stays unresolved and held."
+  ],
+  "updater_custody": {
+    "scope": "Independent Python custody controls with bounded synthetic evaluator data and real tiny Git ancestry/bundle. Actual Windows updater CMD remains to execute in hosted delivery.",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_evaluator_update"
+    ],
+    "working_directory": "tools/objectshard_resilience",
+    "returncode": 0,
+    "seconds": 0.7165477909984475,
+    "files_sha256": {
+      "tools/objectshard_resilience/evaluator_update.py": "a6ef20ee81113ba33724398e9b87153a2b95aedd32284a6a9f34858d4b5123fd",
+      "tools/objectshard_resilience/test_evaluator_update.py": "c9dca520a9daefc2f1adc1873defb72ccefda4c74315c0a4fcd546320b02d3ca",
+      "tools/objectshard_resilience/package.py": "2e7cf6fb0e7f99469762a18b7e7d392943e5a6ac9b27fb35d44cbe34ef5b9132",
+      "tools/objectshard_resilience/extracted.py": "28cfd9093b5e3aa843a484a68fe037b35cc04ea61ce162624a3e8c55e20036b3",
+      ".github/workflows/objectshard-m4-resilience.yml": "430885bb054c39124ff1b8883f2b6e32fdd751dc73ce576702964d57eee67776"
+    },
+    "files_unchanged": true,
+    "log_sha256": "a4049700557fe5b6ad464ec6a3d013505fb4b8aa3c4c9d8606080ffd73234983",
+    "tests": 6,
+    "failures": 0,
+    "retained_log": {
+      "path": "logs/sibling-update-b-independent.log.gz",
+      "raw_bytes": 1748,
+      "raw_sha256": "a4049700557fe5b6ad464ec6a3d013505fb4b8aa3c4c9d8606080ffd73234983",
+      "gzip_bytes": 676,
+      "gzip_sha256": "605be51847b908e3ff924a1bc9f9b38b7973715cef2f31f28d813eff0904a568",
+      "mtime": 0
+    }
+  },
+  "updater_review": [
+    "The original archive and original manifest are pinned to sequence-17 source 7c247eb9. Borrowed and replacement file sets form a disjoint exact complete target inventory; the complete manifest is independently pinned in the extracted job.",
+    "A private temporary sibling is populated by bounded streamed copies and per-file hashes. Existing outputs, changed original archive, payload corruption, links and path aliases are refused; final rename occurs only after full byte verification and the existing complete evaluator verifier.",
+    "Only the fresh source object database is replaced with authenticated original object files and a standard successor bundle. Temporary base refs satisfy real Git bundle prerequisite connectivity, then candidate refs are restored. Unchanged source inventory/ancestry/no-remote/no-external-object/fsck readers run again.",
+    "The new extracted route invokes actual Apply Update.cmd in a Unicode/space-containing path, requires its genuine verification receipt, checks the result against the complete evaluator manifest and unchanged original archive, then runs existing owner commands, live loaded-module checks and focused physical fixtures.",
+    "Six Python controls passed independently, including real Git bundle and fsck. These controls do not substitute for the pending actual Windows shipped updater and final runtime execution."
+  ],
+  "limits": [
+    "Original issue803 snapshots are not deterministic checkpoints. Fixed recipe uses captured exact structural material geometry authored ordinarily in fresh Workbench Worlds; it is an adverse reconstructed physical witness.",
+    "Raw material IDs, owned buffers, all ballistic parcel quantities and every presentation material pixel were recounted independently. Stored Water state and pressure subtotals are retained source-bound native scan observations, not separately retained raw state byte arrays.",
+    "Fail-closed behavior remains for unproven/new/deepening contacts, unsupported geometry, stale identity, exhausted bounded proof/journal capacity or ownership corruption. The three adverse Worlds demonstrate continued progression under their fixed recipe, not unrestricted physical acceptance.",
+    "No full integrated admission campaign or owner acceptance is claimed. No merge is authorized."
+  ]
+}

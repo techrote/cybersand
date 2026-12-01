@@ -1,0 +1,1432 @@
+{
+  "schema": "objectshard-m4-resilience-independent-physical-qualification-v1",
+  "scope": "Executed development Linux experiments. Actual native plus Rapier and ordinary Workbench where stated. Owner snapshots are not exact replays. No Windows or full CI acceptance transferred.",
+  "platform": "Linux",
+  "engine": {
+    "build": "official",
+    "hash": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88",
+    "hex": 263936,
+    "major": 4,
+    "minor": 7,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.7-stable (official)",
+    "timestamp": 0
+  },
+  "engine_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+  "formal_pinned_ci": "not executed at this checkpoint",
+  "physical_owner_accepted": false,
+  "native_runtimes": {
+    "baseline": {
+      "source_commit": "7c247eb927c474c33d4fb7fd9e16697e3b959f67",
+      "sha256": "9e1d895197132a4c9ab440e57c866380e1289a2c8f43aacf367b31ec21ba5f56",
+      "provenance": "original materialized LFS runtime"
+    },
+    "fire_fixed": {
+      "source_commit": "b5d81a266dbd4cfa9c23e44b91d01789a701ecba",
+      "sha256": "ce7d8aadf8f80fa93610a33778de54e64a4bcb0d3c6d7e764da973b5eccb2276",
+      "toolchain": "local GCC14 with pinned godot-cpp, development drift; not formal g++13 CI"
+    },
+    "combined_first": {
+      "sha256": "a16c304d452591bf8210e130c7ca5b8134c14b445fbd567e72e9738d00c6891f",
+      "toolchain": "local GCC14 with pinned godot-cpp, development drift; not formal g++13 CI",
+      "script_inputs": {
+        "git_head": "1d018c3b6779b09f9fa3e9065670bb152a9f32ee",
+        "scope": "development native runtime and shared recovery candidates; formal pinned CI pending",
+        "sha256": {
+          "godot/scripts/object_shard_m4_runtime.gd": "05277e24a44b17be93b242fb8bea824a7b90e78540dedcb4cf48525cbc73348b",
+          "godot/scripts/object_shard_motion_recovery.gd": "306a4636ac8266c7ecd495c51fe71e47c8567f1ed268e66ca06575e4799573c2",
+          "godot/scripts/simulation_worker.gd": "b0b6bb3486e025f4e1cf150622313c0318cb0fa2349d0aeede3faf40863b365f",
+          "godot/scripts/rapier_physics_bridge.gd": "5effd6ca5e1c946506b70b67ce5ff60632cab67c9702f20980833a4c615f3365",
+          "godot/scripts/object_shard_physics_bridge.gd": "7fbc6bd5ecbce8bd63d18c2977e260a32a309ddce69296b153bd9ae79887882b",
+          "native_runtime": "a16c304d452591bf8210e130c7ca5b8134c14b445fbd567e72e9738d00c6891f",
+          "godot/tests/test_object_shard_m4_resilience.gd": "46144bb2ea67db902c05ed1ca7e37411a4bd7aa9f529224757c32e66123bb3d5",
+          "godot/scripts/object_shard_workbench_scenes.gd": "06a1a7908edb180ba4736d64755f331ad062e39cbbf6b94b23bb3ad387468217"
+        }
+      }
+    }
+  },
+  "experiments": [
+    {
+      "name": "fire_negative_original",
+      "status": "executed and failed as required original negative control",
+      "runtime": "baseline",
+      "test_script_sha256": "38d42243789c7276b28d3446d2155fe963ce55b10feeac7cb0eac53f7ed7d883",
+      "test_unchanged_between_arms": true,
+      "original_log": "qualification-evidence/baseline/fire.log",
+      "original_log_sha256": "d088711e2669d4641268f96ab5718621e6ef099a960ac933f9b1ceea0cc3efb4",
+      "checks": 7596,
+      "failures": [
+        "every real solver segment has its exact native applied-pose receipt",
+        "gravity fall, ledge impact and post-impact motion complete 120 native intervals",
+        "native acknowledgements cover genuine collision-induced rotation beyond old ceiling"
+      ],
+      "actual_physical_segments": 1801,
+      "native_pose_acknowledgements": 1800,
+      "cases": [
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372008048294425,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007964408343,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007880522265,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 90,
+          "healthy": false,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.0326615013182163,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007796636183,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": true
+        }
+      ],
+      "durable_original_log": "logs/baseline-fire.log.gz"
+    },
+    {
+      "name": "fire_corrected",
+      "status": "executed and passed",
+      "runtime": "fire_fixed",
+      "test_script_sha256": "38d42243789c7276b28d3446d2155fe963ce55b10feeac7cb0eac53f7ed7d883",
+      "test_unchanged_between_arms": true,
+      "original_log": "qualification-evidence/fire-fixed/fire.log",
+      "original_log_sha256": "8407b6b9b8be1b03078496278ddae8156c8dbcaf3f6bfced2ec92d2068421119",
+      "checks": 12805,
+      "failures": [],
+      "actual_physical_segments": 2880,
+      "native_pose_acknowledgements": 2880,
+      "cases": [
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007997962777,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007914076695,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007830190617,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": false
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 3
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007746304535,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "tight",
+          "world_fire": true
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 1.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 26.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 0.0,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 0.971254706382751,
+          "native_instance_id": -9223372007662418457,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_near",
+          "world_fire": true
+        },
+        {
+          "completed_native_intervals": 120,
+          "healthy": true,
+          "initial_domain": {
+            "com_x": 26.5,
+            "com_y": 1.5,
+            "height": 3,
+            "inertia": 0.166666666666667,
+            "mass": 1.0,
+            "motion_radius": 2.12132034355964,
+            "origin_x": 1.0,
+            "origin_y": 3.0,
+            "rectangles": [
+              26,
+              1,
+              1,
+              1
+            ],
+            "rotation_radius": 4.24264068711929,
+            "width": 28
+          },
+          "initial_horizontal_velocity": 0.5,
+          "maximum_com_motion": 0.971254706382751,
+          "maximum_reference_error": 6.1154249124229e-05,
+          "maximum_segment_rotation": 0.232285737991333,
+          "maximum_storage_origin_motion": 6.49791097640991,
+          "native_instance_id": -9223372007578532375,
+          "peak_angular_velocity": 55.8112716674805,
+          "storage_case": "eroded_far",
+          "world_fire": true
+        }
+      ],
+      "durable_original_log": "logs/fire-fixed-fire.log.gz"
+    },
+    {
+      "name": "dense_water_original",
+      "status": "executed and failed",
+      "runtime": "baseline",
+      "test_script_sha256": "46144bb2ea67db902c05ed1ca7e37411a4bd7aa9f529224757c32e66123bb3d5",
+      "test_unchanged_between_arms": true,
+      "original_log": "qualification-evidence/baseline/workbench.log",
+      "original_log_sha256": "756015e02c082c34f1ba7b74ecaeebd4436b311b18550d6ef0cee6ba51230e35",
+      "checks": 46,
+      "failures": [
+        "water continues actual native semantic progression without a terminal World hold"
+      ],
+      "native_tick": 119,
+      "held_reason": "NativeControlRefused:motion",
+      "motion_recoveries": 0,
+      "recent_motion_recoveries": [],
+      "limitations": "First real dense-Water collision trial; later population did not execute after this failure.",
+      "durable_original_log": "logs/baseline-workbench.log.gz"
+    },
+    {
+      "name": "dense_water_combined_first",
+      "status": "executed and failed",
+      "runtime": "combined_first",
+      "test_script_sha256": "46144bb2ea67db902c05ed1ca7e37411a4bd7aa9f529224757c32e66123bb3d5",
+      "test_unchanged_between_arms": true,
+      "original_log": "qualification-evidence/combined-first/workbench.log",
+      "original_log_sha256": "d43fc152a984e0e261139e10274c3447bb98488826d9e2acee691bb5c45e056b",
+      "checks": 51,
+      "failures": [
+        "water continues actual native semantic progression without a terminal World hold"
+      ],
+      "native_tick": 119,
+      "held_reason": "PhysicalConstraintRefused",
+      "motion_recoveries": 0,
+      "recent_motion_recoveries": [
+        {
+          "elapsed_segment": 0.00416666666666667,
+          "main_step_serial": 476,
+          "motion_lease": 119,
+          "native_acknowledged": false,
+          "native_tick_before": 119,
+          "outcome": "PhysicalConstraintRefused",
+          "physical_constraint": {
+            "collider": 20483,
+            "manual_steps": 477,
+            "ok": false,
+            "outcome": "MaterialConstraintCollision",
+            "piece": 1,
+            "pieces": 1,
+            "queries": 1,
+            "rotation_margin": 0.00290632251557501,
+            "shape": 0
+          },
+          "refusal": {
+            "accepted_pose_serials": [],
+            "applied": false,
+            "detail": "no_destination_within_radius",
+            "generation": 0,
+            "id": 0,
+            "motion_diagnostic": {
+              "attempted": {
+                "angular_velocity": 0.00310081755742431,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 476,
+                "rotation": 0.000171108229551464,
+                "session": 2,
+                "sleeping": false,
+                "vx": 0.0675140842795372,
+                "vy": 0.0184569954872131,
+                "x": 173.004058837891,
+                "y": 419.570861816406
+              },
+              "available_samples": 32,
+              "before": {
+                "angular_velocity": 0.0,
+                "body_generation": 1,
+                "generation": 1,
+                "geometry_revision": 1,
+                "id": 1,
+                "pose_serial": 475,
+                "rotation": 0.0,
+                "session": 2,
+                "sleeping": false,
+                "vx": 0.0,
+                "vy": 230.062271118164,
+                "x": 173.0,
+                "y": 419.616638183594
+              },
+              "composition_attempted": false,
+              "composition_outcome": -1,
+              "contact_rolled_back": true,
+              "corner_limit": 8.0,
+              "corner_travel": 0.0473118254277535,
+              "destination_immutable": 0,
+              "destination_ingress": 0,
+              "destination_occupied": 46094,
+              "destination_outside": 258,
+              "destination_reserved": 329,
+              "destination_structural": 23995,
+              "material_committed": false,
+              "material_revision_after": 295430,
+              "material_revision_before": 295430,
+              "occupancy_committed": false,
+              "occupancy_unchanged": true,
+              "planned_relocations": 49,
+              "poses_restored": true,
+              "precommit_refusal": true,
+              "predicate": "no_destination_within_radius",
+              "recoverable": true,
+              "relocation_probes": 72529,
+              "requested_samples": 2,
+              "rotation": 0.000171108229551464,
+              "rotation_limit": 0.2,
+              "schema": "objectshard-motion-rejection-v1",
+              "scope": "last_native_motion_call; physical interval and actor effects are Main-owned",
+              "semantic_tick_after": 119,
+              "semantic_tick_before": 119,
+              "source_x": 173,
+              "source_y": 449,
+              "stage": "displacement_plan",
+              "translation": 0.0414991803966035,
+              "translation_limit": 4.0,
+              "valid": true
+            },
+            "native_instance_id": -9223371944026438060,
+            "ok": false,
+            "outcome": "DestinationUnavailable",
+            "phase": "Suspended",
+            "semantic_tick": 119,
+            "session": 0,
+            "transaction": 0,
+            "workbench_epoch": 2,
+            "workbench_sample_applied": true,
+            "workbench_session": 2
+          },
+          "rejected_control_serial": 602,
+          "sequence": 1,
+          "shard_session": 2,
+          "world_generation": 4
+        }
+      ],
+      "limitations": "First real dense-Water collision trial; later population did not execute after this failure.",
+      "durable_original_log": "logs/combined-first-workbench.log.gz"
+    },
+    {
+      "name": "exhaustion-probe-1",
+      "status": "executed and failed",
+      "checks": 662,
+      "failures": [
+        "exhausted consumes one actor clock and one native tick per completed real interval"
+      ],
+      "original_log": "qualification-evidence/exhaustion-probe-1/workbench.log",
+      "original_log_sha256": "08efa6d7f76bf896dcfc12ce1b7cff5a2686cf011b35c2a8942c0a5efc4458c1",
+      "interpretation": "Executed real recovery and conserved inventory. Fixture incorrectly expected actor clocks to advance through explicit Pause drain; corrected oracle now freezes actors at pause while the admitted physical/native interval finishes."
+    },
+    {
+      "name": "exhaustion-probe-2",
+      "status": "executed and failed",
+      "checks": 1321,
+      "failures": [
+        "exhaustion grants one successful native pose acknowledgement per genuine completed body segment"
+      ],
+      "original_log": "qualification-evidence/exhaustion-probe-2/workbench.log",
+      "original_log_sha256": "460944544d609aca9c0897764a2ddf9a609e8a207648ce0580e3ba7825781181",
+      "interpretation": "One-body recovery passed. Three-body census baseline was captured before all three legitimate promotions; corrected fixture waits for three bodies before the constant-body-count acknowledgement assertion."
+    },
+    {
+      "name": "lava-probe-1",
+      "status": "executed and failed",
+      "checks": 141,
+      "failures": [
+        "independently counted raw grid agrees with every native World material cell total / [{ \"material\": 4, \"raw\": 144, \"ledger\": 285 }]",
+        "lava consumes one actor clock and one native tick per completed real interval"
+      ],
+      "original_log": "qualification-evidence/lava-probe-1/workbench.log",
+      "original_log_sha256": "0f8f5341f12c3b7dc20262159f95b57423bf05a9883bd2caa509f16bf76a716a",
+      "interpretation": "Thermal Wood fragmentation executed; fixture incorrectly compared 512x512 viewport raw Smoke with full resident ledger. Material 4 is Smoke, not Fire. No quantity mismatch was waived."
+    },
+    {
+      "name": "lava-outside-census",
+      "status": "executed and failed",
+      "checks": 137,
+      "failures": [
+        "independently counted raw grid agrees with every native World material cell total / [{ \"material\": 4, \"raw\": 144, \"ledger\": 285 }]",
+        "lava consumes one actor clock and one native tick per completed real interval"
+      ],
+      "original_log": "qualification-evidence/lava-outside-census/workbench.log",
+      "original_log_sha256": "428e887b31d1179671aefd7080662380e7c234466387738a33c9d72e79b31745",
+      "interpretation": "Temporary GDScript outside viewport scan returned Wall from the public boundary adapter, so could not prove resident Smoke. A separate full resident native census was implemented and tested."
+    },
+    {
+      "name": "thermal-combined-probe-1",
+      "status": "executed and failed",
+      "checks": 330,
+      "failures": [
+        "independently counted raw grid agrees with every native World material cell total / [{ \"material\": 4, \"raw\": 130, \"ledger\": 269 }]"
+      ],
+      "original_log": "qualification-evidence/thermal-combined-probe-1/workbench.log",
+      "original_log_sha256": "ab8124851f5b9b49034484b26c2e3eb99ceaca717b8a09279029942cca1de95d",
+      "interpretation": "Actual thermal mass1/mass2 fragments subsequently fell into Water. Viewport-only Smoke oracle failed; resident census corrected this scope error."
+    },
+    {
+      "name": "editing-probe-1",
+      "status": "executed and failed",
+      "checks": 31,
+      "failures": [
+        "each live erosion receipt names the exact pre-edit material owner and cell"
+      ],
+      "original_log": "qualification-evidence/editing-probe-1/workbench.log",
+      "original_log_sha256": "442f9936c43104bf6547f0f431775d56d35bb8ad70b0895a88022705b1ceeaba",
+      "interpretation": "Lower-level command bypassed production pointer priority and rejected stale targets. This diagnostic apparatus did not reproduce ordinary held-pointer editing."
+    },
+    {
+      "name": "editing-probe-2",
+      "status": "executed and failed",
+      "checks": 56,
+      "failures": [
+        "overtaken live intent closes explicitly without an invented material mutation",
+        "four acknowledged live cuts debit exactly four Wood cells within the bounded input population"
+      ],
+      "original_log": "qualification-evidence/editing-probe-2/workbench.log",
+      "original_log_sha256": "05a3dd04994017847944143924f2ca2ffd7038e389dea8e4ad867478d2dbc381",
+      "interpretation": "Repeated lower-level command still bypassed production pointer priority. Replaced with actual connected canvas pointer events, keeping exact material/publication assertions."
+    },
+    {
+      "name": "editing-probe-3",
+      "status": "executed and passed",
+      "checks": 68,
+      "failures": [],
+      "original_log": "qualification-evidence/editing-probe-3/workbench.log",
+      "original_log_sha256": "9588eb2ed0f45fba34b93d2ae8f7eea69c754b24d314c7eca46737f6da061bc7",
+      "interpretation": "Faithful actual connected pointer events: continuous moving-body erosion, geometry acknowledgements, publication, Water editing, pause and restore."
+    },
+    {
+      "name": "combined-contact-census-1",
+      "status": "executed and failed",
+      "checks": 52,
+      "failures": [
+        "water continues actual native semantic progression without a terminal World hold"
+      ],
+      "original_log": "qualification-evidence/combined-contact-census-1/workbench.log",
+      "original_log_sha256": "bfdae66b43d70abe2dbc732089e81d999c526563bf25d386a88c32d1fd04349b",
+      "interpretation": "Full required sequence stops at ordinary Water tick120: first actual upward recovery tick119 succeeded, next tiny floor tangent perturbation refused. This failed campaign is not credited as passing.",
+      "input_receipt_sha256": "4a6d5478e0f9358cd7c4d566332a240f9f056a745c0ba5d6347ea7694fa7e752",
+      "completion": {
+        "returncode": 1,
+        "wall_seconds": 12.248578786849976,
+        "log_sha256": "bfdae66b43d70abe2dbc732089e81d999c526563bf25d386a88c32d1fd04349b"
+      },
+      "failure_detail": {
+        "held_reason": "PhysicalConstraintRefused",
+        "native_tick": 120,
+        "motion_recoveries": 1,
+        "motion_recovery_failures": 1,
+        "receipt": {
+          "detail": {
+            "elapsed_segment": 0.00416666666666667,
+            "main_step_serial": 477,
+            "motion_lease": 120,
+            "native_acknowledged": false,
+            "native_tick_before": 120,
+            "outcome": "PhysicalConstraintRefused",
+            "physical_constraint": {
+              "collider": 20479,
+              "manual_steps": 478,
+              "ok": false,
+              "outcome": "MaterialConstraintCollision",
+              "piece": 1,
+              "pieces": 1,
+              "queries": 1,
+              "rotation_margin": 3.39759551933338e-05,
+              "shape": 0,
+              "upward_target_refusal": "NoExistingTopPlanePenetration"
+            },
+            "refusal": {
+              "accepted_pose_serials": [],
+              "applied": false,
+              "detail": "no_destination_within_radius",
+              "generation": 0,
+              "id": 0,
+              "motion_diagnostic": {
+                "attempted": {
+                  "angular_velocity": -3.78382319468074e-05,
+                  "body_generation": 1,
+                  "generation": 1,
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "pose_serial": 478,
+                  "rotation": 2.00031672648038e-06,
+                  "session": 2,
+                  "sleeping": false,
+                  "vx": -0.00082385161658749,
+                  "vy": -1.82537873705257e-11,
+                  "x": 173.000091552734,
+                  "y": 419.0
+                },
+                "available_samples": 32,
+                "before": {
+                  "angular_velocity": 0.0,
+                  "body_generation": 1,
+                  "generation": 1,
+                  "geometry_revision": 1,
+                  "id": 1,
+                  "pose_serial": 477,
+                  "rotation": 0.0,
+                  "session": 2,
+                  "sleeping": false,
+                  "vx": 0.0,
+                  "vy": 0.0,
+                  "x": 173.0,
+                  "y": 419.0
+                },
+                "composition_attempted": false,
+                "composition_outcome": -1,
+                "contact_history_blocked": false,
+                "contact_history_committed": false,
+                "contact_history_exposures": 0,
+                "contact_history_fences": 0,
+                "contact_history_origin_pose_serial": 478,
+                "contact_history_pending": true,
+                "contact_history_segments": 1,
+                "contact_rolled_back": true,
+                "corner_limit": 8.0,
+                "corner_travel": 0.000135591918536893,
+                "destination_immutable": 0,
+                "destination_ingress": 0,
+                "destination_occupied": 22740,
+                "destination_outside": 0,
+                "destination_reserved": 12,
+                "destination_structural": 3872,
+                "material_committed": false,
+                "material_revision_after": 295704,
+                "material_revision_before": 295704,
+                "occupancy_committed": false,
+                "occupancy_unchanged": true,
+                "planned_relocations": 6,
+                "poses_restored": true,
+                "precommit_refusal": true,
+                "predicate": "no_destination_within_radius",
+                "recoverable": true,
+                "relocation_probes": 28276,
+                "requested_samples": 2,
+                "rotation": 2.00031672648038e-06,
+                "rotation_limit": 0.2,
+                "schema": "objectshard-motion-rejection-v1",
+                "scope": "last_native_motion_call; physical interval and actor effects are Main-owned",
+                "semantic_tick_after": 120,
+                "semantic_tick_before": 120,
+                "source_x": 222,
+                "source_y": 426,
+                "stage": "displacement_plan",
+                "translation": 6.7640008150225e-05,
+                "translation_limit": 4.0,
+                "valid": true
+              },
+              "native_instance_id": -9223371943439235498,
+              "ok": false,
+              "outcome": "DestinationUnavailable",
+              "phase": "Suspended",
+              "semantic_tick": 120,
+              "session": 0,
+              "transaction": 0,
+              "workbench_epoch": 2,
+              "workbench_sample_applied": true,
+              "workbench_session": 2
+            },
+            "rejected_control_serial": 605,
+            "sequence": 2,
+            "shard_session": 2,
+            "world_generation": 4
+          },
+          "ok": false,
+          "outcome": "PhysicalConstraintRefused"
+        }
+      },
+      "durable_original_log": "logs/combined-contact-census-1-workbench.log.gz"
+    },
+    {
+      "name": "contact-census-probe-1",
+      "status": "executed and passed",
+      "checks": 2429,
+      "failures": [],
+      "original_log": "qualification-evidence/contact-census-probe-1/workbench.log",
+      "original_log_sha256": "72bc431b828df190c5fe91d44e54bb24c9f406f0985055a76f3044cf5bcdf50b",
+      "interpretation": "Explicit diagnostic subset runs saturation one/three bodies, lava, combined thermal release into Water twice, moving eraser, pause/restore. Every assertion retained; ordinary Water full campaign remains failed separately.",
+      "input_receipt_sha256": "eadccecc810fa3ad06feceaf5c54e46eb3fac7da3852013a189754457a32e242",
+      "completion": {
+        "returncode": 0,
+        "wall_seconds": 65.08927631378174,
+        "log_sha256": "72bc431b828df190c5fe91d44e54bb24c9f406f0985055a76f3044cf5bcdf50b"
+      },
+      "runtime_sha256": "cdd1ac506e0cbe7df0b0a04f8e2f9c9034f3ce2fad36e5ab9d35251a25c8dc16",
+      "native_source": "7e8bcc3a274910b9cf1828c1e21d750aaecbe39a",
+      "cases": [
+        {
+          "kind": "exhausted",
+          "native_ticks": [
+            26,
+            51
+          ],
+          "actual_recoveries": 100,
+          "body_count": [
+            1,
+            1
+          ],
+          "new_thermal_fragment_masses": [],
+          "small_fragment_travel": 0.0,
+          "complete_resident_raw_census": {
+            "scanned_cells": 589824,
+            "material4_name": "Smoke",
+            "smoke_total": 0,
+            "smoke_outside_viewport": 0
+          },
+          "water_quantity_before": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 51222615,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 51222615,
+              "overfill": 0,
+              "total": 51222615,
+              "visible": 51222615
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-000-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "91644cd5c66b046e",
+              "state_hash": "76d04b0aca5b2cd9",
+              "tick": 26,
+              "water_cells": 200847,
+              "water_integer": 51222615,
+              "water_overfill": 0,
+              "water_visible": 51222615
+            }
+          },
+          "water_quantity_after": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 51222615,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 51222615,
+              "overfill": 0,
+              "total": 51222615,
+              "visible": 51222615
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-001-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "c9883c7b2f652ee0",
+              "state_hash": "254e07cd2e3267a0",
+              "tick": 51,
+              "water_cells": 200852,
+              "water_integer": 51222615,
+              "water_overfill": 0,
+              "water_visible": 51222615
+            }
+          }
+        },
+        {
+          "kind": "exhausted_multiple",
+          "native_ticks": [
+            28,
+            53
+          ],
+          "actual_recoveries": 300,
+          "body_count": [
+            3,
+            3
+          ],
+          "new_thermal_fragment_masses": [],
+          "small_fragment_travel": 0.0,
+          "complete_resident_raw_census": {
+            "scanned_cells": 589824,
+            "material4_name": "Smoke",
+            "smoke_total": 0,
+            "smoke_outside_viewport": 0
+          },
+          "water_quantity_before": {
+            "independent_parcel_quantity": 684,
+            "independent_total_quantity": 51218025,
+            "native_ledger": {
+              "ballistic": 684,
+              "expected": 51218025,
+              "overfill": 0,
+              "total": 51218025,
+              "visible": 51217341
+            },
+            "parcel_count": 14,
+            "parcel_material_pixels": 1,
+            "raw_parcels_float64": {
+              "bytes": 560,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-002-parcels-float64.bin",
+              "retained": true,
+              "sha256": "ce546c148ab2f8940b20ec829fa880b42097f76a46442a5144fb6a3d88d1d2b9"
+            },
+            "raw_state_scan": {
+              "content_hash": "4e24a824480ee8e8",
+              "state_hash": "ca98564acd747770",
+              "tick": 28,
+              "water_cells": 200752,
+              "water_integer": 51217341,
+              "water_overfill": 0,
+              "water_visible": 51217341
+            }
+          },
+          "water_quantity_after": {
+            "independent_parcel_quantity": 96,
+            "independent_total_quantity": 51218025,
+            "native_ledger": {
+              "ballistic": 96,
+              "expected": 51218025,
+              "overfill": 0,
+              "total": 51218025,
+              "visible": 51217929
+            },
+            "parcel_count": 1,
+            "parcel_material_pixels": 1,
+            "raw_parcels_float64": {
+              "bytes": 40,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-003-parcels-float64.bin",
+              "retained": true,
+              "sha256": "d13f90fccefd99defe8c5494073d867eb92bc9d6ab6356364a919b121525dae9"
+            },
+            "raw_state_scan": {
+              "content_hash": "d7ef45be7b8182e7",
+              "state_hash": "264771090579cffb",
+              "tick": 53,
+              "water_cells": 200768,
+              "water_integer": 51217929,
+              "water_overfill": 0,
+              "water_visible": 51217929
+            }
+          }
+        },
+        {
+          "kind": "lava",
+          "native_ticks": [
+            23,
+            644
+          ],
+          "actual_recoveries": 0,
+          "body_count": [
+            2,
+            13
+          ],
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "small_fragment_travel": 0.0,
+          "complete_resident_raw_census": {
+            "scanned_cells": 589824,
+            "material4_name": "Smoke",
+            "smoke_total": 285,
+            "smoke_outside_viewport": 141
+          },
+          "water_quantity_before": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 0,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 0,
+              "overfill": 0,
+              "total": 0,
+              "visible": 0
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-004-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "64bf188774c4b568",
+              "state_hash": "87689befe03babed",
+              "tick": 23,
+              "water_cells": 0,
+              "water_integer": 0,
+              "water_overfill": 0,
+              "water_visible": 0
+            }
+          },
+          "water_quantity_after": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 0,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 0,
+              "overfill": 0,
+              "total": 0,
+              "visible": 0
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-005-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "5fc91fe33eead7ec",
+              "state_hash": "65e7461d724ec2f8",
+              "tick": 644,
+              "water_cells": 0,
+              "water_integer": 0,
+              "water_overfill": 0,
+              "water_visible": 0
+            }
+          }
+        },
+        {
+          "kind": "combined",
+          "native_ticks": [
+            23,
+            644
+          ],
+          "actual_recoveries": 0,
+          "body_count": [
+            1,
+            16
+          ],
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "small_fragment_travel": 79.0102996826172,
+          "complete_resident_raw_census": {
+            "scanned_cells": 589824,
+            "material4_name": "Smoke",
+            "smoke_total": 269,
+            "smoke_outside_viewport": 139
+          },
+          "water_quantity_before": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 2093040,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 2093040,
+              "overfill": 0,
+              "total": 2093040,
+              "visible": 2093040
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-006-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "d64a16f2613a7209",
+              "state_hash": "327f2819284a1926",
+              "tick": 23,
+              "water_cells": 8208,
+              "water_integer": 2093040,
+              "water_overfill": 0,
+              "water_visible": 2093040
+            }
+          },
+          "water_quantity_after": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 2097299,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 2097299,
+              "overfill": 0,
+              "total": 2097299,
+              "visible": 2097299
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-007-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "4df502a6889e52b",
+              "state_hash": "395aa8e68975d120",
+              "tick": 644,
+              "water_cells": 8508,
+              "water_integer": 2097299,
+              "water_overfill": 0,
+              "water_visible": 2097299
+            }
+          }
+        },
+        {
+          "kind": "combined",
+          "native_ticks": [
+            24,
+            645
+          ],
+          "actual_recoveries": 0,
+          "body_count": [
+            2,
+            16
+          ],
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "small_fragment_travel": 79.0077819824219,
+          "complete_resident_raw_census": {
+            "scanned_cells": 589824,
+            "material4_name": "Smoke",
+            "smoke_total": 269,
+            "smoke_outside_viewport": 139
+          },
+          "water_quantity_before": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 2093040,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 2093040,
+              "overfill": 0,
+              "total": 2093040,
+              "visible": 2093040
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-008-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "d34ef50ccb172ed1",
+              "state_hash": "924103d9d22ff0f3",
+              "tick": 24,
+              "water_cells": 8208,
+              "water_integer": 2093040,
+              "water_overfill": 0,
+              "water_visible": 2093040
+            }
+          },
+          "water_quantity_after": {
+            "independent_parcel_quantity": 0,
+            "independent_total_quantity": 2097299,
+            "native_ledger": {
+              "ballistic": 0,
+              "expected": 2097299,
+              "overfill": 0,
+              "total": 2097299,
+              "visible": 2097299
+            },
+            "parcel_count": 0,
+            "parcel_material_pixels": 0,
+            "raw_parcels_float64": {
+              "bytes": 0,
+              "path": "/workspace/scratch/6a8f33b896e6/qualification-evidence/contact-census-probe-1/inventory/inventory-009-parcels-float64.bin",
+              "retained": true,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "raw_state_scan": {
+              "content_hash": "3cf2b2ab916a8f76",
+              "state_hash": "f5096833a7ed5c9a",
+              "tick": 645,
+              "water_cells": 8500,
+              "water_integer": 2097299,
+              "water_overfill": 0,
+              "water_visible": 2097299
+            }
+          }
+        }
+      ],
+      "editing": {
+        "after_generation": 10,
+        "before_generation": 9,
+        "latency_is_advisory": true,
+        "paint_to_paused_receipt_usec": 38409,
+        "pending": 0,
+        "physical_receipt_wait_observed": true
+      },
+      "live_erosion": {
+        "actual_pointer_events": 15,
+        "input_to_publication_usec": 208081,
+        "native_tick_after": 30,
+        "native_tick_before": 24,
+        "removed_wood": 4,
+        "waiting_callbacks": {
+          "WaitingForPhysicalReceipt": 12
+        },
+        "actual_applied_receipts": 4
+      }
+    },
+    {
+      "name": "combined-contact-census-2",
+      "status": "executed and passed",
+      "checks": 4590,
+      "failures": [],
+      "original_log": "qualification-evidence/combined-contact-census-2/workbench.log",
+      "original_log_sha256": "a3c785d9f09fbe021e9b6d88419428f48e45cf619d1038bf880abe1a0359fa46",
+      "input_receipt": "logs/combined-contact-census-2-inputs.json",
+      "input_receipt_sha256": "99649896cd003d23594ea708ae38b6d9f08d7b5babff07596db9062956e0917d",
+      "completion": {
+        "returncode": 0,
+        "wall_seconds": 84.31689262390137,
+        "log_sha256": "a3c785d9f09fbe021e9b6d88419428f48e45cf619d1038bf880abe1a0359fa46"
+      },
+      "native_source": "7e8bcc3a274910b9cf1828c1e21d750aaecbe39a",
+      "runtime_sha256": "cdd1ac506e0cbe7df0b0a04f8e2f9c9034f3ce2fad36e5ab9d35251a25c8dc16",
+      "bridge_source": "9829c0cf",
+      "bridge_sha256": "22c902bae7a4460837668db22a501569dfb0d73741f4a2e60864223cac5e2ab0",
+      "fixture_source": "989429ef",
+      "fixture_sha256": "b29a4cc6b6689ecbbdbf4cd9fe41151e6d5975865b089b59718e0f9556ac6b53",
+      "toolchain_scope": "Development GCC14 with pinned godot-cpp and official4.7/Rapier. Formal pinned CI and Windows still pending.",
+      "cases": [
+        {
+          "kind": "water",
+          "native_ticks": [
+            25,
+            206
+          ],
+          "actual_recoveries": 346,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 0
+        },
+        {
+          "kind": "mixed",
+          "native_ticks": [
+            24,
+            205
+          ],
+          "actual_recoveries": 341,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 0
+        },
+        {
+          "kind": "exhausted",
+          "native_ticks": [
+            26,
+            51
+          ],
+          "actual_recoveries": 100,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 0
+        },
+        {
+          "kind": "exhausted_multiple",
+          "native_ticks": [
+            28,
+            53
+          ],
+          "actual_recoveries": 300,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 0
+        },
+        {
+          "kind": "water",
+          "native_ticks": [
+            24,
+            205
+          ],
+          "actual_recoveries": 342,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 0
+        },
+        {
+          "kind": "lava",
+          "native_ticks": [
+            23,
+            644
+          ],
+          "actual_recoveries": 0,
+          "recovery_failures": 0,
+          "small_fragment_travel": 0.0,
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 141
+        },
+        {
+          "kind": "combined",
+          "native_ticks": [
+            24,
+            645
+          ],
+          "actual_recoveries": 0,
+          "recovery_failures": 0,
+          "small_fragment_travel": 77.2108764648438,
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 139
+        },
+        {
+          "kind": "combined",
+          "native_ticks": [
+            23,
+            644
+          ],
+          "actual_recoveries": 0,
+          "recovery_failures": 0,
+          "small_fragment_travel": 79.0077819824219,
+          "new_thermal_fragment_masses": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            2.0,
+            1.0
+          ],
+          "full_resident_census_cells": 589824,
+          "smoke_outside_viewport": 139
+        }
+      ],
+      "actual_recoveries_total": 1429,
+      "editing": {
+        "after_generation": 13,
+        "before_generation": 12,
+        "latency_is_advisory": true,
+        "paint_to_paused_receipt_usec": 21439,
+        "pending": 0,
+        "physical_receipt_wait_observed": false
+      },
+      "live_erosion": {
+        "actual_pointer_events": 19,
+        "input_to_publication_usec": 166669,
+        "native_tick_after": 30,
+        "native_tick_before": 25,
+        "removed_wood": 4,
+        "waiting_callbacks": {
+          "WaitingForPhysicalReceipt": 12
+        },
+        "actual_applied_receipts": 4
+      },
+      "durable_original_log": "logs/combined-contact-census-2-workbench.log.gz"
+    }
+  ],
+  "independent_native_review": {
+    "scope": "Independent replay of frozen sanitizer binaries after independent source review; GCC14 development toolchain, no Godot claim",
+    "source": "6c5c2daed2d53d7e876c56c7432e67bf6bf739d6",
+    "input_digest": "5afe3273e91e011c1fdc004bab3f4bf2b817cca604c37e0e5a0c97ef39178637",
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": false,
+    "results": [
+      {
+        "suite": "coordinator",
+        "returncode": 0,
+        "binary_sha256": "46d14e9084dbc1a5dd2464908ae8cb47abc8d68eca7d16727e4de9c488551059",
+        "wall_seconds": 23.494960569000114,
+        "log_sha256": "7cd0ea9e7f0905407f16be63d6c19ce88330b523e73051342f978ef3425a644f"
+      },
+      {
+        "suite": "external_fire",
+        "returncode": 0,
+        "binary_sha256": "2a934c4d59c6f8c60cc3533556cfe40b15b5aa473842f0f9d2f67b1e3e73ddf0",
+        "wall_seconds": 2.1704559899999367,
+        "log_sha256": "5b531f9c6206bf021ec4220f257a77e142760eb55a3b7198eeedd012fe1d218f"
+      }
+    ]
+  },
+  "checkpoint": "Full unchanged eight-case actual Workbench fixture passed 4590 checks and 1429 actual corrections with exact material, contact-history, physical/native/actor clock, editing and restore assertions. Local development-toolchain result only; formal Windows/CI and owner acceptance remain pending.",
+  "ci_expenditure_at_checkpoint": {
+    "new_remote_workflows_executed": 0,
+    "local_only": true,
+    "complete_integrated_campaign": "deferred until owner physical acceptance",
+    "windows_evaluator_execution": "not executed"
+  }
+}

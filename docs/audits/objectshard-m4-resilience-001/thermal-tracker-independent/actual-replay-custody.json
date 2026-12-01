@@ -1,0 +1,43 @@
+{
+  "schema": "objectshard-m4-thermal-motion-independent-replay-custody-v1",
+  "status": "passed",
+  "replayed_checks": 218,
+  "original_evidence_archive": {
+    "repository_path": "docs/audits/objectshard-m4-resilience-001/logs/thermal-motion-observer-local-evidence.zip",
+    "commit": "99c0150d",
+    "sha256": "b034f40ae12b6c3d625497ddd1e0294401e3d03dd8f98e1ddcd79e5673982867",
+    "bytes": 1118658
+  },
+  "entries_replayed_byte_identical": [
+    {
+      "name": "engine.log",
+      "sha256": "eba4ecf2eb6ef745953b311d93a271f5c40d5bf13c5d0524f38c49ac2acb6278",
+      "bytes": 5239913
+    },
+    {
+      "name": "semantic-receipt.json",
+      "sha256": "ad0a1a31a92856b4e68b7980c9b5eeb8e28ab51b008596abbf1a989224effb9e",
+      "bytes": 10435483
+    },
+    {
+      "name": "inputs.json",
+      "sha256": "3db6e0936c50dc5ebde50b33b4520db390a6d28e3309e2c0dc94e819ebd21ad1",
+      "bytes": 1287779
+    },
+    {
+      "name": "receipt.json",
+      "sha256": "e7d919557d2eba1aa29899e1fdcf881b403595d964e638e86b219839314ba0f7",
+      "bytes": 582
+    }
+  ],
+  "reader": {
+    "path": "replay_actual_thermal.py",
+    "sha256": "9232f5008ac98c52fee1d3faa1722d44a1e292d799175ee45025d96d64792f56"
+  },
+  "result": {
+    "path": "actual-motion-review.json",
+    "sha256": "9e0d63404ba98fe41085a83519d92c215f5bbe0c9ab35386333b99cbebf271e1"
+  },
+  "replay": "Extract the authenticated original C evidence archive into a new directory, then python -B replay_actual_thermal.py --directory <extracted> --output <new-result.json>. This reads evidence only.",
+  "scope": "Independent post-opening physical-identity and endpoint replay of C single actual Linux resilience execution; no duplicated physical execution, Windows, all-ten, full admission or owner acceptance."
+}

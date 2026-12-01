@@ -1,0 +1,220 @@
+{
+  "application": {
+    "source_commit": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+    "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a"
+  },
+  "complete_independent_result": {
+    "gzip_bytes": 13878,
+    "gzip_sha256": "48c61dfdf04b7284b462a41ef264aff3ca1c31f7575832adefc2258353c01285",
+    "path": "logs/hosted5-retained-runtime-independent.json.gz",
+    "raw_bytes": 92761,
+    "raw_sha256": "b33a34b79b262ffbaf47a891e656765c5887e156077323c3dd81b5c8dc78999b"
+  },
+  "disposition": "Draft/HOLD",
+  "original_application": {
+    "source_commit": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+  },
+  "original_native_and_runtime_job_seconds_only": 216.0,
+  "physical_owner_accepted": false,
+  "platforms": {
+    "linux": {
+      "binary_bytes": 6246952,
+      "binary_sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11",
+      "complete_build_input_count": 135,
+      "job_seconds": 31.0,
+      "native_build_step": "skipped; retained original ECC binary",
+      "native_input_count": 127,
+      "original_bytes_retained": {
+        "godot-cpp.log": {
+          "bytes": 59960,
+          "sha256": "be72d539b585fb072e230aeaf27fe423136b000a783b3fbe872d2119e68179d4"
+        },
+        "runtime/GODOT-CPP-BUILD.log": {
+          "bytes": 59960,
+          "sha256": "be72d539b585fb072e230aeaf27fe423136b000a783b3fbe872d2119e68179d4"
+        },
+        "runtime/GODOT-CPP-BUILD.sh": {
+          "bytes": 6807,
+          "sha256": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea"
+        },
+        "runtime/GODOT-CPP-CXX.sh": {
+          "bytes": 668,
+          "sha256": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09"
+        },
+        "runtime/GODOT-CPP-DEPENDENCY.json": {
+          "bytes": 277405,
+          "sha256": "735aba242ed2627d9e1e740385ade1c045c6e36e965c1c930262a31d97f7105e"
+        },
+        "runtime/PUBPRES-RUNTIME.json": {
+          "bytes": 17216,
+          "sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4"
+        },
+        "runtime/build.log": {
+          "bytes": 22785,
+          "sha256": "5b768a9282c33d5a7bc05826ca7edef67ecc26566fc466615ecef86cb01b93eb"
+        },
+        "runtime/libcybersand_native.linux.x86_64.so": {
+          "bytes": 6246952,
+          "sha256": "6e97fc072ef17ede87ee1db4974887c20e6742336e11b5927187cfec57cb0d11"
+        }
+      },
+      "original_provider_job_log": {
+        "gzip_bytes": 24552,
+        "gzip_sha256": "e145bbef0f7b158ea84a2dc7cc26cdd16f615c8a04db9720a0966237e1d2faf1",
+        "path": "logs/hosted5-retained-linux-job.log.gz",
+        "raw_bytes": 144254,
+        "raw_sha256": "cd5c79cb94aae810f29fc22dda8a8a4bba02f3a556c52a2aa28876426ff59a38"
+      },
+      "original_receipt_sha256": "5cfabcbe68100f9049b9bec74b27f55e5d708dbd4458cf6880c01e0da2f1d2c4",
+      "original_retained_receipt": {
+        "gzip_bytes": 8677,
+        "gzip_sha256": "c7f15cbe9e2aed3cf957b3d85a350f0a7266ba66aacc424b18c614b4948f5a0a",
+        "path": "logs/hosted5-linux-RETAINED-ARTIFACT.json.gz",
+        "raw_bytes": 23205,
+        "raw_sha256": "d4700171d68a576e06e9939d193785d0949e0e73eb99c38623d94a278b7f097e"
+      },
+      "provider_artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15364720716/zip",
+        "created_at": "2026-11-30T09:34:28Z",
+        "digest": "sha256:8460d3f2fb669dc10345fc6c5ce2f5c1aac9c76f84a7a187aae7e6d22bbe6bc8",
+        "expired": false,
+        "expires_at": "2027-02-28T09:33:57Z",
+        "id": 15364720716,
+        "name": "objectshard-resilience-runtime-linux-46391722977-1",
+        "size_in_bytes": 2516953,
+        "updated_at": "2026-11-30T09:34:28Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15364720716",
+        "workflow_run": {
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "head_repository_id": 1350077435,
+          "head_sha": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+          "id": 46391722977,
+          "repository_id": 1350077435
+        }
+      },
+      "provider_job_id": 141755549399,
+      "retained_receipt_sha256": "d4700171d68a576e06e9939d193785d0949e0e73eb99c38623d94a278b7f097e",
+      "unchanged_reader_checkout": {
+        "source_commit": "c51001af5f44f51658b2800499f5fe4008146a77",
+        "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a"
+      }
+    },
+    "windows": {
+      "binary_bytes": 7416832,
+      "binary_sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7",
+      "complete_build_input_count": 135,
+      "job_seconds": 31.0,
+      "native_build_step": "skipped; retained original ECC binary",
+      "native_input_count": 127,
+      "original_bytes_retained": {
+        "godot-cpp.log": {
+          "bytes": 60046,
+          "sha256": "d0bc7be3fba8645aed4aa9c873357b7ef2feafb146411f64dd55cf165eab8aeb"
+        },
+        "runtime/GODOT-CPP-BUILD.log": {
+          "bytes": 60046,
+          "sha256": "d0bc7be3fba8645aed4aa9c873357b7ef2feafb146411f64dd55cf165eab8aeb"
+        },
+        "runtime/GODOT-CPP-BUILD.sh": {
+          "bytes": 6807,
+          "sha256": "72552f5aa59e418b4fd84b21e27d3e35c0217603ba0d553d58bdeb70c49520ea"
+        },
+        "runtime/GODOT-CPP-CXX.sh": {
+          "bytes": 668,
+          "sha256": "eda84507126d2e657dfd20386a0da6eecc5ebe8d650102075f5b539da8334b09"
+        },
+        "runtime/GODOT-CPP-DEPENDENCY.json": {
+          "bytes": 277485,
+          "sha256": "6d7384516266ea4151b07cbb43246ea2abe376c200282c596687f69ab11af2e8"
+        },
+        "runtime/PUBPRES-RUNTIME.json": {
+          "bytes": 17320,
+          "sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395"
+        },
+        "runtime/build.log": {
+          "bytes": 2275,
+          "sha256": "33bd9231a2eb5c117fd86f233135e646f9f5820053dbfa8ac8a626506e07234e"
+        },
+        "runtime/cybersand_native.windows.x86_64.dll": {
+          "bytes": 7416832,
+          "sha256": "b35a6104c413db8afea625600f93692c684cadca81fbec6e0157ff34282760d7"
+        }
+      },
+      "original_provider_job_log": {
+        "gzip_bytes": 24320,
+        "gzip_sha256": "02a5d01960945442085076957b2bdeff94d8166ae715bab23410534026730b21",
+        "path": "logs/hosted5-retained-windows-job.log.gz",
+        "raw_bytes": 143823,
+        "raw_sha256": "293e5a138a941c44b469e7b7641a1e3a41c18195b3158e61e960ee68fd9399db"
+      },
+      "original_receipt_sha256": "fc8a1f6a4a1844c1cc57f38e01c0ba2c899414bb79108bb7aee49d799d889395",
+      "original_retained_receipt": {
+        "gzip_bytes": 8678,
+        "gzip_sha256": "a1cc4491190250c2bfd92d0aab73d81878aed77db5b0c71ab83a120a0855de62",
+        "path": "logs/hosted5-windows-RETAINED-ARTIFACT.json.gz",
+        "raw_bytes": 23221,
+        "raw_sha256": "dd2714eaf31335af9cf43c75b03235e87bdcbc55a52c7bad80001915e2905936"
+      },
+      "provider_artifact": {
+        "archive_download_url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15365265577/zip",
+        "created_at": "2026-11-30T09:34:29Z",
+        "digest": "sha256:197941491949725bb7dee4ab0fdfc0e8aa4535bbc590d82fcd674625ddaea897",
+        "expired": false,
+        "expires_at": "2027-02-28T09:33:57Z",
+        "id": 15365265577,
+        "name": "objectshard-resilience-runtime-windows-46391722977-1",
+        "size_in_bytes": 2833833,
+        "updated_at": "2026-11-30T09:34:29Z",
+        "url": "https://api.github.com/repos/techrote/cybersand/actions/artifacts/15365265577",
+        "workflow_run": {
+          "head_branch": "integration/objectshard-m4-convergence-20261129",
+          "head_repository_id": 1350077435,
+          "head_sha": "604fb0df48da7bd8923b9d7fef8beeeff34d586b",
+          "id": 46391722977,
+          "repository_id": 1350077435
+        }
+      },
+      "provider_job_id": 141755548932,
+      "retained_receipt_sha256": "dd2714eaf31335af9cf43c75b03235e87bdcbc55a52c7bad80001915e2905936",
+      "unchanged_reader_checkout": {
+        "source_commit": "c51001af5f44f51658b2800499f5fe4008146a77",
+        "source_tree": "995fd9802bfcf01f783b2b1edd5f160f1e42174a"
+      }
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 46391722977,
+  "schema": "objectshard-m4-resilience-hosted5-retained-runtime-independent-v1",
+  "scope": "Independent provider/download/original-byte/source/dependency/toolchain replay. All135 complete inputs per platform are equal at original ECC and published604 Git objects. Eight original files remain byte-identical. Native build jobs were skipped; this is retained runtime qualification, not a fresh build, physical execution, owner acceptance or production runtime promotion.",
+  "selector": {
+    "full_integrated_qualification": "deferred until owner physical retest",
+    "merge_authorized": false,
+    "phase": "retained",
+    "request_sequence": 5,
+    "retained_runtime": {
+      "artifacts": {
+        "linux": {
+          "id": 15361785197,
+          "job_id": 141735928798,
+          "name": "objectshard-resilience-runtime-linux-46385873527-1",
+          "sha256": "0d8a482d7b11c337ddfa1e7873433d3ce77836629b7aeff04256f509f6dee22f"
+        },
+        "windows": {
+          "id": 15360338588,
+          "job_id": 141735929152,
+          "name": "objectshard-resilience-runtime-windows-46385873527-1",
+          "sha256": "1782ca345ec100bf0d2f270e4622fb3c9684de9243dcee79ba23737b7721b1f2"
+        }
+      },
+      "run_attempt": 1,
+      "run_id": 46385873527,
+      "source_tree": "2f21941900c9d7b2af7020949005ebf201fb4c45"
+    },
+    "runtime_publication": false,
+    "runtime_source": "ecc9ed6f2aef8e171b1d36ddcad678080f9470db",
+    "schema": "objectshard-m4-resilience-campaign-v1"
+  },
+  "status": "passed",
+  "timing_scope": "154 seconds native sanitizer job plus31 seconds each retained-runtime job. Excludes Linux physical, failed Windows control and unrelated automatic workflows."
+}

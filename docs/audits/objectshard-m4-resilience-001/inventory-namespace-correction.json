@@ -1,0 +1,133 @@
+{
+  "schema": "objectshard-m4-inventory-namespace-correction-v1",
+  "status": "Runner custody correction passed subprocess and metadata controls; no new physical execution required or claimed.",
+  "code_commit": "0478d5e2",
+  "source_files_sha256": {
+    "tools/objectshard_resilience/run_focus.py": "615e3858c47cbf470019c7a20bd99e35d735c0734d0dafda909d1999462d59f8",
+    "tools/objectshard_resilience/package.py": "8ba022696a8a73b0c614f58500a19fb42471c8c831a0ac5762cf3513d30e0e81",
+    "tools/objectshard_resilience/test_inventory_custody.py": "a3820e5da345e62b32eec09c6bbc60757e6aaaf9de24632641e78d28cd4bac50"
+  },
+  "failure": "All engine processes formerly shared one inventory directory while each fixture restarted raw filename index000. Later cases overwrote earlier independently counted payload bytes. Semantic case receipts still record their actual prior execution; overwritten raw bytes cannot independently replay those earlier samples.",
+  "correction": [
+    "Every selected case gets one fresh inventory/<case_name> directory; reusing a namespace refuses before execution.",
+    "Each successful case binds all actual case-local raw files by byte size andSHA256; every retained semantic raw reference must match its portable case namespace and actual bytes. Duplicate conflicting identities, missing or changed referenced bytes and cross-case references fail. The complete recorded map also detects changes to otherwise-unreferenced final paint census blobs.",
+    "Original absolute receipt paths remain unchanged observations. Verification resolves only inventory/<case>/<basename>, allowing packaged/copied evidence to authenticate on a new host without accessing old absolute paths.",
+    "The portable evaluator preserves inventory files in its focused evidence copy; existing full payload hashes and update target manifest authenticate them. Userdata and dumps remain excluded. Cases without quantity snapshots admit an empty raw map."
+  ],
+  "controls": {
+    "tests": 3,
+    "failures": 0,
+    "raw_log_sha256": "117d51fb3ac242d084ebe89ac4a7ef09c30cc5ea04cded1f481efd8d454a94a9",
+    "retained_log": "logs/inventory-namespace-controls.log.gz",
+    "compressed_sha256": "0a0713feabfaf1629ae694f68da2a0132ed07e9270c5b297a1dd0eef378b3c1e",
+    "coverage": [
+      "Two independent Python child writers reproduce actual old same-name overwrite, then preserve both payloads in disjoint new namespaces.",
+      "Copied Unicode-path evidence revalidates after original directory deletion and with former Windows absolute receipt paths.",
+      "One-byte replacement, missing payload, reused namespace, foreign-case reference and conflicting duplicate raw identities refuse."
+    ]
+  },
+  "actual_blob_metadata_replay": {
+    "scope": "Original measured raw bytes copied to temporary new per-case namespaces; only receipt path prefixes rewritten in memory for metadata validation. Original receipts unchanged. No new engine execution or qualification is inferred.",
+    "cases": [
+      {
+        "case": "test_object_shard_m4_sparse_parent_motion",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_completed_sample",
+        "files": 4,
+        "raw_references": 4,
+        "total_bytes": 798682
+      },
+      {
+        "case": "test_object_shard_m4_resilience",
+        "files": 134,
+        "raw_references": 128,
+        "total_bytes": 14982211
+      },
+      {
+        "case": "test_object_shard_m4_motion_recovery",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_small_fragment_chain",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_constraint_bridge",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_resilience_fire",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_same_world_physical_chain",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_disabled_input",
+        "files": 0,
+        "raw_references": 0,
+        "total_bytes": 0
+      },
+      {
+        "case": "test_object_shard_m4_coupled_recovery",
+        "files": 36,
+        "raw_references": 36,
+        "total_bytes": 4776132
+      }
+    ],
+    "total_files": 174,
+    "all_ten_case_shapes_admitted": true
+  },
+  "historical_original_archive_confirmation": {
+    "run_id": 46364970907,
+    "artifact_id": 15351838571,
+    "artifact_zip_sha256": "ba750964b2e664fda32c9b6844dde2f2468a6efbf4af475965a063bb4279ff39",
+    "source_commit": "bfebf8cd8c9d5bac6e472c7d3a3bed228f1d1379",
+    "case": "test_object_shard_m4_completed_sample",
+    "case_returncode": 0,
+    "case_checks": 110,
+    "raw_records": [
+      {
+        "name": "inventory-000-owner-1-materials.bin",
+        "original_receipt_sha256": "71a39335fe424391a090f362447741d49da0c4e20fa38e0d32823bf946c0c19c",
+        "actual_archived_sha256": "f77e201fa718dcb1d08b542742ab883c4e0eb496cc789d64e4d020ce126c36fd",
+        "matches": false
+      },
+      {
+        "name": "inventory-000-stored-materials.bin",
+        "original_receipt_sha256": "2ca8f905c99d10ffc105e2c1c50c1d21a36f2427420f686491ad27607fe02adf",
+        "actual_archived_sha256": "28ea5f5e41cdf26ca8039317175d71a9e9c47b98576b07941532834e1209caa1",
+        "matches": false
+      },
+      {
+        "name": "inventory-000-rendered-rg8.bin",
+        "original_receipt_sha256": "980f88115078cba2161b63186cb7ceeb92b95c5d2d7ca7eefc7877a2a0d588bb",
+        "actual_archived_sha256": "5b4751be422d331c2419d65d32f23ca04d4b3175ab483135e283ab23ed393bbd",
+        "matches": false
+      },
+      {
+        "name": "inventory-000-parcels-float64.bin",
+        "original_receipt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      }
+    ],
+    "limitation": "Three of the four completed-sample raw files were already overwritten in the original nine-case sequence3 Windows artifact. Its actual successful semantic execution receipt remains unchanged, but those three original raw snapshots are unavailable there. This older evidence is preserved with that limitation, not relabelled as raw-custody success."
+  },
+  "publication_scope": "Root integrated equivalent runner as a26fb8aa and independently ran all24 custody controls. Actual all10 hosted Windows/Linux and reconstructed update evidence must execute on the new source and retain every case namespace."
+}

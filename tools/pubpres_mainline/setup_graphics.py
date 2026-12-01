@@ -23,6 +23,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--request-file", type=Path, default=ROOT / ".github/pubpres-mainline-run.json",
+                        help="Committed campaign request; the historical PUBPRES request remains the default")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -56,9 +58,15 @@ def main():
         raise ValueError("Official engine version differs")
     source = source_identity(ROOT)
     original = args.runtime.resolve()
-    request = json.loads((ROOT / ".github/pubpres-mainline-run.json").read_bytes())
+    request_path = args.request_file.resolve()
+    request_name = request_path.relative_to(ROOT).as_posix()
+    expected_request = subprocess.check_output(["git", "show", "HEAD:" + request_name], cwd=ROOT, timeout=60)
+    if request_path.read_bytes().replace(b"\r\n", b"\n") != expected_request:
+        raise ValueError("Campaign request differs from the exact committed source")
+    request = json.loads(expected_request)
     runtime_record = json.loads((original / "PUBPRES-RUNTIME.json").read_bytes())
-    if request.get("phase") != "build" and runtime_record.get("source_commit") != request.get("runtime_source"):
+    expected_runtime_source = source['source_commit'] if request.get("phase") in ("build", "delivery") and request.get("runtime_source") is None else request.get("runtime_source")
+    if runtime_record.get("source_commit") != expected_runtime_source:
         raise ValueError("Native build source differs from the exact campaign request")
     bound = output / "bound-runtime"
     shutil.copytree(original, bound)
