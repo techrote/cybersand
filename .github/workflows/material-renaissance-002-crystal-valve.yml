@@ -1,0 +1,50 @@
+name: MATERIAL-RENAISSANCE-002 isolated crystal valve
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/material-renaissance-002-crystal-valve]
+permissions:
+  contents: read
+concurrency:
+  group: mr002-crystal-valve-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  bounded-native-composition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen native source and compile isolated probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/crystal-valve build/crystal-valve
+          git diff --exit-code 76d8433f4cb49c8ea0702c97638c51df51d185d1 -- native godot/native_extension
+          g++-13 --version > evidence/crystal-valve/compiler.txt
+          g++-13 -std=c++20 -O1 -Wall -Wextra -Wpedantic -pthread -Inative/include \
+            tools/material_renaissance_002/experiments/crystal_valve_probe.cpp \
+            native/src/world.cpp native/src/material_rules.cpp \
+            native/src/scheduler_geometry.cpp native/src/settled_world_discovery.cpp \
+            -o build/crystal-valve/probe > evidence/crystal-valve/build.log 2>&1
+      - name: Observe all five registered arms and independent repeats
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/material_renaissance_002/experiments/crystal_valve_review.py \
+            --binary build/crystal-valve/probe --output evidence/crystal-valve
+      - name: Retain original states, native frames and all process evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mr002-crystal-valve-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 90
+          compression-level: 9
+          path: |
+            evidence/crystal-valve/
+            build/crystal-valve/probe
+            tools/material_renaissance_002/experiments/crystal_valve_probe.cpp
+            tools/material_renaissance_002/experiments/crystal_valve_review.py
