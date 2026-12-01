@@ -1,4 +1,10 @@
 // WAVE-MT-001 wave_flow_v1: bulk strip-parallel Water law (included by world.cpp).
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN) && defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
+#error "Select one dry arithmetic laboratory experiment at a time"
+#endif
+#if defined(CYBERSAND_PERFORMANCE_DRY_WORLD_VERIFY) && !defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
+#error "Dry-world verification requires its laboratory experiment"
+#endif
 //
 // One round is three barriers over disjoint column strips:
 //   column  settle each column (gravity, refill, overfill) and derive the
@@ -478,6 +484,14 @@ template <bool WithEmptyDerived>
 void World::wave_column_task_impl(std::size_t task_index) noexcept {
     using P = WaveFlowParameters;
     auto& state = *wave_;
+#if defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
+    // Separate laboratory candidate: zero *stored* Water quantity certifies
+    // every column, including paused/masked cells and uint16 Wave overfill.
+    // Boundary deposits and owner edits precede these tasks. Column/flux/apply
+    // conserve this total and do not mutate the ledger while workers run.
+    // A wet World conservatively retains all original column arithmetic.
+    const bool has_water_mass = quantity_.water_visible != 0U;
+#endif
     const auto& task = state.tasks[task_index];
     auto& scratch = state.scratch[task_index];
     const auto size = config_.chunk_size;
@@ -635,6 +649,12 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 mass[r] = -1;
             }
         }
+#if defined(CYBERSAND_PERFORMANCE_DRY_WORLD_VERIFY)
+        // Untimed qualification only: independently inspect the actual gather
+        // rather than trusting another ledger-derived mark. No release cost.
+        if (!has_water_mass && std::any_of(mass, mass + rows,
+                [](std::int32_t value) { return value > 0; })) std::terminate();
+#endif
 
         // Settle, bottom-up. `dst` is the lowest cell that may still receive.
         // Cells that were full after the previous settle transmit support:
@@ -642,7 +662,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // distance limit, so a hydrostatic stack never splits. Loose liquid
         // above anything else falls one cell per round. Excess is carried up
         // to the surface, or stays as overfill under a solid ceiling.
-#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN) || defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
         if (has_water_mass) {
 #endif
         std::int32_t dst = -1, segment_bottom = rows - 1;
@@ -692,7 +712,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             if (dst <= r || mass[dst] >= maximum) dst = mass[r] < maximum ? r : -1;
         }
         retain_overfill(0, segment_bottom);
-#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN) || defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
         }
 #endif
 
@@ -704,7 +724,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // Accumulate in a wider temporary even though stored heads are bounded:
         // long legal uint16 stacks must never overflow before saturation.
         if (spill
-#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN) || defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
             && has_water_mass
 #endif
         ) {
@@ -799,7 +819,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // Depth class of every stack: how many rows respond together. A shallow
         // layer may level a larger share of its head difference per round than
         // a deep one without overshooting.
-#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN)
+#if defined(CYBERSAND_PERFORMANCE_DRY_COLUMN) || defined(CYBERSAND_PERFORMANCE_DRY_WORLD)
         if (has_water_mass)
 #endif
         for (std::int32_t r = 0; r < rows;) {
