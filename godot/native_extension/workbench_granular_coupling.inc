@@ -13,7 +13,7 @@ bool add_checked(std::int64_t& total, std::int64_t value) {
 // prepared World. Shape slots only own occupancy and contact bins, never an application.
 bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const Workbench& retained,
         const PackedFloat64Array& states, const PackedFloat64Array& geometry, const Array& owners,
-        std::int64_t session, std::int64_t epoch) {
+        std::int64_t session, std::int64_t epoch, bool mechanical_mass_updates) {
     constexpr std::int64_t exact_integer_limit = 9'007'199'254'740'991LL;
     const auto proxy_count = states.size() / 17;
     if (session < 1 || session > exact_integer_limit || epoch < 1 || epoch > exact_integer_limit ||
@@ -45,9 +45,31 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             row.get("external_drive",Variant()).get_type() != Variant::BOOL) return false;
         for (const auto& owner : next.owners) if (owner.instance == instance) return false;
         next.owners[id] = {instance,generation,static_cast<int>(first),static_cast<int>(count),budget,gravity,row["external_drive"]};
+        auto& next_owner=next.owners[id];
+        if (row.has("hydromechanics")) {
+            // The ordinary immutable Workbench path never opts into this
+            // experimental PixelTanks/Pixelboats mechanical component.
+            if (!mechanical_mass_updates || row["hydromechanics"].get_type()!=Variant::DICTIONARY ||
+                row.get("hydromechanical_probe",Variant()).get_type()!=Variant::VECTOR2) return false;
+            const Dictionary hydro=row["hydromechanics"];
+            if (hydro.size()!=3 || !hydro.has("density") || !hydro.has("drag") || !hydro.has("slam")) return false;
+            next_owner.hydro={true,number(hydro,"density"),number(hydro,"drag"),number(hydro,"slam")};
+            next_owner.hydro_probe=row["hydromechanical_probe"];
+            if (row.has("hydromechanical_com_offset")) {
+                if (row["hydromechanical_com_offset"].get_type()!=Variant::VECTOR2) return false;
+                next_owner.hydro_com_offset=row["hydromechanical_com_offset"];
+            }
+            if (!cybersand::hydro::valid(next_owner.hydro) || !next_owner.hydro_probe.is_finite() ||
+                std::abs(next_owner.hydro_probe.x)>128. || std::abs(next_owner.hydro_probe.y)>128. ||
+                !next_owner.hydro_com_offset.is_finite() || std::abs(next_owner.hydro_com_offset.x)>32. ||
+                std::abs(next_owner.hydro_com_offset.y)>32.) return false;
+        } else if (row.has("hydromechanical_probe") || row.has("hydromechanical_com_offset")) return false;
         const auto& previous = old.owners[id];
         if (old.session && (previous.instance != instance || previous.generation != generation ||
-            previous.first != first || previous.count != count || previous.budget != budget)) return false;
+            previous.first != first || previous.count != count || previous.budget != budget ||
+            previous.hydro!=next_owner.hydro ||
+            (previous.hydro_probe+previous.hydro_com_offset).distance_squared_to(
+                next_owner.hydro_probe+next_owner.hydro_com_offset)>1e-8)) return false;
         for (auto proxy = first; proxy < first + count; ++proxy) {
             if (next.owner_of[proxy]) return false;
             next.owner_of[proxy] = static_cast<std::uint16_t>(id);
@@ -81,8 +103,15 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         b.half_size = sampled_vec(v[4]*.5,v[5]*.5); b.velocity = sampled_vec(v[6],v[7]); b.angular_velocity=v[8];
         b.mass=v[9]; b.sample_serial=static_cast<int>(v[10]); b.inertia=v[11]; b.friction=v[14]; b.dt=v[15];
         const auto& previous = old.proxies[proxy];
-        if (old.session && (!previous.valid || previous.mass != b.mass || previous.inertia != b.inertia ||
-            previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
+        if (old.session) {
+            if (!previous.valid) return false;
+            if (!mechanical_mass_updates && (previous.mass != b.mass || previous.inertia != b.inertia ||
+                previous.friction != b.friction || old.geometry[proxy] != shape)) return false;
+            // Mechanical owners may change actual mass and COM at a tick boundary,
+            // but proxy topology and physical dimensions remain immutable.
+            if (mechanical_mass_updates && (old.geometry[proxy][2] != shape[2] ||
+                old.geometry[proxy][3] != shape[3])) return false;
+        }
         if (retained.sampled) {
             const int advance = (b.sample_serial - previous.sample_serial + 1'000'000) % 1'000'000;
             if (advance == 0 || advance >= 500'000) return false;
@@ -101,6 +130,18 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
                 b.com != first.com || b.friction != first.friction || b.dt != first.dt) return false;
             const auto a=r[2]*r[3];
             area+=a; mx+=a*r[0]; my+=a*r[1];
+            if (mechanical_mass_updates && old.session) {
+                const auto& old_part=old.geometry[i];
+                const auto& old_first=old.geometry[owner.first];
+                const auto& first_shape=next.geometry[owner.first];
+                if (std::abs((r[0]-old_part[0])-(first_shape[0]-old_first[0]))>tolerance ||
+                    std::abs((r[1]-old_part[1])-(first_shape[1]-old_first[1]))>tolerance) return false;
+                if (owner.hydro.enabled) {
+                    const auto& previous_owner=old.owners[next.owner_of[i]];
+                    if (std::abs(r[0]+owner.hydro_com_offset.x-old_part[0]-previous_owner.hydro_com_offset.x)>tolerance ||
+                        std::abs(r[1]+owner.hydro_com_offset.y-old_part[1]-previous_owner.hydro_com_offset.y)>tolerance) return false;
+                }
+            }
             min_x=std::min(min_x,r[0]-r[2]*.5); max_x=std::max(max_x,r[0]+r[2]*.5);
             min_y=std::min(min_y,r[1]-r[3]*.5); max_y=std::max(max_y,r[1]+r[3]*.5);
             for (int j=owner.first; j<i; ++j) {
@@ -110,7 +151,8 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             }
         }
         if (max_x-min_x>128+tolerance || max_y-min_y>128+tolerance ||
-            (owner.count>1 && (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
+            (!mechanical_mass_updates && owner.count>1 &&
+             (std::abs(mx/area)>tolerance || std::abs(my/area)>tolerance))) return false;
     }
     return true;
 }
@@ -125,7 +167,8 @@ bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& 
         next.proxies.fill({}); next.geometry.fill({});
         next.owners.fill({}); next.owner_of.fill(0);
         next.session = next.epoch = 0;
-        if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch)) return false;
+        if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,
+            mechanical_terrain_ != nullptr)) return false;
         workbench_->sample = next;
         current_bodies_ = next.proxies;
         for (auto& bins : workbench_->bins) bins.fill({});
@@ -350,7 +393,14 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         const auto droplet=spray_droplet_impulse(static_cast<std::uint16_t>(i));
         impulse=impulse+Vec{droplet.x,droplet.y};
     }
-    const double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
+    double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
+    const auto hydro=workbench_hydromechanics(id);
+    if (owner.hydro.enabled) {
+        if (hydro.is_empty()) return {};
+        const Vector2 hydro_impulse=hydro["impulse"];
+        impulse=impulse+Vec{hydro_impulse.x,hydro_impulse.y};
+        torque+=static_cast<double>(hydro["torque"]);
+    }
     if (!std::isfinite(impulse.x) || !std::isfinite(impulse.y) || !std::isfinite(torque)) return {};
     Dictionary row;
     row["id"]=static_cast<std::int64_t>(id); row["instance_id"]=owner.instance; row["generation"]=owner.generation;
@@ -366,6 +416,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     row["normal_capacity"]=passive.capacity; row["body_capacity"]=cap; row["event_cost"]=cost*event_scale;
     row["passive_impulse"]=sampled_vec(passive.impulse.x,passive.impulse.y); row["passive_torque"]=passive.torque;
     row["passivity_rejected"]=passive.passive_rejected; row["nodes"]=passive.nodes;
+    if (owner.hydro.enabled) row["hydromechanics"]=hydro;
     return row;
 }
 

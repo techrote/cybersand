@@ -1,0 +1,699 @@
+{
+  "disposition": "Research / Draft-HOLD; no mainline merge or physical owner acceptance",
+  "kind": "machinery-final-source-campaign",
+  "lanes": {
+    "linux": {
+      "artifact_archive_sha256": "37dc460a24e6eeb8ee687c3cb9848aa092081be6e34e2959eaab83407ea0ce81",
+      "artifact_id": 15450450286,
+      "campaign_scope": "full-machinery",
+      "completed": true,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "platform": "linux",
+      "qualification_bytes": 1099216,
+      "qualification_path": "docs/research/machinery-lab-001/evidence/final/linux-qualification.json",
+      "qualification_sha256": "fccdc4cd9ca6e5c75461df7216bda7430ea609372d186eed074ef5182ac57f7a",
+      "results": [
+        {
+          "checks": null,
+          "failures": [],
+          "log_sha256": "d002b04e622fee46aa605f3f3cfcac7a98531c103199ce5a4eff80211dc2c1c2",
+          "name": "import",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 6.641,
+          "status": "passed"
+        },
+        {
+          "checks": 34,
+          "failures": [],
+          "log_sha256": "f16addd13c02e19bc4232e81555b83cbf5b347aab491487e6ada2bfc70282b7c",
+          "name": "contracts",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 0.265,
+          "status": "passed"
+        },
+        {
+          "checks": 886,
+          "failures": [],
+          "log_sha256": "44249a31f00ee30cdffc65dc87417b1a7a0bc5d686046fadec7b735d1f305de0",
+          "name": "runtime",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 4,
+          "seconds": 2.615,
+          "semantic_ticks": 960,
+          "status": "passed"
+        },
+        {
+          "checks": 9875,
+          "failures": [],
+          "log_sha256": "e16f4ebc83349fd11b02cafe9634b2e10d95476946fdd795cf41702abadabcf3",
+          "name": "excavation",
+          "natural_completion": true,
+          "records_count": 6,
+          "returncode": 0,
+          "seconds": 1.21,
+          "status": "passed"
+        },
+        {
+          "checks": 289,
+          "failures": [],
+          "log_sha256": "4cd3d097f4af2c83d4d366c23eec9e08884873010c5ff7d8f77f798450f4e7fc",
+          "name": "crane_tools",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 13,
+          "seconds": 2.056,
+          "status": "passed"
+        },
+        {
+          "checks": 273,
+          "failures": [],
+          "log_sha256": "fd307c8b389f403eb9dc3922aee766069b4280831bd7095bc208e2e54222da63",
+          "name": "test_recovery",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 13,
+          "seconds": 8.942,
+          "status": "passed"
+        },
+        {
+          "checks": 52,
+          "failures": [],
+          "log_sha256": "256de851e248fec217545d49067b1fac6b13c04eac00eb403bedf0e8ebff3bb0",
+          "name": "test_recovery_scenarios",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 5,
+          "seconds": 0.936,
+          "status": "passed"
+        },
+        {
+          "actual_native_rapier_ticks": 545,
+          "checks": 17,
+          "failures": [],
+          "log_sha256": "af168fa906f482d3a8b985a5694bf0f0709340d2ff92f009f9d90b6bbb585a22",
+          "name": "coupled_custody",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1.413,
+          "status": "passed"
+        },
+        {
+          "checks": 50,
+          "failures": [],
+          "log_sha256": "41c56322dac86315eff37877d597d43423dcd4a94033ea2235eceecc886e0fad",
+          "name": "ballast_stability_soak",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 6,
+          "seconds": 11.757,
+          "status": "passed"
+        },
+        {
+          "checks": 39,
+          "failures": [],
+          "log_sha256": "ece6fc65828845493c69183d53de1764d8cd74ff943369cba04e13a2cc8a9b36",
+          "name": "bucket_collision",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 2,
+          "seconds": 0.667,
+          "status": "passed"
+        },
+        {
+          "checks": 47,
+          "failures": [],
+          "log_sha256": "e083783c4ad136ebd5e770862f6bf0158e1ff4cf87f5f9d2347d18e506eebdbf",
+          "name": "inherited_support",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 3,
+          "seconds": 1.609,
+          "status": "passed"
+        },
+        {
+          "checks": 53,
+          "failures": [],
+          "log_sha256": "6c7de8bdd31372e8067b0111ee0aebdf2d0f857656afd94036499eed9d44848d",
+          "name": "inherited_native_terrain",
+          "natural_completion": true,
+          "records_count": 2,
+          "returncode": 0,
+          "seconds": 0.469,
+          "status": "passed"
+        },
+        {
+          "actual_native_rapier_ticks": 545,
+          "checks": 14,
+          "failures": [],
+          "log_sha256": "3bceaf0203be4804a9caf21043db51677ff59b6d1a93c9f85bc49e0009b46a14",
+          "name": "inherited_excavation",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 1.611,
+          "status": "passed"
+        },
+        {
+          "checks": 747,
+          "failures": [],
+          "lifetimes": 20,
+          "log_sha256": "54d2f7ef94a6ee73ff2bdc2a9411143d5bd2ed8e97cf5648c7c665b168801948",
+          "name": "soak",
+          "natural_completion": true,
+          "reconstructions": 60,
+          "returncode": 0,
+          "rows_count": 21,
+          "seconds": 194.511,
+          "semantic_ticks": 120000,
+          "status": "passed"
+        },
+        {
+          "captures_count": 18,
+          "checks": 257,
+          "failures": [],
+          "log_sha256": "35a5a4bd41fba60adf4758404747e3f02d5ac736545f52122032eb17dd59b474",
+          "name": "graphical",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 9,
+          "seconds": 21.127,
+          "status": "passed"
+        }
+      ],
+      "runtime_hashes": {
+        "godot": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "native": "a80f331cb444e6d4df1d66e6d26e4f18317fa1584894f4e7c3e22fb4db672a18",
+        "rapier": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+      },
+      "scope": "Cloud Linux machinery, long coupled soak and actual rendered captures",
+      "status": "passed",
+      "verification_status": "passed",
+      "wall_seconds": 261.344,
+      "witnesses": {
+        "bucket_collision": [
+          {
+            "case": "free",
+            "corner_penetration_bound_cells": 0.75,
+            "final_y": 122.524887084961,
+            "maximum_corner_penetration_cells": 0.0,
+            "maximum_limit_error_rad": 5.54919242858887e-05,
+            "maximum_pin_error_cells": 0.0958544239401817,
+            "phase_end_y": 122.513595581055,
+            "semantic_ticks": 960
+          },
+          {
+            "case": "blocked_then_released",
+            "corner_penetration_bound_cells": 0.75,
+            "final_y": 122.469970703125,
+            "maximum_corner_penetration_cells": 0.0054168701171875,
+            "maximum_limit_error_rad": 0.000216096639633179,
+            "maximum_pin_error_cells": 0.0956906229257584,
+            "phase_end_y": 104.170234680176,
+            "semantic_ticks": 960
+          }
+        ],
+        "support_comparison": [
+          {
+            "deployed": false,
+            "foot_contact_ticks": 120,
+            "mean_abs_tilt": 0.368127032617728,
+            "mean_support_force": 1344.17759910925,
+            "mean_wheel_support": 2201.2892090102,
+            "post_removal_no_front_contact": 0,
+            "support_removed": false
+          },
+          {
+            "deployed": true,
+            "foot_contact_ticks": 120,
+            "mean_abs_tilt": 0.0345232742528121,
+            "mean_support_force": 3314.40666155318,
+            "mean_wheel_support": 202.421032847961,
+            "post_removal_no_front_contact": 0,
+            "support_removed": false
+          },
+          {
+            "deployed": true,
+            "foot_contact_ticks": 6,
+            "mean_abs_tilt": 0.990422400832176,
+            "mean_support_force": 0.0,
+            "mean_wheel_support": 6.54512326891224,
+            "post_removal_no_front_contact": 269,
+            "support_removed": true
+          }
+        ],
+        "winch_ownership": {
+          "overflow": {
+            "case": "full_fleet_target_refresh_refusal",
+            "eligible_before_cap": 34,
+            "fleet": 4,
+            "loose_objects": 16,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_refresh_admissions": 0,
+            "post_refresh_tension": 0.0,
+            "previous_admissions": 4,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_refresh_refused",
+            "registered_bodies": 41,
+            "released_ballast": 16,
+            "target_cap": 32
+          },
+          "serialized_claim": {
+            "case": "earlier_hook_claim_revokes_later_winch",
+            "claiming_member": 0,
+            "fleet": 2,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_claim_tension": 0.0,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_admission_withdrawn",
+            "winching_member": 1
+          }
+        }
+      },
+      "workflow": {
+        "GITHUB_JOB": "linux",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46567223558",
+        "GITHUB_SHA": "b5c04e0796bda6ee32e15f26280cb69f90a448b4"
+      }
+    },
+    "native-o2": {
+      "artifact_archive_sha256": "6ade5c83e9c335b1812a9fb48dae6a31444bda6fc505db17ce94ec2a3d6188e0",
+      "artifact_id": 15449382124,
+      "campaign_scope": "native-excavation-only",
+      "completed": true,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "native_build": {
+        "binary_sha256": "f23266bb9fab5f9191aec37b0d06f29aae701a47536a36fbb987543e8569984e",
+        "compiler": "g++-13",
+        "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "variant": "o2"
+      },
+      "platform": "linux",
+      "qualification_bytes": 358341,
+      "qualification_path": "docs/research/machinery-lab-001/evidence/final/native-o2-qualification.json",
+      "qualification_sha256": "b84cd0f96f923a8aec1e54e5ab5ce41a37d60415bdd22f019c49491b213bada2",
+      "results": [
+        {
+          "checks": 10683,
+          "failures": [],
+          "log_sha256": "6d4557f1a4c9949db8cd5395a97092e6aa7b387bf67c28bde89159f23befb968",
+          "name": "native_o2",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 0.265,
+          "status": "passed"
+        }
+      ],
+      "runtime_hashes": null,
+      "scope": "Standalone native transfer only; no Rapier or graphical runtime",
+      "status": "passed",
+      "verification_status": "passed",
+      "wall_seconds": 33.658,
+      "witnesses": {
+        "native_transfer": {
+          "max_usec": 10.237,
+          "native_commands": 2122,
+          "p50_usec": 0.208,
+          "p95_usec": 1.475,
+          "p99_usec": 6.165,
+          "timing_scope": "native transfer only; no Rapier solver timing",
+          "transfers": 10960
+        }
+      },
+      "workflow": {
+        "GITHUB_JOB": "native",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46567223558",
+        "GITHUB_SHA": "b5c04e0796bda6ee32e15f26280cb69f90a448b4"
+      }
+    },
+    "native-sanitize": {
+      "artifact_archive_sha256": "495b7a0491176a3be72d09ea7784f8a511c3df670c56658882ca447b3de99b88",
+      "artifact_id": 15448983848,
+      "campaign_scope": "native-excavation-only",
+      "completed": true,
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      },
+      "native_build": {
+        "binary_sha256": "92c173b70045291cdba23b36ef08b4ad80566247e48d929e18285785e2f39f2d",
+        "compiler": "g++-13",
+        "compiler_version": "g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "variant": "sanitize"
+      },
+      "platform": "linux",
+      "qualification_bytes": 358465,
+      "qualification_path": "docs/research/machinery-lab-001/evidence/final/native-sanitize-qualification.json",
+      "qualification_sha256": "ecb1ce189e2a431602ebb29ecaa94230d53a8eddf038e38f038ef869683b3389",
+      "results": [
+        {
+          "checks": 10683,
+          "failures": [],
+          "log_sha256": "5f8affcd24e0344bdf54f01da293227c10d113bddb6a3161b18dcd5ab1ee97c3",
+          "name": "native_sanitize",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 2.82,
+          "status": "passed"
+        }
+      ],
+      "runtime_hashes": null,
+      "scope": "Standalone native transfer only; no Rapier or graphical runtime",
+      "status": "passed",
+      "verification_status": "passed",
+      "wall_seconds": 127.713,
+      "witnesses": {
+        "native_transfer": {
+          "max_usec": 133.148,
+          "native_commands": 2122,
+          "p50_usec": 2.805,
+          "p95_usec": 20.819,
+          "p99_usec": 95.849,
+          "timing_scope": "native transfer only; no Rapier solver timing",
+          "transfers": 10960
+        }
+      },
+      "workflow": {
+        "GITHUB_JOB": "native",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46567223558",
+        "GITHUB_SHA": "b5c04e0796bda6ee32e15f26280cb69f90a448b4"
+      }
+    },
+    "windows": {
+      "artifact_archive_sha256": "26f6a61a1e59ee393c7638f19cb0ec1bfd288921bdf30597800b1f2b240df6dc",
+      "artifact_id": 15449438305,
+      "campaign_scope": "core-machinery",
+      "completed": true,
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261123.376.1"
+      },
+      "platform": "windows",
+      "qualification_bytes": 997326,
+      "qualification_path": "docs/research/machinery-lab-001/evidence/final/windows-qualification.json",
+      "qualification_sha256": "6187c58161b5ed91068418efd60b8333e7721c9ded070723f08a30ede06e51d2",
+      "results": [
+        {
+          "checks": null,
+          "failures": [],
+          "log_sha256": "89c5274aaeb2742e4a43ce8aab488c0f57b12759650ce10aef3f50b6f176f389",
+          "name": "import",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 13.1,
+          "status": "passed"
+        },
+        {
+          "checks": 34,
+          "failures": [],
+          "log_sha256": "28f2801ebb50789e14e8e9d0c976ee09239f58b65d1b586038cefa5bff5e6e25",
+          "name": "contracts",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 0.402,
+          "status": "passed"
+        },
+        {
+          "checks": 886,
+          "failures": [],
+          "log_sha256": "92c1339cd73011e11ab5cb01d6f60ec8049b5fd2f0169d9112ebe8b653148436",
+          "name": "runtime",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 4,
+          "seconds": 4.03,
+          "semantic_ticks": 960,
+          "status": "passed"
+        },
+        {
+          "checks": 9875,
+          "failures": [],
+          "log_sha256": "4f2ba1458781d88c109b18705da628310adfe1bac073f3c3e3153f2e743db17a",
+          "name": "excavation",
+          "natural_completion": true,
+          "records_count": 6,
+          "returncode": 0,
+          "seconds": 2.069,
+          "status": "passed"
+        },
+        {
+          "checks": 289,
+          "failures": [],
+          "log_sha256": "b1095a9622953e2553c6f90ffccf9dd7bdd06265b6b520207cf4866e047924d7",
+          "name": "crane_tools",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 13,
+          "seconds": 2.254,
+          "status": "passed"
+        },
+        {
+          "checks": 273,
+          "failures": [],
+          "log_sha256": "96d13ddfe53c7ebc4a8821f155371d22a8a7d10ed37360ba105dc979a2d298ea",
+          "name": "test_recovery",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 13,
+          "seconds": 9.036,
+          "status": "passed"
+        },
+        {
+          "checks": 52,
+          "failures": [],
+          "log_sha256": "8e74e558e8f2cca40cba31b3a82dd63ba77f19ec380363ce1a1986b3adb8e9fa",
+          "name": "test_recovery_scenarios",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 5,
+          "seconds": 2.258,
+          "status": "passed"
+        },
+        {
+          "actual_native_rapier_ticks": 545,
+          "checks": 17,
+          "failures": [],
+          "log_sha256": "9707746b718a9faedb70c286ab57793ddc42d1487fc483ab04d3aaf0135f7589",
+          "name": "coupled_custody",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 2.538,
+          "status": "passed"
+        },
+        {
+          "checks": 50,
+          "failures": [],
+          "log_sha256": "768f8bd06faa0034281e5b831d6bbc3b34d385fb80714c0921e5359a015d2c68",
+          "name": "ballast_stability_soak",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 6,
+          "seconds": 12.088,
+          "status": "passed"
+        },
+        {
+          "checks": 39,
+          "failures": [],
+          "log_sha256": "2eec0c5d8147f39cfcef836754c396a84672112dbdf29c53ede70aae1674b3f2",
+          "name": "bucket_collision",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 2,
+          "seconds": 0.861,
+          "status": "passed"
+        },
+        {
+          "checks": 47,
+          "failures": [],
+          "log_sha256": "41ddaa94acae7f1fd93fef74f3076880e1dcde954a7df9ca909ddeb32c43923d",
+          "name": "inherited_support",
+          "natural_completion": true,
+          "returncode": 0,
+          "rows_count": 3,
+          "seconds": 2.071,
+          "status": "passed"
+        },
+        {
+          "checks": 53,
+          "failures": [],
+          "log_sha256": "4dd21f8ee7ee109a26b6511c8aa54825c3aa5e557d1be6132dfa3b4f28accb4c",
+          "name": "inherited_native_terrain",
+          "natural_completion": true,
+          "records_count": 2,
+          "returncode": 0,
+          "seconds": 0.687,
+          "status": "passed"
+        },
+        {
+          "actual_native_rapier_ticks": 545,
+          "checks": 14,
+          "failures": [],
+          "log_sha256": "48aff72b509f194ac61d12c09d242c17186c257e6ecddba00dc2cfb60ae8a8d3",
+          "name": "inherited_excavation",
+          "natural_completion": true,
+          "returncode": 0,
+          "seconds": 2.257,
+          "status": "passed"
+        }
+      ],
+      "runtime_hashes": {
+        "godot": "d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c",
+        "native": "978385bf1dafa44b980d4cb20139426e0cca0a493fdc93a528cc5093fd184a3c",
+        "rapier": "b54e54bd1a03ae9094b788bf869212b5405b4a04793792d5a7cd81632cb10dd7"
+      },
+      "scope": "Cloud Windows headless core smoke; no physical owner evaluation",
+      "status": "passed",
+      "verification_status": "passed",
+      "wall_seconds": 113.778,
+      "witnesses": {
+        "bucket_collision": [
+          {
+            "case": "free",
+            "corner_penetration_bound_cells": 0.75,
+            "final_y": 122.524894714355,
+            "maximum_corner_penetration_cells": 0.0,
+            "maximum_limit_error_rad": 5.95748424530029e-05,
+            "maximum_pin_error_cells": 0.0958470180630684,
+            "phase_end_y": 122.513610839844,
+            "semantic_ticks": 960
+          },
+          {
+            "case": "blocked_then_released",
+            "corner_penetration_bound_cells": 0.75,
+            "final_y": 122.46996307373,
+            "maximum_corner_penetration_cells": 0.0054168701171875,
+            "maximum_limit_error_rad": 0.000218629837036133,
+            "maximum_pin_error_cells": 0.0956581383943558,
+            "phase_end_y": 104.170234680176,
+            "semantic_ticks": 960
+          }
+        ],
+        "support_comparison": [
+          {
+            "deployed": false,
+            "foot_contact_ticks": 120,
+            "mean_abs_tilt": 0.36812361056606,
+            "mean_support_force": 1344.15159741262,
+            "mean_wheel_support": 2201.32230631113,
+            "post_removal_no_front_contact": 0,
+            "support_removed": false
+          },
+          {
+            "deployed": true,
+            "foot_contact_ticks": 120,
+            "mean_abs_tilt": 0.0345235606965919,
+            "mean_support_force": 3314.39713747051,
+            "mean_wheel_support": 202.431077690919,
+            "post_removal_no_front_contact": 0,
+            "support_removed": false
+          },
+          {
+            "deployed": true,
+            "foot_contact_ticks": 0,
+            "mean_abs_tilt": 0.982624420523644,
+            "mean_support_force": 0.0,
+            "mean_wheel_support": 6.50860768333077,
+            "post_removal_no_front_contact": 280,
+            "support_removed": true
+          }
+        ],
+        "winch_ownership": {
+          "overflow": {
+            "case": "full_fleet_target_refresh_refusal",
+            "eligible_before_cap": 34,
+            "fleet": 4,
+            "loose_objects": 16,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_refresh_admissions": 0,
+            "post_refresh_tension": 0.0,
+            "previous_admissions": 4,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_refresh_refused",
+            "registered_bodies": 41,
+            "released_ballast": 16,
+            "target_cap": 32
+          },
+          "serialized_claim": {
+            "case": "earlier_hook_claim_revokes_later_winch",
+            "claiming_member": 0,
+            "fleet": 2,
+            "native_ticks": 9,
+            "other_owner_hook_retained": true,
+            "post_claim_tension": 0.0,
+            "previous_peak_tension": 33.3181524719123,
+            "reason": "target_admission_withdrawn",
+            "winching_member": 1
+          }
+        }
+      },
+      "workflow": {
+        "GITHUB_JOB": "windows",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_RUN_ID": "46567223558",
+        "GITHUB_SHA": "b5c04e0796bda6ee32e15f26280cb69f90a448b4"
+      }
+    }
+  },
+  "owner_physically_qualified": false,
+  "run_id": 46567223558,
+  "run_url": "https://github.com/techrote/cybersand/actions/runs/46567223558",
+  "scope": "One final source, separately qualified Linux full, Windows core and two native build lanes",
+  "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+  "source_inputs_identical_across_lanes": true,
+  "source_inputs_sha256": "0ca344b176a59bb308ad2e310221d609ba0eb1305c1c44ce5851a10fc33bb04b",
+  "source_tree": "881163c11eec6cf14d4c21e8fde8e021c05578e6",
+  "status": "passed",
+  "timing_boundaries": [
+    "Native O2 and sanitizer instrumentation are separate host/build cohorts.",
+    "Native percentile units are microseconds per transfer command; no Rapier is timed.",
+    "Suite seconds and qualification wall seconds include their declared process/campaign scope.",
+    "Rapier internal, whole-bridge, control-plus-bridge and coupled-tick measurements remain in original receipts.",
+    "Do not rank different platforms, hosts, instrumentation or measurement scopes as equivalent."
+  ],
+  "verification_errors": []
+}

@@ -2683,7 +2683,8 @@ std::vector<std::uint8_t> World::save_physical_state() const {
     return std::move(out.bytes);
 }
 
-std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes) {
+std::unique_ptr<World> World::restore_physical_state(const WorldConfig& execution, std::span<const std::uint8_t> bytes,
+        bool transient_granular_arrivals) {
     if (execution.wave_flow.enabled)
         throw std::invalid_argument("wave_flow_v1 physical-state restore is not admitted");
     if (bytes.size() < 8U + 32U) refuse_state("payload is too short");
@@ -2796,6 +2797,10 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
     config.settled_region_connectivity_enabled = false;
     auto world = std::make_unique<World>(config);
     auto& w = *world;
+    // Optional external-body contact observation is reconstructed on the
+    // unexposed tick-zero candidate. Existing physical cell semantics and CYPS
+    // bytes are unchanged; old transient contact history is intentionally cold.
+    if (transient_granular_arrivals) w.enable_granular_arrival_witness(true);
     const auto maximum_water = w.config_.water_experiment_policy.maximum();
     const auto coherence_limit = w.config_.water_experiment_policy.coherence_ticks();
 

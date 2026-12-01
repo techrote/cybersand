@@ -1,0 +1,47 @@
+{
+  "godot_binary_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+  "raw_logs_byte_equal": true,
+  "raw_reports_byte_equal": true,
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/9e7796c55fb3/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/e9b2ba36b0f9/track-lab-local-stage/project",
+        "--script",
+        "res://track_lab/tests/test_full_grade_control.gd",
+        "--",
+        "--output=/tmp/track-lab-final/full-grade-local/final-run1.json"
+      ],
+      "exit_code": 0,
+      "index": 1,
+      "log": "final-run1.log",
+      "log_sha256": "ad87850ac59464584f5c7a6884ce418a6ce5ab95313805adbd348d8d299e323e",
+      "report": "final-run1.json",
+      "report_sha256": "c370a87a88261367e4b18959c78b7cb6d9ac8e7db39bc0f04b743a7d5fe0efb9",
+      "wall_seconds": 4.432805541000562
+    },
+    {
+      "command": [
+        "/workspace/scratch/9e7796c55fb3/godot-4.7/Godot_v4.7-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/workspace/scratch/e9b2ba36b0f9/track-lab-local-stage/project",
+        "--script",
+        "res://track_lab/tests/test_full_grade_control.gd",
+        "--",
+        "--output=/tmp/track-lab-final/full-grade-local/final-run2.json"
+      ],
+      "exit_code": 0,
+      "index": 2,
+      "log": "final-run2.log",
+      "log_sha256": "ad87850ac59464584f5c7a6884ce418a6ce5ab95313805adbd348d8d299e323e",
+      "report": "final-run2.json",
+      "report_sha256": "c370a87a88261367e4b18959c78b7cb6d9ac8e7db39bc0f04b743a7d5fe0efb9",
+      "wall_seconds": 4.58093868800097
+    }
+  ],
+  "schema_version": 1,
+  "source_state": "new focused specimen in local working tree; exact file hashes in each raw report; existing physics sources match hosted7f36e9a"
+}

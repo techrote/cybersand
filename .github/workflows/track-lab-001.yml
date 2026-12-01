@@ -1,0 +1,137 @@
+name: Track Lab 001 cloud qualification
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'godot/track_lab/**'
+      - 'tools/track_lab/**'
+      - '.github/workflows/track-lab-001.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: track-lab-001-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+  GIT_LFS_SKIP_SMUDGE: '1'
+  GIT_CONFIG_COUNT: '2'
+  GIT_CONFIG_KEY_0: core.autocrlf
+  GIT_CONFIG_VALUE_0: 'false'
+  GIT_CONFIG_KEY_1: core.eol
+  GIT_CONFIG_VALUE_1: lf
+  GODOT_SILENCE_ROOT_WARNING: '1'
+  PYTHONUTF8: '1'
+
+jobs:
+  linux:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      github.event.pull_request.head.ref == 'research/pixeltanks-track-lab-001' &&
+      github.event.pull_request.head.repo.full_name == 'techrote/cybersand'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate CI policy and qualification parser
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          python -m compileall -q tools/track_lab
+          python tools/track_lab/test_validator.py
+      - name: Install graphical display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Qualify sparse Linux project and render evaluator
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: >-
+          xvfb-run -a -s '-screen 0 1920x1080x24 -nolisten tcp'
+          python tools/track_lab/qualify.py
+          --source "$SOURCE_SHA"
+          --work "$RUNNER_TEMP/track-lab-work"
+          --output "$RUNNER_TEMP/track-lab-evidence"
+          --repeats 2 --graphics
+      - name: Summarize completed physics experiments
+        if: always()
+        run: >-
+          python tools/track_lab/compare_if_complete.py
+          --input "$RUNNER_TEMP/track-lab-evidence"
+          --output "$RUNNER_TEMP/track-lab-evidence/comparison"
+      - name: Evaluate additive track-laboratory retrieval routes
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/track-lab-evidence"
+          python tools/docs/retrieval_eval.py \
+          --queries docs/reference/retrieval-questions-track-lab.json \
+          --output "$RUNNER_TEMP/track-lab-evidence/track-retrieval.json"
+      - name: Retain Linux raw reports and graphics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: track-lab-linux-${{ env.SOURCE_SHA }}
+          path: ${{ runner.temp }}/track-lab-evidence
+          if-no-files-found: ignore
+          retention-days: 30
+
+  windows:
+    if: >-
+      github.repository == 'techrote/cybersand' &&
+      github.event.pull_request.head.ref == 'research/pixeltanks-track-lab-001' &&
+      github.event.pull_request.head.repo.full_name == 'techrote/cybersand'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Validate CI policy and qualification parser
+        run: |
+          python tools/ci/check_ci_provider_policy.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m compileall -q tools/track_lab
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/track_lab/test_validator.py
+      - name: Qualify sparse Windows project and portable evaluator
+        run: >-
+          python tools/track_lab/qualify.py
+          --source "$env:SOURCE_SHA"
+          --work "$env:RUNNER_TEMP/track-lab-work"
+          --output "$env:RUNNER_TEMP/track-lab-evidence"
+          --package-output "$env:RUNNER_TEMP/track-lab-package"
+          --repeats 2 --graphics
+      - name: Summarize completed physics experiments
+        if: always()
+        run: >-
+          python tools/track_lab/compare_if_complete.py
+          --input "$env:RUNNER_TEMP/track-lab-evidence"
+          --output "$env:RUNNER_TEMP/track-lab-evidence/comparison"
+      - name: Retain Windows raw reports and launcher checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: track-lab-windows-${{ env.SOURCE_SHA }}
+          path: ${{ runner.temp }}/track-lab-evidence
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Retain qualified portable Windows evaluator
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: track-lab-windows-evaluator-${{ env.SOURCE_SHA }}
+          path: ${{ runner.temp }}/track-lab-package/*.zip
+          if-no-files-found: ignore
+          retention-days: 30

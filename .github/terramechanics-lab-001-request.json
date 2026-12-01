@@ -1,0 +1,8 @@
+{
+  "mission": "TERRAMECHANICS-LAB-001",
+  "campaign": 2,
+  "date": "2026-12-01",
+  "scope": "Full optimized Linux and Windows 35-specimen campaign; 10000 spinning contacts; independent 8192x1024 and 1024x8192 full resident-cell locality; sanitizer integration; repaired documentation context and deterministic platform parity",
+  "source": "github.sha of this committed request",
+  "disposition": "Research / Draft-HOLD; no mainline merge or physical owner acceptance"
+}

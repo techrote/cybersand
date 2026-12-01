@@ -119,6 +119,7 @@ class CyberDemoBridge final : public RefCounted {
         candidate->set_liquid_surface_adhesion_enabled(adapter.liquid_surface_adhesion_enabled_);
         candidate->set_simulation_region(adapter.world_->simulation_region());
         // All fallible allocation and validation precede these no-throw swaps.
+        adapter.terramechanics_.reset();
         adapter.world_.swap(candidate);
         adapter.render_exchange_.swap(exchange);
         adapter.retire_liquid_construction_identity();
@@ -1076,7 +1077,8 @@ public:
         try {
             auto execution = adapter->world_->config();
             auto candidate = cybersand::World::restore_physical_state(
-                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())});
+                execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())},
+                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr);
             const auto region = candidate->simulation_region();
             const auto adhesion = candidate->liquid_surface_adhesion_enabled();
             install(*adapter.ptr(), std::move(candidate));

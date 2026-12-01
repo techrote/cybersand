@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "mission": "PIXELTANKS-GENESIS-001",
+  "epic": 817,
+  "baseline": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904",
+  "branch": "integration/pixeltanks-genesis-001",
+  "disposition": "Draft/HOLD",
+  "owner_physical_acceptance": false,
+  "references": [
+    {
+      "programme": "Pixelboats",
+      "pr": 814,
+      "head": "99a28299703b94bb4403b27c2cfcd88852e134f1",
+      "role": "read-only interface and packaging reference"
+    },
+    {
+      "programme": "Pixelboats Renaissance",
+      "pr": 816,
+      "role": "concurrent; no branch mutation or wholesale import"
+    },
+    {
+      "programme": "Production performance",
+      "pr": 815,
+      "role": "concurrent; not inherited"
+    },
+    {
+      "programme": "Material Renaissance",
+      "pr": 813,
+      "head": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "role": "not inherited"
+    },
+    {
+      "programme": "Rapier Renaissance",
+      "prs": [
+        810,
+        811,
+        812
+      ],
+      "role": "independent research; selected dependency retained"
+    },
+    {
+      "programme": "ObjectShard M4",
+      "pr": 797,
+      "role": "not a dependency"
+    },
+    {
+      "programme": "Pixelboats bounded hydro accumulator",
+      "source_commit": "13b63bd868f63c13fa109b9868dae105249ae80e",
+      "role": "Narrow stateless accumulator and bounded sampling reuse; local source-built native hydro binding, replay receipt, mass/COM and native Water conservation witnesses. No vehicle framework or unqualified branch import.",
+      "paths": [
+        "native/include/cybersand/hydromechanics.hpp",
+        "godot/native_extension/workbench_hydromechanics.inc",
+        "native/tests/test_hydromechanics.cpp"
+      ]
+    }
+  ],
+  "inherited": [
+    "godot/scripts/rapier_physics_bridge.gd",
+    "godot/scripts/workbench_physics_bridge.gd",
+    "godot/scripts/physical_actor_arena.gd",
+    "godot/native_extension/cyber_native_cell_world.cpp",
+    "godot/native_extension/cyber_demo_bridge.hpp",
+    "native/src/world.cpp"
+  ],
+  "constraints": [
+    "native cell authority",
+    "main-thread Rapier ownership",
+    "immutable copied snapshots",
+    "rectangle cap 32768",
+    "no per-cell physics objects",
+    "no mainline merge"
+  ],
+  "execution_incident": "Initial local clone exhausted workspace storage; subsequent replacement-runtime clone also lost executor availability. Implementation continued through connector-backed Git objects and source-bound GitHub-hosted qualification. No local mechanical or owner-hardware execution is claimed.",
+  "capabilities": {
+    "inherited": [
+      "authoritative native cellular World and material catalogue",
+      "regional collider rectangles and invalidation",
+      "Rapier private-space/manual-step support",
+      "existing physical actor rig for independent objects",
+      "native physical-state codec",
+      "launch/menu/Workbench entry and existing regression harness"
+    ],
+    "added": [
+      "bounded per-assembly native material displacement and banked cargo",
+      "component-owned sampled, wheel and linked-track configurations",
+      "powered equipment and load-bearing recovery constraints",
+      "four-machine fleet, independent payloads and fresh-owner continuation",
+      "native Water occupancy-driven bounded hydro adapter"
+    ],
+    "limits": [
+      "FreeMass Water required for continuation; no Wave codec migration",
+      "no native granular density/compaction state",
+      "no stable public solver reaction-force receipt",
+      "no direct tracked drivetrain or machine composer inherited",
+      "ordinary asynchronous Workbench world is not migrated into the exclusive mechanical host"
+    ]
+  },
+  "archaeology_verified_at_baseline": [
+    {
+      "programme": "PixelFlyers and physical flight actors",
+      "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "paths": {
+        "godot/scripts/gcr_flyer_authoring.gd": "3016a503c9076fe96239c0349360970c6491dd83",
+        "godot/authoring/flyers/manifest.json": "d3d4524d3d509c4ef06c2bb12ea8e4b58a3c2c4b",
+        "godot/scripts/physical_flight_controller.gd": "6e0f752ad42d1945c3724db71ba055ce171e096f"
+      },
+      "decision": "Inspected existing bounded copied hull/force/torque authoring, eight flyer definitions and single-chassis physical flight. Reuse ownership/configuration precedent; do not import flight propulsion or invent a separate historical dependency."
+    },
+    {
+      "programme": "Art and Architecture",
+      "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "paths": {
+        "godot/scripts/art_batch_executor.gd": "6f2d1d97fd84d83846196bb4c51bbe2257c8189a",
+        "godot/scripts/batch_lab/architecture_proposal_bridge.gd": "517d06c936ca3f1db4c82d4140db5c284ee32d98"
+      },
+      "decision": "Inspected bounded native owner receipts/history and proposal-only bridge. Retain native owner discipline; asynchronous Workbench authoring needs an explicit future handoff, not duplicated provider transport or an unsafe live World transfer."
+    },
+    {
+      "programme": "Water, Wave and pressure",
+      "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "paths": {
+        "godot/scripts/wave_flow_session.gd": "d5a299981c596e14adff4fc6bc6aceb331cb02f7",
+        "native/include/cybersand/wave_flow.hpp": "45e2c62032fe091ed09d13777a39bfb54914acca",
+        "native/src/world_wave.inc": "5f1d0e47e3d59594dbd5ea5f259225754e22d36b",
+        "native/src/world_pressure.inc": "fee930949698c2b208fa95cb4d58f4231bcd35cb"
+      },
+      "decision": "Inspected existing manual native/Rapier laboratory and retained-flux Water. Physical continuation codec explicitly rejects Wave save/restore; GENESIS uses FreeMass Water without claiming a Wave migration."
+    },
+    {
+      "programme": "Workbench physics and file ownership",
+      "source_commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "paths": {
+        "godot/scripts/workbench_physics_bridge.gd": "155391164402f56e2efe49b6c9cb01a6daf40791",
+        "godot/scripts/workbench_file_transaction.gd": "6a9137e9b4e008cfbc79a180cc1972becf62e6bb"
+      },
+      "decision": "Directly reuse physics bridge, part ownership and copied packets. Existing JSON text staging is not a live mechanical codec; reuse underlying native physical codec inside a bounded checksummed continuation envelope."
+    }
+  ]
+}

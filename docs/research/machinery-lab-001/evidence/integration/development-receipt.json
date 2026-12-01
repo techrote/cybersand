@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "scope": "Unbound local development observations, not final-source qualification or graphical/physical acceptance",
+  "captured_utc": "2026-12-01T02:25:06.691882+00:00",
+  "source_binding": "Engine/backend labels and original raw-log hashes are retained. These logs do not bind a complete executed source snapshot or native binary. Later source inspection is not retroactive execution identity.",
+  "records": [
+    {
+      "evidence_id": "soak",
+      "path": "coupled-soak-second.json",
+      "sha256": "e9f9a08168ba60b425b62a00d8dca388d8d5f194397843dc7823a77de8a51604",
+      "raw_log_basename": "coupled-soak-second.log",
+      "raw_log_sha256": "d9fe0de6bfb86d406b1ab1331ac4b6b7b2ce232e122891a042fdf875b0de4786",
+      "extraction": "Unique complete terminal-prefix payload: original JSON bytes plus newline, without reserialization",
+      "source_scope": "Completed local development log; full executed source snapshot not bound by this log",
+      "terminal_prefix": "MACHINERY_SOAK",
+      "checks": 605,
+      "failures": []
+    },
+    {
+      "evidence_id": "ui_negative",
+      "path": "ui-work-first.json",
+      "sha256": "878b520361324a65c89d4562306daa1df5c090993b43b39aa7564da9ec207f8d",
+      "raw_log_basename": "ui-work-first.log",
+      "raw_log_sha256": "5759c2b6f833216cd7615c8fa7c521315d6ad17aacf2a644bbefb1daafb28569",
+      "extraction": "Unique complete terminal-prefix payload: original JSON bytes plus newline, without reserialization",
+      "source_scope": "Failed headless work witness; not graphical acceptance",
+      "terminal_prefix": "MACHINERY_UI_SMOKE",
+      "checks": 27,
+      "failures": [
+        "bulldozer: physical blade actually moves native material",
+        "all nine graphical specimens operated and reconstructed"
+      ]
+    },
+    {
+      "evidence_id": "ui_positive",
+      "path": "ui-work-fourth.json",
+      "sha256": "5e91ca322282db0b8d0fdb2757dc88e380991968444f53448708f8a1d459b070",
+      "raw_log_basename": "ui-work-fourth.log",
+      "raw_log_sha256": "419904b08fde69d8b5dc98f95ebe72b6a425856bf128860337d20412dd6fce72",
+      "extraction": "Unique complete terminal-prefix payload: original JSON bytes plus newline, without reserialization",
+      "source_scope": "Completed headless development work/reconstruction witness; no rendered captures or final-source/runtime receipt",
+      "terminal_prefix": "MACHINERY_UI_SMOKE",
+      "checks": 179,
+      "failures": []
+    },
+    {
+      "evidence_id": "blade_probe",
+      "path": "blade-probe-samples.json",
+      "sha256": "d170d19341855c225a6078b17eba6a983f5793afbf1b18de8e1e41da54bfdcf3",
+      "raw_log_basename": "blade-probe.log",
+      "raw_log_sha256": "592e087e2065dad85a6669dde64d7fa74fbe4e05739a2743fdbf8847a6f13e95",
+      "extraction": "Ten original complete JSON sample lines wrapped in an array; no terminal suite-success assertion",
+      "source_scope": "Diagnostic sampled blade/body poses and proposed native commands; not full-source qualification",
+      "samples": 10
+    },
+    {
+      "evidence_id": "blade_probe_raised",
+      "path": "blade-probe-raised-samples.json",
+      "sha256": "9f13676933652053ad4344cdb54bea8b6ba561114524570c7f692472ab9f4526",
+      "raw_log_basename": "blade-probe-raised.log",
+      "raw_log_sha256": "276d640af7924ed2b7d8775c7cf765dd5cd73fa70d8a50caf3f2425cc058930b",
+      "extraction": "Ten original complete JSON sample lines wrapped in an array; no terminal suite-success assertion",
+      "source_scope": "Separate diagnostic after raised-blade preparation; its protocol is not the final UI schedule",
+      "samples": 10
+    }
+  ]
+}

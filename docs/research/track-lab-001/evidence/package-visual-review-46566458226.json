@@ -1,0 +1,40 @@
+{
+  "evaluator_sha256": "f87f0d1484d67bcaebe45c9b907fb05a11157c815883e337eac7571b8cf2e521",
+  "findings": [
+    "All five architecture tabs, full wheel telemetry and its measurement semantics, chart legend and bottom scope caption remain visible.",
+    "The chart labels Slip proxy / 200%; measured wheel slip and common command-speed error are separate.",
+    "Measured tangential traction is explicitly unavailable.",
+    "No clipping, overlapping labels or stage leakage observed. Lower controls intentionally remain within the scrolling sidebar.",
+    "Capture came through the fresh ZIP extraction own CMD/PowerShell launcher from an unrelated working directory; this is not merely the development-stage graphical command."
+  ],
+  "generated_launcher_graphics_process": {
+    "command": "cmd.exe /d /s /c \"\"D:\\a\\_temp\\track-lab-work\\Fresh extraction with spaces\\CyberSand-TrackLab-832e0f0acaf0\\Launch-Track-Lab.cmd\" -Capture D:\\a\\_temp\\track-lab-evidence\\package-evaluator.png -Architecture wheels -Course bumps\"",
+    "cwd": "D:\\a\\_temp\\track-lab-work\\Unrelated working directory",
+    "dropped_environment_names": [],
+    "errors": [],
+    "exit_code": 0,
+    "log": "D:\\a\\_temp\\track-lab-evidence\\package-graphics.log",
+    "log_sha256": "0faaf91e82fde957097c88a890aa7fc49222733bdfbf0d01c885610e94ab7adf",
+    "timed_out": false,
+    "timeout_seconds": 1200.0,
+    "wall_seconds": 9.75
+  },
+  "image": {
+    "height": 1080,
+    "path": "package-evaluator.png",
+    "sha256": "9b23e023e4751c960f1deabccb1af659a621956ef0c4357d826d3d88bf65c310",
+    "width": 1920
+  },
+  "package_archive": "CyberSand-TrackLab-832e0f0acaf0.zip",
+  "package_qualification_sha256": "2af534e93ee83ca635444d5cecb702ae35371bfd31fb89b393dc957d702416be",
+  "package_zip_sha256": "48368469c4064b7f3b18b0522997d14fb6f36308f705d1a2f2d53401b6a61d6b",
+  "physical_owner_qualification": false,
+  "qualification_sha256": "e28ff03e2e1ba21e1db1b9a8430356306c7e8e1afbaab7eba484ab182fbbb7c7",
+  "schema": "track-lab-001.package-visual-review.v1",
+  "scope": "Native Windows cloud package graphical launch at source832e0f; later full-grade test addition is a separate source revision and is not covered by this receipt.",
+  "source_change_requested": false,
+  "source_sha": "832e0f0acaf0b0d399b0c801b4d3c6810b4180ba",
+  "status": "passed_visual_review",
+  "visually_inspected": true,
+  "workflow_run": 46566458226
+}

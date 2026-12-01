@@ -530,7 +530,8 @@ clean:
 		test_generation_spatial test_generation_spatial_sanitized \
 		test_generation_typed_integration test_generation_typed_integration_sanitized \
 		test_generation_grammar test_generation_grammar_sanitized \
-		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
+		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner \
+		test_mechanical_terrain test_mechanical_terrain_sanitized test_track_contact_adapter)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
 	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects
 
@@ -643,3 +644,26 @@ $(BUILD_DIR)/test_paint_fill_planner: native/tests/test_paint_fill_planner.cpp n
 .PHONY: script-hotpath-native-test
 script-hotpath-native-test: $(BUILD_DIR)/test_paint_fill_planner
 	./$(BUILD_DIR)/test_paint_fill_planner
+
+
+# PIXELTANKS-GENESIS-001 conservative material mechanics over actual World.
+.PHONY: pixeltanks-terrain-test pixeltanks-terrain-sanitize
+$(BUILD_DIR)/test_mechanical_terrain: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_mechanical_terrain.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread $(CORE_SOURCES) native/tests/test_mechanical_terrain.cpp -o $@
+
+$(BUILD_DIR)/test_mechanical_terrain_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_mechanical_terrain.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -pthread -fno-omit-frame-pointer -fsanitize=address,undefined $(CORE_SOURCES) native/tests/test_mechanical_terrain.cpp -o $@
+
+pixeltanks-terrain-test: $(BUILD_DIR)/test_mechanical_terrain
+	$<
+
+pixeltanks-terrain-sanitize: $(BUILD_DIR)/test_mechanical_terrain_sanitized
+	$<
+
+# PIXELTANKS-MECHANOGENESIS-PREFLIGHT-001: value-only contact seam.
+.PHONY: pixeltanks-contact-projection-test
+$(BUILD_DIR)/test_track_contact_adapter: native/experiments/terramechanics/test_track_contact_adapter.cpp native/experiments/terramechanics/track_contact_adapter.hpp native/experiments/terramechanics/contact.hpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
+
+pixeltanks-contact-projection-test: $(BUILD_DIR)/test_track_contact_adapter
+	$<
