@@ -41,9 +41,17 @@ export async function runBrowserUXScenario({page,report,output,deadline,
     /Storage:/.test(await page.locator('#cybersand-ux-storage').textContent()));
   await page.locator('#cybersand-ux-scale').selectOption('integer', limit());
   await page.setViewportSize({width:1920,height:1080});
-  await page.waitForFunction(() => window.CyberSandUX.snapshot().display.layout?.integer === true, null, limit());
+  await page.waitForFunction(() => {
+    const layout = window.CyberSandUX.snapshot().display.layout;
+    const canvas = document.querySelector('canvas').getBoundingClientRect();
+    return window.innerWidth === 1920 && window.innerHeight === 1080 &&
+      layout?.integer === true && layout.width === 1280 && layout.height === 800 &&
+      layout.left === 320 && layout.top === 164 && canvas.x === 320 && canvas.y === 164 &&
+      canvas.width === 1280 && canvas.height === 800;
+  }, null, limit());
   const integral = (await lab()).display.layout;
-  check('ux-integer-device-presentation-at-owner-window-size', integral.device_scale === 1 && integral.width === 1280 && integral.height === 800, {layout:integral});
+  check('ux-integer-device-presentation-at-1920x1080', integral.device_scale === 1 && integral.width === 1280 && integral.height === 800 &&
+    integral.left === 320 && integral.top === 164, {viewport:{width:1920,height:1080},layout:integral});
   await page.setViewportSize({width:960,height:700});
   await page.waitForFunction(() => window.CyberSandUX.snapshot().display.layout?.fallback === true, null, limit());
   const narrow = await page.locator('#cybersand-ux-panel').boundingBox();
