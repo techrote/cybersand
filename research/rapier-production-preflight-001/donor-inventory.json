@@ -1,0 +1,2507 @@
+{
+  "schema": "cybersand.rapier-production-preflight.donor-inventory.v1",
+  "disposition": "Research/Draft-HOLD",
+  "production_acceptance": false,
+  "main": {
+    "commit": "164d58671994f3ef797cf9920a4490521cf1bf8f",
+    "tree": "164d58671994f3ef797cf9920a4490521cf1bf8f"
+  },
+  "common_donor_base": {
+    "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+    "tree": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+  },
+  "donors": [
+    {
+      "pr": 825,
+      "head": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "integration/rapier-renaissance-synthesis-001",
+      "changed_paths": [
+        {
+          "path": ".github/workflows/rapier-synthesis-001.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "8ce207651121dc43d1c60e57c166741d7ee8e9bb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/README.md",
+          "base_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "main_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "donor_blob": "e4b19d4ba71eaa2f25131687075e76725e2d6db7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/architecture/rapier-owned-physics-sessions.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b34440ae80341c5d875be3f87bd4518808acac6a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/audits/2026-11-30-rapier-renaissance-synthesis-001/qualification-guards/local.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "bf959090f469be1c6ae78ec45a89791c6408d8b3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/audits/2026-11-30-rapier-renaissance-synthesis-001/workloads/hosted-deb53-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "00ff02a8bea48b3e2a93173fea3be03058dd5a30",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/audits/2026-11-30-rapier-renaissance-synthesis-001/workloads/recovered-observations.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "688375482ceb1833e57597cc90ed40e5c12bfea6",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/decisions/ADR-009-rapier-2d-rigid-body-backend.md",
+          "base_blob": "d1272e8ff36a37db682936d0fb78e244f0185321",
+          "main_blob": "d1272e8ff36a37db682936d0fb78e244f0185321",
+          "donor_blob": "a3c83a90718ae15be3444819a12af1d1ce37b3d8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/level-saves-and-replay.md",
+          "base_blob": "88e4496a4d33461e77bdf261f7bc2c9765b7812d",
+          "main_blob": "88e4496a4d33461e77bdf261f7bc2c9765b7812d",
+          "donor_blob": "62cf906e1883398e2af1b24e88e1ba240fbaf901",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "base_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "main_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "donor_blob": "94ee9cf3bc9c3b17a55514aaf2267a94fc72750f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-questions.json",
+          "base_blob": "cb5d92d671ccc2301712bceb01eaeb0c321dbcc7",
+          "main_blob": "cb5d92d671ccc2301712bceb01eaeb0c321dbcc7",
+          "donor_blob": "60009c54094b5d8cdfc27779a435906a0a58781b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "base_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "main_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "donor_blob": "debfc5d0a6425e3897410f9dd8a01e61ab8cc007",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/capture-source-binding-58424.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f8824d7fdc6ba335e32de1a0fe48ad584e673a6b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/delivery-local-checkpoint.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "226bef5db281bbbd1498a29f4d0042169553914d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/delivery-negative-58424.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ff754331a592976ca688466015e2c03bafe14402",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/delivery-negative-e4a9.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b37c533b770b8d2bb0aadb204f96a65760366d72",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/launcher-local-guards.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9a6fee7f3e5cf8f450d242e5c2cd94382fb5281f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/owner-corpus-2266-retention.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "db7287f7eefc7096ad53113614217e0df6d2ccbd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/owner-corpus-2266.inventory.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0cf5fd41a4366dab82aee7cbd1e895ed4797bc60",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/persistence-boundary-regressions-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ec1149bb6ed480f0c0ff5985b13c223d206c2eda",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/persistence-capture-repair-focused.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2d883f5c79f868bba83ebd5a95a2c4bd8c453762",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/persistence-hosted-deb53-cross-platform.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "56c3a0630c6f38d39cf6f4f3383fea80a93755c0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/persistence-linux-before-capture-fix.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ecef8b3414f15fe97ab8fdd22036566634ec870f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/persistence-linux-final-capture-fixed.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f4b546e3db5d4870645870aa82cb98ede7bad3d8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/reconstruction-runner-diagnostic-gate.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1b47c129e28548e9828432c4769553a91c9475a3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/evidence/workload-comparison-deb53-2266.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "73c28654c5dc0f191b1157cc70021b81a744e82b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/persistence-and-reconstruction.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5e2305e3999fcd19fde666c7ebed73d799e94b52",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-renaissance-synthesis-001/workloads-and-platforms.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ac46491c2eee4f33aa88c847f32365d1231043f9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/.godot/global_script_class_cache.cfg",
+          "base_blob": "28fc395b2a4587b76edac5f4a350952920f85410",
+          "main_blob": "28fc395b2a4587b76edac5f4a350952920f85410",
+          "donor_blob": "d6bda20f25815ecb5b264f4f89d975dca36f274f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/rapier_synthesis.tscn",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "50afdab0dc9e48f865f2d1e7eeac27c9f46a60fb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/scripts/rapier_owned_session.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9a2ed171b7d7442cb8fb176b68a3354a85309c0b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/scripts/rapier_synthesis_workshop.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ba43ce497c8096ba5e3c31842d22b281f21ff4bc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/scripts/web_demo_controller.gd",
+          "base_blob": "1266865316ae19d85806e036e8ea08ebd74f2a7a",
+          "main_blob": "1266865316ae19d85806e036e8ea08ebd74f2a7a",
+          "donor_blob": "cd450431343e74335e0837cb2369d84c1d0290cf",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/tests/test_rapier_owned_session.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "74f3aa61f90bb33ee13befc9e37baef8e368ea47",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/tests/test_rapier_synthesis_evaluator.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a0ea5d8227dab981a19bebdd8e15bb90446ae721",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/tests/test_rapier_synthesis_reconstruction.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "8d163aea58163681bed4141cfa3af4e4fff4b6d6",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/SCHEDULER-DECISION.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5cd42ee75070d67f69c689d11040492325c926bc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/r01-controls/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "deef424feb4e697c023c1a7938a3b1e5c7d6a36f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/r01-controls/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "64550c8c238f6c135f427a87790c7e0ea8b95e7d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/r01-controls/ownership_run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d0ebae69ff2546e7eed8bc967436714217a4d189",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/r01-controls/src/bin/ownership_witness.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "eb597d7ebf871e57e34089241efe4f9853d2d0ed",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/results/documentation-review-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b101fa3ae22c9f62b558041f3d8df55fc9390087",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/results/evaluator-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4ede50254b75ebdaed603aa30ebc5b19f7fd9968",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/results/linux-adjudication.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6f4d932af98dd6c1c580cb7cdc6f74f97f35dd89",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/results/linux-baseline.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c87d3507539cff3064f25f43a01ef7d8e1a97c5f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/results/linux-modern.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7cdf3f09f04e8d98786f63557165b6abd47468ca",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/scheduler/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e05da299bd5c7c4a1a388cace84c28ce63c5f1e9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/scheduler/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "42977ce08baf4c8db70966863332cef37e4b9f77",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-synthesis-001/scheduler/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "076efee06ff9c771b1be12d3ddb8a34e3ba4ee58",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/capture_workshop.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9b4e1c7b07a04440306e333f6ed617c6063517ef",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/capture_workshop.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "93011f771cecc4c6ff73173b632f98b86e92e2b1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/package_artifact_review.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a69d622cf9ebb29d1b45d70c6d6e5e59bc1964ad",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/package_window_close.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f9bebf0690b361e6214617da71814b16b389d38a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/package_windows.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9be812d9c9784a84885ad6dbd17aa24cb45b64a5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/qualify.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "536471bb3973aab5ec7ec248377d41bc5a1ac5b1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/run_reconstruction.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f1d240c7228243dcd29a8906f3dfb0e7656e79ee",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/run_scheduler.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9b39e1dd10156c1df26d6fe80dc2228876ac880f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/run_workloads.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a86f0a0cc1ff6981aefe8fdff070270201775d65",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/test_qualification_guards.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d8279b7752bff2b6bc4b6b987080a7e17788f9d1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/workload_probe.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2083ca088aa2d561589a4013f7b533887aa62920",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/rapier_synthesis/workloads.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6e97db9b26d8b6ccfcfe7dbd17e4051cdf989177",
+          "relation": "main_unchanged_since_donor_base"
+        }
+      ],
+      "tree": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+    },
+    {
+      "pr": 826,
+      "head": "396396da9728e91a994d0881b568bd3eb600d3b8",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "research/physics-coupling-lab-001",
+      "changed_paths": [
+        {
+          "path": ".github/workflows/physics-coupling-lab.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "386f37b90313b2e36ef8b526336695556d0572ef",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/README.md",
+          "base_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "main_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "donor_blob": "00b4ea96b947f7cd733bb41c3f79b541ff622973",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "base_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "main_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "donor_blob": "7ff0d10c3861bb24cec0a737cdf47b024a40039a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "base_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "main_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "donor_blob": "d8bc3b6fa34ac743c1fee8c00bff780136054b14",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-questions-physics-coupling-lab.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3fb15900c42313b5436d4297489b0c066d2dfce7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "base_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "main_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "donor_blob": "8093d25d58d54f049efc30f7b7f1299ee15c6748",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "08e86a745081da8f3c08cf80e2942652ce2dce54",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3c13af464ccbfee0f674261cc0554aca6f0ca467",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/development-failures.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7cd854b59d14b9e557a453b2fa7106ca2f8efbe8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/granular-original-support-failure.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7d28d8f7cfcceba21ab80835434efd96b286e7af",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/hosted-artifacts.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c912ec76a7fc25063afc2e1998d113c2ae6aa8ef",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/optimized-receipt.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e93d9ac5c4ebfe60cf0cf2b3cc84ed634407398a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/qualification.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "95586d563f86270d1795b3a2bdca404947763e64",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/sanitized-receipt.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "802ca64a7412f5b0aa14f61a1d60c11c06e2be18",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/specimens.metadata.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "59cf76429debe53ec2d9c71e1c8af071959e36d9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/specimens.png",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dd5181d93998fe8664fab8967f37a04d7a13f307",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/physics-coupling-lab-001/evidence/specimens.svg",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a6ce65285d5a02a6456d7255ea1292b3353dfc9c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/GRANULAR.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "29efb2e3f476946ea9f8eadb42c0fddba82a0e8b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "15533d12c75e33c8a94391a935c300ef00413b9c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/contract.hpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6bf0bc654869185071f57246f48cec861152bcce",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/contract_main.cpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9310721f144966ed60e0b9df450d965bd32e9655",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/fluids/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "fa63b1d06c0aa097f6563dd35793029906a4d595",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/fluids/fluid_coupling.hpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ca743cdfea17bbd046d18b12a70a3722e106637b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/fluids/main.cpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e54921a7b897658752bc57de38bcf2d9fe2016a8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/granular_solid.hpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7085d093462bb4f108f37722fd1b2e26c4641512",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/granular_solid_main.cpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6ef2d2292d1e0cf10d226ca4c645f7a9c0edb8f9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/reactive/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6a96e636894832fd991e411170520d5f5ec06c36",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/reactive/main.cpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3011f53eea112af224b8729bb39d859e169afef2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/reactive/reactive.hpp",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ba64962e3a3787538a5f38014f284ce312bdaebc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/render.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "87ede03a5729bf0f5a06f510a909234c340d60bb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "39a4b8210f32089274f0dac2262745e2c3c81698",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "native/experiments/physics_coupling_lab/test_runner.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dea10a9892e7d77b3044311f8feda74fa703396a",
+          "relation": "main_unchanged_since_donor_base"
+        }
+      ],
+      "tree": "396396da9728e91a994d0881b568bd3eb600d3b8"
+    },
+    {
+      "pr": 835,
+      "head": "2527391887398b44346f02ca399ce6850a69c232",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "research/rapier-adversarial-lab-001",
+      "changed_paths": [
+        {
+          "path": ".github/workflows/rapier-adversarial-lab.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d7e845f4b02305c72634ae4c2949e399498ea0f8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/README.md",
+          "base_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "main_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "donor_blob": "83be6df40aeecf66ed3681e4c547ef31c200f591",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/operations/rapier-2d-migration-runbook.md",
+          "base_blob": "4b9c7649e8ab4c24d552aba5f825e54fb9e77b27",
+          "main_blob": "4b9c7649e8ab4c24d552aba5f825e54fb9e77b27",
+          "donor_blob": "a83a650696f0ceba07e237473bf91196bc35af12",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/operations/rapier-adversarial-lab.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0f5e2667eae199b4e3544ca07510885ab81ca460",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "base_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "main_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "donor_blob": "71928c71d3b1f958f56864fb8c25d1c591dba2cc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/CONTRACT.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "926b3f3f7568221d67f6a01792046e6d8eab4c46",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/candidate_boundary_coverage.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "617735f6719f0b21d1d6ccbdfae711af6bb96228",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/candidate_boundary_coverage.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6ce0b437dde7142c7b8cc7ed84fb314c9de198f3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/candidate_boundary_followup_findings.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0a16c10daf7c1eafdd2b3ff2635bdaf4819b1ffd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/command_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "18cb5c3046f64012b6c6419198b27551a24459ec",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/command_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ff6637a26a48bded6d8b0d378e478a96d64f5427",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/destruction.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "94789e9ef48f46ea0fa6b313bf85437328d1f94f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/destruction.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5db691e00ad192fae2001615c4d94925381989b5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5e50245a07df41f69d2c32d711f0468fd5f4a4ea",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "be4d22b0a1b48e10292b9be8e178d69585a4b2dc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d1142754ce76a0258bd5e8dd9e7cc202be7ad28b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics_admission.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "05fbe1c4d35e612b40abfd9eb07b322033d2a370",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics_minimal.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d27fefe2f9fb5c553b0856eac091204f29633078",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics_minimal.project.godot",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ae014820119c78ac99201e2f27e2cb836e0c7132",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics_sources.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6efae19c0e34fed71205ba967cf28b96b761733d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_diagnostics_test.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1e3ea3069ef70a1ea6fcfa073630850ef8739f7b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_water.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4dcb46791329a57a8c0d7b78d26687ce106d0766",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/flight_water.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ffe23ca716774c635234ba2d722a65f203546044",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/lab_context.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dfd9f7d2b2ec8098591d79c193809970430f85d5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/lifecycle_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "8154153339d0dc7ddb444e5f8beba9da64d7a096",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/lifecycle_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "cb876ccc1c19f1e1f6f52b29118a51d2f259b922",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/lifecycle_memory_compare.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f6a5265e628a7ce003a501fa1aa0f7b21ca5bed1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "222e50cfb7c71cc1c719f7d462f1b0a2b2ea21f8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2e3e2ca75c5502c962461da605dff276e1bd8f8e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery_contact_probe.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "03d70ad60209c6a1b0afb30a4d774c16e6fea1eb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "fa951d219372e85c219a5603add90e09f04060dc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7bb8df3cfd95bb0809f5756885c6e74bc3c412b5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery_diagnostics.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c3396eb3206c3d5c8533b0b009f988f658a4d2df",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/machinery_diagnostics_test.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "94cf2e4aa11c4648bfe2e6beb3f81fc2bea8f15f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/mixed_load_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2c8fc5a7b63ee030784680cd493be8a9e78fc261",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/mixed_load_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a234f43fe7c0bb91cd0f8faba23853a66b05011e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/mixed_load_diagnostics_plot.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "be26390d7d0fa8e234ceb2f9c3ac0ecb67fa3f70",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/mixed_load_diagnostics_plot.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a91996f26474cfe680fa5ca45975ca9fe862f5be",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/mixed_load_diagnostics_plot_test.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4306906f20712f96803b73bbd1e835e982bd5617",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/oracle_contracts.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ac701722b038660fdd2c5a0707a9ba36ce12f361",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/owned_sleep_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "60a7e6bab1dd319ab1321fa21183ff3bb25d0394",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/owned_sleep_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "33c7400eb5be22d72c1cfb0cbb51a7bb73023fc9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/pathological.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "116923ad92b074ea74538bb6dbbd7caca77388ea",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/run.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1668f78854893370aedb10b7ffc7950b8eafa8ca",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/sleep_ratio_diagnostics.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "300d964cd4cb9c37a972f846f4e7a406bcf510e3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/sleep_ratio_diagnostics.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3aa832df443fb2dcc59d347c7102c4c7303ca237",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/specimen_view.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "953089c623836b189e492ced72969b13b02200f3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "godot/qualification/rapier_adversarial/test_lifecycle_memory_compare.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a86e6ea644fa0997b0a2e6a7ad8c48814c1faeb7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/package_rapier_adversarial.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c5e8aae4f42dc365b8ed269278d5b19f496f1c05",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/probe_rapier_artifact_writes.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9b9da9444c1498cf930046ca7d8bf3a9cc7889cf",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/rapier_adversarial_policy.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7b3cc7b171a6140a9e2af9a8749227e1adbab1d7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/rapier_child_memory.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e3594a1fad5bee6b457ead30ecb556a57b4027df",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/rapier_child_memory.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "645ae223a0b84e0887909d97cda134cb0e0c91b5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/run_rapier_adversarial.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "8a08e4099fc2c79d6a2219fbddffe8f03f3f5899",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/test_rapier_adversarial.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f76911bf87c8e782e7511fc13e05b28631e15467",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/test_rapier_adversarial_artifacts.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a6d24fd89404c1f23cf1e43a0a557dbc18e0bffb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "tools/ci/test_rapier_child_memory.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7942706f555e57a2bd2b01e01e2ae1f60ec9b4d1",
+          "relation": "main_unchanged_since_donor_base"
+        }
+      ],
+      "tree": "2527391887398b44346f02ca399ce6850a69c232"
+    },
+    {
+      "pr": 836,
+      "head": "fa3236fffa1688b6f087eba8373586bc7341ea79",
+      "base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+      "branch": "research/rapier-backend-forensics-001",
+      "changed_paths": [
+        {
+          "path": ".github/workflows/rapier-forensics-addon-windows.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e801550f7be6ae5b0b260b7bcdf55a679d628375",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-addon.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5074ca1c615d129d8c56fc1760d12bb3e5a37ef0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-bit-export.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "76e800116b577a40505db294a62af37feac8942d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-collision.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0040d0dccd3dc98099ca5dddfee5780a086c3fa8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-feature-crossing.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "bc6f132d2a65d9e92934c2bd75002c9d376c2535",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-kernel.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1a4a1dde84fc21d31f81b999d44ac742665dec5f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-platform.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7420b4348c085921377cdad5e674fe8ad9669e73",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-snapshot-queues.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "28cb0c7f6f08b5ad5fc8ba7aa03f294e278f2113",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-version.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "eae1c68e869c4e2211fb14d4344bbeea2703856c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-wasm-replay.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ed1b95643cc6ddf37534eafb8b0aa13379c7aaa4",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": ".github/workflows/rapier-forensics-wasm-threads.yml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "98a19a4a6bc714ce1f2543d447416bfdac670208",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/README.md",
+          "base_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "main_blob": "e385c93652c7025dc52aaab2f2f926ab38eaab08",
+          "donor_blob": "976724e008e08901a7c4dd570b2cac497602c537",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "base_blob": "70b14f549a2aef01dbd87d62c31c90846e7c5421",
+          "main_blob": "70b14f549a2aef01dbd87d62c31c90846e7c5421",
+          "donor_blob": "e1f8c62fd73627d5ee04876583b251f1e52fb272",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "base_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "main_blob": "c8df58ca0ccbd94530002253b3473959ca15d79c",
+          "donor_blob": "a2fafd15faafd21e9fb2ec714b3a2f79e27fec95",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "base_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "main_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "donor_blob": "54453e8585f210dfe87de0206b28cd8121353b97",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/retrieval-questions-rapier-backend-forensics.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b4e0eb0bd24878e864bbb9d727c4b635b5053738",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "base_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "main_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "donor_blob": "0fd47b30046b00c224968cddffe4f0870e4b9a8c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-backend-forensics-001/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "30f60fa7b7947d8bf94f921cc0e3cdcbef7f0ae4",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-backend-forensics-001/addon-lifecycle.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4bac4c989ce2c93018f06427ca53bc4807bec472",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-backend-forensics-001/kernel-parallelism.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "44108d3bae1d666a4c4cc82da2ed99acf235738b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-backend-forensics-001/platform-capability.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7f4a2d3d2b630df5e31f1d3aee1fca50afef139a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "docs/research/rapier-backend-forensics-001/version-api.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b8c34681882e6bd937b10941885e83a7891c8c94",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0b551a4ac96e4750c3125884bd150910c1928646",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/acquire_godot.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "cf65e06ab18e8928df80efed3eb59b0c354bfc60",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/anchor-and-placement.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "64f1518692229a706d435354b9dfbb8327c62cde",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/anchor-lifetime.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c267652da017b31e8a618d12adb5e8ab361c899f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/anchor-placement-refresh.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0f8a15385e516ab3955c52ecfe0b07a6248adb53",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/backend.gdextension",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "00bd979ef506952f2eb3b4ff4cf5283e8128d61d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/build_and_run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2a48d2c6867da86bd0aeeefcd9a788fb48d2d24e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/candidate-hypotheses.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2b83a8ea18ca35efb441f2b92532035b2f4476ba",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/evaluate_candidates.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e4fab75e8a301d97af97244dd60f890eb91bb894",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/hosted/adjudication.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "21cb8bdf566717af772bbbaa7974d0ea7a87e8e5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/hosted/build-receipt.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0aafe873d32bae961055d8c0a9e94738e5faa761",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/hosted/custody.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a68a9e52b23a290320a9eb5943d3fc93a1e28fe0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/hosted/provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d4a31e39d56fad56d531d00f4dff564687991d10",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/observations.jsonl",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2cb85a1d9b120ae53b92ddbffb31a277cdb31975",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/probe.gd",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "23f5b563a714d00d1590972cb51ce8cc4461c763",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/project.godot",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3aa7b51d469e6a488e1fd0a68eab727444cf2a09",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a45a95af1a31536117252224d612ba2f1b65949d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a8f8b53294995b3387a5b8c84f39bd1631324d21",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-removal/source-origin.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b67e6773d3fbc9bcd4b08f367551d18c6ee7f5d9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-windows/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d3b1d9b4717bb3aaf8d4993330df60ab2b0e6297",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-windows/apparatus-preparation.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "00edca31a5a757c1ab874d30209e279a5b1696d1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-windows/portability.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1fc408e85b045f7052723fa5b71f901baddb9ee4",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-windows/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "24ffe3a64ca473cfcc5494381728fa29449d3cc1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/addon-windows/windows-apparatus.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "859781b2c65cc1b6bab6845ace0b76b18f9029d8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/archive_evidence.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "51407d92d77eece16b6fdd9939b06fac8773a72c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/campaign-index.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "df73da6229e3d583a9cbb4c96a2d034837daafc6",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "179676b2bb3c0f0fc1608790e0ed7fbf949c773f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/compact.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "55365b8db47d56b8ae62344be47269f1edf52cc3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/evidence-hosted-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0aed8d54563d4ede1007f6de5a16da2c3e945beb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ad2b7fa9fdfdb8f22308a128ba344e5adb566244",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ccd-cache-crossing/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "85d58e1b77ad83ea1fe1508ba56ce9df44d0194a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/ci_receipt.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "799d8b2a4b65ec309227bb10cb4753f1cdf68f60",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/comparison-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "12b74c04dd5e0673cbf98b2971f1ca0212f697d5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/custody-linux-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "17869506c03c01c3fc84c2c64f218fe6faf31841",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/custody-windows-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "82babd3f6f4713ae62f3f83fe01e5bae446e7801",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/hosted-linux-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "fcd9a205813ce23541eb725134e2363b9ecb001e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/hosted-windows-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "cb28ed157b28a2e26c288eb30e8d2d52b9339dfc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/provenance-linux-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "76102f68497eefb1f00fcb1b66fda34cc0bcdeba",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-evidence/provenance-windows-46565889673.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ad3cd46de8818f361d4c99aff5a1c8283c0b4b36",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-semantics/local-smoke.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b30c4b4a2947c3054fc00db817b5e87860b71837",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-semantics/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "99549ef8e00e35edf10a759de8c828446ed33161",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/collision-semantics/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "51c556cc400dd187c87cebd3890fef7fc13e8224",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/evidence-retention.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "37d6ab8f65d8136b233bacfd73907ab75b6aaabf",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/final-validation.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "32409c8c49cc2965bd267a9fd231d6059ac51f99",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/comparison-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ad57335f366b6e7cf483719c5f17d9b606f89c4d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/custody-linux-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "80160e231b265387e199096fbd2473778e94bcbb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/custody-windows-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5f60c63f21bf708aa0532350d203aa56b12a739f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/hosted-linux-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dcd5f3994b7943967ddb820eb59e268cb29c5581",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/hosted-windows-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "12e318bf386cf243f8584d1708bca3a983714d11",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/provenance-linux-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1fef8543ea9725bca7edfc61f11def46fe7bbff1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-evidence/provenance-windows-46558576033.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "cdcd9810db210d4ac82258d68813597493a07d10",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "85b437c9950d229f6de8775b8d2d4be5dc3cfef8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b9ced9f0d178baea5fce0879f3818fa15a5a0c8d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/case_oracles.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "13c565cb91dbc3185f5fba95a74d7af4a948a65e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/initial-query-observations.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0356f8814518392125c48f6f3c76c48a405ea51c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/observe_profile.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b24e2082652712ecd403ee05782fa0ac76fc78e2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/patches/rapier-0.36.1-zero-dt-join.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b20d9ee3667b226ceeffddb49908b413d6f356a9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/results-linux-x86_64.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f5a152f88cad7388393c8e33055078ef8b97774c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/run_matrix.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4330639fdd90a5b3523f1e7a75a48ea354036fe3",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/src/bvh_kernels.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7a92a4ca185ce3b0705a08aa74847c6ef1d407c2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/src/query_boundaries.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "88e9e0c3c8afe22b47b13107abdfdc90b3ca8682",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/kernel-parallelism/standalone-preparation.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a7cde868e30a4dfec7cd109e0732a2853823a453",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "564c5c9d0f74e626614ff23592f9703839b0ab79",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/hosted/acquisitions.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a6dc569af1352458a7ddb2ec5f5e6222ebf4637a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/hosted/compact-results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7b0d249d20aa8272b9f648564231b46d7a3ff07c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/hosted/cross-host-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f4da0174cedb1d7c3bece767deb3fee9825e3619",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/hosted/linux-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a09e241af24799569199faeb4c674c5d6bf495af",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/hosted/windows-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b402ddbf70c29aea21489087cff881274034eea0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/local-preflight.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "885658006cf096c852d61440f133032a2c1276f8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/numeric_bits.gd.inc",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "03094a5cd8641503e2c28ee521bc13e096baeae7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/peer-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7f87e6462dbeaff2f56c674315203105438fff51",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-bit-export/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "aaf11f595bf6c2cacab4cd9fe140ec317d664562",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/.gitignore",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b608df429db0ede6868f93cdace7448e0a5974ba",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5da2618a528645d517512c99ddaa564e08e998cb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9828c0b7bdf1c6d08460950bb2f55cd8dff2ea21",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/compare_platform_results.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b6b1c8d4f0723273a412815169f2071c0008afd9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/historical-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7a908994549dff77cf9a689a7a1ee20ba6555e6c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/acquisitions.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5d8cf47e84b8aa6216c3df65f5dd8b9e6a2cd976",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/cross-host-comparison.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e04a1e39bdf7524e26e4d377dac6ef8bdeacdee0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/linux-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1d354cdc29ad6108dd076c41b4c7d96e8ab0040d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/linux-results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "e0d0594d53941caff8e6c47b86c78fdad1c40b1b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4d46f132caa0f7f0f5a57199da5fc602d4c7ad88",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dbfa3c4801a0467a8830b1929008c5be577f3489",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay-hosted-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4fde6b98a10fd09a6d56d871b62cb0366e586cf4",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/wasm-replay.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "7222e8a40d76addeeb7ff392e95069ca4304fddb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-acquisition.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dad0a1eeb4c7368d5304a2c991ebdea7bfcc53a5",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-method-controls.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f4ffff73549e2918f84a7ffa6566a77238a170d0",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-precision-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "09354527f816c37762e39b9d3e458c55a1540e38",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-review-plan.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ae95bec01287b67a38b322d4b4163ec78c93d31a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-addon-review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2e073026467a2c4f6ae1258c54ddac19d1716d1e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c24548eee922a26cc7b18320840c0707dcee719b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/hosted/windows-results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5280f90205b152248c5899a6ace42cf32f2e1d50",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/inherited-synthesis-cross-os.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "545376e7ae639b415a6c41e3a1662d79a41dfe92",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/replay_wasm_artifacts.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "696f0560c8fe1982986fbf7a04482fb92ad2ee6c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2dcfe602ce9ba8b5453406b74dd6e7f9c4d971d9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/review_bit_export.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b133b3b772c150044c42c16f07ababb1185f2f81",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/review_windows_addon.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "701cad5e930fad49925121c2fb80be7ccd4e75b9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/review_windows_precision.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6ecb549a3e78bac18207a63fcc9784834ab4fe6d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/run-wasm.mjs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1a9bcd43384b70ede5e9e329ebe543a9a35c2807",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/run_matrix.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "cf3590cf7a765add627c1883383f7a2cd8faf128",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/source-evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a3b9b73349cdc450f4557b046100ef953e654768",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/src/lib.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "bee3ba235b05fd18d6072563c2bb3cbd02723b1d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5f9a4772ee02d52badc92b20b221ca56b6113f1c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/wasm-i32-abi-evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "762af7e5509002337bf68a5a413914a6c0e9a096",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/platform-capability/wasm_i32_abi_probe.mjs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d8ef8ff3faaf4a5a94b9bc71cd0ff8154bfb0e65",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c5306ae10b22a21ca5ec7d1bcbf1c6e3fa1f5242",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f011774d5e529470ef568e1b5c88ee44c07bcdcd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "33594c3ad59b001d14d5809282f8f846f5a18e2e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/compact.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "3f3e1f0be7091b72bf7467426c9948b3a02b2584",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/evidence-hosted-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d0c830a5df3c9a6a22b524fc5429064c0002720b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/fixture-manifest.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2975aa4e5ab3b72f37f2421bb13248af53c3887f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/hosted-source-audit.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "755895130479d42a17dce992288190b7c57e4b47",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/preparation-evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "793bf6a5c05b4af18bc245911b89329f8c7dc354",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "53a25790f3fe0a51c0a669218061337959bc54ea",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/src/fixture_exports.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9646a0bae2f51f302cd33c35902567ca0f562bb2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "58ed6c2e0c829d953f2f9d4595e7022154605521",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/versions/v035/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4c27ff49e9ca1058de1378ccf1bd86526dce3f56",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-feature-crossing/versions/v036/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b7f474983452afeef255baf91eeeef2c12722f07",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d3442eee0a3620929449fceb5c0647f24ef882ff",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/candidate-manifest.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d7130ee72c6845fae5c4b33a8a47f2641fe8fe65",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/compact.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "78d9088353a9c02aef7989c4c911701b4221d7ef",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/compare_original_versions.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "5611ab2d08553a1b9a64e156884444f586b0f858",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/evidence-hosted-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d36b5dbfe96b4d6817d5618eb359f4d0e1170cb1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/hosted-source-audit.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "38213124835faf5109fc60a587e5ee7d637002f1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/hypotheses.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4b3a28cfaeeb2d2715d477b805e30f70cee0541f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/original-version-comparison.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "2af2acd89fafd6049b0725a7d6d6b75c978e0bcc",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.35.1-preserve-pending-queues.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "50e614a4f52935e8b1a670b0972d8c65e6c53f77",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/patches/rapier-0.36.1-preserve-pending-queues.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6909e18dd09b75b7b129f9f8da4c113b5337d86f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/preparation-evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6f275e3990ac5ec2c0fce4014fa2ef8cbede7dd7",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f39a1e628c36b501770bee7dfaec4349b91b6b98",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/snapshot-queue-candidate/src/zero_dt_crossing.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "b49359554388ed9b8aea56631e474073abbcd649",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a7b98ad91631d2c69ebbd7261866c5f3865bcb16",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "017733421325ed4bd39b8443170a329f96f49164",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "07bf5e39622c3213b54cc892402c143ad57ee206",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/analyze_hosted.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c0a6e153b3a4f93bd9249ee273655944093856d9",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/audit_sources.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "084c810103086354ff336bb1c0a97ef080b2b0d1",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/cross-version-endpoints.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "142cdc630879698f195744b85744c393b5b0d1dd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9a76b075443c228ee52f38e6e5ab99fb35246d82",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/execution-provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "490111751cef401b43b4ad559379162ac3f7113f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/hosted-comparison.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "62e03ba494fc21ec83465869edb7d8bce8161970",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/native-binary-preservation.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "006097060f2a942be398ef73b4b1b4493f24b8cd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a7b98ad91631d2c69ebbd7261866c5f3865bcb16",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "bce4214ff1a4ba5e273ce3e19fa2b1fa1762b17e",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1ad3d448bf5d22e5a41c19dca9d8969a3db5f9fa",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-history.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6dec71817ca3096fe08aa88269d917f6debda276",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/apparatus-initial-to-qualified.patch",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d928bf99a081e3a9696481c0f5341915da96d54d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/compact.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d6b598a6e7efb2699073b29d0b0c5c68bce5394a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "fbde3576780a29583cbec95743e6a2ff558804f6",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/evidence-hosted-windows.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "308ce121b5e1c9ab6fe97e23bb43f075b33ffddf",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/evidence-local-linux.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "087d9eb310e29dfcbc403349e7f959eaa7917ae2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1338318165bdc1ce4c14668bb60a5b9cf029e6e8",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/src/dispatcher.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "ae07d7226cf881a26aa644008a892293ecee0e8d",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "eaac35e33eea2d564379f9871f8e43b3ebf8ee5f",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/versions/v035/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "57c680a16afaed667a4a87e86e4b62abf11d3f33",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/pending-state/versions/v036/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9ff7224973ff607cdd1972e5d9c2a39473e2883b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/run.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "dcd14938f7c3d97723e1a092137965fc8fc297be",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/source-audit.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "21067286a93f3cede283ecad81e7a0da05d68638",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/src/main.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "a46bed623144934239a2b2cecd76854acfc5602c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/versions/v035/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4f88f929fa5707f6ccacfa4fa8d36bd96e02d98b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/versions/v036/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6619dbf469596617e49c54a78cc12f1977f4bc8a",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/version-api/zero-dt-candidate-evidence.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "0ad12df145e1b350f354f595d41e154cdfc4fdeb",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/Cargo.lock",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "19c9214988764fa4a95da82d22d3c2e1a18a275b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/Cargo.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "735642e72051a8ae8b71c7ecfe5f8b4bf2c45a88",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/README.md",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "4eb451b6c45ceefa4be76884b1f80898a785332c",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/graph-delta.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "564e50557177b9407f92622d4631315f4708b260",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/hosted/provenance.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d74343aa813b16553814cde4badcdd2c3f9341e2",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/hosted/results.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "c0ff45bd5eb52f543571206c8de01aa3dcde5d7b",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/hosted/review.json",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "8ce5295a8c0fc36b489cce0a06f69469829b3aad",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/review_artifact.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "f258fa676a6794d14becd911c20380fb5955d2bd",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/run_threads.py",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "1533bf3da76935d569fe33b7c005d26c4529c946",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/rust-toolchain.toml",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "9ae85b72bce8fcf4049c44027291859b78631117",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/src/lib.rs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "06d8d4fe105fc365a0e8ef0ee9348d1c42468868",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/web/coordinator.mjs",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "6d46e65fa026b5308db31a59344ec24a7a3933cf",
+          "relation": "main_unchanged_since_donor_base"
+        },
+        {
+          "path": "research/rapier-backend-forensics-001/wasm-threads/web/index.html",
+          "base_blob": null,
+          "main_blob": null,
+          "donor_blob": "d7b9f9600a1b9f91aa626edaf8f91aa43b41c34d",
+          "relation": "main_unchanged_since_donor_base"
+        }
+      ],
+      "tree": "fa3236fffa1688b6f087eba8373586bc7341ea79"
+    }
+  ],
+  "overlaps": [
+    {
+      "path": "docs/README.md",
+      "prs": [
+        825,
+        826,
+        835,
+        836
+      ]
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "prs": [
+        825,
+        826,
+        835,
+        836
+      ]
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "prs": [
+        825,
+        826,
+        836
+      ]
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "prs": [
+        826,
+        836
+      ]
+    }
+  ],
+  "objectshard_consumer": {
+    "pr": 797,
+    "head": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
+    "physical_report": 803,
+    "scope": "downstream compatibility only; do not transplant whole branch"
+  }
+}
