@@ -50,9 +50,9 @@ window.fixtureSettingEvents=[];
 document.addEventListener('cybersand-ux-settings-change',event=>fixtureSettingEvents.push({...event.detail}));
 window.fixtureImports=[];window.fixtureFailures=[];
 CyberSandPlatform.bind((name,bytes)=>fixtureImports.push({name,size:bytes.byteLength}),message=>fixtureFailures.push(String(message)),()=>{});
-window.fixturePublish=(profile=null,storageAvailable=true)=>{
+window.fixturePublish=(profile=null,storageAvailable=true,storageProtected=false)=>{
   const caps=JSON.parse(CyberSandPlatform.capabilities());
-  caps.native_available=true;caps.storage={available:storageAvailable,persisted:false};
+  caps.native_available=true;caps.storage={available:storageAvailable,persisted:storageProtected};
   const state={schema:'cybersand-web-observation-v1',uptime_ms:1000,process_frames:10,fps:10,main_paused:true,extent:[512,512],capabilities:caps};
   if(profile!==null)state.persistent_areas=profile;
   CyberSandPlatform.publish(JSON.stringify(state));
@@ -134,16 +134,27 @@ try {
   await page.evaluate(()=>fixturePublish());
   check('ready-observation-updates-launch-without-save-claim',await page.evaluate(()=>CyberSandUX.snapshot().launch==='ready'&&
     document.getElementById('cybersand-ux-launch-heading').textContent==='CyberSand is ready'&&CyberSandUXFiles.snapshot().recovery.code==='session'));
+  await page.evaluate(()=>fixturePublish(null,true,true));
+  check('topbar-protected-storage-does-not-claim-profile-save',await page.evaluate(()=>CyberSandUXFiles.snapshot().recovery.code==='session'&&
+    document.getElementById('cybersand-ux-storage').textContent==='Storage: protected'));
   await page.evaluate(()=>fixturePublish(null,false));
   check('unavailable-storage-explains-download-option',await page.evaluate(()=>document.getElementById('cybersand-ux-storage').textContent==='Storage: unavailable'&&
     CyberSandUXFiles.snapshot().recovery.code==='unavailable'));
   await page.evaluate(()=>fixturePublish({session_id:'synthetic-private-profile',ready:false,message:'Profile is open in another browser tab.'}));
   check('two-tab-refusal-is-understandable',await page.evaluate(()=>CyberSandUXFiles.snapshot().recovery.code==='locked'&&
     document.querySelector('.cyux-files-recovery').textContent.includes('Save & Menu')),{scope:'Synthetic owner refusal; real Web Locks covered by files lane'});
+  check('locked-profile-visible-in-desktop-topbar',await page.locator('#cybersand-ux-storage').isVisible()&&await page.evaluate(()=>
+    document.getElementById('cybersand-ux-panel').hidden&&document.getElementById('cybersand-ux-storage').textContent==='Profile: open in another tab'));
   const acknowledged={session_id:'synthetic-private-profile',ready:true,durable_generation:7,areas:{sample:{dirty:false}}};
+  await page.evaluate(profile=>fixturePublish({...profile,areas:{sample:{dirty:true}}}),acknowledged);
+  check('dirty-profile-visible-in-desktop-topbar',await page.locator('#cybersand-ux-storage').isVisible()&&await page.evaluate(()=>
+    CyberSandUXFiles.snapshot().recovery.code==='unsaved'&&document.getElementById('cybersand-ux-panel').hidden&&
+    document.getElementById('cybersand-ux-storage').textContent==='Profile: unsaved changes'));
   await page.evaluate(profile=>fixturePublish(profile),acknowledged);
   check('acknowledged-state-does-not-claim-download-completion',await page.evaluate(()=>CyberSandUXFiles.snapshot().recovery.code==='acknowledged'&&
     !CyberSandUXFiles.snapshot().leave_warning_attached&&document.querySelector('.cyux-files-recovery').textContent.includes('downloaded checkpoint')));
+  check('acknowledged-profile-visible-in-desktop-topbar',await page.locator('#cybersand-ux-storage').isVisible()&&await page.evaluate(()=>
+    document.getElementById('cybersand-ux-panel').hidden&&document.getElementById('cybersand-ux-storage').textContent==='Profile: save acknowledged'));
   const churn=await page.evaluate(async()=>{
     let mutations=0;const observer=new MutationObserver(records=>mutations+=records.length);
     observer.observe(document.getElementById('cybersand-ux-lab'),{subtree:true,attributes:true,childList:true,characterData:true});

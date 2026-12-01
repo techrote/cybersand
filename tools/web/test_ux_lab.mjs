@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {launchSummary, storageBadge} from './ux_lab.mjs';
+import {launchSummary, storageBadge, profileStorageBadge} from './ux_lab.mjs';
 
 test('launch status never infers a native runtime or persistence acknowledgement', () => {
   assert.equal(launchSummary({profile:'compat'}, null).kind, 'loading');
@@ -17,4 +17,18 @@ test('storage availability, protection and checkpoint saves remain distinct', ()
   assert.equal(storageBadge({capabilities:{...caps,web_locks:false}}), 'Storage: downloads available');
   assert.equal(storageBadge({capabilities:{...caps,storage:{available:false}}}), 'Storage: unavailable');
   assert.equal(storageBadge({capabilities:{...caps,storage:{available:true,persisted:true}}}), 'Storage: protected');
+});
+
+test('topbar uses the existing recovery code and never infers a save from protected storage', () => {
+  const state = {capabilities:{secure_context:true,indexed_db:true,web_locks:true,
+    storage:{available:true,persisted:true}},persistent_areas:{ready:true,durable_generation:7}};
+  for (const [code, label] of Object.entries({unsaved:'Profile: unsaved changes',
+    acknowledged:'Profile: save acknowledged',busy:'Profile: operation running',
+    locked:'Profile: open in another tab',incompatible:'Profile: incompatible',
+    uncertain:'Profile: save unconfirmed',recovery:'Profile: review recovery'}))
+    assert.equal(profileStorageBadge(state, code), label);
+  for (const code of [undefined,null,'session','unavailable','isolated','not-ready','unknown','__proto__'])
+    assert.equal(profileStorageBadge(state, code), 'Storage: protected');
+  assert.equal(profileStorageBadge(null, 'session'), 'Storage: checking');
+  assert.equal(profileStorageBadge({capabilities:{...state.capabilities,storage:{available:false}}}, 'unavailable'), 'Storage: unavailable');
 });

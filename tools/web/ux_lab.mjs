@@ -28,6 +28,21 @@ export function storageBadge(state) {
   return capabilities.storage?.persisted ? 'Storage: protected' : 'Storage: keep backups';
 }
 
+export function profileStorageBadge(state, recoveryCode) {
+  // Files owns recovery detection. A protected storage capability alone never
+  // acknowledges a profile save or covers ordinary unsaved authoring controls.
+  switch (recoveryCode) {
+    case 'unsaved': return 'Profile: unsaved changes';
+    case 'acknowledged': return 'Profile: save acknowledged';
+    case 'busy': return 'Profile: operation running';
+    case 'locked': return 'Profile: open in another tab';
+    case 'incompatible': return 'Profile: incompatible';
+    case 'uncertain': return 'Profile: save unconfirmed';
+    case 'recovery': return 'Profile: review recovery';
+    default: return storageBadge(state);
+  }
+}
+
 function setText(node, value) {
   if (node.textContent !== value) node.textContent = value;
 }
@@ -104,7 +119,7 @@ export function mountUXLab({win = window, doc = document, mounts}) {
     // Retain no observer history. No World, filenames or transcript is copied.
     lastState = state;
     const summary = launchSummary(identity, state, bootstrap);
-    const badge = storageBadge(state);
+    const badge = profileStorageBadge(state, files?.snapshot?.().recovery?.code);
     const signature = JSON.stringify([summary, badge]);
     if (signature === lastSignature) return;
     lastSignature = signature;
