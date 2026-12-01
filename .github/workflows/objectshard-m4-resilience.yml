@@ -275,6 +275,43 @@ jobs:
         if ($archives.Count -ne 1) { throw 'Independent archive count differs' }
         $bases = @(Get-ChildItem "$env:RUNNER_TEMP/independent-original" -Filter '*.zip')
         if ($bases.Count -ne 1) { throw 'Original inner ZIP count differs' }
+        # Guard the Windows PowerShell host used by the unchanged package inspector.
+        $ErrorActionPreference = 'Stop'
+        $output = Join-Path $env:RUNNER_TEMP 'resilience-native-powershell-preflight'
+        New-Item -ItemType Directory -Path $output -ErrorAction Stop | Out-Null
+        $nativeHome = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0'
+        $nativeModules = Join-Path $nativeHome 'Modules'
+        if (-not (Test-Path -LiteralPath (Join-Path $nativeHome 'powershell.exe') -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $nativeModules 'Microsoft.PowerShell.Utility') -PathType Container)) { throw 'Native Windows PowerShell utility module unavailable' }
+        # The unchanged reader invokes Windows PowerShell, not this pwsh host.
+        # Avoid passing the PowerShell 7 module search path into Windows PowerShell.
+        # Set only process-local host configuration; do not mutate shipped bytes.
+        $env:PSModulePath = $nativeModules
+        $env:PATH = "$nativeHome;$env:PATH"
+        $env:CYBERSAND_DELIVERY_PREFLIGHT = $output
+        $probe = @'
+        import hashlib, json, os, pathlib, subprocess, sys
+        sys.path.insert(0, 'tools/objectshard_resilience')
+        from support import common, lab
+        root = pathlib.Path(os.environ['CYBERSAND_DELIVERY_PREFLIGHT'])
+        witness = root / 'sha256-control.txt'
+        payload = b'ObjectShard M4 delivery final native PowerShell SHA256 control\n'
+        witness.write_bytes(payload)
+        # Use exactly the same selected portable dependency environment and
+        # bare Windows PowerShell invocation as extracted.actual_modules.
+        env = common.selected_environment(lab.dependency_environment(root))
+        env.update(PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', CYBERSAND_PREFLIGHT_FILE=str(witness))
+        script = "$ErrorActionPreference='Stop'; $c=Get-Command Get-FileHash -ErrorAction Stop; if ($c.Source -ne 'Microsoft.PowerShell.Utility') { throw 'Unexpected hash cmdlet' }; (Get-FileHash -LiteralPath $env:CYBERSAND_PREFLIGHT_FILE -Algorithm SHA256).Hash"
+        args = ['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-Command',script]
+        completed = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True, timeout=60)
+        expected = hashlib.sha256(payload).hexdigest()
+        receipt = {'argv': args, 'module_path': env.get('PSModulePath', env.get('PSMODULEPATH')), 'exit_code': completed.returncode, 'stdout': completed.stdout, 'stderr': completed.stderr, 'expected_sha256': expected}
+        receipt['status'] = 'passed' if completed.returncode == 0 and completed.stdout.strip().lower() == expected else 'failed'
+        (root / 'native-powershell-preflight.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+        print(json.dumps(receipt))
+        if receipt['status'] != 'passed': raise SystemExit(1)
+        '@
+        $probe | python -
+        if ($LASTEXITCODE -ne 0) { throw 'Native Windows PowerShell preflight failed' }
         python tools/objectshard_resilience/extracted.py --archive $archives[0].FullName --sha256 $env:ARCHIVE_SHA256 --base-archive $bases[0].FullName --target-manifest-sha256 $env:TARGET_MANIFEST_SHA256 --installation "$env:RUNNER_TEMP/Owner (Resilience) Ω/CyberSand" --output "$env:RUNNER_TEMP/resilience-extracted"
         if ($LASTEXITCODE -ne 0) { throw 'Independent actual shipped evaluator failed' }
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -282,6 +319,7 @@ jobs:
       with:
         name: objectshard-resilience-extracted-${{ github.run_id }}-${{ github.run_attempt }}
         path: |
+          ${{ runner.temp }}/resilience-native-powershell-preflight/
           ${{ runner.temp }}/resilience-extracted/
           ${{ runner.temp }}/Owner (Resilience) Ω/CyberSand/diagnostics/
         include-hidden-files: true
