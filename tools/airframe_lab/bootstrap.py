@@ -25,7 +25,7 @@ def main():
     run(["git","-C",cpp,"fetch","--depth","1","origin",PIN])
     run(["git","-C",cpp,"checkout","--detach",PIN])
     run([sys.executable,"-m","SCons","-j2","platform="+("windows" if os.name=="nt" else "linux"),
-         "target=template_debug","arch=x86_64","debug_symbols=no","use_static_cpp=yes",
+         "target=template_debug","arch=x86_64","api_version=4.7","debug_symbols=no","use_static_cpp=yes",
          "build_profile="+str(ROOT/"tools/airframe_lab/build_profile.json")],cwd=cpp)
     print(str(cpp))
 if __name__=="__main__":main()
