@@ -1,0 +1,281 @@
+extends SceneTree
+
+# Independent investigative fixture, not part of the frozen owner evaluator.
+# Acid is stamped only into ordinary unoccupied terrain. No test supplies a
+# pose, edits an owned cell as a proxy for Acid, or steps a second physics space.
+const Fixture = preload("res://tests/support/object_shard_m4_workbench_fixture.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const NEIGHBOURS = [Vector2i(-1,0),Vector2i(1,0),Vector2i(0,-1),Vector2i(0,1),
+	Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1),Vector2i(1,1)]
+var f: RefCounted
+var evidence: Dictionary = {"trace":[],"releases":[],"acid_stamps":[],"inventory":{},
+	"scope":"reconstructed acid-contact specimen; not exact owner replay or admission qualification"}
+var origins: Dictionary = {}
+var travel: Dictionary = {}
+var terrain_contact: bool = false
+var shard_contact: bool = false
+var acid_adjacent_samples: int = 0
+var track_acid: bool = false
+var stage: String = "initial"
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _material_at(point: Vector2i, pixels: PackedByteArray) -> int:
+	if not Rect2i(0,0,512,512).has_point(point): return -1
+	var channels: int = pixels.size() / (512*512)
+	if channels not in [1,2,4] or pixels.size()!=512*512*channels: return -1
+	return int(pixels[(point.y*512+point.x)*channels])
+
+func _accounted(name: String, material: int) -> int:
+	var values: PackedInt64Array = f.frame().get("accounting",{}).get(name,PackedInt64Array())
+	return int(values[material]) if values.size()>material else -1
+
+func _install() -> bool:
+	var generation: int = int(f.frame().world_generation)
+	var data: Dictionary = Setup.fresh(PackedInt32Array(f.bench.applied.liquid_policy),Vector2i(512,512))
+	data.actors = f.bench.applied.actors.duplicate(true)
+	data.next_id = f.bench.applied.next_id
+	data.selected = f.bench.applied.selected
+	# Two wooden lobes are connected through the ordinary rooted hard-surface
+	# foundation. Each has one narrow Wood neck at the edge of its plinth.
+	# The trapped adjacent Acid cell can corrode that neck without a brush
+	# overwrite. The offset centres of mass give genuine fall/topple paths.
+	# The lower lobe is released first so the upper has a possible body contact.
+	data.edits = [[0,464,512,48,1],[0,0,3,512,1],[509,0,3,512,1],
+		[210,403,7,61,1],[214,402,1,1,1],[216,402,1,1,Setup.WOOD],
+		[216,401,16,1,Setup.WOOD],[232,396,12,6,Setup.WOOD],
+		[249,443,7,21,1],[251,442,1,1,1],[249,442,1,1,Setup.WOOD],
+		[232,441,18,1,Setup.WOOD],[220,434,24,7,Setup.WOOD]]
+	if not f.expect(f.bench.apply(data),"ordinary authored acid specimen admitted"): return false
+	if not await f.until(f.installed,"authored specimen installed"): return false
+	f.bench.set_camera(2)
+	if not f.play(): return false
+	if not await f.until(func(): return int(f.frame().get("world_generation",0))>generation \
+		and f.diagnostics().get("attached",false),"new actual native World attached to ordinary Main Rapier"): return false
+	if not await f.pause(): return false
+	if not f.expect(f.body_count()==0 and f.material_count(Setup.WOOD)>0,
+		"initial coherent grounded structures have not been promoted"): return false
+	evidence.inventory.before = await f.validate_quantity_ledger()
+	return not evidence.inventory.before.is_empty() and f.failures.is_empty()
+
+func _sample(label: String) -> void:
+	var frame: Dictionary = f.frame()
+	var runtime: Variant = f.runtime()
+	var physics: Dictionary = f.diagnostics().get("physics",{})
+	var row_by_id: Dictionary = {}
+	var terrain_rids: Dictionary = {}
+	var shard_rids: Dictionary = {}
+	for row: Dictionary in frame.get("shards",[]): row_by_id[int(row.id)] = row
+	for entry: Dictionary in runtime.bridge.terrain.values():
+		terrain_rids[int(entry.rid.get_id())] = true
+	for id: int in runtime.bridge.bodies:
+		var entry: Dictionary = runtime.bridge.bodies[id]
+		shard_rids[int(entry.rid.get_id())] = id
+	var sample: Dictionary = {"stage":label,"tick":f.tick(),"world_generation":frame.get("world_generation"),
+		"publication_sequence":frame.get("publication_sequence"),"physical_intervals":runtime.physical_intervals,
+		"physical_steps":runtime.physical_steps,"native_acks":runtime.native_pose_acknowledgements,
+		"held_reason":runtime.held_reason,"receipt":runtime.last_receipt.duplicate(true),"bodies":[]}
+	var pixels: PackedByteArray = f.host.image.get_data() if track_acid else PackedByteArray()
+	for body: Dictionary in physics.get("bodies",[]):
+		var id: int = int(body.id)
+		var row: Dictionary = row_by_id.get(id,{})
+		var rid: RID = runtime.bridge.bodies[id].rid
+		var transform: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var exact: bool = not row.is_empty() and row.get("owns_inventory",false) and body.get("active",false) \
+			and int(row.get("generation",-1))==int(body.generation) \
+			and int(row.get("body_generation",-1))==int(body.body_generation) \
+			and int(row.get("applied_physics_revision",-1))==int(body.geometry_revision) \
+			and int(row.get("geometry_revision",-1))==int(body.geometry_revision) \
+			and str(row.get("geometry_digest",""))==str(body.geometry_digest) \
+			and Vector2(float(row.get("position_x",INF)),float(row.get("position_y",INF))).distance_to(transform.origin)<0.001 \
+			and absf(wrapf(float(row.get("rotation",INF))-transform.get_rotation(),-PI,PI))<0.0001
+		f.expect(exact and PhysicsServer2D.body_get_space(rid)==runtime.bridge.space \
+			and PhysicsServer2D.body_get_mode(rid)==PhysicsServer2D.BODY_MODE_RIGID \
+			and PhysicsServer2D.body_get_collision_layer(rid)==1 and PhysicsServer2D.body_get_collision_mask(rid)==1 \
+			and int(body.shape_count)>0,"completed native owner matches enabled real Rapier geometry")
+		var key: String = "%d:%d:%d:%d:%d"%[int(frame.get("world_generation",0)),id,
+			int(body.generation),int(body.body_generation),int(body.geometry_revision)]
+		if not origins.has(key): origins[key]=transform.origin
+		travel[key]=maxf(float(travel.get(key,0.0)),Vector2(origins[key]).distance_to(transform.origin))
+		var contacts: Array[Dictionary] = []
+		var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(rid)
+		if direct!=null and exact:
+			for index: int in range(direct.get_contact_count()):
+				var other: RID = direct.get_contact_collider(index)
+				var other_id: int = int(other.get_id())
+				var kind: String = "other"
+				if terrain_rids.has(other_id):
+					kind="terrain"
+					terrain_contact=true
+				elif shard_rids.has(other_id) and int(shard_rids[other_id])!=id:
+					kind="shard"
+					shard_contact=true
+				contacts.append({"rid":other_id,"kind":kind,"shard_id":shard_rids.get(other_id,-1)})
+		var adjacent: int = 0
+		if track_acid and exact:
+			for cell: int in range(row.materials.size()):
+				if int(row.roles[cell])!=1 or int(row.materials[cell])!=Setup.WOOD: continue
+				var local := Vector2(float(cell%int(row.width))+0.5,floorf(float(cell)/float(row.width))+0.5)
+				var point := Vector2i((transform*local).floor())
+				for offset: Vector2i in NEIGHBOURS:
+					if _material_at(point+offset,pixels)==Setup.ACID:
+						adjacent+=1
+						break
+		acid_adjacent_samples+=int(adjacent>0)
+		sample.bodies.append({"identity":key,"rid":rid.get_id(),"geometry_digest":body.geometry_digest,
+			"pose_serial":row.get("pose_serial"),"structural":row.get("structural"),"pose":[transform.origin.x,transform.origin.y,transform.get_rotation()],
+			"velocity":[body.vx,body.vy,body.angular_velocity],"sleeping":body.sleeping,"shape_count":body.shape_count,
+			"contacts":contacts,"acid_adjacent_wood_cells":adjacent,"exact_identity":exact})
+	evidence.trace.append(sample)
+
+func _step(label: String) -> bool:
+	var target: int = f.tick()+1
+	if not f.expect(f.bench.step_once(),"ordinary paused Step admitted"): return false
+	if not await f.until(func(): return f.tick()>=target,"real native and Main physics interval completes"): return false
+	if not await f.pause(): return false
+	if not f.expect(f.tick()==target,"one completed semantic tick, no skipped or synthetic progression"): return false
+	_sample(label)
+	return f.failures.is_empty()
+
+func _stamp_acid(point: Vector2i) -> bool:
+	var material: int = _material_at(point,f.host.image.get_data())
+	if not f.expect(material in [0,Setup.ACID] and int(f.runtime().visible_target(point).get("owner",0))==0,
+		"Acid placement is on actual ordinary Empty/Acid, not an owned cell or Wood"): return false
+	var wood_before: int = f.material_count(Setup.WOOD)
+	var tick_before: int = f.tick()
+	f.bench._brush.value=0
+	if not f.expect(int(f.bench.applied.brush)==0 and f.bench.paint(point,Setup.ACID),
+		"ordinary radius-zero Acid brush admitted"): return false
+	await process_frame
+	if not await f.pause(): return false
+	evidence.acid_stamps.append({"stage":stage,"position":[point.x,point.y],"previous_material":material,
+		"tick_before":tick_before,"tick_after":f.tick(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD)})
+	return f.expect(f.tick()==tick_before and f.material_count(Setup.WOOD)==wood_before,
+		"Acid authoring itself did not overwrite or erase Wood")
+
+func _release(point: Vector2i,label: String) -> bool:
+	stage=label
+	var count_before: int = f.body_count()
+	var wood_before: int = f.material_count(Setup.WOOD)
+	var authored_before: int = _accounted("authored_destroyed",Setup.WOOD)
+	var start: int = f.tick()
+	for attempt: int in range(4):
+		if not await _stamp_acid(point): return false
+		for interval: int in range(40):
+			if not await _step(label): return false
+			if f.body_count()>count_before:
+				evidence.releases.append({"stage":label,"ticks":f.tick()-start,"bodies_before":count_before,
+					"bodies_after":f.body_count(),"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),
+					"authored_wood_debit_before":authored_before,"authored_wood_debit_after":_accounted("authored_destroyed",Setup.WOOD)})
+				return f.expect(f.material_count(Setup.WOOD)<wood_before and authored_before>=0 \
+					and _accounted("authored_destroyed",Setup.WOOD)==authored_before,
+					"natural Acid severance releases real native inventory without authored Wood deletion")
+	evidence.releases.append({"stage":label,"outcome":"release_not_established","ticks":f.tick()-start,
+		"wood_before":wood_before,"wood_after":f.material_count(Setup.WOOD),"bodies":f.body_count()})
+	return f.expect(false,"bounded Acid specimen did not establish release; not proof of lost collision")
+
+func _find_exposure() -> Dictionary:
+	var pixels: PackedByteArray = f.host.image.get_data()
+	for row: Dictionary in f.frame().get("shards",[]):
+		if not row.get("owns_inventory",false) or not row.get("has_body",false): continue
+		var transform := Transform2D(float(row.rotation),Vector2(float(row.position_x),float(row.position_y)))
+		for cell: int in range(row.materials.size()):
+			if int(row.roles[cell])!=1 or int(row.materials[cell])!=Setup.WOOD: continue
+			var local := Vector2(float(cell%int(row.width))+0.5,floorf(float(cell)/float(row.width))+0.5)
+			var point := Vector2i((transform*local).floor())
+			for offset: Vector2i in NEIGHBOURS:
+				var candidate: Vector2i = point+offset
+				if _material_at(candidate,pixels)==0 and int(f.runtime().visible_target(candidate).get("owner",0))==0:
+					return {"owner":int(row.id),"position":candidate,"cell":cell,"geometry_revision":row.geometry_revision}
+	return {}
+
+func _owned_wood(owner: int) -> int:
+	for row: Dictionary in f.frame().get("shards",[]):
+		if int(row.id)!=owner or not row.get("owns_inventory",false): continue
+		var count: int = 0
+		for cell: int in range(row.materials.size()):
+			if int(row.roles[cell])==1 and int(row.materials[cell])==Setup.WOOD: count+=1
+		return count
+	return -1
+
+func _post_separation() -> bool:
+	stage="post_separation_acid"
+	var candidate: Dictionary = _find_exposure()
+	if candidate.is_empty():
+		evidence.post_separation={"outcome":"exposure_not_established"}
+		return f.expect(false,"no actual accessible Wood/ordinary Empty boundary was found")
+	var owner: int = int(candidate.owner)
+	var wood_before: int = _owned_wood(owner)
+	var total_wood_before: int = f.material_count(Setup.WOOD)
+	var authored_before: int = _accounted("authored_destroyed",Setup.WOOD)
+	var exposure_before: int = acid_adjacent_samples
+	track_acid=true
+	if not await _stamp_acid(Vector2i(candidate.position)): return false
+	for interval: int in range(32):
+		if not await _step(stage): return false
+	track_acid=false
+	var exposed: int = acid_adjacent_samples-exposure_before
+	var wood_after: int = _owned_wood(owner)
+	var total_wood_after: int = f.material_count(Setup.WOOD)
+	evidence.post_separation={"candidate":candidate,"adjacent_completed_samples":exposed,
+		"owner_wood_before":wood_before,"owner_wood_after":wood_after,
+		"total_wood_before":total_wood_before,"total_wood_after":total_wood_after,
+		"authored_wood_before":authored_before,"authored_wood_after":_accounted("authored_destroyed",Setup.WOOD),
+		"outcome":"exposure_not_established" if exposed==0 else ("no_observed_owned_erosion" if wood_after==wood_before else "owner_inventory_changed_requires_lineage_review")}
+	# Finite non-erosion is not proof of collision loss or of a general material law.
+	# A separate explicit Cut confirms the existing native edit/rebuild control.
+	stage="authored_cut_control"
+	var target: Dictionary = f.moving_target(Setup.WOOD)
+	if not f.expect(not target.is_empty(),"remaining owned Wood has an exact displayed control target"): return false
+	var cut_before: int = f.material_count(Setup.WOOD)
+	var request: Dictionary = f.bench.object_shard_m4_action(target.position,"erase",f.runtime().visible_observation(),target)
+	if not f.expect(request.get("ok",false),"separate ordinary authored Cut control admitted"): return false
+	if not await f.until(func(): return f.bench.object_shard_m4_port.pending_count()==0,"Cut receipt completes"): return false
+	if not await f.pause(): return false
+	var receipt: Dictionary = f.bench.object_shard_m4_port.results.back().duplicate(true)
+	evidence.authored_cut_control={"source":target,"receipt":receipt,"wood_before":cut_before,"wood_after":f.material_count(Setup.WOOD)}
+	if not f.expect(receipt.get("outcome")=="Applied" and f.material_count(Setup.WOOD)==cut_before-1,
+		"actual authored control debits exactly one Wood; not Acid credit"): return false
+	return await _step(stage)
+
+func _run() -> void:
+	f=Fixture.new(self)
+	if await f.open("tower") and await _install():
+		if await _release(Vector2i(250,442),"lower_acid_neck"):
+			for interval: int in range(60):
+				if not await _step("lower_fall"): break
+			if f.failures.is_empty() and await _release(Vector2i(215,402),"upper_acid_neck"):
+				var base_intervals: int = int(f.runtime().physical_intervals)
+				var base_steps: int = int(f.runtime().physical_steps)
+				var base_acks: int = int(f.runtime().native_pose_acknowledgements)
+				for interval: int in range(120):
+					if not await _step("post_release_contacts"): break
+				evidence.completed_progress={"intervals":int(f.runtime().physical_intervals)-base_intervals,
+					"segments":int(f.runtime().physical_steps)-base_steps,"native_acks":int(f.runtime().native_pose_acknowledgements)-base_acks}
+				if f.failures.is_empty():
+					f.expect(evidence.completed_progress.intervals==120 and evidence.completed_progress.segments==480 \
+						and evidence.completed_progress.native_acks>0,"120 genuine completed post-release intervals and native pose receipts")
+					f.validate_physics()
+					await _post_separation()
+		if f.runtime()!=null and str(f.runtime().held_reason).is_empty():
+			evidence.inventory.after=await f.validate_quantity_ledger()
+	# These are separate observational gates; an unestablished contact opportunity
+	# is not diagnosed as a physics regression, and no authored Cut earns Acid credit.
+	evidence.travel_by_exact_geometry=travel
+	evidence.terrain_contact=terrain_contact
+	evidence.shard_contact=shard_contact
+	var motion: bool = false
+	for distance: float in travel.values(): motion=motion or distance>1.0
+	evidence.measured_motion=motion
+	evidence.physical_contact_disposition="observed" if terrain_contact and shard_contact and motion else "not_fully_established"
+	if f.host!=null:
+		f.validate_display()
+		evidence.final_diagnostics=f.diagnostics()
+		evidence.display=f.display_witness()
+	evidence.inventory_witnesses=f.inventory_witnesses
+	await f.close()
+	print(JSON.stringify({"schema":"objectshard-m4-acid-severance-investigation-v1",
+		"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"checks":f.checks,
+		"failures":f.failures,"evidence":evidence}))
+	quit(0 if f.failures.is_empty() and terrain_contact and shard_contact and motion else 1)
