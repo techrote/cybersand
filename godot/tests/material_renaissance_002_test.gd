@@ -125,7 +125,7 @@ func laboratory_material_witness(id: String, before: Dictionary, after: Dictiona
 func laboratory_authoring() -> bool:
 	if not await fresh(): return false
 	var ids: PackedInt32Array = worker.paint_materials()
-	check(ids.size()==166 and 0 in ids and 166 in ids and 10 not in ids,"all six laboratory IDs admitted by actual PAINT owner")
+	check(ids.size()==185 and 0 in ids and 166 in ids and 185 in ids and 10 not in ids,"current native PAINT roster retains all six laboratory IDs")
 	var pixels := PackedInt32Array()
 	for id: int in range(161,167): pixels.append_array(PackedInt32Array([32+(id-161)*5,80,id]))
 	if not check(editor.commit_cells(pixels,"Experimental material palette"),"ordinary PAINT admits all six experimental identities"): return false

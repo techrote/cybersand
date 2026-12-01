@@ -98,8 +98,8 @@ Runtime `3fe916bd` passes clean Linux and Windows native suites in
 [run 46563934533](https://github.com/techrote/cybersand/actions/runs/46563934533),
 including all 35 Linux scale cases and 24 Windows specimen cases. Its actual
 [graphical run 46563934638](https://github.com/techrote/cybersand/actions/runs/46563934638)
-passes 949 application checks, 2,484 recipe checks and twenty mature before/after
-frames. All ten windows complete. The [cloud qualification and cost record](cloud-qualification.md)
+passes 949 application checks, 2,484 recipe checks and twenty before/after
+frames across 512–4,096-tick growth windows. All ten windows complete. The [cloud qualification and cost record](cloud-qualification.md)
 owns exact counts, content-hash versus physical-continuation scope, active/rest
 timings, block wakeups, memory accounting and graphical limitations. The
 8192-wide active forest records 19.43 native ticks/s and p95 65.96ms before
@@ -153,7 +153,7 @@ local-read verification build; 176 woody checks; 102 colony checks; and 4,191
 fungal checks. The three pure planners pass 256,429, 85,287 and 197,870 checks.
 These are scoped native diagnostics. The World object was rebuilt from the
 frozen inputs; its supporting objects were retained from the prior cloud build.
-The later clean hosted build and mature application captures are recorded above; these local observations retain their narrower scope.
+The later clean hosted build and grown-stage application captures are recorded above; these local observations retain their narrower scope.
 
 The [woody evidence](woody-morphology.md) records six differentiated silhouettes,
 including a 521px Spire and 169px conifer, all fully asleep at the measured

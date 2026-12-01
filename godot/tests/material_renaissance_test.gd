@@ -151,8 +151,8 @@ func export_named_profiles(lab: Variant) -> bool:
 func mounted_authoring(policy: PackedInt32Array) -> bool:
 	if not await fresh(): return false
 	var material_ids: PackedInt32Array = worker.paint_materials()
-	check(material_ids.size()==166 and 0 in material_ids and 166 in material_ids and 10 not in material_ids,
-		"ordinary native PAINT exposes all166 valid slots, including eraser")
+	check(material_ids.size()==185 and 0 in material_ids and 166 in material_ids and 185 in material_ids and 10 not in material_ids,
+		"ordinary native PAINT exposes all 185 valid slots, including eraser")
 	var pixels := PackedInt32Array()
 	for id: int in range(132,161): pixels.append_array(PackedInt32Array([32+(id-132)*4,80,id]))
 	if not check(editor.commit_cells(pixels,"Renaissance palette"),"ordinary PAINT admits all29 new identities together"): return false

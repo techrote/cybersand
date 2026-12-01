@@ -90,7 +90,30 @@ up as Git blob `94ae957b847f681945a21f608b4f163aa5e8d143`. It contains original
 outcomes, source hashes, the measured facts and all seven native byte captures;
 raw logs are not product source files.
 
-## Application scope awaiting hosted execution
+## Retained hosted documentation failure
+
+Source `0902d9e86d05b1faadd399a7e6b628f8d0e76027` ran the documentation gate in
+[run 46567907054](https://github.com/techrote/cybersand/actions/runs/46567907054),
+job `142371418657`. Current documentation, receipt vectors, the source guard and
+shadow regeneration passed. The catalogue aggregate then ran **338 tests in
+615.482 seconds with one ERROR**:
+`test_exited_driver_with_inherited_pipes_is_refused_and_retired`.
+Its final descendant-retirement check raised `FileNotFoundError` while reading
+`/proc/63993/stat` after the helper had observed that path's existence. The
+standalone parity invocation and subsequent workflow gates did not execute.
+
+The narrow test-only correction treats that specific disappearance between
+existence and read as retirement. POSIX systems without procfs retain the
+existing `kill(0)` fallback; other read errors still fail. Production process
+ownership, timeouts, real driver/child/grandchild fixtures and their retirement
+assertions are unchanged. All four existing process-owner cases passed locally
+in 5.684 seconds after the correction. The original hosted log is retained;
+this local result does not turn the failed hosted attempt into a pass.
+The decoded original log has SHA-256
+`f5a3dcfb81fd4135fb66d7b7e389a29245c0994c762e79303e44e2db6d7a7d9c`
+and backup Git blob `7f5e82e11d4aac145e7d51b6196c4ce0c18607d5`.
+
+## Application qualification
 
 `tools/megaflora/qualify_catalogue_app.py` runs exactly thirteen current Godot
 scripts in eighteen processes. Workbench author/reopen pairs run at workers 1
@@ -106,4 +129,49 @@ SHA receipts, natural completion and script-error refusal remain mandatory.
 The four Workbench compatibility processes preserve their existing one-frame-per-
 second software-rendering cap; they are not performance probes. The primary
 Megaflora graphical evaluator remains separate. The runner received syntax and
-synthetic failure-path review locally; a local Godot pass is not claimed.
+synthetic failure-path review locally; a complete local eighteen-process
+application pass is not claimed.
+
+The first complete hosted attempt used source
+`6e146035535e89e12916b2348a5d4bf32b6929cb` in
+[run 46564569429](https://github.com/techrote/cybersand/actions/runs/46564569429),
+job `142360184420`. All eighteen processes completed naturally and the source
+receipt remained unchanged: **13 passed, 5 failed**. The original
+`megaflora-app-Linux-1` artifact is `15448052934`; its downloaded ZIP SHA-256 is
+`d2db215931eb8e66a513cf942ba198e2a8b89b7a8be800588505942b65db7af4`.
+The original logs and receipts are retained, including failures.
+
+| Failed process | Retained finding and correction scope |
+| --- | --- |
+| Materials Lab UI | Real Build + check failed because the probe still required the predecessor registry. The narrow `lab_native_probe.cpp` correction is included in `275029dcfe2e23a2c214de2cfc56d573b6d7f6af`. |
+| Material Renaissance | The current PAINT owner was incorrectly required to expose 166 valid IDs. Its live-roster assertion now requires 185, while the original 29-material authoring and growth controls remain unchanged. |
+| Material Renaissance 002 | The same obsolete live-roster count failed before the scene campaign. The current count is corrected to 185; the six-material authoring and predecessor-scoped census assertions remain intact. |
+| Material audition profile | The blanket input-count limit of fewer than 512 rejected the retained 894-rectangle capillary orchard. That recipe is byte-identical to #823. The corrected fixture checks input stamps against `Setup.MAX_STAMPS` and actual `Setup.rectangles` output against both `MAX_RUNS` and the compiled native rectangle capacity. |
+| PAINT native, four workers | The reported failure was `Stop reports truthful partial prefix`. The actual Stop receipt was not printed, so a completion-before-observation race remains a hypothesis. The one-worker process passed all 120 checks. Investigation and any correction must preserve truthful cancellation and complete recovery checks. |
+
+A separate local diagnostic did observe completion before Stop when main-thread
+observation was deliberately limited to five frames per second. It used the
+`0902d9e86d05b1faadd399a7e6b628f8d0e76027` GDScript base with a test-only overlay,
+headless Godot `4.7.2.stable.official.ed1daf0bf`, and the retained `6e146035` native
+library from artifact `15448052934`, SHA-256
+`1e06b74887dfc6135d417429d6f8593d4e738263ab5534aa74bb5ef0af26a421`.
+This demonstrates an allowed timing outcome; it does not establish the missing
+receipt's value in the original hosted failure.
+
+The corrected fixture requires exact status, operation identity, receipt data,
+native readback and restoration for either a cancelled partial operation or an
+operation that already completed. It also exercises a separate actual-native
+Executor cancellation after exactly one 4096-cell slice, verifies all 16384 cells
+including the untouched tail, and reverses the entire prefix. The full local
+one-worker/60-fps run passed 138 checks and observed a partial 8192-cell receipt;
+the four-worker/delayed-5-fps run passed 139 checks and observed a completed
+16384-cell receipt. Both deterministic cancellations reported exactly 4096
+applied cells. These are local diagnostic results with retained source/library
+hashes and logs; clean hosted Godot 4.7 graphical qualification remains required.
+
+The passed processes include all four Workbench author/reopen cases, both PAINT
+history cases, and the complete catalogue, appearance, Lab experiment, diagnostics,
+World and shapes fixtures. The corrections above do not change any of the 41
+pinned runtime inputs. Replacement hosted verification is pending; neither the
+first attempt nor local dependency-blocked Godot checks are recorded as a final
+application pass.

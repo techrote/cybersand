@@ -20,6 +20,10 @@ Both platforms pass woody/colony/fungal planners with 256,429 / 85,287 / 197,870
 
 Linux completes **35** scale cases and Windows **24** specimens. All 24 shared specimen `content_hash` values and all **47 woody PNGs** match across platforms. The benchmark content hash covers cellular material/state/temperature and coordinates, not the separate `World::physical_state_hash()` API. Within-platform replay receipts additionally verify that API after save/reload and 64 continuation ticks. Shared and colony/fungal tests cover ongoing growth; the woody-specific replay starts after maturity.
 
+The later functional checkpoint `275029dcfe2e23a2c214de2cfc56d573b6d7f6af` also passes both native jobs in [run 46567166586](https://github.com/techrote/cybersand/actions/runs/46567166586): 35 Linux cases and 24 Windows specimens, with no incomplete case. Its source receipts are clean. All 35 Linux cellular-content hashes equal the runtime checkpoint above; all 24 shared hashes agree across platforms. The 95 native include/source inputs are unchanged, and all 223 recorded native/tool inputs match across platforms after path normalization. The corrected nominal-tier and actual geometry fields are exact. This follow-up confirms the metadata correction and preserved outcomes; the timing table below retains the original `3fe916bd` measurement scope.
+
+Follow-up evidence artifacts: Linux **15448527679**, SHA-256 `49e210fab2ae5fd710280401cdabae53e5f5162106188243cca59bfb71df669e`; Windows **15448152986**, `7b6c530fb7bcd33cb8b2bb1850a3fe4cfae182c43f9a7828dad87ed8decd5eac`. Both downloaded ZIP digests were verified.
+
 ## Active growth and rest
 
 The table measures one-worker native `World::tick`, excluding setup, census, CSV output, captures and replay. Visit-positive tick rate includes every active material, including terrain and Water; it is not isolated growth-kernel cost. Whole-window p95 includes sleeping ticks.
@@ -71,4 +75,4 @@ Cloud graphical cadence is poor: forest **37.79 semantic ticks/s**, frame p50 **
 
 The [catalogue closure](catalogue-closure.md) separately owns source admission, compiled parity, current receipt identities and Materials Lab tests. Floating Fern is a stationary Water-supported surface mat, not drifting vegetation. The scene historically labelled Forest succession seeds every species at tick zero; it demonstrates mixed woodland development, not autonomous species replacement. Its visible label is now Mixed woodland. The burn beds differ in Water habitat and are comparison beds, not a strict matched experiment. These UI wording corrections do not change growth rules or recipes.
 
-Its eighteen-process application campaign retains full author/reopen modes and original failures. Only the inherited Workbench compatibility fixture uses a one-frame-per-second capture allowance; the landscape campaign is uncapped.
+The eighteen-process catalogue application campaign retains full author/reopen modes and original failures. Only the inherited Workbench compatibility fixture uses a one-frame-per-second capture allowance; the landscape campaign is uncapped.
