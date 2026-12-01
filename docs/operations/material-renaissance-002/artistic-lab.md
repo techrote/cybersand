@@ -391,6 +391,58 @@ Before/after pictures also do not establish comfortable manual painting,
 smooth animation or physical Windows acceptance. No new production
 promotion follows from this graphical pass.
 
+### Original and independently relocated Windows gallery
+
+The same source subsequently completed
+[Windows job 142335527230](https://github.com/techrote/cybersand/actions/runs/46552888724/job/142335527230).
+Both the original candidate and the independently extracted, relocated evaluator
+passed all six gallery scenes with 234 checks each, accompanied by their
+source-bound 605-check successor RAMCACHE receipts. The actual Windows DLL is
+`8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e`.
+Both used pinned Godot 4.7 Compatibility with the ANGLE driver and the same
+console executable SHA256
+`d8055fb8c7e7f5010d7439ec69be051554055dae55a265f8647bd7301c34161c`.
+
+The final
+[Windows evidence artifact](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15446412173)
+has ZIP SHA256
+`f75c4fe10d14d7860bc729553ba81f03aea38e509a33b5726389ae00c7e9efff`.
+After another local executor loss, a
+[separate read-only hosted audit](https://github.com/techrote/cybersand/actions/runs/46563715133)
+authenticated that original archive and replayed the stricter receipt guards.
+It ran 39 synthetic Python checks and read original evidence; it did not
+compile or execute a new simulation. The
+[independent Windows gallery review](evidence/76d8433-windows-gallery-review.json)
+retains the source/engine/command identities, all fourteen authored transitions,
+all twelve scene witnesses and all twenty-four frame publication records.
+
+Crystal's original Windows capture has 13,575 Quartz plus 15,465 solution at
+tick 1,035. The relocated capture has 13,535 plus 15,505 at tick 1,033.
+The different pause ticks are recorded; these two final snapshots are not
+claimed to be the same simulation instant. Both conserve 29,040 tracked bath
+cells and leave the unseeded bath unchanged. In both Windows executions the
+Foam bowl has 7,449 Oil plus 1,455 Cured Resin, and the Conservatory rows contain
+313 fed and 261 unfed flora cells with exactly three Feed converted to Waste.
+
+The original Windows
+[Memory before](evidence/windows-76d8433-mr002-remembering-arbor-before.png)
+and [after](evidence/windows-76d8433-mr002-remembering-arbor.png)
+PNGs were reconstructed from bounded chunks emitted by the authenticated audit.
+Their complete bytes, SHA256, PNG dimensions and generation/upload metadata
+were checked before direct visual inspection. At generation ten, tick zero's
+purple arbor becomes an amber route history by tick 1,036; inhibited and
+unreached tips remain distinct, with the ordinary Synaptech strip providing a
+contrasting cyan signal. The two files are unmodified 1600×900 Workbench
+framebuffers.
+
+These are the two Windows images directly visually inspected in this artistic
+review; the other Windows and relocated frames were authenticated and checked
+through their records. All twelve Linux originals were separately inspected.
+Hosted graphical success does not establish physical TITAN RTX appearance,
+1920×1080 performance or comfortable manual interaction. The five optional
+valve exports remain outside these six built-in scene executions and retain
+their explicit full-Workbench-load **NOT_OBSERVED** status.
+
 ### Revised-source authored-gallery costs
 
 The same source's

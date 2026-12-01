@@ -3,8 +3,8 @@ title: Material Renaissance 002 living and programmable laboratory
 document-kind: guide
 canonical-for: [material-renaissance-002-living-laboratory]
 status: Current
-scope: Draft/HOLD experimental boundary construction, persistent pulse memory and paid resource transport; local native evidence and gallery controls
-last-reviewed: 2026-11-30
+scope: Draft/HOLD experimental boundary construction, persistent pulse memory and paid resource transport; local development, source-bound hosted qualification and gallery controls
+last-reviewed: 2026-12-01
 related-documents: [../../systems/material-renaissance-living.md, ../material-renaissance/exotic-materials.md]
 ---
 
@@ -14,9 +14,9 @@ related-documents: [../../systems/material-renaissance-living.md, ../material-re
 the qualified #813 material families. Predecessor living kernels are unchanged;
 one additive signal-source predicate lets Synaptech observe active Memory Mesh
 through its own existing receiver law. New interactions can affect existing
-compact cell state only when a new primitive is actually present. Local native qualification
-below is distinct from integrated source qualification, Windows packaging and
-physical owner acceptance.
+compact cell state only when a new primitive is actually present. The local
+development results below remain separate from the source-bound hosted record
+at the end of this guide and physical owner acceptance.
 
 The new family is one `RuleKernel::LivingLaboratory` case in
 [material_renaissance002_living.inc](../../../native/src/material_renaissance002_living.inc).
@@ -30,7 +30,7 @@ physical continuation.
 
 | Experiment | Implemented mechanism and recipe | Cost and containment | Disposition |
 |---|---|---|---|
-| Edge Weaver, ID 164 | One finite moving tip follows exposed old hard surfaces and leaves permanent Scar Tissue. Paint a one-cell dab above Glass, Metal, Concrete or other supported old hard material. | At most one extension per four-tick contact opportunity; one growth unit per added cell; initial budget 96; no path allocation. It cannot use its own scar as substrate. | **CANDIDATE**: native behavior and containment witnessed; integrated/owner qualification remains. |
+| Edge Weaver, ID 164 | One finite moving tip follows exposed old hard surfaces and leaves permanent Scar Tissue. Paint a one-cell dab above Glass, Metal, Concrete or other supported old hard material. | At most one extension per four-tick contact opportunity; one growth unit per added cell; initial budget 96; no path allocation. It cannot use its own scar as substrate. | **CANDIDATE**: native behavior and containment witnessed; hosted qualification is recorded below and owner interaction review remains. |
 | Memory Mesh, ID 165 | A real Spark, Pulse Cell, charged conductor or Synaptech wave launches a one-shot excitation front. Each reached cell retains a compact amber record. A local Inhibitor erases it; another signal can then record again. | One short excitation per cell between explicit resets; no self-rearming loop. Latched cells sleep. Receptive neighboring Synaptech reads the active signal through its own inhibition and refractory checks. | **CANDIDATE**: persistent signal history with native save/restore continuation; no general logic truth-table claim. |
 | Nutrient Vein, ID 166 | One Nano Feed pellet becomes a finite packet that travels through a drawn conduit, then pays to restart an exhausted Branchite, flora or Edge Weaver cell. | One resource unit lost per cardinal hop; donation is debited plus one transfer unit; closed loops expire. Blocked packets sleep. | **CANDIDATE**: macro-legible paid delivery; routing is deliberately local and directional. |
 | Memory-controlled boundary construction | Memory Mesh adjacent to a tip holds it until the mesh records a real pulse. The released tip deposits a finite visible coating. | The gate neither creates growth budget nor runs a scene script. Inhibitor remains an independent construction stop. | **GALLERY**: functioning multi-material composition. |
@@ -41,8 +41,8 @@ physical continuation.
 
 The three new identities are mechanisms, rather than renamed flora. The most
 useful discovery is that an authored static material path can carry a finite
-resource packet or remember a signal history using the existing two state
-bytes. The owner can draw the apparatus and then watch ordinary native material
+resource packet or remember a signal history using the existing compact state
+fields. The owner can draw the apparatus and then watch ordinary native material
 rules operate it.
 
 ## Compact state and exact local laws
@@ -69,7 +69,7 @@ Synaptech or Memory Mesh; and charged Metal or Conductive Granules. Excitation
 decrements on the existing two-tick lifecycle lane. Neighboring Synaptech reads
 that active phase through its own receiver predicate, honoring its own
 Inhibitor, refractory, mask and lifecycle checks. Mesh never writes another
-material's excitation byte directly.
+material's excitation field directly.
 Once excitation ends, the remembered bit remains and the cell rests. A loop
 cannot generate another excitation until local Inhibitor contact clears its
 memory. The native presentation projection distinguishes unrecorded, remembered
@@ -345,3 +345,86 @@ owner-authored junction preferences, and whether boundary coating should gain
 a distinct finite repair rule. Do not turn those questions into an automatic
 catalogue expansion. A new truth table, global route finder or continuous free
 resource source would require a separate bounded mechanism and evidence.
+
+## Hosted qualification closure — 2026-12-01
+
+The following record binds executed source
+`76d8433f4cb49c8ea0702c97638c51df51d185d1`, tree
+`af08632cf8cbc760dea72b4b1861e58dbe1800e1`, and qualification
+[run 46552888724](https://github.com/techrote/cybersand/actions/runs/46552888724).
+Later documentation and receipt-verifier changes do not change that executed
+source identity. All earlier local observations and failed attempts above remain
+part of the record.
+
+The hosted GCC 13 ordinary and ASan/UBSan runs each passed **774 assertions** in
+the living laboratory suite. Both reported four requested **and four observed**
+workers, followed by **128 exact continuation ticks**. The earlier local **788**
+count includes optional capture checks; hosted execution omitted those capture
+checks without removing the native behavior or continuation checks. The source
+job passed all six normal and all six sanitized native suites plus the 33
+delivery guards present in the executed source. Its retained build/execution
+receipts and logs were authenticated, but that source artifact does not retain
+the Linux standalone executables for an independent binary-byte rehash.
+
+The native [PrecisionStorage definition](../../../native/include/cybersand/precision_storage.hpp)
+is byte-identical to #813: the existing eight-byte carrier contains a 16-bit
+`state_a` field and an 8-bit `state_b` field. This mission did not widen it.
+
+The causal living observations agree in both hosted modes: 71 scar cells at
+potential 97 and zero resting visits; an 80-cell remembered signal path with
+receiver-owned Synaptech output; 128 paid construction cells with 29 resource
+units left; and one packet's potential falling from 97 to 52 while producing
+52 Coral cells. These are native fixture results, not target-machine throughput
+claims. See the [native review](evidence/76d-native-independent-review.json).
+
+The actual Windows native suite also passed all six tests. Its living test
+passed **774 assertions**, again observing four workers and 128 continuation
+ticks. A later [read-only hosted audit](https://github.com/techrote/cybersand/actions/runs/46563715133)
+rehashed the six Windows executables, build and execution receipts, installed
+DLL, all 2,775 delivered source inputs and the complete 25,988-file owner ZIP
+inventory. It executed no native binary, Godot process or benchmark. Its separate
+39-method hardened receipt-guard replay preserves the original executed source.
+See the [Windows continuation review](evidence/76d-windows-living-continuation-review.json)
+and [owner ZIP custody record](evidence/76d-windows-owner-independent-review.json).
+
+| Actual execution | Successor RAMCACHE | Inherited RAMCACHE | Native runtime SHA256 |
+|---|---|---|---|
+| Linux headless campaign | 605 checks | 391 checks | `50bd6d57b38b1db6ab570443d3e8c44601afb0ce9e6792695644da0fad2e5f50` |
+| Linux graphical campaign | 605 checks | 391 checks | Same Linux runtime |
+| Windows original graphical campaign | 605 checks | 391 checks | `8cea07e2bfc1e9232b8317f388e56192b60857cbc1afd0b3be2059d9dcbbff0e` |
+| Windows separately extracted Renaissance campaign | 605 checks | 391 checks | Same Windows runtime |
+
+Every successor RAMCACHE process itself is headless. The parent campaign's
+“graphical” designation does not turn this probe into GPU evidence. Each probe
+retains the exact **HOT → HOT → HOT → WARM → CONTINUATION** sequence with one
+configured native worker, a new native handle for WARM reconstruction, and
+32 resumed ticks against an independent owner that was never restored. At
+retention tick 17, the occupied Wick pore, Foam cure age, spent Weaver budget,
+latched memory and travelling nutrient packet are all read from real native
+compact state. At tick 49, resumed and uninterrupted full capsules are byte
+identical, with digest
+`a969d581dba4401c6d500ca8c0ad8dc08239bc5b05a4a650cafb8f3dd831d79b`.
+The inherited 391-check probe remains separate and retains its original
+simulation-worker/Main ownership and handoff-ticket coverage. Neither probe
+claims Godot four-worker parity; the observed-four-worker claim above belongs
+to the standalone native suite.
+
+The [Linux RAMCACHE review](evidence/76d-linux-ramcache-independent-review.json)
+and [Windows continuation review](evidence/76d-windows-living-continuation-review.json) bind actual process logs, source/helper hashes,
+runtime identity, retained Store files and continuation observations. These
+results qualify exact-source continuation. Ordinary Save/reopen qualifies the
+authored start; it does not save evolving compact state. Append-only material
+IDs retain their meanings, while the unchanged native policy decoder still
+refuses mismatched catalogue/capability fingerprints. Automatic cross-version
+saved-start migration is unestablished; the expected refusal of an untouched
+#813 policy is source-derived, not a performed historical reopen. See the
+[saved-policy scope review](evidence/saved-start-policy-scope-review.json).
+
+All three identities remain **CANDIDATE**, with their authored compositions
+retained as **GALLERY**. The evaluator retains **HOLD_FOR_TAIL_REVIEW** and remains **Draft/HOLD**
+pending the separate performance review and the owner's physical Windows 11 /
+Ryzen 5 5600X / TITAN RTX / 1920×1080 evaluation. Hosted
+Windows Server execution does not establish that machine's frame pacing,
+interaction quality or acceptance. The optional cut-and-reconnect investigation
+never reached probe execution because its scratch import was terminated; it
+adds no successful behavior or continuation claim to this record.
