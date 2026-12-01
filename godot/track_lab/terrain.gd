@@ -1,7 +1,7 @@
 extends RefCounted
 ## Deterministic static proving ground. No cell or terramechanics authority.
 const MATERIALS: Dictionary = {"rock": 0.90, "gravel": 0.65, "sand": 0.50, "mud": 0.28, "snow": 0.32, "clay": 0.52, "wet_sediment": 0.22}
-const COURSES: Array[String] = ["flat", "gentle_slope", "steep_slope", "step", "ditch", "ridge", "rubble", "bumps", "ledge", "drop", "wall", "wide_gap"]
+const COURSES: Array[String] = ["flat", "gentle_slope", "steep_slope", "stairs", "step", "ditch", "ridge", "rubble", "bumps", "ledge", "small_drop", "drop", "wall", "wide_gap"]
 
 static func definition(id: String) -> Dictionary:
 	var result: Dictionary = {"id": id, "spawn": Vector2(80, 140), "goal_x": 420.0, "floor_y": 180.0, "polygons": [], "expected": "traversal", "seed": 1001}
@@ -16,10 +16,11 @@ static func definition(id: String) -> Dictionary:
 		shapes.append(_rect(206, 180, 16, 180))
 		shapes.append(_rect(248, 180, 2400, 180))
 		shapes.append(_rect(180, 260, 68, 100))
-	elif id == "drop":
-		shapes.append(_rect(-500, 120, 700, 240))
+	elif id in ["small_drop","drop"]:
+		var top: float = 156.0 if id == "small_drop" else 120.0
+		shapes.append(_rect(-500, top, 700, 360-top))
 		shapes.append(_rect(200, 180, 2400, 180))
-		result.spawn = Vector2(80, 80)
+		result.spawn = Vector2(80, top-40)
 	else:
 		shapes.append(_rect(-500, 180, 3500, 180))
 		match id:
@@ -29,6 +30,9 @@ static func definition(id: String) -> Dictionary:
 				shapes.append(_rect(360, 180-rise, 2100, rise))
 				result["slope_degrees"] = rad_to_deg(atan2(rise, 200.0))
 				if id == "steep_slope": result.expected = "bounded_engine_limited_challenge"
+			"stairs":
+				for index: int in range(6): shapes.append(_rect(180+index*30,176-index*4,30,4+index*4))
+				shapes.append(_rect(360,156,2100,24))
 			"step":
 				shapes.append(_rect(180,172,80,8))
 				shapes.append(_rect(260,164,80,16))

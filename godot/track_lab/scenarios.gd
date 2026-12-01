@@ -21,7 +21,7 @@ static func cases(suite: String = "full") -> Array[Dictionary]:
 		trial.damage = damage
 		trial.damage_tick = 300
 		result.append(trial)
-	for tuning: Dictionary in [{"id":"soft_spring","spring_rate":66.0},{"id":"stiff_spring","spring_rate":176.0},{"id":"low_damping","damping":8.0},{"id":"high_damping","damping":28.8},{"id":"short_travel","travel":5.0},{"id":"long_travel","travel":15.0}]:
+	for tuning: Dictionary in [{"id":"soft_spring","spring_rate":66.0},{"id":"stiff_spring","spring_rate":176.0},{"id":"low_damping","damping":8.0},{"id":"high_damping","damping":28.8},{"id":"short_travel","travel":5.0,"rest_length":3.5},{"id":"long_travel","travel":15.0}]:
 		var trial: Dictionary = _case(str(tuning.id),"bumps","drive",900)
 		trial.overrides = tuning.duplicate()
 		trial.overrides.erase("id")

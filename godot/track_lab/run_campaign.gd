@@ -81,8 +81,8 @@ func _experiment(architecture: String, scenario: Dictionary) -> Dictionary:
 		aggregate.solver_contacts_max = maxi(aggregate.solver_contacts_max,int(last.solver_contact_points))
 		aggregate.sleeping_bodies_max = maxi(aggregate.sleeping_bodies_max,int(last.sleeping_bodies))
 		var diag: Dictionary = last.diagnostics
-		aggregate.joint_gap_max = maxf(aggregate.joint_gap_max,float(diag.get("max_anchor_error",diag.get("max_joint_error",0.0))))
-		aggregate.derailment_ticks += int(bool(diag.get("derailed",false)))
+		aggregate.joint_gap_max = maxf(aggregate.joint_gap_max,float(diag.get("maximum_anchor_error",diag.get("max_anchor_error",diag.get("max_joint_error",0.0)))))
+		aggregate.derailment_ticks += int(bool(diag.get("derailed",false)) or int(diag.get("wheel_outside_loop_count",0)) > 0)
 		if clear_tick < 0 and position.x >= float(fixture.course.goal_x): clear_tick = tick+1
 		mechanics.append(float(last.mechanics_us))
 		solver.append(float(last.solver_us))

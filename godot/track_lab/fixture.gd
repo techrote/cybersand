@@ -37,6 +37,7 @@ func configure(architecture_id: String, course_id: String, material_id: String =
 	for key: Variant in overrides: cfg[key] = overrides[key]
 	for key: String in ["mass_total","radius","rest_length","travel","spring_rate","damping","gravity","max_speed","max_force","max_power","terrain_mu"]:
 		if not is_finite(float(cfg[key])) or float(cfg[key]) <= 0.0: return ERR_INVALID_PARAMETER
+	if float(cfg.rest_length) > float(cfg.travel): return ERR_INVALID_PARAMETER
 	if int(cfg.wheel_count) < 2 or int(cfg.wheel_count) > 8: return ERR_INVALID_PARAMETER
 	course = Terrain.definition(course_id)
 	if cfg.has("spawn"): course.spawn = cfg.spawn
@@ -69,6 +70,9 @@ func configure(architecture_id: String, course_id: String, material_id: String =
 	if script == null: return ERR_CANT_OPEN
 	model = script.new()
 	model.configure(self,chassis,cfg.duplicate(true))
+	if not str(model.diagnostics().get("fault","")).is_empty():
+		failure = str(model.diagnostics().fault)
+		return ERR_INVALID_DATA
 	assembly = [chassis]
 	assembly.append_array(model.bodies())
 	var sizes := PackedVector2Array()
@@ -125,7 +129,7 @@ func advance(command: Dictionary) -> Dictionary:
 		total_load += load_value
 		slip_sum += absf(float(row.get("slip",0.0)))
 		traction += absf(float(row.get("traction_requested",0.0)))
-		var travel: float = float(row.get("suspension_fraction",row.get("compression_ratio",1.0-clampf(float(row.get("extension",cfg.travel))/float(cfg.travel),0.0,1.0))))
+		var travel: float = float(row.get("suspension_fraction",row.get("compression_ratio",1.0-clampf(float(row.get("extension",row.get("suspension_extension",cfg.travel)))/float(cfg.travel),0.0,1.0))))
 		travel_sum += travel
 		saturated += int(bool(row.get("saturation",travel >= 0.98)))
 	if max_speed > 1500.0 or max_angular > 500.0: failure = "bounded_motion_exceeded"
@@ -142,6 +146,10 @@ func advance(command: Dictionary) -> Dictionary:
 		"flush_us":bridge.last_flush_time_ms()*1000.0,"total_tick_us":Time.get_ticks_usec()-start,
 		"max_body_speed":max_speed,"max_body_angular_speed":max_angular,
 		"diagnostics":model.diagnostics(),"fault":failure}
+	latest.total_tick_us = Time.get_ticks_usec()-start
+	if not str(latest.diagnostics.get("fault","")).is_empty():
+		failure = str(latest.diagnostics.fault)
+		latest.fault = failure
 	return latest
 
 func disturb(impulse: Vector2, spin: float = 0.0) -> void:
