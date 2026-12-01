@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [experiment/material-renaissance-002-crystal-valve]
+    paths:
+      - 'tools/material_renaissance_002/experiments/crystal_valve_probe.cpp'
+      - 'tools/material_renaissance_002/experiments/crystal_valve_review.py'
+      - 'native/**'
+      - 'godot/native_extension/**'
 permissions:
   contents: read
 concurrency:

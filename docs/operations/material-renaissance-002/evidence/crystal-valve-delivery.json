@@ -5,36 +5,36 @@
   "presets_and_load_instructions": [
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-unseeded.json",
-      "git_blob": "f45f050ff47c200c0078e7b0ba7317d53e77aab8",
+      "git_blob": "5fea6527bcb1c8d68d5d85ebc4d52c6a14f4caef",
       "label": "mr002-valve-narrow-unseeded"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-seeded.json",
-      "git_blob": "8412c9c1943736600c044c987d374881c25a9bdd",
+      "git_blob": "7f4b678e3ba7ffdcb981d226f0acad69acec935a",
       "label": "mr002-valve-narrow-seeded"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-unseeded.json",
-      "git_blob": "534cd5dd7f20f0239f4ab70c8954e99f00e4725d",
+      "git_blob": "2d5c7e49cbf5674bccfccbac54cd383a7cd38860",
       "label": "mr002-valve-wide-unseeded"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-seeded.json",
-      "git_blob": "3c40aa432737519a2bd289112e4150b6143a1b68",
+      "git_blob": "1d4dd5e0a21934287e1f0a19c4afa1cfcfbe1f25",
       "label": "mr002-valve-wide-seeded"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-presealed.json",
-      "git_blob": "70d09229438800544b6cf713afcd52aa6dacfd19",
+      "git_blob": "76131c1176923e7b099611c8c3a9c3fe18f21fea",
       "label": "mr002-valve-narrow-presealed"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/README.md",
-      "git_blob": "d257fdcbfe3678b134d93913632bbd342ca529ff"
+      "git_blob": "94ef66431be04feb9c4c920b17b7201adff50e29"
     },
     {
       "path": "fixtures/material_renaissance002/artistic/crystal-valve/setup-validation.json",
-      "git_blob": "cfc4749cdfff9d97720d19617eab03db8ef175e8"
+      "git_blob": "91307a4edf13c42945b91b6fd8e03d599a55b638"
     }
   ],
   "native_diagnostic_visuals": [
@@ -95,5 +95,7 @@
     }
   ],
   "validation_scope": "Exact ordinary Setup-v2 root/schema review and byte-for-byte comparison of all five 512x512 initial material planes to both hosted native repeats; actual Workbench load remains unexecuted.",
-  "owner_load_route": "Normal Windows APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-<label>.json; Paint starting-map name field and Load start; no application source edits."
+  "owner_load_route": "Normal Windows APPDATA/Godot/app_userdata/Cyber Sand Reference Sandbox/workbench/setup-<label>.json; Paint starting-map name field and Load start; no application source edits.",
+  "supersedes_delivery_blob": "be6341b657a9f06e705859674c5b827cc4ff24ed",
+  "policy_correction": "Copied actual source76d ordinary saved70-word native default envelope verbatim; obsolete[1] was shape-only and would be refused by native admission. Original published6431 commit retained; full exported presets remain Workbench-load-unexecuted."
 }

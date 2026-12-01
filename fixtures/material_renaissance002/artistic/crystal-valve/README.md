@@ -12,6 +12,25 @@ compared byte for byte with both observed tick-zero planes. This proves the
 authored geometry, not an observed Workbench launch or an identical application
 timing trace.
 
+## Export correction and policy custody
+
+The first source-reviewed export at experimental commit
+`6431b7f165994615fcb373fdc2b9cb861f497c0d` used the schema-only policy
+placeholder `[1]`. Native admission requires a complete source-bound envelope,
+so those five files would be refused on Load. This was caught by source review
+before owner use; their original objects remain recorded in the validation
+receipt. No loader or native validation rule was relaxed.
+
+The corrected files copy the complete 70-word default policy verbatim from an
+actual ordinary authored Save/reopen at source
+`76d8433f4cb49c8ea0702c97638c51df51d185d1`. Both headless and graphical saved
+files have SHA256
+`f3f20ac715c991325b558e853cb3ff315e2d34a539cd444f7860a422e12ca427`
+in [Linux artifact 15443153742](https://github.com/techrote/cybersand/actions/runs/46552888724/artifacts/15443153742).
+Only the policy field changed; every exported starting material plane remains
+identical to its observed native control. The complete five presets still need
+an actual Workbench load observation.
+
 ## Load in the Windows evaluator
 
 Use a Material Renaissance 002 evaluator containing Crystal Solution (ID 161).
