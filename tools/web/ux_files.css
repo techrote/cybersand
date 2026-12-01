@@ -1,0 +1,20 @@
+/* Scoped browser LAB transport controls; desktop Godot controls are unchanged. */
+.cyux-files { min-width: 0; }
+.cyux-files p { overflow-wrap: anywhere; line-height: 1.45; }
+.cyux-files h3, .cyux-files h4 { margin: 0.8em 0 0.35em; }
+.cyux-files-drop { border: 1px dashed #7196a1; border-radius: 0.5rem; padding: 0.65rem; }
+.cyux-files-drop:focus-visible { outline: 3px solid #a4e8ff; outline-offset: 3px; }
+.cyux-files-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cyux-files-staged { font-weight: 600; }
+.cyux-files-transfer { min-height: 2.8em; }
+.cyux-files-confirm { box-sizing: border-box; color: #eaf4f5; background: #12252c;
+  border: 1px solid #819da8; border-radius: 0.75rem; width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem); padding: 1.25rem; overflow: auto;
+  font: 1rem/1.5 system-ui, sans-serif; }
+.cyux-files-confirm h2 { font-size: 1.2rem; margin-top: 0; }
+.cyux-files-confirm p { overflow-wrap: anywhere; }
+.cyux-files-confirm::backdrop { background: rgb(0 0 0 / 65%); }
+.cyux-files-confirm button, .cyux-files button { color: #f1f8fa; background: #23404b;
+  border: 1px solid #78949f; border-radius: 0.3rem; padding: 0.5rem 0.65rem; font: inherit; }
+.cyux-files-confirm button:disabled, .cyux-files button:disabled { opacity: 0.55; }
+.cyux-files-confirm button:focus-visible, .cyux-files button:focus-visible { outline: 3px solid #a4e8ff; outline-offset: 2px; }

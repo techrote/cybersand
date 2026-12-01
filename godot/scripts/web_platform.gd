@@ -103,28 +103,51 @@ const BRIDGE_SCRIPT := """
     const request = api.pending;
     if (!request) return;
     api.pending = null; request.element.remove();
+    if (request.cancelOffer) request.cancelOffer();
     api.failed('File selection cancelled.');
   };
   api.chooseFile = (accept, maximum) => {
     if (api.pending) return false;
     const element = document.createElement('input');
     element.type = 'file'; element.accept = accept; element.style.display = 'none';
-    const request = {id: ++api.sequence, element}; api.pending = request;
-    const finish = () => { if (api.pending !== request) return false; api.pending = null; element.remove(); return true; };
-    element.addEventListener('cancel', () => { if (finish()) api.failed('File selection cancelled.'); });
-    element.addEventListener('change', async () => {
-      const file = element.files && element.files[0];
+    const request = {id: ++api.sequence, element, reading: false}; api.pending = request;
+    const finish = () => {
+      if (api.pending !== request) return false;
+      api.pending = null; element.remove();
+      if (request.cancelOffer) request.cancelOffer();
+      return true;
+    };
+    const cancel = () => { if (finish()) api.failed('File selection cancelled.'); };
+    const readSelected = async file => {
+      if (api.pending !== request || request.reading) return;
       if (!file) { if (finish()) api.failed('No file selected.'); return; }
       if (file.size > maximum) { if (finish()) api.failed('Selected file exceeds the ' + maximum + ' byte limit.'); return; }
+      request.reading = true;
       try {
         const bytes = await file.arrayBuffer();
         if (bytes.byteLength > maximum) throw new Error('Selected file exceeds the import limit.');
         if (finish()) api.imported(file.name, bytes);
       } catch (error) { if (finish()) api.failed('Could not read selected file: ' + String(error)); }
-    });
+    };
+    element.addEventListener('cancel', cancel);
+    element.addEventListener('change', () => readSelected(element.files && element.files[0]));
+    // Optional browser UX LAB: a dropped file is only offered after the user
+    // selects the ordinary application importer, then confirms that operation.
+    // The same owner fence and existing validators receive the original bytes.
+    try {
+      const offered = window.CyberSandUXFiles?.offerForImport({accept, maximum, onFile: readSelected, onCancel: cancel});
+      if (offered) { request.cancelOffer = offered.cancel; return true; }
+    } catch (error) { if (finish()) api.failed('Could not prepare selected import: ' + String(error)); return true; }
     document.body.appendChild(element); element.click(); return true;
   };
-  api.publish = (json) => { window.cybersand = JSON.parse(json); };
+  api.publish = (json) => {
+    window.cybersand = JSON.parse(json);
+    window.CyberSandUXFiles?.observe?.(window.cybersand);
+    window.CyberSandUX?.observe?.(window.cybersand);
+  };
+  api.downloadRequested = (name, bytes) => {
+    window.CyberSandUXFiles?.downloadRequested?.(name, bytes);
+  };
   window.CyberSandPlatform = api;
   api.refreshStorage();
 })();
@@ -387,6 +410,9 @@ func download_bytes(data: PackedByteArray, filename: String, mime: String = "app
 	if filename.is_empty() or filename != filename.get_file() or data.size() > MAX_IMPORT_BYTES:
 		return ERR_INVALID_PARAMETER
 	JavaScriptBridge.download_buffer(data, filename, mime)
+	# This is a request receipt only. The page cannot attest that a download was
+	# accepted, completed or durably stored by the browser or operating system.
+	if _bridge != null: _bridge.downloadRequested(filename, data.size())
 	return OK
 
 
@@ -516,6 +542,13 @@ func _publish_snapshot() -> void:
 			if view is Control:
 				var box: Rect2 = view.get_global_rect()
 				state["world_view_rect"] = [box.position.x,box.position.y,box.size.x,box.size.y]
+		# Read-only camera values let browser UX qualification distinguish a pan
+		# or zoom from merely delivered input. No command or native state is exposed.
+		if _test_mode and properties.has("camera_origin") and properties.has("current_view_size"):
+			var observed_origin: Variant = scene.get("camera_origin")
+			var observed_size: Variant = scene.get("current_view_size")
+			if (observed_origin is Vector2 or observed_origin is Vector2i) and (observed_size is Vector2 or observed_size is Vector2i):
+				state["camera"] = {"origin":[observed_origin.x,observed_origin.y], "size":[observed_size.x,observed_size.y]}
 		if properties.has("latest_snapshot"):
 			var snapshot: Variant = scene.get("latest_snapshot")
 			if snapshot != null:
