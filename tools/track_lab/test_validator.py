@@ -79,6 +79,21 @@ class ValidatorTests(unittest.TestCase):
                 with self.assertRaises((RuntimeError,ValueError)):
                     qualify.marker(path,"DONE")
 
+    def test_declared_bootstrap_is_hashed_but_import_cache_is_not(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative, content in runtime.BOOTSTRAP.items():
+                path = root/relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            manifest = {"files_sha256":runtime.project_hashes(root)}
+            self.assertEqual(set(manifest["files_sha256"]), set(runtime.BOOTSTRAP))
+            (root/".godot/global_script_class_cache.cfg").write_text("generated",encoding="utf-8")
+            runtime.verify_stage(root,manifest)
+            (root/".godot/extension_list.cfg").write_text("changed",encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                runtime.verify_stage(root,manifest)
+
     def test_source_drift_refused(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

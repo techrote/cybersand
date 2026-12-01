@@ -185,7 +185,7 @@ def main():
         rt.write_json(output / "project-manifest.json", staged)
         report["project_manifest_sha256"] = rt.sha256(output / "project-manifest.json")
         env = {"TRACK_LAB_SOURCE_SHA": args.source, "GODOT_SILENCE_ROOT_WARNING": "1"}
-        rt.run([str(binary), "--headless", "--path", str(project), "--editor", "--import", "--quit"],
+        rt.run([str(binary), "--headless", "--path", str(project), "--editor", "--import"],
                cwd=project, log=output / "import.log", env=env,
                seconds=rt.allowance("godot_import_seconds"))
         catalog_log = output / "catalog.log"

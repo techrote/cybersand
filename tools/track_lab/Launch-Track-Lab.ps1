@@ -97,7 +97,7 @@ try {
     $project = Join-Path $root 'project'
     $env:TRACK_LAB_SOURCE_SHA = $expectedSource
     $env:GODOT_SILENCE_ROOT_WARNING = '1'
-    $code = Invoke-Godot @('--headless', '--path', $project, '--editor', '--import', '--quit') 'import'
+    $code = Invoke-Godot @('--headless', '--path', $project, '--editor', '--import') 'import'
     if ($code -ne 0) { exit $code }
     if ($HeadlessSmoke) {
         if (-not $Output) { $Output = Join-Path $logs 'smoke.json' }

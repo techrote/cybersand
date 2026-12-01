@@ -58,6 +58,10 @@ def build_and_qualify(project, engine_dir, staged, identity, engine_identity, wo
     package.mkdir()
     shutil.copytree(project, package / "project",
                     ignore=shutil.ignore_patterns(".godot", "*.uid", "*.import"))
+    for relative in rt.BOOTSTRAP:
+        target = package / "project" / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(project / relative, target)
     if rt.project_hashes(package / "project") != staged["files_sha256"]:
         raise RuntimeError("Packaged project differs from the tested sparse project")
     for filename, digest in engine_identity["files_sha256"].items():

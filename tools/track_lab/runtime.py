@@ -27,7 +27,7 @@ RAPIER = {
 HELPERS = ["rapier_physics_bridge.gd", "rigid_body_coupling.gd",
            "cell_world.gd", "interaction_policy.gd"]
 SCOPES = [
-    ".gitattributes", "godot/track_lab", "tools/track_lab", ".github/workflows/track-lab-001.yml",
+    ".gitattributes", "godot/.godot/extension_list.cfg", "godot/track_lab", "tools/track_lab", ".github/workflows/track-lab-001.yml",
     *["godot/scripts/" + name for name in HELPERS],
     ADDON + "godot-rapier2d.gdextension", ADDON + "icons",
     ADDON + "LICENSE", ADDON + "THIRDPARTY.txt",
@@ -46,6 +46,8 @@ ERRORS = re.compile(
     r"(?im)^(?:\x1b\[[0-9;]*m)*(?:SCRIPT ERROR:|ERROR:|.*Parse Error:|.*ObjectDB instances leaked|"
     r".*resources still in use at exit)"
 )
+BOOTSTRAP = {".godot/.gdignore": "",
+             ".godot/extension_list.cfg": "res://addons/godot-rapier2d/godot-rapier2d.gdextension\n"}
 PROJECT = """config_version=5
 
 [application]
@@ -274,10 +276,14 @@ def stage(work: Path, platform: str, identity: dict, runtime: dict) -> tuple[Pat
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
         copied[target.relative_to(project).as_posix()] = relative
-    (project / "project.godot").write_text(PROJECT, encoding="utf-8")
-    (project / "track_lab/_qualification_catalog.gd").write_text(CATALOG, encoding="utf-8")
+    (project / "project.godot").write_text(PROJECT, encoding="utf-8", newline="\n")
+    for relative, content in BOOTSTRAP.items():
+        target = project / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+    (project / "track_lab/_qualification_catalog.gd").write_text(CATALOG, encoding="utf-8", newline="\n")
     manifest = {"schema": 1, "source_sha": identity["source_sha"], "platform": platform,
-                "copied_from": copied, "generated": ["project.godot", "track_lab/_qualification_catalog.gd"],
+                "copied_from": copied, "generated": ["project.godot", "track_lab/_qualification_catalog.gd", *BOOTSTRAP],
                 "files_sha256": project_hashes(project), "native_game_extension": False,
                 "feature_navigation_autoload": False, "physics_owner": "unchanged main-thread bridge"}
     return project, manifest
@@ -285,7 +291,8 @@ def stage(work: Path, platform: str, identity: dict, runtime: dict) -> tuple[Pat
 
 def project_hashes(project: Path) -> dict:
     return {p.relative_to(project).as_posix(): sha256(p) for p in sorted(project.rglob("*"))
-            if p.is_file() and ".godot" not in p.relative_to(project).parts
+            if p.is_file() and (".godot" not in p.relative_to(project).parts
+                               or p.relative_to(project).as_posix() in BOOTSTRAP)
             and p.suffix not in {".uid", ".import"}}
 
 
