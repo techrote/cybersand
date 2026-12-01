@@ -311,7 +311,7 @@ func _exercise_property_cache() -> void:
 	names = candidate._scene_properties(scene)
 	_check(names.has("replacement_field") and not names.has("second_dynamic"),
 		"Actual script replacement invalidates without reading a half-initialized script")
-	var previous := weakref(scene)
+	var previous: WeakRef = weakref(scene)
 	scene.free()
 	_check(previous.get_ref() == null,"Property cache does not retain a freed scene")
 	var other := Node.new()
