@@ -19,8 +19,6 @@ import godot_attempt_custody as custody
 
 SOURCE = (execution_policy.ROOT / ".github/workflows/gdextension.yml").read_text(encoding="utf-8")
 RUN_ID = "43742182904"
-# Observed shard 11: the older attempt has the higher artifact ID.
-OLD_ID, CURRENT_ID = 14174380870, 14174033548
 
 
 def workflow_steps():
