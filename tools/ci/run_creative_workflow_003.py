@@ -226,7 +226,9 @@ def native_catalogue_input(summary: Path | None, source: dict, runtime: dict,
     required = ("curated-library-v2.json", "native-catalogue-report.json")
     if case is None or not all(item in case["artifacts_sha256"] for item in required):
         raise ValueError("Native catalogue prerequisite lacks its recorded library or report")
-    directory = contained(summary.parent, name)
+    # Godot FileAccess resolves relative paths against its --path project.
+    # Hand the child the checked absolute native fixture directory.
+    directory = contained(summary.parent, name).resolve()
     native_report = json.loads(bounded_read(contained(directory, required[1]), MAX_JSON_BYTES))
     if (not isinstance(native_report, dict)
             or native_report.get("format") != "cybersand-native-catalogue-qualification-v1"

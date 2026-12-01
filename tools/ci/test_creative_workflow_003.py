@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 from copy import deepcopy
+from contextlib import chdir
 import hashlib
 import inspect
 import json
@@ -420,6 +421,23 @@ class OriginalEvidenceReplayTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner.native_catalogue_input(
                     displayed_path, current["source"], current["runtime"], "windows")
+
+    def test_relative_native_prerequisite_resolves_for_project_subprocess(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "source with spaces"
+            root.mkdir()
+            self.write_native_catalogue_evidence(root)
+            (root / "godot").mkdir()
+            current = proof()
+            with chdir(root):
+                folder, _binding = runner.native_catalogue_input(
+                    Path("summary.json"), current["source"], current["runtime"], "windows")
+                self.assertTrue(folder.is_absolute())
+                self.assertEqual(folder, root / "test_native_module_catalogue_native")
+                # The same environment path must remain usable after the child
+                # selects its Godot project rather than the Python caller's cwd.
+                with chdir(root / "godot"):
+                    self.assertTrue((folder / "curated-library-v2.json").is_file())
 
     def test_native_catalogue_prerequisite_rejects_missing_or_changed_originals(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
