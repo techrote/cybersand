@@ -7,6 +7,8 @@ const Preview = preload("res://scripts/art_authoring_preview.gd")
 const Overlay = preload("res://scripts/art_collaboration_overlay.gd")
 const Capabilities = preload("res://scripts/art_provider_capabilities.gd")
 const Workflow = preload("res://scripts/creative_workflow_policy.gd")
+const Notebook = preload("res://scripts/art_proposal_notebook.gd")
+const PlanReview = preload("res://scripts/creative_plan_review.gd")
 const MAX_REVISIONS := 32
 const MAX_RECEIPTS := 128
 var panel: Window
@@ -60,6 +62,10 @@ var _disclosure_revision := 0
 var _consumed_disclosure := ""
 var _recovery_text := ""
 var _last_refusal: Dictionary = {}
+var notebook := Notebook.new()
+var plan_sequence := PlanReview.new()
+var _sequence_pending := false
+var _pending_notebook: Dictionary = {}
 
 func bind(owner: Window, workspace: Control) -> void:
 	panel = owner
@@ -78,6 +84,13 @@ func bind(owner: Window, workspace: Control) -> void:
 	view.questions_resolved.connect(resolve_questions_as_assumptions)
 	view.workflow_mode_changed.connect(set_workflow_mode)
 	view.history_requested.connect(_history)
+	view.notebook_requested.connect(_refresh_notebook)
+	view.notebook_save_requested.connect(save_proposal_to_notebook)
+	view.notebook_reuse_requested.connect(reuse_notebook_proposal)
+	view.notebook_delete_requested.connect(remove_notebook_proposal)
+	view.plan_review_requested.connect(review_remaining_plan)
+	view.plan_approval_requested.connect(approve_reviewed_plan)
+	view.plan_review_cancelled.connect(cancel_plan_review)
 	view.set_brief(brief)
 	panel.provider.request_started.connect(_request_started)
 	panel.executor.native_receipt.connect(_native_receipt)
@@ -86,6 +99,7 @@ func bind(owner: Window, workspace: Control) -> void:
 		overlay.host = panel.wb.host
 		panel.wb.host.world_view.add_child(overlay)
 	_refresh_examples()
+	_refresh_notebook()
 	_publish()
 
 func _editor() -> Control:
@@ -96,6 +110,9 @@ func _state() -> Dictionary:
 	return editor.art_context_state() if editor != null else {}
 
 func busy() -> bool:
+	return _operation_busy() or bool(plan_sequence.snapshot().get("active",false))
+
+func _operation_busy() -> bool:
 	return _stopping or capture_id >= 0 or _image_capturing or _provider_id >= 0 or preview.active or running_batch >= 0 or not pending_stage_receipt.is_empty()
 
 func _direct_pending() -> bool:
@@ -109,16 +126,24 @@ func _set_status(message: String, phase: String = "") -> void:
 
 func set_workflow_mode(value: String) -> void:
 	workflow_mode = str(Workflow.profile(value).id)
+	if workflow_mode not in ["rapid","guided"]:
+		if bool(plan_sequence.snapshot().get("active",false)): stop("Workflow mode changed; finite-plan approval retired.")
+		else: _revoke_sequence("Workflow mode changed.")
 	_publish()
 
 func _refuse(code: String, message: String, identity: Dictionary = {}) -> void:
+	var ticket := generation
+	_revoke_sequence(message)
+	if ticket != generation: return
 	_last_refusal = {"code":code,"reason":message,"identity_differences":identity.duplicate(true),
 		"proposal_digest":compiled.get("proposal_digest",""),"native_writes_submitted":false}
 	panel.provider.log_event("collaboration_refusal",_last_refusal)
-	_set_status(message,"refused")
+	if ticket == generation: _set_status(message,"refused")
 
 func _fail(code: String, message: String) -> void:
 	var ticket := generation
+	_revoke_sequence(message)
+	if ticket != generation: return
 	panel.provider.log_event("collaboration_failure",{"code":code,"reason":message,
 		"proposal_digest":compiled.get("proposal_digest",""),"native_receipts_retained":receipts.size()})
 	if ticket == generation: _set_status(message,"failed")
@@ -142,6 +167,9 @@ func _history(kind: String) -> void:
 	if busy() or _direct_pending(): return
 	var editor := _editor()
 	if editor == null: return
+	var ticket := generation
+	_revoke_sequence("Native history changes retire a reviewed plan.")
+	if ticket != generation: return
 	# Route through the same ordinary PAINT history owner as its toolbar.
 	if kind == "undo": editor.undo()
 	elif kind == "redo": editor.redo()
@@ -163,7 +191,8 @@ func _publish() -> void:
 	display.stage_status = stage_status.duplicate(true)
 	display.native_results = []
 	for receipt: Dictionary in receipts:
-		if str(receipt.get("proposal_digest","")) == str(compiled.get("proposal_digest","")):
+		if str(receipt.get("proposal_digest","")) == str(compiled.get("proposal_digest","")) \
+				and int(receipt.get("proposal_generation",-1)) == proposal_generation:
 			display.native_results.append(receipt.duplicate(true))
 	display.proposal_generation = proposal_generation
 	display.can_refresh = stage_index == 0 and not stale and not busy()
@@ -176,6 +205,8 @@ func _publish() -> void:
 		("Prepare a conflict-free zero-write preview before approval." if not bool(preview_result.get("ok",false)) else ""))))
 	display.can_approve = not busy() and not _direct_pending() and not stale and bool(preview_result.get("ok",false)) \
 		and not bool(compiled.get("requires_resolution",true)) and stage_index < compiled.get("stages",[]).size()
+	display.can_review_plan = display.can_approve and compiled.get("stages",[]).size()-stage_index > 1 and workflow_mode in ["rapid","guided"]
+	display.sequence = plan_sequence.snapshot()
 	display.can_skip = not busy() and not stale and stage_index < compiled.get("stages",[]).size()
 	view.set_proposal(display,lineage)
 
@@ -249,6 +280,7 @@ func select_region(kind: String) -> void:
 		view.add_preserved_region(region)
 		_set_status("Protected rectangle added to the brief draft. Apply it to make it authoritative.")
 		return
+	_revoke_sequence("Authorization region changed; review the current finite plan again.")
 	panel.focus_selection(region)
 	context = {}
 	stale = not compiled.is_empty()
@@ -265,6 +297,9 @@ func inspect_context(options: Dictionary) -> void:
 		return
 	var proposed := _policy_snapshot()
 	if proposed.has("error"): _refuse("context_policy",str(proposed.error)); return
+	var ticket := generation
+	_revoke_sequence("New context preparation retires the previous plan review.")
+	if ticket != generation: return
 	policy = proposed
 	_inspection_options = _option_signature(options)
 	policy.include_knowledge = bool(_inspection_options.get("knowledge",true))
@@ -317,6 +352,9 @@ func _capture_finished(receipt: Dictionary, ticket: int, purpose: String, captur
 		return
 	if purpose == "fixture":
 		_admit_fixture_after_capture()
+		return
+	if purpose == "notebook":
+		_admit_notebook_after_capture()
 		return
 	if bool(_inspection_options.get("image",false)):
 		_capture_image(ticket)
@@ -434,6 +472,7 @@ func _is_loopback() -> bool:
 func request(mode: String, prompt: String, current_brief: Dictionary, options: Dictionary) -> void:
 	if mode not in ["discuss","propose","develop","review"] or busy() or _direct_pending() or panel.provider.active or panel.executor.active:
 		_set_status("Finish or Stop current work before sending another collaborative request."); return
+	_revoke_sequence("Preparing a model request retires the previous finite-plan review.")
 	if prompt.strip_edges().is_empty() or prompt.length() > 4096: _refuse("request_text_bound","Use a request of one to 4096 characters."); return
 	if current_brief != brief and not apply_brief(current_brief): return
 	var live_policy := _policy_snapshot()
@@ -563,6 +602,9 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 		view.set_recovery(_recovery_text,str(candidate.error))
 		_refuse("proposal_compile",str(candidate.error)+" Edit and revalidate locally; the last admitted proposal is retained.")
 		return candidate
+	var ticket := generation
+	_revoke_sequence("A newly admitted proposal requires a new finite-plan review.")
+	if ticket != generation: return {"ok":false,"error":"Proposal admission was cancelled; earlier geometry is retained."}
 	if not compiled.is_empty():
 		lineage.append({"label":"Revision %d · %s" % [lineage.size()+1,compiled.proposal.title],"snapshot":compiled.duplicate(true)})
 		if lineage.size() > MAX_REVISIONS: lineage.pop_front()
@@ -577,7 +619,10 @@ func admit_proposal(raw: Dictionary, origin: String = "owner-supplied fixture", 
 	preview_result = {}
 	_recovery_text = ""
 	view.set_recovery("","")
+	var revision := proposal_generation
 	panel.provider.log_event("collaboration_proposal",{"origin":origin,"compiled":_audit_proposal(candidate)})
+	if ticket != generation or revision != proposal_generation:
+		return {"ok":false,"error":"Proposal preparation was cancelled; admitted geometry remains available without preview or approval."}
 	_publish_inspection()
 	refresh_preview()
 	return {"ok":true,"proposal_digest":compiled.proposal_digest}
@@ -622,6 +667,7 @@ func _audit_proposal(value: Dictionary) -> Dictionary:
 
 func refresh_preview() -> void:
 	if busy() or _direct_pending() or compiled.is_empty(): return
+	_revoke_sequence("A refreshed preview requires a new finite-plan review.")
 	if stage_index > 0 or stale or _state().get("source",{}) != compiled.get("source",{}):
 		_refuse("preview_dependency_changed","This preview belongs to the original proposal source. Continue by approving the next verified stage, or inspect and revise after a source change."); return
 	if not _construction_current():
@@ -632,9 +678,13 @@ func refresh_preview() -> void:
 		_refuse("preview_capture_identity",str(preview.result.get("error","Preview refused.")),preview.result.get("identity_differences",{})); return
 	_set_status("Previewing exact native geometry without writing · proposal capture retained independently of the next request…","preview")
 
-func approve_next() -> void:
-	if busy() or _direct_pending() or panel.provider.active or panel.executor.active or stale or compiled.is_empty() or not preview_result.get("ok",false) or bool(compiled.get("requires_resolution",true)): return
-	if stage_index >= compiled.stages.size(): return
+func approve_next(from_plan: bool = false) -> void:
+	if (_operation_busy() if from_plan else busy()) or _direct_pending() or panel.provider.active or panel.executor.active or stale or compiled.is_empty() or not preview_result.get("ok",false) or bool(compiled.get("requires_resolution",true)):
+		if from_plan: _refuse("finite_plan_blocked","Finite-plan continuation stopped because another operation, conflict or changed proposal requires review.")
+		return
+	if stage_index >= compiled.stages.size():
+		if from_plan: _revoke_sequence("No remaining stage belongs to this finite approval.")
+		return
 	var live := _state()
 	var current_policy := _construction_policy()
 	if current_policy.has("error") or Context.policy_digest(current_policy) != compiled.policy_digest \
@@ -648,10 +698,33 @@ func approve_next() -> void:
 		stale = true; _refuse("approval_material_drift","Native material dependencies changed; preview is obsolete."); return
 	var ticket := generation
 	var revision := proposal_generation
+	var admission_fingerprint := ""
+	var admission_stage := stage_index
+	if from_plan:
+		var admission_review := _live_plan_review()
+		admission_fingerprint = str(admission_review.get("fingerprint",""))
+		var taken: Dictionary = plan_sequence.take_stage(admission_review,get_instance_id(),Time.get_ticks_msec())
+		if not taken.get("ok",false) or int(taken.get("stage_index",-1)) != stage_index:
+			_refuse("finite_plan_stage",str(taken.get("error","Finite-plan stage identity changed."))); return
+	else: _revoke_sequence("Owner selected a separate stage approval.")
+	if ticket != generation or revision != proposal_generation: return
 	panel.provider.log_event("collaboration_stage_approval",{"proposal_digest":compiled.proposal_digest,"stage":stage.id,
-		"source":execution_context.source,"policy_digest":compiled.policy_digest,"requested":prediction.requested})
+		"source":execution_context.source,"policy_digest":compiled.policy_digest,"requested":prediction.requested,
+		"approval_kind":"finite_plan" if from_plan else "single_stage"})
 	if ticket != generation or revision != proposal_generation or _direct_pending() \
-			or not _construction_current(): return
+			or not _construction_current():
+		_revoke_sequence("Construction changed during admission; no remaining plan authority.")
+		return
+	if from_plan:
+		# Audit observers may synchronously cancel or edit a review. Recheck the
+		# immutable executable plan after callbacks, immediately before admission.
+		var final_review := _live_plan_review()
+		var final_clock: Dictionary = plan_sequence.check_deadline(get_instance_id(),Time.get_ticks_msec())
+		if not final_clock.get("ok",false) or not final_review.get("ok",false) \
+				or final_review.get("plan_fingerprint","") != plan_sequence.snapshot().get("plan_fingerprint","") \
+				or str(final_review.get("fingerprint","")) != admission_fingerprint or stage_index != admission_stage:
+			_refuse("finite_plan_changed_at_admission","The finite plan, source or deadline changed during approval. Review it again.")
+			return
 	var answer: Dictionary = panel.executor.submit_guarded(stage.operations,stage.scope,stage.guards,stage.allowed,
 		execution_context.source,bool(compiled.allow_destructive),int(stage.budget.candidate_cells))
 	if answer.get("status","") != "queued": _refuse("native_stage_admission",str(answer.get("reason","Native stage refused."))); return
@@ -669,6 +742,7 @@ func _stage_finished() -> void:
 	var result: Dictionary = panel.executor.result.duplicate(true)
 	result.batch_sequence = running_batch
 	result.proposal_digest = compiled.proposal_digest
+	result.proposal_generation = proposal_generation
 	result.stage = compiled.stages[stage_index].id
 	running_batch = -1
 	pending_stage_receipt = result
@@ -679,6 +753,7 @@ func _stage_finished() -> void:
 	if result.get("status","") != "completed" or int(result.get("excluded",0)) != 0 or int(result.get("refused",0)) != 0:
 		var terminal_phase := "cancelled" if workflow_state=="cancelled" or str(result.get("status",""))=="cancelled" else \
 			("refused" if int(result.get("changed",0))==0 and (str(result.get("status",""))=="refused" or int(result.get("excluded",0))>0 or int(result.get("refused",0))>0) else "failed")
+		_revoke_sequence("Native stage stopped or was incomplete.")
 		pending_stage_receipt = {}
 		result.verified = false
 		stage_status[result.stage] = "partial" if int(result.get("changed",0)) > 0 else "refused"
@@ -695,6 +770,7 @@ func _stage_finished() -> void:
 
 func _retire_pending_verification(reason: String, phase: String = "failed") -> void:
 	if pending_stage_receipt.is_empty(): return
+	_revoke_sequence(reason)
 	var result := pending_stage_receipt
 	pending_stage_receipt = {}
 	result.verified = false
@@ -725,12 +801,19 @@ func _finish_stage_verification() -> void:
 		return
 	stage_status[result.stage] = "verified"
 	stage_index += 1
+	if str(plan_sequence.snapshot().get("state","")) == "executing":
+		var verified: Dictionary = plan_sequence.verify_stage(result,execution_context,get_instance_id(),Time.get_ticks_msec())
+		if not verified.get("ok",false):
+			stale = true
+			_refuse("finite_plan_readback",str(verified.get("error","Finite-plan continuation refused after native readback.")))
+			return
+		_sequence_pending = not bool(verified.get("completed",false))
 	decisions.append("Verified stage %s: %d actual changed cells; material plane %s." % [result.stage,int(result.changed),str(result.materials_sha256).left(12)])
 	if decisions.size() > 32: decisions.pop_front()
 	_publish_inspection()
 	_set_status("Construction verified by native material readback. Undo/Redo remains available; review the result or begin another proposal." if stage_index == compiled.stages.size() \
-		else "Stage verified. Next: approve stage %d/%d separately; no context reinspection or model request is needed." % [stage_index+1,compiled.stages.size()],
-		"verified" if stage_index == compiled.stages.size() else "construction_approval")
+		else ("Stage verified. Continuing the explicitly approved finite plan at stage %d/%d; Stop retires the remainder." % [stage_index+1,compiled.stages.size()] if _sequence_pending else "Stage verified. Next: approve stage %d/%d separately; no context reinspection or model request is needed." % [stage_index+1,compiled.stages.size()]),
+		"verified" if stage_index == compiled.stages.size() else ("execution" if _sequence_pending else "construction_approval"))
 
 func _remember_receipt(result: Dictionary) -> void:
 	receipts.append(result.duplicate(true))
@@ -741,6 +824,7 @@ func _remember_receipt(result: Dictionary) -> void:
 
 func skip_next() -> void:
 	if busy() or compiled.is_empty() or stage_index >= compiled.stages.size(): return
+	_revoke_sequence("Skipping a stage retires the remaining plan.")
 	var stage: Dictionary = compiled.stages[stage_index]
 	stage_status[stage.id] = "skipped"
 	stale = true
@@ -753,6 +837,8 @@ func skip_next() -> void:
 func stop(reason: String) -> void:
 	if _stopping: return
 	_stopping = true
+	_revoke_sequence(reason)
+	_pending_notebook = {}
 	var native_in_flight := running_batch >= 0 or not pending_stage_receipt.is_empty()
 	var preview_in_flight := preview.active
 	generation += 1
@@ -777,6 +863,11 @@ func stop(reason: String) -> void:
 
 func poll() -> void:
 	if not is_instance_valid(panel) or _editor() == null: return
+	# A verified stage schedules its successor for a later poll, never from a readback callback.
+	var continue_plan := _sequence_pending
+	if bool(plan_sequence.snapshot().get("active",false)):
+		var deadline: Dictionary = plan_sequence.check_deadline(get_instance_id(),Time.get_ticks_msec())
+		if not deadline.get("ok",false): stop("Finite-plan approval expired or was revoked. Acknowledged native work is retained.")
 	if panel.conversation_revision != _last_conversation_revision:
 		_last_conversation_revision = panel.conversation_revision
 		view.set_conversation(panel.conversation,_last_conversation_revision)
@@ -788,7 +879,7 @@ func poll() -> void:
 			panel.provider.log_event("collaboration_preview",preview_result)
 			if preview_result.get("ok",false) or preview_result.get("geometry_ok",false):
 				if overlay != null: overlay.show_difference(proposal_context.region,proposal_context._capture.materials,preview.predicted_materials())
-				_set_status("Preview ready: %d requested native cells across %d stages. Approve one stage at a time." % [int(preview_result.requested),compiled.stages.size()],"construction_approval")
+				_set_status("Preview ready: %d requested native cells across %d stages. " % [int(preview_result.requested),compiled.stages.size()]+("Review the remaining plan or approve one stage." if workflow_mode in ["rapid","guided"] else "Approve one stage at a time."),"construction_approval")
 				if not preview_result.get("ok",false):
 					_refuse("owner_questions",str(preview_result.get("error","Resolve owner questions before approval.")))
 			else: _refuse("preview_native_conflict",str(preview_result.get("error","Preview refused.")))
@@ -797,6 +888,9 @@ func poll() -> void:
 			stale = true
 			if overlay != null: overlay.clear()
 			_refuse("proposal_source_changed","Manual editing or simulation changed the World. Existing proposals are stale; inspect current context.")
+	if continue_plan and _sequence_pending and not _operation_busy():
+		_sequence_pending = false
+		approve_next(true)
 	var endpoint: String = str(panel.current_provider)+"|"+panel.endpoint.text+"|"+panel.model.text
 	if endpoint != _last_endpoint:
 		_last_endpoint = endpoint
@@ -844,3 +938,117 @@ func _admit_fixture_after_capture() -> void:
 	# Example selection only previews. Native baseline setup is an evaluation
 	# fixture, never an invisible write performed by opening this menu.
 	admit_proposal(fixture.proposal,"deterministic offline example")
+
+
+func _revoke_sequence(reason: String) -> void:
+	var prior: Dictionary = plan_sequence.snapshot()
+	_sequence_pending = false
+	plan_sequence.revoke(reason)
+	if is_instance_valid(view): view.retire_plan_review()
+	if str(prior.get("state","idle")) not in ["idle","revoked","completed"] and is_instance_valid(panel):
+		panel.provider.log_event("collaboration_plan_retired",{"reason":reason,
+			"plan_fingerprint":prior.get("plan_fingerprint",""),"verified_stages":prior.get("verified_stages",[])})
+
+func _live_plan_review() -> Dictionary:
+	if compiled.is_empty() or stale or not _construction_current() or not preview_result.get("ok",false):
+		return {"ok":false,"error":"The current proposal, preview, native source or owner policy changed."}
+	var live_policy := _construction_policy()
+	if live_policy.has("error"): return {"ok":false,"error":str(live_policy.error)}
+	return PlanReview.art_review(compiled,preview_result,execution_context,stage_index,Context.policy_digest(live_policy))
+
+func review_remaining_plan() -> Dictionary:
+	if busy() or _direct_pending() or panel.provider.active or panel.executor.active or workflow_mode not in ["rapid","guided"]:
+		return {"ok":false,"error":"Finish or Stop active work, then use Rapid or Guided to review a finite plan."}
+	var review := _live_plan_review()
+	if not review.get("ok",false):
+		_refuse("finite_plan_review",str(review.get("error","The finite plan cannot be reviewed.")))
+		return review
+	var prepared: Dictionary = plan_sequence.prepare(review,get_instance_id())
+	if not prepared.get("ok",false):
+		_refuse("finite_plan_prepare",str(prepared.get("error","Finite-plan review refused.")))
+		return prepared
+	view.show_plan_review(review)
+	_set_status("Review %d remaining stages and their explicit bounds. Nothing will execute until you approve this finite plan." % int(review.get("stage_count",0)),"construction_approval")
+	return review
+
+func approve_reviewed_plan(fingerprint: String) -> Dictionary:
+	if busy() or _direct_pending() or panel.provider.active or panel.executor.active or workflow_mode not in ["rapid","guided"]:
+		return {"ok":false,"error":"Active work or workflow mode does not permit this plan approval."}
+	var ticket := generation
+	var revision := proposal_generation
+	var authorized: Dictionary = plan_sequence.authorize(fingerprint,_live_plan_review(),get_instance_id(),Time.get_ticks_msec())
+	if not authorized.get("ok",false):
+		_refuse("finite_plan_authorization",str(authorized.get("error","Review the current finite plan again.")))
+		return authorized
+	_sequence_pending = true
+	panel.provider.log_event("collaboration_plan_authorized",{"fingerprint":fingerprint,
+		"plan":plan_sequence.snapshot(),"native_writes_submitted":false,"external_request_authorized":false})
+	if ticket != generation or revision != proposal_generation or not plan_sequence.snapshot().get("active",false):
+		return {"ok":false,"error":"Finite-plan approval was cancelled before construction."}
+	_set_status("Finite plan explicitly approved. Each stage will verify native readback before continuation; Stop retires the remainder.","execution")
+	return authorized
+
+func cancel_plan_review() -> void:
+	if plan_sequence.snapshot().get("active",false): stop("Owner cancelled finite-plan construction.")
+	else:
+		_revoke_sequence("Owner cancelled finite-plan review.")
+		_set_status("Finite-plan review cancelled. No native work was approved; separate stage approval remains available.","cancelled")
+
+func _refresh_notebook(message: String = "") -> void:
+	if is_instance_valid(view): view.set_notebook(notebook.read(),message)
+
+func save_proposal_to_notebook(digest: String, label: String) -> Dictionary:
+	if busy(): return {"ok":false,"error":"Finish or Stop active work before saving a proposal."}
+	var payload: Dictionary = {}
+	if str(compiled.get("proposal_digest","")) == digest: payload = compiled.get("proposal",{}).duplicate(true)
+	else:
+		for item: Dictionary in lineage:
+			var snapshot: Dictionary = item.get("snapshot",item)
+			if str(snapshot.get("proposal_digest","")) == digest:
+				payload = snapshot.get("proposal",{}).duplicate(true)
+				break
+	if payload.is_empty(): return {"ok":false,"error":"That displayed proposal is no longer retained in this session."}
+	var saved: Dictionary = notebook.save_proposal(payload,label)
+	_refresh_notebook("Saved typed geometry locally. No native source evidence or approval was stored." if saved.get("ok",false) else str(saved.get("error","Notebook save refused.")))
+	return saved
+
+func remove_notebook_proposal(id: String) -> Dictionary:
+	if busy(): return {"ok":false,"error":"Finish or Stop active work before changing the notebook."}
+	var removed: Dictionary = notebook.remove(id)
+	_refresh_notebook("Saved entry removed. The native World and active proposal are unchanged." if removed.get("ok",false) else str(removed.get("error","Notebook removal refused.")))
+	return removed
+
+func reuse_notebook_proposal(id: String, align_to_region: bool = false) -> Dictionary:
+	if busy() or _direct_pending() or panel.provider.active or panel.executor.active:
+		return {"ok":false,"error":"Finish or Stop active work before reusing geometry."}
+	var proposed := _policy_snapshot()
+	if proposed.has("error"):
+		_refresh_notebook(str(proposed.error))
+		return {"ok":false,"error":proposed.error}
+	var reusable: Dictionary = notebook.for_region(id,proposed.region,align_to_region)
+	if not reusable.get("ok",false):
+		_refresh_notebook(str(reusable.get("error","Saved geometry cannot be reused here.")))
+		return reusable
+	var ticket := generation
+	_revoke_sequence("Loading saved geometry requires a fresh plan and approval.")
+	if ticket != generation: return {"ok":false,"error":"Saved proposal preparation was cancelled."}
+	_pending_notebook = reusable.duplicate(true)
+	policy = proposed
+	_inspection_options = _option_signature(view.context_options())
+	view.cancel_disclosure()
+	view.notebook_dialog.hide()
+	_begin_capture("notebook")
+	return {"ok":true,"status":"preparing_context","native_writes_submitted":false,"model_request_dispatched":false}
+
+func _admit_notebook_after_capture() -> void:
+	var reusable := _pending_notebook
+	_pending_notebook = {}
+	if reusable.is_empty(): return
+	_publish_inspection()
+	var admitted := admit_proposal(reusable.proposal,"saved local typed geometry")
+	if not admitted.get("ok",false):
+		_refresh_notebook(str(admitted.get("error","Saved geometry failed current native admission.")))
+		return
+	panel.provider.log_event("collaboration_notebook_reused",{"proposal_digest":compiled.proposal_digest,
+		"translation":reusable.get("translation",[0,0]),"fresh_capture":true,"native_approval_restored":false,
+		"model_request_dispatched":false})

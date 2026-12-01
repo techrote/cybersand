@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Draft/HOLD collaborative Art, source-specific evaluator and physical owner acceptance
 canonical-for: [art-workbench-collaborative-evaluation]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-01
 related-documents: [art-workbench-final-evaluation.md, ../systems/workbench-art-providers.md, ../systems/workbench-direct-art-batches.md, ../systems/art-native-context-proposals.md]
 ---
 
@@ -33,25 +33,88 @@ A returned construction proposal opens **Proposal** and lights **View proposal**
 Conversation prose alone is not an admitted proposal. Read the whole-plan summary
 and zero-write preview; **Inspect individual stages** opens optional detail.
 **Approve next stage** writes only that stage. Actual native material readback
-then offers the next approval automatically. After stage 1, do not refresh the
+then offers the next approval automatically. In Rapid or Guided you may instead
+choose **Review remaining plan**, inspect its finite ordered stages and bounds,
+then explicitly **Approve N remaining stages**. This separate approval lasts at
+most two minutes and stops on any native mismatch. Every stage still receives
+its own actual material readback before continuation. After stage 1, do not refresh the
 original preview or send another model request just to continue. Completion says
 **Native result verified**; **Undo** and **Redo** use the ordinary native history.
 
 | Workflow | Initial presentation | Approval contract |
 | --- | --- | --- |
-| Rapid prototype | Construction intent, concise next-stage summary; full proposal remains available | Reviewed request and separate approval of every stage |
+| Rapid prototype | Construction intent, concise next-stage summary; full proposal remains available | Reviewed request; separate native approval for one stage or an explicitly reviewed finite plan |
 | Guided (default) | Whole proposal/preview; optional individual-stage inspection | Same |
-| Structured collaborative | Discuss/Propose/Develop/Review selector and visible stages | Same |
-| Advanced | Conversation intents, stage details and specialist Skip/disclosure controls | Same |
+| Structured collaborative | Discuss/Propose/Develop/Review selector and visible stages | Reviewed request and separate approval of every stage |
+| Advanced | Conversation intents, stage details and specialist Skip/disclosure controls | Same per-stage route |
 
-The profiles change navigation and detail. None automatically sends requests,
-approves future stages, spends credits or turns a model judgment into native
-evidence. Whole-plan authorization and live creator/judge operation are not
-implemented by this successor.
+The profiles change navigation and detail. None automatically sends a model
+request, grants construction authority, spends credits or turns a model judgment
+into native evidence. The optional finite Art approval must be reviewed and
+explicitly granted; it covers only the listed immutable stages. Architecture
+continues to require its own per-stage native approval. Live creator/judge
+operation and the separate #790 wizard remain deferred.
 
 The predecessor's physical Windows/NVIDIA no-listener report remains an owner
 acceptance item. Passing the deterministic demonstrations does not establish a
 real model's creativity, model availability or a fix on the owner's hardware.
+
+## Reuse a saved local proposal
+
+Open **Saved proposals** beside **View proposal**. An admitted current or earlier
+displayed revision can be saved under a local name with **Save displayed
+proposal**. The notebook holds 24 entries and persists across Workbench sessions.
+It stores authored text and typed geometry only; it does not save the World,
+native verification, conversation, provider details, images or any permission.
+
+Select an entry and inspect its original region and stages. Choose **Use original
+coordinates**, or explicitly **Align original region to selected region** when
+placing the same footprint elsewhere. Alignment translates only; the complete
+saved region must fit the current authorization region. Click **Reuse with fresh
+preview**. The session observes actual native materials and recompiles against
+the current palette, protected rectangles, destructive setting and brief.
+
+This action performs no model request and writes no native material. Already
+installed geometry may correctly preview zero changed cells, but is still a new,
+unapproved proposal. A material or region refusal identifies the problem without
+discarding the earlier admitted geometry. Actual native conflicts remain hard
+preview refusals; a saved entry cannot remove them. Existing construction is not
+rolled back. Use the ordinary Undo/Redo actions for native history.
+
+If the notebook file is malformed or cannot be completely read, its original
+bytes are preserved and saves stop with an explanation. The entry limit can be
+managed with **Remove saved entry**, which removes only the local reusable
+geometry, not the active proposal or native World.
+
+## Review and approve a finite Art sequence
+
+In **Guided** or **Rapid**, start from a conflict-free proposal preview and choose
+**Review remaining plan**. The dialog lists the remaining stage order, requested
+and predicted changed cells, maximum raster work, scope, permitted materials,
+protected regions and destructive setting. Inspect those bounds before clicking
+the separate **Approve N remaining stages** action. Closing the review approves
+nothing.
+
+The sequence uses the same guarded native executor as individual-stage approval.
+It revalidates native source, owner policy and the immutable geometry before
+each stage, then reads the actual materials back before proceeding to the next.
+The whole approval expires after two minutes. It cannot be replayed for a new
+proposal, a changed source or another session, and it grants no model access.
+
+Construction remains incremental. **Stop** retires the unexecuted remainder and
+retains only acknowledged native work. A refused, interrupted or mismatched stage
+stops continuation and clearly separates the actual prefix from a verified
+result. A mode switch to Structured/Advanced retires the finite sequence as well.
+Do not infer rollback or atomic completion from a single approval. Native
+Undo/Redo still operates through the existing authoring history.
+
+For an offline first use, prepare Relay Nine or another deterministic multipart
+example, save it, review and approve its finite plan, inspect the three separate
+native receipts, and undo/redo the final stage. Then reuse the saved geometry
+under a fresh observation; the earlier receipts must not appear as completion of
+the newly admitted proposal. Genuine-model quality and physical Windows
+appearance/interaction remain separate owner evaluation gates.
+
 
 ## Open the portable evaluator
 

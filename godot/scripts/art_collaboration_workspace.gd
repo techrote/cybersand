@@ -15,6 +15,13 @@ signal proposal_correction_submitted(text: String)
 signal questions_resolved
 signal workflow_mode_changed(mode: String)
 signal history_requested(kind: String)
+signal notebook_requested
+signal notebook_save_requested(proposal_digest: String, label: String)
+signal notebook_reuse_requested(entry_id: String, align_to_region: bool)
+signal notebook_delete_requested(entry_id: String)
+signal plan_review_requested
+signal plan_approval_requested(fingerprint: String)
+signal plan_review_cancelled
 
 const PAGE_CHARACTERS := 4096
 const MAX_PROMPT_CHARACTERS := 4096
@@ -98,6 +105,22 @@ var correction_dialog := ConfirmationDialog.new()
 var correction_edit := BoundedEdit.new()
 var undo_button := Button.new()
 var redo_button := Button.new()
+var notebook_button := Button.new()
+var notebook_dialog := AcceptDialog.new()
+var notebook_list := ItemList.new()
+var notebook_details := TextEdit.new()
+var notebook_name := LineEdit.new()
+var notebook_alignment := OptionButton.new()
+var notebook_save := Button.new()
+var notebook_reuse := Button.new()
+var notebook_remove := Button.new()
+var notebook_message := Label.new()
+var plan_review_button := Button.new()
+var plan_dialog := ConfirmationDialog.new()
+var plan_review_text := TextEdit.new()
+var _notebook_entries: Array = []
+var _notebook_ok := true
+var _plan_fingerprint := ""
 var _workflow_mode := Workflow.DEFAULT_MODE
 var _disclosure_ready := false
 var _proposal_generation := -1
@@ -162,6 +185,10 @@ func _ready() -> void:
 	proposal_navigation.disabled = true
 	proposal_navigation.pressed.connect(func() -> void: tabs.current_tab = 2)
 	progress.add_child(proposal_navigation)
+	notebook_button.text = "Saved proposals…"
+	notebook_button.tooltip_text = "Keep reusable typed geometry locally. Reuse always observes and validates the current World."
+	notebook_button.pressed.connect(_open_notebook)
+	progress.add_child(notebook_button)
 	add_child(progress)
 	request_state.text = "Idle · no request sent"
 	request_state.max_lines_visible = 2
@@ -206,13 +233,15 @@ func _ready() -> void:
 	notice.max_lines_visible = 2
 	notice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	notice.text = "Discuss and preview never draw. Every construction stage needs its own approval."
+	notice.text = "Discuss and preview never draw. Native construction needs explicit stage or finite-plan approval."
 	notice.tooltip_text = notice.text
 	add_child(notice)
 	_ready_done = true
 	set_brief(_brief)
 	set_workflow_mode(Workflow.DEFAULT_MODE)
 	_build_correction_dialog()
+	_build_notebook_dialog()
+	_build_plan_dialog()
 	resized.connect(_sync_compact_layout)
 	_sync_compact_layout()
 
@@ -228,6 +257,7 @@ func set_workflow_mode(value: String) -> void:
 	skip_button.visible = bool(profile.show_advanced)
 	authorize.visible = bool(profile.show_advanced)
 	mode.visible = _workflow_mode in ["structured","advanced"]
+	plan_review_button.visible = _workflow_mode in ["rapid","guided"]
 	mode.select(MODES.find(str(profile.request_mode)))
 	_mode_changed(mode.selected)
 	if not _proposal.is_empty(): _show_proposal(_displayed_value if not _displayed_value.is_empty() else _proposal)
@@ -438,6 +468,12 @@ func _build_proposal() -> void:
 	revision_history.clip_text = true
 	revision_history.item_selected.connect(_show_revision)
 	body.add_child(revision_history)
+	plan_review_button.text = "Review remaining plan…"
+	plan_review_button.tooltip_text = "Review exact remaining stages and bounds, then separately approve this finite sequence. Each stage still requires fresh native validation and actual readback."
+	plan_review_button.disabled = true
+	plan_review_button.pressed.connect(func() -> void:
+		if not _busy and bool(_proposal.get("can_review_plan",false)) and revision_history.selected == 0: plan_review_requested.emit())
+	body.add_child(plan_review_button)
 	full_plan_toggle.text = "Show complete proposal and preview"
 	full_plan_toggle.toggled.connect(func(_enabled: bool) -> void:
 		_selected_stage_id = ""
@@ -650,6 +686,11 @@ func set_request_state(value: Variant, busy: bool = false) -> void:
 	approve_button.disabled = _busy or not _can_approve or revision_history.selected > 0
 	skip_button.disabled = _busy or not _can_skip or revision_history.selected > 0
 	examples.disabled = _busy
+	notebook_button.disabled = _busy
+	notebook_save.disabled = _busy or not _notebook_ok or _displayed_digest.is_empty()
+	notebook_reuse.disabled = _busy or not _notebook_ok or notebook_list.get_selected_items().is_empty()
+	notebook_remove.disabled = notebook_reuse.disabled
+	plan_review_button.disabled = _busy or revision_history.selected > 0 or not bool(_proposal.get("can_review_plan",false))
 	review_button.disabled = _busy
 	correction_button.disabled = _busy or (_proposal_json.is_empty() and _recovery_text.is_empty()) or revision_history.selected > 0
 	undo_button.disabled = _busy
@@ -865,7 +906,7 @@ func _show_proposal(value: Dictionary) -> void:
 		_proposal_text += "\n\nReview before approval\n" + _readable(value.get("warnings", []))
 	if not str(value.get("error", "")).is_empty():
 		_proposal_text += "\n\nRefused\n" + str(value.error)
-	_proposal_text += "\n\nPreview legend: cyan additions · amber replacements · red removals. Estimates are not completed work. Every stage needs separate approval and verified native readback."
+	_proposal_text += "\n\nPreview legend: cyan additions · amber replacements · red removals. Estimates are not completed work. Native approval may cover one stage or an explicitly reviewed finite plan; every stage still needs verified native readback."
 	if value.has("preview"): _proposal_text += "\n\nNative preview\n" + _readable(value.preview)
 	if not value.get("native_results",[]).is_empty(): _proposal_text += "\n\nActual native results (not predictions)\n"+_readable(value.native_results)
 	if _workflow_mode == "rapid" and not full_plan_toggle.button_pressed and selected_id.is_empty():
@@ -877,7 +918,7 @@ func _show_proposal(value: Dictionary) -> void:
 			var predictions: Array = value.get("preview",{}).get("stages",[])
 			if current < predictions.size(): _proposal_text += "Predicted: %d requested · %d changed cells.\n" % [int(predictions[current].get("requested",0)),int(predictions[current].get("predicted_changed",0))]
 		else: _proposal_text += "All stages completed; see native result and Undo/Redo.\n"
-		_proposal_text += "No construction is automatic. Approve each stage separately; actual material readback verifies it before continuation.\nCyan additions · amber replacements · red removals.\nEnable complete proposal or Inspect stages for detail."
+		_proposal_text += "Approve each stage separately, or review and approve the finite remaining plan. Actual material readback verifies every stage before continuation.\nCyan additions · amber replacements · red removals.\nEnable complete proposal or Inspect stages for detail."
 	if not same_revision and bool(Workflow.profile(_workflow_mode).show_stage_details) and not list.is_empty():
 		retained_stage = clampi(int(value.get("current_stage",0)),0,list.size()-1)
 	if retained_stage >= 0:
@@ -894,12 +935,14 @@ func _show_revision(index: int) -> void:
 		_show_proposal(_proposal)
 		approve_button.disabled = _busy or not _can_approve
 		skip_button.disabled = _busy or not _can_skip
+		plan_review_button.disabled = _busy or not bool(_proposal.get("can_review_plan",false))
 		approval_reason.text = str(_proposal.get("approval_reason",""))
 		return
 	var item: Dictionary = _revision_values[index - 1]
 	_show_proposal(item.get("snapshot", item))
 	approve_button.disabled = true
 	skip_button.disabled = true
+	plan_review_button.disabled = true
 	approval_reason.text = "Earlier revisions are read-only. Return to Current proposal for construction."
 	_set_notice("Viewing an earlier proposal. Historical revisions do not carry execution approval.")
 
@@ -1070,3 +1113,126 @@ func set_visual_context(capture: Image, caption: String) -> void:
 	visual_caption.text = caption.left(256) + "\nRendered appearance; native material observations remain separate."
 	visual_caption.tooltip_text = caption
 	visual_caption.show()
+
+
+func _build_notebook_dialog() -> void:
+	notebook_dialog.title = "Saved Art proposals · local typed geometry"
+	notebook_dialog.ok_button_text = "Close"
+	notebook_dialog.min_size = Vector2i(420,380)
+	var box := VBoxContainer.new()
+	notebook_dialog.add_child(box)
+	_label(box,"Saved proposals contain geometry and authored text only. Reuse captures the current region, applies the current palette and protection, and creates a new zero-write preview. It does not restore a World or any previous approval.")
+	notebook_list.custom_minimum_size.y = 90
+	notebook_list.item_selected.connect(_show_notebook_entry)
+	box.add_child(notebook_list)
+	notebook_details.custom_minimum_size.y = 100
+	_reader(box,notebook_details)
+	notebook_alignment.add_item("Use original coordinates")
+	notebook_alignment.add_item("Align original region to selected region")
+	notebook_alignment.tooltip_text = "Translation only; no scaling or region expansion. The saved footprint must fit the selected authorization region."
+	box.add_child(notebook_alignment)
+	var reuse_row := HFlowContainer.new()
+	notebook_reuse.text = "Reuse with fresh preview"
+	notebook_reuse.pressed.connect(func() -> void:
+		var selected := notebook_list.get_selected_items()
+		if not _busy and not selected.is_empty() and _notebook_ok:
+			notebook_reuse_requested.emit(str(_notebook_entries[selected[0]].id),notebook_alignment.selected==1))
+	reuse_row.add_child(notebook_reuse)
+	notebook_remove.text = "Remove saved entry"
+	notebook_remove.tooltip_text = "Remove this notebook entry only. Current geometry, native World and history are unchanged."
+	notebook_remove.pressed.connect(func() -> void:
+		var selected := notebook_list.get_selected_items()
+		if not _busy and not selected.is_empty() and _notebook_ok:
+			notebook_delete_requested.emit(str(_notebook_entries[selected[0]].id)))
+	reuse_row.add_child(notebook_remove)
+	box.add_child(reuse_row)
+	var save_row := HBoxContainer.new()
+	notebook_name.placeholder_text = "Name for the displayed proposal"
+	notebook_name.max_length = 128
+	notebook_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	save_row.add_child(notebook_name)
+	notebook_save.text = "Save displayed proposal"
+	notebook_save.pressed.connect(func() -> void:
+		if not _busy and _notebook_ok and not _displayed_digest.is_empty():
+			notebook_save_requested.emit(_displayed_digest,notebook_name.text))
+	save_row.add_child(notebook_save)
+	box.add_child(save_row)
+	notebook_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(notebook_message)
+	add_child(notebook_dialog)
+
+func _open_notebook() -> void:
+	if _busy: return
+	notebook_name.text = str(_displayed_value.get("proposal",{}).get("title","")).left(128)
+	notebook_requested.emit()
+	notebook_dialog.popup_centered_clamped(Vector2i(680,560),0.9)
+
+func set_notebook(value: Dictionary, message: String = "") -> void:
+	var prior := ""
+	var selected := notebook_list.get_selected_items()
+	if not selected.is_empty() and selected[0] < _notebook_entries.size():
+		prior = str(_notebook_entries[selected[0]].id)
+	_notebook_ok = bool(value.get("ok",false))
+	_notebook_entries = value.get("entries",[]).duplicate(true) if _notebook_ok else []
+	notebook_list.clear()
+	var retained := -1
+	for entry: Dictionary in _notebook_entries:
+		notebook_list.add_item(str(entry.label)+" · %d stages" % entry.proposal.stages.size())
+		if str(entry.id)==prior: retained = notebook_list.item_count-1
+	notebook_button.text = "Saved proposals (%d)…" % _notebook_entries.size()
+	notebook_message.text = message if not message.is_empty() else \
+		("%d / 24 saved locally · no external transmission, World snapshot or construction permission." % _notebook_entries.size() if _notebook_ok else str(value.get("error","Notebook unavailable.")))
+	notebook_details.text = "Save the displayed admitted proposal to reuse its typed geometry in this or another session." if _notebook_entries.is_empty() else ""
+	if not _notebook_entries.is_empty():
+		notebook_list.select(maxi(0,retained))
+		_show_notebook_entry(maxi(0,retained))
+	notebook_save.disabled = _busy or not _notebook_ok or _displayed_digest.is_empty()
+	notebook_reuse.disabled = _busy or not _notebook_ok or _notebook_entries.is_empty()
+	notebook_remove.disabled = notebook_reuse.disabled
+
+func _show_notebook_entry(index: int) -> void:
+	if index < 0 or index >= _notebook_entries.size(): return
+	var entry: Dictionary = _notebook_entries[index]
+	var proposal: Dictionary = entry.proposal
+	notebook_details.text = str(entry.label)+"\n"+str(proposal.get("summary",""))+"\n\nOriginal region · "+str(proposal.region)+"\n"
+	for stage: Dictionary in proposal.stages:
+		notebook_details.text += "• "+str(stage.title)+" · %d typed operations\n" % stage.operations.size()
+	notebook_details.text += "\nSaved "+str(entry.saved_at_utc)+" UTC · geometry "+str(entry.id).left(12)+"\nFresh admission will enforce current native source, palette, protection and bounds. Existing native construction is not undone."
+	notebook_reuse.disabled = _busy or not _notebook_ok
+	notebook_remove.disabled = notebook_reuse.disabled
+
+func _build_plan_dialog() -> void:
+	plan_dialog.title = "Review finite native construction"
+	plan_dialog.min_size = Vector2i(420,340)
+	var box := VBoxContainer.new()
+	plan_dialog.add_child(box)
+	_label(box,"Review the exact remaining stages and bounds. Approval permits this finite sequence only, for at most two minutes. Every stage revalidates source and policy and verifies actual material readback before the next begins. Stop retires the remainder; acknowledged work stays in native history. This is incremental construction, with no automatic rollback, retry or model request.")
+	plan_review_text.custom_minimum_size = Vector2(380,220)
+	_reader(box,plan_review_text)
+	plan_dialog.confirmed.connect(func() -> void:
+		var fingerprint := _plan_fingerprint
+		_plan_fingerprint = ""
+		plan_dialog.hide()
+		if not fingerprint.is_empty() and not _busy: plan_approval_requested.emit(fingerprint))
+	plan_dialog.canceled.connect(func() -> void:
+		_plan_fingerprint = ""
+		plan_review_cancelled.emit())
+	add_child(plan_dialog)
+
+func show_plan_review(review: Dictionary) -> void:
+	_plan_fingerprint = str(review.get("fingerprint",""))
+	plan_review_text.text = str(review.get("title","Finite native plan"))+"\n\n"+str(review.get("summary",""))
+	plan_review_text.text += "\n\n%d remaining stages · %d operations · %d maximum candidates\nPredicted: %d requested / %d changed native cells\n" % [int(review.get("stage_count",0)),int(review.get("operations",0)),int(review.get("candidate_cells",0)),int(review.get("requested_cells",0)),int(review.get("predicted_changed",0))]
+	for key: String in ["scope","allowed_materials","protected_regions","allow_destructive"]:
+		plan_review_text.text += "\n"+key.replace("_"," ").capitalize()+": "+_readable(review.get(key,""))
+	for stage: Dictionary in review.get("stages",[]):
+		plan_review_text.text += "\n\nSTAGE %d · %s\n%s\n" % [int(stage.get("index",0))+1,str(stage.get("title",stage.get("id",""))),_readable(stage)]
+	plan_review_text.text += "\n\nReview identity: "+_plan_fingerprint+"\nNative source: "+_readable(review.get("source",{}))
+	plan_review_text.scroll_vertical = 0.0
+	plan_dialog.ok_button_text = "Approve %d remaining stages" % int(review.get("stage_count",0))
+	plan_dialog.get_ok_button().disabled = _plan_fingerprint.is_empty()
+	plan_dialog.popup_centered_clamped(Vector2i(720,540),0.9)
+
+func retire_plan_review() -> void:
+	_plan_fingerprint = ""
+	plan_dialog.hide()

@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Draft collaborative Art value schema, bounded native context, no-write preview, source policy, knowledge and deterministic fixture evidence
 canonical-for: [art-native-context-proposals]
-last-reviewed: 2026-11-29
+last-reviewed: 2026-12-01
 related-documents: [workbench-art-providers.md, workbench-direct-art-batches.md, ../operations/art-workbench-final-evaluation.md]
 ---
 
@@ -229,18 +229,23 @@ the owner could not change the World while the preview was being prepared.
 
 ## Execution remains under native ownership
 
-The collaborative host requires fresh explicit approval and exact native
-source validation before a stage. It submits through the existing Art batch
+The collaborative host requires explicit native construction approval and exact
+native source validation before every stage. Approval can cover one stage, or an
+immutable, reviewed finite Art sequence in Rapid/Guided. The ordinary per-stage
+route remains the default and the only Architecture route. It submits through the existing Art batch
 executor, which preserves native chunk ownership, source protection,
 acknowledged before/after receipts and the shared PAINT history.
 
 Rapid prototype, Guided, Structured collaborative and Advanced are bounded
 presentation profiles from `creative_workflow_policy.gd`. All require reviewed
-one-shot request disclosure, including loopback fixtures, and separate approval
-of every native stage. Rapid emphasizes the next stage with optional full-plan
+one-shot request disclosure, including loopback fixtures, and separate native
+construction authority. Rapid emphasizes the next stage with optional full-plan
 detail; Guided shows the whole proposal; Structured shows stage details and
-conversation intents; Advanced exposes specialist controls. No profile enables
-whole-plan execution, automatic inference or a second construction engine.
+conversation intents; Advanced exposes specialist controls. Rapid and Guided
+also offer **Review remaining plan**, followed by a distinct **Approve N remaining
+stages** action. Structured/Advanced retain the per-stage presentation. No profile
+automatically authorizes construction, performs inference or introduces another
+construction engine.
 
 The explicit Context review displays endpoint/model, region, native observations,
 knowledge, current-session content, optional imagery and omissions. Pagination
@@ -251,8 +256,9 @@ admission, repeated clicks, changed destination/source and cancelled preparation
 remain fenced at eventual dispatch. Stage/revision inspection is preserved across
 status publication, and historical revisions remain read-only.
 
-Each stage is a separate operation. There is no multi-stage atomicity,
-automatic rollback or indefinite model loop. Manual drawing stays available.
+Each stage is still a separate native operation, including within an explicitly
+approved finite sequence. There is no multi-stage atomicity, automatic rollback
+or indefinite model loop. Manual drawing stays available.
 A relevant source change invalidates the pending approval; the owner must
 refresh/replan. A skipped stage cannot silently satisfy dependencies or
 reuse a later prediction made from its geometry.
@@ -261,6 +267,79 @@ Stop retains only the actual acknowledged native prefix. A fresh continuation
 must use the current observed World and obtain its own approval. Native
 Undo/Redo and authored-start Save/Open remain the existing independent
 authorities; saved history is not a cross-session execution approval.
+
+## Finite Art plan review and approval
+
+The December 1 extension adds `creative_plan_review.gd`, a copied-value review and
+ephemeral session-owned grant. It has no provider, native editor, executor or
+persistence API. The review binds the entire ordered executable plan, including
+completed stages, its proposal/capture/policy identities, all scopes, protected
+regions, permitted materials, destructive flag, operation and raster budgets,
+dependency order, and projected before/after material hashes. The current native
+source, expected material plane, remaining index and two-minute execution bound
+also belong to the reviewed fingerprint.
+
+The first action prepares and displays that review; it submits no operation. The
+second action authorizes that exact fingerprint once for the current session.
+The session then consumes one stage immediately before the existing guarded
+executor admission. After synchronous audit callbacks it checks source, policy,
+the exact admission fingerprint/cursor and the finite deadline again. It does not
+submit the next stage recursively from a receipt callback.
+
+Every completed stage still obtains actual native material readback. The grant
+advances only when completed status, exact requested/changed/unchanged accounting,
+zero excluded/refused cells, expected after-material hash and native source
+continuity all agree. A later poll can then consume the next reviewed stage.
+The deadline is checked during active work as well as at admission/readback.
+Stop, expiration, failure, drift, a new proposal, relevant owner-policy change,
+history operation or a switch to per-stage modes retires the remainder. There
+is no implicit retry, automatic rebase, persistent permission or model request.
+A cancelled or interrupted stage retains its acknowledged prefix and is never
+promoted to verified completion.
+
+A reused proposal can have the same geometry digest as an earlier construction.
+Current native-result presentation therefore also binds the session's admission
+generation. Earlier receipts remain retained in traffic/history, but cannot
+appear as proof that the newly admitted instance has already executed.
+
+## Local proposal notebook
+
+`art_proposal_notebook.gd` keeps up to **24** named entries in a **2 MiB** local
+`user://art-proposal-notebook.json` document. Saving is explicit. Each entry
+contains a label, save timestamp, content identity and a bounded typed proposal:
+title/summary, original region, assumptions/questions and ordered geometry.
+It contains no World capture, private material array, source/policy authority,
+native receipt, provider configuration, image, disclosure grant or construction
+approval. Unknown envelope/stage/operation fields are refused.
+
+The notebook uses the existing `workbench_file_transaction.gd` closed-byte
+verification and native sibling-file replacement. A malformed, oversized or
+unreadable existing notebook blocks writes and is preserved; it is not silently
+reset. This provides the existing completed-file replacement guarantee, not a
+cross-process editing lock or a new power-loss durability claim.
+
+**Reuse with fresh preview** obtains a new bounded native capture and runs the
+ordinary compiler/preview under the owner's current region, palette, protection,
+destructive setting and brief. The optional explicit alignment translates the
+original region origin into the selected region; it performs no scaling or scope
+expansion. The whole saved footprint must fit. Invalid material/bounds/schema
+admission retains the earlier admitted proposal. Geometry that passes compilation
+but conflicts with actual materials/protection remains an inspectable refused
+preview and never gains native authority.
+
+Saving, inspecting, translating and previewing a notebook entry cause zero HTTP
+and zero native writes. Reuse does not undo existing construction, restore
+previous execution receipts, satisfy dependencies or carry approval across
+sessions. A successful fresh preview requires its own stage or finite-plan
+approval.
+
+The extension regression `test_art_workflow_extension.gd` exercises the mounted
+native Workbench, durable geometry reload, rejected authority fields/corrupt-file
+preservation, fresh identical-geometry admission, explicit bounded translation,
+palette refusal, one finite approval with three separate readbacks, Undo/Redo,
+pre-dispatch cancellation, acknowledged-prefix Stop, and post-audit plan mutation.
+Runtime/platform results belong to the source-specific workflow qualification
+record; the test's presence alone is not a passing or owner-acceptance claim.
 
 ## Bounded knowledge and provenance
 
