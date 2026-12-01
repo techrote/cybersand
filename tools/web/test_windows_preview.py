@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -14,6 +15,107 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+
+
+def reserve_port() -> int:
+    with socket.socket() as reserve:
+        reserve.bind(('127.0.0.1', 0))
+        return reserve.getsockname()[1]
+
+
+def expect_package_refusal(folder: Path, output: Path, label: str, reason: str) -> dict:
+    """Actually launch the copied PowerShell server; refusal must precede HTTP."""
+    port = reserve_port()
+    command = [shutil.which('powershell.exe') or 'powershell.exe', '-NoProfile',
+               '-ExecutionPolicy', 'Bypass', '-File', str(folder/'Start-WebPreview.ps1'),
+               '-Port', str(port), '-NoOpen']
+    log_path = output.parent/(output.stem+'-'+label+'.log')
+    child = None
+    started = time.monotonic()
+    try:
+        with log_path.open('w',encoding='utf-8') as log:
+            child = subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,cwd=folder.parent)
+            deadline = started+30
+            while child.poll() is None and time.monotonic()<deadline:
+                try:
+                    with urllib.request.urlopen(f'http://localhost:{port}/',timeout=.5):
+                        raise RuntimeError('Damaged evaluator began serving HTTP: '+label)
+                except (OSError,urllib.error.URLError):
+                    pass
+                time.sleep(.05)
+            if child.poll() is None:
+                raise RuntimeError('Damaged evaluator did not terminate with its refusal: '+label)
+            code = child.returncode
+        original = log_path.read_bytes()
+        text = original.decode('utf-8',errors='replace')
+        if code == 0 or re.search(reason,text,re.IGNORECASE) is None:
+            raise RuntimeError('Wrong package refusal for '+label+': '+text[-3000:])
+        return {'name':'actual-powershell-'+label+'-refused-before-http','ok':True,
+                'exit_code':code,'log':log_path.name,'log_sha256':hashlib.sha256(original).hexdigest(),
+                'elapsed_ms':(time.monotonic()-started)*1000}
+    finally:
+        if child is not None and child.poll() is None:
+            child.terminate()
+            child.wait(timeout=10)
+
+
+def qualify_package_refusals(directory: Path, output: Path, checks: list[dict]) -> None:
+    """Mutate one owned disposable copy, leaving the delivered package intact."""
+    with tempfile.TemporaryDirectory(prefix='web-preview-package-refusal-',dir=directory.parent) as temporary:
+        root = Path(temporary)
+        copied = root/'extracted-evaluator'
+        shutil.copytree(directory,copied)
+        identity = json.loads((copied/'build-info.json').read_text(encoding='utf-8'))
+        native = copied/identity['water_runtime']['artifact']
+        original_size = native.stat().st_size
+        with native.open('ab') as stream: stream.write(b'\nowned-damaged-native-control\n')
+        try:
+            checks.append(expect_package_refusal(copied,output,'damaged-native','checksum'))
+        finally:
+            with native.open('r+b') as stream: stream.truncate(original_size)
+
+        withheld = root/'withheld-side-module'
+        (copied/'index.side.wasm').rename(withheld)
+        try:
+            checks.append(expect_package_refusal(copied,output,'missing-side-module','required file|missing|incomplete'))
+        finally:
+            withheld.rename(copied/'index.side.wasm')
+
+        def resealed_json_refusal(label: str, replacements: dict, reason: str) -> None:
+            # Re-seal changed JSON so checksum failure cannot masquerade as
+            # evidence that the separate declaration checks worked.
+            manifest_path = copied/'SHA256SUMS'
+            original_manifest = manifest_path.read_bytes()
+            original_files = {name:(copied/name).read_bytes() for name in replacements}
+            try:
+                digests = {}
+                for name,value in replacements.items():
+                    changed = (json.dumps(value,indent=2)+'\n').encode()
+                    (copied/name).write_bytes(changed)
+                    digests[name] = hashlib.sha256(changed).hexdigest()
+                lines = []
+                for line in original_manifest.decode('utf-8').splitlines():
+                    old_digest,name = line.split('  ',1)
+                    lines.append(digests.get(name,old_digest)+'  '+name+'\n')
+                manifest_path.write_text(''.join(lines),encoding='utf-8')
+                checks.append(expect_package_refusal(copied,output,label,reason))
+            finally:
+                for name,data in original_files.items(): (copied/name).write_bytes(data)
+                manifest_path.write_bytes(original_manifest)
+
+        changed_source = ('b' if identity['source_commit']!='b'*40 else 'c')*40
+        resealed_json_refusal('resealed-source-mismatch',
+            {'build-info.json':{**identity,'source_commit':changed_source}},'identity|source')
+
+        shell = {**identity['browser_shell'],'assets':'cybersand-browser.js|cybersand-browser.css'}
+        resealed_json_refusal('resealed-scalar-shell-assets',
+            {'build-info.json':{**identity,'browser_shell':shell}},'browser shell')
+
+        application = json.loads((copied/'web-application-source.json').read_text(encoding='utf-8'))
+        resealed_json_refusal('resealed-application-dirty-type',
+            {'build-info.json':{**identity,'has_local_changes':False},
+             'web-application-source.json':{**application,'has_local_changes':0}},
+            'local.change|dirty|identity')
 
 
 def main() -> int:
@@ -25,9 +127,7 @@ def main() -> int:
         parser.error('This qualification requires actual Windows PowerShell')
     directory, output = args.directory.resolve(), args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    with socket.socket() as reserve:
-        reserve.bind(('127.0.0.1', 0))
-        port = reserve.getsockname()[1]
+    port = reserve_port()
     command = [shutil.which('powershell.exe') or 'powershell.exe', '-NoProfile',
                '-ExecutionPolicy', 'Bypass', '-File', str(directory/'Start-WebPreview.ps1'),
                '-Port', str(port), '-NoOpen']
@@ -69,6 +169,15 @@ def main() -> int:
                 if response.headers.get_content_type() != 'application/wasm' or int(response.headers['Content-Length']) != (directory/'index.wasm').stat().st_size:
                     raise RuntimeError('WASM MIME type or complete file length differs')
             report['checks'].append({'name':'actual-powershell-wasm-mime-and-size', 'ok':True})
+            for name,expected in [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]:
+                with urllib.request.urlopen(url+name+'?v=source-bound-preview',timeout=10) as response:
+                    data = response.read()
+                    if response.headers.get_content_type()!=expected or data!=(directory/name).read_bytes():
+                        raise RuntimeError('Browser shell MIME or served bytes differ: '+name)
+                    if response.headers.get('Cache-Control')!='no-store':
+                        raise RuntimeError('Browser shell must not retain a stale cached version: '+name)
+                report['checks'].append({'name':'actual-powershell-shell-'+Path(name).suffix[1:]+'-mime-and-bytes',
+                    'ok':True,'sha256':hashlib.sha256(data).hexdigest()})
             requests = [
                 ('/%2e%2e/' + Path(outside.name).name + '/outside.txt',
                  {400, 403, 404}, 'actual-powershell-existing-sibling-refused'),
@@ -87,6 +196,8 @@ def main() -> int:
                     report['checks'].append({'name':name, 'ok':True,
                         'http_status':error.code, 'target':target,
                         'response_body_sha256':hashlib.sha256(body).hexdigest()})
+            # Preserve earlier positive checks if a later control fails.
+            qualify_package_refusals(directory,output,report['checks'])
             report['status'] = 'passed'
     except Exception as error:
         report.update(status='failed', error=str(error))

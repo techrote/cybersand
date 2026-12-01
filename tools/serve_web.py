@@ -10,6 +10,18 @@ from pathlib import Path
 import threading
 import time
 import webbrowser
+import sys
+
+# Importing the bundled verifier must not create unsealed __pycache__ files
+# that would make the next launch refuse the same evaluator.
+sys.dont_write_bytecode = True
+try:
+    from payload_integrity import verify_payload
+except ModuleNotFoundError:
+    try:
+        from web.payload_integrity import verify_payload
+    except ModuleNotFoundError:
+        from tools.web.payload_integrity import verify_payload
 
 
 class WebHandler(SimpleHTTPRequestHandler):
@@ -65,14 +77,20 @@ def main(default_directory: Path | None = None):
                         help='Write the actual bound loopback URL for test orchestration')
     args = parser.parse_args()
     directory = args.directory.resolve()
-    for filename in ('index.html', 'index.js', 'index.wasm', 'index.pck'):
-        if not (directory / filename).is_file():
-            parser.error(f'Incomplete export: missing {directory / filename}')
+    try:
+        identity = verify_payload(directory)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.error(f'Preview refused: {error}. Extract the complete matching evaluator again.')
     class PreviewHandler(WebHandler):
         isolation_headers = not args.without_isolation
-    server = ThreadingHTTPServer((args.bind, args.port), partial(PreviewHandler, directory=str(directory)))
+    try:
+        server = ThreadingHTTPServer((args.bind, args.port), partial(PreviewHandler, directory=str(directory)))
+    except OSError as error:
+        parser.error(f'Cannot listen on {args.bind}:{args.port}: {error}. Stop the previous preview. '
+                     'Changing hostname or port changes the browser storage origin.')
     url = f'http://{args.bind}:{server.server_port}/'
-    print(f'Serving {directory}\n{url}\nPress Ctrl+C to stop.', flush=True)
+    print(f'Serving {directory}\n{identity["profile"]} / {identity["source_commit"]}\n'
+          f'{url}\nPress Ctrl+C to stop.', flush=True)
     if args.ready_file:
         args.ready_file.parent.mkdir(parents=True, exist_ok=True)
         args.ready_file.write_text(json.dumps({'url': url, 'directory': str(directory),

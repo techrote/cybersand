@@ -187,6 +187,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
                              "tools/build_web.py", "tools/web/build_profile.json",
                              "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
                              "tools/web/browser_shell.css",
+                             "tools/web/payload_integrity.py", "tools/serve_web.py",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)
     # New UID sidecars are generated during editor scans. A changed tracked
@@ -485,6 +486,7 @@ def main() -> None:
         for source_name, export_name in (("LICENSE", "RAPIER_LICENSE.txt"), ("THIRDPARTY.txt", "RAPIER_THIRDPARTY.txt")):
             shutil.copy2(ROOT / "godot/addons/godot-rapier2d" / source_name, output_dir / export_name)
     shutil.copy2(ROOT / "tools/serve_web.py", output_dir / "serve_web.py")
+    shutil.copy2(ROOT / "tools/web/payload_integrity.py", output_dir / "payload_integrity.py")
     identity = {"source_commit": source_identity_commit(args),
                 "source_identity_kind": application_identity["source_identity_kind"],
                 "source_tree": application_identity["source_tree"],
