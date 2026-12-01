@@ -10,6 +10,10 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## PixelFlyers wind, clouds and atmospheric material
+
+Use the [atmosphere contract](../systems/atmosphere-lab.md) for neutral local-air queries, semantic clocks, copied source admission and bounded large-world activity. Use the [evaluation guide](../operations/atmosphere-lab-evaluation.md) for thirteen specimens and diagnostic controls, and the [mission ledger](../research/atmosphere-lab/mission.md) for source-bound performance and cloud-only qualification. [Focused questions](retrieval-questions-atmosphere.json) are additive; frozen predecessor questions are unchanged.
+
 ## PUBPRES mainline convergence and ordinary Workbench
 
 The [current convergence runbook](../operations/pubpres-mainline-convergence.md)

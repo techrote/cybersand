@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "purpose": "Additive ATMOSPHERE-LAB-001 source-backed retrieval checks; predecessor questions remain frozen.",
+  "questions": [
+    {
+      "id": "ATMOSPHERE01",
+      "query": "How do PixelFlyers atmosphere queries, wind sources, clouds and smoke stay bounded during fast traversal?",
+      "canonical": [
+        "systems/atmosphere-lab.md"
+      ],
+      "facts": [
+        "Analytical air velocity uses positive-down cells per second and remains global; air_sample does not scan puffs and downstream PixelFlyers owns force interpretation.",
+        "Cloud scalars and puffs use bounded local residency with explicit departure discard; distant dynamic state is not persisted or caught up.",
+        "Native Smoke and Water semantics remain unchanged; cloud qualification is separate from owner physical flight evaluation."
+      ],
+      "sources": [
+        "../godot/scripts/atmosphere_lab/atmosphere_world.gd",
+        "../godot/scripts/atmosphere_lab/cloud_field.gd",
+        "../godot/scripts/atmosphere_lab/plume_field.gd"
+      ]
+    }
+  ]
+}
