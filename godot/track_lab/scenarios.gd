@@ -6,6 +6,7 @@ static func cases(suite: String = "full") -> Array[Dictionary]:
 	var courses: Array = ["flat","step","drop","wall"] if suite == "smoke" else Terrain.COURSES.duplicate()
 	for course: String in courses: result.append(_case(course,course,"drive",900))
 	if suite == "smoke": return result
+	result.append(_case("micro_position","flat","micro",600))
 	for extra: Array in [["crawl","crawl",900],["forward_brake_reverse","reverse",1080],["rapid_throttle","rapid",900],["disturbance_recovery","disturb",900],["sleep_wake","sleep",1500]]:
 		result.append(_case(extra[0],"flat",extra[1],extra[2]))
 	var hill: Dictionary = _case("hill_hold_descent","gentle_slope","hold",900)
@@ -37,6 +38,10 @@ static func command(profile: String, tick: int) -> Dictionary:
 	var brake: float = 0.0
 	match profile:
 		"crawl": drive = 0.04
+		"micro":
+			# Two 0.2-second pulses separated by a held stop. Cell units stay explicit.
+			drive = 0.02 if tick >= 120 and tick < 132 else (-0.02 if tick >= 300 and tick < 312 else 0.0)
+			brake = 1.0 if drive == 0.0 else 0.0
 		"reverse":
 			drive = 0.8 if tick < 360 else (-0.8 if tick >= 540 and tick < 900 else 0.0)
 			brake = 1.0 if (tick >= 360 and tick < 540) or tick >= 900 else 0.0

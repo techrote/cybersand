@@ -5,7 +5,7 @@ const Fixture = preload("res://track_lab/fixture.gd")
 const Terrain = preload("res://track_lab/terrain.gd")
 const Scenarios = preload("res://track_lab/scenarios.gd")
 const TITLES: Array[String] = ["Raycast suspension", "Physical wheels", "Bogie suspension", "Continuous footprint", "Articulated links"]
-const PROFILES: Array[String] = ["drive", "crawl", "reverse", "rapid", "hold", "sleep", "disturb"]
+const PROFILES: Array[String] = ["drive", "crawl", "reverse", "rapid", "hold", "sleep", "disturb", "micro"]
 const BG := Color("0b111c")
 const PANEL := Color("121e2d")
 const EDGE := Color("293b50")
@@ -40,6 +40,8 @@ var _rest_label: Label
 var _zoom_slider: HSlider
 var _preferred_wheel_count: int = 4
 var _status: Label
+var _slip_label: Label
+var _contact_semantics: Label
 var _metrics: Dictionary = {}
 var _paused: bool = true
 var _reset_pending: bool = false
@@ -240,16 +242,20 @@ func _build_ui() -> void:
 	sidebar.add_theme_constant_override("separation", 14)
 	side_scroll.add_child(sidebar)
 	var telemetry := _card(sidebar, "LIVE TELEMETRY")
-	for entry: Array in [["time", "Script time"], ["speed", "Chassis speed"], ["pitch", "Pitch"], ["slip", "Slip proxy"], ["support", "Reported normal load"], ["travel", "Suspension compression"], ["footprints", "Loaded footprint rows"], ["contacts", "Solver contacts"], ["bodies", "Bodies / joints"], ["sleep", "Sleeping bodies"], ["mechanics", "Mechanics / solver"], ["input", "Left / right / brake"]]:
+	for entry: Array in [["time", "Script time"], ["speed", "Chassis speed"], ["pitch", "Pitch"], ["slip", "Command-relative slip"], ["command_error", "Command-speed error"], ["support", "Reported normal load"], ["travel", "Suspension compression"], ["footprints", "Loaded footprint rows"], ["contacts", "Solver contacts"], ["bodies", "Bodies / joints"], ["sleep", "Sleeping bodies"], ["mechanics", "Mechanics / solver"], ["input", "Left / right / brake"]]:
 		var row := HBoxContainer.new()
 		telemetry.add_child(row)
 		var key := _label(str(entry[1]), 14, MUTED)
+		if str(entry[0]) == "slip": _slip_label = key
 		key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(key)
 		var value := _label("—", 14, TEXT)
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(value)
 		_metrics[str(entry[0])] = value
+	_contact_semantics = _label("", 12, MUTED)
+	_contact_semantics.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	telemetry.add_child(_contact_semantics)
 	var suspension := _card(sidebar, "SUSPENSION / MATCHED INPUTS")
 	_spring = _slider(suspension, "Spring / station", 35.0, 240.0, 110.0, 1.0)
 	_damping = _slider(suspension, "Damping / station", 2.0, 40.0, 16.0, 0.5)
@@ -338,6 +344,7 @@ func _schedule_reset() -> void:
 func _reset_fixture() -> void:
 	_reset_pending = false
 	_sync_wheel_selector()
+	_refresh_measurement_labels()
 	for value: Label in _metrics.values(): value.text = "—"
 	if is_instance_valid(_fixture):
 		_fixture.shutdown()
@@ -441,7 +448,8 @@ func _refresh_metrics() -> void:
 	_metrics.time.text = "%5.2f s · %d ticks" % [_elapsed * Fixture.DT, _elapsed]
 	_metrics.speed.text = "%6.2f cells/s" % Vector2(row.velocity).x
 	_metrics.pitch.text = "%5.1f°" % rad_to_deg(float(row.pitch))
-	_metrics.slip.text = "%5.1f%%" % (100.0 * float(row.slip_abs_mean))
+	_metrics.slip.text = "%5.1f%%" % (100.0 * float(row.slip_abs_mean)) if int(row.footprint_contacts) > 0 else "— (no contacts)"
+	_metrics.command_error.text = "%5.1f%%" % (100.0 * float(row.command_speed_error_abs_mean)) if int(row.footprint_contacts) > 0 and bool(row.command_speed_error_active) else ("— (coasting)" if not bool(row.command_speed_error_active) else "— (no contacts)")
 	_metrics.support.text = "%6.1f" % float(row.normal_load)
 	_metrics.travel.text = "%5.1f%%" % (100.0 * float(row.suspension_fraction_mean))
 	_metrics.footprints.text = str(row.footprint_contacts)
@@ -450,6 +458,21 @@ func _refresh_metrics() -> void:
 	_metrics.sleep.text = "%d / %d" % [int(row.sleeping_bodies), int(row.body_count)]
 	_metrics.mechanics.text = "%d / %d µs" % [int(row.mechanics_us), int(row.solver_us)]
 	_metrics.input.text = "%.2f / %.2f / %.1f" % [float(_last_command.get("left",0)),float(_last_command.get("right",0)),float(_last_command.get("brake",0))]
+
+func _slip_title() -> String:
+	if Fixture.ARCHITECTURES[_architecture] == "articulated": return "Measured link slip"
+	if Fixture.ARCHITECTURES[_architecture] in ["wheels", "bogie"]: return "Measured wheel slip"
+	return "Command-relative slip"
+
+func _refresh_measurement_labels() -> void:
+	_slip_label.text = _slip_title()
+	match Fixture.ARCHITECTURES[_architecture]:
+		"wheels", "bogie":
+			_contact_semantics.text = "Slip uses measured wheel speed. Cyan: measured normal impulse / dt. Amber: motor traction request. Measured tangential traction is unavailable."
+		"articulated":
+			_contact_semantics.text = "Slip uses measured link motion. Cyan: measured normal impulse / dt. Per-contact traction request and measured tangential traction are unavailable; missing amber arrows do not mean zero force."
+		_:
+			_contact_semantics.text = "Slip uses commanded belt speed. Cyan: modeled normal load. Amber: requested traction. Applied traction is a modeled impulse, not a measured solver reaction."
 
 func _apply_damage(kind: String) -> void:
 	if not is_instance_valid(_fixture) or not _fixture.initialized: return
@@ -534,8 +557,9 @@ func draw_world(canvas: Node2D) -> void:
 			var tangent: Vector2 = contact.get("tangent",Vector2.RIGHT)
 			canvas.draw_circle(point,0.8,CYAN)
 			canvas.draw_line(point,point + normal * minf(20.0,load/936.0*35.0),CYAN,0.5,true)
-			var request: float = float(contact.get("traction_requested",0.0))
-			canvas.draw_line(point,point + tangent * clampf(request/220.0*20.0,-20.0,20.0),AMBER,0.5,true)
+			if bool(contact.get("traction_requested_available",true)):
+				var request: float = float(contact.get("traction_requested",0.0))
+				canvas.draw_line(point,point + tangent * clampf(request/220.0*20.0,-20.0,20.0),AMBER,0.5,true)
 	var goal_x: float = float(_fixture.course.goal_x)
 	canvas.draw_line(Vector2(goal_x,70),Vector2(goal_x,180),Color(0.4,0.8,0.55,0.5),0.5)
 	canvas.draw_colored_polygon(PackedVector2Array([Vector2(goal_x,70),Vector2(goal_x+11,74),Vector2(goal_x,78)]),Color("7fbd8b"))
@@ -551,8 +575,13 @@ func _draw_chart(canvas: Node2D, size: Vector2, font: Font) -> void:
 	canvas.draw_rect(panel,Color(0.045,0.075,0.12,0.94))
 	canvas.draw_string(font,panel.position+Vector2(13,22),"LAST 4 SECONDS",HORIZONTAL_ALIGNMENT_LEFT,-1,12,MUTED)
 	canvas.draw_string(font,panel.position+Vector2(150,22),"Speed / 46 cells·s⁻¹",HORIZONTAL_ALIGNMENT_LEFT,-1,12,CYAN)
-	canvas.draw_string(font,panel.position+Vector2(330,22),"Slip proxy / 100%",HORIZONTAL_ALIGNMENT_LEFT,-1,12,AMBER)
-	canvas.draw_string(font,panel.position+Vector2(520,22),"Contact overlay: cyan load · amber requested traction",HORIZONTAL_ALIGNMENT_LEFT,-1,12,MUTED)
+	canvas.draw_string(font,panel.position+Vector2(330,22),_slip_title()+" / 100%",HORIZONTAL_ALIGNMENT_LEFT,-1,12,AMBER)
+	var overlay_legend: String = "Cyan: modeled load · amber: requested traction"
+	if Fixture.ARCHITECTURES[_architecture] in ["wheels", "bogie"]:
+		overlay_legend = "Cyan: measured load · amber: motor request · tangential traction unavailable"
+	elif Fixture.ARCHITECTURES[_architecture] == "articulated":
+		overlay_legend = "Cyan: measured load · tangential traction / per-contact request unavailable"
+	canvas.draw_string(font,panel.position+Vector2(550,22),overlay_legend,HORIZONTAL_ALIGNMENT_LEFT,-1,12,MUTED)
 	var chart := Rect2(panel.position+Vector2(13,34),Vector2(panel.size.x-26,39))
 	canvas.draw_line(chart.position+Vector2(0,chart.size.y),chart.end,EDGE,1.0)
 	if _history.size() < 2: return

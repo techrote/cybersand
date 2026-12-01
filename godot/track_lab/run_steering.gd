@@ -18,7 +18,7 @@ func _run() -> void:
 	var output: String="user://track-steering.json"
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--output="): output=arg.substr(9)
-	var report: Dictionary={"schema":"cybersand-track-planar-v1","godot":Engine.get_version_info(),"platform":OS.get_name(),"scope":"Actual top-down Rapier body, authored flat normal loads; not combined side-profile yaw","checks":checks,"results":results,"failures":failures,"physical_owner_accepted":false}
+	var report: Dictionary={"schema":"cybersand-track-planar-v1","godot":Engine.get_version_info(),"platform":OS.get_name(),"source_sha":OS.get_environment("TRACK_LAB_SOURCE_SHA"),"dt":Fixture.DT,"scope":"Actual top-down Rapier body, authored flat normal loads; not combined side-profile yaw","checks":checks,"results":results,"failures":failures,"physical_owner_accepted":false}
 	if Portable.write_json(output,report)!=OK: failures.append("report write failed")
 	print("TRACK_STEERING "+JSON.stringify({"cases":results.size(),"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
@@ -54,6 +54,8 @@ func _experiment(id: String, command: Dictionary) -> Dictionary:
 	var max_slip: float=0
 	var max_force_ratio: float=0
 	var trace: Array[Dictionary]=[]
+	var input_schedule: Array[Dictionary]=[{"tick":0,"command":command.duplicate(true)}]
+	if id=="high_speed_turn": input_schedule=[{"tick":0,"command":{"left":0.9,"right":0.9}},{"tick":180,"command":command.duplicate(true)}]
 	var pose:=Transform2D.IDENTITY
 	for tick: int in range(720):
 		var input: Dictionary={"left":0.9,"right":0.9} if id=="high_speed_turn" and tick<180 else command
@@ -69,7 +71,7 @@ func _experiment(id: String, command: Dictionary) -> Dictionary:
 		old_angle=pose.get_rotation()
 		max_speed=maxf(max_speed,speed.length())
 		max_spin=maxf(max_spin,absf(spin))
-		if tick%6==0: trace.append({"tick":tick,"position":Portable.value(pose.origin),"yaw":yaw,"speed":speed.length(),"spin":spin,"left":input.left,"right":input.right})
+		if tick%6==0: trace.append({"tick":tick,"position":Portable.value(pose.origin),"yaw":yaw,"speed":speed.length(),"spin":spin,"left":input.left,"right":input.right,"brake":input.get("brake",0),"left_brake":input.get("left_brake",0),"right_brake":input.get("right_brake",0)})
 	check(pose.origin.is_finite() and is_finite(yaw) and max_speed<100 and max_spin<20,id+": finite bounded state")
 	check(max_force_ratio<=1.00001,id+": finite friction circle")
 	match id:
@@ -78,7 +80,7 @@ func _experiment(id: String, command: Dictionary) -> Dictionary:
 		"zero_grip": check(pose.origin.length()<0.0001 and absf(yaw)<0.0001,id+": zero adhesion")
 		"gentle_turn","high_speed_turn": check(yaw < -0.05,id+": turn direction")
 		"reverse_steering","pivot","one_track_brake": check(yaw>0.05,id+": turn direction")
-	var outcome: Dictionary={"id":id,"command":command,"config":Portable.value(config),"final_position":Portable.value(pose.origin),"yaw_radians":yaw,"max_speed":max_speed,"max_angular_speed":max_spin,"max_slip":max_slip,"max_force_over_friction_limit":max_force_ratio,"trace":trace,"trace_sha256":JSON.stringify(trace).sha256_text()}
+	var outcome: Dictionary={"id":id,"command":command,"input_schedule":input_schedule,"ticks":720,"config":Portable.value(config),"final_position":Portable.value(pose.origin),"yaw_radians":yaw,"max_speed":max_speed,"max_angular_speed":max_spin,"max_slip":max_slip,"max_force_over_friction_limit":max_force_ratio,"footprint_sample":Portable.value(model.rows),"trace":trace,"trace_sha256":JSON.stringify(trace).sha256_text()}
 	bridge.shutdown()
 	host.free()
 	return outcome

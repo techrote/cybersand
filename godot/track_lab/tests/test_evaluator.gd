@@ -28,6 +28,7 @@ func _run() -> void:
 	for index: int in range(scene._wheel_count.item_count):
 		count_values.append(int(scene._wheel_count.get_item_metadata(index)))
 	check(count_values == [2,4,6], "UI offers only wheel counts admitted by every variable-wheel model")
+	_check_micro_schedule(scene)
 	for architecture: int in range(5):
 		scene._arch_buttons[architecture].emit_signal("pressed")
 		await process_frame
@@ -38,6 +39,12 @@ func _run() -> void:
 		scene._paused = false
 		scene._process(1.0)
 		check(scene._elapsed > 0 and scene._elapsed <= 8, "long display frame admits at most eight real physics steps")
+		var expected_slip: String = ["Command-relative slip","Measured wheel slip","Measured wheel slip","Command-relative slip","Measured link slip"][architecture]
+		var unavailable: bool = architecture in [1,2,4]
+		check(scene._slip_label.text == expected_slip and scene._contact_semantics.text.contains("unavailable") == unavailable, "visible slip and traction measurement semantics match the selected architecture")
+		var current: Dictionary = scene._fixture.latest
+		var expected_error: String = "%5.1f%%" % (100.0 * float(current.command_speed_error_abs_mean)) if int(current.footprint_contacts) > 0 and bool(current.command_speed_error_active) else ("— (coasting)" if not bool(current.command_speed_error_active) else "— (no contacts)")
+		check(scene._metrics.command_error.text == expected_error, "common command-speed error displays the actual contact observation")
 		scene._paused = true
 		var paused_tick: int = scene._fixture.tick_count
 		scene._process(1.0)
@@ -127,3 +134,13 @@ func _disturbance_parity(scene: Control) -> void:
 		observations.append({"case":"scripted_disturbance_parity","ticks":ui_steps,"position_error":position_error,"velocity_error":velocity_error,"pitch_error":pitch_error})
 	reference.shutdown()
 	reference.free()
+
+func _check_micro_schedule(scene: Control) -> void:
+	var selectable: bool = false
+	for index: int in range(scene._profile.item_count):
+		if str(scene._profile.get_item_metadata(index)) == "micro": selectable = true
+	check(selectable, "bounded move-and-stop profile is selectable in the actual evaluator")
+	for boundary: Array in [[0,0.0,1.0],[119,0.0,1.0],[120,0.02,0.0],[131,0.02,0.0],[132,0.0,1.0],[299,0.0,1.0],[300,-0.02,0.0],[311,-0.02,0.0],[312,0.0,1.0],[599,0.0,1.0]]:
+		var expected: Dictionary = {"left":boundary[1],"right":boundary[1],"brake":boundary[2]}
+		check(Scenarios.command("micro",int(boundary[0])) == expected, "micro pulse/brake boundary at tick " + str(boundary[0]))
+	observations.append({"case":"micro_input_schedule","ticks":600,"schedule":Scenarios.schedule("micro",600),"scope":"exact inputs; displacement qualification belongs to the common campaign"})
