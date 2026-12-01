@@ -305,6 +305,16 @@ class NativeWorldCandidateTests(unittest.TestCase):
         self.assertTrue(receipt["comparison"]["equal"])
         self.assertEqual(receipt["candidate"]["final"]["grid"], receipt["reference"]["final"]["grid"])
 
+    def test_last_megaflora_identity_reaches_real_native_world_probe(self):
+        receipt = self.assert_native(world.compile_world_test(lab.create_candidate(185),
+            scenario={"first": 185, "second": 1, "seed": 2, "ticks": 16, "workers": 4}))
+        self.assertTrue(receipt["checks"]["unchanged_candidate_parity"])
+        self.assertTrue(receipt["comparison"]["equal"])
+        for side in ("reference", "candidate"):
+            self.assertEqual(receipt[side]["descriptor_readback"]["id"], 185)
+            self.assertEqual(len(receipt[side]["final"]["material_cells"]), 186)
+            self.assertGreater(receipt[side]["initial"]["material_cells"][185], 0)
+
     def test_short_static_persistence_uses_complete_physical_owner(self):
         receipt = self.assert_native(world.compile_world_test(lab.create_candidate(35),
             scenario={"first": 35, "second": 3, "seed": 2, "ticks": 1, "workers": 4}))

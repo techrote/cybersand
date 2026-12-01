@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ['world', 'material_rules', 'scheduler_geometry', 'settled_world_discovery']
 TESTS = ['test_megaflora_woody_planner', 'test_megaflora_colony_plans',
          'test_megaflora_fungal_planner', 'test_megaflora', 'test_megaflora_woody',
-         'test_megaflora_fungal', 'test_material_renaissance_living',
+         'test_megaflora_colonies', 'test_megaflora_fungal', 'test_material_renaissance_living',
          'material_renaissance002_living_tests']
 
 
@@ -47,6 +47,7 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('build/megaflora-qualified'))
     parser.add_argument('--evidence', type=Path, default=Path('evidence/megaflora'))
     parser.add_argument('--sanitizers', action='store_true')
+    parser.add_argument('--verify-local-reads', action='store_true')
     parser.add_argument('--scale-profile', choices=('none', 'specimen', 'landscape', 'stress', 'all'), default='none')
     parser.add_argument('--scale-seconds', type=float, default=180.0,
                         help='native tick-time budget per case; incomplete cases remain failures')
@@ -61,6 +62,7 @@ def main():
                'tracked_source_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], cwd=ROOT, text=True).strip()),
                'platform': platform.platform(), 'compiler': args.compiler,
                'compiler_identity': identity.stdout, 'sanitizers': args.sanitizers,
+               'verify_local_reads': args.verify_local_reads,
                'scale_profile': args.scale_profile, 'scale_seconds_per_case': args.scale_seconds,
                'inputs': {}, 'binaries': {}, 'processes': [], 'status': 'RUNNING'}
     for tree in ('native/include', 'native/src', 'native/tests', 'native/bench', 'tools/megaflora'):
@@ -118,6 +120,20 @@ def main():
                 passed = run('run-' + name, [exe.resolve(), args.evidence / name], timeout=300) and passed
             else:
                 passed = False
+        if args.verify_local_reads:
+            obj = args.output / ('world-verified' + ('.obj' if msvc else '.o'))
+            verify_flags = [*flags, '/DCYBERSAND_VERIFY_LOCAL_NEIGHBOUR' if msvc else '-DCYBERSAND_VERIFY_LOCAL_NEIGHBOUR']
+            built = run('build-world-verified', [args.compiler, *verify_flags, '/c' if msvc else '-c',
+                        'native/src/world.cpp', *(['/Fo' + str(obj)] if msvc else ['-o', obj])])
+            exe = args.output / ('test-megaflora-verified' + ('.exe' if msvc else ''))
+            if built:
+                built = run('link-megaflora-verified', [args.compiler, *verify_flags, 'native/tests/test_megaflora.cpp',
+                            obj, *objects[1:], *(['/Fe' + str(exe)] if msvc else ['-o', exe])])
+            if built:
+                receipt['binaries']['test-megaflora-verified'] = hashlib.sha256(exe.read_bytes()).hexdigest()
+                passed = run('run-megaflora-verified', [exe.resolve(), args.evidence / 'verified-local-reads']) and passed
+            else:
+                passed = False
         for name in ('megaflora_gallery', 'megaflora_scale'):
             exe = args.output / (name + ('.exe' if msvc else ''))
             linked = run('link-' + name, [args.compiler, *flags, 'native/bench/' + name + '.cpp',
@@ -130,6 +146,27 @@ def main():
                                  [exe.resolve(), args.evidence / 'scale', '--profile', args.scale_profile,
                                   '--seconds', args.scale_seconds, '--source-label', receipt['source']],
                                  timeout=1500) and passed
+                    if args.scale_profile == 'all':
+                        observed_ok = run('run-megaflora-wake-observer',
+                                          [exe.resolve(), args.evidence / 'wake-observer', '--case',
+                                           'rested-cut-recovery-2048x1024', '--workers', '4', '--observe-wakes',
+                                           '--seconds', args.scale_seconds, '--source-label', receipt['source']],
+                                          timeout=420)
+                        passed = observed_ok and passed
+                        if observed_ok:
+                            case = Path('rested-cut-recovery-2048x1024/summary.json')
+                            plain = json.loads((args.evidence / 'scale' / case).read_text())
+                            observed = json.loads((args.evidence / 'wake-observer' / case).read_text())
+                            equal = (plain['completed_window'] and observed['completed_window'] and
+                                     plain['content_hash'] == observed['content_hash'] and
+                                     observed['observed_workers'] == 4)
+                            receipt['wake_observer_parity'] = {
+                                'equal_physical_content': equal,
+                                'plain_hash': plain['content_hash'], 'observed_hash': observed['content_hash'],
+                                'observed_workers': observed['observed_workers'],
+                                'block_wakes': observed['block_wakes_excluding_setup'],
+                                'block_sleeps': observed['block_sleeps_excluding_setup']}
+                            passed = equal and passed
         if not passed:
             raise RuntimeError('one or more probes failed; all available original outcomes retained')
         receipt['status'] = 'PASS'

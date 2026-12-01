@@ -59,9 +59,9 @@ const RECIPES: Dictionary = {
 		"It follows local contact and finite resources; it cannot coat a remote disconnected wall.",
 	],
 	178: [
-		"Dab Giant Kelp at a shallow, broken Water edge over soil.",
-		"Stalk and frond tips extend only while touching Water or Brine; dry fronts stop.",
-		"Existing Water moves into a nearby Empty cell. A fully filled neighborhood blocks new underwater growth.",
+		"Plant Giant Kelp on soil below a small, finite Water reservoir with narrow outlets.",
+		"Water-fed tips raise tall stipes and side fronds; a stipe can cross at most two dry cells.",
+		"Fronds need wet contact. Water needs a nearby Empty cell; a sealed, fully filled pool blocks growth.",
 	],
 	179: [
 		"Dab Floating Fern directly above a Water surface.",

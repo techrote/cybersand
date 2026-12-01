@@ -55,8 +55,8 @@ func open_lab() -> bool:
 	lab = bench._materials_lab_panel
 	popup = bench._materials_lab_window
 	if not check(is_instance_valid(lab) and popup.visible,"same-session Materials Lab opens"): return false
-	check(lab.catalogue.native_available and lab.catalogue.materials.size()==167,
-		"combined native binary exposes the complete 167-slot Materials Lab inspector")
+	check(lab.catalogue.native_available and lab.catalogue.materials.size()==186,
+		"combined native binary exposes the complete 186-slot Materials Lab inspector")
 	check(lab.applied_policy==host.tower_context.liquid_solver_policy,
 		"Lab receives the actual Workbench owner policy without replacing the World")
 	return true

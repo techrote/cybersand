@@ -60,6 +60,8 @@ func laboratory_region_counts(region: Rect2i, material_ids: PackedInt32Array) ->
 	var cells := await capture(region)
 	if not check(cells.size()==region.get_area(),"complete bounded native gallery census "+str(region)): return {}
 	var totals := PackedInt64Array()
+	# This retained MR002 scene population remains confined to its original
+	# 0..166 identities even though the complete current inspector has 186 rows.
 	totals.resize(167)
 	var valid := true
 	for material: int in cells:
@@ -67,7 +69,7 @@ func laboratory_region_counts(region: Rect2i, material_ids: PackedInt32Array) ->
 			valid = false
 			break
 		totals[material] += 1
-	if not check(valid,"gallery census contains only actual native material IDs"): return {}
+	if not check(valid,"gallery census preserves the retained MR002 material roster"): return {}
 	var selected: Dictionary = {}
 	for material: int in material_ids: selected[str(material)] = totals[material]
 	return {"region":[region.position.x,region.position.y,region.size.x,region.size.y],"counts":selected}
@@ -145,7 +147,7 @@ func laboratory_authoring() -> bool:
 	bench.open_materials_lab()
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
-	check(lab.catalogue.native_available and lab.catalogue.materials.size()==167,"source-matched 167-slot inspector")
+	check(lab.catalogue.native_available and lab.catalogue.materials.size()==186,"source-matched 186-slot inspector")
 	for id: int in range(161,167):
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"native Inspect laboratory "+str(id))

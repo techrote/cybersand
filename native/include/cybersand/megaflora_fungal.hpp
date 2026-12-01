@@ -33,8 +33,9 @@ namespace cybersand::megaflora {
     switch (c.species) {
     case Material::MycoNetwork: {
         if (r == Role::Anchor) {
-            add(-1, 0, Role::Root, 0, 4);
-            add(1, 0, Role::Root, 0, 4);
+            // Enter the finite fertile stratum before spreading sideways.
+            add(-1, 1, Role::Root, 0, 4);
+            add(1, 1, Role::Root, 0, 4);
             add(0, 1, Role::Root, 1, 2);
             add(0, -1, Role::Stem, 0, 6, Material::TowerFungus);
             return p;

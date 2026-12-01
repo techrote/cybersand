@@ -101,6 +101,18 @@ void local_environment_and_hierarchy() {
         fill=fill||(bud.role==Role::Branch&&bud.phase==3U&&bud.weight==0U);
     }
     require(fill,"oak bole has no paid terminal thickening tissue");
+    for(int bearing:{-1,1}) {
+        Context spire{}; spire.species=Material::SpireTree; spire.x=20; spire.y=100;
+        // The previous step was vertical. Its adjacent predecessor still
+        // carries the preceding diagonal bearing in its own exact parent bits.
+        spire.state=encode(Role::Branch,4U,0U);
+        spire.cells[7]={Material::SpireTree,16U,
+            encode(Role::Branch,direction(-bearing,1),0U)};
+        const auto continuation=woody_plan(spire);
+        require(continuation.count>0U&&continuation.buds[0].dx==bearing&&
+            continuation.buds[0].dy==-1&&continuation.buds[0].role==Role::Branch,
+            "spire forgot its outward bearing after a vertical branch step");
+    }
 }
 } // namespace
 

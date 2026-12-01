@@ -172,7 +172,7 @@ func mounted_authoring(policy: PackedInt32Array) -> bool:
 	bench.open_materials_lab()
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
-	check(lab.catalogue.native_available and lab.catalogue.materials.size()==167,"mounted Materials Lab discovers the complete native catalogue")
+	check(lab.catalogue.native_available and lab.catalogue.materials.size()==186,"mounted Materials Lab discovers the complete native catalogue")
 	for id: int in [132,135,142,144,149,150,155,160]:
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"Lab inspects appended material "+str(id))
@@ -209,7 +209,7 @@ func run() -> void:
 	if check(ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_exists(&"CyberDemoBridge"),"source native extension loaded"):
 		var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 		var catalogue: Dictionary = bridge.inspect_material_catalogue()
-		check(catalogue.allocated_slots==167 and catalogue.materials.size()==167,"compiled native registry has167 allocatedslots")
+		check(catalogue.allocated_slots==186 and catalogue.materials.size()==186,"compiled native registry has186 allocatedslots")
 		for id: int in range(132,161):
 			var material: Dictionary = catalogue.materials[id]
 			check(material.valid and not str(material.kernel_name).is_empty(),"new native descriptor and kernel label "+str(id))

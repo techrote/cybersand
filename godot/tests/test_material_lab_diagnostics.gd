@@ -317,7 +317,7 @@ func run() -> void:
 		return
 	expect(not bridge.inspect_material_lab_cell(null,Vector2i.ZERO).ok,"Null native inspection owner is refused")
 	var wall_rule: bool = false
-	for material: int in range(167):
+	for material: int in range(186):
 		if material != 10 and bridge.inspect_interaction(material,1,0).get("matched",false): wall_rule = true
 	expect(not wall_rule,"Current compiled sparse rules admit no valid source paired with the visible Wall mask sentinel")
 	check_nonambient_storage(bridge)

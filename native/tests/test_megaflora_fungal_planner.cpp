@@ -77,6 +77,10 @@ void different_morphogenetic_contracts() {
             stalk.buds[1].weight==0U&&stalk.buds[2].weight==0U,
             "tower width must cost cells without routing fuel into inert filler");
 
+    const auto seed=fungal_plan(context(Material::MycoNetwork,24,99,Role::Anchor,0,0));
+    require(seed.count==4U&&seed.buds[0].role==Role::Root&&seed.buds[0].dx==-1&&
+            seed.buds[0].dy==1&&seed.buds[1].role==Role::Root&&seed.buds[1].dx==1&&
+            seed.buds[1].dy==1,"mycelial seed does not enter finite soil before lateral spread");
     auto network=context(Material::MycoNetwork,24,100,Role::Root,6,0);
     const auto fruits=fungal_plan(network);
     bool found_fruit=false;

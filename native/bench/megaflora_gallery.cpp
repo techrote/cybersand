@@ -19,6 +19,18 @@ namespace {
 using namespace cybersand;
 struct Rect { int x,y,w,h,id; };
 struct Recipe { int width{},height{}; std::vector<Rect> rectangles; };
+struct Bounds {
+    int min_x=8192,min_y=2048,max_x=-1,max_y=-1;
+    void add(int x,int y) {
+        min_x=std::min(min_x,x);min_y=std::min(min_y,y);
+        max_x=std::max(max_x,x);max_y=std::max(max_y,y);
+    }
+};
+void emit_bounds(const Bounds& b) {
+    if(b.max_x<0) {std::cout<<"null";return;}
+    std::cout<<"{\"x\":"<<b.min_x<<",\"y\":"<<b.min_y
+        <<",\"width\":"<<b.max_x-b.min_x+1<<",\"height\":"<<b.max_y-b.min_y+1<<'}';
+}
 void require(bool condition,const char* why) { if(!condition) throw std::runtime_error(why); }
 Recipe read(const std::filesystem::path& path) {
     std::ifstream in(path); require(bool(in),"cannot open normalized authored recipe");
@@ -50,12 +62,16 @@ void capture(const World& w,const Recipe& r,const std::filesystem::path& path) {
 }
 void census(const World& w,const Recipe& r,unsigned tick,const TickStats& s) {
     std::array<std::uint64_t,19> species{}; std::array<std::uint64_t,8> roles{};
+    std::array<Bounds,19> bounds{},aerial_bounds{};
     std::uint64_t funded=0,zero_energy=0,energy=0,water=0;
     for(int y=0;y<r.height;++y) for(int x=0;x<r.width;++x) {
         const auto m=w.stored_material(x,y);
         if(m==Material::Water) water+=w.stored_state_a(x,y);
         if(!megaflora::is_flora(m)) continue;
         ++species[static_cast<unsigned>(m)-167U];
+        bounds[static_cast<unsigned>(m)-167U].add(x,y);
+        if(megaflora::role(w.stored_state_b(x,y))!=megaflora::Role::Root)
+            aerial_bounds[static_cast<unsigned>(m)-167U].add(x,y);
         ++roles[static_cast<unsigned>(megaflora::role(w.stored_state_b(x,y)))];
         const auto a=w.stored_state_a(x,y); energy+=a;
         if(a!=0U) ++funded; else ++zero_energy;
@@ -70,6 +86,10 @@ void census(const World& w,const Recipe& r,unsigned tick,const TickStats& s) {
     for(unsigned i=0;i<species.size();++i) std::cout<<(i?",":"")<<species[i];
     std::cout<<"],\"roles\":[";
     for(unsigned i=0;i<roles.size();++i) std::cout<<(i?",":"")<<roles[i];
+    std::cout<<"],\"species_bounds\":[";
+    for(unsigned i=0;i<bounds.size();++i) {if(i)std::cout<<',';emit_bounds(bounds[i]);}
+    std::cout<<"],\"species_aerial_bounds\":[";
+    for(unsigned i=0;i<aerial_bounds.size();++i) {if(i)std::cout<<',';emit_bounds(aerial_bounds[i]);}
     std::cout<<"],\"content_hash\":\""<<std::hex<<w.content_hash()<<std::dec<<"\"}\n";
 }
 } // namespace

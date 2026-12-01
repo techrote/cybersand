@@ -7,7 +7,7 @@ const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const FIRST_FLORA := 167
 const LAST_FLORA := 185
 const ALLOCATED_SLOTS := 186
-const PLAY_TICKS := 256
+const DEFAULT_PLAY_TICKS := 512
 var direct_native_smoke: Dictionary = {}
 var expected_native_sha256 := ""
 
@@ -132,11 +132,20 @@ func flora_census(extent: Vector2i) -> Dictionary:
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1): living += totals[id]
 	return {"extent":[extent.x,extent.y],"counts":Array(totals),"megaflora_cells":living}
 
+func megaflora_play_target(id: String) -> int:
+	match id:
+		"megaflora-forest-succession": return 4096
+		"megaflora-kelp-forest", "megaflora-fungal-cavern": return 2048
+		"megaflora-young-woodland": return 1024
+	return DEFAULT_PLAY_TICKS
+
 func megaflora_play(id: String,start_tick: int) -> bool:
 	var began := Time.get_ticks_usec()
 	var previous := began
 	var intervals: Array[float] = []
-	while int(worker.paint_state().tick)<start_tick+PLAY_TICKS and Time.get_ticks_usec()-began<240000000:
+	var target_ticks := megaflora_play_target(id)
+	var timeout_seconds := 480 if id=="megaflora-forest-succession" else 240
+	while int(worker.paint_state().tick)<start_tick+target_ticks and Time.get_ticks_usec()-began<timeout_seconds*1000000:
 		await process_frame
 		var now := Time.get_ticks_usec()
 		intervals.append(float(now-previous)/1000.0)
@@ -147,11 +156,12 @@ func megaflora_play(id: String,start_tick: int) -> bool:
 	intervals.sort()
 	if not intervals.is_empty():
 		measurements.append({"scene":id,"scope":"ordinary Workbench Play; hosted observation",
+			"target_semantic_ticks":target_ticks,"timeout_seconds":timeout_seconds,"completed_window":ticks>=target_ticks,
 			"elapsed_seconds":elapsed,"semantic_ticks":ticks,"semantic_ticks_per_second":float(ticks)/maxf(elapsed,0.000001),
 			"frames":intervals.size(),"frame_ms_p50":intervals[mini(intervals.size()-1,ceili(intervals.size()*0.50)-1)],
 			"frame_ms_p95":intervals[mini(intervals.size()-1,ceili(intervals.size()*0.95)-1)],
 			"frame_ms_max":intervals.back(),"physical_owner_acceptance":false})
-	return check(ticks>=PLAY_TICKS and not worker.has_failed(),"ordinary Play evolves256 native ticks: "+id)
+	return check(ticks>=target_ticks and not worker.has_failed(),"ordinary Play evolves "+str(target_ticks)+" native ticks: "+id)
 
 func megaflora_gallery(entries: Array) -> bool:
 	var policy := PackedInt32Array(bench.applied.liquid_policy)
@@ -188,7 +198,7 @@ func megaflora_gallery(entries: Array) -> bool:
 		check(after.megaflora_cells>before.megaflora_cells,"actual living landscape grows beyond its seed cells: "+id)
 		if not await laboratory_screenshot(id): return false
 		witnesses.append({"scene":id,"extent":bench.applied.extent,"world_generation":generation,
-			"first_tick":first_tick,"last_tick":int(worker.paint_state().tick),"seed_edits":seed_edits,
+			"first_tick":first_tick,"last_tick":int(worker.paint_state().tick),"target_semantic_ticks":megaflora_play_target(id),"seed_edits":seed_edits,
 			"ordinary_workbench":true,"native_backend":"CyberNativeCellWorld","counts_before":before,"counts_after":after})
 	return failures.is_empty()
 

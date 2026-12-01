@@ -121,7 +121,7 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
                 append(result, 0, -1, Role::Foliage, dry ? 2U : 0U, 3U);
             return result;
         }
-        const int dx = (spire || conifer) && stage != 1U ? 0 : side;
+        const int dx = spire && stage != 1U ? 0 : side;
         append(result, dx, -1, Role::Twig, stage + 1U, 4U);
         if (!dry || stage == 1U)
             append(result, -side, -1, Role::Foliage, conifer ? 2U : (oak || mangrove) ? 0U : 1U, 2U);
@@ -133,14 +133,16 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
     if (kind == Role::Stem) {
         // A fixed number of coordinate-banded stages gives different clear
         // bole lengths without storing a tree origin or scanning its height.
-        const unsigned period = spire ? 128U : conifer ? 64U : lattice ? 48U
+        const unsigned period = spire ? 128U : conifer ? 40U : lattice ? 48U
                                   : oak ? 24U : mangrove ? 16U : 12U;
         const bool boundary = band(c.y, period) == 0U;
         const unsigned next = stage + static_cast<unsigned>(boundary);
         if (next >= 4U) {
             append(result, 0, -1, Role::Twig, 0U, 5U);
-            append(result, -1, -1, Role::Branch, conifer ? 2U : 0U, 4U);
-            append(result, 1, -1, Role::Branch, conifer ? 2U : 0U, 4U);
+            if (!conifer) {
+                append(result, -1, -1, Role::Branch, 0U, 4U);
+                append(result, 1, -1, Role::Branch, 0U, 4U);
+            }
             return result;
         }
         int lean = 0;
@@ -150,17 +152,19 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
         } else if (mangrove && stage == 1U) {
             lean = side;
         }
-        append(result, lean, -1, Role::Stem, next, 16U);
+        append(result, lean, -1, Role::Stem, next, conifer ? 40U : 16U);
 
-        const unsigned branch_period = spire ? 43U : conifer ? 12U : lattice ? 16U
+        const unsigned branch_period = spire ? 43U : conifer ? 8U : lattice ? 16U
                                          : oak ? 7U : mangrove ? 13U : 11U;
         if (band(c.y, branch_period) == 0U && (!oak || stage >= 2U)) {
-            const unsigned branch_stage = conifer ? (stage > 2U ? 2U : stage) : oak && stage >= 3U ? 1U : 0U;
+            const bool needle_crown = conifer && stage >= 3U;
+            const auto branch_kind = needle_crown ? Role::Twig : Role::Branch;
+            const unsigned branch_stage = needle_crown ? 0U : conifer ? stage : oak && stage >= 3U ? 1U : 0U;
             if (!spire || ((static_cast<unsigned>(c.y) / branch_period) & 1U) == 0U)
-                append(result, -1, -1, Role::Branch, branch_stage, conifer ? 3U : 4U);
+                append(result, -1, -1, branch_kind, branch_stage, conifer ? 3U : 4U);
             if (!spire || ((static_cast<unsigned>(c.y) / branch_period) & 1U) != 0U)
-                append(result, 1, -1, Role::Branch, branch_stage, conifer ? 3U : 4U);
-        } else if (!dry && !lattice) {
+                append(result, 1, -1, branch_kind, branch_stage, conifer ? 3U : 4U);
+        } else if (!dry && !lattice && !(conifer && stage >= 3U)) {
             // Weight-zero terminal wood thickens the bole without trapping
             // supply. It still costs one unit and has an exact support parent.
             append(result, -1, 0, Role::Branch, 3U, 0U);
@@ -174,9 +178,16 @@ inline void roots(Plan& result, const Context& c, bool buttress) noexcept {
     if (kind != Role::Branch || stage == 3U) return result;
     int dx = side, dy = -1;
     if (spire) {
-        dx = band(c.y, 2U) == 0U ? side : 0;
         const auto& origin = c.at(kDx[parent(c.state)],kDy[parent(c.state)]);
-        if (origin.material == c.species && role(origin.state) == Role::Stem) dx = side;
+        // Alternating diagonal/vertical steps need one adjacent predecessor's
+        // compact bearing after a vertical step; hashing a new side there
+        // repeatedly bends boughs back into the trunk.
+        int bearing=-kDx[parent(c.state)];
+        if (bearing==0 && origin.material==c.species && role(origin.state)==Role::Branch)
+            bearing=-kDx[parent(origin.state)];
+        if (bearing==0) bearing=side;
+        dx = band(c.y, 2U) == 0U ? bearing : 0;
+        if (origin.material == c.species && role(origin.state) == Role::Stem) dx = bearing;
     } else if (conifer) {
         dy = band(c.x, 4U) == 0U ? 1 : 0;
     } else if (oak) {

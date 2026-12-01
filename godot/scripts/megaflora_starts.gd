@@ -15,8 +15,8 @@ const SCENES := [
 		"help":"Reeds begin on narrow wet soil hummocks beside Water; floating ferns start at the surface. Their new tissue must pay for growth. Water displacement preserves whole quantities and refuses a filled neighborhood without a vacancy. Open a bank or add a little feed to change the habitat.","selected_material":174,"brush":0,"width":1024,"height":512},
 	{"id":"megaflora-mangrove-bank","label":"Megaflora · Mangrove bank · 1024×512",
 		"help":"Mangrove seeds stand on stepped shore banks with reeds, vines and floating cover. Root growth consumes finite soil. Erode a bank with Erase or flood an exposed crown with Water, then watch the native support and damage rules respond.","selected_material":171,"brush":0,"width":1024,"height":512},
-	{"id":"megaflora-kelp-forest","label":"Megaflora · Kelp shallows · 1024×512",
-		"help":"Large kelp starts on porous shallow ledges, with Water beside the holdfasts and room for local displacement. The enclosed right-hand water control has no growth vacancy. Fully filled sealed water does not make room magically; opening a local pocket is an intentional comparison.","selected_material":178,"brush":0,"width":1024,"height":512},
+	{"id":"megaflora-kelp-forest","label":"Megaflora · Stream-fed kelp · 1024×512",
+		"help":"A finite overhead reservoir feeds five real Water streams onto kelp seeds. Initial wet cups start short shoots; after roughly 300 ticks, falling Water can carry the wet growth fronts upward into tall frond columns. Stipes bridge only short dry gaps. The upper-right shallow pool and lower-right completely filled pool are growth-limit controls. There are no emitters and kelp never consumes Water.","selected_material":178,"brush":0,"width":1024,"height":512},
 	{"id":"megaflora-fungal-cavern","label":"Megaflora · Fungal cavern · 1024×512",
 		"help":"Mycelial networks, fungal towers and lantern blooms begin among finite dead timber, ash and damp cave shelves. Watch network growth and fruiting structures emerge from the native materials. Add one feed pellet or cut a fruiting stalk to compare the response.","selected_material":181,"brush":0,"width":1024,"height":512},
 	{"id":"megaflora-alien-garden","label":"Megaflora · Alien garden · 1024×1024",
@@ -89,17 +89,26 @@ static func _basin(edits: Array,x: int,y: int,width: int,depth: int) -> void:
 
 static func _woodland(edits: Array,width: int,height: int,large: bool) -> void:
 	var ground := height-110
-	var span := 160 if large else 172
+	var span := 112 if large else 172
 	var families := [167,169,168,167,170,169]
-	for index: int in range(0,(width-64)/span):
+	var relief := [0,18,38,62,86,112,128,116,92,70,46,24,8,0,20,42,60,30]
+	var floor_y := height-15 if large else 444
+	# One connected landscape, with stepped topsoil over a common finite bed.
+	# The young world's lower strip stays open for its predecessor controls.
+	_r(edits,28,ground,width-56,floor_y-ground,56)
+	_r(edits,28,floor_y,width-56,4,100)
+	for index: int in range(ceili(float(width-56)/float(span))):
 		var x := 28+index*span
-		var y := ground-((index*19)%37)
-		_bed(edits,x,y,span-12,18)
-		_seed(edits,x+span/2,y-1,int(families[index%families.size()]))
-		_feed(edits,x+span/2-1,y-1)
-		for offset: int in range(12,span-12,29): _seed(edits,x+offset,y-1,173)
-		if index%2 == 1: _seed(edits,x+25,y-1,175)
-		if large and index%3 == 0: _seed(edits,x+span-28,y-1,177)
+		var local_span := mini(span,width-28-x)
+		var rise := int(relief[index%relief.size()]) if large else (index*19)%37
+		var y := ground-rise
+		_r(edits,x,y,local_span,floor_y-y,56)
+		var trunk_x := x+local_span/2
+		_seed(edits,trunk_x,y-1,int(families[index%families.size()]))
+		_feed(edits,trunk_x-1,y-1)
+		for offset: int in range(12,local_span-12,29): _seed(edits,x+offset,y-1,173)
+		if index%2 == 1 and local_span>32: _seed(edits,x+25,y-1,175)
+		if large and index%3 == 0 and local_span>32: _seed(edits,x+local_span-28,y-1,177)
 	if not large:
 		# Separate predecessor controls: original IDs and native initial state.
 		_bed(edits,28,470,300,10)
@@ -128,17 +137,18 @@ static func _marsh(edits: Array) -> void:
 	_r(edits,31,462,960,11,56)
 	for index: int in range(26):
 		var x := 46+index*35
-		var top := 386+(index%3)*5
-		_r(edits,x,top,3,76-(index%3)*5,56)
-		_seed(edits,x+1,top-1,174)
+		# One-cell banks place every seed beside real Water while leaving
+		# an open growth port above the liquid surface.
+		_r(edits,x,388,1,74,56)
+		_seed(edits,x,387,174)
 		if index%6 == 0: _seed(edits,x+12,387,179)
 	_bed(edits,46,270,270,12)
 	for x: int in [64,118,176,234,286]: _seed(edits,x,269,173)
 	# A wet elevated reed control with an isolated, finite Water cup.
 	_basin(edits,708,280,240,60)
 	_r(edits,711,316,234,21,3)
-	_r(edits,784,312,3,25,56)
-	_seed(edits,785,311,174)
+	_r(edits,785,316,1,21,56)
+	_seed(edits,785,315,174)
 
 static func _mangroves(edits: Array) -> void:
 	_basin(edits,28,330,966,146)
@@ -148,29 +158,35 @@ static func _mangroves(edits: Array) -> void:
 		var y := 398+(index%3)*12
 		_r(edits,x,y,128,473-y,56)
 		_seed(edits,x+62,y-1,171)
-		_seed(edits,x+3,y-1,174)
-		_seed(edits,x+124,y-1,174)
-		if index%2 == 0: _seed(edits,x+136,403,179)
+		_r(edits,x+134,404,1,69,56)
+		_seed(edits,x+134,403,174)
+		if index%2 == 0: _seed(edits,x+142,403,179)
 	_r(edits,210,230,4,168,81)
 	_r(edits,210,230,160,4,81)
 	_seed(edits,209,397,176)
 
 static func _kelp(edits: Array) -> void:
-	_basin(edits,28,302,700,174)
-	_r(edits,31,420,694,53,3)
-	_r(edits,31,462,694,11,56)
-	for index: int in range(10):
-		var x := 52+index*65
-		var top := 418+(index%3)*3
-		_r(edits,x,top,3,462-top,56)
-		_seed(edits,x+1,top-1,178)
-		_feed(edits,x+2,top-1)
+	# All Water is painted once. Ordinary native flow through real openings
+	# supplies local wet contact and displacement vacancies; no scripted rain.
+	_basin(edits,28,48,700,100)
+	_r(edits,31,51,694,94,3)
+	_bed(edits,28,462,700,20)
+	for x: int in [112,244,376,508,640]:
+		_r(edits,x,145,1,3,0)
+		_seed(edits,x,461,178)
+		_r(edits,x+1,461,1,1,3)
+		_r(edits,x+2,461,1,1,71)
+	# Shallow Water is an honest short-shoot comparison, not a tall dry tree.
+	_basin(edits,766,150,210,82)
+	_r(edits,769,200,204,29,3)
+	_r(edits,769,220,204,9,56)
+	_r(edits,870,200,1,20,56)
+	_seed(edits,870,199,178)
 	# Sealed full-water comparison: one actual seed, no magical volume source.
 	_basin(edits,766,302,210,174)
 	_r(edits,769,305,204,168,3)
 	_r(edits,766,302,210,3,71)
-	_r(edits,769,466,204,7,56)
-	_seed(edits,870,465,178)
+	_seed(edits,870,390,178)
 	_r(edits,28,484,948,2,78)
 
 static func _cavern(edits: Array) -> void:

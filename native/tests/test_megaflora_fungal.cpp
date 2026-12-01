@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -110,10 +111,110 @@ void specimens() {
             <<" cells="<<occupied<<" width="<<max_x-min_x+1<<" height="<<max_y-min_y+1
             <<" resource="<<energy<<" roots="<<roles[1]<<" stems="<<roles[2]
             <<" branches="<<roles[3]<<" twigs="<<roles[4]<<" foliage="<<roles[5]
-            <<" late64_visits="<<late_visits<<'\n';
+            <<" late64_visits="<<late_visits
+            <<" physical_hash="<<std::hex<<w.physical_state_hash()<<std::dec<<'\n';
     }
     for(unsigned i=0;i<silhouettes.size();++i) for(unsigned j=i+1;j<silhouettes.size();++j)
         require(silhouettes[i]!=silhouettes[j],"fungal families share an identical occupied silhouette");
+}
+void finite_soil_networks_fruit_and_rest() {
+    // One finite island proves habitat boundaries; one seed in a 2048x1024
+    // world proves distributed fruiting rather than just a larger cap.
+    struct Case {int width,height,ground,soil_width,soil_depth;};
+    constexpr std::array landscapes{Case{512,512,430,128,8},
+                                   Case{2048,1024,800,2046,32}};
+    for(const auto c:landscapes) {
+        World w(config());
+        w.reserve_region({0,0,c.width,c.height});
+        w.set_simulation_region(RectI64{0,0,c.width,c.height});
+        rectangle(w,0,0,c.width,1,Material::Wall);
+        rectangle(w,0,c.height-1,c.width,1,Material::Wall);
+        rectangle(w,0,0,1,c.height,Material::Wall);
+        rectangle(w,c.width-1,0,1,c.height,Material::Wall);
+        const int left=(c.width-c.soil_width)/2,right=left+c.soil_width;
+        rectangle(w,left,c.ground,c.soil_width,c.soil_depth,Material::PackedEarth);
+        rectangle(w,1,c.ground+c.soil_depth,c.width-2,1,Material::Wall);
+        w.set(c.width/2,c.ground-1,Material::MycoNetwork);
+        const auto finite_potential=[&] {
+            std::uint64_t result=0;
+            for(int y=0;y<c.height;++y) for(int x=0;x<c.width;++x) {
+                const auto m=w.stored_material(x,y);
+                result+=is_flora(m)?1U+w.stored_state_a(x,y):soil_credit(m);
+            }
+            return result;
+        };
+        const auto bound=finite_potential();
+        std::unique_ptr<World> restored;
+        unsigned replay_ticks=0,replay_active_ticks=0;
+        std::uint64_t late_visits=0;
+        TickStats final_stats{};
+        for(unsigned tick=1;tick<=4096U;++tick) {
+            final_stats=w.tick();
+            if(tick>3968U) late_visits+=final_stats.visited_cells;
+            if(restored) {
+                (void)restored->tick();
+                ++replay_ticks;
+                replay_active_ticks+=final_stats.visited_cells!=0U;
+                require(w.physical_state_hash()==restored->physical_state_hash(),
+                        "active mycelial landscape reload diverged");
+                if(replay_ticks==64U) restored.reset();
+            }
+            if(tick==128U) {
+                restored=World::restore_physical_state(config(),w.save_physical_state());
+                require(w.physical_state_hash()==restored->physical_state_hash(),
+                        "mycelial landscape restore changed physical state");
+            }
+            if(tick==128U||tick==512U||tick==2048U||tick==4096U)
+                require(finite_potential()<=bound,"mycelial soil network minted finite resource");
+        }
+        require(!w.has_failed(),"mycelial landscape world failed");
+        require(replay_ticks==64U&&replay_active_ticks>0U,
+                "mycelial continuation did not exercise a growing network");
+        int root_min=c.width,root_max=-1,fruit_min=c.width,fruit_max=-1;
+        std::uint64_t roots=0,first_stratum=0,fruits=0,flora=0;
+        for(int y=0;y<c.height;++y) for(int x=0;x<c.width;++x) {
+            const auto m=w.stored_material(x,y);
+            if(!is_flora(m)) continue;
+            ++flora;const auto b=w.stored_state_b(x,y);
+            if(role(b)==Role::Root) {
+                ++roots;first_stratum+=y==c.ground;
+                root_min=std::min(root_min,x);root_max=std::max(root_max,x);
+                require(x>=left&&x<right&&y>=c.ground,
+                        "mycelial soil roots escaped their finite substrate");
+            }
+            if(m==Material::TowerFungus&&role(b)==Role::Stem) {
+                const auto p=parent(b);
+                if(w.stored_material(x+kDx[p],y+kDy[p])==Material::MycoNetwork) {
+                    ++fruits;fruit_min=std::min(fruit_min,x);fruit_max=std::max(fruit_max,x);
+                }
+            }
+        }
+        require(root_max-root_min+1>=c.soil_width-2&&
+                first_stratum>=static_cast<unsigned>(c.soil_width-2),
+                "single Myco seed failed to establish a soil-scale network");
+        require(roots>first_stratum,"mycelial network lacked real buried feeder branches");
+        require(fruits>=3U&&fruit_min<left+c.soil_width/4&&fruit_max>right-c.soil_width/4,
+                "soil network failed to fund spatially separated fruiting structures");
+        require(late_visits==0U&&final_stats.active_chunks_after==0U&&
+                final_stats.active_blocks_after==0U,
+                "mature finite mycelial landscape failed to leave the active scheduler");
+        if(!captures.empty()) {
+            std::filesystem::create_directories(captures);
+            std::vector<std::uint8_t> rgba(static_cast<std::size_t>(c.width)*c.height*4U);
+            w.copy_rgba({0,0,c.width,c.height},rgba,c.width*4U);
+            std::ofstream out(captures/("myco-soil-"+std::to_string(c.width)+".ppm"),std::ios::binary);
+            out<<"P6\n"<<c.width<<' '<<c.height<<"\n255\n";
+            for(std::size_t i=0;i<rgba.size();i+=4U)
+                out.write(reinterpret_cast<const char*>(rgba.data()+i),3);
+            require(out.good(),"mycelial landscape native capture failed");
+        }
+        std::cout<<"MYCO_SOIL_NETWORK world="<<c.width<<'x'<<c.height
+                 <<" soil_width="<<c.soil_width<<" roots="<<roots<<" fruit_origins="<<fruits
+                 <<" flora="<<flora<<" root_width="<<root_max-root_min+1
+                 <<" late128_visits="<<late_visits<<" active_replay_ticks="<<replay_active_ticks
+                 <<" potential_bound="<<bound
+                 <<" physical_hash="<<std::hex<<w.physical_state_hash()<<std::dec<<'\n';
+    }
 }
 void terminal_foliage_cannot_steal_wound_resource() {
     World w(config()); prepare(w);
@@ -261,6 +362,7 @@ int main(int argc,char** argv) {
         if(argc>2) throw std::runtime_error("usage: test_megaflora_fungal [capture-directory]");
         if(argc==2) captures=argv[1];
         specimens();
+        finite_soil_networks_fruit_and_rest();
         terminal_foliage_cannot_steal_wound_resource();
         support_loss_and_refeeding();
         worker_parity_and_continuation();

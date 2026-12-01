@@ -159,6 +159,54 @@ void established_roots_and_total_excavation() {
         "root support fix allowed a fresh isolated seed to germinate without substrate");
 }
 
+void cross_species_roots_and_blocked_tip_retirement() {
+    {
+        World w(configuration());
+        w.reserve_region({0,0,128,128});
+        w.set_simulation_region(RectI64{0,0,128,128});
+        // TowerFungus explicitly declares a MycoNetwork root. The one soil
+        // contact is replaced by that root, so support must follow the exact
+        // parent link even though the two tissues have different materials.
+        w.set(64,65,Material::PackedEarth); w.set(64,64,Material::TowerFungus);
+        advance(w,1);
+        require(w.stored_material(64,65)==Material::MycoNetwork&&
+            mf::role(w.stored_state_b(64,65))==mf::Role::Root&&
+            mf::parent(w.stored_state_b(64,65))==0U,
+            "cross-species root fixture did not replace its soil contact");
+        advance(w,1);
+        require(w.stored_material(64,64)==Material::TowerFungus,
+            "an exact declared cross-species child root failed to support its anchor");
+    }
+    {
+        World w(configuration());
+        w.reserve_region({0,0,128,128});
+        w.set_simulation_region(RectI64{0,0,128,128});
+        // Synthetic local-state boundary: the parent graph is acyclic, but
+        // terminal aerial tissue occupies every proposed future root port.
+        // A full upstream reservoir must not make an unsupported root immortal.
+        // The distant floor retains falling residue inside the active region.
+        rect(w,0,127,128,1,Material::Wall);
+        require(w.set_cell_state(64,64,Material::BroadOak,96U,mf::encode(mf::Role::Anchor,1U,0U)),
+            "blocked-root anchor");
+        require(w.set_cell_state(64,65,Material::BroadOak,24U,mf::encode(mf::Role::Root,0U,0U)),
+            "blocked-root tip");
+        require(w.set_cell_state(64,63,Material::LatticeTree,1U,mf::encode(mf::Role::Foliage,4U,3U)),
+            "blocked-root aerial port");
+        require(w.set_cell_state(63,65,Material::LatticeTree,1U,mf::encode(mf::Role::Foliage,1U,3U)),
+            "blocked-root left port");
+        require(w.set_cell_state(65,65,Material::LatticeTree,1U,mf::encode(mf::Role::Foliage,7U,3U)),
+            "blocked-root right port");
+        require(w.set_cell_state(64,66,Material::LatticeTree,1U,mf::encode(mf::Role::Foliage,0U,3U)),
+            "blocked-root downward port");
+        const auto stats=advance(w,1024);
+        require(w.stored_material(64,65)!=Material::BroadOak,
+            "blocked unsupported root retained energy and never retired");
+        require(w.stored_material(64,64)!=Material::BroadOak,
+            "retired last root left an immortal floating anchor");
+        require(stats.active_blocks_after==0U,"fully retired root fixture did not settle");
+    }
+}
+
 void wood_differentiation_prevents_canopy_overrun() {
     for (bool competing:{false,true}) {
         World w(configuration()); enclosed_fixture(w);
@@ -242,6 +290,83 @@ void masked_support_is_not_a_cut() {
         "actual parent erasure was incorrectly treated as temporary occlusion");
 }
 
+void masked_parent_does_not_shield_exposed_tissue() {
+    for(bool masked:{false,true}) {
+        World w(configuration()); enclosed_fixture(w);
+        require(w.set_cell_state(64,65,Material::BroadOak,0U,mf::encode(mf::Role::Anchor,0U,0U)),
+            "masked-hazard anchor");
+        require(w.set_cell_state(64,64,Material::BroadOak,0U,mf::encode(mf::Role::Stem,4U,0U)),
+            "masked-hazard stem");
+        require(w.set_cell_state(64,63,Material::BroadOak,0U,mf::encode(mf::Role::Twig,4U,3U)),
+            "masked-hazard exposed twig");
+        advance(w,16);
+        if(masked) {
+            w.configure_transient_obstacles({0,0,128,128});
+            require(w.set_transient_obstacle(64,64,1U),"masked-hazard parent obstacle");
+        }
+        // Native Lava remains trapped in the surrounding Wall pocket. The
+        // twig itself is exposed; only its exact support parent is hidden.
+        w.set(65,63,Material::Lava);
+        advance(w,64);
+        require(w.stored_material(64,63)!=Material::BroadOak,
+            "masking a support parent granted exposed tissue hazard immunity");
+        if(masked) require(w.stored_material(64,64)==Material::BroadOak,
+            "environmental witness mutated the actually body-masked parent");
+    }
+}
+
+void environmental_damage(const World& mature) {
+    const auto before=inspect(mature,Material::BroadOak);
+    const auto bytes=mature.save_physical_state();
+    for(const std::string scenario:{"control","crown-fire","acid-spill"}) {
+        auto w=World::restore_physical_state(configuration(),bytes);
+        require(w!=nullptr,"environmental witness restore refused");
+        unsigned inserted=0;
+        if(scenario=="crown-fire") {
+            // Four finite ignition parcels touch naturally grown foliage.
+            // No living cell is painted over and no fire is replenished.
+            for(int y=before.min_aerial;y<ground-20&&inserted<4U;++y)
+                for(int x=1;x<width-1&&inserted<4U;++x)
+                    if(w->stored_material(x,y)==Material::BroadOak&&
+                       mf::role(w->stored_state_b(x,y))==mf::Role::Foliage&&
+                       w->stored_material(x,y-1)==Material::Empty&&((x+y)%17)==0) {
+                        w->set(x,y-1,Material::Fire); ++inserted;
+                    }
+            require(inserted==4U,"grown crown lacked four empty ignition sites");
+        } else if(scenario=="acid-spill") {
+            for(int x=origin_x-24;x<origin_x+24;++x) {
+                require(w->stored_material(x,before.min_aerial-4)==Material::Empty,
+                    "acid spill would overwrite living tissue");
+                w->set(x,before.min_aerial-4,Material::Acid); ++inserted;
+            }
+        }
+        TickStats stats{};
+        capture(*w,"broad-oak-"+scenario+"-start");
+        for(int tick=1;tick<=1024;++tick) {
+            stats=w->tick();
+            if(tick==16||tick==64||tick==256||tick==1024) {
+                const auto c=inspect(*w,Material::BroadOak);
+                std::cout<<"WOODY_ENV scenario="<<scenario<<" tick="<<tick
+                    <<" hazard_parcels="<<inserted<<" live="<<c.cells
+                    <<" roots="<<c.roles[1]<<" foliage="<<c.roles[5]
+                    <<" stored_energy="<<c.energy<<" active_blocks="<<stats.active_blocks_after
+                    <<" visited="<<stats.visited_cells<<'\n';
+                capture(*w,"broad-oak-"+scenario+"-tick"+std::to_string(tick));
+            }
+        }
+        const auto after=inspect(*w,Material::BroadOak);
+        if(scenario=="control") {
+            require(after.fingerprint==before.fingerprint&&after.energy==before.energy,
+                "mature untreated environmental control drifted");
+        } else {
+            require(after.cells<before.cells&&after.roles[5]<before.roles[5]/2U,
+                "native environmental hazard failed to damage a grown canopy");
+            require(after.roles[1]>0U&&w->stored_material(origin_x,ground)==Material::BroadOak,
+                "canopy-local hazard unnecessarily killed the protected root reserve");
+        }
+    }
+}
+
 void growth_and_continuation(int steps) {
     std::array<std::uint64_t,trees.size()> shapes{};
     for (unsigned i=0;i<trees.size();++i) {
@@ -272,8 +397,24 @@ void growth_and_continuation(int steps) {
         require(found.roles[2]>=16U,"woody specimen failed to form a substantial trunk");
         require(found.roles[3]>=4U,"woody specimen failed to form major branches");
         require(found.roles[4]+found.roles[5]>=8U,"woody specimen lacked differentiated distal tissue");
+        if(tree==Material::BlueConifer) {
+            unsigned upper_foliage=0;
+            const int middle=found.min_aerial+(ground-found.min_aerial+1)/2;
+            for(int y=found.min_aerial;y<middle;++y) for(int x=1;x<width-1;++x)
+                upper_foliage+=w.stored_material(x,y)==tree&&
+                    mf::role(w.stored_state_b(x,y))==mf::Role::Foliage;
+            require(upper_foliage>=96U,
+                "conifer grew a mostly bare upper pole instead of a tapered crown");
+        }
 
         if (tree==Material::SpireTree) {
+            unsigned outward_wood=0;
+            for(int y=found.min_aerial;y<ground;++y) for(int x=1;x<width-1;++x)
+                outward_wood+=w.stored_material(x,y)==tree&&
+                    mf::role(w.stored_state_b(x,y))==mf::Role::Branch&&
+                    (x<=origin_x-24||x>=origin_x+24);
+            require(outward_wood>=16U,
+                "spire boughs folded into the trunk instead of growing outward");
             const auto bytes=w.save_physical_state();
             auto restored=World::restore_physical_state(configuration(),bytes);
             require(restored!=nullptr,"woody physical-state restore refused current domain");
@@ -282,6 +423,7 @@ void growth_and_continuation(int steps) {
             require(w.physical_state_hash()==restored->physical_state_hash(),"woody save/reload continuation diverged");
         }
         if (tree==Material::BroadOak) {
+            environmental_damage(w);
             // A complete horizontal sever plus a solid blocker distinguishes
             // disconnected old tissue from fresh shoots crossing the wound.
             constexpr int wound=ground-24;
@@ -336,8 +478,10 @@ int main(int argc,char** argv) {
         if (steps<1||steps>32768) throw std::runtime_error("ticks must be 1..32768");
         resource_backpressure_and_dormancy();
         established_roots_and_total_excavation();
+        cross_species_roots_and_blocked_tip_retirement();
         wood_differentiation_prevents_canopy_overrun();
         masked_support_is_not_a_cut();
+        masked_parent_does_not_shield_exposed_tissue();
         growth_and_continuation(steps);
         depleted_residue_does_not_refuel();
         std::cout<<"MEGAFLORA_WOODY checks="<<checks<<" PASS\n";

@@ -299,7 +299,7 @@ void run_parity(std::ostream& out) {
         const auto& row = descriptor(id);
         const auto& native_row = n::MaterialRules::descriptor(mat);
         // Covers the out-of-range descriptor fallback, independently of JSON
-        // serialization of the allocated 167 rows.
+        // serialization of the allocated 186 rows.
         if (native_row.name != row.name || static_cast<unsigned>(native_row.state) != row.state ||
             native_row.density != row.density || native_row.rgba != row.rgba || native_row.movable != row.movable ||
             native_row.valid != row.valid || native_row.current_rule_available != row.current_rule_available ||

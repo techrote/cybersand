@@ -33,7 +33,7 @@ constexpr std::array<const char*,19> kNames{
 struct Options {
  std::filesystem::path output;
  std::string selected,source_label="unrecorded",profile="all";
- unsigned workers=1; double seconds=20.0; bool captures=true;
+ unsigned workers=1; double seconds=20.0; bool captures=true,observe_wakes=false;
 };
 struct Case {
  std::string name,kind;
@@ -57,6 +57,15 @@ struct Census {
  std::uint64_t raw_frontier_ports=0,relay_sources=0,resource_contacts=0;
 };
 void require(bool condition,const char* reason){if(!condition)throw std::runtime_error(reason);}
+std::uint64_t physics_count(const World&w,PhysicsEvent event){
+ const auto* totals=w.physics_diagnostics();
+ if(totals==nullptr)return 0;
+ require(totals->overflow==0,"physics observation overflow; wake counts incomplete");
+ std::uint64_t count=0;
+ for(const auto&entry:totals->entries)
+  if((entry.key>>24U)==static_cast<unsigned>(event))count+=entry.count;
+ return count;
+}
 std::uint64_t nanos(Clock::time_point a,Clock::time_point b){
  return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(b-a).count());
 }
@@ -66,11 +75,12 @@ bool safe_label(const std::string&v){
  });
 }
 Options parse(int argc,char**argv){
- require(argc>=2,"usage: megaflora_scale output-directory [--workers N] [--case NAME] [--profile all|specimen|landscape|stress] [--seconds N] [--source-label LABEL] [--no-captures]");
+ require(argc>=2,"usage: megaflora_scale output-directory [--workers N] [--case NAME] [--profile all|specimen|landscape|stress] [--seconds N] [--source-label LABEL] [--no-captures] [--observe-wakes]");
  Options o;o.output=argv[1];
  for(int i=2;i<argc;++i){
   const std::string flag=argv[i];
   if(flag=="--no-captures"){o.captures=false;continue;}
+  if(flag=="--observe-wakes"){o.observe_wakes=true;continue;}
   require(i+1<argc,"option requires a value");const std::string value=argv[++i];
   if(flag=="--workers")o.workers=static_cast<unsigned>(std::stoul(value));
   else if(flag=="--case")o.selected=value;
@@ -104,11 +114,13 @@ std::vector<Case> cases(){
  out.push_back({"long-run-2048x1024","long-run",2048,1024,0,8192,0,Material::BroadOak,true});
  out.push_back({"dense-front-2048x1024","dense-front",2048,1024,0,4096,0,Material::MeadowGrass,false});
  out.push_back({"cut-recovery-2048x1024","cut-recovery",2048,1024,0,4096,1024,Material::BroadOak,true});
+ out.push_back({"rested-cut-recovery-2048x1024","rested-cut-recovery",2048,1024,0,16384,8192,Material::BroadOak,true});
  return out;
 }
-bool stress(const Case&c){return c.kind=="long-run"||c.kind=="dense-front"||c.kind=="cut-recovery";}
+bool stress(const Case&c){return c.kind=="long-run"||c.kind=="dense-front"||c.kind=="cut-recovery"||c.kind=="rested-cut-recovery";}
 WorldConfig config(const Options&o){
  WorldConfig cfg;cfg.worker_threads=o.workers;
+ cfg.physics_diagnostics.enabled=o.observe_wakes;
  cfg.maximum_chunk_count=2048;cfg.active_chunk_capacity=2048;cfg.active_core_capacity=8192;
  return cfg;
 }
@@ -291,6 +303,9 @@ bool run(const Options&o,const Case&c){
  std::ofstream ticks(dir/"ticks.csv"),snapshots(dir/"snapshots.jsonl"),events(dir/"events.jsonl");
  require(bool(ticks)&&bool(snapshots)&&bool(events),"cannot open raw evidence files");csv_header(ticks);
  const auto initial=census(w,c);TickStats latest{};snapshot_json(snapshots,w,c,initial,0,latest);
+ const auto initial_owned=w.current_resident_storage_bytes();
+ const auto initial_wakes=physics_count(w,PhysicsEvent::BlockWake);
+ const auto initial_sleeps=physics_count(w,PhysicsEvent::BlockSleep);
  if(o.captures)capture(w,c,dir/"tick-0.ppm");
  std::uint64_t native_ns=0,visits=0,moved=0,quiet_ticks=0,max_visits=0,max_blocks=0,max_active_chunks=0;
  std::uint64_t late_ns=0,late_visits=0,cut_cells=0;
@@ -298,7 +313,13 @@ bool run(const Options&o,const Case&c){
  std::vector<std::uint64_t> durations;durations.reserve(c.ticks);
  for(unsigned tick=1;tick<=c.ticks;++tick){
   if(c.cut_tick!=0&&tick==c.cut_tick){
-   cut_cells=cut(w,c);events<<"{\"before_tick\":"<<tick<<",\"kind\":\"cut\",\"changed_flora_cells\":"<<cut_cells<<",\"rect\":["<<c.width/8<<",789,"<<c.width*3/4<<",3]}\n";
+   if(c.kind=="rested-cut-recovery")require(latest.active_blocks_after==0,"rested cut fixture has not reached sleep");
+   const auto wakes_before=physics_count(w,PhysicsEvent::BlockWake);
+   cut_cells=cut(w,c);
+   events<<"{\"before_tick\":"<<tick<<",\"kind\":\"cut\",\"changed_flora_cells\":"<<cut_cells
+    <<",\"active_blocks_before_cut\":"<<latest.active_blocks_after
+    <<",\"direct_edit_block_wakes\":"<<(o.observe_wakes?std::to_string(physics_count(w,PhysicsEvent::BlockWake)-wakes_before):"null")
+    <<",\"rect\":["<<c.width/8<<",789,"<<c.width*3/4<<",3]}\n";
   }
   const auto begin=Clock::now();latest=w.tick();const auto elapsed=nanos(begin,Clock::now());
   require(!w.has_failed(),"World failed during scale campaign");
@@ -319,6 +340,8 @@ bool run(const Options&o,const Case&c){
  if(o.captures&&budget)capture(w,c,dir/("tick-"+std::to_string(completed)+"-budget.ppm"));
  ticks.flush();snapshots.flush();events.flush();require(bool(ticks)&&bool(snapshots)&&bool(events),"raw evidence write failed");
  const auto final_hash=w.content_hash();const auto owned=w.current_resident_storage_bytes();const auto cells=w.resident_cell_bytes();
+ const auto block_wakes=physics_count(w,PhysicsEvent::BlockWake)-initial_wakes;
+ const auto block_sleeps=physics_count(w,PhysicsEvent::BlockSleep)-initial_sleeps;
  if(c.replay&&!budget){std::ofstream out(dir/"replay.json");replay(w,cfg,out);require(bool(out),"replay evidence write failed");}
  std::ofstream summary(dir/"summary.json");
  auto write=[&](std::ostream&out){
@@ -330,11 +353,19 @@ bool run(const Options&o,const Case&c){
    <<",\"tick_p50_ms\":"<<percentile(durations,0.50)<<",\"tick_p95_ms\":"<<percentile(durations,0.95)
    <<",\"tick_max_ms\":"<<static_cast<double>(*std::max_element(durations.begin(),durations.end()))/1e6
    <<",\"configured_workers\":"<<o.workers<<",\"observed_workers\":"<<observed<<",\"parallel_job_threshold\":"<<cfg.parallel_job_threshold
+   <<",\"activity_block_size\":"<<cfg.activity_block_size<<",\"scheduling_core_size\":"<<cfg.scheduling_core_size
+   <<",\"active_core_capacity\":"<<cfg.active_core_capacity<<",\"active_chunk_capacity\":"<<cfg.active_chunk_capacity
+   <<",\"maximum_chunk_count\":"<<cfg.maximum_chunk_count<<",\"pre_growth_owned_storage_estimate_bytes\":"<<initial_owned
    <<",\"visited_cells\":"<<visits<<",\"moved_cells\":"<<moved<<",\"zero_visit_ticks\":"<<quiet_ticks
    <<",\"max_tick_visits\":"<<max_visits<<",\"max_active_blocks\":"<<max_blocks<<",\"max_active_chunks\":"<<max_active_chunks
    <<",\"late_window_ticks\":"<<late_ticks<<",\"late_native_seconds\":"<<static_cast<double>(late_ns)/1e9<<",\"late_visited_cells\":"<<late_visits
    <<",\"initial_flora\":"<<initial.flora<<",\"final_flora\":"<<final.flora<<",\"final_candidate_frontier_cells\":"<<final.frontier_cells
    <<",\"final_funded_candidate_frontier_cells\":"<<final.funded_frontier_cells<<",\"dormant_cells\":null,\"cell_wakeups\":null"
+   <<",\"final_flora_in_sleeping_blocks_when_all_sleep\":"<<(latest.active_blocks_after==0?std::to_string(final.flora):"null")
+   <<",\"final_active_blocks\":"<<latest.active_blocks_after
+   <<",\"physics_diagnostics_enabled\":"<<(o.observe_wakes?"true":"false")
+   <<",\"block_wakes_excluding_setup\":"<<(o.observe_wakes?std::to_string(block_wakes):"null")
+   <<",\"block_sleeps_excluding_setup\":"<<(o.observe_wakes?std::to_string(block_sleeps):"null")
    <<",\"cut_cells\":"<<cut_cells<<",\"exact_water_conserved\":true,\"resident_cell_bytes\":"<<cells<<",\"owned_storage_estimate_bytes\":"<<owned
    <<",\"final_bounds\":";bounds_json(out,final.all);out<<",\"final_aerial_bounds\":";bounds_json(out,final.aerial);
   out<<",\"content_hash\":\""<<std::hex<<final_hash<<std::dec<<"\",\"process_seconds\":"<<static_cast<double>(nanos(process_begin,Clock::now()))/1e9
@@ -355,10 +386,14 @@ void metadata(const Options&o){
   <<"visited_cells counts kernel visits across all materials, not unique active flora cells.\n"
   <<"active_blocks/chunks are World scheduler observations. Exact per-cell sleep/wake counters are unavailable.\n"
   <<"funded/zero_energy tissue are resource observations, not dormancy. dormant_cells/cell_wakeups are null.\n"
+  <<"When all resident activity blocks sleep, the final flora-in-sleeping-blocks count equals the full flora census. Otherwise it is null.\n"
+  <<"Optional --observe-wakes enables existing PhysicsTotals and reports exact BlockWake/BlockSleep events excluding setup; overflow refuses.\n"
+  <<"Observed timings include diagnostic overhead and must remain separate from the default diagnostics-off performance campaign.\n"
   <<"Candidate frontier is a snapshot pure-planner observation: Empty, credited soil Root, or aquatic Water with source-local Empty vacancy.\n"
   <<"It omits contact/thermal timing, masks, support retirement and canopy differentiation; not authoritative admission or scheduler activity.\n"
   <<"Funded subset has positive stored energy. Relay/contact fields are separate observations.\n"
   <<"Owned storage estimate excludes allocator metadata, OS stacks and unsupported backend extensions; it is not RSS.\n"
+  <<"All cases retain capacity for 2048 chunks and 8192 cores. Fixed scheduler reserves dominate small-case memory; pre-growth storage is reported separately.\n"
   <<"Default Current/FreeMass laws and scheduler geometry remain. Configured workers differ from observed participation.\n"
   <<"PPM is actual native RGBA, not Godot presentation or owner physical evidence.\n"
   <<"Replay runs64 untimed additional ticks on source and restore and compares physical hash at both boundaries.\n";

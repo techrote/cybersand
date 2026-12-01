@@ -46,5 +46,31 @@ void aquatic_conservation(){
  World w(config());setup(w);rect(w,1,128,254,1,Material::Wall);rect(w,40,110,160,18,Material::Water);w.set(100,127,Material::GiantKelp);w.set(101,127,Material::Empty);const auto q=water(w);for(int i=0;i<256;++i){(void)w.tick();check(water(w)==q,"aquatic growth lost exact Water");}
  World full(config());setup(full);rect(full,62,62,5,5,Material::Wall);rect(full,63,63,3,3,Material::Water);full.set(64,64,Material::GiantKelp);const auto fixed=water(full);ticks(full,40);check(count(full,Material::GiantKelp)==1,"sealed full pool admitted growth");check(water(full)==fixed,"sealed pool changed Water quantity");
 }
+void coordinate_boundaries(){
+ // Exercise cached local reads across negative coordinates, chunk boundaries
+ // and non-power-of-two storage. The verification build also compares every
+ // interior tuple with the ordinary visible World accessors at runtime.
+ for(const int chunk_size:{32,48,128}){
+  auto one=config(1),four=config(4);one.chunk_size=chunk_size;four.chunk_size=chunk_size;
+  one.activity_block_size=16;four.activity_block_size=16;
+  one.scheduling_core_size=16;four.scheduling_core_size=16;
+  World a(one),b(four);
+  for(auto* w:{&a,&b}){
+   w->reserve_region({-192,-128,384,256});w->set_simulation_region(RectI64{-192,-128,384,256});
+   rect(*w,-192,-128,384,1,Material::Wall);rect(*w,-192,127,384,1,Material::Wall);
+   rect(*w,-192,-128,1,256,Material::Wall);rect(*w,191,-128,1,256,Material::Wall);
+   rect(*w,-176,24,352,32,Material::PackedEarth);
+   for(unsigned i=0;i<19;++i){
+    const int x=-152+static_cast<int>(i)*16;const auto m=static_cast<Material>(167U+i);
+    w->set(x,23,m);
+    if(m==Material::MarshReed||m==Material::GiantKelp||m==Material::FloatingFern||m==Material::FanCoral)
+     w->set(x+1,23,Material::Water);
+   }
+  }
+  for(unsigned i=0;i<96;++i){(void)a.tick();(void)b.tick();check(a.content_hash()==b.content_hash(),"signed/chunk-boundary worker parity");}
+  auto restored=World::restore_physical_state(one,a.save_physical_state());
+  for(unsigned i=0;i<16;++i){(void)a.tick();(void)restored->tick();check(a.content_hash()==restored->content_hash(),"signed/chunk-boundary restore parity");}
+ }
 }
-int main(int argc,char**argv){try{std::filesystem::path output;if(argc>1)output=argv[1];support_and_hazards();continuation_and_workers();aquatic_conservation();paid_growth(output);std::cout<<"MEGAFLORA PASS checks="<<checks<<'\n';return 0;}catch(const std::exception&e){std::cerr<<"MEGAFLORA FAIL checks="<<checks<<" reason="<<e.what()<<'\n';return 1;}}
+}
+int main(int argc,char**argv){try{std::filesystem::path output;if(argc>1)output=argv[1];support_and_hazards();continuation_and_workers();aquatic_conservation();coordinate_boundaries();paid_growth(output);std::cout<<"MEGAFLORA PASS checks="<<checks<<'\n';return 0;}catch(const std::exception&e){std::cerr<<"MEGAFLORA FAIL checks="<<checks<<" reason="<<e.what()<<'\n';return 1;}}
