@@ -187,10 +187,10 @@ resumption or assumed current-World completion. The user reinspects and approves
 before replaying. Changing native history from the architecture window invalidates
 its approval preview and completed dependency state.
 
-The integrated Art proposal adapter uses the same session boundary:
-`load_plan(plan)`, `revise(stage)`,
-`preview_selected()`, `approve()`, `skip()` and `cancel()` on the session adapter,
-subscribe to `changed`/`terminal`, and consume compact retrieval context. It must
+The integrated Art proposal route hands admitted geometry to the existing
+session adapter through `load_plan(plan)` or `revise(stage)`. Its native-stage API
+retains `preview_selected()`, `approve()`, `skip()` and `cancel()`; adapters can
+observe `changed`/`terminal` and consume compact retrieval context. They must
 not bypass the host inspection, permission, budget, decision or native receipt
 boundaries. Provider/model selection, network lifecycle, conversations and shared
 logging remain owned by the independent Art mission. Genuine model quality,

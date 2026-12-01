@@ -266,8 +266,7 @@ out-of-region operation refuses before approval.
 **Multipart recipes**, beside the library actions, opens an optional section in
 the existing Modules workspace. It is not a separate wizard or a construction
 engine. Start with a paused **New blank** 512 × 512 World and **Add curated
-templates**. Set **Allowed World region** to X128/Y128/W256/H256 and **Destination**
-to X200/Y250. For recipes, Destination is the western foundation's top-left
+templates**. For recipes, Destination is the western foundation's top-left
 anchor; the normal single-part transform, palette and repetition controls do not
 alter the reviewed recipe.
 
@@ -302,13 +301,23 @@ complete 24-cell native bearing contact; this route needs no ordinary adjacent
 placement fallback. It still establishes static material/contact geometry, not
 physical stability or actor access.
 
-**Twin-pier crossing · 5 stages** uses the same anchor and allowed region.
-It places two foundations 96 cells apart, then two tapered piers, and finally
-the lattice span. Both separate underside bearings are required. A single pier
+For a separate **Twin-pier crossing · 5 stages** trial, save the first
+construction and choose another clear region or a new paused blank World.
+Select the five-stage recipe, then fit its anchor; explicitly resize the selected
+region if its displayed dimensions are too small. Proposing a different recipe
+never removes the earlier assembly. This recipe places two foundations 96 cells
+apart, then two tapered piers, and finally the lattice span. Both separate underside bearings are required. A single pier
 cannot satisfy the second bearing. The ordered stages pin each module's exact
 content hash, explicit instance/connector bindings and the earlier stage
 dependencies. Their source occupancies are 624, 624, 928, 928 and 1,877 cells.
 The complete declared footprint is 144 × 120 cells.
+
+For the **exact regression specimen coordinates**, use a separate empty World,
+set **Allowed World region** to X128/Y128/W256/H256 and **Destination** to
+X200/Y250, and propose the chosen recipe without moving that anchor afterward.
+Both recipes fit those bounds. The optional gallery-continuation coordinates
+below refer specifically to the five-stage specimen at that anchor; the quick
+default-fit route produces different positions.
 
 Every stage still reads the actual source, verifies completed dependencies,
 presents its own zero-write preview, and requires explicit native approval.
@@ -335,8 +344,11 @@ that copied native material. The list shows the source part and connector,
 target, pose and exact proposed contact length. These are **unapproved fitting
 suggestions**. A maximum of 64 modules, 32 connector searches, eight matches and
 262,144 decoded scan cells bounds each search. A reported limit is not evidence
-that no other solution exists. Actual native permissions and protected regions
-remain checked by the subsequent native stage preview and approval.
+that no other solution exists. If no part fits, **Review allowed region** brings
+the unchanged X/Y/W/H controls into view. A tightly fitted complete recipe may
+need a deliberately larger region for an additional part; any new bounds need
+fresh native inspection. Actual native permissions and protected regions remain
+checked by the subsequent native stage preview and approval.
 
 **Review selected library match** recaptures the actual native region and checks
 the suggestion’s pinned material identity, then fills the ordinary source/target/pose controls;
@@ -348,12 +360,15 @@ construction proposal remains available if a stale suggestion is refused.
 Fresh search restores the previously selected match when the same part, face and
 pose still fit. This preserves navigation only; it retains no construction grant.
 
-For an additional connected gallery after the five-stage crossing, explicitly
-select region X64/Y64/W384/H384, use preferred Destination X332/Y150, and inspect
+For an additional connected gallery after the **exact-coordinate five-stage
+specimen** above, explicitly select region X64/Y64/W384/H384, use preferred
+Destination X332/Y150, and inspect
 the span's eastern `deck-4` face. The original **Asymmetric cable gallery** can
 join through its western deck connector at that position. This is a separate
 four-cell deck binding, not a claim that its original underside gained a
-`bearing-24` connector. The allowed region is never enlarged automatically.
+`bearing-24` connector. For an assembly placed through default fitting, inspect
+its actual coordinates and use the fresh target/pose list instead of copying
+these specimen coordinates. The allowed region is never enlarged automatically.
 
 ## Shape bounded detail deliberately
 

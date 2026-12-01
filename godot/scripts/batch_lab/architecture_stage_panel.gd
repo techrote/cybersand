@@ -146,6 +146,7 @@ var _next_part_result: Dictionary = {}
 var _next_part_selection: Dictionary = {}
 var _snap_target_preference: Dictionary = {}
 var _rechecking_match:=false
+var _history_review_revision:=-1
 
 func _ready() -> void:
 	title = "Architecture · native modules and staged construction"
@@ -600,7 +601,10 @@ func _build_snap(parent: Node) -> void:
 	_button(row,"Find bounded snap poses",find_snap_poses)
 	var recommendations:=VBoxContainer.new()
 	parent.add_child(recommendations)
-	_button(recommendations,"Find compatible library parts",find_next_parts,"Finite search against the inspected target; preview and native approval remain separate.")
+	var match_actions:=HFlowContainer.new()
+	recommendations.add_child(match_actions)
+	_button(match_actions,"Find compatible library parts",find_next_parts,"Finite search against the inspected target; preview and native approval remain separate.")
+	_button(match_actions,"Review allowed region",func() -> void: await _reveal_module_control(area_fields[0]),"Review X/Y/W/H before explicitly changing the inspected scope. This button changes no region values.")
 	next_parts_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	next_parts_summary.text="Inspect a native target, then find compatible library parts. Template declarations alone are not installed contacts."
 	recommendations.add_child(next_parts_summary)
@@ -912,7 +916,9 @@ func find_next_parts() -> void:
 		next_parts.add_item("%s · %s → %s · %s at %s · %d contact cells" % [match_value.name,match_value.source_connector,target.id,candidate.placement.transform,str(candidate.placement.origin),candidate.contact.cell_count])
 	next_parts_summary.text="%d UNAPPROVED fitting suggestion(s) · %d searches · %d scanned cells%s. Choose a match to inspect its source, target and pose. Native stage preview still checks permissions and protection." % [answer.matches.size(),answer.attempts,answer.scan_cells," · finite search limit reached" if answer.truncated else ""]
 	if answer.matches.is_empty():
-		next_parts_summary.text+="\n"+"; ".join(answer.reasons) if not answer.reasons.is_empty() else "\nNo fitting declared partner was found. Try another target, a smaller inspection region or an explicit part search."
+		if not answer.reasons.is_empty(): next_parts_summary.text+="\n"+"; ".join(answer.reasons)
+		next_parts_summary.text+="\nNo fitting declared partner was found within these controls. Review the allowed region, choose another native target or select an explicit part; changed region bounds require fresh inspection."
+		if answer.truncated: next_parts_summary.text+=" A smaller inspection region or explicit part search can help stay within the finite search budget."
 	else:
 		next_parts.show()
 		next_part_review_button.show()
@@ -930,6 +936,7 @@ func find_next_parts() -> void:
 
 func _reveal_module_control(control: Control) -> void:
 	await get_tree().process_frame
+	if not control.is_visible_in_tree(): return
 	var node: Node=control.get_parent()
 	while node!=null and not node is ScrollContainer: node=node.get_parent()
 	if node is ScrollContainer: node.ensure_control_visible(control)
@@ -942,23 +949,37 @@ func _describe_next_part(index: int) -> void:
 		"origin":match_value.candidate.placement.origin.duplicate(),"transform":match_value.candidate.placement.transform}
 	next_part_review_button.tooltip_text="%d declared clearances were checked for this fitting suggestion. Review prepares the existing snap controls; no construction occurs." % int(match_value.clearance_count)
 
+func _match_review_inputs() -> Dictionary:
+	var source: String=str(source_connector.get_item_metadata(source_connector.selected)) if source_connector.selected>=0 else ""
+	var target: Dictionary={}
+	if target_connector.selected>=0 and target_connector.selected<_snap_inventory.get("targets",[]).size():
+		var descriptor: Dictionary=_snap_inventory.targets[target_connector.selected]
+		target={"instance":descriptor.module_instance,"connector":descriptor.id}
+	return {"workspace_tab":tabs.current_tab,"module_sha256":_selected_content,"query":search.text,"filter":part_filter.selected,"source":source,"target":target,
+		"region":Compiler.rect_array(_region()),"origin":[origin_fields[0].value,origin_fields[1].value],"transform":transform.selected,
+		"palette":palette.text,"variation":[seed.value,keep.value],"repeat":[columns.value,rows.value,gap.value]}
+
 func review_next_part_match() -> void:
 	if authoring_busy(): _note("Wait for native acknowledgement."); return
 	var selected:=next_parts.get_selected_items()
 	if selected.is_empty() or selected[0]>=_next_part_result.get("matches",[]).size(): _note("Select a fitting library match first."); return
 	var match_value: Dictionary=_next_part_result.matches[selected[0]].duplicate(true)
 	var expected: Dictionary=_next_part_result.duplicate(true)
+	var selection_before:=_match_review_inputs()
 	var epoch:=_epoch
 	# A cheap observation fence cannot see every native edit path. This explicit
 	# Review action reads the actual region again before preparing snap controls.
 	_rechecking_match=true
 	next_part_review_button.disabled=true
-	next_parts_summary.text="Rechecking the selected match against actual native material… No proposal or construction has been admitted."
+	next_parts_summary.text="Rechecking the selected match against actual native material… The earlier proposal is retained; no new construction is admitted."
 	_refresh_workflow_strip()
 	var inspected: Dictionary=await session.inspect_region(_region())
 	_rechecking_match=false
 	_refresh_workflow_strip()
 	if epoch!=_epoch: return
+	if _match_review_inputs()!=selection_before:
+		_clear_next_parts("Your workspace, library, target or placement choices changed during inspection. They have been kept; search and review the current choices when ready.")
+		return
 	var current:=next_parts.get_selected_items()
 	if _next_part_result.is_empty() or current.is_empty() or current[0]!=selected[0]:
 		if not current.is_empty(): _describe_next_part(current[0])
@@ -1644,7 +1665,7 @@ func _refresh_workflow_strip() -> void:
 		_next_action="approve"
 	elif state in ["refused","cancelled"]:
 		next_text="%s Review the blocker or revise the stage, then inspect a fresh preview. No new approval is retained." % ("Cancelled." if state=="cancelled" else "Refused.")
-	elif state=="proposed" and native.get("status")=="completed" and native.get("same_stage",false):
+	elif state=="proposed" and int(summary.revision)==_history_review_revision and native.get("status")=="completed" and native.get("same_stage",false):
 		workflow_heading.text="Earlier native result retained · inspect current material"
 		next_text="This stage's completion was invalidated by history or source changes. Inspect installed contacts before continuing; its old approval is not restored."
 		_next_action="continue_native"
@@ -1742,6 +1763,7 @@ func _history(redo: bool) -> void:
 	if accepted:
 		_clear_next_parts("Native history changed. Wait for acknowledgement, then inspect targets again.")
 		session.preview.clear()
+		_history_review_revision=int(session.summary().revision)
 		# A previous stage receipt remains historical evidence, while dependencies
 		# must be re-established after the owner edits its authored geometry.
 		for identity: String in session.states:

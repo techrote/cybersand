@@ -39,7 +39,7 @@ func run() -> void:
 	await finish()
 
 func verify_first_use_controls() -> void:
-	var original_region:=panel._region()
+	var original_region: Rect2i=panel._region()
 	var before: Dictionary=await wb.capture_batch_source(Rect2i(0,0,512,512))
 	panel.size=Vector2i(1024,720)
 	await panel.show_assembly_recipes()
@@ -236,6 +236,55 @@ func verify_next_part_route() -> void:
 	await panel.inspect_next_parts()
 	if not choose_gallery_match(): return
 	var plan_hash:=Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())
+	var selection_done: Array=[false]
+	var selection_review:=func() -> void:
+		await panel.review_next_part_match()
+		selection_done[0]=true
+	selection_review.call()
+	var different: int=panel.module_ids.find("tapered-pier" if panel._selected_module().get("id")!="tapered-pier" else "stepped-foundation")
+	if not check(different>=0,"another source module remains selectable during native review"): return
+	panel.modules.select(different)
+	panel._select_module(different)
+	var owner_choice: String=panel._selected_content
+	await until(func() -> bool: return selection_done[0] and not panel.authoring_busy(),"changed-selection review retires")
+	check(panel._selected_content==owner_choice and panel._next_part_result.is_empty(),"match completion preserves the owner's intervening source-module selection")
+	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_hash and (await wb.capture_batch_source(region)).config.source_cells==before_review.config.source_cells,"selection-change recovery preserves the existing proposal and every native cell")
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
+	adversarial.append({"case":"selection-changed-during-match-review","native_writes":0,"recovery":"retain current library choice; explicitly search/review again"})
+	var navigation_done: Array=[false]
+	var navigation_review:=func() -> void:
+		await panel.review_next_part_match()
+		navigation_done[0]=true
+	var previous_module: String=panel._selected_content
+	var previous_stage: int=panel.session.selected
+	navigation_review.call()
+	panel.tabs.current_tab=1
+	await until(func() -> bool: return navigation_done[0] and not panel.authoring_busy(),"changed-workspace review retires")
+	check(panel.tabs.current_tab==1 and panel._selected_content==previous_module and panel.session.selected==previous_stage and panel._next_part_result.is_empty(),"match completion preserves intervening workspace navigation and inspected stage")
+	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_hash and (await wb.capture_batch_source(region)).config.source_cells==before_review.config.source_cells,"workspace navigation during review changes neither the admitted proposal nor native material")
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
+	adversarial.append({"case":"workspace-changed-during-match-review","native_writes":0,"recovery":"retain selected workspace and stage; explicitly inspect/search again"})
+	var pose_done: Array=[false]
+	var pose_review:=func() -> void:
+		await panel.review_next_part_match()
+		pose_done[0]=true
+	pose_review.call()
+	var original_target: int=panel.target_connector.selected
+	var alternate_target: int=(original_target+1)%panel.target_connector.item_count
+	panel.target_connector.select(alternate_target)
+	panel.target_connector.item_selected.emit(alternate_target)
+	panel.origin_fields[0].value+=1
+	var chosen_origin: int=int(panel.origin_fields[0].value)
+	await until(func() -> bool: return pose_done[0] and not panel.authoring_busy(),"changed-target and pose review retires")
+	check(panel.target_connector.selected==alternate_target and int(panel.origin_fields[0].value)==chosen_origin and panel._next_part_result.is_empty(),"match completion preserves intervening target and destination choices")
+	check(Compiler.digest(Compiler.canonical(panel.session.plan).to_utf8_buffer())==plan_hash and (await wb.capture_batch_source(region)).config.source_cells==before_review.config.source_cells,"target and pose recovery preserves the proposal and every native cell")
+	panel.target_connector.select(original_target)
+	panel.target_connector.item_selected.emit(original_target)
+	await panel.inspect_next_parts()
+	if not choose_gallery_match(): return
+	adversarial.append({"case":"target-and-pose-changed-during-match-review","native_writes":0,"recovery":"retain current target and destination; explicitly inspect/search again"})
 	if not await edit_cell(Vector2i(70,70),58,"separate deliberate native edit challenges the inspected suggestions"): return
 	await panel.review_next_part_match()
 	check(panel._next_part_result.is_empty(),"stale suggested source cannot silently become a snap proposal")
@@ -243,7 +292,7 @@ func verify_next_part_route() -> void:
 	check(wb.paint_editor.undo(),"ordinary Undo reverses the deliberate source challenge")
 	await wait_paint(Vector2i(70,70),0)
 	await panel.inspect_next_parts()
-	var restored:=panel.next_parts.get_selected_items()
+	var restored: PackedInt32Array=panel.next_parts.get_selected_items()
 	check(not restored.is_empty() and panel._next_part_result.matches[restored[0]].module_id=="asymmetric-cable-gallery" and panel._next_part_result.matches[restored[0]].source_connector=="west-deck","fresh search restores the owner's selected compatible part without preserving old authority")
 	if not choose_gallery_match(): return
 	var before: Dictionary=await wb.capture_batch_source(region)
