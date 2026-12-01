@@ -1,0 +1,89 @@
+{
+  "schema": "cybersand.pixelboats.rendering-locality-audit.v1",
+  "source_revision": "15ca37b234f6894b8150962ce9d9e65ff1b90306",
+  "reviewed_path": "godot/scripts/main.gd",
+  "reviewed_blob": "a31fbf3219f0c19c55130e65a9ad2908eacaaa00",
+  "principal_extent_height_width": [
+    1024,
+    8192
+  ],
+  "engine": {
+    "version": "4.7.stable.official",
+    "revision": "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
+  },
+  "primary_sources": {
+    "main": "https://github.com/techrote/cybersand/blob/15ca37b234f6894b8150962ce9d9e65ff1b90306/godot/scripts/main.gd",
+    "image": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/io/image.cpp",
+    "resource": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/io/resource.cpp",
+    "variant": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/variant/variant_setget.cpp",
+    "vector": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/templates/vector.h",
+    "cowdata": "https://github.com/godotengine/godot/blob/5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88/core/templates/cowdata.h"
+  },
+  "cpu_image_contract": {
+    "retention_functions": [
+      "_capture_previous_presentation_occupancy",
+      "upload_texture"
+    ],
+    "mutation_function": "apply_render_patches_to_image",
+    "publication_function": "finish_texture_upload",
+    "retained_invariant": "The retained CPU previous image must equal the material content bound as previous_world_texture after the GPU pair swaps, including delayed acknowledgement accumulation, local contact clearance and structural fallback.",
+    "ordinary_workbench_path": "When the Workbench is active outside legacy render cadence, retain the exact previous CPU image before applying new material patches.",
+    "packed_storage_semantics": "Image's stored data Dictionary contains a packed byte vector. Resource duplicate recursively duplicates this packed value; Variant delegates to Vector::duplicate, which returns the shared copy-on-write vector. Image.duplicate therefore does not by itself establish that a full memcpy occurred.",
+    "partial_patch_cost": "Image::blit_rect obtains data.ptrw(); with the old image still retained, CowData::_copy_on_write allocates an independent buffer and copies the existing full vector before the regional writes. The first partial CPU image patch therefore detaches a full source plane even when GPU publication is regional.",
+    "default_source_format": "RG8",
+    "principal_source_plane_bytes": 16777216,
+    "source_plane_mib": 16,
+    "alternative_r8_plane_bytes": 8388608,
+    "gpu_plane_format": "RGBA8_LINEAR",
+    "principal_gpu_plane_bytes": 33554432,
+    "whole_refresh_distinction": "The exact whole-image patch fast path calls Image.set_data instead of blitting. Replacing the current image's vector does not require the same old-vector write detachment; whole-refresh payload construction and GPU publication have their own costs.",
+    "avoided_active_path_work": "finish_texture_upload does not compare or retain whole-plane byte caches on the large active flight-pacing owner path when both exact images exist. Paused/small/fallback paths may perform full byte comparisons by design.",
+    "scope_limits": [
+      "This is a source-backed cost classification, not an isolated benchmark of copying bandwidth.",
+      "Reported image_patch_usec includes validation, previous-image retention, patch compaction and image mutation; it is not a copy-only timing.",
+      "Main's full publication fallback deliberately publishes immutable full images when regional ownership is unavailable or rejected."
+    ]
+  },
+  "graphical_measurement": {
+    "source_revision": "563142590f82148544493495420bd9a4d4e27981",
+    "run_id": 46549307404,
+    "job_id": 142319388129,
+    "evidence_file": "candidate4-large-world-windows-ci.json",
+    "runtime_sha256": "77714733482aa442897c20300010e5ace764b11d809516fd756e48d7e533ac81",
+    "renderer": "ANGLE over Microsoft Basic Render Driver; hosted software rendering",
+    "normal_updated_tiles_observed_range": [
+      7,
+      10
+    ],
+    "total_tiles": 128,
+    "normal_whole_gpu_copy": false,
+    "normal_full_publication_fallback": false,
+    "normal_upload_ms_observed_range": [
+      4.706,
+      5.579
+    ],
+    "normal_native_ms_observed_range": [
+      71.6112,
+      75.6273
+    ],
+    "normal_image_patch_ms_observed_range": [
+      2.037,
+      2.696
+    ],
+    "reported_allocated_gpu_bytes": 203161605,
+    "measured_render_fps": 2.968937682,
+    "limitations": [
+      "Samples are bounded observations, not per-frame percentile distributions.",
+      "The initial history bootstrap legitimately copies a full target.",
+      "Publication timings are elapsed CPU calls and may contain waits/descheduling; they do not measure GPU completion.",
+      "No causal attribution of the hosted graphical frame rate to the residual CPU plane detachment is established.",
+      "No owner NVIDIA TITAN RTX performance or driver-memory measurement is claimed."
+    ]
+  },
+  "decision": {
+    "disposition": "Retain the existing exact previous-image and regional publisher contracts.",
+    "implemented_runtime_change": false,
+    "reason": "A recycled CPU buffer or patch-history representation would require explicit previous/current ownership and delayed-ACK equivalence qualification. The measured evidence does not justify replacing that contract speculatively during final release convergence.",
+    "future_measurement": "Measure separate detach/patch/publication costs and complete frame distributions on the owner hardware before choosing any further renderer change."
+  }
+}

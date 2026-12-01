@@ -19,7 +19,19 @@ Write-Output "Checking sealed Pixelboats payload: $ExpectedSource"
 if ($LASTEXITCODE -ne 0) { throw 'Pixelboats payload verification failed' }
 if ($VerifyOnly) { exit 0 }
 $manifest = Get-Content -LiteralPath (Join-Path $root 'candidate-manifest.json') -Raw | ConvertFrom-Json
-$manifestHash = (Get-FileHash -LiteralPath (Join-Path $root 'candidate-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+# Match the verifier's stock-Windows .NET hash path; module autoload differs
+# between Windows PowerShell and the parent hosted PowerShell process.
+$manifestHasher = [Security.Cryptography.SHA256]::Create()
+try {
+    $manifestStream = [IO.File]::OpenRead((Join-Path $root 'candidate-manifest.json'))
+    try {
+        $manifestHash = ([BitConverter]::ToString($manifestHasher.ComputeHash($manifestStream))).Replace('-','').ToLowerInvariant()
+    } finally {
+        $manifestStream.Dispose()
+    }
+} finally {
+    $manifestHasher.Dispose()
+}
 $userBase = [Environment]::GetFolderPath('LocalApplicationData')
 if ([string]::IsNullOrWhiteSpace($userBase)) { throw 'Windows user data directory is unavailable' }
 $profile = Join-Path $userBase ('CyberSand-Pixelboats-'+$ExpectedSource.Substring(0,12))

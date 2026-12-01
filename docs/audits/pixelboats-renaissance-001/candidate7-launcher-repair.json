@@ -1,0 +1,93 @@
+{
+  "schema": "pixelboats-candidate7-launcher-repair-v1",
+  "recorded_utc": "2026-12-01T02:54:17.762Z",
+  "parent": "37a5d1f30909be87ea759f16bf8f2214f01131ca",
+  "runtime_source_base": "15ca37b234f6894b8150962ce9d9e65ff1b90306",
+  "disposition": "Draft/HOLD. Full fresh candidate-seven source and extracted evaluator qualification required; owner physical Windows evaluation remains mandatory.",
+  "defect": {
+    "source": "c01e5b57193c87608dea96ecaa57b60e2fc2cd4f",
+    "run": 46555591909,
+    "extracted_job": 142355449157,
+    "artifact": 15445769700,
+    "artifact_zip_bytes": 1201,
+    "artifact_zip_sha256": "9aedf636e84409b691a758cc6c3bc7863d64e9350efab3b2236641e854497fe3",
+    "exact_failure": "The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+    "location": "tools/pixelboats/launch.ps1 manifestHash assignment after payload verification and before any runtime copy/import.",
+    "passed_before_failure": [
+      "Complete Windows source application campaign",
+      "Complete Linux source application campaign",
+      "Pinned native regression and sanitizers",
+      "Source-bound evaluator sealing",
+      "Independent archive extraction and hash verification",
+      "PowerShell VerifyOnly payload validation"
+    ],
+    "failed_gate": "First actual distributed Open Pixelboats.cmd launch",
+    "scope": "The same launcher was inherited by candidate six. Successful source execution does not qualify the distributed evaluator."
+  },
+  "repair": {
+    "path": "tools/pixelboats/launch.ps1",
+    "blob": "6bb436f65e97ef184d8f80d12f0e85ab72cbe6d1",
+    "mechanism": "Use stock .NET SHA256.Create, File.OpenRead, ComputeHash and BitConverter; dispose stream and algorithm in finally blocks. Reuse the established verifier pattern documented to avoid hosted PowerShell module-autoload differences.",
+    "expected_digest_semantics_unchanged": true,
+    "verification_gates_unchanged": true,
+    "command_entry_unchanged": true,
+    "simulation_and_ui_changes_from_candidate6": false,
+    "native_changes_from_candidate6": false,
+    "release_runtime_rebinding": false
+  },
+  "original_logs": [
+    {
+      "name": "extraction.log",
+      "bytes": 217,
+      "sha256": "5e201fd1852dfdc30b747f1461d5ec23711514009a57e52b5f478f88a04bcd0e",
+      "git_blob": "2a1c9122984e4b7b6d08763af043e51268deb9e7"
+    },
+    {
+      "name": "launcher-verification.log",
+      "bytes": 217,
+      "sha256": "08705116c9a3ccdd42d9813658b3bdd23b1051069f80b6542ce9681f347f2777",
+      "git_blob": "c06948c5e70528ddfd03fd764dfaad3cd190c101"
+    },
+    {
+      "name": "owner-launch-1.log",
+      "bytes": 726,
+      "sha256": "e171e7add4917a31a6e4881255885af0a9f8310be9f0578c0199540290e46049",
+      "git_blob": "35dbf4470c352624df4b7fbd34b0e894fd077742"
+    }
+  ],
+  "candidate5_positive_source": {
+    "windows_job": 142336896456,
+    "linux_job": 142336896323,
+    "full_source_matrices": "PASS on both platforms",
+    "checkpoint_checks": 501,
+    "compact_voyage": {
+      "creator_checks": 30,
+      "reopener_checks": 76,
+      "native_bytes": 10061768,
+      "saved_native_tick": 333,
+      "exact_sha256": "3c2691887feb27a94267bc291a3da4700a9b95960c5ada8f7938cda1f95f31cd",
+      "exact_physical_hash": "2530a3392ae739ce",
+      "continued_physical_ticks": 120
+    },
+    "principal_windows_voyage": {
+      "creator_checks": 33,
+      "reopener_checks": 79,
+      "native_bytes": 184104137,
+      "saved_native_tick": 332,
+      "exact_sha256": "8303e328c45f132bffb9f72a6f0f7e4f901ebbc65ce04fce9b3ac6241bfc9db6",
+      "exact_physical_hash": "22116d86e5788051",
+      "continued_physical_ticks": 120
+    },
+    "boundary": "Full source passes coexist with a failed packaged owner launch; no overall release pass is claimed."
+  },
+  "required_requalification": [
+    "Fresh candidate-seven pinned Linux and Windows builds",
+    "Complete native and ASan/UBSan regressions",
+    "Complete source matrices including full coast, actual principal graphical world and both voyage families",
+    "Seal only after Windows source passes",
+    "Fresh extraction, sealed payload checks, actual owner entry twice",
+    "Extracted application matrix and Windows module validation",
+    "Altered-source refusal and restored verification",
+    "Owner physical Windows evaluation"
+  ]
+}

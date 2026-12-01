@@ -1,0 +1,9 @@
+Checking sealed Pixelboats payload: c01e5b57193c87608dea96ecaa57b60e2fc2cd4f
+PAYLOAD VERIFIED: source=c01e5b57193c87608dea96ecaa57b60e2fc2cd4f native=d447c20674db8a1b2cbc4906d661e9c8d0da4fe7dd0dc9d973332dfe635664f4
+D:\a\_temp\Pixelboats Extracted\tools\pixelboats\launch.ps1 : The term 'Get-FileHash' is not recognized as the name of 
+a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, 
+verify that the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [launch.ps1], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,launch.ps1
+ 
+Launch failed; retain this message and logs. 
