@@ -1,4 +1,5 @@
 #include "cyber_native_cell_world.hpp"
+#include "../../native/experiments/terramechanics/track_contact_adapter.hpp"
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/default_demo_recipe.hpp"
@@ -110,6 +111,10 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 
 void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_step","rows","expected_tick","unloaded"), &CyberNativeCellWorld::mechanical_terramechanics_step);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_save"), &CyberNativeCellWorld::mechanical_terramechanics_save);
+    ClassDB::bind_method(D_METHOD("mechanical_terramechanics_restore","bytes"), &CyberNativeCellWorld::mechanical_terramechanics_restore);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_snapshot","origin","size"), &CyberNativeCellWorld::mechanical_terrain_snapshot);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_probe","from","to"), &CyberNativeCellWorld::mechanical_terrain_probe);
     ClassDB::bind_method(D_METHOD("mechanical_cargo_state"), &CyberNativeCellWorld::mechanical_cargo_state);
@@ -469,6 +474,7 @@ bool CyberNativeCellWorld::reset_demo_world(bool gameplay_water) {
         });
 
         candidate->set_simulation_region(world_->simulation_region());
+        terramechanics_.reset();
         world_.swap(candidate);
         committed = true;
         tick_failure_count_ = 0; last_tick_error_ = String{};
@@ -515,6 +521,7 @@ Dictionary CyberNativeCellWorld::get_default_demo_identity() const {
 }
 
 void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
+    terramechanics_.reset();
     mechanical_terrain_.reset();
     mechanical_last_request_ = 0;
     mechanical_cargo_import_allowed_ = false;
@@ -598,7 +605,11 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                                cybersand::MaterialRules::is_hard_surface(material);
         }
     }
-    if (changed) ++revision_;
+    if (changed) {
+        ++revision_;
+        if (terramechanics_ready()) terramechanics_->invalidate_history(
+            {centre_x-radius,centre_y-radius,radius*2+1,radius*2+1});
+    }
     if (hard_changed) ++hard_surface_revision_;
 } catch (const std::exception& error) {
     record_native_failure("emit_disc", error.what());
@@ -2110,6 +2121,7 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
             ? std::make_unique<cybersand::RenderSnapshotExchange>(
                 3, 64, static_cast<std::size_t>(kWorldWidth) * kWorldHeight * 2U)
             : nullptr;
+        terramechanics_.reset();
         world_.swap(candidate);
         if (replacement_exchange) render_exchange_.swap(replacement_exchange);
         committed = true;
@@ -3072,5 +3084,6 @@ std::int64_t CyberNativeCellWorld::get_tick_failure_count() const {
 #include "material_audition_adapter.inc"
 
 #include "pixeltanks_terrain_adapter.inc"
+#include "pixeltanks_terramechanics_adapter.inc"
 
 }  // namespace godot

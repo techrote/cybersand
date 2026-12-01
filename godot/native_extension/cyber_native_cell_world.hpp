@@ -5,6 +5,7 @@
 #include "cybersand/prepared_world.hpp"
 #include "cybersand/granular_contact_response.hpp"
 #include "cybersand/mechanical_terrain.hpp"
+#include "../../native/experiments/terramechanics/lab.hpp"
 #include "cybersand/hydromechanics.hpp"
 #include <godot_cpp/variant/packed_float64_array.hpp>
 
@@ -162,6 +163,11 @@ public:
     bool diagnostic_relocate_cell(Vector2i from, Vector2i to);
     // Opt-in mechanical workload. Calls remain exclusive-owner, between ticks.
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
+    [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
+    [[nodiscard]] Dictionary mechanical_terramechanics_step(const PackedFloat64Array& rows,
+                                                          std::int64_t expected_tick, bool unloaded);
+    [[nodiscard]] PackedByteArray mechanical_terramechanics_save() const;
+    [[nodiscard]] bool mechanical_terramechanics_restore(const PackedByteArray& bytes);
     [[nodiscard]] Dictionary mechanical_terrain_snapshot(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_probe(Vector2 from, Vector2 to) const;
     [[nodiscard]] Dictionary mechanical_cargo_state() const;
@@ -239,6 +245,10 @@ private:
 
     std::unique_ptr<cybersand::World> world_;
     std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    std::unique_ptr<cybersand::terramechanics::TerrainLab> terramechanics_;
+    std::uint64_t terramechanics_world_id_ = 0;
+    std::int64_t terramechanics_last_tick_ = -1;
+    [[nodiscard]] bool terramechanics_ready() const noexcept;
     std::int64_t mechanical_last_request_ = 0;
     bool mechanical_cargo_import_allowed_ = false;
     std::unique_ptr<cybersand::RenderSnapshotExchange> render_exchange_;

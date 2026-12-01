@@ -26,6 +26,7 @@ SOURCES = [
     "godot/native_extension/persistent_area_storage.cpp",
     "godot/native_extension/register_types.cpp",
     "native/src/world.cpp", "native/src/render_snapshot.cpp", "native/src/settled_world_discovery.cpp",
+    "native/experiments/terramechanics/lab.cpp",
     "native/src/world_generation.cpp",
     "native/src/generation_fields.cpp",
     "native/src/generation_typed_fields.cpp",

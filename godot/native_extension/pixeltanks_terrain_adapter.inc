@@ -57,7 +57,14 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_command(const Dictionary& re
         mechanical_last_request_ = request_id;
         mechanical_cargo_import_allowed_ = false;
     }
-    if (receipt.moved + receipt.collected + receipt.released != 0) ++revision_;
+    if (receipt.moved + receipt.collected + receipt.released != 0) {
+        ++revision_;
+        if (terramechanics_ready()) {
+            const auto margin = radius + reach + 2;
+            terramechanics_->invalidate_history(
+                {command.x-margin,command.y-margin,margin*2+1,margin*2+1});
+        }
+    }
     result["ok"] = receipt.accepted;
     result["accepted"] = receipt.accepted;
     result["reason"] = receipt.reason;
