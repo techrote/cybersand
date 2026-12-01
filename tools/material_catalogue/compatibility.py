@@ -629,6 +629,17 @@ REVIEWED_TRANSITIONS += ({"path": "godot/shaders/material_palette.gdshader",
     "issue": 805, "pr": 805},)
 
 
+# WEB-PERFORMANCE-LAB-001: optional, compile-time World phase clocks. The
+# ordinary path retains the intake source after removing the explicit lab
+# blocks. This custody admission is not browser/performance/merge acceptance.
+REVIEWED_TRANSITIONS += ({"path": "native/src/world.cpp",
+    "from_lf_sha256": "9cdc78a8f14122c68f1d0357d75bf9b40dcb62c9ca563b6f33de2f5a0ddbda10",
+    "to_lf_sha256": "2ff18e09248647d3f98fd48d1af5accac3cdf71d715400501e20d6277edd128f",
+    "source_commit": "f70455b50cf54e7caaa85b82b343cb11b9b4b26c",
+    "record": "docs/audits/2026-12-01-web-performance-lab-001/world-instrumentation-transition.md",
+    "issue": 830, "pr": 830},)
+
+
 def lf(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n")
 

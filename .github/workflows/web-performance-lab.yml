@@ -12,7 +12,7 @@ permissions:
 # unchanged; this scoped apparatus does not replace product acceptance gates.
 jobs:
   native:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]') || contains(github.event.head_commit.message, '[web-perf-native]')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -49,8 +49,142 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+  memory:
+    needs: web-build
+    if: always() && (needs.web-build.result == 'success' || needs.web-build.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+          node --check tools/web/run_memory_replacement_lab.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/download
+      - name: Extract exact-source evaluator
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python3 -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+      - name: Repeated Current and Wave world retirement
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python3 tools/web/run_memory_replacement_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/memory-lab --browser chromium --timeout-seconds 900
+      - name: Print original terminal memory receipt
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          root=pathlib.Path("build/memory-lab")
+          for name in ("report.json","terminal-original.json"):
+              p=root/name
+              if p.is_file():
+                  r=json.loads(p.read_text())
+                  if name=="report.json":
+                      r={k:r.get(k) for k in ("status","error","sample_files","checks","terminal_file","source","build_info")}
+                  else:
+                      r={k:r.get(k) for k in ("ok","failures","completed_samples","expected_samples","rounds","retired_memory_change","largest_sample_wall_usec","progress_publication_usec","source_files")}
+                  print(json.dumps({"file":name,"receipt":r}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-memory-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/memory-lab/
+          retention-days: 90
+          if-no-files-found: error
+
+  renderer:
+    needs: web-build
+    if: always() && (needs.web-build.result == 'success' || needs.web-build.result == 'failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/cybersand-web-toolchain
+          key: cybersand-web-v3-${{ runner.os }}-compat-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - name: Prepare pinned editor
+        run: python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-compat-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/download
+      - name: Stage actual renderer-only baseline and retained candidate
+        run: |
+          python3 -c 'import pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-compat.zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+          mkdir -p build/shader-candidate/godot/shaders
+          cp godot/shaders/material_palette.gdshader build/shader-candidate/godot/shaders/material_palette.gdshader
+          git apply --directory=build/shader-candidate docs/audits/2026-12-01-web-performance-lab-001/settled-history-candidate.patch
+          python3 tools/web/stage_render_lab.py --output build/render-stage --engine-runtime-dir build/evaluator/CyberSand-Web-compat --candidate-shader build/shader-candidate/godot/shaders/material_palette.gdshader
+          "$GODOT_BIN" --headless --path build/render-stage --script res://pack_render_lab.gd
+      - name: Actual WebGL raster parity and bounded all-case ABBA
+        run: node tools/web/run_render_lab_browser.mjs --directory=build/render-stage/web --output=build/render-lab --browser=chromium --frames=24 --timeout-ms=240000
+      - name: Independent product-format RG8 upload and exact readback
+        if: success() || failure()
+        run: |
+          python3 tools/web/stage_render_lab.py --apparatus upload --output build/upload-stage --engine-runtime-dir build/evaluator/CyberSand-Web-compat
+          "$GODOT_BIN" --headless --path build/upload-stage --script res://pack_render_lab.gd
+          node tools/web/run_render_lab_browser.mjs --directory=build/upload-stage/web --output=build/upload-lab --browser=chromium --frames=16 --format=rg8 --timeout-ms=240000
+      - name: Print original render trial observations
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          upload=pathlib.Path("build/upload-lab/report.json")
+          if upload.is_file():
+              r=json.loads(upload.read_text());print(json.dumps({"apparatus":"upload","status":r.get("status"),"error":r.get("error"),"result":r.get("result") or r.get("latest_original_receipt"),"browser":r.get("browser_observations")}))
+          p=pathlib.Path("build/render-lab/report.json")
+          if p.is_file():
+              r=json.loads(p.read_text()); result=r.get("result") or r.get("latest_original_receipt") or {}
+              print(json.dumps({"status":r.get("status"),"error":r.get("error"),
+                  "browser":r.get("browser_version"),"observations":r.get("browser_observations"),
+                  "parity_cases":len(result.get("parity",[])),"render_trials":result.get("render_trials"),
+                  "upload_trials":result.get("upload_trials")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-renderer-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/render-lab/
+            build/upload-lab/
+            build/upload-stage/source-manifest.json
+            build/upload-stage/web/source-manifest.json
+            build/render-stage/source-manifest.json
+            build/render-stage/web/source-manifest.json
+          retention-days: 90
+          if-no-files-found: error
+
   web-build:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[web-perf]') || contains(github.event.head_commit.message, '[web-perf-web]')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -67,6 +201,11 @@ jobs:
         with:
           path: ${{ runner.temp }}/cybersand-web-toolchain
           key: cybersand-web-v3-${{ runner.os }}-${{ matrix.profile }}-${{ hashFiles('tools/web/prepare_toolchain.py', 'tools/web/build_profile.json', 'tools/requirements-build.txt', 'third_party/web-toolchain.lock.json') }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify capture and reducer contracts
+        run: python3 -m unittest discover -s tools/web -p 'test_*performance*.py'
       - name: Prepare pinned compiler, editor and templates
         run: |
           python3 tools/web/prepare_toolchain.py --root "$RUNNER_TEMP/cybersand-web-toolchain"
@@ -82,6 +221,7 @@ jobs:
             --include godot/addons/godot-rapier2d/bin/godot_rapier.wasm \
             --include godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm
       - name: Build standalone WASM cost apparatus
+        id: core
         shell: bash
         env:
           PROFILE: ${{ matrix.profile }}
@@ -91,7 +231,26 @@ jobs:
           workers=1
           if [ "$PROFILE" = threaded ]; then workers=1,2,4,6; fi
           python3 tools/web/run_performance_native.py --runtime node-wasm --executable build/performance/core.js --output build/performance/wasm --workers "$workers" --repeats 2 --row-timeout 300 --label "wasm-$PROFILE"
+          python3 tools/web/build_performance_native.py --output build/performance/core-control.js --compiler em++ --profile "$PROFILE"
+          python3 tools/web/run_performance_native.py --runtime node-wasm --executable build/performance/core-control.js --output build/performance/wasm-control --workers "$workers" --repeats 2 --row-timeout 300 --label "wasm-$PROFILE-control"
+          python3 tools/web/compare_performance_native.py build/performance/wasm-control/campaign.json build/performance/wasm/campaign.json --output build/performance/wasm-instrumentation-comparison.json
+      - name: Compare conservative compatibility compiler variants
+        if: matrix.profile == 'compat'
+        shell: bash
+        run: |
+          source "$CYBERSAND_EMSDK_ROOT/emsdk_env.sh"
+          for variant in O2 LTO SIMD; do
+            case "$variant" in
+              O2) flag=-O2 ;;
+              LTO) flag=-flto ;;
+              SIMD) flag=-msimd128 ;;
+            esac
+            python3 tools/web/build_performance_native.py --output "build/performance/core-$variant.js" --compiler em++ --profile compat --compiler-arg="$flag"
+            python3 tools/web/run_performance_native.py --runtime node-wasm --executable "build/performance/core-$variant.js" --output "build/performance/wasm-$variant" --workers 1 --repeats 2 --row-timeout 300 --label "wasm-compat-$variant"
+            python3 tools/web/compare_performance_native.py build/performance/wasm-control/campaign.json "build/performance/wasm-$variant/campaign.json" --output "build/performance/compiler-$variant-comparison.json"
+          done
       - name: Compile and export exact-source modern browser application
+        if: (success() || failure()) && steps.core.outcome == 'success'
         shell: bash
         env:
           PROFILE: ${{ matrix.profile }}
@@ -100,6 +259,9 @@ jobs:
           "$RUNNER_TEMP/web-python/bin/python" tools/build_web.py --profile "$PROFILE"
           if [ "$PROFILE" = threaded ]; then export_dir=build/web-threaded; else export_dir=build/web; fi
           python3 tools/package_web.py --directory "$export_dir" --output "build/evaluators/CyberSand-Web-$PROFILE.zip"
+      - name: Summarize complete and failed phase observations
+        if: always()
+        run: python3 tools/web/summarize_performance_lab.py build/performance --output build/phase-summary
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -107,13 +269,15 @@ jobs:
           path: |
             build/evaluators/
             build/performance/
+            build/phase-summary/
             build/web-libs/*.build.json
             ${{ runner.temp }}/cybersand-web-toolchain/toolchain-receipt.json
           retention-days: 90
           if-no-files-found: error
 
-  browser:
+  chromium:
     needs: web-build
+    if: always() && (needs.web-build.result == 'success' || needs.web-build.result == 'failure')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -121,7 +285,9 @@ jobs:
       max-parallel: 2
       matrix:
         profile: [compat, threaded]
-        browser: [chromium, firefox]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -131,7 +297,7 @@ jobs:
           cache-dependency-path: tools/web/package-lock.json
       - name: Prepare pinned browser and measurement contracts
         env:
-          BROWSER: ${{ matrix.browser }}
+          BROWSER: chromium
         run: |
           npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
           node tools/web/node_modules/playwright/cli.js install --with-deps "$BROWSER"
@@ -143,17 +309,108 @@ jobs:
       - name: Extract source-bound evaluator
         env:
           PROFILE: ${{ matrix.profile }}
-        run: python3 -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+        run: python -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
       - name: Paused and running viewport ABBA on actual browser
         env:
           PROFILE: ${{ matrix.profile }}
-          BROWSER: ${{ matrix.browser }}
+          BROWSER: chromium
         run: |
-          python3 tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --timeout-seconds 1200
+          python tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --overhead --actor-probe --timeout-seconds 1200
+      - name: Active authored Wave512 upload and scheduling observations
+        if: success() || failure()
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab-wave --browser "chromium" --workload wave512 --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes running --warmup-ticks 120 --timeout-seconds 1200
+      - name: Print compact actual application observations
+        if: always()
+        run: |
+          python - <<'PYREPORT'
+          import json,pathlib
+          for p in pathlib.Path("build").glob("browser-lab*/report.json"):
+              r=json.loads(p.read_text())
+              print(json.dumps({"file":str(p),"status":r.get("status"),"source":r.get("build_info",{}).get("source_commit"),"browser":r.get("browser_version"),"error":r.get("error"),"input_latency":r.get("input_latency"),"observer_overhead":r.get("observer_overhead")}))
+              conditions=list(r.get("conditions",[]))+list(r.get("actor_lab",{}).get("conditions",[]))
+              for c in conditions:
+                  clock=c.get("scheduling",{})
+                  print(json.dumps({"label":c.get("label"),"status":c.get("status"),"rates":clock.get("application_rates"),"raf_hz":clock.get("raf_callback_hz"),"timer_lateness_ms":{k:v for k,v in clock.get("timer_lateness_ms",{}).items() if k in ("p50","p95","p99","max","total_count")},"phases":c.get("subsampled_phase_summary"),"activity":c.get("activity"),"wave_activity":c.get("wave_activity")}))
+          PYREPORT
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: web-performance-browser-${{ matrix.browser }}-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
-          path: build/browser-lab/
+          name: web-performance-browser-chromium-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/browser-lab/
+            build/browser-lab-wave/
+          retention-days: 90
+          if-no-files-found: error
+
+  firefox:
+    needs: web-build
+    if: always() && (needs.web-build.result == 'success' || needs.web-build.result == 'failure')
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        profile: [compat, threaded]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tools/web/package-lock.json
+      - name: Prepare pinned browser and measurement contracts
+        env:
+          BROWSER: firefox
+        run: |
+          npm ci --prefix tools/web --ignore-scripts --no-audit --no-fund
+          node tools/web/node_modules/playwright/cli.js install --with-deps "$BROWSER"
+          node --test tools/web/test_performance_lab_browser.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: web-performance-build-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/download
+      - name: Extract source-bound evaluator
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: python -c 'import os,pathlib,zipfile; p=next(pathlib.Path("build/download").rglob("CyberSand-Web-"+os.environ["PROFILE"]+".zip")); zipfile.ZipFile(p).extractall("build/evaluator")'
+      - name: Paused and running viewport ABBA on actual browser
+        env:
+          PROFILE: ${{ matrix.profile }}
+          BROWSER: firefox
+        run: |
+          python tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab --browser "$BROWSER" --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes paused,running --warmup-ticks 120 --overhead --actor-probe --timeout-seconds 1200
+      - name: Active authored Wave512 upload and scheduling observations
+        if: success() || failure()
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python tools/web/run_performance_lab.py --directory "build/evaluator/CyberSand-Web-$PROFILE" --output build/browser-lab-wave --browser "firefox" --workload wave512 --window-ms 8000 --viewports 1280x800,640x400,640x400,1280x800 --modes running --warmup-ticks 120 --timeout-seconds 1200
+      - name: Print compact actual application observations
+        if: always()
+        run: |
+          python - <<'PYREPORT'
+          import json,pathlib
+          for p in pathlib.Path("build").glob("browser-lab*/report.json"):
+              r=json.loads(p.read_text())
+              print(json.dumps({"file":str(p),"status":r.get("status"),"source":r.get("build_info",{}).get("source_commit"),"browser":r.get("browser_version"),"error":r.get("error"),"input_latency":r.get("input_latency"),"observer_overhead":r.get("observer_overhead")}))
+              conditions=list(r.get("conditions",[]))+list(r.get("actor_lab",{}).get("conditions",[]))
+              for c in conditions:
+                  clock=c.get("scheduling",{})
+                  print(json.dumps({"label":c.get("label"),"status":c.get("status"),"rates":clock.get("application_rates"),"raf_hz":clock.get("raf_callback_hz"),"timer_lateness_ms":{k:v for k,v in clock.get("timer_lateness_ms",{}).items() if k in ("p50","p95","p99","max","total_count")},"phases":c.get("subsampled_phase_summary"),"activity":c.get("activity"),"wave_activity":c.get("wave_activity")}))
+          PYREPORT
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: web-performance-browser-firefox-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/browser-lab/
+            build/browser-lab-wave/
           retention-days: 90
           if-no-files-found: error

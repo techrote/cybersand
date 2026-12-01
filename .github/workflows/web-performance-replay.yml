@@ -78,7 +78,7 @@ jobs:
               print("No application report was produced; inspect retained process log.")
           else:
               r = json.loads(p.read_text())
-              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency_episode","observer_overhead")}))
+              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency","observer_overhead")}))
               for c in r.get("conditions", []):
                   print(json.dumps({"label":c["label"], "rates":c["scheduling"].get("application_rates"),
                       "raf_hz":c["scheduling"].get("raf_callback_hz"), "timer":c["scheduling"].get("timer_lateness_ms"),
@@ -155,7 +155,7 @@ jobs:
               print("No application report was produced; inspect retained process log.")
           else:
               r = json.loads(p.read_text())
-              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency_episode","observer_overhead")}))
+              print(json.dumps({k:r.get(k) for k in ("status","browser","browser_version","build_info","error","input_latency","observer_overhead")}))
               for c in r.get("conditions", []):
                   print(json.dumps({"label":c["label"], "rates":c["scheduling"].get("application_rates"),
                       "raf_hz":c["scheduling"].get("raf_callback_hz"), "timer":c["scheduling"].get("timer_lateness_ms"),

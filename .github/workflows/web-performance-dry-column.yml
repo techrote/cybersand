@@ -61,14 +61,14 @@ jobs:
                           if len(data.get("witnesses",[]))!=328:
                               raise SystemExit("future activation witnesses incomplete")
                       else:
-                          if data.get("schema")!="pubpres-empty-derived-lifecycle-v2" or not data.get("checkpoints") or len(data.get("checkpoint_fields",[]))!=8:
+                          if data.get("schema")!="pubpres-empty-derived-lifecycle-v2" or len(data.get("checkpoints",[]))!=1416 or len(data.get("checkpoint_fields",[]))!=8:
                               raise SystemExit("empty-derived lifecycle witnesses incomplete")
                       payload={k:v for k,v in data.items() if k!="workers"}
                       rows.append(payload)
               if any(row!=rows[0] for row in rows[1:]):
                   raise SystemExit("future-state lifecycle differs: "+name)
               results[name]={"equal":True,"variants":2,"worker_counts":[1,4],"payload":rows[0]}
-          inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob("*lifecycle*")) if p.is_file()}
+          inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.glob("*")) if p.is_file() and ("lifecycle" in p.name or "test_wave_empty_derived" in p.name)}
           receipt={"schema":"cybersand-dry-column-lifecycle-comparison-v1","ok":True,
                    "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                    "results":results,"input_hashes":inputs}
