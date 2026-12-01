@@ -31,21 +31,33 @@ admit an unrelated example plan. Choose a part in Modules, describe an intent,
 or explicitly enable Advanced tools and Load example. This presentation choice
 keeps the proposal status tied to work you actually selected.
 
-### Open an already constructed flagship
+### Optional flagship starts from a separate Architecture bundle
 
-The supplied starts are ordinary authored documents. **Load start** reads named
+The focused WORKFLOW-003 evaluator does **not** include the historical flagship
+start files below or an `architecture-evidence` directory. This optional
+reference applies only when you separately have a full Architecture evidence
+bundle with those files and its own qualified source/decision packet. It is not
+part of the first-use route for this focused evaluator.
+
+Those recorded starts are ordinary authored documents. **Load start** reads named
 documents from the Workbench user folder; it is not a file browser and does not
 search the evaluator's evidence directory automatically.
 
-After the first launch, close the application. On Windows, open this folder in
-Explorer (create its final `workbench` directory if necessary):
+After the first launch, close the application. The WORKFLOW-003 launcher uses a
+package-local profile. When deliberately loading a separately obtained start
+into this focused evaluator, open the following folder under the extracted
+evaluator directory (create its final `workbench` directory if necessary):
 
 ```text
-%APPDATA%\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench
+profile\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench
 ```
 
-Copy one source file from the evaluator's
-`architecture-evidence\collaborative\flagships` folder into that user folder,
+A normal Godot launch without this package's profile override instead uses
+`%APPDATA%\Godot\app_userdata\Cyber Sand Reference Sandbox\workbench`.
+For another evaluator, follow that bundle's documented profile location.
+
+Copy one source file from the **separate full Architecture bundle's**
+`architecture-evidence\collaborative\flagships` folder into the chosen user folder,
 using the destination name below. Keep the source file unchanged. If a
 destination already contains your own work, use another valid name instead of
 overwriting it.
@@ -501,7 +513,7 @@ Use an Empty World of at least 512 × 512 and add the curated templates or impor
 
 The first access-gallery proposal deliberately intersects a protected passage and should refuse. Select that leaf and choose **Propose clear access gallery** to review the finite repair. The optional screen may be explicitly skipped. To exercise Stop, start the cladding trial and stop it while it is running. Wait for its acknowledged native terminal. **Propose recovery from stopped trial** is available only for that partial stage and requires the stopped region to remain unchanged; the host re-inspects it. The new recovery campaign retains prior history, has separate preview and approval for every stage, and does not erase on selection. If the trial already completed before Stop, this convenience recovery is unavailable; no partial result is invented.
 
-The extracted Windows qualification starts the unchanged **Open Workbench.cmd** in a pristine extraction before any runner import. It records the actual child process, visible window and accepted Workbench route, then closes only that observed process. The source/runtime/payload manifest is checked before launch; later Godot-generated `.import` sidecar rewrites are recorded separately while executable and source bytes remain strict. Subsequent native, UI and full-World actor cases are separate gates. Hosted launcher execution does not establish physical owner acceptance.
+The installed-copy qualification protocol starts the unchanged **Open Workbench.cmd** in a pristine extraction before any runner import. It records the actual child process, visible window and accepted Workbench route, then closes only that observed process. The source/runtime/payload manifest is checked before launch; later Godot-generated `.import` sidecar rewrites are recorded separately while executable and source bytes remain strict. Subsequent native, UI and full-World actor cases are separate gates. The focused WORKFLOW-003 package establishes only the source and installed-copy cases recorded in its own decision packet; it does not inherit the wider Architecture bundle’s actor or flagship qualification. Hosted launcher execution does not establish physical owner acceptance.
 
 ## Optional first local-model trial
 
