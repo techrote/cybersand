@@ -2,7 +2,7 @@
 title: WEB-RENAISSANCE-002 first source-bound browser cost measurements
 status: Current
 document-kind: evidence
-scope: Preliminary hosted browser measurements at e3b76fd4a500c9671946823a6c67f74bd314b685; no owner-hardware acceptance or controlled speedup claim
+scope: Hosted browser costs at e3b76fd and paired observer qualification at deb9c71c; no owner-hardware acceptance
 canonical-for: []
 last-reviewed: 2026-12-01
 related-documents: [../operations/documentation-maintenance.md, 2026-11-30-web-renaissance/runtime-delivery-dd352.json]
@@ -173,3 +173,72 @@ ZIP `0f06e6b5b46a42281562041801e3107b4aae05574135e1289682f4e6dabb7047`,
 original report `edc011bc3f9ff93ad80c090c1faeddac44c1a005419788e474360ff40896dbdd`.
 The first-source application and native identities inside the original build and
 source manifests remain authoritative for those runtime bytes.
+
+
+## Qualified observer optimization at the next application checkpoint
+
+Application source
+[`deb9c71c5fba2ea11f7296bbfb04b09192296dd4`](https://github.com/techrote/cybersand/commit/deb9c71c5fba2ea11f7296bbfb04b09192296dd4)
+includes a bounded observer optimization. A collection pass reuses copied root,
+viewport and control transforms; ItemList scroll offsets and item/tab paths are
+computed once per control. The next pass constructs new geometry, so movement,
+resize and scroll remain live. Scene property names are cached against a weak
+scene reference and invalidated by actual property-list or script-change signals;
+observed property values are still read fresh.
+
+The [pinned hosted build gate](https://github.com/techrote/cybersand/actions/runs/46546298549/job/142297811551)
+passed **217 checks**. Its fixture compares exact ordered output against the
+unchanged original collector from blob
+`c0263257f6e2f5011e22ef8b69ab54f14606a2fc`,
+including compensated embedded windows, resize/movement, scrolling, hidden
+windows, disabled/selected items and global/per-list caps. Actual engine ItemList
+and TabBar input reaches the reported target. Separate controls prove dynamic
+property invalidation, real script replacement and teardown. Existing actual-input
+coordinate (18), focus (16), observation-clock (21), synchronous-owner (67) and
+capture-identity (27) gates also passed at this source.
+
+The fixture measured 48 alternating pairs after warmup on one unchanged
+359-entry control tree in hosted Linux Godot 4.7. It also compared the actual
+Main script's 419 property names. No native World tick or browser renderer was
+measured:
+
+| Timed operation | Original mean / p50 / p95 | Optimized mean / p50 / p95 |
+|---|---:|---:|
+| Collect 359 control entries | 1377.396 / 1379 / 1412 µs | 1250.542 / 1249 / 1270 µs |
+| Obtain Main property names | 587.250 / 589 / 608 µs | 0.458 / 0 / 1 µs |
+
+The collector mean is **9.21% lower** and median **9.43% lower** in this paired
+fixture. Repeated reflection is removed after the initial schema read. The zero
+cached median is timer quantization at microsecond resolution, not a claim of
+zero work or an infinite speedup. Timing was recorded without a pass/fail speed
+threshold; semantic equivalence and real input were the hard assertions.
+
+This qualifies reduced cost in the tested traversal/reflection sections. It does
+not establish a browser FPS improvement or owner-hardware latency result. New
+previous-observation phase receipts separate inspection, test-only control
+collection, serialization and JavaScript publication so the browser effect can
+be assessed independently.
+
+The first attempted gate at source
+`87fb48497af0bf17b70a6a698027c4f50a57880f`
+failed on a warning-as-error in the new fixture: an inferred `weakref`
+value needed an explicit `WeakRef` annotation. The one-line fixture
+correction changes no production observer code. That original failure remains at
+[run 46545553709, job 142295218934](https://github.com/techrote/cybersand/actions/runs/46545553709/job/142295218934);
+its compatibility evidence artifact is
+[15438208104](https://github.com/techrote/cybersand/actions/runs/46545553709/artifacts/15438208104),
+API-recorded SHA256
+`e4116299c20dc1c2af807820fe2292474687333266f22bdb791bd0c49854be7c`.
+
+The successful original receipt and all 48 timing samples are retained in
+[artifact 15437574351](https://github.com/techrote/cybersand/actions/runs/46546298549/artifacts/15437574351),
+`cybersand/cybersand/build/qualification/web-observer-collection.log`,
+verified ZIP SHA256
+`c8e2bc9a39663e30fc20b7c92815041131daa5e3ef37987ef6a18882da524984`.
+The original 2,100-byte log has SHA256
+`052037dc18a2f4203318371cdd797483ee3992791a65651b4933585f5d916063`.
+Both the failed and successful ZIP bytes were independently downloaded and matched
+the API digests. The retained original failed 611-byte fixture log has SHA256
+`0e329a027095faefa2ea9139ed4e6899b85b7303d92160ea021476259bb0c16b`.
+The numerical values above agree between the original artifact log and the decoded
+job log.

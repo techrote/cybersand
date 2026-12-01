@@ -18,14 +18,20 @@ remain separate. Later documentation never relabels evaluator bytes.
 
 ## Candidate checkpoint
 
-Application candidate: **`87fb48497af0bf17b70a6a698027c4f50a57880f`**.
+The latest exported application is **`deb9c71c5fba2ea11f7296bbfb04b09192296dd4`**,
+tree `2460daa5ea3f08f10c21b9e806228aa2fefec90e`.
+[Its full run](https://github.com/techrote/cybersand/actions/runs/46546298549)
+is retained with failures. It is **not the final owner evaluator**.
 
-Tree: `dd3290a8ca2e8871c7de9223112f0dba73082c6a`.
-
-[Complete qualification run 46545553709](https://github.com/techrote/cybersand/actions/runs/46545553709)
-is in progress at this checkpoint. Final results and portable evaluator receipts
-remain pending. Earlier successor application `e3b76fd4a500c9671946823a6c67f74bd314b685`
-does not certify subsequent shell, packaging, pose or observer changes.
+Three causal corrections have landed independently: the portable Windows launcher
+uses .NET streaming SHA256 (`83f68cca90dc3b221eed54a39c63d74be24ebdf4`);
+the compatibility performance probe constructs a typed request array
+(`edfa85480e983cbecb71a15ea39e0497eab62d07`); and held-input retirement
+distinguishes genuine DOM blur from embedded Godot popup focus
+(`f42a38f81c549f9e785ff5ecdf02aecff42d15e1`).
+A new complete source-bound export and qualification must establish their
+integrated result before owner delivery. Later documentation cannot relabel
+earlier exported bytes.
 
 ## Intake and preserved predecessor
 
@@ -85,48 +91,89 @@ bridge or unrelated held programme was introduced.
 
 ## Qualification and causal evidence
 
-[First successor run 46540432743](https://github.com/techrote/cybersand/actions/runs/46540432743)
-belongs only to application `e3b76fd4a500c9671946823a6c67f74bd314b685`.
-Both builds, all four core browser/profile jobs, native-authority comparison and
-all eight Firefox compatibility extended jobs passed. Chromium combined tools
-passed **34/34**, and advanced tools **40/40**. Remaining first-run Chromium
-jobs were still completing when this checkpoint was written.
+| Source / run | Preserved outcome |
+|---|---|
+| Predecessor `dd352f7d`, [46441415924](https://github.com/techrote/cybersand/actions/runs/46441415924) | 23 jobs: 20 successful, three failed Chromium extended routes |
+| First successor `e3b76fd4`, [46540432743](https://github.com/techrote/cybersand/actions/runs/46540432743) | **23/23 jobs successful**, including all combined routes and native-authority parity |
+| Intermediate `93510724`, [46540729421](https://github.com/techrote/cybersand/actions/runs/46540729421) | **23/23 jobs successful**; distinct source and evidence |
+| Expanded candidate `87fb4849`, [46545553709](https://github.com/techrote/cybersand/actions/runs/46545553709) | Threaded build passed; compatibility build failed the new observer fixture's inferred-WeakRef warning; dependent browser jobs skipped |
+| Corrected fixture `deb9c71c`, [46546298549](https://github.com/techrote/cybersand/actions/runs/46546298549) | Both builds passed, including 217 observer checks; newly exposed Windows-launcher, compatibility-probe and popup-focus failures retained; remaining routes still completing |
 
-Advanced tools completed in **493.977 seconds** under the original 1,200-second
-budget and unchanged Art algorithm. Offline Art focus occurred at 429.831 s,
-zero-write preview at 450.277 s and approved staging at 462.788 s. The predecessor
-had about six seconds of its cumulative route budget left when the last preview
-wait began. That failure did not establish a 90-second Art deadlock. Corrected
-observer cadence is a changed mechanism, but a single hosted replay cannot
-isolate every contribution from scheduling and host load.
+The first successor's Chromium combined tools passed **34/34**, advanced tools
+**40/40** and Engine Lab capture **18/18**. These results belong only to that
+application and do not certify subsequent shell, packaging, pose or observer work.
 
-Before executor loss, pinned Godot 4.7 controls passed:
+Advanced tools at the first source completed in **493.977 seconds** under the
+original 1,200-second budget and unchanged Art algorithm. Offline Art focus was
+at 429.831 s, zero-write preview at 450.277 s and approved staging at 462.788 s.
+The predecessor had about six seconds of cumulative route budget left when its
+last preview wait began. That failure did not establish a 90-second Art deadlock.
+Corrected observer cadence is a changed mechanism, but a single hosted replay
+cannot isolate every contribution from scheduling and host load.
+
+Original first-source ten-second capture receipts demonstrate the clock cause:
+
+| Browser / profile | Monotonic wall duration | Accumulated process delta | Native / Rapier ticks | Process callbacks |
+|---|---:|---:|---:|---:|
+| Chromium / threaded | 10.122236 s | 1.227777778 s | 74 / 74 | 36 |
+| Firefox / compatibility | 10.031760 s | 1.887673333 s | 114 / 114 | 56 |
+
+Both completed on the first available callback after the monotonic deadline.
+The original Chromium capture SHA256 is
+`07cad7c0972ed5b5c5fd2e2ca44b4d6788ebf3950013c6e142c947f1a76ff6ae`;
+the Firefox capture SHA256 is
+`7e7cdd90bf677558154a2966e459307289447fd83ace3689a9774dc90494286c`.
+Receipts remain in original
+[Chromium artifact 15439086504](https://github.com/techrote/cybersand/actions/runs/46540432743/artifacts/15439086504)
+and [Firefox artifact 15438705595](https://github.com/techrote/cybersand/actions/runs/46540432743/artifacts/15438705595).
+Pinned Godot's process timer accumulated capped process delta; native/Rapier
+fixed quanta were not changed to repair the diagnostic duration.
+
+The expanded compatibility build passed these fresh pinned Godot 4.7 controls:
 
 | Control | Result |
 |---|---:|
+| Profile archive | 61/61 |
+| Generator preview budget | 65/65 |
 | Capture state machine, slow frames and lossless identity | 55/55 |
-| Art compiler/preview | 107/107 |
-| Corrected supported focus-input adapter | 16/16 |
 | Monotonic observation clock | 21/21 |
 | Synchronous native owner | 67/67 |
+| Original supported focus-input adapter | 16/16 |
+| Web capture identity | 27/27 |
 | Observer input coordinates | 18/18 |
+| Optimized collection, invalidation and teardown | 217/217 |
 
-At real **2 FPS**, capture completed in **10.001333 wall seconds** while process
-delta accumulated **0.492418 seconds** and the original timer retained
-**9.507582 seconds**. This establishes the clock-contract cause without
-changing simulation quanta.
+At real **2 FPS**, the hosted capture completed in **10.000631 wall seconds**
+while process delta accumulated **0.483663 seconds** and the original timer
+retained **9.516337 seconds**. The first focus patch had referenced an internal
+API unavailable to GDScript; its pinned failure was corrected before export.
+The later combined routes exposed a separate embedded-popup focus defect that
+the original 16 checks did not cover.
 
-The first focus patch referenced a Godot internal API unavailable to GDScript.
-The pinned check caught it before export. Commit
-`14a03a268f8bb6bb996297d4db7adf0639436b43` uses supported events and passed
-16/16. Keep that failed attempt distinct from the corrected result.
+In `deb9c71c`, real Firefox shell DOM fixtures passed 15/15, then both Windows
+core jobs stopped before game launch because the child WindowsPowerShell did
+not resolve `Get-FileHash`. The replacement .NET FileStream/SHA256 path preserves
+all integrity checks. The new fast Windows gate passed **22/22** actual launcher
+and refusal checks across both profiles at source `068be1e0`
+([run 46549782047](https://github.com/techrote/cybersand/actions/runs/46549782047)).
+Its files are explicitly synthetic transport fixtures; actual extracted Godot
+evaluator execution remains an independent required gate.
 
-A local packaging unit passed **48 Python tests**, including 20 delivery cases,
-before another executor failure. Sources/tests were reconstructed through the
-repository connector and refined with strict declaration checks. Recovered
-bytes, new pose headers and the observer optimization require fresh hosted
-execution; earlier passes do not certify reconstruction. Actual Windows
-PowerShell and browser execution remain separate gates.
+Both `deb9c71c` threaded performance routes completed all ten equal-work rows,
+parity checks, pacing conditions and reload. Their compatibility counterparts
+stopped before the first row: an untyped false branch of a typed-array ternary
+was reproduced directly, then replaced with an explicitly typed helper. No
+timeout was raised. A six-check pinned fixture exercises both policy branches.
+
+Firefox combined tools and advanced tools completed their functional checks at
+`deb9c71c`, but their strict console gates caught
+`_sub_window_grab_focus:480`. Synchronously releasing the opening pointer during
+an embedded popup focus transfer can retire that popup reentrantly. The repair
+checks browser DOM focus ownership before retiring held input and adds a real
+embedded PopupMenu regression. The same advanced-tools run retained independent
+offline Art phase durations of 7.893 s for context/preview, 7.965 s for refresh
+and 7.985 s for approved staging/readback; its total was 367.177 s.
+These remain failed route results until the corrected composition passes.
 
 ## Performance scope
 
@@ -141,7 +188,7 @@ Owner timed sections occupied **4.93–6.01%** of Chromium wall windows and
 CPU utilization. Chromium's residual cannot be assigned entirely to native
 simulation or the GPU. Physical display/input latency remains unmeasured.
 
-The candidate compares equal native work across requested worker counts and
+The reference apparatus compares equal native work across requested worker counts and
 separate rendered pacing windows from identical authored starts. Both profiles
 run sequentially per hosted machine. Task claimants are not simultaneous worker
 occupancy; terminal level hashes are bounded parity, not full-state replay.
