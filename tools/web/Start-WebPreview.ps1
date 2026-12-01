@@ -137,6 +137,24 @@ try {
         foreach ($pair in @(@('browser_shell.mjs','cybersand-browser.js'),@('browser_shell.css','cybersand-browser.css'))) {
             if ($shell.inputs.($pair[0]) -isnot [string] -or -not $sealed.ContainsKey($pair[1]) -or $shell.inputs.($pair[0]) -cne $sealed[$pair[1]]) { throw "Browser shell asset differs from declared source: $($pair[1])" }
         }
+        $lab = $shell.ux_lab
+        if ($null -ne $lab) {
+            $labNames = @('ux_lab.mjs','ux_lab.css','ux_display_input.mjs','ux_display_input.css','ux_files.mjs','ux_files.css','ux_offline_share.mjs')
+            if ($lab -isnot [PSCustomObject] -or $lab.schema -cne 'cybersand-web-ux-assets-v1' -or
+                $lab.enabled_by -cne 'web_ux=1' -or $lab.service_worker -isnot [bool] -or $lab.service_worker -ne $false -or
+                $lab.reference_size -isnot [array] -or $lab.reference_size.Count -ne 2 -or
+                ($lab.reference_size[0] -isnot [int] -and $lab.reference_size[0] -isnot [long]) -or
+                ($lab.reference_size[1] -isnot [int] -and $lab.reference_size[1] -isnot [long]) -or
+                $lab.reference_size[0] -ne 1280 -or $lab.reference_size[1] -ne 800 -or
+                $lab.assets -isnot [array] -or $lab.assets.Count -ne $labNames.Count -or
+                $lab.inputs -isnot [PSCustomObject] -or @($lab.inputs.PSObject.Properties).Count -ne $labNames.Count) { throw 'Invalid browser UX experiment identity' }
+            for ($i = 0; $i -lt $labNames.Count; $i++) {
+                $name = $labNames[$i]
+                if ($lab.assets[$i] -isnot [string] -or $lab.assets[$i] -cne $name -or
+                    $lab.inputs.$name -isnot [string] -or $lab.inputs.$name -cnotmatch '^[0-9a-f]{64}$' -or
+                    -not $sealed.ContainsKey($name) -or $lab.inputs.$name -cne $sealed[$name]) { throw "Browser UX experiment asset differs from declared source: $name" }
+            }
+        }
     }
 } catch { throw "Preview refused: $($_.Exception.Message). Extract the complete matching evaluator again." }
 $listener = [Net.HttpListener]::new()
@@ -147,7 +165,7 @@ catch { throw "Cannot listen on $url. Stop the previous preview. Changing hostna
 Write-Host "CyberSand Web preview: $url / $($identity.profile) / $($identity.source_commit)"
 Write-Host 'Leave this window open. Press Ctrl+C to stop.'
 if (-not $NoOpen) { Start-Process $url }
-$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.css'='text/css; charset=utf-8'; '.json'='application/json'; '.wasm'='application/wasm'; '.pck'='application/octet-stream'; '.png'='image/png'; '.svg'='image/svg+xml'; '.ico'='image/x-icon'; '.txt'='text/plain'; '.md'='text/plain; charset=utf-8' }
+$types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript'; '.mjs'='text/javascript'; '.css'='text/css; charset=utf-8'; '.json'='application/json'; '.wasm'='application/wasm'; '.pck'='application/octet-stream'; '.png'='image/png'; '.svg'='image/svg+xml'; '.ico'='image/x-icon'; '.txt'='text/plain'; '.md'='text/plain; charset=utf-8' }
 try {
     while ($listener.IsListening) {
         $context = $listener.GetContext()

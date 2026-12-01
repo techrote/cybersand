@@ -26,7 +26,8 @@ except ModuleNotFoundError:
 
 class WebHandler(SimpleHTTPRequestHandler):
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
-                      '.wasm': 'application/wasm', '.pck': 'application/octet-stream'}
+                      '.wasm': 'application/wasm', '.pck': 'application/octet-stream',
+                      '.mjs': 'text/javascript'}
     isolation_headers = True
 
     def do_GET(self):

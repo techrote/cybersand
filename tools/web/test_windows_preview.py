@@ -135,6 +135,7 @@ def main() -> int:
     child = None
     outside = None
     try:
+        identity = json.loads((directory/'build-info.json').read_text(encoding='utf-8'))
         # Use an existing, owned sibling so a missing file cannot accidentally
         # make an escaping path look safely refused. Windows may reject encoded
         # traversal with 403 before the preview's own 404 response is reached.
@@ -169,14 +170,19 @@ def main() -> int:
                 if response.headers.get_content_type() != 'application/wasm' or int(response.headers['Content-Length']) != (directory/'index.wasm').stat().st_size:
                     raise RuntimeError('WASM MIME type or complete file length differs')
             report['checks'].append({'name':'actual-powershell-wasm-mime-and-size', 'ok':True})
-            for name,expected in [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]:
+            shell_files = [('cybersand-browser.css','text/css'),('cybersand-browser.js','text/javascript')]
+            lab = identity.get('browser_shell', {}).get('ux_lab')
+            if lab:
+                shell_files += [(name, 'text/css' if name.endswith('.css') else 'text/javascript')
+                                for name in lab['assets']]
+            for name,expected in shell_files:
                 with urllib.request.urlopen(url+name+'?v=source-bound-preview',timeout=10) as response:
                     data = response.read()
                     if response.headers.get_content_type()!=expected or data!=(directory/name).read_bytes():
                         raise RuntimeError('Browser shell MIME or served bytes differ: '+name)
                     if response.headers.get('Cache-Control')!='no-store':
                         raise RuntimeError('Browser shell must not retain a stale cached version: '+name)
-                report['checks'].append({'name':'actual-powershell-shell-'+Path(name).suffix[1:]+'-mime-and-bytes',
+                report['checks'].append({'name':'actual-powershell-shell-'+name+'-mime-and-bytes',
                     'ok':True,'sha256':hashlib.sha256(data).hexdigest()})
             requests = [
                 ('/%2e%2e/' + Path(outside.name).name + '/outside.txt',

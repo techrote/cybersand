@@ -26,4 +26,8 @@ server {
         types { application/octet-stream pck; }
         try_files $uri =404;
     }
+    location ~ \.mjs$ {
+        types { text/javascript mjs; }
+        try_files $uri =404;
+    }
 }

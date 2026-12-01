@@ -9,3 +9,6 @@
 
 /*.pck
   Content-Type: application/octet-stream
+
+/*.mjs
+  Content-Type: text/javascript

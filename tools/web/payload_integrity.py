@@ -15,6 +15,10 @@ REQUIRED = (
     'build-info.json', 'web-application-source.json', 'SHA256SUMS',
     'THIRD_PARTY_NOTICES.md', 'LICENSE_STATUS.md',
 )
+UX_ASSETS = (
+    'ux_lab.mjs', 'ux_lab.css', 'ux_display_input.mjs', 'ux_display_input.css',
+    'ux_files.mjs', 'ux_files.css', 'ux_offline_share.mjs',
+)
 
 
 def digest(path: Path) -> str:
@@ -129,4 +133,18 @@ def verify_payload(directory: Path) -> dict:
                     or expected != sealed.get(target)):
                 raise ValueError(f'Browser shell asset differs from declared source: {target}')
             _file(root, target)
+        lab = shell.get('ux_lab')
+        if lab is not None:
+            if (not isinstance(lab, dict) or lab.get('schema') != 'cybersand-web-ux-assets-v1'
+                    or lab.get('enabled_by') != 'web_ux=1' or lab.get('service_worker') is not False
+                    or lab.get('reference_size') != [1280, 800]
+                    or lab.get('assets') != list(UX_ASSETS)
+                    or not isinstance(lab.get('inputs'), dict) or set(lab['inputs']) != set(UX_ASSETS)):
+                raise ValueError('Browser UX experiment identity is invalid')
+            for name in UX_ASSETS:
+                expected = lab['inputs'][name]
+                if (not isinstance(expected, str) or not re.fullmatch(r'[0-9a-f]{64}', expected)
+                        or expected != sealed.get(name)):
+                    raise ValueError(f'Browser UX experiment asset differs from declared source: {name}')
+                _file(root, name)
     return identity

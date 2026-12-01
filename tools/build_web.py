@@ -187,6 +187,7 @@ def write_application_identity(stage: Path, args: argparse.Namespace) -> dict:
                              "tools/build_web.py", "tools/web/build_profile.json",
                              "tools/web/browser_shell.py", "tools/web/browser_shell.mjs",
                              "tools/web/browser_shell.css",
+                             ":(glob)tools/web/ux_*.mjs", ":(glob)tools/web/ux_*.css",
                              "tools/web/payload_integrity.py", "tools/serve_web.py",
                              "third_party/web-toolchain.lock.json"],
                             text=True, capture_output=True, timeout=30)

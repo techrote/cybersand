@@ -30,7 +30,7 @@ Cross-Origin-Resource-Policy: same-origin
 ```
 
 Serve `.wasm` as `application/wasm`, `.pck` as
-`application/octet-stream`, `.js` as JavaScript, and `.html` as HTML.
+`application/octet-stream`, `.js` and `.mjs` as JavaScript, and `.html` as HTML.
 Do not rewrite missing assets to `index.html`.
 
 The compatibility profile uses no shared WASM memory and can run without
