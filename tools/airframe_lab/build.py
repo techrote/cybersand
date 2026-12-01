@@ -50,7 +50,7 @@ def main():
         raise SystemExit("Expected one pinned godot-cpp template_debug static library: " + repr(libs))
     includes = [ROOT / "native/include", cpp / "include", cpp / "gen/include", cpp / "gdextension"]
     if target == "windows":
-        cmd = ["cl", "/nologo", "/std:c++20", "/EHsc", "/MT", "/O" + args.opt_level if args.opt_level != "0" else "/Od",
+        cmd = ["cl", "/nologo", "/std:c++20", "/Zc:__cplusplus", "/EHsc", "/MT", "/O" + args.opt_level if args.opt_level != "0" else "/Od",
                "/DWIN32", "/DWINDOWS_ENABLED", "/DNOMINMAX", "/LD", "/W4"]
         cmd += ["/I" + str(p) for p in includes]
         cmd += [str(source), str(libs[0]), "/Fo" + str(out / "airframe_lab.obj"),
