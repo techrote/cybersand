@@ -585,6 +585,54 @@
         "../.github/workflows/native.yml"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "RAPIER-SYNTHESIS-01",
+      "query": "What physics architecture did the Rapier Renaissance synthesis select, and does target-specific claiming justify a shared pool?",
+      "canonical": [
+        "architecture/rapier-owned-physics-sessions.md",
+        "decisions/ADR-009-rapier-2d-rigid-body-backend.md"
+      ],
+      "facts": [
+        "Draft/HOLD candidate retains the selected repaired 0.35.2 backend and main-thread owner with separate native and Rapier pools.",
+        "Target-specific claim plus finite non-scheduling BVH kernel has bounded evidence; structured joins and nested scheduling retain phase-verified deadlock negatives. No shared production executor is installed."
+      ],
+      "sources": [
+        "../godot/scripts/rapier_owned_session.gd",
+        "../research/rapier-synthesis-001/SCHEDULER-DECISION.md"
+      ]
+    },
+    {
+      "id": "RAPIER-SYNTHESIS-02",
+      "query": "How do the proposed physics owner commands survive World replacement and incomplete terrain installation?",
+      "canonical": [
+        "architecture/rapier-owned-physics-sessions.md"
+      ],
+      "facts": [
+        "One owner lease per space and process-local generations fence replaced Worlds; value commands require exact generation, strict next sequence and exact next step.",
+        "Whole-batch validation precedes mutation, incomplete terrain refuses before queued commands apply, and query-flush retirement is deferred until the backend returns."
+      ],
+      "sources": [
+        "../godot/scripts/rapier_owned_session.gd",
+        "../godot/tests/test_rapier_owned_session.gd"
+      ]
+    },
+    {
+      "id": "RAPIER-SYNTHESIS-03",
+      "query": "Do CyberSand saves require opaque Rapier internals or a migration for the proposed physics owner?",
+      "canonical": [
+        "architecture/rapier-owned-physics-sessions.md",
+        "reference/level-saves-and-replay.md"
+      ],
+      "facts": [
+        "No save schema migration is introduced by the owner prototype. CYPS exact native checkpoint admission differs from reconstructive CYSD1 and authored Workbench saves.",
+        "Broadphase/contact caches are derived, unsupported or incompatible inputs refuse, and reconstruction alone does not promise exact future contact trajectories.",
+        "A captured native response is preserved until the normal owner turn with lifetime and tick fences rather than applied early during save."
+      ],
+      "sources": [
+        "../godot/scripts/web_demo_controller.gd",
+        "../godot/tests/test_rapier_synthesis_reconstruction.gd"
+      ]
     }
   ],
   "expectations_reviewed": "2026-09-08: original query wording retained; Q31 expected facts updated for explicit current/M11 gate separation. Metrics are not frozen-answer improvement claims. 2026-10-18 ACT-004: Q10 expected capacity corrected from 16 to 64 for current source. The 32 frozen query IDs and query wording are unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-10-19 MAT-002: Q30 expected facts now distinguish separately recorded current Linux execution from what historical sanitizer and Windows results prove. Query IDs and wording remain unchanged; this is a disclosed source-fact correction, not a retrieval-quality improvement claim. 2026-11-24 CI-ENGINEERING-CLOSURE-001: one new, explicitly revision-sensitive CI-CLOSURE-001 question is appended; all previous 32 question IDs, wording and facts are unchanged by this mission. Added-question retrieval is reported separately and is not a frozen-suite improvement claim."

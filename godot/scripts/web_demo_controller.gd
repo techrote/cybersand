@@ -30,6 +30,10 @@ var paint_commands: int = 0
 var imported_count: int = 0
 var export_text: String = ""
 var last_save_error: String = ""
+# CYSD1 export clears native masks and their contact accumulators. Preserve the
+# completed response until its ordinary next-step boundary; never apply it early.
+# This is transient owner state, not a new field in the durable level format.
+var _cysd1_response: Dictionary = {}
 var last_hash: String = ""
 var test_enabled: bool = false
 var test_callback: JavaScriptObject
@@ -775,6 +779,7 @@ func _ready() -> void:
 		_publish_test_state()
 
 func _exit_tree() -> void:
+	_cysd1_response = {}
 	_cancel_web_reference("Application closed")
 	_close_prepared_reference_bodies()
 	rapier_bridge.shutdown()
@@ -876,7 +881,7 @@ func _physics_process(_delta: float) -> void:
 	if rapier_bridge.is_initialized():
 		if rapier_bridge.pending_hard_surface_chunks() > 0:
 			return
-		rapier_bridge.apply_cellular_results(int(native_world.get_tick_index()), native_world.rigid_body_results())
+		rapier_bridge.apply_cellular_results(int(native_world.get_tick_index()), _take_cysd1_cellular_response())
 		rapier_bridge.step()
 		native_world.prepare_rigid_body_coupling(rapier_bridge.pack_body_states(), true)
 	else:
@@ -1024,6 +1029,7 @@ func _sync_web_colliders() -> void:
 	rapier_bridge.process_hard_surface_collider_budget(HARD_SURFACE_CHUNKS_PER_FRAME, HARD_SURFACE_FRAME_BUDGET_USEC)
 
 func _activate_physics(active: bool, saved_bodies: Array = []) -> void:
+	_cysd1_response = {}
 	_close_prepared_reference_bodies()
 	_accepted_physics_demo = {};_physics_pit_generation = -1
 	for body: RigidBody2D in [test_rigid_body_1, test_rigid_body_2, test_rigid_body_3]:
@@ -1362,12 +1368,47 @@ func _metadata() -> Dictionary:
 		bodies.append([pose.origin.x, pose.origin.y, pose.get_rotation(), velocity.x, velocity.y, float(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)), bool(PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING))])
 	return {"demo": demo_id, "player": [player.position.x, player.position.y, player.velocity.x, player.velocity.y], "material": selected_material_id, "quality": quality, "coherent": coherent_liquid_emission, "adhesion": liquid_surface_adhesion_enabled, "glow": glow_enabled, "bodies": bodies}
 
+func _cysd1_response_matches() -> bool:
+	if _cysd1_response.is_empty() or native_world == null or not rapier_bridge.is_initialized():
+		return false
+	return int(_cysd1_response.world_id) == native_world.get_instance_id() \
+		and int(_cysd1_response.generation) == int(native_world.get_liquid_policy_session_generation()) \
+		and int(_cysd1_response.bridge_id) == rapier_bridge.get_instance_id() \
+		and int(_cysd1_response.physics_step) == rapier_bridge.manual_step_count() \
+		and int(_cysd1_response.tick) == int(native_world.get_tick_index())
+
+
+func _retain_cysd1_cellular_response() -> void:
+	if not rapier_bridge.is_initialized() or rigid_bodies.is_empty():
+		_cysd1_response = {}
+		return
+	# Repeated saves before the next step must keep the first completed response;
+	# a second native read would observe already-cleared contact accumulators.
+	if _cysd1_response_matches():
+		return
+	_cysd1_response = {"world_id": native_world.get_instance_id(),
+		"generation": int(native_world.get_liquid_policy_session_generation()),
+		"bridge_id": rapier_bridge.get_instance_id(), "tick": int(native_world.get_tick_index()),
+		"physics_step": rapier_bridge.manual_step_count(),
+		"results": native_world.rigid_body_results()}
+
+
+func _take_cysd1_cellular_response() -> PackedFloat32Array:
+	var results: PackedFloat32Array = _cysd1_response.results if _cysd1_response_matches() \
+		else native_world.rigid_body_results()
+	# Exactly one normal boundary may consume the retained response. A replaced
+	# World/bridge or changed tick invalidates it without replaying old authority.
+	_cysd1_response = {}
+	return results
+
+
 func _encode_current() -> Dictionary:
 	if water_controlled_run_active() or tower_context.get("micro_active", false):
 		return {"ok":false,"error":"Use scenario capture; level saves omit scenario lifecycle",
 			"binary":PackedByteArray(),"text":""}
 	if native_world.get_wave_flow_status().get("enabled",false):
 		return {"ok":false,"error":"CYSD1 cannot store Wave Water. Select FreeMass for a new save-compatible demo, or load an existing slot.","binary":PackedByteArray(),"text":""}
+	_retain_cysd1_cellular_response()
 	var world: PackedByteArray = demo_bridge.export_level(native_world)
 	return CyberDemoSaveCodec.encode(world, _metadata())
 
