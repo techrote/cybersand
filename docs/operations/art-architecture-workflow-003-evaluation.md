@@ -32,7 +32,7 @@ needs no Git, Python, compiler or model server for the routes below. Initial
 import can take longer than later launches. **Open diagnostics.cmd** opens its
 diagnostics; **Ctrl+F12** saves the retained timing report.
 
-Open **Art → Collaborate** or **Architecture** in the Workbench. Keep simulation
+Open **Art batches → Collaborate** or **Architecture** in the Workbench. Keep simulation
 paused for context capture and construction. The **Workflow** selector offers:
 
 | Mode | What changes in the interface |
@@ -59,7 +59,7 @@ stage separately; a finite approval does not make construction atomic.
 Start offline in a paused **New blank** World. This route needs no provider
 configuration or API key.
 
-1. Open **Art → Collaborate**, keep **Guided**, and choose **Focus 256 × 256**
+1. Open **Art batches → Collaborate**, keep **Guided**, and choose **Focus 256 × 256**
    within the clear World or an existing clear native selection. The example
    needs at least 128 × 128 cells; captures remain bounded to 262,144 cells.
    In **Creative brief**, allow **Hard Wall (58)** and choose **Apply brief**.
