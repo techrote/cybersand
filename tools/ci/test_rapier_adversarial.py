@@ -126,7 +126,7 @@ class EvidenceTests(unittest.TestCase):
         for tail in ('{broken', '{"x":NaN}', '{"x":1e999}', '{"x":1,"x":2}', '\ufffd'):
             with self.subTest(tail=tail), tempfile.TemporaryDirectory() as directory:
                 v = valid(); path = Path(directory) / 'samples.jsonl'
-                path.write_text(''.join(json.dumps(row) + '\n' for row in v[1]) + tail)
+                path.write_text(''.join(json.dumps(row) + '\n' for row in v[1]) + tail, encoding='utf-8')
                 rows = lab.load_jsonl(path)
                 self.assertEqual(len(rows), 3)
                 self.assertIn('malformed_jsonl_line:4', rows.errors)
