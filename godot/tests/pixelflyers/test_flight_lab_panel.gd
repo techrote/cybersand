@@ -118,7 +118,7 @@ func run() -> void:
 	check(panel.visible,"Lab opens through existing window policy")
 	check(panel.widgets.aircraft.item_count==10,"ten catalogue aircraft available")
 	check(panel.widgets.canvas.item_count==8 and panel.widgets.environment.item_count==7,"all declared canvases and environments available")
-	check(panel.widgets.experiment.item_count==16,"sixteen actual apparatus presets discoverable")
+	check(panel.widgets.experiment.item_count==17,"seventeen actual apparatus presets discoverable")
 	check(panel.tabs.get_tab_count()==5,"five bounded laboratory pages")
 	check(panel.widgets.has("environment_damage"),"native environmental material coupling is explicitly selectable")
 	check(panel.widgets.has("snapshot_name") and panel.widgets.has("snapshot_save") and panel.widgets.has("snapshot_reopen"),"named current-flight persistence actions are reachable from Flight deck")

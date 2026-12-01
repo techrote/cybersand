@@ -66,6 +66,14 @@ func mechanical_state() -> Dictionary:
 		"geometry_rebuilds", "geometry_update_us", "contact_probe_count", "mass_balance_error", "cell_balance_error"]:
 		if _snapshot.has(key):
 			result[key] = _snapshot[key]
+	# Preflight proxy: the existing fixed-wing catalogue has a real native tail
+	# region, but no authored control-linkage graph. No tail mapping => preserve
+	# the original game torque. #833 support/linkage values can replace this seam.
+	for surface: Dictionary in result.get("aerodynamic_surfaces", []):
+		if surface.id == "tail" and int(surface.get("authored_cells", 0)) > 0:
+			result["control_authority"] = float(surface.area_fraction)
+			result["control_authority_source"] = "native_tail_occupancy_proxy"
+			break
 	return result.duplicate(true)
 
 

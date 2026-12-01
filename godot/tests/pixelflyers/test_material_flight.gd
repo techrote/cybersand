@@ -134,7 +134,7 @@ func compound_controls(tick: int) -> Dictionary:
 		"unweight":(tick>=480 and tick<540) or both,
 		"brace":(tick>=170 and tick<260) or (tick>=480 and tick<620)}
 
-func live_geometry_change(compound: bool = false) -> Dictionary:
+func live_geometry_change(compound: bool = false, lab_wind: bool = false) -> Dictionary:
 	var structure: RefCounted = structure_fixture()
 	var original: Dictionary = structure.snapshot()
 	var body := body_fixture(original)
@@ -150,7 +150,7 @@ func live_geometry_change(compound: bool = false) -> Dictionary:
 	var diagnostic_model := Flight.new()
 	check(diagnostic_model.configure(profile),"geometry force diagnostic uses production evaluator")
 	var atmosphere := Atmosphere.new()
-	var weather: Dictionary = Atmosphere.preset("storm",Vector2(8192,1024))
+	var weather: Dictionary = Atmosphere.preset("lab_gust_damage" if lab_wind else "storm",Vector2(8192,1024))
 	weather.seed = 17
 	if compound:check(atmosphere.configure(weather),"compound geometry run configures actual seeded storm")
 	var field := {"valid":true,"density":1.0,"wind":Vector2(12,-8)}
@@ -291,7 +291,7 @@ func live_geometry_change(compound: bool = false) -> Dictionary:
 		var ledger: Dictionary=structure.snapshot()
 		check(int(ledger.pending_material_cells)==33 and absf(float(ledger.mass_balance_error))<0.000001,
 			"compound forces do not duplicate or discard cut native material")
-	var result := {"case":"compound_geometry_controls_storm" if compound else "live_wing_removal","steps":900,"semantic_seconds":15.0,"change":change,
+	var result := {"case":"compound_geometry_wind_lab" if lab_wind else ("compound_geometry_controls_storm" if compound else "live_wing_removal"),"steps":900,"semantic_seconds":15.0,"change":change,
 		"end":current,"trace":trace,"max_angular_speed":maximum_omega,"max_speed":maximum_speed,"geometry_rebuilds":structure.mechanical_state().geometry_rebuilds,
 		"controls_observed":observed if compound else {},"wind_changes":wind_changes,
 		"maximum_linear_step_error":maximum_linear_step_error,"maximum_angular_step_error":maximum_angular_step_error,
@@ -299,6 +299,20 @@ func live_geometry_change(compound: bool = false) -> Dictionary:
 	check(int(result.geometry_rebuilds)==2,"mid-flight edit causes one bounded geometry cache revision")
 	body.free()
 	return result
+
+func test_native_control_proxy() -> void:
+	var structure: RefCounted = structure_fixture()
+	var before: Dictionary = structure.mechanical_state()
+	check(before.get("control_authority", -1.0) == 1.0, "intact native tail retains baseline authority")
+	var change: Dictionary = structure.remove_rect(Rect2i(4,4,3,4))
+	var after: Dictionary = structure.mechanical_state()
+	check(change.accepted and change.changed_cells == 12 and after.control_authority == 0.5,
+		"actual half-tail removal changes native occupancy control proxy")
+	check(float(after.mass) < float(before.mass) and float(after.inertia) != float(before.inertia),
+		"native control damage also changes material mass and inertia")
+	check(int(after.pending_material_cells) == 12 and absf(float(after.mass_balance_error)) < 0.000001,
+		"control damage retains removed matter in existing native custody")
+
 
 func json_value(value: Variant) -> Variant:
 	if value is Vector2 or value is Vector2i:
@@ -320,6 +334,7 @@ func run() -> void:
 		push_error("Native CyberAircraftStructure and Rapier2D required")
 		quit(2)
 		return
+	test_native_control_proxy()
 	root_owner = Node2D.new()
 	root.add_child(root_owner)
 	PhysicsServer2D.space_set_active(root_owner.get_world_2d().space, false)
@@ -338,7 +353,9 @@ func run() -> void:
 	var live := live_geometry_change()
 	await process_frame
 	var compound := live_geometry_change(true)
-	cases = [intact, damaged, live, compound]
+	await process_frame
+	var lab_compound := live_geometry_change(true, true)
+	cases = [intact, damaged, live, compound, lab_compound]
 	root_owner.free()
 	var report: Dictionary = {"suite": "pixelflyers_native_material_flight", "engine": Engine.get_version_info().string,
 		"physics_engine": "Rapier2D", "assertions": assertions, "failures": failures, "passed": failures.is_empty(), "cases": cases,
@@ -346,6 +363,7 @@ func run() -> void:
 		"flight_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/flight_model.gd"),
 		"structure_adapter_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/aircraft_structure.gd"),
 		"atmosphere_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/atmosphere.gd"),
+		"wind_lab_source_sha256": FileAccess.get_sha256("res://scripts/atmosphere_lab/wind_field.gd"),
 		"mass_sync_source_sha256": FileAccess.get_sha256("res://scripts/pixelflyers/mass_properties_sync.gd"),
 		"test_source_sha256": FileAccess.get_sha256("res://tests/pixelflyers/test_material_flight.gd"),
 		"native_runtime_sha256": FileAccess.get_sha256("res://addons/cybersand_native/bin/" + ("cybersand_native.windows.x86_64.dll" if OS.get_name()=="Windows" else "libcybersand_native.linux.x86_64.so"))}
