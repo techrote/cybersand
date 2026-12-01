@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+config/name="PixelFlyers · Airframe Destruction Lab"
+run/main_scene="res://airframe_lab.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+
+[physics]
+2d/physics_engine="Rapier2D"
+2d/default_gravity=180.0
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.025, 0.042, 0.071, 1)
