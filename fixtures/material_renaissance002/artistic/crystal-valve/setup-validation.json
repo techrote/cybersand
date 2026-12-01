@@ -1,0 +1,135 @@
+{
+  "validation": "SOURCE_REVIEW_AND_EXACT_OBSERVED_INITIAL_RASTER",
+  "actual_Workbench_load": "NOT_YET_EXECUTED",
+  "native_source": "76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "native_experiment": "a88ea0241b38f6455b565b4010c6cba8244579b8",
+  "schema_source": "godot/scripts/workbench_setup.gd@76d8433f4cb49c8ea0702c97638c51df51d185d1",
+  "schema_source_blob": "fc71f383b283bd228315d181832d533b821488b2",
+  "presets": [
+    {
+      "arm": "narrow-unseeded",
+      "label": "mr002-valve-narrow-unseeded",
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-unseeded.json",
+      "setup_sha256": "1247dbfbcb961b8147aa3633e298c11e5100784c29d1a23b574a72de4f7ca798",
+      "bytes": 970,
+      "rectangles": 11,
+      "normalized_nonempty_row_runs": 2134,
+      "initial_material_plane_sha256": "eb94581d51cfa4d05d06f528c6e6bd249621d5b19e85119c45491464ce13ecc8",
+      "material_counts": {
+        "0": 237396,
+        "1": 15224,
+        "161": 9524
+      },
+      "exact_material_plane_matches_observed_native_repeats": [
+        1,
+        2
+      ]
+    },
+    {
+      "arm": "narrow-seeded",
+      "label": "mr002-valve-narrow-seeded",
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-seeded.json",
+      "setup_sha256": "05dd7ea7fc8655b127e9dc9776c3bcd3aad09d17dfe7ad4232913cc29e60e365",
+      "bytes": 1033,
+      "rectangles": 12,
+      "normalized_nonempty_row_runs": 2135,
+      "initial_material_plane_sha256": "304e27fd46165f7d98ed679770c46d6b148e2071a0e39943694c8ae1ac9718fa",
+      "material_counts": {
+        "0": 237396,
+        "1": 15223,
+        "122": 1,
+        "161": 9524
+      },
+      "exact_material_plane_matches_observed_native_repeats": [
+        1,
+        2
+      ]
+    },
+    {
+      "arm": "wide-unseeded",
+      "label": "mr002-valve-wide-unseeded",
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-unseeded.json",
+      "setup_sha256": "48be3493a532ad2d8ea3a258f0836ea6dc9432ded23d122e66acf6638b9ae0e7",
+      "bytes": 970,
+      "rectangles": 11,
+      "normalized_nonempty_row_runs": 2134,
+      "initial_material_plane_sha256": "a8512b992fe73336056f8687e8c74092f484a9812f681d98c5d8dac8058819e5",
+      "material_counts": {
+        "0": 237396,
+        "1": 14480,
+        "161": 10268
+      },
+      "exact_material_plane_matches_observed_native_repeats": [
+        1,
+        2
+      ]
+    },
+    {
+      "arm": "wide-seeded",
+      "label": "mr002-valve-wide-seeded",
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-seeded.json",
+      "setup_sha256": "50fe69ded6cfcb3c2ad937212e03870b32e889d3ada2db5d7094f09c2a925d20",
+      "bytes": 1033,
+      "rectangles": 12,
+      "normalized_nonempty_row_runs": 2135,
+      "initial_material_plane_sha256": "33949b3f485096b5c39e5a710ab5c74ecf8c05f280e0c0d3c35df66fd12c9353",
+      "material_counts": {
+        "0": 237396,
+        "1": 14479,
+        "122": 1,
+        "161": 10268
+      },
+      "exact_material_plane_matches_observed_native_repeats": [
+        1,
+        2
+      ]
+    },
+    {
+      "arm": "narrow-presealed",
+      "label": "mr002-valve-narrow-presealed",
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-presealed.json",
+      "setup_sha256": "6e0a88508dc4a8476b4eeab68b591b46ab316e249e29d257e5312f9499b69337",
+      "bytes": 1033,
+      "rectangles": 12,
+      "normalized_nonempty_row_runs": 2134,
+      "initial_material_plane_sha256": "c56459269f45a695a0e1dc1ad672da3fd3f17f280e61f88bb20c361303a09da8",
+      "material_counts": {
+        "0": 237396,
+        "1": 15224,
+        "122": 3,
+        "161": 9521
+      },
+      "exact_material_plane_matches_observed_native_repeats": [
+        1,
+        2
+      ]
+    }
+  ],
+  "preset_git_blobs": [
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-unseeded.json",
+      "git_blob": "f45f050ff47c200c0078e7b0ba7317d53e77aab8",
+      "label": "mr002-valve-narrow-unseeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-seeded.json",
+      "git_blob": "8412c9c1943736600c044c987d374881c25a9bdd",
+      "label": "mr002-valve-narrow-seeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-unseeded.json",
+      "git_blob": "534cd5dd7f20f0239f4ab70c8954e99f00e4725d",
+      "label": "mr002-valve-wide-unseeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-wide-seeded.json",
+      "git_blob": "3c40aa432737519a2bd289112e4150b6143a1b68",
+      "label": "mr002-valve-wide-seeded"
+    },
+    {
+      "path": "fixtures/material_renaissance002/artistic/crystal-valve/setups/setup-mr002-valve-narrow-presealed.json",
+      "git_blob": "70d09229438800544b6cf713afcd52aa6dacfd19",
+      "label": "mr002-valve-narrow-presealed"
+    }
+  ]
+}
