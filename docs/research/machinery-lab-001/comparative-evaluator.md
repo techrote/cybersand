@@ -175,6 +175,32 @@ Peak tracked Godot static allocation was 59,165,662 bytes, not process RSS or
 a complete native leak measurement. The final-lifetime retirement counter is
 75 bodies; replacement-boundary identity assertions are additional checks.
 
+## Final exact-source hosted cohort
+
+[Final source b5c04e0](final-qualification.md) completed Linux full qualification,
+Windows core smoke, native O2 and native ASan/UBSan in
+[run 46567223558](https://github.com/techrote/cybersand/actions/runs/46567223558).
+The original receipts agree on all 2,908 normalized source inputs. Linux and
+Windows completed 12,633 and 11,629 assertions respectively; each native variant
+completed 10,683. The JSON adds `final_hosted_coupled_lifetimes_and_fleet` and
+`final_hosted_checks`, leaving every preceding table and negative result intact.
+
+The final Linux AMD EPYC 9V45 runner had four logical CPUs. Its forty-body,
+twenty-eight-joint fleet retained all 2,400 samples and reached 141 capped
+reported contacts. Rapier space-step p95/p99 was **0.335/1.356 ms**; the coupled
+transaction p95/p99 was **9.402/11.854 ms**. The final lifecycle soak completed
+120,000 fixed ticks, twenty lifetimes and sixty reconstructions, with 115 retired
+body identities. The [full record](final-qualification.md#final-mechanical-and-timing-observations)
+also reports the maximum of five per-lifetime quantiles for each apparatus;
+those maxima are not pooled percentiles.
+
+The earlier shared-executor coupled p99 of 24.809 ms and first full hosted Intel
+cohort's 9.016 ms remain different host/execution cohorts. Their variation does
+not establish an algorithmic speedup. Final native O2 transfer p95/p99 was
+1.475/6.165 microseconds; ASan/UBSan was 20.819/95.849 microseconds on a separate
+host. Native transfer cost, Rapier cost and whole coupled cost are not comparable
+measurements of one scope. No rendered-frame or physical-owner budget is qualified.
+
 ## Failures, provenance and review limits
 
 The [retained first terminal report](evidence/integration/ui-work-first.json)

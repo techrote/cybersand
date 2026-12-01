@@ -121,6 +121,14 @@ Windows candidate for cloud smoke. Windows hosted execution is separate from
 physical Windows acceptance. A partial published branch can run an explicitly
 labelled component campaign; it cannot report the full machinery campaign.
 
+The default core campaign runs controls, runtime/ownership, excavation,
+crane/tools, recovery, recovery scenarios, coupled custody, loaded ballast/tools,
+bucket collision and the three inherited support/native-terrain/excavation gates.
+Linux full qualification additionally requests the coupled soak and actual
+graphical suite. The inherited wrappers retain the original test contracts and
+terminal markers. The collision witness uses a fixed zero-gravity reaction
+frame; loaded cellular excavation has its own separate witness.
+
 Required evidence includes original logs, unique terminal reports, full corpus
 counts, source/runtime hashes, process measurements and rendered PNGs. Script
 errors, leaks, nonfinite data, duplicate JSON keys, missing/truncated output,
@@ -140,3 +148,7 @@ Keep the branch and PR in Draft-HOLD. The [decision packet](../research/machiner
 names qualified envelopes and rejected strategies. The PixelTanks owner selects
 integration; the physics owner retains scheduling/backend authority; Terramechanics
 owns deformable support, material strength and enduring earthwork behavior.
+The [final cloud record](../research/machinery-lab-001/final-qualification.md)
+identifies tested source `b5c04e0796bda6ee32e15f26280cb69f90a448b4`, all four
+passing execution lanes, original receipts, rendered evidence and the separate
+non-green repository-wide documentation/provenance gates.

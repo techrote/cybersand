@@ -229,6 +229,10 @@
   ],
   "excluded": [
     {
+      "path": "research/machinery-lab-001/final-qualification.md",
+      "reason": "Exact-source MACHINERY-LAB-001 cloud evidence snapshot for b5c04e0 and run46567223558, explicitly linked from the indexed decision packet and operator guide. Read directly for this cohort; canonical machinery contracts, controls and comparative recommendations remain in the indexed current documents. Draft/HOLD, not production or physical-owner acceptance."
+    },
+    {
       "path": "audits/swarm006-finisher-native-review.md",
       "reason": "Dated Draft/HOLD SWARM-006 successor review; explicitly linked from its integration runbook, with development, frozen science, exact-source Windows and owner acceptance scopes kept separate."
     },

@@ -100,8 +100,12 @@ to use the inherited
 [native-to-actual-Rapier excavation witness](../../../godot/tests/pixeltanks/equipment_native_terrain.gd)
 and
 [coupled evolving-World excavation witness](../../../godot/tests/pixeltanks/equipment_runtime_excavation.gd).
-Those witnesses must pass on the delivered source as separate gates. The
-profile apparatus cannot substitute for physical articulation or solver cost.
+Those witnesses remain separate default qualification gates through the
+[native-terrain wrapper](../../../godot/tests/machinery_lab/inherited_native_terrain.gd)
+and [evolving-World wrapper](../../../godot/tests/machinery_lab/inherited_excavation.gd).
+The wrappers retain their original assertions and terminal reports. Both passed
+on the final delivered source on hosted Linux and Windows, as recorded below.
+The profile apparatus cannot substitute for physical articulation or solver cost.
 
 Run the focused Godot witness with:
 
@@ -113,6 +117,85 @@ Compile the native apparatus against the repository's ordinary native core
 sources in both normal and address/undefined-sanitized builds. Its output
 distinguishes native command timing from Rapier solver timing. No numerical
 timing is treated as a target-PC performance guarantee.
+
+## Rigid bucket contact and bounded limit impact
+
+The [collision witness](../../../godot/tests/machinery_lab/bucket_collision.gd)
+uses the production boom, stick and bucket with the selected Rapier bridge.
+Its chassis is a fixed laboratory reaction frame and gravity is zero. This
+isolates external rigid contact and articulation limits; loaded operation in an
+evolving native World is covered by the separate inherited excavation witness.
+It does not measure soil cutting resistance or whole-vehicle tipping.
+
+Matched free and blocked controls each execute 960 controlled fixed steps at
+1/60 second. The blocked case approaches a named static rectangle from six
+cells of initial clearance and drives for a 600-step phase that includes
+sustained contact, then removes only that obstacle and runs another 360 steps. Contact is
+read from the bucket's actual physics contacts. The deepest transformed bucket
+corner measures penetration throughout the blocked phase. The fixture never
+rewrites a measured body transform after the apparatus starts.
+
+At step 540 both controls also receive a reciprocal angular impulse within the
+remaining production actuator cap. The free control must already be within
+0.03 radians of its actual upper joint stop. The fixed acceptance bounds are
+0.75 cells of bucket penetration, two cells of pin error, 0.12 radians of
+joint-limit error, and the production torque cap of 24,000 model units. All
+body poses and velocities must remain finite. Continued driven contact, travel
+after removal, agreement with the free endpoint and complete teardown are
+required independently.
+
+The [preserved premature-impact receipt](evidence/integration/bucket-collision-premature-impact.json)
+records an earlier development protocol that struck at step 180. Its free
+boom was still 0.040704 radians from the stop, so the unchanged 0.03-radian
+precondition correctly failed. The final protocol waits longer before the same
+bounded impulse. This is a fixture preconditioning failure, not evidence of a
+collision or solver failure. The
+[development receipt](evidence/integration/bucket-collision-development-receipt.json)
+retains the source/runtime scope and exact three-constant reproduction recipe;
+it is not relabelled as final hosted qualification.
+
+## Final source qualification of the physical gates
+
+[Run 46567223558, attempt 1](https://github.com/techrote/cybersand/actions/runs/46567223558)
+qualified source `b5c04e0796bda6ee32e15f26280cb69f90a448b4` on hosted Linux and
+Windows. The original [Linux report](evidence/final/linux-qualification.json)
+and [Windows report](evidence/final/windows-qualification.json) have identical
+2,908-entry source-input snapshots. The following four suites passed with no
+failed assertions; each original process log, terminal JSON and emitted JSON
+was checked for agreement.
+
+| Default suite | Linux checks | Windows checks | Completed protocol |
+| --- | ---: | ---: | --- |
+| `bucket_collision` | 39 | 39 | Free and blocked/removal controls, 960 controlled steps each. |
+| `inherited_support` | 47 | 47 | Retracted legs, deployed legs, and deployed legs with the front footing removed. |
+| `inherited_native_terrain` | 53 | 53 | Actual blade/bucket transport with the cellular clock paused; 20 blade and 350 excavator physics steps. |
+| `inherited_excavation` | 14 | 14 | Evolving World and Rapier, capture, saved reconstruction, powered lift and complete dump; 545 coupled ticks. |
+
+Both platforms recorded 567 named bucket-contact ticks under continued actuator
+demand and maximum corner penetration of 0.005417 cells. Removing the obstacle
+allowed about 18.30 cells of further powered travel; the final endpoint was
+within 0.055 cells of its free control. Maximum pin error stayed below 0.096
+cells and maximum joint-limit error below 0.000219 radians. The free stop gap
+before impact stayed below 0.000464 radians. These are observations of this
+bounded fixture, not universal load ratings or bit-identical replay promises.
+
+The [unchanged physical-support witness](../../../godot/tests/pixeltanks/equipment_outriggers.gd)
+remained a separate gate through its
+[wrapper](../../../godot/tests/machinery_lab/inherited_support.gd). In its 120-step
+measurement window, mean absolute loaded tilt fell from about 0.368 radians
+with retracted legs to 0.0345 radians
+with deployed legs on both platforms. Removing the front footing raised it to
+about 0.990 radians on Linux and 0.983 on Windows. Support loss remains an
+explicit negative mechanical result.
+
+In the evolving-World witness both platforms collected 15 Sand cells, retained
+all 15 through reconstruction and returned all of them to the World. Final
+cargo was zero and the native Sand count returned to its initial 1,250. The
+observed 545 ticks comprise 540 fixed protocol ticks and five unloading ticks.
+The completeness gate admits the inherited protocol's one-to-360 unloading
+ticks and requires the total to equal 540 plus the reported unloading count;
+it does not freeze a platform-specific dumping duration. These cloud results
+do not establish owner physical machinery feel.
 
 ## Findings and disposition
 

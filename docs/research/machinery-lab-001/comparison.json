@@ -153,6 +153,78 @@
       "raw_log_basename": "blade-probe-raised.log",
       "raw_log_sha256": "276d640af7924ed2b7d8775c7cf765dd5cd73fa70d8a50caf3f2425cc058930b",
       "receipt": "docs/research/machinery-lab-001/evidence/integration/development-receipt.json"
+    },
+    "final_linux": {
+      "path": "docs/research/machinery-lab-001/evidence/final/linux-qualification.json",
+      "sha256": "fccdc4cd9ca6e5c75461df7216bda7430ea609372d186eed074ef5182ac57f7a",
+      "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+      "scope": "full-machinery",
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      }
+    },
+    "final_windows": {
+      "path": "docs/research/machinery-lab-001/evidence/final/windows-qualification.json",
+      "sha256": "6187c58161b5ed91068418efd60b8333e7721c9ded070723f08a30ede06e51d2",
+      "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+      "scope": "core-machinery",
+      "host": {
+        "architecture": "AMD64",
+        "cpu_model": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Windows 2022Server 10.0.20348",
+        "platform": "Windows",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "win22",
+        "runner_image_version": "20261123.376.1"
+      }
+    },
+    "final_native_o2": {
+      "path": "docs/research/machinery-lab-001/evidence/final/native-o2-qualification.json",
+      "sha256": "b84cd0f96f923a8aec1e54e5ab5ce41a37d60415bdd22f019c49491b213bada2",
+      "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+      "scope": "native-excavation-only",
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      }
+    },
+    "final_native_sanitize": {
+      "path": "docs/research/machinery-lab-001/evidence/final/native-sanitize-qualification.json",
+      "sha256": "ecb1ce189e2a431602ebb29ecaa94230d53a8eddf038e38f038ef869683b3389",
+      "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+      "scope": "native-excavation-only",
+      "host": {
+        "architecture": "x86_64",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "hardware_cohort": "github-hosted",
+        "logical_cpu_count": 4,
+        "os": "Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "platform": "Linux",
+        "runner_class": "github-hosted",
+        "runner_environment": "github-hosted",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1"
+      }
     }
   },
   "tables": {
@@ -1314,6 +1386,362 @@
       ],
       "timing_scope": null,
       "notes": "Positive mechanical work and restoration witness, not a timing comparison. Different specimens use different workloads and sample counts. Headless: no rendered capture or owner-feel qualification."
+    },
+    "final_hosted_coupled_lifetimes_and_fleet": {
+      "columns": [
+        "model_or_case",
+        "lifetime",
+        "ticks",
+        "max_bodies",
+        "max_joints",
+        "max_reported_contacts",
+        "samples",
+        "rapier_p95_ms",
+        "rapier_p99_ms",
+        "coupled_p95_ms",
+        "coupled_p99_ms",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "excavator",
+          0,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.911,
+          3.507,
+          3.099,
+          5.568,
+          "final_linux#/results/13/completion/rows/0"
+        ],
+        [
+          "terraformer",
+          1,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.686,
+          3.232,
+          2.385,
+          4.426,
+          "final_linux#/results/13/completion/rows/1"
+        ],
+        [
+          "atlas",
+          2,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          1.063,
+          3.192,
+          3.058,
+          5.016,
+          "final_linux#/results/13/completion/rows/2"
+        ],
+        [
+          "proteus",
+          3,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.886,
+          3.812,
+          2.187,
+          4.812,
+          "final_linux#/results/13/completion/rows/3"
+        ],
+        [
+          "excavator",
+          4,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          1.058,
+          3.242,
+          2.568,
+          4.732,
+          "final_linux#/results/13/completion/rows/4"
+        ],
+        [
+          "terraformer",
+          5,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.699,
+          3.673,
+          2.318,
+          4.665,
+          "final_linux#/results/13/completion/rows/5"
+        ],
+        [
+          "atlas",
+          6,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.955,
+          3.25,
+          3.452,
+          5.636,
+          "final_linux#/results/13/completion/rows/6"
+        ],
+        [
+          "proteus",
+          7,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          1.102,
+          3.769,
+          2.925,
+          5.237,
+          "final_linux#/results/13/completion/rows/7"
+        ],
+        [
+          "excavator",
+          8,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          1.175,
+          3.598,
+          3.401,
+          5.582,
+          "final_linux#/results/13/completion/rows/8"
+        ],
+        [
+          "terraformer",
+          9,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          1.047,
+          3.067,
+          2.708,
+          4.679,
+          "final_linux#/results/13/completion/rows/9"
+        ],
+        [
+          "atlas",
+          10,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.812,
+          3.228,
+          2.7,
+          5.199,
+          "final_linux#/results/13/completion/rows/10"
+        ],
+        [
+          "proteus",
+          11,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.806,
+          3.43,
+          2.217,
+          4.544,
+          "final_linux#/results/13/completion/rows/11"
+        ],
+        [
+          "excavator",
+          12,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          1.117,
+          2.992,
+          3.095,
+          5.291,
+          "final_linux#/results/13/completion/rows/12"
+        ],
+        [
+          "terraformer",
+          13,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          1.073,
+          3.136,
+          2.528,
+          5.027,
+          "final_linux#/results/13/completion/rows/13"
+        ],
+        [
+          "atlas",
+          14,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          1.099,
+          3.491,
+          3.329,
+          5.636,
+          "final_linux#/results/13/completion/rows/14"
+        ],
+        [
+          "proteus",
+          15,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.492,
+          2.396,
+          2.519,
+          4.439,
+          "final_linux#/results/13/completion/rows/15"
+        ],
+        [
+          "excavator",
+          16,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.927,
+          3.696,
+          3.028,
+          5.845,
+          "final_linux#/results/13/completion/rows/16"
+        ],
+        [
+          "terraformer",
+          17,
+          6000,
+          2,
+          1,
+          4,
+          4096,
+          0.66,
+          3.649,
+          2.13,
+          4.883,
+          "final_linux#/results/13/completion/rows/17"
+        ],
+        [
+          "atlas",
+          18,
+          6000,
+          6,
+          7,
+          6,
+          4096,
+          0.7,
+          2.86,
+          2.864,
+          5.288,
+          "final_linux#/results/13/completion/rows/18"
+        ],
+        [
+          "proteus",
+          19,
+          6000,
+          1,
+          0,
+          0,
+          4096,
+          0.961,
+          4.046,
+          2.572,
+          5.119,
+          "final_linux#/results/13/completion/rows/19"
+        ],
+        [
+          "four_cranes_sixteen_payloads",
+          null,
+          2400,
+          40,
+          28,
+          141,
+          2400,
+          0.335,
+          1.356,
+          9.402,
+          11.854,
+          "final_linux#/results/13/completion/rows/20"
+        ]
+      ],
+      "timing_scope": [
+        "rapier_space_step",
+        "coupled_step"
+      ],
+      "notes": "Final b5c04e0 hosted AMD cohort; last 4096 of 6000 samples per lifetime, all 2400 fleet samples. Do not pool with earlier local or Intel-hosted trials."
+    },
+    "final_hosted_checks": {
+      "columns": [
+        "lane",
+        "checks",
+        "scope",
+        "wall_seconds",
+        "evidence"
+      ],
+      "rows": [
+        [
+          "linux",
+          12633,
+          "full-machinery",
+          261.344,
+          "final_linux"
+        ],
+        [
+          "windows",
+          11629,
+          "core-machinery",
+          113.778,
+          "final_windows"
+        ],
+        [
+          "native-o2",
+          10683,
+          "native-excavation-only",
+          33.658,
+          "final_native_o2"
+        ],
+        [
+          "native-sanitize",
+          10683,
+          "native-excavation-only",
+          127.713,
+          "final_native_sanitize"
+        ]
+      ]
     }
   },
   "acceptance": [
@@ -1451,5 +1879,12 @@
       "reconstruction": "Every specimen refuses a malformed schema without replacing its current owner, then reconstructs a valid saved state and advances.",
       "evidence": "ui_positive"
     }
-  }
+  },
+  "final_campaign": {
+    "source_commit": "b5c04e0796bda6ee32e15f26280cb69f90a448b4",
+    "workflow_run": 46567223558,
+    "scope": "Separate final exact-checkout cloud cohort; preceding tables remain unchanged.",
+    "physical_owner_acceptance": false
+  },
+  "final_updated_utc": "2026-12-01T03:42:22.053161+00:00"
 }
