@@ -3,6 +3,7 @@
 #include "cybersand/airframe_aerodynamics.hpp"
 #include "cybersand/airframe_breakup.hpp"
 #include "cybersand/airframe_scenarios.hpp"
+#include "cybersand/airframe_fragment_damage.hpp"
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/godot.hpp>
@@ -66,6 +67,7 @@ public:
     Dictionary commit_breakup(int64_t generation,int64_t bodies,int64_t colliders,int64_t debris,bool ready);
     Dictionary demote_fragment(int64_t id);
     Dictionary acknowledge_debris(Array serials);
+    Dictionary repair_fragments();
     Dictionary impact(Vector2 point,double impulse,double radius,int64_t fragment,bool water);
     Dictionary assess_demotion(int64_t id,double speed,double spin,int64_t quiet,bool supported) const;
 };
@@ -85,6 +87,7 @@ void CyberAirframeLab::_bind_methods() {
     ClassDB::bind_method(D_METHOD("commit_breakup","generation","bodies","colliders","debris","ready"),&CyberAirframeLab::commit_breakup);
     ClassDB::bind_method(D_METHOD("demote_fragment","id"),&CyberAirframeLab::demote_fragment);
     ClassDB::bind_method(D_METHOD("acknowledge_debris","serials"),&CyberAirframeLab::acknowledge_debris);
+    ClassDB::bind_method(D_METHOD("repair_fragments"),&CyberAirframeLab::repair_fragments);
     ClassDB::bind_method(D_METHOD("impact","point","impulse","radius","fragment","water"),&CyberAirframeLab::impact);
     ClassDB::bind_method(D_METHOD("assess_demotion","id","speed","spin","quiet","supported"),&CyberAirframeLab::assess_demotion);
 }

@@ -4,7 +4,7 @@ on:
     branches: [research/pixelflyers-airframe-destruction-lab-001]
     paths:
       - 'native/**'
-      - 'tools/airframe_lab/**'
+      - 'tools/airframe_lab/run_native.py'
       - '.github/workflows/airframe-destruction-native.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +28,7 @@ jobs:
           python3 tools/airframe_lab/run_native.py --suite aerodynamics --sanitize --output build/airframe-lab/aerodynamics-sanitized
           python3 tools/airframe_lab/run_native.py --suite breakup --sanitize --output build/airframe-lab/breakup-sanitized
           python3 tools/airframe_lab/run_native.py --suite scenarios --sanitize --output build/airframe-lab/scenarios-sanitized
+          python3 tools/airframe_lab/run_native.py --suite fragment_damage --sanitize --output build/airframe-lab/fragment-damage-sanitized
       - name: Preserve source-bound evidence including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

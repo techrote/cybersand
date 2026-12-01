@@ -33,7 +33,9 @@ Dictionary CyberAirframeLab::snapshot() const {
     d["components"]=components;Array fragments;
     for(const auto& f:s.fragments){
         Dictionary row=properties(f.properties);row["properties"]=properties(f.properties);row["id"]=int64_t(f.id);
-        row["component_id"]=f.cells.empty()?-1:int(f.cells.front());row["rectangles"]=rectangles(f.rectangles);fragments.push_back(row);
+        row["component_id"]=f.cells.empty()?-1:int(f.cells.front());row["rectangles"]=rectangles(f.rectangles);
+        const auto integrity=af::inspect_fragment_integrity(model_,f.id);row["coherent"]=integrity.coherent;
+        row["components"]=int64_t(integrity.components);fragments.push_back(row);
     }
     d["fragments"]=fragments;Array parcels;
     for(const auto& p:s.pending_debris){
