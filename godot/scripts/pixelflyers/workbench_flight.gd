@@ -84,7 +84,19 @@ func snapshot() -> Dictionary:
 	var session = host.physical_actor_session
 	var id: int = workbench.selected_id()
 	var slot: int = session.slot_for_instance(id) if session!=null else -1
-	return {"observation":session._view(slot,false) if slot>=0 else {},"state":session.capture_aircraft_state(id) if slot>=0 else {},"environment":environment.duplicate(true),"extent":host.world_extent,"paused":host.paused,"semantic_tick":session.tick if session!=null else 0,"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else 0,"render_fps":Engine.get_frames_per_second(),"experiment":experiment.duplicate(true),"environment_reactions":environment_reactions.duplicate(true),"status":workbench.message}
+	var performance: Dictionary = {}
+	if session!=null and session.bridge!=null:
+		var bridge = session.bridge
+		performance.merge(bridge.collider_counts())
+		performance["step_usec"] = bridge.last_step_time_ms()*1000.0
+		performance["flush_usec"] = bridge.last_flush_time_ms()*1000.0
+		performance["collider_update_usec"] = bridge.last_hard_surface_build_time_ms()*1000.0
+	if host.latest_snapshot!=null:
+		var latest = host.latest_snapshot
+		performance.merge({"native_usec":latest.simulation_time_ms*1000.0,"worker_step_usec":latest.worker_step_time_ms*1000.0,
+			"snapshot_copy_usec":latest.snapshot_copy_time_ms*1000.0,"active_blocks":latest.active_blocks_last_tick,"scanned_cells":latest.scanned_last_tick})
+	performance["godot_tracked_static_bytes"] = Performance.get_monitor(Performance.MEMORY_STATIC)
+	return {"observation":session._view(slot,false) if slot>=0 else {},"state":session.capture_aircraft_state(id) if slot>=0 else {},"environment":environment.duplicate(true),"extent":host.world_extent,"paused":host.paused,"semantic_tick":session.tick if session!=null else 0,"native_tick":host.latest_snapshot.tick_index if host.latest_snapshot!=null else 0,"render_fps":Engine.get_frames_per_second(),"experiment":experiment.duplicate(true),"environment_reactions":environment_reactions.duplicate(true),"performance":performance,"status":workbench.message}
 
 func queue(operation: String, values: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction.")
@@ -201,7 +213,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 			state.atmosphere = values.get("configuration",{}).duplicate(true)
 		"ballast": state.ballast = clampf(float(values.get("value",0.0)),0.0,20.0)
 		"trim": state.trim = clampf(float(values.get("value",0.0)),-1.0,1.0)
-		"trim_mass": state.ballast_offset = [clampf(float(values.get("value",0.0)),-20.0,20.0),0.0]
+		"trim_mass": state.ballast_offset = [clampf(float(values.get("value",0.0)),-20.0,20.0),float(state.ballast_offset[1])]
 		"glide", "flaps", "airbrake", "unlimited_energy", "environment_damage": state[operation] = bool(values.get("enabled",false))
 		"assistance": state.assistance = str(values.get("value","manual"))
 		"flight":
@@ -243,14 +255,48 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 			var weight := float(state.ballast)
 			if weight<=0.0: return workbench.refuse("Add ballast before dropping a physical weight.")
 			if candidate.actors.size()>=int(candidate.sandbox_capacity.logical_limit): return workbench.refuse("No reserved actor slot for dropped weight.")
+			var used: Dictionary = Setup.ActorCatalog.resource_usage(candidate.actors)
+			if int(used.bodies)>=int(candidate.sandbox_capacity.body_limit): return workbench.refuse("No reserved physical body slot for dropped weight.")
 			var cells := PackedByteArray()
-			cells.resize(16)
+			cells.resize(Structure.BALLAST_SIZE.x*Structure.BALLAST_SIZE.y)
 			cells.fill(28)
 			var fragment := Structure.new()
-			fragment.configure(Vector2i(4,4),cells,[])
+			if not bool(fragment.configure(Structure.BALLAST_SIZE,cells,[]).get("accepted",false)): return workbench.refuse("Ballast material admission failed.")
 			var scale: float = 0.00001*weight/float(fragment.snapshot().mass)
-			if not bool(fragment.configure(Vector2i(4,4),cells,[],scale).get("accepted",false)): return workbench.refuse("Ballast body admission failed.")
-			_append_fragment(candidate,actor,fragment,state,Vector2(0,22))
+			if not bool(fragment.configure(Structure.BALLAST_SIZE,cells,[],scale).get("accepted",false)): return workbench.refuse("Ballast body admission failed.")
+			var geometry := fragment.snapshot()
+			if int(used.proxies)+geometry.collision_rects.size()>int(candidate.sandbox_capacity.proxy_limit): return workbench.refuse("No reserved collider proxy for dropped weight.")
+			var rack := Vector2(float(state.ballast_offset[0]),float(state.ballast_offset[1]))
+			var rack_rect := Rect2(rack-Vector2(Structure.BALLAST_SIZE)*0.5,Vector2(Structure.BALLAST_SIZE))
+			for rectangle: Dictionary in material.snapshot().collision_rects:
+				var retained := Rect2(Vector2(rectangle.center)-Vector2(rectangle.size)*0.5,Vector2(rectangle.size))
+				if rack_rect.intersects(retained): return workbench.refuse("Ballast rack intersects the retained aircraft material.")
+			var body: Dictionary = workbench.body_state(int(actor.id))
+			if body.is_empty(): return workbench.refuse("Ballast release requires a current physical aircraft pose.")
+			var space_world: World2D = workbench.get_world_2d()
+			var physical_session: Node2D = workbench.host.physical_actor_session
+			# Prepared aircraft live in their own permanent SubViewport space.
+			# Query that actual space, not the surrounding Workbench UI's World.
+			if physical_session!=null: space_world = physical_session.get_world_2d()
+			if space_world==null: return workbench.refuse("Ballast release has no physical World.")
+			var direct: PhysicsDirectSpaceState2D = space_world.direct_space_state
+			if direct==null: return workbench.refuse("Ballast release cannot inspect physical obstacles.")
+			var shape := RectangleShape2D.new()
+			shape.size = Vector2(Structure.BALLAST_SIZE)
+			var query := PhysicsShapeQueryParameters2D.new()
+			query.shape = shape
+			query.transform = Transform2D(float(body.rotation),Vector2(body.position)+rack.rotated(float(body.rotation)))
+			query.collision_mask = 1
+			query.collide_with_bodies = true
+			query.collide_with_areas = false
+			query.margin = 0.0
+			if not direct.intersect_shape(query,1).is_empty(): return workbench.refuse("Ballast rack is blocked by physical terrain or another body.")
+			_append_fragment(candidate,actor,fragment,state,rack)
+			var dropped: Dictionary = candidate.actors[-1].pixelflyers
+			dropped.flight.model = "thrust"
+			dropped.flight.wing_area = 0.0
+			dropped.flight.surfaces = []
+			dropped.flight.body_drag_area = float(Structure.BALLAST_SIZE.x*Structure.BALLAST_SIZE.y)
 			state.ballast = 0.0
 		_: return workbench.refuse("Unknown aircraft operation: "+operation)
 	if modified_structure: state.structure = material.export_state()
@@ -278,12 +324,14 @@ func _commit_environment_reactions(candidate: Dictionary, actors: Array, resume:
 		var original := material.snapshot()
 		var original_revision := material.revision()
 		var actor_changed := false
+		var reacted_cells: Dictionary = {}
 		for contact: Dictionary in row.get("contacts",[]):
 			if environment_reactions.size()>=64: break
 			if int(contact.get("structure_revision",-1))!=original_revision: continue
 			var cell := Vector2i(int(contact.cell[0]),int(contact.cell[1]))
 			var index: int = cell.y*int(original.size.x)+cell.x
-			if index<0 or index>=original.cells.size() or int(original.cells[index])!=int(contact.target): continue
+			if index<0 or index>=original.cells.size() or int(original.cells[index])!=int(contact.target) or reacted_cells.has(index): continue
+			reacted_cells[index] = true
 			var receipt: Dictionary = material.react_contact(cell,int(contact.environment_material),int(contact.roll))
 			environment_reactions.append({"instance_id":int(actor.id),"contact":contact.duplicate(true),"result":receipt.duplicate(true)})
 			actor_changed = actor_changed or (bool(receipt.get("accepted",false)) and int(receipt.get("changed_cells",0))>0)

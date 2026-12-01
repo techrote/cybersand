@@ -6,6 +6,8 @@ extends RefCounted
 const INTERFACE_VERSION: int = 1
 const MAX_CELLS: int = 4096
 const MAX_RECTANGLES: int = 128
+const BALLAST_SIZE := Vector2i(4,4)
+const BALLAST_DEFAULT_OFFSET := Vector2(0.0,22.0)
 var _native: RefCounted
 var _cached_revision: int = -1
 var _snapshot: Dictionary = {}
@@ -153,6 +155,15 @@ static func velocity_after_com_shift(linear_velocity: Vector2, angular_velocity:
 	# creates an artificial impulse in rotating assemblies.
 	var delta_world: Vector2 = (new_com - old_com).rotated(angle)
 	return linear_velocity + Vector2(-delta_world.y, delta_world.x) * angular_velocity
+
+
+static func ballast_mass_properties(mass: float, offset: Vector2) -> Dictionary:
+	# Stored inert ballast is represented by the same uniform 4x4 square that
+	# becomes a native Metal owner on release. Keeping its real rack location and
+	# own inertia identical permits momentum/energy-preserving decomposition.
+	if not is_finite(mass) or mass<0.0 or mass>10000.0 or not offset.is_finite(): return {}
+	var own_inertia := mass*float(BALLAST_SIZE.x*BALLAST_SIZE.x+BALLAST_SIZE.y*BALLAST_SIZE.y)/12.0
+	return {"mass":mass,"center":offset,"inertia":own_inertia}
 
 
 static func combine_mass_properties(structural: Dictionary, additions: Array) -> Dictionary:

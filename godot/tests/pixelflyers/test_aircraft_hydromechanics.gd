@@ -31,7 +31,8 @@ func sample_session(session:Node2D,hydro:bool)->Dictionary:
 func _initialize()->void:run.call_deferred()
 func get_state(body:RigidBody2D)->Dictionary:
 	var pose:Transform2D=PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-	return {"position":pose.origin,"angle":pose.get_rotation(),"velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),"angular_velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),"mass":body.mass,"inertia":body.inertia}
+	var direct:PhysicsDirectBodyState2D=PhysicsServer2D.body_get_direct_state(body.get_rid())
+	return {"position":pose.origin,"angle":pose.get_rotation(),"velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY),"angular_velocity":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),"mass":body.mass,"inertia":body.inertia,"godot_reported_inverse_mass":direct.inverse_mass if direct!=null else -1.0,"godot_reported_inverse_inertia":direct.inverse_inertia if direct!=null else -1.0}
 func probe(config:Dictionary)->Dictionary:
 	var water:bool=bool(config.get("water",true))
 	var hydro_enabled:bool=bool(config.get("hydro",true))
@@ -59,7 +60,29 @@ func probe(config:Dictionary)->Dictionary:
 	if not session.configure([definition],scene_owner.get_world_2d().space,1):
 		var error:String=session.last_error
 		session.free();return {"error":error}
+	var lifecycle:Dictionary={}
+	if bool(config.get("provisional_cycle",false)):
+		# PreparedPhysicalSession freezes provisional bodies, then thaws before
+		# this same production adoption call. Exercise that real mode boundary
+		# without introducing an extra simulation tick or fixture-side repair.
+		var body:RigidBody2D=session.bodies()[0]
+		lifecycle={"before":get_state(body),"steps_before":session.bridge.manual_step_count()}
+		body.freeze=true
+		check(PhysicsServer2D.body_get_mode(body.get_rid())==PhysicsServer2D.BODY_MODE_STATIC,
+			"provisional lifecycle enters actual static freeze")
+		lifecycle["frozen"]=get_state(body)
+		body.freeze=false
+		check(PhysicsServer2D.body_get_mode(body.get_rid())==PhysicsServer2D.BODY_MODE_RIGID,
+			"provisional lifecycle restores actual dynamic mode")
+		lifecycle["thawed_before_adoption"]=get_state(body)
 	session.adopt_retained_motion()
+	if not lifecycle.is_empty():
+		lifecycle["adopted"]=get_state(session.bodies()[0])
+		lifecycle["steps_after"]=session.bridge.manual_step_count()
+		check(lifecycle.steps_before==lifecycle.steps_after,"thaw/adopt synchronization advances no simulation step")
+		check(float(lifecycle.before.mass)==float(lifecycle.adopted.mass)
+			and float(lifecycle.before.inertia)==float(lifecycle.adopted.inertia),
+			"thaw/adopt retains exact authored mass and inertia")
 	var sample:Dictionary=sample_session(session,hydro_enabled)
 	var world:Object=ClassDB.instantiate(&"CyberNativeCellWorld")
 	var rectangles:=PackedInt32Array([0,248,512,8,1,0,120,8,128,1,504,120,8,128,1])
@@ -87,6 +110,8 @@ func probe(config:Dictionary)->Dictionary:
 	var initial:Dictionary=world.water_experiment_observation(Vector2i.ZERO,Vector2i(512,256))
 	var initial_state:Dictionary=get_state(session.bodies()[0])
 	var trace:Array=[]
+	var application_samples:Array=[]
+	var first_nonzero_impulse_checked:=false
 	var contacts:=0;var displaced:=0;var unresolved:=0;var applied:=0
 	var maximum_upward_impulse:=0.0;var total_vertical_impulse:=0.0;var earliest_contact:=-1
 	var errors:Array=[]
@@ -135,13 +160,42 @@ func probe(config:Dictionary)->Dictionary:
 		if int(row.contacts)>0 and earliest_contact<0:earliest_contact=tick
 		maximum_upward_impulse=maxf(maximum_upward_impulse,-Vector2(row.impulse).y)
 		total_vertical_impulse+=Vector2(row.impulse).y
-		applied+=session.apply_workbench_results(tick+1,packet)
-		if tick in [0,120,599]:
+		var nonzero_impulse:bool=not Vector2(row.impulse).is_zero_approx() or not is_zero_approx(float(row.torque))
+		var measure:bool=tick in [0,120,599] or (nonzero_impulse and not first_nonzero_impulse_checked)
+		var before_application:Dictionary={}
+		if measure:before_application=get_state(session.bodies()[0])
+		var applied_now:int=session.apply_workbench_results(tick+1,packet)
+		applied+=applied_now
+		if measure:
+			var label:String=str(config.id)+" tick "+str(tick)
 			var physical_once:Dictionary=get_state(session.bodies()[0])
-			check(session.apply_workbench_results(tick+1,packet)==0,"one owner row cannot apply its hydro impulse twice")
-			check(physical_once==get_state(session.bodies()[0]),"duplicate receipt cannot alter actual physical motion")
+			var expected_velocity:Vector2=Vector2(before_application.velocity)+Vector2(row.impulse)/float(before_application.mass)
+			var expected_omega:float=float(before_application.angular_velocity)+float(row.torque)/float(before_application.inertia)
+			var velocity_error:float=Vector2(physical_once.velocity).distance_to(expected_velocity)
+			var angular_error:float=absf(float(physical_once.angular_velocity)-expected_omega)
+			var correction:Vector2=Vector2(row.get("correction",Vector2.ZERO))
+			check(float(before_application.godot_reported_inverse_mass)>0.0
+				and absf(float(before_application.godot_reported_inverse_mass)*float(before_application.mass)-1.0)<0.00001,
+				"reported inverse mass is current before native impulse "+label)
+			check(float(before_application.godot_reported_inverse_inertia)>0.0
+				and absf(float(before_application.godot_reported_inverse_inertia)*float(before_application.inertia)-1.0)<0.00001,
+				"reported inverse inertia is current before native impulse "+label)
+			# Keep the independent physical first-impulse oracle strict. A raw
+			# MASS/INERTIA getter alone does not prove Rapier's solver matrix.
+			if correction.length()<0.000001:
+				check(velocity_error<0.0001,"actual single receipt delta v equals J/m "+label)
+				check(angular_error<0.0001,"actual single receipt delta omega equals torque/I "+label)
+			application_samples.append({"tick":tick,"before":before_application,"after":physical_once,
+				"row":row.duplicate(true),"applied":applied_now,"bridge_application":session.bridge.last_application.duplicate(true),
+				"expected_velocity":expected_velocity,"expected_angular_velocity":expected_omega,
+				"velocity_error":velocity_error,"angular_velocity_error":angular_error,
+				"oracle_applicable":correction.length()<0.000001,"first_nonzero_impulse":nonzero_impulse and not first_nonzero_impulse_checked})
+			if nonzero_impulse:first_nonzero_impulse_checked=true
+			check(session.apply_workbench_results(tick+1,packet)==0,"one owner row cannot apply its hydro impulse twice "+label)
+			check(physical_once==get_state(session.bodies()[0]),"duplicate receipt cannot alter actual physical motion "+label)
 		session.bridge.step();session.complete_step()
 		current=get_state(session.bodies()[0])
+		if measure:application_samples[-1]["after_physics_step"]=current.duplicate(true)
 		ticks=tick+1
 		if not check(Vector2(current.position).is_finite() and Vector2(current.velocity).is_finite()
 			and is_finite(float(current.angle)) and is_finite(float(current.angular_velocity)),"finite actual Rapier motion after Water coupling"):
@@ -152,7 +206,7 @@ func probe(config:Dictionary)->Dictionary:
 	readback_usec.sort()
 	check(errors.is_empty(),"native/Rapier semantic steps all admitted "+str(config.id))
 	check(ticks>=600,"at least ten physical seconds "+str(config.id))
-	var result:Dictionary={"id":config.id,"config":config,"ticks":ticks,"semantic_seconds":ticks*DT,"first_hydro":first_hydro,"last_hydro":last_hydro,"maximum_wet_area":maximum_wet_area,"wet_steps":wet_steps,"dry_after_wet":dry_after_wet,"minimum_capacity_scale":minimum_capacity_scale,"original_structure":original_structure,"current_structure":current_structure,"readback_p50_usec":readback_usec[readback_usec.size()/2] if not readback_usec.is_empty() else 0,"readback_p95_usec":readback_usec[int(readback_usec.size()*0.95)] if not readback_usec.is_empty() else 0,"initial":initial_state,"end":current,"trace":trace,"contacts":contacts,"displaced":displaced,"unresolved":unresolved,"applied":applied,"earliest_contact":earliest_contact,"maximum_upward_impulse":maximum_upward_impulse,"total_vertical_impulse":total_vertical_impulse,"initial_water":initial,"final_water":world.water_experiment_observation(Vector2i.ZERO,Vector2i(512,256)),"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,"errors":errors}
+	var result:Dictionary={"id":config.id,"config":config,"ticks":ticks,"semantic_seconds":ticks*DT,"first_hydro":first_hydro,"last_hydro":last_hydro,"maximum_wet_area":maximum_wet_area,"wet_steps":wet_steps,"dry_after_wet":dry_after_wet,"minimum_capacity_scale":minimum_capacity_scale,"original_structure":original_structure,"current_structure":current_structure,"readback_p50_usec":readback_usec[readback_usec.size()/2] if not readback_usec.is_empty() else 0,"readback_p95_usec":readback_usec[int(readback_usec.size()*0.95)] if not readback_usec.is_empty() else 0,"initial":initial_state,"lifecycle":lifecycle,"end":current,"trace":trace,"application_samples":application_samples,"contacts":contacts,"displaced":displaced,"unresolved":unresolved,"applied":applied,"earliest_contact":earliest_contact,"maximum_upward_impulse":maximum_upward_impulse,"total_vertical_impulse":total_vertical_impulse,"initial_water":initial,"final_water":world.water_experiment_observation(Vector2i.ZERO,Vector2i(512,256)),"wall_seconds":float(Time.get_ticks_usec()-started)/1000000.0,"errors":errors}
 	check(int(result.initial_water.water_integer)==int(result.final_water.water_integer),"actual Water quantity closes "+str(config.id))
 	if hydro_enabled and water:check(wet_steps>100 and maximum_wet_area>5.0,"sustained contact with actual Water")
 	if not water:check(maximum_wet_area==0.0 and last_hydro.get("impulse",Vector2.ZERO)==Vector2.ZERO,"dry aircraft receives no water force")
@@ -211,7 +265,8 @@ func run()->void:
 	for source:String in ["res://scripts/pixelflyers/aircraft_rig.gd","res://scripts/pixelflyers/catalogue.gd",
 		"res://authoring/pixelflyers/catalogue.json","res://scripts/workbench_physics_bridge.gd",
 		"res://scripts/physical_actor_session.gd","res://scripts/pixelflyers/flight_model.gd",
-		"res://scripts/pixelflyers/atmosphere.gd","res://tests/pixelflyers/test_aircraft_hydromechanics.gd"]:
+		"res://scripts/pixelflyers/atmosphere.gd","res://scripts/pixelflyers/mass_properties_sync.gd",
+		"res://tests/pixelflyers/test_aircraft_hydromechanics.gd"]:
 		source_hashes[source]=FileAccess.get_sha256(source)
 	checked=Contract.validate(Contract.parse(FileAccess.get_file_as_string("res://tests/fixtures/lcb/lcb.dam.water.freemass.reference.v1.json")).definition)
 	native_bridge=ClassDB.instantiate(&"CyberDemoBridge")
@@ -223,7 +278,7 @@ func run()->void:
 		{"id":"intact_float"},
 		{"id":"damaged_float","damage":true},
 		{"id":"heavy_ballast","ballast":2.0},
-		{"id":"fully_immersed_intact","initial_y":170.0},
+		{"id":"fully_immersed_intact","initial_y":170.0,"provisional_cycle":true},
 		{"id":"fully_immersed_damaged","initial_y":170.0,"damage":true},
 		{"id":"unweight_float","unweight":true},
 		{"id":"entry_and_powered_exit","exit":true,"steps":1000}]:

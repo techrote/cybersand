@@ -1,63 +1,159 @@
 ---
 title: PixelFlyers runtime and authoring
-status: Planned
+status: Current
 document-kind: contract
 scope: Additive aircraft architecture, material and force ownership, admission and persistence contracts
 canonical-for: [pixelflyers-runtime]
-last-reviewed: 2026-11-30
-related-documents: [../operations/pixelflyers-programme.md, workbench-actor-composition.md, ../architecture/rigid-body-and-cellular-coupling.md]
+last-reviewed: 2026-12-01
+related-documents: [../operations/pixelflyers-programme.md, workbench-actor-composition.md, ../architecture/rigid-body-and-cellular-coupling.md, pixelflyers-flight.md, pixelflyers-logistics.md, pixelflyers-hydromechanics.md, pixelflyers-mass-properties.md]
 ---
 
 # PixelFlyers runtime and authoring
 
-This page records the active implementation contract. Runtime-qualified portions
-are promoted individually as evidence is produced; this initial registration does
-not claim implementation completion.
+PixelFlyers adds material-backed aircraft to the existing Workbench and physical
+session. The implementation is on the principal integration branch and remains
+**Draft/HOLD pending owner physical Windows evaluation**. Individual evidence
+records qualify only their recorded source, engine, runtime and workload.
 
-## Shared owners
+## Ownership and composition
 
-Workbench owns the cellular World, native worker, camera and immutable presentation.
-The physical session owns Rapier bodies. An additive aircraft rig supplies bounded
-forces to that session and uses the same body mask publication. The old flyer fleet
-and 4LY controllers retain their control schemas and implementation.
+| Owner | Responsibility |
+|---|---|
+| Workbench / native worker | Mutable World, cellular reactions, actual material transfer and immutable publications |
+| Physical actor session | Rapier bodies, existing semantic step, input leases and teardown |
+| Aircraft rig | Bounded forces, aircraft resources, accepted material receipts and published observation |
+| Native aircraft structure | Local material cells, exact occupancy, connectivity, mass properties, collider decomposition and removed-material outbox |
+| Aircraft catalogue | Versioned immutable archetype defaults and validated persistent state |
+| Flight Lab | Real runtime controls, copied observations and bounded explicit recording |
 
-Aircraft configuration, persistent material/mechanical state, held controls and
-telemetry are separate. Native aircraft structure owns material IDs. GDScript
-receives copied occupancy, mass, centre of mass, inertia and collider rectangles.
-The structure cache updates on geometry revision, not every physics step.
+Configuration, persistent material/mechanical state, held input, runtime handles
+and telemetry remain distinct. The old flyer fleet and its 4LY control schema
+retain their implementation. PixelFlyers uses the same completed-body publication,
+native body masks, camera mapping and material presentation boundary.
 
-## Forces and fidelity
+## Force semantics
 
 Thrust, lumped aerodynamics and distributed surfaces share one force evaluator.
 Units are authored game mass, cells and seconds. Atmospheric density is an
-effective aerodynamic scalar, independent of inertial mass. Analytic regional wind,
-shear, gusts and thermals are bounded and deterministic for seed/position/time.
-The model is planar: it does not claim independent roll/yaw or three-dimensional
-vortices. Lift/stall approximations are experimental game mechanics.
+effective aerodynamic scalar independent of inertial mass. The current sparse
+analytic fields support density falloff, regional wind, shear, seeded gusts and
+thermals without allocating a dense atmospheric field across the World.
 
-The physical owner applies constant force and torque for one existing Rapier host
-step and clears them afterward. Pump/Unweight change effective loading through a
-force correction; they never change global gravity or inertial mass. Input leases,
-focus loss, pause, reset and teardown revoke transient controls.
+The physical owner applies force and torque for the existing Rapier step. Pump
+and Unweight add a bounded effective-gravity correction; they do not change global
+gravity or inertial mass. Both together are neutral. Brace, assistance, Boost,
+airbrake, flaps and trim act through bounded force parameters. Focus loss, pause,
+lease expiry, reset, destruction and teardown revoke transient input.
 
-## Geometry and transfer
+The models are planar game approximations. They do not represent independent
+three-dimensional roll/yaw, sideslip or resolved vortices. Lift and stall curves
+are inspectable experimental mechanics, not flight-training aerodynamics.
 
-Exact aircraft occupancy decomposes into a bounded rectangle set. Excess capacity
-is an explicit refusal, never an enclosing hull silently used as exact geometry.
-Structural editing initially uses the existing retained-World reconstruction
-transaction, which changes session/epoch and binds the new shapes and native masks
-together. Detached material retains an owner until a transfer is acknowledged.
+## Material geometry and exact mass
 
-The cellular worker owns payload transfer into the World. Accepted sample identity
-and copied receipts prevent duplicate releases; occupied destinations retain cargo.
-Main-thread aircraft mass changes only from acknowledged inventory. The final
-implementation ledger must state any unsupported transfer or reaction explicitly.
+Native structure stores at most 4,096 cells in a bounded local grid. Occupancy is
+decomposed into at most 128 exact rectangle proxies per aircraft. Unsupported
+geometry is refused transactionally; an enclosing rectangle is never substituted
+and advertised as exact. Geometry revisions cache mass, centre of mass, inertia,
+region availability, connectivity and collider rectangles.
 
-## Persistence and evaluation
+Authored regions modify distributed aerodynamic area and force application using
+remaining material. Detached connected regions can become independent native
+material-backed actors with inherited point velocity and angular velocity.
+Extraction is bounded by actor, body and proxy capacity. Unextracted material
+retains its owner.
 
-Ordinary Workbench save is an authored-start contract, not exact simulation replay.
-Aircraft configuration/material state and resources require explicit versioned
-fields; held controls are never saved. A separate live-environment capture must
-reuse the native storage transaction rather than reconstructing evolved materials
-from initial paint. The owner guide will distinguish these routes.
+Ballast is a real four-by-four material mass at its authored rack. Composition
+uses the same local centre and inertia as eventual detachment. Drop Weight must
+preserve total mass and linear/angular momentum at the transfer boundary; it
+refuses parent overlap, existing physical obstacles, canvas violations or lack
+of capacity. Aerodynamic trim and actual ballast redistribution are separate
+operations. Inert released ballast uses body drag without an invented wing.
 
+Explicit custom mass/COM/inertia use the narrow pinned-backend synchronization
+described in [the mass-property contract](pixelflyers-mass-properties.md).
+Creation, accepted cargo changes and thaw restore solver properties before a
+nonzero impulse. The strict witnesses measure physical velocity deltas, not only
+cached inverse values. No extra timestep, pose correction or artificial impulse
+is introduced by synchronization.
+
+## Transfer, reactions and reconstruction
+
+The cellular worker alone transfers payload to or from actual World cells.
+Receipts carry session/sample identity. Accepted writes and readback reduce
+onboard inventory; occupied destinations retain it. Collection removes only an
+eligible whole material cell before crediting inventory. Removed aircraft material
+remains in an explicit bounded outbox until acknowledged. Exhaust is a separately
+bounded source and is not described as conserved cargo.
+
+Payload changes update actual mass, centre of mass and inertia. The COM change
+preserves the existing rigid velocity field. World cells do not carry an
+equivalent continuous momentum state, so total rigid-plus-cellular momentum
+conservation is not claimed for dispensing.
+
+Environmental structural reactions are opt-in. The worker supplies bounded,
+copied contact samples; the native aircraft structure previews existing
+source-preserving reaction rules. The acknowledged pause transaction applies
+each sampled aircraft cell at most once, reconstructs changed geometry and
+publishes a new physical owner. It does not access the mutable World from the
+main thread. ICARUS includes a documented GypsumBoard wing region for fictional
+Fire-reaction experiments. This is not a continuous aircraft thermal solver.
+
+A breached material compartment can request actual inventory leakage through
+the normal bounded transfer owner. No damage health percentage substitutes for
+material state. Lab repair, refill, replacement and reset are explicit authoring
+sources or sinks and remain separate from normal conservation ledgers.
+
+Force-only retuning uses the accepted pause boundary and preserves the World,
+body identity, local geometry and cargo. Mass, structural geometry, base gravity
+and incompatible changes use the retained-World reconstruction transaction.
+Every reconstruction advances identity and invalidates stale receipts.
+
+## Water and ground interaction
+
+Aircraft collide through actual Rapier bodies with local shape CCD and native
+terrain ownership. Existing sweep and collider budgets remain explicit; large
+worlds do not excuse missing collision work.
+
+PELICAN opts into bounded native Water buoyancy and resistance computed from
+actual fluid occupancy and its exact current material rectangles. The shared
+response owner applies the resulting wrench once. Broad material floats form a
+stable controlled witness. Conventional seaplane takeoff, articulated landing
+wheels, resolved flooding and sloshing remain separate future qualifications.
+
+## Worlds, controls and measurements
+
+Seven authored environments and eight selectable canvas sizes use actual
+Workbench material edits. User-facing dimensions are height by width; native
+extent vectors are width by height. Principal worlds are 1,024 high by 8,192 wide
+and 2,048 high by 4,096 wide. The 2,048 by 8,192 stretch canvas is not a performance
+guarantee. Physics relevance remains independent of camera visibility.
+
+Flight Lab exposes the runtime configuration, material actions and sixteen
+reproducible experiment presets. Presets are apparatus, not claims that an
+experiment succeeded. Measured observations include kinematics, forces, geometry,
+mass, payload, accepted Water components, existing bridge/native durations,
+collider counts and material block activity when available. Raw native Water
+components and response scaling are labeled separately. Godot allocator bytes
+are not process RSS. Render FPS is not semantic simulation throughput.
+
+Recording is explicit and bounded to 1,024 observations and a four-megabyte export.
+Session replacement stops a segment. Missing measurements stay missing; no
+invented sample fills a gap. A sparse overlay and velocity-aware camera use the
+same accepted physical and material publications as ordinary Workbench.
+
+## Persistence and lifecycle
+
+Ordinary Workbench save retains authored-start semantics. The Lab's flight
+snapshot waits for native pause acknowledgement, captures evolved material IDs,
+then persists aircraft configuration, local cells, ledgers, cargo, atmosphere,
+rigid motion and relevant resources. Transient held controls are excluded.
+Native pressure, temperature, reaction timers and solver history restart on
+reopen; this is a reconstructible material snapshot, not bit-identical replay.
+
+Reset, replacement, fragmentation and reopening retire the old session and its
+bodies, colliders, observations and sample authority. Bounded populations and
+outboxes refuse excess work instead of silently discarding material. Diagnostics,
+qualification records and exact Windows package identity are linked from the
+[programme ledger](../operations/pixelflyers-programme.md) and
+[owner guide](../operations/pixelflyers-evaluation.md).

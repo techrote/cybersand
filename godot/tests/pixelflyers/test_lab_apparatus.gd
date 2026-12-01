@@ -61,6 +61,27 @@ func run() -> void:
 	check(extreme.record(0,1.0/60.0,motion,{"drag":Vector2(-1.0e30,1.0e30)}),"finite large observations remain admitted")
 	var extreme_row: Dictionary = extreme.samples()[0]
 	check(is_finite(float(extreme_row.speed)) and is_finite(float(extreme_row.drag_magnitude)),"derived norms do not overflow Vector2 precision")
+	var measured := Lab.new()
+	check(measured.begin("water_landing"),"measurement-only recorder fixture begins")
+	motion.velocity = Vector2(3,4)
+	var performance := {"step_usec":12.5,"flush_usec":3.0,"body_count":1,"body_collider_count":6,"terrain_collider_count":8,"collider_count":14,
+		"active_blocks":4,"scanned_cells":96,"godot_tracked_static_bytes":1048576,"native_usec":INF,"snapshot_copy_usec":NAN}
+	var hydro := {"sample":7,"snapshot":11,"age":0,"response_scale":0.25,"fixed_delta":1.0/60.0,
+		"native":{"impulse":Vector2(0,-3),"buoyancy_impulse":Vector2(0,-4),"resistance_impulse":Vector2(0,1),
+		"buoyancy_torque":0.5,"wet_area":20.0,"area":100.0,"volume_samples":16,"capacity_scale":NAN,"mean_flow":Vector2(INF,0)}}
+	check(measured.record(0,1.0/60.0,motion,{}, {}, {},performance,hydro),"supplied performance and accepted Water receipt fields are recorded")
+	var measured_row: Dictionary = measured.samples()[0]
+	check(measured_row.step_usec==12.5 and measured_row.body_collider_count==6 and measured_row.active_blocks==4 and measured_row.scanned_cells==96,"observed timings and counts retain their source units")
+	check(measured_row.godot_tracked_static_bytes==1048576 and not measured_row.has("memory_bytes"),"tracked Godot allocation does not fabricate process-memory telemetry")
+	check(measured_row.hydro_buoyancy_impulse==[0.0,-4.0] and measured_row.hydro_buoyancy_impulse_magnitude==4.0 and measured_row.hydro_response_scale==0.25,"Water components remain raw with separate response scaling")
+	check(measured_row.hydro_sample==7 and measured_row.hydro_snapshot==11 and measured_row.hydro_age==0,"Water receipt sample provenance is retained")
+	check(not measured_row.has("native_usec") and not measured_row.has("snapshot_copy_usec") and not measured_row.has("hydro_capacity_scale") and not measured_row.has("hydro_mean_flow"),"invalid scalar/vector measurements are omitted without inventing replacement zeroes")
+	performance.step_usec = 99.0
+	hydro.native.buoyancy_impulse = Vector2(0,-100)
+	check(measured.samples()[0].step_usec==12.5 and measured.samples()[0].hydro_buoyancy_impulse==[0.0,-4.0],"recorded measurements are owned copies")
+	check(measured.record(1,1.0/60.0,motion),"subsequent observation can omit unavailable instrumentation")
+	var absent: Dictionary = measured.samples()[1]
+	check(not absent.has("step_usec") and not absent.has("hydro_sample") and not absent.has("godot_tracked_static_bytes"),"missing observations do not repeat stale measurements")
 	print("PIXELFLYERS_LAB_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"presets":Lab.IDS.size(),"samples":summary.samples_recorded,"retained":summary.samples_retained,
 		"scope":"Input and observation apparatus; trajectory qualification belongs to actual Rapier runtime."}))
 	quit(1 if failures>0 else 0)

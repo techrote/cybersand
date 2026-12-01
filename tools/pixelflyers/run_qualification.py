@@ -17,6 +17,7 @@ SUITES = [
     ("pixelflyers/test_aircraft_structure.gd",90),
     ("pixelflyers/test_aircraft_native_coupling.gd",120),
     ("pixelflyers/test_flight_mass_transition.gd",120),
+    ("pixelflyers/test_drop_weight.gd",120),
     ("pixelflyers/test_flight_routes.gd",120),
     ("pixelflyers/test_aircraft_hydromechanics.gd",180),
     ("pixelflyers/test_material_flight.gd",120),
@@ -57,6 +58,9 @@ def run(args: argparse.Namespace) -> dict:
             try:
                 completion = application_result(suite,text)
                 result["executed_assertions"] = completion.get("checks",completion.get("assertions",0))
+                terminal = json.dumps(completion,separators=(",",":"))
+                if len(terminal)<=131072:
+                    print("PIXELFLYERS_SUITE_COMPLETION "+suite+" "+terminal,flush=True)
             except ValueError as error:
                 result["passed"] = False
                 result["reason"] = str(error)
@@ -64,6 +68,9 @@ def run(args: argparse.Namespace) -> dict:
             result = {"suite":suite,"passed":False,"reason":"bounded deadline exceeded","wall_seconds":round(time.monotonic()-begun,6),"log_sha256":sha(log)}
         receipt["cases"].append(result)
         print(json.dumps(result),flush=True)
+        if not result["passed"] and log.is_file():
+            print("PIXELFLYERS_FAILURE_LOG "+suite,flush=True)
+            print(log.read_text(encoding="utf-8",errors="replace")[-131072:],flush=True)
         (args.output/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     receipt["passed"] = all(case["passed"] for case in receipt["cases"])
     (args.output/"qualification.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")

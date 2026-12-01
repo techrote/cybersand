@@ -8,6 +8,7 @@ const Structure = preload("res://scripts/pixelflyers/aircraft_structure.gd")
 const Aero = preload("res://scripts/pixelflyers/flight_model.gd")
 const Air = preload("res://scripts/pixelflyers/atmosphere.gd")
 const Cargo = preload("res://scripts/pixelflyers/payload.gd")
+const MassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 var structure = Structure.new()
 var flight = Aero.new()
 var atmosphere = Air.new()
@@ -79,6 +80,10 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 		collider.position = rect.center
 		body.add_child(collider)
 	add_child(body)
+	if not MassSync.synchronize(body):
+		fault = "Pinned Rapier mass properties could not synchronize."
+		body.free()
+		return ERR_INVALID_DATA
 	body.linear_velocity = Vector2(float(definition.get("initial_speed",0.0)),0.0).rotated(starting_angle)
 	_parts.append(body)
 	_sizes.append(part.size)
@@ -226,7 +231,7 @@ func accept_payload(receipt: Dictionary, sample: int) -> bool:
 	if not cargo.restore(receipt.state).is_empty(): return false
 	var structural := structure.mechanical_state()
 	var addition := cargo.mass_properties()
-	var properties := Structure.combine_mass_properties(structural,[{"mass":float(_aircraft_state.ballast),"center":Vector2(_aircraft_state.ballast_offset[0],_aircraft_state.ballast_offset[1]),"inertia":float(_aircraft_state.ballast)*4.0},{"mass":addition.mass,"center":addition.center_of_mass,"inertia":addition.inertia}])
+	var properties := Structure.combine_mass_properties(structural,[Structure.ballast_mass_properties(float(_aircraft_state.ballast),Vector2(_aircraft_state.ballast_offset[0],_aircraft_state.ballast_offset[1])),{"mass":addition.mass,"center":addition.center_of_mass,"inertia":addition.inertia}])
 	if not bool(properties.get("valid",false)): return false
 	_aircraft_state.payload = receipt.state.duplicate(true)
 	_cargo_receipt = receipt.get("receipt",{}).duplicate(true)
@@ -258,7 +263,9 @@ func accept_payload(receipt: Dictionary, sample: int) -> bool:
 				pending.erase(serial)
 		if not newly_accepted.is_empty(): structure.acknowledge_materials(newly_accepted)
 	var body: RigidBody2D = _parts[0]
-	if is_equal_approx(body.mass,float(properties.mass)) and body.center_of_mass == properties.center_of_mass and is_equal_approx(body.inertia,float(properties.inertia)): return true
+	if is_equal_approx(body.mass,float(properties.mass)) and body.center_of_mass == properties.center_of_mass and is_equal_approx(body.inertia,float(properties.inertia)):
+		_publish_observation()
+		return true
 	var rid := body.get_rid()
 	var pose: Transform2D = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_TRANSFORM)
 	var velocity: Vector2 = PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)
@@ -267,10 +274,17 @@ func accept_payload(receipt: Dictionary, sample: int) -> bool:
 	body.mass = float(properties.mass)
 	body.center_of_mass = properties.center_of_mass
 	body.inertia = maxf(0.01,float(properties.inertia))
+	if not MassSync.synchronize(body):
+		fault = "Accepted material transfer could not synchronize physical mass; reset required."
+		body.freeze = true
+		cancel()
+		_publish_observation()
+		return false
 	PhysicsServer2D.body_set_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,corrected)
 	_total_mass = body.mass
 	_assembly_inertia = body.inertia
 	_inertias[0] = body.inertia
 	_last_velocity = corrected
 	_mass_revision += 1
+	_publish_observation()
 	return true

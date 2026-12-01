@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Native aircraft-local material ownership, exact geometry, mass properties, fragmentation and bounded reaction witnesses; integrated owner acceptance remains separate
 canonical-for: [pixelflyers-material-structures]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents: [../../architecture/rigid-body-and-cellular-coupling.md, ../../systems/physical-actor-rigs.md]
 ---
 
@@ -122,6 +122,58 @@ plus angular velocity crossed with the rotated COM displacement. The planar
 momentum witness verifies both linear and angular momentum across extraction.
 `combine_mass_properties` uses the parallel-axis theorem for payload and ballast.
 
+Intermediate weighted sums, moments and final COM/inertia must also remain
+finite. Individually finite inputs can overflow multiplication; the adapter
+refuses these cases before admitting a nonfinite physical mass matrix.
+
+## Ballast release and immediate physical mass
+
+The inert ballast rack represents the same uniform 4 by 4 square before and
+after release. Its own polar inertia is `8 * mass / 3`; its stored local offset
+is its actual mass centre. New aircraft use an external rack at `(0,22)`.
+Mass trim changes the horizontal offset while retaining the stored vertical
+offset. Explicit laboratory ballast adjustment is an authored mass resource;
+it does not claim prior material collection from the World.
+
+Admission checks combined mass, inertia and every COM-relative collider offset.
+It also checks empty and full cargo endpoints before accepting an aircraft.
+For the fixed compartment centre, intermediate COM coordinates stay between
+those endpoints, while mass and inertia reach their maximum when full. This
+prevents collection or release from crossing a native admission limit after
+the World has already accepted a material transfer.
+
+Release reserves logical, physical body and collider proxy capacity. The rack
+must not overlap retained parent material, another body or hard terrain, and the
+new body must fit within the canvas. Obstacle queries use the aircraft session's
+actual permanent physics space, including provisional SubViewport worlds. A refusal retains original state and sole
+ownership. The source structure and material cargo ledger do not change.
+The released native owner contains sixteen Metal cells with the stored mass;
+its motion inherits the rigid velocity field at the actual rack. Together with
+the parent COM velocity correction, this decomposition preserves linear and
+angular momentum and kinetic energy without an external impulse. The inert
+square receives body drag, with no inherited aircraft wing lift or propulsion.
+Ordinary detached aerodynamic regions retain their own actual availability.
+
+The production-path
+[`test_drop_weight.gd`](../../../godot/tests/pixelflyers/test_drop_weight.gd)
+covers nine model/mass/rack/rotation combinations, eight refusal cases, actual
+native geometry and reconstructed Rapier mass/motion, momentum/energy accounting,
+inert aerodynamics and teardown. It also requires saved offset64 ballast to
+refuse if the resulting COM-relative geometry exceeds native admission.
+The recorder stops at the retained-World apply fence; the integrated Workbench
+gate separately exercises actual owner replacement. This test was recovered
+after local executor loss and had not been parsed or executed at recovery.
+Its isolated Linux and extracted Windows results remain required.
+
+The pinned Rapier addon also needs immediate solver-matrix synchronization
+after custom COM/inertia changes and after provisional bodies thaw. The
+[source-backed candidate and strict physical impulse oracles](../../systems/pixelflyers-mass-properties.md)
+distinguish the addon's reported fields from actual impulse response.
+Synchronization is restricted to a live dynamic body on the main thread.
+Ordinary Workbench pause gates stepping and input; provisional preparation
+separately freezes bodies until adoption. The helper does not replace the COM
+velocity correction or the independent runtime acceptance gates.
+
 ## Containment and bounded native reactions
 
 Compartment regions describe interiors. A revision-cached empty-space flood fill
@@ -225,6 +277,24 @@ with that capture and actual output. Both platforms bind the complete native
 roster, including the new material owner headers. Changed source, missing inputs,
 wrong platform and changed runtime bytes refuse. The manifest does not inherit
 historical acceptance or claim its own execution gates.
+
+## Evaluator evidence custody
+
+The application runner requires a unique successful terminal assertion record
+as well as a successful process exit. Source commit, actual runtime bytes,
+executed test source and original logs are bound together. The standalone native
+matrix records normal and ASan/UBSan builds, source inputs, compiler identity,
+full compiler arguments and original execution logs. The stager compares the
+compiler observation to the actual source-build record and rejects incomplete
+or inconsistent required gates.
+
+Windows rendered qualification requires eight original PNGs: the flight depot,
+five Flight Lab tabs, SKYLINE and STRATOS. Receipts bind source, native runtime,
+test, original log, image dimensions and exact file bytes. Structural PNG checks
+reject corrupt or truncated images. These are automated application witnesses,
+and grant no physical owner acceptance. Custody unit tests use synthetic
+fixtures solely to check refusal behavior; those fixtures are never runtime
+qualification evidence.
 
 Reproduction commands from the repository root:
 

@@ -1,3 +1,13 @@
+---
+title: PixelFlyers native Water coupling
+status: Current
+document-kind: contract
+scope: Opt-in bounded aircraft hydromechanics, actual Water ownership and qualification limits
+canonical-for: [pixelflyers-hydromechanics]
+last-reviewed: 2026-12-01
+related-documents: [pixelflyers.md, ../operations/pixelflyers-programme.md]
+---
+
 # PixelFlyers air–Water coupling
 
 **Status:** opt-in implementation and diagnostic qualification candidate; Draft/HOLD pending owner Windows evaluation. This is a displaced-solid-volume and wet-surface approximation. It does not model trapped air, flooding, a pressure field, or real aircraft damage.

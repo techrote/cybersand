@@ -28,6 +28,7 @@ var _history: Array[Dictionary] = []
 var _accepted_samples := PackedInt64Array()
 var _last_snapshot: int = -1
 var last_application: Dictionary = {}
+var _hydromechanical_observations: Array[Dictionary] = []
 
 
 func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
@@ -79,6 +80,7 @@ func configure_instances(definitions: Array, rigs: Array, epoch: int) -> Error:
 	_history.resize(MAX_AGE + 1)
 	_accepted_samples.resize(_members.size())
 	_accepted_samples.fill(-1)
+	_hydromechanical_observations.resize(_members.size())
 	return OK
 
 
@@ -209,6 +211,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	if not rows is Array or rows.size() != _members.size(): return _refuse("layout")
 	var seen: Dictionary = {}
 	var actions: Array[Dictionary] = []
+	var measured_hydromechanics: Dictionary = {}
 	for row: Variant in rows:
 		if not row is Dictionary or not row.get("id") is int: return _refuse("body")
 		var slot: int = row.id - 1
@@ -245,6 +248,9 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var torque: float = float(row.torque) + (row.com - pose * direct.center_of_mass_local - correction).cross(row.impulse)
 		var scale: float = 1.0 / (1.0 + float(age) * 0.25)
 		if not is_finite(torque) or not (Vector2(row.impulse) * scale).is_finite(): return _refuse("wrench")
+		if row.get("hydromechanics") is Dictionary:
+			measured_hydromechanics[slot] = {"sample":serial,"snapshot":snapshot_serial,"age":age,
+				"response_scale":scale,"fixed_delta":fixed_delta(),"native":row.hydromechanics.duplicate(true)}
 		actions.append({"id":row.id, "instance_id":member.instance_id, "sample":serial, "age":age,
 			"impulse":row.impulse * scale, "torque":torque * scale, "correction":correction})
 	# Validate the complete batch before mutating any RID. A stale peer does
@@ -256,6 +262,7 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 		var slot: int = action.id - 1
 		_accepted_samples[slot] = action.sample
 		_apply(slot, action)
+		_hydromechanical_observations[slot] = measured_hydromechanics.get(slot,{})
 	last_application.bodies = actions
 	last_application.accepted = actions.any(func(row: Dictionary) -> bool: return not row.has("refusal"))
 	return _last_results_applied
@@ -298,6 +305,7 @@ func shutdown() -> void:
 	_actor_body_offsets.clear()
 	_actor_body_counts.clear()
 	_actor_instance_ids.clear()
+	_hydromechanical_observations.clear()
 	super.shutdown()
 
 # The generic startup packet historically used origin==COM. Material aircraft
@@ -319,3 +327,13 @@ func pack_body_states() -> PackedFloat32Array:
 		states[offset+8] = direct.angular_velocity
 		states[offset+9] = PhysicsServer2D.body_get_param(_body_rids[slot],PhysicsServer2D.BODY_PARAM_MASS)
 	return states
+
+func hydromechanical_observation(actor_slot: int) -> Dictionary:
+	var slot := actor_body_index(actor_slot)
+	return _hydromechanical_observations[slot].duplicate(true) if slot>=0 and slot<_hydromechanical_observations.size() else {}
+
+func collider_counts() -> Dictionary:
+	var count := 0
+	for rectangles: Array in _rects: count += rectangles.size()
+	return {"body_count":_body_rids.size(),"body_collider_count":count,
+		"terrain_collider_count":hard_surface_shape_count(),"collider_count":count+hard_surface_shape_count()}

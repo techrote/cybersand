@@ -14,6 +14,7 @@ const Manipulator = preload("res://scripts/workbench_actor_manipulator.gd")
 const Catalog = preload("res://scripts/physical_actor_catalog.gd")
 const Aircraft = preload("res://scripts/pixelflyers/catalogue.gd")
 const AircraftRig = preload("res://scripts/pixelflyers/aircraft_rig.gd")
+const AircraftMassSync = preload("res://scripts/pixelflyers/mass_properties_sync.gd")
 const Rig = preload("res://scripts/physical_actor_rig.gd")
 const Scripted = preload("res://scripts/physical_actor_script.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
@@ -799,6 +800,12 @@ func adopt_retained_motion() -> void:
 			body.angular_velocity = motion.angular_velocity
 			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY, motion.linear_velocity)
 			PhysicsServer2D.body_set_state(body.get_rid(), PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY, motion.angular_velocity)
+		if _rigs[slot] is AircraftRig:
+			for body: RigidBody2D in actor_bodies:
+				if not AircraftMassSync.synchronize(body):
+					_rigs[slot].fault = "Retained aircraft mass properties could not synchronize after thaw."
+					body.freeze = true
+					_rigs[slot].cancel()
 	bridge.refresh_all_states()
 	for rig in _rigs: rig.refresh_observation()
 
@@ -901,6 +908,8 @@ func _view(actor_id: int, issue: bool) -> Dictionary:
 		result["controller_enabled"] = bool(_workbench_configuration(actor_id).enabled)
 		result["policy_adapter"] = str(_definitions[actor_id].get("workbench_control", {}).get("policy", "fixture"))
 		result["simulation_time_seconds"] = _completed_time_seconds
+		if result.get("pixelflyers") is Dictionary:
+			result.pixelflyers["hydromechanics"] = bridge.hydromechanical_observation(actor_id)
 		if not result.controller_enabled: result.suspended = true
 	result["equipment"] = _equipment[actor_id].observation()
 	result["cell_patch"] = result.equipment.get("cell_patch", {}).duplicate(true)

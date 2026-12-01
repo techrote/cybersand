@@ -513,6 +513,7 @@ func observe(value: Dictionary) -> void:
 	var motion := _motion(observation,aircraft,value.get("extent",Vector2i.ZERO))
 	if _telemetry!=null:
 		_telemetry.text = _telemetry_text(value,observation,aircraft,motion)
+		_telemetry.text += _measured_text(value,aircraft)
 		if aircraft.has("energy"):
 			_telemetry.text += "\nAbstract propulsion energy: %s / 100 · %s" % [_number(aircraft.energy),"unlimited laboratory supply" if bool(aircraft.get("unlimited_energy",false)) else "finite resource"]
 	if _material_state!=null:
@@ -576,6 +577,33 @@ static func _telemetry_text(value: Dictionary, observation: Dictionary, aircraft
 		_number(force.get("aerodynamic_usec")),str(value.get("semantic_tick","unavailable")),str(value.get("native_tick","unavailable")),
 		_number(value.get("render_fps")),str(experiment.get("id","none")),str(experiment.get("tick",0)),"running" if bool(experiment.get("running",false)) else "idle"]
 
+
+static func _measured_text(value: Dictionary, aircraft: Dictionary) -> String:
+	var text := ""
+	var measured: Dictionary = value.get("performance",{})
+	if not measured.is_empty():
+		var timings: PackedStringArray = []
+		for item: Array in [["step_usec","Rapier step"],["flush_usec","flush"],["collider_update_usec","last terrain rebuild"],
+				["native_usec","native simulation"],["worker_step_usec","worker step"],["snapshot_copy_usec","snapshot copy"]]:
+			if measured.has(item[0]): timings.append("%s %s µs" % [item[1],_number(measured[item[0]])])
+		if not timings.is_empty(): text += "\nMeasured timings · "+" · ".join(timings)
+		var counts: PackedStringArray = []
+		for item: Array in [["body_count","bodies"],["body_collider_count","body colliders"],["terrain_collider_count","terrain colliders"],
+				["collider_count","total colliders"],["active_blocks","active material blocks"],["scanned_cells","scanned cells"]]:
+			if measured.has(item[0]): counts.append("%s %s" % [item[1],_number(measured[item[0]],0)])
+		if not counts.is_empty(): text += "\n"+" · ".join(counts)
+		if measured.has("godot_tracked_static_bytes"):
+			text += "\nGodot static allocator: %s MiB" % _number(float(measured.godot_tracked_static_bytes)/1048576.0)
+	var hydro: Dictionary = aircraft.get("hydromechanics",{})
+	var native_hydro: Dictionary = hydro.get("native",{})
+	if not native_hydro.is_empty():
+		text += "\nAccepted Water coupling · sample %s · age %s · response scale %s" % [str(hydro.get("sample","unavailable")),str(hydro.get("age","unavailable")),_number(hydro.get("response_scale"))]
+		text += "\nNative buoyancy impulse %s · resistance impulse %s" % [_vector(native_hydro.get("buoyancy_impulse")),_vector(native_hydro.get("resistance_impulse"))]
+		text += "\nNative angular impulse · buoyancy %s · resistance %s" % [_number(native_hydro.get("buoyancy_torque")),_number(native_hydro.get("resistance_torque"))]
+		text += "\nImmersed area %s / %s cells² · capacity scale %s" % [_number(native_hydro.get("wet_area")),_number(native_hydro.get("area")),_number(native_hydro.get("capacity_scale"))]
+		text += "\nRaw native components; bridge response scaling is shown separately."
+	return text
+
 static func _material_text(structure: Dictionary, cargo: Dictionary, receipt: Dictionary, observation: Dictionary = {}) -> String:
 	if structure.is_empty(): return "No material-backed aircraft is selected."
 	var rectangles := 0
@@ -634,10 +662,10 @@ func _record(value: Dictionary, observation: Dictionary, aircraft: Dictionary, m
 		return
 	var dt := (physical_time-_record_last_time)/maxi(1,tick-_record_last_tick)
 	if not is_finite(dt) or dt<=0.0 or dt>1.0: return
-	var performance: Dictionary = {}
+	var performance: Dictionary = value.get("performance",{}).duplicate(true)
 	if value.has("render_fps"): performance["render_fps"] = value.render_fps
 	var recorded: bool = _recorder.record(tick,dt,motion,
-		aircraft.get("forces",{}),aircraft.get("structure",{}),aircraft.get("payload",{}),performance)
+		aircraft.get("forces",{}),aircraft.get("structure",{}),aircraft.get("payload",{}),performance,aircraft.get("hydromechanics",{}))
 	if recorded:
 		_record_last_tick = tick
 		_record_last_time = physical_time

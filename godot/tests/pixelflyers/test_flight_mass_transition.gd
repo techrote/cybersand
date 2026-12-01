@@ -31,6 +31,44 @@ func observe(body: RigidBody2D) -> Dictionary:
 		"omega":PhysicsServer2D.body_get_state(body.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY),
 		"mass":body.mass,"inertia":body.inertia,"com":body.center_of_mass}
 
+func inverse_dynamics(body: RigidBody2D, label: String) -> Dictionary:
+	# Inspect reported inverses and independently exercise actual Rapier impulses.
+	# Equal opposite physical probes restore momentum without a velocity write
+	# or an intervening simulation step. The production rig must synchronize.
+	var before := observe(body)
+	var direct: PhysicsDirectBodyState2D = PhysicsServer2D.body_get_direct_state(body.get_rid())
+	if not check(direct!=null,"live direct physical state "+label): return {}
+	var inverse_mass: float = direct.inverse_mass
+	var inverse_inertia: float = direct.inverse_inertia
+	check(inverse_mass>0.0 and absf(inverse_mass*float(before.mass)-1.0)<0.00001,
+		"reported inverse mass current before first physical probe "+label)
+	check(inverse_inertia>0.0 and absf(inverse_inertia*float(before.inertia)-1.0)<0.00001,
+		"reported inverse inertia current before first physical probe "+label)
+	var impulse := Vector2(0.5,-0.25)
+	var torque_impulse: float = 0.125 * float(before.inertia)
+	PhysicsServer2D.body_apply_central_impulse(body.get_rid(),impulse)
+	PhysicsServer2D.body_apply_torque_impulse(body.get_rid(),torque_impulse)
+	var after := observe(body)
+	var expected_velocity: Vector2 = Vector2(before.velocity)+impulse/float(before.mass)
+	var expected_omega: float = float(before.omega)+torque_impulse/float(before.inertia)
+	var velocity_error: float = Vector2(after.velocity).distance_to(expected_velocity)
+	var angular_error: float = absf(float(after.omega)-expected_omega)
+	check(velocity_error<0.0001,"actual first physical delta v equals J/current mass "+label)
+	check(angular_error<0.0001,"actual first physical delta omega equals torque/current inertia "+label)
+	PhysicsServer2D.body_apply_central_impulse(body.get_rid(),-impulse)
+	PhysicsServer2D.body_apply_torque_impulse(body.get_rid(),-torque_impulse)
+	var restored := observe(body)
+	check(Vector2(restored.velocity).distance_to(Vector2(before.velocity))<0.0001
+		and absf(float(restored.omega)-float(before.omega))<0.0001,
+		"opposite physical probe restores motion without stepping "+label)
+	check(Vector2(restored.position)==Vector2(before.position) and float(restored.angle)==float(before.angle)
+		and Vector2(restored.com)==Vector2(before.com) and float(restored.mass)==float(before.mass)
+		and float(restored.inertia)==float(before.inertia),"physical probes preserve pose and authored material properties "+label)
+	return {"label":label,"godot_reported_inverse_mass":inverse_mass,
+		"godot_reported_inverse_inertia":inverse_inertia,"before":before,"after":after,"restored":restored,
+		"impulse":impulse,"torque_impulse":torque_impulse,"expected_velocity":expected_velocity,
+		"expected_omega":expected_omega,"velocity_error":velocity_error,"angular_velocity_error":angular_error}
+
 func point_velocity(state: Dictionary, local_point: Vector2) -> Vector2:
 	var radius: Vector2 = (local_point-Vector2(state.com)).rotated(float(state.angle))
 	return Vector2(state.velocity)+Vector2(-radius.y,radius.x)*float(state.omega)
@@ -43,6 +81,8 @@ func create_rig(model: String, state: Dictionary = {}) -> Node2D:
 		"actual aircraft owner configures "+model):
 		rig.free()
 		return null
+	records.append({"label":"initial_inverse_dynamics","model":model,
+		"measurement":inverse_dynamics(rig.bodies()[0],"initial "+model)})
 	return rig
 
 func physics_step(rig: Node2D, controls: Dictionary) -> Dictionary:
@@ -90,15 +130,16 @@ func transfer_transition(rig: Node2D, owner: RefCounted, world: Object, serial: 
 		maximum_error = maxf(maximum_error,point_velocity(before,point).distance_to(point_velocity(after,point)))
 	check(maximum_error<0.0001,"rotating material-point velocity stays continuous "+label)
 	check(is_equal_approx(float(PhysicsServer2D.body_get_param(body.get_rid(),PhysicsServer2D.BODY_PARAM_MASS)),float(after.mass)),
-		"actual Rapier mass matches accepted material mass "+label)
+		"reported server mass matches accepted material mass "+label)
 	check(is_equal_approx(float(PhysicsServer2D.body_get_param(body.get_rid(),PhysicsServer2D.BODY_PARAM_INERTIA)),float(after.inertia)),
-		"actual Rapier inertia matches accepted material inertia "+label)
+		"reported server inertia matches accepted material inertia "+label)
 	check(rig.capture_aircraft_state().payload==receipt.state,"main aircraft and native inventory agree "+label)
 	var stable: Dictionary = rig.capture_aircraft_state()
 	check(not rig.accept_payload(receipt,int(packet.sample)),"repeated receipt is idempotently refused "+label)
 	check(rig.capture_aircraft_state()==stable and observe(body)==after,"repeated receipt cannot change state/motion "+label)
 	var record := {"label":label,"sample":serial,"accepted":accepted,"before":before,"after":after,
-		"point_velocity_error":maximum_error,"payload":receipt.telemetry,"outcomes":packet.outcomes}
+		"point_velocity_error":maximum_error,"payload":receipt.telemetry,"outcomes":packet.outcomes,
+		"inverse_dynamics":inverse_dynamics(body,"accepted payload "+label)}
 	records.append(record)
 	return packet
 
@@ -276,7 +317,8 @@ func run() -> void:
 		"momentum_scope":"remaining rigid material point velocity continuous; whole-cell World transfer starts at rest",
 		"records":records,"sources":{}}
 	for path: String in ["res://scripts/pixelflyers/aircraft_rig.gd","res://scripts/pixelflyers/aircraft_structure.gd",
-		"res://scripts/pixelflyers/flight_model.gd","res://scripts/pixelflyers/payload_owner.gd","res://scripts/pixelflyers/payload.gd"]:
+		"res://scripts/pixelflyers/flight_model.gd","res://scripts/pixelflyers/payload_owner.gd","res://scripts/pixelflyers/payload.gd",
+		"res://scripts/pixelflyers/mass_properties_sync.gd","res://tests/pixelflyers/test_flight_mass_transition.gd"]:
 		report.sources[path] = FileAccess.get_sha256(path)
 	report = json_value(report)
 	var path := OS.get_environment("PIXELFLYERS_FLIGHT_REPORT")

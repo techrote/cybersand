@@ -120,7 +120,7 @@ func begin(id: String, provenance: Dictionary = {}) -> bool:
 	return true
 
 func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, structure: Dictionary = {},
-		payload: Dictionary = {}, performance: Dictionary = {}) -> bool:
+		payload: Dictionary = {}, performance: Dictionary = {}, hydromechanics: Dictionary = {}) -> bool:
 	if experiment.is_empty() or tick<0 or tick<=_last_tick or not is_finite(dt) or dt<=0.0 or dt>1.0 \
 			or not motion.get("position") is Vector2 or not motion.get("velocity") is Vector2 \
 			or not Vector2(motion.position).is_finite() or not Vector2(motion.velocity).is_finite():
@@ -156,8 +156,21 @@ func record(tick: int, dt: float, motion: Dictionary, forces: Dictionary = {}, s
 		_copy_scalar(row,structure,key,"structure_"+key)
 	for key: String in ["mass","stock","released","collected"]:
 		_copy_scalar(row,payload,key,"payload_"+key)
-	for key: String in ["step_usec","native_usec","render_fps","body_count","collider_count","active_regions","dirty_regions","memory_bytes"]:
+	for key: String in ["step_usec","flush_usec","collider_update_usec","native_usec","worker_step_usec","snapshot_copy_usec",
+			"render_fps","body_count","body_collider_count","terrain_collider_count","collider_count","active_blocks","scanned_cells",
+			"godot_tracked_static_bytes","active_regions","dirty_regions","memory_bytes"]:
 		_copy_scalar(row,performance,key,key)
+	for key: String in ["sample","snapshot","age","response_scale","fixed_delta"]:
+		_copy_scalar(row,hydromechanics,key,"hydro_"+key)
+	var native_hydro: Dictionary = hydromechanics.get("native",{})
+	for key: String in ["impulse","buoyancy_impulse","resistance_impulse","mean_flow"]:
+		if native_hydro.get(key) is Vector2 and Vector2(native_hydro[key]).is_finite():
+			var vector: Vector2 = native_hydro[key]
+			row["hydro_"+key] = [vector.x,vector.y]
+			row["hydro_"+key+"_magnitude"] = _length(vector)
+	for key: String in ["torque","buoyancy_torque","resistance_torque","wet_area","area","wetted_surface","propulsor_wetness",
+			"resistance_scale","capacity_scale","volume_samples","surface_samples","sample_rows"]:
+		_copy_scalar(row,native_hydro,key,"hydro_"+key)
 	for key: String in row:
 		if row[key] is float or row[key] is int:
 			var value := float(row[key])

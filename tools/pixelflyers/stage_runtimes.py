@@ -49,6 +49,8 @@ def verify_native_execution(directory, manifest, source):
     need(receipt.get("native_inputs_sha256")==native_gates.input_digest(manifest["source_inputs"]), "Native test build inputs differ")
     compiler = directory/"native-compiler.txt"
     need(compiler.is_file() and receipt.get("compiler_sha256")==gates.sha(compiler), "Native compiler record differs")
+    need(manifest.get("toolchain","").startswith(compiler.read_text(encoding="utf-8")),
+         "Native units used a different compiler from the source-built runtime")
     required = {(suite,mode) for suite in native_gates.SUITES for mode in native_gates.FLAGS}
     rows = receipt.get("cases",[])
     need(len(rows)==len(required) and {(row.get("suite"),row.get("mode")) for row in rows}==required,
@@ -61,6 +63,12 @@ def verify_native_execution(directory, manifest, source):
         need(row.get("flags")==native_gates.FLAGS[mode], "Native sanitizer/optimization flags differ: "+identity)
         need(row.get("source_files")=={name:gates.sha(ROOT/name) for name in native_gates.source_files(suite)},
              "Native test source differs: "+identity)
+        command = row.get("compile_command",[])
+        required_arguments = ["-std=c++20",*native_gates.FLAGS[mode],"-Wall","-Wextra","-Werror","-I","native/include",
+                              *native_gates.source_files(suite),"-o"]
+        need(isinstance(command,list) and len(command)==len(required_arguments)+2 and
+             command[1:-1]==required_arguments and isinstance(command[-1],str) and
+             Path(command[-1]).name=="pxf-"+identity,"Native recorded compiler invocation differs: "+identity)
         for suffix,key in [(".log","log_sha256"),("-compile.log","compile_log_sha256")]:
             log = directory/("native-"+identity+suffix)
             need(log.is_file() and row.get(key)==gates.sha(log), "Native build/execution log differs: "+identity)
@@ -122,7 +130,7 @@ def verify_rendered(directory, manifest, source):
          str(context.get("engine","")).startswith("4.7-stable") and bool(context.get("adapter")),
          "Rendered witness lacks an actual Windows display/engine context")
     captures = receipt.get("captures",[])
-    required = {"flight-depot"} | {"lab-"+str(index) for index in range(5)}
+    required = {"flight-depot","skyline-principal","stratos-principal"} | {"lab-"+str(index) for index in range(5)}
     need(len(captures)==len(required) and {row.get("name") for row in captures}==required,
          "Rendered depot or laboratory tab is missing, repeated or substituted")
     for row in captures:

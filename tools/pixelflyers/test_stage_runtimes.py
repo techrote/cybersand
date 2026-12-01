@@ -35,7 +35,8 @@ class StagerTests(unittest.TestCase):
         self.evidence = self.root / "evidence"
         self.evidence.mkdir()
         self.source = "b" * 40
-        self.manifest = {"sha256": "a" * 64, "source_inputs": {"native/example.hpp": "c" * 64}}
+        self.manifest = {"sha256": "a" * 64, "source_inputs": {"native/example.hpp": "c" * 64},
+                         "toolchain": "synthetic compiler observation\nsynthetic linker observation\n"}
         patcher = mock.patch.object(subject, "ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -160,6 +161,9 @@ class StagerTests(unittest.TestCase):
                 compile_log.write_text("")
                 receipt["cases"].append({"suite": suite, "mode": mode, "flags": flags, "passed": True,
                                          "compile_exit_code": 0, "exit_code": 0, "completion": completion,
+                                         "compile_command": ["fixture-compiler", "-std=c++20", *flags, "-Wall", "-Wextra", "-Werror",
+                                                             "-I", "native/include", *native_gates.source_files(suite),
+                                                             "-o", "/synthetic/pxf-" + suite + "-" + mode],
                                          "source_files": {name: gates.sha(self.root / name) for name in native_gates.source_files(suite)},
                                          "executable_sha256": "e" * 64, "log_sha256": gates.sha(log),
                                          "compile_log_sha256": gates.sha(compile_log)})
@@ -173,12 +177,13 @@ class StagerTests(unittest.TestCase):
 
     def test_missing_sanitizer_stale_inputs_or_failed_native_log_refused(self):
         original = self.native_receipt()
-        for mode in ("missing", "inputs", "flags", "completion", "source"):
+        for mode in ("missing", "inputs", "flags", "command", "completion", "source"):
             with self.subTest(mode=mode):
                 receipt = copy.deepcopy(original)
                 if mode == "missing": receipt["cases"].pop()
                 elif mode == "inputs": receipt["native_inputs_sha256"] = "f" * 64
                 elif mode == "flags": receipt["cases"][-1]["flags"] = ["-O2"]
+                elif mode == "command": receipt["cases"][-1]["compile_command"].remove("-fsanitize=address,undefined")
                 elif mode == "completion": receipt["cases"][0]["completion"]["checks"] = 1000
                 else: receipt["cases"][0]["source_files"] = {}
                 write_json(self.evidence / "native-qualification.json", receipt)
@@ -189,7 +194,7 @@ class StagerTests(unittest.TestCase):
         directory = self.evidence / "rendered"
         directory.mkdir(exist_ok=True)
         captures = []
-        for index, name in enumerate(["flight-depot"] + ["lab-" + str(i) for i in range(5)]):
+        for index, name in enumerate(["flight-depot"] + ["lab-" + str(i) for i in range(5)] + ["skyline-principal","stratos-principal"]):
             path = directory / (name + ".png")
             path.write_bytes(png(400, 400, index))
             captures.append({"name": name, "width": 400, "height": 400, "sampled_colors": 16, "sha256": gates.sha(path)})
@@ -207,9 +212,9 @@ class StagerTests(unittest.TestCase):
                     "context": receipt["context"]}
         write_json(directory / "verified.json", verified)
 
-    def test_rendered_depot_and_five_actual_tab_files_are_bound(self):
+    def test_rendered_depot_tabs_and_principal_world_files_are_bound(self):
         self.save_rendered(self.rendered_receipt())
-        self.assertEqual(subject.verify_rendered(self.evidence, self.manifest, self.source)["capture_count"], 6)
+        self.assertEqual(subject.verify_rendered(self.evidence, self.manifest, self.source)["capture_count"], 8)
 
     def test_rendered_missing_tab_headless_stale_source_or_wrong_dimensions_refused(self):
         original = self.rendered_receipt()

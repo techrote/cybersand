@@ -1,11 +1,11 @@
 ---
 title: PixelFlyers Windows owner evaluation
-status: Draft
+status: Current
 document-kind: guide
 scope: PIXELFLYERS-AEROGENESIS-001 owner evaluator
 canonical-for:
   - pixelflyers-owner-evaluation
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-01
 related-documents:
   - pixelflyers-programme.md
   - ../systems/pixelflyers.md
@@ -44,7 +44,7 @@ fleet remains accessible through the original Workbench.
 | Boost | F | Propulsion boost with duration and cooldown |
 | Ballast | B | Cycle actual ballast through a safe reconstruction |
 | Trim | Q/E | Temporary aerodynamic trim; persistent trim is in the Lab |
-| Drop weight | G | Release an actual ballast body when ballast and capacity exist |
+| Drop weight | G | Detach actual onboard ballast at its existing rack; overlap, obstruction and capacity limits can refuse release |
 | Airbrake | R | Increased drag; reset remains available through the UI |
 | Flaps | T | Change lift and drag coefficients |
 | Dispense | V | Transfer onboard material to available World cells |
@@ -64,8 +64,15 @@ separate wing and tail forces. KESTREL, ATLAS-AIR, NIMBUS and PELICAN use a lump
 lift approximation. ZEPHYR has no propulsion. HELIX and ATLAS carry sand; NIMBUS
 and PELICAN carry water. ICARUS exposes material-change experiments.
 
-PELICAN has material floats and uses existing native water/body interaction.
-This does not certify seaplane takeoff, flooding or realistic hydrodynamics.
+PELICAN uses bounded native buoyancy and resistance sampled from actual Water,
+with broad material floats. Its wing and float geometry affect those measurements.
+A powered water exit is a controlled force witness, not certification of a
+conventional seaplane takeoff, flooding model or realistic hydrodynamics.
+
+ICARUS has an explicitly experimental GypsumBoard wing region for existing native
+Fire-reaction experiments. Environmental structural reactions are opt-in; ordinary
+fire contact does not silently enable destructive experiments. Lab repair and
+refill are explicit authoring actions.
 
 SKYLINE, STRATOS, VELOCITY RANGE, TEMPEST, AEROLAB, ARCHIPELAGO and RELAY contain
 actual authored materials. Labels show **height × width**. Principal targets are

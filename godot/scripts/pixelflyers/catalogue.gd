@@ -147,7 +147,7 @@ static func _initial(id: String) -> Dictionary:
 	if not bool(loaded_properties.get("valid",false)): return {}
 	var loaded_center: Vector2 = loaded_properties.center_of_mass
 	flight.thrust_offset = [float(loaded_center.x),-5.0] if entry.geometry == "hover" else [16.5,float(loaded_center.y)]
-	return {"version":VERSION,"model":id,"structure":structure.export_state(),"flight":flight,"atmosphere":Atmosphere.default_config(),"payload":payload.snapshot(),"ballast":0.0,"ballast_offset":[0.0,0.0],"trim":0.0,"flaps":false,"airbrake":false,"glide":entry.geometry == "glider","assistance":"manual","elapsed":0.0,"energy":100.0,"unlimited_energy":true,"environment_damage":false}
+	return {"version":VERSION,"model":id,"structure":structure.export_state(),"flight":flight,"atmosphere":Atmosphere.default_config(),"payload":payload.snapshot(),"ballast":0.0,"ballast_offset":[Structure.BALLAST_DEFAULT_OFFSET.x,Structure.BALLAST_DEFAULT_OFFSET.y],"trim":0.0,"flaps":false,"airbrake":false,"glide":entry.geometry == "glider","assistance":"manual","elapsed":0.0,"energy":100.0,"unlimited_energy":true,"environment_damage":false}
 
 static func initial_state(id: String) -> Dictionary:
 	if not ClassDB.class_exists("CyberAircraftStructure"): return {}
@@ -177,6 +177,34 @@ static func validate_state(value: Variant, id: String) -> String:
 	for key: String in ["flaps","airbrake","glide","unlimited_energy","environment_damage"]:
 		if not value[key] is bool: return "Aircraft switch type."
 	if value.assistance not in Flight.ASSISTANCE: return "Aircraft assistance mode."
+	var geometry := structure.snapshot()
+	var cargo := payload.mass_properties()
+	var ballast := Structure.ballast_mass_properties(float(value.ballast),Vector2(value.ballast_offset[0],value.ballast_offset[1]))
+	var properties := Structure.combine_mass_properties(geometry,[ballast,
+		{"mass":float(cargo.mass),"center":cargo.center_of_mass,"inertia":float(cargo.inertia)}])
+	var mass_error := mechanical_admission_error(geometry,properties)
+	if not mass_error.is_empty(): return mass_error
+	# Inventory transfers must remain admissible after the native World has
+	# already accepted ownership. The fixed compartment centre makes COM
+	# monotone between empty/full endpoints; inertia and mass peak when full.
+	for cargo_mass: float in [0.0,float(payload.capacity)*float(payload.mass_per_cell)]:
+		var endpoint := Structure.combine_mass_properties(geometry,[ballast,
+			{"mass":cargo_mass,"center":cargo.center_of_mass,"inertia":cargo_mass/6.0}])
+		mass_error = mechanical_admission_error(geometry,endpoint)
+		if not mass_error.is_empty(): return "Payload range: "+mass_error
+	return ""
+
+static func mechanical_admission_error(geometry: Dictionary, properties: Dictionary) -> String:
+	if not bool(properties.get("valid",false)): return "Invalid combined aircraft mass properties."
+	var mass := float(properties.mass)
+	var inertia := float(properties.inertia)
+	var center: Vector2 = properties.center_of_mass
+	if not is_finite(mass) or mass<=0.0 or mass>1000.0 or not is_finite(inertia) or inertia<=0.0 or inertia>1000000000.0 or not center.is_finite():
+		return "Aircraft mass or inertia exceeds native physical admission."
+	for rect: Dictionary in geometry.collision_rects:
+		var offset := Vector2(rect.center)-center
+		if not offset.is_finite() or absf(offset.x)>64.0 or absf(offset.y)>64.0:
+			return "Aircraft centre of mass exceeds native collider-offset admission."
 	return ""
 
 static func definition(id: String, state: Dictionary = {}) -> Dictionary:
@@ -188,7 +216,7 @@ static func definition(id: String, state: Dictionary = {}) -> Dictionary:
 	var payload := Payload.new()
 	payload.restore(state.payload)
 	var cargo := payload.mass_properties()
-	var properties := Structure.combine_mass_properties(geometry,[{"mass":float(state.ballast),"center":Vector2(state.ballast_offset[0],state.ballast_offset[1]),"inertia":float(state.ballast)*4.0},{"mass":float(cargo.mass),"center":cargo.center_of_mass,"inertia":float(cargo.inertia)}])
+	var properties := Structure.combine_mass_properties(geometry,[Structure.ballast_mass_properties(float(state.ballast),Vector2(state.ballast_offset[0],state.ballast_offset[1])),{"mass":float(cargo.mass),"center":cargo.center_of_mass,"inertia":float(cargo.inertia)}])
 	if not bool(properties.get("valid",false)): return {}
 	var bounds := Rect2()
 	var first := true
