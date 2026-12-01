@@ -4,11 +4,11 @@
   "production_acceptance": false,
   "main": {
     "commit": "164d58671994f3ef797cf9920a4490521cf1bf8f",
-    "tree": "164d58671994f3ef797cf9920a4490521cf1bf8f"
+    "tree": "7c6e0ca49e03537240680c5bf47fdba7fe52d727"
   },
   "common_donor_base": {
     "commit": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
-    "tree": "2e8d81dd9510657e537e52a6e9e493e9576bf89c"
+    "tree": "9a4b712956c51bed0d918cc4e8acac57206ab904"
   },
   "donors": [
     {
@@ -438,7 +438,7 @@
           "relation": "main_unchanged_since_donor_base"
         }
       ],
-      "tree": "98e8bd06eca11b4ef47d6bad99cc9492c37f1d15"
+      "tree": "d5ef02097ea6f12bce0c6421d229aeed2fa73169"
     },
     {
       "pr": 826,
@@ -671,7 +671,7 @@
           "relation": "main_unchanged_since_donor_base"
         }
       ],
-      "tree": "396396da9728e91a994d0881b568bd3eb600d3b8"
+      "tree": "958cc9fd02e28a9024699cdce99a9b8e6ac24bf7"
     },
     {
       "pr": 835,
@@ -1079,7 +1079,7 @@
           "relation": "main_unchanged_since_donor_base"
         }
       ],
-      "tree": "2527391887398b44346f02ca399ce6850a69c232"
+      "tree": "dd5a7dd4e265832c5610a22a356b78e13e80514d"
     },
     {
       "pr": 836,
@@ -2460,7 +2460,7 @@
           "relation": "main_unchanged_since_donor_base"
         }
       ],
-      "tree": "fa3236fffa1688b6f087eba8373586bc7341ea79"
+      "tree": "5e8ff05d3cecd62ebb3dcabe56f34e252847de2f"
     }
   ],
   "overlaps": [
@@ -2503,5 +2503,6 @@
     "head": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275",
     "physical_report": 803,
     "scope": "downstream compatibility only; do not transplant whole branch"
-  }
+  },
+  "inventory_basis": "Git commit tree SHAs, untruncated recursive blob inventories and connector PR changed-file lists"
 }
