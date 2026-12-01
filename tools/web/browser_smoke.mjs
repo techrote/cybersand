@@ -596,7 +596,7 @@ try {
     const warm=performance.now();
     phase='intentional-reload';
     const warmUrl=new URL(page.url());
-    for(const key of ['web_native_test','web_residency_test','web_memory_test'])warmUrl.searchParams.delete(key);
+    for(const key of ['web_native_test','web_residency_test','web_memory_test','web_performance_test'])warmUrl.searchParams.delete(key);
     await page.goto(warmUrl.toString(),{waitUntil:'load',timeout:Math.min(deadline(),90000)});
     await waitState(()=>window.cybersand?.scene?.endsWith('feature_launcher.tscn') && window.cybersand.process_frames>4);
     report.warm_launcher_ms=performance.now()-warm;

@@ -11,6 +11,62 @@ signal storage_capabilities_changed(capabilities: Dictionary)
 
 const MAX_IMPORT_BYTES := 64 * 1024 * 1024
 const MAX_OBSERVED_ACTORS := 64
+
+# One observation owns these copied transforms. The next observation constructs
+# a new pass, so movement, resize, stretch and scroll are never cached across
+# callbacks. Public root-coordinate helpers below remain the independent oracle.
+class ControlObservationGeometry:
+	extends RefCounted
+	var root_inverse: Transform2D
+	var root_bounds: Rect2
+	var viewport_mappings: Dictionary = {}
+	var control_mappings: Dictionary = {}
+
+	func _init(window: Window) -> void:
+		root_inverse = window.get_screen_transform().affine_inverse()
+		root_bounds = Rect2(Vector2.ZERO,window.get_visible_rect().size)
+
+	func viewport_mapping(viewport: Viewport) -> Transform2D:
+		var identity := viewport.get_instance_id()
+		if not viewport_mappings.has(identity):
+			viewport_mappings[identity] = root_inverse * viewport.get_screen_transform()
+		return viewport_mappings[identity]
+
+	func control_transform(control: Control) -> Transform2D:
+		var identity := control.get_instance_id()
+		if not control_mappings.has(identity):
+			control_mappings[identity] = viewport_mapping(control.get_viewport()) \
+				* control.get_global_transform_with_canvas()
+		return control_mappings[identity]
+
+	func rect(control: Control, local: Rect2) -> Rect2:
+		return control_transform(control) * local
+
+	func clip(control: Control) -> Rect2:
+		var clipped := root_bounds
+		if control is ItemList or control is TabBar:
+			clipped = clipped.intersection(rect(control,Rect2(Vector2.ZERO,control.size)))
+		var ancestor: Node = control.get_parent()
+		while ancestor != null:
+			if ancestor is Window:
+				clipped = clipped.intersection(viewport_mapping(ancestor) \
+					* Rect2(Vector2.ZERO,ancestor.get_visible_rect().size))
+				break
+			if ancestor is Control and (ancestor.clip_contents or ancestor is ScrollContainer):
+				clipped = clipped.intersection(rect(ancestor,Rect2(Vector2.ZERO,ancestor.size)))
+			ancestor = ancestor.get_parent()
+		return clipped
+
+	func scroll(control: Control) -> Rect2:
+		if control is ItemList:
+			return rect(control,Rect2(Vector2.ZERO,control.size))
+		var ancestor: Node = control.get_parent()
+		while ancestor != null and not ancestor is Window:
+			if ancestor is ScrollContainer:
+				return rect(ancestor,Rect2(Vector2.ZERO,ancestor.size))
+			ancestor = ancestor.get_parent()
+		return Rect2()
+
 const WorkbenchPhysicsBridge = preload("res://scripts/workbench_physics_bridge.gd")
 const ObservationClock = preload("res://scripts/web_observation_clock.gd")
 const BRIDGE_SCRIPT := """
@@ -94,6 +150,11 @@ var _held_mouse_buttons: Dictionary = {}
 var _focus_release_count := 0
 var _focus_released_keys := 0
 var _focus_released_buttons := 0
+var _observed_scene_ref: WeakRef
+var _observed_properties: Dictionary = {}
+var _observed_properties_ready := false
+var _property_cache_builds := 0
+var _last_observation_phases: Dictionary = {}
 
 
 static func ensure(tree: SceneTree) -> Node:
@@ -151,6 +212,42 @@ func _disconnect_focus_input_tracking() -> void:
 
 func _exit_tree() -> void:
 	_disconnect_focus_input_tracking()
+	_clear_scene_property_cache()
+
+
+
+func _clear_scene_property_cache() -> void:
+	var previous: Variant = _observed_scene_ref.get_ref() if _observed_scene_ref != null else null
+	if is_instance_valid(previous):
+		previous.property_list_changed.disconnect(_invalidate_scene_properties)
+		previous.script_changed.disconnect(_invalidate_scene_properties)
+	_observed_scene_ref = null
+	_observed_properties = {}
+	_observed_properties_ready = false
+
+
+func _invalidate_scene_properties() -> void:
+	# Signals only mark stale. In particular script_changed is emitted before
+	# its replacement script is initialized, so read the list next observation.
+	_observed_properties_ready = false
+
+
+func _scene_properties(scene: Node) -> Dictionary:
+	if _observed_scene_ref == null or _observed_scene_ref.get_ref() != scene:
+		_clear_scene_property_cache()
+		_observed_scene_ref = weakref(scene)
+		scene.property_list_changed.connect(_invalidate_scene_properties)
+		scene.script_changed.connect(_invalidate_scene_properties)
+	if not _observed_properties_ready:
+		_observed_properties = {}
+		for property: Dictionary in scene.get_property_list():
+			_observed_properties[str(property.name)] = true
+		_observed_properties.make_read_only()
+		_observed_properties_ready = true
+		_property_cache_builds += 1
+	return _observed_properties
+
+
 
 
 func _observe_window_input(event: InputEvent) -> void:
@@ -326,6 +423,9 @@ func _publish_snapshot() -> void:
 	var observed_usec := Time.get_ticks_usec()
 	_observation_clock.begin_sample(observed_usec)
 	var timing := _observation_clock.observation(observed_usec)
+	var inspection_completed_usec := 0
+	var collection_usec := 0
+	var control_entries := 0
 	var process_deltas: PackedFloat64Array = timing.process_delta_ms
 	var wall_intervals: PackedFloat64Array = timing.wall_frame_intervals_ms
 	timing.erase("process_delta_ms")
@@ -342,6 +442,7 @@ func _publish_snapshot() -> void:
 		# named so a historical capped-delta series cannot be relabeled as FPS.
 		"frame_intervals_ms":process_deltas, "frame_intervals_scope":"Engine _process(delta), potentially capped; not wall frame intervals",
 		"wall_frame_intervals_ms":wall_intervals, "observation_clock":timing,
+		"observation_phase_costs":_last_observation_phases,
 		"test_mode":_test_mode}
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	state["viewport"] = [viewport_size.x, viewport_size.y]
@@ -359,8 +460,7 @@ func _publish_snapshot() -> void:
 					or Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_D)}
 		if scene.has_method("web_performance_observation"):
 			state["host_costs"] = scene.call("web_performance_observation")
-		var properties: Dictionary = {}
-		for property: Dictionary in scene.get_property_list(): properties[str(property.name)] = true
+		var properties: Dictionary = _scene_properties(scene)
 		for field: String in ["worker_start_error", "rapier_start_error", "last_uploaded_render_snapshot_serial", "last_uploaded_world_generation", "last_uploaded_revision", "glow_enabled", "vapour_trail_enabled", "material_presentation_quality", "physical_rig_id", "microscenario_error"]:
 			if properties.has(field): state[field] = scene.get(field)
 		if _test_mode and properties.has("pending_microscenario_apply"):
@@ -470,11 +570,31 @@ func _publish_snapshot() -> void:
 				_sample_tick_usec = observed_usec
 				_sample_generation = snapshot.render_world_generation
 				_sample_scene_id = scene.get_instance_id()
+		inspection_completed_usec = Time.get_ticks_usec()
 		if _test_mode:
 			var controls: Array = []
+			var collection_started_usec := Time.get_ticks_usec()
 			_collect_controls(scene, controls)
+			collection_usec = Time.get_ticks_usec()-collection_started_usec
+			control_entries = controls.size()
 			state["controls"] = controls
-	_bridge.publish(JSON.stringify(state))
+	else:
+		_clear_scene_property_cache()
+		inspection_completed_usec = Time.get_ticks_usec()
+	var serialization_started_usec := Time.get_ticks_usec()
+	var serialized := JSON.stringify(state)
+	var publication_started_usec := Time.get_ticks_usec()
+	_bridge.publish(serialized)
+	var publication_completed_usec := Time.get_ticks_usec()
+	_last_observation_phases = {
+		"schema":"cybersand-web-observation-phases-v1",
+		"scope":"Previous completed observation elapsed sections. Control collection is test-mode only; these are not CPU utilization, physical input latency or GPU completion.",
+		"inspection_ms":(inspection_completed_usec-observed_usec)/1000.0,
+		"control_collection_ms":collection_usec/1000.0,
+		"control_entries":control_entries,
+		"serialization_ms":(publication_started_usec-serialization_started_usec)/1000.0,
+		"bridge_publication_ms":(publication_completed_usec-publication_started_usec)/1000.0,
+		"property_cache_builds":_property_cache_builds}
 	_observation_clock.finish_sample(Time.get_ticks_usec())
 
 
@@ -562,47 +682,57 @@ static func control_root_scroll(control: Control) -> Rect2:
 
 
 func _collect_controls(node: Node, result: Array) -> void:
+	var geometry := ControlObservationGeometry.new(node.get_tree().root)
+	_collect_controls_in_pass(node,result,geometry)
+
+
+func _collect_controls_in_pass(node: Node, result: Array, geometry: ControlObservationGeometry) -> void:
 	if result.size() >= 512: return
 	if node is Window:
 		if not node.visible: return
 	if node is Control and not node.is_visible_in_tree(): return
 	var first_entry: int = result.size()
 	if node is ItemList:
-		var list_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var list_transform: Transform2D = geometry.control_transform(node)
+		var list_box: Rect2 = list_transform * Rect2(Vector2.ZERO,node.size)
+		var list_path := str(node.get_path())
+		var scroll_offset := Vector2(0,node.get_v_scroll_bar().value)
 		var list_rect := [list_box.position.x,list_box.position.y,list_box.size.x,list_box.size.y]
 		for index: int in mini(node.item_count,256):
 			if result.size() >= 512: break
 			# Godot 4.7 returns unscrolled content coordinates here.
 			var item_box: Rect2 = node.get_item_rect(index)
-			item_box.position -= Vector2(0,node.get_v_scroll_bar().value)
-			item_box = control_root_rect(node,item_box)
-			result.append({"text":node.get_item_text(index),"path":str(node.get_path()),"type":"Item",
+			item_box.position -= scroll_offset
+			item_box = list_transform * item_box
+			result.append({"text":node.get_item_text(index),"path":list_path,"type":"Item",
 				"disabled":node.is_item_disabled(index) or not node.is_item_selectable(index),"index":index,
 				"selected":node.is_selected(index),"list_rect":list_rect,
 				"rect":[item_box.position.x,item_box.position.y,item_box.size.x,item_box.size.y]})
 	elif node is TabBar:
+		var tab_transform: Transform2D = geometry.control_transform(node)
+		var tab_path := str(node.get_path())
 		for index: int in node.tab_count:
 			if node.is_tab_hidden(index): continue
-			var tab_box: Rect2 = control_root_rect(node,node.get_tab_rect(index))
-			result.append({"text":node.get_tab_title(index),"path":str(node.get_path()),"type":"Tab",
+			var tab_box: Rect2 = tab_transform * node.get_tab_rect(index)
+			result.append({"text":node.get_tab_title(index),"path":tab_path,"type":"Tab",
 				"disabled":node.is_tab_disabled(index),"index":index,
 				"rect":[tab_box.position.x,tab_box.position.y,tab_box.size.x,tab_box.size.y]})
 	elif node is Label:
-		var label_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var label_box: Rect2 = geometry.rect(node,Rect2(Vector2.ZERO,node.size))
 		result.append({"text":node.text,"path":str(node.get_path()),"type":"Label","disabled":true,
 			"rect":[label_box.position.x,label_box.position.y,label_box.size.x,label_box.size.y]})
 	elif node is LineEdit:
-		var edit_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var edit_box: Rect2 = geometry.rect(node,Rect2(Vector2.ZERO,node.size))
 		result.append({"text":node.text,"placeholder":node.placeholder_text,"path":str(node.get_path()),
 			"type":"LineEdit","disabled":not node.editable,
 			"rect":[edit_box.position.x,edit_box.position.y,edit_box.size.x,edit_box.size.y]})
 	elif node is SpinBox:
-		var spin_box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var spin_box: Rect2 = geometry.rect(node,Rect2(Vector2.ZERO,node.size))
 		result.append({"text":str(node.name),"path":str(node.get_path()),"type":"SpinBox",
 			"disabled":not node.editable,"value":node.value,"minimum":node.min_value,"maximum":node.max_value,
 			"rect":[spin_box.position.x,spin_box.position.y,spin_box.size.x,spin_box.size.y]})
 	elif node is BaseButton:
-		var box: Rect2 = control_root_rect(node,Rect2(Vector2.ZERO,node.size))
+		var box: Rect2 = geometry.rect(node,Rect2(Vector2.ZERO,node.size))
 		var entry := {"text":str(node.get("text")) if node is Button else str(node.name),
 			"path":str(node.get_path()),"disabled":node.disabled,"pressed":node.button_pressed,
 			"rect":[box.position.x,box.position.y,box.size.x,box.size.y]}
@@ -613,10 +743,10 @@ func _collect_controls(node: Node, result: Array) -> void:
 			entry["selected"] = node.selected
 		result.append(entry)
 	if node is Control and result.size() > first_entry:
-		var clipped := control_root_clip(node)
-		var scroll := control_root_scroll(node)
+		var clipped := geometry.clip(node)
+		var scroll := geometry.scroll(node)
 		for index: int in range(first_entry,result.size()):
 			result[index]["clip_rect"] = [clipped.position.x,clipped.position.y,clipped.size.x,clipped.size.y]
 			if scroll.has_area():
 				result[index]["scroll_rect"] = [scroll.position.x,scroll.position.y,scroll.size.x,scroll.size.y]
-	for child: Node in node.get_children(true): _collect_controls(child, result)
+	for child: Node in node.get_children(true): _collect_controls_in_pass(child,result,geometry)
